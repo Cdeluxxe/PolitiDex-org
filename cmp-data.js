@@ -20759,684 +20759,798 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "alvarez_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/078/headshot/078.jpg",
   "name": "George Alvarez", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 78", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "anderson_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/031/headshot/031.jpg",
   "name": "Khaleel M. Anderson", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 31", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "angelino_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/121/headshot/121.jpg",
   "name": "Joe Angelino", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 121", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "andrea_bailey_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/133/headshot/133.jpg",
   "name": "Andrea K. Bailey", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 133", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "barclay_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/120/headshot/120.jpg",
   "name": "William A. Barclay", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 120", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "barrett_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/106/headshot/106.jpg",
   "name": "Didi Barrett", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 106", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "beephan_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/105/headshot/105.jpg",
   "name": "Anil Beephan, Jr.", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 105", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bendett_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/107/headshot/107.jpg",
   "name": "Scott Bendett", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 107", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "benedetto_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/082/headshot/082.jpg",
   "name": "Michael Benedetto", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 82", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "berger_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/027/headshot/027.jpg",
   "name": "Sam Berger", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 27", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hermelyn_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/042/headshot/042.jpg",
   "name": "Rodneyse Bichotte Hermelyn", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 42", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "blankenbush_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/117/headshot/117.jpg",
   "name": "Ken Blankenbush", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 117", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "blumencranz_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/015/headshot/015.jpg",
   "name": "Jake Blumencranz", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 15", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bologna_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/144/headshot/144.jpg",
   "name": "Paul A. Bologna", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 144", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bores_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/073/headshot/073.jpg",
   "name": "Alex Bores", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 73", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brabenec_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/098/headshot/098.jpg",
   "name": "Karl Brabenec", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 98", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "braunstein_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/026/headshot/026.jpg",
   "name": "Edward C. Braunstein", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 26", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bronson_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/138/headshot/138.jpg",
   "name": "Harry B. Bronson", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 138", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brook_krasny_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/046/headshot/046.jpg",
   "name": "Alec Brook-Krasny", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 46", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ari_brown_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/020/headshot/020.jpg",
   "name": "Ari Brown", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 20", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "keith_brown_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/012/headshot/012.jpg",
   "name": "Keith P. Brown", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 12", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "burdick_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/093/headshot/093.jpg",
   "name": "Chris Burdick", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 93", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "burke_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/142/headshot/142.jpg",
   "name": "Patrick Burke", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 142", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "burroughs_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/018/headshot/018.jpg",
   "name": "Noah Burroughs", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 18", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "buttenschon_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/119/headshot/119.jpg",
   "name": "Marianne Buttenschon", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 119", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "patrick_carroll_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/096/headshot/096.jpg",
   "name": "Patrick J. Carroll", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 96", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "robert_carroll_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/044/headshot/044.jpg",
   "name": "Robert C. Carroll", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 44", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cashman_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/115/headshot/115.jpg",
   "name": "Michael S. Cashman", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 115", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "chandler_waterman_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/058/headshot/058.jpg",
   "name": "Monique Chandler-Waterman", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 58", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "chang_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/049/headshot/049.jpg",
   "name": "Lester Chang", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 49", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "chludzinski_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/143/headshot/143.jpg",
   "name": "Patrick J. Chludzinski", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 143", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "clark_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/136/headshot/136.jpg",
   "name": "Sarah Clark", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 136", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "colton_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/047/headshot/047.jpg",
   "name": "William Colton", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 47", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "conrad_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/140/headshot/140.jpg",
   "name": "William Conrad", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 140", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cook_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/032/headshot/032.jpg",
   "name": "Vivian E. Cook", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 32", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cruz_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/039/headshot/039.jpg",
   "name": "Catalina Cruz", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 39", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cunningham_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/043/headshot/043.jpg",
   "name": "Brian Cunningham", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 43", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dais_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/077/headshot/077.jpg",
   "name": "Landon C. Dais", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 77", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "davila_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/053/headshot/053.jpg",
   "name": "Maritza Davila", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 53", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "santos_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/072/headshot/072.jpg",
   "name": "Manny De Los Santos", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 72", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "destefano_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/003/headshot/003.jpg",
   "name": "Joe DeStefano", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 3", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dilan_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/054/headshot/054.jpg",
   "name": "Erik M. Dilan", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 54", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dinowitz_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/081/headshot/081.jpg",
   "name": "Jeffrey Dinowitz", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 81", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dipietro_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/147/headshot/147.jpg",
   "name": "David DiPietro", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 147", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "durso_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/009/headshot/009.jpg",
   "name": "Michael Durso", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 9", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "eachus_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/099/headshot/099.jpg",
   "name": "Chris Eachus", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 99", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "eichenstein_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/048/headshot/048.jpg",
   "name": "Simcha Eichenstein", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 48", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fall_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/061/headshot/061.jpg",
   "name": "Charles D. Fall", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 61", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fitzpatrick_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/008/headshot/008.jpg",
   "name": "Michael J. Fitzpatrick", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 8", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "forrest_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/057/headshot/057.jpg",
   "name": "Phara Souffrant Forrest", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 57", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "friend_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/124/headshot/124.jpg",
   "name": "Christopher S. Friend", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 124", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gallagher_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/050/headshot/050.jpg",
   "name": "Emily Gallagher", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 50", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gallahan_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/131/headshot/131.jpg",
   "name": "Jeff Gallahan", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 131", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gandolfo_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/007/headshot/007.jpg",
   "name": "Jarett Gandolfo", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 7", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gibbs_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/068/headshot/068.jpg",
   "name": "Edward Gibbs", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 68", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "giglio_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/002/headshot/002.jpg",
   "name": "Jodi Giglio", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 2", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "glick_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/066/headshot/066.jpg",
   "name": "Deborah J. Glick", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 66", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gonzalez_rojas_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/034/headshot/034.jpg",
   "name": "Jessica González-Rojas", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 34", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gray_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/116/headshot/116.jpg",
   "name": "Scott Gray", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 116", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "griffin_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/021/headshot/021.jpg",
   "name": "Judy Griffin", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 21", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hawley_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/139/headshot/139.jpg",
   "name": "Stephen Hawley", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 139", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hevesi_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/028/headshot/028.jpg",
   "name": "Andrew Hevesi", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 28", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hooks_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/035/headshot/035.jpg",
   "name": "Larinda C. Hooks", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 35", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hunter_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/128/headshot/128.jpg",
   "name": "Pamela J. Hunter", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 128", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hyndman_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/029/headshot/029.jpg",
   "name": "Alicia Hyndman", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 29", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "chantel_jackson_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/079/headshot/079.jpg",
   "name": "Chantel Jackson", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 79", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jacobson_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/104/headshot/104.jpg",
   "name": "Jonathan G. Jacobson", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 104", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jensen_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/134/headshot/134.jpg",
   "name": "Josh Jensen", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 134", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kassay_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/004/headshot/004.jpg",
   "name": "Rebecca Kassay", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 4", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kay_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/100/headshot/100.jpg",
   "name": "Paula Elaine Kay", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 100", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kelles_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/125/headshot/125.jpg",
   "name": "Anna R. Kelles", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 125", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kim_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/040/headshot/040.jpg",
   "name": "Ron Kim", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 40", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lavine_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/013/headshot/013.jpg",
   "name": "Charles D. Lavine", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 13", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lee_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/065/headshot/065.jpg",
   "name": "Grace Lee", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 65", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lemondes_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/126/headshot/126.jpg",
   "name": "John Lemondes", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 126", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "levenberg_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/095/headshot/095.jpg",
   "name": "Dana Levenberg", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 95", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lucas_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/060/headshot/060.jpg",
   "name": "Nikki Lucas", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 60", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lunsford_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/135/headshot/135.jpg",
   "name": "Jen Lunsford", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 135", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lupardo_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/123/headshot/123.jpg",
   "name": "Donna A. Lupardo", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 123", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "magnarelli_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/129/headshot/129.jpg",
   "name": "William B. Magnarelli", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 129", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "maher_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/101/headshot/101.jpg",
   "name": "Brian Maher", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 101", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "manktelow_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/130/headshot/130.jpg",
   "name": "Brian Manktelow", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 130", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mcdonald_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/108/headshot/108.jpg",
   "name": "John T. McDonald III", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 108", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mcdonough_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/014/headshot/014.jpg",
   "name": "David G. McDonough", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 14", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mcmahon_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/146/headshot/146.jpg",
   "name": "Karen McMahon", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 146", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "meeks_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/137/headshot/137.jpg",
   "name": "Demond Meeks", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 137", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mikulin_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/017/headshot/017.jpg",
   "name": "John K. Mikulin", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 17", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "miller_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/122/headshot/122.jpg",
   "name": "Brian D. Miller", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 122", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mitaynes_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/051/headshot/051.jpg",
   "name": "Marcela Mitaynes", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 51", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "molitor_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/150/headshot/150.jpg",
   "name": "Andrew M. Molitor", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 150", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "moreno_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/036/headshot/036.jpg",
   "name": "Diana C. Moreno", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 36", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "morinello_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/145/headshot/145.jpg",
   "name": "Angelo J. Morinello", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 145", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "norber_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/016/headshot/016.jpg",
   "name": "Daniel J. Norber", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 16", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "novakhov_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/045/headshot/045.jpg",
   "name": "Michael Novakhov", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 45", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "opharrow_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/011/headshot/011.jpg",
   "name": "Kwani B. O'Pharrow", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 11", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "otis_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/091/headshot/091.jpg",
   "name": "Steven Otis", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 91", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "palmesano_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/132/headshot/132.jpg",
   "name": "Philip A. Palmesano", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 132", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "paulin_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/088/headshot/088.jpg",
   "name": "Amy Paulin", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 88", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "peoples_stokes_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/141/headshot/141.jpg",
   "name": "Crystal D. Peoples-Stokes", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 141", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "amato_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/023/headshot/023.jpg",
   "name": "Stacey Pheffer Amato", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 23", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pirozzolo_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/063/headshot/063.jpg",
   "name": "Sam Pirozzolo", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 63", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "powers_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/074/headshot/074.jpg",
   "name": "Keith Powers", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 74", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pretlow_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/089/headshot/089.jpg",
   "name": "J. Gary Pretlow", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 89", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ra_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/019/headshot/019.jpg",
   "name": "Edward P. Ra", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 19", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "raga_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/030/headshot/030.jpg",
   "name": "Steven Raga", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 30", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rajkumar_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/038/headshot/038.jpg",
   "name": "Jenifer Rajkumar", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 38", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "phil_ramos_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/006/headshot/006.jpg",
   "name": "Phil Ramos", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 6", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "reilly_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/062/headshot/062.jpg",
   "name": "Michael Reilly", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 62", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "reyes_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/087/headshot/087.jpg",
   "name": "Karines Reyes", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 87", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jonathan_rivera_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/149/headshot/149.jpg",
   "name": "Jonathan Rivera", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 149", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "romero_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/109/headshot/109.jpg",
   "name": "Gabriella A. Romero", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 109", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rosenthal_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/067/headshot/067.jpg",
   "name": "Linda B. Rosenthal", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 67", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rozic_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/025/headshot/025.jpg",
   "name": "Nily Rozic", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 25", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "santabarbara_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/111/headshot/111.jpg",
   "name": "Angelo Santabarbara", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 111", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -21449,192 +21563,224 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "schiavoni_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/001/headshot/001.jpg",
   "name": "Tommy John Schiavoni", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 1", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "seawright_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/076/headshot/076.jpg",
   "name": "Rebecca A. Seawright", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 76", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sempolinski_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/148/headshot/148.jpg",
   "name": "Joe Sempolinski", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 148", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "septimo_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/084/headshot/084.jpg",
   "name": "Amanda Septimo", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 84", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "shimsky_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/092/headshot/092.jpg",
   "name": "MaryJane Shimsky", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 92", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "shrestha_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/103/headshot/103.jpg",
   "name": "Sarahana Shrestha", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 103", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "simon_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/052/headshot/052.jpg",
   "name": "Jo Anne Simon", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 52", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "simone_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/075/headshot/075.jpg",
   "name": "Tony Simone", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 75", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "simpson_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/114/headshot/114.jpg",
   "name": "Matthew Simpson", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 114", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "slater_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/094/headshot/094.jpg",
   "name": "Matt Slater", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 94", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "smith_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/005/headshot/005.jpg",
   "name": "Doug Smith", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 5", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "smullen_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/118/headshot/118.jpg",
   "name": "Robert Smullen", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 118", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "solages_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/022/headshot/022.jpg",
   "name": "Michaelle C. Solages", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 22", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "steck_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/110/headshot/110.jpg",
   "name": "Phil Steck", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 110", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "stern_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/010/headshot/010.jpg",
   "name": "Steve Stern", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 10", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "stirpe_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/127/headshot/127.jpg",
   "name": "Al Stirpe", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 127", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "tague_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/102/headshot/102.jpg",
   "name": "Chris Tague", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 102", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "tannousis_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/064/headshot/064.jpg",
   "name": "Michael Tannousis", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 64", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "tapia_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/086/headshot/086.jpg",
   "name": "Yudelka Tapia", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 86", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "taylor_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/071/headshot/071.jpg",
   "name": "Al Taylor", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 71", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "torres_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/085/headshot/085.jpg",
   "name": "Emérita Torres", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 85", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "vanel_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/033/headshot/033.jpg",
   "name": "Clyde Vanel", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 33", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "walker_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/055/headshot/055.jpg",
   "name": "Latrice M. Walker", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 55", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "walsh_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/112/headshot/112.jpg",
   "name": "Mary Beth Walsh", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 112", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "weprin_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/024/headshot/024.jpg",
   "name": "David I. Weprin", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 24", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "wieder_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/097/headshot/097.jpg",
   "name": "Aron Wieder", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 97", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "williams_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/059/headshot/059.jpg",
   "name": "Jaime R. Williams", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 59", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "woerner_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/113/headshot/113.jpg",
   "name": "Carrie Woerner", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 113", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "wright_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/070/headshot/070.jpg",
   "name": "Jordan J.G. Wright", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 70", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "yeger_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/041/headshot/041.jpg",
   "name": "Kalman Yeger", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 41", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "zaccaro_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/080/headshot/080.jpg",
   "name": "John Zaccaro, Jr.", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 80", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "zinerman_ny": {
+  "photo": "https://nyassembly.gov/write/upload/member_files/056/headshot/056.jpg",
   "name": "Stefani Zinerman", "office": "New York State Assembly Member",
   "state": "New York", "district": "District 56", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -26258,978 +26404,1141 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // North Carolina — https://www.ncleg.gov/Members/MemberList/S · https://www.ncleg.gov/Members/MemberList/H
  "adcock_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/436/Low",
   "name": "Gale Adcock", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 16", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "alexander_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/416/Low",
   "name": "W. Ted Alexander", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 44", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "applewhite_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/440/Low",
   "name": "Val Applewhite", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 19", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "barnes_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/427/Low",
   "name": "Lisa S. Barnes", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 11", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "blue_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/268/Low",
   "name": "Dan Blue", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 14", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bradley_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/454/Low",
   "name": "Woodson Bradley", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 42", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brinson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/448/Low",
   "name": "Bob Brinson", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 3", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "britt_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/399/Low",
   "name": "Danny Earl Britt, Jr.", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 24", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "burgin_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/412/Low",
   "name": "Jim Burgin", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 12", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "chaudhuri_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/395/Low",
   "name": "Jay J. Chaudhuri", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 15", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "chitlik_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/452/Low",
   "name": "Sophia Chitlik", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 22", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "corbin_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/433/Low",
   "name": "Kevin Corbin", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 50", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "craven_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/423/Low",
   "name": "David W. Craven, Jr.", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 29", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "daniel_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/295/Low",
   "name": "Warren Daniel", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 46", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fatmi_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/1002/Low",
   "name": "Haseeb Fatmi", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 18", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ford_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/410/Low",
   "name": "Carl Ford", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 33", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "galey_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/429/Low",
   "name": "Amy S. Galey", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 25", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "garrett_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/414/Low",
   "name": "Michael Garrett", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 27", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "garson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/1001/Low",
   "name": "Jonah Garson", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 23", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "grafstein_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/439/Low",
   "name": "Lisa Grafstein", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 13", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hollo_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/450/Low",
   "name": "Mark Hollo", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 45", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brent_jackson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/281/Low",
   "name": "Brent Jackson", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 9", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jarvis_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/430/Low",
   "name": "Steve Jarvis", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 30", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "todd_johnson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/406/Low",
   "name": "Todd Johnson", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 35", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dana_jones_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/449/Low",
   "name": "Dana Jones", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 31", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lazzara_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/426/Low",
   "name": "Michael A. Lazzara", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 6", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lowe_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/394/Low",
   "name": "Paul A. Lowe, Jr.", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 32", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mayfield_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/432/Low",
   "name": "Julie Mayfield", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 49", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mcinnis_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/389/Low",
   "name": "Tom McInnis", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 21", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "measmer_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/455/Low",
   "name": "Chris Measmer", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 34", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "moffitt_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/438/Low",
   "name": "Timothy D. Moffitt", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 48", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mohammed_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/417/Low",
   "name": "Mujtaba A. Mohammed", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 38", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "murdock_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/422/Low",
   "name": "Natalie S. Murdock", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 20", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "newton_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/443/Low",
   "name": "Buck Newton", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 4", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "overcash_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/444/Low",
   "name": "Brad Overcash", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 43", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rabon_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/303/Low",
   "name": "Bill Rabon", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 8", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "robinson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/364/Low",
   "name": "Gladys A. Robinson", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 28", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "salvador_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/431/Low",
   "name": "DeAndrea Salvador", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 39", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sanderson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/375/Low",
   "name": "Norman W. Sanderson", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 2", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sawrey_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/445/Low",
   "name": "Benton G. Sawrey", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 10", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sawyer_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/405/Low",
   "name": "Vickie Sawyer", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 37", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "settle_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/446/Low",
   "name": "Eddie D. Settle", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 36", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kandie_smith_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/447/Low",
   "name": "Kandie D. Smith", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 5", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "theodros_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/451/Low",
   "name": "Caleb Theodros", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 41", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "tillett_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/1003/Low",
   "name": "Jerry Tillett", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 1", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "waddell_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/393/Low",
   "name": "Joyce Waddell", "office": "North Carolina State Senator",
   "state": "North Carolina", "district": "SD 40", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "adams_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/697/Low",
   "name": "Jay Adams", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 96", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ager_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/819/Low",
   "name": "Eric Ager", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 114", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "almond_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/843/Low",
   "name": "Jonathan L. Almond", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 73", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "alston_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/765/Low",
   "name": "Vernetta Alston", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 29", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "arp_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/640/Low",
   "name": "Dean Arp", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 69", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "baker_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/782/Low",
   "name": "Amber M. Baker", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 72", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ball_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/711/Low",
   "name": "Cynthia Ball", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 49", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "belk_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/713/Low",
   "name": "Mary Belk", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 88", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bell_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/661/Low",
   "name": "John R. Bell, IV", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 10", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "biggs_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/793/Low",
   "name": "Brian Biggs", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 70", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "blackwell_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/580/Low",
   "name": "Hugh Blackwell", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 86", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "blust_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/234/Low",
   "name": "John M. Blust", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 62", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "branson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/821/Low",
   "name": "Alan Branson", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 59", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brisson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/558/Low",
   "name": "William D. Brisson", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 22", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brody_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/663/Low",
   "name": "Mark Brody", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 55", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gloristine_brown_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/794/Low",
   "name": "Gloristine Brown", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 8", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kanika_brown_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/795/Low",
   "name": "Kanika Brown", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 71", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "terry_brown_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/783/Low",
   "name": "Terry M. Brown Jr.", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 92", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "buansi_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/790/Low",
   "name": "Allen Buansi", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 56", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "budd_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/796/Low",
   "name": "Laura Budd", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 103", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "butler_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/730/Low",
   "name": "Deb Butler", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 18", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cairns_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/797/Low",
   "name": "Celeste C. Cairns", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 13", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "campbell_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/830/Low",
   "name": "Grant L. Campbell", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 83", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "carney_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/322/Low",
   "name": "Becky Carney", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 102", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "carver_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/842/Low",
   "name": "Todd Carver", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 95", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cervania_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/798/Low",
   "name": "Maria Cervania", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 41", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "chesser_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/799/Low",
   "name": "Allen Chesser", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 25", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "clark_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/822/Low",
   "name": "Tracy Clark", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 57", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cohn_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/827/Low",
   "name": "Bryan Cohn", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 32", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "colvin_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/831/Low",
   "name": "Mike Colvin", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 42", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cook_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/1002/Low",
   "name": "Amanda P. Cook", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 60", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cotham_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/817/Low",
   "name": "Tricia Ann Cotham", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 105", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "crawford_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/800/Low",
   "name": "Sarah Crawford", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 66", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cunningham_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/642/Low",
   "name": "Carla D. Cunningham", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 106", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dahle_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/740/Low",
   "name": "Allison A. Dahle", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 11", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "davis_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/637/Low",
   "name": "Ted Davis, Jr.", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 20", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dew_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/836/Low",
   "name": "Aisha O. Dew", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 107", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dixon_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/613/Low",
   "name": "Jimmy Dixon", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 4", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "echevarria_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/828/Low",
   "name": "Brian Echevarria", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 82", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "eddins_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/825/Low",
   "name": "Blair Eddins", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 94", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ferguson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/1003/Low",
   "name": "Anna Ferguson", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 119", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gable_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/837/Low",
   "name": "Wyatt Gable", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 14", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gillespie_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/771/Low",
   "name": "Karl E. Gillespie", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 120", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "goodwin_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/744/Low",
   "name": "Edward C. Goodwin", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 1", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "greene_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/777/Low",
   "name": "Dudley Greene", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 85", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "greenfield_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/829/Low",
   "name": "Julia Greenfield", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 100", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kyle_hall_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/704/Low",
   "name": "Kyle Hall", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 91", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "harrison_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/504/Low",
   "name": "Pricey Harrison", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 61", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hastings_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/618/Low",
   "name": "Kelly E. Hastings", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 110", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hawkins_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/742/Low",
   "name": "Zack Hawkins", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 31", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "helfrich_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/832/Low",
   "name": "Beth Helfrich", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 98", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "howard_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/53/Low",
   "name": "Julia C. Howard", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 77", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "humphrey_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/747/Low",
   "name": "Chris Humphrey", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 12", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "huneycutt_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/833/Low",
   "name": "Cody Huneycutt", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 67", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "iler_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/598/Low",
   "name": "Frank Iler", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 17", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "phd_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/803/Low",
   "name": "Frances Jackson, PhD", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 45", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "neal_jackson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/804/Low",
   "name": "Neal Jackson", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 78", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jeffers_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/805/Low",
   "name": "B. Ray Jeffers", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 2", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "johnson_hostler_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/834/Low",
   "name": "Monika Johnson-Hostler", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 33", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "abe_jones_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/780/Low",
   "name": "Abe Jones", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 38", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brenden_jones_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/723/Low",
   "name": "Brenden H. Jones", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 46", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kidwell_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/749/Low",
   "name": "Keith Kidwell", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 79", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kiger_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/1004/Low",
   "name": "Dan Kiger", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 90", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lambeth_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/646/Low",
   "name": "Donny Lambeth", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 75", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "liu_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/806/Low",
   "name": "Ya Liu", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 21", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "loftis_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/788/Low",
   "name": "Donnie Loftis", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 109", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lofton_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/751/Low",
   "name": "Brandon Lofton", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 104", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "logan_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/750/Low",
   "name": "Carolyn G. Logan", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 101", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "longest_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/818/Low",
   "name": "Tim Longest", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 34", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lopez_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/835/Low",
   "name": "Jordan Lopez", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 112", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lowery_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/1001/Low",
   "name": "John L. Lowery", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 47", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "majeed_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/752/Low",
   "name": "Nasif Majeed", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 99", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mcneely_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/761/Low",
   "name": "Jeffrey C. McNeely", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 84", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "miller_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/778/Low",
   "name": "Charles W. Miller", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 19", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "morey_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/732/Low",
   "name": "Marcia Morey", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 30", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "moss_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/784/Low",
   "name": "Ben T. Moss, Jr.", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 52", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pare_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/770/Low",
   "name": "Erin Paré", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 37", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "penny_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/768/Low",
   "name": "Howard Penny, Jr.", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 53", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pickett_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/772/Low",
   "name": "Ray Pickett", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 93", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "garland_pierce_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/497/Low",
   "name": "Garland E. Pierce", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 48", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rodney_pierce_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/838/Low",
   "name": "Rodney D. Pierce", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 27", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pike_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/808/Low",
   "name": "Joseph Pike", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 6", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pittman_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/839/Low",
   "name": "Dante Pittman", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 24", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pless_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/773/Low",
   "name": "Mark Pless", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 118", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "potts_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/724/Low",
   "name": "Larry W. Potts", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 81", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "prather_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/809/Low",
   "name": "Lindsey Prather", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 115", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "price_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/810/Low",
   "name": "Renée A. Price", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 50", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pyrtle_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/787/Low",
   "name": "A. Reece Pyrtle, Jr.", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 65", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "quick_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/725/Low",
   "name": "Amos L. Quick, III", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 58", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "reeder_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/811/Low",
   "name": "Timothy Reeder", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 9", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "reives_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/684/Low",
   "name": "Robert T. Reives, II", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 54", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rhyne_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/823/Low",
   "name": "Heather H. Rhyne", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 97", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "riddell_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/665/Low",
   "name": "Dennis Riddell", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 64", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "roberson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/786/Low",
   "name": "James Roberson", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 39", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ross_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/812/Low",
   "name": "Stephen M. Ross", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 63", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rubin_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/844/Low",
   "name": "Phil Rubin", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 40", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sauls_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/393/Low",
   "name": "John Sauls", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 51", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schietzelt_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/840/Low",
   "name": "Mike Schietzelt", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 35", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "scott_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/841/Low",
   "name": "Paul Scott", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 111", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "setzer_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/149/Low",
   "name": "Mitchell S. Setzer", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 89", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "shepard_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/628/Low",
   "name": "Phil Shepard", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 15", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "carson_smith_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/755/Low",
   "name": "Carson Smith", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 16", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "charles_smith_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/813/Low",
   "name": "Charles Smith", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 44", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "strickland_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/727/Low",
   "name": "Larry C. Strickland", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 28", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "torbett_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/606/Low",
   "name": "John A. Torbett", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 108", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "turner_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/696/Low",
   "name": "Brian Turner", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 116", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "tyson_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/774/Low",
   "name": "Steve Tyson", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 3", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "haefen_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/758/Low",
   "name": "Julie von Haefen", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 36", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ward_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/816/Low",
   "name": "Bill Ward", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 5", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "warren_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/630/Low",
   "name": "Harry Warren", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 76", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "watford_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/687/Low",
   "name": "Sam Watford", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 80", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "wheatley_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/785/Low",
   "name": "Diane Wheatley", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 43", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "white_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/728/Low",
   "name": "Donna McDowell White", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 26", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "willingham_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/700/Low",
   "name": "Shelly Willingham", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 23", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "willis_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/779/Low",
   "name": "David Willis", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 68", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "winslow_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/776/Low",
   "name": "Matthew Winslow", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 7", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "zenger_nc": {
+  "photo": "https://www.ncleg.gov/Members/MemberImage/H/775/Low",
   "name": "Jeff Zenger", "office": "North Carolina State Representative",
   "state": "North Carolina", "district": "HD 74", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -29553,162 +29862,189 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Massachusetts — https://malegislature.gov/Legislators/Members/Senate · https://malegislature.gov/Legislators/Members/House
  "michael_barrett_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MJB0.jpg",
   "name": "Michael Barrett", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Third Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brady_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MDB0.jpg",
   "name": "Michael Brady", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Second Plymouth and Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brownsberger_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/WNB0.jpg",
   "name": "William Brownsberger", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Suffolk and Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "collins_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/N_C0.jpg",
   "name": "Nick Collins", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "First Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "comerford_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JMC0.jpg",
   "name": "Joanne Comerford", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Hampshire, Franklin and Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "crighton_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/BPC0.jpg",
   "name": "Brendan Crighton", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Third Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cronin_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JJC0.jpg",
   "name": "John Cronin", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Worcester and Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cyr_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JAC0.jpg",
   "name": "Julian Cyr", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Cape and Islands", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "didomenico_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/SND0.jpg",
   "name": "Sal DiDomenico", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Middlesex and Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dooner_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/KAD0.jpg",
   "name": "Kelly Dooner", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Third Bristol and Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "driscoll_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/WJD0.jpg",
   "name": "William Driscoll", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Norfolk, Plymouth and Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "durant_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/PJD0.jpg",
   "name": "Peter Durant", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Worcester and Hampshire", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "edwards_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/LME0.jpg",
   "name": "Lydia Edwards", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Third Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "eldridge_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JBE0.jpg",
   "name": "James Eldridge", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Middlesex and Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fattman_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/RCF0.jpg",
   "name": "Ryan Fattman", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Worcester and Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "feeney_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/PRF0.jpg",
   "name": "Paul Feeney", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Bristol and Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fernandes_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DAF0.jpg",
   "name": "Dylan Fernandes", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Plymouth and Barnstable", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "finegold_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/BRF0.jpg",
   "name": "Barry Finegold", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Second Essex and Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "friedman_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/CFF0.jpg",
   "name": "Cindy Friedman", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Fourth Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "adam_gomez_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/A_G0.jpg",
   "name": "Adam Gómez", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "howard_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/V_H0.jpg",
   "name": "Vanna Howard", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "First Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jehlen_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/PDJ0.jpg",
   "name": "Patricia Jehlen", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Second Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "keenan_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JFK0.jpg",
   "name": "John Keenan", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Norfolk and Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kennedy_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/RKK0.jpg",
   "name": "Robyn Kennedy", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "First Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jason_lewis_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/jml0.jpg",
   "name": "Jason Lewis", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Fifth Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lovely_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JBL0.jpg",
   "name": "Joan Lovely", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Second Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mark_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/PWM0.jpg",
   "name": "Paul Mark", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Berkshire, Hampden, Franklin and Hampshire", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -29721,990 +30057,1155 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "montigny_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MCM0.jpg",
   "name": "Mark Montigny", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Second Bristol and Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "moore_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MOM0.jpg",
   "name": "Michael Moore", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Second Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "oconnor_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/PMO.jpg",
   "name": "Patrick O'Connor", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "First Plymouth and Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "oliveira_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JRO0.jpg",
   "name": "Jacob Oliveira", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Hampden, Hampshire and Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "payano_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/PMP0.jpg",
   "name": "Pavel Payano", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "First Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rausch_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/RLR0.jpg",
   "name": "Rebecca Rausch", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Norfolk, Worcester and Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rodrigues_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MJR0.jpg",
   "name": "Michael Rodrigues", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "First Bristol and Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rush_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MFR0.jpg",
   "name": "Michael Rush", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Norfolk and Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "velis_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JCV0.jpg",
   "name": "John Velis", "office": "Massachusetts State Senator",
   "state": "Massachusetts", "district": "Hampden and Hampshire", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "arciero_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/J_A1.jpg",
   "name": "James Arciero", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "arena_derosa_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JCD1.jpg",
   "name": "James Arena-DeRosa", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "8th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "armini_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JBA1.jpg",
   "name": "Jennifer Balinsky Armini", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "8th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "arriaga_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/SBA1.jpg",
   "name": "Shirley Arriaga", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "8th Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ashe_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/BMA1.jpg",
   "name": "Brian Ashe", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ayers_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/BJA1.jpg",
   "name": "Bruce Ayers", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "1st Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "badger_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MLB1.jpg",
   "name": "Michelle Badger", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "1st Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "barber_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/CPB2.jpg",
   "name": "Christine Barber", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "34th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "john_barrett_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/J_B1.jpg",
   "name": "John Barrett", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "1st Berkshire", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "berthiaume_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DRB1.jpg",
   "name": "Donald Berthiaume", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "5th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "biele_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/D_B1.jpg",
   "name": "David Biele", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "4th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "boldyga_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/NAG1.jpg",
   "name": "Nicholas Boldyga", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "3rd Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bowen_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/HLB1.jpg",
   "name": "Hannah Bowen", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "6th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cabral_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/AFC1.jpg",
   "name": "Antonio Cabral", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "13th Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cahill_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DFC1.jpg",
   "name": "Daniel Cahill", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "10th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cataldo_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/S_C1.jpg",
   "name": "Simon Cataldo", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "14th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "chaisson_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MSC1.jpg",
   "name": "Michael Chaisson", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "1st Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "chan_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/T_C1.jpg",
   "name": "Tackey Chan", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ciccolo_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/M_C2.jpg",
   "name": "Michelle Ciccolo", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "15th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "connolly_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/M_C1.jpg",
   "name": "Mike Connolly", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "26th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "consalvo_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/R_C1.jpg",
   "name": "Rob Consalvo", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "14th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cruz_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/M_C3.jpg",
   "name": "Manny Cruz", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "7th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cusack_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MJC1.jpg",
   "name": "Mark Cusack", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "5th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "davis_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/LSD1.jpg",
   "name": "Leigh Davis", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "3rd Berkshire", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "day_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MSD1.jpg",
   "name": "Michael Day", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "31st Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "decker_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MCD1.jpg",
   "name": "Marjorie Decker", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "25th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "decoste_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DFD1.jpg",
   "name": "David DeCoste", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "5th Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "diggs_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/KAD1.jpg",
   "name": "Kip Diggs", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Barnstable", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "domb_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/M_D2.jpg",
   "name": "Mindy Domb", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "3rd Hampshire", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "donaghue_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/K_D1.jpg",
   "name": "Kate Donaghue", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "19th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "donahue_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DMD1.jpg",
   "name": "Daniel Donahue", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "16th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "donato_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/PJD1.jpg",
   "name": "Paul Donato", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "35th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dubois_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MMD1.jpg",
   "name": "Michelle DuBois", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "10th Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "duffy_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/PAD1.jpg",
   "name": "Patricia Duffy", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "5th Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "farley_bouvier_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/TFB1.jpg",
   "name": "Tricia Farley-Bouvier", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Berkshire", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ferguson_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/KNF1.jpg",
   "name": "Kimberly Ferguson", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "1st Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "field_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/LMF1.jpg",
   "name": "Lisa Field", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "3rd Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "finn_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MJF1.jpg",
   "name": "Michael Finn", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "6th Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fiola_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/CAF1.jpg",
   "name": "Carole Fiola", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "6th Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "flanagan_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/CRF1.jpg",
   "name": "Christopher Flanagan", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "1st Barnstable", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fluker_reid_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/BFR1.jpg",
   "name": "Brandy Fluker-Reid", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "12th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "frost_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/PKF1.jpg",
   "name": "Paul Frost", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "7th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gallagher_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DCG2.jpg",
   "name": "Dennis Gallagher", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "8th Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "galvin_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/WCG1.jpg",
   "name": "William Galvin", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "6th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "garballey_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/S_G1.jpg",
   "name": "Sean Garballey", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "23rd Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "garcia_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JAG2.jpg",
   "name": "Judith Garcia", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "11th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "garry_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/CMG1.jpg",
   "name": "Colleen Garry", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "36th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gaskey_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JRG2.jpg",
   "name": "John Gaskey", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gentile_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/CLG1.jpg",
   "name": "Carmine Gentile", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "13th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "giannino_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JAG1.jpg",
   "name": "Jessica Giannino", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "16th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "homar_gomez_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/H_G1.jpg",
   "name": "Homar Gómez", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Hampshire", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gonzalez_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/C_G1.jpg",
   "name": "Carlos González", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "10th Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gordon_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/KIG1.jpg",
   "name": "Kenneth Gordon", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "21st Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gregoire_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DWG1.jpg",
   "name": "Danielle Gregoire", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "4th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "haggerty_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/RMH1.jpg",
   "name": "Richard Haggerty", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "30th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hamilton_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/RMH2.jpg",
   "name": "Ryan Hamilton", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "15th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hawkins_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JKH1.jpg",
   "name": "James Hawkins", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hendricks_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/C_H1.jpg",
   "name": "Christopher Hendricks", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "11th Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "higgins_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/N_H1.jpg",
   "name": "Natalie Higgins", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "4th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hogan_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/K_H1.jpg",
   "name": "Kate Hogan", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "3rd Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "holmes_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/REH1.jpg",
   "name": "Russell Holmes", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "6th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "honan_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/KGH1.jpg",
   "name": "Kevin Honan", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "17th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hong_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/TTH1.jpg",
   "name": "Tara Hong", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "18th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "howitt_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/SSH1.jpg",
   "name": "Steven Howitt", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "4th Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hunt_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/djh1.jpg",
   "name": "Daniel Hunt", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "13th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jones_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/BHJ1.jpg",
   "name": "Bradley Jones", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "20th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kane_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/HEK1.jpg",
   "name": "Hannah Kane", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "11th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kassner_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/K_K2.jpg",
   "name": "Kristin Kassner", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kearney_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/PJK1.jpg",
   "name": "Patrick Kearney", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "4th Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "keefe_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MSK1.jpg",
   "name": "Mary Keefe", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "15th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kerans_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/SPK1.jpg",
   "name": "Sally Kerans", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "13th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kilcoyne_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/M_K1.jpg",
   "name": "Meghan Kilcoyne", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "12th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kushmerek_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MPK1.jpg",
   "name": "Michael Kushmerek", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "3rd Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lanatra_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/KPL1.jpg",
   "name": "Kathleen LaNatra", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "12th Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lawn_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JJL2.jpg",
   "name": "John Lawn", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "10th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "leboeuf_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DAL1.jpg",
   "name": "David LeBoeuf", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "17th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jack_lewis_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JPL1.jpg",
   "name": "Jack Lewis", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "7th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "linsky_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DPL1.jpg",
   "name": "David Linsky", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "5th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lipper_garabedian_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/KLG1.jpg",
   "name": "Kate Lipper-Garabedian", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "32nd Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "livingstone_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/J_L1.jpg",
   "name": "Jay Livingstone", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "8th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lombardo_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MTL1.jpg",
   "name": "Marc Lombardo", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "22nd Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "luddy_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/H_L1.jpg",
   "name": "Hadley Luddy", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "4th Barnstable", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "macgregor_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/WFM1.jpg",
   "name": "William MacGregor", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "10th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "madaro_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/ACM1.jpg",
   "name": "Adrian Madaro", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "1st Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mahoney_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JJM2.jpg",
   "name": "John Mahoney", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "13th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "markey_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/CMM1.jpg",
   "name": "Christopher Markey", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "9th Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "marsi_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JJM1.jpg",
   "name": "John Marsi", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "6th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mcgonagle_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/jwm1.jpg",
   "name": "Joseph McGonagle", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "28th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mckenna_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JDM1.jpg",
   "name": "Joseph McKenna", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "18th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mcmurtry_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/P_M1.jpg",
   "name": "Paul McMurtry", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "11th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mendes_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/RAM1.jpg",
   "name": "Rita Mendes", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "11th Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "meschino_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/J_M1.jpg",
   "name": "Joan Meschino", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "3rd Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "michlewitz_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/AMM1.jpg",
   "name": "Aaron Michlewitz", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "3rd Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "moakley_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/TWM1.jpg",
   "name": "Thomas Moakley", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "Barnstable, Dukes and Nantucket", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "montano_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/S_M1.jpg",
   "name": "Samantha Montaño", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "15th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "frank_moran_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/FAM1.jpg",
   "name": "Frank Moran", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "17th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "john_moran_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JFM1.jpg",
   "name": "John Moran", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "9th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "michael_moran_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MJM1.jpg",
   "name": "Michael Moran", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "18th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "muradian_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DKM1.jpg",
   "name": "David Muradian", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "9th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "murphy_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JMM1.jpg",
   "name": "James Murphy", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "4th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "murray_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/BWM1.jpg",
   "name": "Brian Murray", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "10th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "nguyen_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/TTN1.jpg",
   "name": "Tram Nguyen", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "18th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "oday_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JJO1.jpg",
   "name": "James O'Day", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "14th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "orrall_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/NJO1.jpg",
   "name": "Norman Orrall", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "12th Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ouellette_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/SJO1.jpg",
   "name": "Steven Ouellette", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "8th Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "owens_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/SCO1.jpg",
   "name": "Steven Owens", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "29th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "paulino_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/FEP1.jpg",
   "name": "Francisco Paulino", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "16th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pease_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/KWP1.jpg",
   "name": "Kelly Pease", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "4th Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "peisch_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/AHP1.jpg",
   "name": "Alice Peisch", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "14th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "philips_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/ERP1.jpg",
   "name": "Edward Philips", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "8th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "plouffe_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/BMP1.jpg",
   "name": "Bridget Plouffe", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "9th Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "puppolo_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/AJP1.jpg",
   "name": "Angelo Puppolo", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "12th Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "adrianne_ramos_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/APR1.jpg",
   "name": "Adrianne Ramos", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "14th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "orlando_ramos_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/O_R1.jpg",
   "name": "Orlando Ramos", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "9th Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "reid_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/S_R1.jpg",
   "name": "Sean Reid", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "11th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "reyes_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/EAR1.jpg",
   "name": "Estela Reyes", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "4th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "robertson_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/D_R1.jpg",
   "name": "David Robertson", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "19th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "david_rogers_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DMR1.jpg",
   "name": "David Rogers", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "24th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "john_rogers_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JHR1.jpg",
   "name": "John Rogers", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "12th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "roy_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JNR1.jpg",
   "name": "Jeffrey Roy", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "10th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ryan_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/djr1.jpg",
   "name": "Daniel Ryan", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sabadosa_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/L_S1.jpg",
   "name": "Lindsay Sabadosa", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "1st Hampshire", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sangiolo_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/AMS3.jpg",
   "name": "Amy Sangiolo", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "11th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "saunders_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/ALS1.jpg",
   "name": "Aaron Saunders", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "7th Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "scanlon_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/AJS1.jpg",
   "name": "Adam Scanlon", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "14th Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "scarsdale_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MRS1.jpg",
   "name": "Margaret Scarsdale", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "1st Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schwartz_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/G_S1.jpg",
   "name": "Greg Schwartz", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "12th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sena_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DAS1.jpg",
   "name": "Danillo Sena", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "37th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "shand_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/D_S1.jpg",
   "name": "Dawne Shand", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "1st Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "silvia_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/A_S1.jpg",
   "name": "Alan Silvia", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "7th Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "smola_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/TMS2.jpg",
   "name": "Todd Smola", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "1st Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "soter_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MJS3.jpg",
   "name": "Michael Soter", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "8th Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sousa_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/PSS1.jpg",
   "name": "Priscila Sousa", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "6th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "stanley_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/TMS1.jpg",
   "name": "Thomas Stanley", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "9th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sullivan_almeida_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/AMS2.jpg",
   "name": "Alyson Sullivan-Almeida", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "7th Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sweezey_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/KPS1.jpg",
   "name": "Kenneth Sweezey", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "6th Plymouth", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sylvia_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MDS1.jpg",
   "name": "Mark Sylvia", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "10th Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "andrew_tarr_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/AFT1.jpg",
   "name": "Andrew Tarr", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "5th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "tarsky_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/J_T1.jpg",
   "name": "Joshua Tarsky", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "13th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "thurber_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/J_T2.jpg",
   "name": "Justin Thurber", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "5th Bristol", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "turco_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JRT1.jpg",
   "name": "Jeffrey Turco", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "19th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "tyler_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/C_T1.jpg",
   "name": "Chynah Tyler", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "7th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ultrino_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/S_G2.jpg",
   "name": "Steven Ultrino", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "33rd Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "uyterhoeven_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/E_U1.jpg",
   "name": "Erika Uyterhoeven", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "27th Middlesex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "vargas_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/AXV1.jpg",
   "name": "Andres Vargas", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "3rd Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "vaughn_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/MSV1.jpg",
   "name": "Marcus Vaughn", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "9th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "vieira_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DTV1.jpg",
   "name": "David Vieira", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "3rd Barnstable", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "vitolo_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/T_V1.jpg",
   "name": "Tommy Vitolo", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "15th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "walsh_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/TJW1.jpg",
   "name": "Thomas Walsh", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "12th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "wells_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/RGW1.jpg",
   "name": "Richard Wells", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "7th Norfolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "whipps_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/SLG1.jpg",
   "name": "Susannah Whipps", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Franklin", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "williams_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/BLW1.jpg",
   "name": "Bud Williams", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "11th Hampden", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "wong_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/DHW1.jpg",
   "name": "Donald Wong", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "9th Essex", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "worrell_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/CJW1.jpg",
   "name": "Christopher Worrell", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "5th Suffolk", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "xiarhos_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/SGX1.jpg",
   "name": "Steven Xiarhos", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "5th Barnstable", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "zlotnik_ma": {
+  "photo": "https://malegislature.gov/Legislators/Profile/170/JDZ1.jpg",
   "name": "Jonathan Zlotnik", "office": "Massachusetts State Representative",
   "state": "Massachusetts", "district": "2nd Worcester", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32311,180 +32812,210 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Missouri — https://www.senate.mo.gov/Senators/ · https://documents.house.mo.gov/xml/261-MemberList.xml
  "bean_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Bean25.jpg",
   "name": "Jason Bean", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 25", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bernskoetter_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Bernskoetter06.jpg",
   "name": "Mike Bernskoetter", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 6", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rusty_black_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Black12.jpg",
   "name": "Rusty Black", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 12", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "justin_brown_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Brown16.jpg",
   "name": "Justin Brown", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 16", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ben_brown_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Brown26.jpg",
   "name": "Ben Brown", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 26", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "burger_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Burger27.jpg",
   "name": "Jamie Burger", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 27", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "carter_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Carter32.jpg",
   "name": "Jill Carter", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 32", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cierpiot_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Cierpiot08.jpg",
   "name": "Mike Cierpiot", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 8", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mary_coleman_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/coleman22.jpg",
   "name": "Mary Elizabeth Coleman", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 22", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "crawford_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/crawford28.jpg",
   "name": "Sandy Crawford", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 28", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "david_gregory_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Gregory15.jpg",
   "name": "David Gregory", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 15", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kurtis_gregory_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Gregory21.jpg",
   "name": "Kurtis Gregory", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 21", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "henderson_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Henderson03.jpg",
   "name": "Mike Henderson", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 3", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hough_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Hough30.jpg",
   "name": "Lincoln Hough", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 30", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hudson_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Hudson33.jpg",
   "name": "Brad Hudson", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 33", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "patty_lewis_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Lewis07.jpg",
   "name": "Patty Lewis", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 7", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "may_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/May04.jpg",
   "name": "Karla May", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 4", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mccreery_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/McCreery24.jpg",
   "name": "Tracy McCreery", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 24", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "moon_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Moon29.jpg",
   "name": "Mike Moon", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 29", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "angela_mosley_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Mosley13.jpg",
   "name": "Angela Mosley", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 13", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "nicola_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Nicola11.jpg",
   "name": "Joe Nicola", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 11", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "nurrenbern_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Nurrenbern17.jpg",
   "name": "Maggie Nurrenbern", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 17", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "steven_roberts_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Roberts05.jpg",
   "name": "Steven Roberts", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 5", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schnelting_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Schnelting23.jpg",
   "name": "Adam Schnelting", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 23", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schroer_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Schroer02.jpg",
   "name": "Nick Schroer", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 2", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "trent_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Trent20.jpg",
   "name": "Curtis Trent", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 20", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "washington_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Washington09.jpg",
   "name": "Barbara Washington", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 9", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "webber_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Webber19.jpg",
   "name": "Stephen Webber", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 19", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brian_williams_mo": {
+  "photo": "https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Williams14.jpg",
   "name": "Brian Williams", "office": "Missouri State Senator",
   "state": "Missouri", "district": "SD 14", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "farnan_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2354",
   "name": "Jeff Farnan", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 1", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32527,12 +33058,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "hurlbert_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2242",
   "name": "Josh Hurlbert", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 8", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "van_schoiack_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2243",
   "name": "Dean Van Schoiack", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 9", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32557,12 +33090,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "aune_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2210",
   "name": "Ashley Aune", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 14", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jamison_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2479",
   "name": "Ken Jamison", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 15", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32581,12 +33116,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "woods_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2367",
   "name": "Eric Woods", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 18", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "thomas_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2480",
   "name": "Wick Thomas", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 19", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32599,12 +33136,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "jobe_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2482",
   "name": "Will Jobe", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 21", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "young_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2168",
   "name": "Yolanda Young", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 22", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32623,24 +33162,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "mansur_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2483",
   "name": "Pattie Mansur", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 25", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "price_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2484",
   "name": "Tiffany Price", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 26", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "douglas_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2485",
   "name": "Melissa Douglas", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 27", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "barnes_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2486",
   "name": "Donna Barnes", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 28", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32659,12 +33202,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "caton_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2488",
   "name": "Carolyn Caton", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 33", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "strickler_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2358",
   "name": "Kemp Strickler", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 34", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32677,6 +33222,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "ealy_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2384",
   "name": "Anthony Ealy", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 36", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32689,30 +33235,35 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "jacobs_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2489",
   "name": "Martin Jacobs", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 38", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "meirath_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2490",
   "name": "Mark Meirath", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 39", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "perkins_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2207",
   "name": "Chad Perkins", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 40", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "justus_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2364",
   "name": "Doyle Justus", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 41", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "myers_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2392",
   "name": "Jeff Myers", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 42", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32725,42 +33276,49 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "martin_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2491",
   "name": "John Martin", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 44", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "steinhoff_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2361",
   "name": "Kathy Steinhoff", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 45", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "david_smith_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2290",
   "name": "David Tyson Smith", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 46", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "plank_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2395",
   "name": "Adrian Plank", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 47", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "tim_taylor_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2217",
   "name": "Tim Taylor", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 48", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schulte_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2397",
   "name": "Jim Schulte", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 49", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bush_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2492",
   "name": "Gregg Bush", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 50", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32779,18 +33337,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "thompson_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2219",
   "name": "Terry Thompson", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 53", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "phelps_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2494",
   "name": "Brandon Phelps", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 54", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "irwin_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2495",
   "name": "Bill Irwin", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 55", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32809,6 +33370,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "haley_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2221",
   "name": "Willard Haley", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 58", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32827,12 +33389,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "sassmann_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2222",
   "name": "Bruce Sassmann", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 61", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gallick_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2359",
   "name": "Sherri Gallick", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 62", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32845,42 +33409,49 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "self_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2496",
   "name": "Deanna Self", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 64", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hausman_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2360",
   "name": "Wendy L. Hausman", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 65", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "terry_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2247",
   "name": "Marlene Terry", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 66", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rush_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2497",
   "name": "Tonya Rush", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 67", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kem_smith_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2498",
   "name": "Kem Smith", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 68", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "miller_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2499",
   "name": "Scott Miller", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 69", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "boykin_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2500",
   "name": "Stephanie Boykin", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 70", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32905,30 +33476,35 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "marla_smith_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2501",
   "name": "Marla Smith", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 74", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "chanel_mosley_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2502",
   "name": "Chanel Mosley", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 75", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "anderson_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2276",
   "name": "Marlon Anderson", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 76", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "collins_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2277",
   "name": "Kimberly-Ann Collins", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 77", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "murray_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2503",
   "name": "Marty Joe Murray", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 78", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32941,6 +33517,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "fuchs_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2504",
   "name": "Elizabeth Fuchs", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 80", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -32953,72 +33530,84 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "kimble_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2505",
   "name": "Nick Kimble", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 82", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "reed_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2506",
   "name": "Ray Reed", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 83", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "del_taylor_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2400",
   "name": "Del Taylor", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 84", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fountain_henderson_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2385",
   "name": "Yolonda Fountain Henderson", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 85", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hales_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2507",
   "name": "Jeff Hales", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 86", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "steinmetz_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2508",
   "name": "Connie Steinmetz", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 87", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "holly_jones_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2388",
   "name": "Holly Jones", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 88", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hruza_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2509",
   "name": "George Hruza", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 89", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "boyko_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2477",
   "name": "Mark Boyko", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 90", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "doll_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2224",
   "name": "Jo Doll", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 91", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "burton_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2225",
   "name": "Michael Burton", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 92", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "walsh_moore_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2248",
   "name": "Bridget Walsh Moore", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 93", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33043,6 +33632,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "zimmermann_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2510",
   "name": "Jaclyn Zimmermann", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 98", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33061,12 +33651,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "west_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2245",
   "name": "Richard West", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 102", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hinman_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2357",
   "name": "Dave Hinman", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 103", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33091,24 +33683,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "matthiesen_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=1937",
   "name": "Mark Matthiesen", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 107", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "costlow_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2514",
   "name": "Mike Costlow", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 108", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "simmons_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2097",
   "name": "John Simmons", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 109", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cecelie_williams_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2515",
   "name": "Cecelie Williams", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 111", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33121,12 +33717,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "amato_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2378",
   "name": "Phil Amato", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 113", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lucas_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2516",
   "name": "Bill Lucas", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 115", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33139,6 +33737,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "laubinger_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2517",
   "name": "Becky Laubinger", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 117", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33151,12 +33750,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "banderman_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2379",
   "name": "Brad Banderman", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 119", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hewkin_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2518",
   "name": "John Hewkin", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 120", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33169,12 +33770,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "peters_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2394",
   "name": "Tara Peters", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 122", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "vernetti_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2519",
   "name": "Jeff Vernetti", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 123", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33187,12 +33790,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "diehl_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2370",
   "name": "Dane Diehl", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 125", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kalberloh_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2229",
   "name": "Jim Kalberloh", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 126", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33205,6 +33810,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "warwick_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2520",
   "name": "Christopher Warwick", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 128", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33217,18 +33823,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "davidson_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2230",
   "name": "Bishop Davidson", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 130", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "owen_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2231",
   "name": "Bill Owen", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 131", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dean_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2521",
   "name": "Jeremy Dean", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 132", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33241,6 +33850,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "riley_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2232",
   "name": "Alex Riley", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 134", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33253,36 +33863,42 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "hein_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2363",
   "name": "Stephanie Hein", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 136", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "chappell_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2362",
   "name": "Darin Chappell", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 137", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "whaley_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2522",
   "name": "Burt Whaley", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 138", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "titus_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2369",
   "name": "Bob Titus", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 139", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gragg_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2386",
   "name": "Jamie Ray Gragg", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 140", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schmidt_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2523",
   "name": "Melissa Schmidt", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 141", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33295,6 +33911,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "cook_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2235",
   "name": "Bennie Cook", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 143", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33307,6 +33924,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "wolfin_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2525",
   "name": "Bryant Wolfin", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 145", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33319,24 +33937,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "voss_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2355",
   "name": "John Voss", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 147", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dolan_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2526",
   "name": "David Dolan", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 148", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "parker_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2393",
   "name": "Cameron Parker", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 150", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jordan_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2527",
   "name": "Steve Jordan", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 151", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33349,36 +33971,42 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "elliott_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2528",
   "name": "Keith Elliott", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 153", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "durnell_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2529",
   "name": "Lisa Durnell", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 154", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "overcast_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2530",
   "name": "Matthew Overcast", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 155", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "seitz_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2240",
   "name": "Brian Seitz", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 156", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "boggs_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2241",
   "name": "Mitch Boggs", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 157", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cupps_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2172",
   "name": "Scott Cupps", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 158", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33397,6 +34025,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "loy_mo": {
+  "photo": "https://images.house.mo.gov/MemberPhoto.aspx?id=2531",
   "name": "Cathy Jo Loy", "office": "Missouri State Representative",
   "state": "Missouri", "district": "HD 163", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -33548,78 +34177,91 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "zeleznikar_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/03B.gif",
   "name": "Natalie Zeleznikar", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 3B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "perryman_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/14A.gif",
   "name": "Bernie Perryman", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 14A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "erica_schwartz_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/18A.gif",
   "name": "Erica Schwartz", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 18A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "nolan_west_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/32A.gif",
   "name": "Nolan West", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 32A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "norris_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/32B.gif",
   "name": "Matt Norris", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 32B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "nadeau_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/34A.gif",
   "name": "Danny Nadeau", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 34A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "stephenson_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/35A.gif",
   "name": "Zack Stephenson", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 35A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rehrauer_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/35B.gif",
   "name": "Kari Rehrauer", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 35B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "wayne_johnson_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/41A.gif",
   "name": "Wayne Johnson", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 41A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dippel_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/41B.gif",
   "name": "Tom Dippel", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 41B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "andrew_myers_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/45A.gif",
   "name": "Andrew Myers", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 45A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rehm_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/48B.gif",
   "name": "Lucy Rehm", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 48B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "tabke_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/54A.gif",
   "name": "Brad Tabke", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 54A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -40919,6 +41561,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "albert_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/ce15102a-72b1-4d16-adcc-ec90fdd077e0_ALBERT.jpg",
   "name": "Roger Albert", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 2", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -40943,6 +41586,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "ardell_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/3bf42df4-0f16-418b-ad61-621fd8c4c1e0_ARDELL.jpg",
   "name": "Donald Ardell", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 6", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -40955,6 +41599,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "quint_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/d7abdeb9-0725-4c21-83fd-9ed440f29c16_QUINT.jpg",
   "name": "Tracy Quint", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 8", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -40967,12 +41612,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "tuell_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/359c0f24-8550-4e4a-b28d-6d2d0384c3db_tuelwr[1].jpg",
   "name": "Will Tuell", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 10", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "strout_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/0cea9b69-973d-411d-bbd7-b5c6e1e6d559_TSTROUT.jpg",
   "name": "Tiffany Strout", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 11", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -40985,36 +41632,42 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "white_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/070f71f1-e966-40b6-a1a9-0d660a6e62b3_WhiteR.jpg",
   "name": "Russ White", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 13", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "friedmann_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/7f48b5b1-9cba-448b-9e34-82e1b8f3faae_Friedmann-2024.jpg",
   "name": "Gary Friedmann", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 14", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "eaton_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/56d51271-b0dc-43ea-8f70-423d544537d5_EATON.jpg",
   "name": "Holly Eaton", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 15", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "milliken_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/81a4758b-d157-44d1-8887-b24e1905c2b1_nmilliken-2024.jpg",
   "name": "Nina Milliken", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 16", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bishop_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/d8888d5b-4479-416f-b824-523edf357ef0_Bishop.jpg",
   "name": "Steve Bishop", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 17", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mcintyre_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/3194672c-489a-4fb8-a53b-e826685a318e_McIntyre-2024.jpg",
   "name": "Mathew McIntyre", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 18", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41027,18 +41680,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "o_halloran_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/a31122dd-471d-4559-87f1-10116dfd5bfb_OHalloran-2024.jpg",
   "name": "Dani O'Halloran", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 20", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rana_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/1f89f046-4256-4341-9236-68c67e6efd77_ARANA.jpg",
   "name": "Ambureen Rana", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 21", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "supica_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/1a8dbf21-c24a-4e1c-89e3-53030c1ecfe5_Supica.jpg",
   "name": "Laura Supica", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 22", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41051,12 +41707,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "faircloth_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/2c8093b5-54a4-4729-881d-dfa0a55451b2_Faircloth-S-2026.jpg",
   "name": "Sean Faircloth", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 24", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "osher_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/381582f2-ad50-485e-aafb-46652020e404_losher-2024.jpg",
   "name": "Laurie Osher", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 25", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41075,12 +41733,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "gifford_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/af5019e3-ac57-47c4-bc0e-b9eb39973a6f_GIFFORD.jpg",
   "name": "Irene Gifford", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 28", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "theriault_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/c4c60e9c-d3f8-4037-87af-23e5ce8002db_Theriault.jpg",
   "name": "Nancy Theriault", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 29", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41105,6 +41765,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "fredette_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/2eb41d60-324f-4af1-ac82-41e394b822ca_fredkw.jpg",
   "name": "Ken Fredette", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 33", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41123,18 +41784,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "haggan_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/633ecbdc-c8fb-433c-b17a-cfd59543905d_Haggan-2024.jpg",
   "name": "Kim Haggan", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 36", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "paul_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/3e4a193b-858b-4634-926c-d922781736bb_PAULR.jpg",
   "name": "Reagan Paul", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 37", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hymes_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/04372b02-d30f-4b91-a71e-0d7e188b385f_HYMES.jpg",
   "name": "Ben Hymes", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 38", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41159,6 +41823,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "geiger_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/b7429307-4ee4-4919-b291-30007ac4f3d6_GeigerNEW.jpg",
   "name": "Valli Geiger", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 42", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41189,6 +41854,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "farrin_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/ccd0305e-6987-4234-8081-51a57595abdf_Farrin-2024.jpg",
   "name": "Wayne Farrin", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 47", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41207,30 +41873,35 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "sinclair_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/10a6470d-cab7-4912-8ce5-b2ed172f4f28_SinclairCropped3.JPG",
   "name": "David Sinclair", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 50", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "macias_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/c0d08fbe-6920-4a9a-be1f-10b839170f73_Macias-2024.jpg",
   "name": "Rafael Macias", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 51", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cluchey_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/c6886b51-5eda-49d0-b7ad-a5315555764c_SCLUCHEY.jpg",
   "name": "Sally Cluchey", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 52", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lemelin_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/2f05ff55-e46c-41ce-b4b9-5d144bc7b7ee_LemelinNEW.jpg",
   "name": "Michael Lemelin", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 53", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "montell_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/509661e8-e573-4bef-b8ed-47c5c0a586a4_MONTELL.jpg",
   "name": "Karen Montell", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 54", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41243,18 +41914,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "greenwood_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/6028d809-7632-4877-b380-dab6b432d435_GREENWOOD.jpg",
   "name": "Randall Greenwood", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 56", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hasenfus_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/7caf9ecd-04e1-4e00-b772-b38616cac2ab_HasenfusNEW.jpg",
   "name": "Tavis Hasenfus", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 57", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "frost_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/2a521bce-192e-4612-be88-b70ae0e18811_Frost-2024.jpg",
   "name": "Sharon Frost", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 58", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41273,30 +41947,35 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "collins_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/2b1ddb59-32b2-4167-bdcc-0b4b594f30cd_Collins-2024.jpg",
   "name": "Alicia Collins", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 61", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "smith_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/5d2a8b6b-bea9-4f98-ad05-6d20c8f83aa6_KSMITH.jpg",
   "name": "Katrina Smith", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 62", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "flynn_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/901b5f84-dce7-4b2b-880f-7db6e971a263_Flynn-2024.jpg",
   "name": "Paul Flynn", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 63", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "debrito_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/f2ad41fc-1f8e-46e8-9213-66196587b924_DeBrito-2024.jpg",
   "name": "Flavia DeBrito", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 64", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "julia_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/4b99f8ea-e986-426a-8a6c-b2cca2997921_cjulia-2024.jpg",
   "name": "Cassie Julia", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 65", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41315,24 +41994,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "collamore_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/a8b7350c-604d-43ec-85bc-620d6333f9a4_ACOLLAMORE.jpg",
   "name": "Amanda Collamore", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 68", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cray_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/898a0677-23f7-4936-a1a4-c913ae94227c_CRAY.jpg",
   "name": "Dean Cray", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 69", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "poirier_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/eb369fbd-23d5-405f-94d0-6993e7b0dbd2_jpoirie-2024.jpg",
   "name": "Jennifer Poirier", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 70", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ducharme_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/749ff1a1-9b20-4ba1-ad45-c7c071ec2dda_DUCHARME.jpg",
   "name": "Jack Ducharme", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 71", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41363,18 +42046,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "lyman_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/07bd7878-b32c-4a23-b44a-9f56e3353fdf_LymanNEW.jpg",
   "name": "Sheila Lyman", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 76", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schmersal_burgess_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/e4972e01-96b7-4b3d-b4fa-95d2f50d06e9_SCHMERSAL-BURGESS.jpg",
   "name": "Tammy Schmersal-Burgess", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 77", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "henderson_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/10e00442-ba47-41d1-bc25-9142d9d06b69_HendersonwithTemplate.jpg",
   "name": "Rachel Henderson", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 78", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41411,6 +42097,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "walker_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/006156d6-d589-47bc-a865-871a85279134_MWALKER.jpg",
   "name": "Mark Walker", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 84", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41429,6 +42116,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "boyer_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/5ff90508-8a9e-47dd-9bf8-5c87f923699a_BoyerD-2024.jpg",
   "name": "David Boyer", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 87", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41441,6 +42129,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "lee_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/cc770c67-4f1f-4e24-a168-4a359d33b108_ALEE.jpg",
   "name": "Adam Lee", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 89", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41471,6 +42160,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "harriman_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/ddd48478-638e-42c1-93e2-0353f0175cad_Harriman-S-2026.jpg",
   "name": "Scott Harriman", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 94", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41495,24 +42185,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "webb_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/489e9212-35d6-4d6e-882e-9073dae21a28_Webb-2024.jpg",
   "name": "Kilton Webb", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 98", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "golek_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/bedcf53e-b367-42a7-9db6-a1c317f925af_GOLEK.jpg",
   "name": "Cheryl Golek", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 99", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ankeles_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/4ce09159-182e-48aa-93cb-0c127b0abe7c_ANKELES.jpg",
   "name": "Dan Ankeles", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 100", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "arford_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/e67bda1d-1bd9-46a4-8dca-4c3616a20dfa_ArfordNEW.jpg",
   "name": "Poppy Arford", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 101", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41555,6 +42249,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "terry_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/b05a1f9a-958f-4779-84f8-d9722d496e22_Terry-2024.jpg",
   "name": "Parnell Terry", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 108", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41567,12 +42262,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "mitchell_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/c58c0daa-b028-40bc-82c0-9c30be4a3340_Michell-2024.jpg",
   "name": "Christina Mitchell", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 110", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kuhn_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/a99f9866-50ae-4e3a-8eee-10a3e0d00dce_AKUHN.jpg",
   "name": "Amy Kuhn", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 111", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41585,6 +42282,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "lookner_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/a0fa143c-d743-41df-9bcd-9cf26549f2bd_LOOKNER.jpg",
   "name": "Grayson Lookner", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 113", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41603,12 +42301,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "zager_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/b6cd2a0d-2b96-4103-a43b-bea5aef4a435_Zager.jpg",
   "name": "Sam Zager", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 116", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "moonen_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/5ce2da1b-2227-407f-8f25-9cc5647cf4c5_moonen.jpg",
   "name": "Matt Moonen", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 117", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41639,12 +42339,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "beck_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/10b00e2f-ff9f-4f15-b72a-1b8ed89dc9a8_BECK.jpg",
   "name": "Matt Beck", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 122", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "michelle_boyer_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/a7962a5a-a130-4709-8435-ec3ce4e2ef40_BoyerM-2024.jpg",
   "name": "Michelle Boyer", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 123", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41657,18 +42359,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "murphy_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/2f400435-8eb0-4977-964b-a20688e74fca_MURPHY.jpg",
   "name": "Kelly Murphy", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 125", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gattine_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/a5278ffe-f50e-4998-83fb-cad702fc9659_gattam.jpg",
   "name": "Drew Gattine", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 126", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rielly_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/ed3b90e4-d016-4668-935f-868cc408673e_MRIELLY.jpg",
   "name": "Morgan Rielly", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 127", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41681,12 +42386,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "archer_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/d47ef5ce-823c-480a-b46b-028f2e11b77a_Archer-2024.jpg",
   "name": "Marshall Archer", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 129", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "copeland_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/04bf3bd0-9547-42a0-8209-65b16f7b38ff_LCOPELAND.jpg",
   "name": "Lynn Copeland", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 130", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41699,12 +42406,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "malon_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/24740258-3b61-4d37-9179-239dbb5b64ee_MMALON.jpg",
   "name": "Marc Malon", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 133", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gere_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/593607d8-2dcf-4adc-8351-ebf61eeda842_Gere2021.jpg",
   "name": "Traci Gere", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 134", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41717,6 +42426,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "eder_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/e4079fc5-cf06-4965-b4f8-252ee1b81938_EDER.jpg",
   "name": "John Eder", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 136", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41741,6 +42451,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "parry_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/64b98aaf-c97d-41c4-88d7-3139d1d72339_Parry.jpg",
   "name": "Wayne Parry", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 140", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41783,6 +42494,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "sargent_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/191052f1-463d-4a44-bfdc-ecde7bb45ec0_SARGENT.jpg",
   "name": "Holly Sargent", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 147", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -41807,6 +42519,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "mathieson_me": {
+  "photo": "https://legislature.maine.gov/house/Repository/MemberProfiles/61a4ca7c-418f-4f26-a7eb-e355ea89333e_Mathieson.jpg",
   "name": "Kristi Mathieson", "office": "Maine State Representative",
   "state": "Maine", "district": "HD 151", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -42523,246 +43236,287 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Minnesota — https://www.leg.mn.gov/
  "burkel_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/01A.gif",
   "name": "John Burkel", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 1A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gander_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/01B.gif",
   "name": "Steve Gander", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 1B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "duran_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/02A.gif",
   "name": "Bidal Duran", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 2A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bliss_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/02B.gif",
   "name": "Matt Bliss", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 2B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "skraba_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/03A.gif",
   "name": "Roger Skraba", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 3A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "keeler_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/04A.gif",
   "name": "Heather Keeler", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 4A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "joy_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/04B.gif",
   "name": "Jim Joy", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 4B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "knudsen_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/05A.gif",
   "name": "Krista Knudsen", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 5A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "wiener_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/05B.gif",
   "name": "Mike Wiener", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 5B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "davis_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/06A.gif",
   "name": "Ben Davis", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 6A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "heintzeman_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/06B.gif",
   "name": "Josh Heintzeman", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 6B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "igo_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/07A.gif",
   "name": "Spencer Igo", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 7A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "warwas_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/07B.gif",
   "name": "Cal Warwas", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 7B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "johnson_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/08A.gif",
   "name": "Pete Johnson", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 8A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kozlowski_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/08B.gif",
   "name": "Liish Kozlowski", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 8B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "backer_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/09A.gif",
   "name": "Jeff Backer", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 9A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "murphy_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/09B.gif",
   "name": "Tom Murphy", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 9B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kresha_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/10A.gif",
   "name": "Ron Kresha", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 10A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schultz_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/10B.gif",
   "name": "Isaac Schultz", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 10B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dotseth_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/11A.gif",
   "name": "Jeff Dotseth", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 11A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "nelson_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/11B.gif",
   "name": "Nathan Nelson", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 11B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "anderson_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/12A.gif",
   "name": "Paul Anderson", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 12A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "franson_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/12B.gif",
   "name": "Mary Franson", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 12B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "o_driscoll_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/13B.gif",
   "name": "Tim O'Driscoll", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 13B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "wolgamott_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/14B.gif",
   "name": "Dan Wolgamott", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 14B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "swedzinski_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/15A.gif",
   "name": "Chris Swedzinski", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 15A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "torkelson_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/15B.gif",
   "name": "Paul Torkelson", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 15B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "van_binsbergen_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/16A.gif",
   "name": "Scott Van Binsbergen", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 16A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "baker_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/16B.gif",
   "name": "Dave Baker", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 16B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gillman_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/17A.gif",
   "name": "Dawn Gillman", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 17A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "harder_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/17B.gif",
   "name": "Bobbie Harder", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 17B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "frederick_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/18B.gif",
   "name": "Luke Frederick", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 18B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "allen_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/19A.gif",
   "name": "Keith Allen", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 19A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sexton_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/19B.gif",
   "name": "Tom Sexton", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 19B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "altendorf_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/20A.gif",
   "name": "Pam Altendorf", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 20A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jacob_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/20B.gif",
   "name": "Steve Jacob", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 20B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schomacker_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/21A.gif",
   "name": "Joe Schomacker", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 21A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fogelman_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/21B.gif",
   "name": "Marj Fogelman", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 21B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "olson_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/22A.gif",
   "name": "Bjorn Olson", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 22A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "stier_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/22B.gif",
   "name": "Terry Stier", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 22B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bennett_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/23A.gif",
   "name": "Peggy Bennett", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 23A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -42775,24 +43529,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "quam_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/24A.gif",
   "name": "Duane Quam", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 24A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "liebling_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/24B.gif",
   "name": "Tina Liebling", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 24B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hicks_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/25A.gif",
   "name": "Kim Hicks", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 25A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "smith_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/25B.gif",
   "name": "Andy Smith", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 25B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -42805,240 +43563,280 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "davids_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/26B.gif",
   "name": "Greg Davids", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 26B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mekeland_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/27A.gif",
   "name": "Shane Mekeland", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 27A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lawrence_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/27B.gif",
   "name": "Bryan Lawrence", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 27B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gordon_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/28A.gif",
   "name": "Jimmy Gordon", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 28A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rymer_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/28B.gif",
   "name": "Max Rymer", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 28B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mcdonald_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/29A.gif",
   "name": "Joe McDonald", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 29A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rarick_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/29B.gif",
   "name": "Marion Rarick", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 29B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hudson_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/30A.gif",
   "name": "Walter Hudson", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 30A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "novotny_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/30B.gif",
   "name": "Paul Novotny", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 30B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "niska_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/31A.gif",
   "name": "Harry Niska", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 31A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "scott_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/31B.gif",
   "name": "Peggy Scott", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 31B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "patti_anderson_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/33A.gif",
   "name": "Patti Anderson", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 33A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hill_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/33B.gif",
   "name": "Josiah Hill", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 33B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lee_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/34B.gif",
   "name": "Xp Lee", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 34B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "engen_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/36A.gif",
   "name": "Elliott Engen", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 36A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "curran_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/36B.gif",
   "name": "Brion Curran", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 36B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "robbins_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/37A.gif",
   "name": "Kristin Robbins", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 37A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bahner_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/37B.gif",
   "name": "Kristin Bahner", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 37B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hiltsley_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/38A.gif",
   "name": "Huldah Hiltsley", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 38A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "vang_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/38B.gif",
   "name": "Samantha Vang", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 38B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "koegel_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/39A.gif",
   "name": "Erin Koegel", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 39A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "feist_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/39B.gif",
   "name": "Sandra Feist", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 39B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "moller_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/40A.gif",
   "name": "Kelly Moller", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 40A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gottfried_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/40B.gif",
   "name": "David Gottfried", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 40B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "carroll_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/42A.gif",
   "name": "Ned Carroll", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 42A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "klevorn_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/42B.gif",
   "name": "Ginny Klevorn", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 42B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "frazier_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/43A.gif",
   "name": "Cedrick Frazier", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 43A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "freiberg_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/43B.gif",
   "name": "Mike Freiberg", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 43B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fischer_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/44A.gif",
   "name": "Peter Fischer", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 44A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lillie_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/44B.gif",
   "name": "Leon Lillie", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 44B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "acomb_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/45B.gif",
   "name": "Patty Acomb", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 45B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kraft_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/46A.gif",
   "name": "Larry Kraft", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 46A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "youakim_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/46B.gif",
   "name": "Cheryl Youakim", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 46B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "buck_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/47A.gif",
   "name": "Shelley Buck", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 47A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cha_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/47B.gif",
   "name": "Ethan Cha", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 47B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "nash_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/48A.gif",
   "name": "Jim Nash", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 48A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "falconer_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/49A.gif",
   "name": "Alex Falconer", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 49A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kotyza_witthuhn_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/49B.gif",
   "name": "Carlie Kotyza-Witthuhn", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 49B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "greene_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/50A.gif",
   "name": "Julie Greene", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 50A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "elkins_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/50B.gif",
   "name": "Steve Elkins", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 50B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -43051,192 +43849,224 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "coulter_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/51B.gif",
   "name": "Nathan Coulter", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 51B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "reyer_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/52A.gif",
   "name": "Liz Reyer", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 52A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "virnig_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/52B.gif",
   "name": "Bianca Virnig", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 52B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "clardy_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/53A.gif",
   "name": "Mary Clardy", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 53A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hansen_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/53B.gif",
   "name": "Rick Hansen", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 53B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bakeberg_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/54B.gif",
   "name": "Ben Bakeberg", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 54B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hanson_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/55A.gif",
   "name": "Jess Hanson", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 55A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "berg_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/55B.gif",
   "name": "Kaela Berg", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 55B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bierman_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/56A.gif",
   "name": "Robert Bierman", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 56A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "huot_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/56B.gif",
   "name": "John Huot", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 56B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "koznick_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/57A.gif",
   "name": "Jon Koznick", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 57A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "witte_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/57B.gif",
   "name": "Jeff Witte", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 57B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pursell_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/58A.gif",
   "name": "Kristi Pursell", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 58A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "roach_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/58B.gif",
   "name": "Drew Roach", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 58B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fue_lee_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/59A.gif",
   "name": "Fue Lee", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 59A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "agbaje_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/59B.gif",
   "name": "Esther Agbaje", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 59B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jordan_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/60A.gif",
   "name": "Sydney Jordan", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 60A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "noor_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/60B.gif",
   "name": "Mohamud Noor", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 60B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jones_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/61A.gif",
   "name": "Katie Jones", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 61A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "long_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/61B.gif",
   "name": "Jamie Long", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 61B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gomez_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/62A.gif",
   "name": "Aisha Gomez", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 62A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mahamoud_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/62B.gif",
   "name": "Anquam Mahamoud", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 62B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sencer_mura_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/63A.gif",
   "name": "Samantha Sencer-Mura", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 63A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "greenman_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/63B.gif",
   "name": "Emma Greenman", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 63B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "luger_nikolai_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/64A.gif",
   "name": "Meg Luger-Nikolai", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 64A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pinto_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/64B.gif",
   "name": "Dave Pinto", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 64B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hussein_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/65A.gif",
   "name": "Samakab Hussein", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 65A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "perez_vega_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/65B.gif",
   "name": "María Isa Pérez-Vega", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 65B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "finke_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/66A.gif",
   "name": "Leigh Finke", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 66A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hollins_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/66B.gif",
   "name": "Athena Hollins", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 66B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "liz_lee_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/67A.gif",
   "name": "Liz Lee", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 67A", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "xiong_mn": {
+  "photo": "https://www.house.mn.gov/hinfo/memberimgls94/67B.gif",
   "name": "Jay Xiong", "office": "Minnesota State Representative",
   "state": "Minnesota", "district": "HD 67B", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",

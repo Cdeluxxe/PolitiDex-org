@@ -905,3 +905,881 @@ Checked 2026-12-08: every current member of Congress on the roster already has a
 
 Not stored: same-name matches that are a different person (for example state legislators who share a name with a former member), `greg_lopez` (no image in the project), and `john_conyers` (the roster row is John Conyers III, not the former member).
 <!-- /person-photos-congress-alumni -->
+
+<!-- state-legislator-photos-pass-1 -->
+## State legislator photos, pass 1 (Dec 9, 2026)
+
+Official portraits from each state legislature's own site, stored as the `photo` URL on the roster row in `cmp-data.js`, the same field every other portrait uses. A row was given a portrait only when the official roster listed exactly one person in the same chamber and district whose name fits our row (same last name, first name the same or a short form). Rows that already had a portrait were not changed. Placeholder images ("vacant") were dropped. Every image URL was downloaded with an honest user agent (robots.txt respected, polite rate limit) and checked to be a real image; no two images were byte-identical, so no shared placeholder.
+
+Photos added: Massachusetts 192, North Carolina 163, New York (Assembly) 146, Minnesota (House) 130, Missouri 128, Maine (House) 71. Total 830. Pennsylvania (219 matched) is permanently excluded from this batch: Chrome blocks images served from palegis.us (ORB), which already breaks the Pennsylvania photo on main, so Pennsylvania gets its own follow-up PR.
+
+Name differs between our row and the official roster (nickname or middle name; chamber and district match):
+
+- `clardy_mn`: our row "Mary Clardy", official roster "Mary Frances Clardy"
+- `hanson_mn`: our row "Jess Hanson", official roster "Jessica Hanson"
+- `jacob_mn`: our row "Steve Jacob", official roster "Steven Jacob"
+- `hiltsley_mn`: our row "Huldah Hiltsley", official roster "Huldah Momanyi-Hiltsley"
+- `ankeles_me`: our row "Dan Ankeles", official roster "Daniel Ankeles"
+- `beck_me`: our row "Matt Beck", official roster "Matthew Beck"
+- `bishop_me`: our row "Steve Bishop", official roster "Steven Bishop"
+- `fredette_me`: our row "Ken Fredette", official roster "Kenneth Fredette"
+- `haggan_me`: our row "Kim Haggan", official roster "Kimberly Haggan"
+- `hymes_me`: our row "Ben Hymes", official roster "Benjamin Hymes"
+- `tuell_me`: our row "Will Tuell", official roster "William Tuell"
+- `white_me`: our row "Russ White", official roster "Russell White"
+- `zager_me`: our row "Sam Zager", official roster "Samuel Zager"
+- `reeder_nc`: our row "Timothy Reeder", official roster "Timothy Reeder, MD"
+- `branson_nc`: our row "Alan Branson", official roster "Jerry "Alan" Branson"
+- `campbell_nc`: our row "Grant L. Campbell", official roster "Grant L. Campbell, MD"
+
+### Sources (roster id, image URL, official source page)
+
+**Massachusetts**
+
+- `adam_gomez_ma` (Adam Gómez) — https://malegislature.gov/Legislators/Profile/170/A_G0.jpg — source: https://malegislature.gov/Legislators/Profile/A_G0
+- `adrianne_ramos_ma` (Adrianne Ramos) — https://malegislature.gov/Legislators/Profile/170/APR1.jpg — source: https://malegislature.gov/Legislators/Profile/APR1
+- `andrew_tarr_ma` (Andrew Tarr) — https://malegislature.gov/Legislators/Profile/170/AFT1.jpg — source: https://malegislature.gov/Legislators/Profile/AFT1
+- `arciero_ma` (James Arciero) — https://malegislature.gov/Legislators/Profile/170/J_A1.jpg — source: https://malegislature.gov/Legislators/Profile/J_A1
+- `arena_derosa_ma` (James Arena-DeRosa) — https://malegislature.gov/Legislators/Profile/170/JCD1.jpg — source: https://malegislature.gov/Legislators/Profile/JCD1
+- `armini_ma` (Jennifer Balinsky Armini) — https://malegislature.gov/Legislators/Profile/170/JBA1.jpg — source: https://malegislature.gov/Legislators/Profile/JBA1
+- `arriaga_ma` (Shirley Arriaga) — https://malegislature.gov/Legislators/Profile/170/SBA1.jpg — source: https://malegislature.gov/Legislators/Profile/SBA1
+- `ashe_ma` (Brian Ashe) — https://malegislature.gov/Legislators/Profile/170/BMA1.jpg — source: https://malegislature.gov/Legislators/Profile/BMA1
+- `ayers_ma` (Bruce Ayers) — https://malegislature.gov/Legislators/Profile/170/BJA1.jpg — source: https://malegislature.gov/Legislators/Profile/BJA1
+- `badger_ma` (Michelle Badger) — https://malegislature.gov/Legislators/Profile/170/MLB1.jpg — source: https://malegislature.gov/Legislators/Profile/MLB1
+- `barber_ma` (Christine Barber) — https://malegislature.gov/Legislators/Profile/170/CPB2.jpg — source: https://malegislature.gov/Legislators/Profile/CPB2
+- `berthiaume_ma` (Donald Berthiaume) — https://malegislature.gov/Legislators/Profile/170/DRB1.jpg — source: https://malegislature.gov/Legislators/Profile/DRB1
+- `biele_ma` (David Biele) — https://malegislature.gov/Legislators/Profile/170/D_B1.jpg — source: https://malegislature.gov/Legislators/Profile/D_B1
+- `boldyga_ma` (Nicholas Boldyga) — https://malegislature.gov/Legislators/Profile/170/NAG1.jpg — source: https://malegislature.gov/Legislators/Profile/NAG1
+- `bowen_ma` (Hannah Bowen) — https://malegislature.gov/Legislators/Profile/170/HLB1.jpg — source: https://malegislature.gov/Legislators/Profile/HLB1
+- `brady_ma` (Michael Brady) — https://malegislature.gov/Legislators/Profile/170/MDB0.jpg — source: https://malegislature.gov/Legislators/Profile/MDB0
+- `brownsberger_ma` (William Brownsberger) — https://malegislature.gov/Legislators/Profile/170/WNB0.jpg — source: https://malegislature.gov/Legislators/Profile/WNB0
+- `cabral_ma` (Antonio Cabral) — https://malegislature.gov/Legislators/Profile/170/AFC1.jpg — source: https://malegislature.gov/Legislators/Profile/AFC1
+- `cahill_ma` (Daniel Cahill) — https://malegislature.gov/Legislators/Profile/170/DFC1.jpg — source: https://malegislature.gov/Legislators/Profile/DFC1
+- `cataldo_ma` (Simon Cataldo) — https://malegislature.gov/Legislators/Profile/170/S_C1.jpg — source: https://malegislature.gov/Legislators/Profile/S_C1
+- `chaisson_ma` (Michael Chaisson) — https://malegislature.gov/Legislators/Profile/170/MSC1.jpg — source: https://malegislature.gov/Legislators/Profile/MSC1
+- `chan_ma` (Tackey Chan) — https://malegislature.gov/Legislators/Profile/170/T_C1.jpg — source: https://malegislature.gov/Legislators/Profile/T_C1
+- `ciccolo_ma` (Michelle Ciccolo) — https://malegislature.gov/Legislators/Profile/170/M_C2.jpg — source: https://malegislature.gov/Legislators/Profile/M_C2
+- `collins_ma` (Nick Collins) — https://malegislature.gov/Legislators/Profile/170/N_C0.jpg — source: https://malegislature.gov/Legislators/Profile/N_C0
+- `comerford_ma` (Joanne Comerford) — https://malegislature.gov/Legislators/Profile/170/JMC0.jpg — source: https://malegislature.gov/Legislators/Profile/JMC0
+- `connolly_ma` (Mike Connolly) — https://malegislature.gov/Legislators/Profile/170/M_C1.jpg — source: https://malegislature.gov/Legislators/Profile/M_C1
+- `consalvo_ma` (Rob Consalvo) — https://malegislature.gov/Legislators/Profile/170/R_C1.jpg — source: https://malegislature.gov/Legislators/Profile/R_C1
+- `crighton_ma` (Brendan Crighton) — https://malegislature.gov/Legislators/Profile/170/BPC0.jpg — source: https://malegislature.gov/Legislators/Profile/BPC0
+- `cronin_ma` (John Cronin) — https://malegislature.gov/Legislators/Profile/170/JJC0.jpg — source: https://malegislature.gov/Legislators/Profile/JJC0
+- `cruz_ma` (Manny Cruz) — https://malegislature.gov/Legislators/Profile/170/M_C3.jpg — source: https://malegislature.gov/Legislators/Profile/M_C3
+- `cusack_ma` (Mark Cusack) — https://malegislature.gov/Legislators/Profile/170/MJC1.jpg — source: https://malegislature.gov/Legislators/Profile/MJC1
+- `cyr_ma` (Julian Cyr) — https://malegislature.gov/Legislators/Profile/170/JAC0.jpg — source: https://malegislature.gov/Legislators/Profile/JAC0
+- `david_rogers_ma` (David Rogers) — https://malegislature.gov/Legislators/Profile/170/DMR1.jpg — source: https://malegislature.gov/Legislators/Profile/DMR1
+- `davis_ma` (Leigh Davis) — https://malegislature.gov/Legislators/Profile/170/LSD1.jpg — source: https://malegislature.gov/Legislators/Profile/LSD1
+- `day_ma` (Michael Day) — https://malegislature.gov/Legislators/Profile/170/MSD1.jpg — source: https://malegislature.gov/Legislators/Profile/MSD1
+- `decker_ma` (Marjorie Decker) — https://malegislature.gov/Legislators/Profile/170/MCD1.jpg — source: https://malegislature.gov/Legislators/Profile/MCD1
+- `decoste_ma` (David DeCoste) — https://malegislature.gov/Legislators/Profile/170/DFD1.jpg — source: https://malegislature.gov/Legislators/Profile/DFD1
+- `didomenico_ma` (Sal DiDomenico) — https://malegislature.gov/Legislators/Profile/170/SND0.jpg — source: https://malegislature.gov/Legislators/Profile/SND0
+- `diggs_ma` (Kip Diggs) — https://malegislature.gov/Legislators/Profile/170/KAD1.jpg — source: https://malegislature.gov/Legislators/Profile/KAD1
+- `domb_ma` (Mindy Domb) — https://malegislature.gov/Legislators/Profile/170/M_D2.jpg — source: https://malegislature.gov/Legislators/Profile/M_D2
+- `donaghue_ma` (Kate Donaghue) — https://malegislature.gov/Legislators/Profile/170/K_D1.jpg — source: https://malegislature.gov/Legislators/Profile/K_D1
+- `donahue_ma` (Daniel Donahue) — https://malegislature.gov/Legislators/Profile/170/DMD1.jpg — source: https://malegislature.gov/Legislators/Profile/DMD1
+- `donato_ma` (Paul Donato) — https://malegislature.gov/Legislators/Profile/170/PJD1.jpg — source: https://malegislature.gov/Legislators/Profile/PJD1
+- `dooner_ma` (Kelly Dooner) — https://malegislature.gov/Legislators/Profile/170/KAD0.jpg — source: https://malegislature.gov/Legislators/Profile/KAD0
+- `driscoll_ma` (William Driscoll) — https://malegislature.gov/Legislators/Profile/170/WJD0.jpg — source: https://malegislature.gov/Legislators/Profile/WJD0
+- `dubois_ma` (Michelle DuBois) — https://malegislature.gov/Legislators/Profile/170/MMD1.jpg — source: https://malegislature.gov/Legislators/Profile/MMD1
+- `duffy_ma` (Patricia Duffy) — https://malegislature.gov/Legislators/Profile/170/PAD1.jpg — source: https://malegislature.gov/Legislators/Profile/PAD1
+- `durant_ma` (Peter Durant) — https://malegislature.gov/Legislators/Profile/170/PJD0.jpg — source: https://malegislature.gov/Legislators/Profile/PJD0
+- `edwards_ma` (Lydia Edwards) — https://malegislature.gov/Legislators/Profile/170/LME0.jpg — source: https://malegislature.gov/Legislators/Profile/LME0
+- `eldridge_ma` (James Eldridge) — https://malegislature.gov/Legislators/Profile/170/JBE0.jpg — source: https://malegislature.gov/Legislators/Profile/JBE0
+- `farley_bouvier_ma` (Tricia Farley-Bouvier) — https://malegislature.gov/Legislators/Profile/170/TFB1.jpg — source: https://malegislature.gov/Legislators/Profile/TFB1
+- `fattman_ma` (Ryan Fattman) — https://malegislature.gov/Legislators/Profile/170/RCF0.jpg — source: https://malegislature.gov/Legislators/Profile/RCF0
+- `feeney_ma` (Paul Feeney) — https://malegislature.gov/Legislators/Profile/170/PRF0.jpg — source: https://malegislature.gov/Legislators/Profile/PRF0
+- `ferguson_ma` (Kimberly Ferguson) — https://malegislature.gov/Legislators/Profile/170/KNF1.jpg — source: https://malegislature.gov/Legislators/Profile/KNF1
+- `fernandes_ma` (Dylan Fernandes) — https://malegislature.gov/Legislators/Profile/170/DAF0.jpg — source: https://malegislature.gov/Legislators/Profile/DAF0
+- `field_ma` (Lisa Field) — https://malegislature.gov/Legislators/Profile/170/LMF1.jpg — source: https://malegislature.gov/Legislators/Profile/LMF1
+- `finegold_ma` (Barry Finegold) — https://malegislature.gov/Legislators/Profile/170/BRF0.jpg — source: https://malegislature.gov/Legislators/Profile/BRF0
+- `finn_ma` (Michael Finn) — https://malegislature.gov/Legislators/Profile/170/MJF1.jpg — source: https://malegislature.gov/Legislators/Profile/MJF1
+- `fiola_ma` (Carole Fiola) — https://malegislature.gov/Legislators/Profile/170/CAF1.jpg — source: https://malegislature.gov/Legislators/Profile/CAF1
+- `flanagan_ma` (Christopher Flanagan) — https://malegislature.gov/Legislators/Profile/170/CRF1.jpg — source: https://malegislature.gov/Legislators/Profile/CRF1
+- `fluker_reid_ma` (Brandy Fluker-Reid) — https://malegislature.gov/Legislators/Profile/170/BFR1.jpg — source: https://malegislature.gov/Legislators/Profile/BFR1
+- `frank_moran_ma` (Frank Moran) — https://malegislature.gov/Legislators/Profile/170/FAM1.jpg — source: https://malegislature.gov/Legislators/Profile/FAM1
+- `friedman_ma` (Cindy Friedman) — https://malegislature.gov/Legislators/Profile/170/CFF0.jpg — source: https://malegislature.gov/Legislators/Profile/CFF0
+- `frost_ma` (Paul Frost) — https://malegislature.gov/Legislators/Profile/170/PKF1.jpg — source: https://malegislature.gov/Legislators/Profile/PKF1
+- `gallagher_ma` (Dennis Gallagher) — https://malegislature.gov/Legislators/Profile/170/DCG2.jpg — source: https://malegislature.gov/Legislators/Profile/DCG2
+- `galvin_ma` (William Galvin) — https://malegislature.gov/Legislators/Profile/170/WCG1.jpg — source: https://malegislature.gov/Legislators/Profile/WCG1
+- `garballey_ma` (Sean Garballey) — https://malegislature.gov/Legislators/Profile/170/S_G1.jpg — source: https://malegislature.gov/Legislators/Profile/S_G1
+- `garcia_ma` (Judith Garcia) — https://malegislature.gov/Legislators/Profile/170/JAG2.jpg — source: https://malegislature.gov/Legislators/Profile/JAG2
+- `garry_ma` (Colleen Garry) — https://malegislature.gov/Legislators/Profile/170/CMG1.jpg — source: https://malegislature.gov/Legislators/Profile/CMG1
+- `gaskey_ma` (John Gaskey) — https://malegislature.gov/Legislators/Profile/170/JRG2.jpg — source: https://malegislature.gov/Legislators/Profile/JRG2
+- `gentile_ma` (Carmine Gentile) — https://malegislature.gov/Legislators/Profile/170/CLG1.jpg — source: https://malegislature.gov/Legislators/Profile/CLG1
+- `giannino_ma` (Jessica Giannino) — https://malegislature.gov/Legislators/Profile/170/JAG1.jpg — source: https://malegislature.gov/Legislators/Profile/JAG1
+- `gonzalez_ma` (Carlos González) — https://malegislature.gov/Legislators/Profile/170/C_G1.jpg — source: https://malegislature.gov/Legislators/Profile/C_G1
+- `gordon_ma` (Kenneth Gordon) — https://malegislature.gov/Legislators/Profile/170/KIG1.jpg — source: https://malegislature.gov/Legislators/Profile/KIG1
+- `gregoire_ma` (Danielle Gregoire) — https://malegislature.gov/Legislators/Profile/170/DWG1.jpg — source: https://malegislature.gov/Legislators/Profile/DWG1
+- `haggerty_ma` (Richard Haggerty) — https://malegislature.gov/Legislators/Profile/170/RMH1.jpg — source: https://malegislature.gov/Legislators/Profile/RMH1
+- `hamilton_ma` (Ryan Hamilton) — https://malegislature.gov/Legislators/Profile/170/RMH2.jpg — source: https://malegislature.gov/Legislators/Profile/RMH2
+- `hawkins_ma` (James Hawkins) — https://malegislature.gov/Legislators/Profile/170/JKH1.jpg — source: https://malegislature.gov/Legislators/Profile/JKH1
+- `hendricks_ma` (Christopher Hendricks) — https://malegislature.gov/Legislators/Profile/170/C_H1.jpg — source: https://malegislature.gov/Legislators/Profile/C_H1
+- `higgins_ma` (Natalie Higgins) — https://malegislature.gov/Legislators/Profile/170/N_H1.jpg — source: https://malegislature.gov/Legislators/Profile/N_H1
+- `hogan_ma` (Kate Hogan) — https://malegislature.gov/Legislators/Profile/170/K_H1.jpg — source: https://malegislature.gov/Legislators/Profile/K_H1
+- `holmes_ma` (Russell Holmes) — https://malegislature.gov/Legislators/Profile/170/REH1.jpg — source: https://malegislature.gov/Legislators/Profile/REH1
+- `homar_gomez_ma` (Homar Gómez) — https://malegislature.gov/Legislators/Profile/170/H_G1.jpg — source: https://malegislature.gov/Legislators/Profile/H_G1
+- `honan_ma` (Kevin Honan) — https://malegislature.gov/Legislators/Profile/170/KGH1.jpg — source: https://malegislature.gov/Legislators/Profile/KGH1
+- `hong_ma` (Tara Hong) — https://malegislature.gov/Legislators/Profile/170/TTH1.jpg — source: https://malegislature.gov/Legislators/Profile/TTH1
+- `howard_ma` (Vanna Howard) — https://malegislature.gov/Legislators/Profile/170/V_H0.jpg — source: https://malegislature.gov/Legislators/Profile/V_H0
+- `howitt_ma` (Steven Howitt) — https://malegislature.gov/Legislators/Profile/170/SSH1.jpg — source: https://malegislature.gov/Legislators/Profile/SSH1
+- `hunt_ma` (Daniel Hunt) — https://malegislature.gov/Legislators/Profile/170/djh1.jpg — source: https://malegislature.gov/Legislators/Profile/djh1
+- `jack_lewis_ma` (Jack Lewis) — https://malegislature.gov/Legislators/Profile/170/JPL1.jpg — source: https://malegislature.gov/Legislators/Profile/JPL1
+- `jason_lewis_ma` (Jason Lewis) — https://malegislature.gov/Legislators/Profile/170/jml0.jpg — source: https://malegislature.gov/Legislators/Profile/jml0
+- `jehlen_ma` (Patricia Jehlen) — https://malegislature.gov/Legislators/Profile/170/PDJ0.jpg — source: https://malegislature.gov/Legislators/Profile/PDJ0
+- `john_barrett_ma` (John Barrett) — https://malegislature.gov/Legislators/Profile/170/J_B1.jpg — source: https://malegislature.gov/Legislators/Profile/J_B1
+- `john_moran_ma` (John Moran) — https://malegislature.gov/Legislators/Profile/170/JFM1.jpg — source: https://malegislature.gov/Legislators/Profile/JFM1
+- `john_rogers_ma` (John Rogers) — https://malegislature.gov/Legislators/Profile/170/JHR1.jpg — source: https://malegislature.gov/Legislators/Profile/JHR1
+- `jones_ma` (Bradley Jones) — https://malegislature.gov/Legislators/Profile/170/BHJ1.jpg — source: https://malegislature.gov/Legislators/Profile/BHJ1
+- `kane_ma` (Hannah Kane) — https://malegislature.gov/Legislators/Profile/170/HEK1.jpg — source: https://malegislature.gov/Legislators/Profile/HEK1
+- `kassner_ma` (Kristin Kassner) — https://malegislature.gov/Legislators/Profile/170/K_K2.jpg — source: https://malegislature.gov/Legislators/Profile/K_K2
+- `kearney_ma` (Patrick Kearney) — https://malegislature.gov/Legislators/Profile/170/PJK1.jpg — source: https://malegislature.gov/Legislators/Profile/PJK1
+- `keefe_ma` (Mary Keefe) — https://malegislature.gov/Legislators/Profile/170/MSK1.jpg — source: https://malegislature.gov/Legislators/Profile/MSK1
+- `keenan_ma` (John Keenan) — https://malegislature.gov/Legislators/Profile/170/JFK0.jpg — source: https://malegislature.gov/Legislators/Profile/JFK0
+- `kennedy_ma` (Robyn Kennedy) — https://malegislature.gov/Legislators/Profile/170/RKK0.jpg — source: https://malegislature.gov/Legislators/Profile/RKK0
+- `kerans_ma` (Sally Kerans) — https://malegislature.gov/Legislators/Profile/170/SPK1.jpg — source: https://malegislature.gov/Legislators/Profile/SPK1
+- `kilcoyne_ma` (Meghan Kilcoyne) — https://malegislature.gov/Legislators/Profile/170/M_K1.jpg — source: https://malegislature.gov/Legislators/Profile/M_K1
+- `kushmerek_ma` (Michael Kushmerek) — https://malegislature.gov/Legislators/Profile/170/MPK1.jpg — source: https://malegislature.gov/Legislators/Profile/MPK1
+- `lanatra_ma` (Kathleen LaNatra) — https://malegislature.gov/Legislators/Profile/170/KPL1.jpg — source: https://malegislature.gov/Legislators/Profile/KPL1
+- `lawn_ma` (John Lawn) — https://malegislature.gov/Legislators/Profile/170/JJL2.jpg — source: https://malegislature.gov/Legislators/Profile/JJL2
+- `leboeuf_ma` (David LeBoeuf) — https://malegislature.gov/Legislators/Profile/170/DAL1.jpg — source: https://malegislature.gov/Legislators/Profile/DAL1
+- `linsky_ma` (David Linsky) — https://malegislature.gov/Legislators/Profile/170/DPL1.jpg — source: https://malegislature.gov/Legislators/Profile/DPL1
+- `lipper_garabedian_ma` (Kate Lipper-Garabedian) — https://malegislature.gov/Legislators/Profile/170/KLG1.jpg — source: https://malegislature.gov/Legislators/Profile/KLG1
+- `livingstone_ma` (Jay Livingstone) — https://malegislature.gov/Legislators/Profile/170/J_L1.jpg — source: https://malegislature.gov/Legislators/Profile/J_L1
+- `lombardo_ma` (Marc Lombardo) — https://malegislature.gov/Legislators/Profile/170/MTL1.jpg — source: https://malegislature.gov/Legislators/Profile/MTL1
+- `lovely_ma` (Joan Lovely) — https://malegislature.gov/Legislators/Profile/170/JBL0.jpg — source: https://malegislature.gov/Legislators/Profile/JBL0
+- `luddy_ma` (Hadley Luddy) — https://malegislature.gov/Legislators/Profile/170/H_L1.jpg — source: https://malegislature.gov/Legislators/Profile/H_L1
+- `macgregor_ma` (William MacGregor) — https://malegislature.gov/Legislators/Profile/170/WFM1.jpg — source: https://malegislature.gov/Legislators/Profile/WFM1
+- `madaro_ma` (Adrian Madaro) — https://malegislature.gov/Legislators/Profile/170/ACM1.jpg — source: https://malegislature.gov/Legislators/Profile/ACM1
+- `mahoney_ma` (John Mahoney) — https://malegislature.gov/Legislators/Profile/170/JJM2.jpg — source: https://malegislature.gov/Legislators/Profile/JJM2
+- `mark_ma` (Paul Mark) — https://malegislature.gov/Legislators/Profile/170/PWM0.jpg — source: https://malegislature.gov/Legislators/Profile/PWM0
+- `markey_ma` (Christopher Markey) — https://malegislature.gov/Legislators/Profile/170/CMM1.jpg — source: https://malegislature.gov/Legislators/Profile/CMM1
+- `marsi_ma` (John Marsi) — https://malegislature.gov/Legislators/Profile/170/JJM1.jpg — source: https://malegislature.gov/Legislators/Profile/JJM1
+- `mcgonagle_ma` (Joseph McGonagle) — https://malegislature.gov/Legislators/Profile/170/jwm1.jpg — source: https://malegislature.gov/Legislators/Profile/jwm1
+- `mckenna_ma` (Joseph McKenna) — https://malegislature.gov/Legislators/Profile/170/JDM1.jpg — source: https://malegislature.gov/Legislators/Profile/JDM1
+- `mcmurtry_ma` (Paul McMurtry) — https://malegislature.gov/Legislators/Profile/170/P_M1.jpg — source: https://malegislature.gov/Legislators/Profile/P_M1
+- `mendes_ma` (Rita Mendes) — https://malegislature.gov/Legislators/Profile/170/RAM1.jpg — source: https://malegislature.gov/Legislators/Profile/RAM1
+- `meschino_ma` (Joan Meschino) — https://malegislature.gov/Legislators/Profile/170/J_M1.jpg — source: https://malegislature.gov/Legislators/Profile/J_M1
+- `michael_barrett_ma` (Michael Barrett) — https://malegislature.gov/Legislators/Profile/170/MJB0.jpg — source: https://malegislature.gov/Legislators/Profile/MJB0
+- `michael_moran_ma` (Michael Moran) — https://malegislature.gov/Legislators/Profile/170/MJM1.jpg — source: https://malegislature.gov/Legislators/Profile/MJM1
+- `michlewitz_ma` (Aaron Michlewitz) — https://malegislature.gov/Legislators/Profile/170/AMM1.jpg — source: https://malegislature.gov/Legislators/Profile/AMM1
+- `moakley_ma` (Thomas Moakley) — https://malegislature.gov/Legislators/Profile/170/TWM1.jpg — source: https://malegislature.gov/Legislators/Profile/TWM1
+- `montano_ma` (Samantha Montaño) — https://malegislature.gov/Legislators/Profile/170/S_M1.jpg — source: https://malegislature.gov/Legislators/Profile/S_M1
+- `montigny_ma` (Mark Montigny) — https://malegislature.gov/Legislators/Profile/170/MCM0.jpg — source: https://malegislature.gov/Legislators/Profile/MCM0
+- `moore_ma` (Michael Moore) — https://malegislature.gov/Legislators/Profile/170/MOM0.jpg — source: https://malegislature.gov/Legislators/Profile/MOM0
+- `muradian_ma` (David Muradian) — https://malegislature.gov/Legislators/Profile/170/DKM1.jpg — source: https://malegislature.gov/Legislators/Profile/DKM1
+- `murphy_ma` (James Murphy) — https://malegislature.gov/Legislators/Profile/170/JMM1.jpg — source: https://malegislature.gov/Legislators/Profile/JMM1
+- `murray_ma` (Brian Murray) — https://malegislature.gov/Legislators/Profile/170/BWM1.jpg — source: https://malegislature.gov/Legislators/Profile/BWM1
+- `nguyen_ma` (Tram Nguyen) — https://malegislature.gov/Legislators/Profile/170/TTN1.jpg — source: https://malegislature.gov/Legislators/Profile/TTN1
+- `oconnor_ma` (Patrick O'Connor) — https://malegislature.gov/Legislators/Profile/170/PMO.jpg — source: https://malegislature.gov/Legislators/Profile/PMO
+- `oday_ma` (James O'Day) — https://malegislature.gov/Legislators/Profile/170/JJO1.jpg — source: https://malegislature.gov/Legislators/Profile/JJO1
+- `oliveira_ma` (Jacob Oliveira) — https://malegislature.gov/Legislators/Profile/170/JRO0.jpg — source: https://malegislature.gov/Legislators/Profile/JRO0
+- `orlando_ramos_ma` (Orlando Ramos) — https://malegislature.gov/Legislators/Profile/170/O_R1.jpg — source: https://malegislature.gov/Legislators/Profile/O_R1
+- `orrall_ma` (Norman Orrall) — https://malegislature.gov/Legislators/Profile/170/NJO1.jpg — source: https://malegislature.gov/Legislators/Profile/NJO1
+- `ouellette_ma` (Steven Ouellette) — https://malegislature.gov/Legislators/Profile/170/SJO1.jpg — source: https://malegislature.gov/Legislators/Profile/SJO1
+- `owens_ma` (Steven Owens) — https://malegislature.gov/Legislators/Profile/170/SCO1.jpg — source: https://malegislature.gov/Legislators/Profile/SCO1
+- `paulino_ma` (Francisco Paulino) — https://malegislature.gov/Legislators/Profile/170/FEP1.jpg — source: https://malegislature.gov/Legislators/Profile/FEP1
+- `payano_ma` (Pavel Payano) — https://malegislature.gov/Legislators/Profile/170/PMP0.jpg — source: https://malegislature.gov/Legislators/Profile/PMP0
+- `pease_ma` (Kelly Pease) — https://malegislature.gov/Legislators/Profile/170/KWP1.jpg — source: https://malegislature.gov/Legislators/Profile/KWP1
+- `peisch_ma` (Alice Peisch) — https://malegislature.gov/Legislators/Profile/170/AHP1.jpg — source: https://malegislature.gov/Legislators/Profile/AHP1
+- `philips_ma` (Edward Philips) — https://malegislature.gov/Legislators/Profile/170/ERP1.jpg — source: https://malegislature.gov/Legislators/Profile/ERP1
+- `plouffe_ma` (Bridget Plouffe) — https://malegislature.gov/Legislators/Profile/170/BMP1.jpg — source: https://malegislature.gov/Legislators/Profile/BMP1
+- `puppolo_ma` (Angelo Puppolo) — https://malegislature.gov/Legislators/Profile/170/AJP1.jpg — source: https://malegislature.gov/Legislators/Profile/AJP1
+- `rausch_ma` (Rebecca Rausch) — https://malegislature.gov/Legislators/Profile/170/RLR0.jpg — source: https://malegislature.gov/Legislators/Profile/RLR0
+- `reid_ma` (Sean Reid) — https://malegislature.gov/Legislators/Profile/170/S_R1.jpg — source: https://malegislature.gov/Legislators/Profile/S_R1
+- `reyes_ma` (Estela Reyes) — https://malegislature.gov/Legislators/Profile/170/EAR1.jpg — source: https://malegislature.gov/Legislators/Profile/EAR1
+- `robertson_ma` (David Robertson) — https://malegislature.gov/Legislators/Profile/170/D_R1.jpg — source: https://malegislature.gov/Legislators/Profile/D_R1
+- `rodrigues_ma` (Michael Rodrigues) — https://malegislature.gov/Legislators/Profile/170/MJR0.jpg — source: https://malegislature.gov/Legislators/Profile/MJR0
+- `roy_ma` (Jeffrey Roy) — https://malegislature.gov/Legislators/Profile/170/JNR1.jpg — source: https://malegislature.gov/Legislators/Profile/JNR1
+- `rush_ma` (Michael Rush) — https://malegislature.gov/Legislators/Profile/170/MFR0.jpg — source: https://malegislature.gov/Legislators/Profile/MFR0
+- `ryan_ma` (Daniel Ryan) — https://malegislature.gov/Legislators/Profile/170/djr1.jpg — source: https://malegislature.gov/Legislators/Profile/djr1
+- `sabadosa_ma` (Lindsay Sabadosa) — https://malegislature.gov/Legislators/Profile/170/L_S1.jpg — source: https://malegislature.gov/Legislators/Profile/L_S1
+- `sangiolo_ma` (Amy Sangiolo) — https://malegislature.gov/Legislators/Profile/170/AMS3.jpg — source: https://malegislature.gov/Legislators/Profile/AMS3
+- `saunders_ma` (Aaron Saunders) — https://malegislature.gov/Legislators/Profile/170/ALS1.jpg — source: https://malegislature.gov/Legislators/Profile/ALS1
+- `scanlon_ma` (Adam Scanlon) — https://malegislature.gov/Legislators/Profile/170/AJS1.jpg — source: https://malegislature.gov/Legislators/Profile/AJS1
+- `scarsdale_ma` (Margaret Scarsdale) — https://malegislature.gov/Legislators/Profile/170/MRS1.jpg — source: https://malegislature.gov/Legislators/Profile/MRS1
+- `schwartz_ma` (Greg Schwartz) — https://malegislature.gov/Legislators/Profile/170/G_S1.jpg — source: https://malegislature.gov/Legislators/Profile/G_S1
+- `sena_ma` (Danillo Sena) — https://malegislature.gov/Legislators/Profile/170/DAS1.jpg — source: https://malegislature.gov/Legislators/Profile/DAS1
+- `shand_ma` (Dawne Shand) — https://malegislature.gov/Legislators/Profile/170/D_S1.jpg — source: https://malegislature.gov/Legislators/Profile/D_S1
+- `silvia_ma` (Alan Silvia) — https://malegislature.gov/Legislators/Profile/170/A_S1.jpg — source: https://malegislature.gov/Legislators/Profile/A_S1
+- `smola_ma` (Todd Smola) — https://malegislature.gov/Legislators/Profile/170/TMS2.jpg — source: https://malegislature.gov/Legislators/Profile/TMS2
+- `soter_ma` (Michael Soter) — https://malegislature.gov/Legislators/Profile/170/MJS3.jpg — source: https://malegislature.gov/Legislators/Profile/MJS3
+- `sousa_ma` (Priscila Sousa) — https://malegislature.gov/Legislators/Profile/170/PSS1.jpg — source: https://malegislature.gov/Legislators/Profile/PSS1
+- `stanley_ma` (Thomas Stanley) — https://malegislature.gov/Legislators/Profile/170/TMS1.jpg — source: https://malegislature.gov/Legislators/Profile/TMS1
+- `sullivan_almeida_ma` (Alyson Sullivan-Almeida) — https://malegislature.gov/Legislators/Profile/170/AMS2.jpg — source: https://malegislature.gov/Legislators/Profile/AMS2
+- `sweezey_ma` (Kenneth Sweezey) — https://malegislature.gov/Legislators/Profile/170/KPS1.jpg — source: https://malegislature.gov/Legislators/Profile/KPS1
+- `sylvia_ma` (Mark Sylvia) — https://malegislature.gov/Legislators/Profile/170/MDS1.jpg — source: https://malegislature.gov/Legislators/Profile/MDS1
+- `tarsky_ma` (Joshua Tarsky) — https://malegislature.gov/Legislators/Profile/170/J_T1.jpg — source: https://malegislature.gov/Legislators/Profile/J_T1
+- `thurber_ma` (Justin Thurber) — https://malegislature.gov/Legislators/Profile/170/J_T2.jpg — source: https://malegislature.gov/Legislators/Profile/J_T2
+- `turco_ma` (Jeffrey Turco) — https://malegislature.gov/Legislators/Profile/170/JRT1.jpg — source: https://malegislature.gov/Legislators/Profile/JRT1
+- `tyler_ma` (Chynah Tyler) — https://malegislature.gov/Legislators/Profile/170/C_T1.jpg — source: https://malegislature.gov/Legislators/Profile/C_T1
+- `ultrino_ma` (Steven Ultrino) — https://malegislature.gov/Legislators/Profile/170/S_G2.jpg — source: https://malegislature.gov/Legislators/Profile/S_G2
+- `uyterhoeven_ma` (Erika Uyterhoeven) — https://malegislature.gov/Legislators/Profile/170/E_U1.jpg — source: https://malegislature.gov/Legislators/Profile/E_U1
+- `vargas_ma` (Andres Vargas) — https://malegislature.gov/Legislators/Profile/170/AXV1.jpg — source: https://malegislature.gov/Legislators/Profile/AXV1
+- `vaughn_ma` (Marcus Vaughn) — https://malegislature.gov/Legislators/Profile/170/MSV1.jpg — source: https://malegislature.gov/Legislators/Profile/MSV1
+- `velis_ma` (John Velis) — https://malegislature.gov/Legislators/Profile/170/JCV0.jpg — source: https://malegislature.gov/Legislators/Profile/JCV0
+- `vieira_ma` (David Vieira) — https://malegislature.gov/Legislators/Profile/170/DTV1.jpg — source: https://malegislature.gov/Legislators/Profile/DTV1
+- `vitolo_ma` (Tommy Vitolo) — https://malegislature.gov/Legislators/Profile/170/T_V1.jpg — source: https://malegislature.gov/Legislators/Profile/T_V1
+- `walsh_ma` (Thomas Walsh) — https://malegislature.gov/Legislators/Profile/170/TJW1.jpg — source: https://malegislature.gov/Legislators/Profile/TJW1
+- `wells_ma` (Richard Wells) — https://malegislature.gov/Legislators/Profile/170/RGW1.jpg — source: https://malegislature.gov/Legislators/Profile/RGW1
+- `whipps_ma` (Susannah Whipps) — https://malegislature.gov/Legislators/Profile/170/SLG1.jpg — source: https://malegislature.gov/Legislators/Profile/SLG1
+- `williams_ma` (Bud Williams) — https://malegislature.gov/Legislators/Profile/170/BLW1.jpg — source: https://malegislature.gov/Legislators/Profile/BLW1
+- `wong_ma` (Donald Wong) — https://malegislature.gov/Legislators/Profile/170/DHW1.jpg — source: https://malegislature.gov/Legislators/Profile/DHW1
+- `worrell_ma` (Christopher Worrell) — https://malegislature.gov/Legislators/Profile/170/CJW1.jpg — source: https://malegislature.gov/Legislators/Profile/CJW1
+- `xiarhos_ma` (Steven Xiarhos) — https://malegislature.gov/Legislators/Profile/170/SGX1.jpg — source: https://malegislature.gov/Legislators/Profile/SGX1
+- `zlotnik_ma` (Jonathan Zlotnik) — https://malegislature.gov/Legislators/Profile/170/JDZ1.jpg — source: https://malegislature.gov/Legislators/Profile/JDZ1
+
+**North Carolina**
+
+- `abe_jones_nc` (Abe Jones) — https://www.ncleg.gov/Members/MemberImage/H/780/Low — source: https://www.ncleg.gov/Members/Biography/H/780
+- `adams_nc` (Jay Adams) — https://www.ncleg.gov/Members/MemberImage/H/697/Low — source: https://www.ncleg.gov/Members/Biography/H/697
+- `adcock_nc` (Gale Adcock) — https://www.ncleg.gov/Members/MemberImage/S/436/Low — source: https://www.ncleg.gov/Members/Biography/S/436
+- `ager_nc` (Eric Ager) — https://www.ncleg.gov/Members/MemberImage/H/819/Low — source: https://www.ncleg.gov/Members/Biography/H/819
+- `alexander_nc` (W. Ted Alexander) — https://www.ncleg.gov/Members/MemberImage/S/416/Low — source: https://www.ncleg.gov/Members/Biography/S/416
+- `almond_nc` (Jonathan L. Almond) — https://www.ncleg.gov/Members/MemberImage/H/843/Low — source: https://www.ncleg.gov/Members/Biography/H/843
+- `alston_nc` (Vernetta Alston) — https://www.ncleg.gov/Members/MemberImage/H/765/Low — source: https://www.ncleg.gov/Members/Biography/H/765
+- `applewhite_nc` (Val Applewhite) — https://www.ncleg.gov/Members/MemberImage/S/440/Low — source: https://www.ncleg.gov/Members/Biography/S/440
+- `arp_nc` (Dean Arp) — https://www.ncleg.gov/Members/MemberImage/H/640/Low — source: https://www.ncleg.gov/Members/Biography/H/640
+- `baker_nc` (Amber M. Baker) — https://www.ncleg.gov/Members/MemberImage/H/782/Low — source: https://www.ncleg.gov/Members/Biography/H/782
+- `ball_nc` (Cynthia Ball) — https://www.ncleg.gov/Members/MemberImage/H/711/Low — source: https://www.ncleg.gov/Members/Biography/H/711
+- `barnes_nc` (Lisa S. Barnes) — https://www.ncleg.gov/Members/MemberImage/S/427/Low — source: https://www.ncleg.gov/Members/Biography/S/427
+- `belk_nc` (Mary Belk) — https://www.ncleg.gov/Members/MemberImage/H/713/Low — source: https://www.ncleg.gov/Members/Biography/H/713
+- `bell_nc` (John R. Bell, IV) — https://www.ncleg.gov/Members/MemberImage/H/661/Low — source: https://www.ncleg.gov/Members/Biography/H/661
+- `biggs_nc` (Brian Biggs) — https://www.ncleg.gov/Members/MemberImage/H/793/Low — source: https://www.ncleg.gov/Members/Biography/H/793
+- `blackwell_nc` (Hugh Blackwell) — https://www.ncleg.gov/Members/MemberImage/H/580/Low — source: https://www.ncleg.gov/Members/Biography/H/580
+- `blue_nc` (Dan Blue) — https://www.ncleg.gov/Members/MemberImage/S/268/Low — source: https://www.ncleg.gov/Members/Biography/S/268
+- `blust_nc` (John M. Blust) — https://www.ncleg.gov/Members/MemberImage/H/234/Low — source: https://www.ncleg.gov/Members/Biography/H/234
+- `bradley_nc` (Woodson Bradley) — https://www.ncleg.gov/Members/MemberImage/S/454/Low — source: https://www.ncleg.gov/Members/Biography/S/454
+- `branson_nc` (Alan Branson) — https://www.ncleg.gov/Members/MemberImage/H/821/Low — source: https://www.ncleg.gov/Members/Biography/H/821
+- `brenden_jones_nc` (Brenden H. Jones) — https://www.ncleg.gov/Members/MemberImage/H/723/Low — source: https://www.ncleg.gov/Members/Biography/H/723
+- `brent_jackson_nc` (Brent Jackson) — https://www.ncleg.gov/Members/MemberImage/S/281/Low — source: https://www.ncleg.gov/Members/Biography/S/281
+- `brinson_nc` (Bob Brinson) — https://www.ncleg.gov/Members/MemberImage/S/448/Low — source: https://www.ncleg.gov/Members/Biography/S/448
+- `brisson_nc` (William D. Brisson) — https://www.ncleg.gov/Members/MemberImage/H/558/Low — source: https://www.ncleg.gov/Members/Biography/H/558
+- `britt_nc` (Danny Earl Britt, Jr.) — https://www.ncleg.gov/Members/MemberImage/S/399/Low — source: https://www.ncleg.gov/Members/Biography/S/399
+- `brody_nc` (Mark Brody) — https://www.ncleg.gov/Members/MemberImage/H/663/Low — source: https://www.ncleg.gov/Members/Biography/H/663
+- `buansi_nc` (Allen Buansi) — https://www.ncleg.gov/Members/MemberImage/H/790/Low — source: https://www.ncleg.gov/Members/Biography/H/790
+- `budd_nc` (Laura Budd) — https://www.ncleg.gov/Members/MemberImage/H/796/Low — source: https://www.ncleg.gov/Members/Biography/H/796
+- `burgin_nc` (Jim Burgin) — https://www.ncleg.gov/Members/MemberImage/S/412/Low — source: https://www.ncleg.gov/Members/Biography/S/412
+- `butler_nc` (Deb Butler) — https://www.ncleg.gov/Members/MemberImage/H/730/Low — source: https://www.ncleg.gov/Members/Biography/H/730
+- `cairns_nc` (Celeste C. Cairns) — https://www.ncleg.gov/Members/MemberImage/H/797/Low — source: https://www.ncleg.gov/Members/Biography/H/797
+- `campbell_nc` (Grant L. Campbell) — https://www.ncleg.gov/Members/MemberImage/H/830/Low — source: https://www.ncleg.gov/Members/Biography/H/830
+- `carney_nc` (Becky Carney) — https://www.ncleg.gov/Members/MemberImage/H/322/Low — source: https://www.ncleg.gov/Members/Biography/H/322
+- `carson_smith_nc` (Carson Smith) — https://www.ncleg.gov/Members/MemberImage/H/755/Low — source: https://www.ncleg.gov/Members/Biography/H/755
+- `carver_nc` (Todd Carver) — https://www.ncleg.gov/Members/MemberImage/H/842/Low — source: https://www.ncleg.gov/Members/Biography/H/842
+- `cervania_nc` (Maria Cervania) — https://www.ncleg.gov/Members/MemberImage/H/798/Low — source: https://www.ncleg.gov/Members/Biography/H/798
+- `charles_smith_nc` (Charles Smith) — https://www.ncleg.gov/Members/MemberImage/H/813/Low — source: https://www.ncleg.gov/Members/Biography/H/813
+- `chaudhuri_nc` (Jay J. Chaudhuri) — https://www.ncleg.gov/Members/MemberImage/S/395/Low — source: https://www.ncleg.gov/Members/Biography/S/395
+- `chesser_nc` (Allen Chesser) — https://www.ncleg.gov/Members/MemberImage/H/799/Low — source: https://www.ncleg.gov/Members/Biography/H/799
+- `chitlik_nc` (Sophia Chitlik) — https://www.ncleg.gov/Members/MemberImage/S/452/Low — source: https://www.ncleg.gov/Members/Biography/S/452
+- `clark_nc` (Tracy Clark) — https://www.ncleg.gov/Members/MemberImage/H/822/Low — source: https://www.ncleg.gov/Members/Biography/H/822
+- `cohn_nc` (Bryan Cohn) — https://www.ncleg.gov/Members/MemberImage/H/827/Low — source: https://www.ncleg.gov/Members/Biography/H/827
+- `colvin_nc` (Mike Colvin) — https://www.ncleg.gov/Members/MemberImage/H/831/Low — source: https://www.ncleg.gov/Members/Biography/H/831
+- `cook_nc` (Amanda P. Cook) — https://www.ncleg.gov/Members/MemberImage/H/1002/Low — source: https://www.ncleg.gov/Members/Biography/H/1002
+- `corbin_nc` (Kevin Corbin) — https://www.ncleg.gov/Members/MemberImage/S/433/Low — source: https://www.ncleg.gov/Members/Biography/S/433
+- `cotham_nc` (Tricia Ann Cotham) — https://www.ncleg.gov/Members/MemberImage/H/817/Low — source: https://www.ncleg.gov/Members/Biography/H/817
+- `craven_nc` (David W. Craven, Jr.) — https://www.ncleg.gov/Members/MemberImage/S/423/Low — source: https://www.ncleg.gov/Members/Biography/S/423
+- `crawford_nc` (Sarah Crawford) — https://www.ncleg.gov/Members/MemberImage/H/800/Low — source: https://www.ncleg.gov/Members/Biography/H/800
+- `cunningham_nc` (Carla D. Cunningham) — https://www.ncleg.gov/Members/MemberImage/H/642/Low — source: https://www.ncleg.gov/Members/Biography/H/642
+- `dahle_nc` (Allison A. Dahle) — https://www.ncleg.gov/Members/MemberImage/H/740/Low — source: https://www.ncleg.gov/Members/Biography/H/740
+- `dana_jones_nc` (Dana Jones) — https://www.ncleg.gov/Members/MemberImage/S/449/Low — source: https://www.ncleg.gov/Members/Biography/S/449
+- `daniel_nc` (Warren Daniel) — https://www.ncleg.gov/Members/MemberImage/S/295/Low — source: https://www.ncleg.gov/Members/Biography/S/295
+- `davis_nc` (Ted Davis, Jr.) — https://www.ncleg.gov/Members/MemberImage/H/637/Low — source: https://www.ncleg.gov/Members/Biography/H/637
+- `dew_nc` (Aisha O. Dew) — https://www.ncleg.gov/Members/MemberImage/H/836/Low — source: https://www.ncleg.gov/Members/Biography/H/836
+- `dixon_nc` (Jimmy Dixon) — https://www.ncleg.gov/Members/MemberImage/H/613/Low — source: https://www.ncleg.gov/Members/Biography/H/613
+- `echevarria_nc` (Brian Echevarria) — https://www.ncleg.gov/Members/MemberImage/H/828/Low — source: https://www.ncleg.gov/Members/Biography/H/828
+- `eddins_nc` (Blair Eddins) — https://www.ncleg.gov/Members/MemberImage/H/825/Low — source: https://www.ncleg.gov/Members/Biography/H/825
+- `fatmi_nc` (Haseeb Fatmi) — https://www.ncleg.gov/Members/MemberImage/S/1002/Low — source: https://www.ncleg.gov/Members/Biography/S/1002
+- `ferguson_nc` (Anna Ferguson) — https://www.ncleg.gov/Members/MemberImage/H/1003/Low — source: https://www.ncleg.gov/Members/Biography/H/1003
+- `ford_nc` (Carl Ford) — https://www.ncleg.gov/Members/MemberImage/S/410/Low — source: https://www.ncleg.gov/Members/Biography/S/410
+- `gable_nc` (Wyatt Gable) — https://www.ncleg.gov/Members/MemberImage/H/837/Low — source: https://www.ncleg.gov/Members/Biography/H/837
+- `galey_nc` (Amy S. Galey) — https://www.ncleg.gov/Members/MemberImage/S/429/Low — source: https://www.ncleg.gov/Members/Biography/S/429
+- `garland_pierce_nc` (Garland E. Pierce) — https://www.ncleg.gov/Members/MemberImage/H/497/Low — source: https://www.ncleg.gov/Members/Biography/H/497
+- `garrett_nc` (Michael Garrett) — https://www.ncleg.gov/Members/MemberImage/S/414/Low — source: https://www.ncleg.gov/Members/Biography/S/414
+- `garson_nc` (Jonah Garson) — https://www.ncleg.gov/Members/MemberImage/S/1001/Low — source: https://www.ncleg.gov/Members/Biography/S/1001
+- `gillespie_nc` (Karl E. Gillespie) — https://www.ncleg.gov/Members/MemberImage/H/771/Low — source: https://www.ncleg.gov/Members/Biography/H/771
+- `gloristine_brown_nc` (Gloristine Brown) — https://www.ncleg.gov/Members/MemberImage/H/794/Low — source: https://www.ncleg.gov/Members/Biography/H/794
+- `goodwin_nc` (Edward C. Goodwin) — https://www.ncleg.gov/Members/MemberImage/H/744/Low — source: https://www.ncleg.gov/Members/Biography/H/744
+- `grafstein_nc` (Lisa Grafstein) — https://www.ncleg.gov/Members/MemberImage/S/439/Low — source: https://www.ncleg.gov/Members/Biography/S/439
+- `greene_nc` (Dudley Greene) — https://www.ncleg.gov/Members/MemberImage/H/777/Low — source: https://www.ncleg.gov/Members/Biography/H/777
+- `greenfield_nc` (Julia Greenfield) — https://www.ncleg.gov/Members/MemberImage/H/829/Low — source: https://www.ncleg.gov/Members/Biography/H/829
+- `haefen_nc` (Julie von Haefen) — https://www.ncleg.gov/Members/MemberImage/H/758/Low — source: https://www.ncleg.gov/Members/Biography/H/758
+- `harrison_nc` (Pricey Harrison) — https://www.ncleg.gov/Members/MemberImage/H/504/Low — source: https://www.ncleg.gov/Members/Biography/H/504
+- `hastings_nc` (Kelly E. Hastings) — https://www.ncleg.gov/Members/MemberImage/H/618/Low — source: https://www.ncleg.gov/Members/Biography/H/618
+- `hawkins_nc` (Zack Hawkins) — https://www.ncleg.gov/Members/MemberImage/H/742/Low — source: https://www.ncleg.gov/Members/Biography/H/742
+- `helfrich_nc` (Beth Helfrich) — https://www.ncleg.gov/Members/MemberImage/H/832/Low — source: https://www.ncleg.gov/Members/Biography/H/832
+- `hollo_nc` (Mark Hollo) — https://www.ncleg.gov/Members/MemberImage/S/450/Low — source: https://www.ncleg.gov/Members/Biography/S/450
+- `howard_nc` (Julia C. Howard) — https://www.ncleg.gov/Members/MemberImage/H/53/Low — source: https://www.ncleg.gov/Members/Biography/H/53
+- `humphrey_nc` (Chris Humphrey) — https://www.ncleg.gov/Members/MemberImage/H/747/Low — source: https://www.ncleg.gov/Members/Biography/H/747
+- `huneycutt_nc` (Cody Huneycutt) — https://www.ncleg.gov/Members/MemberImage/H/833/Low — source: https://www.ncleg.gov/Members/Biography/H/833
+- `iler_nc` (Frank Iler) — https://www.ncleg.gov/Members/MemberImage/H/598/Low — source: https://www.ncleg.gov/Members/Biography/H/598
+- `jarvis_nc` (Steve Jarvis) — https://www.ncleg.gov/Members/MemberImage/S/430/Low — source: https://www.ncleg.gov/Members/Biography/S/430
+- `jeffers_nc` (B. Ray Jeffers) — https://www.ncleg.gov/Members/MemberImage/H/805/Low — source: https://www.ncleg.gov/Members/Biography/H/805
+- `johnson_hostler_nc` (Monika Johnson-Hostler) — https://www.ncleg.gov/Members/MemberImage/H/834/Low — source: https://www.ncleg.gov/Members/Biography/H/834
+- `kandie_smith_nc` (Kandie D. Smith) — https://www.ncleg.gov/Members/MemberImage/S/447/Low — source: https://www.ncleg.gov/Members/Biography/S/447
+- `kanika_brown_nc` (Kanika Brown) — https://www.ncleg.gov/Members/MemberImage/H/795/Low — source: https://www.ncleg.gov/Members/Biography/H/795
+- `kidwell_nc` (Keith Kidwell) — https://www.ncleg.gov/Members/MemberImage/H/749/Low — source: https://www.ncleg.gov/Members/Biography/H/749
+- `kiger_nc` (Dan Kiger) — https://www.ncleg.gov/Members/MemberImage/H/1004/Low — source: https://www.ncleg.gov/Members/Biography/H/1004
+- `kyle_hall_nc` (Kyle Hall) — https://www.ncleg.gov/Members/MemberImage/H/704/Low — source: https://www.ncleg.gov/Members/Biography/H/704
+- `lambeth_nc` (Donny Lambeth) — https://www.ncleg.gov/Members/MemberImage/H/646/Low — source: https://www.ncleg.gov/Members/Biography/H/646
+- `lazzara_nc` (Michael A. Lazzara) — https://www.ncleg.gov/Members/MemberImage/S/426/Low — source: https://www.ncleg.gov/Members/Biography/S/426
+- `liu_nc` (Ya Liu) — https://www.ncleg.gov/Members/MemberImage/H/806/Low — source: https://www.ncleg.gov/Members/Biography/H/806
+- `loftis_nc` (Donnie Loftis) — https://www.ncleg.gov/Members/MemberImage/H/788/Low — source: https://www.ncleg.gov/Members/Biography/H/788
+- `lofton_nc` (Brandon Lofton) — https://www.ncleg.gov/Members/MemberImage/H/751/Low — source: https://www.ncleg.gov/Members/Biography/H/751
+- `logan_nc` (Carolyn G. Logan) — https://www.ncleg.gov/Members/MemberImage/H/750/Low — source: https://www.ncleg.gov/Members/Biography/H/750
+- `longest_nc` (Tim Longest) — https://www.ncleg.gov/Members/MemberImage/H/818/Low — source: https://www.ncleg.gov/Members/Biography/H/818
+- `lopez_nc` (Jordan Lopez) — https://www.ncleg.gov/Members/MemberImage/H/835/Low — source: https://www.ncleg.gov/Members/Biography/H/835
+- `lowe_nc` (Paul A. Lowe, Jr.) — https://www.ncleg.gov/Members/MemberImage/S/394/Low — source: https://www.ncleg.gov/Members/Biography/S/394
+- `lowery_nc` (John L. Lowery) — https://www.ncleg.gov/Members/MemberImage/H/1001/Low — source: https://www.ncleg.gov/Members/Biography/H/1001
+- `majeed_nc` (Nasif Majeed) — https://www.ncleg.gov/Members/MemberImage/H/752/Low — source: https://www.ncleg.gov/Members/Biography/H/752
+- `mayfield_nc` (Julie Mayfield) — https://www.ncleg.gov/Members/MemberImage/S/432/Low — source: https://www.ncleg.gov/Members/Biography/S/432
+- `mcinnis_nc` (Tom McInnis) — https://www.ncleg.gov/Members/MemberImage/S/389/Low — source: https://www.ncleg.gov/Members/Biography/S/389
+- `mcneely_nc` (Jeffrey C. McNeely) — https://www.ncleg.gov/Members/MemberImage/H/761/Low — source: https://www.ncleg.gov/Members/Biography/H/761
+- `measmer_nc` (Chris Measmer) — https://www.ncleg.gov/Members/MemberImage/S/455/Low — source: https://www.ncleg.gov/Members/Biography/S/455
+- `miller_nc` (Charles W. Miller) — https://www.ncleg.gov/Members/MemberImage/H/778/Low — source: https://www.ncleg.gov/Members/Biography/H/778
+- `moffitt_nc` (Timothy D. Moffitt) — https://www.ncleg.gov/Members/MemberImage/S/438/Low — source: https://www.ncleg.gov/Members/Biography/S/438
+- `mohammed_nc` (Mujtaba A. Mohammed) — https://www.ncleg.gov/Members/MemberImage/S/417/Low — source: https://www.ncleg.gov/Members/Biography/S/417
+- `morey_nc` (Marcia Morey) — https://www.ncleg.gov/Members/MemberImage/H/732/Low — source: https://www.ncleg.gov/Members/Biography/H/732
+- `moss_nc` (Ben T. Moss, Jr.) — https://www.ncleg.gov/Members/MemberImage/H/784/Low — source: https://www.ncleg.gov/Members/Biography/H/784
+- `murdock_nc` (Natalie S. Murdock) — https://www.ncleg.gov/Members/MemberImage/S/422/Low — source: https://www.ncleg.gov/Members/Biography/S/422
+- `neal_jackson_nc` (Neal Jackson) — https://www.ncleg.gov/Members/MemberImage/H/804/Low — source: https://www.ncleg.gov/Members/Biography/H/804
+- `newton_nc` (Buck Newton) — https://www.ncleg.gov/Members/MemberImage/S/443/Low — source: https://www.ncleg.gov/Members/Biography/S/443
+- `overcash_nc` (Brad Overcash) — https://www.ncleg.gov/Members/MemberImage/S/444/Low — source: https://www.ncleg.gov/Members/Biography/S/444
+- `pare_nc` (Erin Paré) — https://www.ncleg.gov/Members/MemberImage/H/770/Low — source: https://www.ncleg.gov/Members/Biography/H/770
+- `penny_nc` (Howard Penny, Jr.) — https://www.ncleg.gov/Members/MemberImage/H/768/Low — source: https://www.ncleg.gov/Members/Biography/H/768
+- `phd_nc` (Frances Jackson, PhD) — https://www.ncleg.gov/Members/MemberImage/H/803/Low — source: https://www.ncleg.gov/Members/Biography/H/803
+- `pickett_nc` (Ray Pickett) — https://www.ncleg.gov/Members/MemberImage/H/772/Low — source: https://www.ncleg.gov/Members/Biography/H/772
+- `pike_nc` (Joseph Pike) — https://www.ncleg.gov/Members/MemberImage/H/808/Low — source: https://www.ncleg.gov/Members/Biography/H/808
+- `pittman_nc` (Dante Pittman) — https://www.ncleg.gov/Members/MemberImage/H/839/Low — source: https://www.ncleg.gov/Members/Biography/H/839
+- `pless_nc` (Mark Pless) — https://www.ncleg.gov/Members/MemberImage/H/773/Low — source: https://www.ncleg.gov/Members/Biography/H/773
+- `potts_nc` (Larry W. Potts) — https://www.ncleg.gov/Members/MemberImage/H/724/Low — source: https://www.ncleg.gov/Members/Biography/H/724
+- `prather_nc` (Lindsey Prather) — https://www.ncleg.gov/Members/MemberImage/H/809/Low — source: https://www.ncleg.gov/Members/Biography/H/809
+- `price_nc` (Renée A. Price) — https://www.ncleg.gov/Members/MemberImage/H/810/Low — source: https://www.ncleg.gov/Members/Biography/H/810
+- `pyrtle_nc` (A. Reece Pyrtle, Jr.) — https://www.ncleg.gov/Members/MemberImage/H/787/Low — source: https://www.ncleg.gov/Members/Biography/H/787
+- `quick_nc` (Amos L. Quick, III) — https://www.ncleg.gov/Members/MemberImage/H/725/Low — source: https://www.ncleg.gov/Members/Biography/H/725
+- `rabon_nc` (Bill Rabon) — https://www.ncleg.gov/Members/MemberImage/S/303/Low — source: https://www.ncleg.gov/Members/Biography/S/303
+- `reeder_nc` (Timothy Reeder) — https://www.ncleg.gov/Members/MemberImage/H/811/Low — source: https://www.ncleg.gov/Members/Biography/H/811
+- `reives_nc` (Robert T. Reives, II) — https://www.ncleg.gov/Members/MemberImage/H/684/Low — source: https://www.ncleg.gov/Members/Biography/H/684
+- `rhyne_nc` (Heather H. Rhyne) — https://www.ncleg.gov/Members/MemberImage/H/823/Low — source: https://www.ncleg.gov/Members/Biography/H/823
+- `riddell_nc` (Dennis Riddell) — https://www.ncleg.gov/Members/MemberImage/H/665/Low — source: https://www.ncleg.gov/Members/Biography/H/665
+- `roberson_nc` (James Roberson) — https://www.ncleg.gov/Members/MemberImage/H/786/Low — source: https://www.ncleg.gov/Members/Biography/H/786
+- `robinson_nc` (Gladys A. Robinson) — https://www.ncleg.gov/Members/MemberImage/S/364/Low — source: https://www.ncleg.gov/Members/Biography/S/364
+- `rodney_pierce_nc` (Rodney D. Pierce) — https://www.ncleg.gov/Members/MemberImage/H/838/Low — source: https://www.ncleg.gov/Members/Biography/H/838
+- `ross_nc` (Stephen M. Ross) — https://www.ncleg.gov/Members/MemberImage/H/812/Low — source: https://www.ncleg.gov/Members/Biography/H/812
+- `rubin_nc` (Phil Rubin) — https://www.ncleg.gov/Members/MemberImage/H/844/Low — source: https://www.ncleg.gov/Members/Biography/H/844
+- `salvador_nc` (DeAndrea Salvador) — https://www.ncleg.gov/Members/MemberImage/S/431/Low — source: https://www.ncleg.gov/Members/Biography/S/431
+- `sanderson_nc` (Norman W. Sanderson) — https://www.ncleg.gov/Members/MemberImage/S/375/Low — source: https://www.ncleg.gov/Members/Biography/S/375
+- `sauls_nc` (John Sauls) — https://www.ncleg.gov/Members/MemberImage/H/393/Low — source: https://www.ncleg.gov/Members/Biography/H/393
+- `sawrey_nc` (Benton G. Sawrey) — https://www.ncleg.gov/Members/MemberImage/S/445/Low — source: https://www.ncleg.gov/Members/Biography/S/445
+- `sawyer_nc` (Vickie Sawyer) — https://www.ncleg.gov/Members/MemberImage/S/405/Low — source: https://www.ncleg.gov/Members/Biography/S/405
+- `schietzelt_nc` (Mike Schietzelt) — https://www.ncleg.gov/Members/MemberImage/H/840/Low — source: https://www.ncleg.gov/Members/Biography/H/840
+- `scott_nc` (Paul Scott) — https://www.ncleg.gov/Members/MemberImage/H/841/Low — source: https://www.ncleg.gov/Members/Biography/H/841
+- `settle_nc` (Eddie D. Settle) — https://www.ncleg.gov/Members/MemberImage/S/446/Low — source: https://www.ncleg.gov/Members/Biography/S/446
+- `setzer_nc` (Mitchell S. Setzer) — https://www.ncleg.gov/Members/MemberImage/H/149/Low — source: https://www.ncleg.gov/Members/Biography/H/149
+- `shepard_nc` (Phil Shepard) — https://www.ncleg.gov/Members/MemberImage/H/628/Low — source: https://www.ncleg.gov/Members/Biography/H/628
+- `strickland_nc` (Larry C. Strickland) — https://www.ncleg.gov/Members/MemberImage/H/727/Low — source: https://www.ncleg.gov/Members/Biography/H/727
+- `terry_brown_nc` (Terry M. Brown Jr.) — https://www.ncleg.gov/Members/MemberImage/H/783/Low — source: https://www.ncleg.gov/Members/Biography/H/783
+- `theodros_nc` (Caleb Theodros) — https://www.ncleg.gov/Members/MemberImage/S/451/Low — source: https://www.ncleg.gov/Members/Biography/S/451
+- `tillett_nc` (Jerry Tillett) — https://www.ncleg.gov/Members/MemberImage/S/1003/Low — source: https://www.ncleg.gov/Members/Biography/S/1003
+- `todd_johnson_nc` (Todd Johnson) — https://www.ncleg.gov/Members/MemberImage/S/406/Low — source: https://www.ncleg.gov/Members/Biography/S/406
+- `torbett_nc` (John A. Torbett) — https://www.ncleg.gov/Members/MemberImage/H/606/Low — source: https://www.ncleg.gov/Members/Biography/H/606
+- `turner_nc` (Brian Turner) — https://www.ncleg.gov/Members/MemberImage/H/696/Low — source: https://www.ncleg.gov/Members/Biography/H/696
+- `tyson_nc` (Steve Tyson) — https://www.ncleg.gov/Members/MemberImage/H/774/Low — source: https://www.ncleg.gov/Members/Biography/H/774
+- `waddell_nc` (Joyce Waddell) — https://www.ncleg.gov/Members/MemberImage/S/393/Low — source: https://www.ncleg.gov/Members/Biography/S/393
+- `ward_nc` (Bill Ward) — https://www.ncleg.gov/Members/MemberImage/H/816/Low — source: https://www.ncleg.gov/Members/Biography/H/816
+- `warren_nc` (Harry Warren) — https://www.ncleg.gov/Members/MemberImage/H/630/Low — source: https://www.ncleg.gov/Members/Biography/H/630
+- `watford_nc` (Sam Watford) — https://www.ncleg.gov/Members/MemberImage/H/687/Low — source: https://www.ncleg.gov/Members/Biography/H/687
+- `wheatley_nc` (Diane Wheatley) — https://www.ncleg.gov/Members/MemberImage/H/785/Low — source: https://www.ncleg.gov/Members/Biography/H/785
+- `white_nc` (Donna McDowell White) — https://www.ncleg.gov/Members/MemberImage/H/728/Low — source: https://www.ncleg.gov/Members/Biography/H/728
+- `willingham_nc` (Shelly Willingham) — https://www.ncleg.gov/Members/MemberImage/H/700/Low — source: https://www.ncleg.gov/Members/Biography/H/700
+- `willis_nc` (David Willis) — https://www.ncleg.gov/Members/MemberImage/H/779/Low — source: https://www.ncleg.gov/Members/Biography/H/779
+- `winslow_nc` (Matthew Winslow) — https://www.ncleg.gov/Members/MemberImage/H/776/Low — source: https://www.ncleg.gov/Members/Biography/H/776
+- `zenger_nc` (Jeff Zenger) — https://www.ncleg.gov/Members/MemberImage/H/775/Low — source: https://www.ncleg.gov/Members/Biography/H/775
+
+**New York**
+
+- `alvarez_ny` (George Alvarez) — https://nyassembly.gov/write/upload/member_files/078/headshot/078.jpg — source: https://nyassembly.gov/mem/George-Alvarez
+- `amato_ny` (Stacey Pheffer Amato) — https://nyassembly.gov/write/upload/member_files/023/headshot/023.jpg — source: https://nyassembly.gov/mem/Stacey-Pheffer-Amato
+- `anderson_ny` (Khaleel M. Anderson) — https://nyassembly.gov/write/upload/member_files/031/headshot/031.jpg — source: https://nyassembly.gov/mem/Khaleel-M-Anderson
+- `andrea_bailey_ny` (Andrea K. Bailey) — https://nyassembly.gov/write/upload/member_files/133/headshot/133.jpg — source: https://nyassembly.gov/mem/Andrea-K-Bailey
+- `angelino_ny` (Joe Angelino) — https://nyassembly.gov/write/upload/member_files/121/headshot/121.jpg — source: https://nyassembly.gov/mem/Joe-Angelino
+- `ari_brown_ny` (Ari Brown) — https://nyassembly.gov/write/upload/member_files/020/headshot/020.jpg — source: https://nyassembly.gov/mem/Ari-Brown
+- `barclay_ny` (William A. Barclay) — https://nyassembly.gov/write/upload/member_files/120/headshot/120.jpg — source: https://nyassembly.gov/mem/William-A-Barclay
+- `barrett_ny` (Didi Barrett) — https://nyassembly.gov/write/upload/member_files/106/headshot/106.jpg — source: https://nyassembly.gov/mem/Didi-Barrett
+- `beephan_ny` (Anil Beephan, Jr.) — https://nyassembly.gov/write/upload/member_files/105/headshot/105.jpg — source: https://nyassembly.gov/mem/Anil-Beephan-Jr
+- `bendett_ny` (Scott Bendett) — https://nyassembly.gov/write/upload/member_files/107/headshot/107.jpg — source: https://nyassembly.gov/mem/Scott-Bendett
+- `benedetto_ny` (Michael Benedetto) — https://nyassembly.gov/write/upload/member_files/082/headshot/082.jpg — source: https://nyassembly.gov/mem/Michael-Benedetto
+- `berger_ny` (Sam Berger) — https://nyassembly.gov/write/upload/member_files/027/headshot/027.jpg — source: https://nyassembly.gov/mem/Sam-Berger
+- `blankenbush_ny` (Ken Blankenbush) — https://nyassembly.gov/write/upload/member_files/117/headshot/117.jpg — source: https://nyassembly.gov/mem/Ken-Blankenbush
+- `blumencranz_ny` (Jake Blumencranz) — https://nyassembly.gov/write/upload/member_files/015/headshot/015.jpg — source: https://nyassembly.gov/mem/Jake-Blumencranz
+- `bologna_ny` (Paul A. Bologna) — https://nyassembly.gov/write/upload/member_files/144/headshot/144.jpg — source: https://nyassembly.gov/mem/Paul-A-Bologna
+- `bores_ny` (Alex Bores) — https://nyassembly.gov/write/upload/member_files/073/headshot/073.jpg — source: https://nyassembly.gov/mem/Alex-Bores
+- `brabenec_ny` (Karl Brabenec) — https://nyassembly.gov/write/upload/member_files/098/headshot/098.jpg — source: https://nyassembly.gov/mem/Karl-Brabenec
+- `braunstein_ny` (Edward C. Braunstein) — https://nyassembly.gov/write/upload/member_files/026/headshot/026.jpg — source: https://nyassembly.gov/mem/Edward-C-Braunstein
+- `bronson_ny` (Harry B. Bronson) — https://nyassembly.gov/write/upload/member_files/138/headshot/138.jpg — source: https://nyassembly.gov/mem/Harry-B-Bronson
+- `brook_krasny_ny` (Alec Brook-Krasny) — https://nyassembly.gov/write/upload/member_files/046/headshot/046.jpg — source: https://nyassembly.gov/mem/Alec-Brook-Krasny
+- `burdick_ny` (Chris Burdick) — https://nyassembly.gov/write/upload/member_files/093/headshot/093.jpg — source: https://nyassembly.gov/mem/Chris-Burdick
+- `burke_ny` (Patrick Burke) — https://nyassembly.gov/write/upload/member_files/142/headshot/142.jpg — source: https://nyassembly.gov/mem/Patrick-Burke
+- `burroughs_ny` (Noah Burroughs) — https://nyassembly.gov/write/upload/member_files/018/headshot/018.jpg — source: https://nyassembly.gov/mem/Noah-Burroughs
+- `buttenschon_ny` (Marianne Buttenschon) — https://nyassembly.gov/write/upload/member_files/119/headshot/119.jpg — source: https://nyassembly.gov/mem/Marianne-Buttenschon
+- `cashman_ny` (Michael S. Cashman) — https://nyassembly.gov/write/upload/member_files/115/headshot/115.jpg — source: https://nyassembly.gov/mem/Michael-S-Cashman
+- `chandler_waterman_ny` (Monique Chandler-Waterman) — https://nyassembly.gov/write/upload/member_files/058/headshot/058.jpg — source: https://nyassembly.gov/mem/Monique-Chandler-Waterman
+- `chang_ny` (Lester Chang) — https://nyassembly.gov/write/upload/member_files/049/headshot/049.jpg — source: https://nyassembly.gov/mem/Lester-Chang
+- `chantel_jackson_ny` (Chantel Jackson) — https://nyassembly.gov/write/upload/member_files/079/headshot/079.jpg — source: https://nyassembly.gov/mem/Chantel-Jackson
+- `chludzinski_ny` (Patrick J. Chludzinski) — https://nyassembly.gov/write/upload/member_files/143/headshot/143.jpg — source: https://nyassembly.gov/mem/Patrick-J-Chludzinski
+- `clark_ny` (Sarah Clark) — https://nyassembly.gov/write/upload/member_files/136/headshot/136.jpg — source: https://nyassembly.gov/mem/Sarah-Clark
+- `colton_ny` (William Colton) — https://nyassembly.gov/write/upload/member_files/047/headshot/047.jpg — source: https://nyassembly.gov/mem/William-Colton
+- `conrad_ny` (William Conrad) — https://nyassembly.gov/write/upload/member_files/140/headshot/140.jpg — source: https://nyassembly.gov/mem/William-Conrad
+- `cook_ny` (Vivian E. Cook) — https://nyassembly.gov/write/upload/member_files/032/headshot/032.jpg — source: https://nyassembly.gov/mem/Vivian-E-Cook
+- `cruz_ny` (Catalina Cruz) — https://nyassembly.gov/write/upload/member_files/039/headshot/039.jpg — source: https://nyassembly.gov/mem/Catalina-Cruz
+- `cunningham_ny` (Brian Cunningham) — https://nyassembly.gov/write/upload/member_files/043/headshot/043.jpg — source: https://nyassembly.gov/mem/Brian-Cunningham
+- `dais_ny` (Landon C. Dais) — https://nyassembly.gov/write/upload/member_files/077/headshot/077.jpg — source: https://nyassembly.gov/mem/Landon-C-Dais
+- `davila_ny` (Maritza Davila) — https://nyassembly.gov/write/upload/member_files/053/headshot/053.jpg — source: https://nyassembly.gov/mem/Maritza-Davila
+- `destefano_ny` (Joe DeStefano) — https://nyassembly.gov/write/upload/member_files/003/headshot/003.jpg — source: https://nyassembly.gov/mem/Joe-DeStefano
+- `dilan_ny` (Erik M. Dilan) — https://nyassembly.gov/write/upload/member_files/054/headshot/054.jpg — source: https://nyassembly.gov/mem/Erik-M-Dilan
+- `dinowitz_ny` (Jeffrey Dinowitz) — https://nyassembly.gov/write/upload/member_files/081/headshot/081.jpg — source: https://nyassembly.gov/mem/Jeffrey-Dinowitz
+- `dipietro_ny` (David DiPietro) — https://nyassembly.gov/write/upload/member_files/147/headshot/147.jpg — source: https://nyassembly.gov/mem/David-DiPietro
+- `durso_ny` (Michael Durso) — https://nyassembly.gov/write/upload/member_files/009/headshot/009.jpg — source: https://nyassembly.gov/mem/Michael-Durso
+- `eachus_ny` (Chris Eachus) — https://nyassembly.gov/write/upload/member_files/099/headshot/099.jpg — source: https://nyassembly.gov/mem/Chris-Eachus
+- `eichenstein_ny` (Simcha Eichenstein) — https://nyassembly.gov/write/upload/member_files/048/headshot/048.jpg — source: https://nyassembly.gov/mem/Simcha-Eichenstein
+- `fall_ny` (Charles D. Fall) — https://nyassembly.gov/write/upload/member_files/061/headshot/061.jpg — source: https://nyassembly.gov/mem/Charles-D-Fall
+- `fitzpatrick_ny` (Michael J. Fitzpatrick) — https://nyassembly.gov/write/upload/member_files/008/headshot/008.jpg — source: https://nyassembly.gov/mem/Michael-J-Fitzpatrick
+- `forrest_ny` (Phara Souffrant Forrest) — https://nyassembly.gov/write/upload/member_files/057/headshot/057.jpg — source: https://nyassembly.gov/mem/Phara-Souffrant-Forrest
+- `friend_ny` (Christopher S. Friend) — https://nyassembly.gov/write/upload/member_files/124/headshot/124.jpg — source: https://nyassembly.gov/mem/Christopher-S-Friend
+- `gallagher_ny` (Emily Gallagher) — https://nyassembly.gov/write/upload/member_files/050/headshot/050.jpg — source: https://nyassembly.gov/mem/Emily-Gallagher
+- `gallahan_ny` (Jeff Gallahan) — https://nyassembly.gov/write/upload/member_files/131/headshot/131.jpg — source: https://nyassembly.gov/mem/Jeff-Gallahan
+- `gandolfo_ny` (Jarett Gandolfo) — https://nyassembly.gov/write/upload/member_files/007/headshot/007.jpg — source: https://nyassembly.gov/mem/Jarett-Gandolfo
+- `gibbs_ny` (Edward Gibbs) — https://nyassembly.gov/write/upload/member_files/068/headshot/068.jpg — source: https://nyassembly.gov/mem/Edward-Gibbs
+- `giglio_ny` (Jodi Giglio) — https://nyassembly.gov/write/upload/member_files/002/headshot/002.jpg — source: https://nyassembly.gov/mem/Jodi-Giglio
+- `glick_ny` (Deborah J. Glick) — https://nyassembly.gov/write/upload/member_files/066/headshot/066.jpg — source: https://nyassembly.gov/mem/Deborah-J-Glick
+- `gonzalez_rojas_ny` (Jessica González-Rojas) — https://nyassembly.gov/write/upload/member_files/034/headshot/034.jpg — source: https://nyassembly.gov/mem/Jessica-Gonzalez-Rojas
+- `gray_ny` (Scott Gray) — https://nyassembly.gov/write/upload/member_files/116/headshot/116.jpg — source: https://nyassembly.gov/mem/Scott-Gray
+- `griffin_ny` (Judy Griffin) — https://nyassembly.gov/write/upload/member_files/021/headshot/021.jpg — source: https://nyassembly.gov/mem/Judy-Griffin
+- `hawley_ny` (Stephen Hawley) — https://nyassembly.gov/write/upload/member_files/139/headshot/139.jpg — source: https://nyassembly.gov/mem/Stephen-Hawley
+- `hermelyn_ny` (Rodneyse Bichotte Hermelyn) — https://nyassembly.gov/write/upload/member_files/042/headshot/042.jpg — source: https://nyassembly.gov/mem/Rodneyse-Bichotte-Hermelyn
+- `hevesi_ny` (Andrew Hevesi) — https://nyassembly.gov/write/upload/member_files/028/headshot/028.jpg — source: https://nyassembly.gov/mem/Andrew-Hevesi
+- `hooks_ny` (Larinda C. Hooks) — https://nyassembly.gov/write/upload/member_files/035/headshot/035.jpg — source: https://nyassembly.gov/mem/Larinda-C-Hooks
+- `hunter_ny` (Pamela J. Hunter) — https://nyassembly.gov/write/upload/member_files/128/headshot/128.jpg — source: https://nyassembly.gov/mem/Pamela-J-Hunter
+- `hyndman_ny` (Alicia Hyndman) — https://nyassembly.gov/write/upload/member_files/029/headshot/029.jpg — source: https://nyassembly.gov/mem/Alicia-Hyndman
+- `jacobson_ny` (Jonathan G. Jacobson) — https://nyassembly.gov/write/upload/member_files/104/headshot/104.jpg — source: https://nyassembly.gov/mem/Jonathan-G-Jacobson
+- `jensen_ny` (Josh Jensen) — https://nyassembly.gov/write/upload/member_files/134/headshot/134.jpg — source: https://nyassembly.gov/mem/Josh-Jensen
+- `jonathan_rivera_ny` (Jonathan Rivera) — https://nyassembly.gov/write/upload/member_files/149/headshot/149.jpg — source: https://nyassembly.gov/mem/Jonathan-Rivera
+- `kassay_ny` (Rebecca Kassay) — https://nyassembly.gov/write/upload/member_files/004/headshot/004.jpg — source: https://nyassembly.gov/mem/Rebecca-Kassay
+- `kay_ny` (Paula Elaine Kay) — https://nyassembly.gov/write/upload/member_files/100/headshot/100.jpg — source: https://nyassembly.gov/mem/Paula-Elaine-Kay
+- `keith_brown_ny` (Keith P. Brown) — https://nyassembly.gov/write/upload/member_files/012/headshot/012.jpg — source: https://nyassembly.gov/mem/Keith-P-Brown
+- `kelles_ny` (Anna R. Kelles) — https://nyassembly.gov/write/upload/member_files/125/headshot/125.jpg — source: https://nyassembly.gov/mem/Anna-R-Kelles
+- `kim_ny` (Ron Kim) — https://nyassembly.gov/write/upload/member_files/040/headshot/040.jpg — source: https://nyassembly.gov/mem/Ron-Kim
+- `lavine_ny` (Charles D. Lavine) — https://nyassembly.gov/write/upload/member_files/013/headshot/013.jpg — source: https://nyassembly.gov/mem/Charles-D-Lavine
+- `lee_ny` (Grace Lee) — https://nyassembly.gov/write/upload/member_files/065/headshot/065.jpg — source: https://nyassembly.gov/mem/Grace-Lee
+- `lemondes_ny` (John Lemondes) — https://nyassembly.gov/write/upload/member_files/126/headshot/126.jpg — source: https://nyassembly.gov/mem/John-Lemondes
+- `levenberg_ny` (Dana Levenberg) — https://nyassembly.gov/write/upload/member_files/095/headshot/095.jpg — source: https://nyassembly.gov/mem/Dana-Levenberg
+- `lucas_ny` (Nikki Lucas) — https://nyassembly.gov/write/upload/member_files/060/headshot/060.jpg — source: https://nyassembly.gov/mem/Nikki-Lucas
+- `lunsford_ny` (Jen Lunsford) — https://nyassembly.gov/write/upload/member_files/135/headshot/135.jpg — source: https://nyassembly.gov/mem/Jen-Lunsford
+- `lupardo_ny` (Donna A. Lupardo) — https://nyassembly.gov/write/upload/member_files/123/headshot/123.jpg — source: https://nyassembly.gov/mem/Donna-A-Lupardo
+- `magnarelli_ny` (William B. Magnarelli) — https://nyassembly.gov/write/upload/member_files/129/headshot/129.jpg — source: https://nyassembly.gov/mem/William-B-Magnarelli
+- `maher_ny` (Brian Maher) — https://nyassembly.gov/write/upload/member_files/101/headshot/101.jpg — source: https://nyassembly.gov/mem/Brian-Maher
+- `manktelow_ny` (Brian Manktelow) — https://nyassembly.gov/write/upload/member_files/130/headshot/130.jpg — source: https://nyassembly.gov/mem/Brian-Manktelow
+- `mcdonald_ny` (John T. McDonald III) — https://nyassembly.gov/write/upload/member_files/108/headshot/108.jpg — source: https://nyassembly.gov/mem/John-T-McDonald-III
+- `mcdonough_ny` (David G. McDonough) — https://nyassembly.gov/write/upload/member_files/014/headshot/014.jpg — source: https://nyassembly.gov/mem/David-G-McDonough
+- `mcmahon_ny` (Karen McMahon) — https://nyassembly.gov/write/upload/member_files/146/headshot/146.jpg — source: https://nyassembly.gov/mem/Karen-McMahon
+- `meeks_ny` (Demond Meeks) — https://nyassembly.gov/write/upload/member_files/137/headshot/137.jpg — source: https://nyassembly.gov/mem/Demond-Meeks
+- `mikulin_ny` (John K. Mikulin) — https://nyassembly.gov/write/upload/member_files/017/headshot/017.jpg — source: https://nyassembly.gov/mem/John-K-Mikulin
+- `miller_ny` (Brian D. Miller) — https://nyassembly.gov/write/upload/member_files/122/headshot/122.jpg — source: https://nyassembly.gov/mem/Brian-D-Miller
+- `mitaynes_ny` (Marcela Mitaynes) — https://nyassembly.gov/write/upload/member_files/051/headshot/051.jpg — source: https://nyassembly.gov/mem/Marcela-Mitaynes
+- `molitor_ny` (Andrew M. Molitor) — https://nyassembly.gov/write/upload/member_files/150/headshot/150.jpg — source: https://nyassembly.gov/mem/Andrew-M-Molitor
+- `moreno_ny` (Diana C. Moreno) — https://nyassembly.gov/write/upload/member_files/036/headshot/036.jpg — source: https://nyassembly.gov/mem/Diana-C-Moreno
+- `morinello_ny` (Angelo J. Morinello) — https://nyassembly.gov/write/upload/member_files/145/headshot/145.jpg — source: https://nyassembly.gov/mem/Angelo-J-Morinello
+- `norber_ny` (Daniel J. Norber) — https://nyassembly.gov/write/upload/member_files/016/headshot/016.jpg — source: https://nyassembly.gov/mem/Daniel-J-Norber
+- `novakhov_ny` (Michael Novakhov) — https://nyassembly.gov/write/upload/member_files/045/headshot/045.jpg — source: https://nyassembly.gov/mem/Michael-Novakhov
+- `opharrow_ny` (Kwani B. O'Pharrow) — https://nyassembly.gov/write/upload/member_files/011/headshot/011.jpg — source: https://nyassembly.gov/mem/Kwani-B-O'Pharrow
+- `otis_ny` (Steven Otis) — https://nyassembly.gov/write/upload/member_files/091/headshot/091.jpg — source: https://nyassembly.gov/mem/Steven-Otis
+- `palmesano_ny` (Philip A. Palmesano) — https://nyassembly.gov/write/upload/member_files/132/headshot/132.jpg — source: https://nyassembly.gov/mem/Philip-A-Palmesano
+- `patrick_carroll_ny` (Patrick J. Carroll) — https://nyassembly.gov/write/upload/member_files/096/headshot/096.jpg — source: https://nyassembly.gov/mem/Patrick-J-Carroll
+- `paulin_ny` (Amy Paulin) — https://nyassembly.gov/write/upload/member_files/088/headshot/088.jpg — source: https://nyassembly.gov/mem/Amy-Paulin
+- `peoples_stokes_ny` (Crystal D. Peoples-Stokes) — https://nyassembly.gov/write/upload/member_files/141/headshot/141.jpg — source: https://nyassembly.gov/mem/Crystal-D-Peoples-Stokes
+- `phil_ramos_ny` (Phil Ramos) — https://nyassembly.gov/write/upload/member_files/006/headshot/006.jpg — source: https://nyassembly.gov/mem/Phil-Ramos
+- `pirozzolo_ny` (Sam Pirozzolo) — https://nyassembly.gov/write/upload/member_files/063/headshot/063.jpg — source: https://nyassembly.gov/mem/Sam-Pirozzolo
+- `powers_ny` (Keith Powers) — https://nyassembly.gov/write/upload/member_files/074/headshot/074.jpg — source: https://nyassembly.gov/mem/Keith-Powers
+- `pretlow_ny` (J. Gary Pretlow) — https://nyassembly.gov/write/upload/member_files/089/headshot/089.jpg — source: https://nyassembly.gov/mem/J-Gary-Pretlow
+- `ra_ny` (Edward P. Ra) — https://nyassembly.gov/write/upload/member_files/019/headshot/019.jpg — source: https://nyassembly.gov/mem/Edward-P-Ra
+- `raga_ny` (Steven Raga) — https://nyassembly.gov/write/upload/member_files/030/headshot/030.jpg — source: https://nyassembly.gov/mem/Steven-Raga
+- `rajkumar_ny` (Jenifer Rajkumar) — https://nyassembly.gov/write/upload/member_files/038/headshot/038.jpg — source: https://nyassembly.gov/mem/Jenifer-Rajkumar
+- `reilly_ny` (Michael Reilly) — https://nyassembly.gov/write/upload/member_files/062/headshot/062.jpg — source: https://nyassembly.gov/mem/Michael-Reilly
+- `reyes_ny` (Karines Reyes) — https://nyassembly.gov/write/upload/member_files/087/headshot/087.jpg — source: https://nyassembly.gov/mem/Karines-Reyes
+- `robert_carroll_ny` (Robert C. Carroll) — https://nyassembly.gov/write/upload/member_files/044/headshot/044.jpg — source: https://nyassembly.gov/mem/Robert-C-Carroll
+- `romero_ny` (Gabriella A. Romero) — https://nyassembly.gov/write/upload/member_files/109/headshot/109.jpg — source: https://nyassembly.gov/mem/Gabriella-A-Romero
+- `rosenthal_ny` (Linda B. Rosenthal) — https://nyassembly.gov/write/upload/member_files/067/headshot/067.jpg — source: https://nyassembly.gov/mem/Linda-B-Rosenthal
+- `rozic_ny` (Nily Rozic) — https://nyassembly.gov/write/upload/member_files/025/headshot/025.jpg — source: https://nyassembly.gov/mem/Nily-Rozic
+- `santabarbara_ny` (Angelo Santabarbara) — https://nyassembly.gov/write/upload/member_files/111/headshot/111.jpg — source: https://nyassembly.gov/mem/Angelo-Santabarbara
+- `santos_ny` (Manny De Los Santos) — https://nyassembly.gov/write/upload/member_files/072/headshot/072.jpg — source: https://nyassembly.gov/mem/Manny-De-Los-Santos
+- `schiavoni_ny` (Tommy John Schiavoni) — https://nyassembly.gov/write/upload/member_files/001/headshot/001.jpg — source: https://nyassembly.gov/mem/Tommy-John-Schiavoni
+- `seawright_ny` (Rebecca A. Seawright) — https://nyassembly.gov/write/upload/member_files/076/headshot/076.jpg — source: https://nyassembly.gov/mem/Rebecca-A-Seawright
+- `sempolinski_ny` (Joe Sempolinski) — https://nyassembly.gov/write/upload/member_files/148/headshot/148.jpg — source: https://nyassembly.gov/mem/Joe-Sempolinski
+- `septimo_ny` (Amanda Septimo) — https://nyassembly.gov/write/upload/member_files/084/headshot/084.jpg — source: https://nyassembly.gov/mem/Amanda-Septimo
+- `shimsky_ny` (MaryJane Shimsky) — https://nyassembly.gov/write/upload/member_files/092/headshot/092.jpg — source: https://nyassembly.gov/mem/MaryJane-Shimsky
+- `shrestha_ny` (Sarahana Shrestha) — https://nyassembly.gov/write/upload/member_files/103/headshot/103.jpg — source: https://nyassembly.gov/mem/Sarahana-Shrestha
+- `simon_ny` (Jo Anne Simon) — https://nyassembly.gov/write/upload/member_files/052/headshot/052.jpg — source: https://nyassembly.gov/mem/Jo-Anne-Simon
+- `simone_ny` (Tony Simone) — https://nyassembly.gov/write/upload/member_files/075/headshot/075.jpg — source: https://nyassembly.gov/mem/Tony-Simone
+- `simpson_ny` (Matthew Simpson) — https://nyassembly.gov/write/upload/member_files/114/headshot/114.jpg — source: https://nyassembly.gov/mem/Matthew-Simpson
+- `slater_ny` (Matt Slater) — https://nyassembly.gov/write/upload/member_files/094/headshot/094.jpg — source: https://nyassembly.gov/mem/Matt-Slater
+- `smith_ny` (Doug Smith) — https://nyassembly.gov/write/upload/member_files/005/headshot/005.jpg — source: https://nyassembly.gov/mem/Doug-Smith
+- `smullen_ny` (Robert Smullen) — https://nyassembly.gov/write/upload/member_files/118/headshot/118.jpg — source: https://nyassembly.gov/mem/Robert-Smullen
+- `solages_ny` (Michaelle C. Solages) — https://nyassembly.gov/write/upload/member_files/022/headshot/022.jpg — source: https://nyassembly.gov/mem/Michaelle-C-Solages
+- `steck_ny` (Phil Steck) — https://nyassembly.gov/write/upload/member_files/110/headshot/110.jpg — source: https://nyassembly.gov/mem/Phil-Steck
+- `stern_ny` (Steve Stern) — https://nyassembly.gov/write/upload/member_files/010/headshot/010.jpg — source: https://nyassembly.gov/mem/Steve-Stern
+- `stirpe_ny` (Al Stirpe) — https://nyassembly.gov/write/upload/member_files/127/headshot/127.jpg — source: https://nyassembly.gov/mem/Al-Stirpe
+- `tague_ny` (Chris Tague) — https://nyassembly.gov/write/upload/member_files/102/headshot/102.jpg — source: https://nyassembly.gov/mem/Chris-Tague
+- `tannousis_ny` (Michael Tannousis) — https://nyassembly.gov/write/upload/member_files/064/headshot/064.jpg — source: https://nyassembly.gov/mem/Michael-Tannousis
+- `tapia_ny` (Yudelka Tapia) — https://nyassembly.gov/write/upload/member_files/086/headshot/086.jpg — source: https://nyassembly.gov/mem/Yudelka-Tapia
+- `taylor_ny` (Al Taylor) — https://nyassembly.gov/write/upload/member_files/071/headshot/071.jpg — source: https://nyassembly.gov/mem/Al-Taylor
+- `torres_ny` (Emérita Torres) — https://nyassembly.gov/write/upload/member_files/085/headshot/085.jpg — source: https://nyassembly.gov/mem/Emerita-Torres
+- `vanel_ny` (Clyde Vanel) — https://nyassembly.gov/write/upload/member_files/033/headshot/033.jpg — source: https://nyassembly.gov/mem/Clyde-Vanel
+- `walker_ny` (Latrice M. Walker) — https://nyassembly.gov/write/upload/member_files/055/headshot/055.jpg — source: https://nyassembly.gov/mem/Latrice-M-Walker
+- `walsh_ny` (Mary Beth Walsh) — https://nyassembly.gov/write/upload/member_files/112/headshot/112.jpg — source: https://nyassembly.gov/mem/Mary-Beth-Walsh
+- `weprin_ny` (David I. Weprin) — https://nyassembly.gov/write/upload/member_files/024/headshot/024.jpg — source: https://nyassembly.gov/mem/David-I-Weprin
+- `wieder_ny` (Aron Wieder) — https://nyassembly.gov/write/upload/member_files/097/headshot/097.jpg — source: https://nyassembly.gov/mem/Aron-Wieder
+- `williams_ny` (Jaime R. Williams) — https://nyassembly.gov/write/upload/member_files/059/headshot/059.jpg — source: https://nyassembly.gov/mem/Jaime-R-Williams
+- `woerner_ny` (Carrie Woerner) — https://nyassembly.gov/write/upload/member_files/113/headshot/113.jpg — source: https://nyassembly.gov/mem/Carrie-Woerner
+- `wright_ny` (Jordan J.G. Wright) — https://nyassembly.gov/write/upload/member_files/070/headshot/070.jpg — source: https://nyassembly.gov/mem/Jordan-J.G-Wright
+- `yeger_ny` (Kalman Yeger) — https://nyassembly.gov/write/upload/member_files/041/headshot/041.jpg — source: https://nyassembly.gov/mem/Kalman-Yeger
+- `zaccaro_ny` (John Zaccaro, Jr.) — https://nyassembly.gov/write/upload/member_files/080/headshot/080.jpg — source: https://nyassembly.gov/mem/John-Zaccaro-Jr
+- `zinerman_ny` (Stefani Zinerman) — https://nyassembly.gov/write/upload/member_files/056/headshot/056.jpg — source: https://nyassembly.gov/mem/Stefani-Zinerman
+
+**Minnesota**
+
+- `acomb_mn` (Patty Acomb) — https://www.house.mn.gov/hinfo/memberimgls94/45B.gif — source: https://www.house.mn.gov/members/profile/15513
+- `agbaje_mn` (Esther Agbaje) — https://www.house.mn.gov/hinfo/memberimgls94/59B.gif — source: https://www.house.mn.gov/members/profile/15551
+- `allen_mn` (Keith Allen) — https://www.house.mn.gov/hinfo/memberimgls94/19A.gif — source: https://www.house.mn.gov/members/profile/15627
+- `altendorf_mn` (Pam Altendorf) — https://www.house.mn.gov/hinfo/memberimgls94/20A.gif — source: https://www.house.mn.gov/members/profile/15602
+- `anderson_mn` (Paul Anderson) — https://www.house.mn.gov/hinfo/memberimgls94/12A.gif — source: https://www.house.mn.gov/members/profile/15301
+- `andrew_myers_mn` (Andrew Myers) — https://www.house.mn.gov/hinfo/memberimgls94/45A.gif — source: https://www.house.mn.gov/members/profile/15618
+- `backer_mn` (Jeff Backer) — https://www.house.mn.gov/hinfo/memberimgls94/09A.gif — source: https://www.house.mn.gov/members/profile/15428
+- `bahner_mn` (Kristin Bahner) — https://www.house.mn.gov/hinfo/memberimgls94/37B.gif — source: https://www.house.mn.gov/members/profile/15505
+- `bakeberg_mn` (Ben Bakeberg) — https://www.house.mn.gov/hinfo/memberimgls94/54B.gif — source: https://www.house.mn.gov/members/profile/15569
+- `baker_mn` (Dave Baker) — https://www.house.mn.gov/hinfo/memberimgls94/16B.gif — source: https://www.house.mn.gov/members/profile/15429
+- `bennett_mn` (Peggy Bennett) — https://www.house.mn.gov/hinfo/memberimgls94/23A.gif — source: https://www.house.mn.gov/members/profile/15430
+- `berg_mn` (Kaela Berg) — https://www.house.mn.gov/hinfo/memberimgls94/55B.gif — source: https://www.house.mn.gov/members/profile/15550
+- `bierman_mn` (Robert Bierman) — https://www.house.mn.gov/hinfo/memberimgls94/56A.gif — source: https://www.house.mn.gov/members/profile/15526
+- `bliss_mn` (Matt Bliss) — https://www.house.mn.gov/hinfo/memberimgls94/02B.gif — source: https://www.house.mn.gov/members/profile/15458
+- `buck_mn` (Shelley Buck) — https://www.house.mn.gov/hinfo/memberimgls94/47A.gif — source: https://www.house.mn.gov/members/profile/15655
+- `burkel_mn` (John Burkel) — https://www.house.mn.gov/hinfo/memberimgls94/01A.gif — source: https://www.house.mn.gov/members/profile/15538
+- `carroll_mn` (Ned Carroll) — https://www.house.mn.gov/hinfo/memberimgls94/42A.gif — source: https://www.house.mn.gov/members/profile/15617
+- `cha_mn` (Ethan Cha) — https://www.house.mn.gov/hinfo/memberimgls94/47B.gif — source: https://www.house.mn.gov/members/profile/15621
+- `clardy_mn` (Mary Clardy) — https://www.house.mn.gov/hinfo/memberimgls94/53A.gif — source: https://www.house.mn.gov/members/profile/15568
+- `coulter_mn` (Nathan Coulter) — https://www.house.mn.gov/hinfo/memberimgls94/51B.gif — source: https://www.house.mn.gov/members/profile/15567
+- `curran_mn` (Brion Curran) — https://www.house.mn.gov/hinfo/memberimgls94/36B.gif — source: https://www.house.mn.gov/members/profile/15614
+- `davids_mn` (Greg Davids) — https://www.house.mn.gov/hinfo/memberimgls94/26B.gif — source: https://www.house.mn.gov/members/profile/10123
+- `davis_mn` (Ben Davis) — https://www.house.mn.gov/hinfo/memberimgls94/06A.gif — source: https://www.house.mn.gov/members/profile/15594
+- `dippel_mn` (Tom Dippel) — https://www.house.mn.gov/hinfo/memberimgls94/41B.gif — source: https://www.house.mn.gov/members/profile/15628
+- `dotseth_mn` (Jeff Dotseth) — https://www.house.mn.gov/hinfo/memberimgls94/11A.gif — source: https://www.house.mn.gov/members/profile/15598
+- `duran_mn` (Bidal Duran) — https://www.house.mn.gov/hinfo/memberimgls94/02A.gif — source: https://www.house.mn.gov/members/profile/15629
+- `elkins_mn` (Steve Elkins) — https://www.house.mn.gov/hinfo/memberimgls94/50B.gif — source: https://www.house.mn.gov/members/profile/15517
+- `engen_mn` (Elliott Engen) — https://www.house.mn.gov/hinfo/memberimgls94/36A.gif — source: https://www.house.mn.gov/members/profile/15613
+- `erica_schwartz_mn` (Erica Schwartz) — https://www.house.mn.gov/hinfo/memberimgls94/18A.gif — source: https://www.house.mn.gov/members/profile/15644
+- `falconer_mn` (Alex Falconer) — https://www.house.mn.gov/hinfo/memberimgls94/49A.gif — source: https://www.house.mn.gov/members/profile/15630
+- `feist_mn` (Sandra Feist) — https://www.house.mn.gov/hinfo/memberimgls94/39B.gif — source: https://www.house.mn.gov/members/profile/15547
+- `finke_mn` (Leigh Finke) — https://www.house.mn.gov/hinfo/memberimgls94/66A.gif — source: https://www.house.mn.gov/members/profile/15575
+- `fischer_mn` (Peter Fischer) — https://www.house.mn.gov/hinfo/memberimgls94/44A.gif — source: https://www.house.mn.gov/members/profile/15396
+- `fogelman_mn` (Marj Fogelman) — https://www.house.mn.gov/hinfo/memberimgls94/21B.gif — source: https://www.house.mn.gov/members/profile/15604
+- `franson_mn` (Mary Franson) — https://www.house.mn.gov/hinfo/memberimgls94/12B.gif — source: https://www.house.mn.gov/members/profile/15347
+- `frazier_mn` (Cedrick Frazier) — https://www.house.mn.gov/hinfo/memberimgls94/43A.gif — source: https://www.house.mn.gov/members/profile/15548
+- `frederick_mn` (Luke Frederick) — https://www.house.mn.gov/hinfo/memberimgls94/18B.gif — source: https://www.house.mn.gov/members/profile/15542
+- `freiberg_mn` (Mike Freiberg) — https://www.house.mn.gov/hinfo/memberimgls94/43B.gif — source: https://www.house.mn.gov/members/profile/15398
+- `fue_lee_mn` (Fue Lee) — https://www.house.mn.gov/hinfo/memberimgls94/59A.gif — source: https://www.house.mn.gov/members/profile/15468
+- `gander_mn` (Steve Gander) — https://www.house.mn.gov/hinfo/memberimgls94/01B.gif — source: https://www.house.mn.gov/members/profile/15631
+- `gillman_mn` (Dawn Gillman) — https://www.house.mn.gov/hinfo/memberimgls94/17A.gif — source: https://www.house.mn.gov/members/profile/15600
+- `gomez_mn` (Aisha Gomez) — https://www.house.mn.gov/hinfo/memberimgls94/62A.gif — source: https://www.house.mn.gov/members/profile/15531
+- `gordon_mn` (Jimmy Gordon) — https://www.house.mn.gov/hinfo/memberimgls94/28A.gif — source: https://www.house.mn.gov/members/profile/15632
+- `gottfried_mn` (David Gottfried) — https://www.house.mn.gov/hinfo/memberimgls94/40B.gif — source: https://www.house.mn.gov/members/profile/15650
+- `greene_mn` (Julie Greene) — https://www.house.mn.gov/hinfo/memberimgls94/50A.gif — source: https://www.house.mn.gov/members/profile/15633
+- `greenman_mn` (Emma Greenman) — https://www.house.mn.gov/hinfo/memberimgls94/63B.gif — source: https://www.house.mn.gov/members/profile/15552
+- `hansen_mn` (Rick Hansen) — https://www.house.mn.gov/hinfo/memberimgls94/53B.gif — source: https://www.house.mn.gov/members/profile/12282
+- `hanson_mn` (Jess Hanson) — https://www.house.mn.gov/hinfo/memberimgls94/55A.gif — source: https://www.house.mn.gov/members/profile/15563
+- `harder_mn` (Bobbie Harder) — https://www.house.mn.gov/hinfo/memberimgls94/17B.gif — source: https://www.house.mn.gov/members/profile/15601
+- `heintzeman_mn` (Josh Heintzeman) — https://www.house.mn.gov/hinfo/memberimgls94/06B.gif — source: https://www.house.mn.gov/members/profile/15435
+- `hicks_mn` (Kim Hicks) — https://www.house.mn.gov/hinfo/memberimgls94/25A.gif — source: https://www.house.mn.gov/members/profile/15605
+- `hill_mn` (Josiah Hill) — https://www.house.mn.gov/hinfo/memberimgls94/33B.gif — source: https://www.house.mn.gov/members/profile/15611
+- `hiltsley_mn` (Huldah Hiltsley) — https://www.house.mn.gov/hinfo/memberimgls94/38A.gif — source: https://www.house.mn.gov/members/profile/15634
+- `hollins_mn` (Athena Hollins) — https://www.house.mn.gov/hinfo/memberimgls94/66B.gif — source: https://www.house.mn.gov/members/profile/15553
+- `hudson_mn` (Walter Hudson) — https://www.house.mn.gov/hinfo/memberimgls94/30A.gif — source: https://www.house.mn.gov/members/profile/15607
+- `huot_mn` (John Huot) — https://www.house.mn.gov/hinfo/memberimgls94/56B.gif — source: https://www.house.mn.gov/members/profile/15527
+- `hussein_mn` (Samakab Hussein) — https://www.house.mn.gov/hinfo/memberimgls94/65A.gif — source: https://www.house.mn.gov/members/profile/15573
+- `igo_mn` (Spencer Igo) — https://www.house.mn.gov/hinfo/memberimgls94/07A.gif — source: https://www.house.mn.gov/members/profile/15540
+- `jacob_mn` (Steve Jacob) — https://www.house.mn.gov/hinfo/memberimgls94/20B.gif — source: https://www.house.mn.gov/members/profile/15603
+- `johnson_mn` (Pete Johnson) — https://www.house.mn.gov/hinfo/memberimgls94/08A.gif — source: https://www.house.mn.gov/members/profile/15636
+- `jones_mn` (Katie Jones) — https://www.house.mn.gov/hinfo/memberimgls94/61A.gif — source: https://www.house.mn.gov/members/profile/15638
+- `jordan_mn` (Sydney Jordan) — https://www.house.mn.gov/hinfo/memberimgls94/60A.gif — source: https://www.house.mn.gov/members/profile/15535
+- `joy_mn` (Jim Joy) — https://www.house.mn.gov/hinfo/memberimgls94/04B.gif — source: https://www.house.mn.gov/members/profile/15591
+- `keeler_mn` (Heather Keeler) — https://www.house.mn.gov/hinfo/memberimgls94/04A.gif — source: https://www.house.mn.gov/members/profile/15539
+- `klevorn_mn` (Ginny Klevorn) — https://www.house.mn.gov/hinfo/memberimgls94/42B.gif — source: https://www.house.mn.gov/members/profile/15512
+- `knudsen_mn` (Krista Knudsen) — https://www.house.mn.gov/hinfo/memberimgls94/05A.gif — source: https://www.house.mn.gov/members/profile/15592
+- `koegel_mn` (Erin Koegel) — https://www.house.mn.gov/hinfo/memberimgls94/39A.gif — source: https://www.house.mn.gov/members/profile/15465
+- `kotyza_witthuhn_mn` (Carlie Kotyza-Witthuhn) — https://www.house.mn.gov/hinfo/memberimgls94/49B.gif — source: https://www.house.mn.gov/members/profile/15515
+- `kozlowski_mn` (Liish Kozlowski) — https://www.house.mn.gov/hinfo/memberimgls94/08B.gif — source: https://www.house.mn.gov/members/profile/15595
+- `koznick_mn` (Jon Koznick) — https://www.house.mn.gov/hinfo/memberimgls94/57A.gif — source: https://www.house.mn.gov/members/profile/15436
+- `kraft_mn` (Larry Kraft) — https://www.house.mn.gov/hinfo/memberimgls94/46A.gif — source: https://www.house.mn.gov/members/profile/15619
+- `kresha_mn` (Ron Kresha) — https://www.house.mn.gov/hinfo/memberimgls94/10A.gif — source: https://www.house.mn.gov/members/profile/15404
+- `lawrence_mn` (Bryan Lawrence) — https://www.house.mn.gov/hinfo/memberimgls94/27B.gif — source: https://www.house.mn.gov/members/profile/15626
+- `lee_mn` (Xp Lee) — https://www.house.mn.gov/hinfo/memberimgls94/34B.gif — source: https://www.house.mn.gov/members/profile/15652
+- `liebling_mn` (Tina Liebling) — https://www.house.mn.gov/hinfo/memberimgls94/24B.gif — source: https://www.house.mn.gov/members/profile/12268
+- `lillie_mn` (Leon Lillie) — https://www.house.mn.gov/hinfo/memberimgls94/44B.gif — source: https://www.house.mn.gov/members/profile/12269
+- `liz_lee_mn` (Liz Lee) — https://www.house.mn.gov/hinfo/memberimgls94/67A.gif — source: https://www.house.mn.gov/members/profile/15576
+- `long_mn` (Jamie Long) — https://www.house.mn.gov/hinfo/memberimgls94/61B.gif — source: https://www.house.mn.gov/members/profile/15529
+- `luger_nikolai_mn` (Meg Luger-Nikolai) — https://www.house.mn.gov/hinfo/memberimgls94/64A.gif — source: https://www.house.mn.gov/members/profile/15654
+- `mahamoud_mn` (Anquam Mahamoud) — https://www.house.mn.gov/hinfo/memberimgls94/62B.gif — source: https://www.house.mn.gov/members/profile/15639
+- `mcdonald_mn` (Joe McDonald) — https://www.house.mn.gov/hinfo/memberimgls94/29A.gif — source: https://www.house.mn.gov/members/profile/15360
+- `mekeland_mn` (Shane Mekeland) — https://www.house.mn.gov/hinfo/memberimgls94/27A.gif — source: https://www.house.mn.gov/members/profile/15500
+- `moller_mn` (Kelly Moller) — https://www.house.mn.gov/hinfo/memberimgls94/40A.gif — source: https://www.house.mn.gov/members/profile/15511
+- `murphy_mn` (Tom Murphy) — https://www.house.mn.gov/hinfo/memberimgls94/09B.gif — source: https://www.house.mn.gov/members/profile/15596
+- `nadeau_mn` (Danny Nadeau) — https://www.house.mn.gov/hinfo/memberimgls94/34A.gif — source: https://www.house.mn.gov/members/profile/15612
+- `nash_mn` (Jim Nash) — https://www.house.mn.gov/hinfo/memberimgls94/48A.gif — source: https://www.house.mn.gov/members/profile/15441
+- `nelson_mn` (Nathan Nelson) — https://www.house.mn.gov/hinfo/memberimgls94/11B.gif — source: https://www.house.mn.gov/members/profile/15534
+- `niska_mn` (Harry Niska) — https://www.house.mn.gov/hinfo/memberimgls94/31A.gif — source: https://www.house.mn.gov/members/profile/15608
+- `nolan_west_mn` (Nolan West) — https://www.house.mn.gov/hinfo/memberimgls94/32A.gif — source: https://www.house.mn.gov/members/profile/15476
+- `noor_mn` (Mohamud Noor) — https://www.house.mn.gov/hinfo/memberimgls94/60B.gif — source: https://www.house.mn.gov/members/profile/15528
+- `norris_mn` (Matt Norris) — https://www.house.mn.gov/hinfo/memberimgls94/32B.gif — source: https://www.house.mn.gov/members/profile/15609
+- `novotny_mn` (Paul Novotny) — https://www.house.mn.gov/hinfo/memberimgls94/30B.gif — source: https://www.house.mn.gov/members/profile/15536
+- `o_driscoll_mn` (Tim O'Driscoll) — https://www.house.mn.gov/hinfo/memberimgls94/13B.gif — source: https://www.house.mn.gov/members/profile/15364
+- `olson_mn` (Bjorn Olson) — https://www.house.mn.gov/hinfo/memberimgls94/22A.gif — source: https://www.house.mn.gov/members/profile/15544
+- `patti_anderson_mn` (Patti Anderson) — https://www.house.mn.gov/hinfo/memberimgls94/33A.gif — source: https://www.house.mn.gov/members/profile/15610
+- `perez_vega_mn` (María Isa Pérez-Vega) — https://www.house.mn.gov/hinfo/memberimgls94/65B.gif — source: https://www.house.mn.gov/members/profile/15574
+- `perryman_mn` (Bernie Perryman) — https://www.house.mn.gov/hinfo/memberimgls94/14A.gif — source: https://www.house.mn.gov/members/profile/15599
+- `pinto_mn` (Dave Pinto) — https://www.house.mn.gov/hinfo/memberimgls94/64B.gif — source: https://www.house.mn.gov/members/profile/15444
+- `pursell_mn` (Kristi Pursell) — https://www.house.mn.gov/hinfo/memberimgls94/58A.gif — source: https://www.house.mn.gov/members/profile/15571
+- `quam_mn` (Duane Quam) — https://www.house.mn.gov/hinfo/memberimgls94/24A.gif — source: https://www.house.mn.gov/members/profile/15366
+- `rarick_mn` (Marion Rarick) — https://www.house.mn.gov/hinfo/memberimgls94/29B.gif — source: https://www.house.mn.gov/members/profile/15409
+- `rehm_mn` (Lucy Rehm) — https://www.house.mn.gov/hinfo/memberimgls94/48B.gif — source: https://www.house.mn.gov/members/profile/15622
+- `rehrauer_mn` (Kari Rehrauer) — https://www.house.mn.gov/hinfo/memberimgls94/35B.gif — source: https://www.house.mn.gov/members/profile/15640
+- `reyer_mn` (Liz Reyer) — https://www.house.mn.gov/hinfo/memberimgls94/52A.gif — source: https://www.house.mn.gov/members/profile/15549
+- `roach_mn` (Drew Roach) — https://www.house.mn.gov/hinfo/memberimgls94/58B.gif — source: https://www.house.mn.gov/members/profile/15642
+- `robbins_mn` (Kristin Robbins) — https://www.house.mn.gov/hinfo/memberimgls94/37A.gif — source: https://www.house.mn.gov/members/profile/15504
+- `rymer_mn` (Max Rymer) — https://www.house.mn.gov/hinfo/memberimgls94/28B.gif — source: https://www.house.mn.gov/members/profile/15643
+- `schomacker_mn` (Joe Schomacker) — https://www.house.mn.gov/hinfo/memberimgls94/21A.gif — source: https://www.house.mn.gov/members/profile/15367
+- `schultz_mn` (Isaac Schultz) — https://www.house.mn.gov/hinfo/memberimgls94/10B.gif — source: https://www.house.mn.gov/members/profile/15597
+- `scott_mn` (Peggy Scott) — https://www.house.mn.gov/hinfo/memberimgls94/31B.gif — source: https://www.house.mn.gov/members/profile/15314
+- `sencer_mura_mn` (Samantha Sencer-Mura) — https://www.house.mn.gov/hinfo/memberimgls94/63A.gif — source: https://www.house.mn.gov/members/profile/15572
+- `sexton_mn` (Tom Sexton) — https://www.house.mn.gov/hinfo/memberimgls94/19B.gif — source: https://www.house.mn.gov/members/profile/15645
+- `skraba_mn` (Roger Skraba) — https://www.house.mn.gov/hinfo/memberimgls94/03A.gif — source: https://www.house.mn.gov/members/profile/15623
+- `smith_mn` (Andy Smith) — https://www.house.mn.gov/hinfo/memberimgls94/25B.gif — source: https://www.house.mn.gov/members/profile/15606
+- `stephenson_mn` (Zack Stephenson) — https://www.house.mn.gov/hinfo/memberimgls94/35A.gif — source: https://www.house.mn.gov/members/profile/15507
+- `stier_mn` (Terry Stier) — https://www.house.mn.gov/hinfo/memberimgls94/22B.gif — source: https://www.house.mn.gov/members/profile/15646
+- `swedzinski_mn` (Chris Swedzinski) — https://www.house.mn.gov/hinfo/memberimgls94/15A.gif — source: https://www.house.mn.gov/members/profile/15369
+- `tabke_mn` (Brad Tabke) — https://www.house.mn.gov/hinfo/memberimgls94/54A.gif — source: https://www.house.mn.gov/members/profile/15523
+- `torkelson_mn` (Paul Torkelson) — https://www.house.mn.gov/hinfo/memberimgls94/15B.gif — source: https://www.house.mn.gov/members/profile/15304
+- `van_binsbergen_mn` (Scott Van Binsbergen) — https://www.house.mn.gov/hinfo/memberimgls94/16A.gif — source: https://www.house.mn.gov/members/profile/15647
+- `vang_mn` (Samantha Vang) — https://www.house.mn.gov/hinfo/memberimgls94/38B.gif — source: https://www.house.mn.gov/members/profile/15510
+- `virnig_mn` (Bianca Virnig) — https://www.house.mn.gov/hinfo/memberimgls94/52B.gif — source: https://www.house.mn.gov/members/profile/15625
+- `warwas_mn` (Cal Warwas) — https://www.house.mn.gov/hinfo/memberimgls94/07B.gif — source: https://www.house.mn.gov/members/profile/15648
+- `wayne_johnson_mn` (Wayne Johnson) — https://www.house.mn.gov/hinfo/memberimgls94/41A.gif — source: https://www.house.mn.gov/members/profile/15637
+- `wiener_mn` (Mike Wiener) — https://www.house.mn.gov/hinfo/memberimgls94/05B.gif — source: https://www.house.mn.gov/members/profile/15593
+- `witte_mn` (Jeff Witte) — https://www.house.mn.gov/hinfo/memberimgls94/57B.gif — source: https://www.house.mn.gov/members/profile/15570
+- `wolgamott_mn` (Dan Wolgamott) — https://www.house.mn.gov/hinfo/memberimgls94/14B.gif — source: https://www.house.mn.gov/members/profile/15499
+- `xiong_mn` (Jay Xiong) — https://www.house.mn.gov/hinfo/memberimgls94/67B.gif — source: https://www.house.mn.gov/members/profile/15533
+- `youakim_mn` (Cheryl Youakim) — https://www.house.mn.gov/hinfo/memberimgls94/46B.gif — source: https://www.house.mn.gov/members/profile/15450
+- `zeleznikar_mn` (Natalie Zeleznikar) — https://www.house.mn.gov/hinfo/memberimgls94/03B.gif — source: https://www.house.mn.gov/members/profile/15624
+
+**Missouri**
+
+- `amato_mo` (Phil Amato) — https://images.house.mo.gov/MemberPhoto.aspx?id=2378 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=113
+- `anderson_mo` (Marlon Anderson) — https://images.house.mo.gov/MemberPhoto.aspx?id=2276 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=076
+- `angela_mosley_mo` (Angela Mosley) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Mosley13.jpg — source: https://www.senate.mo.gov/Senators/Member?id=20
+- `aune_mo` (Ashley Aune) — https://images.house.mo.gov/MemberPhoto.aspx?id=2210 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=014
+- `banderman_mo` (Brad Banderman) — https://images.house.mo.gov/MemberPhoto.aspx?id=2379 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=119
+- `barnes_mo` (Donna Barnes) — https://images.house.mo.gov/MemberPhoto.aspx?id=2486 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=028
+- `bean_mo` (Jason Bean) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Bean25.jpg — source: https://www.senate.mo.gov/Senators/Member?id=2
+- `ben_brown_mo` (Ben Brown) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Brown26.jpg — source: https://www.senate.mo.gov/Senators/Member?id=271
+- `bernskoetter_mo` (Mike Bernskoetter) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Bernskoetter06.jpg — source: https://www.senate.mo.gov/Senators/Member?id=4
+- `boggs_mo` (Mitch Boggs) — https://images.house.mo.gov/MemberPhoto.aspx?id=2241 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=157
+- `boykin_mo` (Stephanie Boykin) — https://images.house.mo.gov/MemberPhoto.aspx?id=2500 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=070
+- `boyko_mo` (Mark Boyko) — https://images.house.mo.gov/MemberPhoto.aspx?id=2477 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=090
+- `brian_williams_mo` (Brian Williams) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Williams14.jpg — source: https://www.senate.mo.gov/Senators/Member?id=34
+- `burger_mo` (Jamie Burger) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Burger27.jpg — source: https://www.senate.mo.gov/Senators/Member?id=6376
+- `burton_mo` (Michael Burton) — https://images.house.mo.gov/MemberPhoto.aspx?id=2225 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=092
+- `bush_mo` (Gregg Bush) — https://images.house.mo.gov/MemberPhoto.aspx?id=2492 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=050
+- `carter_mo` (Jill Carter) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Carter32.jpg — source: https://www.senate.mo.gov/Senators/Member?id=273
+- `caton_mo` (Carolyn Caton) — https://images.house.mo.gov/MemberPhoto.aspx?id=2488 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=033
+- `cecelie_williams_mo` (Cecelie Williams) — https://images.house.mo.gov/MemberPhoto.aspx?id=2515 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=111
+- `chanel_mosley_mo` (Chanel Mosley) — https://images.house.mo.gov/MemberPhoto.aspx?id=2502 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=075
+- `chappell_mo` (Darin Chappell) — https://images.house.mo.gov/MemberPhoto.aspx?id=2362 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=137
+- `cierpiot_mo` (Mike Cierpiot) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Cierpiot08.jpg — source: https://www.senate.mo.gov/Senators/Member?id=8
+- `collins_mo` (Kimberly-Ann Collins) — https://images.house.mo.gov/MemberPhoto.aspx?id=2277 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=077
+- `cook_mo` (Bennie Cook) — https://images.house.mo.gov/MemberPhoto.aspx?id=2235 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=143
+- `costlow_mo` (Mike Costlow) — https://images.house.mo.gov/MemberPhoto.aspx?id=2514 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=108
+- `crawford_mo` (Sandy Crawford) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/crawford28.jpg — source: https://www.senate.mo.gov/Senators/Member?id=9
+- `cupps_mo` (Scott Cupps) — https://images.house.mo.gov/MemberPhoto.aspx?id=2172 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=158
+- `david_gregory_mo` (David Gregory) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Gregory15.jpg — source: https://www.senate.mo.gov/Senators/Member?id=6371
+- `david_smith_mo` (David Tyson Smith) — https://images.house.mo.gov/MemberPhoto.aspx?id=2290 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=046
+- `davidson_mo` (Bishop Davidson) — https://images.house.mo.gov/MemberPhoto.aspx?id=2230 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=130
+- `dean_mo` (Jeremy Dean) — https://images.house.mo.gov/MemberPhoto.aspx?id=2521 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=132
+- `del_taylor_mo` (Del Taylor) — https://images.house.mo.gov/MemberPhoto.aspx?id=2400 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=084
+- `diehl_mo` (Dane Diehl) — https://images.house.mo.gov/MemberPhoto.aspx?id=2370 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=125
+- `dolan_mo` (David Dolan) — https://images.house.mo.gov/MemberPhoto.aspx?id=2526 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=148
+- `doll_mo` (Jo Doll) — https://images.house.mo.gov/MemberPhoto.aspx?id=2224 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=091
+- `douglas_mo` (Melissa Douglas) — https://images.house.mo.gov/MemberPhoto.aspx?id=2485 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=027
+- `durnell_mo` (Lisa Durnell) — https://images.house.mo.gov/MemberPhoto.aspx?id=2529 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=154
+- `ealy_mo` (Anthony Ealy) — https://images.house.mo.gov/MemberPhoto.aspx?id=2384 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=036
+- `elliott_mo` (Keith Elliott) — https://images.house.mo.gov/MemberPhoto.aspx?id=2528 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=153
+- `farnan_mo` (Jeff Farnan) — https://images.house.mo.gov/MemberPhoto.aspx?id=2354 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=001
+- `fountain_henderson_mo` (Yolonda Fountain Henderson) — https://images.house.mo.gov/MemberPhoto.aspx?id=2385 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=085
+- `fuchs_mo` (Elizabeth Fuchs) — https://images.house.mo.gov/MemberPhoto.aspx?id=2504 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=080
+- `gallick_mo` (Sherri Gallick) — https://images.house.mo.gov/MemberPhoto.aspx?id=2359 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=062
+- `gragg_mo` (Jamie Ray Gragg) — https://images.house.mo.gov/MemberPhoto.aspx?id=2386 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=140
+- `hales_mo` (Jeff Hales) — https://images.house.mo.gov/MemberPhoto.aspx?id=2507 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=086
+- `haley_mo` (Willard Haley) — https://images.house.mo.gov/MemberPhoto.aspx?id=2221 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=058
+- `hausman_mo` (Wendy L. Hausman) — https://images.house.mo.gov/MemberPhoto.aspx?id=2360 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=065
+- `hein_mo` (Stephanie Hein) — https://images.house.mo.gov/MemberPhoto.aspx?id=2363 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=136
+- `henderson_mo` (Mike Henderson) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Henderson03.jpg — source: https://www.senate.mo.gov/Senators/Member?id=6368
+- `hewkin_mo` (John Hewkin) — https://images.house.mo.gov/MemberPhoto.aspx?id=2518 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=120
+- `hinman_mo` (Dave Hinman) — https://images.house.mo.gov/MemberPhoto.aspx?id=2357 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=103
+- `holly_jones_mo` (Holly Jones) — https://images.house.mo.gov/MemberPhoto.aspx?id=2388 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=088
+- `hough_mo` (Lincoln Hough) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Hough30.jpg — source: https://www.senate.mo.gov/Senators/Member?id=15
+- `hruza_mo` (George Hruza) — https://images.house.mo.gov/MemberPhoto.aspx?id=2509 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=089
+- `hudson_mo` (Brad Hudson) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Hudson33.jpg — source: https://www.senate.mo.gov/Senators/Member?id=6377
+- `hurlbert_mo` (Josh Hurlbert) — https://images.house.mo.gov/MemberPhoto.aspx?id=2242 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=008
+- `irwin_mo` (Bill Irwin) — https://images.house.mo.gov/MemberPhoto.aspx?id=2495 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=055
+- `jacobs_mo` (Martin Jacobs) — https://images.house.mo.gov/MemberPhoto.aspx?id=2489 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=038
+- `jamison_mo` (Ken Jamison) — https://images.house.mo.gov/MemberPhoto.aspx?id=2479 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=015
+- `jobe_mo` (Will Jobe) — https://images.house.mo.gov/MemberPhoto.aspx?id=2482 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=021
+- `jordan_mo` (Steve Jordan) — https://images.house.mo.gov/MemberPhoto.aspx?id=2527 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=151
+- `justin_brown_mo` (Justin Brown) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Brown16.jpg — source: https://www.senate.mo.gov/Senators/Member?id=6
+- `justus_mo` (Doyle Justus) — https://images.house.mo.gov/MemberPhoto.aspx?id=2364 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=041
+- `kalberloh_mo` (Jim Kalberloh) — https://images.house.mo.gov/MemberPhoto.aspx?id=2229 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=126
+- `kem_smith_mo` (Kem Smith) — https://images.house.mo.gov/MemberPhoto.aspx?id=2498 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=068
+- `kimble_mo` (Nick Kimble) — https://images.house.mo.gov/MemberPhoto.aspx?id=2505 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=082
+- `kurtis_gregory_mo` (Kurtis Gregory) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Gregory21.jpg — source: https://www.senate.mo.gov/Senators/Member?id=6374
+- `laubinger_mo` (Becky Laubinger) — https://images.house.mo.gov/MemberPhoto.aspx?id=2517 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=117
+- `loy_mo` (Cathy Jo Loy) — https://images.house.mo.gov/MemberPhoto.aspx?id=2531 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=163
+- `lucas_mo` (Bill Lucas) — https://images.house.mo.gov/MemberPhoto.aspx?id=2516 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=115
+- `mansur_mo` (Pattie Mansur) — https://images.house.mo.gov/MemberPhoto.aspx?id=2483 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=025
+- `marla_smith_mo` (Marla Smith) — https://images.house.mo.gov/MemberPhoto.aspx?id=2501 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=074
+- `martin_mo` (John Martin) — https://images.house.mo.gov/MemberPhoto.aspx?id=2491 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=044
+- `mary_coleman_mo` (Mary Elizabeth Coleman) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/coleman22.jpg — source: https://www.senate.mo.gov/Senators/Member?id=272
+- `matthiesen_mo` (Mark Matthiesen) — https://images.house.mo.gov/MemberPhoto.aspx?id=1937 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=107
+- `may_mo` (Karla May) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/May04.jpg — source: https://www.senate.mo.gov/Senators/Member?id=18
+- `mccreery_mo` (Tracy McCreery) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/McCreery24.jpg — source: https://www.senate.mo.gov/Senators/Member?id=277
+- `meirath_mo` (Mark Meirath) — https://images.house.mo.gov/MemberPhoto.aspx?id=2490 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=039
+- `miller_mo` (Scott Miller) — https://images.house.mo.gov/MemberPhoto.aspx?id=2499 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=069
+- `moon_mo` (Mike Moon) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Moon29.jpg — source: https://www.senate.mo.gov/Senators/Member?id=19
+- `murray_mo` (Marty Joe Murray) — https://images.house.mo.gov/MemberPhoto.aspx?id=2503 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=078
+- `myers_mo` (Jeff Myers) — https://images.house.mo.gov/MemberPhoto.aspx?id=2392 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=042
+- `nicola_mo` (Joe Nicola) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Nicola11.jpg — source: https://www.senate.mo.gov/Senators/Member?id=6370
+- `nurrenbern_mo` (Maggie Nurrenbern) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Nurrenbern17.jpg — source: https://www.senate.mo.gov/Senators/Member?id=6372
+- `overcast_mo` (Matthew Overcast) — https://images.house.mo.gov/MemberPhoto.aspx?id=2530 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=155
+- `owen_mo` (Bill Owen) — https://images.house.mo.gov/MemberPhoto.aspx?id=2231 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=131
+- `parker_mo` (Cameron Parker) — https://images.house.mo.gov/MemberPhoto.aspx?id=2393 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=150
+- `patty_lewis_mo` (Patty Lewis) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Lewis07.jpg — source: https://www.senate.mo.gov/Senators/Member?id=6369
+- `perkins_mo` (Chad Perkins) — https://images.house.mo.gov/MemberPhoto.aspx?id=2207 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=040
+- `peters_mo` (Tara Peters) — https://images.house.mo.gov/MemberPhoto.aspx?id=2394 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=122
+- `phelps_mo` (Brandon Phelps) — https://images.house.mo.gov/MemberPhoto.aspx?id=2494 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=054
+- `plank_mo` (Adrian Plank) — https://images.house.mo.gov/MemberPhoto.aspx?id=2395 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=047
+- `price_mo` (Tiffany Price) — https://images.house.mo.gov/MemberPhoto.aspx?id=2484 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=026
+- `reed_mo` (Ray Reed) — https://images.house.mo.gov/MemberPhoto.aspx?id=2506 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=083
+- `riley_mo` (Alex Riley) — https://images.house.mo.gov/MemberPhoto.aspx?id=2232 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=134
+- `rush_mo` (Tonya Rush) — https://images.house.mo.gov/MemberPhoto.aspx?id=2497 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=067
+- `rusty_black_mo` (Rusty Black) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Black12.jpg — source: https://www.senate.mo.gov/Senators/Member?id=270
+- `sassmann_mo` (Bruce Sassmann) — https://images.house.mo.gov/MemberPhoto.aspx?id=2222 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=061
+- `schmidt_mo` (Melissa Schmidt) — https://images.house.mo.gov/MemberPhoto.aspx?id=2523 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=141
+- `schnelting_mo` (Adam Schnelting) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Schnelting23.jpg — source: https://www.senate.mo.gov/Senators/Member?id=6375
+- `schroer_mo` (Nick Schroer) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Schroer02.jpg — source: https://www.senate.mo.gov/Senators/Member?id=276
+- `schulte_mo` (Jim Schulte) — https://images.house.mo.gov/MemberPhoto.aspx?id=2397 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=049
+- `seitz_mo` (Brian Seitz) — https://images.house.mo.gov/MemberPhoto.aspx?id=2240 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=156
+- `self_mo` (Deanna Self) — https://images.house.mo.gov/MemberPhoto.aspx?id=2496 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=064
+- `simmons_mo` (John Simmons) — https://images.house.mo.gov/MemberPhoto.aspx?id=2097 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=109
+- `steinhoff_mo` (Kathy Steinhoff) — https://images.house.mo.gov/MemberPhoto.aspx?id=2361 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=045
+- `steinmetz_mo` (Connie Steinmetz) — https://images.house.mo.gov/MemberPhoto.aspx?id=2508 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=087
+- `steven_roberts_mo` (Steven Roberts) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Roberts05.jpg — source: https://www.senate.mo.gov/Senators/Member?id=26
+- `strickler_mo` (Kemp Strickler) — https://images.house.mo.gov/MemberPhoto.aspx?id=2358 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=034
+- `terry_mo` (Marlene Terry) — https://images.house.mo.gov/MemberPhoto.aspx?id=2247 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=066
+- `thomas_mo` (Wick Thomas) — https://images.house.mo.gov/MemberPhoto.aspx?id=2480 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=019
+- `thompson_mo` (Terry Thompson) — https://images.house.mo.gov/MemberPhoto.aspx?id=2219 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=053
+- `tim_taylor_mo` (Tim Taylor) — https://images.house.mo.gov/MemberPhoto.aspx?id=2217 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=048
+- `titus_mo` (Bob Titus) — https://images.house.mo.gov/MemberPhoto.aspx?id=2369 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=139
+- `trent_mo` (Curtis Trent) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Trent20.jpg — source: https://www.senate.mo.gov/Senators/Member?id=275
+- `van_schoiack_mo` (Dean Van Schoiack) — https://images.house.mo.gov/MemberPhoto.aspx?id=2243 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=009
+- `vernetti_mo` (Jeff Vernetti) — https://images.house.mo.gov/MemberPhoto.aspx?id=2519 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=123
+- `voss_mo` (John Voss) — https://images.house.mo.gov/MemberPhoto.aspx?id=2355 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=147
+- `walsh_moore_mo` (Bridget Walsh Moore) — https://images.house.mo.gov/MemberPhoto.aspx?id=2248 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=093
+- `warwick_mo` (Christopher Warwick) — https://images.house.mo.gov/MemberPhoto.aspx?id=2520 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=128
+- `washington_mo` (Barbara Washington) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Washington09.jpg — source: https://www.senate.mo.gov/Senators/Member?id=31
+- `webber_mo` (Stephen Webber) — https://www.senate.mo.gov/WebPhotos/SenatorPortraits/Webber19.jpg — source: https://www.senate.mo.gov/Senators/Member?id=6373
+- `west_mo` (Richard West) — https://images.house.mo.gov/MemberPhoto.aspx?id=2245 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=102
+- `whaley_mo` (Burt Whaley) — https://images.house.mo.gov/MemberPhoto.aspx?id=2522 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=138
+- `wolfin_mo` (Bryant Wolfin) — https://images.house.mo.gov/MemberPhoto.aspx?id=2525 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=145
+- `woods_mo` (Eric Woods) — https://images.house.mo.gov/MemberPhoto.aspx?id=2367 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=018
+- `young_mo` (Yolanda Young) — https://images.house.mo.gov/MemberPhoto.aspx?id=2168 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=022
+- `zimmermann_mo` (Jaclyn Zimmermann) — https://images.house.mo.gov/MemberPhoto.aspx?id=2510 — source: https://house.mo.gov/MemberDetails.aspx?year=2027&code=R&district=098
+
+**Maine**
+
+- `albert_me` (Roger Albert) — https://legislature.maine.gov/house/Repository/MemberProfiles/ce15102a-72b1-4d16-adcc-ec90fdd077e0_ALBERT.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1454
+- `ankeles_me` (Dan Ankeles) — https://legislature.maine.gov/house/Repository/MemberProfiles/4ce09159-182e-48aa-93cb-0c127b0abe7c_ANKELES.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1495
+- `archer_me` (Marshall Archer) — https://legislature.maine.gov/house/Repository/MemberProfiles/d47ef5ce-823c-480a-b46b-028f2e11b77a_Archer-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3139
+- `ardell_me` (Donald Ardell) — https://legislature.maine.gov/house/Repository/MemberProfiles/3bf42df4-0f16-418b-ad61-621fd8c4c1e0_ARDELL.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1457
+- `arford_me` (Poppy Arford) — https://legislature.maine.gov/house/Repository/MemberProfiles/e67bda1d-1bd9-46a4-8dca-4c3616a20dfa_ArfordNEW.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1421
+- `beck_me` (Matt Beck) — https://legislature.maine.gov/house/Repository/MemberProfiles/10b00e2f-ff9f-4f15-b72a-1b8ed89dc9a8_BECK.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1509
+- `bishop_me` (Steve Bishop) — https://legislature.maine.gov/house/Repository/MemberProfiles/d8888d5b-4479-416f-b824-523edf357ef0_Bishop.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3110
+- `boyer_me` (David Boyer) — https://legislature.maine.gov/house/Repository/MemberProfiles/5ff90508-8a9e-47dd-9bf8-5c87f923699a_BoyerD-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1489
+- `cluchey_me` (Sally Cluchey) — https://legislature.maine.gov/house/Repository/MemberProfiles/c6886b51-5eda-49d0-b7ad-a5315555764c_SCLUCHEY.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1501
+- `collamore_me` (Amanda Collamore) — https://legislature.maine.gov/house/Repository/MemberProfiles/a8b7350c-604d-43ec-85bc-620d6333f9a4_ACOLLAMORE.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1432
+- `collins_me` (Alicia Collins) — https://legislature.maine.gov/house/Repository/MemberProfiles/2b1ddb59-32b2-4167-bdcc-0b4b594f30cd_Collins-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3119
+- `copeland_me` (Lynn Copeland) — https://legislature.maine.gov/house/Repository/MemberProfiles/04bf3bd0-9547-42a0-8209-65b16f7b38ff_LCOPELAND.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1410
+- `cray_me` (Dean Cray) — https://legislature.maine.gov/house/Repository/MemberProfiles/898a0677-23f7-4936-a1a4-c913ae94227c_CRAY.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/249
+- `debrito_me` (Flavia DeBrito) — https://legislature.maine.gov/house/Repository/MemberProfiles/f2ad41fc-1f8e-46e8-9213-66196587b924_DeBrito-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3121
+- `ducharme_me` (Jack Ducharme) — https://legislature.maine.gov/house/Repository/MemberProfiles/749ff1a1-9b20-4ba1-ad45-c7c071ec2dda_DUCHARME.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1434
+- `eaton_me` (Holly Eaton) — https://legislature.maine.gov/house/Repository/MemberProfiles/56d51271-b0dc-43ea-8f70-423d544537d5_EATON.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1461
+- `eder_me` (John Eder) — https://legislature.maine.gov/house/Repository/MemberProfiles/e4079fc5-cf06-4965-b4f8-252ee1b81938_EDER.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/490
+- `faircloth_me` (Sean Faircloth) — https://legislature.maine.gov/house/Repository/MemberProfiles/2c8093b5-54a4-4729-881d-dfa0a55451b2_Faircloth-S-2026.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/430
+- `farrin_me` (Wayne Farrin) — https://legislature.maine.gov/house/Repository/MemberProfiles/ccd0305e-6987-4234-8081-51a57595abdf_Farrin-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3115
+- `flynn_me` (Paul Flynn) — https://legislature.maine.gov/house/Repository/MemberProfiles/901b5f84-dce7-4b2b-880f-7db6e971a263_Flynn-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3120
+- `fredette_me` (Ken Fredette) — https://legislature.maine.gov/house/Repository/MemberProfiles/2eb41d60-324f-4af1-ac82-41e394b822ca_fredkw.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/65
+- `friedmann_me` (Gary Friedmann) — https://legislature.maine.gov/house/Repository/MemberProfiles/7f48b5b1-9cba-448b-9e34-82e1b8f3faae_Friedmann-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3109
+- `frost_me` (Sharon Frost) — https://legislature.maine.gov/house/Repository/MemberProfiles/2a521bce-192e-4612-be88-b70ae0e18811_Frost-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3117
+- `gattine_me` (Drew Gattine) — https://legislature.maine.gov/house/Repository/MemberProfiles/a5278ffe-f50e-4998-83fb-cad702fc9659_gattam.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/68
+- `geiger_me` (Valli Geiger) — https://legislature.maine.gov/house/Repository/MemberProfiles/b7429307-4ee4-4919-b291-30007ac4f3d6_GeigerNEW.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1430
+- `gere_me` (Traci Gere) — https://legislature.maine.gov/house/Repository/MemberProfiles/593607d8-2dcf-4adc-8351-ebf61eeda842_Gere2021.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1408
+- `gifford_me` (Irene Gifford) — https://legislature.maine.gov/house/Repository/MemberProfiles/af5019e3-ac57-47c4-bc0e-b9eb39973a6f_GIFFORD.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1465
+- `golek_me` (Cheryl Golek) — https://legislature.maine.gov/house/Repository/MemberProfiles/bedcf53e-b367-42a7-9db6-a1c317f925af_GOLEK.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1494
+- `greenwood_me` (Randall Greenwood) — https://legislature.maine.gov/house/Repository/MemberProfiles/6028d809-7632-4877-b380-dab6b432d435_GREENWOOD.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/208
+- `haggan_me` (Kim Haggan) — https://legislature.maine.gov/house/Repository/MemberProfiles/633ecbdc-c8fb-433c-b17a-cfd59543905d_Haggan-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3113
+- `harriman_me` (Scott Harriman) — https://legislature.maine.gov/house/Repository/MemberProfiles/ddd48478-638e-42c1-93e2-0353f0175cad_Harriman-S-2026.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3141
+- `hasenfus_me` (Tavis Hasenfus) — https://legislature.maine.gov/house/Repository/MemberProfiles/7caf9ecd-04e1-4e00-b772-b38616cac2ab_HasenfusNEW.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1427
+- `henderson_me` (Rachel Henderson) — https://legislature.maine.gov/house/Repository/MemberProfiles/10e00442-ba47-41d1-bc25-9142d9d06b69_HendersonwithTemplate.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1484
+- `hymes_me` (Ben Hymes) — https://legislature.maine.gov/house/Repository/MemberProfiles/04372b02-d30f-4b91-a71e-0d7e188b385f_HYMES.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1497
+- `julia_me` (Cassie Julia) — https://legislature.maine.gov/house/Repository/MemberProfiles/4b99f8ea-e986-426a-8a6c-b2cca2997921_cjulia-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3122
+- `kuhn_me` (Amy Kuhn) — https://legislature.maine.gov/house/Repository/MemberProfiles/a99f9866-50ae-4e3a-8eee-10a3e0d00dce_AKUHN.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1474
+- `lee_me` (Adam Lee) — https://legislature.maine.gov/house/Repository/MemberProfiles/cc770c67-4f1f-4e24-a168-4a359d33b108_ALEE.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1491
+- `lemelin_me` (Michael Lemelin) — https://legislature.maine.gov/house/Repository/MemberProfiles/2f05ff55-e46c-41ce-b4b9-5d144bc7b7ee_LemelinNEW.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1428
+- `lookner_me` (Grayson Lookner) — https://legislature.maine.gov/house/Repository/MemberProfiles/a0fa143c-d743-41df-9bcd-9cf26549f2bd_LOOKNER.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1416
+- `lyman_me` (Sheila Lyman) — https://legislature.maine.gov/house/Repository/MemberProfiles/07bd7878-b32c-4a23-b44a-9f56e3353fdf_LymanNEW.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1424
+- `macias_me` (Rafael Macias) — https://legislature.maine.gov/house/Repository/MemberProfiles/c0d08fbe-6920-4a9a-be1f-10b839170f73_Macias-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3116
+- `malon_me` (Marc Malon) — https://legislature.maine.gov/house/Repository/MemberProfiles/24740258-3b61-4d37-9179-239dbb5b64ee_MMALON.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1478
+- `mathieson_me` (Kristi Mathieson) — https://legislature.maine.gov/house/Repository/MemberProfiles/61a4ca7c-418f-4f26-a7eb-e355ea89333e_Mathieson.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1406
+- `mcintyre_me` (Mathew McIntyre) — https://legislature.maine.gov/house/Repository/MemberProfiles/3194672c-489a-4fb8-a53b-e826685a318e_McIntyre-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3111
+- `michelle_boyer_me` (Michelle Boyer) — https://legislature.maine.gov/house/Repository/MemberProfiles/a7962a5a-a130-4709-8435-ec3ce4e2ef40_BoyerM-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3138
+- `milliken_me` (Nina Milliken) — https://legislature.maine.gov/house/Repository/MemberProfiles/81a4758b-d157-44d1-8887-b24e1905c2b1_nmilliken-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1462
+- `mitchell_me` (Christina Mitchell) — https://legislature.maine.gov/house/Repository/MemberProfiles/c58c0daa-b028-40bc-82c0-9c30be4a3340_Michell-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3135
+- `montell_me` (Karen Montell) — https://legislature.maine.gov/house/Repository/MemberProfiles/509661e8-e573-4bef-b8ed-47c5c0a586a4_MONTELL.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1502
+- `moonen_me` (Matt Moonen) — https://legislature.maine.gov/house/Repository/MemberProfiles/5ce2da1b-2227-407f-8f25-9cc5647cf4c5_moonen.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/118
+- `murphy_me` (Kelly Murphy) — https://legislature.maine.gov/house/Repository/MemberProfiles/2f400435-8eb0-4977-964b-a20688e74fca_MURPHY.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1477
+- `o_halloran_me` (Dani O'Halloran) — https://legislature.maine.gov/house/Repository/MemberProfiles/a31122dd-471d-4559-87f1-10116dfd5bfb_OHalloran-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3112
+- `osher_me` (Laurie Osher) — https://legislature.maine.gov/house/Repository/MemberProfiles/381582f2-ad50-485e-aafb-46652020e404_losher-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1436
+- `parry_me` (Wayne Parry) — https://legislature.maine.gov/house/Repository/MemberProfiles/64b98aaf-c97d-41c4-88d7-3139d1d72339_Parry.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/124
+- `paul_me` (Reagan Paul) — https://legislature.maine.gov/house/Repository/MemberProfiles/3e4a193b-858b-4634-926c-d922781736bb_PAULR.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1496
+- `poirier_me` (Jennifer Poirier) — https://legislature.maine.gov/house/Repository/MemberProfiles/eb369fbd-23d5-405f-94d0-6993e7b0dbd2_jpoirie-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1433
+- `quint_me` (Tracy Quint) — https://legislature.maine.gov/house/Repository/MemberProfiles/d7abdeb9-0725-4c21-83fd-9ed440f29c16_QUINT.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1443
+- `rana_me` (Ambureen Rana) — https://legislature.maine.gov/house/Repository/MemberProfiles/1f89f046-4256-4341-9236-68c67e6efd77_ARANA.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1464
+- `rielly_me` (Morgan Rielly) — https://legislature.maine.gov/house/Repository/MemberProfiles/ed3b90e4-d016-4668-935f-868cc408673e_MRIELLY.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1414
+- `sargent_me` (Holly Sargent) — https://legislature.maine.gov/house/Repository/MemberProfiles/191052f1-463d-4a44-bfdc-ecde7bb45ec0_SARGENT.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1471
+- `schmersal_burgess_me` (Tammy Schmersal-Burgess) — https://legislature.maine.gov/house/Repository/MemberProfiles/e4972e01-96b7-4b3d-b4fa-95d2f50d06e9_SCHMERSAL-BURGESS.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1483
+- `sinclair_me` (David Sinclair) — https://legislature.maine.gov/house/Repository/MemberProfiles/10a6470d-cab7-4912-8ce5-b2ed172f4f28_SinclairCropped3.JPG — source: https://legislature.maine.gov/house/MemberProfiles/Details/1508
+- `smith_me` (Katrina Smith) — https://legislature.maine.gov/house/Repository/MemberProfiles/5d2a8b6b-bea9-4f98-ad05-6d20c8f83aa6_KSMITH.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1505
+- `strout_me` (Tiffany Strout) — https://legislature.maine.gov/house/Repository/MemberProfiles/0cea9b69-973d-411d-bbd7-b5c6e1e6d559_TSTROUT.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1459
+- `supica_me` (Laura Supica) — https://legislature.maine.gov/house/Repository/MemberProfiles/1a8dbf21-c24a-4e1c-89e3-53030c1ecfe5_Supica.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1438
+- `terry_me` (Parnell Terry) — https://legislature.maine.gov/house/Repository/MemberProfiles/b05a1f9a-958f-4779-84f8-d9722d496e22_Terry-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3133
+- `theriault_me` (Nancy Theriault) — https://legislature.maine.gov/house/Repository/MemberProfiles/c4c60e9c-d3f8-4037-87af-23e5ce8002db_Theriault.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3142
+- `tuell_me` (Will Tuell) — https://legislature.maine.gov/house/Repository/MemberProfiles/359c0f24-8550-4e4a-b28d-6d2d0384c3db_tuelwr[1].jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/49
+- `walker_me` (Mark Walker) — https://legislature.maine.gov/house/Repository/MemberProfiles/006156d6-d589-47bc-a865-871a85279134_MWALKER.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1487
+- `webb_me` (Kilton Webb) — https://legislature.maine.gov/house/Repository/MemberProfiles/489e9212-35d6-4d6e-882e-9073dae21a28_Webb-2024.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3131
+- `white_me` (Russ White) — https://legislature.maine.gov/house/Repository/MemberProfiles/070f71f1-e966-40b6-a1a9-0d660a6e62b3_WhiteR.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/3108
+- `zager_me` (Sam Zager) — https://legislature.maine.gov/house/Repository/MemberProfiles/b6cd2a0d-2b96-4103-a43b-bea5aef4a435_Zager.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1418
+
+<!-- /state-legislator-photos-pass-1 -->
