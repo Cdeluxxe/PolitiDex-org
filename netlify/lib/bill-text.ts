@@ -223,6 +223,9 @@ const AGENCY_NAMES: RegExp[] = [
   // FOIA-style privacy exemptions and "consistent with privacy laws" lines.
   /\b(?:clearly )?unwarranted invasion of (?:personal )?privacy\b|\bconsistent with (?:applicable )?(?:Federal )?privacy (?:and security )?(?:laws?|regulations?|requirements|protections)\b|\bHIPAA privacy(?: and security)?(?: rules?| regulations?)?\b|\bPrivacy Act of 1974\b/gi,
   /\bElectoral College\b/g,
+  // Batch 13 name and list strips.
+  /\bVictims of Violent Crime Compensation Act\b|\bfinancial technology companies\b|\(\d+\) Handguns\.|\bmulti-purpose assault weapon rocket\b/gi,
+  /\b(?:New|Pax|Patuxent|Savannah) River\b(?= (?:Maintenance|Aircraft|National Laboratory|Risk|Site|Operations|Clinic))|\b(?:any )?Federal or State law relating to antitrust\b|\bREAL PROPERTY TAXES OWED BY FOREIGN GOVERNMENTS\b|\b(?:pay )?real property taxes in any foreign (?:nation|country)\b/gi,
   // Batch 12 name and list strips.
   /\b(?:the )?(?:Russian Federation|Islamic Republic of Iran|People[’']s Republic of China|Democratic People[’']s Republic of Korea)(?:,? (?:and )?(?:the )?(?:Russian Federation|Islamic Republic of Iran|People[’']s Republic of China|Democratic People[’']s Republic of Korea)){1,3}\b/gi,
   /\bmachine guns?\b|\bGun[- ]Launched\b|\bKre?ighoff \w+ Drillings?\b|\bMerkel Drillings?\b|\bDrillings\b|\bdrilling, boring, milling\b/gi,
@@ -373,7 +376,7 @@ export function stripForTopics(section: string): string {
 export const TOPIC_PHRASES: Record<string, RegExp> = {
   war_powers: /\b(?:[Rr]emov\w+|[Ii]ntroduc\w+|[Ww]ithdraw\w*) (?:of )?(?:the )?United States Armed Forces (?:from|into) hostilities\b|\bhostilities (?:against|with|in|within) (?!the United States)(?:the )?(?:Islamic Republic of )?[A-Z][a-z]/,
   restraint: /\b(?:remov\w+|withdraw\w*) (?:of )?(?:the )?United States Armed Forces from hostilities\b|\bno (?:Federal )?funds .{0,80}\b(?:military force|hostilities|war)\b|\bprohibit\w* .{0,60}\buse of (?:military )?force against\b/i,
-  election_security: /\bproof of (?:United States )?citizenship\b|\bnoncitizen voting\b|\bindividuals? who (?:are|is) not (?:a )?citizens?.{0,60}\bvot|\bnot (?:a )?citizens? of the United States .{0,40}\bvot/i,
+  election_security: /\bproof of (?:United States )?citizenship\b|\bnoncitizen voting\b|\bindividuals? who (?:are|is) not (?:a )?citizens?.{0,60}\bvot|\bnot (?:a )?citizens? of the United States .{0,40}\bvot|\bExecutive Order (?:14248|14399)\b/i,
   student_debt_college_access: /\bPell Grants?\b|\bdebt-free college\b|\bstudent loan (?:forgiveness|cancellation|discharge|debt|repayment)\b|\bFederal student loans?\b/i,
   congress_pay: /\b(?:pay|compensation|salar\w+) (?:adjustments? )?(?:of|for) (?:each |a |any )?(?:Members? of (?:Congress|the House of Representatives|the Senate)|Senators?|Representatives?)\b|\bwithh\w+ .{0,40}\b(?:pay|salar\w+|compensation) of (?:each |a |any )?(?:Members?|Senators?|Representatives?)\b/i,
   ai_regulation: /\b(?:artificial intelligence|AI) (?:chatbots?|companions?|developers?)\b|\bfrontier (?:AI |artificial intelligence )?models?\b|\bchatbots?\b/i,
@@ -426,6 +429,18 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   housing: /\baffordable (?:housing|homes?)\b|\bhousing (?:trust fund|units?|supply|affordability|vouchers?|construction|market)\b|\brental housing\b|\bsingle-family (?:homes?|residences?)\b|\bmortgage (?:interest|loans?|insurance|lenders?)\b|\bhome ?buyers?\b|\bhomeownership\b|\blow-income housing\b|\bpublic housing\b/i,
   states_federal_power: /\bpreclearance\b[^.;]{0,120}\b(?:voting|elections?)\b|\b(?:voting|elections?)\b[^.;]{0,120}\bpreclearance\b|\bfull faith and credit\b|\b(?:restor\w*|cooperative) federalism\b|(?<!United )\bStates? (?:shall|may) (?:have|retain) (?:the )?(?:sole|exclusive|primary) authority\b/i,
   audit_spending: /\bOffice of (?:the )?Inspector General\b[^.;]{0,30}\b(?:necessary expenses|additional amount)\b|\bInspector General\b[^.;]{0,15}\bFor an additional amount\b|\bInspectors? General(?: Act of 1978)?\b[^.;]{0,40}\baudits?\b|\b(?:funds|costs)\b[^.;]{0,80}\breviewed by the Inspectors? General\b|\baudit\w* of (?:the )?(?:[A-Z][\w,]* ){0,8}(?:Federal Reserve|Board of Governors|Department of Defense)\b|\baudit\w* of (?:the )?(?:financial statements|improper payments|expenditures|use of (?:the )?funds)\b|\b(?:Federal Reserve|Board of Governors)\b[^.;]{0,80}\baudit\w*\b|\baudit the Fed\b/i,
+  // Batch 13 (per-topic loop).
+  water: /\brivers? (?:water )?(?:flows?|basin|restoration|maintenance|navigation)\b|\bdrought (?:resilience|relief|mitigation|contingency|plans?)\b|\bFlow Component\b/i,
+  military_pay_families: /\b(?:support|services|programs?|resources|assistance|benefits) (?:for|to) military (?:families|spouses)\b|\bmilitary spouse (?:employment|licens\w+|careers?)\b|\bbasic allowance for housing (?:rates?|increases?|calculations?)\b|\b(?:rates? of|increase\w* (?:in|to) (?:the )?)basic allowance for housing\b|\bmilitary (?:family )?(?:pay raises?|child care)\b/i,
+  yemen_policy: /\b(?:war|conflict|hostilities|military action|military operations|strikes?|airstrikes|civil war|humanitarian crisis) (?:in|inside|against|on) (?:the )?(?:Yemen|Houthis)\b|\bcoalition partners in Yemen\b|\bHouthi (?:attacks|rebels|movement|forces)\b|\breport on Yemen\b/i,
+  prop_tax: /\bhomestead (?:exemptions?|credits?)\b|\b(?:property tax|tax) (?:appraisals?|assessments?)\b|\bassessed valuations?\b/i,
+  property_tax: /\bhomestead (?:exemptions?|credits?)\b|\b(?:property tax|tax) (?:appraisals?|assessments?)\b|\bassessed valuations?\b/i,
+  immig_fentanyl: /\bfentanyl[^.;]{0,40}\boverdoses?\b|\boverdoses?\b[^.;]{0,40}\bfentanyl\b/i,
+  kids_online_safety: /\bage verification (?:processes|of (?:existing )?(?:user )?accounts|for (?:minors|users|covered platforms))\b|\bparental controls?\b|\bminors? (?:online|on (?:social media|covered platforms))\b|\bcovered platforms?\b[^.;]{0,80}\bminors?\b/i,
+  health_rural: /\brural (?:labor and delivery|obstetric\w*|maternity)\b/i,
+  enviro_balance: /\b(?:conservation|environmental|land|forest|watershed|natural resources?) stewardship\b|\bstewardship (?:of|for) (?:public lands|natural resources|the environment|forests?|wildlife|lands?)\b/i,
+  mine_cleanup: /\btailings (?:cleanup|remediation|reclamation|ponds?|dams?|piles?)\b|\b(?:clean ?up|reclaim\w*|remediat\w+) (?:of )?(?:mine )?tailings\b/i,
+  econ_corp_account: /\bpayment card networks? (?:may not|shall not)\b/i,
   // Batch 12 (per-topic loop).
   iran_hostilities: /\bmilitary (?:operations|action|force|strikes?) (?:in|against|on) Iran\b|\b(?:strikes?|attacks?|war|hostilities) (?:on|against|with|in) Iran\b|\buse of (?:military )?force against Iran\b|\bIran(?:ian)?[- ]backed (?:militias?|attacks?)\b/i,
   aca_subsidies: /\brepeal (?:of )?(?:the )?Patient Protection and Affordable Care Act\b|\benhanced premium (?:tax credits?|subsidies)\b|\bpremium tax credits?\b|\bAffordable Care Act subsidies\b/i,
@@ -550,6 +565,18 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   econ_trade: new Set(["import", "imports", "imported", "export", "exports", "exported", "duties", "trade agreement", "trade agreements", "american manufacturing", "manufacturing", "offshore"]),
   infrastructure: new Set(["infrastructure", "roads", "bridges", "highways"]),
   edu_college_cost: new Set(["higher education", "college", "tuition"]),
+  // Batch 13 (per-topic loop).
+  water: new Set(["river", "rivers", "drought"]),
+  military_pay_families: new Set(["military families", "military spouses", "basic allowance for housing"]),
+  yemen_policy: new Set(["yemen", "yemeni", "houthis"]),
+  prop_tax: new Set(["appraisal", "appraisals", "homestead"]),
+  property_tax: new Set(["appraisal", "appraisals", "homestead"]),
+  immig_fentanyl: new Set(["overdose", "overdoses"]),
+  kids_online_safety: new Set(["age verification"]),
+  health_rural: new Set(["labor and delivery"]),
+  enviro_balance: new Set(["stewardship"]),
+  tribal_consultation: new Set(["tribal lands", "tribal land"]),
+  mine_cleanup: new Set(["tailings"]),
   // Batch 12 (per-topic loop).
   tough_on_crime: new Set(["sentences", "sentence", "prosecution", "prosecutions", "prosecuted", "prosecutors", "prosecuting", "prosecutable", "prosecutorial", "prosecute", "crime", "crimes"]),
   judicial_check: new Set(["judicial review", "federal courts"]),

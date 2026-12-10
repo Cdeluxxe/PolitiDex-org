@@ -596,6 +596,44 @@ section("per-topic loop, batch 12");
   y("2. Credit The Secretary shall extend the premium tax credit and enhanced premium tax credits.", "aca_subsidies", "premium tax credits still tag aca_subsidies");
 }
 
+// ── 20. per-topic loop, batch 13 ────────────────────────────────────────────
+section("per-topic loop, batch 13");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Fund Fines shall be deposited as provided by the Victims of Violent Crime Compensation Act of 1996, relating to the fund.", "tough_on_crime", "a victims fund act name does not tag tough_on_crime");
+  y("2. Penalties The Attorney General shall target repeat violent crime, and mandatory minimum sentences apply to gang members.", "tough_on_crime", "…but violent crime still does");
+  t("2. Study The Corporation shall study partnerships between banks and financial technology companies and their effect on innovation.", "tech_innovation", "fintech partnerships do not tag tech_innovation");
+  t("2. Items The list covers the following: (11) Shotguns and bolt action rifles. (12) Handguns. (13) Recoil-less rifles. (16) A shoulder-launched multi-purpose assault weapon rocket under export control.", "gun_safety", "a weapons export list does not tag gun_safety");
+  y("2. Ban It shall be unlawful to sell an assault weapon, and each sale requires a background check.", "gun_safety", "…but an assault weapons ban does");
+  t("2. Bridge The road runs across a river, and the region faces drought, wildfire, and flood.", "water", "a river crossing and a hazard list do not tag water");
+  t("2. Projects Funds go to Naval Air Station Pax River Aircraft Development and Maintenance Facilities.", "water", "a base name does not tag water");
+  y("2. Pearl River maintenance The Administrator shall plan river maintenance and drought resilience projects.", "water", "…but river maintenance and drought resilience do");
+  t("2. Report The report shall cover service members, veterans, and military families, and use the basic allowance for housing as a cost benchmark.", "military_pay_families", "military families in a list do not tag military_pay_families");
+  y("2. Support The Secretary shall expand support for military families and raise basic allowance for housing rates.", "military_pay_families", "…but support for military families does");
+  t("2. Funds No funds may be used in Afghanistan, Libya, Syria, or Yemen except as notified.", "yemen_policy", "Yemen in a country list does not tag yemen_policy");
+  y("2. Policy It is the policy of the United States to help bring an end to the conflict in Yemen.", "yemen_policy", "…but the conflict in Yemen does");
+  t("2. Loans The Secretary shall review appraisals of collateral, performance appraisals, and Homestead Air Reserve Base, and no funds may pay real property taxes in any foreign nation.", "property_tax", "appraisals, a base name and foreign property taxes do not tag property_tax");
+  t("2. Loans The Secretary shall review appraisals of collateral, performance appraisals, and Homestead Air Reserve Base, and no funds may pay real property taxes in any foreign nation.", "prop_tax", "…or prop_tax");
+  y("2. Relief Each State shall expand the homestead exemption and cap property taxes for seniors.", "property_tax", "…but a homestead exemption does");
+  y("2. Relief Each State shall expand the homestead exemption and cap property taxes for seniors.", "prop_tax", "…and tags prop_tax");
+  t("2. Savings Nothing in this section limits any Federal or State law relating to antitrust.", "econ_corp_account", "an antitrust savings clause does not tag econ_corp_account");
+  y("2. Prohibition A payment card network may not require a retailer to use a separate merchant category code.", "econ_corp_account", "…but payment card network limits do");
+  t("2. Outreach The Secretary shall reduce the risk of overdose among veterans and track cannabis overdoses.", "immig_fentanyl", "bare overdose words do not tag immig_fentanyl");
+  y("2. Data The Secretary shall track fentanyl overdoses in border counties.", "immig_fentanyl", "…but fentanyl overdoses do");
+  t("2. Sales A retailer shall not sell cannabis products to individuals under 21, including requirements for age verification.", "kids_online_safety", "cannabis age checks do not tag kids_online_safety");
+  y("2. Platforms A covered platform shall use age verification processes and offer parental controls.", "kids_online_safety", "…but platform age verification does");
+  t("2. Closures The report lists base medical centers closing labor and delivery services.", "health_rural", "base labor and delivery closures do not tag health_rural");
+  t("2. Space Force The plan covers civilian employees and the stewardship of the Space Force and a nonproliferation stewardship program.", "enviro_balance", "a non-environment stewardship line does not tag enviro_balance");
+  y("2. Program The Secretary shall carry out the conservation stewardship program on working lands.", "enviro_balance", "…but the conservation stewardship program does");
+  t("2. Polling Each State shall place polling places on Tribal lands and fund roads on tribal lands.", "tribal_consultation", "Tribal lands in a list do not tag tribal_consultation");
+  y("2. Rules The Secretary shall issue rules in consultation with Indian Tribes and protect sacred sites.", "tribal_consultation", "…but consultation with Indian Tribes does");
+  t("2. Feedstock The program may use tailings from mining operations as a feedstock.", "mine_cleanup", "tailings as feedstock do not tag mine_cleanup");
+  y("2. Cleanup The Secretary shall fund tailings remediation at abandoned mine sites.", "mine_cleanup", "…but tailings remediation does");
+  y("2. Repeal Executive Order 14248 (90 Fed. Reg. 14005) shall have no force or effect.", "election_security", "repealing the elections order tags election_security");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);
