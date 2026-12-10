@@ -24448,6 +24448,12 @@
    "t": "No Federal Taxpayer-Funded Housing for Illegal Aliens Act of 2026",
    "m": [
     {
+     "i": "Affordable Housing & Renters",
+     "k": "housing_support",
+     "l": "Would bar federal housing aid, such as rental aid and vouchers, for people unlawfully present in the U.S.",
+     "d": "o"
+    },
+    {
      "i": "Immigrant Benefit Eligibility",
      "k": "immigrant_benefits",
      "l": "Would bar federal money for housing help, such as rental aid and vouchers, to people unlawfully present in the U.S.",

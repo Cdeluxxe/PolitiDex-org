@@ -373,7 +373,7 @@ window.PDX_BILL_SEARCH = [
   ["119","H.R. 10143","Jobs, Not Waste Act of 2026","pending","house",["nuclear_waste_storage"],{"nuclear_waste_storage":"o"}],
   ["119","H.R. 10144","Pesticide Harm Accountability Act","pending","house",["public_health_vs_chemical_liability","pesticide_rules"],{"public_health_vs_chemical_liability":"s","pesticide_rules":"s"}],
   ["119","H.R. 10215","Workforce Mobility Act of 2026","pending","house",["noncompete_agreements"],{"noncompete_agreements":"s"}],
-  ["119","H.R. 10225","No Federal Taxpayer-Funded Housing for Illegal Aliens Act of 2026","pending","house",["immigrant_benefits"],{"immigrant_benefits":"s"}],
+  ["119","H.R. 10225","No Federal Taxpayer-Funded Housing for Illegal Aliens Act of 2026","pending","house",["housing_support","immigrant_benefits"],{"housing_support":"o","immigrant_benefits":"s"}],
   ["119","H.R. 10261","Edgely Community Protection and Transparency Act","pending","house",["permitting_reform"],{"permitting_reform":"o"}],
   ["119","H.R. 10332","Sunset Section 230 Act","pending","house",["section_230"],{"section_230":"o"}],
   ["119","H.R. 10380","Problem Solvers Independent Commissions Act","pending","house",["redistricting_gerrymandering"],{"redistricting_gerrymandering":"s"}],

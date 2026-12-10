@@ -19184,6 +19184,8 @@
       "Would end the Yucca Mountain licensing proceeding and bar the Energy Department from considering the site again.",
     'H.R. 10225|119|immigrant_benefits':
       "Would bar federal money for housing help, such as rental aid and vouchers, to people unlawfully present in the U.S.",
+    'H.R. 10225|119|housing_support':
+      "Would bar federal housing aid, such as rental aid and vouchers, for people unlawfully present in the U.S.",
     // Key sweep, batch 1 (119th, plus H.R. 192 of the 118th). Lines are from each bill's official
     // title or CRS summary (GovInfo BILLSTATUS).
     'H.R. 192|118|dc_home_rule':

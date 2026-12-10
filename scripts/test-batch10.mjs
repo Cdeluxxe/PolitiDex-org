@@ -39,6 +39,7 @@ assert.equal(get("H.R. 191").issues.length, 11);
 assert.equal(get("H.R. 191").issues.find((i) => i.issueKey === "lower_taxes").supportMeaning, "yea_supports");
 assert.ok(get("H.R. 191").issues.filter((i) => i.issueKey !== "lower_taxes").every((i) => i.supportMeaning === "yea_opposes"));
 for (const n of ["H.R. 6665", "H.R. 10143"]) assert.deepEqual(get(n).issues.map((i) => [i.issueKey, i.supportMeaning]), [["nuclear_waste_storage", "yea_opposes"]]);
-assert.deepEqual(get("H.R. 10225").issues.map((i) => [i.issueKey, i.supportMeaning]), [["immigrant_benefits", "yea_supports"]]);
+assert.deepEqual(get("H.R. 10225").issues.map((i) => [i.issueKey, i.supportMeaning]), [["immigrant_benefits", "yea_supports"], ["housing_support", "yea_opposes"]]);
+assert.ok(sql.includes("'housing_support', 60"), "housing_support row is in migration 001003");
 assert.ok(!/vr_positions|vr_rollcalls/.test(sql.replace(/^--.*$/gm, "")), "no vote or position rows");
 console.log("test-batch10: ok");

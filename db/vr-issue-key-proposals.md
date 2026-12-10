@@ -468,8 +468,9 @@ eight are standalone. No key was refused.
 
 - **nuclear_waste_storage (child of nuclear_power):** where spent nuclear fuel and high-level waste is stored or buried, and the licenses that decide it. 'support' = license, fund or build storage and disposal sites, the same direction as backing nuclear power, so the parent fallback reads right. 'oppose' = bar those licenses or end a repository proceeding. The owner approved the child placement and this polarity on Dec 9, 2026. The nuclear_power scope line no longer lists waste storage.
 - **immigrant_benefits (no parent):** who qualifies for federal and state public benefits when immigration status decides it. 'support' = bar or narrow benefits by status; 'oppose' = widen or restore eligibility. No parent: border_security reads enforcement capacity, not who qualifies for aid.
-- **Mapped bills (119th, introduced only, no roll call):** H.R. 6665 and H.R. 10143 nuclear_waste_storage Opposes; H.R. 10225 immigrant_benefits Supports; H.R. 191 (repeal of the Inflation Reduction Act of 2022) 11 topics, the sides of H.R. 5376 turned around. Migration 20270101001003_vr_batch10_hr191_waste_benefits.sql.
-- **Open close calls:** H.R. 10225 on housing_support (limits who gets aid, does not cut the program) is left unscored. H.R. 191 lower_taxes, energy_production and national_debt cut both ways and are scored as mirrors of H.R. 5376.
+- **Mapped bills (119th, introduced only, no roll call):** H.R. 6665 and H.R. 10143 nuclear_waste_storage Opposes; H.R. 10225 immigrant_benefits Supports and housing_support Opposes; H.R. 191 (repeal of the Inflation Reduction Act of 2022) 11 topics, the sides of H.R. 5376 turned around. Migration 20270101001003_vr_batch10_hr191_waste_benefits.sql.
+- **Resolved (owner, Dec 10, 2026):** H.R. 10225 is scored on housing_support as Opposes. Sec. 2(a) and (d) bar federal housing aid (rental aid, vouchers, mortgage help) for people unlawfully present, and that key's support side is funding housing assistance.
+- **Open close calls:** H.R. 191 lower_taxes, energy_production and national_debt cut both ways and are scored as mirrors of H.R. 5376.
 - **Not done here:** a `RULES_VERSION` bump. No bills already on file needed a re-tag (none had waste-storage or benefit-eligibility text).
 
 ## Big-bill deep mapping, batch 1A (3 keys)

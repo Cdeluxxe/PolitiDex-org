@@ -13,7 +13,8 @@
 --                    of H.R. 5376 (the 2022 act) turned around (lower_taxes turns to Supports).
 --        H.R. 6665   Consolidated Interim Storage Facility Restriction Act of 2025: nuclear_waste_storage Opposes.
 --        H.R. 10143  Jobs, Not Waste Act of 2026 (Yucca Mountain): nuclear_waste_storage Opposes.
---        H.R. 10225  No Federal Taxpayer-Funded Housing for Illegal Aliens Act of 2026: immigrant_benefits Supports.
+--        H.R. 10225  No Federal Taxpayer-Funded Housing for Illegal Aliens Act of 2026: immigrant_benefits Supports,
+                   housing_support Opposes (owner ruling, Dec 10, 2026).
 --   The first key of each bill is primary (weight 100), any other is weight 60.
 -- Every measure here is only introduced: it has NO roll call, no vr_positions and no sponsorship
 -- rows. No vr_positions, roll call or member vote is written, so no member score moves.
@@ -198,5 +199,12 @@ BEGIN
       support_meaning, rationale, source_url)
     VALUES (m_id, 'immigrant_benefits', 100, true,
       'yea_supports', 'Introduced text: Sec. 2(a) bars use of Federal funds to give covered housing assistance (rental aid, vouchers, mortgage help, utility help, hotel or motel stays and housing services, listed in Sec. 2(d)) to an alien unlawfully present in the United States. Sec. 2(c) has agencies enforce it with recipient certification, monitoring, civil penalties or periods of ineligibility. Sec. 2(b) excepts immigration and criminal law enforcement.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr10225ih/html/BILLS-119hr10225ih.htm');
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues
+                  WHERE measure_id = m_id AND issue_key = 'housing_support') THEN
+    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary,
+      support_meaning, rationale, source_url)
+    VALUES (m_id, 'housing_support', 60, false,
+      'yea_opposes', 'Introduced text: Sec. 2(a) bars use of Federal funds to provide covered housing assistance, which Sec. 2(d) lists as rental aid, security deposits, housing vouchers, mortgage assistance, utility help, hotel or motel stays and emergency, temporary or permanent housing, to an alien unlawfully present in the United States. This key''s support side is funding affordable housing and housing assistance for renters, so narrowing who can get that aid is an Oppose. The bill does not change funding for citizens or lawful residents.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr10225ih/html/BILLS-119hr10225ih.htm');
   END IF;
 END $$;
