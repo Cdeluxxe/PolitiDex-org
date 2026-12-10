@@ -678,6 +678,25 @@ section("per-topic loop, batch 15");
   t("2. Security The program shall secure artificial intelligence models and inference pipelines and training pipelines.", "water_storage", "AI and training pipelines do not tag water_storage");
 }
 
+// ── 23. batch 15 misses pass ────────────────────────────────────────────────
+section("batch 15 misses pass");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  y("1. Authorization The President is authorized to use the Armed Forces of the United States as necessary and appropriate against the covered cartels.", "cartel_strikes", "force against cartels tags cartel_strikes");
+  t("1. Report The Secretary shall report on drug cartels and their finances.", "cartel_strikes", "…but a cartel report does not");
+  y("101. Retrocession of District of Columbia to Maryland Upon the proclamation, the territory is ceded to Maryland.", "dc_statehood", "retrocession tags dc_statehood");
+  y("101. Association health plans A group or association of employers may maintain a group health plan.", "healthcare_market", "association health plans tag healthcare_market");
+  y("2. Cap Costs above the annual out-of-pocket threshold are paid by the plan.", "healthcare_costs", "the Part D out-of-pocket cap tags healthcare_costs");
+  y("2. Removal The President may remove the Chairman of the Board if the Federal funds rate stays high.", "fed_independence", "removing the Fed Chairman tags fed_independence");
+  y("2. Registration The State shall require documentary proof of United States citizenship to register to vote.", "voter_id", "documentary proof of citizenship tags voter_id");
+  y("2. Registration The State shall require documentary proof of United States citizenship to register to vote.", "election_integrity", "…and election_integrity");
+  y("3201. Emergency rental assistance There is appropriated $21,550,000,000 for emergency rental assistance.", "cost_living", "emergency rental assistance tags cost_living");
+  t("2. Tables The rental of office space and the grid map are updated.", "cost_living", "…but rental of office space does not");
+  y("2. Planning Each region shall plan transmission facilities that enhance grid reliability, affordability, and resilience.", "cost_living", "grid affordability tags cost_living");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);

@@ -433,6 +433,16 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   housing: /\baffordable (?:housing|homes?)\b|\bhousing (?:trust fund|units?|supply|affordability|vouchers?|construction|market)\b|\brental housing\b|\bsingle-family (?:homes?|residences?)\b|\bmortgage (?:interest|loans?|insurance|lenders?)\b|\bhome ?buyers?\b|\bhomeownership\b|\blow-income housing\b|\bpublic housing\b/i,
   states_federal_power: /\bpreclearance\b[^.;]{0,120}\b(?:voting|elections?)\b|\b(?:voting|elections?)\b[^.;]{0,120}\bpreclearance\b|\bfull faith and credit\b|\b(?:restor\w*|cooperative) federalism\b|(?<!United )\bStates? (?:shall|may) (?:have|retain) (?:the )?(?:sole|exclusive|primary) authority\b/i,
   audit_spending: /\bOffice of (?:the )?Inspector General\b[^.;]{0,30}\b(?:necessary expenses|additional amount)\b|\bInspector General\b[^.;]{0,15}\bFor an additional amount\b|\bInspectors? General(?: Act of 1978)?\b[^.;]{0,40}\baudits?\b|\b(?:funds|costs)\b[^.;]{0,80}\breviewed by the Inspectors? General\b|\baudit\w* of (?:the )?(?:[A-Z][\w,]* ){0,8}(?:Federal Reserve|Board of Governors|Department of Defense)\b|\baudit\w* of (?:the )?(?:financial statements|improper payments|expenditures|use of (?:the )?funds)\b|\b(?:Federal Reserve|Board of Governors)\b[^.;]{0,80}\baudit\w*\b|\baudit the Fed\b/i,
+  // Batch 15 misses pass.
+  cartel_strikes: /\bmilitary strikes? on (?:a |the )?vessels?\b|\bArmed Forces\b[^.;]{0,140}\bagainst (?:the )?(?:covered |drug )?cartels?\b/i,
+  dc_statehood: /\bRetrocession of (?:the )?District of Columbia\b/i,
+  tariffs_authority: /\bterminates the national emergency\b[^;]{0,200}\btariffs?\b/i,
+  healthcare_market: /\bassociation health plans?\b|\bCHOICE arrangements?\b/i,
+  healthcare_costs: /\bmaximum out-of-pocket cap\b|\bannual out-of-pocket threshold\b|\bpremium assistance for COBRA\b/i,
+  fed_independence: /\bremov\w* (?:of )?the Chairman of the Board\b/i,
+  voter_id: /\bdocumentary proof of (?:United States |U\.S\. )?citizenship\b/i,
+  election_integrity: /\bdocumentary proof of (?:United States |U\.S\. )?citizenship\b/i,
+  cost_living: /\bemergency rental assistance\b|\b(?:electricity|energy|electric|grid)\b[^.;]{0,30}\baffordability\b/i,
   // Batch 15 (per-topic loop).
   america_first: /\b(?:American|United States|U\.S\.|national) sovereignty\b/i,
   america_first_fp: /\b(?:eliminat|abolish|dissolv|clos)\w* (?:the )?(?:United States Agency for International Development|USAID)\b/i,
