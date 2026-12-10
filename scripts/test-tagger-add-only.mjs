@@ -442,6 +442,38 @@ section("per-topic loop, batch 7");
   y("2. Sanctions The President shall impose sanctions on Iran and counter the destabilizing activities of Iran and its proxies.", "iran_policy", "…but Iran sanctions and countering Iran do");
 }
 
+// ── 15. per-topic loop, batch 8 ─────────────────────────────────────────────
+section("per-topic loop, batch 8");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Credit Section 5 of title 26, as in effect after the amendments made by the SECURE 2.0 Act of 2022, is amended by adding a new subsection, and staff may receive funds for retirement accounts.", "retirement_savings", "a SECURE 2.0 citation and a staff benefit do not tag retirement_savings");
+  y("2. Saver's Match An eligible individual shall receive a match for contributions to a Roth IRA and other retirement savings.", "retirement_savings", "…but a Saver's Match for a Roth IRA does");
+  t("2. Workforce The expansion of local talent pipeline programs for new workers, and a hashish oil schedule edit, shall apply.", "energy_production", "a talent pipeline and hashish oil do not tag energy_production");
+  t("2. Sanctions The entities shall include those in the energy (including oil and gas) sector and shipping sector.", "energy_production", "oil and gas named in a sector list does not tag energy_production");
+  y("2. Moratorium The Secretary shall extend the moratorium on oil and gas leasing and offshore drilling off the coast.", "energy_production", "…but an oil and gas leasing moratorium does");
+  t("2. Property Repairs to a safety shelter, an animal shelter, and income tax shelters shall be reported.", "homeless", "shelters of other kinds do not tag homeless");
+  t("2. Voting Ballots shall be available to individuals with limited English and homeless individuals as defined in the Act.", "homeless", "homeless individuals in a voting list do not tag homeless");
+  y("2. Services The Secretary shall fund homelessness prevention and supportive housing for people experiencing homelessness.", "homeless", "…but homelessness prevention does");
+  t("2. Housing The agency shall provide vouchers for federally assisted rental housing, and ESA-03-005 is a publication number.", "school_choice", "housing vouchers and a publication number do not tag school_choice");
+  t("2. Awards The Robert Noyce Teacher Scholarship Program and a Health Professions Scholarship Program shall be funded.", "school_choice", "named scholarship programs for teachers and health workers do not tag school_choice");
+  y("2. Choice Parents may use an education savings account or a school voucher for private school choice.", "school_choice", "…but education savings accounts and school vouchers do");
+  t("2. Planning The review shall consider a nuclear energy site, a weapons site, and nuclear materials used in training.", "enviro_energy", "a nuclear site in an access list does not tag enviro_energy");
+  y("2. Research The Secretary shall support advanced nuclear and small modular reactors and geothermal power.", "enviro_energy", "…but advanced nuclear and small modular reactors do");
+  t("2. Access Staff may use the Defense Manpower Data Center and the Alternative Fuels Data Center websites.", "datacenter_growth", "named Data Center websites do not tag datacenter_growth");
+  y("2. Siting The Secretary shall expedite siting and construction of data centers and the energy capacity needed for them.", "datacenter_growth", "…but siting and building data centers does");
+  t("2. Exceptions The grantee may not be penalized if the failure was caused by a natural disaster, and a special procedure in event of disaster may apply to a ballot.", "disaster_resilience", "a natural disaster excuse does not tag disaster_resilience");
+  t("2. Plans Each State shall coordinate with health officials and emergency management officials on the plan.", "disaster_resilience", "emergency management officials in a plan do not tag disaster_resilience");
+  y("2. Resilience The Administrator shall fund wildfire prevention, flood control, and disaster preparedness programs.", "disaster_resilience", "…but wildfire prevention and disaster preparedness do");
+  t("2. Voting A State which permits an individual to register to vote shall not be penalized, and permitting multiple plans is allowed.", "permitting_reform", "'permits' as a verb does not tag permitting_reform");
+  y("2. Review An agency shall prepare the review required under the National Environmental Policy Act and shall streamline permitting for energy projects.", "permitting_reform", "…but NEPA and streamlining permitting do");
+  t("2. Study The report shall cover carbon one bolt action rifles, Carbon Materials Science, and a renewable term of 4 years.", "climate_action", "carbon in a product name and a renewable term do not tag climate_action");
+  y("2. Standards The Administrator shall set limits on greenhouse gas emissions and promote clean energy and solar power.", "climate_action", "…but greenhouse gas limits and clean energy do");
+  t("2. Cooperation The Department shall coordinate with the National Park Service, the helium conservation program, and the Energy Resilience and Conservation Investment Program.", "lands_preserve", "agency and program names do not tag lands_preserve");
+  y("2. Lands The Secretary shall protect national monuments and wilderness areas and may not sell public lands managed by the Bureau of Land Management.", "lands_preserve", "…but national monuments and wilderness areas do");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);
