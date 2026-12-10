@@ -236,6 +236,9 @@
     "usaid_foreign_aid": "foreign_policy_defense",
     "cartel_strikes": "foreign_policy_defense",
     "cybersecurity": "foreign_policy_defense",
+    "military_pay_families": "foreign_policy_defense",
+    "nuclear_weapons": "foreign_policy_defense",
+    "military_cyber_ai": "foreign_policy_defense",
     "north_korea_policy": "foreign_policy_defense",
     "military_draft": "foreign_policy_defense",
     "foreign_farmland_ownership": "foreign_policy_defense"

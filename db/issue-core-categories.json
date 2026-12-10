@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-core-categories.mjs (from CORE_NATIONAL_ISSUES in issue-map.js)",
-  "count": 227,
+  "count": 230,
   "categoryOf": {
     "aca_subsidies": "healthcare",
     "ai_deepfakes_elections": "election_integrity",
@@ -140,7 +140,9 @@
     "medical_freedom": "healthcare",
     "medicare": "healthcare",
     "mifepristone": "abortion_repro",
+    "military_cyber_ai": "foreign_policy_defense",
     "military_draft": "foreign_policy_defense",
+    "military_pay_families": "foreign_policy_defense",
     "mine_cleanup": "climate_energy",
     "minimum_wage": "economy_cost_of_living",
     "national_debt": "spending_debt_waste",
@@ -152,6 +154,7 @@
     "north_korea_policy": "foreign_policy_defense",
     "nuclear_power": "climate_energy",
     "nuclear_waste_storage": "climate_energy",
+    "nuclear_weapons": "foreign_policy_defense",
     "opioid_crisis": "healthcare",
     "paid_leave": "economy_cost_of_living",
     "pandemic_preparedness": "healthcare",

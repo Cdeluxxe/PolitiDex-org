@@ -74,7 +74,8 @@ t("tag-only: H.R. 7567 lists pesticide_rules with no side and no effect line, an
 });
 t("tag-only: no score input changes (no migration, seed, corrections or effect line names the tag)", () => {
   const tags = JSON.parse(R("db/bill-topic-tags.json")).bills;
-  assert.deepEqual(Object.keys(tags), ["119|H.R. 7567"]);
+  // Later batches (e.g. batch 1A, H.R. 8800 and S. 2296) add their own bills here.
+  assert.ok(Object.keys(tags).includes("119|H.R. 7567"));
   for (const f of fs.readdirSync(path.join(ROOT, "netlify/database/migrations")).filter((f) => f.endsWith(".sql"))) {
     const sql = fs.readFileSync(path.join(ROOT, "netlify/database/migrations", f), "utf8");
     for (const blk of sql.split(/\n(?=-- H\.R\. )/)) {

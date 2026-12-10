@@ -1345,6 +1345,28 @@
       // privacy_rights.
       // POLARITY: 'support' = fund or require stronger defenses. 'oppose' = cut CISA or the rules. No `lean`.
       cybersecurity: { label: '🔐 Cybersecurity', chip: 'Strengthen cyber defenses for federal systems and critical infrastructure, with reporting rules for attacks', cat: 'foreign', stanceKeys: [], keywords: ['cybersecurity','cyber attack','cyberattack','cisa','ransomware','critical infrastructure','cyber incident reporting'] },
+      // Big-bill deep mapping, batch 1A (Dec 2026); keys only, no position seeded. No parent on any of
+      // the three: parent borrowing is live, and each can point a different way from strong_defense.
+      // SCOPE (military_pay_families): pay and benefits for people serving now and their families — basic,
+      // special and incentive pay, the housing allowance and other allowances, leave, survivor benefits,
+      // and military child care and family programs. Veterans' benefits after service stay on veterans;
+      // civilian child care stays on child_care; troop levels and weapons stay on strong_defense.
+      // POLARITY: 'support' = raise, widen or fund this pay and these family programs. 'oppose' = cut,
+      // freeze or narrow them. No `lean`.
+      military_pay_families: { label: '🎖️ Military Pay & Families', chip: 'Raise pay and allowances for service members and fund child care and support for military families', cat: 'foreign', stanceKeys: [], keywords: ['military pay','troop pay','pay raise for troops','basic allowance for housing','housing allowance','military families','military spouses','military child care','basic needs allowance','service member pay'] },
+      // SCOPE (nuclear_weapons): U.S. nuclear forces — missiles, submarines and bombers that carry nuclear
+      // weapons, the NNSA nuclear weapons program and stockpile, and nuclear arms control. Nuclear power
+      // stays on nuclear_power; Iran's and North Korea's programs stay on those keys.
+      // POLARITY: 'support' = build, modernize or fund U.S. nuclear forces. 'oppose' = cut or limit them,
+      // or put arms-control limits first. No `lean`.
+      nuclear_weapons: { label: '☢️ Nuclear Weapons & Deterrence', chip: 'Keep and modernize U.S. nuclear forces, including new missiles, submarines and the warhead program', cat: 'foreign', stanceKeys: [], keywords: ['nuclear weapons','nuclear deterrent','nuclear deterrence','nuclear triad','sentinel icbm','icbm','nuclear modernization','nnsa','nuclear stockpile','arms control','new start','nuclear arms'] },
+      // SCOPE (military_cyber_ai): the military's own cyber forces and its use of artificial intelligence —
+      // Cyber Command, cyber mission forces and military AI adoption. Defending federal and private
+      // networks, and incident-reporting rules, stay on cybersecurity; AI safety rules for the public
+      // stay on ai_regulation.
+      // POLARITY: 'support' = build up and fund military cyber forces and military AI. 'oppose' = cut or
+      // restrict them. No `lean`.
+      military_cyber_ai: { label: '💻 Military Cyber & AI', chip: 'Build up Cyber Command and bring artificial intelligence into the military', cat: 'foreign', stanceKeys: [], keywords: ['cyber command','cybercom','cyber mission force','military ai','defense ai','artificial intelligence in the military','autonomous weapons','pentagon ai'] },
       // More keys pass, batch 2 (Dec 2026); keys only, no position seeded.
       // SCOPE (north_korea_policy): U.S. policy toward North Korea — sanctions, missile defense with allies, and talks. Easing
       // sanctions or ending joint drills reads as oppose; talks that keep sanctions read as neither.
@@ -2073,7 +2095,7 @@
         keys: ['religious_liberty','rights_balance','lgbtq_rights','free_speech','end_dei','privacy_rights','trans_athletes','same_sex_marriage','english_official_language','flag_burning'] },
       { key: 'foreign_policy_defense', label: '🦅 Foreign Policy & National Security',
         blurb: 'National defense, alliances and diplomacy, America First priorities, support for Israel, U.S. policy toward Iran, Ukraine, Yemen and Venezuela, and support for veterans.',
-        keys: ['strong_defense','foreign_balance','restraint','no_new_wars','america_first','america_first_fp','israel_support','iran_policy','ukraine_policy','yemen_policy','venezuela_policy','veterans','ukraine_aid','iran_hostilities','israel_military_aid','china_policy','taiwan_support','tiktok_ban','russia_sanctions','nato_commitment','usaid_foreign_aid','cartel_strikes','cybersecurity','north_korea_policy','military_draft','foreign_farmland_ownership'] },
+        keys: ['strong_defense','foreign_balance','restraint','no_new_wars','america_first','america_first_fp','israel_support','iran_policy','ukraine_policy','yemen_policy','venezuela_policy','veterans','ukraine_aid','iran_hostilities','israel_military_aid','china_policy','taiwan_support','tiktok_ban','russia_sanctions','nato_commitment','usaid_foreign_aid','cartel_strikes','cybersecurity','north_korea_policy','military_draft','foreign_farmland_ownership','military_pay_families','nuclear_weapons','military_cyber_ai'] },
     ];
     try { window.CORE_NATIONAL_ISSUES = CORE_NATIONAL_ISSUES; } catch (e) {}
 
