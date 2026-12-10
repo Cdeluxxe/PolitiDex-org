@@ -184,3 +184,47 @@ export function stripNonOperativeSubsections(text: string): string {
   }
   return t;
 }
+
+// ── (4) Names, boundaries and definitions are not topics ────────────────────
+// Agency / office proper names: the name is a label, not the topic. Only these
+// names are removed; the words around them still count.
+const AGENCY_NAMES: RegExp[] = [
+  /\b(?:U\.?S\.?|United States)?\s*Customs and Border Protection\b/gi,
+  /\b(?:U\.?S\.?|United States)?\s*Immigration and Customs Enforcement\b/gi,
+  /\b(?:U\.?S\.?|United States)?\s*Citizenship and Immigration Services\b/gi,
+  /\bSocial Security (?:account )?numbers?\b|\bSocial Security cards?\b/gi,
+  // "law enforcement authority / officials" named as a party, not the subject.
+  /\blaw enforcement (?:authorit(?:y|ies)|officials?)\b/gi,
+];
+// Property, boundary and legal-description text ("thence south along the boundary of
+// said property ...", "the southern border of said property", "Square 221 Lot 40").
+const PROPERTY_TEXT: RegExp[] = [
+  /\bthence\b[^;.]*[;.]?/gi,
+  /\b(?:north|south|east|west|northeast|northwest|southeast|southwest)(?:ern|erly)?\s+(?:border|boundary|boundaries|line|side|corner|edge)s?\b[^;.]{0,120}/gi,
+  /\b(?:border|boundary|boundaries)\s+(?:line\s+)?(?:of|between)\s+(?:said|the)\s+(?:property|lot|parcel|tract|square|land|premises)\b[^;.]{0,80}/gi,
+  /\bSquare\s+\d+\s+Lot\s+\d+\b/gi,
+  /\bproperty lines?\b/gi,
+];
+// Definition entries inside an operative section ("the term X means ...", "the term X
+// has the meaning given ..."): words inside a definition describe the defined term,
+// they are not the topic of the section. Runs to the next numbered definition, the next
+// lettered subsection, or the end of the section.
+const DEFINITION_ENTRY = /\b(?:[Tt]he )?terms? [^.;()]{1,100}?\s(?:means|mean|has the meaning given(?: that term| such term)?|have the meanings? given|includes)\b[\s\S]*?(?=\s\(\d{1,2}\)\s+(?:[Tt]he )?[Tt]erms?\b|\s\([a-z]\)\s+[A-Z]|$)/g;
+export function stripNamesBoundariesDefinitions(text: string): string {
+  let t = String(text || "");
+  for (const re of AGENCY_NAMES) { re.lastIndex = 0; t = t.replace(re, " "); }
+  for (const re of PROPERTY_TEXT) { re.lastIndex = 0; t = t.replace(re, " "); }
+  DEFINITION_ENTRY.lastIndex = 0;
+  return t.replace(DEFINITION_ENTRY, " ");
+}
+// Everything removed from a section before topic matching on body text.
+export function stripForTopics(section: string): string {
+  return stripNamesBoundariesDefinitions(stripNonOperativeSubsections(stripCitedLaws(stripBoilerplate(section))));
+}
+
+// Phrases that name a topic in bill text although the single word they contain is
+// ambiguous ("immigration" alone is not enough; "immigration officers" is border and
+// immigration enforcement). Read on body text only; the stance vocabulary is unchanged.
+export const TEXT_EXTRA_PHRASES: Record<string, RegExp> = {
+  border_security: /\bimmigration officers?\b/i,
+};

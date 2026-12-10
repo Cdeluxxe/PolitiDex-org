@@ -181,6 +181,15 @@ section("1b. text first: one section on topic is enough");
   ok(!textKeys(["5. Process The agency shall speed immigration removal timelines for each case."]).includes("border_security"), "one ambiguous subject word (immigration) with an instrument word is not a pattern match");
   ok(textKeys(["5. Process The agency shall secure the border and speed immigration removal timelines."]).includes("border_security"), "…with a second subject term (border) it is");
   ok(!textKeys(["6. Authority Section 501 of the Omnibus Crime Control and Safe Streets Act of 1968 ( 34 U.S.C. 10152 ) is amended by adding a new paragraph on reports."]).some((k) => k === "cut_spending"), "words inside a cited law's name do not tag");
+  // Names, boundaries and definitions (filter pass).
+  const CBP = "shall secure the border and enforce the rule";
+  ok(!textKeys([`7. Notice The Secretary shall notify U.S. Customs and Border Protection and Immigration and Customs Enforcement of each case, and the agency ${CBP.replace("secure the border and ", "")}.`]).includes("border_security"), "an agency name (Customs and Border Protection, Immigration and Customs Enforcement) alone does not tag border_security");
+  ok(textKeys(["7. Notice The agency shall secure the border and notify U.S. Customs and Border Protection."]).includes("border_security"), "…but real border words next to the agency name still do");
+  ok(!textKeys(["8. Records The agency shall protect each Social Security number and Social Security card from release."]).some((k) => k === "social_security" || k === "gov_services"), "'Social Security number' does not tag social_security or gov_services");
+  ok(!textKeys(["9. Cooperation The Secretary shall consult law enforcement officials and any law enforcement authority before the report is sent."]).includes("back_police"), "'law enforcement officials/authority' used in passing does not tag back_police");
+  ok(!textKeys(["10. Land conveyance Beginning at a point; thence along the southern border of said property to a wall and fence, Square 221 Lot 40, to the place of beginning."]).includes("border_security"), "property and boundary text does not tag border_security");
+  ok(!textKeys(["11. Aid (a) Definition In this section, the term student means an individual who is inadmissible or deportable and subject to detention or removal. (b) Payment The school shall pay the fee."]).some((k) => k === "border_security" || k === "immig_balance" || k === "immigration_reform"), "incidental words inside a definition do not tag a topic");
+  ok(textKeys(["12. Removal The Secretary shall secure the border and carry out the detention and removal of aliens who cross illegally."]).includes("border_security"), "…while the same words in an operative section still do");
   ok(t2.every((c) => !P.shouldAutoApprove(c)), "…and the title fallback never auto-approves");
 }
 

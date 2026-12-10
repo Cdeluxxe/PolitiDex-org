@@ -104,6 +104,23 @@ eq(big.lowTags, [], "large appropriations bill: every tag is high tier");
 ok(big.highTags.length > 6, `large bill: more than six high-tier tags (got ${big.highTags.length})`);
 ok(big.detail.every((d) => d.tierReasons.includes("major-bill:appropriations")), "appropriations recognised as a major bill");
 
+// Text-first: "immigration officers" is a real border_security phrase; agency names alone are not.
+{
+  const SEP = "\n\u2029\n";
+  const io = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Duties The Secretary shall train immigration officers on the new forms."].join(SEP) });
+  ok(io.tags.includes("border_security"), `"immigration officers" tags border_security from the text (got ${io.tags.join(",")})`);
+  const cbp = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Notice The Secretary shall notify U.S. Customs and Border Protection and Immigration and Customs Enforcement of each case."].join(SEP) });
+  ok(!cbp.tags.includes("border_security"), `an agency name alone does not tag border_security (got ${cbp.tags.join(",")})`);
+  const le = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Cooperation The Secretary shall consult law enforcement officials and any law enforcement authority before the report is sent."].join(SEP) });
+  ok(!le.tags.includes("back_police"), `'law enforcement officials/authority' in passing does not tag back_police (got ${le.tags.join(",")})`);
+  const df = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Aid (a) Definition In this section, the term student means an individual who is inadmissible or deportable. (b) Payment The school shall pay the fee."].join(SEP) });
+  ok(!df.tags.includes("border_security") && !df.tags.includes("immig_balance"), `incidental words in a definition do not tag (got ${df.tags.join(",")})`);
+  const bd = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Land Beginning at a point; thence along the southern border of said property to the place of beginning, Square 221 Lot 40."].join(SEP) });
+  ok(!bd.tags.includes("border_security"), `boundary text does not tag border_security (got ${bd.tags.join(",")})`);
+  const ssn = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Records The agency shall protect each Social Security number from release."].join(SEP) });
+  ok(!ssn.tags.includes("social_security") && !ssn.tags.includes("gov_services"), `'Social Security number' does not tag (got ${ssn.tags.join(",")})`);
+}
+
 section("impact tiers");
 // A post-office rename whose only match is the address's "Main Street".
 const po = C.tagMeasure({ measureType: "bill", title: "To designate the facility of the United States Postal Service located at 1 Main Street in Springfield, Ohio, as the \"Jane Doe Post Office\"." });

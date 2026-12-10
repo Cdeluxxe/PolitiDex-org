@@ -57,7 +57,7 @@
 
 import { BILL_KEY_PATTERNS, MAPPED_KEYS, PATTERNS_VERSION } from "./bill-key-patterns.mjs";
 import { ISSUE_KEYS, suggestIssue } from "./vr-normalize.js";
-import { bodySections, sectionsNeeded, stripBoilerplate, stripCitedLaws, stripNonOperativeSubsections, subjectIsAmbiguousOnly, isNonOperativeSection } from "./bill-text.js";
+import { bodySections, sectionsNeeded, stripBoilerplate, stripForTopics, subjectIsAmbiguousOnly, isNonOperativeSection } from "./bill-text.js";
 import { REVIEW_STATUS } from "./vr-review-status.js";
 import { AUTO_REVIEWER as SHARED_AUTO_REVIEWER, autoApproveMinConfidence } from "./vr-auto-approve.js";
 
@@ -295,7 +295,7 @@ export function proposeIssueKeys(m: MeasureLite): {
     // counts when at least one section names it (no section-share bar).
     const operativeKeys = new Set<string>();
     for (const raw of sections) {
-      const sec = stripNonOperativeSubsections(stripCitedLaws(stripBoilerplate(raw)));
+      const sec = stripForTopics(raw);
       for (const k of patternHits(sec, true)) {
         perKey.set(k, (perKey.get(k) || 0) + 1);
         (termText[k] ||= []).push(sec);
