@@ -101,14 +101,10 @@ export function stripBoilerplate(text: string): string {
   for (const re of BOILERPLATE) t = t.replace(re, " ");
   return t;
 }
-// Short bills (up to SHORT_BILL_SECTIONS): at least half the sections. Longer
-// bills: at least LONG_BILL_MIN_SECTIONS sections or LONG_BILL_SHARE of them,
-// whichever is more.
-export const SHORT_BILL_SECTIONS = 10;
-export const LONG_BILL_MIN_SECTIONS = 5;
-export const LONG_BILL_SHARE = 0.1;
-export function sectionsNeeded(n: number): number {
-  if (n <= SHORT_BILL_SECTIONS) return Math.max(1, Math.ceil(n / 2));
-  return Math.max(LONG_BILL_MIN_SECTIONS, Math.ceil(n * LONG_BILL_SHARE));
+// Anything the bill touches counts. A topic counts when at least
+// one section names it after the boilerplate filter and legal-word stoplist.
+// There is no section-share bar.
+export function sectionsNeeded(_n: number): number {
+  return 1;
 }
 

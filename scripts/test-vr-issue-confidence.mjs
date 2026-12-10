@@ -159,7 +159,7 @@ section("1. confidence is scored by the documented rules");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("1b. text first: the bill's own sections lead, a passing mention does not count");
+section("1b. text first: one section on topic is enough");
 {
   const SEP = "\n\u2029\n";
   const gunSec = "Requires a background check for every firearm sale by a licensed dealer.";
@@ -168,10 +168,11 @@ section("1b. text first: the bill's own sections lead, a passing mention does no
   const t1 = P.proposeIssueKeys({ id: 30, measureType: "bill", title: "Zzz Act", summary: HIGH.summary, text: [gunSec, gunSec].join(SEP) }).accepted;
   ok(t1.length && t1[0].issueKey === "gun_safety" && t1[0].basis.endsWith("+text"), `text match proposes gun_safety from the text (${t1.map((c) => c.issueKey + ":" + c.basis)})`);
   ok(t1[0].signals.includes("text-match"), "…signalled text-match");
-  // Long bill, one passing mention in 40 sections: not a text match; falls back to the title (never auto).
+  // Long bill, one section on topic in 40: it counts (anything the bill touches counts).
   const long = [gunSec, ...Array.from({ length: 39 }, (_, i) => filler(i))].join(SEP);
   const t2 = P.proposeIssueKeys({ id: 31, measureType: "bill", title: "Bipartisan Background Checks Act of 2025", summary: "", text: long }).accepted;
-  ok(!t2.some((c) => c.signals.includes("text-match")), "one section of 40 is below the text bar");
+  ok(t2.some((c) => c.issueKey === "gun_safety" && c.signals.includes("text-match")), "one section of 40 on gun background checks is a text match");
+  ok(t2.filter((c) => c.signals.includes("text-match")).every((c) => !P.shouldAutoApprove(c)), "…text alone stays below the cutoff (summary agreement needed)");
   ok(t2.every((c) => !P.shouldAutoApprove(c)), "…and the title fallback never auto-approves");
 }
 

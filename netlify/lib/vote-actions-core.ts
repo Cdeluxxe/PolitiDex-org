@@ -70,8 +70,8 @@ import { runQuality, pctText } from "./vote-actions-quality.js";
 import { type PageBill, PAGES_PER_RUN, PAGE_REFRESH_DAYS, PAGE_REFRESH_MOVING_DAYS, PAGE_MOVING_STATUS, PAGE_MAX_ATTEMPTS, buildBillPage, pageSignature, pageStoreKey, billPageUrl, docKey, wantsPage, pageTags, effectLineOk } from "./vote-actions-pages.js";
 import coreCategories from "../../db/issue-core-categories.json" with { type: "json" };
 import tagCorrectionsFile from "../../db/vote-actions-tag-corrections.json" with { type: "json" };
-import { BODY_SECTION_SEP, stripBoilerplate, sectionsNeeded, SHORT_BILL_SECTIONS, LONG_BILL_MIN_SECTIONS, LONG_BILL_SHARE, TEXT_MAX_CHARS, billTextFromXml, bodySections, pickTextVersion, govinfoXmlUrl, textFromResponses } from "./bill-text.js";
-export { BODY_SECTION_SEP, stripBoilerplate, sectionsNeeded, SHORT_BILL_SECTIONS, LONG_BILL_MIN_SECTIONS, LONG_BILL_SHARE, TEXT_MAX_CHARS, billTextFromXml, bodySections, pickTextVersion, govinfoXmlUrl, textFromResponses };
+import { BODY_SECTION_SEP, stripBoilerplate, sectionsNeeded, TEXT_MAX_CHARS, billTextFromXml, bodySections, pickTextVersion, govinfoXmlUrl, textFromResponses } from "./bill-text.js";
+export { BODY_SECTION_SEP, stripBoilerplate, sectionsNeeded, TEXT_MAX_CHARS, billTextFromXml, bodySections, pickTextVersion, govinfoXmlUrl, textFromResponses };
 
 // ── Knobs ────────────────────────────────────────────────────────────────────
 export const TAGGER_VERSION = "va-tagger-v16"; // v16: text first: topics come from the bill's own text (GovInfo XML, a key must appear in enough sections, legal boilerplate ignored) plus the CRS summary; the official / display title only when neither gives a topic; rolls out a few text reads per run · v15: key-sweep batch 1 (new keys dc_home_rule, pesticide_rules, farm_programs, food_drug_safety; vote rows on measures already on file, no topic-key corrections) · v14: batch-9 sides on new 119th bills (the batch 8 close calls) and the new doge key (data rows, no topic-key corrections) · v13: batch-8 Opposes-first sides on new 119th bills, plus Medicare and Healthcare Supports for H.R. 7909 and S. 5700 (data rows, no topic-key corrections) · v12: batch-7 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v11: batch-6 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v9: batch-4 corrections · v8: batch-3 reviewed topic-key corrections (mandate-card bills: campaign-finance amendments, term limits, SAVE Act, REINS, DISCLOSE and others) · v7: batch-2 reviewed topic-key corrections (omnibus, defense and foreign-policy bills, China bills) · v6: 55 reviewed wrong-key corrections (db/vote-actions-tag-corrections.json) · v2: no tag-count cap · v3: presence-only · v4: high / low impact tiers · v5: whole-word keywords, measure stoplist, amendments inherit the parent bill, one subject term no longer forces high, reviewed corrections
@@ -774,9 +774,10 @@ export function tagMeasure(m: TagInput): TagResult {
   if (mode === "body") {
     // 1. The bill's own text, one section at a time, after legal boilerplate
     //    (agency and committee names, section numbers, stock phrases) is removed.
-    //    A key counts only when enough sections name it (sectionsNeeded), so a
-    //    passing mention in a long bill is not a topic. Statement keywords are
-    //    not read here: they are built for short headlines, not statute text.
+    //    Anything the bill touches counts: a key counts when at least one
+    //    section names it once the boilerplate and legal words are out. There is
+    //    no section-share bar. Statement keywords are not read here: they are
+    //    built for short headlines, not statute text.
     const clean = sections.map(stripBoilerplate);
     const whole = clean.join(" ");
     const rules = Object.entries(mentionRules()).filter(([, re]) => textMentionHit(re, whole));

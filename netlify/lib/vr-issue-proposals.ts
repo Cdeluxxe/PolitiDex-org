@@ -290,8 +290,8 @@ export function proposeIssueKeys(m: MeasureLite): {
     // 1. Text: keys the bill's own sections fit, most sections first.
     const perKey = new Map<string, number>();
     const termText: Record<string, string[]> = {};
-    // Legal boilerplate is ignored, and a key counts only when enough sections
-    // name it (the tagger's bar), so a passing mention in a long bill is not a match.
+    // Legal boilerplate is ignored. Anything the bill touches counts: a key
+    // counts when at least one section names it (no section-share bar).
     for (const sec of sections.map(stripBoilerplate)) for (const k of patternHits(sec)) {
       perKey.set(k, (perKey.get(k) || 0) + 1);
       (termText[k] ||= []).push(sec);
