@@ -141,7 +141,8 @@ export type ProposalCandidate = {
 //                  a text reading that is not both is capped at 65, so a long
 //                  bill that touches many keys never auto-approves one alone
 //                the summary also fits it on its own → +10 (agreement)
-// Without text the summary leads as above. A TITLE is the last fallback and is
+// ADD-ONLY: every key the v15 reading of title + summary proposes is still
+// proposed, with the same support_meaning; the text only adds keys. A TITLE is
 // never enough alone: a title match is 50, and a key read only in the title is
 // capped at 65 and is never auto-approved, whatever the cutoff is set to.
 // Bands: high ≥ 70, medium 60–69, low < 60. Scores ≥ AUTO_APPROVE_CUTOFF (70 by
@@ -276,7 +277,7 @@ export function proposeIssueKeys(m: MeasureLite): {
   const titleHits = new Set(patternHits(titleRead));
   const summary = str(m.summary);
   const summaryHits = new Set(summary ? patternHits(summary) : []);
-  const kw = suggestIssue(summary || titleRead);
+  const kw = suggestIssue(text || titleRead);
   // Direction reads the same title + summary it always has (unchanged rule).
   const supportMeaning = directionFor(text);
   const directionClear = supportMeaning === "yea_supports";
@@ -327,13 +328,16 @@ export function proposeIssueKeys(m: MeasureLite): {
       if (!directionClear) signals.push("reversal-cue");
       accepted.push({ issueKey: key, weight: rank === 0 ? PROPOSAL_PRIMARY_WEIGHT : PROPOSAL_SECONDARY_WEIGHT, basis: `${PATTERNS_VERSION}+text`, confidence: clamp(c), directionClear, supportMeaning, signals });
     });
-    // No key passes the text bar: fall through to the summary, then the title.
-    if (accepted.length) return { accepted, rejected };
   }
 
-  // 2. No text: the summary leads; 3. the title is the last fallback.
-  const allHits = patternHits([titleRead, summary].filter(Boolean).join(" — "));
-  const known = guard(allHits);
+  // 2. The summary, then 3. the title (display and official). ADD-ONLY: every
+  //    key the v15 reading of title + summary proposes is still proposed (the
+  //    text only adds keys on top); a key already read in the text keeps its
+  //    text score. A title alone still never auto-approves.
+  const fromText = new Set(accepted.map((c) => c.issueKey));
+  const allHits = [...new Set([...patternHits(text), ...patternHits([titleRead, summary].filter(Boolean).join(" — "))])];
+  for (const k of patternHits(titleText(m))) titleHits.add(k);
+  const known = guard(allHits).filter((k) => !fromText.has(k));
   known.slice(0, PROPOSAL_MAX_PER_MEASURE).forEach((key, rank) => {
     const P: any = (BILL_KEY_PATTERNS as any)[key];
     const signals: string[] = [];
@@ -368,7 +372,8 @@ export function proposeIssueKeys(m: MeasureLite): {
     });
   });
 
-  if (!accepted.length && kw && ISSUE_KEYS.has(kw)) {
+  // The keyword suggester stands in when title + summary fit no pattern (as in v15), add-only.
+  if (!patternHits(text).some((k) => ISSUE_KEYS.has(k)) && kw && ISSUE_KEYS.has(kw) && !accepted.some((c) => c.issueKey === kw)) {
     const signals = ["keyword-only"];
     if (!summary) signals.push(TITLE_ONLY_SIGNAL);
     if (!directionClear) signals.push("reversal-cue");

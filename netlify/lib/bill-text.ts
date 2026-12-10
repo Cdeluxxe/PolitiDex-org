@@ -195,6 +195,9 @@ const AGENCY_NAMES: RegExp[] = [
   /\bSocial Security (?:account )?numbers?\b|\bSocial Security cards?\b/gi,
   // "law enforcement authority / officials" named as a party, not the subject.
   /\blaw enforcement (?:authorit(?:y|ies)|officials?)\b/gi,
+  // ... or as a passing risk / purpose / place to send a report.
+  /\blaw enforcement (?:risks?|purposes?)\b/gi,
+  /\b(?:report\w*|refer\w*|notif\w*)\b[^.;]{0,40}?\bto (?:a |an |the |any |appropriate )?(?:Federal, State, (?:local, )?(?:or|and) (?:local|tribal) )?law enforcement agenc(?:y|ies)\b/gi,
 ];
 // Property, boundary and legal-description text ("thence south along the boundary of
 // said property ...", "the southern border of said property", "Square 221 Lot 40").
@@ -222,9 +225,55 @@ export function stripForTopics(section: string): string {
   return stripNamesBoundariesDefinitions(stripNonOperativeSubsections(stripCitedLaws(stripBoilerplate(section))));
 }
 
-// Phrases that name a topic in bill text although the single word they contain is
-// ambiguous ("immigration" alone is not enough; "immigration officers" is border and
-// immigration enforcement). Read on body text only; the stance vocabulary is unchanged.
-export const TEXT_EXTRA_PHRASES: Record<string, RegExp> = {
+// Tagger-only topic phrases: wording bills actually use for a key that the
+// shared topic vocabulary misses ("immigration officers" is border and
+// immigration enforcement although "immigration" alone is ambiguous). Read on
+// bill text, titles, summary and subject terms, and only ever ADD a key. The
+// stance vocabulary (statement scoring) is unchanged.
+export const TOPIC_PHRASES: Record<string, RegExp> = {
   border_security: /\bimmigration officers?\b/i,
+  war_powers: /\b(?:[Rr]emov\w+|[Ii]ntroduc\w+|[Ww]ithdraw\w*) (?:of )?(?:the )?United States Armed Forces (?:from|into) hostilities\b|\bhostilities (?:against|with|in|within) (?!the United States)(?:the )?(?:Islamic Republic of )?[A-Z][a-z]/,
+  restraint: /\b(?:remov\w+|withdraw\w*) (?:of )?(?:the )?United States Armed Forces from hostilities\b|\bno (?:Federal )?funds .{0,80}\b(?:military force|hostilities|war)\b|\bprohibit\w* .{0,60}\buse of (?:military )?force against\b/i,
+  election_security: /\bproof of (?:United States )?citizenship\b|\bnoncitizen voting\b|\bindividuals? who (?:are|is) not (?:a )?citizens?.{0,60}\bvot|\bnot (?:a )?citizens? of the United States .{0,40}\bvot/i,
+  student_debt_college_access: /\bPell Grants?\b|\bdebt-free college\b|\bstudent loan (?:forgiveness|cancellation|discharge|debt|repayment)\b|\bFederal student loans?\b/i,
+  congress_pay: /\b(?:pay|compensation|salar\w+) (?:adjustments? )?(?:of|for) (?:each |a |any )?(?:Members? of (?:Congress|the House of Representatives|the Senate)|Senators?|Representatives?)\b|\bwithh\w+ .{0,40}\b(?:pay|salar\w+|compensation) of (?:each |a |any )?(?:Members?|Senators?|Representatives?)\b/i,
+  ai_regulation: /\b(?:artificial intelligence|AI) (?:chatbots?|companions?|developers?)\b|\bfrontier (?:AI |artificial intelligence )?models?\b|\bchatbots?\b/i,
+  h1b_visas: /\bH[-–‑]?1B\b/,
+  immig_legal: /\bH[-–‑]?1B\b|\bemployment-based (?:immigrant )?visas?\b|\bvisa recapture\b/i,
+  pardon_power: /\bexecutive clemency\b|\bPresident\w*\W+(?:\w+\W+){0,6}(?:pardons?|clemency|reprieves?)\b|\bpardons? (?:granted|issued) by the President\b|\bpardon power\b/i,
+  wealth_inequality_tax_fairness: /\bestate tax\b|\bbillionaires?\b|\bdeath tax\b|\bgeneration-skipping transfer tax\b/i,
+  institutional_homebuyers: /\b(?:disqualified|large|institutional) (?:single-family )?(?:home )?investors?\b|\bsingle-family (?:residences?|homes?)\b.{0,120}\b(?:investors?|hedge funds?|private equity)\b|\bhedge funds?\b.{0,80}\bsingle-family/i,
+  deportations: /\b(?:detain|detention of|remov\w+ of|deport\w*)\b.{0,40}\baliens?\b|\bremoval proceedings\b/i,
+  antitrust_big_tech: /\bapp stores?\b|\bself-preferenc\w*|\bsearch engines?\b|\bdominant (?:online )?platforms?\b/i,
+  foreign_election_interference: /\bforeign nationals?\b.{0,100}\b(?:contributions?|donations?|expenditures?|elections?)\b/i,
+  right_to_repair: /\b(?:diagnostic|repair) (?:and repair )?information\b|\bindependent repair (?:providers?|facilit\w+|shops?)\b|\bright to repair\b|\brepair tools?\b/i,
+  scotus_ethics: /\bcode of conduct\b.{0,80}\bJustices?\b|\bJustices?\b.{0,80}\b(?:recus\w+|gifts?|code of conduct|disqualif\w+)\b/i,
+  stock_trading_ban: /\bcovered investments?\b|\bstock (?:trading|transactions?)\b|\btrading (?:of )?(?:individual )?stocks?\b/i,
+  term_limits: /\bterm limits?\b|\bNo person who has served (?:\w+|\d+) (?:full )?terms? as (?:a )?(?:Representative|Senator)\b|\bNo person (?:shall|may) (?:be elected|serve) as (?:a )?(?:Representative|Senator)s? (?:for )?more than\b/i,
+  public_health_vs_chemical_liability: /\bpesticides?\b.{0,150}\b(?:liab\w+|injur\w+|label\w*|failure to warn|harm)\b/i,
+  ai_jobs_automation: /\b(?:automation|artificial intelligence)\b[^.;]{0,100}\b(?:displac\w+|layoffs?|job loss\w*|entry-level|affected workers|worker (?:retraining|transition))|\b(?:displac\w+|layoffs?|job loss\w*|entry-level employment|populations affected|workers affected|workforce transition)\b[^.;]{0,100}\b(?:automation|artificial intelligence)\b|\bautomation assets?\b/i,
+  immigration_reform: /\bcitizenship test\b|\bcivics test\b|\bnaturalization (?:test|exam\w*|civics)\b/i,
+};
+// The same, for phrases that are themselves a cited law (the cited-law filter
+// would remove them): read on the section before cited laws are stripped.
+export const TOPIC_PHRASES_RAW: Record<string, RegExp> = {
+  section_230: /\bsection 230 of the Communications Act\b|\b47 U\.S\.C\. 230\b/i,
+  end_fed: /\bFederal Reserve (?:Board|System|Act)\b.{0,80}\b(?:abolish\w*|repeal\w*|terminat\w*)\b|\babolish\w* .{0,40}\bFederal Reserve\b/i,
+};
+
+// Per-key vocabulary terms that are too loose in statute text (they tagged the
+// wrong topic in sampled bills). In bill text only, for that key only; titles,
+// summaries and subject terms still read them, so no v15 tag is lost.
+//   STOP: never counts in text.  WEAK: counts only next to a second term of the key.
+export const TEXT_KEY_STOP_TERMS: Record<string, Set<string>> = {
+  ai_jobs_automation: new Set(["automation"]),
+};
+export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
+  congress_oversight: new Set(["testimony"]),
+  strong_defense: new Set(["national security"]),
+  asylum_rules: new Set(["asylum"]),
+  back_police: new Set(["law enforcement"]),
+  energy_production: new Set(["drilling", "drillings"]),
+  disaster_resilience: new Set(["natural disaster", "natural disasters"]),
+  child_care: new Set(["childcare"]),
 };

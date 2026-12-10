@@ -70,11 +70,11 @@ import { runQuality, pctText } from "./vote-actions-quality.js";
 import { type PageBill, PAGES_PER_RUN, PAGE_REFRESH_DAYS, PAGE_REFRESH_MOVING_DAYS, PAGE_MOVING_STATUS, PAGE_MAX_ATTEMPTS, buildBillPage, pageSignature, pageStoreKey, billPageUrl, docKey, wantsPage, pageTags, effectLineOk } from "./vote-actions-pages.js";
 import coreCategories from "../../db/issue-core-categories.json" with { type: "json" };
 import tagCorrectionsFile from "../../db/vote-actions-tag-corrections.json" with { type: "json" };
-import { BODY_SECTION_SEP, stripBoilerplate, stripCitedLaws, stripForTopics, TEXT_EXTRA_PHRASES, stripNonOperativeSubsections, subjectIsAmbiguousOnly, isNonOperativeSection, AMBIGUOUS_TEXT_TERMS, sectionsNeeded, TEXT_MAX_CHARS, billTextFromXml, bodySections, pickTextVersion, govinfoXmlUrl, textFromResponses } from "./bill-text.js";
-export { BODY_SECTION_SEP, stripBoilerplate, stripCitedLaws, stripForTopics, TEXT_EXTRA_PHRASES, stripNonOperativeSubsections, subjectIsAmbiguousOnly, isNonOperativeSection, AMBIGUOUS_TEXT_TERMS, sectionsNeeded, TEXT_MAX_CHARS, billTextFromXml, bodySections, pickTextVersion, govinfoXmlUrl, textFromResponses };
+import { BODY_SECTION_SEP, stripBoilerplate, stripCitedLaws, stripForTopics, TOPIC_PHRASES, TOPIC_PHRASES_RAW, TEXT_KEY_STOP_TERMS, TEXT_KEY_WEAK_TERMS, stripNonOperativeSubsections, subjectIsAmbiguousOnly, isNonOperativeSection, AMBIGUOUS_TEXT_TERMS, sectionsNeeded, TEXT_MAX_CHARS, billTextFromXml, bodySections, pickTextVersion, govinfoXmlUrl, textFromResponses } from "./bill-text.js";
+export { BODY_SECTION_SEP, stripBoilerplate, stripCitedLaws, stripForTopics, TOPIC_PHRASES, TOPIC_PHRASES_RAW, TEXT_KEY_STOP_TERMS, TEXT_KEY_WEAK_TERMS, stripNonOperativeSubsections, subjectIsAmbiguousOnly, isNonOperativeSection, AMBIGUOUS_TEXT_TERMS, sectionsNeeded, TEXT_MAX_CHARS, billTextFromXml, bodySections, pickTextVersion, govinfoXmlUrl, textFromResponses };
 
 // ── Knobs ────────────────────────────────────────────────────────────────────
-export const TAGGER_VERSION = "va-tagger-v16"; // v16: text first: topics come from the bill's own text (GovInfo XML, a key must appear in enough sections, legal boilerplate ignored) plus the CRS summary; the official / display title only when neither gives a topic; rolls out a few text reads per run · v15: key-sweep batch 1 (new keys dc_home_rule, pesticide_rules, farm_programs, food_drug_safety; vote rows on measures already on file, no topic-key corrections) · v14: batch-9 sides on new 119th bills (the batch 8 close calls) and the new doge key (data rows, no topic-key corrections) · v13: batch-8 Opposes-first sides on new 119th bills, plus Medicare and Healthcare Supports for H.R. 7909 and S. 5700 (data rows, no topic-key corrections) · v12: batch-7 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v11: batch-6 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v9: batch-4 corrections · v8: batch-3 reviewed topic-key corrections (mandate-card bills: campaign-finance amendments, term limits, SAVE Act, REINS, DISCLOSE and others) · v7: batch-2 reviewed topic-key corrections (omnibus, defense and foreign-policy bills, China bills) · v6: 55 reviewed wrong-key corrections (db/vote-actions-tag-corrections.json) · v2: no tag-count cap · v3: presence-only · v4: high / low impact tiers · v5: whole-word keywords, measure stoplist, amendments inherit the parent bill, one subject term no longer forces high, reviewed corrections
+export const TAGGER_VERSION = "va-tagger-v16"; // v16: add-only full text: every v15 topic stays (title, summary, CRS subject terms) and the bill's own text (GovInfo XML, one operative section is enough, boilerplate / agency names / cited laws / definitions / boundary text ignored) plus tagger-only topic phrases add topics on top; rolls out a few text reads per run · v15: key-sweep batch 1 (new keys dc_home_rule, pesticide_rules, farm_programs, food_drug_safety; vote rows on measures already on file, no topic-key corrections) · v14: batch-9 sides on new 119th bills (the batch 8 close calls) and the new doge key (data rows, no topic-key corrections) · v13: batch-8 Opposes-first sides on new 119th bills, plus Medicare and Healthcare Supports for H.R. 7909 and S. 5700 (data rows, no topic-key corrections) · v12: batch-7 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v11: batch-6 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v9: batch-4 corrections · v8: batch-3 reviewed topic-key corrections (mandate-card bills: campaign-finance amendments, term limits, SAVE Act, REINS, DISCLOSE and others) · v7: batch-2 reviewed topic-key corrections (omnibus, defense and foreign-policy bills, China bills) · v6: 55 reviewed wrong-key corrections (db/vote-actions-tag-corrections.json) · v2: no tag-count cap · v3: presence-only · v4: high / low impact tiers · v5: whole-word keywords, measure stoplist, amendments inherit the parent bill, one subject term no longer forces high, reviewed corrections
 export const STATE_STORE_NAME = "vote-actions-state";
 export const STATE_KEY = "state.json";
 export const RUN_BUDGET_MS = 22_000;          // scheduled functions stop at ~30 s
@@ -620,19 +620,19 @@ export type TagInput = {
 };
 
 // ── The bill's own text (va-tagger-v16, text first) ─────────────────────────
-// WHAT A BILL IS ABOUT IS WHAT ITS TEXT DOES. A short name ("… Home Rule Act")
-// is a label, and a CRS summary is a digest; the whole operative text is the
-// bill. So topics are read, in order, from:
-//   1. the bill's own text — the newest text version GovInfo publishes, read
-//      SECTION BY SECTION (a pattern's subject and instrument must sit in the same
-//      section, so two words from far-apart sections never make a topic);
-//   2. only when there is no text: the CRS summary;
-//   3. only when there is neither: the newest official long title (then the
-//      display title, the vote document's own words).
+// THE WHOLE BILL COUNTS, AND THE TAGGER ONLY ADDS. A bill keeps every topic
+// the v15 reading finds (titles, CRS summary, each CRS subject term on its own),
+// and the bill's own text then ADDS topics on top:
+//   - the newest text version GovInfo publishes, read SECTION BY SECTION (a
+//     pattern's subject and instrument must sit in the same section, so two
+//     words from far-apart sections never make a topic); one operative section
+//     naming a topic is enough;
+//   - tagger-only topic phrases (bill-text.ts TOPIC_PHRASES), on text, titles,
+//     summary and subject terms.
+// So a v16 tag set is always a superset of the v15 set for the same bill
+// (scripts/test-tagger-add-only.mjs holds it over a 502-bill set).
 // The short title, the table of contents and any "may be cited as" sentence are
 // left out of the text, so a bill's name never tags it from inside its own text.
-// Legislative subject terms tag on their own only in modes 2 and 3; with text
-// they only confirm a key the text already names.
 
 // ── Impact tiers ─────────────────────────────────────────────────────────────
 // Every matched key is still a tag (topic_tags holds them all and vote rows copy
@@ -662,6 +662,8 @@ export const SIGNAL_POINTS: Record<string, number> = {
   // v16 text first: the bill's own text (section by section), else the summary alone.
   "pattern:body": 40, "vocab:body": 15,
   "pattern:summary": 30, "keyword:summary": 15, "body-sections": 0,
+  // Tagger-only topic phrases score like vocabulary.
+  "phrase:title": 15, "phrase:summary": 10, "phrase:body": 15,
 };
 // A key the text names in this many separate sections gets EXTRA_LOCATION_POINTS more.
 export const BODY_SECTIONS_FOR_BONUS = 3;
@@ -744,17 +746,17 @@ export const TEXT_STOP_TERMS = new Set<string>([
   "accessible", "article i", "partners", "permit", "permits", "audits", "competition",
   "coverage", "investment", "oversight", "fraud", "section 8", "faith",
 ]);
-export function textMentionHit(re: RegExp, text: string): boolean {
+export function textMentionHit(re: RegExp, text: string, key?: string): boolean {
   if (!text) return false;
   const terms = new Set<string>();
   re.lastIndex = 0;
   for (const m of String(text).matchAll(re)) {
     const term = String(m[0]).toLowerCase().replace(/\s+/g, " ");
-    if (!VOCAB_MEASURE_STOP_TERMS.has(term) && !TEXT_STOP_TERMS.has(term)) terms.add(term);
+    if (!VOCAB_MEASURE_STOP_TERMS.has(term) && !TEXT_STOP_TERMS.has(term) && !(key && TEXT_KEY_STOP_TERMS[key]?.has(term))) terms.add(term);
   }
   if (!terms.size) return false;
   // Only ambiguous short words, and only one distinct one: not enough on its own.
-  if (terms.size < 2 && [...terms].every((t) => AMBIGUOUS_TEXT_TERMS.has(t))) return false;
+  if (terms.size < 2 && [...terms].every((t) => AMBIGUOUS_TEXT_TERMS.has(t) || !!(key && TEXT_KEY_WEAK_TERMS[key]?.has(t)))) return false;
   return true;
 }
 // Every key any signal matches becomes a tag; detail lists the signals per key,
@@ -775,27 +777,52 @@ export function tagMeasure(m: TagInput): TagResult {
   const summary = str(m.summary);
   const full = [title, summary].filter(Boolean).join(" — ");
   const sections = m.measureType === "amendment" ? [] : bodySections(m.text);
-  const mode: "body" | "summary" | "title" = sections.length ? "body" : summary ? "summary" : "title";
 
-  if (mode === "body") {
-    // 1. The bill's own text, one section at a time, after legal boilerplate
-    //    (agency and committee names, section numbers, stock phrases) is removed.
-    //    Anything the bill touches counts: a key counts when at least one
-    //    section names it once the boilerplate and legal words are out. There is
-    //    no section-share bar. Statement keywords are not read here: they are
-    //    built for short headlines, not statute text.
+  // ADD-ONLY (v16). Step A is the v15 tagger, unchanged: title and summary
+  // patterns, the keyword matcher, topic vocabulary, and each CRS subject term
+  // on its own. Every key v15 finds stays. Step B (the bill's full text) and
+  // the extra topic phrases only ADD keys on top, so a v16 tag set is always a
+  // superset of the v15 set for the same bill (the 502-bill check holds it).
+  // A. v15.
+  for (const k of patternHits(title)) hit(k, "pattern:title");
+  for (const k of patternHits(full)) hit(k, summary ? "pattern:text" : "pattern:title");
+  hit(suggestIssue(title), "keyword:title");
+  if (summary) hit(suggestIssue(full), "keyword:text");
+  for (const [k, re] of Object.entries(mentionRules())) {
+    if (title && mentionHit(re, title)) hit(k, "vocab:title");
+    if (summary && mentionHit(re, summary)) hit(k, "vocab:summary");
+  }
+  for (const term of (m.subjects || []).map(str).filter(Boolean)) {
+    hit(suggestIssue(term), `subject:${term}`);
+    for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, term)) hit(k, `subject:${term}`);
+  }
+  // Extra topic phrases (tagger-only; the stance vocabulary is untouched) on
+  // the titles, summary and subject terms: add-only.
+  for (const [k, re] of Object.entries({ ...TOPIC_PHRASES, ...TOPIC_PHRASES_RAW })) {
+    if ([title, officialTitle].some((t) => t && re.test(t))) hit(k, "phrase:title");
+    if (summary && re.test(summary)) hit(k, "phrase:summary");
+    for (const term of (m.subjects || []).map(str).filter(Boolean)) if (re.test(term)) hit(k, `subject:${term}`);
+  }
+
+  // B. The bill's own text, one section at a time, after legal boilerplate,
+  //    agency names, cited laws, findings/definitions and boundary text are
+  //    removed. Anything the bill touches counts: one operative section is
+  //    enough. No section-share bar.
+  const count = new Map<string, number>();
+  const perKey = new Map<string, Set<string>>();
+  const operativeKeys = new Set<string>();
+  if (sections.length) {
     const clean = sections.map(stripForTopics);
+    const rawOperative = sections.map((sec) => stripNonOperativeSubsections(sec));
     const operative = sections.map((sec) => !isNonOperativeSection(sec));
-    const operativeKeys = new Set<string>();
     const whole = clean.join(" ");
     const rules = Object.entries(mentionRules()).filter(([, re]) => textMentionHit(re, whole));
-    const perKey = new Map<string, Set<string>>();
-    const count = new Map<string, number>();
     clean.forEach((sec, i) => {
       const inSec = new Map<string, string>();
       for (const k of patternHits(sec, true)) inSec.set(k, "pattern:body");
-      for (const [k, re] of rules) if (!inSec.has(k) && textMentionHit(re, sec)) inSec.set(k, "vocab:body");
-      for (const [k, re] of Object.entries(TEXT_EXTRA_PHRASES)) if (!inSec.has(k) && re.test(sec)) inSec.set(k, "vocab:body");
+      for (const [k, re] of rules) if (!inSec.has(k) && textMentionHit(re, sec, k)) inSec.set(k, "vocab:body");
+      for (const [k, re] of Object.entries(TOPIC_PHRASES)) if (!inSec.has(k) && re.test(sec)) inSec.set(k, "phrase:body");
+      for (const [k, re] of Object.entries(TOPIC_PHRASES_RAW)) if (!inSec.has(k) && re.test(rawOperative[i])) inSec.set(k, "phrase:body");
       for (const [k, sig] of inSec) {
         if (!perKey.has(k)) perKey.set(k, new Set());
         perKey.get(k)!.add(sig);
@@ -811,46 +838,16 @@ export function tagMeasure(m: TagInput): TagResult {
       for (const sig of perKey.get(k)!) hit(k, sig);
       if (found.has(k)) found.get(k)!.add(`body-sections:${n}`);
     }
-    // The CRS summary's topics count too (it describes the whole bill).
-    if (summary) {
-      for (const k of patternHits(summary)) hit(k, "pattern:summary");
-      hit(suggestIssue(summary), "keyword:summary");
-      for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, summary)) hit(k, "vocab:summary");
-    }
-    // Nothing from text or summary: fall back to the official title, then the
-    // display title, so a bill whose wording our vocabulary misses keeps a topic.
-    // Still nothing: the key(s) the text names most, even below the bar.
-    if (!found.size) {
-      for (const read of [officialTitle, title].filter(Boolean)) {
-        for (const k of patternHits(read)) hit(k, "pattern:title");
-        hit(suggestIssue(read), "keyword:title");
-        for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, read)) hit(k, "vocab:title");
-      }
-    }
-    if (!found.size && count.size) {
-      const top = Math.max(...count.values());
-      for (const [k, n] of count) if (n === top && operativeKeys.has(k)) { for (const sig of perKey.get(k)!) hit(k, sig); if (found.has(k)) found.get(k)!.add(`body-sections:${n}`); }
-    }
-    // Subject terms confirm a key already found; they tag on their own only when
-    // text, summary and titles gave nothing (as they did before v16).
-    const alone = !found.size;
-    for (const term of (m.subjects || []).map(str).filter(Boolean)) {
-      const ks = new Set<string>([suggestIssue(term) || ""].filter(Boolean));
-      for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, term)) ks.add(k);
-      for (const k of ks) if (alone || found.has(k)) hit(k, `subject:${term}`);
-    }
-  } else {
-    // 2. No text: the CRS summary alone. 3. Neither: the official long title,
-    //    then the display title.
-    const read = mode === "summary" ? summary : (officialTitle || title);
-    const loc = mode === "summary" ? "summary" : "title";
-    for (const k of patternHits(read)) hit(k, `pattern:${loc}`);
-    hit(suggestIssue(read), `keyword:${loc}`);
-    for (const [k, re] of Object.entries(mentionRules())) if (read && mentionHit(re, read)) hit(k, `vocab:${loc}`);
-    for (const term of (m.subjects || []).map(str).filter(Boolean)) {
-      hit(suggestIssue(term), `subject:${term}`);
-      for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, term)) hit(k, `subject:${term}`);
-    }
+  }
+  // Still nothing: the official long title, then the key(s) the text names most.
+  if (!found.size && officialTitle) {
+    for (const k of patternHits(officialTitle)) hit(k, "pattern:title");
+    hit(suggestIssue(officialTitle), "keyword:title");
+    for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, officialTitle)) hit(k, "vocab:title");
+  }
+  if (!found.size && count.size) {
+    const top = Math.max(...count.values());
+    for (const [k, n] of count) if (n === top && operativeKeys.has(k)) { for (const sig of perKey.get(k)!) hit(k, sig); if (found.has(k)) found.get(k)!.add(`body-sections:${n}`); }
   }
   // A reviewed correction for this bill, if one is on file.
   const fix = m.billKey ? TAG_CORRECTIONS[m.billKey] : undefined;
