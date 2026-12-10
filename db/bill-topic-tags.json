@@ -6,6 +6,12 @@
         "k": "russia_sanctions",
         "why": "Sec. 7047(a) bars aid to Russia's central government and Sec. 7048 bars funds for buying Russian goods through multilateral groups. Neither changes sanctions on Russia, so there is no side on this topic."
       }
+    ],
+    "119|H.R. 8800": [
+      {
+        "k": "ukraine_policy",
+        "why": "Sec. 1252 asks for a report on Russia targeting religious sites in Ukraine. A report with no aid and no clear side, so tagged only."
+      }
     ]
   }
 }
