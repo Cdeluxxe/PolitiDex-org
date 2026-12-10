@@ -45,6 +45,8 @@ export const GENERATORS = [
   { script: "gen-formal-index.mjs" },
   { script: "gen-same-text.mjs" },
   { script: "gen-reader-rationale.mjs" },
+  // Provision weight levels (db/vr-provision-weights.json) → their migration.
+  { script: "gen-provision-weights-migration.mjs" },
   // Stance / person derived tables.
   { script: "gen-person-directional-keys.mjs" },
   // The share index (db/share-index.json) is read by the stance-name table,
