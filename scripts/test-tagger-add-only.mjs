@@ -351,6 +351,35 @@ section("per-topic loop, batch 4");
   y("2. General provisions No individual in the United States may, on the basis of actual or perceived race, color, or religion, be excluded from the program.", "rights_balance", "…but a ban on exclusion on the basis of race does");
 }
 
+// ── 12. per-topic loop, batch 5 ─────────────────────────────────────────────
+section("per-topic loop, batch 5");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Audit The Secretary shall hire an independent contractor to audit the program and report on costs.", "gig_worker_rights", "an independent contractor auditor does not tag gig_worker_rights");
+  y("2. Classification A person who performs services through a gig platform shall not be subject to worker misclassification as an independent contractor.", "gig_worker_rights", "…but worker misclassification does");
+  t("2. Grants Army National Guard units and other eligible entities may apply for a grant under this section.", "guard_authority", "a National Guard unit as a grantee does not tag guard_authority");
+  y("2. Authority The President may federalize the National Guard of a State and deploy it within the United States.", "guard_authority", "…but federalizing the National Guard does");
+  t("2. Use Employees may use accrued paid leave or sick days before the date of retirement under this section.", "paid_leave", "accrued leave in a retirement rule does not tag paid_leave");
+  y("2. Benefits Each eligible worker shall receive paid family leave and paid sick leave for up to 12 weeks.", "paid_leave", "…but paid family and sick leave do");
+  t("2. Notice The State attorney general shall be notified of any filing under this section within 30 days.", "state_standing", "a State attorney general notice does not tag state_standing");
+  y("2. Enforcement Each State shall have standing to sue the United States to enforce this Act.", "state_standing", "…but State standing to sue does");
+  t("2. Compliance The employer shall comply with laws on safety, overtime, and minimum wage reporting for each covered site.", "minimum_wage", "minimum wage named in a compliance list does not tag minimum_wage");
+  y("2. Wages Each employee shall be paid a wage of not less than the minimum wage rate established under State law.", "minimum_wage", "…but a wage of not less than the minimum wage rate does");
+  t("2. Definitions The term covered project means a project funded under the CHIPS Act of 2022 as amended by section 3 and in the semiconductor industry.", "chips_manufacturing", "a CHIPS Act citation and a bare industry mention do not tag chips_manufacturing");
+  y("2. Fund The Secretary shall allocate amounts under the CHIPS for America fund to build semiconductor manufacturing capacity in the United States.", "chips_manufacturing", "…but CHIPS for America funds do");
+  t("2. Plan Each organization such as a labor union, church, or school shall be notified of the hearing.", "union_rights", "a labor union in a list does not tag union_rights");
+  t("2. Savings Nothing in this section overrides the terms of a collective bargaining agreement already in force.", "union_rights", "a collective bargaining agreement named in a savings clause does not tag union_rights");
+  y("2. Rights Employees shall have the right to organize and a union election shall be held within 30 days.", "union_rights", "…but the right to organize does");
+  t("2. Study The report shall list Israel, Egypt, Jordan, and Turkey among the countries reviewed for crop trials.", "israel_support", "Israel in a list of countries does not tag israel_support");
+  y("2. Funds Funds are provided to support Israel and for the Iron Dome short-range rocket defense system.", "israel_support", "…but Iron Dome support does");
+  t("2. Security The Director shall adopt radio crypto modernization measures and a digital asset management system for agency records.", "crypto_cbdc", "crypto modernization and records management do not tag crypto_cbdc");
+  y("2. Reporting Each broker of digital assets shall file information reports, and cryptocurrencies shall be treated as property.", "crypto_cbdc", "…but reporting for brokers of digital assets does");
+  t("2. Contracts Either party may end the contract after a 30 day cooling-off period following written notice.", "lobbying_revolving_door", "a contract cooling-off period does not tag lobbying_revolving_door");
+  y("2. Ethics Requirements relating to slowing the revolving door apply to officials who lobby after leaving service.", "lobbying_revolving_door", "…but slowing the revolving door does");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);
