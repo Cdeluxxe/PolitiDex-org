@@ -231,10 +231,14 @@
         c: String(paint.c), bg: String(paint.bg || '')
       };
     };
-    var chip = function (key, label, word, depth, badge) {
+    // `acts` is the integer behind the depth string ("10 votes on file"), passed
+    // through so the card can print "0 votes" where the depth string is empty.
+    var chip = function (key, label, word, depth, badge, acts, noun) {
       if (!label || !word) return null;
       return { key: String(key || ''), label: String(label), word: String(word),
-               depth: String(depth || ''), badge: badge || null };
+               depth: String(depth || ''), badge: badge || null,
+               acts: (typeof acts === 'number' && isFinite(acts)) ? acts : null,
+               noun: noun || null };
     };
     // THREE CHIPS, AND ONE OF THEM IS RESERVED. Straight `oneSided.concat(split)`
     // took the first two, which on anyone with two clean one-sided issues meant a
@@ -268,7 +272,7 @@
         chips: take(xs.oneway, xs.both).map(function (r) {
           return chip(r.key, r.label, r.word,
             (r.acts || 0) + ' act' + (r.acts === 1 ? '' : 's') + ' on file',
-            badgeOf(r));
+            badgeOf(r), (r.acts || 0), { one: 'act', many: 'acts' });
         }).filter(Boolean)
       };
     }
@@ -305,7 +309,7 @@
         var n = x.noun || {};
         return chip(x.key, x.label, x.saysLabel,
           x.held ? (x.held + ' ' + (x.held === 1 ? (n.one || 'vote') : (n.many || 'votes')) + ' on file') : '',
-          badgeOf(x));
+          badgeOf(x), (typeof x.held === 'number' ? x.held : 0), x.noun || null);
       }).filter(Boolean)
     };
   }
