@@ -22616,15 +22616,21 @@
     },
     {
      "i": "Proof of Citizenship to Register",
-     "k": "proof_of_citizenship"
+     "k": "proof_of_citizenship",
+     "l": "Would require documentary proof of U.S. citizenship, such as a passport, to register to vote in federal elections.",
+     "d": "s"
     },
     {
      "i": "Protect Gun Rights",
-     "k": "gun_rights"
+     "k": "gun_rights",
+     "l": "Would let service members and defense civilians carry firearms on bases with a commander's permission, denied only for individual reasons.",
+     "d": "s"
     },
     {
      "i": "Protect LGBTQ+ Rights",
-     "k": "lgbtq_rights"
+     "k": "lgbtq_rights",
+     "l": "Would bar TRICARE from covering gender-related medical treatment and bar males from female sports at Defense Department schools.",
+     "d": "o"
     },
     {
      "i": "Religious Liberty Focus",
@@ -22652,7 +22658,9 @@
     },
     {
      "i": "Transgender Athletes",
-     "k": "trans_athletes"
+     "k": "trans_athletes",
+     "l": "Would bar males from taking part in female sports at Defense Department schools.",
+     "d": "o"
     },
     {
      "i": "Ukraine",
@@ -22660,11 +22668,15 @@
     },
     {
      "i": "Union & Bargaining Rights",
-     "k": "union_rights"
+     "k": "union_rights",
+     "l": "Would bar Defense Department funds from carrying out the executive order that ended collective bargaining for many federal workers.",
+     "d": "s"
     },
     {
      "i": "Voter ID & Election Integrity",
-     "k": "voter_id"
+     "k": "voter_id",
+     "l": "Would require photo identification to vote in federal elections.",
+     "d": "s"
     }
    ],
    "st": "passed_house",
@@ -28815,7 +28827,9 @@
     },
     {
      "i": "Military Pay & Families",
-     "k": "military_pay_families"
+     "k": "military_pay_families",
+     "l": "Would have set a floor so the enlisted food allowance cannot go down from one year to the next.",
+     "d": "s"
     },
     {
      "i": "Nuclear Weapons & Deterrence",

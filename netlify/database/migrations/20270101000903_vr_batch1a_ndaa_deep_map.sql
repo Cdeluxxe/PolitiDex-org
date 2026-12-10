@@ -11,8 +11,10 @@
 --      Senate on October 10, 2025, 77-20; GovInfo BILLS-119s2296es).
 --   3. vr_measure_issues rows (is_primary = false) for the defense and foreign-policy topics whose
 --      direction is clear. These ARE read by live scoring: one point per bill per topic.
---   Topics that are tag-only (SAVE America Act in Div. E, and the culture riders) get a provision
---   row here but NO vr_measure_issues row; they are listed in db/bill-topic-tags.json.
+--   Rule (owner, Dec 9, 2026): a clear supports or opposes side plus a cited section is scored. Only
+--   incidental mentions with no clear side are tag-only (db/bill-topic-tags.json): H.R. 8800 Sec. 1252
+--   (a report on Russia and Ukraine, ukraine_policy). H.R. 8800 Div. E (SAVE America Act: proof of
+--   citizenship and photo ID) and the Secs. 709, 579B, 1099E and 1115 riders are scored.
 --
 -- H.R. 8800 rows describe the House-passed text. The Dec. 8, 2026 House-Senate final deal moves as
 -- H.R. 11244 and drops Sec. 219; that bill is not touched here.
@@ -128,25 +130,49 @@ BEGIN
     INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
     VALUES (m_id, 'SAVE America Act: proof of citizenship to register', 'Div. E, Sec. 4802 (SAVE America Act): Sec. 4802 requires documentary proof of U.S. citizenship, such as a passport or REAL ID that shows citizenship, to register to vote in federal elections.', 'proof_of_citizenship', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm', 120);
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'proof_of_citizenship') THEN
+    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'proof_of_citizenship', 20, false, 'yea_supports', 'Div. E, Sec. 4802 (SAVE America Act). Sec. 4802 requires documentary proof of U.S. citizenship, such as a passport or REAL ID that shows citizenship, to register to vote in federal elections. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm');
+  END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'SAVE America Act: photo ID to vote') THEN
     INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
     VALUES (m_id, 'SAVE America Act: photo ID to vote', 'Div. E, Sec. 4803 (SAVE America Act): Sec. 4803 requires voters to show photo identification to vote in federal elections.', 'voter_id', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm', 130);
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'voter_id') THEN
+    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'voter_id', 20, false, 'yea_supports', 'Div. E, Sec. 4803 (SAVE America Act). Sec. 4803 requires voters to show photo identification to vote in federal elections. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'TRICARE gender care ban and DODEA sports rule') THEN
     INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
     VALUES (m_id, 'TRICARE gender care ban and DODEA sports rule', 'Div. A, Secs. 709, 579B: Sec. 709 bars TRICARE from covering gender-related medical treatment. Sec. 579B bars male participation in female sports at Defense Department schools.', 'lgbtq_rights', 'yea_opposes', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm', 140);
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'lgbtq_rights') THEN
+    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'lgbtq_rights', 20, false, 'yea_opposes', 'Div. A, Secs. 709, 579B. Sec. 709 bars TRICARE from covering gender-related medical treatment. Sec. 579B bars male participation in female sports at Defense Department schools. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm');
+  END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'DODEA school sports by sex') THEN
     INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
     VALUES (m_id, 'DODEA school sports by sex', 'Div. A, Sec. 579B: Sec. 579B bars male participation in female sports at Department of Defense Education Activity schools.', 'trans_athletes', 'yea_opposes', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm', 150);
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'trans_athletes') THEN
+    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'trans_athletes', 20, false, 'yea_opposes', 'Div. A, Sec. 579B. Sec. 579B bars male participation in female sports at Department of Defense Education Activity schools. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm');
+  END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Carrying firearms on military installations') THEN
     INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
-    VALUES (m_id, 'Carrying firearms on military installations', 'Div. A, Sec. 1099E: Sec. 1099E writes into law the process for Defense Department personnel to get approval to carry personal firearms on a base or facility.', 'gun_rights', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm', 160);
+    VALUES (m_id, 'Carrying firearms on military installations', 'Div. A, Sec. 1099E: Sec. 1099E lets members of the Armed Forces and Defense Department civilians assigned to a military installation, reserve center or recruiting center carry a firearm there if the designated commander permits it, and says the commander may deny a request only for objective, individual reasons.', 'gun_rights', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm', 160);
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'gun_rights') THEN
+    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'gun_rights', 20, false, 'yea_supports', 'Div. A, Sec. 1099E. Sec. 1099E lets members of the Armed Forces and Defense Department civilians assigned to a military installation, reserve center or recruiting center carry a firearm there if the designated commander permits it, and says the commander may deny a request only for objective, individual reasons. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Collective bargaining for defense civilians') THEN
     INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
     VALUES (m_id, 'Collective bargaining for defense civilians', 'Div. A, Sec. 1115: Sec. 1115 bars fiscal year 2027 defense funds from being used to carry out Executive Order 14251, which removed many federal workers from union bargaining programs.', 'union_rights', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm', 170);
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'union_rights') THEN
+    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'union_rights', 20, false, 'yea_supports', 'Div. A, Sec. 1115. Sec. 1115 bars fiscal year 2027 defense funds from being used to carry out Executive Order 14251, which removed many federal workers from union bargaining programs. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm');
   END IF;
 END $$;
 
@@ -225,8 +251,16 @@ BEGIN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
     VALUES (m_id, 'child_care', 20, false, 'yea_supports', 'Div. A, Secs. 556, 558-559. Sec. 556 supports more early child care options for military families, Sec. 558 is a pilot to hire and keep child care workers, and Sec. 559 reports on unmet child care need near bases. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm');
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Subsistence allowance floor and pay clarity') THEN
+    INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
+    VALUES (m_id, 'Subsistence allowance floor and pay clarity', 'Div. A, Title VI, Subtitle A (Secs. 601-604): Sec. 601 ties the enlisted basic allowance for subsistence to the cost of a liberal food plan and says the monthly rate may not go down from the year before. Secs. 602-604 add pay statement details, better housing allowance rate figuring and a pay education campaign.', 'military_pay_families', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm', 90);
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'military_pay_families') THEN
+    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'military_pay_families', 20, false, 'yea_supports', 'Div. A, Title VI, Subtitle A (Secs. 601-604). Sec. 601 ties the enlisted basic allowance for subsistence to the cost of a liberal food plan and says the monthly rate may not go down from the year before. Secs. 602-604 add pay statement details, better housing allowance rate figuring and a pay education campaign. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm');
+  END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Repeal of DoD diversity provisions') THEN
     INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
-    VALUES (m_id, 'Repeal of DoD diversity provisions', 'Div. A, Sec. 920: Sec. 920 removes provisions of law on diversity, equity and inclusion in the Defense Department.', 'end_dei', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm', 90);
+    VALUES (m_id, 'Repeal of DoD diversity provisions', 'Div. A, Sec. 920: Sec. 920 removes provisions of law on diversity, equity and inclusion in the Defense Department.', 'end_dei', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm', 100);
   END IF;
 END $$;

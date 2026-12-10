@@ -25,10 +25,15 @@ for (const b of blocks) {
     assert.ok(R("consistency.js").includes(`'${num}|119|${k}'`), `${num}: ${k} has an effect line`);
   }
 }
+// Owner rule (Dec 9, 2026): a clear side plus a cited section is scored. SAVE America and the riders are scored.
 for (const k of ["proof_of_citizenship", "voter_id", "lgbtq_rights", "trans_athletes", "gun_rights", "union_rights"]) {
-  assert.ok(tags["119|H.R. 8800"].some((t) => t.k === k), `H.R. 8800: ${k} is tag-only`);
-  assert.ok(!scored["H.R. 8800"].includes(k));
+  assert.ok(scored["H.R. 8800"].includes(k), `H.R. 8800: ${k} is scored`);
+  assert.ok(!(tags["119|H.R. 8800"] || []).some((t) => t.k === k), `H.R. 8800: ${k} is not tag-only`);
 }
+assert.ok(scored["S. 2296"].includes("military_pay_families"), "S. 2296: pay floor (Sec. 601) is scored");
+// Only incidental, no-side mentions stay tag-only.
+assert.deepEqual((tags["119|H.R. 8800"] || []).map((t) => t.k), ["ukraine_policy"]);
+assert.ok(!tags["119|S. 2296"]);
 assert.ok(!scored["H.R. 8800"].includes("ukraine_aid") && !scored["H.R. 8800"].includes("ukraine_policy"), "no Ukraine scoring on H.R. 8800");
 assert.ok(!/H\.R\. 3838|S\. 1071/.test(sql.replace(/^--.*$/gm, "")), "H.R. 3838 and S. 1071 untouched");
 console.log("test-batch1a-ndaa: ok", JSON.stringify(Object.fromEntries(Object.entries(scored).map(([k, v]) => [k, v.length]))));

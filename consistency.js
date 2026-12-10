@@ -19209,6 +19209,18 @@
       "Would speed up how the military adopts artificial intelligence.",
     'H.R. 8800|119|nuclear_weapons':
       "Would authorize funds for the nuclear weapons program and set rules for U.S. nuclear forces.",
+    'H.R. 8800|119|proof_of_citizenship':
+      "Would require documentary proof of U.S. citizenship, such as a passport, to register to vote in federal elections.",
+    'H.R. 8800|119|voter_id':
+      "Would require photo identification to vote in federal elections.",
+    'H.R. 8800|119|lgbtq_rights':
+      "Would bar TRICARE from covering gender-related medical treatment and bar males from female sports at Defense Department schools.",
+    'H.R. 8800|119|trans_athletes':
+      "Would bar males from taking part in female sports at Defense Department schools.",
+    'H.R. 8800|119|gun_rights':
+      "Would let service members and defense civilians carry firearms on bases with a commander's permission, denied only for individual reasons.",
+    'H.R. 8800|119|union_rights':
+      "Would bar Defense Department funds from carrying out the executive order that ended collective bargaining for many federal workers.",
     'S. 2296|119|ukraine_aid':
       "Would have extended the Ukraine Security Assistance Initiative and intelligence support for Ukraine.",
     'S. 2296|119|ukraine_policy':
@@ -19225,6 +19237,8 @@
       "Would have strengthened cybersecurity for Defense Department networks.",
     'S. 2296|119|child_care':
       "Would have supported more child care options and child care workers for military families.",
+    'S. 2296|119|military_pay_families':
+      "Would have set a floor so the enlisted food allowance cannot go down from one year to the next.",
     // Tagger audit batch 8 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS).
     'H.R. 7909|119|medicare':

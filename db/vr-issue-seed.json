@@ -560,6 +560,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Div. A, Secs. 556, 558-559. Sec. 556 supports more early child care options for military families, Sec. 558 is a pilot to hire and keep child care workers, and Sec. 559 reports on unmet child care need near bases. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "military_pay_families",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title VI, Subtitle A (Secs. 601-604). Sec. 601 ties the enlisted basic allowance for subsistence to the cost of a liberal food plan and says the monthly rate may not go down from the year before. Secs. 602-604 add pay statement details, better housing allowance rate figuring and a pay education campaign. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
         }
       ]
     },
@@ -776,6 +784,54 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Div. A, Title XVI, Subtitle C (Secs. 1631-1640); Div. C, Sec. 3101. Title XVI, Subtitle C covers nuclear forces, including a plan for the stockpile and delivery systems (Sec. 1633). Sec. 3101 authorizes funds for the National Nuclear Security Administration, including a new plutonium building at Los Alamos. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "proof_of_citizenship",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. E, Sec. 4802 (SAVE America Act). Sec. 4802 requires documentary proof of U.S. citizenship, such as a passport or REAL ID that shows citizenship, to register to vote in federal elections. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "voter_id",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. E, Sec. 4803 (SAVE America Act). Sec. 4803 requires voters to show photo identification to vote in federal elections. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "lgbtq_rights",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Div. A, Secs. 709, 579B. Sec. 709 bars TRICARE from covering gender-related medical treatment. Sec. 579B bars male participation in female sports at Defense Department schools. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "trans_athletes",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Div. A, Sec. 579B. Sec. 579B bars male participation in female sports at Department of Defense Education Activity schools. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "gun_rights",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1099E. Sec. 1099E lets members of the Armed Forces and Defense Department civilians assigned to a military installation, reserve center or recruiting center carry a firearm there if the designated commander permits it, and says the commander may deny a request only for objective, individual reasons. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "union_rights",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1115. Sec. 1115 bars fiscal year 2027 defense funds from being used to carry out Executive Order 14251, which removed many federal workers from union bargaining programs. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
         }
       ]
