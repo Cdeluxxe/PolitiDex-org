@@ -472,7 +472,15 @@ section("4 · plain copy, no equity or membership language, no trap");
   // and v620's "Don't show this again" took it past the old 100.
   const prose = v.C._html().replace(/<div class="pdxfc-me">[\s\S]*?<\/span><\/span><\/div>/, " ").replace(/<[^>]*>/g, " ");
   const words = prose.replace(/\s+/g, " ").trim().split(" ").length;
-  ok(words <= 120, `the popup is not short (${words} words)`);
+  // Dec 2026: the four small tiles repeat each title and each big card carries
+  // one more descriptive sentence, so the whole markup (all four cards, though
+  // only one shows at a time) is allowed up to 220 words.
+  ok(words <= 220, `the popup is not short (${words} words)`);
+  for (const k of v.C.ZONE_ORDER) {
+    const more = Z[k].more || "";
+    ok(more.length > 0 && more.split(/\s+/).length <= 22 && (more.match(/[.!?](\s|$)/g) || []).length <= 2, `${k}: the longer line is missing or not short`);
+    ok(!/\d/.test(more), `${k}: the longer line carries a number`);
+  }
   // No trap: no inert page, no aria-modal claim that hides the page, no scroll
   // lock on <body>/<html>, and no Tab interception.
   no(code, "setAttribute('aria-modal'", "the popup marks itself aria-modal, which hides the page from assistive tech");
@@ -614,9 +622,16 @@ section("8 · four sections, no numbered steps, every jump goes to an existing p
     const text = h.replace(/<[^>]*>/g, " ");
     eq((h.match(/data-pdxfc-zone="/g) || []).length, 4, `${page}: the gateway does not carry four sections`);
     eq([...h.matchAll(/data-pdxfc-zone="([a-z]+)"/g)].map((m) => m[1]).join(","), "join,ballot,record,voice", `${page}: the sections are out of order`);
-    // Join the people sits in the top row with the title — the top-right corner.
-    const top = h.slice(h.indexOf('class="pdxfc-top"'), h.indexOf('class="pdxfc-zones"'));
-    ok(top.indexOf('data-pdxfc-zone="join"') > top.indexOf(`id="pdxfc-title"`), `${page}: Join the people is not beside the title, top right`);
+    // The four small tiles sit under the title, above the big cards: real
+    // buttons, Join the people pressed first, and only its card is showing.
+    const tilesAt = h.indexOf('class="pdxfc-tiles"');
+    ok(tilesAt > h.indexOf(`id="pdxfc-title"`) && tilesAt < h.indexOf('class="pdxfc-zones"'), `${page}: the tiles are not between the title and the big cards`);
+    const tiles = [...h.matchAll(/<button type="button" class="pdxfc-tile[^"]*" data-pdxfc-tile="([a-z]+)" aria-pressed="(true|false)" aria-controls="([^"]+)"/g)];
+    eq(tiles.map((m) => m[1]).join(","), "join,ballot,record,voice", `${page}: the tiles are not the four sections in order`);
+    eq(tiles.map((m) => m[2]).join(","), "true,false,false,false", `${page}: Join the people is not the one pressed tile`);
+    for (const m of tiles) has(h, `id="${m[3]}"`, `${page}: tile ${m[1]} points at a card that is not there`);
+    const hiddenZones = [...h.matchAll(/<section class="pdxfc-zone[^"]*" id="[^"]*" data-pdxfc-zone="([a-z]+)" aria-label="[^"]*"( hidden)?>/g)];
+    eq(hiddenZones.filter((m) => !m[2]).map((m) => m[1]).join(","), "join", `${page}: more than the Join the people card is showing`);
     // No numbered steps: no list, no number badges, no "Step n" anywhere.
     // (The "Your profile" card is decorative, not a step.)
     const hNoCards = h.replace(/<div class="pdxfc-me">[\s\S]*?<\/span><\/span><\/div>/, "");
@@ -636,6 +651,26 @@ section("8 · four sections, no numbered steps, every jump goes to an existing p
     for (const b of ['data-pdxfc-act="finish">Got it<', 'data-pdxfc-act="skip">Not now<', 'aria-label="Close"']) {
       has(h, b, `${page}: the popup lost ${b}`);
     }
+  }
+  // Tapping a tile swaps the big card in place: it presses that tile, hides the
+  // others, and neither closes the popup nor writes the flag or the path.
+  {
+    const local = memStore(), session = memStore();
+    const v = visit({ local, session });
+    v.tick(v.C.DELAY_MS);
+    const mk = (k) => ({ k, attrs: { "data-pdxfc-tile": k }, setAttribute(n, x) { this.attrs[n] = x; }, getAttribute(n) { return this.attrs[n] || null; } });
+    const ts = v.C.ZONE_ORDER.map(mk);
+    const zs = v.C.ZONE_ORDER.map((k) => ({ hidden: k !== "join", getAttribute: (n) => (n === "data-pdxfc-zone" ? k : null) }));
+    const p = v.popup();
+    p.querySelectorAll = (sel) => (/tile/.test(sel) ? ts : zs);
+    const before = local.writes.length;
+    const prevented = click(v, "data-pdxfc-tile", "record");
+    ok(!!v.popup(), "tile: picking a tile closed the popup");
+    eq(ts.map((t) => t.attrs["aria-pressed"]).join(","), "false,false,true,false", "tile: Explore the record is not the one pressed tile");
+    eq(zs.map((z) => (z.hidden ? "h" : "s")).join(""), "hhsh", "tile: only the Explore the record card should show");
+    eq(local.writes.length, before, "tile: picking a tile wrote to storage");
+    eq(v.C.pathStep(), "", "tile: picking a tile recorded a guided-path step");
+    ok(!prevented, "tile: picking a tile blocked the click");
   }
   // Every jump target is a page that already exists.
   for (const f of ["me.html", "ballot.html", "find.html", "library.html", "stances.html", "voice.html", "community.html"]) {
