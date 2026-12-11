@@ -122,6 +122,7 @@ function harness() {
       if (!job) return null;
       inFlight--;
       if (how === "throw") job.reject(new Error("network"));
+      else if (how === "null") job.resolve(null);
       else job.resolve(how === "empty" ? { items: [] } : { items: [{ id: 1 }] });
       await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
       return job.pid;
@@ -237,6 +238,7 @@ const PIDS = Array.from({ length: 60 }, (_, i) => "m" + i);
   // And the request is not abandoned. If it does land later, the rows are still
   // noted — the deadline gives up on WAITING, not on the data.
   const late = await h.settle();
+  await h.tick(2);   // announcements go out on the next frame now, not inline
   ok(h.noted.indexOf(late) !== -1,
     "a response that lost the race to the deadline was thrown away — late data must still upgrade the page");
   ok(h.events.some((e) => e.detail && e.detail.pid === late && e.detail.late),
@@ -318,6 +320,61 @@ const PIDS = Array.from({ length: 60 }, (_, i) => "m" + i);
   VR.fetchMember("hung_member", { pageSize: 100 });
   eq(started.length, 2,
     "the timed-out request stayed in the cache, so nothing will ever ask for that member again this visit");
+}
+
+
+// ── 8. The queue has a cap, and a pid that did not fit is not lost ─────────────
+{
+  const h = harness();
+  const many = Array.from({ length: 300 }, (_, i) => "cap" + i);
+  many.forEach((p) => h.win.PDXConsistency.warm(p));
+  let total = 0, guard = 0;
+  await h.tick();
+  while ((h.pending.length || h.timers.length) && guard++ < 2000) {
+    if (!(await h.settle())) { await h.tick(1); continue; }
+    total++; await h.tick(1);
+  }
+  ok(h.started <= 120, `a 300-member render queued ${h.started} fetches — the queue has no cap`);
+  ok(h.started >= 100, `the cap swallowed the queue (${h.started} fetched) — it should hold members, not refuse them all`);
+  // A pid that was refused was never marked tried, so asking again queues it.
+  const before = h.started;
+  h.win.PDXConsistency.warm("cap299");
+  await h.tick(2);
+  ok(h.started === before + 1, "a member refused at the cap could not be queued by a later read — it was lost, not deferred");
+}
+
+// ── 9. A 429 pauses the queue and the member is retried afterwards ─────────────
+{
+  const h = harness();
+  ["r1", "r2", "r3", "r4", "r5", "r6"].forEach((p) => h.win.PDXConsistency.warm(p));
+  h.win.PDXVotingRecord._rateLimitedUntil = Date.now() + 60000;   // what voting-record.js stamps on a 429
+  await h.tick();
+  eq(h.started, 0, "the queue sent requests while the endpoint was rate-limiting — nothing may go out before Retry-After");
+  h.win.PDXVotingRecord._rateLimitedUntil = 0;
+  await h.tick(1, 70000);
+  eq(h.started, 4, "the queue did not resume after the limit lifted");
+  // One member comes back empty-handed during a fresh limit: it is put back, not announced as a failure.
+  h.win.PDXVotingRecord._rateLimitedUntil = Date.now() + 60000;
+  const first = await h.settle("null");
+  await h.tick(2);
+  ok(!h.events.some((e) => e.detail && e.detail.pid === first),
+    "a rate-limited member was announced as a failure instead of being retried");
+  h.win.PDXVotingRecord._rateLimitedUntil = 0;
+  await h.tick(1, 70000);
+  ok(h.pending.some((j) => j.pid === first) || h.started >= 5,
+    "a rate-limited member was never retried once the limit lifted");
+}
+
+// ── 10. Announcements are coalesced onto frames, not sent per result ────────────
+{
+  const h = harness();
+  const ids = Array.from({ length: 12 }, (_, i) => "ev" + i);
+  ids.forEach((p) => h.win.PDXConsistency.warm(p));
+  await h.tick();
+  for (let i = 0; i < 4; i++) await h.settle();
+  eq(h.events.length, 0, "results announced inline — every result wakes every listener at once");
+  await h.tick(1);
+  ok(h.events.length > 0 && h.events.length <= 6, `a frame sent ${h.events.length} announcements; the per-frame cap is 6`);
 }
 
 if (fails) { console.log(`\n✗ warm queue: ${fails} failure(s), ${passes} passed`); process.exit(1); }

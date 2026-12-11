@@ -6,6 +6,12 @@
         "k": "ukraine_policy",
         "why": "Sec. 1252 asks for a report on Russia targeting religious sites in Ukraine. A report with no aid and no clear side, so tagged only."
       }
+    ],
+    "119|H.R. 7757": [
+      {
+        "k": "opioid_crisis",
+        "why": "Sec. 514 orders an FTC report on how minors can get fentanyl through social media. A report only, with no side."
+      }
     ]
   }
 }

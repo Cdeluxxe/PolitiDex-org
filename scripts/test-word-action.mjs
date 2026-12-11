@@ -189,21 +189,19 @@ const voteNarration = (issueKey, extra = {}) => ({
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const { WA } = build();
+  // Dec 10 2026 (Colt): a tracked promise, a stated position and campaign branding
+  // all count the same, 1x. The tiers only say what KIND of word an item is.
   eq(WA.TIER_ORDER.join(','), 'pledge,position,branding',
-    'the tier ladder is no longer ordered strongest word first');
-  eq(WA.TIERS.pledge.weight, 3, 'a hard pledge is no longer the top-weighted word');
-  eq(WA.TIERS.position.weight, 2, 'a stated position no longer outranks campaign branding');
-  eq(WA.TIERS.branding.weight, 1, 'soft branding is no longer weighted');
-  ok(WA.TIERS.branding.weight > 0,
-    'soft branding fell to zero weight — the product decision is that repeated, issue-linked\n' +
-    '    campaigning is lower-confidence word, not no word at all');
-  ok(WA.TIERS.pledge.weight > WA.TIERS.position.weight &&
-     WA.TIERS.position.weight > WA.TIERS.branding.weight,
-    'the tiers no longer form a strict ladder, so "counts most / more / least" would be a lie');
-  // The ladder is displayed in words, and the numbers are still disclosed.
+    'the tier list changed its kinds or its display order');
+  eq(WA.TIERS.pledge.weight, 1, 'a tracked promise no longer counts 1x like every other item');
+  eq(WA.TIERS.position.weight, 1, 'a stated position no longer counts 1x like every other item');
+  eq(WA.TIERS.branding.weight, 1, 'campaign branding no longer counts 1x like every other item');
+  ok(WA.TIER_ORDER.every((t) => WA.TIERS[t].weight === WA.TIERS.pledge.weight),
+    'the tiers no longer all count the same');
+  // Every tier says the same thing in words, so no row reads as ranking one kind of word.
   for (const t of WA.TIER_ORDER) {
-    ok(/^Counts (most|more|least)$/.test(WA.TIERS[t].counts),
-      `tier "${t}" has no plain-language weight label — a bare 3/2/1 needs a legend to read`);
+    ok(WA.TIERS[t].counts === 'Counts the same',
+      `tier "${t}" does not say it counts the same as the others`);
     ok(WA.TIERS[t].gloss && WA.TIERS[t].gloss.length > 20,
       `tier "${t}" has no gloss explaining what that tier of word actually is`);
   }
@@ -216,8 +214,10 @@ const voteNarration = (issueKey, extra = {}) => ({
   const mEnd = WA_SRC.indexOf('\n  }\n', mStart);
   const method = WA_SRC.slice(mStart, mEnd > mStart ? mEnd : mStart + 2600);
   must(method.length > 500, 'word-action.js no longer defines methodHtml');
-  ok(/TIERS\.pledge\.weight/.test(method) && /TIERS\.branding\.weight/.test(method),
-    'the method disclosure hardcodes the weights instead of reading them, so it can drift from the maths');
+  ok(/counts the same/.test(method) && !/TIERS\.pledge\.weight|TIERS\.branding\.weight/.test(method),
+    'the method disclosure does not say every kind of word counts the same');
+  ok(!/Counts (most|more|least)|counts more|counts less|lightest|heaviest/.test(method),
+    'the method disclosure ranks one kind of word above another');
   ok(/floors\.items/.test(method) && /floors\.weight/.test(method),
     'the method disclosure does not state the fail-closed floors it is subject to');
 }
@@ -375,8 +375,8 @@ const voteNarration = (issueKey, extra = {}) => ({
     '    the words have to fail closed with the number, or the floor only hides the digits');
   eq(r.outcomeToken, 'consistent', 'the raw outcome is no longer available for surfaces that need it');
   eq(r.publishable, false, 'the read claims to be publishable below the floors');
-  // The evidence cap held: 1 item × weight 2 × min(90, 3) = 6, not 180.
-  eq(r.testedWeight, 6, 'the evidence multiplier is not capped at EVIDENCE_CAP');
+  // The evidence cap held: 1 item × weight 1 × min(90, 3) = 3, not 90.
+  eq(r.testedWeight, 3, 'the evidence multiplier is not capped at EVIDENCE_CAP');
 }
 {
   // Three branding items clear the item floor but not the weight floor: 3 × 1 = 3 < 4.
@@ -447,7 +447,7 @@ const voteNarration = (issueKey, extra = {}) => ({
   const led = WA.wordLedger('p1', { name: 'Pledge-worded' });
   eq(led.length, 1, 'a pledge-worded stance was duplicated into two items');
   eq(led[0].tier, 'position', 'a first-person commitment in a sourced quote was promoted out of the position tier');
-  eq(led[0].weight, 2, 'a pledge-worded stance did not take the ordinary position weight');
+  eq(led[0].weight, 1, 'a pledge-worded stance did not take the ordinary position weight');
   const { WA: WAp } = build({ stances: [plain], record: { gun_rights: { score: 100, token: 'consistent', judged: 2 } } });
   const ledP = WAp.wordLedger('p1', { name: 'Plain' });
   eq(led[0].weight, ledP[0].weight, 'a pledge-worded stance weighs differently from a plainly worded one');
@@ -943,8 +943,8 @@ const voteNarration = (issueKey, extra = {}) => ({
     ok(html.includes("_pdxNavJump('" + target + "')"),
       `the ${label} row does not jump to #${target}, so the layer is named but not reachable`);
   }
-  ok(/counting 3×/.test(html) && /counted 2×/.test(html) && /counted 1×/.test(html),
-    'the panel does not state each tier\'s weight — without it the rows read as equal inputs');
+  ok(!/counting 3×|counted 2×|counted 1×|lightest word/.test(html) && (html.match(/counts the same/g) || []).length >= 1,
+    'the panel ranks the tiers, or no longer says tracked promises count the same as every other item');
   ok(/35 resolved/.test(html),
     'the pledge row does not report the aggregate for a record with counts but no itemized pledges');
   const cov = b.WA.read('p1', person).coverage;

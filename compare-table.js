@@ -1066,41 +1066,42 @@
     // "—" promise rows (see the `thinLineup` ordering below).
     let promiseBlock = '', alignBlock = '', focusBlock = '', standBlock = '';
 
-    promiseBlock += sectionRow('🤝 Promise Receipts');
-    // `_psVals` is a HAS-A-CLOSED-LEDGER flag, not a figure. Nothing below prints
-    // it: the retired Promise Score row it used to fill is gone, and the counts
-    // rows further down are the comparison now. It survives because the ordering
-    // logic (`thinLineup`) needs to know which picks have any pledge record.
-    const _psVals = pids.map(pid => { const s = window._pdxDisplayScore(sc(pid)); return (s === null || s === undefined) ? null : s; });
-    // One row, counts only: what each pick actually settled, and what is still
-    // open. A pick with a closed ledger reads as receipts; a pick with pledges
-    // still in flight reads as tracking; a blank record reads as blank — and none
-    // of the three gets rated here, because ⚖️ Word vs Action does the rating.
-    promiseBlock += row('Pledges settled', pids.map(pid => {
+    // ⚖️ WORD VS ACTION ROW — the same read the profile leads with, one cell per
+    // pick. A full read prints its percentage and verdict word. A LIMITED RECORD
+    // (1-2 tested items) prints its result with the profile's own label, "Limited
+    // record: based on N items", in the neutral colour and with no verdict word.
+    // Everything else prints coverage words, never a number. Display only: nothing
+    // here ranks, and the Bottom Line still reads full reads only.
+    promiseBlock += row('⚖️ Word vs Action', pids.map(pid => {
       const p = sc(pid);
-      const cn = (typeof window._pdxPledgeNote === 'function') ? window._pdxPledgeNote(p, 'short') : '';
-      const pend = (typeof window._pdxPendingNote === 'function') ? window._pdxPendingNote(p) : '';
-      if (cn) {
-        const itemized = (typeof window._pdxHasItemizedPledges === 'function') ? window._pdxHasItemizedPledges(p) : false;
-        return `<span class="cmp-ft-counts">🤝 ${cn}</span>`
-          + (pend ? `<div class="cmp-score-note">${pend}</div>` : '')
-          + `<div class="cmp-score-note-why">${itemized ? 'each pledge itemized' : 'counts on file · not itemized'}</div>`;
+      let r = null;
+      try {
+        const wa = window.PDXWordAction;
+        if (wa && typeof wa.read === 'function') r = wa.read(pid, p);
+      } catch (e) {}
+      const wrap = (big, sub, col) => `<div style="display:flex;flex-direction:column;align-items:center;gap:0.15rem;">
+          <span class="cmp-score-val" style="color:${col};font-size:1.2rem;">${big}</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;letter-spacing:0.04em;text-transform:uppercase;color:#9fb4d4;">${sub}</span>
+        </div>`;
+      if (r && r.publishable && typeof r.pct === 'number') {
+        const v = r.verdict || {};
+        return wrap(r.pct + '%', (v.ico ? v.ico + ' ' : '') + (v.label || ''), v.color || '#9fb4d4');
       }
-      const track = (typeof window._pdxTrackingNote === 'function') ? window._pdxTrackingNote(p) : '';
-      return track ? `<div class="cmp-score-note cmp-score-note-tracking">⏳ ${track}</div>` : na;
+      if (r && r.limited && r.limited.label) {
+        return wrap(r.limited.pct + '%', r.limited.label, '#9fb4d4');
+      }
+      const cov = (r && r.coverage) || null;
+      return `<span class="cmp-na">${cov && cov.word > 0 ? 'Not enough record yet' : 'No stated positions yet'}</span>`;
     }), '');
-    promiseBlock += row('Promises Kept', pids.map(pid => {
-      const p = sc(pid);
-      return `<span class="cmp-stat-pill" style="background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.25);color:#4ade80;">✓ ${p.kept}</span>`;
-    }), '');
-    promiseBlock += row('Promises Broken', pids.map(pid => {
-      const p = sc(pid);
-      return `<span class="cmp-stat-pill" style="background:rgba(248,113,113,0.12);border:1px solid rgba(248,113,113,0.25);color:#f87171;">✗ ${p.broken}</span>`;
-    }), '');
-    promiseBlock += row('Pending / In Progress', pids.map(pid => {
-      const p = sc(pid);
-      return `<span class="cmp-stat-pill" style="background:rgba(245,200,66,0.12);border:1px solid rgba(245,200,66,0.25);color:#f5c842;">⏳ ${p.pending}</span>`;
-    }), '');
+    // The old 🤝 Promise Receipts block (Pledges settled / Promises Kept / Promises
+    // Broken / Pending) is gone: promises were folded into ⚖️ Word vs Action in
+    // #1488 and the profile stopped showing that ledger. What is left below is plain
+    // office and status facts.
+    promiseBlock += sectionRow('🏛️ Office &amp; status');
+    // `_psVals` is a HAS-A-CLOSED-LEDGER flag, not a figure. Nothing prints it. It
+    // survives because the ordering logic (`thinLineup`) needs to know which picks
+    // have any pledge record.
+    const _psVals = pids.map(pid => { const s = window._pdxDisplayScore(sc(pid)); return (s === null || s === undefined) ? null : s; });
     promiseBlock += row('Office / Role', pids.map(pid => {
       const p = sc(pid);
       return `<span style="font-size:0.75rem;color:#9fb4d4;">${p.office}</span>`;
@@ -1970,6 +1971,22 @@
     return m ? m[1] : '';
   }
 
+  // pid lists keyed by state code, in roster (key) order. Built once and rebuilt
+  // only when the roster's size changes (the Firestore merge adds records).
+  let _cmpStateIdx = null, _cmpStateIdxN = -1;
+  function _cmpStateIndex() {
+    const keys = Object.keys(CMP_DATA);
+    if (_cmpStateIdx && _cmpStateIdxN === keys.length) return _cmpStateIdx;
+    const idx = {};
+    keys.forEach(p => {
+      const d = CMP_DATA[p]; if (!d) return;
+      const c = _cmpStateCode(d);
+      (idx[c] || (idx[c] = [])).push(p);
+    });
+    _cmpStateIdx = idx; _cmpStateIdxN = keys.length;
+    return idx;
+  }
+
   // Find a single politician's race rivals: same office category, same state,
   // and (for district seats) the same district when we can read one. Returns the
   // rival pids plus whether we're confident it's literally the same seat.
@@ -1984,11 +2001,16 @@
       const sc = national ? '' : _cmpStateCode(base);
       const dt = _cmpDistTok(base);
       let same = [];
-      Object.keys(CMP_DATA).forEach(p => {
+      // Candidates come from a state index built once (see _cmpStateIndex), so the
+      // costly race-key read runs on one state's people instead of all 9,051. The
+      // same three tests run on each candidate, in roster order, so the peers
+      // returned are exactly the ones the full scan returned.
+      const pool = national ? Object.keys(CMP_DATA) : (_cmpStateIndex()[sc] || []);
+      pool.forEach(p => {
         if (p === pid || _cmpSelected.has(p)) return;
         const d = CMP_DATA[p]; if (!d) return;
-        if (_cmpRaceKeyOf(p) !== rk) return;
         if (!national && _cmpStateCode(d) !== sc) return;
+        if (_cmpRaceKeyOf(p) !== rk) return;
         same.push(p);
       });
       if (!same.length) return out;

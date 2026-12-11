@@ -17131,6 +17131,11 @@
      "k": "econ_growth",
      "l": "Would bar treating a non-controlling blockchain developer as a money transmitter solely for creating or publishing blockchain software.",
      "d": "s"
+    },
+    {
+     "i": "Whose Rule Governs: State or Federal",
+     "k": "states_federal_power",
+     "l": "Would treat digital commodities as covered securities, taking them out of state securities registration rules."
     }
    ],
    "st": "passed_house",
@@ -20099,9 +20104,21 @@
      "d": "s"
     },
     {
+     "i": "Big Investors Buying Homes",
+     "k": "institutional_homebuyers",
+     "l": "Limited large investors from buying more single-family homes, except new builds, resales after renovation and build-to-rent.",
+     "d": "s"
+    },
+    {
      "i": "Build More Housing",
      "k": "housing_build",
      "l": "Funded permitting of single-staircase apartments and raised FHA multifamily loan limits; the House cleared it 358-32, the Senate 89-10.",
+     "d": "s"
+    },
+    {
+     "i": "Congressional Oversight",
+     "k": "congress_oversight",
+     "l": "Required the HUD Secretary to testify to Congress every year on the department’s programs and housing.",
      "d": "s"
     },
     {
@@ -20116,15 +20133,38 @@
      "l": "Barred the Federal Reserve from issuing or creating a central bank digital currency until the bar sunsets at the end of 2030."
     },
     {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Let more community banks go longer between federal exams by raising the size limit from $3 billion to $6 billion.",
+     "d": "s"
+    },
+    {
      "i": "Faster Permits & Reviews",
      "k": "permitting_reform",
      "l": "Let Indian Tribes assume HUD environmental review duties and directed NEPA streamlining for HUD housing-related activities.",
      "d": "s"
     },
     {
+     "i": "Homelessness Policy",
+     "k": "homeless",
+     "l": "Let homeless aid recipients waive a spending cap and eased HUD-VASH housing rules for unhoused disabled veterans."
+    },
+    {
      "i": "Housing Affordability",
      "k": "housing",
      "l": "Reauthorized the HOME program and Rural Housing Service and widened HUD-VASH eligibility; the House cleared it 358-32, the Senate 89-10.",
+     "d": "s"
+    },
+    {
+     "i": "Take Care of Veterans",
+     "k": "veterans",
+     "l": "Left VA disability pay out of HUD-VASH income checks and added VA loans to FHA borrower disclosures.",
+     "d": "s"
+    },
+    {
+     "i": "Wildfire & Disaster Resilience",
+     "k": "disaster_resilience",
+     "l": "Set up a HUD Long-Term Disaster Recovery Fund and made HUD lead its disaster recovery work.",
      "d": "s"
     }
    ],
@@ -20436,6 +20476,12 @@
    "c": "house",
    "t": "Main Street Capital Access Act",
    "m": [
+    {
+     "i": "Congressional Oversight",
+     "k": "congress_oversight",
+     "l": "Would have the Treasury testify to Congress each year on the CDFI Fund when committee chairs ask.",
+     "d": "s"
+    },
     {
      "i": "Corporate Accountability",
      "k": "econ_corp_account",
@@ -21734,9 +21780,19 @@
    "t": "KIDS Act",
    "m": [
     {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would bar AI chatbots from falsely claiming to be licensed professionals and require disclosures and safety policies.",
+     "d": "s"
+    },
+    {
      "i": "Kids Online Safety",
      "k": "kids_online_safety",
      "d": "s"
+    },
+    {
+     "i": "Opioid Crisis Response",
+     "k": "opioid_crisis"
     },
     {
      "i": "Privacy & Big-Tech Accountability",
