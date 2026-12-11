@@ -374,6 +374,7 @@
       '</span>';
   }
 
+  function rc(m, a) { var p = PC(); return p && p.rc ? p.rc(m, a) : a[4]; }
   function formalHtml(d) {
     var f = d && d.formal;
     if (!f) return '';
@@ -387,10 +388,7 @@
       // Issue-scoped chip, issue-scoped door — see openIssue().
       return '<button type="button" class="pdx-hs-fm-chip" data-pid="' + esc(d.pid) + '" ' +
           'data-iss="' + esc(x.key) + '"' + icAttr(x.key) + ' aria-label="' + esc(say) + '">' +
-          '<span class="pdx-hs-fm-iss">' + esc(x.label) + '</span>' +
-          '<span class="pdx-hs-fm-v">' + esc(x.word) + '</span>' +
-          (x.depth ? '<span class="pdx-hs-fm-d">' + esc(x.depth) + '</span>' : '') +
-          badgeHtml(b) +
+          rc('row', [d.pid, x, f.lane, badgeHtml(b), esc(x.label)]) +
         '</button>';
     }).join('');
     var inv = (f.inventory || []).join(' · ');
@@ -527,9 +525,8 @@
       try { var m = /^\S+/.exec(String(window.ISSUE_MAP[k].label)); return m && !/^\w/.test(m[0]) ? m[0] + ' ' : ''; } catch (e) { return ''; }
     };
     var chips = shown.map(function (x) {
-      return '<span class="pdx-hs-fm-chip"' + icAttr(x.key) + '><span class="pdx-hs-fm-iss">' +
-        ico(x.key) + esc(x.label) + '</span>' +
-        '<span class="pdx-hs-fm-d">No record yet</span></span>';
+      return '<span class="pdx-hs-fm-chip"' + icAttr(x.key) + '>' +
+        rc('row', [d.pid, x, 1, '', ico(x.key) + esc(x.label)]) + '</span>';
     }).join('');
     var more = all.length - shown.length;
     return '<div class="pdx-hs-stated">' + headHtml(c, d) +

@@ -28,8 +28,13 @@ assert.deepEqual(sides("H.R. 7567", "climate_action"), ["yea_opposes", "yea_supp
 assert.deepEqual(sides("H.R. 7567", "pesticide_rules"), ["yea_opposes", "yea_supports"]);
 assert.deepEqual(sides("H.R. 7567", "cannabis_reform"), ["yea_opposes"]);
 assert.deepEqual(sides("H.R. 8595", "pandemic_preparedness"), ["yea_opposes", "yea_supports"]);
-for (const n of ["H.R. 7148", "H.R. 7567", "H.R. 3838"]) assert.ok(!tags["119|" + n], `${n} has no tag-only topics`);
-assert.deepEqual(tags["119|H.R. 8595"].map((t) => t.k), ["russia_sanctions"]);
+for (const n of ["H.R. 7148", "H.R. 7567", "H.R. 3838", "H.R. 8595"]) assert.ok(!tags["119|" + n], `${n} has no tag-only topics`);
+// Owner ruling (Dec 10, 2026): H.R. 8595 Secs. 7047(a) and 7048(j) are scored Supports on russia_sanctions (no longer tag-only).
+// H.R. 7148 has Sec. 7047(a) but not the Sec. 7048(j) multilateral procurement bar, so it gets no russia_sanctions row.
+assert.deepEqual(sides("H.R. 8595", "russia_sanctions"), ["yea_supports"]);
+assert.deepEqual(sides("H.R. 7148", "russia_sanctions"), []);
+assert.deepEqual(sides("H.R. 8595", "ukraine_policy"), ["yea_supports"]);
+assert.deepEqual(sides("H.R. 7148", "ukraine_policy"), ["yea_supports"]);
 for (const k of ["usaid_foreign_aid", "iran_policy"]) for (const n of Object.keys(scored)) assert.ok(!scored[n].some((r) => r[0] === k), `${n}: ${k} not scored`);
 const body = sql.replace(/^--.*$/gm, "");
 assert.ok(!/7067\(a\)/.test(body), "Sec. 7067(a) flag rule is not scored");

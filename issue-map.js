@@ -309,6 +309,18 @@
       // POLARITY: 'support' = make E-Verify mandatory or wider. 'oppose' = keep it optional or end it.
       // No `lean`.
       e_verify: { label: '✅ E-Verify', chip: 'Require all employers to check workers’ legal status with E-Verify', cat: 'immig', parent: 'border_security', stanceKeys: [], keywords: ['e-verify','everify','employment verification','mandatory e-verify'] },
+      // Batch 10 (Dec 2026); keys only, no position seeded. Added with the owner's OK (Dec 9, 2026). No parent:
+      // parent borrowing is live, and border_security reads enforcement capacity, not who qualifies for aid.
+      // SCOPE (immigrant_benefits): who qualifies for federal and state public benefits — housing aid, cash
+      // aid, food aid and health coverage — when immigration status decides it: a bar on aid for people
+      // who are in the U.S. unlawfully, a waiting period for new lawful immigrants, or a restored
+      // eligibility. Border and removal policy stays on border_security and deportations; funding or
+      // benefit size for everyone stays on the program's own key (snap_benefits, medicaid, housing_support).
+      // A bill that changes only who qualifies by status is filed here; one that changes the program for
+      // everyone is filed on the program's key as well.
+      // POLARITY: 'support' = bar or narrow public benefits by immigration status. 'oppose' = widen or
+      // restore eligibility. No `lean`.
+      immigrant_benefits: { label: '🧾 Immigrant Benefit Eligibility', chip: 'Keep federal benefits, such as housing aid, from people who are in the U.S. unlawfully', cat: 'immig', stanceKeys: [], keywords: ['benefits for illegal immigrants','benefits for undocumented immigrants','public benefits for immigrants','immigrant eligibility','housing assistance for illegal aliens','housing assistance for illegal immigrants','public charge','welfare for illegal immigrants','taxpayer-funded benefits'] },
       immig_legal:        { label: '📋 Modernize Legal Immigration', chip: 'Expand and speed up merit-based and employment work visas', cat: 'immig', stanceKeys: [], keywords: ['legal immigration','work visa','h-1b','merit','green card','skilled worker','guest worker','visa backlog','employment','agriculture labor'] },
       // More keys pass (Dec 2026); keys only, no position seeded.
       // SCOPE (h1b_visas): the H-1B program — its yearly cap, fees, lottery and wage rules. Wage
@@ -928,12 +940,23 @@
       enviro_energy:      { label: '⚡ Energy Independence', chip: 'Use every energy source — gas, nuclear and renewables — to keep power reliable and affordable', cat: 'enviro', lean: 'R', stanceKeys: [], keywords: ['energy','energy independence','nuclear','natural gas','oil','grid','reliable','affordable','all of the above','domestic energy','baseload'] },
       // More keys pass (Dec 2026); keys only, no position seeded.
       // SCOPE (nuclear_power): nuclear power plants — new reactors, small modular reactors, licensing
-      // speed, keeping plants open, and fuel and waste storage. Nuclear weapons are
-      // out. Not a child: backers span energy_production and climate_action, and a
+      // speed and keeping plants open. Where spent fuel and waste is stored is
+      // nuclear_waste_storage. Nuclear weapons are out. Not a child: backers span energy_production and climate_action, and a
       // side here says nothing about oil, gas or renewables.
       // POLARITY: 'support' = build or keep nuclear plants. 'oppose' = phase them out or
       // block new ones. No `lean`.
       nuclear_power: { label: '⚛️ Nuclear Power', chip: 'Build more nuclear power plants, including new small reactors', cat: 'enviro', stanceKeys: [], keywords: ['nuclear power','nuclear energy','nuclear reactor','nuclear reactors','small modular reactor','small modular reactors','advanced nuclear','nuclear plant'] },
+      // Batch 10 (Dec 2026); keys only, no position seeded. Added with the owner's OK (Dec 9, 2026).
+      // SCOPE (nuclear_waste_storage): where spent nuclear fuel and high-level radioactive waste is stored
+      // or buried — consolidated interim storage sites, away-from-reactor storage, and a permanent
+      // repository such as Yucca Mountain — and the licenses and funds that decide it. Nuclear power plants
+      // stay on nuclear_power; nuclear weapons stay on nuclear_weapons; cleanup of old mine and defense
+      // sites stays on mine_cleanup or the bill's own key.
+      // POLARITY: 'support' = license, fund or build places to store or dispose of spent nuclear fuel and
+      // waste (the same direction as backing nuclear power). 'oppose' = bar those licenses, end a
+      // repository proceeding or keep waste off a site. A child of nuclear_power: support here also reads
+      // as support for nuclear power. No `lean`.
+      nuclear_waste_storage: { label: '🗄️ Nuclear Waste Storage', chip: 'License and build places to store and dispose of spent nuclear fuel and high-level waste', cat: 'enviro', parent: 'nuclear_power', stanceKeys: [], keywords: ['nuclear waste','spent nuclear fuel','spent fuel','high-level radioactive waste','yucca mountain','interim storage','consolidated interim storage','nuclear waste repository','nuclear waste storage'] },
       // SCOPE (energy_production): how much conventional supply and firm generating
       // capacity exists, and how hard it is to retire. The instruments on file are
       // federal lease sales and reopened acreage, pipeline authorisations ratified and
@@ -1972,7 +1995,7 @@
         keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality'] },
       { key: 'immigration_border', label: '🛡 Immigration & Border Security',
         blurb: 'Border enforcement, legal immigration, asylum, and fentanyl trafficking.',
-        keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas','border_wall','sanctuary_cities','e_verify'] },
+        keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas','border_wall','sanctuary_cities','e_verify','immigrant_benefits'] },
       { key: 'healthcare', label: '🏥 Healthcare Costs & Access',
         blurb: 'Coverage, premiums, drug prices, rural care, mental health, senior benefits, and the rules on tobacco and nicotine products.',
         keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness','pesticide_rules','food_drug_safety'] },
@@ -1987,7 +2010,7 @@
         keys: ['gun_rights','gun_balance','gun_safety'] },
       { key: 'climate_energy', label: '🌱 Climate, Energy & Land',
         blurb: 'Climate action, clean and domestic energy, water, disaster resilience, who owns and may use the public estate, and what a government may do to a parcel its owner holds.',
-        keys: ['climate_action','enviro_energy','enviro_balance','lands_energy','lands_preserve','lands_keep_public','lands_balance','lands_local','property_rights','datacenter_growth','datacenter_water','datacenter_power','disaster_resilience','water','great_salt_lake','water_storage','energy_production','permitting_reform','tribal_consultation','mine_cleanup','nuclear_power','ev_mandates'] },
+        keys: ['climate_action','enviro_energy','enviro_balance','lands_energy','lands_preserve','lands_keep_public','lands_balance','lands_local','property_rights','datacenter_growth','datacenter_water','datacenter_power','disaster_resilience','water','great_salt_lake','water_storage','energy_production','permitting_reform','tribal_consultation','mine_cleanup','nuclear_power','nuclear_waste_storage','ev_mandates'] },
       { key: 'crime_safety', label: '👮 Crime & Public Safety',
         blurb: 'Policing, violent crime, sentencing and justice reform, and public safety.',
         keys: ['back_police','justice_balance','justice_reform','cannabis_reform','tough_on_crime','death_penalty','police_reform','bail_reform','civil_asset_forfeiture','private_prisons'] },

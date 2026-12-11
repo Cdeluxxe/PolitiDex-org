@@ -18,7 +18,8 @@
 --      own row (one yea_supports, one yea_opposes); the unique index is (measure_id, issue_key,
 --      support_meaning), so both fit. The weights PR sums them.
 --   Rule (owner, Dec 9, 2026): a clear supports or opposes side plus a cited section is scored. Tag-only
---   (db/bill-topic-tags.json) is only for incidental mentions with no side: H.R. 8595 russia_sanctions.
+--   (db/bill-topic-tags.json) is only for incidental mentions with no side (none left in this batch: H.R. 8595 russia_sanctions was
+--   moved to scored Supports on Dec 10, 2026, owner ruling: cutting Russia off from U.S. money counts as backing pressure).
 --   Not scored on purpose: H.R. 8595 Sec. 7067(a) (flag rule; the text does not name a flag),
 --   usaid_foreign_aid and iran_policy. H.R. 7567's three pesticide sections that were removed from the
 --   bill (10205-10207) are not in the House-passed text and are not added.
@@ -316,6 +317,14 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'ukraine_policy' AND support_meaning = 'yea_supports') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
     VALUES (m_id, 'ukraine_policy', 20, false, 'yea_supports', 'Div. A, Sec. 7047(b). Sec. 7047(b) bars aid to governments that take steps to support Russia''s annexation of Crimea or other Ukrainian territory, and bars funds for any action that recognizes Russian sovereignty over that territory. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm');
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'No aid to Russia''s central government; no funds to buy Russian goods through multilateral groups') THEN
+    INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
+    VALUES (m_id, 'No aid to Russia''s central government; no funds to buy Russian goods through multilateral groups', 'Div. A, Secs. 7047(a) and 7048(j): Sec. 7047(a) bars funds for assistance for the central Government of the Russian Federation. Sec. 7048(j) bars funds for the procurement by any UN-system or other multilateral organization of goods or services originating in, or produced by, any person in the Russian Federation, including shell or front companies, except when required for health and safety-related activities.', 'russia_sanctions', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm', 230);
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'russia_sanctions' AND support_meaning = 'yea_supports') THEN
+    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'russia_sanctions', 20, false, 'yea_supports', 'Div. A, Secs. 7047(a) and 7048(j). Sec. 7047(a) bars funds for assistance for the central Government of the Russian Federation. Sec. 7048(j) bars funds for the procurement by any UN-system or other multilateral organization of goods or services originating in, or produced by, any person in the Russian Federation, including shell or front companies, except when required for health and safety-related activities. Neither section creates or lifts a formal sanction; owner ruling (Dec 10, 2026): cutting Russia off from U.S. money counts as backing pressure on Russia, so a yea is scored Supports. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm');
   END IF;
 END $$;
 

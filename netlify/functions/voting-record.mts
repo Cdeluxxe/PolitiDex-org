@@ -67,6 +67,7 @@
 import type { Config } from "@netlify/functions";
 import { and, count, desc, eq, gte, ilike, inArray, lte, notInArray, or } from "drizzle-orm";
 import { db } from "../../db/index.js";
+import { loadProvisionPoints, pointsKey, PROVISION_LEVEL_NAMES } from "../lib/vr-provision-weights.js";
 import {
   vrMeasureActions,
   vrMeasureIssues,
@@ -398,6 +399,10 @@ type RecordItem = {
     weight: number;
     supportMeaning: string;
     rationale: string | null;
+    // Sum of the bill's live provision weight levels on this key and direction
+    // (netlify/lib/vr-provision-weights.ts). Absent when no provision is leveled.
+    provisionPoints?: number;
+    provisionCount?: number;
   }>;
   source: { url: string; label: string | null };
   // CORRECTION DISCLOSURE (optional, present only when one applied). A corrected
@@ -458,14 +463,17 @@ async function loadIssuesByMeasure(
     .select()
     .from(vrMeasureIssues)
     .where(and(inArray(vrMeasureIssues.measureId, measureIds), verdictBearingMapping()));
+  const pts = await loadProvisionPoints(measureIds);
   for (const r of rows) {
     if (!assertIssueKey(r.issueKey)) continue; // skip unknown keys
     const list = map.get(r.measureId) ?? [];
+    const pp = pts.get(pointsKey(r.measureId, r.issueKey, r.supportMeaning));
     list.push({
       issueKey: r.issueKey,
       weight: r.weight,
       supportMeaning: r.supportMeaning,
       rationale: r.rationale,
+      ...(pp ? { provisionPoints: pp.points, provisionCount: pp.provisions } : {}),
     });
     map.set(r.measureId, list);
   }
@@ -1694,6 +1702,11 @@ async function getMeasure(measureId: number): Promise<Response> {
       // Only surface a valid issue key so the panel can safely link/tag it.
       issueKey: p.issueKey && assertIssueKey(p.issueKey) ? p.issueKey : null,
       supportMeaning: p.supportMeaning,
+      // Provision weight (0 neutral · 1 minor · 2 standard · 4 major) and its reason.
+      weightLevel: p.weightLevel ?? null,
+      weightName: p.weightLevel != null ? PROVISION_LEVEL_NAMES[p.weightLevel] ?? null : null,
+      weightReason: p.weightReason ?? null,
+      removed: !!p.removed,
       source: p.sourceUrl ? { url: p.sourceUrl, label: measure.sourceLabel } : null,
     })),
     impacts,

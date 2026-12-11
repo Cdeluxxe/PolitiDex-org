@@ -5219,10 +5219,3283 @@
       "vote": "Yea"
      }
     ]
+   },
+   {
+    "chamber": "senate",
+    "congress": 119,
+    "session": 2,
+    "roll": 270,
+    "date": "2026-11-19",
+    "measure": "H.R. 2347",
+    "question": "On Passage of the Bill H.R. 2347",
+    "actionType": "passage",
+    "procedural": false,
+    "result": "Bill Passed (62-33)",
+    "requiredMajority": "1/2",
+    "totals": {
+     "yea": 62,
+     "nay": 33,
+     "notVoting": 5
+    },
+    "byParty": {
+     "D": {
+      "Nay": 30,
+      "Yea": 14,
+      "Not Voting": 1
+     },
+     "R": {
+      "Yea": 47,
+      "Not Voting": 4,
+      "Nay": 2
+     },
+     "I": {
+      "Yea": 1,
+      "Nay": 1
+     }
+    },
+    "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00270.htm",
+    "rosterLinked": "100 of 100",
+    "members": [
+     {
+      "politicianId": "alsobrooks",
+      "lis": "S428",
+      "name": "Alsobrooks (D-MD)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "alan_armstrong",
+      "lis": "S440",
+      "name": "Armstrong (R-OK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tammy_baldwin",
+      "lis": "S354",
+      "name": "Baldwin (D-WI)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "banks",
+      "lis": "S429",
+      "name": "Banks (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "barrasso",
+      "lis": "S317",
+      "name": "Barrasso (R-WY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "bennet",
+      "lis": "S330",
+      "name": "Bennet (D-CO)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "blackburn",
+      "lis": "S396",
+      "name": "Blackburn (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "blumenthal",
+      "lis": "S341",
+      "name": "Blumenthal (D-CT)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "blunt_rochester",
+      "lis": "S430",
+      "name": "Blunt Rochester (D-DE)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "booker",
+      "lis": "S370",
+      "name": "Booker (D-NJ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "boozman",
+      "lis": "S343",
+      "name": "Boozman (R-AR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "britt",
+      "lis": "S416",
+      "name": "Britt (R-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ted_budd",
+      "lis": "S417",
+      "name": "Budd (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "cantwell",
+      "lis": "S275",
+      "name": "Cantwell (D-WA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "capito",
+      "lis": "S372",
+      "name": "Capito (R-WV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "cassidy",
+      "lis": "S373",
+      "name": "Cassidy (R-LA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "collins",
+      "lis": "S252",
+      "name": "Collins (R-ME)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "coons",
+      "lis": "S337",
+      "name": "Coons (D-DE)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_cornyn",
+      "lis": "S287",
+      "name": "Cornyn (R-TX)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "cortez_masto",
+      "lis": "S385",
+      "name": "Cortez Masto (D-NV)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "cotton",
+      "lis": "S374",
+      "name": "Cotton (R-AR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kevin_cramer",
+      "lis": "S398",
+      "name": "Cramer (R-ND)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "crapo",
+      "lis": "S266",
+      "name": "Crapo (R-ID)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "cruz",
+      "lis": "S355",
+      "name": "Cruz (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "curtis",
+      "lis": "S431",
+      "name": "Curtis (R-UT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "daines",
+      "lis": "S375",
+      "name": "Daines (R-MT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "duckworth",
+      "lis": "S386",
+      "name": "Duckworth (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "durbin",
+      "lis": "S253",
+      "name": "Durbin (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "ernst",
+      "lis": "S376",
+      "name": "Ernst (R-IA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "fetterman",
+      "lis": "S418",
+      "name": "Fetterman (D-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "deb_fischer",
+      "lis": "S357",
+      "name": "Fischer (R-NE)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gallego",
+      "lis": "S432",
+      "name": "Gallego (D-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gillibrand",
+      "lis": "S331",
+      "name": "Gillibrand (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "darline_graham",
+      "lis": "S441",
+      "name": "Graham (R-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "grassley",
+      "lis": "S153",
+      "name": "Grassley (R-IA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "hagerty",
+      "lis": "S407",
+      "name": "Hagerty (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "maggie_hassan",
+      "lis": "S388",
+      "name": "Hassan (D-NH)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "hawley",
+      "lis": "S399",
+      "name": "Hawley (R-MO)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "heinrich",
+      "lis": "S359",
+      "name": "Heinrich (D-NM)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "hickenlooper",
+      "lis": "S408",
+      "name": "Hickenlooper (D-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "hirono",
+      "lis": "S361",
+      "name": "Hirono (D-HI)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "hoeven",
+      "lis": "S344",
+      "name": "Hoeven (R-ND)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jon_husted",
+      "lis": "S438",
+      "name": "Husted (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "hyde_smith",
+      "lis": "S395",
+      "name": "Hyde-Smith (R-MS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ron_johnson",
+      "lis": "S345",
+      "name": "Johnson (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jim_justice",
+      "lis": "S437",
+      "name": "Justice (R-WV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kaine",
+      "lis": "S362",
+      "name": "Kaine (D-VA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mark_kelly",
+      "lis": "S406",
+      "name": "Kelly (D-AZ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "kennedy_john",
+      "lis": "S389",
+      "name": "Kennedy (R-LA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "andy_kim",
+      "lis": "S426",
+      "name": "Kim (D-NJ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "angus_king",
+      "lis": "S363",
+      "name": "King (I-ME)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "klobuchar",
+      "lis": "S311",
+      "name": "Klobuchar (D-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lankford",
+      "lis": "S378",
+      "name": "Lankford (R-OK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lee",
+      "lis": "S346",
+      "name": "Lee (R-UT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lujan",
+      "lis": "S409",
+      "name": "Lujan (D-NM)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "lummis",
+      "lis": "S410",
+      "name": "Lummis (R-WY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "markey",
+      "lis": "S369",
+      "name": "Markey (D-MA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "roger_marshall",
+      "lis": "S411",
+      "name": "Marshall (R-KS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mcconnell",
+      "lis": "S174",
+      "name": "McConnell (R-KY)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "mccormick",
+      "lis": "S433",
+      "name": "McCormick (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "merkley",
+      "lis": "S322",
+      "name": "Merkley (D-OR)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "ashley_moody",
+      "lis": "S439",
+      "name": "Moody (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jerry_moran",
+      "lis": "S347",
+      "name": "Moran (R-KS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "moreno",
+      "lis": "S434",
+      "name": "Moreno (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "murkowski",
+      "lis": "S288",
+      "name": "Murkowski (R-AK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "chris_murphy",
+      "lis": "S364",
+      "name": "Murphy (D-CT)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "murray",
+      "lis": "S229",
+      "name": "Murray (D-WA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "jon_ossoff",
+      "lis": "S414",
+      "name": "Ossoff (D-GA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "padilla",
+      "lis": "S413",
+      "name": "Padilla (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "rand_paul",
+      "lis": "S348",
+      "name": "Paul (R-KY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "peters",
+      "lis": "S380",
+      "name": "Peters (D-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "reed",
+      "lis": "S259",
+      "name": "Reed (D-RI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ricketts",
+      "lis": "S423",
+      "name": "Ricketts (R-NE)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "risch",
+      "lis": "S323",
+      "name": "Risch (R-ID)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rosen",
+      "lis": "S402",
+      "name": "Rosen (D-NV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_rounds",
+      "lis": "S381",
+      "name": "Rounds (R-SD)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "sanders",
+      "lis": "S313",
+      "name": "Sanders (I-VT)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "schatz",
+      "lis": "S353",
+      "name": "Schatz (D-HI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "schiff",
+      "lis": "S427",
+      "name": "Schiff (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "schmitt",
+      "lis": "S420",
+      "name": "Schmitt (R-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "schumer",
+      "lis": "S270",
+      "name": "Schumer (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rick_scott",
+      "lis": "S404",
+      "name": "Scott (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tim_scott",
+      "lis": "S365",
+      "name": "Scott (R-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "shaheen",
+      "lis": "S324",
+      "name": "Shaheen (D-NH)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "sheehy",
+      "lis": "S435",
+      "name": "Sheehy (R-MT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "slotkin",
+      "lis": "S436",
+      "name": "Slotkin (D-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tina_smith",
+      "lis": "S394",
+      "name": "Smith (D-MN)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "dan_sullivan",
+      "lis": "S383",
+      "name": "Sullivan (R-AK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "thune",
+      "lis": "S303",
+      "name": "Thune (R-SD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tillis",
+      "lis": "S384",
+      "name": "Tillis (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tommy_tuberville",
+      "lis": "S412",
+      "name": "Tuberville (R-AL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "van_hollen",
+      "lis": "S390",
+      "name": "Van Hollen (D-MD)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "warner",
+      "lis": "S327",
+      "name": "Warner (D-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "warnock",
+      "lis": "S415",
+      "name": "Warnock (D-GA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "warren",
+      "lis": "S366",
+      "name": "Warren (D-MA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "welch",
+      "lis": "S422",
+      "name": "Welch (D-VT)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "whitehouse",
+      "lis": "S316",
+      "name": "Whitehouse (D-RI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "wicker",
+      "lis": "S318",
+      "name": "Wicker (R-MS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "wyden",
+      "lis": "S247",
+      "name": "Wyden (D-OR)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "todd_young",
+      "lis": "S391",
+      "name": "Young (R-IN)",
+      "vote": "Yea"
+     }
+    ]
+   },
+   {
+    "chamber": "house",
+    "congress": 119,
+    "session": 2,
+    "roll": 332,
+    "date": "2026-12-01",
+    "measure": "H.R. 2347",
+    "question": "On Motion to Concur in the Senate Amendment H.R. 2347",
+    "actionType": "passage",
+    "procedural": false,
+    "result": "Passed (249-176)",
+    "requiredMajority": "1/2",
+    "totals": {
+     "yea": 249,
+     "nay": 176,
+     "notVoting": 8
+    },
+    "byParty": {
+     "D": {
+      "Nay": 165,
+      "Yea": 46,
+      "Not Voting": 3
+     },
+     "R": {
+      "Yea": 202,
+      "Not Voting": 5,
+      "Nay": 11
+     },
+     "I": {
+      "Yea": 1
+     }
+    },
+    "sourceUrl": "https://clerk.house.gov/evs/2026/roll332.xml",
+    "rosterLinked": "432 of 433",
+    "members": [
+     {
+      "politicianId": "alma_adams",
+      "bioguideId": "A000370",
+      "name": "Adams (D-NC)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "robert_aderholt",
+      "bioguideId": "A000055",
+      "name": "Aderholt (R-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "aguilar",
+      "bioguideId": "A000371",
+      "name": "Aguilar (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mark_alford",
+      "bioguideId": "A000379",
+      "name": "Alford (R-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rick_allen",
+      "bioguideId": "A000372",
+      "name": "Allen (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gabe_amo",
+      "bioguideId": "A000380",
+      "name": "Amo (D-RI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mark_amodei",
+      "bioguideId": "A000369",
+      "name": "Amodei (NV) (R-NV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "yassamin_ansari",
+      "bioguideId": "A000381",
+      "name": "Ansari (D-AZ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "arrington",
+      "bioguideId": "A000375",
+      "name": "Arrington (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jake_auchincloss",
+      "bioguideId": "A000148",
+      "name": "Auchincloss (D-MA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brian_babin",
+      "bioguideId": "B001291",
+      "name": "Babin (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "don_bacon",
+      "bioguideId": "B001298",
+      "name": "Bacon (R-NE)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "james_baird",
+      "bioguideId": "B001307",
+      "name": "Baird (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "troy_balderson",
+      "bioguideId": "B001306",
+      "name": "Balderson (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "becca_balint",
+      "bioguideId": "B001318",
+      "name": "Balint (D-VT)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "andy_barr",
+      "bioguideId": "B001282",
+      "name": "Barr (R-KY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nanette_barragan",
+      "bioguideId": "B001300",
+      "name": "Barragán (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "tom_barrett",
+      "bioguideId": "B001321",
+      "name": "Barrett (R-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "michael_baumgartner",
+      "bioguideId": "B001322",
+      "name": "Baumgartner (R-WA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "aaron_bean",
+      "bioguideId": "B001314",
+      "name": "Bean (FL) (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "joyce_beatty",
+      "bioguideId": "B001281",
+      "name": "Beatty (D-OH)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "nicholas_begich",
+      "bioguideId": "B001323",
+      "name": "Begich (R-AK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "wesley_bell",
+      "bioguideId": "B001324",
+      "name": "Bell (D-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "cliff_bentz",
+      "bioguideId": "B000668",
+      "name": "Bentz (R-OR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ami_bera",
+      "bioguideId": "B001287",
+      "name": "Bera (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jack_bergman",
+      "bioguideId": "B001301",
+      "name": "Bergman (R-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "donald_beyer",
+      "bioguideId": "B001292",
+      "name": "Beyer (D-VA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "stephanie_bice",
+      "bioguideId": "B000740",
+      "name": "Bice (R-OK)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "andy_biggs",
+      "bioguideId": "B001302",
+      "name": "Biggs (AZ) (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sheri_biggs",
+      "bioguideId": "B001325",
+      "name": "Biggs (SC) (R-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gus_bilirakis",
+      "bioguideId": "B001257",
+      "name": "Bilirakis (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sanford_bishop",
+      "bioguideId": "B000490",
+      "name": "Bishop (D-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": null,
+      "bioguideId": "B001328",
+      "name": "Blair (D-GA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "boebert",
+      "bioguideId": "B000825",
+      "name": "Boebert (R-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "suzanne_bonamici",
+      "bioguideId": "B001278",
+      "name": "Bonamici (D-OR)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mike_bost",
+      "bioguideId": "B001295",
+      "name": "Bost (R-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brendan_boyle",
+      "bioguideId": "B001296",
+      "name": "Boyle (PA) (D-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "josh_brecheen",
+      "bioguideId": "B001317",
+      "name": "Brecheen (R-OK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rob_bresnahan",
+      "bioguideId": "B001327",
+      "name": "Bresnahan (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "shontel_brown",
+      "bioguideId": "B001313",
+      "name": "Brown (D-OH)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "julia_brownley",
+      "bioguideId": "B001285",
+      "name": "Brownley (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "vern_buchanan",
+      "bioguideId": "B001260",
+      "name": "Buchanan (R-FL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "nicole_nikki_budzinski",
+      "bioguideId": "B001315",
+      "name": "Budzinski (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tim_burchett",
+      "bioguideId": "B001309",
+      "name": "Burchett (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "eric_burlison",
+      "bioguideId": "B001316",
+      "name": "Burlison (R-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "janelle_bynum",
+      "bioguideId": "B001326",
+      "name": "Bynum (D-OR)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "ken_calvert",
+      "bioguideId": "C000059",
+      "name": "Calvert (R-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kat_cammack",
+      "bioguideId": "C001039",
+      "name": "Cammack (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "salud_carbajal",
+      "bioguideId": "C001112",
+      "name": "Carbajal (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mike_carey",
+      "bioguideId": "C001126",
+      "name": "Carey (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "andre_carson",
+      "bioguideId": "C001072",
+      "name": "Carson (D-IN)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "buddy_carter",
+      "bioguideId": "C001103",
+      "name": "Carter (GA) (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "troy_carter",
+      "bioguideId": "C001125",
+      "name": "Carter (LA) (D-LA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "john_carter",
+      "bioguideId": "C001051",
+      "name": "Carter (TX) (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "casar",
+      "bioguideId": "C001131",
+      "name": "Casar (D-TX)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "ed_case",
+      "bioguideId": "C001055",
+      "name": "Case (D-HI)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "sean_casten",
+      "bioguideId": "C001117",
+      "name": "Casten (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "kathy_castor",
+      "bioguideId": "C001066",
+      "name": "Castor (FL) (D-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "joaquin_castro",
+      "bioguideId": "C001091",
+      "name": "Castro (TX) (D-TX)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "judy_chu",
+      "bioguideId": "C001080",
+      "name": "Chu (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "juan_ciscomani",
+      "bioguideId": "C001133",
+      "name": "Ciscomani (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gilbert_cisneros",
+      "bioguideId": "C001123",
+      "name": "Cisneros (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "kclark",
+      "bioguideId": "C001101",
+      "name": "Clark (MA) (D-MA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "yvette_clarke",
+      "bioguideId": "C001067",
+      "name": "Clarke (NY) (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "emanuel_cleaver",
+      "bioguideId": "C001061",
+      "name": "Cleaver (D-MO)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "ben_cline",
+      "bioguideId": "C001118",
+      "name": "Cline (R-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "michael_cloud",
+      "bioguideId": "C001115",
+      "name": "Cloud (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "clyburn",
+      "bioguideId": "C000537",
+      "name": "Clyburn (D-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "andrew_clyde",
+      "bioguideId": "C001116",
+      "name": "Clyde (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "steve_cohen",
+      "bioguideId": "C001068",
+      "name": "Cohen (D-TN)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "tom_cole",
+      "bioguideId": "C001053",
+      "name": "Cole (R-OK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_collins",
+      "bioguideId": "C001129",
+      "name": "Collins (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "comer",
+      "bioguideId": "C001108",
+      "name": "Comer (R-KY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "herbert_conaway",
+      "bioguideId": "C001136",
+      "name": "Conaway (D-NJ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "j_correa",
+      "bioguideId": "C001110",
+      "name": "Correa (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "jim_costa",
+      "bioguideId": "C001059",
+      "name": "Costa (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "joe_courtney",
+      "bioguideId": "C001069",
+      "name": "Courtney (D-CT)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "angie_craig",
+      "bioguideId": "C001119",
+      "name": "Craig (D-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "eli_crane",
+      "bioguideId": "C001132",
+      "name": "Crane (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jeff_crank",
+      "bioguideId": "C001137",
+      "name": "Crank (R-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rick_crawford",
+      "bioguideId": "C001087",
+      "name": "Crawford (R-AR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dan_crenshaw",
+      "bioguideId": "C001120",
+      "name": "Crenshaw (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "crockett",
+      "bioguideId": "C001130",
+      "name": "Crockett (D-TX)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "jason_crow",
+      "bioguideId": "C001121",
+      "name": "Crow (D-CO)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "henry_cuellar",
+      "bioguideId": "C001063",
+      "name": "Cuellar (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sharice_davids",
+      "bioguideId": "D000629",
+      "name": "Davids (KS) (D-KS)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "warren_davidson",
+      "bioguideId": "D000626",
+      "name": "Davidson (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "danny_davis",
+      "bioguideId": "D000096",
+      "name": "Davis (IL) (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "don_davis",
+      "bioguideId": "D000230",
+      "name": "Davis (NC) (D-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "monica_de_la_cruz",
+      "bioguideId": "D000594",
+      "name": "De La Cruz (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "madeleine_dean",
+      "bioguideId": "D000631",
+      "name": "Dean (PA) (D-PA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "diana_degette",
+      "bioguideId": "D000197",
+      "name": "DeGette (D-CO)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "delauro",
+      "bioguideId": "D000216",
+      "name": "DeLauro (D-CT)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "delbene",
+      "bioguideId": "D000617",
+      "name": "DelBene (D-WA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "chris_deluzio",
+      "bioguideId": "D000530",
+      "name": "Deluzio (D-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mark_desaulnier",
+      "bioguideId": "D000623",
+      "name": "DeSaulnier (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "scott_desjarlais",
+      "bioguideId": "D000616",
+      "name": "DesJarlais (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "maxine_dexter",
+      "bioguideId": "D000635",
+      "name": "Dexter (D-OR)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mario_diaz_balart",
+      "bioguideId": "D000600",
+      "name": "Diaz-Balart (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "debbie_dingell",
+      "bioguideId": "D000624",
+      "name": "Dingell (D-MI)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "lloyd_doggett",
+      "bioguideId": "D000399",
+      "name": "Doggett (D-TX)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "donalds",
+      "bioguideId": "D000032",
+      "name": "Donalds (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "troy_downing",
+      "bioguideId": "D000634",
+      "name": "Downing (R-MT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "neal_dunn",
+      "bioguideId": "D000628",
+      "name": "Dunn (FL) (R-FL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "charles_chuck_edwards",
+      "bioguideId": "E000246",
+      "name": "Edwards (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sarah_elfreth",
+      "bioguideId": "E000301",
+      "name": "Elfreth (D-MD)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "jake_ellzey",
+      "bioguideId": "E000071",
+      "name": "Ellzey (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "emmer",
+      "bioguideId": "E000294",
+      "name": "Emmer (R-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "veronica_escobar",
+      "bioguideId": "E000299",
+      "name": "Escobar (D-TX)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "adriano_espaillat",
+      "bioguideId": "E000297",
+      "name": "Espaillat (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "ron_estes",
+      "bioguideId": "E000298",
+      "name": "Estes (R-KS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gabe_evans",
+      "bioguideId": "E000300",
+      "name": "Evans (CO) (R-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dwight_evans",
+      "bioguideId": "E000296",
+      "name": "Evans (PA) (D-PA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mike_ezell",
+      "bioguideId": "E000235",
+      "name": "Ezell (R-MS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "pat_fallon",
+      "bioguideId": "F000246",
+      "name": "Fallon (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "julie_fedorchak",
+      "bioguideId": "F000482",
+      "name": "Fedorchak (R-ND)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "randy_feenstra",
+      "bioguideId": "F000446",
+      "name": "Feenstra (R-IA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "cleo_fields",
+      "bioguideId": "F000110",
+      "name": "Fields (D-LA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "shomari_figures",
+      "bioguideId": "F000481",
+      "name": "Figures (D-AL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "rfine",
+      "bioguideId": "F000484",
+      "name": "Fine (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brad_finstad",
+      "bioguideId": "F000475",
+      "name": "Finstad (R-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "michelle_fischbach",
+      "bioguideId": "F000470",
+      "name": "Fischbach (R-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "scott_fitzgerald",
+      "bioguideId": "F000471",
+      "name": "Fitzgerald (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "fitzpatrick",
+      "bioguideId": "F000466",
+      "name": "Fitzpatrick (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "chuck_fleischmann",
+      "bioguideId": "F000459",
+      "name": "Fleischmann (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lizzie_fletcher",
+      "bioguideId": "F000468",
+      "name": "Fletcher (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_flood",
+      "bioguideId": "F000474",
+      "name": "Flood (R-NE)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "vince_fong",
+      "bioguideId": "F000480",
+      "name": "Fong (R-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "bill_foster",
+      "bioguideId": "F000454",
+      "name": "Foster (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "valerie_foushee",
+      "bioguideId": "F000477",
+      "name": "Foushee (D-NC)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "foxx",
+      "bioguideId": "F000450",
+      "name": "Foxx (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lois_frankel",
+      "bioguideId": "F000462",
+      "name": "Frankel, Lois (D-FL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "c_franklin",
+      "bioguideId": "F000472",
+      "name": "Franklin, Scott (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "laura_friedman",
+      "bioguideId": "F000483",
+      "name": "Friedman (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "maxwell_frost",
+      "bioguideId": "F000476",
+      "name": "Frost (D-FL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "russell_fry",
+      "bioguideId": "F000478",
+      "name": "Fry (R-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "russ_fulcher",
+      "bioguideId": "F000469",
+      "name": "Fulcher (R-ID)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "clay_fuller",
+      "bioguideId": "F000485",
+      "name": "Fuller (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "james_gallagher",
+      "bioguideId": "G000607",
+      "name": "Gallagher (R-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_garamendi",
+      "bioguideId": "G000559",
+      "name": "Garamendi (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "garbarino",
+      "bioguideId": "G000597",
+      "name": "Garbarino (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "robert_garcia",
+      "bioguideId": "G000598",
+      "name": "Garcia (CA) (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "chuy_garcia",
+      "bioguideId": "G000586",
+      "name": "García (IL) (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "sylvia_garcia",
+      "bioguideId": "G000587",
+      "name": "Garcia (TX) (D-TX)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "brandon_gill",
+      "bioguideId": "G000603",
+      "name": "Gill (TX) (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "laura_gillen",
+      "bioguideId": "G000602",
+      "name": "Gillen (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "carlos_gimenez",
+      "bioguideId": "G000593",
+      "name": "Gimenez (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jared_golden",
+      "bioguideId": "G000592",
+      "name": "Golden (ME) (D-ME)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dan_goldman",
+      "bioguideId": "G000599",
+      "name": "Goldman (NY) (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "craig_goldman",
+      "bioguideId": "G000601",
+      "name": "Goldman (TX) (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jimmy_gomez",
+      "bioguideId": "G000585",
+      "name": "Gomez (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "vicente_gonzalez",
+      "bioguideId": "G000581",
+      "name": "Gonzalez, V. (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lance_gooden",
+      "bioguideId": "G000589",
+      "name": "Gooden (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "maggie_goodlander",
+      "bioguideId": "G000604",
+      "name": "Goodlander (D-NH)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "paul_gosar",
+      "bioguideId": "G000565",
+      "name": "Gosar (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "josh_gottheimer",
+      "bioguideId": "G000583",
+      "name": "Gottheimer (D-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sam_graves",
+      "bioguideId": "G000546",
+      "name": "Graves (R-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "adam_gray",
+      "bioguideId": "G000605",
+      "name": "Gray (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "al_green",
+      "bioguideId": "G000553",
+      "name": "Green, Al (TX) (D-TX)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "h_griffith",
+      "bioguideId": "G000568",
+      "name": "Griffith (R-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "adelita_grijalva",
+      "bioguideId": "G000606",
+      "name": "Grijalva (D-AZ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "glenn_grothman",
+      "bioguideId": "G000576",
+      "name": "Grothman (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "michael_guest",
+      "bioguideId": "G000591",
+      "name": "Guest (R-MS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "guthrie",
+      "bioguideId": "G000558",
+      "name": "Guthrie (R-KY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "harriet_hageman",
+      "bioguideId": "H001096",
+      "name": "Hageman (R-WY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "abraham_hamadeh",
+      "bioguideId": "H001098",
+      "name": "Hamadeh (AZ) (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "josh_harder",
+      "bioguideId": "H001090",
+      "name": "Harder (CA) (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_haridopolos",
+      "bioguideId": "H001099",
+      "name": "Haridopolos (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "pat_harrigan",
+      "bioguideId": "H001101",
+      "name": "Harrigan (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "andy_harris",
+      "bioguideId": "H001052",
+      "name": "Harris (MD) (R-MD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mark_harris",
+      "bioguideId": "H001102",
+      "name": "Harris (NC) (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "diana_harshbarger",
+      "bioguideId": "H001086",
+      "name": "Harshbarger (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jahana_hayes",
+      "bioguideId": "H001081",
+      "name": "Hayes (D-CT)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "clay_higgins",
+      "bioguideId": "H001077",
+      "name": "Higgins (LA) (R-LA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "french_hill",
+      "bioguideId": "H001072",
+      "name": "Hill (AR) (R-AR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jim_himes",
+      "bioguideId": "H001047",
+      "name": "Himes (D-CT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ashley_hinson",
+      "bioguideId": "H001091",
+      "name": "Hinson (R-IA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "steven_horsford",
+      "bioguideId": "H001066",
+      "name": "Horsford (D-NV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "erin_houchin",
+      "bioguideId": "H001093",
+      "name": "Houchin (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "chrissy_houlahan",
+      "bioguideId": "H001085",
+      "name": "Houlahan (D-PA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "steny_hoyer",
+      "bioguideId": "H000874",
+      "name": "Hoyer (D-MD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "valerie_hoyle",
+      "bioguideId": "H001094",
+      "name": "Hoyle (OR) (D-OR)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "hudson",
+      "bioguideId": "H001067",
+      "name": "Hudson (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jared_huffman",
+      "bioguideId": "H001068",
+      "name": "Huffman (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "bill_huizenga",
+      "bioguideId": "H001058",
+      "name": "Huizenga (R-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "wesley_hunt",
+      "bioguideId": "H001095",
+      "name": "Hunt (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jeff_hurd",
+      "bioguideId": "H001100",
+      "name": "Hurd (CO) (R-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "darrell_issa",
+      "bioguideId": "I000056",
+      "name": "Issa (R-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "glenn_ivey",
+      "bioguideId": "I000058",
+      "name": "Ivey (D-MD)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "brian_jack",
+      "bioguideId": "J000311",
+      "name": "Jack (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jonathan_jackson",
+      "bioguideId": "J000309",
+      "name": "Jackson (IL) (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "ronny_jackson",
+      "bioguideId": "J000304",
+      "name": "Jackson (TX) (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sara_jacobs",
+      "bioguideId": "J000305",
+      "name": "Jacobs (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "john_james",
+      "bioguideId": "J000307",
+      "name": "James (R-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jayapal",
+      "bioguideId": "J000298",
+      "name": "Jayapal (D-WA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "jeffries",
+      "bioguideId": "J000294",
+      "name": "Jeffries (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "hank_johnson",
+      "bioguideId": "J000288",
+      "name": "Johnson (GA) (D-GA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mike_johnson",
+      "bioguideId": "J000299",
+      "name": "Johnson (LA) (R-LA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dusty_johnson",
+      "bioguideId": "J000301",
+      "name": "Johnson (SD) (R-SD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "julie_johnson",
+      "bioguideId": "J000310",
+      "name": "Johnson (TX) (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jim_jordan",
+      "bioguideId": "J000289",
+      "name": "Jordan (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "david_joyce",
+      "bioguideId": "J000295",
+      "name": "Joyce (OH) (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_joyce",
+      "bioguideId": "J000302",
+      "name": "Joyce (PA) (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sydney_kamlager_dove",
+      "bioguideId": "K000400",
+      "name": "Kamlager-Dove (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "marcy_kaptur",
+      "bioguideId": "K000009",
+      "name": "Kaptur (D-OH)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "thomas_kean",
+      "bioguideId": "K000398",
+      "name": "Kean (R-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "william_keating",
+      "bioguideId": "K000375",
+      "name": "Keating (D-MA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "robin_kelly",
+      "bioguideId": "K000385",
+      "name": "Kelly (IL) (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "trent_kelly",
+      "bioguideId": "K000388",
+      "name": "Kelly (MS) (R-MS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_kelly",
+      "bioguideId": "K000376",
+      "name": "Kelly (PA) (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "timothy_kennedy",
+      "bioguideId": "K000402",
+      "name": "Kennedy (NY) (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "kennedy",
+      "bioguideId": "K000403",
+      "name": "Kennedy (UT) (R-UT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "khanna",
+      "bioguideId": "K000389",
+      "name": "Khanna (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "jennifer_kiggans",
+      "bioguideId": "K000399",
+      "name": "Kiggans (VA) (R-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kevin_kiley",
+      "bioguideId": "K000401",
+      "name": "Kiley (CA) (I-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "young_kim",
+      "bioguideId": "K000397",
+      "name": "Kim (R-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brad_knott",
+      "bioguideId": "K000405",
+      "name": "Knott (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "raja_krishnamoorthi",
+      "bioguideId": "K000391",
+      "name": "Krishnamoorthi (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "david_kustoff",
+      "bioguideId": "K000392",
+      "name": "Kustoff (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "darin_lahood",
+      "bioguideId": "L000585",
+      "name": "LaHood (R-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nicolas_lalota",
+      "bioguideId": "L000598",
+      "name": "LaLota (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "greg_landsman",
+      "bioguideId": "L000601",
+      "name": "Landsman (D-OH)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "nicholas_langworthy",
+      "bioguideId": "L000600",
+      "name": "Langworthy (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rick_larsen",
+      "bioguideId": "L000560",
+      "name": "Larsen (WA) (D-WA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "john_larson",
+      "bioguideId": "L000557",
+      "name": "Larson (CT) (D-CT)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "george_latimer",
+      "bioguideId": "L000606",
+      "name": "Latimer (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "robert_latta",
+      "bioguideId": "L000566",
+      "name": "Latta (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_lawler",
+      "bioguideId": "L000599",
+      "name": "Lawler (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "laurel_lee",
+      "bioguideId": "L000597",
+      "name": "Lee (FL) (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "susie_lee",
+      "bioguideId": "L000590",
+      "name": "Lee (NV) (D-NV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "summer_lee",
+      "bioguideId": "L000602",
+      "name": "Lee (PA) (D-PA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "teresa_leger_fernandez",
+      "bioguideId": "L000273",
+      "name": "Leger Fernandez (D-NM)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "julia_letlow",
+      "bioguideId": "L000595",
+      "name": "Letlow (R-LA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "mike_levin",
+      "bioguideId": "L000593",
+      "name": "Levin (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "sam_liccardo",
+      "bioguideId": "L000607",
+      "name": "Liccardo (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ted_lieu",
+      "bioguideId": "L000582",
+      "name": "Lieu (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "zoe_lofgren",
+      "bioguideId": "L000397",
+      "name": "Lofgren (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "barry_loudermilk",
+      "bioguideId": "L000583",
+      "name": "Loudermilk (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "frank_lucas",
+      "bioguideId": "L000491",
+      "name": "Lucas (R-OK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "luna",
+      "bioguideId": "L000596",
+      "name": "Luna (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "morgan_luttrell",
+      "bioguideId": "L000603",
+      "name": "Luttrell (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "stephen_lynch",
+      "bioguideId": "L000562",
+      "name": "Lynch (D-MA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "nancy_mace",
+      "bioguideId": "M000194",
+      "name": "Mace (R-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ryan_mackenzie",
+      "bioguideId": "M001230",
+      "name": "Mackenzie (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "seth_magaziner",
+      "bioguideId": "M001223",
+      "name": "Magaziner (D-RI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nicole_malliotakis",
+      "bioguideId": "M000317",
+      "name": "Malliotakis (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "maloy",
+      "bioguideId": "M001228",
+      "name": "Maloy (R-UT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tracey_mann",
+      "bioguideId": "M000871",
+      "name": "Mann (R-KS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_mannion",
+      "bioguideId": "M001231",
+      "name": "Mannion (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "massie",
+      "bioguideId": "M001184",
+      "name": "Massie (R-KY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "brian_mast",
+      "bioguideId": "M001199",
+      "name": "Mast (R-FL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "doris_matsui",
+      "bioguideId": "M001163",
+      "name": "Matsui (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "lucy_mcbath",
+      "bioguideId": "M001208",
+      "name": "McBath (D-GA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "sarah_mcbride",
+      "bioguideId": "M001238",
+      "name": "McBride (D-DE)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "michael_mccaul",
+      "bioguideId": "M001157",
+      "name": "McCaul (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mcclain",
+      "bioguideId": "M001136",
+      "name": "McClain (R-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "april_mcclain_delaney",
+      "bioguideId": "M001232",
+      "name": "McClain Delaney (D-MD)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "jennifer_mcclellan",
+      "bioguideId": "M001227",
+      "name": "McClellan (D-VA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "tom_mcclintock",
+      "bioguideId": "M001177",
+      "name": "McClintock (R-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "betty_mccollum",
+      "bioguideId": "M001143",
+      "name": "McCollum (D-MN)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "rich_mccormick",
+      "bioguideId": "M001218",
+      "name": "McCormick (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kristen_mcdonald_rivet",
+      "bioguideId": "M001237",
+      "name": "McDonald Rivet (D-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "addison_mcdowell",
+      "bioguideId": "M001240",
+      "name": "McDowell (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "morgan_mcgarvey",
+      "bioguideId": "M001220",
+      "name": "McGarvey (D-KY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "jim_mcgovern",
+      "bioguideId": "M000312",
+      "name": "McGovern (D-MA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "john_mcguire",
+      "bioguideId": "M001239",
+      "name": "McGuire (R-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lamonica_mciver",
+      "bioguideId": "M001229",
+      "name": "McIver (D-NJ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "meeks",
+      "bioguideId": "M001137",
+      "name": "Meeks (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "analilia_mejia",
+      "bioguideId": "M001246",
+      "name": "Mejia (D-NJ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "christian_menefee",
+      "bioguideId": "M001245",
+      "name": "Menefee (D-TX)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "robert_menendez",
+      "bioguideId": "M001226",
+      "name": "Menendez (D-NJ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "grace_meng",
+      "bioguideId": "M001188",
+      "name": "Meng (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mark_messmer",
+      "bioguideId": "M001233",
+      "name": "Messmer (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "daniel_meuser",
+      "bioguideId": "M001204",
+      "name": "Meuser (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kweisi_mfume",
+      "bioguideId": "M000687",
+      "name": "Mfume (D-MD)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mary_miller",
+      "bioguideId": "M001211",
+      "name": "Miller (IL) (R-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "max_miller",
+      "bioguideId": "M001222",
+      "name": "Miller (OH) (R-OH)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "carol_miller",
+      "bioguideId": "M001205",
+      "name": "Miller (WV) (R-WV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mariannette_miller_meeks",
+      "bioguideId": "M001215",
+      "name": "Miller-Meeks (R-IA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "cory_mills",
+      "bioguideId": "M001216",
+      "name": "Mills (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dave_min",
+      "bioguideId": "M001241",
+      "name": "Min (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "john_moolenaar",
+      "bioguideId": "M001194",
+      "name": "Moolenaar (R-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "barry_moore",
+      "bioguideId": "M001212",
+      "name": "Moore (AL) (R-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tim_moore",
+      "bioguideId": "M001236",
+      "name": "Moore (NC) (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "bmoore",
+      "bioguideId": "M001213",
+      "name": "Moore (UT) (R-UT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gwen_moore",
+      "bioguideId": "M001160",
+      "name": "Moore (WI) (D-WI)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "riley_moore",
+      "bioguideId": "M001235",
+      "name": "Moore (WV) (R-WV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nathaniel_moran",
+      "bioguideId": "M001224",
+      "name": "Moran (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "joseph_morelle",
+      "bioguideId": "M001206",
+      "name": "Morelle (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "kelly_morrison",
+      "bioguideId": "M001234",
+      "name": "Morrison (D-MN)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "jared_moskowitz",
+      "bioguideId": "M001217",
+      "name": "Moskowitz (D-FL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "seth_moulton",
+      "bioguideId": "M001196",
+      "name": "Moulton (D-MA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "frank_mrvan",
+      "bioguideId": "M001214",
+      "name": "Mrvan (D-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kevin_mullin",
+      "bioguideId": "M001225",
+      "name": "Mullin (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "gregory_murphy",
+      "bioguideId": "M001210",
+      "name": "Murphy (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nadler",
+      "bioguideId": "N000002",
+      "name": "Nadler (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "neal",
+      "bioguideId": "N000015",
+      "name": "Neal (D-MA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "neguse",
+      "bioguideId": "N000191",
+      "name": "Neguse (D-CO)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "troy_nehls",
+      "bioguideId": "N000026",
+      "name": "Nehls (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dan_newhouse",
+      "bioguideId": "N000189",
+      "name": "Newhouse (R-WA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "donald_norcross",
+      "bioguideId": "N000188",
+      "name": "Norcross (D-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ralph_norman",
+      "bioguideId": "N000190",
+      "name": "Norman (R-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "zach_nunn",
+      "bioguideId": "N000193",
+      "name": "Nunn (IA) (R-IA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jay_obernolte",
+      "bioguideId": "O000019",
+      "name": "Obernolte (R-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "aoc",
+      "bioguideId": "O000172",
+      "name": "Ocasio-Cortez (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "andrew_ogles",
+      "bioguideId": "O000175",
+      "name": "Ogles (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "johnny_olszewski",
+      "bioguideId": "O000176",
+      "name": "Olszewski (D-MD)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "omar",
+      "bioguideId": "O000173",
+      "name": "Omar (D-MN)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "robert_onder",
+      "bioguideId": "O000177",
+      "name": "Onder (R-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "owens",
+      "bioguideId": "O000086",
+      "name": "Owens (R-UT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "pallone",
+      "bioguideId": "P000034",
+      "name": "Pallone (D-NJ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "gary_palmer",
+      "bioguideId": "P000609",
+      "name": "Palmer (R-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jimmy_panetta",
+      "bioguideId": "P000613",
+      "name": "Panetta (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "chris_pappas",
+      "bioguideId": "P000614",
+      "name": "Pappas (D-NH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jimmy_patronis",
+      "bioguideId": "P000622",
+      "name": "Patronis (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nancy_pelosi",
+      "bioguideId": "P000197",
+      "name": "Pelosi (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "marie_gluesenkamp_perez",
+      "bioguideId": "G000600",
+      "name": "Perez (D-WA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "scott_perry",
+      "bioguideId": "P000605",
+      "name": "Perry (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "scott_peters",
+      "bioguideId": "P000608",
+      "name": "Peters (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brittany_pettersen",
+      "bioguideId": "P000620",
+      "name": "Pettersen (D-CO)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "pfluger",
+      "bioguideId": "P000048",
+      "name": "Pfluger (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "chellie_pingree",
+      "bioguideId": "P000597",
+      "name": "Pingree (D-ME)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mark_pocan",
+      "bioguideId": "P000607",
+      "name": "Pocan (D-WI)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "nellie_pou",
+      "bioguideId": "P000621",
+      "name": "Pou (D-NJ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "ayanna_pressley",
+      "bioguideId": "P000617",
+      "name": "Pressley (D-MA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mike_quigley",
+      "bioguideId": "Q000023",
+      "name": "Quigley (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "delia_ramirez",
+      "bioguideId": "R000617",
+      "name": "Ramirez (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "emily_randall",
+      "bioguideId": "R000621",
+      "name": "Randall (D-WA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "raskin",
+      "bioguideId": "R000606",
+      "name": "Raskin (D-MD)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "guy_reschenthaler",
+      "bioguideId": "R000610",
+      "name": "Reschenthaler (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "josh_riley",
+      "bioguideId": "R000622",
+      "name": "Riley (NY) (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "luz_rivas",
+      "bioguideId": "R000620",
+      "name": "Rivas (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mike_rogers_al",
+      "bioguideId": "R000575",
+      "name": "Rogers (AL) (R-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "hal_rogers",
+      "bioguideId": "R000395",
+      "name": "Rogers (KY) (R-KY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_rose",
+      "bioguideId": "R000612",
+      "name": "Rose (R-TN)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "deborah_ross",
+      "bioguideId": "R000305",
+      "name": "Ross (D-NC)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "david_rouzer",
+      "bioguideId": "R000603",
+      "name": "Rouzer (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "chip_roy",
+      "bioguideId": "R000614",
+      "name": "Roy (R-TX)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "raul_ruiz",
+      "bioguideId": "R000599",
+      "name": "Ruiz (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "michael_rulli",
+      "bioguideId": "R000619",
+      "name": "Rulli (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_rutherford",
+      "bioguideId": "R000609",
+      "name": "Rutherford (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "patrick_ryan",
+      "bioguideId": "R000579",
+      "name": "Ryan (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "maria_salazar",
+      "bioguideId": "S000168",
+      "name": "Salazar (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "andrea_salinas",
+      "bioguideId": "S001226",
+      "name": "Salinas (D-OR)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "linda_sanchez",
+      "bioguideId": "S001156",
+      "name": "Sánchez (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "scalise",
+      "bioguideId": "S001176",
+      "name": "Scalise (R-LA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mary_scanlon",
+      "bioguideId": "S001205",
+      "name": "Scanlon (D-PA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "jan_schakowsky",
+      "bioguideId": "S001145",
+      "name": "Schakowsky (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "derek_schmidt",
+      "bioguideId": "S001228",
+      "name": "Schmidt (R-KS)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "brad_schneider",
+      "bioguideId": "S001190",
+      "name": "Schneider (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "hillary_scholten",
+      "bioguideId": "S001221",
+      "name": "Scholten (D-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kim_schrier",
+      "bioguideId": "S001216",
+      "name": "Schrier (D-WA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "david_schweikert",
+      "bioguideId": "S001183",
+      "name": "Schweikert (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "bobby_scott",
+      "bioguideId": "S000185",
+      "name": "Scott (VA) (D-VA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "austin_scott",
+      "bioguideId": "S001189",
+      "name": "Scott, Austin (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "keith_self",
+      "bioguideId": "S001224",
+      "name": "Self (R-TX)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "pete_sessions",
+      "bioguideId": "S000250",
+      "name": "Sessions (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "terri_sewell",
+      "bioguideId": "S001185",
+      "name": "Sewell (D-AL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "brad_sherman",
+      "bioguideId": "S000344",
+      "name": "Sherman (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "jefferson_shreve",
+      "bioguideId": "S001229",
+      "name": "Shreve (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lateefah_simon",
+      "bioguideId": "S001231",
+      "name": "Simon (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mike_simpson",
+      "bioguideId": "S001148",
+      "name": "Simpson (R-ID)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jason_smith",
+      "bioguideId": "S001195",
+      "name": "Smith (MO) (R-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "adrian_smith",
+      "bioguideId": "S001172",
+      "name": "Smith (NE) (R-NE)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "chris_smith",
+      "bioguideId": "S000522",
+      "name": "Smith (NJ) (R-NJ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "adam_smith",
+      "bioguideId": "S000510",
+      "name": "Smith (WA) (D-WA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "lloyd_smucker",
+      "bioguideId": "S001199",
+      "name": "Smucker (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "eric_sorensen",
+      "bioguideId": "S001225",
+      "name": "Sorensen (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "darren_soto",
+      "bioguideId": "S001200",
+      "name": "Soto (D-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "victoria_spartz",
+      "bioguideId": "S000929",
+      "name": "Spartz (R-IN)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "melanie_stansbury",
+      "bioguideId": "S001218",
+      "name": "Stansbury (D-NM)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "greg_stanton",
+      "bioguideId": "S001211",
+      "name": "Stanton (D-AZ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "pete_stauber",
+      "bioguideId": "S001212",
+      "name": "Stauber (R-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "stefanik",
+      "bioguideId": "S001196",
+      "name": "Stefanik (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "bryan_steil",
+      "bioguideId": "S001213",
+      "name": "Steil (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "w_steube",
+      "bioguideId": "S001214",
+      "name": "Steube (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "haley_stevens",
+      "bioguideId": "S001215",
+      "name": "Stevens (D-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "marilyn_strickland",
+      "bioguideId": "S001159",
+      "name": "Strickland (D-WA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "dale_strong",
+      "bioguideId": "S001220",
+      "name": "Strong (R-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "marlin_stutzman",
+      "bioguideId": "S001188",
+      "name": "Stutzman (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "suhas_subramanyam",
+      "bioguideId": "S001230",
+      "name": "Subramanyam (D-VA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "tom_suozzi",
+      "bioguideId": "S001201",
+      "name": "Suozzi (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "emilia_sykes",
+      "bioguideId": "S001223",
+      "name": "Sykes (D-OH)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "takano",
+      "bioguideId": "T000472",
+      "name": "Takano (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "david_taylor",
+      "bioguideId": "T000490",
+      "name": "Taylor (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mark_tedford",
+      "bioguideId": "T000493",
+      "name": "Tedford (R-OK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "claudia_tenney",
+      "bioguideId": "T000478",
+      "name": "Tenney (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "shri_thanedar",
+      "bioguideId": "T000488",
+      "name": "Thanedar (D-MI)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "mike_thompson",
+      "bioguideId": "T000460",
+      "name": "Thompson (CA) (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "bennie_thompson",
+      "bioguideId": "T000193",
+      "name": "Thompson (MS) (D-MS)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "glenn_thompson",
+      "bioguideId": "T000467",
+      "name": "Thompson (PA) (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "thomas_tiffany",
+      "bioguideId": "T000165",
+      "name": "Tiffany (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "william_timmons",
+      "bioguideId": "T000480",
+      "name": "Timmons (R-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dina_titus",
+      "bioguideId": "T000468",
+      "name": "Titus (D-NV)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "tlaib",
+      "bioguideId": "T000481",
+      "name": "Tlaib (D-MI)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "jill_tokuda",
+      "bioguideId": "T000487",
+      "name": "Tokuda (D-HI)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "paul_tonko",
+      "bioguideId": "T000469",
+      "name": "Tonko (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "norma_torres",
+      "bioguideId": "T000474",
+      "name": "Torres (CA) (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "torres",
+      "bioguideId": "T000486",
+      "name": "Torres (NY) (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lori_trahan",
+      "bioguideId": "T000482",
+      "name": "Trahan (D-MA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "derek_tran",
+      "bioguideId": "T000491",
+      "name": "Tran (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "michael_turner",
+      "bioguideId": "T000463",
+      "name": "Turner (OH) (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lauren_underwood",
+      "bioguideId": "U000040",
+      "name": "Underwood (D-IL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "david_valadao",
+      "bioguideId": "V000129",
+      "name": "Valadao (R-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jefferson_van_drew",
+      "bioguideId": "V000133",
+      "name": "Van Drew (R-NJ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "beth_van_duyne",
+      "bioguideId": "V000134",
+      "name": "Van Duyne (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "matt_van_epps",
+      "bioguideId": "V000139",
+      "name": "Van Epps (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "derrick_van_orden",
+      "bioguideId": "V000135",
+      "name": "Van Orden (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "juan_vargas",
+      "bioguideId": "V000130",
+      "name": "Vargas (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "gabe_vasquez",
+      "bioguideId": "V000136",
+      "name": "Vasquez (D-NM)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "marc_veasey",
+      "bioguideId": "V000131",
+      "name": "Veasey (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nydia_velazquez",
+      "bioguideId": "V000081",
+      "name": "Velázquez (D-NY)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "eugene_vindman",
+      "bioguideId": "V000138",
+      "name": "Vindman (D-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ann_wagner",
+      "bioguideId": "W000812",
+      "name": "Wagner (R-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "aisha_wahab",
+      "bioguideId": "W000832",
+      "name": "Wahab (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "walberg",
+      "bioguideId": "W000798",
+      "name": "Walberg (R-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "james_walkinshaw",
+      "bioguideId": "W000831",
+      "name": "Walkinshaw (D-VA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "debbie_wasserman_schultz",
+      "bioguideId": "W000797",
+      "name": "Wasserman Schultz (D-FL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "maxine_waters",
+      "bioguideId": "W000187",
+      "name": "Waters (D-CA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "bonnie_watson_coleman",
+      "bioguideId": "W000822",
+      "name": "Watson Coleman (D-NJ)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "randy_weber",
+      "bioguideId": "W000814",
+      "name": "Weber (TX) (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "daniel_webster",
+      "bioguideId": "W000806",
+      "name": "Webster (FL) (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "bruce_westerman",
+      "bioguideId": "W000821",
+      "name": "Westerman (R-AR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "george_whitesides",
+      "bioguideId": "W000830",
+      "name": "Whitesides (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tony_wied",
+      "bioguideId": "W000829",
+      "name": "Wied (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nikema_williams",
+      "bioguideId": "W000788",
+      "name": "Williams (GA) (D-GA)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "roger_williams",
+      "bioguideId": "W000816",
+      "name": "Williams (TX) (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "frederica_wilson",
+      "bioguideId": "W000808",
+      "name": "Wilson (FL) (D-FL)",
+      "vote": "Nay"
+     },
+     {
+      "politicianId": "joe_wilson",
+      "bioguideId": "W000795",
+      "name": "Wilson (SC) (R-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "robert_wittman",
+      "bioguideId": "W000804",
+      "name": "Wittman (R-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "steve_womack",
+      "bioguideId": "W000809",
+      "name": "Womack (R-AR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rudy_yakym",
+      "bioguideId": "Y000067",
+      "name": "Yakym (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ryan_zinke",
+      "bioguideId": "Z000018",
+      "name": "Zinke (R-MT)",
+      "vote": "Nay"
+     }
+    ]
    }
   ],
-  "substantiveVote": "Record vote 267 (S.Amdt. 6883 agreed to, 69-27) is the one vote on the BAAJA text itself. The other five are procedural (cloture, motion to proceed, budget waiver).",
-  "sponsorVotes": "Capito, Lee, Whitehouse and Heinrich voted Yea on all six.",
+  "substantiveVote": "Record vote 267 (S.Amdt. 6883 agreed to, 69-27) is the vote on the BAAJA text itself in the Senate. Record vote 270 (Senate passage of H.R. 2347 with that amendment, 62-33) and House roll 332 (the House agreeing to the Senate amendment, 249-176) are the final votes that sent it to the President. The other five Senate votes are procedural (cloture, motion to proceed, budget waiver).",
+  "sponsorVotes": "Capito, Lee, Whitehouse and Heinrich voted Yea on all seven Senate rolls (257, 258, 264, 266, 267, 268 and 270). None of the four is in the House, so none voted on roll 332.",
   "noRecordedVote": [
    {
     "date": "2026-11-18",
@@ -5243,7 +8516,7 @@
     "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
    }
   ],
-  "rosterLinking": "Each senator was linked through the LIS member id to the roster id already used by the raw vote-action layer. All 100 senators on each roll call are linked."
+  "rosterLinking": "Each senator was linked through the LIS member id to the roster id already used by the raw vote-action layer. House members were linked by bioguide id through db/vr-member-map.json. All 100 senators on each Senate roll call are linked. On House roll 332, 432 of 433 are linked; Rep. Everton Blair (D-GA-13, B001328, voted Nay) has no roster row, so his vote is kept with politicianId null."
  },
  "claims": [
   {
@@ -5578,7 +8851,7 @@
   },
   "G_votes": {
    "mark": "present",
-   "note": "6 Senate roll calls on the vehicle and substitute; all 100 senators linked on each; voice votes noted. No vote on S. 5653 itself."
+   "note": "7 Senate roll calls on the vehicle and substitute and 1 House roll call (332, concurrence); all 100 senators linked on each Senate roll; 432 of 433 House voters linked (B001328 has no roster row). Voice votes noted. No vote on S. 5653 itself."
   },
   "H_contested_claims": {
    "mark": "present",
