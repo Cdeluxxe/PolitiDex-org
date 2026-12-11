@@ -11783,6 +11783,31 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s195is/html/BILLS-119s195is.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11235",
+      "issues": [
+        {
+          "issueKey": "stock_trading_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 2 (new 5 U.S.C. 13152(a)). Sec. 2 adds 5 U.S.C. 13152(a), which bars members of Congress, the President, the Vice President, Supreme Court justices and their spouses and dependent children from buying covered investments, meaning stock in publicly traded companies and similar holdings. The House passed this text under suspension of the rules on December 9, 2026, 296-126 (Roll no. 346). H.R. 11235 mapping (Dec 2026); weights match H.R. 7008, the earlier Stop Insider Trading Act.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 2 (new 5 U.S.C. 13152(b)). Sec. 2 adds 5 U.S.C. 13152(b), which requires a public notice 7 to 14 days before a covered individual sells a covered investment, posted on a public website. The House passed this text under suspension of the rules on December 9, 2026, 296-126 (Roll no. 346). H.R. 11235 mapping (Dec 2026); weights match H.R. 7008, the earlier Stop Insider Trading Act.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm"
+        }
+      ],
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11235"
     }
   ],
   "_phase12_overlap_priority": {
