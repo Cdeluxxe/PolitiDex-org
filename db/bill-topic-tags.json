@@ -24,6 +24,22 @@
         "k": "health_drug_prices",
         "why": "Sec. 13101 pushes back to January 1, 2027 the rule that would end the anti-kickback safe harbor for drug rebates. The text states no price effect, so no side."
       }
+    ],
+    "118|H.R. 2670": [
+      {
+        "k": "nato_commitment",
+        "why": "Sec. 1250A bars a president from leaving NATO without two-thirds of the Senate or an Act of Congress. It was added in the final House-Senate text; the July 2023 House vote (219-210) was on a text without it, so it is tag-only here."
+      },
+      {
+        "k": "china_policy",
+        "why": "Sec. 5413 states a policy of opposing China's treatment as a developing nation in treaties. It was added in the final text and is a policy statement only, so it is tag-only here."
+      }
+    ],
+    "119|H.R. 1968": [
+      {
+        "k": "cybersecurity",
+        "why": "Sec. 3104 only moves the end date of the National Cybersecurity Protection System authorization to September 30, 2025, a routine extension with no side."
+      }
     ]
   }
 }
