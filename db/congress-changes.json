@@ -16265,20 +16265,6 @@
   },
   {
    "date": "2026-12-05",
-   "key": "119|H.R. 1321",
-   "sitting": "119",
-   "number": "H.R. 1321",
-   "title": "Ending DOGE Conflicts Act",
-   "change": "tracked",
-   "before": null,
-   "after": {
-    "st": "pending",
-    "sl": "Pending — no final action yet"
-   },
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1321"
-  },
-  {
-   "date": "2026-12-05",
    "key": "119|H.R. 3026",
    "sitting": "119",
    "number": "H.R. 3026",
@@ -16290,20 +16276,6 @@
     "sl": "Pending — no final action yet"
    },
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/3026"
-  },
-  {
-   "date": "2026-12-05",
-   "key": "119|H.R. 3733",
-   "sitting": "119",
-   "number": "H.R. 3733",
-   "title": "Make DOGE Permanent Act",
-   "change": "tracked",
-   "before": null,
-   "after": {
-    "st": "pending",
-    "sl": "Pending — no final action yet"
-   },
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3733"
   },
   {
    "date": "2026-12-05",
