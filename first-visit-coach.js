@@ -530,7 +530,7 @@
   // gold-300 #fad96a, gold-400 #f5c842. FOREST is District Voice's own ground.
   var FOREST = 'linear-gradient(135deg,rgba(18,58,42,0.97),rgba(14,30,40,0.98))';
   var CSS = [
-    '#' + ROOT_ID + '{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,0.55);}',
+    '#' + ROOT_ID + '{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-start;justify-content:center;padding:1rem;padding-top:max(1rem,env(safe-area-inset-top,0px));background:rgba(0,0,0,0.55);}',
     '.pdxfc-card{position:relative;width:100%;max-width:30rem;max-height:calc(100% - 1rem);overflow-y:auto;padding:1.4rem 1.4rem 1.2rem;text-align:left;border:1px solid rgba(255,255,255,0.1);border-radius:1rem;background:#0d1526;box-shadow:0 24px 64px rgba(0,0,0,0.7),0 0 0 1px rgba(255,255,255,0.04);color:#e7eefb;font-family:\'Barlow\',system-ui,sans-serif;}',
     '.pdxfc-card--voice{border:1.5px solid rgba(245,200,66,0.55);border-left-width:4px;border-radius:0.9rem;background:' + FOREST + ';box-shadow:0 0 0 1px rgba(245,200,66,0.08),0 0 28px rgba(245,200,66,0.14),0 8px 24px rgba(0,0,0,0.28);color:#d8e8dc;}',
     '.pdxfc-x{position:absolute;top:0.75rem;right:0.75rem;width:36px;height:36px;border:1px solid rgba(255,255,255,0.1);border-radius:0.75rem;background:rgba(255,255,255,0.05);font:400 1.35rem/1 \'Barlow\',system-ui,sans-serif;color:#9fb4d4;cursor:pointer;transition:background 0.2s ease,color 0.2s ease;}',
@@ -589,6 +589,11 @@
     '.pdxfc-me-n{font:700 1.05rem/1.2 \'Barlow\',system-ui,sans-serif;color:#fad96a;}',
     '.pdxfc-me-o{font:400 0.82rem/1.4 \'Barlow\',system-ui,sans-serif;color:#9fb4d4;}',
     '.pdxfc-zones{margin-bottom:0.9rem;}',
+    // All four cards share one grid cell, so the area is always as tall as the
+    // tallest card and switching tiles never moves the top or the buttons.
+    '.pdxfc-zones{display:grid;}',
+    '.pdxfc-zones > .pdxfc-zone{grid-area:1/1;}',
+    '.pdxfc-zones > .pdxfc-zone[hidden]{display:block !important;visibility:hidden;pointer-events:none;animation:none;}',
     // The homepage's own stylesheet pads every <section> 3.5rem top and bottom and
     // sets every button position:relative, so the cards and the close button name
     // their own padding and position here (more specific than those site rules).
