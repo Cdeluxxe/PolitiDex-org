@@ -2774,7 +2774,7 @@
         var pmDepth=(typeof window._pdxDepthBadge==='function')?window._pdxDepthBadge(p,{size:'sm'}):'';
         var pmParty=(typeof window._pdxPartyChip==='function')?window._pdxPartyChip(p.party):'';
         var pmOffice=(typeof window._pdxOfficeLine==='function')?window._pdxOfficeLine(p):(p.office||'');
-        var pmStats=((plRes>0||plOpen>0)&&typeof window._pdxStatPills==='function')?window._pdxStatPills(p.kept,p.broken,p.pending,{record:p}):'';
+        var pmStats=((plRes>0||plOpen>0)&&typeof window._pdxStatPills==='function')?window._pdxStatPills(p.kept,p.broken,p.pending,{record:p,tally:false}):'';
         // First sentence of the bio as a one-line "impact" blurb. Guard the empty
         // case (no bio) so the row never renders as a lone period, and avoid cutting
         // at an abbreviation such as "U.S." or "Sen." by falling back to a longer
@@ -2890,7 +2890,7 @@
         if (label.querySelector('.pm-info-tip')) return;
         var tip = document.createElement('span');
         tip.className = 'pm-info-tip';
-        tip.innerHTML = '<span class="pm-info-icon">ⓘ</span><span class="pm-tooltip">These are their <strong>promise receipts</strong> — how many public pledges have actually settled, and how many of those were kept or broken, from verified sourced records. PolitiDex publishes no promise percentage: pledges are one input to the single <strong>⚖️ Word vs Action</strong> read on their profile, which tests everything they have said against how they voted.</span>';
+        tip.innerHTML = '<span class="pm-info-icon">ⓘ</span><span class="pm-tooltip">This is their <strong>⚖️ Word vs Action</strong> read — how often their own record backs up what they have said. Every tracked promise, stated position and campaign issue counts the same. Open their profile to see the full read.</span>';
         label.appendChild(tip);
       });
     }

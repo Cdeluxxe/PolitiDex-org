@@ -2428,7 +2428,7 @@ window.PDXLazy = (function () {
               <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-crimson-600 to-crimson-500/60 flex items-center justify-center text-2xl shadow-lg flex-shrink-0" style="box-shadow:0 0 24px rgba(192,21,42,0.25);">📊</div>
               <div>
                 <h3 class="font-display text-2xl md:text-3xl tracking-wider text-white" style="line-height:1.1;">POLITICIAN TRACKER <span id="myteam-browse-count" class="font-condensed text-sm font-bold tracking-wider text-steel-400 bg-navy-700/60 border border-white/10 rounded-full px-3 py-0.5 ml-2">0</span></h3>
-                <p class="font-condensed text-sm text-steel-300 tracking-wide mt-1">The central hub for every politician profile, tracked and verified on public record. <a href="/about#m-promise" class="text-gold-400 hover:text-gold-300 underline">How the receipts are counted →</a></p>
+                <p class="font-condensed text-sm text-steel-300 tracking-wide mt-1">The central hub for every politician profile, tracked and verified on public record. <a href="/about#m-wordaction" class="text-gold-400 hover:text-gold-300 underline">How Word vs Action works →</a></p>
                 <!-- Live "collection depth" line — the real totals behind the roster
                      (documented issue positions + tracked promises), computed from the
                      loaded data in _mypolUpdateCount(). Hidden until those totals are
@@ -2577,7 +2577,11 @@ window.PDXLazy = (function () {
                 <option value="National">🏛 National / Federal</option>
               </select>
 
-              <select id="myteam-browse-score" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[130px] min-h-[44px]">
+              <!-- The pledge-record dropdown is hidden: it filtered solely on pledges.
+                   The element and its filter logic stay, so an old saved filter, shared
+                   link or parsed search goal that sets it still works and can still be
+                   cleared from its active-filter chip. -->
+              <select id="myteam-browse-score" onchange="myteamBrowseFilter()" hidden aria-hidden="true" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[130px] min-h-[44px]">
                 <!-- Bands of the retired pledge rate ("70%+ (High)") are gone.
                      A filter is a use of a score: offering the bands would rank
                      people by the number the app stopped publishing. These three
@@ -2872,7 +2876,6 @@ window.PDXLazy = (function () {
         <div class="cmp-guide-head"><span>🧭</span> How to read this comparison</div>
         <div class="cmp-guide-grid">
           <div class="cmp-guide-item"><span class="cmp-guide-ico">⚖️</span><span><strong>Word vs Action</strong> — does what they say match what they do? Each stated position is checked against their own roll-call votes. This is the one graded read on PolitiDex; everything else below feeds it.</span></div>
-          <div class="cmp-guide-item"><span class="cmp-guide-ico">🤝</span><span><strong>Pledge receipts</strong> — the promises counted <strong class="text-green-400">Kept</strong> or <strong class="text-red-400">Broken</strong>, as counts rather than a rate. Evidence for the read above, not a second score.</span></div>
           <div class="cmp-guide-item"><span class="cmp-guide-ico">🎯</span><span><strong>Your Alignment</strong> — how their record fits <em>your</em> values. Set your Support / Oppose / Mixed positions in <a href="/me" class="cmp-guide-link">🗂️ your file</a> to unlock it.</span></div>
           <div class="cmp-guide-item"><span class="cmp-guide-ico">🏛</span><span><strong>Where They Stand</strong> — their real, documented positions lined up issue by issue, with a ✓ Agree / ✗ Differ flag where two or more picks both have a stance.</span></div>
         </div>
