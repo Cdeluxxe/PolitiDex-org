@@ -660,6 +660,14 @@ await t('admin: markup in a suggested key, sample, people, family or url is esca
   assert.ok(!li.includes('href="javascript:'), 'javascript: is not linked');
 });
 
+await t('admin: a suggested key shows the fold-in hint "Likely fits under <family> / maybe same as <key>"', async () => {
+  const { ctx } = await runSection({ user: curator(), fetchImpl: async (url) => jsonRes(url === '/api/admin/raw-ingest-coverage' ? 500 : 200, { entries: [] }) });
+  const li = ctx.PDXAdminSuggestions.renderEntry({ ts: '2026-12-11T00:00:00Z', type: 'key', details: { key: 'gun_control', count: 2, people: ['p'], people_count: 1, urls: [], fit: { family: 'guns', maybe_key: 'gun_rights', basis: 'existing_key' } } });
+  assert.match(li, /Likely fits under <b>Gun Rights &amp; Gun Control<\/b> \/ maybe same as <b>gun_rights<\/b>/);
+  const famOnly = ctx.PDXAdminSuggestions.renderEntry({ ts: '2026-12-11T00:00:00Z', type: 'key', details: { key: 'hiv_prevention', count: 1, people: ['p'], people_count: 1, urls: [], fit: { family: 'healthcare', maybe_key: null, basis: 'word_hint' } } });
+  assert.match(famOnly, /Likely fits under <b>Healthcare Costs &amp; Access<\/b><\/div>/);
+});
+
 await t('junk New-key rows (person names, procedural leftovers, verb-led fragments) are hidden in the admin log, and real topics stay', () => {
   const mk = (key, sample) => ({ ts: '2026-12-04T23:31:00Z', type: 'key', details: { key, note: sug.UNPLACED_NOTE, sample, count: 1, people: ['p'], people_count: 1, urls: ['https://x.gov/1'] } });
   const junk = [

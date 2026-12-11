@@ -48,7 +48,7 @@
 
 import { RELATED_ISSUE_KEYS } from "./related-issue-keys.mjs";
 import { foldCampaignPagesRuns } from "./campaign-pages-health.mjs";
-import { isPlausibleNewKey, fitsExistingKey } from "./unplaced-topic.mjs";
+import { isPlausibleNewKey, fitsExistingKey, suggestFit } from "./unplaced-topic.mjs";
 
 export const SUGGESTIONS_STORE_NAME = "raw-ingest-suggestions";
 export const SUGGESTIONS_KEY = "suggestions.json";
@@ -331,9 +331,20 @@ export function isJunkKeyEntry(entry, opts = {}) {
   return false;
 }
 
-/** recentEntries with junk New-key rows removed. Used by the admin API. */
-export function visibleEntries(doc, { limit = MAX_ENTRIES, type, surnames, peopleIds, vocab } = {}) {
+/** recentEntries with junk New-key rows removed. Used by the admin API.
+ *  With `fitVocab` (the issue register's vocabulary), each suggested-key row
+ *  also gets a `fit` hint ({ family, maybe_key, basis }, unplaced-topic
+ *  suggestFit) so the admin can say "likely fits under <family> / maybe same as
+ *  <key>". The hint is added to a COPY for display; the log is never rewritten. */
+export function visibleEntries(doc, { limit = MAX_ENTRIES, type, surnames, peopleIds, vocab, fitVocab } = {}) {
   const list = recentEntries(doc, { limit: MAX_ENTRIES, type });
-  return list.filter((e) => !isJunkKeyEntry(e, { surnames, peopleIds, vocab })).slice(0, Math.max(0, limit));
+  const kept = list.filter((e) => !isJunkKeyEntry(e, { surnames, peopleIds, vocab })).slice(0, Math.max(0, limit));
+  if (!fitVocab) return kept;
+  return kept.map((e) => {
+    if (e?.type !== "key" || e.details?.note === SCORER_GAP_NOTE) return e;
+    let fit = null;
+    try { fit = suggestFit(e.details || {}, { vocab: fitVocab }); } catch { fit = null; }
+    return fit ? { ...e, details: { ...e.details, fit } } : e;
+  });
 }
 
