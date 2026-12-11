@@ -254,8 +254,13 @@ section("4 · nothing else moved: every sitting member and every Utah batch");
     .replace(/\n \/\/ ══ Identity-only office correction — Alaska governor changeover, Dec 2026 ═+\n \/\/ Jonathan Kreiss-Tomkins took office[\s\S]*?no House record is relabeled here\.\n/, "\n")
     .replace(/"dunleavy":\s*\{[\s\S]*?\n \},/, '"dunleavy":{/*known-ak-governor-changeover*/},')
     .replace(/"jonathan_tomkins":\s*\{[\s\S]*?\n \},/, '"jonathan_tomkins":{/*known-ak-governor-changeover*/},'));
-  if (h != null && h.indexOf(BANNER) < 0) eq(blankAkGov(h), blankAkGov(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
-  else if (h != null) eq(blankAkGov(carveDeclaredAdmissions(h)), blankAkGov(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates, the Gomez resignation and the Alaska governor changeover");
+  // Stephen Miller became White House Chief of Staff on Nov. 9, 2026 (outside any
+  // declared batch). Blank his identity row and its correction comment on both sides.
+  const blankMiller = (s) => blankAkGov(String(s)
+    .replace(/\n \/\/ ══ Identity-only office correction — White House Chief of Staff, Nov 2026 ═+[\s\S]*?stance rows and votes are\n \/\/ untouched\.\n/, "\n")
+    .replace(/"stephen_miller":\s*\{[\s\S]*?\n \},/, '"stephen_miller":{/*known-miller-chief-of-staff*/},'));
+  if (h != null && h.indexOf(BANNER) < 0) eq(blankMiller(h), blankMiller(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
+  else if (h != null) eq(blankMiller(carveDeclaredAdmissions(h)), blankMiller(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates, the Gomez resignation, the Alaska governor changeover and the Miller Chief of Staff correction");
   else passed++;
   for (const d of DECLARED_ADMISSIONS.filter((x) => x.banner !== BANNER && /utah|davis/i.test(x.wave + x.banner))) {
     ok(d.pids.every((p) => RO[p] && JSON.stringify(RO[p]) === JSON.stringify(BASE[p])), `${d.wave}: every Utah row unchanged`);

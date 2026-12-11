@@ -8836,12 +8836,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Trade Deals"
   ]
  },
+ // ══ Identity-only office correction — White House Chief of Staff, Nov 2026 ═══
+ // President Trump named Stephen Miller the 33rd White House Chief of Staff on
+ // Nov. 6, 2026, succeeding Susie Wiles; he started Monday, Nov. 9, 2026.
+ // Source: whitehouse.gov release, "President Trump Names Stephen Miller as
+ // 33rd White House Chief of Staff" (Nov 2026):
+ // https://www.whitehouse.gov/releases/2026/11/president-trump-names-stephen-miller-as-33rd-white-house-chief-of-staff/
+ //
+ // Identity only: `office` becomes his current title and termStart is the day
+ // he started in it (the tenure pill reads termStart as the start of the
+ // CURRENT office). The pid, score, issue chips, stance rows and votes are
+ // untouched.
  "stephen_miller": {
   "name": "Stephen Miller",
   "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Stephen_Miller_(54361384084)_(cropped).jpg?width=500",
-  "office": "White House Deputy Chief of Staff",
+  "office": "White House Chief of Staff",
   "state": "California",
   "party": "R",
+  "termStart": "2026-11-09",
   "score": 53,
   "kept": 0,
   "broken": 0,
