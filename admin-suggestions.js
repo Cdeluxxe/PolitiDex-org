@@ -100,6 +100,15 @@
       steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') +
       '<li><a href="' + esc(ISSUE_KEYS_DOC) + '" target="_blank" rel="noopener noreferrer">ISSUE_KEYS.md: when a key is justified</a></li></ul></details>';
   }
+  /** "Likely fits under <family> / maybe same as <key>": the server's fold-in hint
+   *  (details.fit), so a new idea can join the family tree instead of a loose key. Hint only. */
+  function fitLine(d, s) {
+    var f = d && d.fit;
+    if (!f || s === 'yes' || (!f.family && !f.maybe_key)) return '';
+    return '<div class="sg-sub" data-fit="' + esc(f.basis || '') + '">' +
+      (f.family ? 'Likely fits under <b>' + esc(familyName(f.family)) + '</b>' : '') +
+      (f.maybe_key ? (f.family ? ' / ' : '') + 'maybe same as <b>' + esc(f.maybe_key) + '</b>' : '') + '</div>';
+  }
   /** One suggested-key row (an entry that carries a page count). */
   function renderSuggestedKey(d, register) {
     var s = shipped(register, d.key);
@@ -111,6 +120,7 @@
     var line = '<div class="sg-line"><b>' + esc(d.key) + '</b>' + badge + recur + '</div>' +
       '<div class="sg-sub"><b>' + n + '</b> page' + (n === 1 ? '' : 's') + ' · <b>' + p + '</b> politician' + (p === 1 ? '' : 's') + (d.first_ts ? ' · since ' + when(d.first_ts) : '') + '</div>' +
       '<div class="sg-sub">Suggested family: ' + (fam ? '<b>' + esc(fam) + '</b>' : 'none') + ' · parent: ' + (d.parent ? '<b>' + esc(d.parent) + '</b>' : 'none') + (d.nearest_key && d.nearest_key !== d.parent ? ' · closest key: ' + esc(d.nearest_key) : '') + '</div>' +
+      fitLine(d, s) +
       (d.sample ? '<div class="sg-sub">e.g. “' + esc(d.sample) + '”</div>' : '');
     var people = (d.people || []).length ? '<details class="sg-more"><summary>People (' + (+d.people_count || d.people.length) + ')</summary><div class="sg-sub">' + (d.people || []).map(esc).join(', ') + '</div></details>' : '';
     var urls = (d.urls || []).length ? '<details class="sg-more"><summary>Example pages (' + d.urls.length + ')</summary><ul class="sg-sublist">' + d.urls.map(function (u) { return '<li>' + link(u) + '</li>'; }).join('') + '</ul></details>' : '';

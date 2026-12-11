@@ -11,6 +11,7 @@ import { requireAdmin } from "../lib/admin-auth.mjs";
 import { HOST_HEALTH_KEY, cooldownSummary } from "../lib/raw-ingest-hosts.mjs";
 import { visibleEntries, SUGGESTIONS_KEY, SUGGESTIONS_STORE_NAME, MAX_ENTRIES } from "../lib/raw-ingest-suggestions.mjs";
 import { PERSON_SURNAMES } from "../lib/stance-person-names.mjs";
+import { ISSUE_TOPIC_VOCAB } from "../lib/stance-topic-vocab.mjs";
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -24,7 +25,7 @@ export async function handle(req: Request, deps: { store?: any; auth?: any; rota
   let doc: any = null;
   try { doc = await (deps.store ?? getStore(SUGGESTIONS_STORE_NAME)).get(SUGGESTIONS_KEY, { type: "json" }); }
   catch (e: any) { return json(500, { error: `suggestions log unreadable: ${e?.message || e}` }); }
-  const entries = visibleEntries(doc, { limit, type, surnames: PERSON_SURNAMES });
+  const entries = visibleEntries(doc, { limit, type, surnames: PERSON_SURNAMES, fitVocab: ISSUE_TOPIC_VOCAB });
   // Cooldowns are display-only: an unreadable doc just means no chips.
   let host_cooldowns: any[] = [];
   try {

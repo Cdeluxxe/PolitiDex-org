@@ -68,6 +68,38 @@ const VERB_FILLER_LEAD = new Set(("end ending ban banning expand expanding prote
   "legalize legalizing support supporting oppose opposing uphold upholding introduce introduced sponsor sponsored champion " +
   "better best well further also several many piece pieces version versions").split(/\s+/));
 const FRAGMENT_TAILS = new Set(["version", "versions", "rider", "riders", "piece", "pieces", "text", "copy", "ones"]);
+// Words that never make a topic, wherever they sit in a suggested key: dates and
+// months, ordinals and counts, time words, legislative-process words, party /
+// partisanship words, titles and filler from speech ("back", "together",
+// "exactly"). A key holding any of them is a sentence fragment, not a topic.
+const JUNK_TOKENS = new Set((
+  // dates, months, time
+  "january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec " +
+  "monday tuesday wednesday thursday friday saturday sunday today yesterday tomorrow tonight week weeks month months year years decade decades " +
+  "ago since soon yet recently recent lately later earlier now then once twice almost nearly session sessions " +
+  // ordinals and counts
+  "first second third fourth fifth sixth seventh eighth ninth tenth last next number numbers numerous several dozen dozens hundred hundreds thousand thousands " +
+  "one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty sixty seventy eighty ninety " +
+  // legislative process
+  "pass passed passing passage carried vote votes voted introduction introduced introduce sponsor sponsored sponsoring cosponsor cosponsored co " +
+  "package packages link links decision decisions confirmation confirmations confirm confirmed hearing hearings testimony committee committees caucus " +
+  "assembly representative representatives senator senators congressman congresswoman member members colleague colleagues counterpart counterparts delegation " +
+  "legislative legislature lawmaker lawmakers helped help signed enacted chamber agenda dialogue overhaul " +
+  // party and partisanship
+  "bipartisan nonpartisan partisan bipartisanship partisanship democrat democrats republican republicans gop dem dems " +
+  // speech filler and adverbs
+  "back together along after before listening listen folk aim aims exactly extremely really truly simply clearly certainly absolutely emphasize emphasized " +
+  "take taking took prompt promptly hold holding promise promises coming going thing stuff lot lots kind sort way issue issues topic topics matter matters"
+).split(/\s+/));
+// One word alone is too broad to be a topic ("economy", "choice") unless it is
+// a specific policy word. Two or more words must still hold one real noun.
+const POLICY_SINGLE = new Set(("fentanyl tariff tariffs cryptocurrency crypto stablecoin deepfake deepfakes filibuster earmarks earmark " +
+  "gerrymandering redistricting vaping fracking desalination wildfire wildfires drought broadband telehealth insulin daylight").split(/\s+/));
+// Places alone are not topics.
+const PLACE_TOKENS = new Set(("alabama alaska arizona arkansas california colorado connecticut delaware florida georgia hawaii idaho illinois indiana iowa kansas " +
+  "kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada hampshire jersey mexico york carolina " +
+  "dakota ohio oklahoma oregon pennsylvania rhode tennessee texas utah vermont virginia washington wisconsin wyoming america usa county city town state " +
+  "north south east west new").split(/\s+/));
 // When these distinctive words show up, an existing key already covers the sentence.
 const EXISTING_TOPIC_WORDS = {
   election: ["election_integrity", "voting_access"],
@@ -91,7 +123,9 @@ const CUE = /\b(?:I|we)(?:[’']ve|[’']ll| have| will| must| should| am| are| 
 const STRONG = /^(?:introduced|sponsored|co-?sponsored|voted)/i;
 
 const words = (s) => String(s || "").toLowerCase().replace(/[^a-z\s'-]/g, " ").split(/\s+/).map((w) => w.replace(/^['-]+|['-]+$/g, "")).filter(Boolean);
-const stem = (w) => (w.length > 4 && /[^s]s$/.test(w) ? (/ies$/.test(w) ? w.replace(/ies$/, "y") : w.slice(0, -1)) : w);
+// Plural → singular. Words ending in -ss, -us (-ous) or -is are not plurals:
+// "numerous", "frivolous", "dangerous", "census", "crisis" stay whole.
+const stem = (w) => (w.length > 4 && /[^siu]s$/.test(w) ? (/ies$/.test(w) ? w.replace(/ies$/, "y") : w.slice(0, -1)) : w);
 const content = (s) => words(s).map(stem).filter((w) => w.length >= 3 && !STOP.has(w) && !GENERIC.has(w));
 
 /** The noun phrase a sentence's position verb points at → { tokens, verb } or null. */
@@ -189,7 +223,91 @@ export function isPlausibleNewKey(details = {}, { surnames, peopleIds } = {}) {
   if (VERB_FILLER_LEAD.has(tokens[0])) return false;
   if (tokens[0] === "clean" && tokens.some((t) => FRAGMENT_TAILS.has(t))) return false;
   if (tokens.every((t) => STOP.has(t) || GENERIC.has(t) || FRAGMENT_TAILS.has(t) || VERB_FILLER_LEAD.has(t) || /^\d+$/.test(t))) return false;
+  return passesQualityBar(tokens);
+}
+
+/**
+ * The quality bar a suggested key must clear on its words alone: no junk word
+ * anywhere (dates, counts, process, party, filler), no truncated "-ou" stem
+ * (the old plural bug: "numerou", "frivolou"), not a bill-name leftover
+ * ("act_thirty_ago"), not only place names, and noun-like: one word alone must
+ * be a specific policy word, and a longer phrase must end on a noun-like word
+ * that is not a stop, generic, filler or process word.
+ */
+export function passesQualityBar(tokens) {
+  const ts = (tokens || []).map((t) => String(t).toLowerCase()).filter(Boolean);
+  if (!ts.length) return false;
+  if (ts.some((t) => JUNK_TOKENS.has(t) || /^\d/.test(t))) return false;
+  if (ts.some((t) => t.length > 4 && /ou$/.test(t))) return false;
+  if (ts[0] === "act" || ts[0] === "bill") return false;
+  if (ts.every((t) => PLACE_TOKENS.has(t) || STOP.has(t))) return false;
+  if (ts.length === 1) return POLICY_SINGLE.has(ts[0]);
+  const meaningful = ts.filter((t) => t.length >= 3 && !STOP.has(t) && !GENERIC.has(t) && !VERB_FILLER_LEAD.has(t) && !PLACE_TOKENS.has(t));
+  if (!meaningful.length) return false;
+  const last = ts[ts.length - 1];
+  if (STOP.has(last) || (last.length > 4 && /[^e]ed$/.test(last))) return false;
   return true;
+}
+
+// ── where a surviving suggestion probably belongs ───────────────────────────
+// Plain-word hints for the family when no existing key shares a clear word.
+const FAMILY_HINT_WORDS = {
+  healthcare: "hiv aids vaccine vaccines medicare medicaid hospital hospitals drug drugs prescription insulin cancer disease mental pharmacy health",
+  crime_safety: "assault survivor survivors crime crimes police trafficking fentanyl victim victims violence prison prisons sentencing",
+  climate_energy: "epa biofuel biofuels ethanol grid energy power electricity pipeline emissions climate water wildfire drought land lands",
+  economy_cost_of_living: "consolidation antitrust monopoly merger mergers checkoff farm farmer farmers agriculture tariff tariffs housing rent wage wages price prices",
+  spending_debt_waste: "appropriation appropriations budget deficit debt shutdown spending earmark earmarks",
+  immigration_border: "birth citizenship asylum visa visas border deportation migrant migrants",
+  civil_rights_culture: "eeoc discrimination workplace equal speech religious",
+  checks_and_balances: "slapp lawsuit lawsuits court courts judicial ethics transparency",
+  guns: "gun guns firearm firearms rifle ammunition concealed",
+  election_integrity: "ballot ballots election elections voter",
+  education_parental: "school schools student students teacher teachers college tuition",
+  foreign_policy_defense: "military defense veteran veterans troops nato ukraine israel china",
+  abortion_repro: "abortion ivf contraception pregnancy",
+};
+const HINT_FAMILY = new Map();
+for (const [fam, ws] of Object.entries(FAMILY_HINT_WORDS)) for (const w of ws.split(/\s+/)) if (!HINT_FAMILY.has(w)) HINT_FAMILY.set(w, fam);
+
+let FIT_CACHE = null;
+function fitIndex(vocab) {
+  if (FIT_CACHE && FIT_CACHE.vocab === vocab) return FIT_CACHE;
+  const bag = (s) => new Set(words(s).flatMap((w) => w.split(/[_-]+/)).map(stem).filter((w) => w.length >= 2 && !STOP.has(w)));
+  const keys = Object.entries(vocab || {}).map(([key, v]) => {
+    const name = bag(key);
+    return { key, name, all: new Set([...name, ...bag(`${v?.label || ""} ${v?.pos || ""} ${String(v?.terms || "").replace(/[\\^$|?*+()[\]{}]|\\b/g, " ")}`)]) };
+  });
+  const df = new Map();
+  for (const k of keys) for (const w of k.all) df.set(w, (df.get(w) || 0) + 1);
+  FIT_CACHE = { vocab, keys, df, n: keys.length || 1 };
+  return FIT_CACHE;
+}
+
+/**
+ * A HINT for the curator: which family a suggested key likely fits under, and
+ * which existing key it may duplicate, so it can be folded into the topic tree
+ * instead of added loose. Words are weighted by how rare they are across the
+ * register's keys; a word in a key's own name counts extra. Never adds a key,
+ * never touches a score.
+ *   → { family, maybe_key, basis: "existing_key" | "word_hint" | "logged" } or null
+ */
+export function suggestFit(details = {}, { vocab = {}, categoryOf = coreCategories.categoryOf } = {}) {
+  const key = String(details.suggested_key || details.key || "").toLowerCase();
+  const tokens = [...new Set(key.split(/[_-]+/).map(stem).filter((w) => w.length >= 2 && !STOP.has(w)))];
+  if (!tokens.length) return null;
+  const { keys, df, n } = fitIndex(vocab);
+  let best = null;
+  for (const k of keys) {
+    let score = 0, hits = 0, nameHit = false;
+    for (const t of tokens) if (k.all.has(t)) { hits++; score += Math.log(n / df.get(t)); if (k.name.has(t)) { score += 1; nameHit = true; } }
+    if (score > 0 && (!best || score > best.score)) best = { key: k.key, score, hits, nameHit };
+  }
+  const strong = best && best.score >= 5 && (best.hits >= 2 || best.nameHit);
+  if (strong && categoryOf[best.key]) return { family: categoryOf[best.key], maybe_key: best.key, basis: "existing_key" };
+  const hinted = tokens.map((t) => HINT_FAMILY.get(t)).find(Boolean);
+  if (hinted) return { family: hinted, maybe_key: null, basis: "word_hint" };
+  if (details.family) return { family: details.family, maybe_key: details.nearest_key || null, basis: "logged" };
+  return null;
 }
 
 /**
