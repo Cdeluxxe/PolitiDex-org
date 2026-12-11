@@ -1,12 +1,6 @@
 {
   "_about": "Tag-only topics per bill (hand-kept). Each entry adds a topic to the bill's topic list in db/bill-docs.json (and so to the bill page and the topic page's bill list) with NO supports/opposes side and no effect line. No vr_measure_issues row is written, so nothing here is read by scoring. Standing rule (Dec 8, 2026): a bill that cuts both ways on a topic it is not scored under is added here rather than left off; it shows on the topic page and counts once. Read by scripts/gen-bill-docs.mjs; a bill or topic key that does not exist fails the build. A topic the bill already has from a scored mapping is skipped.",
   "bills": {
-    "119|H.R. 7567": [
-      {
-        "k": "pesticide_rules",
-        "why": "Passed text delays pesticide registration review to 2031 and adds species-protection steps; cuts both ways, so tagged with no side."
-      }
-    ],
     "119|H.R. 8800": [
       {
         "k": "ukraine_policy",
