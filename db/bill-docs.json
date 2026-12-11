@@ -12026,6 +12026,66 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1118"
   },
+  "119|H.R. 1145": {
+   "s": "119",
+   "n": "H.R. 1145",
+   "c": "house",
+   "t": "Nobody Elected Elon Musk Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-07"
+   },
+   "sp": {
+    "s": [
+     "melanie_stansbury"
+    ],
+    "c": [
+     "raskin",
+     "tlaib",
+     "hillary_scholten",
+     "gilbert_cisneros",
+     "shontel_brown",
+     "jonathan_jackson",
+     "dina_titus",
+     "hank_johnson",
+     "andre_carson",
+     "greg_landsman",
+     "summer_lee",
+     "yassamin_ansari",
+     "becca_balint",
+     "bonnie_watson_coleman",
+     "norma_torres",
+     "maxine_waters",
+     "nydia_velazquez",
+     "chuy_garcia",
+     "april_mcclain_delaney",
+     "lizzie_fletcher",
+     "diana_degette",
+     "valerie_foushee",
+     "seth_magaziner",
+     "judy_chu"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-02-07",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1145",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge"
+    }
+   ]
+  },
   "119|H.R. 1180": {
    "s": "119",
    "n": "H.R. 1180",
@@ -12977,6 +13037,124 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1312"
+  },
+  "119|H.R. 1321": {
+   "s": "119",
+   "n": "H.R. 1321",
+   "c": "house",
+   "t": "Ending DOGE Conflicts Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-13"
+   },
+   "sp": {
+    "s": [
+     "john_larson"
+    ],
+    "c": [
+     "nanette_barragan",
+     "hillary_scholten",
+     "greg_landsman",
+     "joe_courtney",
+     "bonnie_watson_coleman",
+     "jonathan_jackson",
+     "norma_torres",
+     "judy_chu",
+     "steve_cohen",
+     "dan_goldman",
+     "linda_sanchez",
+     "nadler",
+     "valerie_foushee",
+     "andre_carson",
+     "jim_mcgovern",
+     "danny_davis",
+     "mike_quigley",
+     "nydia_velazquez",
+     "dina_titus",
+     "angie_craig",
+     "april_mcclain_delaney",
+     "delauro",
+     "jill_tokuda",
+     "gwen_moore",
+     "seth_magaziner",
+     "jimmy_panetta",
+     "andrea_salinas",
+     "paul_tonko",
+     "delia_ramirez",
+     "seth_moulton",
+     "kevin_mullin",
+     "bennie_thompson",
+     "hank_johnson",
+     "jan_schakowsky",
+     "chris_deluzio",
+     "gilbert_cisneros",
+     "donald_beyer",
+     "shomari_figures",
+     "sean_casten",
+     "brittany_pettersen",
+     "marcy_kaptur",
+     "marc_veasey",
+     "jim_himes",
+     "tlaib",
+     "juan_vargas",
+     "sara_jacobs",
+     "stephen_lynch",
+     "mike_thompson",
+     "josh_riley",
+     "betty_mccollum",
+     "jennifer_mcclellan",
+     "summer_lee",
+     "suhas_subramanyam",
+     "lauren_underwood",
+     "debbie_wasserman_schultz",
+     "shri_thanedar",
+     "donald_norcross",
+     "shontel_brown",
+     "maxine_dexter",
+     "dwight_evans",
+     "morgan_mcgarvey",
+     "yvette_clarke",
+     "nikema_williams",
+     "becca_balint",
+     "delbene",
+     "mary_scanlon",
+     "sharice_davids",
+     "glenn_ivey",
+     "scott_peters",
+     "robert_garcia",
+     "khanna",
+     "laura_friedman",
+     "jahana_hayes",
+     "frank_mrvan",
+     "grace_meng",
+     "neguse",
+     "brad_schneider",
+     "gabe_amo",
+     "jayapal",
+     "lizzie_fletcher",
+     "diana_degette",
+     "melanie_stansbury"
+    ]
+   },
+   "su": {
+    "c": 4
+   },
+   "h": [
+    {
+     "d": "2025-02-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1321",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge"
+    }
+   ]
   },
   "119|H.R. 1366": {
    "s": "119",
@@ -16224,6 +16402,37 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2881"
   },
+  "119|H.R. 3026": {
+   "s": "119",
+   "n": "H.R. 3026",
+   "c": "house",
+   "t": "Protecting America's Cybersecurity Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-24"
+   },
+   "sp": {
+    "s": [
+     "norma_torres"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3026",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge"
+    }
+   ]
+  },
   "119|H.R. 3040": {
    "s": "119",
    "n": "H.R. 3040",
@@ -17607,6 +17816,56 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3668"
+  },
+  "119|H.R. 3733": {
+   "s": "119",
+   "n": "H.R. 3733",
+   "c": "house",
+   "t": "Make DOGE Permanent Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-06-04"
+   },
+   "sp": {
+    "s": [
+     "chip_roy"
+    ],
+    "c": [
+     "gary_palmer",
+     "paul_gosar",
+     "diana_harshbarger",
+     "randy_weber",
+     "andy_biggs",
+     "scott_perry",
+     "eli_crane",
+     "michael_cloud",
+     "barry_moore",
+     "mary_miller",
+     "boebert",
+     "josh_brecheen",
+     "tim_burchett",
+     "brian_babin",
+     "andy_harris",
+     "mark_harris",
+     "andy_barr"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-06-04",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3733",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge"
+    }
+   ]
   },
   "119|H.R. 3745": {
    "s": "119",
