@@ -26015,6 +26015,26 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11194"
   },
+  "119|H.R. 11235": {
+   "s": "119",
+   "n": "H.R. 11235",
+   "c": "house",
+   "t": "Stop Insider Trading Act",
+   "m": [
+    {
+     "i": "Ban Congressional Stock Trading",
+     "k": "stock_trading_ban",
+     "l": "Would bar members of Congress, the President, justices and their families from buying individual stocks; the House passed it 296-126.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require public notice 7 to 14 days before a covered official sells a stock; the House passed it 296-126.",
+     "d": "s"
+    }
+   ]
+  },
   "119|H.Res. 1398": {
    "s": "119",
    "n": "H.Res. 1398",
