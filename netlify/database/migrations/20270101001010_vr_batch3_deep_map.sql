@@ -234,17 +234,9 @@ BEGIN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
     VALUES (m_id, 'israel_military_aid', 20, false, 'yea_supports', 'Division A, Title I (Defense-Wide procurement) and Title III (Foreign Military Financing). Division A, Title I sets aside $4,000,000,000 for Iron Dome and David’s Sling and $1,200,000,000 for Iron Beam, and Title III provides $3,500,000,000 in Foreign Military Financing for Israel. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm');
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Humanitarian aid funding') THEN
-    INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
-    VALUES (m_id, 'Humanitarian aid funding', 'Division A, Title III (humanitarian assistance): Division A, Title III appropriates $5,655,000,000 and $3,495,000,000 to address humanitarian needs of vulnerable populations, including emergency food and shelter.', 'usaid_foreign_aid', 'yea_opposes', 'https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm', 110);
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'usaid_foreign_aid' AND support_meaning = 'yea_opposes') THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES (m_id, 'usaid_foreign_aid', 20, false, 'yea_opposes', 'Division A, Title III (humanitarian assistance). Division A, Title III appropriates $5,655,000,000 and $3,495,000,000 to address humanitarian needs of vulnerable populations, including emergency food and shelter. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm');
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Taiwan and Indo-Pacific deterrence and data limits') THEN
     INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
-    VALUES (m_id, 'Taiwan and Indo-Pacific deterrence and data limits', 'Division C, Titles I and III; Division I, Sec. 2: Division C appropriates $1,900,000,000 to respond to the situation in Taiwan, $2,155,000,000 for the submarine industrial base and $2,000,000,000 in Indo-Pacific Foreign Military Financing, and Division I, Sec. 2 bars data brokers from selling sensitive data on U.S. individuals to foreign adversary countries.', 'china_policy', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm', 120);
+    VALUES (m_id, 'Taiwan and Indo-Pacific deterrence and data limits', 'Division C, Titles I and III; Division I, Sec. 2: Division C appropriates $1,900,000,000 to respond to the situation in Taiwan, $2,155,000,000 for the submarine industrial base and $2,000,000,000 in Indo-Pacific Foreign Military Financing, and Division I, Sec. 2 bars data brokers from selling sensitive data on U.S. individuals to foreign adversary countries.', 'china_policy', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm', 110);
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'china_policy' AND support_meaning = 'yea_supports') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
@@ -252,7 +244,7 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Ban on selling Americans’ sensitive data to foreign adversaries') THEN
     INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
-    VALUES (m_id, 'Ban on selling Americans’ sensitive data to foreign adversaries', 'Division I, Sec. 2: Division I, Sec. 2 makes it unlawful for a data broker to sell, license, trade, transfer or give access to personally identifiable sensitive data of a United States individual to a foreign adversary country or an entity it controls, with enforcement by the Federal Trade Commission.', 'privacy_rights', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm', 130);
+    VALUES (m_id, 'Ban on selling Americans’ sensitive data to foreign adversaries', 'Division I, Sec. 2: Division I, Sec. 2 makes it unlawful for a data broker to sell, license, trade, transfer or give access to personally identifiable sensitive data of a United States individual to a foreign adversary country or an entity it controls, with enforcement by the Federal Trade Commission.', 'privacy_rights', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm', 120);
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'privacy_rights' AND support_meaning = 'yea_supports') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
@@ -260,10 +252,10 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Foreign adversary controlled applications') THEN
     INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
-    VALUES (m_id, 'Foreign adversary controlled applications', 'Division H, Sec. 2: Division H, Sec. 2 makes it unlawful to distribute, maintain or update a foreign adversary controlled application, such as through an app store or hosting service, in the United States.', 'tiktok_ban', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm', 140);
+    VALUES (m_id, 'Foreign adversary controlled applications', 'Division H, Sec. 2: Division H, Sec. 2 makes it unlawful to distribute, maintain or update a foreign adversary controlled application, such as through an app store or hosting service, in the United States.', 'tiktok_ban', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm', 130);
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Sanctions and anti-money laundering for fentanyl trafficking') THEN
     INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
-    VALUES (m_id, 'Sanctions and anti-money laundering for fentanyl trafficking', 'Division E (FEND Off Fentanyl Act), Secs. 3103 and 3201: Division E, Sec. 3103 imposes sanctions on transnational criminal organizations involved in fentanyl trafficking, and Sec. 3201 designates illicit fentanyl transactions of sanctioned persons as of primary money laundering concern.', 'immig_fentanyl', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm', 150);
+    VALUES (m_id, 'Sanctions and anti-money laundering for fentanyl trafficking', 'Division E (FEND Off Fentanyl Act), Secs. 3103 and 3201: Division E, Sec. 3103 imposes sanctions on transnational criminal organizations involved in fentanyl trafficking, and Sec. 3201 designates illicit fentanyl transactions of sanctioned persons as of primary money laundering concern.', 'immig_fentanyl', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm', 140);
   END IF;
 END $$;

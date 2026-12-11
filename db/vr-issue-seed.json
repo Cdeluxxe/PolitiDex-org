@@ -2360,14 +2360,6 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm"
         },
         {
-          "issueKey": "usaid_foreign_aid",
-          "weight": 20,
-          "isPrimary": false,
-          "supportMeaning": "yea_opposes",
-          "rationale": "Division A, Title III (humanitarian assistance). Division A, Title III appropriates $5,655,000,000 and $3,495,000,000 to address humanitarian needs of vulnerable populations, including emergency food and shelter. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm"
-        },
-        {
           "issueKey": "china_policy",
           "weight": 20,
           "isPrimary": false,

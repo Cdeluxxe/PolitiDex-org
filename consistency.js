@@ -19149,8 +19149,6 @@
       "Funded $3.1 billion in relief for distressed Farm Service Agency borrowers whose farm operations are at financial risk.",
     'H.R. 815|118|israel_military_aid':
       "Funded $5.2 billion for Israeli missile defense (Iron Dome, David’s Sling, Iron Beam) and $3.5 billion in military financing.",
-    'H.R. 815|118|usaid_foreign_aid':
-      "Funded about $9.2 billion in humanitarian aid, including emergency food and shelter.",
     'H.R. 815|118|china_policy':
       "Funded $1.9 billion for Taiwan, $2.2 billion for submarines and $2 billion in Indo-Pacific military financing.",
     'H.R. 815|118|privacy_rights':
