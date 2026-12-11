@@ -26033,7 +26033,34 @@
      "l": "Would require public notice 7 to 14 days before a covered official sells a stock; the House passed it 296-126.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2026-12-04"
+   },
+   "sp": {
+    "s": [
+     "bryan_steil"
+    ],
+    "c": [
+     "chip_roy"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-12-04",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-09",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 296 - 126 (Roll no. 346)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11235"
   },
   "119|H.Res. 1398": {
    "s": "119",

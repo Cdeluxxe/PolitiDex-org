@@ -16250,6 +16250,20 @@
  ],
  "status": [
   {
+   "date": "2026-12-11",
+   "key": "119|H.R. 11235",
+   "sitting": "119",
+   "number": "H.R. 11235",
+   "title": "Stop Insider Trading Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11235"
+  },
+  {
    "date": "2026-12-05",
    "key": "119|H.R. 6571",
    "sitting": "119",
