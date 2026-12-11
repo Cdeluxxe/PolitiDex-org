@@ -254,12 +254,17 @@ section("4 · nothing else moved: every sitting member and every Utah batch");
     .replace(/\n \/\/ ══ Identity-only office correction — Alaska governor changeover, Dec 2026 ═+\n \/\/ Jonathan Kreiss-Tomkins took office[\s\S]*?no House record is relabeled here\.\n/, "\n")
     .replace(/"dunleavy":\s*\{[\s\S]*?\n \},/, '"dunleavy":{/*known-ak-governor-changeover*/},')
     .replace(/"jonathan_tomkins":\s*\{[\s\S]*?\n \},/, '"jonathan_tomkins":{/*known-ak-governor-changeover*/},'));
+  // Stephen Miller became White House Chief of Staff on Nov. 9, 2026 (outside any
+  // declared batch). Blank his identity row and its correction comment on both sides.
+  const blankMiller = (s) => blankAkGov(String(s)
+    .replace(/\n \/\/ ══ Identity-only office correction — White House Chief of Staff, Nov 2026 ═+[\s\S]*?stance rows and votes are\n \/\/ untouched\.\n/, "\n")
+    .replace(/"stephen_miller":\s*\{[\s\S]*?\n \},/, '"stephen_miller":{/*known-miller-chief-of-staff*/},'));
   // Attorney General changeover, Dec. 2026: Pam Bondi (outside any declared
   // batch) became Former U.S. Attorney General, and Todd Blanche
   // (todd_blanche) was added as the sitting U.S. Attorney General. Blank
   // Bondi's identity row and its comment, and drop the new Blanche comment
   // and row, on both sides.
-  const blankAg = (s) => blankAkGov(String(s)
+  const blankAg = (s) => blankMiller(String(s)
     .replace(/\n \/\/ ══ Identity-only office correction — Attorney General changeover, Dec 2026 ═+\n \/\/ Pam Bondi was fired[\s\S]*?attributed vote are untouched\.\n/, "\n")
     .replace(/"bondi":\s*\{[\s\S]*?\n \},/, '"bondi":{/*known-ag-changeover*/},')
     .replace(/\n \/\/ ══ New profile — Attorney General changeover, Dec 2026 ═+[\s\S]*?_getBrowseLocation\)\.\n "todd_blanche": \{[\s\S]*?\n \},/, ""));
