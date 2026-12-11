@@ -1066,6 +1066,33 @@
     // "—" promise rows (see the `thinLineup` ordering below).
     let promiseBlock = '', alignBlock = '', focusBlock = '', standBlock = '';
 
+    // ⚖️ WORD VS ACTION ROW — the same read the profile leads with, one cell per
+    // pick. A full read prints its percentage and verdict word. A LIMITED RECORD
+    // (1-2 tested items) prints its result with the profile's own label, "Limited
+    // record: based on N items", in the neutral colour and with no verdict word.
+    // Everything else prints coverage words, never a number. Display only: nothing
+    // here ranks, and the Bottom Line still reads full reads only.
+    promiseBlock += row('⚖️ Word vs Action', pids.map(pid => {
+      const p = sc(pid);
+      let r = null;
+      try {
+        const wa = window.PDXWordAction;
+        if (wa && typeof wa.read === 'function') r = wa.read(pid, p);
+      } catch (e) {}
+      const wrap = (big, sub, col) => `<div style="display:flex;flex-direction:column;align-items:center;gap:0.15rem;">
+          <span class="cmp-score-val" style="color:${col};font-size:1.2rem;">${big}</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;letter-spacing:0.04em;text-transform:uppercase;color:#9fb4d4;">${sub}</span>
+        </div>`;
+      if (r && r.publishable && typeof r.pct === 'number') {
+        const v = r.verdict || {};
+        return wrap(r.pct + '%', (v.ico ? v.ico + ' ' : '') + (v.label || ''), v.color || '#9fb4d4');
+      }
+      if (r && r.limited && r.limited.label) {
+        return wrap(r.limited.pct + '%', r.limited.label, '#9fb4d4');
+      }
+      const cov = (r && r.coverage) || null;
+      return `<span class="cmp-na">${cov && cov.word > 0 ? 'Not enough record yet' : 'No stated positions yet'}</span>`;
+    }), '');
     promiseBlock += sectionRow('🤝 Promise Receipts');
     // `_psVals` is a HAS-A-CLOSED-LEDGER flag, not a figure. Nothing below prints
     // it: the retired Promise Score row it used to fill is gone, and the counts
