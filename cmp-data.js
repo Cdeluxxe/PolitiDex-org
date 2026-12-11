@@ -8838,6 +8838,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  "stephen_miller": {
   "name": "Stephen Miller",
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Stephen_Miller_(54361384084)_(cropped).jpg?width=500",
   "office": "White House Deputy Chief of Staff",
   "state": "California",
   "party": "R",
@@ -60753,6 +60754,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // Governor · Democratic
  "amy_acton": {
   "name": "Amy Acton", "office": "Governor Candidate",
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Amy_Acton_05_(cropped).jpg?width=500",
   "state": "Ohio",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -60785,6 +60787,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // Governor · Republican
  "vivek_ramaswamy": {
   "name": "Vivek Ramaswamy", "office": "Governor Candidate",
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Vivek_Ramaswamy_(55241367373)_(cropped).jpg?width=500",
   "state": "Ohio",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -62718,6 +62721,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // Governor · Democrat
  "keisha_bottoms": {
   "name": "Keisha Lance Bottoms", "office": "Governor Candidate",
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Keisha_Lance_Bottoms.jpg?width=500",
   "state": "Georgia",
   "party": "D", "partyFiled": "Democrat", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -64106,6 +64110,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // U.S. Senate · Democratic Party
  "abdul_el_sayed": {
   "name": "Abdul El-Sayed", "office": "U.S. Senate Candidate",
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_5_(cropped).jpg?width=500",
   "state": "Michigan",
   "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -64828,6 +64833,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // U.S. Senate · Democratic
  "scott_colom": {
   "name": "Scott Colom", "office": "U.S. Senate Candidate",
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Scott_Colom_and_Tammy_Baldwin_in_November_2026_(cropped).jpg?width=500",
   "state": "Mississippi",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
