@@ -697,6 +697,19 @@ section("batch 15 misses pass");
   y("2. Planning Each region shall plan transmission facilities that enhance grid reliability, affordability, and resilience.", "cost_living", "grid affordability tags cost_living");
 }
 
+// ── 24. batch-1 borderline picks approved by Colt ───────────────────────────
+section("batch-1 borderline picks");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("3. Relationship to Social Security Except as otherwise provided in this Act, the funds payable under the Fund to participants and former participants are in addition to the benefits payable under .", "social_security", "Retirement Savings: accounts in addition to Social Security do not tag social_security");
+  t("2. Cause for removal (C) Congressional Oversight Not later than 30 days after the President issues a statement described in subparagraph (B), the of the House of Representatives and the , and Urban Affairs of the Senate shall hold hearings analyzing the justification for removal of the Chair.", "congress_oversight", "TOO LATE: a hearing on a Fed Chair removal does not tag congress_oversight");
+  y("2. Partnerships The partnership shall help students with assistance in obtaining affordable housing and nutrition assistance programs.", "housing", "Debt-Free College: assistance in obtaining affordable housing still tags housing");
+  ok(C.tagMeasure({ measureType: "bill", title: "Deter PRC Aggression Against Taiwan Act", officialTitle: "A bill to develop economic tools to deter aggression by the People's Republic of China against Taiwan.", text: "4. PRC Sanctions Task Force (a) Establishment Not later than 180 days after the date of the enactment of this Act, the shall establish an interagency task force to identify military and non-military entities that could be subject to sanctions or other economic actions imposed by the United States immediately following any action taken by the PRC that demonstrates an attempt to achieve, or has the significant effect of achieving, the physical or political control of Taiwan." }).tags.includes("strong_defense"), "Taiwan bill still tags strong_defense");
+  y("3. Extension of credit for portion of employer social security taxes paid with respect to employee tips to beauty service establishments (a) Extension of tip credit to beauty service business (1) In general of the Internal Revenue Code of 1986 is amended to read as follows:", "social_security", "No Tax on Tips still tags social_security");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);
