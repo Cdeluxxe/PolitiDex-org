@@ -3399,8 +3399,7 @@
       var safeId = _medEsc(id);
       html += '<div class="pdx-med-scores" id="pdxmed-scores">' +
           '<button type="button" class="pdx-med-sc pdx-med-sc--promise" onclick="window._mediumViewFull()" ' +
-            'title="Pledge receipts — the kept and broken promises on file. No rate is published for this lane. Tap for the full record.">' +
-            '<span class="pdx-med-sc-tag">🤝 Pledge receipts</span>' +
+            'title="Word vs Action — does what they say match what they do? Tap for the full record.">' +
             '<span class="pdx-med-sc-num pdx-med-sc-num--glyph" style="color:' + (slot.tint || '#c8d7ee') + ';">' + slot.glyph + '</span>' +
             '<span class="pdx-med-sc-lab">' + slot.label + '</span>' +
             '<span class="pdx-med-sc-desc">' + slot.sub + '</span>' +
@@ -3426,42 +3425,10 @@
       // Promise Track Record — the FORMAL ledger that feeds Promise %: kept /
       // broken / pending counts plus the one or two most telling tracked
       // promises. Summarized highlights only; the full list is one tap away.
-      var proms = (p.promises && p.promises.length) ? p.promises : (Array.isArray(d.promises) ? d.promises : []);
-      if (proms.length) {
-        var kept = proms.filter(function(r) { return r.verdict === 'kept'; });
-        var broken = proms.filter(function(r) { return r.verdict === 'broken'; });
-        var pending = proms.filter(function(r) { return (r.verdict || 'pending') === 'pending'; });
-        var counts = '<div class="pdx-med-record-counts">' +
-            '<span class="pdx-med-rc is-kept">✓ ' + kept.length + ' Kept</span>' +
-            '<span class="pdx-med-rc is-broken">✕ ' + broken.length + ' Broken</span>' +
-            '<span class="pdx-med-rc is-pending">⏳ ' + pending.length + ' Pending</span>' +
-          '</div>';
-        // Lead with the strongest contrast available — one kept and one broken —
-        // so the record reads honestly at a glance (max two items).
-        var leads = [];
-        if (kept[0]) leads.push(kept[0]);
-        if (broken[0]) leads.push(broken[0]);
-        if (!leads.length && proms[0]) leads.push(proms[0]);
-        var leadHtml = leads.slice(0, 2).map(function(lead) {
-          if (!lead || !lead.title) return '';
-          var lv = lead.verdict || 'pending';
-          var lc = lv === 'kept' ? '#4ade80' : lv === 'broken' ? '#f87171' : '#f5c842';
-          var lvLab = lv === 'kept' ? '✓ Kept' : lv === 'broken' ? '✕ Broken' : '⏳ Pending';
-          var _medLeadVid = (typeof window._pdxPromiseVideo === 'function') ? window._pdxPromiseVideo(id, p, lead) : null;
-          var _medLeadEye = (_medLeadVid && typeof window._pdxVideoEye === 'function')
-            ? window._pdxVideoEye(_medLeadVid, { cls: 'sag-eye' }) : '';
-          return '<div class="pdx-med-record-lead" style="border-left-color:' + lc + '88;">' +
-              '<div class="pdx-med-record-lead-v" style="color:' + lc + ';">' + lvLab + _medLeadEye + '</div>' +
-              '<div class="pdx-med-record-lead-t">' + _medEsc(lead.title) + '</div>' +
-              (lead.detail ? '<div class="pdx-med-record-lead-d">' + _medEsc(String(lead.detail).slice(0, 130)) + (String(lead.detail).length > 130 ? '…' : '') + '</div>' : '') +
-            '</div>';
-        }).join('');
-        html += '<div class="pdx-med-section pdx-med-section--promise">' +
-            '<div class="pdx-med-sec-title pdx-med-sec-title--promise">📋 Promise Track Record</div>' +
-            '<div class="pdx-med-sec-sub">What they did with their power, in office</div>' +
-            counts + leadHtml +
-          '</div>';
-      }
+      // The "📋 Promise Track Record" section (kept / broken / pending counts and
+      // up to two tracked promises) is removed: it was solely about pledges, and
+      // promises are now weighed inside the ⚖️ Word vs Action read in the header
+      // above. The full statements list stays on the profile, inside Word vs Action.
 
       // Accountability Spotlight — the INTEGRITY read that feeds the
       // Accountability Score. Absorbs the old standalone "In the Spotlight"
@@ -5609,8 +5576,7 @@
             if (d) {
               // Receipts travel better than a rate in pasted text: "27 kept · 8
               // broken" carries its own denominator, "77% promise score" does not.
-              var _pn = (typeof window._pdxPledgeNote === 'function') ? window._pdxPledgeNote(d, 'short') : '';
-              lines.push('  [x] ' + lbl + ' — ' + d.name + (d.party ? ' (' + d.party + ')' : '') + (_pn ? ' · ' + _pn : ''));
+              lines.push('  [x] ' + lbl + ' — ' + d.name + (d.party ? ' (' + d.party + ')' : ''));
             } else {
               lines.push('  [ ] ' + lbl + ' — still open');
             }
@@ -8034,7 +8000,6 @@
     ];
     var _PDX_GOAL_SUGGEST = [
       { ico: '🎯', label: 'Best match for me', q: 'best match for me' },
-      { ico: '🤝', label: 'Has pledge receipts', q: 'pledge receipts' },
       { ico: '🗳️', label: 'Open 2026 seats', q: 'open seats' },
       { ico: '📍', label: 'My district', q: 'my district' }
     ];
@@ -8271,14 +8236,12 @@
       if (!host) return;
       var alignActive = (typeof _alignIssues !== 'undefined' && _alignIssues && _alignIssues.size > 0);
       var hasLoc = !!window._hasUserLocation;
-      var scoreV = document.getElementById('myteam-browse-score') ? document.getElementById('myteam-browse-score').value : '';
       var statusV = document.getElementById('myteam-browse-status') ? document.getElementById('myteam-browse-status').value : '';
       var searchV = (document.getElementById('myteam-browse-search') ? document.getElementById('myteam-browse-search').value : '').toLowerCase().trim();
 
       var chips = [
         { cls: 'qc-match', on: !!window._alignBrowseSortActive, html: '🎯 Best match for me', act: 'match' },
         { cls: 'qc-loc', on: (typeof _browseScope !== 'undefined' && _browseScope === 'relevant'), html: hasLoc ? '📍 My district' : '📍 Set my location', act: 'loc' },
-        { cls: '', on: scoreV === 'receipts', html: '🤝 Has pledge receipts', act: 'score-receipts' },
         { cls: '', on: statusV === 'candidate', html: '🗳️ 2026 candidates', act: 'candidates' },
         { cls: '', on: searchV === 'guns', html: '🔫 Guns', act: 'topic:guns' },
         { cls: '', on: searchV === 'education', html: '🎓 Education', act: 'topic:education' },
