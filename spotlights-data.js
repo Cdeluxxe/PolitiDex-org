@@ -2761,7 +2761,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'aoc', name: 'Alexandria Ocasio-Cortez', office: 'U.S. Representative · New York', icon: '🏛', topic: 'Immigration', stance: 'opposed' },
             { id: 'crockett', name: 'Jasmine Crockett', office: 'U.S. Representative · Texas', icon: '🏛', topic: 'Immigration', stance: 'opposed' },
             // trade/policy principals, party leaders & influential members — top-down federal wave 8 (July 2026)
-            { id: 'stephen_miller', name: 'Stephen Miller', office: 'White House Deputy Chief of Staff', icon: '🛂', topic: 'Policy Architect', stance: 'supported' },
+            { id: 'stephen_miller', name: 'Stephen Miller', office: 'White House Chief of Staff', icon: '🛂', topic: 'Policy Architect', stance: 'supported' },
             { id: 'casar', name: 'Greg Casar', office: 'Progressive Caucus Chair · Texas', icon: '✊', topic: 'Immigrant Rights', stance: 'opposed' },
             { id: 'robert_garcia', name: 'Robert Garcia', office: 'House Oversight Ranking Member · California', icon: '🔎', topic: 'Oversight & Due Process', stance: 'opposed' },
             // top-tier Cabinet/leadership connect-the-dots — federal wave 13 (July 2026)
@@ -5141,7 +5141,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'patel', name: 'Kash Patel', office: 'FBI Director', icon: '🔍', topic: 'Fentanyl & Cartels', stance: 'supported' },
             { id: 'stefanik', name: 'Elise Stefanik', office: 'U.S. Representative · New York', icon: '🍎', topic: 'Enforcement', stance: 'supported' },
             // trade/policy principals, party leaders & influential members — top-down federal wave 8 (July 2026)
-            { id: 'stephen_miller', name: 'Stephen Miller', office: 'White House Deputy Chief of Staff', icon: '🛂', topic: 'Enforcement Architect', stance: 'supported' },
+            { id: 'stephen_miller', name: 'Stephen Miller', office: 'White House Chief of Staff', icon: '🛂', topic: 'Enforcement Architect', stance: 'supported' },
             { id: 'blackburn', name: 'Marsha Blackburn', office: 'U.S. Senator · Tennessee', icon: '🎸', topic: 'Enforcement', stance: 'supported' },
             { id: 'rick_scott', name: 'Rick Scott', office: 'U.S. Senator · Florida', icon: '📉', topic: 'Enforcement', stance: 'supported' },
             { id: 'casar', name: 'Greg Casar', office: 'Progressive Caucus Chair · Texas', icon: '✊', topic: 'Reform over Deportation', stance: 'opposed' },
