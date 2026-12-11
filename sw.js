@@ -13127,7 +13127,23 @@
 //   fingerprinting are unchanged, and no location key moved. This bump does
 //   not change mapping, locker, scoring, or promotion rules.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v664';
+// v665 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v664. H.R. 7148 is scored
+//   Supports on russia_sanctions from Sec. 7047(a) (#1563). H.R. 7757 Sec. 103
+//   age checks score Opposes on free_speech (#1568). Batch 3 deep-maps
+//   H.R. 3746, H.R. 7888, S. 2938, H.R. 5376 and H.R. 815 by section (#1569).
+//   Those bill merges update consistency.js, bill-search-index.js,
+//   person-bills.json and bill-official.json. The compare table drops the
+//   kept/broken chip, and Word vs Action gives a full read from 2 tested
+//   items, with the small sample disclosed (#1566, about.html, app.css,
+//   compare-table.js, compare-tray.js, gaps.js, voting-record.js,
+//   word-action.js). The cosponsorship table now marks H.R. 10143,
+//   H.R. 6665, S. 1071 and H.R. 191 as on PolitiDex. #1553 merged before
+//   v664 and was already picked up there. No new files are precached. The
+//   precache list, the runtime rules and the fingerprinting are unchanged,
+//   and no location key moved. This bump does not change mapping, locker,
+//   scoring, or promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v665';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

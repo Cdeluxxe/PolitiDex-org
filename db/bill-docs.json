@@ -3436,9 +3436,47 @@
    "t": "National Defense Authorization Act for Fiscal Year 2024",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Raised the funding target for military child care to 115% of the earlier level.",
+     "d": "s"
+    },
+    {
+     "i": "Countering China",
+     "k": "china_policy"
+    },
+    {
+     "i": "End DEI Programs",
+     "k": "end_dei",
+     "l": "Froze new DEI hiring at the Pentagon, capped DEI job pay at GS-10 and barred funds to endorse critical race theory in military training.",
+     "d": "s"
+    },
+    {
      "i": "FISA Section 702 Surveillance",
      "k": "fisa_surveillance",
      "l": "Extended section 702 surveillance through April 19, 2024; the House cleared it 310-118, the Senate 87-13.",
+     "d": "s"
+    },
+    {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "l": "Extended the Ukraine Security Assistance Initiative through 2026 with $300 million a year for 2024 and 2025.",
+     "d": "s"
+    },
+    {
+     "i": "Military Pay & Families",
+     "k": "military_pay_families",
+     "l": "Gave reserve members up to 12 training periods of paid parental leave after a birth or adoption.",
+     "d": "s"
+    },
+    {
+     "i": "NATO Commitment",
+     "k": "nato_commitment"
+    },
+    {
+     "i": "Nuclear Weapons & Deterrence",
+     "k": "nuclear_weapons",
+     "l": "Started a nuclear-armed sea-launched cruise missile program and required 150 working Sentinel missile silos at each of three bases.",
      "d": "s"
     },
     {
@@ -3454,9 +3492,21 @@
      "d": "o"
     },
     {
+     "i": "Stop Fentanyl & Cartels",
+     "k": "immig_fentanyl",
+     "l": "Required a Pentagon strategy to counter fentanyl trafficking.",
+     "d": "s"
+    },
+    {
      "i": "Support for Israel",
      "k": "israel_support",
      "l": "Set anti-tunnel, counter-drone and refuelling aid for Israel and Iron Dome co-production; the House cleared it 310-118, the Senate 87-13.",
+     "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Backed defense ties with Taiwan, added oversight of Taiwan security aid and set up military cybersecurity work with Taiwan.",
      "d": "s"
     }
    ],
@@ -3734,6 +3784,48 @@
    "t": "Servicemember Quality of Life Improvement and National Defense Authorization Act for Fiscal Year 2025",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Required competitive pay for military child care workers and cut center fees for their own kids.",
+     "d": "s"
+    },
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Widened the public list of Chinese military companies operating in the U.S.",
+     "d": "s"
+    },
+    {
+     "i": "End DEI Programs",
+     "k": "end_dei",
+     "l": "Froze new DEI hiring at the Pentagon and barred funds to endorse critical race theory in military training.",
+     "d": "s"
+    },
+    {
+     "i": "Military Cyber & AI",
+     "k": "military_cyber_ai",
+     "l": "Started Pentagon projects to build and test military AI systems.",
+     "d": "s"
+    },
+    {
+     "i": "Military Pay & Families",
+     "k": "military_pay_families",
+     "l": "Set new monthly basic pay tables for service members starting April 1, 2025.",
+     "d": "s"
+    },
+    {
+     "i": "Nuclear Weapons & Deterrence",
+     "k": "nuclear_weapons",
+     "l": "Let the Air Force make B-52s nuclear-capable again and kept the sea-launched nuclear cruise missile and Sentinel programs moving.",
+     "d": "s"
+    },
+    {
+     "i": "Parental Rights in Schools",
+     "k": "edu_parental",
+     "l": "Required military-run schools to tell parents when a third grader is not reading at grade level.",
+     "d": "s"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Authorized FY2025 Pentagon programs, military construction and servicemember pay; the House cleared it 281-140, the Senate 85-14.",
@@ -3744,6 +3836,12 @@
      "k": "lgbtq_rights",
      "l": "Barred TRICARE from covering treatment for gender dysphoria that could result in sterilisation for a military dependent under 18.",
      "d": "o"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Created the Taiwan Security Cooperation Initiative to aid Taiwan's military and a joint trauma care program.",
+     "d": "s"
     }
    ],
    "st": "enacted",
@@ -10493,9 +10591,21 @@
      "l": "Would designate high-risk fireshed management areas and have the Forest Service use livestock grazing to reduce wildfire risk."
     },
     {
+     "i": "Court Orders on the Executive",
+     "k": "judicial_check",
+     "l": "Would limit when courts can block or set aside forest-thinning projects.",
+     "d": "o"
+    },
+    {
      "i": "Faster Permits & Reviews",
      "k": "permitting_reform",
      "l": "Would expedite NEPA environmental review and streamline permitting for qualifying forest-management projects.",
+     "d": "s"
+    },
+    {
+     "i": "Local Land Control",
+     "k": "lands_local",
+     "l": "Would require joint wildfire work with any governor or tribe that asks within 90 days.",
      "d": "s"
     },
     {
@@ -14641,6 +14751,16 @@
      "d": "s"
     },
     {
+     "i": "Cybersecurity",
+     "k": "cybersecurity"
+    },
+    {
+     "i": "Expand Healthcare Access",
+     "k": "healthcare",
+     "l": "Extended community health center funding and Medicare telehealth from home through September 2025.",
+     "d": "s"
+    },
+    {
      "i": "Invest in Public Services",
      "k": "gov_services",
      "l": "Funded the federal government through the end of FY2025, averting a shutdown; the House passed it 217-213.",
@@ -14650,6 +14770,12 @@
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Increased defense appropriations over the prior year; the House passed it 217-213.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Medicaid",
+     "k": "medicaid",
+     "l": "Delayed the cuts to Medicaid payments for hospitals that serve many low-income patients.",
      "d": "s"
     },
     {
