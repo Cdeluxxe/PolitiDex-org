@@ -19330,6 +19330,8 @@
       "Funded the Indo-Pacific Strategy and a fund to counter China's influence.",
     'H.R. 7148|119|ukraine_policy':
       "Barred aid to governments that back the annexation of Crimea and barred recognizing Russian rule there.",
+    'H.R. 7148|119|russia_sanctions':
+      "Barred aid to Russia's central government.",
     'H.R. 7148|119|disaster_resilience':
       "Extended the National Flood Insurance Program through September 2026.",
     'H.R. 7148|119|cybersecurity':

@@ -3529,6 +3529,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Div. J, Title IV, Subtitle A, Sec. 6403. Sec. 6403 moves the end date of several Public Health Service Act programs (Secs. 319, 319L, 319L-1 and 2811A-2811C) from January 30, 2026 to December 31, 2026. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "russia_sanctions",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. F, Sec. 7047(a). Sec. 7047(a) bars funds for assistance for the central Government of the Russian Federation. The section does not create or lift a formal sanction; owner ruling (Dec 10, 2026): cutting Russia off from U.S. money counts as backing pressure on Russia, so a yea is scored Supports. This is the enacted text. Follow-up to batch 1B (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
         }
       ]
     },
