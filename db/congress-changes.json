@@ -16251,6 +16251,62 @@
  "status": [
   {
    "date": "2026-12-05",
+   "key": "119|H.R. 6571",
+   "sitting": "119",
+   "number": "H.R. 6571",
+   "title": "REAL Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6571"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 9578",
+   "sitting": "119",
+   "number": "H.R. 9578",
+   "title": "Spot the Fakes Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9578"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 6571",
+   "sitting": "119",
+   "number": "H.R. 6571",
+   "title": "REAL Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6571"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 9578",
+   "sitting": "119",
+   "number": "H.R. 9578",
+   "title": "Spot the Fakes Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9578"
+  },
+  {
+   "date": "2026-12-05",
    "key": "119|H.R. 10143",
    "sitting": "119",
    "number": "H.R. 10143",

@@ -1,8 +1,9 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 230,
+  "count": 240,
   "keys": [
     "aca_subsidies",
+    "ai_content_labels",
     "ai_deepfakes_elections",
     "ai_jobs_automation",
     "ai_regulation",
@@ -17,6 +18,7 @@
     "border_security",
     "border_wall",
     "broadband",
+    "building_appliance_efficiency",
     "campaign_finance",
     "cannabis_reform",
     "cartel_strikes",
@@ -25,6 +27,7 @@
     "child_tax_credit",
     "china_policy",
     "chips_manufacturing",
+    "civics_education",
     "civil_asset_forfeiture",
     "civil_service_control",
     "climate_action",
@@ -40,6 +43,7 @@
     "datacenter_growth",
     "datacenter_power",
     "datacenter_water",
+    "daylight_saving_time",
     "dc_home_rule",
     "dc_statehood",
     "death_penalty",
@@ -75,6 +79,8 @@
     "farm_programs",
     "fed_independence",
     "federal_workforce_cuts",
+    "financial_regulation",
+    "fisa_surveillance",
     "flag_burning",
     "food_drug_safety",
     "food_safety",
@@ -131,6 +137,7 @@
     "lands_local",
     "lands_preserve",
     "lgbtq_rights",
+    "line_item_veto",
     "lobbying_revolving_door",
     "long_term_care",
     "lower_taxes",
@@ -155,6 +162,8 @@
     "nuclear_power",
     "nuclear_waste_storage",
     "nuclear_weapons",
+    "offshore_drilling",
+    "one_subject_rule",
     "opioid_crisis",
     "paid_leave",
     "pandemic_preparedness",
@@ -218,6 +227,7 @@
     "tough_on_crime",
     "trans_athletes",
     "transit",
+    "travel_tourism",
     "tribal_consultation",
     "ukraine_aid",
     "ukraine_policy",
@@ -241,6 +251,16 @@
       "obamacare subsidies",
       "enhanced premium tax credits",
       "marketplace subsidies"
+    ],
+    "ai_content_labels": [
+      "ai labels",
+      "ai-generated content",
+      "label ai",
+      "ai disclosure",
+      "generative ai disclosure",
+      "content provenance",
+      "watermark",
+      "labeled as ai"
     ],
     "ai_deepfakes_elections": [
       "deepfakes",
@@ -376,6 +396,16 @@
       "fcc",
       "underserved"
     ],
+    "building_appliance_efficiency": [
+      "building efficiency",
+      "energy efficiency standards",
+      "appliance standards",
+      "energy codes",
+      "home energy rebates",
+      "federal building standards",
+      "weatherization",
+      "building energy codes"
+    ],
     "campaign_finance": [
       "campaign finance",
       "super pac",
@@ -459,6 +489,16 @@
       "semiconductor",
       "chip plants",
       "advanced manufacturing credit"
+    ],
+    "civics_education": [
+      "civics",
+      "civics education",
+      "civic literacy",
+      "american history",
+      "constitution education",
+      "naturalization test",
+      "civics test",
+      "civic engagement"
     ],
     "civil_asset_forfeiture": [
       "civil asset forfeiture",
@@ -660,6 +700,14 @@
       "air quality",
       "conservation",
       "stratos"
+    ],
+    "daylight_saving_time": [
+      "daylight saving time",
+      "daylight savings time",
+      "sunshine protection act",
+      "permanent daylight time",
+      "clock change",
+      "spring forward"
     ],
     "dc_home_rule": [
       "dc home rule",
@@ -1051,6 +1099,26 @@
       "hiring freeze",
       "deferred resignation",
       "federal workers"
+    ],
+    "financial_regulation": [
+      "bank regulation",
+      "community banks",
+      "bank mergers",
+      "capital requirements",
+      "financial regulation",
+      "bank rules",
+      "dodd-frank",
+      "securities rules",
+      "insurance regulation"
+    ],
+    "fisa_surveillance": [
+      "fisa",
+      "section 702",
+      "foreign intelligence surveillance",
+      "warrantless surveillance",
+      "702 reauthorization",
+      "upstream collection",
+      "us person queries"
     ],
     "flag_burning": [
       "flag burning",
@@ -1747,6 +1815,15 @@
       "pride",
       "equal protection"
     ],
+    "line_item_veto": [
+      "line item veto",
+      "line-item veto",
+      "legislative line item veto",
+      "expedited rescission",
+      "cancel spending items",
+      "rescission message",
+      "special message"
+    ],
     "lobbying_revolving_door": [
       "revolving door",
       "lobbying ban",
@@ -1955,6 +2032,26 @@
       "arms control",
       "new start",
       "nuclear arms"
+    ],
+    "offshore_drilling": [
+      "offshore drilling",
+      "offshore oil",
+      "offshore leasing",
+      "outer continental shelf",
+      "arctic drilling",
+      "oil and gas leasing",
+      "seismic testing",
+      "atlantic drilling",
+      "offshore oil and gas"
+    ],
+    "one_subject_rule": [
+      "one subject",
+      "single subject",
+      "single-subject rule",
+      "omnibus bills",
+      "germane",
+      "logrolling",
+      "one subject at a time"
     ],
     "opioid_crisis": [
       "opioid crisis",
@@ -2639,6 +2736,15 @@
       "infrastructure",
       "mobility",
       "high-speed rail"
+    ],
+    "travel_tourism": [
+      "tourism",
+      "travel promotion",
+      "visit america",
+      "tsa lanes",
+      "family travel",
+      "travel and tourism",
+      "music tourism"
     ],
     "tribal_consultation": [
       "tribal consultation",
