@@ -19115,6 +19115,9 @@
       "Would have the Treasury testify to Congress each year on the CDFI Fund when committee chairs ask.",
     'H.R. 7757|119|ai_regulation':
       "Would bar AI chatbots from falsely claiming to be licensed professionals and require disclosures and safety policies.",
+    // Batch 2 close call (Dec 2026): H.R. 7757 Title I, Sec. 103 (GovInfo BILLS-119hr7757eh).
+    'H.R. 7757|119|free_speech':
+      "Would require age checks before using some online services.",
     // Big-bill deep mapping, batch 3 (enacted laws). Lines are from each bill's own sections (GovInfo
     // BILLS-118hr3746enr, -118hr7888enr, -117s2938enr, -117hr5376enr, -118hr815enr).
     'H.R. 3746|118|safety_net_work_requirements':
@@ -19368,6 +19371,8 @@
       "Funded the Indo-Pacific Strategy and a fund to counter China's influence.",
     'H.R. 7148|119|ukraine_policy':
       "Barred aid to governments that back the annexation of Crimea and barred recognizing Russian rule there.",
+    'H.R. 7148|119|russia_sanctions':
+      "Barred aid to Russia's central government.",
     'H.R. 7148|119|disaster_resilience':
       "Extended the National Flood Insurance Program through September 2026.",
     'H.R. 7148|119|cybersecurity':

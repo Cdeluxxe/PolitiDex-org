@@ -21084,6 +21084,12 @@
      "d": "s"
     },
     {
+     "i": "Sanctions on Russia",
+     "k": "russia_sanctions",
+     "l": "Barred aid to Russia's central government.",
+     "d": "s"
+    },
+    {
      "i": "Strategic Engagement",
      "k": "foreign_balance",
      "l": "Funded $9.4 billion for diplomatic programs, $6.2 billion in Foreign Military Financing and peacekeeping; the House concurred 217-214."
@@ -21894,6 +21900,12 @@
      "k": "ai_regulation",
      "l": "Would bar AI chatbots from falsely claiming to be licensed professionals and require disclosures and safety policies.",
      "d": "s"
+    },
+    {
+     "i": "Free Speech Protections",
+     "k": "free_speech",
+     "l": "Would require age checks before using some online services.",
+     "d": "o"
     },
     {
      "i": "Kids Online Safety",
