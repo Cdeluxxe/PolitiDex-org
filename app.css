@@ -4357,20 +4357,6 @@
       font-size: 0.58rem; letter-spacing: 0.05em; text-transform: uppercase;
       color: #7596c0; line-height: 1.15; margin-top: 0.15rem; white-space: nowrap;
     }
-    /* Secondary note under a comparison score — outstanding promises next to a
-       real percentage, or the tracking state where there is no percentage yet. */
-    .cmp-score-note {
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
-      font-size: 0.55rem; letter-spacing: 0.05em; text-transform: uppercase;
-      color: #b08d2e; line-height: 1.2; margin-top: 0.12rem;
-    }
-    .cmp-score-note-tracking { color: #f5c842; }
-    /* Counts-on-file variant: pledges resolved but were never itemized, so the
-       cell carries the counts in place of a percentage. Slate rather than gold —
-       this is not a pending state, it is a closed record with an unpublishable
-       rate — and it gets a little more room because it wraps to two lines. */
-    .cmp-score-note-counts { color: #9fb4d4; text-transform: none; letter-spacing: 0.03em; font-size: 0.58rem; }
-    .cmp-score-note-why { color: #7596c0; font-size: 0.52rem; }
     .cmp-ft-counts {
       display: inline-block; max-width: 110px;
       font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
@@ -5375,13 +5361,6 @@
       .cmp-col-name { font-size: 0.95rem; }
       .cmp-col-score-ring { width: 42px; height: 42px; }
       .cmp-col-score-ring .cmp-score-val { font-size: 1rem; }
-      /* Phone: keep the score cells tight. The tracking note earns its space —
-         it is the only thing distinguishing "tracked, none resolved" from an
-         empty record — and so does the counts note, which is the only thing
-         distinguishing "rate withheld" from "nothing on file". The "+N pending"
-         aside next to a real percentage is context the Pending / In Progress row
-         already carries, so it steps out. */
-      .cmp-score-note:not(.cmp-score-note-tracking):not(.cmp-score-note-counts) { display: none; }
     }
 
     /* Card highlight when checked */

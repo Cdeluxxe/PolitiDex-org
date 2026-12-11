@@ -2627,7 +2627,7 @@
   // KEPT APART. Nothing here is added to _records, the issue map, the federal
   // Direction Match headline, the Evidence Locker, ground truth, publish or
   // promotion. It is read and drawn inside this section only.
-  var SR_MIN_ITEMS = 3, SR_MIN_WEIGHT = 4, SR_EVIDENCE_CAP = 3;
+  var SR_MIN_ITEMS = 2, SR_MIN_WEIGHT = 2, SR_EVIDENCE_CAP = 3;
   function srItems(rec) {
     var out = [];
     (rec && Array.isArray(rec.votes) ? rec.votes : []).forEach(function (v) {
@@ -2655,7 +2655,8 @@
    */
   function srRead(pid, p, rec) {
     var WA = window.PDXWordAction, summ = window._issueRecordSummary;
-    var minItems = (WA && WA.MIN_TESTED_ITEMS) || SR_MIN_ITEMS, minWeight = (WA && WA.MIN_TESTED_WEIGHT) || SR_MIN_WEIGHT;
+    // Follows the Word vs Action full-read floor (FULL_READ_*), 2 tested topics since Dec 11 2026.
+    var minItems = (WA && WA.FULL_READ_ITEMS) || SR_MIN_ITEMS, minWeight = (WA && WA.FULL_READ_WEIGHT) || SR_MIN_WEIGHT;
     var items = srItems(rec);
     var res = { state: (rec && rec.state) || 'WY', stateName: (rec && rec.stateName) || 'Wyoming', tested: [], untested: [],
       counts: { consistent: 0, contradicts: 0, mixed: 0 }, weight: 0, publishable: false, pct: null, token: null,

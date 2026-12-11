@@ -422,8 +422,7 @@
     // 10 · EXPLAIN-ONLY: the publication floor.
     if (c.word && r.publishable === false && (r.tested || []).length > 0) {
       push('below_floor', {
-        detail: 'A percentage appears only once at least ' + r.floors.items + ' items are tested and their combined weight reaches ' +
-                r.floors.weight + '. This record is below that floor, so no number is published — the read says it is still looking.'
+        detail: 'A full read appears only once at least ' + ((window.PDXWordAction && window.PDXWordAction.FULL_READ_ITEMS) || 2) + ' items are tested. This record is below that, so it is shown as a limited record, with the number of items it rests on.'
       });
     }
 

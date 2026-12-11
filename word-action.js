@@ -133,8 +133,18 @@
   // floor stops three branding items — the lowest-confidence tier — from doing
   // the same. Both are exposed so the explainer copy and the tests read the real
   // numbers instead of restating them.
+  // Dec 11 2026 (Colt): a full read needs 2 tested items. Every item counts 1, and
+  // each tested item carries at least 1 of weight, so the weight floor is 2 as well
+  // and never asks for more than the item floor does. A full read that rests on
+  // only 2 or 3 tested items says so ("Based on only N tested items").
+  // MIN_TESTED_* stay 3 / 4 and are still what read().floors reports, because the
+  // serialized read is compared key for key by the drift checks. The full-read
+  // decision uses FULL_READ_* below.
   var MIN_TESTED_ITEMS = 3;
   var MIN_TESTED_WEIGHT = 4;
+  var FULL_READ_ITEMS = 2;
+  var FULL_READ_WEIGHT = 2;
+  var FEW_TESTED_MAX = 3;
   // How much extra an issue earns for having a deep record behind it. Capped so
   // one heavily-voted issue cannot swamp a profile, and floored at 1 so a scored
   // issue is never silently weightless.
@@ -152,6 +162,18 @@
     return 'Limited record: based on ' + n + ' item' + (n === 1 ? '' : 's');
   }
   var LIMITED_COLOR = '#9fb4d4';
+
+  // FEW TESTED ITEMS. A full read on 2 or 3 tested items is published, with its
+  // verdict word, but it says how few items it rests on. One sentence, one place.
+  function fewLabel(n) {
+    n = (typeof n === 'number' && isFinite(n) && n > 0) ? Math.round(n) : 0;
+    return 'Based on only ' + n + ' tested item' + (n === 1 ? '' : 's');
+  }
+  function fewOf(r) {
+    if (!r || !r.publishable || typeof r.pct !== 'number') return null;
+    var n = (r.coverage && typeof r.coverage.tested === 'number') ? r.coverage.tested : 0;
+    return (n >= FULL_READ_ITEMS && n <= FEW_TESTED_MAX) ? { n: n, label: fewLabel(n) } : null;
+  }
 
   function esc(s) {
     if (typeof window._slEsc === 'function') return window._slEsc(String(s == null ? '' : s));
@@ -924,7 +946,7 @@
     cores.forEach(function (c) {
       var f = byCore[c && c.key];
       if (!f) return;
-      f.publishable = !!r.publishable && f.tested >= MIN_TESTED_ITEMS && f.weight >= MIN_TESTED_WEIGHT;
+      f.publishable = !!r.publishable && f.tested >= FULL_READ_ITEMS && f.weight >= FULL_READ_WEIGHT;
       f.pct = f.publishable ? directionPct(f.counts, f.tested) : null;
       f.floors = { items: MIN_TESTED_ITEMS, weight: MIN_TESTED_WEIGHT };
       out.push(f);
@@ -1012,7 +1034,7 @@
     var laneUntested = formalActsTestNothing(pid, tested, p);
 
     // Rule 4 — fail closed. Both floors must clear before a number exists.
-    var publishable = !laneEmpty && !laneUntested && tested.length >= MIN_TESTED_ITEMS && wN >= MIN_TESTED_WEIGHT;
+    var publishable = !laneEmpty && !laneUntested && tested.length >= FULL_READ_ITEMS && wN >= FULL_READ_WEIGHT;
     // THE PERCENTAGE IS THE BUCKETS' OWN ARITHMETIC. It used to be the weighted
     // mean of each tested issue's own score (a Backed up issue could score 67 or
     // 86, a Mixed one 50 or 67) times its tier weight times its evidence depth.
@@ -1095,6 +1117,8 @@
     // JSON copy sees) stays exactly what it was, and only a face that asks for
     // `.limited` by name can print a limited record.
     Object.defineProperty(out, 'limited', { value: limited, enumerable: false, writable: true, configurable: true });
+    // Same non-enumerable treatment: { n, label } when a full read rests on 2-3 tested items.
+    Object.defineProperty(out, 'few', { value: fewOf(out), enumerable: false, writable: true, configurable: true });
     return out;
   }
 
@@ -1563,7 +1587,7 @@
              (c.scorable === 1 ? 'it' : 'any of them') + ' against yet. That is a gap in the record, not a mark against ' + name + '.';
     }
     return 'Only ' + c.tested + ' of ' + c.scorable + ' testable stated issue' + (c.scorable === 1 ? '' : 's') + ' has a formal-record verdict so far — ' +
-           'below the ' + r.floors.items + '-item floor this read needs before it publishes a percentage. ' +
+           'below the ' + FULL_READ_ITEMS + '-item floor this read needs before it publishes a percentage. ' +
            'The tested items are shown below; the number waits until the record is deep enough to carry it.';
   }
 
@@ -1646,8 +1670,8 @@
           '<p><b>The percentage</b> is worked out from the counts shown: issues Backed up count in full, Mixed count half, ' +
             'Contradicted count zero, divided by the issues tested. Not enough on file and Record only are not tested and are left out. ' +
             'How much each item counts decides whether the read counts as a full read, not what the number is. A full read needs at least ' +
-            r.floors.items + ' tested items and a combined weight of ' + r.floors.weight +
-            '. With fewer than that, the same math still runs on whatever is on the record, and the result is shown as a <b>Limited record</b> with the exact number of items it rests on and no verdict word. With nothing tested, there is no number at all. Unresolved pledges and untested positions are excluded ' +
+            FULL_READ_ITEMS + ' tested items. A full read that rests on only 2 or 3 tested items says so: “Based on only N tested items.”' +
+            ' With fewer than ' + FULL_READ_ITEMS + ' tested items, the same math still runs on whatever is on the record, and the result is shown as a <b>Limited record</b> with the exact number of items it rests on and no verdict word. With nothing tested, there is no number at all. Unresolved pledges and untested positions are excluded ' +
             'from the number and reported as coverage instead — they are not counted against anyone.</p>' +
           '<p><b>Nothing is inferred.</b> An issue with ' + (ex ? 'actions' : 'votes') + ' but no documented word produces no item, and an item counts as ' +
             'going against their word only when the Official Record’s own verdict for that issue says so.</p>' +
@@ -3456,6 +3480,7 @@
       // owner, and printed here — in the visible text and in the accessible name,
       // which is the same sentence and not a shortened one.
       var den = f.fraction;
+      var few = (f.read && f.read.few) ? f.read.few.label : '';
       return '<button type="button" class="pdxwa-cbadge" data-pdxwa-cbadge="' + esc(String(pid)) + '"' +
         jumpAttr('pdxsec-wordaction') +
         ' data-pdxwa-fig="' + esc(f.stamp) + '"' +
@@ -3466,7 +3491,8 @@
           '<span class="pdxwa-cbadge-den">' + esc(den) + '</span>' +
           '<span class="pdxwa-cbadge-sep" aria-hidden="true">·</span>' +
           '<span class="pdxwa-cbadge-lbl">' + esc(label) + '</span>' +
-        '</button>';
+        '</button>' +
+        (few ? '<span class="pdxwa-cbadge-few" style="display:block;font-size:0.6rem;color:#9fb4d4;">' + esc(few) + '</span>' : '');
     } catch (e) { return ''; }
   }
 
@@ -4401,7 +4427,8 @@
         ? '<div class="pdxwa-num-n" data-pdxwa-tested="' + testedOf(r) + '"' +
             ' data-pdxwa-set="' + esc(fig.fraction) + '"' +
             ' data-pdxwa-fig="' + esc(fig.stamp) + '">' +
-            esc(depthCaption(testedOf(r))) + '</div>'
+            esc(depthCaption(testedOf(r))) + '</div>' +
+            (r.few ? '<div class="pdxwa-num-n pdxwa-num-few" data-pdxwa-few="' + r.few.n + '">' + esc(r.few.label) + '</div>' : '')
         : (lim
           ? '<div class="pdxwa-num-n pdxwa-num-lim" data-pdxwa-tested="' + lim.n + '"' +
               ' data-pdxwa-limited="1"' +
@@ -5088,7 +5115,7 @@
       else if (untestedFormalLane(pid, r, p)) sub = 'No formal act tests a stated position yet';
       else if (!c.scorable) sub = 'Nothing said independently on file';
       else if (!c.tested) sub = c.scorable + ' on file, none tested yet';
-      else sub = c.tested + ' of ' + r.floors.items + ' tested needed';
+      else sub = c.tested + ' of ' + FULL_READ_ITEMS + ' tested needed';
       // A LIMITED RECORD SHOWS ITS RESULT, WITH ITS COUNT, AFTER every named gap
       // above has been ruled out (those branches carry their own words).
       var lim = (!hasPct && !c.warming && r.limited) ? r.limited : null;
@@ -5122,6 +5149,9 @@
         sub: sub
       };
       if (lim) out.limited = true;
+      // A full read on 2-3 tested items: the disclosure line, printed beside the ring.
+      // Non-enumerable, so the hero's serialized shape stays what it was.
+      Object.defineProperty(out, 'few', { value: (hasPct && r && r.few) ? r.few.label : null, enumerable: false, configurable: true });
       return out;
     } catch (e) { return null; }
   }
@@ -5323,7 +5353,7 @@
         'but nothing in the record has been matched against ' + (c.scorable === 1 ? 'it' : 'them') + ' yet.');
     }
     if (h.pct === null) {
-      return gap(c.tested + ' of the ' + h.read.floors.items + ' tested issues needed for a reading.' +
+      return gap(c.tested + ' of the ' + FULL_READ_ITEMS + ' tested issues needed for a reading.' +
         (deep ? ' The record is deep enough; the word ledger is not yet.'
               : ' Not enough tested word yet — no figure is published below that floor.'));
     }
@@ -7816,7 +7846,8 @@
           '</span>' +
         '</span>' +
       '</button>' +
-      '<div class="pdxwa-hero-sub">' + esc(h.sub) + '</div>';
+      '<div class="pdxwa-hero-sub">' + esc(h.sub) + '</div>' +
+      (h.few ? '<div class="pdxwa-hero-sub pdxwa-hero-few">' + esc(h.few) + '</div>' : '');
   }
 
   // THREE MOMENTS, NOT ONE. This used to listen only for 'pdx-consistency-warm'
@@ -8010,6 +8041,10 @@
     TIER_ORDER: TIER_ORDER,
     MIN_TESTED_ITEMS: MIN_TESTED_ITEMS,
     MIN_TESTED_WEIGHT: MIN_TESTED_WEIGHT,
+    FULL_READ_ITEMS: FULL_READ_ITEMS,
+    FULL_READ_WEIGHT: FULL_READ_WEIGHT,
+    fewLabel: fewLabel,
+    fewOf: fewOf,
     EVIDENCE_CAP: EVIDENCE_CAP,
     // The issue index's result buckets: token, heading, short name, colour. Published
     // so the issue dossier can open under the SAME word and the SAME colour the row a

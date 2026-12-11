@@ -238,7 +238,7 @@ section("4. client score uses the same math and floors; federal profiles do not 
   } catch (e) { loaded = false; console.log("    load error:", e.message); }
   const WA = win.PDXWordAction, SR = win.PDXStateRecord, S = win.PDXStateVotes;
   ok(loaded && WA && SR && typeof SR.read === "function" && S, "stance-helpers, word-action and voting-record load; PDXStateRecord is exposed");
-  eq([WA.MIN_TESTED_ITEMS, WA.MIN_TESTED_WEIGHT], [3, 4], "floors stay 3 tested topics and weight 4");
+  eq([WA.FULL_READ_ITEMS, WA.FULL_READ_WEIGHT], [2, 2], "floors follow the Word vs Action full-read floor: 2 tested topics and weight 2 (Dec 11 2026)");
 
   const quoted = (issueKey, stance = "support") => ({
     issueKey, topic: issueKey, pos: stance, issueStance: stance,
@@ -278,7 +278,7 @@ section("4. client score uses the same math and floors; federal profiles do not 
   ]);
   win._resolveStanceList = () => [quoted("gun_rights"), quoted("school_choice"), quoted("border_security")];
   const r3only = SR.read("pat_wy", { office: "Wyoming State Representative", name: "Pat", promises: [] }, rec3only);
-  ok(!r3only.publishable && r3only.tested.length === 3 && r3only.weight < 4, "three one-bill topics are 3 weight at equal weights, so the unchanged floor of 4 is not met");
+  ok(r3only.publishable && r3only.tested.length === 3, "three one-bill topics clear the 2-topic floor");
   // State record itself: four matching topics clear the floors.
   const rec3 = recOf([
     vote("HB0172", "yea", "gun_rights"),
@@ -295,7 +295,12 @@ section("4. client score uses the same math and floors; federal profiles do not 
   const rec2 = recOf([vote("HB0172", "yea", "gun_rights"), vote("HB0199", "yea", "school_choice")]);
   win._resolveStanceList = () => [quoted("gun_rights"), quoted("school_choice")];
   const r2 = SR.read("pat_wy", { office: "Wyoming State Representative", name: "Pat", promises: [] }, rec2);
-  ok(!r2.publishable && r2.pct === null && r2.tested.length === 2 && r2.minItems === 3 && r2.minWeight === 4, "two tested topics are not enough: no percentage is published");
+  ok(r2.publishable && r2.tested.length === 2 && r2.minItems === 2 && r2.minWeight === 2, "two tested topics now clear the floor and publish");
+  // One topic stays under the item floor.
+  const rec1 = recOf([vote("HB0172", "yea", "gun_rights")]);
+  win._resolveStanceList = () => [quoted("gun_rights")];
+  const r1 = SR.read("pat_wy", { office: "Wyoming State Representative", name: "Pat", promises: [] }, rec1);
+  ok(!r1.publishable && r1.pct === null && r1.tested.length === 1, "one tested topic is not enough: no percentage is published");
 
   // A contradicting vote and a yea_opposes mapping.
   const recMix = recOf([
@@ -341,13 +346,13 @@ section("4. client score uses the same math and floors; federal profiles do not 
 
   // Block copy: floors, labels, official source. Tested topics still print
   // under the overall-score floor, the way federal issue rows do.
-  const htmlThin = SR.blockHtml(r2, rec2);
-  ok(/State record: 2 topics tested, need 3 for an overall score\./.test(htmlThin) && /data-sr-thin/.test(htmlThin) && !/data-sr-pct/.test(htmlThin), "under the floors, with tested topics, the line names how many are tested and prints no overall percentage");
+  const htmlThin = SR.blockHtml(r1, rec1);
+  ok(/State record: 1 topic tested, need 2 for an overall score\./.test(htmlThin) && /data-sr-thin/.test(htmlThin) && !/data-sr-pct/.test(htmlThin), "under the floors, with tested topics, the line names how many are tested and prints no overall percentage");
   ok(/pdx-sr-topics/.test(htmlThin) && /Backed up/.test(htmlThin) && /Early signal/.test(htmlThin) && /based on 1 vote/.test(htmlThin), "each tested topic still shows its result, Early signal, and based-on vote count under the floor");
   const htmlZero = SR.blockHtml(rNone, recOf([vote("HB0199", "yea", "school_choice")]));
   ok(/State record: not enough stated positions yet to score\./.test(htmlZero) && !/pdx-sr-topics/.test(htmlZero) && !/data-sr-pct/.test(htmlZero), "with no tested topics the block is one short line and lists no topics");
-  const htmlOne = SR.blockHtml(Object.assign({}, r2, { tested: r2.tested.slice(0, 1) }), rec2);
-  ok(/State record: 1 topic tested, need 3 for an overall score\./.test(htmlOne) && /based on 1 vote/.test(htmlOne), "one tested topic uses the singular headline");
+  const htmlOne = SR.blockHtml(r1, rec1);
+  ok(/State record: 1 topic tested, need 2 for an overall score\./.test(htmlOne) && /based on 1 vote/.test(htmlOne), "one tested topic uses the singular headline");
   const htmlGo = SR.blockHtml(r3, rec3);
   ok(/data-sr-pct="100"/.test(htmlGo) && /State record: <b>100%<\/b> match · 4 topics/.test(htmlGo), "a publishable record prints a compact percentage line");
   ok(/pdx-sr-topics/.test(htmlGo) && (htmlGo.match(/Backed up/g) || []).length >= 3 && /based on 1 vote/.test(htmlGo), "a publishable record still lists each topic's result");
