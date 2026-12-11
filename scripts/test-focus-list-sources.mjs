@@ -74,6 +74,17 @@ ok(FS.some((s) => s.politician_id === "trump" && s.url === "https://www.whitehou
 ok(!FS.some((s) => /wikipedia\.org/.test(s.url)), "no Wikipedia page used as a card source");
 ok(["dunleavy", "bondi", "noem", "john_sununu", "hegseth"].every((pid) => !FS.some((s) => s.politician_id === pid && /2026-12-11/.test(s.found_on))), "stale-office and blocked people were not given a guessed page");
 
+console.log("── 1e. 2026-12-11 batch 2: more pages for zero-card people (separate list)");
+const B2 = types.FOCUS_LIST_SOURCES_BATCH2;
+ok(Array.isArray(B2) && B2.length >= 20, "batch 2 list exists");
+ok(B2.every((s) => FS.includes(s)), "every batch 2 row is merged into FOCUS_LIST_SOURCES");
+const B2_PIDS = ["mike_bost", "jennifer_kiggans", "kelly_loeffler", "maura_healey", "phil_weiser"];
+for (const pid of B2_PIDS) ok(B2.some((s) => s.politician_id === pid), `${pid}: has a batch 2 page`);
+ok(B2.every((s) => B2_PIDS.includes(s.politician_id)), "batch 2 only lists the five people it names");
+ok(B2.every((s) => !s.box_blocked && !s.source_class), "batch 2 rows are plain pages that loaded for the crawler's own user agent (no box_blocked, no feeds)");
+ok(["dunleavy", "bondi", "noem", "hegseth", "duffy", "lutnick", "patel", "mcmahon", "vivek_ramaswamy", "zohran_mamdani", "john_sununu"].every((pid) => !B2.some((s) => s.politician_id === pid)), "blocked, stale-office and page-less people were not given a guessed page");
+for (const s of B2) { try { const u = new URL(s.url); ok(u.protocol === "https:" && !/[?#]/.test(s.url), `${s.url}: clean https url`); } catch { ok(false, `${s.url}: parses`); } }
+
 console.log("── 2. skipped");
 for (const pid of SKIP) { ok(focus.has(pid), `${pid}: skipped member is on the focus list`); ok(!FS.some((s) => s.politician_id === pid), `${pid}: not in the rows`); }
 const byId = new Map(core.ROSTER.map((r) => [r.politician_id, r]));

@@ -870,6 +870,81 @@ export const FOCUS_LIST_SOURCES = [
 //   exact page URL could be confirmed); the SASC confirmation transcript is a PDF,
 //   which the crawler does not read.
 export const FOCUS_LIST_SOURCES_SKIPPED = ["john_sununu"];
+
+// ── 2026-12-11, batch 2: more zero-card focus-list people ─────────────────────────────
+// A separate list so it does not touch the first audit block above. Same row shape and the
+// same merge in raw-ingest-core.mjs. Each URL answered HTTP 200 with the person's own bio or
+// issue text to a plain curl (default user agent, no spoofing) on 2026-12-11, AND pulled and
+// scored in a local dry run with the crawler's own user agent (nothing written). Only pages
+// that scored at least one stance read are listed.
+// Not fixed, and why (a block is left as a block; nothing tries to get around one):
+//   403 to plain curl, every alternative page also 403: hegseth (war.gov, defense.gov), duffy
+//   (transportation.gov; his nasa.gov bio loads but holds no stance text), lutnick (commerce.gov),
+//   patel (fbi.gov), mcmahon (ed.gov), andy_beshear (governor.ky.gov; andybeshear.com is a bio
+//   only), bill_lee (tn.gov), laura_kelly (governor.ks.gov), kelly_ayotte (governor.nh.gov),
+//   abdul_el_sayed and david_jolly (campaign sites).
+//   200 to plain curl but 403 to the crawler's own user agent: vivek_ramaswamy (vivekforohio.com),
+//   zohran_mamdani (zohranfornyc.com), kelly_ayotte (kellyfornh.com), maura_healey's mass.gov
+//   priorities page. (nyc.gov is 403 to plain curl.)
+//   Site down or no page: jim_tressel (ltgovernor.ohio.gov TLS error), mike_dewine (every
+//   governor.ohio.gov page 404), john_sununu (campaign domains show a parked page).
+//   No bio of their own: stephen_miller and vought (only the whitehouse.gov staff page already
+//   listed; Vought's trumpwhitehouse.archives.gov page is a frozen 2019 bio and was left out).
+//   WAF challenge (HTTP 202, no content): phil_weiser's coag.gov (his campaign site is listed).
+export const FOCUS_LIST_SOURCES_BATCH2_CHECKED = "2026-12-11";
+export const FOCUS_LIST_SOURCES_BATCH2 = [
+  { politician_id: "mike_bost", topic: "cost_living", source_type: "official House biography page",
+    url: "https://bost.house.gov/about/biography/", found_on: "https://bost.house.gov/" },
+  { politician_id: "mike_bost", topic: "cost_living", source_type: "official House issue page",
+    url: "https://bost.house.gov/home/issues/agriculture/", found_on: "https://bost.house.gov/" },
+  { politician_id: "mike_bost", topic: "cost_living", source_type: "official House issue page",
+    url: "https://bost.house.gov/home/issues/energy/", found_on: "https://bost.house.gov/" },
+  { politician_id: "mike_bost", topic: "cost_living", source_type: "official House issue page",
+    url: "https://bost.house.gov/home/issues/health-care/", found_on: "https://bost.house.gov/" },
+  { politician_id: "mike_bost", topic: "cost_living", source_type: "official House issue page",
+    url: "https://bost.house.gov/home/issues/jobs-economic-growth/", found_on: "https://bost.house.gov/" },
+  { politician_id: "mike_bost", topic: "cost_living", source_type: "official House issue page",
+    url: "https://bost.house.gov/home/issues/tax-reform/", found_on: "https://bost.house.gov/" },
+  { politician_id: "mike_bost", topic: "cost_living", source_type: "official House issue page",
+    url: "https://bost.house.gov/home/issues/veterans/", found_on: "https://bost.house.gov/" },
+  { politician_id: "mike_bost", topic: "cost_living", source_type: "official House issue page",
+    url: "https://bost.house.gov/home/issues/pro-life/", found_on: "https://bost.house.gov/" },
+  { politician_id: "jennifer_kiggans", topic: "cost_living", source_type: "official House biography page",
+    url: "https://kiggans.house.gov/about/", found_on: "https://kiggans.house.gov/" },
+  { politician_id: "jennifer_kiggans", topic: "cost_living", source_type: "official House news-by-issue page",
+    url: "https://kiggans.house.gov/tag/energy/", found_on: "https://kiggans.house.gov/" },
+  { politician_id: "jennifer_kiggans", topic: "cost_living", source_type: "official House news-by-issue page",
+    url: "https://kiggans.house.gov/tag/healthcare/", found_on: "https://kiggans.house.gov/" },
+  { politician_id: "jennifer_kiggans", topic: "cost_living", source_type: "official House news-by-issue page",
+    url: "https://kiggans.house.gov/tag/public-safety/", found_on: "https://kiggans.house.gov/" },
+  { politician_id: "jennifer_kiggans", topic: "cost_living", source_type: "official House news-by-issue page",
+    url: "https://kiggans.house.gov/tag/veterans/", found_on: "https://kiggans.house.gov/" },
+  { politician_id: "kelly_loeffler", topic: "cost_living", source_type: "official SBA Administrator page",
+    url: "https://www.sba.gov/person/kelly-loeffler/", found_on: "https://www.sba.gov/about-sba/organization/sba-leadership/" },
+  { politician_id: "maura_healey", topic: "cost_living", source_type: "campaign About page (Meet Maura)",
+    url: "https://maurahealey.com/meet-maura/", found_on: "https://maurahealey.com/" },
+  { politician_id: "phil_weiser", topic: "cost_living", source_type: "campaign About page (Meet Phil)",
+    url: "https://philforcolorado.com/about/", found_on: "https://philforcolorado.com/" },
+  { politician_id: "phil_weiser", topic: "cost_living", source_type: "campaign issue page (governor)",
+    url: "https://philforcolorado.com/issue/affordable-homes-and-communities/", found_on: "https://philforcolorado.com/issues/" },
+  { politician_id: "phil_weiser", topic: "cost_living", source_type: "campaign issue page (governor)",
+    url: "https://philforcolorado.com/issue/early-childhood/", found_on: "https://philforcolorado.com/issues/" },
+  { politician_id: "phil_weiser", topic: "cost_living", source_type: "campaign issue page (governor)",
+    url: "https://philforcolorado.com/issue/education/", found_on: "https://philforcolorado.com/issues/" },
+  { politician_id: "phil_weiser", topic: "cost_living", source_type: "campaign issue page (governor)",
+    url: "https://philforcolorado.com/issue/energy-and-climate/", found_on: "https://philforcolorado.com/issues/" },
+  { politician_id: "phil_weiser", topic: "cost_living", source_type: "campaign issue page (governor)",
+    url: "https://philforcolorado.com/issue/healthcare/", found_on: "https://philforcolorado.com/issues/" },
+  { politician_id: "phil_weiser", topic: "cost_living", source_type: "campaign issue page (governor)",
+    url: "https://philforcolorado.com/issue/jobs-and-the-economy/", found_on: "https://philforcolorado.com/issues/" },
+  { politician_id: "phil_weiser", topic: "cost_living", source_type: "campaign issue page (governor)",
+    url: "https://philforcolorado.com/issue/our-land-air-and-water/", found_on: "https://philforcolorado.com/issues/" },
+  { politician_id: "phil_weiser", topic: "cost_living", source_type: "campaign issue page (governor)",
+    url: "https://philforcolorado.com/issue/public-safety/", found_on: "https://philforcolorado.com/issues/" },
+  { politician_id: "phil_weiser", topic: "cost_living", source_type: "campaign issue page (governor)",
+    url: "https://philforcolorado.com/issue/youth-mental-health/", found_on: "https://philforcolorado.com/issues/" },
+];
+FOCUS_LIST_SOURCES.push(...FOCUS_LIST_SOURCES_BATCH2);
 // ── Wyoming state legislators (2026 sitting members with floor votes) ──
 // Official member pages and verified first-party campaign pages for the 93
 // legislators in db/wy-legislature-votes.json, so the raw-ingest rotation can
