@@ -1,5 +1,5 @@
 -- ────────────────────────────────────────────────────────────────────────────
--- Big-bill deep mapping, batch 4 (Dec 2026): H.R. 2670 (118th), H.R. 5009 (118th), H.R. 1968 (119th), H.R. 471 (119th), H.R. 11235 (119th)
+-- Big-bill deep mapping, batch 4 (Dec 2026): H.R. 2670 (118th), H.R. 5009 (118th), H.R. 1968 (119th), H.R. 471 (119th)
 -- ────────────────────────────────────────────────────────────────────────────
 -- MERGE ORDER. This is migration 20270101001011. It sorts after 001010 (batch 3, merged). Key batch 10 may use 001012.
 --
@@ -7,16 +7,12 @@
 --   1. vr_measure_provisions rows (preview only; per-provision scoring is not live) naming the section
 --      each topic rests on.
 --   2. vr_measure_issues rows (is_primary = false, weight 20) for H.R. 2670, H.R. 5009, H.R. 1968 and H.R. 471.
---   3. H.R. 11235 (Stop Insider Trading Act, passed the House 296-126, Roll no. 346 on Dec. 9, 2026) is not yet in
---      the Voting Record: its block creates the vr_measures row when missing (status passed_house) and maps
---      stock_trading_ban (primary, 100) and gov_transparency (60), the same keys and weights as H.R. 7008.
---      No roll call, vr_positions or member vote is written here.
 --   Rule (owner, Dec 9, 2026): a clear supports or opposes side plus a cited section is scored. Tag-only
 --   (db/bill-topic-tags.json) is only for incidental mentions with no side or a section that cuts both ways.
 --   Minor-level effects (noted in each rationale): H.R. 2670 immig_fentanyl (Sec. 1013), H.R. 5009 edu_parental (Sec. 599B).
 --   No new issue keys.
 --
--- Idempotent: a missing measure (other than H.R. 11235) raises a NOTICE and is skipped; an existing
+-- Idempotent: a missing measure raises a NOTICE and is skipped; an existing
 -- (measure_id, issue_key, support_meaning) is not inserted twice; each provision is guarded by NOT EXISTS on its label.
 -- pack-generation: derived — every inserted vr_measure_issues row moves mappingVersion() in
 --   netlify/lib/vr-pack.ts.
@@ -222,39 +218,5 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'lands_local' AND support_meaning = 'yea_supports') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
     VALUES (m_id, 'lands_local', 20, false, 'yea_supports', 'Title I, Secs. 104, 114. Sec. 104 requires the Forest Service or Interior to sign a shared stewardship agreement within 90 days of a request from a governor or tribe to jointly cut wildfire risk, and Sec. 114 raises the sale size that local forest offices can approve from $10,000 to $55,000. This is the House-passed text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill''s other secondary rows use.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr471eh/html/BILLS-119hr471eh.htm');
-  END IF;
-END $$;
-
--- H.R. 11235 · 119th · H.R. 11235 as introduced and passed by the House on December 9, 2026 under suspension (296-126, Roll no. 346; GovInfo BILLS-119hr11235ih)
-DO $$
-DECLARE m_id integer;
-BEGIN
-  SELECT id INTO m_id FROM vr_measures
-   WHERE chamber = 'house' AND congress = 119 AND number = 'H.R. 11235' AND measure_type = 'bill'
-   ORDER BY id LIMIT 1;
-  IF m_id IS NULL THEN
-    INSERT INTO vr_measures (measure_type, congress, chamber, number, title,
-      short_title, summary, status, source_url, source_label, external_ids)
-    VALUES ('bill', 119, 'house', 'H.R. 11235', 'Stop Insider Trading Act',
-      'Stop Insider Trading Act', 'Would bar members of Congress, the President, the Vice President, Supreme Court justices and their spouses and dependent children from buying individual stocks, and require public notice before a sale.', 'passed_house',
-      'https://www.congress.gov/bill/119th-congress/house-bill/11235', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/house-bill/11235', 'billStatusUrl', 'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11235.xml', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm'))
-    RETURNING id INTO m_id;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Bar on buying individual stocks') THEN
-    INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
-    VALUES (m_id, 'Bar on buying individual stocks', 'Sec. 2 (new 5 U.S.C. 13152(a)): Sec. 2 adds 5 U.S.C. 13152(a), which bars members of Congress, the President, the Vice President, Supreme Court justices and their spouses and dependent children from buying covered investments, meaning stock in publicly traded companies and similar holdings.', 'stock_trading_ban', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm', 100);
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'stock_trading_ban' AND support_meaning = 'yea_supports') THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES (m_id, 'stock_trading_ban', 100, true, 'yea_supports', 'Sec. 2 (new 5 U.S.C. 13152(a)). Sec. 2 adds 5 U.S.C. 13152(a), which bars members of Congress, the President, the Vice President, Supreme Court justices and their spouses and dependent children from buying covered investments, meaning stock in publicly traded companies and similar holdings. The House passed this text under suspension of the rules on December 9, 2026, 296-126 (Roll no. 346). Batch 4 mapping (Dec 2026); weights match H.R. 7008, the earlier Stop Insider Trading Act.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm');
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Public notice before a stock sale') THEN
-    INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
-    VALUES (m_id, 'Public notice before a stock sale', 'Sec. 2 (new 5 U.S.C. 13152(b)): Sec. 2 adds 5 U.S.C. 13152(b), which requires a public notice 7 to 14 days before a covered individual sells a covered investment, posted on a public website.', 'gov_transparency', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm', 110);
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'gov_transparency' AND support_meaning = 'yea_supports') THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES (m_id, 'gov_transparency', 60, false, 'yea_supports', 'Sec. 2 (new 5 U.S.C. 13152(b)). Sec. 2 adds 5 U.S.C. 13152(b), which requires a public notice 7 to 14 days before a covered individual sells a covered investment, posted on a public website. The House passed this text under suspension of the rules on December 9, 2026, 296-126 (Roll no. 346). Batch 4 mapping (Dec 2026); weights match H.R. 7008, the earlier Stop Insider Trading Act.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm');
   END IF;
 END $$;
