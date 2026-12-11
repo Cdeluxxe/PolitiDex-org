@@ -358,6 +358,16 @@
         clear = function () { if (timer) { try { clearTimeout(timer); } catch (e) {} timer = null; } };
         perf('vr-fetch-start');
         source = fetch(url, init).then(function (r) {
+          if (r.status === 429) {
+            // Rate-limited: remember until when, so a bulk caller (the warm queue in
+            // consistency.js) can pause instead of firing the next request into the
+            // same limit. Retry-After is seconds; absent or unreadable means 20s.
+            try {
+              var ra = parseFloat(r.headers && r.headers.get && r.headers.get('retry-after'));
+              var ms = (isFinite(ra) && ra > 0 ? Math.min(ra, 120) : 20) * 1000;
+              PDXVotingRecord._rateLimitedUntil = Math.max(PDXVotingRecord._rateLimitedUntil || 0, Date.now() + ms);
+            } catch (e) {}
+          }
           if (!r.ok) throw new Error('voting-record ' + r.status);
           return r.json();
         });

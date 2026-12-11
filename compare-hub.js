@@ -7742,10 +7742,17 @@
       // published rating. It used to order by pledge receipts; see _waDepth(). The
       // value is unchanged so saved sorts, the alignment fallbacks below and the
       // browse-goal parser keep working.
-      if (sort === 'score-desc') {
-        pids.sort(function(a, b) { return _waDepth(b) - _waDepth(a); });
-      } else if (sort === 'score-asc') {
-        pids.sort(function(a, b) { return _waDepth(a) - _waDepth(b); });
+      // ONE READ PER MEMBER, NOT ONE PER COMPARISON. The comparator used to call
+      // _waDepth() twice per comparison, so sorting the 9,051-person roster ran
+      // ~two hundred thousand full Word vs Action reads on the main thread, and each
+      // read of a cold member queued a record fetch. The depth is read once per
+      // pid for this sort and the comparator reads the saved number — same values,
+      // same order, a fraction of the work.
+      if (sort === 'score-desc' || sort === 'score-asc') {
+        var _depthOf = {};
+        pids.forEach(function(pid) { _depthOf[pid] = _waDepth(pid); });
+        if (sort === 'score-desc') pids.sort(function(a, b) { return _depthOf[b] - _depthOf[a]; });
+        else pids.sort(function(a, b) { return _depthOf[a] - _depthOf[b]; });
       } else if (sort === 'alpha') {
         pids.sort(function(a, b) { return (CMP_DATA[a].name || '').localeCompare(CMP_DATA[b].name || ''); });
       } else if (sort === 'align-desc' && typeof _calcAlignmentScore === 'function') {

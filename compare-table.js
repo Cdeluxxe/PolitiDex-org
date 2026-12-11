@@ -1970,6 +1970,22 @@
     return m ? m[1] : '';
   }
 
+  // pid lists keyed by state code, in roster (key) order. Built once and rebuilt
+  // only when the roster's size changes (the Firestore merge adds records).
+  let _cmpStateIdx = null, _cmpStateIdxN = -1;
+  function _cmpStateIndex() {
+    const keys = Object.keys(CMP_DATA);
+    if (_cmpStateIdx && _cmpStateIdxN === keys.length) return _cmpStateIdx;
+    const idx = {};
+    keys.forEach(p => {
+      const d = CMP_DATA[p]; if (!d) return;
+      const c = _cmpStateCode(d);
+      (idx[c] || (idx[c] = [])).push(p);
+    });
+    _cmpStateIdx = idx; _cmpStateIdxN = keys.length;
+    return idx;
+  }
+
   // Find a single politician's race rivals: same office category, same state,
   // and (for district seats) the same district when we can read one. Returns the
   // rival pids plus whether we're confident it's literally the same seat.
@@ -1984,11 +2000,16 @@
       const sc = national ? '' : _cmpStateCode(base);
       const dt = _cmpDistTok(base);
       let same = [];
-      Object.keys(CMP_DATA).forEach(p => {
+      // Candidates come from a state index built once (see _cmpStateIndex), so the
+      // costly race-key read runs on one state's people instead of all 9,051. The
+      // same three tests run on each candidate, in roster order, so the peers
+      // returned are exactly the ones the full scan returned.
+      const pool = national ? Object.keys(CMP_DATA) : (_cmpStateIndex()[sc] || []);
+      pool.forEach(p => {
         if (p === pid || _cmpSelected.has(p)) return;
         const d = CMP_DATA[p]; if (!d) return;
-        if (_cmpRaceKeyOf(p) !== rk) return;
         if (!national && _cmpStateCode(d) !== sc) return;
+        if (_cmpRaceKeyOf(p) !== rk) return;
         same.push(p);
       });
       if (!same.length) return out;
