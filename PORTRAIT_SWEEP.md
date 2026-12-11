@@ -2014,3 +2014,22 @@ Name differs between our row and the official roster (nickname or middle name; c
 - `zager_me` (Sam Zager) — https://legislature.maine.gov/house/Repository/MemberProfiles/b6cd2a0d-2b96-4103-a43b-bea5aef4a435_Zager.jpg — source: https://legislature.maine.gov/house/MemberProfiles/Details/1418
 
 <!-- /state-legislator-photos-pass-1 -->
+
+<!-- top-30-candidate-photos-dec-11 -->
+## Top-30 most-talked-about photos (Dec 11, 2026)
+
+Six of the seven people in the top 30 most-talked-about list (db/most-talked-about.json) who had no portrait now have one. Each is stored as the `photo` URL on the roster row in `cmp-data.js`, in the same `https://commons.wikimedia.org/wiki/Special:FilePath/<file>?width=500` form other Wikimedia rows use. Every file is on Wikimedia Commons, clearly shows that person, and is freely licensed. Each URL returned HTTP 200 through `/.netlify/images?...&w=224&h=224&fit=cover`. No new host or source type was added.
+
+| roster id | Commons file | author | license | photo date |
+|---|---|---|---|---|
+| `abdul_el_sayed` | File:Abdul El-Sayed meet-and-greet by Conlan Houston 5 (cropped).jpg | Conlan Houston | CC BY-SA 4.0 | 2025-10-22 |
+| `stephen_miller` | File:Stephen Miller (54361384084) (cropped).jpg | Gage Skidmore | CC BY-SA 2.0 | 2025-02-22 |
+| `amy_acton` | File:Amy Acton 05 (cropped).jpg | Myselfsour2724 | CC BY-SA 4.0 | 2025-12-19 |
+| `vivek_ramaswamy` | File:Vivek Ramaswamy (55241367373) (cropped).jpg | Gage Skidmore | CC BY-SA 4.0 | 2026-04-21 |
+| `scott_colom` | File:Scott Colom and Tammy Baldwin in November 2026 (cropped).jpg | Senator Tammy Baldwin (official Senate account) | Public domain | 2026-11-17 |
+| `keisha_bottoms` | File:Keisha Lance Bottoms.jpg | Executive Office of the President of the United States | Public domain | 2022 |
+
+Skipped:
+
+- `gina_hinojosa` — no Commons file is a front-facing headshot. The most recent ones (February 2026, CC BY 4.0) show her looking to the side. The 2024 AFL-CIO crop is a side profile. The 2017 LBJ Library crops show her turned to the side, with another person behind her. She keeps the building mark.
+<!-- /top-30-candidate-photos-dec-11 -->
