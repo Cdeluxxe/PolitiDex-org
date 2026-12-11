@@ -54,6 +54,7 @@ const EXPECT = {
   school_library_books: "edu_parental", foreign_farmland_ownership: "china_policy",
   // tagger batch 9
   doge: "gov_waste",
+  offshore_drilling: "lands_energy", ai_content_labels: "tech_balance", building_appliance_efficiency: "climate_action",
   // key sweep batch 1
   dc_home_rule: "dc_statehood", pesticide_rules: "public_health_vs_chemical_liability", farm_programs: "rural_ag", food_safety: "food_drug_safety",
 };

@@ -40,6 +40,18 @@
         "k": "cybersecurity",
         "why": "Sec. 3104 only moves the end date of the National Cybersecurity Protection System authorization to September 30, 2025, a routine extension with no side."
       }
+    ],
+    "119|H.R. 7128": [
+      {
+        "k": "financial_regulation",
+        "why": "Reauthorizes the Terrorism Risk Insurance Program through 2034, a federal insurance backstop. It neither eases nor tightens insurer rules, so tagged only."
+      }
+    ],
+    "119|H.R. 2478": [
+      {
+        "k": "financial_regulation",
+        "why": "Lets investment companies delay redemptions for up to 25 days when they suspect financial exploitation of an older or impaired adult. A fraud-protection rule with no easing or tightening side, so tagged only."
+      }
     ]
   }
 }
