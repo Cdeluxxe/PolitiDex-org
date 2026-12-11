@@ -219,26 +219,86 @@
    * or more (a lone entry stays a plain entry). raw=true → every entry, ungrouped.
    * Returns [{ kind: 'entry'|'fail'|'group', ... }] in order of each row's newest entry.
    */
-  function buildRows(entries, raw) {
+  function buildRows(entries, raw, filter) {
     var out = [];
     if (raw) { (entries || []).forEach(function (e) { out.push({ kind: 'entry', e: e }); }); return out; }
     var idx = {};
+    // One digest card per kind: "Sites having trouble" (all failing hosts), one
+    // cross-topic score digest per day, and one compact New-key list in the All view.
+    // The New keys filter keeps its full ranked rows.
+    var cards = {};
+    var card = function (id, kind, extra) {
+      if (!cards[id]) { cards[id] = { kind: kind, items: [], id: id }; for (var k in extra) cards[id][k] = extra[k]; out.push(cards[id]); }
+      return cards[id];
+    };
     (entries || []).forEach(function (e) {
       var d = e.details || {}, key = null;
-      if (e.type === 'fail') key = 'fail|' + (failInfo(d.last_error, d.url).host || hostOf(d.url));
-      else if ((e.type === 'url' || e.type === 'score') && d.politician_id) key = e.type + '|' + d.politician_id;
+      if (e.type === 'fail') { card('fail', 'failcard').items.push(e); return; }
+      if (e.type === 'score') { var day = dayKey(e.ts); card('score|' + day, 'scoreday', { day: day }).items.push(e); return; }
+      if (e.type === 'key' && filter !== 'key') { card('keys', 'keycard').items.push(e); return; }
+      if (e.type === 'url' && d.politician_id) key = e.type + '|' + d.politician_id;
       if (!key) { out.push({ kind: 'entry', e: e }); return; }
       if (!idx[key]) { idx[key] = { kind: 'group', type: e.type, key: key.slice(key.indexOf('|') + 1), items: [] }; out.push(idx[key]); }
       idx[key].items.push(e);
     });
     return out.map(function (r) {
+      if (r.kind === 'failcard') {
+        var by = {}, order = [];
+        r.items.forEach(function (e) { var d = e.details || {}, h = failInfo(d.last_error, d.url).host || hostOf(d.url); if (!by[h]) { by[h] = []; order.push(h); } by[h].push(e); });
+        return { kind: 'failcard', groups: order.map(function (h) { return summariseFails(h, by[h]); }), ts: r.items[0].ts };
+      }
+      if (r.kind === 'scoreday' || r.kind === 'keycard') return r;
       if (r.kind !== 'group') return r;
-      if (r.type === 'fail') return { kind: 'fail', group: summariseFails(r.key, r.items) };
       return r.items.length === 1 ? { kind: 'entry', e: r.items[0] } : r;
     });
   }
+  function dayKey(ts) {
+    var d = new Date(ts);
+    return isNaN(d) ? 'unknown' : d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  /** "Sites having trouble": every failing host in one collapsible card (host, error type, pages failing, cooldown). */
+  function renderFailCard(r) {
+    var pages = 0; r.groups.forEach(function (g) { pages += g.pages; });
+    var lines = r.groups.map(function (g) {
+      return '<li class="sg-sub" data-host-line="' + esc(g.host) + '"><b>' + esc(g.host || 'unknown host') + '</b> ' + reasonBadges(g.classes) + coolChip(g.host) +
+        ' · ' + g.pages + ' page' + (g.pages === 1 ? '' : 's') + ' failing' + (g.maxRun ? ' · ' + g.maxRun + ' in a row' : '') + '</li>';
+    }).join('');
+    return '<li class="sg-item" data-type="fail" data-group="sites"><div class="sg-head"><span class="sg-type">Sites having trouble</span><time>' + when(r.ts) + '</time></div>' +
+      '<div class="sg-line"><b>' + r.groups.length + '</b> site' + (r.groups.length === 1 ? '' : 's') + ' · <b>' + pages + '</b> page' + (pages === 1 ? '' : 's') + ' failing</div>' +
+      '<details class="sg-more" data-digest="sites"><summary>Sites (' + r.groups.length + ')</summary><ul class="sg-sublist">' + lines + '</ul></details>' +
+      '<details class="sg-more"><summary>Details by site</summary><ul class="sg-sublist">' + r.groups.map(renderFailGroup).join('') + '</ul></details></li>';
+  }
+  /** One digest per day for cross-topic scores: counts up top, the per-politician lists inside. */
+  function renderScoreDay(r, register) {
+    var sup = 0, opp = 0, pols = {}, byP = {}, order = [];
+    r.items.forEach(function (e) {
+      var d = e.details || {}; if (d.position === 'oppose') opp++; else sup++;
+      var pid = d.politician_id || 'unknown'; pols[pid] = 1;
+      if (!byP[pid]) { byP[pid] = []; order.push(pid); } byP[pid].push(e);
+    });
+    var np = Object.keys(pols).length;
+    var inner = order.map(function (pid) { return byP[pid].length === 1 ? renderEntry(byP[pid][0], register) : renderPoliticianGroup('score', pid, byP[pid], register); }).join('');
+    return '<li class="sg-item" data-type="score" data-group="day" data-day="' + esc(r.day) + '"><div class="sg-head"><span class="sg-type">Cross-topic scores · ' + esc(r.day) + '</span><time>' + when(r.items[0].ts) + '</time></div>' +
+      '<div class="sg-line"><b>' + r.items.length + '</b> read' + (r.items.length === 1 ? '' : 's') + ' · <b>' + np + '</b> politician' + (np === 1 ? '' : 's') + ' · <span class="sg-pos-support">' + sup + ' support</span> · <span class="sg-pos-oppose">' + opp + ' oppose</span></div>' +
+      '<details class="sg-more" data-digest="score"><summary>Show the ' + r.items.length + ' read' + (r.items.length === 1 ? '' : 's') + '</summary><ul class="sg-sublist">' + inner + '</ul></details></li>';
+  }
+  /** New issue key ideas in the All view: one compact list; the New keys filter has the full ranked rows. */
+  function renderKeyCard(r, register) {
+    var items = sortKeys(r.items);
+    var lines = items.map(function (e) {
+      var d = e.details || {}, s = shipped(register, d.key), n = keyCount(e), p = +d.people_count || 0;
+      var fit = d.fit && (d.fit.family || d.fit.maybe_key) ? ' · ' + (d.fit.family ? 'fits under ' + esc(familyName(d.fit.family)) : '') + (d.fit.maybe_key ? (d.fit.family ? ' / ' : '') + 'maybe same as ' + esc(d.fit.maybe_key) : '') : '';
+      return '<li class="sg-sub" data-key-line="' + esc(d.key) + '"><b>' + esc(d.key) + '</b>' + (s === 'yes' ? '<span class="sg-badge" data-shipped="yes">Shipped</span>' : s === 'no' ? '<span class="sg-badge" data-shipped="no">Not in register</span>' : '') +
+        (n ? ' · ' + n + ' page' + (n === 1 ? '' : 's') + ' · ' + p + ' politician' + (p === 1 ? '' : 's') : '') + fit + '</li>';
+    }).join('');
+    return '<li class="sg-item" data-type="key" data-group="keys"><div class="sg-head"><span class="sg-type">New issue key ideas</span><time>' + when(items[0].ts) + '</time></div>' +
+      '<details class="sg-more" data-digest="keys" open><summary>' + items.length + ' idea' + (items.length === 1 ? '' : 's') + ' to review (most pages first; use the New keys filter for the full checklist)</summary><ul class="sg-sublist">' + lines + '</ul></details></li>';
+  }
   function renderRow(r, register) {
     if (r.kind === 'entry') return renderEntry(r.e, register);
+    if (r.kind === 'failcard') return renderFailCard(r);
+    if (r.kind === 'scoreday') return renderScoreDay(r, register);
+    if (r.kind === 'keycard') return renderKeyCard(r, register);
     if (r.kind === 'fail') return renderFailGroup(r.group);
     return renderPoliticianGroup(r.type, r.key, r.items, register);
   }
@@ -379,7 +439,7 @@
     if (state.filter === 'key' && !state.raw) list = sortKeys(list);
     var reg = register();
     var ul = $('sg-list'), note = $('sg-note');
-    if (ul) ul.innerHTML = buildRows(list, state.raw).map(function (r) { return renderRow(r, reg); }).join('');
+    if (ul) ul.innerHTML = buildRows(list, state.raw, state.filter).map(function (r) { return renderRow(r, reg); }).join('');
     if (note) {
       note.textContent = list.length ? '' : (state.filter === 'key' && state.entries.length ? emptyKeysNote(state.entries, state.updated, reg) : state.entries.length ? 'No entries of this type.' : 'No suggestions yet. Entries appear here after the next raw-ingest run finds something new.');
       note.hidden = !!list.length;
