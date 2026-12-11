@@ -6913,8 +6913,8 @@
   },
   {
    "politician_id": "dunleavy",
-   "tier": 1,
-   "has_board": true,
+   "tier": 2,
+   "has_board": false,
    "has_stances": true,
    "sources": [
     {
