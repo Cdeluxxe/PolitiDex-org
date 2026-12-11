@@ -1553,9 +1553,17 @@
   // Mirrors the Alignment Tool's warm queue: debounced, one attempt per member,
   // and fires a 'pdx-consistency-warm' event so any surface can re-render.
   var _tried = {}, _queue = [], _timer = null;
+  // QUEUE CAP. A surface that renders a card per politician (the /tracker browse
+  // grid is 9,051 of them) used to queue every one of them at load, and the queue
+  // drained as fast as the answers came back — including instant 429s. The queue
+  // now holds a bounded number of pending members. A pid that does not fit is NOT
+  // marked tried, so the next read that asks for it (a card scrolling into view
+  // asks again) queues it once there is room. Nothing is dropped for good.
+  var WARM_QUEUE_CAP = 120;
   function queueWarm(pid) {
     if (!pid || _tried[pid]) return;
     if (!(window.PDXVotingRecord && typeof window.PDXVotingRecord.fetchMember === 'function')) return;
+    if (_queue.length >= WARM_QUEUE_CAP) return;
     _tried[pid] = true; _queue.push(pid);
     if (!_timer) _timer = setTimeout(flushWarm, 150);
   }
@@ -1612,8 +1620,61 @@
   // record, still bumps the derivation epoch, and every surface upgrades then.
   var WARM_DEADLINE_MS = 9000;
   var _inFlight = 0;
+  // RATE-LIMIT BACKOFF. voting-record.js stamps PDXVotingRecord._rateLimitedUntil
+  // (epoch ms) when the member endpoint answers 429, from Retry-After when the
+  // response carries it. While that moment is in the future nothing new is sent;
+  // the pump sleeps until it passes, then carries on with the same queue.
+  var _backoffTimer = null;
+  var WARM_RETRY_MAX = 2;
+  var _retries = {};
+  function rateLimitedFor() {
+    var until = 0;
+    try { until = (window.PDXVotingRecord && window.PDXVotingRecord._rateLimitedUntil) || 0; } catch (e) { until = 0; }
+    var wait = until - Date.now();
+    return wait > 0 ? wait : 0;
+  }
   function pump() {
+    var wait = rateLimitedFor();
+    if (wait > 0 && _queue.length) {
+      if (!_backoffTimer) _backoffTimer = setTimeout(function () { _backoffTimer = null; pump(); }, wait + 50);
+      return;
+    }
     while (_inFlight < WARM_CONCURRENCY && _queue.length) warmOne(_queue.shift());
+  }
+
+  // COALESCED ARRIVALS. Each answer used to dispatch its own 'pdx-consistency-warm'
+  // the moment it landed, so a burst of results woke every listener once per
+  // result inside the same stretch of the page. Announcements now wait for the
+  // next animation frame and go out together, a few per frame, one event per
+  // member (listeners match on detail.pid, so the per-member shape is kept).
+  var _evPending = {}, _evOrder = [], _evRaf = null;
+  var WARM_EVENTS_PER_FRAME = 6;
+  function announceWarm(detail) {
+    var key = String(detail.pid);
+    if (_evPending[key]) {
+      // Same member twice in one window (a timeout and a late answer): the answer
+      // that carries a record wins over the failure.
+      if (_evPending[key].failed && !detail.failed) _evPending[key] = detail;
+      return;
+    }
+    _evPending[key] = detail; _evOrder.push(key);
+    if (_evRaf === null) scheduleAnnounce();
+  }
+  function scheduleAnnounce() {
+    var run = function () {
+      _evRaf = null;
+      var n = 0;
+      while (_evOrder.length && n < WARM_EVENTS_PER_FRAME) {
+        var k = _evOrder.shift(), d = _evPending[k];
+        delete _evPending[k];
+        n++;
+        try { window.dispatchEvent(new CustomEvent('pdx-consistency-warm', { detail: d })); } catch (e) {}
+      }
+      if (_evOrder.length) scheduleAnnounce();
+    };
+    try {
+      _evRaf = (typeof requestAnimationFrame === 'function') ? requestAnimationFrame(run) : setTimeout(run, 16);
+    } catch (e) { _evRaf = setTimeout(run, 16); }
   }
   function warmOne(pid) {
     _inFlight++;
@@ -1640,11 +1701,7 @@
         // there is nothing to show for this member. `timedOut` is carried for any
         // surface that wants to distinguish "came back empty" from "never came
         // back" — nothing needs to, and nothing should treat it as a finding.
-        try {
-          window.dispatchEvent(new CustomEvent('pdx-consistency-warm', {
-            detail: { pid: pid, failed: true, timedOut: true }
-          }));
-        } catch (e) {}
+        announceWarm({ pid: pid, failed: true, timedOut: true });
       }, WARM_DEADLINE_MS);
     } catch (e) { deadline = null; }
     try {
@@ -1653,21 +1710,25 @@
         if (data && data.items && data.items.length && typeof window.PDXVotingRecord.noteMember === 'function') {
           window.PDXVotingRecord.noteMember(pid, data.items);
         }
+        // A 429 is not an answer: put the member back (a couple of times at most)
+        // and let the backoff in pump() hold the queue until the limit lifts.
+        if (!(data && data.items) && rateLimitedFor() > 0 && (_retries[pid] || 0) < WARM_RETRY_MAX && !late) {
+          _retries[pid] = (_retries[pid] || 0) + 1;
+          _queue.unshift(pid);
+          done(); _settled[String(pid)] = false;
+          return;
+        }
         done();
         // A response that beat the deadline announces itself as an arrival; one
         // that lost to it still announces, so a surface that fell back to an
         // honest empty state picks the real record up on this pass.
-        try {
-          window.dispatchEvent(new CustomEvent('pdx-consistency-warm', {
-            detail: { pid: pid, late: late || undefined }
-          }));
-        } catch (e) {}
+        announceWarm({ pid: pid, late: late || undefined });
       }).catch(function () {
         // A failed fetch is still an answer. It used to announce nothing, so every
         // surface waiting on this member stayed in its loading state until a
         // grace-period sweep gave up on it.
         done();
-        try { window.dispatchEvent(new CustomEvent('pdx-consistency-warm', { detail: { pid: pid, failed: true } })); } catch (e) {}
+        announceWarm({ pid: pid, failed: true });
       });
     } catch (e) { done(); }
   }
