@@ -310,6 +310,9 @@
       if (wa && isFn(wa.read)) r = wa.read(pid, d);
     } catch (e) {}
     if (r && r.publishable && r.verdict && r.verdict.label) return r.verdict.label;
+    // LIMITED RECORD: 1-2 tested items. Show the result with the same label the
+    // profile prints ("Limited record: based on N items"), never a verdict word.
+    if (r && r.limited && r.limited.label) return r.limited.pct + '% · ' + r.limited.label;
     if (r && r.coverage && r.coverage.word > 0) return 'Not enough record to check yet';
     return 'No stated positions on file yet';
   }
