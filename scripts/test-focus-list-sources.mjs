@@ -35,7 +35,7 @@ for (const s of FS) {
   if (s.source_class !== "youtube") ok(locker.isCampaignOrOfficial(s.source_type, s.url), `${s.url}: counts as a campaign or official page`);
   if (s.box_blocked) ok(s.source_class !== "youtube", `${s.url}: box_blocked marks a page`);
   ok(SCORED.has(s.topic), `${s.url}: ${s.topic} is a scored key`);
-  if (/house\.gov$/.test(h)) ok(s.found_on === "https://www.house.gov/representatives" || s.found_on === `https://${h}/`, `${s.url}: copied from the House directory, or linked from the member's own home page`);
+  if (/(^|\.)house\.gov$/.test(h)) ok(s.found_on === "https://www.house.gov/representatives" || s.found_on === `https://${h}/`, `${s.url}: copied from the House directory, or linked from the member's own home page`);
 }
 
 console.log("── 1b. House members whose only page was a Congress.gov bio (second pass)");
@@ -60,6 +60,19 @@ ok(FS.some((s) => s.politician_id === "vivek_ramaswamy" && s.source_class === "o
 ok(FS.some((s) => s.politician_id === "xavier_becerra" && s.source_class === "official_feed"), "xavier_becerra: campaign news feed");
 ok(FS.some((s) => s.politician_id === "victoria_broderick" && new URL(s.url).pathname === "/issues"), "victoria_broderick: /issues (the platform page is a JS shell)");
 ok(FS.some((s) => s.politician_id === "david_jolly" && s.box_blocked), "david_jolly: still marked box_blocked");
+
+console.log("── 1d. 2026-12-11 audit: bio / issue pages for focus-list people with zero cards");
+const AUDIT_PIDS = ["vance", "bessent", "mehmet_oz", "jerome_powell", "kim_reynolds", "josh_shapiro", "tim_walz", "mikie_sherrill", "jb_pritzker", "xavier_becerra", "jocelyn_benson", "peggy_flanagan", "victoria_broderick", "tina_kotek", "ratcliffe", "trump", "rubio"];
+for (const pid of AUDIT_PIDS) {
+  ok(focus.has(pid), `${pid}: on the focus list`);
+  const rows = FS.filter((s) => s.politician_id === pid);
+  ok(rows.length >= 1, `${pid}: has a new row`);
+  ok(rows.some((s) => /\.gov$|\.gov\/|^https:\/\/[^/]+\.(gov|org|com)\//.test(s.url)), `${pid}: official or campaign url`);
+}
+ok(FS.some((s) => s.politician_id === "rubio" && s.url === "https://www.state.gov/biographies/marco-rubio/" && s.box_blocked), "rubio: state.gov bio, marked box_blocked (403 to plain curl)");
+ok(FS.some((s) => s.politician_id === "trump" && s.url === "https://www.whitehouse.gov/administration/donald-j-trump/"), "trump: whitehouse.gov bio");
+ok(!FS.some((s) => /wikipedia\.org/.test(s.url)), "no Wikipedia page used as a card source");
+ok(["dunleavy", "bondi", "noem", "john_sununu", "hegseth"].every((pid) => !FS.some((s) => s.politician_id === pid && /2026-12-11/.test(s.found_on))), "stale-office and blocked people were not given a guessed page");
 
 console.log("── 2. skipped");
 for (const pid of SKIP) { ok(focus.has(pid), `${pid}: skipped member is on the focus list`); ok(!FS.some((s) => s.politician_id === pid), `${pid}: not in the rows`); }
