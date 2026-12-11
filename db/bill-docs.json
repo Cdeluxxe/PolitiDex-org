@@ -3436,6 +3436,12 @@
    "t": "National Defense Authorization Act for Fiscal Year 2024",
    "m": [
     {
+     "i": "FISA Section 702 Surveillance",
+     "k": "fisa_surveillance",
+     "l": "Extended section 702 surveillance through April 19, 2024; the House cleared it 310-118, the Senate 87-13.",
+     "d": "s"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Authorized FY2024 defense procurement, research, military pay and construction; the House cleared it 310-118, the Senate 87-13.",
@@ -4069,6 +4075,12 @@
      "i": "Congressional Oversight",
      "k": "congress_oversight",
      "l": "Revoked the FBI’s reporting exemption and required regular section 702 reports to Congress; the House cleared it 273-147, the Senate 60-34.",
+     "d": "s"
+    },
+    {
+     "i": "FISA Section 702 Surveillance",
+     "k": "fisa_surveillance",
+     "l": "Extended section 702 surveillance for two years; the House cleared it 273-147, the Senate 60-34.",
      "d": "s"
     },
     {
@@ -6622,6 +6634,12 @@
    "c": "house",
    "t": "Proposing an amendment to the Constitution of the United States to provide certain line item veto authority to the President.",
    "m": [
+    {
+     "i": "Line-Item Veto",
+     "k": "line_item_veto",
+     "l": "Would amend the Constitution to let the President use a line item veto to reduce an appropriation.",
+     "d": "s"
+    },
     {
      "i": "Power of the Purse",
      "k": "power_of_purse",
@@ -9823,6 +9841,14 @@
    "n": "H.R. 139",
    "c": "house",
    "t": "Sunshine Protection Act of 2025",
+   "m": [
+    {
+     "i": "Permanent Daylight Saving Time",
+     "k": "daylight_saving_time",
+     "l": "Would make daylight saving time permanent; the House passed it 308-117.",
+     "d": "s"
+    }
+   ],
    "st": "passed_house",
    "sl": "Passed the House — not law",
    "o": {
@@ -14745,6 +14771,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1973"
   },
+  "119|H.R. 1979": {
+   "s": "119",
+   "n": "H.R. 1979",
+   "c": "house",
+   "t": "Legislative Line Item Veto Act of 2025",
+   "m": [
+    {
+     "i": "Line-Item Veto",
+     "k": "line_item_veto",
+     "l": "Would let the President propose canceling single spending and tax items, with Congress voting on each cancellation.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-10"
+   },
+   "sp": {
+    "s": [
+     "tim_burchett"
+    ],
+    "c": [
+     "brandon_gill"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1979"
+  },
   "119|H.R. 1980": {
    "s": "119",
    "n": "H.R. 1980",
@@ -15327,7 +15389,13 @@
      "x": "Presented to President."
     }
    ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2478"
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2478",
+   "m": [
+    {
+     "i": "Bank & Financial Rules",
+     "k": "financial_regulation"
+    }
+   ]
   },
   "119|H.R. 2483": {
    "s": "119",
@@ -15831,6 +15899,12 @@
      "k": "lands_energy",
      "l": "Would ban drilling in the Arctic Ocean.",
      "d": "o"
+    },
+    {
+     "i": "Offshore Drilling",
+     "k": "offshore_drilling",
+     "l": "Would ban new oil and gas leasing in the Arctic Ocean.",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -15951,6 +16025,12 @@
      "i": "Energy & Resource Development",
      "k": "lands_energy",
      "l": "Would permanently ban offshore drilling off the Atlantic coast and the Straits of Florida.",
+     "d": "o"
+    },
+    {
+     "i": "Offshore Drilling",
+     "k": "offshore_drilling",
+     "l": "Would permanently ban oil and gas leasing off the Atlantic coast and the Straits of Florida.",
      "d": "o"
     }
    ],
@@ -17951,6 +18031,45 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4090"
   },
+  "119|H.R. 4324": {
+   "s": "119",
+   "n": "H.R. 4324",
+   "c": "house",
+   "t": "One Subject at a Time Act",
+   "m": [
+    {
+     "i": "1️⃣ One Subject Per Bill",
+     "k": "one_subject_rule",
+     "l": "Would limit each bill to one subject and void unrelated provisions.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-07-10"
+   },
+   "sp": {
+    "s": [
+     "russ_fulcher"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4324",
+   "crs": {
+    "b": "This bill requires each bill or joint resolution to include no more than one subject and the subject to be clearly and descriptively expressed in the measure's title. Further, an appropriations bill may not contain any general legislation or change to existing law that is not germane to the subject of such bill.",
+    "x": "The bill voids an entire law or joint resolution that has a title which addresses two or more unrelated subjects. For noncompliant provisions of a law or joint resolution, the bill voids the specific noncompliant provisions. For example, this includes appropriation provisions that are outside of the relevant subcommittee's jurisdiction. Additionally, a person (individual or entity) who is aggrieved by the enforcement, or the attempted enforcement, of a law that passed without complying with this bill's requirements may sue the United States for appropriate relief.",
+    "d": "Introduced in House",
+    "a": "2025-07-10"
+   }
+  },
   "119|H.R. 4405": {
    "s": "119",
    "n": "H.R. 4405",
@@ -18410,6 +18529,12 @@
    "t": "To amend the Energy Conservation and Production Act to repeal certain Federal building energy efficiency performance standards, and for other purposes.",
    "m": [
     {
+     "i": "Building & Appliance Efficiency Rules",
+     "k": "building_appliance_efficiency",
+     "l": "Would repeal the energy-efficiency standards for federal buildings; the House passed it 215-202.",
+     "d": "o"
+    },
+    {
      "i": "Climate Action & Clean Energy",
      "k": "climate_action",
      "l": "Would repeal the fossil-fuel reduction targets for new and renovated federal buildings; the House passed it 215-202.",
@@ -18518,6 +18643,12 @@
    "c": "house",
    "t": "Homeowner Energy Freedom Act",
    "m": [
+    {
+     "i": "Building & Appliance Efficiency Rules",
+     "k": "building_appliance_efficiency",
+     "l": "Would repeal the home energy-efficiency rebates and building-code aid and take back unspent funds.",
+     "d": "o"
+    },
     {
      "i": "Climate Action & Clean Energy",
      "k": "climate_action",
@@ -20006,6 +20137,12 @@
      "k": "lands_energy",
      "l": "Would pause offshore oil and gas leasing and exploration off Florida until 2032.",
      "d": "o"
+    },
+    {
+     "i": "Offshore Drilling",
+     "k": "offshore_drilling",
+     "l": "Would pause oil and gas leasing and exploration off Florida until 2032.",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -20206,6 +20343,20 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6508"
+  },
+  "119|H.R. 6571": {
+   "s": "119",
+   "n": "H.R. 6571",
+   "c": "house",
+   "t": "REAL Act",
+   "m": [
+    {
+     "i": "Labels on AI-Made Content",
+     "k": "ai_content_labels",
+     "l": "Would require federal officials to label content they publish that was made or changed with AI.",
+     "d": "s"
+    }
+   ]
   },
   "119|H.R. 6644": {
    "s": "119",
@@ -20593,6 +20744,12 @@
    "t": "Main Street Capital Access Act",
    "m": [
     {
+     "i": "Bank & Financial Rules",
+     "k": "financial_regulation",
+     "l": "Would ease bank rules: tailored supervision, higher asset thresholds and easier mergers; the House passed it 270-155.",
+     "d": "s"
+    },
+    {
      "i": "Congressional Oversight",
      "k": "congress_oversight",
      "l": "Would have the Treasury testify to Congress each year on the CDFI Fund when committee chairs ask.",
@@ -20962,7 +21119,13 @@
      "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 373 - 15 (Roll no. 229). (text: CR H4273-4274)"
     }
    ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7128"
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7128",
+   "m": [
+    {
+     "i": "Bank & Financial Rules",
+     "k": "financial_regulation"
+    }
+   ]
   },
   "119|H.R. 7148": {
    "s": "119",
@@ -22688,6 +22851,66 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8352"
   },
+  "119|H.R. 8402": {
+   "s": "119",
+   "n": "H.R. 8402",
+   "c": "house",
+   "t": "Civics Learning Act of 2026",
+   "m": [
+    {
+     "i": "Civics Education",
+     "k": "civics_education",
+     "l": "Would widen federal civics grants, including hands-on civic engagement and Constitution history.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-04-21"
+   },
+   "sp": {
+    "s": [
+     "emanuel_cleaver"
+    ],
+    "c": [
+     "terri_sewell",
+     "mark_desaulnier",
+     "kevin_mullin",
+     "linda_sanchez",
+     "frederica_wilson",
+     "jill_tokuda",
+     "robin_kelly",
+     "sean_casten",
+     "jan_schakowsky",
+     "andre_carson",
+     "stephen_lynch",
+     "william_keating",
+     "betty_mccollum",
+     "dina_titus",
+     "josh_gottheimer",
+     "nydia_velazquez",
+     "nadler",
+     "deborah_ross",
+     "dwight_evans",
+     "mary_scanlon",
+     "gwen_moore",
+     "angie_craig"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-04-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8402"
+  },
   "119|H.R. 8443": {
    "s": "119",
    "n": "H.R. 8443",
@@ -23483,6 +23706,14 @@
    "n": "H.R. 8897",
    "c": "house",
    "t": "Improving Travel for American Families Act",
+   "m": [
+    {
+     "i": "Travel & Tourism",
+     "k": "travel_tourism",
+     "l": "Would start a two-year TSA pilot with family screening lanes at five airports; the House passed it 398-12.",
+     "d": "s"
+    }
+   ],
    "st": "passed_house",
    "sl": "Passed the House — not law",
    "o": {
@@ -24153,6 +24384,20 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9528"
+  },
+  "119|H.R. 9578": {
+   "s": "119",
+   "n": "H.R. 9578",
+   "c": "house",
+   "t": "Spot the Fakes Act",
+   "m": [
+    {
+     "i": "Labels on AI-Made Content",
+     "k": "ai_content_labels",
+     "l": "Would require AI-generated content to be labeled in its metadata or by other technical means.",
+     "d": "s"
+    }
+   ]
   },
   "119|H.R. 9634": {
    "s": "119",
@@ -25304,6 +25549,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10597"
+  },
+  "119|H.R. 10786": {
+   "s": "119",
+   "n": "H.R. 10786",
+   "c": "house",
+   "t": "Civic Literacy in Higher Education Act",
+   "m": [
+    {
+     "i": "Civics Education",
+     "k": "civics_education",
+     "l": "Would require college students who are citizens by birth to pass the naturalization test to graduate.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-10-09"
+   },
+   "sp": {
+    "s": [
+     "max_miller"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-10-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10786"
   },
   "119|H.R. 10879": {
    "s": "119",
@@ -26883,6 +27161,14 @@
    "n": "S. 195",
    "c": "senate",
    "t": "American Music Tourism Act of 2025",
+   "m": [
+    {
+     "i": "Travel & Tourism",
+     "k": "travel_tourism",
+     "l": "Would add music tourism to the Commerce Department's travel and tourism promotion duties.",
+     "d": "s"
+    }
+   ],
    "st": "enacted",
    "sl": "Enacted — became law",
    "o": {
@@ -28651,6 +28937,12 @@
      "k": "lands_energy",
      "l": "Would ban drilling in the Arctic Ocean.",
      "d": "o"
+    },
+    {
+     "i": "Offshore Drilling",
+     "k": "offshore_drilling",
+     "l": "Would ban new oil and gas leasing in the Arctic Ocean.",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -28691,6 +28983,12 @@
      "i": "Energy & Resource Development",
      "k": "lands_energy",
      "l": "Would permanently ban offshore drilling off the Atlantic coast and the Straits of Florida.",
+     "d": "o"
+    },
+    {
+     "i": "Offshore Drilling",
+     "k": "offshore_drilling",
+     "l": "Would permanently ban oil and gas leasing off the Atlantic coast and the Straits of Florida.",
      "d": "o"
     }
    ],
@@ -30372,6 +30670,46 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2818"
+  },
+  "119|S. 2841": {
+   "s": "119",
+   "n": "S. 2841",
+   "c": "senate",
+   "t": "CIVICS Act of 2025",
+   "m": [
+    {
+     "i": "Civics Education",
+     "k": "civics_education",
+     "l": "Would require federal civics grants to include hands-on civic engagement and teaching on the Constitution and Bill of Rights.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-17"
+   },
+   "sp": {
+    "s": [
+     "angus_king"
+    ],
+    "c": [
+     "lankford",
+     "wicker",
+     "kaine",
+     "schmitt",
+     "van_hollen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2841"
   },
   "119|S. 2845": {
    "s": "119",
@@ -59702,38 +60040,6 @@
     "a": "2025-02-25"
    }
   },
-  "119|H.R. 1979": {
-   "s": "119",
-   "n": "H.R. 1979",
-   "c": "house",
-   "t": "Legislative Line Item Veto Act of 2025",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-03-10"
-   },
-   "sp": {
-    "s": [
-     "tim_burchett"
-    ],
-    "c": [
-     "brandon_gill"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-03-10",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1979",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-03-10"
-   }
-  },
   "119|H.R. 2317": {
    "s": "119",
    "n": "H.R. 2317",
@@ -59874,41 +60180,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2025-05-19"
-   }
-  },
-  "119|H.R. 4324": {
-   "s": "119",
-   "n": "H.R. 4324",
-   "c": "house",
-   "t": "One Subject at a Time Act",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-07-10"
-   },
-   "sp": {
-    "s": [
-     "russ_fulcher"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-07-10",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4324",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-07-10"
-   },
-   "crs": {
-    "b": "This bill requires each bill or joint resolution to include no more than one subject and the subject to be clearly and descriptively expressed in the measure's title. Further, an appropriations bill may not contain any general legislation or change to existing law that is not germane to the subject of such bill.",
-    "x": "The bill voids an entire law or joint resolution that has a title which addresses two or more unrelated subjects. For noncompliant provisions of a law or joint resolution, the bill voids the specific noncompliant provisions. For example, this includes appropriation provisions that are outside of the relevant subcommittee's jurisdiction. Additionally, a person (individual or entity) who is aggrieved by the enforcement, or the attempted enforcement, of a law that passed without complying with this bill's requirements may sue the United States for appropriate relief.",
-    "d": "Introduced in House",
-    "a": "2025-07-10"
    }
   },
   "119|H.R. 4418": {
@@ -60984,38 +61255,6 @@
     "d": "2025-09-16"
    }
   },
-  "119|H.R. 6571": {
-   "s": "119",
-   "n": "H.R. 6571",
-   "c": "house",
-   "t": "REAL Act",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-12-10"
-   },
-   "sp": {
-    "s": [
-     "bill_foster"
-    ],
-    "c": [
-     "pete_sessions"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-12-10",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6571",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-12-10"
-   }
-  },
   "119|H.R. 6731": {
    "s": "119",
    "n": "H.R. 6731",
@@ -61418,62 +61657,6 @@
     "d": "2026-03-05"
    }
   },
-  "119|H.R. 8402": {
-   "s": "119",
-   "n": "H.R. 8402",
-   "c": "house",
-   "t": "Civics Learning Act of 2026",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-04-21"
-   },
-   "sp": {
-    "s": [
-     "emanuel_cleaver"
-    ],
-    "c": [
-     "terri_sewell",
-     "mark_desaulnier",
-     "kevin_mullin",
-     "linda_sanchez",
-     "frederica_wilson",
-     "jill_tokuda",
-     "robin_kelly",
-     "sean_casten",
-     "jan_schakowsky",
-     "andre_carson",
-     "stephen_lynch",
-     "william_keating",
-     "betty_mccollum",
-     "dina_titus",
-     "josh_gottheimer",
-     "nydia_velazquez",
-     "nadler",
-     "deborah_ross",
-     "dwight_evans",
-     "mary_scanlon",
-     "gwen_moore",
-     "angie_craig"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2026-04-21",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8402",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-04-21"
-   }
-  },
   "119|H.R. 8469": {
    "s": "119",
    "n": "H.R. 8469",
@@ -61645,43 +61828,6 @@
     "d": "2026-05-20"
    }
   },
-  "119|H.R. 9578": {
-   "s": "119",
-   "n": "H.R. 9578",
-   "c": "house",
-   "t": "Spot the Fakes Act",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-07-02"
-   },
-   "sp": {
-    "s": [
-     "josh_gottheimer"
-    ],
-    "c": [
-     "thomas_kean",
-     "sam_liccardo",
-     "fitzpatrick",
-     "valerie_hoyle",
-     "jared_huffman",
-     "chris_pappas"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-07-02",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9578",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-07-02"
-   }
-  },
   "119|H.R. 9657": {
    "s": "119",
    "n": "H.R. 9657",
@@ -61714,35 +61860,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2026-07-13"
-   }
-  },
-  "119|H.R. 10786": {
-   "s": "119",
-   "n": "H.R. 10786",
-   "c": "house",
-   "t": "Civic Literacy in Higher Education Act",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-10-09"
-   },
-   "sp": {
-    "s": [
-     "max_miller"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-10-09",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10786",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-10-09"
    }
   },
   "119|H.R. 10962": {
@@ -62195,48 +62312,6 @@
    "tx": {
     "v": "Introduced in Senate",
     "d": "2025-05-06"
-   }
-  },
-  "119|S. 2841": {
-   "s": "119",
-   "n": "S. 2841",
-   "c": "senate",
-   "t": "CIVICS Act of 2025",
-   "m": [
-    {
-     "i": "Invest in Public Schools",
-     "k": "public_schools"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-09-17"
-   },
-   "sp": {
-    "s": [
-     "angus_king"
-    ],
-    "c": [
-     "lankford",
-     "wicker",
-     "kaine",
-     "schmitt",
-     "van_hollen"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-09-17",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2841",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-09-17"
    }
   },
   "119|S. 2885": {

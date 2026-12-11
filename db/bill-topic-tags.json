@@ -24,6 +24,18 @@
         "k": "health_drug_prices",
         "why": "Sec. 13101 pushes back to January 1, 2027 the rule that would end the anti-kickback safe harbor for drug rebates. The text states no price effect, so no side."
       }
+    ],
+    "119|H.R. 7128": [
+      {
+        "k": "financial_regulation",
+        "why": "Reauthorizes the Terrorism Risk Insurance Program through 2034, a federal insurance backstop. It neither eases nor tightens insurer rules, so tagged only."
+      }
+    ],
+    "119|H.R. 2478": [
+      {
+        "k": "financial_regulation",
+        "why": "Lets investment companies delay redemptions for up to 25 days when they suspect financial exploitation of an older or impaired adult. A fraud-protection rule with no easing or tightening side, so tagged only."
+      }
     ]
   }
 }
