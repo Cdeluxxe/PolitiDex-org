@@ -853,6 +853,19 @@ export function measureAddresses(ROOT, opts = {}) {
       }
     }
     flush(Infinity);
+
+    // ── DELETE FROM vr_measures WHERE … number IN ('…', …) ─────────────────
+    // A later migration that takes named bills back out (20270101001017 removes
+    // H.R. 3733 and H.R. 1321, which 20270101001013 had added). Only the literal
+    // form is read: congress = N and number IN ('…', …). Deletes by id, by
+    // variable or by USING a CTE (the duplicate-identity merges) name no address
+    // and stay unread, as before.
+    for (const d of src.matchAll(/DELETE\s+FROM\s+vr_measures\b([\s\S]{0,1000}?);/gi)) {
+      const cong = /\bcongress\s*=\s*(\d+)/i.exec(d[1]);
+      const list = /\bnumber\s+IN\s*\(([^)]*)\)/i.exec(d[1]);
+      if (!cong || !list) continue;
+      for (const n of list[1].matchAll(/'((?:[^']|'')*)'/g)) rows.delete(key(cong[1], n[1].replace(/''/g, "'")));
+    }
   }
 
   // ── the floor ───────────────────────────────────────────────────────────
