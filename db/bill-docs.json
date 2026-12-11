@@ -21786,6 +21786,12 @@
      "d": "s"
     },
     {
+     "i": "Free Speech Protections",
+     "k": "free_speech",
+     "l": "Would require age checks before using some online services.",
+     "d": "o"
+    },
+    {
      "i": "Kids Online Safety",
      "k": "kids_online_safety",
      "d": "s"
