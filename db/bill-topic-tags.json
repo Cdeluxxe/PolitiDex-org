@@ -12,6 +12,18 @@
         "k": "opioid_crisis",
         "why": "Sec. 514 orders an FTC report on how minors can get fentanyl through social media. A report only, with no side."
       }
+    ],
+    "118|H.R. 3746": [
+      {
+        "k": "snap_benefits",
+        "why": "Sec. 311 raises the age cutoff for the SNAP work rule but also exempts homeless people, veterans and former foster youth, so it cuts both ways on who qualifies; the work rule itself is scored on safety_net_work_requirements."
+      }
+    ],
+    "117|S. 2938": [
+      {
+        "k": "health_drug_prices",
+        "why": "Sec. 13101 pushes back to January 1, 2027 the rule that would end the anti-kickback safe harbor for drug rebates. The text states no price effect, so no side."
+      }
     ]
   }
 }

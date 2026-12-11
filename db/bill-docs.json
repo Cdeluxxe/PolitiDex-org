@@ -1664,6 +1664,12 @@
      "d": "s"
     },
     {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag",
+     "l": "Funded $3.1 billion in relief for distressed Farm Service Agency borrowers whose farm operations are at financial risk.",
+     "d": "s"
+    },
+    {
      "i": "Insulin Costs",
      "k": "insulin_costs",
      "d": "s"
@@ -1686,9 +1692,51 @@
      "d": "s"
     },
     {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Created a tax credit for electricity from existing zero-emission nuclear plants and funded high-assay low-enriched uranium supply.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Medicare",
+     "k": "medicare",
+     "l": "Capped yearly Part D out-of-pocket costs at $2,000 from 2025, covered adult vaccines and widened Part D low-income help.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Public Lands",
+     "k": "lands_preserve",
+     "l": "Funded $500 million for conservation and restoration on park and BLM lands and $200 million for park repairs.",
+     "d": "s"
+    },
+    {
+     "i": "Raise Corporate Taxes",
+     "k": "corporate_tax_rate",
+     "l": "Set a 15% minimum tax on the reported profits of corporations averaging over $1 billion a year.",
+     "d": "s"
+    },
+    {
      "i": "Tackle the National Debt",
      "k": "national_debt",
      "l": "Carried a Deficit Reduction subtitle with a corporate minimum tax and IRS enforcement; the House cleared it 220-207, the Senate 51-50.",
+     "d": "s"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Funded $4 billion in grants for voluntary cuts in water use and conservation projects in drought states, led by the Colorado River Basin.",
+     "d": "s"
+    },
+    {
+     "i": "Water Storage & Infrastructure",
+     "k": "water_storage",
+     "l": "Funded $550 million for projects that bring reliable domestic water supplies to disadvantaged communities.",
+     "d": "s"
+    },
+    {
+     "i": "Wildfire & Disaster Resilience",
+     "k": "disaster_resilience",
+     "l": "Funded $1.8 billion for wildfire fuels reduction, $2.6 billion for coastal resilience and $4 billion for drought mitigation.",
      "d": "s"
     }
    ],
@@ -2343,6 +2391,12 @@
    "t": "Bipartisan Safer Communities Act",
    "m": [
     {
+     "i": "Back Law Enforcement",
+     "k": "back_police",
+     "l": "Added $1.4 billion for state and local law enforcement grants and $100 million for COPS school-violence grants.",
+     "d": "s"
+    },
+    {
      "i": "Expand Healthcare Access",
      "k": "healthcare",
      "l": "Directed guidance on Medicaid telehealth and school-based Medicaid services; the House cleared it 234-193, the Senate 65-33.",
@@ -2353,6 +2407,10 @@
      "k": "public_schools",
      "l": "Funded school safety programs and school-based mental-health services; the House cleared it 234-193, the Senate 65-33.",
      "d": "s"
+    },
+    {
+     "i": "Lower Prescription Drug Prices",
+     "k": "health_drug_prices"
     },
     {
      "i": "Mental Health & Addiction",
@@ -2375,6 +2433,12 @@
      "i": "Stronger Gun Safety Laws",
      "k": "gun_safety",
      "l": "Required enhanced checks for buyers aged 18 to 20 and created straw purchasing offences; the House cleared it 234-193, the Senate 65-33.",
+     "d": "s"
+    },
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Made straw purchasing and trafficking of guns federal crimes, with up to 15 years in prison and up to 25 in the gravest cases.",
      "d": "s"
     }
    ],
@@ -3231,6 +3295,12 @@
      "d": "o"
     },
     {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Funded $1.9 billion for Taiwan, $2.2 billion for submarines and $2 billion in Indo-Pacific military financing.",
+     "d": "s"
+    },
+    {
      "i": "Diplomacy & Restraint",
      "k": "restraint",
      "l": "Sustained U.S. military support to two active wars and Pacific deterrence through three security divisions; the Senate concurred 79-18.",
@@ -3245,6 +3315,12 @@
      "i": "Iran",
      "k": "iran_policy",
      "l": "Carried Iran-related sanctions in Division D, the 21st Century Peace through Strength Act; the Senate concurred 79-18."
+    },
+    {
+     "i": "Privacy & Big-Tech Accountability",
+     "k": "privacy_rights",
+     "l": "Barred data brokers from selling Americans’ sensitive personal data to foreign adversary countries or companies they control.",
+     "d": "s"
     },
     {
      "i": "Sanctions on Russia",
@@ -3284,9 +3360,21 @@
      "d": "s"
     },
     {
+     "i": "U.S. Military Support for Israel",
+     "k": "israel_military_aid",
+     "l": "Funded $5.2 billion for Israeli missile defense (Iron Dome, David’s Sling, Iron Beam) and $3.5 billion in military financing.",
+     "d": "s"
+    },
+    {
      "i": "Ukraine",
      "k": "ukraine_policy",
      "l": "Carried the Ukraine security supplemental as Division B of the 2024 national-security package; the Senate concurred 79-18."
+    },
+    {
+     "i": "USAID & Foreign Aid Cuts",
+     "k": "usaid_foreign_aid",
+     "l": "Funded about $9.2 billion in humanitarian aid, including emergency food and shelter.",
+     "d": "o"
     }
    ],
    "st": "enacted",
@@ -3466,9 +3554,31 @@
      "d": "o"
     },
     {
+     "i": "IRS Funding",
+     "k": "irs_funding",
+     "l": "Took back about $1.4 billion of the IRS funding that the Inflation Reduction Act had provided.",
+     "d": "o"
+    },
+    {
      "i": "Lower College & Trade Costs",
      "k": "edu_college_cost",
      "l": "Ended the federal student-loan payment pause and barred another extension without Congress; the House cleared it 314-117, the Senate 63-36.",
+     "d": "o"
+    },
+    {
+     "i": "Medicaid & SNAP Work Requirements",
+     "k": "safety_net_work_requirements",
+     "l": "Set the SNAP work rule age cutoff at 51, 53 and then 55 over three years and exempted homeless people, veterans and former foster youth.",
+     "d": "s"
+    },
+    {
+     "i": "SNAP Food Assistance",
+     "k": "snap_benefits"
+    },
+    {
+     "i": "Student Debt & College Access",
+     "k": "student_debt_college_access",
+     "l": "Ended the student loan payment pause 60 days after June 30, 2023 and barred another extension without a new law.",
      "d": "o"
     },
     {
@@ -3978,6 +4088,18 @@
      "k": "privacy_rights",
      "l": "Repealed abouts collection and required FBI approval for U.S.-person section 702 queries; the House cleared it 273-147, the Senate 60-34.",
      "d": "o"
+    },
+    {
+     "i": "Stop Fentanyl & Cartels",
+     "k": "immig_fentanyl",
+     "l": "Added international drug production, distribution and financing to what counts as foreign intelligence under FISA.",
+     "d": "s"
+    },
+    {
+     "i": "Strong Border & Enforcement",
+     "k": "border_security",
+     "l": "Required Section 702 procedures to let agencies vet non-U.S. persons being processed for travel to the United States.",
+     "d": "s"
     }
    ],
    "st": "enacted",

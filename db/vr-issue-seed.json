@@ -1836,6 +1836,70 @@
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 13401 of Public Law 117-169, \"Clean vehicle credit,\" extends and rewrites the tax credit for buying a new electric car or truck. This key covers tax credits that push new vehicles to be electric, so a yea supports it. Weighted 45 because it is one section of a large act, the weight this act's other single-section rows carry.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ169/html/PLAW-117publ169.htm"
+        },
+        {
+          "issueKey": "corporate_tax_rate",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title I, Subtitle A, Sec. 10101. Sec. 10101 sets a minimum tax of 15 percent of adjusted financial statement income for corporations whose average annual income over three years is above $1,000,000,000. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr5376enr/html/BILLS-117hr5376enr.htm"
+        },
+        {
+          "issueKey": "medicare",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title I, Subtitle B, Secs. 11201, 11401 and 11404. Sec. 11201 redesigns Part D with a yearly out-of-pocket threshold of $2,000 for 2025, Sec. 11401 covers adult vaccines recommended by the ACIP under Part D, and Sec. 11404 raises the income limit for full Part D low-income subsidies to 150 percent from 2024. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr5376enr/html/BILLS-117hr5376enr.htm"
+        },
+        {
+          "issueKey": "nuclear_power",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title I, Subtitle D, Sec. 13105; Title V, Sec. 50173. Sec. 13105 creates a zero-emission nuclear power production credit for electricity sold from qualified nuclear plants, and Sec. 50173 appropriates $700,000,000 for high-assay low-enriched uranium supply and related Energy Act programs. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr5376enr/html/BILLS-117hr5376enr.htm"
+        },
+        {
+          "issueKey": "disaster_resilience",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title II, Sec. 23001; Title IV, Sec. 40001; Title V, Sec. 50233. Sec. 23001 appropriates $1,800,000,000 for hazardous fuels reduction in the wildland-urban interface, Sec. 40001 appropriates $2,600,000,000 for coastal communities and climate resilience, and Sec. 50233 appropriates $4,000,000,000 for drought mitigation grants. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr5376enr/html/BILLS-117hr5376enr.htm"
+        },
+        {
+          "issueKey": "water",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title V, Sec. 50233. Sec. 50233 funds grants for voluntary reductions in diversions or water use and for system conservation projects that reduce water use, with priority for the Colorado River Basin. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr5376enr/html/BILLS-117hr5376enr.htm"
+        },
+        {
+          "issueKey": "water_storage",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title V, Sec. 50231. Sec. 50231 appropriates $550,000,000 for planning, design or construction of water projects that bring domestic water supplies to communities and households without reliable access. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr5376enr/html/BILLS-117hr5376enr.htm"
+        },
+        {
+          "issueKey": "lands_preserve",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title V, Secs. 50221, 50222 and 50224. Secs. 50221 and 50222 each appropriate $250,000,000 for conservation, resilience and ecosystem restoration on National Park Service and Bureau of Land Management lands, and Sec. 50224 appropriates $200,000,000 for park deferred maintenance. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr5376enr/html/BILLS-117hr5376enr.htm"
+        },
+        {
+          "issueKey": "rural_ag",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title II, Subtitle C, Sec. 22006. Sec. 22006 appropriates $3,100,000,000 for relief to distressed Farm Service Agency borrowers whose agricultural operations are at financial risk. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr5376enr/html/BILLS-117hr5376enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr5376.xml"
@@ -1881,6 +1945,22 @@
           "supportMeaning": "yea_supports",
           "rationale": "The Bipartisan Safer Communities Act (Public Law 117-159) includes the Luke and Alex School Safety Act of 2022 (a federal clearinghouse of school safety practices) and funds school-based mental health and safer-school programs. A yea votes to fund school safety. Weighted 45, the same as this act's public_schools row, which reads the same school funding.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ159/html/PLAW-117publ159.htm"
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Division A, Title II, Sec. 12004. Sec. 12004 makes straw purchasing and trafficking in firearms federal crimes, with prison terms of up to 15 years and up to 25 years where the person has reasonable cause to believe the gun will be used in a felony, a terrorism crime or a drug trafficking crime. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117s2938enr/html/BILLS-117s2938enr.htm"
+        },
+        {
+          "issueKey": "back_police",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Division B, Title I (State and Local Law Enforcement Assistance; Community Oriented Policing Services). Division B, Title I adds $1.4 billion for Office of Justice Programs grants (including $750 million for Byrne JAG formula grants and $200 million for STOP School Violence Act grants) and $100 million for Community Oriented Policing Services grants. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117s2938enr/html/BILLS-117s2938enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/s/BILLSTATUS-117s2938.xml"
@@ -2060,6 +2140,30 @@
           "supportMeaning": "yea_supports",
           "rationale": "The act's enacted title is \"To provide for a responsible increase to the debt ceiling\" (Public Law 118-5), and Sec. 401 suspends the public debt limit. A yea votes to let the government keep paying bills it already owes. Only the limit is read here; the act's spending caps are read on its other keys. Weighted 100 like the other rows that read a bill's stated purpose, and not primary because the permitting title already holds that flag.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-118publ5/html/PLAW-118publ5.htm"
+        },
+        {
+          "issueKey": "safety_net_work_requirements",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Division C, Title II, Sec. 311. Sec. 311 sets the age above which adults are exempt from the SNAP work rule at 51 in fiscal year 2023, 53 in 2024 and 55 from 2025, and exempts homeless people, veterans and young adults who aged out of foster care. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr3746enr/html/BILLS-118hr3746enr.htm"
+        },
+        {
+          "issueKey": "student_debt_college_access",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Division B, Title IV, Sec. 271. Sec. 271 ends the CARES Act pause on federal student loan payments and interest 60 days after June 30, 2023, and bars the Education Secretary from extending it without a new law. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr3746enr/html/BILLS-118hr3746enr.htm"
+        },
+        {
+          "issueKey": "irs_funding",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Division B, Title II, Sec. 251. Sec. 251 rescinds $1,389,525,000 of the unobligated Internal Revenue Service funds that section 10301 of the Inflation Reduction Act of 2022 provided. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr3746enr/html/BILLS-118hr3746enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr3746.xml"
@@ -2146,6 +2250,22 @@
           "supportMeaning": "yea_supports",
           "rationale": "The act creates reporting and notification duties running to Congress where none existed. Section 11(a) revokes the Federal Bureau of Investigation's statutory reporting exemption under 50 U.S.C. 1873 and adds a mandatory annual report from the Director to the House Permanent Select Committee on Intelligence and Judiciary Committee and their Senate counterparts, plus a new quarterly report. Section 9 directs the Department of Justice Inspector General to report to the appropriate congressional committees on Bureau querying practices, including compliance with the United States person query procedures. Section 18(a) requires the Director of National Intelligence to notify the congressional intelligence committees within 7 days of any significant unauthorized disclosure of section 702 information, and section 18(b) sends a feasibility study on near-real-time compliance monitoring to the same committees. Section 14(b) adds the Foreign Intelligence Surveillance Court's use of its new contempt authority to the annual transparency report. A yea enacts all of that; a nay blocks it. Nothing in the act reduces an existing reporting duty to Congress, so one direction describes the instrument. Weighted at 45 because the act's operative purpose is the two-year section 702 extension in section 19, not the oversight machinery built around it.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-118publ49/html/PLAW-118publ49.htm"
+        },
+        {
+          "issueKey": "immig_fentanyl",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 23. Sec. 23 adds the international production, distribution or financing of illicit synthetic drugs, opioids, cocaine and their precursors to the definition of foreign intelligence in FISA. This is the enacted text. Minor-level effect. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr7888enr/html/BILLS-118hr7888enr.htm"
+        },
+        {
+          "issueKey": "border_security",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 24. Sec. 24 requires Section 702 procedures to let agencies vet all non-U.S. persons being processed for travel to the United States, using terms that are not United States person query terms. This is the enacted text. Minor-level effect. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr7888enr/html/BILLS-118hr7888enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr7888.xml"
@@ -2230,6 +2350,38 @@
           "supportMeaning": "yea_supports",
           "rationale": "The Rebuilding Economic Prosperity and Opportunity for Ukrainians (REPO) Act division of Public Law 118-50 (Division F in the enacted text) directs the seizure of frozen Russian sovereign assets. A yea votes for that step against Russia's government. Weighted 45, the same as the division-level row this bill carries for the fentanyl division, because it is one division of the package.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-118publ50/html/PLAW-118publ50.htm"
+        },
+        {
+          "issueKey": "israel_military_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Division A, Title I (Defense-Wide procurement) and Title III (Foreign Military Financing). Division A, Title I sets aside $4,000,000,000 for Iron Dome and David’s Sling and $1,200,000,000 for Iron Beam, and Title III provides $3,500,000,000 in Foreign Military Financing for Israel. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm"
+        },
+        {
+          "issueKey": "usaid_foreign_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Division A, Title III (humanitarian assistance). Division A, Title III appropriates $5,655,000,000 and $3,495,000,000 to address humanitarian needs of vulnerable populations, including emergency food and shelter. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Division C, Titles I and III; Division I, Sec. 2. Division C appropriates $1,900,000,000 to respond to the situation in Taiwan, $2,155,000,000 for the submarine industrial base and $2,000,000,000 in Indo-Pacific Foreign Military Financing, and Division I, Sec. 2 bars data brokers from selling sensitive data on U.S. individuals to foreign adversary countries. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm"
+        },
+        {
+          "issueKey": "privacy_rights",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Division I, Sec. 2. Division I, Sec. 2 makes it unlawful for a data broker to sell, license, trade, transfer or give access to personally identifiable sensitive data of a United States individual to a foreign adversary country or an entity it controls, with enforcement by the Federal Trade Commission. This is the enacted text. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr815.xml"
