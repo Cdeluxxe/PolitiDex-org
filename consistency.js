@@ -19310,6 +19310,49 @@
       "Would write the actions and savings of the Department of Government Efficiency (DOGE) into law.",
     'H.R. 2006|119|doge':
       "Would write the Department of Government Efficiency (DOGE) workforce executive order into law.",
+    // Key sweep batch 2 (Dec 2026). Lines are from each bill's official title, CRS summary or text (GovInfo).
+    'H.R. 2848|119|offshore_drilling':
+      'Would ban new oil and gas leasing in the Arctic Ocean.',
+    'S. 1445|119|offshore_drilling':
+      'Would ban new oil and gas leasing in the Arctic Ocean.',
+    'H.R. 2881|119|offshore_drilling':
+      'Would permanently ban oil and gas leasing off the Atlantic coast and the Straits of Florida.',
+    'S. 1486|119|offshore_drilling':
+      'Would permanently ban oil and gas leasing off the Atlantic coast and the Straits of Florida.',
+    'H.R. 6068|119|offshore_drilling':
+      'Would pause oil and gas leasing and exploration off Florida until 2032.',
+    'H.R. 1979|119|line_item_veto':
+      'Would let the President propose canceling single spending and tax items, with Congress voting on each cancellation.',
+    'H.J.Res. 8|119|line_item_veto':
+      'Would amend the Constitution to let the President use a line item veto to reduce an appropriation.',
+    'H.R. 4324|119|one_subject_rule':
+      'Would limit each bill to one subject and void unrelated provisions.',
+    'H.R. 8402|119|civics_education':
+      'Would widen federal civics grants, including hands-on civic engagement and Constitution history.',
+    'S. 2841|119|civics_education':
+      'Would require federal civics grants to include hands-on civic engagement and teaching on the Constitution and Bill of Rights.',
+    'H.R. 10786|119|civics_education':
+      'Would require college students who are citizens by birth to pass the naturalization test to graduate.',
+    'H.R. 6571|119|ai_content_labels':
+      'Would require federal officials to label content they publish that was made or changed with AI.',
+    'H.R. 9578|119|ai_content_labels':
+      'Would require AI-generated content to be labeled in its metadata or by other technical means.',
+    'H.R. 7888|118|fisa_surveillance':
+      'Extended section 702 surveillance for two years; the House cleared it 273-147, the Senate 60-34.',
+    'H.R. 2670|118|fisa_surveillance':
+      'Extended section 702 surveillance through April 19, 2024; the House cleared it 310-118, the Senate 87-13.',
+    'H.R. 4690|119|building_appliance_efficiency':
+      'Would repeal the energy-efficiency standards for federal buildings; the House passed it 215-202.',
+    'H.R. 4758|119|building_appliance_efficiency':
+      'Would repeal the home energy-efficiency rebates and building-code aid and take back unspent funds.',
+    'H.R. 139|119|daylight_saving_time':
+      'Would make daylight saving time permanent; the House passed it 308-117.',
+    'H.R. 8897|119|travel_tourism':
+      'Would start a two-year TSA pilot with family screening lanes at five airports; the House passed it 398-12.',
+    'S. 195|119|travel_tourism':
+      'Would add music tourism to the Commerce Department\'s travel and tourism promotion duties.',
+    'H.R. 6955|119|financial_regulation':
+      'Would ease bank rules: tailored supervision, higher asset thresholds and easier mergers; the House passed it 270-155.',
     'S. 4216|119|ai_regulation':
       "Would cancel the December 2025 executive order that challenges state AI laws.",
     'H.R. 8031|119|ai_regulation':

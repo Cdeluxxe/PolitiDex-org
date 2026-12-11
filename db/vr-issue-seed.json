@@ -607,6 +607,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "The bill also rescinds unobligated balances for the rebate and building-energy-code programs, so a yea cancels appropriated federal spending."
+        },
+        {
+          "issueKey": "building_appliance_efficiency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: repeals Secs. 50122, 50123 and 50131 of Public Law 117-169 (the high-efficiency electric home rebate program, home efficiency contractor training grants and aid for adopting building energy codes) and rescinds unobligated balances. A yea repeals the home efficiency programs, so it is scored Opposes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4758ih/html/BILLS-119hr4758ih.htm"
         }
       ]
     },
@@ -1164,6 +1172,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Title I, Sec. 103. Sec. 103 requires the Treasury Secretary or a designee to testify each year, at the committee chairs’ discretion, on the operations of the CDFI Fund. A yea enacts it. Minor-level effect. Batch 2 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6955eh/html/BILLS-119hr6955eh.htm"
+        },
+        {
+          "issueKey": "financial_regulation",
+          "weight": 85,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: lessens and changes banking rules — a three-year capital phase-in for new banks, a lower leverage ratio for some rural community banks, tailored supervision, easier bank mergers and higher asset thresholds. A yea eases bank rules, so it is scored Supports. Weight 85 copies the gov_regulation row on the same text.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6955eh/html/BILLS-119hr6955eh.htm"
         }
       ]
@@ -2260,6 +2276,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Div. A, Sec. 1013. Sec. 1013 requires the Defense Secretary to develop a strategy to address national security threats caused by fentanyl trafficking. Minor-level effect. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr2670enr/html/BILLS-118hr2670enr.htm"
+        },
+        {
+          "issueKey": "fisa_surveillance",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacted text: Sec. 7902 extends the Section 702 sunset in the FISA Amendments Act of 2008 from December 31, 2023 to April 19, 2024. A short extension inside an omnibus defense law, so weight 20.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr2670enr/html/BILLS-118hr2670enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr2670.xml"
@@ -2393,6 +2417,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 24. Sec. 24 requires Section 702 procedures to let agencies vet all non-U.S. persons being processed for travel to the United States, using terms that are not United States person query terms. This is the enacted text. Minor-level effect. Batch 3 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr7888enr/html/BILLS-118hr7888enr.htm"
+        },
+        {
+          "issueKey": "fisa_surveillance",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacted text: Sec. 19 extends the Section 702 collection authority for two years and Sec. 25 widens the provider definition. Secs. 2, 3 and 22 also add limits on FBI queries, so the bill cuts both ways; it is scored by what a yea keeps alive, the 702 authority. Close call; batch 3 maps those limits on privacy_rights.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr7888enr/html/BILLS-118hr7888enr.htm"
         }
       ],
@@ -4309,6 +4341,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "SEC. 2 strikes subclauses (I) and (II) of section 305(a)(3)(D)(i) of the Energy Conservation and Production Act (42 U.S.C. 6834(a)(3)(D)(i)) — the fossil-fuel-use reduction targets for new and renovated Federal buildings — and then provides that subpart B of part 433 and subpart B of part 435 of title 10, Code of Federal Regulations 'shall have no force or effect', with a transition clause implementing the statute 'as though the requirements of subclauses (I) and (II) had never taken effect'. Subsections (a)(2) and (c) further bar the green-building certification system from withholding certification 'solely based on direct or indirect consumption of fossil fuels'. climate_action's written scope names 'Programmes, subsidies and rules that cut emissions, and their repeal' as what is IN, and its pole reads 'Against = it repealed, defunded or taxed one'. This is a repeal, so the row is yea_opposes and a yea is published as against the key. Weight 100: the repeal is the entire measure.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4690eh/html/BILLS-119hr4690eh.htm"
+        },
+        {
+          "issueKey": "building_appliance_efficiency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: repeals the revised Federal building energy efficiency performance standards (Sec. 305(a)(3)(D) of the Energy Conservation and Production Act) and says they have no force or effect. A yea repeals efficiency standards, so it is scored Opposes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4690ih/html/BILLS-119hr4690ih.htm"
         }
       ]
     },
@@ -8346,6 +8386,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "CRS summary: lets the President use a line item veto to reduce an appropriation Congress passed.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres8ih/html/BILLS-119hjres8ih.htm"
+        },
+        {
+          "issueKey": "line_item_veto",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: proposes a constitutional amendment that lets the President use a line item veto to reduce an appropriation, which Congress may disapprove by a two-thirds vote of each chamber. A yea gives the President that power, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres8ih/html/BILLS-119hjres8ih.htm"
         }
       ]
     },
@@ -9450,6 +9498,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Official title: permanently prohibits offshore drilling on the outer Continental Shelf in the Mid-Atlantic, South Atlantic, North Atlantic and Straits of Florida planning areas.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2881ih/html/BILLS-119hr2881ih.htm"
+        },
+        {
+          "issueKey": "offshore_drilling",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: bars the Interior Secretary from issuing or extending oil and gas leases on the outer Continental Shelf in the North Atlantic, Mid-Atlantic, South Atlantic and Straits of Florida planning areas. A yea works against offshore drilling, so it is scored Opposes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2881ih/html/BILLS-119hr2881ih.htm"
         }
       ]
     },
@@ -9466,6 +9522,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Official title: permanently prohibits offshore drilling on the outer Continental Shelf in the Mid-Atlantic, South Atlantic, North Atlantic and Straits of Florida planning areas.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1486is/html/BILLS-119s1486is.htm"
+        },
+        {
+          "issueKey": "offshore_drilling",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: bars the Interior Secretary from issuing or extending oil and gas leases on the outer Continental Shelf in the North Atlantic, Mid-Atlantic, South Atlantic and Straits of Florida planning areas. A yea works against offshore drilling, so it is scored Opposes.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1486is/html/BILLS-119s1486is.htm"
         }
       ]
@@ -9484,6 +9548,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Official title: prohibits drilling in the Arctic Ocean.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2848ih/html/BILLS-119hr2848ih.htm"
+        },
+        {
+          "issueKey": "offshore_drilling",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: bars the Interior Secretary from issuing or extending oil and gas leases on the outer Continental Shelf in the Arctic. A yea works against offshore drilling, so it is scored Opposes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2848ih/html/BILLS-119hr2848ih.htm"
         }
       ]
     },
@@ -9501,6 +9573,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Official title: prohibits drilling in the Arctic Ocean.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1445is/html/BILLS-119s1445is.htm"
+        },
+        {
+          "issueKey": "offshore_drilling",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: bars the Interior Secretary from issuing or extending oil and gas leases on the outer Continental Shelf in the Arctic. A yea works against offshore drilling, so it is scored Opposes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1445is/html/BILLS-119s1445is.htm"
         }
       ]
     },
@@ -9517,6 +9597,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Official title: puts a moratorium on oil and gas leasing and exploration off the coast of Florida until 2032.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6068ih/html/BILLS-119hr6068ih.htm"
+        },
+        {
+          "issueKey": "offshore_drilling",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: extends the Gulf of Mexico leasing moratorium to 2032 and bars oil and gas leasing, seismic testing and exploration permits in the Straits of Florida and part of the South Atlantic planning area until June 30, 2032. A yea works against offshore drilling, so it is scored Opposes.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6068ih/html/BILLS-119hr6068ih.htm"
         }
       ]
@@ -11525,6 +11613,176 @@
         }
       ],
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/471"
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1979",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1979",
+      "issues": [
+        {
+          "issueKey": "line_item_veto",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: within 30 days after a spending or tax bill is enacted, the President may send a special message proposing to cancel dollar amounts of budget authority, direct spending items or targeted tax benefits, and Congress votes on an approval bill. A yea gives the President that power, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1979ih/html/BILLS-119hr1979ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4324",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4324",
+      "issues": [
+        {
+          "issueKey": "one_subject_rule",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: each bill or joint resolution may cover no more than one subject, and the subject must be clearly stated in the title; a law with two or more unrelated subjects in its title is void, and so are provisions outside the title's subject. A yea enacts that rule, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4324ih/html/BILLS-119hr4324ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8402",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8402",
+      "issues": [
+        {
+          "issueKey": "civics_education",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: amends Sec. 2233 of the Elementary and Secondary Education Act to prioritize civics learning and teaching, including at high-need schools, with hands-on civic engagement and Constitution history activities. A yea expands civics education, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8402ih/html/BILLS-119hr8402ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2841",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2841",
+      "issues": [
+        {
+          "issueKey": "civics_education",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: American History and Civics Education national activities must include hands-on civic engagement and programs on the history and principles of the Constitution, including the Bill of Rights. A yea expands civics education, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2841is/html/BILLS-119s2841is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10786",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10786",
+      "issues": [
+        {
+          "issueKey": "civics_education",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: a college must require, as a condition of graduation, that a student who is a U.S. citizen by birth pass the U.S. naturalization civics test, proctored and without books or notes. A yea requires civics knowledge for a degree, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10786ih/html/BILLS-119hr10786ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 6571",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6571",
+      "issues": [
+        {
+          "issueKey": "ai_content_labels",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: a Federal official may not publish content made or changed with generative AI unless it carries a clear disclaimer saying so and how it was made. A yea requires the label, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6571ih/html/BILLS-119hr6571ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9578",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9578",
+      "issues": [
+        {
+          "issueKey": "ai_content_labels",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: a person who owns or controls AI-generated content must label it as AI-generated in its metadata or by other technical means, enforced by the Federal Trade Commission. A yea requires the label, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9578ih/html/BILLS-119hr9578ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 139",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/139",
+      "issues": [
+        {
+          "issueKey": "daylight_saving_time",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text and CRS summary: makes daylight saving time the new, permanent standard time; states with areas that are exempt may choose the standard time for those areas. A yea makes daylight saving time permanent, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr139ih/html/BILLS-119hr139ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8897",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8897",
+      "issues": [
+        {
+          "issueKey": "travel_tourism",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: the TSA must run a two-year pilot at five or more airports with alternative screening lanes for passengers traveling with children 12 and under, to ease family travel. A yea eases travel, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8897ih/html/BILLS-119hr8897ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 195",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/195",
+      "issues": [
+        {
+          "issueKey": "travel_tourism",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: adds music tourism to the Commerce Department's travel and tourism duties, to identify and promote music tourism sites and events at home and from abroad. A yea promotes tourism, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s195is/html/BILLS-119s195is.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {
