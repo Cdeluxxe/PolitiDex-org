@@ -3121,12 +3121,30 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Immigration"
   ]
  },
+ // ══ Identity-only office correction — Attorney General changeover, Dec 2026 ═══
+ // Pam Bondi was fired as U.S. Attorney General on Apr. 2, 2026 (CNN,
+ // "Trump fires Pam Bondi as attorney general", Apr. 2, 2026; Reuters and CBS
+ // reported the same day). Deputy Attorney General Todd Blanche then served as
+ // Acting Attorney General; the Department of Justice biography lists Bondi as
+ // "87th Attorney General, 2025 - 2026" and says "On February 5, 2025,
+ // President Donald J. Trump appointed Bondi as the 87th Attorney General"
+ // (justice.gov/ag/bio/attorney-general-pamela-bondi). termEnd is April 2026,
+ // the month she left.
+ //
+ // Same move as mullin, graham, gomez and dunleavy: THIS IS NOT A MERGE AND NOT
+ // A DELETION. Only the identity fields below move: `office` gains "Former",
+ // which is what _pdxOfficeStatusFromText() reads to drop the incumbent chip,
+ // and termStart/termEnd give the tenure pill its dates and make
+ // _homeIsOfficeholder() false. The pid, the score, the issue chips, every
+ // stance row and every attributed vote are untouched.
  "bondi": {
   "name": "Pam Bondi",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Pam_Bondi_official_portrait_%28cropped%29%282%29.jpg/500px-Pam_Bondi_official_portrait_%28cropped%29%282%29.jpg",
-  "office": "U.S. Attorney General",
+  "office": "Former U.S. Attorney General",
   "state": "Florida",
   "party": "R",
+  "termStart": "2025-02-05",
+  "termEnd": "2026-04",
   "score": 57,
   "kept": 0,
   "broken": 0,
@@ -3138,6 +3156,30 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Drug Cartels",
    "Justice Dept"
   ]
+ },
+ // ══ New profile — Attorney General changeover, Dec 2026 ═══════════════════════
+ // Todd Blanche is the sitting Attorney General. The Department of Justice
+ // biography (justice.gov/ag/staff-profile/meet-attorney-general, read
+ // Dec. 11, 2026): "The Honorable Todd Blanche is the 88th Attorney General of
+ // the United States." "He later served as Acting Attorney General and, on
+ // August 10, 2026, was sworn in as Attorney General." Dates of Service:
+ // "2026 - Present". The White House cabinet page lists him as "Attorney
+ // General". Identity row only: no score, no stances. Neither official bio
+ // gives a home state or party, so both are left blank; an empty state reads
+ // as "National" in the browse tree (_getBrowseLocation).
+ "todd_blanche": {
+  "name": "Todd Blanche",
+  "photo": "https://www.justice.gov/sites/default/files/styles/staff_profile_portrait_300h/public/2026-08/270810%20OAG%20AG%20Todd%20Blanche%20Official%20Portrait-08-RMB_0310.jpg?itok=F2_uV7HX",
+  "office": "U.S. Attorney General",
+  "state": "",
+  "party": "",
+  "termStart": "2026-08-10",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "⚖️",
+  "issues": []
  },
  "noem": {
   "name": "Kristi Noem",

@@ -254,8 +254,17 @@ section("4 · nothing else moved: every sitting member and every Utah batch");
     .replace(/\n \/\/ ══ Identity-only office correction — Alaska governor changeover, Dec 2026 ═+\n \/\/ Jonathan Kreiss-Tomkins took office[\s\S]*?no House record is relabeled here\.\n/, "\n")
     .replace(/"dunleavy":\s*\{[\s\S]*?\n \},/, '"dunleavy":{/*known-ak-governor-changeover*/},')
     .replace(/"jonathan_tomkins":\s*\{[\s\S]*?\n \},/, '"jonathan_tomkins":{/*known-ak-governor-changeover*/},'));
-  if (h != null && h.indexOf(BANNER) < 0) eq(blankAkGov(h), blankAkGov(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
-  else if (h != null) eq(blankAkGov(carveDeclaredAdmissions(h)), blankAkGov(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates, the Gomez resignation and the Alaska governor changeover");
+  // Attorney General changeover, Dec. 2026: Pam Bondi (outside any declared
+  // batch) became Former U.S. Attorney General, and Todd Blanche
+  // (todd_blanche) was added as the sitting U.S. Attorney General. Blank
+  // Bondi's identity row and its comment, and drop the new Blanche comment
+  // and row, on both sides.
+  const blankAg = (s) => blankAkGov(String(s)
+    .replace(/\n \/\/ ══ Identity-only office correction — Attorney General changeover, Dec 2026 ═+\n \/\/ Pam Bondi was fired[\s\S]*?attributed vote are untouched\.\n/, "\n")
+    .replace(/"bondi":\s*\{[\s\S]*?\n \},/, '"bondi":{/*known-ag-changeover*/},')
+    .replace(/\n \/\/ ══ New profile — Attorney General changeover, Dec 2026 ═+[\s\S]*?_getBrowseLocation\)\.\n "todd_blanche": \{[\s\S]*?\n \},/, ""));
+  if (h != null && h.indexOf(BANNER) < 0) eq(blankAg(h), blankAg(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
+  else if (h != null) eq(blankAg(carveDeclaredAdmissions(h)), blankAg(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates, the Gomez resignation, the Alaska governor changeover and the Attorney General changeover");
   else passed++;
   for (const d of DECLARED_ADMISSIONS.filter((x) => x.banner !== BANNER && /utah|davis/i.test(x.wave + x.banner))) {
     ok(d.pids.every((p) => RO[p] && JSON.stringify(RO[p]) === JSON.stringify(BASE[p])), `${d.wave}: every Utah row unchanged`);
