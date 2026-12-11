@@ -30,7 +30,12 @@ assert.deepEqual(sides("H.R. 7567", "cannabis_reform"), ["yea_opposes"]);
 assert.deepEqual(sides("H.R. 8595", "pandemic_preparedness"), ["yea_opposes", "yea_supports"]);
 for (const n of ["H.R. 7148", "H.R. 7567", "H.R. 3838", "H.R. 8595"]) assert.ok(!tags["119|" + n], `${n} has no tag-only topics`);
 // Owner ruling (Dec 10, 2026): H.R. 8595 Secs. 7047(a) and 7048(j) are scored Supports on russia_sanctions (no longer tag-only).
-// H.R. 7148 has Sec. 7047(a) but not the Sec. 7048(j) multilateral procurement bar, so it gets no russia_sanctions row.
+// H.R. 7148: owner follow-up ruling (Dec 10, 2026) scores it Supports on russia_sanctions from Sec. 7047(a) alone, in migration 001008.
+const sql8 = R("netlify/database/migrations/20270101001008_vr_hr7148_russia_sanctions.sql");
+assert.ok(/INSERT INTO vr_measure_issues[\s\S]*?VALUES \(m_id, 'russia_sanctions', 20, false, 'yea_supports'/.test(sql8) && /Sec\. 7047\(a\)/.test(sql8) && /number = 'H\.R\. 7148'/.test(sql8), "001008 scores H.R. 7148 russia_sanctions Supports from Sec. 7047(a)");
+assert.ok(seed.find((m) => m.congress === 119 && m.number === "H.R. 7148").issues.some((i) => i.issueKey === "russia_sanctions" && i.supportMeaning === "yea_supports"), "7148 russia_sanctions mirrored in the seed");
+assert.ok(cons.includes("'H.R. 7148|119|russia_sanctions'"), "7148 russia_sanctions has an effect line");
+assert.ok(!/DELETE|UPDATE |vr_positions|vr_roll/i.test(sql8.replace(/^--.*$/gm, "")), "001008 only adds rows");
 assert.deepEqual(sides("H.R. 8595", "russia_sanctions"), ["yea_supports"]);
 assert.deepEqual(sides("H.R. 7148", "russia_sanctions"), []);
 assert.deepEqual(sides("H.R. 8595", "ukraine_policy"), ["yea_supports"]);
