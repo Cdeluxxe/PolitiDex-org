@@ -223,6 +223,11 @@ const AGENCY_NAMES: RegExp[] = [
   // FOIA-style privacy exemptions and "consistent with privacy laws" lines.
   /\b(?:clearly )?unwarranted invasion of (?:personal )?privacy\b|\bconsistent with (?:applicable )?(?:Federal )?privacy (?:and security )?(?:laws?|regulations?|requirements|protections)\b|\bHIPAA privacy(?: and security)?(?: rules?| regulations?)?\b|\bPrivacy Act of 1974\b/gi,
   /\bElectoral College\b/g,
+  // Batch-1 borderline picks approved by Colt: a retirement account that is
+  // "in addition to" Social Security does not change Social Security, and a
+  // hearing on a Fed Chair removal is not congressional oversight of an agency.
+  /\bRelationship to Social Security\b|\bin addition to (?:the )?(?:benefits|payments) payable under (?:title II of )?the Social Security\b/gi,
+  /\bCongressional Oversight Not later than \d+ days after the President issues a statement\b[^.]{0,200}\bjustification for removal of the Chair\b/gi,
   // Batch 15 name and list strips.
   /\bperform work requirements and duties\b|\bForeign Aid Transparency and Accountability Act\b|\bfood security, (?:food safety, biosecurity|biosecurity, food safety)\b|\bDistrict of Columbia Court Reform and Criminal Procedure Act\b|\bofficial duty station of the Chief Justice of the United States, the Justices of the Supreme Court\b/gi,
   // Batch 14 name and list strips.
