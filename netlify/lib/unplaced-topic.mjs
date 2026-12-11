@@ -303,8 +303,9 @@ export function suggestFit(details = {}, { vocab = {}, categoryOf = coreCategori
     if (score > 0 && (!best || score > best.score)) best = { key: k.key, score, hits, nameHit };
   }
   const strong = best && best.score >= 5 && (best.hits >= 2 || best.nameHit);
-  if (strong && categoryOf[best.key]) return { family: categoryOf[best.key], maybe_key: best.key, basis: "existing_key" };
   const hinted = tokens.map((t) => HINT_FAMILY.get(t)).find(Boolean);
+  // One shared word is a weak match: when a word hint names a family, trust the hint over a one-word key match.
+  if (strong && categoryOf[best.key] && !(best.hits === 1 && hinted && hinted !== categoryOf[best.key])) return { family: categoryOf[best.key], maybe_key: best.key, basis: "existing_key" };
   if (hinted) return { family: hinted, maybe_key: null, basis: "word_hint" };
   if (details.family) return { family: details.family, maybe_key: details.nearest_key || null, basis: "logged" };
   return null;
