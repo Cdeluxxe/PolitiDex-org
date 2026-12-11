@@ -14255,7 +14255,16 @@
       did: 'Exempted farm equipment from the Clean Air Act’s nonroad engine emission standards, out of the farm bill. Agreed to 215-213 on 2026-02-11.',
       why: 'The chip covers rules that cut emissions and their repeal, and carving a class of engines out of the standard that limits what they may emit is that repeal for those engines. A yea moves against the chip’s direction.',
       more: 'Read at SEC. 12422 of the engrossed text (BILLS-119hr7567eh), which exempts equipment used in agricultural operations from standards set under section 213 of the Clean Air Act. Two readings were declined. An agriculture reading was declined because that chip carries no argued-out written scope to state a boundary from, and inventing one to take this row is what vocab rule 5 forbids. A regulation reading was declined because a single-sector exemption is not a rule about the size of the regulatory state. The two-vote margin is the narrowest in the wave: 215-213 on roll 119/2/152, which means this act separates members that a wider vote would have merged.'
-    }
+    },
+    // ── Batch 1B (Dec 2026): did entries so the two new effect lines on these pairs are allowed ──
+    'H.R. 8595|119|america_first_fp': {
+      did: 'Would cut off U.S. foreign aid funds to the UN Relief and Works Agency and bar or restrict other UN funding.',
+      why: 'Sec. 7048 bars funds for UNRWA and limits other UN contributions, which is the foreign aid and commitments this chip reads, so a yea counts as support.'
+    },
+    'H.R. 3838|119|israel_support': {
+      did: 'Would extend the U.S. war reserve stockpile for Israel and joint defense programs.',
+      why: 'Secs. 1211-1217 extend U.S.-Israel defense cooperation, which is the backing for Israel this chip reads, so a yea counts as support.'
+    },
   };
   // Fails closed in three places, on purpose: a position (no congress, no ballot), a
   // missing number, and a missing or non-numeric congress all return null and leave
@@ -19238,6 +19247,130 @@
       "Would renew farm commodity programs, dairy support and crop insurance through fiscal year 2031.",
     'H.R. 1|119|farm_programs':
       "Raised farm reference prices and crop insurance support, and extended Dairy Margin Coverage.",
+    // Big-bill deep mapping, batch 1B (119th). Lines are from each bill's own sections (GovInfo
+    // BILLS-119hr7148enr, -7567eh, -8595eh, -3838eh).
+    'H.R. 7148|119|military_pay_families':
+      "Funded military pay, allowances and moves for fiscal year 2026.",
+    'H.R. 7148|119|taiwan_support':
+      "Set aside $1 billion for Taiwan security cooperation.",
+    'H.R. 7148|119|child_care':
+      "Funded the child care block grant and Head Start for fiscal year 2026.",
+    'H.R. 7148|119|public_schools':
+      "Funded Title I grants to public school districts for the 2026-27 school year.",
+    'H.R. 7148|119|opioid_crisis':
+      "Funded substance use treatment, including State Opioid Response grants.",
+    'H.R. 7148|119|homeless':
+      "Funded $4.4 billion in homeless assistance grants.",
+    'H.R. 7148|119|free_speech':
+      "Barred the IRS from targeting people or groups for their speech or beliefs.",
+    'H.R. 7148|119|israel_military_aid':
+      "Provided $3.3 billion in military financing grants for Israel.",
+    'H.R. 7148|119|china_policy':
+      "Funded the Indo-Pacific Strategy and a fund to counter China's influence.",
+    'H.R. 7148|119|ukraine_policy':
+      "Barred aid to governments that back the annexation of Crimea and barred recognizing Russian rule there.",
+    'H.R. 7148|119|disaster_resilience':
+      "Extended the National Flood Insurance Program through September 2026.",
+    'H.R. 7148|119|cybersecurity':
+      "Extended cyber threat information sharing and state and local cybersecurity grants.",
+    'H.R. 7148|119|e_verify':
+      "Extended the E-Verify program through September 2026.",
+    'H.R. 7148|119|immig_legal':
+      "Extended religious worker visas and allowed extra H-2B seasonal work visas.",
+    'H.R. 7148|119|medicaid':
+      "Let working adults with disabilities 65 and older buy into Medicaid.",
+    'H.R. 7148|119|medicare':
+      "Extended Medicare telehealth flexibilities through 2027 and other Medicare programs.",
+    'H.R. 7148|119|family_support':
+      "Extended Temporary Assistance for Needy Families through 2026.",
+    'H.R. 7148|119|pandemic_preparedness':
+      "Extended national health security programs through December 2026.",
+    'H.R. 8595|119|proof_of_citizenship':
+      "Would require documentary proof of U.S. citizenship to register to vote in federal elections.",
+    'H.R. 8595|119|israel_military_aid':
+      "Would provide $3.3 billion in military financing grants for Israel.",
+    'H.R. 8595|119|china_policy':
+      "Would fund the Indo-Pacific Strategy and $400 million to counter China's influence.",
+    'H.R. 8595|119|taiwan_support':
+      "Would fund the American Institute in Taiwan and bar maps that wrongly show Taiwan's territory.",
+    'H.R. 8595|119|climate_action':
+      "Would bar funding for international climate funds and the Paris Agreement.",
+    'H.R. 8595|119|end_dei':
+      "Would bar State Department funds for DEI programs.",
+    'H.R. 8595|119|immig_fentanyl':
+      "Would provide at least $175 million to stop fentanyl coming into the U.S.",
+    'H.R. 8595|119|america_first_fp':
+      "Would cut off U.S. foreign aid funds to the UN Relief and Works Agency and bar or restrict other UN funding.",
+    'H.R. 8595|119|pandemic_preparedness':
+      "Would fund global outbreak response but bar funds for the WHO pandemic accord.",
+    'H.R. 8595|119|ukraine_policy':
+      "Would bar aid to governments that back the annexation of Crimea and bar recognizing Russian rule there.",
+    'H.R. 8595|119|russia_sanctions':
+      "Would bar aid to Russia's central government and bar funds for buying Russian goods through multilateral groups.",
+    'H.R. 7567|119|snap_benefits':
+      "Would make SNAP online grocery buying permanent.",
+    'H.R. 7567|119|broadband':
+      "Would update and continue rural broadband loans and grants.",
+    'H.R. 7567|119|child_care':
+      "Would set up an initiative to expand child care in rural areas.",
+    'H.R. 7567|119|health_rural':
+      "Would support rural telemedicine and help rural health facilities refinance debt.",
+    'H.R. 7567|119|infrastructure':
+      "Would extend rural water and wastewater grants through 2031.",
+    'H.R. 7567|119|permitting_reform':
+      "Would skip full environmental reviews for hazard tree removal and power line clearing in national forests.",
+    'H.R. 7567|119|disaster_resilience':
+      "Would extend wildfire mitigation work and fund hazardous fuel reduction.",
+    'H.R. 7567|119|gov_regulation':
+      "Would exempt farm tractors and equipment from federal engine emission standards.",
+    'H.R. 7567|119|states_federal_power':
+      "Would bar states from setting rules on how livestock raised in other states are kept.",
+    'H.R. 7567|119|foreign_farmland_ownership':
+      "Would bar foreign adversaries from buying U.S. farmland and tighten reporting.",
+    'H.R. 7567|119|climate_action':
+      "Would continue farm renewable energy aid but limit USDA farm solar funding and exempt farm equipment from engine rules.",
+    'H.R. 7567|119|cannabis_reform':
+      "Would tighten the hemp THC limit by counting total THC, including THCA.",
+    'H.R. 7567|119|pesticide_rules':
+      "Would add endangered species steps to pesticide reviews but push the review deadline to 2031.",
+    'H.R. 3838|119|military_pay_families':
+      "Would raise the family separation allowance to $400 a month and widen the basic needs allowance.",
+    'H.R. 3838|119|child_care':
+      "Would raise child care payments in high-cost areas and extend in-home child care help for military families.",
+    'H.R. 3838|119|end_dei':
+      "Would end diversity, equity and inclusion programs at the Defense Department.",
+    'H.R. 3838|119|lgbtq_rights':
+      "Would bar TRICARE coverage of gender transition care and remove gender identity questions from Defense Department forms.",
+    'H.R. 3838|119|trans_athletes':
+      "Would bar male cadets from women's sports at the service academies.",
+    'H.R. 3838|119|medical_freedom':
+      "Would bar a new COVID-19 vaccine mandate for service members.",
+    'H.R. 3838|119|union_rights':
+      "Would block the Defense Department from carrying out the order that ended union bargaining for many civilian workers.",
+    'H.R. 3838|119|ev_mandates':
+      "Would end the Defense Department's preference for electric and hybrid vehicles.",
+    'H.R. 3838|119|nuclear_power':
+      "Would push advanced nuclear power for military bases, including small reactors.",
+    'H.R. 3838|119|border_security':
+      "Would let the Defense Department sign contracts to help secure the southern border.",
+    'H.R. 3838|119|tough_on_crime':
+      "Would raise penalties for unlawfully entering military property.",
+    'H.R. 3838|119|gun_rights':
+      "Would let surplus military pistols be sold to the public through the Civilian Marksmanship Program.",
+    'H.R. 3838|119|israel_support':
+      "Would extend the U.S. war reserve stockpile for Israel and joint defense programs.",
+    'H.R. 3838|119|taiwan_support':
+      "Would make up to $1 billion available for Taiwan security cooperation.",
+    'H.R. 3838|119|ukraine_aid':
+      "Would authorize $300 million a year for Ukraine security assistance through 2027.",
+    'H.R. 3838|119|china_policy':
+      "Would bar the Defense Department from buying technology from Chinese-controlled companies.",
+    'H.R. 3838|119|cybersecurity':
+      "Would write cyber education centers into law and tighten telecom contract cyber rules.",
+    'H.R. 3838|119|military_cyber_ai':
+      "Would expand military cyber force reviews and set rules for military AI.",
+    'H.R. 3838|119|nuclear_weapons':
+      "Would fund the nuclear weapons complex and require a plan to modernize it.",
     // Big-bill deep mapping, batch 1A (119th). Lines are from each bill's own sections (GovInfo
     // BILLS-119hr8800eh, BILLS-119s2296es).
     'H.R. 8800|119|military_pay_families':
