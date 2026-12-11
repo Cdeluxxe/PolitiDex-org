@@ -19115,6 +19115,46 @@
       "Would have the Treasury testify to Congress each year on the CDFI Fund when committee chairs ask.",
     'H.R. 7757|119|ai_regulation':
       "Would bar AI chatbots from falsely claiming to be licensed professionals and require disclosures and safety policies.",
+    // Big-bill deep mapping, batch 3 (enacted laws). Lines are from each bill's own sections (GovInfo
+    // BILLS-118hr3746enr, -118hr7888enr, -117s2938enr, -117hr5376enr, -118hr815enr).
+    'H.R. 3746|118|safety_net_work_requirements':
+      "Set the SNAP work rule age cutoff at 51, 53 and then 55 over three years and exempted homeless people, veterans and former foster youth.",
+    'H.R. 3746|118|student_debt_college_access':
+      "Ended the student loan payment pause 60 days after June 30, 2023 and barred another extension without a new law.",
+    'H.R. 3746|118|irs_funding':
+      "Took back about $1.4 billion of the IRS funding that the Inflation Reduction Act had provided.",
+    'H.R. 7888|118|immig_fentanyl':
+      "Added international drug production, distribution and financing to what counts as foreign intelligence under FISA.",
+    'H.R. 7888|118|border_security':
+      "Required Section 702 procedures to let agencies vet non-U.S. persons being processed for travel to the United States.",
+    'S. 2938|117|tough_on_crime':
+      "Made straw purchasing and trafficking of guns federal crimes, with up to 15 years in prison and up to 25 in the gravest cases.",
+    'S. 2938|117|back_police':
+      "Added $1.4 billion for state and local law enforcement grants and $100 million for COPS school-violence grants.",
+    'H.R. 5376|117|corporate_tax_rate':
+      "Set a 15% minimum tax on the reported profits of corporations averaging over $1 billion a year.",
+    'H.R. 5376|117|medicare':
+      "Capped yearly Part D out-of-pocket costs at $2,000 from 2025, covered adult vaccines and widened Part D low-income help.",
+    'H.R. 5376|117|nuclear_power':
+      "Created a tax credit for electricity from existing zero-emission nuclear plants and funded high-assay low-enriched uranium supply.",
+    'H.R. 5376|117|disaster_resilience':
+      "Funded $1.8 billion for wildfire fuels reduction, $2.6 billion for coastal resilience and $4 billion for drought mitigation.",
+    'H.R. 5376|117|water':
+      "Funded $4 billion in grants for voluntary cuts in water use and conservation projects in drought states, led by the Colorado River Basin.",
+    'H.R. 5376|117|water_storage':
+      "Funded $550 million for projects that bring reliable domestic water supplies to disadvantaged communities.",
+    'H.R. 5376|117|lands_preserve':
+      "Funded $500 million for conservation and restoration on park and BLM lands and $200 million for park repairs.",
+    'H.R. 5376|117|rural_ag':
+      "Funded $3.1 billion in relief for distressed Farm Service Agency borrowers whose farm operations are at financial risk.",
+    'H.R. 815|118|israel_military_aid':
+      "Funded $5.2 billion for Israeli missile defense (Iron Dome, David’s Sling, Iron Beam) and $3.5 billion in military financing.",
+    'H.R. 815|118|usaid_foreign_aid':
+      "Funded about $9.2 billion in humanitarian aid, including emergency food and shelter.",
+    'H.R. 815|118|china_policy':
+      "Funded $1.9 billion for Taiwan, $2.2 billion for submarines and $2 billion in Indo-Pacific military financing.",
+    'H.R. 815|118|privacy_rights':
+      "Barred data brokers from selling Americans’ sensitive personal data to foreign adversary countries or companies they control.",
     'H.R. 8595|119|pro_life':
       'Would keep the bar on U.S. development funds paying for abortion as a method of family planning; the House passed it 217-209.',
     'H.R. 1181|119|privacy_rights':
