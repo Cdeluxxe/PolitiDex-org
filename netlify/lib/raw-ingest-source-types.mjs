@@ -796,6 +796,53 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://hannahforgovernor.com/education/", found_on: "https://hannahforgovernor.com/" },
   { politician_id: "hannah_pingree", topic: "cost_living", source_type: "campaign issues page",
     url: "https://hannahforgovernor.com/economic-development/", found_on: "https://hannahforgovernor.com/" },
+  // ── 2026-12-11 audit fix: bio / issue pages for focus-list people with zero live cards ──
+  // The overnight coverage audit found 39 Group B people with zero stance cards; their only page was a
+  // generic newsroom or agency homepage. These are each person's own official bio / priorities page (.gov),
+  // or their own campaign About / priorities page. Every URL below answered HTTP 200 with the person's real
+  // bio or issue text to a plain curl (default user agent, no spoofing) on 2026-12-11. They ADD to the
+  // existing pages (the generated pool pages are left alone). `box_blocked`: answered 403 to plain curl from
+  // the box; listed anyway because the crawler has its own honest user agent, and a failed pull only logs.
+  // Left out on purpose (see the PR): Ramaswamy's /meet-vivek/ and Mamdani's campaign home (200 to plain curl, but 403 to the crawler's own user agent in a local dry run), pages that 403 from the box (Hegseth, Duffy, Lutnick, Patel, McMahon,
+  // Beshear, Lee, Kelly, Ayotte, Mamdani's nyc.gov, El-Sayed, Jolly), and people whose office changed.
+  { politician_id: "vance", topic: "cost_living", source_type: "official White House bio page (Vice President)",
+    url: "https://www.whitehouse.gov/administration/jd-vance/", found_on: "https://www.whitehouse.gov/administration/" },
+  { politician_id: "bessent", topic: "cost_living", source_type: "official Treasury bio page (Secretary)",
+    url: "https://home.treasury.gov/about/general-information/officials/scott-bessent", found_on: "https://home.treasury.gov/about/general-information/officials" },
+  { politician_id: "mehmet_oz", topic: "cost_living", source_type: "official CMS Administrator bio page",
+    url: "https://www.cms.gov/about-cms/who-we-are/leadership", found_on: "https://www.cms.gov/about-cms" },
+  { politician_id: "jerome_powell", topic: "cost_living", source_type: "official Federal Reserve Board bio page (Chair)",
+    url: "https://www.federalreserve.gov/aboutthefed/bios/board/powell.htm", found_on: "https://www.federalreserve.gov/aboutthefed/bios/board/default.htm" },
+  { politician_id: "kim_reynolds", topic: "cost_living", source_type: "official governor bio page (Meet the Governor)",
+    url: "https://governor.iowa.gov/meet-governor-kim-reynolds", found_on: "https://governor.iowa.gov/" },
+  { politician_id: "josh_shapiro", topic: "cost_living", source_type: "official governor bio page",
+    url: "https://www.pa.gov/governor/about/governor-josh-shapiro", found_on: "https://www.pa.gov/governor/about" },
+  { politician_id: "tim_walz", topic: "cost_living", source_type: "official governor About page",
+    url: "https://mn.gov/governor/about/", found_on: "https://mn.gov/governor/" },
+  { politician_id: "mikie_sherrill", topic: "cost_living", source_type: "official governor About page",
+    url: "https://www.nj.gov/governor/admin/about/", found_on: "https://www.nj.gov/governor/" },
+  { politician_id: "mikie_sherrill", topic: "cost_living", source_type: "official governor priorities page",
+    url: "https://www.nj.gov/governor/action/priorities/", found_on: "https://www.nj.gov/governor/" },
+  { politician_id: "jb_pritzker", topic: "cost_living", source_type: "official governor bio page (The Governor)",
+    url: "https://gov.illinois.gov/about/the-governor.html", found_on: "https://gov.illinois.gov/" },
+  { politician_id: "xavier_becerra", topic: "cost_living", source_type: "campaign bio page (Meet Xavier Becerra)",
+    url: "https://www.xavierbecerra2026.com/bio/", found_on: "https://www.xavierbecerra2026.com/" },
+  { politician_id: "jocelyn_benson", topic: "cost_living", source_type: "campaign homepage (governor)",
+    url: "https://www.jocelynbenson.com/", found_on: "web search for her campaign site; the page names Jocelyn Benson" },
+  { politician_id: "peggy_flanagan", topic: "cost_living", source_type: "campaign priorities page",
+    url: "https://peggyflanagan.com/priorities/", found_on: "https://peggyflanagan.com/" },
+  { politician_id: "victoria_broderick", topic: "cost_living", source_type: "campaign About page (meet Victoria Broderick)",
+    url: "https://www.victoria4tennessee.org/about", found_on: "https://www.victoria4tennessee.org/" },
+  { politician_id: "tina_kotek", topic: "cost_living", source_type: "official governor bio page (Meet the Governor)",
+    url: "https://www.oregon.gov/gov/pages/meet-the-governor.aspx", found_on: "https://www.oregon.gov/gov/" },
+  { politician_id: "tina_kotek", topic: "cost_living", source_type: "official governor priorities page",
+    url: "https://www.oregon.gov/gov/Pages/priorities.aspx", found_on: "https://www.oregon.gov/gov/" },
+  { politician_id: "ratcliffe", topic: "cost_living", source_type: "official CIA Director page",
+    url: "https://www.cia.gov/about/director-of-cia/", found_on: "https://www.cia.gov/" },
+  { politician_id: "trump", topic: "cost_living", source_type: "official White House bio page (President)",
+    url: "https://www.whitehouse.gov/administration/donald-j-trump/", found_on: "https://www.whitehouse.gov/administration/" },
+  { politician_id: "rubio", topic: "cost_living", source_type: "official State Department bio page (Secretary of State)",
+    url: "https://www.state.gov/biographies/marco-rubio/", found_on: "https://www.state.gov/secretary/", box_blocked: true },
 ];
 
 // Third pass (2026-12-05): the 11 focus-list people who still had no documented stance

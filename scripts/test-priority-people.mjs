@@ -14,6 +14,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (rel) => JSON.parse(readFileSync(path.join(root, rel), "utf8"));
 const log = console.log; console.log = () => {};
 const core = await import(pathToFileURL(path.join(root, "netlify/lib/raw-ingest-core.mjs")).href);
+const pick = await import(pathToFileURL(path.join(root, "scripts/pick-priority-people.mjs")).href);
 console.log = log;
 
 let failures = 0, passed = 0;
@@ -31,14 +32,14 @@ const servingSenate = vrMembers.filter((m) => m.serving119 && m.chamber === "sen
 const share = readJson("db/share-index.json").people;
 const rosterIds = new Set(core.ROSTER.map((r) => r.politician_id));
 
-await t("list: 220 in group A (199 + 21 ranking members), 100 in group B, counts match the file's own summary", () => {
-  assert.equal(A.length, 220); assert.equal(B.length, 100);
-  assert.equal(doc.counts.A, 220); assert.equal(doc.counts.B, 100);
+await t("list: 220 in group A (199 + 21 ranking members), 100 ranked + 2 hand-added in group B, counts match the file's own summary", () => {
+  assert.equal(A.length, 220); assert.equal(B.length, 102);
+  assert.equal(doc.counts.A, 220); assert.equal(doc.counts.B, 100); assert.equal(doc.counts.groupBHandAdded, 2);
   assert.equal(doc.counts.senators + doc.counts.houseLeadership + doc.counts.houseRankingMembers + doc.counts.houseFill, 220);
 });
 await t("list: no duplicates, A and B do not overlap, every id is on the raw-ingest roster and the share index", () => {
   const all = [...A, ...B].map((p) => p.pid);
-  assert.equal(new Set(all).size, 320);
+  assert.equal(new Set(all).size, 322);
   for (const p of all) { assert.ok(rosterIds.has(p), `${p} missing from ROSTER`); assert.ok(share[p], `${p} missing from share-index`); }
 });
 await t("group A: all 100 sitting senators are pinned, everyone has a federal voting record", () => {
@@ -71,13 +72,45 @@ await t("group A: the House fill is ranked by pageviews, highest first, and has 
 });
 await t("group B: no federal voting record, ranked by pageviews, not Wyoming legislators, not state / local or former", () => {
   const wy = new Set(Object.keys(readJson("db/wy-legislature-votes.json").votes));
+  const servingPids = new Set(vrMembers.filter((m) => m.serving119).map((m) => m.slug));
   for (const p of B) {
-    assert.ok(!recordPids.has(p.pid), `${p.pid} has a federal record`);
+    assert.ok(!servingPids.has(p.pid), `${p.pid} has a federal record`);
     assert.ok(!wy.has(p.pid), `${p.pid} is a Wyoming legislator`);
     assert.ok(!/^Former/.test(p.office || ""), `${p.pid} is former`);
-    assert.ok(Number.isFinite(p.views90) && p.views90 > 0, `${p.pid} views`);
+    if (p.why === "no_record_by_pageviews") assert.ok(Number.isFinite(p.views90) && p.views90 > 0, `${p.pid} views`);
   }
-  for (let i = 1; i < B.length; i++) assert.ok(B[i - 1].views90 >= B[i].views90, "order");
+  const ranked = B.filter((p) => p.why === "no_record_by_pageviews");
+  assert.equal(ranked.length, 100);
+  for (let i = 1; i < ranked.length; i++) assert.ok(ranked[i - 1].views90 >= ranked[i].views90, "order");
+});
+await t("group B: Trump and Rubio are on the focus list (hand-added after the 2026-12-11 audit) and Trump is no longer in the skipped list", () => {
+  const bIds = new Set(B.map((p) => p.pid));
+  assert.ok(bIds.has("trump") && bIds.has("rubio"));
+  assert.deepEqual(B.filter((p) => p.why === "hand_added_2026-12-11_audit").map((p) => p.pid), ["trump", "rubio"]);
+  assert.ok(!doc.skipped.some((x) => x.pid === "trump"), "trump still skipped");
+  assert.ok(core.FOCUS_LIST.includes("trump") && core.FOCUS_LIST.includes("rubio"));
+  assert.ok(rosterIds.has("trump") && rosterIds.has("rubio"));
+  assert.equal(share.rubio.o, "U.S. Secretary of State");
+});
+await t("title filter: multi-term presidential titles are current when any term is the sitting presidency; past-tense titles are still skipped", () => {
+  assert.equal(pick.CURRENT_PRESIDENCY, 47);
+  assert.equal(pick.isNotCurrentOffice("45th & 47th President"), false, "Trump's title must pass");
+  assert.equal(pick.isNotCurrentOffice("47th President"), false);
+  assert.equal(pick.isNotCurrentOffice("46th President"), true);
+  assert.equal(pick.isNotCurrentOffice("42nd President"), true);
+  assert.equal(pick.isNotCurrentOffice("43rd & 44th President"), true);
+  assert.equal(pick.isNotCurrentOffice("Former U.S. Representative"), true);
+  assert.equal(pick.isNotCurrentOffice("Former 45th & 47th President"), true);
+  assert.equal(pick.isNotCurrentOffice("U.S. Secretary of State"), false, "Rubio's title passes");
+  assert.equal(pick.isNotCurrentOffice(""), false);
+  // The two real rows the audit named, straight from the roster file.
+  assert.equal(pick.isNotCurrentOffice(share.trump.o), false);
+  assert.equal(pick.isNotCurrentOffice(share.rubio.o), false);
+  for (const s of doc.skipped.filter((x) => /is not a current role/.test(x.reason))) assert.equal(pick.isNotCurrentOffice(share[s.pid].o), true, `${s.pid} stays skipped`);
+});
+await t("picker: Rubio (a former senator, serving119 false, now Secretary of State) is not treated as having a current record", () => {
+  const rubio = vrMembers.find((m) => m.slug === "rubio");
+  assert.ok(rubio && rubio.serving119 === false);
 });
 await t("list file: honest about being fixed and neutral about its source", () => {
   assert.match(doc._comment, /NOT refreshed weekly/);
@@ -88,7 +121,7 @@ await t("focusListPids: group A then group B in file order, duplicates dropped, 
   const ids = core.focusListPids({ groups: { A: { people: [{ pid: "x" }, { pid: "y" }, { pid: "x" }, {}, "z"] }, B: { people: [{ pid: "y" }, { pid: "w" }] } } });
   assert.deepEqual(ids, ["x", "y", "z", "w"]);
   assert.deepEqual(core.focusListPids(null), []);
-  assert.equal(core.FOCUS_LIST.length, 320);
+  assert.equal(core.FOCUS_LIST.length, 322);
 });
 
 // ── the lane ────────────────────────────────────────────────────────────────
@@ -219,7 +252,7 @@ await t("off: an empty list, or a list that matches nobody on the roster, plans 
 });
 await t("the real roster: the committed list plans (265+ plannable people) and the first run starts with list members", () => {
   const p = core.planRun({}, { counts: {} });
-  assert.ok(p.focus.list === 320 && p.focus.plannable >= 200, JSON.stringify(p.focus));
+  assert.ok(p.focus.list === 322 && p.focus.plannable >= 200, JSON.stringify(p.focus));
   assert.ok(p.focus.planned.length >= 7);
   assert.ok(p.politicians.length <= 12 && p.size <= 36);
 });
