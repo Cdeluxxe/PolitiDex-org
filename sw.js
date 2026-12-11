@@ -13143,7 +13143,18 @@
 //   and no location key moved. This bump does not change mapping, locker,
 //   scoring, or promotion rules.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v665';
+// v666 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v665. Batch 4 deep-maps
+//   H.R. 2670 and H.R. 5009 (NDAA), H.R. 1968 and H.R. 471 by section (#1573).
+//   Key sweep batch 2 adds 10 topic keys across 21 bills, including
+//   offshore_drilling, line_item_veto, civics_education, ai_content_labels,
+//   fisa_surveillance and daylight_saving_time (#1574). Those merges update
+//   consistency.js, bill-search-index.js, person-bills.json,
+//   bill-official.json and the share index. No new files are precached. The
+//   precache list, the runtime rules and the fingerprinting are unchanged,
+//   and no location key moved. This bump does not change mapping, locker,
+//   scoring, or promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v666';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
