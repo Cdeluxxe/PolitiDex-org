@@ -19310,6 +19310,17 @@
       "Would write the actions and savings of the Department of Government Efficiency (DOGE) into law.",
     'H.R. 2006|119|doge':
       "Would write the Department of Government Efficiency (DOGE) workforce executive order into law.",
+    // Key batch 11 (Dec 2026). Lines are from each bill's official text (GovInfo).
+    'H.R. 8884|119|disability_services':
+      'Would revive Social Security\'s disability-insurance work demonstration projects through 2030; the House passed it 232-188.',
+    'H.R. 4541|119|cancer_screening':
+      'Would extend the young women\'s breast health education program through 2031 and widen the national breast and cervical cancer screening program; the House passed it 394-6.',
+    'S. 240|119|tribal_water_rights':
+      'Changed the Crow Tribe water settlement so its funds go to a new account for the Tribe\'s water projects; became law Oct. 15, 2026.',
+    'S. 4890|119|tribal_water_rights':
+      'Would add yearly money to the Indian Water Rights Settlement Completion Fund to pay for current and new Tribal water settlements.',
+    'S. 283|119|illegal_fishing':
+      'Directs federal agencies to build a field test that shows where seafood came from, to fight illegal fishing and seafood fraud; became law Oct. 15, 2026.',
     // Key sweep batch 2 (Dec 2026). Lines are from each bill's official title, CRS summary or text (GovInfo).
     'H.R. 2848|119|offshore_drilling':
       'Would ban new oil and gas leasing in the Arctic Ocean.',

@@ -1213,6 +1213,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Amends title II of the Social Security Act to reauthorize demonstration authority for the disability insurance program; a yea keeps that Social Security program authority in place. Weighted below a full-strength mapping on purpose: this is program administration, not a vote on benefit levels."
+        },
+        {
+          "issueKey": "disability_services",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Passed-House text: Sec. 2(a)-(b) revives Social Security's disability insurance demonstration project authority through December 31, 2030 (projects end December 31, 2031), and Sec. 2(d) bars a project from lowering a participant's total income. A yea extends work-test programs for disability insurance recipients, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8884rfs/html/BILLS-119hr8884rfs.htm"
         }
       ]
     },
@@ -11781,6 +11789,74 @@
           "supportMeaning": "yea_supports",
           "rationale": "Introduced text: adds music tourism to the Commerce Department's travel and tourism duties, to identify and promote music tourism sites and events at home and from abroad. A yea promotes tourism, so it is scored Supports.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s195is/html/BILLS-119s195is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4541",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4541",
+      "issues": [
+        {
+          "issueKey": "cancer_screening",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Passed-House text: Sec. 102 extends the EARLY Act's young women's breast health education program through 2031, and Sec. 202 widens the National Breast and Cervical Cancer Early Detection Program to prevention, screening support and navigation, and better access to screening and diagnostic services. A yea extends and widens cancer screening programs, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4541rds/html/BILLS-119hr4541rds.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 240",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/240",
+      "issues": [
+        {
+          "issueKey": "tribal_water_rights",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacted text: Sec. 2 amends the Crow Tribe Water Rights Settlement Act of 2010, replacing the MR&I System with MR&I Projects and setting up an MR&I Projects Account in the Crow Settlement Fund (Sec. 2(b)-(c)) for the Tribe's water projects. A yea carries out the settlement, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s240enr/html/BILLS-119s240enr.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4890",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4890",
+      "issues": [
+        {
+          "issueKey": "tribal_water_rights",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: Sec. 2 adds two subaccounts to the Indian Water Rights Settlement Completion Fund (Sec. 70101 of the Infrastructure Investment and Jobs Act), with $45,000,000 deposited each year through 2035 in the first, to pay the United States' ongoing duties under named Tribal water rights settlements, and a second for new and continuing settlements. A yea funds Tribal water settlements, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4890is/html/BILLS-119s4890is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 283",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/283",
+      "issues": [
+        {
+          "issueKey": "illegal_fishing",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacted text: Sec. 2(b) directs NOAA and NIST, with Customs and Border Protection and the Coast Guard, to build a chemical-analysis method and field kit to find where seafood came from, to support enforcement against illegal, unreported or unregulated fishing and seafood fraud, starting with red snapper and tuna. A yea strengthens that enforcement, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s283enr/html/BILLS-119s283enr.htm"
         }
       ]
     }
