@@ -19156,6 +19156,50 @@
       "Funded $1.9 billion for Taiwan, $2.2 billion for submarines and $2 billion in Indo-Pacific military financing.",
     'H.R. 815|118|privacy_rights':
       "Barred data brokers from selling Americans’ sensitive personal data to foreign adversary countries or companies they control.",
+    // Big-bill deep mapping, batch 4. Lines are from each bill's own sections (GovInfo BILLS-118hr2670enr,
+    // -118hr5009enr, -119hr1968enr, -119hr471eh, -119hr11235ih).
+    'H.R. 2670|118|end_dei':
+      "Froze new DEI hiring at the Pentagon, capped DEI job pay at GS-10 and barred funds to endorse critical race theory in military training.",
+    'H.R. 2670|118|ukraine_aid':
+      "Extended the Ukraine Security Assistance Initiative through 2026 with $300 million a year for 2024 and 2025.",
+    'H.R. 2670|118|taiwan_support':
+      "Backed defense ties with Taiwan, added oversight of Taiwan security aid and set up military cybersecurity work with Taiwan.",
+    'H.R. 2670|118|nuclear_weapons':
+      "Started a nuclear-armed sea-launched cruise missile program and required 150 working Sentinel missile silos at each of three bases.",
+    'H.R. 2670|118|child_care':
+      "Raised the funding target for military child care to 115% of the earlier level.",
+    'H.R. 2670|118|military_pay_families':
+      "Gave reserve members up to 12 training periods of paid parental leave after a birth or adoption.",
+    'H.R. 2670|118|immig_fentanyl':
+      "Required a Pentagon strategy to counter fentanyl trafficking.",
+    'H.R. 5009|118|military_pay_families':
+      "Set new monthly basic pay tables for service members starting April 1, 2025.",
+    'H.R. 5009|118|child_care':
+      "Required competitive pay for military child care workers and cut center fees for their own kids.",
+    'H.R. 5009|118|end_dei':
+      "Froze new DEI hiring at the Pentagon and barred funds to endorse critical race theory in military training.",
+    'H.R. 5009|118|edu_parental':
+      "Required military-run schools to tell parents when a third grader is not reading at grade level.",
+    'H.R. 5009|118|taiwan_support':
+      "Created the Taiwan Security Cooperation Initiative to aid Taiwan's military and a joint trauma care program.",
+    'H.R. 5009|118|china_policy':
+      "Widened the public list of Chinese military companies operating in the U.S.",
+    'H.R. 5009|118|nuclear_weapons':
+      "Let the Air Force make B-52s nuclear-capable again and kept the sea-launched nuclear cruise missile and Sentinel programs moving.",
+    'H.R. 5009|118|military_cyber_ai':
+      "Started Pentagon projects to build and test military AI systems.",
+    'H.R. 1968|119|medicaid':
+      "Delayed the cuts to Medicaid payments for hospitals that serve many low-income patients.",
+    'H.R. 1968|119|healthcare':
+      "Extended community health center funding and Medicare telehealth from home through September 2025.",
+    'H.R. 471|119|judicial_check':
+      "Would limit when courts can block or set aside forest-thinning projects.",
+    'H.R. 471|119|lands_local':
+      "Would require joint wildfire work with any governor or tribe that asks within 90 days.",
+    'H.R. 11235|119|stock_trading_ban':
+      "Would bar members of Congress, the President, justices and their families from buying individual stocks; the House passed it 296-126.",
+    'H.R. 11235|119|gov_transparency':
+      "Would require public notice 7 to 14 days before a covered official sells a stock; the House passed it 296-126.",
     'H.R. 8595|119|pro_life':
       'Would keep the bar on U.S. development funds paying for abortion as a method of family planning; the House passed it 217-209.',
     'H.R. 1181|119|privacy_rights':

@@ -2204,6 +2204,62 @@
           "supportMeaning": "yea_supports",
           "rationale": "Title XII, Subtitle D of the enacted act is headed \"Matters Relating to Israel\" and runs eight sections: Sec. 1252 extends United States-Israel anti-tunnel cooperation, Sec. 1253 improves cooperation to counter unmanned aerial systems, Sec. 1254 modifies the authority for cooperation on directed energy capabilities, Sec. 1256 authorizes assistance to Israel for aerial refueling and Sec. 1257 sets the rules governing transfer of aerial refueling tankers to Israel. Sec. 1665 makes available not more than $80,000,000 to the Government of Israel to procure Iron Dome components, not more than $40,000,000 for the David's Sling Weapon System and not more than $80,000,000 for the Arrow 3 Upper Tier Interceptor Program, each through co-production in the United States. A yea enacts all of it and keeps the security aid and the joint weapons programs running; a nay blocks the bill that carries them. Weighted 40 rather than the 35 carried by the FY2022 and FY2026 NDAAs: this is the widest Israel subtitle of the three, eight sections plus a $200,000,000 co-production section.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr2670enr/html/BILLS-118hr2670enr.htm"
+        },
+        {
+          "issueKey": "end_dei",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 529B, 576, 1101. Sec. 529B bars new DEI positions and filling DEI vacancies at the Defense Department until a GAO study is done, Sec. 576 bars funds in the Act from being used to endorse critical race theory at Defense Department schools and in military training, and Sec. 1101 caps pay for civilian DEI jobs at the GS-10 level. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr2670enr/html/BILLS-118hr2670enr.htm"
+        },
+        {
+          "issueKey": "ukraine_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1241. Sec. 1241 extends the Ukraine Security Assistance Initiative to December 31, 2026 and authorizes $300,000,000 for it in each of fiscal years 2024 and 2025. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr2670enr/html/BILLS-118hr2670enr.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1307, 1308, 1518. Sec. 1307 states the sense of Congress on defense ties with Taiwan, Sec. 1308 adds oversight of the Taiwan Enhanced Resilience Act security programs, and Sec. 1518 directs the Defense Department to seek military cybersecurity cooperation with Taiwan. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr2670enr/html/BILLS-118hr2670enr.htm"
+        },
+        {
+          "issueKey": "nuclear_weapons",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1640, 1641; Div. C, Sec. 3101. Sec. 1640 requires a program to develop a nuclear-armed, sea-launched cruise missile, Sec. 1641 requires at least 150 operable Sentinel missile silos at each of three bases, and Sec. 3101 authorizes funds for the National Nuclear Security Administration. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr2670enr/html/BILLS-118hr2670enr.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 582. Sec. 582 raises the target funding level for military child care to not less than 115 percent of the level set in 10 U.S.C. 1791. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr2670enr/html/BILLS-118hr2670enr.htm"
+        },
+        {
+          "issueKey": "military_pay_families",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 601. Sec. 601 gives members of certain reserve components parental leave of up to 12 inactive-duty training periods in the year after a birth or adoption. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr2670enr/html/BILLS-118hr2670enr.htm"
+        },
+        {
+          "issueKey": "immig_fentanyl",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1013. Sec. 1013 requires the Defense Secretary to develop a strategy to address national security threats caused by fentanyl trafficking. Minor-level effect. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr2670enr/html/BILLS-118hr2670enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr2670.xml"
@@ -2227,6 +2283,70 @@
           "isPrimary": false,
           "supportMeaning": "yea_opposes",
           "rationale": "Sec. 708 bars TRICARE from covering treatment for gender dysphoria that could result in sterilization for dependents under 18. This is the provision behind the vote's party inversion — Clerk roll 500/2024 split Republican 200-16 in favour and Democratic 81-124 against, the only NDAA in this window a majority of one party opposed."
+        },
+        {
+          "issueKey": "military_pay_families",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 601. Sec. 601 sets new monthly basic pay rates for each pay grade of the uniformed services, effective April 1, 2025. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr5009enr/html/BILLS-118hr5009enr.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 583, 633. Sec. 583 requires competitive pay for civilian child care workers at military child development centers, and Sec. 633 requires reduced fees at those centers for the children of child care employees. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr5009enr/html/BILLS-118hr5009enr.htm"
+        },
+        {
+          "issueKey": "end_dei",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 559E, 1115. Sec. 1115 bars new DEI positions and filling DEI vacancies at the Defense Department until a GAO study is done, and Sec. 559E bars funds in the Act from being used to endorse critical race theory at Defense Department schools and in military training. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr5009enr/html/BILLS-118hr5009enr.htm"
+        },
+        {
+          "issueKey": "edu_parental",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 599B. Sec. 599B requires Defense Department elementary schools to notify parents when a student is not reading at grade level at the end of third grade. Minor-level effect. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr5009enr/html/BILLS-118hr5009enr.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1322, 1323. Sec. 1323 sets up the Taiwan Security Cooperation Initiative to give Taiwan's military and security forces assistance, and Sec. 1322 allows a joint military trauma care program with Taiwan. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr5009enr/html/BILLS-118hr5009enr.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1346. Sec. 1346 widens the public reporting of Chinese military companies operating in the United States, including a reason for each company added or removed. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr5009enr/html/BILLS-118hr5009enr.htm"
+        },
+        {
+          "issueKey": "nuclear_weapons",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1626, 1627, 1629; Div. C, Sec. 3101. Sec. 1626 lets the Air Force convert B-52 bombers back to carry nuclear weapons, Sec. 1627 updates the nuclear-armed sea-launched cruise missile program, Sec. 1629 sets oversight rules for the Sentinel missile program, and Sec. 3101 authorizes funds for the National Nuclear Security Administration. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr5009enr/html/BILLS-118hr5009enr.htm"
+        },
+        {
+          "issueKey": "military_cyber_ai",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1531, 1533, 1534. Sec. 1531 sets up an initiative to make military AI systems easier to use, Sec. 1533 covers budgeting for AI data, and Sec. 1534 evaluates AI-enabled systems. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr5009enr/html/BILLS-118hr5009enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr5009.xml"
@@ -11355,6 +11475,81 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3633eh/html/BILLS-119hr3633eh.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1968",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. B, Title II, Sec. 2401. Sec. 2401 delays the scheduled cuts to Medicaid payments for hospitals that serve many low-income patients (DSH payments), moving them out through 2028. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1968enr/html/BILLS-119hr1968enr.htm"
+        },
+        {
+          "issueKey": "healthcare",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. B, Title II, Secs. 2101, 2207. Sec. 2101 extends funding for community health centers, and Sec. 2207 extends Medicare telehealth flexibilities, including care from home, through September 30, 2025. This is the enacted text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1968enr/html/BILLS-119hr1968enr.htm"
+        }
+      ],
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1968"
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 471",
+      "issues": [
+        {
+          "issueKey": "judicial_check",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title I, Sec. 121. Sec. 121 bars a court from blocking a covered forest management action unless the plaintiff shows a likely win and the action poses a risk of substantial environmental harm, and it limits when a court may set such an action aside. This is the House-passed text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr471eh/html/BILLS-119hr471eh.htm"
+        },
+        {
+          "issueKey": "lands_local",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title I, Secs. 104, 114. Sec. 104 requires the Forest Service or Interior to sign a shared stewardship agreement within 90 days of a request from a governor or tribe to jointly cut wildfire risk, and Sec. 114 raises the sale size that local forest offices can approve from $10,000 to $55,000. This is the House-passed text. Batch 4 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr471eh/html/BILLS-119hr471eh.htm"
+        }
+      ],
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/471"
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11235",
+      "issues": [
+        {
+          "issueKey": "stock_trading_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 2 (new 5 U.S.C. 13152(a)). Sec. 2 adds 5 U.S.C. 13152(a), which bars members of Congress, the President, the Vice President, Supreme Court justices and their spouses and dependent children from buying covered investments, meaning stock in publicly traded companies and similar holdings. The House passed this text under suspension of the rules on December 9, 2026, 296-126 (Roll no. 346). Batch 4 mapping (Dec 2026); weights match H.R. 7008, the earlier Stop Insider Trading Act.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 2 (new 5 U.S.C. 13152(b)). Sec. 2 adds 5 U.S.C. 13152(b), which requires a public notice 7 to 14 days before a covered individual sells a covered investment, posted on a public website. The House passed this text under suspension of the rules on December 9, 2026, 296-126 (Roll no. 346). Batch 4 mapping (Dec 2026); weights match H.R. 7008, the earlier Stop Insider Trading Act.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm"
+        }
+      ],
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11235"
     }
   ],
   "_phase12_overlap_priority": {
