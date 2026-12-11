@@ -13113,7 +13113,21 @@
 //   are precached. This bump does not change mapping, locker, scoring, or
 //   promotion rules.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v663';
+// v664 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v663. Word vs Action now
+//   counts promises, positions and branding the same (1x), and the leftover
+//   Promise Receipts block is gone from the compare table (#1560, about.html,
+//   word-action.js, pdx-learn.js, like-dislike.js, consistency.js,
+//   compare-table.js, ballot-breakdown.js). The tracker no longer freezes on
+//   load (#1559, compare-hub.js, compare-table.js, consistency.js,
+//   voting-record.js). The property tax topic page shows prop_tax votes
+//   (#1561, door1-workspace.js, door1-workspace.css). Also picks up the
+//   earlier no-bump merges since v663: #1534, #1536, #1537, #1544, #1547,
+//   #1548, #1550, #1551, #1552, #1553, #1554, #1555 and #1558. No new files
+//   are precached. The precache list, the runtime rules and the
+//   fingerprinting are unchanged, and no location key moved. This bump does
+//   not change mapping, locker, scoring, or promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v664';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
