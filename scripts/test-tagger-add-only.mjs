@@ -1,4 +1,5 @@
-// Add-only tagger (v16): every topic main's v15 tagger finds stays, and the
+// Tagger (v16 add-only text, v17 body first): every topic main's v15 tagger finds stays unless the
+// bill's short display name shares no word with its official title (v17), and the
 // bill's full text only adds topics on top. Also: CRS subject terms tag on
 // their own, the tagger-only topic phrases match, and loose text words are
 // trimmed in bill text only.
@@ -37,6 +38,7 @@ section("superset: v16 keeps every v15 topic, over the 502-bill set");
     "3. Notice The Secretary shall notify U.S. Customs and Border Protection; thence along the southern border of said property.",
     "4. Definitions In this Act, the term covered person means an individual who is inadmissible or deportable.",
   ];
+  let mismatchedNames = 0;
   let tagLosses = 0, propLosses = 0, sideFlips = 0, textLifts = 0;
   const firstLoss = [];
   for (const b of FIX) {
@@ -45,6 +47,9 @@ section("superset: v16 keeps every v15 topic, over the 502-bill set");
     for (const text of [null, [...own, ...noise].join(SEP)]) {
       const tags = new Set(C.tagMeasure({ ...b, text }).tags);
       const lost = [...v15].filter((k) => !tags.has(k));
+      // v17 body first: a short display name that shares no real word with the
+      // official title is not read, so its title-only keys may go.
+      if (lost.length && !C.titlesShareWords(b.title, b.officialTitle || "")) { mismatchedNames++; continue; }
       if (lost.length) { tagLosses++; if (firstLoss.length < 5) firstLoss.push(`${b.billKey}:${lost}`); }
       const props = P.proposeIssueKeys({ id: 1, measureType: b.measureType, title: b.title, summary: b.summary, officialTitle: b.officialTitle, text }).accepted;
       const byKey = new Map(props.map((c) => [c.issueKey, c.supportMeaning]));
@@ -56,6 +61,7 @@ section("superset: v16 keeps every v15 topic, over the 502-bill set");
     }
   }
   ok(FIX.length === 502, `fixture holds 502 bills (got ${FIX.length})`);
+  ok(mismatchedNames > 0 && mismatchedNames < 60, `only bills with a mismatched display name lose a tag (got ${mismatchedNames} runs)`);
   ok(tagLosses === 0, `0 bills lose a v15 tag, with and without text (got ${tagLosses}: ${firstLoss.join("; ")})`);
   ok(propLosses === 0, `0 v15 proposal keys lost (got ${propLosses}: ${firstLoss.join("; ")})`);
   ok(sideFlips === 0, `0 side changes on v15 proposal keys (got ${sideFlips})`);
@@ -71,6 +77,30 @@ section("superset: v16 keeps every v15 topic, over the 502-bill set");
     const t = new Set(C.tagMeasure({ ...b, text: noise.join(SEP) }).tags);
     ok(b && b.v15.every((k) => t.has(k)), `${key} keeps all ${b?.v15.length} v15 tags`);
   }
+}
+
+// ── 1b. body first (v17) ────────────────────────────────────────────────────
+section("body first: the bill's own text decides");
+{
+  const gunBody = "2. Background checks A licensed dealer shall conduct a background check before the transfer of any firearm.";
+  // Title says veterans; body is silent on veterans: kept as a hint, never above the body's topic.
+  const r = C.tagMeasure({ measureType: "bill", title: "Veterans Firearm Safety Act", text: gunBody });
+  const gun = r.detail.find((d) => d.key === "gun_safety"), vet = r.detail.find((d) => d.key === "veterans");
+  ok(gun && vet, `body topic and silent title hint both tagged (got ${r.tags})`);
+  ok(gun && vet && vet.confidence <= gun.confidence, `a silent title hint never outranks the body topic (${vet?.confidence} vs ${gun?.confidence})`);
+  // No text on file: title hints tag as before.
+  ok(C.tagMeasure({ measureType: "bill", title: "Veterans Firearm Safety Act" }).tags.includes("veterans"), "no text on file: the title tags");
+  // Contradicted: the body uses the words only inside an agency name.
+  const body2 = [gunBody, "3. Coordination The Secretary of Veterans Affairs shall be notified."].join(SEP);
+  const r2 = C.tagMeasure({ measureType: "bill", title: "Veterans Firearm Safety Act", text: body2 });
+  const contra = (r2.bodyContradicted || []).includes("veterans");
+  ok(C.DROP_BODY_CONTRADICTED_HINTS === false, "contradicted hints are kept by default (DROP_BODY_CONTRADICTED_HINTS false)");
+  ok(!contra || r2.tags.includes("veterans") === !C.DROP_BODY_CONTRADICTED_HINTS, `a contradicted hint follows the constant (contradicted ${contra}, tags ${r2.tags})`);
+  // A display name that shares no real word with the official title is not read.
+  ok(!C.titlesShareWords("SPEED Act", "To amend the Internal Revenue Code of 1986 to modify the child tax credit"), "mismatched display name detected");
+  ok(C.titlesShareWords("Child Tax Credit Act", "To amend the Internal Revenue Code of 1986 to modify the child tax credit"), "matching display name detected");
+  const r3 = C.tagMeasure({ measureType: "bill", title: "Second Amendment Act", officialTitle: "To designate the facility of the United States Postal Service located at 1 Main Street as the Jane Doe Post Office" });
+  ok(!r3.tags.includes("gun_rights"), `a mismatched display name does not tag (got ${r3.tags})`);
 }
 
 // ── 2. CRS subject terms tag on their own ───────────────────────────────────

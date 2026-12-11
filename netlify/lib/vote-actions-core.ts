@@ -74,7 +74,7 @@ import { BODY_SECTION_SEP, stripBoilerplate, stripCitedLaws, stripForTopics, TOP
 export { BODY_SECTION_SEP, stripBoilerplate, stripCitedLaws, stripForTopics, TOPIC_PHRASES, TOPIC_PHRASES_RAW, TEXT_KEY_STOP_TERMS, TEXT_KEY_WEAK_TERMS, stripNonOperativeSubsections, subjectIsAmbiguousOnly, isNonOperativeSection, AMBIGUOUS_TEXT_TERMS, sectionsNeeded, TEXT_MAX_CHARS, billTextFromXml, bodySections, pickTextVersion, govinfoXmlUrl, textFromResponses };
 
 // ── Knobs ────────────────────────────────────────────────────────────────────
-export const TAGGER_VERSION = "va-tagger-v16"; // v16: add-only full text: every v15 topic stays (title, summary, CRS subject terms) and the bill's own text (GovInfo XML, one operative section is enough, boilerplate / agency names / cited laws / definitions / boundary text ignored) plus tagger-only topic phrases add topics on top; rolls out a few text reads per run · v15: key-sweep batch 1 (new keys dc_home_rule, pesticide_rules, farm_programs, food_drug_safety; vote rows on measures already on file, no topic-key corrections) · v14: batch-9 sides on new 119th bills (the batch 8 close calls) and the new doge key (data rows, no topic-key corrections) · v13: batch-8 Opposes-first sides on new 119th bills, plus Medicare and Healthcare Supports for H.R. 7909 and S. 5700 (data rows, no topic-key corrections) · v12: batch-7 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v11: batch-6 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v9: batch-4 corrections · v8: batch-3 reviewed topic-key corrections (mandate-card bills: campaign-finance amendments, term limits, SAVE Act, REINS, DISCLOSE and others) · v7: batch-2 reviewed topic-key corrections (omnibus, defense and foreign-policy bills, China bills) · v6: 55 reviewed wrong-key corrections (db/vote-actions-tag-corrections.json) · v2: no tag-count cap · v3: presence-only · v4: high / low impact tiers · v5: whole-word keywords, measure stoplist, amendments inherit the parent bill, one subject term no longer forces high, reviewed corrections
+export const TAGGER_VERSION = "va-tagger-v17"; // v17: body first: the bill's own text decides its topics; title / summary / CRS subject-term matches count only where the body is silent on that topic (or no text is on file), never outrank the body's topics, and can be dropped where the body sets the words aside (DROP_BODY_CONTRADICTED_HINTS, off by default); a short display name that shares no real word with the newest official title is not read (the official title is, in its place) · v16: add-only full text: every v15 topic stays (title, summary, CRS subject terms) and the bill's own text (GovInfo XML, one operative section is enough, boilerplate / agency names / cited laws / definitions / boundary text ignored) plus tagger-only topic phrases add topics on top; rolls out a few text reads per run · v15: key-sweep batch 1 (new keys dc_home_rule, pesticide_rules, farm_programs, food_drug_safety; vote rows on measures already on file, no topic-key corrections) · v14: batch-9 sides on new 119th bills (the batch 8 close calls) and the new doge key (data rows, no topic-key corrections) · v13: batch-8 Opposes-first sides on new 119th bills, plus Medicare and Healthcare Supports for H.R. 7909 and S. 5700 (data rows, no topic-key corrections) · v12: batch-7 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v11: batch-6 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v9: batch-4 corrections · v8: batch-3 reviewed topic-key corrections (mandate-card bills: campaign-finance amendments, term limits, SAVE Act, REINS, DISCLOSE and others) · v7: batch-2 reviewed topic-key corrections (omnibus, defense and foreign-policy bills, China bills) · v6: 55 reviewed wrong-key corrections (db/vote-actions-tag-corrections.json) · v2: no tag-count cap · v3: presence-only · v4: high / low impact tiers · v5: whole-word keywords, measure stoplist, amendments inherit the parent bill, one subject term no longer forces high, reviewed corrections
 export const STATE_STORE_NAME = "vote-actions-state";
 export const STATE_KEY = "state.json";
 export const RUN_BUDGET_MS = 22_000;          // scheduled functions stop at ~30 s
@@ -173,6 +173,7 @@ export type ImpactTier = "high" | "low";
 export type TagDetail = { key: string; category: string | null; signals: string[]; confidence: number; impactTier: ImpactTier; tierReasons: string[] };
 export type TagResult = {
   tags: string[]; highTags: string[]; lowTags: string[]; detail: TagDetail[]; multiTopic: boolean; version: string; untagged?: string;
+  bodyContradicted?: string[]; // v17: hint keys the bill's own text set aside (dropped when DROP_BODY_CONTRADICTED_HINTS)
   billImpact: { majorBill: string | null; scale: string | null; minorBill: string | null };
 };
 export type BillRow = {
@@ -619,18 +620,17 @@ export type TagInput = {
   officialTitle?: string | null; // the newest official long title ("To amend …"), the title fallback
 };
 
-// ── The bill's own text (va-tagger-v16, text first) ─────────────────────────
-// THE WHOLE BILL COUNTS, AND THE TAGGER ONLY ADDS. A bill keeps every topic
-// the v15 reading finds (titles, CRS summary, each CRS subject term on its own),
-// and the bill's own text then ADDS topics on top:
-//   - the newest text version GovInfo publishes, read SECTION BY SECTION (a
-//     pattern's subject and instrument must sit in the same section, so two
-//     words from far-apart sections never make a topic); one operative section
-//     naming a topic is enough;
-//   - tagger-only topic phrases (bill-text.ts TOPIC_PHRASES), on text, titles,
-//     summary and subject terms.
-// So a v16 tag set is always a superset of the v15 set for the same bill
-// (scripts/test-tagger-add-only.mjs holds it over a 502-bill set).
+// ── The bill's own text decides (va-tagger-v17, body first) ─────────────────
+// The bill's own text (the newest version GovInfo publishes) is read SECTION BY
+// SECTION (a pattern's subject and instrument must sit in the same section, so
+// two words from far-apart sections never make a topic); one operative section
+// naming a topic is enough. The titles, CRS summary, each CRS subject term and
+// the tagger-only topic phrases are HINTS on a bill with text on file: a hint
+// counts only for a topic the body is silent on, never outranks the body's own
+// topics, and is dropped where the body uses the words but sets them aside
+// (DROP_BODY_CONTRADICTED_HINTS). With no text on file (short resolutions, a
+// text read not yet made) the hints tag the bill as before. Titles are read
+// from the newest official title, the short display name only when there is none.
 // The short title, the table of contents and any "may be cited as" sentence are
 // left out of the text, so a bill's name never tags it from inside its own text.
 
@@ -656,6 +656,17 @@ export type TagInput = {
 // the key. Two matchers reading the same word in the same place are one piece of
 // evidence, so they add nothing.
 export const HIGH_TIER_MIN_CONFIDENCE = 25;
+// Body first (v17): a title / summary / subject-term hint whose words the bill's
+// own text does use, but only where the body reading sets them aside (agency
+// names, cited laws, definitions, findings, boundary text, a lone ambiguous or
+// weak word), on a bill whose body names at least one topic of its own, is
+// CONTRADICTED by the body. true: the hint is dropped. false (default): it is
+// kept like a hint the body is silent on, with its confidence capped below the
+// body's topics. Default false because the boilerplate filter was built to keep
+// incidental words from ADDING topics, not to rule topics out: on the 502-bill
+// set, dropping would remove 503 tags, 84 of them hand-picked topics (recall
+// 0.899 -> 0.799). Either way the keys are listed as bodyContradicted.
+export const DROP_BODY_CONTRADICTED_HINTS = false;
 export const SIGNAL_POINTS: Record<string, number> = {
   "pattern:title": 40, "pattern:text": 30, "keyword:title": 20, "keyword:text": 15,
   "vocab:title": 15, "vocab:summary": 10, subject: 20, correction: 40, parent: 0,
@@ -766,6 +777,15 @@ export function textMentionHit(re: RegExp, text: string, key?: string): boolean 
 // Every key any signal matches becomes a tag; detail lists the signals per key,
 // a confidence and the impact tier. Tags that span 3+ topic categories mark the
 // bill multi_topic (unchanged — counted over all tags).
+// Does the short display name share a real word with the official title? (An
+// audit found 163 display names that share none; those names are not read.)
+const TITLE_FILLER = new Set(["act", "acts", "the", "and", "for", "of", "to", "a", "an", "in", "on", "by", "with", "from", "or", "its", "other", "purposes", "amend", "amendments", "bill", "resolution", "joint", "concurrent", "united", "states", "america", "american", "americans", "national", "federal", "provide", "require", "certain", "establish", "relating", "respect"]);
+const titleWords = (t: string) => new Set(String(t || "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/[\s-]+/).filter((w) => w.length > 2 && !/^\d+$/.test(w) && !TITLE_FILLER.has(w)).map((w) => w.replace(/(?:ies|es|s)$/, "")));
+export function titlesShareWords(display: string, official: string): boolean {
+  if (!display) return true;
+  const o = titleWords(official);
+  return [...titleWords(display)].some((w) => o.has(w));
+}
 export function tagMeasure(m: TagInput): TagResult {
   const base = { version: TAGGER_VERSION };
   if (m.measureType === "nomination") return { ...base, tags: [], highTags: [], lowTags: [], detail: [], multiTopic: false, billImpact: { majorBill: null, scale: null, minorBill: null }, untagged: "nomination" };
@@ -782,30 +802,38 @@ export function tagMeasure(m: TagInput): TagResult {
   const full = [title, summary].filter(Boolean).join(" — ");
   const sections = m.measureType === "amendment" ? [] : bodySections(m.text);
 
-  // ADD-ONLY (v16). Step A is the v15 tagger, unchanged: title and summary
-  // patterns, the keyword matcher, topic vocabulary, and each CRS subject term
-  // on its own. Every key v15 finds stays. Step B (the bill's full text) and
-  // the extra topic phrases only ADD keys on top, so a v16 tag set is always a
-  // superset of the v15 set for the same bill (the 502-bill check holds it).
-  // A. v15.
-  for (const k of patternHits(title)) hit(k, "pattern:title");
-  for (const k of patternHits(full)) hit(k, summary ? "pattern:text" : "pattern:title");
-  hit(suggestIssue(title), "keyword:title");
-  if (summary) hit(suggestIssue(full), "keyword:text");
+  // BODY FIRST (v17). The bill's own text decides its topics.
+  // A. Hints: the v15 readings of the titles, the CRS summary, each CRS subject
+  //    term on its own, and the tagger-only topic phrases. On a bill with body
+  //    text on file these are hints, not proof (see C). The title read is the
+  //    newest OFFICIAL title when one is on file, not the short display name
+  //    (an audit found 163 display names that share no real word with the
+  //    official title); such a display name is not read, the official title
+  //    is read in its place. The topic phrases read both, as before.
+  const hints = new Map<string, Set<string>>();
+  const hint = (key: string | null, signal: string) => {
+    if (!key || !TAG_KEYS.has(key)) return;
+    if (!hints.has(key)) hints.set(key, new Set());
+    hints.get(key)!.add(signal);
+  };
+  const hintTitle = officialTitle && !titlesShareWords(title, officialTitle) ? officialTitle : title;
+  const hintFull = [hintTitle, summary].filter(Boolean).join(" — ");
+  for (const k of patternHits(hintTitle)) hint(k, "pattern:title");
+  for (const k of patternHits(hintFull)) hint(k, summary ? "pattern:text" : "pattern:title");
+  hint(suggestIssue(hintTitle), "keyword:title");
+  if (summary) hint(suggestIssue(hintFull), "keyword:text");
   for (const [k, re] of Object.entries(mentionRules())) {
-    if (title && mentionHit(re, title)) hit(k, "vocab:title");
-    if (summary && mentionHit(re, summary)) hit(k, "vocab:summary");
+    if (hintTitle && mentionHit(re, hintTitle)) hint(k, "vocab:title");
+    if (summary && mentionHit(re, summary)) hint(k, "vocab:summary");
   }
   for (const term of (m.subjects || []).map(str).filter(Boolean)) {
-    hit(suggestIssue(term), `subject:${term}`);
-    for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, term)) hit(k, `subject:${term}`);
+    hint(suggestIssue(term), `subject:${term}`);
+    for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, term)) hint(k, `subject:${term}`);
   }
-  // Extra topic phrases (tagger-only; the stance vocabulary is untouched) on
-  // the titles, summary and subject terms: add-only.
   for (const [k, re] of Object.entries({ ...TOPIC_PHRASES, ...TOPIC_PHRASES_RAW })) {
-    if ([title, officialTitle].some((t) => t && re.test(t))) hit(k, "phrase:title");
-    if (summary && re.test(summary)) hit(k, "phrase:summary");
-    for (const term of (m.subjects || []).map(str).filter(Boolean)) if (re.test(term)) hit(k, `subject:${term}`);
+    if ([hintTitle, officialTitle].some((t) => t && re.test(t))) hint(k, "phrase:title");
+    if (summary && re.test(summary)) hint(k, "phrase:summary");
+    for (const term of (m.subjects || []).map(str).filter(Boolean)) if (re.test(term)) hint(k, `subject:${term}`);
   }
 
   // B. The bill's own text, one section at a time, after legal boilerplate,
@@ -843,15 +871,55 @@ export function tagMeasure(m: TagInput): TagResult {
       if (found.has(k)) found.get(k)!.add(`body-sections:${n}`);
     }
   }
+
+  // C. Hints meet the body. No body text on file (short resolutions, a text
+  //    read not yet made): every hint counts, as before. With body text:
+  //    - the body names the key too: kept, the hint adds its location;
+  //    - the body is SILENT on the key (none of its words, patterns or phrases
+  //      appear anywhere in the raw text): kept as a hint, and its confidence
+  //      is capped so it never outranks the body's own topics;
+  //    - the body CONTRADICTS the key (its words do appear, but the body reading
+  //      sets them aside: only in agency names, cited laws, definitions,
+  //      findings, boundary text, or as a lone ambiguous / weak word): dropped
+  //      when DROP_BODY_CONTRADICTED_HINTS (off by default), otherwise kept
+    //      like a silent hint (confidence capped). A body that names no topic
+    //      of its own contradicts nothing.
+  const hintOnly = new Set<string>();
+  const contradicted: string[] = [];
+  if (!sections.length) {
+    for (const [k, sigs] of hints) for (const s of sigs) hit(k, s);
+  } else {
+    const rawWhole = sections.join(" ");
+    const bodySpoke = found.size > 0; // a body that names no topic at all decides nothing: its hints stand
+    let rawPatternKeys: Set<string> | null = null; // read once, only when a hint needs it
+    const bodyMentions = (k: string): boolean => {
+      if (count.has(k)) return true;
+      const re = mentionRules()[k];
+      if (re && mentionHit(re, rawWhole)) return true;
+      if ([TOPIC_PHRASES[k], TOPIC_PHRASES_RAW[k]].some((ph) => ph && ph.test(rawWhole))) return true;
+      rawPatternKeys ||= new Set(sections.flatMap((sec) => patternHits(sec)));
+      return rawPatternKeys.has(k);
+    };
+    for (const [k, sigs] of hints) {
+      if (found.has(k)) { for (const s of sigs) hit(k, s); continue; }
+      if (bodySpoke && bodyMentions(k)) {
+        contradicted.push(k);
+        if (DROP_BODY_CONTRADICTED_HINTS) continue;
+      }
+      for (const s of sigs) hit(k, s);
+      hintOnly.add(k);
+    }
+  }
   // Still nothing: the official long title, then the key(s) the text names most.
   if (!found.size && officialTitle) {
     for (const k of patternHits(officialTitle)) hit(k, "pattern:title");
     hit(suggestIssue(officialTitle), "keyword:title");
     for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, officialTitle)) hit(k, "vocab:title");
+    for (const k of found.keys()) if (sections.length) hintOnly.add(k);
   }
   if (!found.size && count.size) {
     const top = Math.max(...count.values());
-    for (const [k, n] of count) if (n === top && operativeKeys.has(k)) { for (const sig of perKey.get(k)!) hit(k, sig); if (found.has(k)) found.get(k)!.add(`body-sections:${n}`); }
+    for (const [k, n] of count) if (n === top && operativeKeys.has(k)) { for (const sig of perKey.get(k)!) hit(k, sig); if (found.has(k)) found.get(k)!.add(`body-sections:${n}`); hintOnly.delete(k); }
   }
   // A reviewed correction for this bill, if one is on file.
   const fix = m.billKey ? TAG_CORRECTIONS[m.billKey] : undefined;
@@ -861,6 +929,8 @@ export function tagMeasure(m: TagInput): TagResult {
   }
 
   const tags = [...found.keys()].sort();
+  const bodyConf = tags.filter((k) => !hintOnly.has(k)).filter((k) => [...found.get(k)!].some((x) => x.endsWith(":body"))).map((k) => signalConfidence([...found.get(k)!]));
+  const bodyFloor = bodyConf.length ? Math.min(...bodyConf) : null;
   // Tiers only (never a tag): the bill's kind from its titles, scale from its summary / titles.
   const kindText = [title, officialTitle].filter(Boolean).join(" — ");
   const majorBill = majorBillKind(kindText);
@@ -868,7 +938,8 @@ export function tagMeasure(m: TagInput): TagResult {
   const minorBill = minorBillKind(officialTitle || title) || minorBillKind(title);
   const detail: TagDetail[] = tags.map((key) => {
     const signals = [...found.get(key)!];
-    const confidence = signalConfidence(signals);
+    // A body-silent hint never outranks the body's own topics on this bill.
+    const confidence = hintOnly.has(key) && bodyFloor != null ? Math.min(signalConfidence(signals), bodyFloor) : signalConfidence(signals);
     const reasons: string[] = [];
     if (confidence >= HIGH_TIER_MIN_CONFIDENCE) reasons.push(`confidence:${confidence}`);
     if (majorBill) reasons.push(`major-bill:${majorBill}`);
@@ -886,6 +957,7 @@ export function tagMeasure(m: TagInput): TagResult {
     lowTags: detail.filter((d) => d.impactTier === "low").map((d) => d.key),
     detail, multiTopic: cats.size >= MULTI_TOPIC_CATEGORIES,
     billImpact: { majorBill, scale, minorBill },
+    ...(contradicted.length ? { bodyContradicted: contradicted.sort() } : {}),
     ...(tags.length ? {} : { untagged: sections.length || title || officialTitle || summary || (m.subjects || []).length ? "no-signal" : "no-text" }),
   };
 }
