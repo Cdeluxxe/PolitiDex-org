@@ -396,6 +396,8 @@ type RecordItem = {
   } | null;
   issues: Array<{
     issueKey: string;
+    // Set on a copy borrowed from a declared parent key (see ISSUE_PARENT_READ).
+    viaParent?: string;
     weight: number;
     supportMeaning: string;
     rationale: string | null;
@@ -1065,6 +1067,47 @@ async function getIssueImpacts(issueKey: string): Promise<Response> {
   return json({ issueKey, cohortSummary, cohorts, measures, sources: srcSet.size });
 }
 
+// ── PROPERTY_TAX READS ITS PARENT'S VOTES ─────────────────────────────────────
+// Colt's small fix (Dec 10, 2026). `property_tax` (Lower Property Taxes, housing)
+// is a narrower key filed under `prop_tax` (Property Tax Relief) and has no
+// mapping rows of its own, so the issue lookups for it came back empty while
+// prop_tax holds the Utah property tax record. Profiles already borrow that
+// record through the parent-only fallback in voting-record.js. The issue lookups
+// now do the same, for this one pair only: ONLY when property_tax has no
+// verdict-bearing mapping rows of its own, the measures filed under prop_tax are
+// read, and each prop_tax mapping is copied onto the item as a property_tax
+// mapping marked `viaParent: "prop_tax"`, the same mark the profile fallback
+// puts on a borrowed vote. The stored prop_tax mapping is left as it is, nothing
+// is written, and every other key — prop_tax included — reads exactly as before.
+// If property_tax ever gets mapping rows of its own, those win and nothing is
+// borrowed.
+const ISSUE_PARENT_READ: Record<string, string> = { property_tax: "prop_tax" };
+
+async function parentReadFor(issueKey: string): Promise<string> {
+  const par = ISSUE_PARENT_READ[issueKey];
+  if (!par) return "";
+  const own = await db
+    .select({ id: vrMeasureIssues.measureId })
+    .from(vrMeasureIssues)
+    .where(and(eq(vrMeasureIssues.issueKey, issueKey), verdictBearingMapping()))
+    .limit(1);
+  return own.length ? "" : par;
+}
+
+function markBorrowedIssues(
+  issuesByMeasure: Map<number, RecordItem["issues"]>,
+  child: string,
+  parent: string
+): void {
+  for (const [id, list] of issuesByMeasure) {
+    if (list.some((m) => m.issueKey === child)) continue;
+    const borrowed = list
+      .filter((m) => m.issueKey === parent)
+      .map((m) => ({ ...m, issueKey: child, viaParent: parent }));
+    if (borrowed.length) issuesByMeasure.set(id, list.concat(borrowed));
+  }
+}
+
 // ── GET /issue/:issueKey ─────────────────────────────────────────────────────
 // Every member's votes/positions on one issue — powers the Stance Library rollup.
 async function getIssue(issueKey: string, url: URL): Promise<Response> {
@@ -1073,10 +1116,11 @@ async function getIssue(issueKey: string, url: URL): Promise<Response> {
   const f = parseFilters(url);
   if ("error" in f) return json({ error: f.error }, f.status);
 
+  const lookupKey = (await parentReadFor(issueKey)) || issueKey;
   const measureIdRows = await db
     .select({ id: vrMeasureIssues.measureId })
     .from(vrMeasureIssues)
-    .where(and(eq(vrMeasureIssues.issueKey, issueKey), verdictBearingMapping()));
+    .where(and(eq(vrMeasureIssues.issueKey, lookupKey), verdictBearingMapping()));
   const measureIds = measureIdRows.map((r) => r.id);
   if (!measureIds.length) {
     return json({ issueKey, byPolitician: {}, ...paginate([], f.page, f.pageSize) });
@@ -1116,6 +1160,7 @@ async function getIssue(issueKey: string, url: URL): Promise<Response> {
     .limit(FETCH_CAP);
 
   const issuesByMeasure = await loadIssuesByMeasure(measureIds);
+  if (lookupKey !== issueKey) markBorrowedIssues(issuesByMeasure, issueKey, lookupKey);
   const all = assembleRecordItems(voteRows, posRows, issuesByMeasure, f.sort);
   // Re-attach politicianId (assembleRecordItems is politician-agnostic).
   const items = all.map((it) => ({
@@ -1832,10 +1877,14 @@ async function getIssueRecords(url: URL): Promise<Response> {
     truncated: false,
   };
 
+  // property_tax with no rows of its own reads prop_tax (see ISSUE_PARENT_READ).
+  const lookupKeys = [...keys];
+  const borrowedFrom = keys.includes("property_tax") ? await parentReadFor("property_tax") : "";
+  if (borrowedFrom && !lookupKeys.includes(borrowedFrom)) lookupKeys.push(borrowedFrom);
   const measureIdRows = await db
     .select({ id: vrMeasureIssues.measureId })
     .from(vrMeasureIssues)
-    .where(and(inArray(vrMeasureIssues.issueKey, keys), verdictBearingMapping()));
+    .where(and(inArray(vrMeasureIssues.issueKey, lookupKeys), verdictBearingMapping()));
   const measureIds = [...new Set(measureIdRows.map((r) => r.id))];
   if (!measureIds.length) return json(empty);
 
@@ -1868,6 +1917,7 @@ async function getIssueRecords(url: URL): Promise<Response> {
     .limit(FETCH_CAP);
 
   const issuesByMeasure = await loadIssuesByMeasure(measureIds);
+  if (borrowedFrom) markBorrowedIssues(issuesByMeasure, "property_tax", borrowedFrom);
 
   // Group by member first, then assemble per member — so the canonical items are built
   // by the shared function, and politicianId never has to be reattached by search.
