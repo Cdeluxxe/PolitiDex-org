@@ -154,7 +154,7 @@
           : '') +
       '</div>' +
       '<p class="pdx-hr-intro">' +
-        'Don’t take our word for it — take theirs. One documented promise or position, ' +
+        'Don’t take our word for it — take theirs. One documented position, ' +
         'checked against what they actually did, with the source attached. ' +
         (data.length > 1 ? 'Every politician here carries the same record.' : '') +
       '</p>' +
