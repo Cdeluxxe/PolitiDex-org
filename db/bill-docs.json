@@ -15571,6 +15571,10 @@
    "t": "Ensuring Access to Affordable and Quality Home Care for Seniors and People with Disabilities Act",
    "m": [
     {
+     "i": "Disability Services & Benefits",
+     "k": "disability_services"
+    },
+    {
      "i": "Raise the Minimum Wage",
      "k": "minimum_wage",
      "l": "Would keep the exemption from minimum wage and overtime for companionship services.",
@@ -18567,6 +18571,14 @@
    "n": "H.R. 4541",
    "c": "house",
    "t": "To reauthorize the Young Women’s Breast Health Education and Awareness Requires Learning Young Act of 2009.",
+   "m": [
+    {
+     "i": "Cancer Screening & Early Detection",
+     "k": "cancer_screening",
+     "l": "Would extend young women's breast health education through 2031 and widen breast and cervical cancer screening; the House passed it 394-6.",
+     "d": "s"
+    }
+   ],
    "st": "passed_house",
    "sl": "Passed the House — not law",
    "o": {
@@ -24024,6 +24036,12 @@
    "t": "Removing Barriers to Work for Disabled Americans Act",
    "m": [
     {
+     "i": "Disability Services & Benefits",
+     "k": "disability_services",
+     "l": "Would revive Social Security's disability-insurance work demonstration projects through 2030; the House passed it 232-188.",
+     "d": "s"
+    },
+    {
      "i": "Protect Social Security & Medicare",
      "k": "social_security",
      "l": "Would revive Social Security’s disability-insurance demonstration projects through 2030; the House passed it 232-188.",
@@ -27754,6 +27772,12 @@
      "d": "s"
     },
     {
+     "i": "Tribal Water Rights Settlements",
+     "k": "tribal_water_rights",
+     "l": "Changed the Crow Tribe water settlement so its funds go to a new account for the Tribe's water projects and became law in October 2026.",
+     "d": "s"
+    },
+    {
      "i": "Water Storage & Infrastructure",
      "k": "water_storage",
      "l": "Created an MR&I Projects Account the Crow Tribe must use first for water production, treatment or delivery infrastructure.",
@@ -27862,6 +27886,14 @@
    "n": "S. 283",
    "c": "senate",
    "t": "Illegal Red Snapper and Tuna Enforcement Act",
+   "m": [
+    {
+     "i": "Illegal Fishing & Seafood Fraud",
+     "k": "illegal_fishing",
+     "l": "Directs federal agencies to build a field test that shows where seafood came from, to fight illegal fishing and seafood fraud.",
+     "d": "s"
+    }
+   ],
    "st": "enacted",
    "sl": "Enacted — became law",
    "o": {
@@ -32716,6 +32748,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4859"
   },
+  "119|S. 4890": {
+   "s": "119",
+   "n": "S. 4890",
+   "c": "senate",
+   "t": "Protecting Indian Water Rights Settlements Act of 2026",
+   "m": [
+    {
+     "i": "Tribal Water Rights Settlements",
+     "k": "tribal_water_rights",
+     "l": "Would add yearly money to the Indian Water Rights Settlement Completion Fund to pay for current and new Tribal water settlements.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-24"
+   },
+   "sp": {
+    "s": [
+     "lujan"
+    ],
+    "c": [
+     "heinrich"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-24",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4890"
+  },
   "119|S. 4954": {
    "s": "119",
    "n": "S. 4954",
@@ -36681,6 +36749,10 @@
    "c": "utah house",
    "t": "Public Employee Disability Benefits Amendments",
    "m": [
+    {
+     "i": "Disability Services & Benefits",
+     "k": "disability_services"
+    },
     {
      "i": "Mental Health & Addiction",
      "k": "health_mental",
@@ -44576,6 +44648,10 @@
    "c": "utah house",
    "t": "Disability Coverage Amendments",
    "m": [
+    {
+     "i": "Disability Services & Benefits",
+     "k": "disability_services"
+    },
     {
      "i": "Expand Healthcare Access",
      "k": "healthcare",
@@ -53881,6 +53957,10 @@
    "t": "Disability Coverage Amendments",
    "m": [
     {
+     "i": "Disability Services & Benefits",
+     "k": "disability_services"
+    },
+    {
      "i": "Expand Healthcare Access",
      "k": "healthcare",
      "l": "Required the health department to apply for a Medicaid waiver to provide wraparound services to qualified individuals with a disability.",
@@ -62788,38 +62868,6 @@
    "tx": {
     "v": "Introduced in Senate",
     "d": "2025-09-18"
-   }
-  },
-  "119|S. 4890": {
-   "s": "119",
-   "n": "S. 4890",
-   "c": "senate",
-   "t": "Protecting Indian Water Rights Settlements Act of 2026",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2026-06-24"
-   },
-   "sp": {
-    "s": [
-     "lujan"
-    ],
-    "c": [
-     "heinrich"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-06-24",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4890",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2026-06-24"
    }
   },
   "119|S.J.Res. 48": {

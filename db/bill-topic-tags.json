@@ -52,6 +52,30 @@
         "k": "financial_regulation",
         "why": "Lets investment companies delay redemptions for up to 25 days when they suspect financial exploitation of an older or impaired adult. A fraud-protection rule with no easing or tightening side, so tagged only."
       }
+    ],
+    "119|H.R. 2304": [
+      {
+        "k": "disability_services",
+        "why": "Keeps home care workers who provide companionship services to older people and people with disabilities exempt from federal minimum wage and overtime rules, including through agencies (Secs. 2-4). It changes worker pay rules, not disability services, so it is tagged only."
+      }
+    ],
+    "2023GS|H.B. 105": [
+      {
+        "k": "disability_services",
+        "why": "Sets a three-year pilot in which a public employee with a mental impairment gets the same long-term disability benefit as one with a physical impairment. Listed on this topic; its side on this topic is not scored yet."
+      }
+    ],
+    "2024GS|H.B. 137": [
+      {
+        "k": "disability_services",
+        "why": "Would have required the health department to seek a Medicaid waiver for wraparound services to people with a disability. Listed on this topic; its side on this topic is not scored yet."
+      }
+    ],
+    "2025GS|H.B. 310": [
+      {
+        "k": "disability_services",
+        "why": "Requires the health department to seek a Medicaid waiver for wraparound services to people with a disability. Listed on this topic; its side on this topic is not scored yet."
+      }
     ]
   }
 }
