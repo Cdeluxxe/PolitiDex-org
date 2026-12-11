@@ -1453,6 +1453,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Title IV, Secs. 403-405. Sec. 403 bars a chatbot from telling a covered user it is a licensed professional unless true; Secs. 404-405 require chatbot disclosures and provider policies. A yea enacts it. Batch 2 section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7757eh/html/BILLS-119hr7757eh.htm"
+        },
+        {
+          "issueKey": "free_speech",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title I, Sec. 103. Sec. 103(a) requires a covered platform to use technology verification measures to identify minors and prevent them from accessing sexual material harmful to minors; Sec. 103(b)(1)-(2) require verifying the age of a user and say a user's own statement that they are not a minor is not enough. The material is judged as to minors (Sec. 102(4)), so it includes material adults may lawfully see, and adults must pass an age check to reach it. A yea enacts that check, so a yea is scored Opposes. Batch 2 close call (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7757eh/html/BILLS-119hr7757eh.htm"
         }
       ]
     },

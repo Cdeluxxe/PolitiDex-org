@@ -19115,6 +19115,9 @@
       "Would have the Treasury testify to Congress each year on the CDFI Fund when committee chairs ask.",
     'H.R. 7757|119|ai_regulation':
       "Would bar AI chatbots from falsely claiming to be licensed professionals and require disclosures and safety policies.",
+    // Batch 2 close call (Dec 2026): H.R. 7757 Title I, Sec. 103 (GovInfo BILLS-119hr7757eh).
+    'H.R. 7757|119|free_speech':
+      "Would require age checks before using some online services.",
     'H.R. 8595|119|pro_life':
       'Would keep the bar on U.S. development funds paying for abortion as a method of family planning; the House passed it 217-209.',
     'H.R. 1181|119|privacy_rights':

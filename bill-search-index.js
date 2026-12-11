@@ -320,7 +320,7 @@ window.PDX_BILL_SEARCH = [
   ["119","H.R. 7691","Fight Book Bans Act","pending","house",["school_library_books"],{"school_library_books":"o"}],
   ["119","H.R. 7692","Supreme Court Ethics and Investigations Act","pending","house",["scotus_ethics","scotus_reform","gov_transparency"],{"scotus_ethics":"s","scotus_reform":"s","gov_transparency":"s"}],
   ["119","H.R. 7702","Death Penalty for Child Rapists Act","pending","house",["death_penalty"],{"death_penalty":"s"}],
-  ["119","H.R. 7757","KIDS Act","passed_house","house",["ai_regulation","kids_online_safety","opioid_crisis","privacy_rights","tech_balance"],{"ai_regulation":"s","kids_online_safety":"s","privacy_rights":"s"}],
+  ["119","H.R. 7757","KIDS Act","passed_house","house",["ai_regulation","free_speech","kids_online_safety","opioid_crisis","privacy_rights","tech_balance"],{"ai_regulation":"s","free_speech":"o","kids_online_safety":"s","privacy_rights":"s"}],
   ["119","H.R. 7767","Make Billionaires Pay Their Fair Share Act","pending","house",["wealth_inequality_tax_fairness"],{"wealth_inequality_tax_fairness":"s"}],
   ["119","H.R. 7802","DISCLOSE Act of 2026","pending","house",["foreign_election_interference","campaign_finance","gov_transparency"],{"foreign_election_interference":"s","campaign_finance":"s","gov_transparency":"s"}],
   ["119","H.R. 7852","No Getting Rich in Congress Act","pending","house",[]],
