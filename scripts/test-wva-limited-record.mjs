@@ -44,8 +44,9 @@ const ROSTER = Object.keys(win.CMP_DATA);
 
 console.log("\n   ── 1 · the full read did not move");
 {
-  eq(WA.MIN_TESTED_ITEMS, 3, "item floor");
-  eq(WA.MIN_TESTED_WEIGHT, 4, "weight floor");
+  eq(WA.MIN_TESTED_ITEMS, 3, "reported item floor constant");
+  eq(WA.MIN_TESTED_WEIGHT, 4, "reported weight floor constant");
+  eq(WA.FULL_READ_ITEMS, 2, "full-read floor");
   const r = WA.read("lee", win.CMP_DATA.lee);
   ok(!Object.keys(r).includes("limited"), "read() gained an enumerable key, so its serialized shape moved");
   ok(r.publishable === true && typeof r.pct === "number", "a full read stopped publishing");
@@ -85,16 +86,17 @@ for (const pid of ROSTER) {
   ok(sec.indexOf(`data-pdxwa-limited="1"`) > 0 && text(sec).indexOf(L.label) >= 0, `${pid}: section does not carry the label`);
   ok(!/Backs it up/.test(text(sec).slice(0, 600)), `${pid}: section top carries a verdict word`);
 }
-ok(n > 10, `only ${n} limited records in the offline corpus — too few to prove anything`);
-ok(one > 0 && two > 0, `need both a 1-item (${one}) and a 2-item (${two}) case`);
+ok(n >= 5, `only ${n} limited records in the offline corpus — too few to prove anything`);
+// With the floor at 2 tested items, a limited record can only rest on 1 item.
+  ok(one > 0 && two === 0, `limited records should all rest on 1 item (1-item ${one}, 2-item ${two})`);
 console.log(`      ${full} full reads, ${n} limited records (${one} on 1 item, ${two} on 2 items)`);
 
 console.log("\n   ── 6 · the About page says it");
 {
   const about = readFileSync(join(ROOT, "about.html"), "utf8");
-  ok(/Limited record: based on 2 items/.test(about), "About page does not show the label");
+  ok(/Limited record: based on 1 item/.test(about), "About page does not show the label");
   ok(!/Below that there is no number <em>and no verdict<\/em>/.test(about), "About page still says there is no number below the floor");
-  ok(/at least <strong class="text-white">3 tested items<\/strong>/.test(about), "About page lost the full-read floor");
+  ok(/at least <strong class="text-white">2 tested items<\/strong>/.test(about), "About page lost the full-read floor");
 }
 
 if (failures.length) {

@@ -1018,18 +1018,9 @@
       <th class="cmp-row-label" style="background:rgba(10,15,30,0.98);"></th>
       ${pids.map(pid => {
         const p = sc(pid);
-        // The column header used to carry the table's loudest percentage — a ring
-        // reading "77%" off the pledge ledger. That figure is retired: the header
-        // now reports the pledge RECEIPTS as counts, which is the attested part,
-        // and leaves rating to ⚖️ Word vs Action on the profile. `_pdxDisplayScore`
-        // survives here only as a has-a-closed-ledger flag, never as a figure.
-        const hasLedger = (typeof window._pdxDisplayScore === 'function')
-          ? (window._pdxDisplayScore(p) !== null && window._pdxDisplayScore(p) !== undefined)
-          : false;
-        const headCounts = (typeof window._pdxPledgeNote === 'function') ? window._pdxPledgeNote(p, 'short') : '';
-        const headTrack = (!headCounts && typeof window._pdxTrackingNote === 'function')
-          ? window._pdxTrackingNote(p, 'short') : '';
-        const col = headCounts ? '#9fb4d4' : (headTrack ? '#f5c842' : 'rgba(159,180,212,0.35)');
+        // The column header used to carry pledge receipts ("🤝 N kept · N broken",
+        // the tracking note, or "No pledge record yet"). That chip is removed:
+        // promises are one input to ⚖️ Word vs Action, shown in the table's own row.
         const photoUrl = _getPhoto(pid);
         const avatarHtml = photoUrl
           ? `<div class="cmp-col-avatar"><img loading="lazy" decoding="async" src="${photoUrl}" alt="${p.name}" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:1.5rem;\\'>${p.icon}</div>'"></div>`
@@ -1040,11 +1031,6 @@
             <div class="cmp-col-name">${_cmpNameLink(pid, p.name)}</div>
             <div class="cmp-col-office">${p.office} · ${p.state}</div>
             <div>${statusBadge(p, false)}</div>
-            ${headCounts
-              ? `<div class="cmp-score-note cmp-score-note-counts">🤝 ${headCounts}<br><span class="cmp-score-note-why">pledge receipts${hasLedger ? '' : ' · not itemized'}</span></div>`
-              : (headTrack
-                ? `<div class="cmp-score-note cmp-score-note-tracking">⏳ ${headTrack}</div>`
-                : `<div class="cmp-score-note" style="color:${col};">No pledge record yet</div>`)}
             ${_alignActive ? (() => { const aScore = _alignBy[pid]; if (aScore === null || aScore === undefined) return '<div style="margin-top:0.4rem;"><span style="font-family:Barlow Condensed,sans-serif;font-size:0.58rem;color:#7e8aa3;font-weight:600;letter-spacing:0.05em;border:1px dashed rgba(159,180,212,0.3);padding:0.12rem 0.5rem;border-radius:999px;">🎯 No match data yet</span></div>'; const aCol = aScore >= 70 ? '#4ade80' : aScore >= 50 ? '#f5c842' : '#f87171'; const isLeader = pid === _alignLeaderPid; const crown = isLeader ? '<div style="margin-top:0.3rem;"><span style="font-family:Barlow Condensed,sans-serif;font-size:0.6rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#0b1020;background:linear-gradient(135deg,#fde68a,#f5c842);padding:0.14rem 0.6rem;border-radius:999px;box-shadow:0 2px 10px rgba(245,200,66,0.35);">🏆 Best Match</span></div>' : ''; return '<div style="margin-top:0.4rem;display:flex;flex-direction:column;align-items:center;gap:0.15rem;"><span style="font-family:Barlow Condensed,sans-serif;font-size:0.62rem;color:' + aCol + ';font-weight:800;letter-spacing:0.06em;border:1px solid ' + aCol + (isLeader ? '99' : '55') + ';background:' + aCol + (isLeader ? '24' : '14') + ';padding:0.12rem 0.55rem;border-radius:999px;">🎯 ' + aScore + '% Aligned</span>' + crown + '</div>'; })() : ''}
           </div>
         </th>`;
@@ -1085,7 +1071,8 @@
         </div>`;
       if (r && r.publishable && typeof r.pct === 'number') {
         const v = r.verdict || {};
-        return wrap(r.pct + '%', (v.ico ? v.ico + ' ' : '') + (v.label || ''), v.color || '#9fb4d4');
+        const few = (r.few && r.few.label) ? `<span style="font-family:'Barlow Condensed',sans-serif;font-size:0.56rem;letter-spacing:0.03em;color:#9fb4d4;">${r.few.label}</span>` : '';
+        return wrap(r.pct + '%', (v.ico ? v.ico + ' ' : '') + (v.label || ''), v.color || '#9fb4d4').replace(/<\/div>$/, few + '</div>');
       }
       if (r && r.limited && r.limited.label) {
         return wrap(r.limited.pct + '%', r.limited.label, '#9fb4d4');

@@ -218,7 +218,7 @@ const voteNarration = (issueKey, extra = {}) => ({
     'the method disclosure does not say every kind of word counts the same');
   ok(!/Counts (most|more|least)|counts more|counts less|lightest|heaviest/.test(method),
     'the method disclosure ranks one kind of word above another');
-  ok(/floors\.items/.test(method) && /floors\.weight/.test(method),
+  ok(/FULL_READ_ITEMS/.test(method),
     'the method disclosure does not state the fail-closed floors it is subject to');
 }
 
@@ -358,8 +358,11 @@ const voteNarration = (issueKey, extra = {}) => ({
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const { WA } = build();
-  eq(WA.MIN_TESTED_ITEMS, 3, 'the tested-item floor changed — a percentage may now rest on fewer items');
-  eq(WA.MIN_TESTED_WEIGHT, 4, 'the tested-weight floor changed');
+  // Dec 11 2026 (Colt): a full read needs 2 tested items, and says so when it rests on only 2 or 3.
+  eq(WA.MIN_TESTED_ITEMS, 3, 'the reported item floor constant changed');
+  eq(WA.MIN_TESTED_WEIGHT, 4, 'the reported weight floor constant changed');
+  eq(WA.FULL_READ_ITEMS, 2, 'a full read no longer needs 2 tested items');
+  eq(WA.FULL_READ_WEIGHT, 2, 'the full-read weight floor is not 2');
   eq(WA.EVIDENCE_CAP, 3, 'the evidence multiplier cap changed — one issue can now swamp a whole profile');
 }
 {
@@ -388,9 +391,10 @@ const voteNarration = (issueKey, extra = {}) => ({
   const r = WA.read('p1', { name: 'Branding Only', issues: ['Border Security', 'Election Integrity', 'Free Speech'] });
   eq(r.tested.length, 3, 'the three branding items did not all get tested');
   eq(r.testedWeight, 3, 'branding weight is not 1 per item at one judged vote each');
-  eq(r.pct, null,
-    'three of the lowest-confidence tier cleared the item floor and published a percentage — the\n' +
-    '    weight floor exists precisely to stop that');
+  // Dec 11 2026 (Colt): branding counts the same as every other item, and a full read
+  // needs 2 tested items. Three branding items publish, and say they rest on 3.
+  eq(r.pct, 100, 'three branding items no longer publish a full read under the 2-item floor');
+  ok(r.few && r.few.label === 'Based on only 3 tested items', 'a full read on 3 tested items does not say so');
 }
 {
   // Clearing both floors publishes.

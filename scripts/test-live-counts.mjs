@@ -304,9 +304,16 @@ section("2 · one formal item is already a record — for display only");
     .map((v) => JSON.parse(JSON.stringify(v))));
   const thin = FLOOR.PDXWordAction.read(PID, FLOOR.CMP_DATA[PID]);
   ok(!!thin && thin.coverage, "the thin fixture reads at all");
-  ok(thin.coverage.tested < 3,
-    `the thin fixture really is under the floor (tested ${thin.coverage.tested})`);
-  eq(thin.pct, null,
+  // Dec 11 2026 (Colt): the full-read floor is 2 tested items, so this two-issue
+  // fixture is now a full read that says it rests on only 2 tested items.
+  eq(thin.coverage.tested, 2, `the thin fixture has two tested issues (tested ${thin.coverage.tested})`);
+  ok(thin.pct !== null && thin.few && thin.few.n === 2,
+    "a profile with 2 tested items publishes a full read and says it rests on only 2 tested items");
+  const ONE = boot();
+  ONE.PDXVotingRecord.noteMember(PID, [vote(40, ONEVOTE, "yea")].map((v) => JSON.parse(JSON.stringify(v))));
+  const oneRead = ONE.PDXWordAction.read(PID, ONE.CMP_DATA[PID]);
+  ok(oneRead.coverage.tested < 2, `the one-issue fixture really is under the floor (tested ${oneRead.coverage.tested})`);
+  eq(oneRead.pct, null,
     "a profile under Direction Match's item floor still publishes NO pooled percentage");
   const thinLeaves = FLOOR.PDXStanceTree.leaves(PID);
   const thinByKey = {};
@@ -334,8 +341,9 @@ section("3 · the scoring floors are untouched");
 {
   // Direction Match's own floors, in the file that owns them.
   const WA = R("word-action.js");
-  has(WA, "var MIN_TESTED_ITEMS = 3;", "Direction Match still needs three tested items");
-  has(WA, "var MIN_TESTED_WEIGHT = 4;", "…and four weight");
+  has(WA, "var MIN_TESTED_ITEMS = 3;", "the reported item floor constant is still 3");
+  has(WA, "var MIN_TESTED_WEIGHT = 4;", "…and the reported weight floor constant is still 4");
+  has(WA, "var FULL_READ_ITEMS = 2;", "a full read needs two tested items");
   has(WA, "var EVIDENCE_CAP = 3;", "…and the evidence cap is unchanged");
   // The pattern engine's floors, which the display bar sits beside and never
   // rewrites.
