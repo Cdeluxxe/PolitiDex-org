@@ -3,7 +3,7 @@
 // test-verify-path.mjs — the way to verify is findable, and the copy matches
 // the reader's state
 // ─────────────────────────────────────────────────────────────────────────────
-//   1. THE WELCOME POPUP ("Start here") is for new and signed-out
+//   1. THE WELCOME POPUP ("Pick a direction to start") is for new and signed-out
 //      readers. A signed-in account (window.PDXAuth.state === 'in') never gets
 //      it, from the timer or from "Show me the next step".
 //   2. /me's MEMBERSHIP BOX paints only the lines for the reader's state, from

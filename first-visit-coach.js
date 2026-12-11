@@ -427,7 +427,7 @@
         '<div class="pdxfc-top">' +
           '<div class="pdxfc-hello">' +
             '<img class="pdxfc-logo" src="' + LOGO + '" alt="PolitiDex — Bound by Truth" width="360" height="197" decoding="async" />' +
-            '<h2 class="pdxfc-title" id="' + TITLE_ID + '" tabindex="-1">Start here</h2>' +
+            '<h2 class="pdxfc-title" id="' + TITLE_ID + '" tabindex="-1">Pick a direction to start</h2>' +
           '</div>' +
         '</div>' +
         tiles() +
