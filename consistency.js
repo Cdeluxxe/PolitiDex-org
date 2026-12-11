@@ -3564,7 +3564,7 @@
           '<b>🏛️ ' + LT('officialrecord', 'Official Record') + '</b> is the formal test: ' +
           (execEligible(pid) ? 'the laws they signed or vetoed and the orders they issued.' : 'the votes and official acts.') + ' ' +
           '<b>🧾 ' + LT('saydo', 'Say-vs-Do') + '</b> is the broader public picture, held as context rather than counted. ' +
-          'Discrete promises are tracked on their own, as the top tier of that read.</div>' +
+          'Discrete promises are tracked on their own and count the same as every other item in that read.</div>' +
         '<div class="pdxc-gate-cards">' + _gateCard('official', pid) + _gateCard('saydo', pid) + '</div>' +
         '<div class="pdxc-gate-actions">' +
           '<button type="button" class="pdxc-gate-method" data-pdxc-method aria-label="How we score this — methodology">ⓘ How we score this</button>' +

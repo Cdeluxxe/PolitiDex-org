@@ -19,14 +19,15 @@
    evidence:
 
      WORD (what they said) ─────────────────────────────────────────────────────
-       🤝 pledge    weight 3   a tracked promise in the hand-entered ledger,
+       🤝 pledge    weight 1   a tracked promise in the hand-entered ledger,
                                marked kept or broken from the record.
-       🧭 position  weight 2   a stance they have stated and sourced. Every
+       🧭 position  weight 1   a stance they have stated and sourced. Every
                                stated position weighs the same, however it is
                                phrased ("I will…" counts no more than "I support…").
        📣 branding  weight 1   a signature issue they campaign on, repeated and
-                               issue-linked. Lower weight, deliberately non-zero:
-                               running on an issue is a claim about yourself.
+                               issue-linked.
+                               Every tier counts the same (owner decision, Dec 10 2026).
+                               The tier only says what KIND of word an item is.
 
      ACTION (what they did) ────────────────────────────────────────────────────
        Roll-call votes, sponsorships and formal acts — the Official Record, via
@@ -36,11 +37,11 @@
        reachable only on an issue row that no formal action could test at all —
        see the outcomes block below — and it never enters this arithmetic.
 
-   Hard pledges are TOP TIER INSIDE THIS SYSTEM, not a separate product lane. The
+   Hard pledges are ONE KIND OF WORD INSIDE THIS SYSTEM, not a separate product lane. The
    Promise Follow-Through percentage that used to rate them separately has been
    RETIRED — no surface publishes it. What remains of that lane is its evidence:
    individual pledges with kept / broken / pending verdicts and their counts, which
-   feed this read as the pledge tier. See _renderFollowThrough in profiles-full.js
+   feed this read as the pledge kind of word. See _renderFollowThrough in profiles-full.js
    for the receipts-only presentation.
 
    THE FIVE RULES THIS FILE WILL NOT BREAK
@@ -80,17 +81,17 @@
   'use strict';
   if (window.PDXWordAction) return; // idempotent
 
-  // ── The tier ladder ────────────────────────────────────────────────────────
-  // `counts` is the weight expressed in words. A reader should not have to know
-  // that pledge is 3 and branding is 1 to understand that one outranks the other,
-  // and the exact multipliers are still disclosed in the method line — so the
-  // display is readable and the arithmetic is auditable.
+  // ── The tiers ──────────────────────────────────────────────────────────────
+  // Three kinds of word, and every kind counts the same: weight 1 each. The tier
+  // label and icon only say what KIND of item something is. `counts` is the weight
+  // expressed in words, and it says the same thing for every tier, so no row can
+  // read as ranking one kind of word above another.
   var TIERS = {
-    pledge:   { key: 'pledge',   ico: '🤝', label: 'Pledge',   weight: 3, counts: 'Counts most',
+    pledge:   { key: 'pledge',   ico: '🤝', label: 'Pledge',   weight: 1, counts: 'Counts the same',
                 gloss: 'A tracked promise in the promise list, marked kept or broken from the record.' },
-    position: { key: 'position', ico: '🧭', label: 'Position', weight: 2, counts: 'Counts more',
+    position: { key: 'position', ico: '🧭', label: 'Position', weight: 1, counts: 'Counts the same',
                 gloss: 'A stated, sourced position on where they stand.' },
-    branding: { key: 'branding', ico: '📣', label: 'Branding', weight: 1, counts: 'Counts least',
+    branding: { key: 'branding', ico: '📣', label: 'Branding', weight: 1, counts: 'Counts the same',
                 gloss: 'An issue they campaign on — repeated and issue-linked, so it is a claim about themselves.' }
   };
   var TIER_ORDER = ['pledge', 'position', 'branding'];
@@ -1630,10 +1631,8 @@
       '<div class="pdxwa-method">' +
         '<div class="pdxwa-method-h">How this is counted</div>' +
         '<div class="pdxwa-method-body">' +
-          '<p><b>Word</b> is weighted by where it comes from. Every stated position counts ' + TIERS.position.weight +
-            ', however it is worded — a stance phrased as a promise counts no more than one phrased as support. A tracked promise in the promise list counts ' + TIERS.pledge.weight +
-            ', and a signature issue they campaign on counts ' + TIERS.branding.weight +
-            '. An issue also earns up to ' + r.floors.evidenceCap + '× for the depth of formal record behind it, ' +
+          '<p><b>Word</b> counts the same wherever it comes from. Every tracked promise, stated position and campaign issue counts the same, ' +
+            'and a stance phrased as a promise counts no more than one phrased as support. An issue also earns up to ' + r.floors.evidenceCap + '× for the depth of formal record behind it, ' +
             'so an issue decided by ' + (ex ? 'one action' : 'one vote') + ' does not settle the overall verdict the way one decided by ten can.</p>' +
           '<p><b>Action</b> is the Official Record only — ' +
             (ex ? 'the laws they signed or vetoed, the executive orders and the formal directives on file. '
@@ -1646,7 +1645,7 @@
             'something of their own in it — a quotation, a stated view, a platform or campaign claim — is tested.</p>' +
           '<p><b>The percentage</b> is worked out from the counts shown: issues Backed up count in full, Mixed count half, ' +
             'Contradicted count zero, divided by the issues tested. Not enough on file and Record only are not tested and are left out. ' +
-            'The weights above decide whether the read counts as a full read, not what the number is. A full read needs at least ' +
+            'How much each item counts decides whether the read counts as a full read, not what the number is. A full read needs at least ' +
             r.floors.items + ' tested items and a combined weight of ' + r.floors.weight +
             '. With fewer than that, the same math still runs on whatever is on the record, and the result is shown as a <b>Limited record</b> with the exact number of items it rests on and no verdict word. With nothing tested, there is no number at all. Unresolved pledges and untested positions are excluded ' +
             'from the number and reported as coverage instead — they are not counted against anyone.</p>' +
@@ -1821,17 +1820,17 @@
       var pledgeN = (t.pledge && t.pledge.total) || 0;
       if (pledgeN || (agg && agg.resolved)) {
         rows.push({ ico: TIERS.pledge.ico, name: 'Pledges kept and broken', target: 'pdxsec-score', counted: true,
-          role: 'Tracked promises kept and broken — counting ' + TIERS.pledge.weight + '×',
+          role: 'Tracked promises kept and broken — counts the same as every other item',
           n: pledgeN ? (pledgeN + ' itemized') : (agg.resolved + ' resolved') });
       }
       if (t.position && t.position.total) {
         rows.push({ ico: TIERS.position.ico, name: 'Stated positions', target: 'pdxsec-stated', counted: true,
-          role: 'Sourced positions — counted ' + TIERS.position.weight + '× when they said it independently',
+          role: 'Sourced positions — counted when they said it independently',
           n: t.position.scorable + ' of ' + t.position.total + ' testable' });
       }
       if (t.branding && t.branding.total) {
         rows.push({ ico: TIERS.branding.ico, name: 'Signature issues', target: 'pdxsec-positions', counted: true,
-          role: 'Issues they campaign on — counted ' + TIERS.branding.weight + '×, the lightest word there is',
+          role: 'Issues they campaign on — counts the same as every other item',
           n: t.branding.total + ' on file' });
       }
       rows.push({ ico: '🏛️', name: 'Official Record', target: 'pdxsec-official-record', counted: true,
