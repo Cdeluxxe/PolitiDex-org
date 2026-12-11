@@ -65,6 +65,9 @@ const num = (v) => (v === null || v === undefined || v === "" || !Number.isFinit
 const titleCase = (s) => String(s || "").toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\bPac\b/g, "PAC");
 const isCandId = (c) => /^[HSP][0-9A-Z]{8}$/.test(String(c || ""));
 
+/** A rate-limit stop (our own floor check, or an HTTP 429 from OpenFEC): wait and retry, never count as a failure. */
+export function isRateLimit(message) { return /rate limit|HTTP 429/i.test(String(message || "")); }
+
 /** The two cycles the AIPAC chip treats as current: the one just ended and the one under way. */
 export function cyclesFor(now = new Date()) {
   const c = currentCycle(now);

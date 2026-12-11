@@ -423,8 +423,37 @@ await t('Failing groups by host: one row per host with the latest error, page co
   assert.equal((els['sg-list'].innerHTML.match(/<li class="sg-item"/g) || []).length, 7);
   // Only echoes for a host → its row still shows the reason from the echo.
   const rows2 = ctx.PDXAdminSuggestions.buildRows([FAIL(1, 'https://only-echo.test/a', ECHO('only-echo.test', 'http_5xx'), 3)], false);
-  assert.equal(rows2[0].kind, 'fail');
-  assert.equal(JSON.stringify(rows2[0].group.classes), '["http_5xx"]');
+  assert.equal(rows2[0].kind, 'failcard');
+  assert.equal(JSON.stringify(rows2[0].groups[0].classes), '["http_5xx"]');
+});
+
+await t('digest: all failing hosts fold into ONE "Sites having trouble" card with host, error type, pages and cooldown', async () => {
+  const fetchImpl = async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(200, COVERAGE) : jsonRes(200, { updated_at: '2026-12-03T21:00:00Z', total: 7, max: 400, entries: FAILING }));
+  const { els } = await runSection({ user: curator(), fetchImpl });
+  els['btn-fail'].listeners.click({ currentTarget: els['btn-fail'] });
+  const html = els['sg-list'].innerHTML;
+  assert.equal((html.match(/data-group="sites"/g) || []).length, 1, 'one card');
+  assert.match(html, /Sites having trouble/);
+  assert.match(html, /<b>4<\/b> sites · <b>/);
+  assert.equal((html.match(/data-host-line="/g) || []).length, 4, 'one compact line per host');
+  assert.match(html, /data-host-line="king\.senate\.gov"><b>king\.senate\.gov<\/b> <span class="sg-badge" data-reason="http_403">403 blocked<\/span>[^]*?3 pages failing/);
+});
+
+await t('digest: cross-topic scores fold into one collapsible card per day, with counts; New keys get one compact list in All', async () => {
+  const sc = (i, day, pid, pos) => ({ ts: day + 'T15:00:00', type: 'score', details: { politician_id: pid, topic: 't' + i, position: pos, confidence: 'high', url: 'https://x.gov/' + i } });
+  const entries = [sc(1, '2026-12-11', 'a', 'support'), sc(2, '2026-12-11', 'a', 'oppose'), sc(3, '2026-12-11', 'b', 'support'), sc(4, '2026-12-10', 'c', 'support'),
+    { ts: '2026-12-11T10:00:00', type: 'key', details: { key: 'gun_control', count: 3, people: ['p'], people_count: 1, urls: [], fit: { family: 'guns', maybe_key: 'gun_rights', basis: 'existing_key' } } },
+    { ts: '2026-12-11T09:00:00', type: 'key', details: { key: 'energy_grid', count: 1, people: ['p'], people_count: 1, urls: [] } }];
+  const fetchImpl = async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(200, COVERAGE) : jsonRes(200, { updated_at: null, total: 6, max: 450, entries }));
+  const { els } = await runSection({ user: curator(), fetchImpl });
+  const html = els['sg-list'].innerHTML;
+  assert.equal((html.match(/data-group="day"/g) || []).length, 2, 'two days, two digests');
+  assert.match(html, /data-day="2026-12-11"[^]*?<b>3<\/b> reads · <b>2<\/b> politicians · <span class="sg-pos-support">2 support<\/span> · <span class="sg-pos-oppose">1 oppose/);
+  assert.match(html, /<details class="sg-more" data-digest="score">/);
+  assert.equal((html.match(/data-group="keys"/g) || []).length, 1, 'one compact key list');
+  assert.match(html, /data-key-line="gun_control">[^]*?3 pages[^]*?fits under Gun Rights &amp; Gun Control \/ maybe same as gun_rights/);
+  els['btn-key'].listeners.click({ currentTarget: els['btn-key'] });
+  assert.match(els['sg-list'].innerHTML, /<summary>Draft key/, 'the New keys filter still has the full rows');
 });
 
 await t('failInfo reads the reason from the error text, including older entries with no class tag', async () => {

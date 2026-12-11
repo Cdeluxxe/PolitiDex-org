@@ -80,7 +80,7 @@
     var avg = recent.length ? Math.round(recent.reduce(function (a, r) { return a + (Number(r.duration_ms) || 0); }, 0) / recent.length / 1000) : null;
     var rawNums = [{ label: 'Recent runs kept', value: recent.length ? n(recent.length) : null }, { label: 'Average run', value: avg != null ? avg + ' s' : null },
       { label: 'Per run', value: maxP ? maxP + ' politicians' : null }];
-    if (!s) add('raw-ingest', 'Raw ingest', { tone: 'yellow', status: 'Status unavailable — the summary did not load.', todo: 'Tap Refresh.' });
+    if (!s) add('raw-ingest', 'Raw ingest', { tone: 'yellow', status: 'Status unavailable — the summary did not load.', todo: 'Tap Refresh at the top of the Engines box.' });
     else if (frozen) add('raw-ingest', 'Raw ingest', { tone: 'red', status: 'Runs are timing out — ' + frozen.replace(/^raw-ingest: /, '').replace(/ \(runs may be timing out\)/, '') + '.', todo: lower, last: hb && hb.last_finish_at, numbers: rawNums, spark: { label: 'Run length (s)', values: recent.map(function (r) { return Math.round((Number(r.duration_ms) || 0) / 1000); }) } });
     else if (slow) add('raw-ingest', 'Raw ingest', { tone: 'yellow', status: 'Runs are finishing but running long (' + slow.replace(/^raw-ingest: /, '') + ').', todo: lower, last: hb && hb.last_finish_at, numbers: rawNums, spark: { label: 'Run length (s)', values: recent.map(function (r) { return Math.round((Number(r.duration_ms) || 0) / 1000); }) } });
     else if (!hb || !hb.last_finish_at) add('raw-ingest', 'Raw ingest', { tone: 'yellow', status: 'No finished run recorded yet.', todo: 'Give it 10 minutes after a deploy. If this stays, tell PolitiDex Dev.', numbers: rawNums });
@@ -144,7 +144,7 @@
     };
     var runs = h ? h.lastSuccessfulRuns || {} : {};
     var job = function (key, label, re, runKey, retry) {
-      if (!h) return add(key, label, { tone: 'yellow', status: 'Engine health unavailable.', todo: 'Tap Refresh.' });
+      if (!h) return add(key, label, { tone: 'yellow', status: 'Engine health unavailable.', todo: 'Tap Refresh at the top of the Engines box.' });
       var jt = jobTone(re), r = runs[runKey] || {};
       var last = r.lastRunAt || r.lastSuccessAt;
       if (!r.lastSuccessAt && !r.lastRunAt) return add(key, label, { tone: 'red', status: 'No run recorded yet.', todo: retry });
@@ -167,15 +167,21 @@
       if (!r || r.processed == null) return [];
       return ['Last run looked at ' + n(r.processed) + ' roll call(s): ' + n(r.done || 0) + ' done, ' + n(r.incomplete || 0) + ' retrying, ' + n(r.parked || 0) + ' parked, ' + n(r.noMeasure || 0) + ' with no bill attached, ' + n(r.unsupported || 0) + ' with unsupported vote words'];
     };
-    if (!va) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'Status unavailable.', todo: 'Tap Refresh.' });
-    else if (!lr) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'No run recorded yet.', todo: 'It runs every hour at :23. Check back after the next run.', numbers: vaNums });
+    // The status read can fail (HTTP error) or come back without the database counts
+    // (statusError) or without the slow publish-gate counts (publishPending); say which.
+    var vaWhy = d.voteActionsError ? ' The status read failed (' + String(d.voteActionsError).slice(0, 120) + ').' : '';
+    var vaExtra = [];
+    if (va && va.statusError) vaExtra.push('Bill and roll-call counts did not load this time (' + String(va.statusError).slice(0, 160) + '). The run status below is still current.');
+    if (va && va.publishPending) vaExtra.push('Publish-gate counts were skipped on this read to keep it fast; they show on a later Refresh.');
+    if (!va) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'Status unavailable.' + vaWhy, todo: 'Tap Refresh at the top of the Engines box. If it stays this way, tell PolitiDex Dev.' });
+    else if (!lr) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'No run recorded yet.', todo: 'It runs every hour at :23. Check back after the next run.', numbers: vaNums, notes: vaExtra });
     else if (Array.isArray(lr.errors) && lr.errors.length) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'The last run had ' + lr.errors.length + ' error(s) (listed below). This is the hourly bill & vote actions job, not the voting-record ingest in Engine Health.', todo: 'A few errors are usually one bad bill page or roll call and are retried on later runs. If the same ones keep showing up, tell PolitiDex Dev.', last: lrAt, numbers: vaNums, notes: vaRunNotes(lr), details: { title: 'What the errors say', items: lr.errors.slice(0, 5).map(function (e) { return String(e).slice(0, 240); }), more: Math.max(0, lr.errors.length - 5) } });
-    else if (lr.rateLimited) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'Congress.gov slowed us down (rate limited) last run.', todo: 'Nothing to do; it catches up on later runs.', last: lrAt, numbers: vaNums });
-    else if (ms(lrAt) != null && nowMs - ms(lrAt) > 3 * 3600000) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'Last run was ' + agoText(lrAt, nowMs) + ' (it runs hourly).', todo: 'If the next one does not show up, tell PolitiDex Dev.', last: lrAt, numbers: vaNums });
-    else add('vote-actions', 'Vote actions', { tone: 'green', status: 'Running fine — last run ' + (agoText(lrAt, nowMs) || 'recorded') + '.', last: lrAt, numbers: vaNums });
+    else if (lr.rateLimited) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'Congress.gov slowed us down (rate limited) last run.', todo: 'Nothing to do; it catches up on later runs.', last: lrAt, numbers: vaNums, notes: vaExtra });
+    else if (ms(lrAt) != null && nowMs - ms(lrAt) > 3 * 3600000) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'Last run was ' + agoText(lrAt, nowMs) + ' (it runs hourly).', todo: 'If the next one does not show up, tell PolitiDex Dev.', last: lrAt, numbers: vaNums, notes: vaExtra });
+    else add('vote-actions', 'Vote actions', { tone: 'green', status: 'Running fine — last run ' + (agoText(lrAt, nowMs) || 'recorded') + '.', last: lrAt, numbers: vaNums, notes: vaExtra });
 
     // Floor remarks (pull + scoring)
-    if (!c) add('floor', 'Floor remarks', { tone: 'yellow', status: 'Status unavailable.', todo: 'Tap Refresh.' });
+    if (!c) add('floor', 'Floor remarks', { tone: 'yellow', status: 'Status unavailable.' + (d.crecError ? ' The status read failed (' + String(d.crecError).slice(0, 120) + ').' : ''), todo: 'Tap Refresh at the top of the Engines box.' });
     else {
       var cr = Array.isArray(c.runs) ? c.runs : [], last = cr[0], sc = c.scoring;
       var errd = function (x) { return x && Array.isArray(x.errors) && x.errors.length > 0; };
@@ -400,6 +406,15 @@
     paint();
   }
 
-  var api = { cards: cards, banner: banner, render: render, mount: mount, post: post, ENGINES_API: ENGINES_API, _onClick: onClick, _current: function () { return current; } };
+  // The Refresh button in the Engines header reloads the same data the System
+  // summary loads (one load feeds both), so "Tap Refresh" on a card has a button right there.
+  function refresh() {
+    var ss = root && root.pdxSystemSummary;
+    if (ss && typeof ss.load === 'function') return ss.load();
+    return null;
+  }
+  var api = { cards: cards, banner: banner, render: render, mount: mount, post: post, refresh: refresh, ENGINES_API: ENGINES_API, _onClick: onClick, _current: function () { return current; } };
   if (root) root.pdxEngines = api;
+  var rb = typeof document !== 'undefined' && document.getElementById ? document.getElementById('engines-refresh') : null;
+  if (rb && rb.addEventListener) rb.addEventListener('click', function () { refresh(); });
 })(typeof window !== 'undefined' ? window : null);

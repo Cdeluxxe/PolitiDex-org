@@ -24,11 +24,18 @@ export default async (req: Request): Promise<Response> => {
     // quality rates and the unmapped-member to-do list, all recomputed per read.
     // `congresses`: per-Congress progress of the discovery walk (sitting Congress
     // first, then each older one until complete) and its generated pages.
-    return json(200, { ...buildStatusBody({ lastRun: state.lastRun, ledger: state.ledger, status: await voteActionsStatus(), publish: publishSummary }), congresses: state.congresses });
+    // The publish-gate counts get a time budget so this read finishes inside the
+    // function limit as the vote table grows (publishPending when they are skipped).
+    return json(200, { ...buildStatusBody({ lastRun: state.lastRun, ledger: state.ledger, status: await voteActionsStatus({ publishBudgetMs: PUBLISH_BUDGET_MS }), publish: publishSummary }), congresses: state.congresses });
   } catch (e: any) {
-    return json(500, { error: "status unavailable", detail: e?.message || String(e) });
+    // The database read failed. The cron's last run lives in Blobs, not the
+    // database, so the Engines card can still show how the job is doing.
+    return json(200, { lastRun: state.lastRun, congresses: state.congresses, statusError: `database counts unavailable: ${e?.message || String(e)}`.slice(0, 300) });
   }
 };
+
+// The admin read must finish well inside Netlify's synchronous function limit.
+const PUBLISH_BUDGET_MS = 6000;
 
 export const config: Config = {
   path: "/api/admin/vote-actions",

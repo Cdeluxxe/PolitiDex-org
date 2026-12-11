@@ -36,13 +36,25 @@ export function normaliseEngineHeartbeat(doc) {
     last_ok_at: iso(doc.last_ok_at),
     last_work_at: iso(doc.last_work_at),
     consecutive_failures: Math.max(0, Number(doc.consecutive_failures) || 0),
+    deferred: doc.deferred ? String(doc.deferred).slice(0, 300) : null,
   };
 }
 
 /** The next doc, from the previous one and a finished run. Pure. */
-export function nextHeartbeat(prev, { job, started, finished, ok, counts, error, work }) {
-  const p = normaliseEngineHeartbeat(prev) || { last_ok_at: null, last_work_at: null, consecutive_failures: 0 };
+export function nextHeartbeat(prev, { job, started, finished, ok, counts, error, work, deferred }) {
+  const p = normaliseEngineHeartbeat(prev) || { last_ok_at: null, last_work_at: null, consecutive_failures: 0, ok: null };
   const done = iso(finished) || new Date().toISOString();
+  // A DEFERRED run (an API rate limit, say) is not a failure: it keeps the last
+  // outcome and failure streak as they were and records why it waited.
+  if (deferred) {
+    // An earlier failure that was itself only a rate limit (before deferral existed) is cleared; any other stays.
+    const realFail = p.ok === false && !/rate limit|HTTP 429/i.test(p.error || "");
+    return {
+      job, last_started: iso(started) || done, last_finished: done, ok: !realFail, counts: counts || {},
+      error: realFail ? p.error || null : null, last_ok_at: p.last_ok_at, last_work_at: p.last_work_at,
+      consecutive_failures: realFail ? p.consecutive_failures : 0, deferred: String(deferred).slice(0, 300),
+    };
+  }
   return {
     job,
     last_started: iso(started) || done,
@@ -53,6 +65,7 @@ export function nextHeartbeat(prev, { job, started, finished, ok, counts, error,
     last_ok_at: ok ? done : p.last_ok_at,
     last_work_at: work ? done : p.last_work_at,
     consecutive_failures: ok ? 0 : p.consecutive_failures + 1,
+    deferred: null,
   };
 }
 
