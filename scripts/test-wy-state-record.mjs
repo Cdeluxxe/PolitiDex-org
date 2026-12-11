@@ -269,16 +269,27 @@ section("4. client score uses the same math and floors; federal profiles do not 
   eq(before === after, true, "a federal Word vs Action read is unchanged when a state record exists on the side");
   ok(!/wy-state|state record|Wyoming Legislature/i.test(after), "the federal headline copy never names the state record");
 
-  // State record itself: three matching topics clear the floors.
-  const rec3 = recOf([
+  // Equal weights (Dec 10 2026): every kind of word counts 1, so the weight floor
+  // of 4 is not met by three topics with one bill each. Floors are unchanged.
+  const rec3only = recOf([
     vote("HB0172", "yea", "gun_rights"),
     vote("HB0199", "yea", "school_choice"),
     vote("HB0133", "yea", "border_security"),
   ]);
   win._resolveStanceList = () => [quoted("gun_rights"), quoted("school_choice"), quoted("border_security")];
+  const r3only = SR.read("pat_wy", { office: "Wyoming State Representative", name: "Pat", promises: [] }, rec3only);
+  ok(!r3only.publishable && r3only.tested.length === 3 && r3only.weight < 4, "three one-bill topics are 3 weight at equal weights, so the unchanged floor of 4 is not met");
+  // State record itself: four matching topics clear the floors.
+  const rec3 = recOf([
+    vote("HB0172", "yea", "gun_rights"),
+    vote("HB0199", "yea", "school_choice"),
+    vote("HB0133", "yea", "border_security"),
+    vote("HB0001", "yea", "econ_workers"),
+  ]);
+  win._resolveStanceList = () => [quoted("gun_rights"), quoted("school_choice"), quoted("border_security"), quoted("econ_workers")];
   const r3 = SR.read("pat_wy", { office: "Wyoming State Representative", name: "Pat", promises: [] }, rec3);
-  ok(r3.publishable && r3.pct === 100 && r3.tested.length === 3 && r3.weight >= 4, "three matching topics clear the floors and publish 100%");
-  eq(r3.tested.map((t) => t.token), ["consistent", "consistent", "consistent"], "a Yes on a yea_supports bill matches a support stance");
+  ok(r3.publishable && r3.pct === 100 && r3.tested.length === 4 && r3.weight >= 4, "four matching topics clear the floors and publish 100%");
+  eq(r3.tested.map((t) => t.token), ["consistent", "consistent", "consistent", "consistent"], "a Yes on a yea_supports bill matches a support stance");
 
   // Two topics, even at full weight, stay under the item floor.
   const rec2 = recOf([vote("HB0172", "yea", "gun_rights"), vote("HB0199", "yea", "school_choice")]);
@@ -291,11 +302,12 @@ section("4. client score uses the same math and floors; federal profiles do not 
     vote("HB0172", "nay", "gun_rights"),                 // support + nay on yea_supports → contradicts
     { ...vote("HB0072", "yea", "lgbtq_rights", "yea_opposes"), billRef: "2025/HB0072" }, // oppose + yea on yea_opposes → consistent
     vote("HB0133", "yea", "border_security"),
+    vote("HB0001", "yea", "econ_workers"),
   ]);
-  win._resolveStanceList = () => [quoted("gun_rights"), quoted("lgbtq_rights", "oppose"), quoted("border_security")];
+  win._resolveStanceList = () => [quoted("gun_rights"), quoted("lgbtq_rights", "oppose"), quoted("border_security"), quoted("econ_workers")];
   const rM = SR.read("pat_wy", { office: "Wyoming State Representative", name: "Pat", promises: [] }, recMix);
   const tokens = Object.fromEntries(rM.tested.map((t) => [t.issueKey, t.token]));
-  eq(tokens, { gun_rights: "contradicts", lgbtq_rights: "consistent", border_security: "consistent" }, "nay vs yea_supports contradicts; yea vs yea_opposes is consistent with an oppose stance");
+  eq(tokens, { gun_rights: "contradicts", lgbtq_rights: "consistent", border_security: "consistent", econ_workers: "consistent" }, "nay vs yea_supports contradicts; yea vs yea_opposes is consistent with an oppose stance");
   ok(rM.publishable && typeof rM.pct === "number" && rM.pct < 100, "a mixed record still publishes, below 100");
 
   // Unmapped / no word: nothing to test.
@@ -337,7 +349,7 @@ section("4. client score uses the same math and floors; federal profiles do not 
   const htmlOne = SR.blockHtml(Object.assign({}, r2, { tested: r2.tested.slice(0, 1) }), rec2);
   ok(/State record: 1 topic tested, need 3 for an overall score\./.test(htmlOne) && /based on 1 vote/.test(htmlOne), "one tested topic uses the singular headline");
   const htmlGo = SR.blockHtml(r3, rec3);
-  ok(/data-sr-pct="100"/.test(htmlGo) && /State record: <b>100%<\/b> match · 3 topics/.test(htmlGo), "a publishable record prints a compact percentage line");
+  ok(/data-sr-pct="100"/.test(htmlGo) && /State record: <b>100%<\/b> match · 4 topics/.test(htmlGo), "a publishable record prints a compact percentage line");
   ok(/pdx-sr-topics/.test(htmlGo) && (htmlGo.match(/Backed up/g) || []).length >= 3 && /based on 1 vote/.test(htmlGo), "a publishable record still lists each topic's result");
   ok(/Official source/.test(htmlGo) && /wyoleg\.gov/.test(htmlGo), "counted votes name the official source");
   ok(/What\'s this\?/.test(htmlGo) && /This score uses only Wyoming floor votes\. It does not change the Direction Match number\./.test(htmlGo), "a short What's this? toggle explains that this is a separate state score");

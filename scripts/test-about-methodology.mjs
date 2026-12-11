@@ -38,7 +38,13 @@ ok(!/formal commitment outranks/.test(about), "About: no 'formal commitment outr
 ok(/Every stated position counts the same, however it is worded/.test(visible), "About: says every stated position counts the same");
 ok(!/weighted by how firmly/.test(wa + learn), "profile help text no longer says 'weighted by how firmly it was said'");
 const w = (k) => { const m = wa.match(new RegExp(k + ":\\s*\\{[^}]*weight:\\s*(\\d+)")); return m ? Number(m[1]) : NaN; };
-ok(w("pledge") === 3 && w("position") === 2 && w("branding") === 1, "word-action.js weights are tracked promise 3, stated position 2, branding 1");
+// Equal weights (Dec 10, Colt OK): tracked promise, stated position and branding all count 1x.
+ok(w("pledge") === 1 && w("position") === 1 && w("branding") === 1, "word-action.js weights are tracked promise 1, stated position 1, branding 1");
+ok(!/Counts (most|more|least)/.test(wa), "word-action.js has no 'Counts most / more / least' tier wording");
+ok(!/tracked promise ×3|stated position ×2|branding ×1/i.test(visible), "About: no x3 / x2 / x1 tier weights");
+ok(!/counts less than a stated position|counts more\. A signature|Only a tracked promise[^.]*counts more/.test(visible), "About: no tier says one kind of word counts more or less");
+ok(/Every promise, position and campaign issue counts the same/.test(visible), "About: says every promise, position and campaign issue counts the same");
+ok(!/counting 3×|counted 2×|counted 1×|the lightest word there is|heaviest/.test(wa + learn), "word-action.js and pdx-learn.js do not rank kinds of word");
 ok(/tier = 'position';/.test(wa) && !/promoted \? 'pledge'/.test(wa), "stated positions are never moved up to the pledge tier");
 // "The number" card (Dec 8, Colt OK): the percentage is a count, not a weighted
 // average. word-action.js directionPct = round(100 x (Backed up + 1/2 Mixed) / tested).
@@ -47,7 +53,7 @@ ok(numCard.length > 0, "About: 'The number' card found");
 ok(!/weighted average|weighted mean|outcome score/i.test(visible), "About: no 'weighted average' / 'outcome score' wording for the percentage");
 ok(!/moves the number more/.test(visible), "About: no claim that a deeper record moves the number more");
 ok(/Backed up<\/strong> items count in full/.test(numCard) && /Mixed<\/strong> items count half/.test(numCard) && /went against their word count zero/.test(numCard) && /divided by the number of tested items/.test(numCard), "About: 'The number' says Backed up counts full, Mixed counts half, went-against counts zero, over tested items");
-ok(/decide whether a read counts as a full read\. They do not change the percentage\./.test(numCard), "About: 'The number' says the tier and depth weights decide full read, not the percentage");
+ok(/Every item counts the same/.test(numCard) && /decides whether a read counts as a full read\. It does not change the percentage\./.test(numCard), "About: 'The number' says every item counts the same, and the depth weight only decides full read, not the percentage");
 ok(/function directionPct\(counts, n\)[\s\S]*?Math\.round\(100 \* \(c \+ m \/ 2\) \/ n\)/.test(wa), "word-action.js percentage is (Backed up + 1/2 Mixed) / tested");
 ok(/var pct = publishable \? directionPct\(counts, tested\.length\) : null;/.test(wa), "word-action.js read() uses directionPct, not applied weights");
 // Limited record (#1514, merged): small records still show their number, labeled.

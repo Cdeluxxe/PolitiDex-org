@@ -1093,41 +1093,15 @@
       const cov = (r && r.coverage) || null;
       return `<span class="cmp-na">${cov && cov.word > 0 ? 'Not enough record yet' : 'No stated positions yet'}</span>`;
     }), '');
-    promiseBlock += sectionRow('🤝 Promise Receipts');
-    // `_psVals` is a HAS-A-CLOSED-LEDGER flag, not a figure. Nothing below prints
-    // it: the retired Promise Score row it used to fill is gone, and the counts
-    // rows further down are the comparison now. It survives because the ordering
-    // logic (`thinLineup`) needs to know which picks have any pledge record.
+    // The old 🤝 Promise Receipts block (Pledges settled / Promises Kept / Promises
+    // Broken / Pending) is gone: promises were folded into ⚖️ Word vs Action in
+    // #1488 and the profile stopped showing that ledger. What is left below is plain
+    // office and status facts.
+    promiseBlock += sectionRow('🏛️ Office &amp; status');
+    // `_psVals` is a HAS-A-CLOSED-LEDGER flag, not a figure. Nothing prints it. It
+    // survives because the ordering logic (`thinLineup`) needs to know which picks
+    // have any pledge record.
     const _psVals = pids.map(pid => { const s = window._pdxDisplayScore(sc(pid)); return (s === null || s === undefined) ? null : s; });
-    // One row, counts only: what each pick actually settled, and what is still
-    // open. A pick with a closed ledger reads as receipts; a pick with pledges
-    // still in flight reads as tracking; a blank record reads as blank — and none
-    // of the three gets rated here, because ⚖️ Word vs Action does the rating.
-    promiseBlock += row('Pledges settled', pids.map(pid => {
-      const p = sc(pid);
-      const cn = (typeof window._pdxPledgeNote === 'function') ? window._pdxPledgeNote(p, 'short') : '';
-      const pend = (typeof window._pdxPendingNote === 'function') ? window._pdxPendingNote(p) : '';
-      if (cn) {
-        const itemized = (typeof window._pdxHasItemizedPledges === 'function') ? window._pdxHasItemizedPledges(p) : false;
-        return `<span class="cmp-ft-counts">🤝 ${cn}</span>`
-          + (pend ? `<div class="cmp-score-note">${pend}</div>` : '')
-          + `<div class="cmp-score-note-why">${itemized ? 'each pledge itemized' : 'counts on file · not itemized'}</div>`;
-      }
-      const track = (typeof window._pdxTrackingNote === 'function') ? window._pdxTrackingNote(p) : '';
-      return track ? `<div class="cmp-score-note cmp-score-note-tracking">⏳ ${track}</div>` : na;
-    }), '');
-    promiseBlock += row('Promises Kept', pids.map(pid => {
-      const p = sc(pid);
-      return `<span class="cmp-stat-pill" style="background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.25);color:#4ade80;">✓ ${p.kept}</span>`;
-    }), '');
-    promiseBlock += row('Promises Broken', pids.map(pid => {
-      const p = sc(pid);
-      return `<span class="cmp-stat-pill" style="background:rgba(248,113,113,0.12);border:1px solid rgba(248,113,113,0.25);color:#f87171;">✗ ${p.broken}</span>`;
-    }), '');
-    promiseBlock += row('Pending / In Progress', pids.map(pid => {
-      const p = sc(pid);
-      return `<span class="cmp-stat-pill" style="background:rgba(245,200,66,0.12);border:1px solid rgba(245,200,66,0.25);color:#f5c842;">⏳ ${p.pending}</span>`;
-    }), '');
     promiseBlock += row('Office / Role', pids.map(pid => {
       const p = sc(pid);
       return `<span style="font-size:0.75rem;color:#9fb4d4;">${p.office}</span>`;

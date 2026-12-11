@@ -4964,11 +4964,11 @@
           title: _krStanceIssueLabel(best.k),
           teaser: best.t,
           body: best.t,
-          // Receipts, not a rate. This line used to end "(Promise 77%)", which put
-          // the retired pledge percentage back in front of a voter mid-ballot —
-          // the counts already say more, and they carry their own denominator.
+          // No promise tally here. This line used to end "(Promise 77%)", then
+          // listed promises kept and broken — the retired promise-ledger display.
+          // Promises are one input to ⚖️ Word vs Action, which lives on the profile.
           why: hasScore
-            ? ('Track record so far: ' + (d.kept || 0) + ' promises kept · ' + (d.broken || 0) + ' broken. Tap Profile for the receipts behind every one.')
+            ? 'Tap Profile for their Word vs Action read and the sourced record behind it.'
             : 'PolitiDex is still compiling this official’s full voting record — more lands on their profile soon.',
           total: 0
         };

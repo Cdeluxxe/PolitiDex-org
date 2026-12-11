@@ -863,8 +863,8 @@ const [displayScore, promiseState] = (() => {
   ok(/pledge tier/i.test(PROFILES),
     "nothing on the profile explains that Promise Follow-Through is the pledge tier of the\n" +
     "    unified read — demoted without explanation reads as two rival scores");
-  ok(/Counts most/.test(WA) && /Counts least/.test(WA),
-    "the tier ladder no longer states its ranking in plain language");
+  ok(/Counts the same/.test(WA) && !/Counts most|Counts least/.test(WA),
+    "the tiers no longer say in plain language that every kind of word counts the same");
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
