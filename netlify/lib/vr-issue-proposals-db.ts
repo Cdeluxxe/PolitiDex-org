@@ -6,7 +6,9 @@
 
 import { and, desc, eq, inArray } from "drizzle-orm";
 import { db } from "../../db/index.js";
-import { vrMeasureIssues, vrMeasures, vrMemberVotes, vrRollcalls } from "../../db/schema.js";
+import { getStore } from "@netlify/blobs";
+import { pdxActionBills, vrMeasureIssues, vrMeasures, vrMemberVotes, vrRollcalls } from "../../db/schema.js";
+import { BILL_TEXT_STORE_NAME, textFromResponses } from "./bill-text.js";
 import { resetMappingVersionMemo, writeMemberPack } from "./vr-pack.js";
 import {
   proposeForMeasures,
@@ -19,7 +21,7 @@ import {
 export const dbProposalRepo: ProposalRepo = {
   async loadMeasures(ids) {
     if (!ids.length) return [];
-    return db
+    const rows = await db
       .select({
         id: vrMeasures.id,
         measureType: vrMeasures.measureType,
@@ -27,9 +29,13 @@ export const dbProposalRepo: ProposalRepo = {
         shortTitle: vrMeasures.shortTitle,
         summary: vrMeasures.summary,
         sourceUrl: vrMeasures.sourceUrl,
+        congress: vrMeasures.congress,
+        number: vrMeasures.number,
       })
       .from(vrMeasures)
       .where(inArray(vrMeasures.id, ids));
+    const texts = await billTextsFor(rows);
+    return rows.map(({ congress, number, ...m }) => ({ ...m, ...(texts.get(numKey(congress, number)) || {}) }));
   },
 
   async mappedMeasureIds(ids) {
@@ -125,3 +131,38 @@ export const proposeIssuesForMeasures = (ids: number[], opts?: { refreshPacks?: 
   proposeForMeasures(dbProposalRepo, ids, opts);
 export const reviewIssueProposal = (id: number, body: any) => reviewProposal(dbProposalRepo, id, body);
 export const rejectIssueProposal = (id: number, body: any) => rejectProposal(dbProposalRepo, id, body);
+
+// ── Bill text for the proposer (read-only) ──────────────────────────────────
+// The vote-actions job stores each bill's text (GovInfo XML) in its raw payload
+// (Blobs "raw-ingest-votes", pdx_action_bills.raw_ref). The proposer reads that
+// payload when it is there; it never fetches or writes. A bill without stored
+// text is matched on its summary, then its title (which never auto-approves).
+export const PROPOSER_TEXT_READS_MAX = 40;
+const numKey = (congress: number | null, number: string | null) =>
+  `${congress ?? ""}|${String(number || "").toLowerCase().replace(/[^a-z0-9]/g, "")}`;
+async function billTextsFor(rows: Array<{ measureType: string | null; congress: number | null; number: string | null }>) {
+  const out = new Map<string, { text?: string; officialTitle?: string }>();
+  try {
+    const want = rows.filter((r) => r.congress && r.number && r.measureType !== "amendment" && r.measureType !== "nomination");
+    if (!want.length) return out;
+    const bills = await db
+      .select({ congress: pdxActionBills.congress, number: pdxActionBills.number, rawRef: pdxActionBills.rawRef })
+      .from(pdxActionBills)
+      .where(inArray(pdxActionBills.number, [...new Set(want.map((r) => r.number!))]));
+    const refs = new Map(bills.filter((b) => b.rawRef).map((b) => [numKey(b.congress, b.number), b.rawRef!]));
+    const store = getStore(BILL_TEXT_STORE_NAME);
+    let reads = 0;
+    for (const r of want) {
+      const k = numKey(r.congress, r.number);
+      const ref = refs.get(k);
+      if (!ref || out.has(k) || reads >= PROPOSER_TEXT_READS_MAX) continue;
+      reads++;
+      try {
+        const env = (await store.get(ref, { type: "json" })) as { responses?: any[] } | null;
+        const t = textFromResponses(env?.responses || null);
+        if (t.text || t.officialTitle) out.set(k, { text: t.text || undefined, officialTitle: t.officialTitle || undefined });
+      } catch { /* no stored text: summary / title path */ }
+    }
+  } catch { /* text is optional input; never block proposals on it */ }
+  return out;
+}
