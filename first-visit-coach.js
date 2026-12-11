@@ -319,15 +319,21 @@
 
   var ZONES = {
     join:   { title: 'Join the people', icon: '🗂️',
-              line: 'Make a profile, set your stances to compare with politicians, and choose how you show up.' },
+              line: 'Make a profile, set your stances to compare with politicians, and choose how you show up.',
+              more: 'Your profile keeps your stances in one place, so you can compare them with the people on your ballot.' },
     ballot: { title: 'Ballot and location', icon: '🗳️',
-              line: 'Set where you vote to see your seats, then build your ballot.' },
+              line: 'Set where you vote to see your seats, then build your ballot.',
+              more: 'Once you set a place, you can pick the people you want on your ballot and compare them.' },
     record: { title: 'Explore the record', icon: '🔎',
-              line: 'Dig into politicians, bills and stances: what they said versus how they voted.' },
+              line: 'Dig into politicians, bills and stances: what they said versus how they voted.',
+              more: 'Search any politician, read bills in the Legislation library, or see where people stand on an issue.' },
     voice:  { title: 'District Voice', icon: '💬',
-              line: 'Weigh in on the rooms for your seats and reach out to your community.' }
+              line: 'Weigh in on the rooms for your seats and reach out to your community.',
+              more: 'Every room is open to read. Only a verified resident of a seat gets a voice that counts there.' }
   };
   var ZONE_ORDER = ['join', 'ballot', 'record', 'voice'];
+  var FIRST_ZONE = 'join';                 // the tile that opens selected (the gold, primary one)
+  var PANEL_PREFIX = 'pdxfc-pz-';          // each big card's id, so its tile can point at it
 
   function jump(href, key, label, cls) {
     return '<a class="' + (cls || 'pdxfc-jump') + '" href="' + esc(href) + '" data-pdxfc-jump="' + key + '">' + esc(label) + '</a>';
@@ -337,13 +343,32 @@
     return '<span class="pdxfc-ico" aria-hidden="true">' + z.icon + '</span>' +
       '<h3 class="pdxfc-zt">' + esc(z.title) + '</h3>';
   }
+  // The welcome shows ONE big card at a time. All four stay in the markup
+  // (so every link works with scripting off); the ones not picked are hidden.
+  function zoneOpen(k) { return k === FIRST_ZONE ? '' : ' hidden'; }
+  function zoneAttrs(k, cls) {
+    return '<section class="pdxfc-zone' + (cls ? ' ' + cls : '') + '" id="' + PANEL_PREFIX + k + '" data-pdxfc-zone="' + k + '" aria-label="' + esc(ZONES[k].title) + '"' + zoneOpen(k) + '>';
+  }
   function zone(k, jumps, extra) {
-    return '<section class="pdxfc-zone" data-pdxfc-zone="' + k + '" aria-label="' + esc(ZONES[k].title) + '">' +
+    return zoneAttrs(k) +
         '<div class="pdxfc-zh">' + zoneHead(k) + '</div>' +
         (extra || '') +
         '<p class="pdxfc-zl">' + esc(ZONES[k].line) + '</p>' +
+        '<p class="pdxfc-zd">' + esc(ZONES[k].more) + '</p>' +
         '<div class="pdxfc-jumps">' + jumps + '</div>' +
       '</section>';
+  }
+  // The four small tiles at the top: real buttons, one pressed at a time.
+  function tiles() {
+    var out = '<div class="pdxfc-tiles" role="group" aria-label="Places to start">';
+    for (var i = 0; i < ZONE_ORDER.length; i++) {
+      var k = ZONE_ORDER[i], on = k === FIRST_ZONE;
+      out += '<button type="button" class="pdxfc-tile' + (on ? ' pdxfc-tile--on' : '') + '" data-pdxfc-tile="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-controls="' + PANEL_PREFIX + k + '">' +
+          '<span class="pdxfc-ico" aria-hidden="true">' + ZONES[k].icon + '</span>' +
+          '<span class="pdxfc-tt">' + esc(ZONES[k].title) + '</span>' +
+        '</button>';
+    }
+    return out + '</div>';
   }
 
   // YOUR PROFILE. One larger placeholder card beside "Join the people" — a
@@ -404,18 +429,20 @@
             '<img class="pdxfc-logo" src="' + LOGO + '" alt="PolitiDex — Bound by Truth" width="360" height="197" decoding="async" />' +
             '<h2 class="pdxfc-title" id="' + TITLE_ID + '" tabindex="-1">Pick a place to start</h2>' +
           '</div>' +
-          '<section class="pdxfc-zone pdxfc-join" data-pdxfc-zone="join" aria-label="' + esc(ZONES.join.title) + '">' +
+        '</div>' +
+        tiles() +
+        '<div class="pdxfc-zones">' +
+          zoneAttrs('join', 'pdxfc-join') +
             '<div class="pdxfc-zh">' + zoneHead('join') + '</div>' +
             '<div class="pdxfc-join-b">' +
               '<div class="pdxfc-join-t">' +
                 '<p class="pdxfc-zl">' + esc(ZONES.join.line) + '</p>' +
+                '<p class="pdxfc-zd">' + esc(ZONES.join.more) + '</p>' +
                 jump(PROFILE, 'profile', 'Start my profile', 'pdxfc-jump pdxfc-jump--gold pdxfc-jump--lead') +
               '</div>' +
               profileCard() +
             '</div>' +
           '</section>' +
-        '</div>' +
-        '<div class="pdxfc-zones">' +
           zone('ballot',
             '<a class="pdxfc-door" href="' + esc(finderHref()) + '" data-pdxfc-door="finder">Set my location</a>' +
             jump(BALLOT, 'ballot', 'Build my ballot'),
@@ -550,9 +577,9 @@
     '.pdxfc-gate{max-width:42rem;padding:1.3rem 1.3rem 1.1rem;}',
     '.pdxfc-gate .pdxfc-title{margin:0 2.5rem 0.9rem 0;}',
     '.pdxfc-top{margin-bottom:0.7rem;}',
-    '.pdxfc-zone{position:relative;margin:0;padding:0.85rem 0.9rem 0.9rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.85rem;background:rgba(10,15,30,0.7);transition:border-color 0.2s ease,background 0.2s ease;animation:pdxfc-rise 0.42s ease-out both;}',
+    '.pdxfc-zone{animation:pdxfc-rise 0.25s ease-out both;position:relative;margin:0;padding:0.85rem 0.9rem 0.9rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.85rem;background:rgba(10,15,30,0.7);transition:border-color 0.2s ease,background 0.2s ease;animation:pdxfc-rise 0.42s ease-out both;}',
     '.pdxfc-zone:hover,.pdxfc-zone:focus-within{border-color:rgba(245,200,66,0.45);}',
-    '.pdxfc-join{border-color:rgba(245,200,66,0.4);box-shadow:inset 3px 0 0 #f5c842;animation:pdxfc-rise 0.42s ease-out both,pdxfc-glow 2.4s ease-in-out 0.6s 2;}',
+    '.pdxfc-join{border-color:rgba(245,200,66,0.4);box-shadow:inset 3px 0 0 #f5c842;}',
     '.pdxfc-join-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:0.9rem;align-items:center;}',
     '.pdxfc-jump--lead{min-height:46px !important;padding:0.6rem 1.2rem !important;font-size:0.9rem !important;}',
     '.pdxfc-me{display:flex;align-items:center;gap:0.8rem;padding:0.85rem 0.95rem;border:1.5px dashed rgba(245,200,66,0.55);border-radius:0.85rem;background:linear-gradient(135deg,rgba(245,200,66,0.08),#0d1526 70%);}',
@@ -561,10 +588,38 @@
     '.pdxfc-me-k{font:700 0.68rem/1.2 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#f5c842;}',
     '.pdxfc-me-n{font:700 1.05rem/1.2 \'Barlow\',system-ui,sans-serif;color:#fad96a;}',
     '.pdxfc-me-o{font:400 0.82rem/1.4 \'Barlow\',system-ui,sans-serif;color:#9fb4d4;}',
-    '.pdxfc-zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:0.65rem;margin-bottom:1rem;}',
-    '.pdxfc-zones .pdxfc-zone:nth-child(1){animation-delay:0.08s;}',
-    '.pdxfc-zones .pdxfc-zone:nth-child(2){animation-delay:0.16s;}',
-    '.pdxfc-zones .pdxfc-zone:nth-child(3){animation-delay:0.24s;}',
+    '.pdxfc-zones{margin-bottom:0.9rem;}',
+    // The homepage's own stylesheet pads every <section> 3.5rem top and bottom and
+    // sets every button position:relative, so the cards and the close button name
+    // their own padding and position here (more specific than those site rules).
+    '#' + ROOT_ID + ' .pdxfc-zone{padding:0.85rem 0.9rem 0.9rem !important;}',
+    '#' + ROOT_ID + ' .pdxfc-x{position:absolute;top:0.75rem;right:0.75rem;}',
+    '.pdxfc-zone[hidden]{display:none !important;}',
+    '.pdxfc-zd{margin:-0.25rem 0 0.7rem;font:400 0.88rem/1.45 \'Barlow\',system-ui,sans-serif;color:#9fb4d4;}',
+    '.pdxfc-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.5rem;margin-bottom:0.65rem;}',
+    '.pdxfc-tile{display:flex;align-items:center;gap:0.5rem;min-height:3.3rem;padding:0.45rem 0.55rem;text-align:left;cursor:pointer;color:#e7eefb;border:1px solid rgba(255,255,255,0.12);border-radius:0.75rem;background:rgba(10,15,30,0.7);transition:border-color 0.2s ease,background 0.2s ease,box-shadow 0.2s ease;}',
+    '.pdxfc-tile .pdxfc-ico{width:1.75rem;height:1.75rem;font-size:0.95rem;}',
+    '.pdxfc-tt{min-width:0;font:700 0.8rem/1.15 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#fad96a;}',
+    '.pdxfc-tile:hover{border-color:rgba(245,200,66,0.55);}',
+    '.pdxfc-tile:focus-visible{outline:2px solid #fad96a;outline-offset:2px;}',
+    '.pdxfc-tile--on,.pdxfc-tile[aria-pressed="true"]{border-color:#f5c842;box-shadow:0 0 0 1px #f5c842,0 4px 14px rgba(245,200,66,0.2);}',
+    '.pdxfc-tile[data-pdxfc-tile="join"]{box-shadow:inset 3px 0 0 #f5c842;background:linear-gradient(90deg,rgba(245,200,66,0.1),rgba(10,15,30,0.7) 60%);}',
+    '.pdxfc-tile[data-pdxfc-tile="join"] .pdxfc-ico{border-radius:0.35rem;border-color:rgba(245,200,66,0.7);background:rgba(245,200,66,0.16);}',
+    '.pdxfc-tile[data-pdxfc-tile="ballot"]{border-color:rgba(125,211,252,0.28);box-shadow:inset 3px 0 0 #7dd3fc;background:linear-gradient(180deg,rgba(56,120,190,0.16),rgba(10,15,30,0.72) 70%);}',
+    '.pdxfc-tile[data-pdxfc-tile="ballot"] .pdxfc-ico{border-radius:0.6rem;border-color:rgba(125,211,252,0.55);background:rgba(125,211,252,0.12);}',
+    '.pdxfc-tile[data-pdxfc-tile="ballot"] .pdxfc-tt{color:#bfe6fb;}',
+    '.pdxfc-tile[data-pdxfc-tile="record"]{border-color:rgba(239,68,68,0.28);box-shadow:inset 3px 0 0 #ef4444;background:linear-gradient(180deg,rgba(185,28,28,0.14),rgba(10,15,30,0.72) 70%);}',
+    '.pdxfc-tile[data-pdxfc-tile="record"] .pdxfc-ico{border-radius:999px;border-color:rgba(239,68,68,0.55);background:rgba(239,68,68,0.12);}',
+    '.pdxfc-tile[data-pdxfc-tile="record"] .pdxfc-tt{color:#fecaca;}',
+    '.pdxfc-tile[data-pdxfc-tile="voice"]{border:1.5px solid rgba(245,200,66,0.55);background:' + FOREST + ';}',
+    '.pdxfc-tile[data-pdxfc-tile="voice"] .pdxfc-ico{border-radius:999px;border:1.5px solid rgba(245,200,66,0.55);background:rgba(10,15,30,0.35);}',
+    '.pdxfc-tile[data-pdxfc-tile="voice"] .pdxfc-tt{color:#fff7dc;}',
+    '.pdxfc-tile[data-pdxfc-tile="ballot"][aria-pressed="true"]{border-color:#7dd3fc;box-shadow:inset 3px 0 0 #7dd3fc,0 0 0 1px #7dd3fc,0 4px 14px rgba(125,211,252,0.2);}',
+    '.pdxfc-tile[data-pdxfc-tile="record"][aria-pressed="true"]{border-color:#ef4444;box-shadow:inset 3px 0 0 #ef4444,0 0 0 1px #ef4444,0 4px 14px rgba(239,68,68,0.2);}',
+    '.pdxfc-tile[data-pdxfc-tile="join"][aria-pressed="true"]{box-shadow:inset 3px 0 0 #f5c842,0 0 0 1px #f5c842,0 4px 14px rgba(245,200,66,0.2);}',
+    '.pdxfc-tile[data-pdxfc-tile="voice"][aria-pressed="true"]{border-color:#f5c842;box-shadow:0 0 0 1px #f5c842,0 4px 14px rgba(245,200,66,0.2);}',
+    '.pdxfc-tile[aria-pressed="false"]{opacity:0.82;}',
+    '.pdxfc-tile[aria-pressed="false"]:hover{opacity:1;}',
     '.pdxfc-zh{display:flex;align-items:center;gap:0.55rem;margin-bottom:0.4rem;}',
     '.pdxfc-ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:0.6rem;border:1px solid rgba(245,200,66,0.35);background:rgba(245,200,66,0.1);font-size:1rem;line-height:1;}',
     '.pdxfc-zt{margin:0;font:700 0.95rem/1.15 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#fad96a;}',
@@ -586,6 +641,7 @@
     '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-ico{border-radius:999px;border:1.5px solid rgba(245,200,66,0.55);background:rgba(10,15,30,0.35);}',
     '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-zt{font:800 1.08rem/1.15 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.02em;text-transform:none;color:#fff7dc;}',
     '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-zl{font-size:0.92rem;line-height:1.45;color:#d8e8dc;}',
+    '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-zd{color:#9fb5a8;}',
     '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-jump{border:1.5px solid rgba(245,200,66,0.5);border-radius:999px;font-family:\'Barlow\',system-ui,sans-serif;font-size:0.92rem;letter-spacing:0;text-transform:none;color:#fff7dc;background:rgba(10,15,30,0.25);}',
     '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-jump:hover,.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-jump:focus-visible{border-color:rgba(245,200,66,0.95);background:rgba(245,200,66,0.12);}',
     '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-jump:focus-visible{outline-color:#fff7dc;}',
@@ -616,8 +672,10 @@
     '.pdxfc-zone[data-pdxfc-zone="record"] .pdxfc-ico{animation:pdxfc-search 4.8s ease-in-out infinite;}',
     '@keyframes pdxfc-search{0%,100%{transform:translate(0,0) rotate(0deg);}25%{transform:translate(2px,-2px) rotate(-8deg);}50%{transform:translate(0,2px) rotate(4deg);}75%{transform:translate(-2px,-1px) rotate(-4deg);}}',
     '@keyframes pdxfc-rise{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}',
-    '@keyframes pdxfc-glow{0%,100%{box-shadow:inset 3px 0 0 #f5c842;}50%{box-shadow:inset 3px 0 0 #f5c842,0 0 18px rgba(245,200,66,0.22);}}',
     '@media (max-width:560px){.pdxfc-join-b{grid-template-columns:1fr;gap:0.7rem;}}',
+    // Phones: tiles go 2x2 and the header and cards tighten so the welcome fits one screen.
+    '@media (max-width:479px){.pdxfc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}.pdxfc-gate{padding:1rem 1rem 0.9rem;}.pdxfc-gate .pdxfc-logo{height:2.7rem;margin:0 0 0.2rem;}.pdxfc-gate .pdxfc-title{font-size:1.55rem;margin-bottom:0.6rem;}.pdxfc-gate .pdxfc-x{top:0.55rem;right:0.55rem;}#' + ROOT_ID + ' .pdxfc-gate .pdxfc-zone{padding:0.65rem 0.8rem 0.7rem !important;}.pdxfc-gate .pdxfc-me{padding:0.55rem 0.7rem;}.pdxfc-gate .pdxfc-me-av{width:2.6rem;height:2.6rem;}.pdxfc-gate .pdxfc-acts{padding-top:0.5rem;}}',
+    '@media (max-height:760px) and (max-width:479px){.pdxfc-gate .pdxfc-map{height:3.2rem;}.pdxfc-gate .pdxfc-zl,.pdxfc-gate .pdxfc-zd{font-size:0.85rem;line-height:1.4;}}',
     '@media (prefers-reduced-motion:reduce){.pdxfc-door,.pdxfc-jump,.pdxfc-zone,.pdxfc-ico{transition:none;animation:none !important;}.pdxfc-jump:hover,.pdxfc-jump:focus-visible,.pdxfc-zones .pdxfc-door:hover,.pdxfc-zones .pdxfc-door:focus-visible{transform:none;}}',
     '@media print{#' + ROOT_ID + ',#' + NEXT_ID + '{display:none;}}'
   ].join('\n');
@@ -679,9 +737,25 @@
     } catch (err) {}
   }
 
+  // Show one big card, press its tile, hide the other three. Nothing else changes.
+  function pickTile(k) {
+    if (!root || !fn(root.querySelectorAll) || !ZONES[k]) return;
+    var ts = root.querySelectorAll('[data-pdxfc-tile]');
+    for (var i = 0; i < ts.length; i++) {
+      var on = ts[i].getAttribute('data-pdxfc-tile') === k;
+      ts[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (ts[i].classList) { if (on) ts[i].classList.add('pdxfc-tile--on'); else ts[i].classList.remove('pdxfc-tile--on'); }
+    }
+    var zs = root.querySelectorAll('[data-pdxfc-zone]');
+    for (var j = 0; j < zs.length; j++) zs[j].hidden = zs[j].getAttribute('data-pdxfc-zone') !== k;
+  }
+
   function onClick(e) {
     var t = e.target;
     if (t === root) { close('skip'); return; }           // the backdrop
+    // A small tile picks which big card shows. It closes nothing and writes nothing.
+    var tile = t && t.closest ? t.closest('[data-pdxfc-tile]') : null;
+    if (tile) { pickTile(tile.getAttribute('data-pdxfc-tile')); return; }
     var act = t && t.closest ? t.closest('[data-pdxfc-act]') : null;
     if (act && act.getAttribute('data-pdxfc-act') === 'skipballot') {
       // Skip the workshop, not the path: the alignment step, in the same card.
