@@ -19034,6 +19034,26 @@
       'Would widen small-bank and Main Street lending, with a three-year capital phase-in for new banks; the House passed it 270-155.',
     'H.R. 6955|119|econ_corp_account':
       'Would let regulators approve some bank mergers without weighing whether they are monopolistic; the House passed it 270-155.',
+    // Big-bill deep mapping, batch 2 (119th). Lines are from each bill's own sections (GovInfo
+    // BILLS-119hr3633eh, -6644enr, -6955eh, -7757eh).
+    'H.R. 3633|119|states_federal_power':
+      "Would treat digital commodities as covered securities, taking them out of state securities registration rules.",
+    'H.R. 6644|119|institutional_homebuyers':
+      "Limited large investors from buying more single-family homes, except new builds, resales after renovation and build-to-rent.",
+    'H.R. 6644|119|homeless':
+      "Let homeless aid recipients waive a spending cap and eased HUD-VASH housing rules for unhoused disabled veterans.",
+    'H.R. 6644|119|veterans':
+      "Left VA disability pay out of HUD-VASH income checks and added VA loans to FHA borrower disclosures.",
+    'H.R. 6644|119|disaster_resilience':
+      "Set up a HUD Long-Term Disaster Recovery Fund and made HUD lead its disaster recovery work.",
+    'H.R. 6644|119|congress_oversight':
+      "Required the HUD Secretary to testify to Congress every year on the department’s programs and housing.",
+    'H.R. 6644|119|gov_regulation':
+      "Let more community banks go longer between federal exams by raising the size limit from $3 billion to $6 billion.",
+    'H.R. 6955|119|congress_oversight':
+      "Would have the Treasury testify to Congress each year on the CDFI Fund when committee chairs ask.",
+    'H.R. 7757|119|ai_regulation':
+      "Would bar AI chatbots from falsely claiming to be licensed professionals and require disclosures and safety policies.",
     'H.R. 8595|119|pro_life':
       'Would keep the bar on U.S. development funds paying for abortion as a method of family planning; the House passed it 217-209.',
     'H.R. 1181|119|privacy_rights':
