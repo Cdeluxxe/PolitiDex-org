@@ -1389,6 +1389,24 @@
      "d": "s"
     },
     {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Created grants to help state and local governments defend against cyberattacks.",
+     "d": "s"
+    },
+    {
+     "i": "Mine Cleanup & Mining Waste",
+     "k": "mine_cleanup",
+     "l": "Put $11.3 billion into cleaning up abandoned coal mines and started a hardrock mine cleanup program.",
+     "d": "s"
+    },
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Created credits to keep existing nuclear power plants from closing.",
+     "d": "s"
+    },
+    {
      "i": "Public Transit & Transportation",
      "k": "transit",
      "l": "Reauthorized federal public transportation and funded passenger and freight rail; the House cleared it 228-206, the Senate 69-30.",
@@ -1416,6 +1434,12 @@
      "i": "Water Conservation",
      "k": "water",
      "l": "Funded drinking-water and wastewater systems, lead pipe removal and Western water storage; the House cleared it 228-206, the Senate 69-30.",
+     "d": "s"
+    },
+    {
+     "i": "Water Storage & Infrastructure",
+     "k": "water_storage",
+     "l": "Authorized $1.15 billion for Western water storage, groundwater storage and pipeline projects.",
      "d": "s"
     },
     {
@@ -1503,9 +1527,20 @@
      "d": "s"
     },
     {
+     "i": "Countering China",
+     "k": "china_policy",
+     "d": "s"
+    },
+    {
      "i": "Innovation & Light Rules",
      "k": "tech_innovation",
      "l": "Created the CHIPS for America Fund and authorized NSF, NIST, DOE and NASA research; the House cleared it 243-187, the Senate 64-33.",
+     "d": "s"
+    },
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Created an Energy Department program to develop and demonstrate advanced nuclear reactors.",
      "d": "s"
     },
     {
@@ -1862,9 +1897,38 @@
    "t": "James M. Inhofe National Defense Authorization Act for Fiscal Year 2023",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Let the Pentagon cut child care fees for its child care workers and set aside money to fix child care centers.",
+     "d": "s"
+    },
+    {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "l": "Widened the Ukraine Security Assistance Initiative to cover more kinds of military aid, including aircraft.",
+     "d": "s"
+    },
+    {
+     "i": "Medical Freedom",
+     "k": "medical_freedom",
+     "l": "Required the Pentagon to end the COVID-19 vaccine mandate for troops within 30 days."
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Authorized FY2023 Armed Forces end strengths, procurement, operation and maintenance and military pay; the Senate concurred 83-11.",
+     "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Set up a program to strengthen Taiwan's military and let the President send Taiwan defense items from U.S. stocks.",
+     "d": "s"
+    },
+    {
+     "i": "U.S. Military Support for Israel",
+     "k": "israel_military_aid",
+     "l": "Made up to $80 million available to Israel for Iron Dome parts and joint missile defense work.",
      "d": "s"
     }
    ],
@@ -2307,6 +2371,24 @@
    "t": "National Defense Authorization Act for Fiscal Year 2022",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Required safety checks of military child care centers and more child care for military families.",
+     "d": "s"
+    },
+    {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "l": "Extended the Ukraine Security Assistance Initiative into 2022 with $300 million.",
+     "d": "s"
+    },
+    {
+     "i": "Military Pay & Families",
+     "k": "military_pay_families",
+     "l": "Created a basic needs allowance for low-income troops and gave up to 12 weeks of parental leave.",
+     "d": "s"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Authorized FY2022 military end strengths, procurement and construction; the House cleared it 363-70, the Senate 88-11.",
@@ -2322,6 +2404,12 @@
      "i": "Support for Israel",
      "k": "israel_support",
      "l": "Set aside up to $200 million to co-produce Israel’s Iron Dome, David’s Sling and Arrow 3; the House cleared it 363-70, the Senate 88-11.",
+     "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Backed defense ties with Taiwan and made it U.S. policy to be able to resist a forced takeover of Taiwan.",
      "d": "s"
     }
    ],
