@@ -20356,7 +20356,29 @@
      "l": "Would require federal officials to label content they publish that was made or changed with AI.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-10"
+   },
+   "sp": {
+    "s": [
+     "bill_foster"
+    ],
+    "c": [
+     "pete_sessions"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6571"
   },
   "119|H.R. 6644": {
    "s": "119",
@@ -24397,7 +24419,34 @@
      "l": "Would require AI-generated content to be labeled in its metadata or by other technical means.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-02"
+   },
+   "sp": {
+    "s": [
+     "josh_gottheimer"
+    ],
+    "c": [
+     "thomas_kean",
+     "sam_liccardo",
+     "fitzpatrick",
+     "valerie_hoyle",
+     "jared_huffman",
+     "chris_pappas"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-02",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9578"
   },
   "119|H.R. 9634": {
    "s": "119",
