@@ -17,7 +17,7 @@
   "skipped": 19,
   "groupBBelowCutoff": 225,
   "houseRankingMembers": 21,
-  "T": 1
+  "T": 5
  },
  "groups": {
   "A": {
@@ -2489,11 +2489,43 @@
    "label": "Trending: thin or no stances, named in this week's sourced news (scripts/gen-trending-coverage.mjs). Read first by the focus lane; refreshed with the report.",
    "people": [
     {
+     "pid": "nancy_pelosi",
+     "name": "Nancy Pelosi",
+     "office": "U.S. Representative",
+     "why": "trending_no_stances",
+     "bestDailyRank": 53,
+     "mentions": 0
+    },
+    {
+     "pid": "jon_ossoff",
+     "name": "Jon Ossoff",
+     "office": "U.S. Senator",
+     "why": "trending_thin",
+     "bestDailyRank": 138,
+     "mentions": 0
+    },
+    {
      "pid": "abdul_el_sayed",
      "name": "Abdul El-Sayed",
      "office": "U.S. Senate Candidate",
      "why": "trending_thin",
-     "bestDailyRank": 459,
+     "bestDailyRank": 190,
+     "mentions": 0
+    },
+    {
+     "pid": "keisha_bottoms",
+     "name": "Keisha Lance Bottoms",
+     "office": "Governor Candidate",
+     "why": "trending_no_stances",
+     "bestDailyRank": 447,
+     "mentions": 0
+    },
+    {
+     "pid": "klobuchar",
+     "name": "Amy Klobuchar",
+     "office": "U.S. Senator",
+     "why": "trending_thin",
+     "bestDailyRank": 499,
      "mentions": 0
     }
    ]
