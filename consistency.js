@@ -21923,7 +21923,7 @@
     'S.J.Res. 97|119|balanced_budget_amendment':
       'Would amend the Constitution to require balanced spending and receipts within 10 years of ratification.',
     'H.R. 267|119|health_price_transparency':
-      'Would require hospitals and health plans to publish their negotiated rates and prices.',
+      'Would require hospitals and insurers to post standard charges, including negotiated rates, free and in plain language.',
     'H.R. 5582|119|health_price_transparency':
       'Would require hospitals, labs, imaging and surgery centers and insurers to publish prices and give patients itemized bills.',
     'S. 2355|119|health_price_transparency':
