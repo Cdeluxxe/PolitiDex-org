@@ -15,7 +15,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 export const BILL_TEXT_STORE_NAME = "raw-ingest-votes"; // = vote-actions-core RAW_VOTES_STORE_NAME
 export type TextPart = { part: string; http_status: number | null; body: string | null };
-export type BillTextFields = { text?: string | null; textVersion?: string | null; officialTitle?: string | null; textRead?: boolean };
+export type BillTextFields = { text?: string | null; textVersion?: string | null; officialTitle?: string | null; textShortTitle?: string | null; textRead?: boolean };
 const str = (v: unknown) => String(v ?? "").trim();
 
 export const BODY_SECTION_SEP = "\n\u2029\n";
@@ -47,6 +47,19 @@ export function billTextFromXml(xml: string | null | undefined): string {
     total += body.length;
   }
   return out.join(BODY_SECTION_SEP);
+}
+// The short title the bill's own text gives itself ("This Act may be cited as the X or the Y"),
+// read from the GovInfo XML. billTextFromXml drops that sentence from the text (a name is a
+// label, not an effect), so it is read here instead. Used only to check a stored display title.
+export function billShortTitleFromXml(xml: string | null | undefined): string {
+  const t = String(xml || "");
+  const at = t.search(/may be cited as/i);
+  if (at < 0) return "";
+  const from = at + "may be cited as".length;
+  const close = t.indexOf("</text>", from);
+  const sentence = flat(t.slice(from, close > 0 && close - from < 900 ? close : from + 900));
+  const name = sentence.replace(/\.\s*$/, "").replace(/^\s*the\s+/i, "").replace(/[\u201c\u201d"]/g, "").trim();
+  return name.length >= 4 && name.length <= 300 ? name : "";
 }
 export const bodySections = (text: string | null | undefined): string[] =>
   String(text || "").split(BODY_SECTION_SEP).map((x) => x.trim()).filter(Boolean);
@@ -82,6 +95,8 @@ export function textFromResponses(responses: TextPart[] | null | undefined): Bil
   if (xml) {
     const text = billTextFromXml(xml);
     if (text) out.text = text;
+    const shortTitle = billShortTitleFromXml(xml);
+    if (shortTitle) out.textShortTitle = shortTitle;
     try { const v = pickTextVersion(JSON.parse(ok("text")?.body || "{}")); if (v) out.textVersion = `${v.type}${v.date ? ` (${v.date.slice(0, 10)})` : ""}`; } catch { /* no list */ }
     const ot = xml.match(/<official-title\b[^>]*>([\s\S]*?)<\/official-title>/i);
     if (ot && !out.officialTitle) out.officialTitle = flat(ot[1]);
