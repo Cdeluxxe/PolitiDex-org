@@ -269,16 +269,99 @@
     try { if (F && fn(F.childrenOf)) return (F.childrenOf(key) || []).length; } catch (e) {}
     return 0;
   }
+  // ── THE SHELF ON A DOCUMENT WITH NO DESK ──────────────────────────────────
+  // WHAT WAS WRONG. /i/* is served by issue.html, which ships the desk's BUILDER
+  // but not its mount (see the comment above door1-workspace.js in that file). So
+  // familyLanding()'s toDesk('issue') found nothing to scroll to, no chips were
+  // ever painted, and the notice below it promised chips "below" a page that ended
+  // right after the edge's topic header. On a phone that was a dead end: a
+  // header, a "See all bills" jump to an anchor that does not exist on a family,
+  // and nothing else to tap.
+  //
+  // THE FIX IS THE SHELF ITSELF, in the page: the family's child keys, from the
+  // same table the desk's own shelf reads (PDXIssueFamily.childrenOf, labels from
+  // the desk's issueLabelFor), each a plain link to that key's own address. Links,
+  // not handlers — a chip must still work if nothing else on the page does. It
+  // paints only when there is no desk to take the reader to; where the desk is
+  // mounted (index.html) its own shelf is the answer and nothing here runs.
+  function deskMounted() {
+    var D = desk();
+    try { if (D && fn(D._deskNode)) return !!D._deskNode(); } catch (e) {}
+    return false;
+  }
+  function paintFamilyShelf(key, label) {
+    var F = family(), D = desk();
+    var kids = [];
+    try { kids = (F && fn(F.childrenOf)) ? (F.childrenOf(key) || []) : []; } catch (e) { kids = []; }
+    if (!kids.length || !document.body) return false;
+    var old = document.getElementById('pdx-family-keys');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    var crawl = document.getElementById('pdx-crawl-topic');
+    // A core that is also a published key (healthcare, election_integrity) lists
+    // itself among its children. A chip back to this very address would be a
+    // loop, so it is left off the shelf.
+    kids = kids.filter(function (k) { return k !== key; });
+    if (!kids.length) return false;
+    var chips = kids.map(function (k) {
+      var l = k;
+      try { if (D && fn(D.issueLabelFor)) l = D.issueLabelFor(k) || k; } catch (e) {}
+      var href = '/i/' + encodeURIComponent(k);
+      try { if (F && fn(F.profileUrl)) href = F.profileUrl(k) || href; } catch (e) {}
+      return '<a class="pdx-family-chip" href="' + esc(href) + '" style="display:inline-flex;align-items:center;' +
+        'min-height:44px;padding:.5rem .9rem;border:1px solid rgba(255,255,255,.18);border-radius:999px;' +
+        'color:#eef4ff;text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.2;">' + esc(l) + '</a>';
+    }).join('');
+    var sec = document.createElement('section');
+    sec.id = 'pdx-family-keys';
+    sec.setAttribute('data-pdx-family', key);
+    sec.setAttribute('aria-label', label + ' topics');
+    // Bottom room so the last row can scroll clear of the fixed notice.
+    sec.style.cssText = 'padding:' + (crawl ? '18px' : '12px') + ' 20px 360px;color:#eef4ff;' +
+      "font-family:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;";
+    sec.innerHTML =
+      '<h2 style="margin:0 0 6px;font-size:1.15rem;">Pick a topic in ' + esc(label) + '</h2>' +
+      '<p style="margin:0 0 14px;color:#9fb4d4;font-size:.95rem;line-height:1.5;">' +
+      esc(label) + ' is a family of ' + kids.length + ' key' + (kids.length === 1 ? '' : 's') + ', not a single file — its ' +
+      'records are the keys filed under it. Tap the one you meant to open its bills and the record on it.</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:.6rem;">' + chips + '</div>';
+    if (crawl && crawl.parentNode) crawl.parentNode.insertBefore(sec, crawl.nextSibling);
+    else document.body.appendChild(sec);
+    // The edge's "See all bills on this topic" points at #pdx-issue-bills, which a
+    // family has no file to hold. Point it at the shelf instead, and say so. A
+    // scroll, not a hash change: a hash change fires popstate, which re-adopts.
+    try {
+      var jump = crawl && crawl.querySelector('.pdx-crawl-jump');
+      if (jump) {
+        jump.textContent = 'See the topics in this family';
+        jump.setAttribute('href', '#pdx-family-keys');
+        jump.addEventListener('click', function (ev) {
+          try { ev.preventDefault(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+        });
+      }
+    } catch (e) {}
+    return true;
+  }
   function familyLanding(key, opened) {
     var D = desk();
     var label = key;
     try { if (D && fn(D.issueLabelFor)) label = D.issueLabelFor(key) || key; } catch (e) {}
     var n = familyKids(key);
+    // Already painted for this key (a popstate re-adopts): do not raise the
+    // notice a second time at a reader who dismissed it.
+    var had = document.getElementById('pdx-family-keys');
+    if (had && had.getAttribute('data-pdx-family') === key) return !!opened;
+    var shelf = false;
+    try { if (!deskMounted()) shelf = paintFamilyShelf(key, label); } catch (e) { shelf = false; }
     // The shelf, through the desk's own landing — the same destination a chip tap
     // and the Eye's family row reach. Never PDXIssueView: a ranking of people is
     // not what an address naming an issue family asked for.
     try { if (D && fn(D.toDesk)) D.toDesk('issue'); } catch (e) {}
-    try {
+    // With the shelf in the page the same sentence is printed above its chips, so
+    // the fixed card (which would sit on top of them) is not raised.
+    if (!shelf) try {
       var L = window.PDXShareLinks;
       if (L && fn(L.notice)) {
         L.notice('pdx-issue-family', 'Issue family',
