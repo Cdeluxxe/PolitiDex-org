@@ -567,7 +567,8 @@
    "sourceUrl": "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm",
    "issueKeys": [
     "energy_production",
-    "permitting_reform"
+    "permitting_reform",
+    "nuclear_power"
    ],
    "presentIn": [
     "S.Amdt. 6883"
@@ -1192,6 +1193,17 @@
    "quoteRef": "Div. A, Title VI, Sec. 1601 (substitute only)",
    "rationale": "Chip: \"Prepare for wildfires.\" Sec. 1601 (substitute only) makes prescribed fire, including Tribal cultural burning, an exceptional event for air-quality data, easing fuel-reduction burns. It is one section.",
    "sourceUrl": "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm"
+  },
+  {
+   "issueKey": "nuclear_power",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Div. A, Title V, Secs. 1501-1504 (substitute only)"
+   ],
+   "quote": "``(ii) The Commission may, in the absence of a request for a hearing by any person whose interest may be affected, issue a construction permit, an operating license, a combined construction permit and operating license, an amendment to a construction permit, an amendment to an operating license, or",
+   "quoteRef": "Div. A, Title V, Secs. 1501-1504 (substitute only)",
+   "rationale": "Chip: \"Build more nuclear power plants, including new small reactors.\" In the substitute, Sec. 1501 lets the NRC issue a reactor construction permit, operating license or combined license without a hearing when no one whose interest may be affected asks for one, and Sec. 1502 lets a uranium enrichment facility be built before its license is issued, on the same terms as other fuel cycle facilities. Both ease the licensing path for nuclear facilities. Sec. 1503 exempts nuclear authorizations from the Act's new environmental review deadlines, so the faster-review case rests on 1501 and 1502. Added Dec 11, 2026 with the owner's OK; carried into the Voting Record by migration 20270101001019.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm"
   }
  ],
  "splitMappingRule": "When a bill's text supports an issue key in some sections and opposes it in others, record one mapping row per direction for that key (yea_supports and yea_opposes), each citing its own sections with a short quote; do not collapse conflicting effects into one direction.",
@@ -8843,7 +8855,7 @@
   },
   "E_issue_mapping": {
    "mark": "present",
-   "note": "15 keys mapped in 18 rows, 15 considered and declined. Three keys are split under splitMappingRule: tribal_consultation (added to the register 2026-11-19, listed as a vocabulary gap in the first pass) into a yea_supports row (Secs. 2212, 2301 definition, 2302) and a yea_opposes row (Sec. 2301 adverse-effect standard and program suspension); property_rights, first declined as running both ways, into a yea_opposes row (Sec. 2101 transmission permits and the 216(e) condemnation changes) and a yea_supports row (Sec. 2211 drilling permits on non-federal land); mine_cleanup (added to the register 2026-11-20) into a yea_supports row (Sec. 2215(d) Abandoned Hardrock Mine Fund) and a yea_opposes row (Sec. 2215 unlimited mill sites for waste rock and tailings)."
+   "note": "16 keys mapped in 19 rows, 15 considered and declined. Three keys are split under splitMappingRule: tribal_consultation (added to the register 2026-11-19, listed as a vocabulary gap in the first pass) into a yea_supports row (Secs. 2212, 2301 definition, 2302) and a yea_opposes row (Sec. 2301 adverse-effect standard and program suspension); property_rights, first declined as running both ways, into a yea_opposes row (Sec. 2101 transmission permits and the 216(e) condemnation changes) and a yea_supports row (Sec. 2211 drilling permits on non-federal land); mine_cleanup (added to the register 2026-11-20) into a yea_supports row (Sec. 2215(d) Abandoned Hardrock Mine Fund) and a yea_opposes row (Sec. 2215 unlimited mill sites for waste rock and tailings). nuclear_power (yea_supports, Div. A Title V Secs. 1501-1502, substitute only) was added on 2026-12-11 with the owner's OK and is carried into the Voting Record by migration 20270101001019."
   },
   "F_positions": {
    "mark": "partial",

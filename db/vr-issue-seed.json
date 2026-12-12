@@ -3248,6 +3248,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Secs. 4 through 6 restore Voting Rights Act preclearance. Sec. 5 rewrites the coverage formula in 52 U.S.C. 10303(b) so that a State is covered for a calendar year when fifteen or more voting rights violations occurred there during the previous 25 calendar years, on a rolling basis. Sec. 6 inserts a new section 4A applying nationwide: every State and political subdivision must identify any newly enacted law, regulation or policy that is a covered practice and may not implement it until it has been cleared federally. A yea puts a State's own enacted election law behind federal approval before it can take effect; a nay leaves the State's rule governing on its own. Coded against this issue's direction on that preemption question only — the merits of the Voting Rights Act are the voting_access row, not this one. Weighted 55 for the three sections that carry the preclearance machinery.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr4eh/html/BILLS-117hr4eh.htm"
+        },
+        {
+          "issueKey": "voter_id",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Sec. 6 (new VRA Sec. 4A). Sec. 6 adds a practice-based preclearance section 4A to the Voting Rights Act: a state or political subdivision may not put a newly adopted covered practice into effect until it complies with the preclearance requirement, and the covered practices include any change making documentation or proof-of-identity requirements to vote or register more stringent than state law the day before enactment, and a voter ID requirement that does not let a voter sign a sworn written statement of identity instead. A yea limits new voter ID rules, the opposite of this topic's side. This is the text the House passed (engrossed). Batch 7 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr4eh/html/BILLS-117hr4eh.htm"
         }
       ]
     },
@@ -3404,6 +3412,22 @@
           "supportMeaning": "yea_supports",
           "rationale": "The SAVE America Act text substituted into S. 1383 requires documentary proof of citizenship to register, and it also adds photo ID to cast a ballot and voter-list checks. Proof of citizenship is one of four parts, so a yea here is a yea on that part and on three others. Weighted 70, the weight the same subject carries on H.R. 22 (voter_id) and H.R. 8281 (voting_access) where it is only part of the fit.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1383eah/html/BILLS-119s1383eah.htm"
+        },
+        {
+          "issueKey": "voter_id",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 3 (new HAVA Sec. 303A(a)(1)). Sec. 3 adds a section 303A to the Help America Vote Act under which an election official may not provide a federal-election ballot to a voter who wants to vote in person unless the voter presents a valid physical photo identification; a voter without it may cast a provisional ballot that counts only if the voter presents the ID, or an affidavit of a religious objection to being photographed, within 3 days. This is the House amendment the House passed (engrossed amendment). Batch 7 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1383eah/html/BILLS-119s1383eah.htm"
+        },
+        {
+          "issueKey": "mail_voting",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Sec. 3 (new HAVA Sec. 303A(a)(2)). Sec. 3 bars an election official from accepting a federal-election ballot from a voter who votes other than in person unless it comes with a copy of a valid photo identification, or the last four digits of the voter's Social Security number and an affidavit that the voter could not obtain a copy; ballots from absent uniformed services voters and certain others are excepted. A yea adds a requirement to voting by mail, the opposite of this topic's protect-and-expand side. This is the House amendment the House passed (engrossed amendment). Batch 7 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1383eah/html/BILLS-119s1383eah.htm"
         }
       ]
     },
@@ -3513,6 +3537,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "The clearest opposite-direction reading of either facet in this pass: a broad category ban on commonly-owned firearms is the exact instrument this facet's scope note names as the thing gun_rights support opposes, and a yea narrows what an eligible adult may lawfully acquire or keep. Weighted 95 rather than 100 only because the ban grandfathers firearms lawfully possessed on the date of enactment and exempts law enforcement and the armed forces, so it does not reach what a current owner already holds; the secure-storage condition on transferring a grandfathered firearm is the one place it does touch existing possession.",
           "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/1808"
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 6. Sec. 6 adds compensation for surrendered semiautomatic assault weapons and large capacity ammunition feeding devices under buy-back programs to the allowed uses of Byrne Justice Assistance Grants. This is the text the House passed (engrossed). Batch 7 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1808eh/html/BILLS-117hr1808eh.htm"
         }
       ]
     },
@@ -4582,6 +4614,46 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Five of the Act's ten sections are permit-process sections under the Clean Water Act and they are what the Act is named for: SEC. 5 (IMPROVING WATER QUALITY CERTIFICATIONS AND AMERICAN ENERGY INFRASTRUCTURE) narrows the section 401 certification a project must obtain from a State, which is the single most litigated project-review step in the statute; SEC. 6 (CLARIFYING FEDERAL GENERAL PERMITS) widens what a general permit may cover in place of an individual review; SEC. 7 (NPDES PERMIT TERMS) sets the terms of a discharge permit; SEC. 8 (CONFIDENCE IN CLEAN WATER PERMITS) fixes the finality a permittee may rely on and therefore the ground on which a permit may be attacked; SEC. 10 exempts agricultural stormwater discharge. Those are the scope of a federal project review, the substitution of a general authorisation for an individual one, and the window in which a completed permit may be challenged — permitting_reform's written scope in three of its own clauses, with a pole of 'narrower review and firm deadlines' that a yea advanced.\n\nDISCLOSED PARTIAL COVERAGE, because half the Act is not on this key and pretending otherwise is what weight 100 would have said. SEC. 2 (WATER QUALITY STANDARDS ATTAINABILITY), SEC. 3 (WATER QUALITY CRITERIA DEVELOPMENT AND TRANSPARENCY) and SEC. 4 (WATER QUALITY TECHNOLOGY AVAILABILITY) change the substantive standard-setting rules of the Clean Water Act, and SEC. 9 concerns forest roads and wildland firefighter safety. No key on the live topic tree covers substantive water-quality standards: `water` is Water Conservation, whose written pole is 'Advanced = the vote reduced, priced or measured water use' and whose scope note excludes the supply and works side in terms, so loosening a pollution standard is not in it in either direction; `water_storage` is reservoirs and pipelines; `enviro_balance` is a `*_balance` key and is structurally suppressed from every read. Those four sections are therefore recorded here as uncovered and are deliberately not mapped. Weight 80 rather than 100 is the honest arithmetic of that: the permit sections are the operative axis of a larger act.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3898eh/html/BILLS-119hr3898eh.htm"
+        },
+        {
+          "issueKey": "gov_regulation",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Secs. 10, 11. Sec. 10 bars EPA from requiring a Clean Water Act permit, or directly or indirectly requiring a state to require one, for stormwater discharges from agricultural land that occur in direct response to precipitation, and Sec. 11 says no permit is required for a discharge into navigable waters of a pesticide authorized under the Federal Insecticide, Fungicide, and Rodenticide Act that results from its application, with listed exceptions. This is the text the House passed (engrossed). Batch 7 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3898eh/html/BILLS-119hr3898eh.htm"
+        },
+        {
+          "issueKey": "water",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Sec. 20. Sec. 20 amends the Clean Water Act definition of navigable waters to exclude ephemeral features that flow only in direct response to precipitation, components of waste treatment systems, and certain prior converted cropland. A yea narrows the waters the Act protects, the opposite of this topic's protect-rivers-and-lakes side. This is the text the House passed (engrossed). Batch 7 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3898eh/html/BILLS-119hr3898eh.htm"
+        },
+        {
+          "issueKey": "rural_ag",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 10. Sec. 10 bars EPA from requiring a Clean Water Act permit, or directly or indirectly requiring a state to require one, for stormwater discharges, including from subsurface drainage, from agricultural land that occur in direct response to precipitation. This is the text the House passed (engrossed). Batch 7 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3898eh/html/BILLS-119hr3898eh.htm"
+        },
+        {
+          "issueKey": "water_storage",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 24. Sec. 24 directs the Secretary of the Army, through the Chief of Engineers, to identify within 1 year Corps lands well suited for water recharge, including aquifer recharge and managed aquifer recharge projects, and to set clear and simple permitting processes for water recharge projects on them. This is the text the House passed (engrossed). Batch 7 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3898eh/html/BILLS-119hr3898eh.htm"
+        },
+        {
+          "issueKey": "pesticide_rules",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Sec. 11. Sec. 11 says no permit is required by EPA or a state under the Clean Water Act for a discharge into navigable waters of a pesticide authorized under the Federal Insecticide, Fungicide, and Rodenticide Act, or its residue, resulting from its application, with listed exceptions. A yea removes a review layer, the opposite of this topic's side. This is the text the House passed (engrossed). Batch 7 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3898eh/html/BILLS-119hr3898eh.htm"
         }
       ]

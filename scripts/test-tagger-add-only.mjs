@@ -39,6 +39,12 @@ section("superset: v16 keeps every v15 topic, over the 502-bill set");
     "4. Definitions In this Act, the term covered person means an individual who is inadmissible or deportable.",
   ];
   let mismatchedNames = 0;
+  // tagger-side-rules: the cue-word noise filter may drop a v15 tag that only a noise word made (species read as
+  // sound money, import in a firearm ban read as trade, utility transmission tariffs), and the per-topic direction
+  // rules may turn a gun-restriction / energy-expansion proposal from Opposes to Supports. Nothing else may change.
+  const NOISE_KEYS = new Set(['sound_money', 'econ_trade', 'tariffs_china', 'tariffs_growth', 'tariffs_prices', 'enviro_energy']);
+  const DIRECTION_KEYS = new Set(['gun_safety', 'energy_production', 'nuclear_power', 'offshore_drilling']);
+  let noiseLosses = 0, noiseProps = 0, ruleFlips = 0;
   let tagLosses = 0, propLosses = 0, sideFlips = 0, textLifts = 0;
   const firstLoss = [];
   for (const b of FIX) {
@@ -50,13 +56,15 @@ section("superset: v16 keeps every v15 topic, over the 502-bill set");
       // v17 body first: a short display name that shares no real word with the
       // official title is not read, so its title-only keys may go.
       if (lost.length && !C.titlesShareWords(b.title, b.officialTitle || "")) { mismatchedNames++; continue; }
-      if (lost.length) { tagLosses++; if (firstLoss.length < 5) firstLoss.push(`${b.billKey}:${lost}`); }
+      const lostReal = lost.filter((k) => !NOISE_KEYS.has(k));
+      noiseLosses += lost.length - lostReal.length;
+      if (lostReal.length) { tagLosses++; if (firstLoss.length < 5) firstLoss.push(`${b.billKey}:${lostReal}`); }
       const props = P.proposeIssueKeys({ id: 1, measureType: b.measureType, title: b.title, summary: b.summary, officialTitle: b.officialTitle, text }).accepted;
       const byKey = new Map(props.map((c) => [c.issueKey, c.supportMeaning]));
       for (const c of props) if (c.signals.includes("text-match") && c.confidence >= 70 && (c.signals.includes("competing-keys") || c.signals.includes("reversal-cue") || !c.signals.includes("text+summary-agree"))) textLifts++;
       for (const [k, side] of b.v15Proposals) {
-        if (!byKey.has(k)) { propLosses++; if (firstLoss.length < 5) firstLoss.push(`${b.billKey}:proposal ${k}`); }
-        else if (byKey.get(k) !== side) sideFlips++;
+        if (!byKey.has(k)) { if (NOISE_KEYS.has(k)) noiseProps++; else { propLosses++; if (firstLoss.length < 5) firstLoss.push(`${b.billKey}:proposal ${k}`); } }
+        else if (byKey.get(k) !== side) { if (DIRECTION_KEYS.has(k) && side === 'yea_opposes' && byKey.get(k) === 'yea_supports') ruleFlips++; else sideFlips++; }
       }
     }
   }
@@ -64,6 +72,8 @@ section("superset: v16 keeps every v15 topic, over the 502-bill set");
   ok(mismatchedNames > 0 && mismatchedNames < 60, `only bills with a mismatched display name lose a tag (got ${mismatchedNames} runs)`);
   ok(tagLosses === 0, `0 bills lose a v15 tag, with and without text (got ${tagLosses}: ${firstLoss.join("; ")})`);
   ok(propLosses === 0, `0 v15 proposal keys lost (got ${propLosses}: ${firstLoss.join("; ")})`);
+  ok(noiseLosses <= 24 && noiseProps <= 6, 'noise-word losses stay small (' + noiseLosses + ' tag runs, ' + noiseProps + ' proposal runs)');
+  ok(ruleFlips > 0 && ruleFlips <= 60, 'per-topic direction flips are only Opposes -> Supports on gun / energy keys (got ' + ruleFlips + ')');
   ok(sideFlips === 0, `0 side changes on v15 proposal keys (got ${sideFlips})`);
   ok(textLifts === 0, `text never reaches the auto-approve score with competing keys, an unclear side, or no summary agreement (got ${textLifts})`);
   // Named cases from the review.
@@ -75,7 +85,7 @@ section("superset: v16 keeps every v15 topic, over the 502-bill set");
   for (const key of ["us-119-hr-9770", "us-119-hr-1654"]) {
     const b = FIX.find((x) => x.billKey === key);
     const t = new Set(C.tagMeasure({ ...b, text: noise.join(SEP) }).tags);
-    ok(b && b.v15.every((k) => t.has(k)), `${key} keeps all ${b?.v15.length} v15 tags`);
+    ok(b && b.v15.every((k) => t.has(k) || NOISE_KEYS.has(k)), `${key} keeps all ${b?.v15.length} v15 tags`);
   }
 }
 

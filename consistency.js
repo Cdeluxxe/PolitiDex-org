@@ -19272,6 +19272,30 @@
       "Would have required an ethics code that covers Supreme Court justices; the House passed it 220-210.",
     'H.R. 1|117|lobbying_revolving_door':
       "Would have doubled the wait before senior officials can lobby their old agency to two years; the House passed it 220-210.",
+    // Big-bill deep mapping, batch 7. Lines are from each bill's own sections (GovInfo BILLS-119hr3898eh,
+    // -117hr1808eh, -119s1383eah, -117hr4eh).
+    'H.R. 3898|119|gov_regulation':
+      "Would drop Clean Water Act permits for farm stormwater runoff and for approved pesticide uses; the House passed it 221-205.",
+    'H.R. 3898|119|water':
+      "Would take streams that flow only after rain and some farmland out of the Clean Water Act's protected waters; the House passed it 221-205.",
+    'S. 1383|119|voter_id':
+      "Would require voters to show photo ID to get a ballot in person in federal elections; the House passed it 218-213.",
+    'H.R. 4|117|voter_id':
+      "Would have required federal preclearance before covered places could adopt stricter voter ID rules; the House passed it 219-212.",
+    // Big-bill deep mapping, batch 7 close calls, approved by the owner on Dec 11, 2026.
+    'H.R. 3898|119|rural_ag':
+      "Would spare farms from needing Clean Water Act permits for rain runoff from their fields; the House passed it 221-205.",
+    'H.R. 3898|119|water_storage':
+      "Would have the Army Corps find land suited for refilling aquifers and set simpler permits for recharge projects; the House passed it 221-205.",
+    'H.R. 3898|119|pesticide_rules':
+      "Would drop the Clean Water Act permit for spraying approved pesticides into or near waters; the House passed it 221-205.",
+    'H.R. 1808|117|tough_on_crime':
+      "Would have let federal crime-fighting grants pay for buy-backs of banned weapons and magazines; the House passed it 217-213.",
+    'S. 1383|119|mail_voting':
+      "Would require mail ballots to come with a copy of photo ID, or the last four Social Security digits and an affidavit; the House passed it 218-213.",
+    // Big-bill deep mapping, batch 7: S. 5653 (BAAJA), from the enacted text H.R. 2347 (GovInfo BILLS-119hr2347enr).
+    'S. 5653|119|nuclear_power':
+      "Eased nuclear licensing: the NRC may issue a reactor license without a hearing when no one asks for one, and uranium enrichment plants may be built before licensing.",
     'H.R. 11235|119|stock_trading_ban':
       "Would bar members of Congress, the President, justices and their families from buying individual stocks; the House passed it 296-126.",
     'H.R. 11235|119|gov_transparency':
