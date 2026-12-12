@@ -201,7 +201,7 @@ const PART_RE = /^.+?: (supports|opposes|no stated position) · (voting record r
   if (bare) {
     const L = String(win.ISSUE_MAP[bare].label).replace(/^[^A-Za-z0-9]+/, "").trim();
     // The tally is the one that key's own drawer prints on its "Acts:" line.
-    const own = /<div class="pdxlg-side"[^>]*>Acts: ([^<]*)<\/div>/.exec(CS.gapViewHtml("lee", bare) || "");
+    const own = /<div class="pdxlg-side"[^>]*>Measures: ([^<]*)<\/div>/.exec(CS.gapViewHtml("lee", bare) || "");
     ok(!!own, `${bare}: its own drawer prints no Acts tally`);
     if (own) eq(JSON.stringify(ln.filter((l) => l.startsWith(L))), JSON.stringify([`${L}: no stated position · ${own[1]}`]), `${bare}: a votes-only line shows the drawer tally`);
     const li = (new RegExp(`<li class="pdxri-item" data-pdxri-key="${bare}" data-pdxri-line="both"[^>]*>[\\s\\S]*?</li>`).exec(b) || [""])[0];
@@ -243,7 +243,7 @@ const PART_RE = /^.+?: (supports|opposes|no stated position) · (voting record r
 }
 
 // ── 1d · Lee × Tackle the National Debt: the split tally surfaces ──────────
-// Live, Lee's Middle-Class Tax Relief drawer prints "Acts: 1 for · 1 against"
+// Live, Lee's Middle-Class Tax Relief drawer prints "Measures: 1 for · 1 against"
 // and the record-direction index reads it as split (votes, no one-way lead).
 // The offline corpus is a projection of the seeds and may not hold those two
 // acts; where it does not, that live shape is laid over the two shared reads
@@ -264,7 +264,7 @@ const PART_RE = /^.+?: (supports|opposes|no stated position) · (voting record r
     CS.drawerTally = (pid, key) => (pid === "lee" && key === "tax_middle_class")
       ? { acts: 2, advances: 1, opposes: 1, tookNoSide: 0, noSide: false } : dt(pid, key);
   } else {
-    const own = /<div class="pdxlg-side"[^>]*>Acts: ([^<]*)<\/div>/.exec(CS.gapViewHtml("lee", "tax_middle_class") || "");
+    const own = /<div class="pdxlg-side"[^>]*>Measures: ([^<]*)<\/div>/.exec(CS.gapViewHtml("lee", "tax_middle_class") || "");
     ok(!!own && own[1] === "1 for · 1 against", `Lee's Middle-Class Tax Relief drawer tally moved: ${own && own[1]}`);
   }
   ok(!RI.recordOf("lee", "tax_middle_class"), "Lee's Middle-Class Tax Relief record now runs one way");

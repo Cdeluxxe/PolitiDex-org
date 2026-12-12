@@ -2666,6 +2666,8 @@
       '.pdxlg-fold-h td{font-family:system-ui,sans-serif;}' +
       '.pdxlg-fold-sum{color:#e8eefc;font-size:0.73rem;line-height:1.4;}' +
       '.pdxlg-fold-mix{color:#c6d4ec;font-weight:500;}' +
+      '.pdxlg-fold-ln{display:block;overflow-wrap:anywhere;}' +
+      '.pdxlg-once{font-size:0.68rem;color:#8fa2c0;line-height:1.4;margin:0.1rem 0 0.2rem;}' +
       '.pdxlg-fold:not([data-pdxlg-fold-open]) tr:not(.pdxlg-fold-h){display:none;}' +
       '.pdxlg-fold[data-pdxlg-fold-open] tr.pdxlg-fold-h{border-bottom:1px solid rgba(159,219,255,0.18);}' +
       '.pdxlg-fold-tog{font:inherit;font-size:0.66rem;color:#9fdbff;background:transparent;border:none;cursor:pointer;' +
@@ -3975,9 +3977,13 @@
         if (_gapOpen && String(_gapOpen.pid) === String(pid) && gb && !gb.hidden) {
           var gbody = gb.querySelector && gb.querySelector('.pdxgap-body');
           if (gbody) {
-            var warmHtml = _gapViewHtml(_gapOpen.pid, _gapOpen.key);
-            gbody.innerHTML = warmHtml;
-            _xlAfterPaint(gb, _gapOpen.pid, _gapOpen.key, warmHtml);
+            var warmHtml = _gapKeepQp(gbody.__pdxgapHtml, _gapViewHtml(_gapOpen.pid, _gapOpen.key));
+            // A repaint that comes back empty must not wipe a sheet that is already showing.
+            if (warmHtml) {
+              gbody.innerHTML = warmHtml;
+              gbody.__pdxgapHtml = warmHtml;
+              _xlAfterPaint(gb, _gapOpen.pid, _gapOpen.key, warmHtml);
+            }
           }
         }
       } catch (eDos) {}
@@ -12778,6 +12784,16 @@
     var photo = '';
     try { if (typeof window._getPhotoUrl === 'function') photo = window._getPhotoUrl(pid) || ''; } catch (e) {}
     if (!photo && p && p.photo) photo = String(p.photo);
+    // THE PHOTO MAY LIVE ON THE OTHER ROW. window.PROFILES[pid] can exist with no photo
+    // (the lazy profile row) while the bundled roster row carries one, and _getPhotoUrl is
+    // not loaded on /p/ pages. Without these fallbacks the first paint showed the face and
+    // the repaint after PROFILES filled in swapped it for initials. Display only.
+    if (!photo) {
+      try { var _cmpRow = window.CMP_DATA && window.CMP_DATA[pid]; if (_cmpRow && _cmpRow.photo) photo = String(_cmpRow.photo); } catch (e) {}
+    }
+    if (!photo) {
+      try { var _bp = window.BROWSE_PHOTOS || (typeof BROWSE_PHOTOS !== 'undefined' ? BROWSE_PHOTOS : null); if (_bp && _bp[pid]) photo = String(_bp[pid]); } catch (e) {}
+    }
     photo = String(photo || '').trim();
     return {
       name: String(name),
@@ -12830,10 +12846,19 @@
   // entirely rather than guessed — a cold arrival is better served by three true
   // facts than by four with one invented.
   function _gapSubHtml(id) {
-    var bits = [];
-    if (id.office) bits.push(esc(id.office));
-    if (id.district) bits.push(esc(id.district));
-    if (id.state) bits.push(esc(id.state));
+    var bits = [], said = '';
+    // A piece already named by an earlier piece is not printed again: "U.S. Senator —
+    // Georgia · Georgia — U.S. Senate · Georgia" said the state three times.
+    var _add = function (v, firstSeg) {
+      v = String(v || '').trim();
+      if (!v) return;
+      var probe = String(firstSeg ? v.split(/\s+[—–-]\s+|\s+·\s+/)[0] : v).toLowerCase();
+      if (probe && said.toLowerCase().indexOf(probe) >= 0) return;
+      bits.push(esc(v)); said += ' ' + v;
+    };
+    _add(id.office, false);
+    _add(id.district, true);
+    _add(id.state, false);
     // No party chip (site rule); id.party stays in the data.
     var party = '';
     if (!bits.length && !party) return '';
@@ -18483,7 +18508,7 @@
     return '<tr class="pdxlg-fold-h" data-pdxlg-fold-h="' + escAttr(cluster.key) + '">' +
       '<td class="pdxlg-d">' + esc(_dosFoldDate(rows)) + '</td>' +
       '<td colspan="3"><div class="pdxlg-fold-sum">' + num +
-        (kinds || votes ? '<span class="pdxlg-fold-mix"> \u00b7 ' + esc([kinds, votes].filter(Boolean).join(' \u00b7 ')) + '</span>' : '') +
+        (kinds || votes ? '<span class="pdxlg-fold-mix">' + (kinds ? '<span class="pdxlg-fold-ln">' + esc(kinds) + '</span>' : '') + (votes ? '<span class="pdxlg-fold-ln">' + esc(votes) + '</span>' : '') + '</span>' : '') +
       '</div></td>' +
       '<td class="pdxlg-c">' + _dosFoldDirHtml(rows, issueKey) +
         '<button type="button" class="pdxlg-fold-tog" data-pdxlg-fold-tog="' + escAttr(cluster.key) + '"' +
@@ -18531,7 +18556,7 @@
       // so the two can never disagree; no-pole issues get neither.
       (_DOS_LEDGER_NO_SIDE[issueKey] ? '' :
       '<div class="pdxlg-big" data-pdxlg-big="1" role="group" aria-label="' +
-        escAttr(t.advances + ' ' + (t.advances === 1 ? 'act' : 'acts') + ' for, ' + t.opposes + ' against') + '">' +
+        escAttr(t.advances + ' ' + (t.advances === 1 ? 'measure' : 'measures') + ' for, ' + t.opposes + ' against') + '">' +
         '<span class="pdxlg-big-a" data-pdxlg-big-for="' + t.advances + '"><b>' + t.advances + '</b><span>▲ for</span></span>' +
         '<span class="pdxlg-big-o" data-pdxlg-big-against="' + t.opposes + '"><b>' + t.opposes + '</b><span>▼ against</span></span>' +
       '</div>') +
@@ -18545,11 +18570,12 @@
       // read two folds down refuses to print. The tally line above still counts the
       // acts; only the side line goes.
       (_DOS_LEDGER_NO_SIDE[issueKey] ? '' :
-      '<div class="pdxlg-side" title="' + escAttr('Whether each act pushed this issue ' +
+      '<div class="pdxlg-side" title="' + escAttr('Whether each measure pushed this issue ' +
         'forward or held it back. Not whether it matched their stated position — ' +
         'that comparison is in How this is scored.') + '">' +
-        'Acts: ' + t.advances + ' for · ' + t.opposes + ' against' +
-        (t.noSide ? ' · ' + t.noSide + ' took no side' : '') + '</div>');
+        'Measures: ' + t.advances + ' for · ' + t.opposes + ' against' +
+        (t.noSide ? ' · ' + t.noSide + ' took no side' : '') + '</div>' +
+      '<div class="pdxlg-once" data-pdxlg-once="1">Each measure counts once, based on all its votes.</div>');
     out += _dosTermControlHtml(tf);
     // The lesson, stated rather than left to be noticed: one statute, several
     // recorded acts. Said where the repeated bill number is about to appear twice.
@@ -22556,7 +22582,7 @@
       if (!gb || gb.hidden) return;
       var gbody = gb.querySelector && gb.querySelector('.pdxgap-body');
       if (!gbody) return;
-      var now = _gapViewHtml(_gapOpen.pid, _gapOpen.key) || '';
+      var now = _gapKeepQp(gbody.__pdxgapHtml, _gapViewHtml(_gapOpen.pid, _gapOpen.key) || '');
       if (!now || now === gbody.__pdxgapHtml) return;
       var sh = gb.querySelector('.pdxgap-sheet'), top = sh ? sh.scrollTop : 0;
       gbody.innerHTML = now;
@@ -22809,6 +22835,40 @@
       return (typeof window._pdxEvHas === 'function') ? (window._pdxEvHas(pid, issueKey) || '') : '';
     } catch (e) { return ''; }
   }
+  // REPAINT GUARD. The sheet is repainted in place when the Locker feed, the raw votes or the
+  // profile land. If a later paint comes back without the Quick proof block the earlier paint
+  // had, the earlier block is kept: a re-render must never leave the Formal record box empty.
+  var _GAP_QP_RE = /<section class="pdxgap-qp"[\s\S]*?<!--\/pdxgap-qp-->/;
+  var _GAP_REC_HEAD = '<div class="pdxgap-sec-h pdxgap-recsec" data-pdxgap-sec="record">Formal record</div>';
+  function _gapKeepQp(prev, now) {
+    try {
+      if (!now || !prev || _GAP_QP_RE.test(now)) return now;
+      var old = _GAP_QP_RE.exec(String(prev));
+      var at = String(now).indexOf(_GAP_REC_HEAD);
+      if (!old || at < 0) return now;
+      at += _GAP_REC_HEAD.length;
+      return String(now).slice(0, at) + old[0] + String(now).slice(at);
+    } catch (e) { return now; }
+  }
+  // The most recent measures on this issue, as short plain-text lines (at most three). The
+  // table below stays the one full list; these only name what is in it, so Quick proof shows
+  // more than one record when more than one exists. Reads the tally's rows; scores nothing.
+  var _GAP_QP_VOTES = 3;
+  function _gapQpVoteLines(t) {
+    var rows = (t && t.rows) || [];
+    if (!rows.length) return [];
+    var cl = [];
+    try { cl = _dosFoldClusters(rows); } catch (e) { return []; }
+    var items = cl.map(function (c) {
+      var d0 = c.rows[0].d || {}, last = '';
+      c.rows.forEach(function (p) { var dy = _dosDay(p.d && p.d.date) || ''; if (dy > last) last = dy; });
+      var mix = c.rows.length > 1 ? c.rows.length + ' votes' : '1 ' + (c.rows[0].kind && c.rows[0].kind.group === 'exec' ? 'act' : 'vote');
+      var vm = ''; try { vm = _dosVoteMix(c.rows); } catch (e2) { vm = ''; }
+      return { last: last, text: [d0.ident || d0.billNum || 'Measure', last, mix + (vm ? ': ' + vm : '')].filter(Boolean).join(' \u00b7 ') };
+    });
+    items.sort(function (a, b) { return a.last < b.last ? 1 : a.last > b.last ? -1 : 0; });
+    return items.slice(0, _GAP_QP_VOTES);
+  }
   function _gapQuickProofHtml(pid, issueKey, st, t) {
     var ev = [];
     try { ev = _gapEvidenceFor(pid, issueKey, st) || []; } catch (e) { ev = []; }
@@ -22832,6 +22892,14 @@
           }).join('') + '</ul>' +
         '</div>'
       : (st ? '' : '<p class="pdxgap-qp-none" data-pdxgap-qp-none="1">No stated position found yet · voting record only</p>');
+    var vl = acts ? _gapQpVoteLines(t) : [];
+    var voteHtml = vl.length
+      ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="votes">' +
+          '<div class="pdxgap-qp-gh">Latest measures</div>' +
+          '<ul class="pdxgap-qp-list">' + vl.map(function (x) {
+            return '<li class="pdxgap-qp-vote" data-pdxgap-qp-vote="1">' + esc(x.text) + '</li>';
+          }).join('') + '</ul></div>'
+      : '';
     var more = [];
     if (acts) {
       more.push('<button type="button" class="pdxgap-qp-more" data-pdxgap-qp-to="record">' +
@@ -22845,9 +22913,9 @@
         'Full evidence on the page <span aria-hidden="true">↓</span></button>');
     }
     return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxgap-qp-ev-n="' + ev.length + '"' +
-        ' data-pdxgap-qp-votes-n="0">' +
+        ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
-        evHtml +
+        evHtml + voteHtml +
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
       '</section><!--/pdxgap-qp-->';
   }
@@ -22869,7 +22937,7 @@
         var gbx = sheet.querySelector('.pdxgap-body');
         if (!gbx) return;
         var now = '';
-        try { now = _gapViewHtml(pid, issueKey) || ''; } catch (e) { return; }
+        try { now = _gapKeepQp(gbx.__pdxgapHtml, _gapViewHtml(pid, issueKey) || ''); } catch (e) { return; }
         if (now) { gbx.innerHTML = now; gbx.__pdxgapHtml = now; }
       }) || '';
     } catch (e) { return ''; }
@@ -23664,9 +23732,9 @@
       _xlEnsure(pid, function () {
         if (!_gapOpen || String(_gapOpen.pid) !== String(pid) || sheet.hidden) return;
         var now = '';
-        try { now = _gapViewHtml(_gapOpen.pid, _gapOpen.key) || ''; } catch (eR) { return; }
         var gbx = sheet.querySelector('.pdxgap-body');
-        if (gbx && now && now !== (_gapOpen.key === issueKey ? html : '')) gbx.innerHTML = now;
+        try { now = _gapKeepQp(gbx && gbx.__pdxgapHtml, _gapViewHtml(_gapOpen.pid, _gapOpen.key) || ''); } catch (eR) { return; }
+        if (gbx && now && now !== (_gapOpen.key === issueKey ? html : '')) { gbx.innerHTML = now; gbx.__pdxgapHtml = now; }
       });
     } catch (eXl) {}
   }

@@ -7,7 +7,7 @@
 //     conflicts, Words and votes and Evidence;
 //   · the large green / red tally sits at the top of that section, directly
 //     under the "On this issue: N measures · M formal acts" line and above the
-//     smaller "Acts: X for · Y against" line, and prints the same two numbers;
+//     smaller "Measures: X for · Y against" line, and prints the same two numbers;
 //   · the tally uses the Advances / Cuts against chip colours.
 //
 //   node scripts/test-drawer-formal-tally.mjs
@@ -72,7 +72,7 @@ for (const pid of SAMPLE) {
       if (k === "evidence") withEv++;
       ok(i > rec, `${tag}: ${k} sits above the Formal record`);
     }
-    const side = /<div class="pdxlg-side"[^>]*>Acts: (\d+) for · (\d+) against/.exec(h);
+    const side = /<div class="pdxlg-side"[^>]*>Measures: (\d+) for · (\d+) against/.exec(h);
     const bigAt = h.indexOf('<div class="pdxlg-big"');
     if (!side) { ok(bigAt < 0, `${tag}: big tally printed on an issue with no for / against line`); continue; }
     withBig++;

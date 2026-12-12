@@ -232,7 +232,7 @@ section("7 · ledger: no pole and no for/against on the new drawers");
     must(h.length > 0, `${pid} × ${k}: no drawer rendered`);
     const t = text(h);
     ok(!h.includes('class="pdxlg-side"'), `${pid} × ${k}: the ledger prints a for/against line`);
-    ok(!/Acts: \d+ for · \d+ against/.test(t), `${pid} × ${k}: "Acts: n for · n against" is on the drawer`);
+    ok(!/Measures: \d+ for · \d+ against/.test(t), `${pid} × ${k}: "Measures: n for · n against" is on the drawer`);
     ok(!/\b\d+ items? (against|advanced)\b/.test(t), `${pid} × ${k}: the measure roll-up states a side`);
     ok(/On this issue: \d+ /.test(t), `${pid} × ${k}: the tally line still counts the acts`);
     ok(/No side published on this subject|Thin read — this subject has no side|No side to read on this issue/.test(t),
@@ -247,7 +247,7 @@ section("7 · ledger: no pole and no for/against on the new drawers");
   // test-trump-iran-instruments.mjs). The tally line still counts its acts.
   {
     const t = text(CS.gapViewHtml("trump", IR) || "");
-    ok(!/Acts: \d+ for · \d+ against/.test(t), "Iran's ledger prints no for/against line either");
+    ok(!/Measures: \d+ for · \d+ against/.test(t), "Iran's ledger prints no for/against line either");
     ok(/On this issue: \d+ /.test(t), "Iran's tally line still counts the acts");
   }
 }

@@ -127,7 +127,7 @@ function check(win) {
   const drH = CS.gapViewHtml(PID, RS) || "";
   const dr = text(noControl(drH));
   ok(/On this issue: 4 measures · 4 formal acts/.test(dr), "drawer: first line is not the four-act inventory");
-  ok(/Acts: 0 for · 4 against/.test(dr), "drawer: tally is not 0 for · 4 against");
+  ok(/Measures: 0 for · 4 against/.test(dr), "drawer: tally is not 0 for · 4 against");
   ok(!TERM.test(dr), `drawer: a term-scoped or second count printed: ${(dr.match(TERM) || [""])[0]}`);
 
   // ── 4. every exec issue: the all-time count, and no term word, on load ────
@@ -172,7 +172,7 @@ function check(win) {
     ok(JSON.stringify(idsIn(f47)) === JSON.stringify(curIds), `filter 47: lists ${idsIn(f47).join(" | ")}`);
     ok(new RegExp(`Term ${cur} only: 2 measures · 2 formal acts of 4 on this issue`).test(text(noControl(f47))),
       "filter 47: the tally does not say which term and how many of the file");
-    ok(/Acts: 0 for · 2 against/.test(text(f47)), "filter 47: the side line is not the term's own");
+    ok(/Measures: 0 for · 2 against/.test(text(f47)), "filter 47: the side line is not the term's own");
     ok(/data-pdxlg-term-on="47"/.test(f47) && /data-pdxlg-term="47" aria-pressed="true"/.test(f47),
       "filter 47: the control does not show the term as selected");
     const f45 = pick("45");
