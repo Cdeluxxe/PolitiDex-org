@@ -14,11 +14,11 @@
   "senators": 100,
   "houseLeadership": 26,
   "houseFill": 73,
-  "skipped": 19,
+  "skipped": 21,
   "groupBBelowCutoff": 225,
   "houseRankingMembers": 21,
   "T": 5,
-  "groupBHandAdded": 3
+  "groupBHandAdded": 5
  },
  "groups": {
   "A": {
@@ -1933,12 +1933,11 @@
      "views90": 376331
     },
     {
-     "pid": "noem",
-     "name": "Kristi Noem",
+     "pid": "mullin",
+     "name": "Markwayne Mullin",
      "office": "Secretary of Homeland Security",
-     "state": "South Dakota",
-     "why": "no_record_by_pageviews",
-     "views90": 357718
+     "state": "Oklahoma",
+     "why": "hand_added_2026-12-11_dhs_changeover"
     },
     {
      "pid": "david_jolly",
@@ -2308,12 +2307,11 @@
      "views90": 114808
     },
     {
-     "pid": "dunleavy",
-     "name": "Mike Dunleavy",
+     "pid": "jonathan_tomkins",
+     "name": "Jonathan S. “JKT” Kreiss-Tomkins",
      "office": "Governor",
      "state": "Alaska",
-     "why": "no_record_by_pageviews",
-     "views90": 113670
+     "why": "hand_added_2026-12-11_ak_governor_changeover"
     },
     {
      "pid": "laura_kelly",
@@ -2577,6 +2575,11 @@
    "reason": "state / local office \"Mayor of San Francisco\""
   },
   {
+   "pid": "dunleavy",
+   "name": "Mike Dunleavy",
+   "reason": "office \"Former Governor\" is not a current role"
+  },
+  {
    "pid": "eric_johnson_dallas",
    "name": "Eric Johnson",
    "reason": "state / local office \"Mayor of Dallas\""
@@ -2622,6 +2625,11 @@
    "reason": "office \"Former UN Ambassador\" is not a current role"
   },
   {
+   "pid": "noem",
+   "name": "Kristi Noem",
+   "reason": "office \"Former Secretary of Homeland Security\" is not a current role"
+  },
+  {
    "pid": "obama",
    "name": "Barack Obama",
    "reason": "office \"44th President\" is not a current role"
@@ -2648,7 +2656,7 @@
  },
  "rosterUpdates": {
   "date": "2026-12-04",
-  "note": "Jimmy Gomez resigned as U.S. Representative for CA-34 on Dec. 3, 2026 (Clerk vacancies list and Members/G000585; Congressional Record, Dec. 3, 2026, H6521). Dropped from Group A; the seat is vacant and no successor is seated. His profile, score, stances and votes stay on file as Former U.S. Representative. Also: Kevin Hern is Oklahoma's sitting senator and replaces Alan Armstrong (now a former senator); Darline Graham is South Carolina's sitting senator, no longer a candidate. Same 100 senators as db/vr-member-map.json. Dec. 11, 2026: Pam Bondi was fired as U.S. Attorney General on Apr. 2, 2026 (CNN, Reuters, CBS, Apr. 2, 2026; justice.gov lists her as 87th Attorney General, 2025 - 2026). She moved from Group B to skipped; her profile, score, stances and votes stay on file as Former U.S. Attorney General. Todd Blanche, the sitting Attorney General (justice.gov/ag/staff-profile/meet-attorney-general: 88th Attorney General, sworn in Aug. 10, 2026), takes her Group B slot."
+  "note": "Jimmy Gomez resigned as U.S. Representative for CA-34 on Dec. 3, 2026 (Clerk vacancies list and Members/G000585; Congressional Record, Dec. 3, 2026, H6521). Dropped from Group A; the seat is vacant and no successor is seated. His profile, score, stances and votes stay on file as Former U.S. Representative. Also: Kevin Hern is Oklahoma's sitting senator and replaces Alan Armstrong (now a former senator); Darline Graham is South Carolina's sitting senator, no longer a candidate. Same 100 senators as db/vr-member-map.json. Dec. 11, 2026: Pam Bondi was fired as U.S. Attorney General on Apr. 2, 2026 (CNN, Reuters, CBS, Apr. 2, 2026; justice.gov lists her as 87th Attorney General, 2025 - 2026). She moved from Group B to skipped; her profile, score, stances and votes stay on file as Former U.S. Attorney General. Todd Blanche, the sitting Attorney General (justice.gov/ag/staff-profile/meet-attorney-general: 88th Attorney General, sworn in Aug. 10, 2026), takes her Group B slot. Dec. 11, 2026: Kristi Noem's term as Secretary of Homeland Security ended March 24, 2026, when Markwayne Mullin was sworn in (dhs.gov/secretaries-homeland-security: \"Kristi Noem January 25, 2025 – March 24, 2026\", \"Markwayne Mullin March 24, 2026 –\"). She moved from Group B to skipped; her profile, score, stances and votes stay on file as Former Secretary of Homeland Security. Mullin (pid mullin, already on file as a former U.S. senator) takes her Group B slot as Secretary of Homeland Security. Mike Dunleavy, Former Governor of Alaska since Dec. 7, 2026, also moved from Group B to skipped; his successor Jonathan Kreiss-Tomkins (jonathan_tomkins), Governor of Alaska, takes his Group B slot."
  },
  "groupBHandAdded": {
   "date": "2026-12-11",

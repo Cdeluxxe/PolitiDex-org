@@ -32,9 +32,9 @@ const servingSenate = vrMembers.filter((m) => m.serving119 && m.chamber === "sen
 const share = readJson("db/share-index.json").people;
 const rosterIds = new Set(core.ROSTER.map((r) => r.politician_id));
 
-await t("list: 220 in group A (199 + 21 ranking members), 99 ranked + 3 hand-added in group B, counts match the file's own summary", () => {
+await t("list: 220 in group A (199 + 21 ranking members), 97 ranked + 5 hand-added in group B, counts match the file's own summary", () => {
   assert.equal(A.length, 220); assert.equal(B.length, 102);
-  assert.equal(doc.counts.A, 220); assert.equal(doc.counts.B, 100); assert.equal(doc.counts.groupBHandAdded, 3);
+  assert.equal(doc.counts.A, 220); assert.equal(doc.counts.B, 100); assert.equal(doc.counts.groupBHandAdded, 5);
   assert.equal(doc.counts.senators + doc.counts.houseLeadership + doc.counts.houseRankingMembers + doc.counts.houseFill, 220);
 });
 await t("list: no duplicates, A and B do not overlap, every id is on the raw-ingest roster and the share index", () => {
@@ -81,7 +81,7 @@ await t("group B: no federal voting record, ranked by pageviews, not Wyoming leg
   }
   const ranked = B.filter((p) => p.why === "no_record_by_pageviews");
   // Attorney General changeover, Dec. 11, 2026: Todd Blanche (hand-added, no pageviews recorded) took Pam Bondi's ranked slot; Bondi is Former and skipped.
-  assert.equal(ranked.length, 99);
+  assert.equal(ranked.length, 97);
   for (let i = 1; i < ranked.length; i++) assert.ok(ranked[i - 1].views90 >= ranked[i].views90, "order");
 });
 await t("group B: Trump and Rubio are on the focus list (hand-added after the 2026-12-11 audit) and Trump is no longer in the skipped list", () => {
@@ -102,6 +102,23 @@ await t("group B: Todd Blanche took Pam Bondi's slot after the Attorney General 
   assert.ok(core.FOCUS_LIST.includes("todd_blanche") && !core.FOCUS_LIST.includes("bondi"));
   assert.equal(share.bondi.o, "Former U.S. Attorney General");
   assert.equal(share.todd_blanche.o, "U.S. Attorney General");
+});
+await t("group B: Mullin took Noem's slot and Kreiss-Tomkins took Dunleavy's slot (Dec. 11, 2026); Noem and Dunleavy are skipped as former", () => {
+  const m = B.find((p) => p.pid === "mullin");
+  assert.ok(m && m.office === "Secretary of Homeland Security" && m.why === "hand_added_2026-12-11_dhs_changeover");
+  const k = B.find((p) => p.pid === "jonathan_tomkins");
+  assert.ok(k && k.office === "Governor" && k.why === "hand_added_2026-12-11_ak_governor_changeover");
+  for (const pid of ["noem", "dunleavy"]) {
+    assert.ok(!B.some((p) => p.pid === pid), `${pid} still in B`);
+    assert.ok(doc.skipped.some((x) => x.pid === pid), `${pid} not skipped`);
+    assert.ok(!core.FOCUS_LIST.includes(pid));
+  }
+  assert.equal(doc.counts.skipped, doc.skipped.length);
+  assert.ok(core.FOCUS_LIST.includes("mullin") && core.FOCUS_LIST.includes("jonathan_tomkins"));
+  assert.equal(share.noem.o, "Former Secretary of Homeland Security");
+  assert.equal(share.mullin.o, "Secretary of Homeland Security");
+  assert.equal(share.dunleavy.o, "Former Governor");
+  assert.equal(share.jonathan_tomkins.o, "Governor");
 });
 await t("title filter: multi-term presidential titles are current when any term is the sitting presidency; past-tense titles are still skipped", () => {
   assert.equal(pick.CURRENT_PRESIDENCY, 47);

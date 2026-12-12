@@ -3181,12 +3181,26 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "icon": "⚖️",
   "issues": []
  },
+ // ══ Identity-only office correction — Homeland Security changeover, Dec 2026 ══
+ // DHS lists its secretaries with dates: "Kristi Noem January 25, 2025 – March 24,
+ // 2026" and "Markwayne Mullin March 24, 2026 –" (dhs.gov/secretaries-homeland-
+ // security). The Senate confirmed Mullin on March 23, 2026 (senate.gov roll call
+ // vote 119-2-63), and DHS says he "was sworn in as the Secretary of the Department
+ // of Homeland Security on March 24th, 2026" (dhs.gov/secretary).
+ //
+ // Same move as bondi, mullin, graham, gomez and dunleavy: THIS IS NOT A MERGE AND
+ // NOT A DELETION. Only the identity fields below move: `office` gains "Former",
+ // and termStart/termEnd give the tenure pill its dates and make
+ // _homeIsOfficeholder() false. The pid, the score, the issue chips, every stance
+ // row and every attributed vote are untouched.
  "noem": {
   "name": "Kristi Noem",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Official_Portrait_of_Secretary_Kristi_Noem.jpg/500px-Official_Portrait_of_Secretary_Kristi_Noem.jpg",
-  "office": "Secretary of Homeland Security",
+  "office": "Former Secretary of Homeland Security",
   "state": "South Dakota",
   "party": "R",
+  "termStart": "2025-01-25",
+  "termEnd": "2026-03-24",
   "score": 58,
   "kept": 0,
   "broken": 0,
@@ -7979,14 +7993,27 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // by its LAST segment (_getBrowseLocation), so writing the class into `state` would
  // move this published file out of Oklahoma and into a group named after a date. The
  // precise dates live in termStart/termEnd and in db/vr-federal-roster-r2-census.json.
+ // ══ Office correction — Homeland Security changeover, Dec 2026 ═══════════════
+ // Markwayne Mullin is the sitting Secretary of Homeland Security. DHS lists
+ // "Markwayne Mullin March 24, 2026 –" (dhs.gov/secretaries-homeland-security)
+ // and says he "was sworn in as the Secretary of the Department of Homeland
+ // Security on March 24th, 2026" (dhs.gov/secretary); the Senate confirmed him
+ // on March 23, 2026 (senate.gov roll call vote 119-2-63). His Senate term had
+ // ended 2026-03-23.
+ //
+ // Same pid (mullin), one file: THIS IS NOT A MERGE AND NOT A DELETION. Only
+ // the office label and the tenure dates move. office becomes the sitting
+ // title, termStart is the day he was sworn in, and the Senate termEnd comes
+ // off so _homeIsOfficeholder() reads him as a sitting officeholder. His
+ // Senate votes, score, issue chips and stance rows stay on this same pid;
+ // db/vr-member-map.json keeps serving119 false for his Senate seat.
  "mullin": {
   "name": "Markwayne Mullin",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001190.jpg",
-  "office": "Former U.S. Senator",
+  "office": "Secretary of Homeland Security",
   "state": "Oklahoma",
   "party": "R",
-  "termStart": "2023-01",
-  "termEnd": "2026-03",
+  "termStart": "2026-03-24",
   "score": 55,
   "kept": 0,
   "broken": 0,
