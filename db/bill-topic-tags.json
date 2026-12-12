@@ -104,6 +104,12 @@
         "k": "datacenter_growth",
         "why": "Secs. 1 and 2 (10-8-95, 17-60-509) bar cities and counties from signing nondisclosure agreements with prospective data centers of 20 megawatts or more and require public posting. It is about openness in siting deals and says nothing for or against welcoming the investment, so tagged only."
       }
+    ],
+    "119|S. 5653": [
+      {
+        "k": "datacenter_water",
+        "why": "Sec. 2117 (Data Center Community Assistance Program) has the Energy Department give state, local and tribal governments information and technical help on data center water and power impacts, and says it shall not recommend for or against any site. It is help with information and no side, so tagged only."
+      }
     ]
   }
 }
