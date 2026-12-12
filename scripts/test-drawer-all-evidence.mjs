@@ -116,8 +116,13 @@ ok(qpEv.indexOf("clerk.house.gov") < 0, "a vote was listed among the quick-proof
   const qpItems = qpEv.split('<li class="pdxgap-qp-ev"').slice(1);
   ok(qpItems.length === items.length, `Quick proof lists ${qpItems.length} evidence item(s); the Evidence section lists ${items.length}`);
   ok(/href="https:\/\/www\.youtube\.com\/watch\?v=SouE1EHdh04&amp;t=938s"[^>]*>▶ Watch official video · 15:38 ↗/.test(qpEv), "Quick proof lacks the timestamped watch link");
-  ok(!/data-pdxgap-qp-vote=|data-pdxgap-qp-g="votes"/.test(qp), "Quick proof still prints vote lines");
-  ok(!/Roll Call 123|voted for the farm bill/.test(qp), "a vote reached Quick proof");
+  // Quick proof now carries up to three short plain-text lines naming the latest measures
+  // (data-pdxgap-qp-g="votes"), so a drawer with several records shows more than one. A Locker
+  // vote item still never reaches the evidence list.
+  const qpVotes = (qp.match(/data-pdxgap-qp-vote="1"/g) || []).length;
+  ok(qpVotes <= 3, "Quick proof prints more than three measure lines");
+  ok(/data-pdxgap-qp-votes-n="\d+"/.test(qp), "Quick proof lacks its measure-line count");
+  ok(!/Roll Call 123|voted for the farm bill/.test(qpEv), "a vote reached the Quick proof evidence list");
 }
 
 // ── 2c · the drawer's own per-politician read (pages without the full feed) ──

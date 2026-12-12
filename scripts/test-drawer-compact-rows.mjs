@@ -324,7 +324,9 @@ if (HEAD_SRC && HEAD_SRC !== SRC) {
     // #1414 scoring: strength tags, for/against point counts, and the finding
     // line follow the new one-point-per-bill math and may differ from HEAD.
     .replace(/<span class="pdxst-strength"[^>]*>[\s\S]*?<\/span>/g, "")
-    .replace(/Acts: \d+ for · \d+ against/g, "Acts: N for · N against")
+    .replace(/(?:Acts|Measures): \d+ for · \d+ against/g, "Measures: N for · N against")
+    // The one-line "Each measure counts once" note under the for / against line is new; set aside.
+    .replace(/<div class="pdxlg-once"[\s\S]*?<\/div>/g, "")
     .replace(/· \d+ took no side/g, "")
     .replace(/<div class="pdxlg-find"[^>]*>[\s\S]*?<\/div>/g, "")
     .replace(/\d+%/g, "N%")

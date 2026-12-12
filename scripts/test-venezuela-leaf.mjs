@@ -187,7 +187,7 @@ let veMember = null;
     must(h.length > 0, `${pid} × ${k}: no drawer rendered`);
     const t = text(h);
     ok(/No side published on this subject/.test(t), `${pid} × ${k}: the drawer does not say "No side published on this subject"`);
-    ok(!h.includes('class="pdxlg-side"') && !/Acts: \d+ for · \d+ against/.test(t), `${pid} × ${k}: the ledger prints a for/against line`);
+    ok(!h.includes('class="pdxlg-side"') && !/Measures: \d+ for · \d+ against/.test(t), `${pid} × ${k}: the ledger prints a for/against line`);
     ok(!/\d+\s*%/.test(t), `${pid} × ${k}: the drawer prints a percentage`);
     ok(!/\b\d+ items? (against|advanced)\b/.test(t), `${pid} × ${k}: the measure roll-up states a side`);
     ok(!/\b(supports|opposes) Venezuela\b/.test(t), `${pid} × ${k}: a pole is claimed`);

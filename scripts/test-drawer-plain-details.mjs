@@ -6,7 +6,7 @@
 //   1. one plain sentence of what the bill or amendment did on the open issue —
 //      no tag labels, no internal issue keys, no emoji chips;
 //   2. a "Why this counts as for / against" line in everyday words, whose side is
-//      the same side the row's chip and the "Acts: N for · N against" tally count;
+//      the same side the row's chip and the "Measures: N for · N against" tally count;
 // and only after that the technical coding block, labelled as technical detail.
 // A multi-issue bill still says the row is only its reading on the open issue.
 //

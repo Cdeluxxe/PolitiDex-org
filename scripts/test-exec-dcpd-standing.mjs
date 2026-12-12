@@ -120,7 +120,7 @@ function check(win) {
   const r = CS.issueRow("trump", "iran_policy");
   const f = CS.dossierFinding(r, t);
   ok(f.word === NO_SIDE, `trump × iran_policy: eyebrow is ${JSON.stringify(f.word)}`);
-  ok(!/Acts: \d+ for/.test(all), "trump × iran_policy: a for/against line reached the Iran drawer");
+  ok(!/Measures: \d+ for/.test(all), "trump × iran_policy: a for/against line reached the Iran drawer");
 
   // 3 · EO 14382 keeps its Federal Register standing
   const eo = find(win.EXEC_ACTIONS, "Executive Order 14382");
