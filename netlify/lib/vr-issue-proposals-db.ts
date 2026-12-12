@@ -141,7 +141,7 @@ export const PROPOSER_TEXT_READS_MAX = 40;
 const numKey = (congress: number | null, number: string | null) =>
   `${congress ?? ""}|${String(number || "").toLowerCase().replace(/[^a-z0-9]/g, "")}`;
 async function billTextsFor(rows: Array<{ measureType: string | null; congress: number | null; number: string | null }>) {
-  const out = new Map<string, { text?: string; officialTitle?: string }>();
+  const out = new Map<string, { text?: string; officialTitle?: string; textShortTitle?: string }>();
   try {
     const want = rows.filter((r) => r.congress && r.number && r.measureType !== "amendment" && r.measureType !== "nomination");
     if (!want.length) return out;
@@ -160,7 +160,7 @@ async function billTextsFor(rows: Array<{ measureType: string | null; congress: 
       try {
         const env = (await store.get(ref, { type: "json" })) as { responses?: any[] } | null;
         const t = textFromResponses(env?.responses || null);
-        if (t.text || t.officialTitle) out.set(k, { text: t.text || undefined, officialTitle: t.officialTitle || undefined });
+        if (t.text || t.officialTitle) out.set(k, { text: t.text || undefined, officialTitle: t.officialTitle || undefined, textShortTitle: t.textShortTitle || undefined });
       } catch { /* no stored text: summary / title path */ }
     }
   } catch { /* text is optional input; never block proposals on it */ }
