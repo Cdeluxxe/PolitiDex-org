@@ -4136,6 +4136,13 @@ export const DECLARED_STANCE_PASSES = [
     pass: CIVIC_KEYS_PASS,
     pids: [],
   },
+  {
+    // Zero-card focus-list hand cards (Dec 2026): sourced campaign-claim cards for four
+    // people who had no card of any kind. Each card quotes the person's own campaign page
+    // (or a public-radio interview transcript for Sununu) and is marked claim:'campaign'.
+    pass: "zero_card_hand_cards_dec2026",
+    pids: ["vivek_ramaswamy", "david_jolly", "john_sununu", "victoria_broderick"],
+  },
 ];
 /**
  * The gap-fill pass's additions by pid: the issue keys appended after each

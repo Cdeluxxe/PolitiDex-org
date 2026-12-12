@@ -181,7 +181,7 @@ async function topics(sitting, number) {
   });
   const html = res ? await res.text() : "";
   const block = (/<section class="pdx-bill-topics" data-pdx-bill-topics>[\s\S]*?<\/section>/.exec(html) || [""])[0];
-  return { html, block, rows: [...block.matchAll(/<li data-pdx-bill-topic="([A-Za-z0-9_]+)">([\s\S]*?)(?=<li data-pdx-bill-topic="|<\/ul><\/section>)/g)].map((m) => ({ key: m[1], html: m[2] })) };
+  return { html, block, rows: [...block.matchAll(/<li data-pdx-bill-topic="([A-Za-z0-9_]+)">([\s\S]*?)(?=<li data-pdx-bill-topic="|<\/ul>(?:<\/details>)?<\/section>)/g)].map((m) => ({ key: m[1], html: m[2] })) };
 }
 let shownSplit = 0, checkedNoSide = 0;
 for (const [dk, doc] of Object.entries(DOCS)) {
