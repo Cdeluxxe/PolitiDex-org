@@ -194,5 +194,106 @@ await t("confirmed own campaign hosts (db/own-campaign-hosts.json) are their own
   }
 });
 
+await t("a Wayback Machine copy counts as their own page only when the original page would (PR #1594 pages)", async () => {
+  const W = (orig) => "https://web.archive.org/web/20261208235809id_/" + orig;
+  // An archived own .gov or campaign page counts, the same as the live page.
+  for (const [orig, pid, st] of [
+    ["https://governor.ky.gov/about/governor-andy-beshear", "andy_beshear", "official governor biography page (Wayback Machine copy of governor.ky.gov, 2026-12-06)"],
+    ["https://www.governor.ks.gov/about-the-office/governor-laura-kelly", "laura_kelly", "official governor biography page"],
+    ["https://www.governor.nh.gov/meet-governor-ayotte", "kelly_ayotte", "official governor biography page"],
+    ["https://abdulforsenate.com/about/", "abdul_el_sayed", "campaign About page (the politician's own)"],
+  ]) {
+    const live = own(orig, pid, st), arch = own(W(orig), pid, st);
+    assert.equal(live.own, true, orig + " live: " + live.reason);
+    assert.equal(arch.own, true, orig + " archived: " + arch.reason);
+    assert.equal(arch.kind, live.kind, "same kind as the live page");
+  }
+  // An archived third-party page does not count, nor does an archive of a page the rules refuse live.
+  for (const [orig, pid, st] of [
+    ["https://www.politico.com/news/2026/12/01/beshear-x", "andy_beshear", "official governor biography page"],
+    ["https://governor.ky.gov/about/governor-andy-beshear", "laura_kelly", "official governor biography page"],
+    ["https://clerk.house.gov/Votes/2026100", "steny_hoyer", "official page"],
+    ["https://www.commerce.gov/news/press-releases/2026/12/trade-update", "lutnick", "official Secretary of Commerce page"],
+    ["https://davidjolly.com/about-david/", "angus_king", "campaign page"],
+  ]) {
+    assert.equal(own(orig, pid, st).own, false, orig + " live is refused");
+    assert.equal(own(W(orig), pid, st).own, false, orig + " archived is refused too: " + own(W(orig), pid, st).reason);
+  }
+  // Only the exact archive address is unwrapped.
+  assert.equal(PO.archivedOriginal(W("https://governor.ky.gov/a?b=1")), "https://governor.ky.gov/a?b=1");
+  assert.equal(PO.archivedOriginal("https://web.archive.org/web/20261208235809/https://governor.ky.gov/a"), "https://governor.ky.gov/a");
+  for (const bad of [
+    "https://web.archive.org.evil.com/web/20261208235809id_/https://governor.ky.gov/a",
+    "http://web.archive.org/web/20261208235809id_/https://governor.ky.gov/a",
+    "https://archive.org/web/20261208235809id_/https://governor.ky.gov/a",
+    "https://web.archive.org/web/https://governor.ky.gov/a",
+    "https://web.archive.org/web/20261208235809id_/ftp://governor.ky.gov/a",
+    W("https://web.archive.org/web/20261208235809id_/https://governor.ky.gov/a"),
+    "https://governor.ky.gov/a", "", null,
+  ]) assert.equal(PO.archivedOriginal(bad), "", String(bad) + " is not unwrapped");
+  assert.equal(own("https://web.archive.org.evil.com/web/20261208235809id_/https://governor.ky.gov/a", "andy_beshear", "official page").own, false);
+  assert.equal(own(W("https://web.archive.org/web/20261208235809id_/https://governor.ky.gov/a"), "andy_beshear", "official page").own, false, "a copy of a copy is not unwrapped");
+  // The archive's own address is still no page of theirs.
+  assert.equal(own("https://web.archive.org/web/2026/https://example.com/", "andy_beshear", "official page").own, false);
+  // The stored-item path (Locker serve, promotion, re-score) reads the same answer.
+  const item = (link) => PO.itemOwnership({ politician_id: "andy_beshear", link, source_type: "official governor biography page (Wayback Machine copy of governor.ky.gov, 2026-12-06)" });
+  assert.equal(item(W("https://governor.ky.gov/about/governor-andy-beshear")).own, true);
+  assert.equal(item(W("https://www.politico.com/x")).own, false);
+});
+
+await t("an agency site is the page of the agency's CURRENT head, when the page names them (agency_head)", async () => {
+  const W = (orig) => "https://web.archive.org/web/20261208235809id_/" + orig;
+  const LUT = "https://www.commerce.gov/about/leadership/howard-lutnick";
+  const MCM = "https://www.ed.gov/about/ed-organization/meet-secretary-of-education/linda-e-mcmahon";
+  const PAT = "https://www.fbi.gov/about/leadership-and-structure/director-patel";
+  // Their own agency's page, naming them, counts - live or as a Wayback copy.
+  for (const [url, pid] of [[LUT, "lutnick"], [MCM, "mcmahon"], [PAT, "patel"]]) {
+    const live = own(url, pid, "official biography page"), arch = own(W(url), pid, "official biography page (Wayback Machine copy)");
+    assert.equal(live.own, true, url + ": " + live.reason);
+    assert.equal(live.kind, "agency_head");
+    assert.equal(arch.own, true, "archived " + url + ": " + arch.reason);
+    assert.equal(arch.kind, "agency_head");
+  }
+  // The page can name them in the item's own line instead of its address.
+  assert.equal(own("https://www.commerce.gov/news/press-releases/2026/12/trade-update", "lutnick", "official page", ["Secretary Lutnick announced a new trade deal with the United Kingdom."]).own, true);
+  // The page can name them only in its title (first-person statement), or in the source label.
+  const SLUG = "https://www.commerce.gov/news/press-releases/2026/02/statement-secretary-howard-lutnick-massive-america-first-trade-win";
+  assert.equal(own(SLUG, "lutnick", "official press release").kind, "agency_head", "the address slug names him");
+  const NOSLUG = "https://www.commerce.gov/news/press-releases/2026/02/massive-america-first-trade-win";
+  assert.equal(PO.pageOwnership({ link: NOSLUG, politicianId: "lutnick", sourceType: "official press release", title: "Statement from Secretary Howard Lutnick: Massive America First Trade Win", quotes: ["Today we secured a historic trade agreement for American workers."] }).kind, "agency_head", "only the title names him");
+  assert.equal(PO.itemOwnership({ politician_id: "lutnick", link: NOSLUG, source_type: "official press release", title: "Statement from Secretary Howard Lutnick: Massive America First Trade Win", excerpts: ["Today we secured a historic trade agreement."] }).own, true);
+  assert.equal(own(NOSLUG, "lutnick", "official press release (Statement from Secretary Howard Lutnick)", ["We secured a historic agreement."]).own, true, "the source label names him");
+  // Old pages from former heads do not count for the current head.
+  for (const [url, pid, title] of [
+    ["https://www.commerce.gov/news/speeches/2023/09/remarks-secretary-gina-raimondo-semiconductors", "lutnick", "Remarks by U.S. Secretary of Commerce Gina Raimondo on Semiconductors"],
+    ["https://www.fbi.gov/news/press-releases/statement-from-director-wray", "patel", "Statement from Director Wray on the Annual Threat Report"],
+  ]) {
+    assert.equal(PO.pageOwnership({ link: url, politicianId: pid, sourceType: "official press release", title, quotes: ["We will keep working to protect the American people."] }).own, false, url);
+    assert.equal(own(W(url), pid, "official press release (Wayback Machine copy)", ["We will keep working to protect the American people."]).own, false, "archived " + url);
+  }
+  // A title that points at a different person with the same surname is refused.
+  assert.equal(PO.pageOwnership({ link: NOSLUG, politicianId: "lutnick", sourceType: "official press release", title: "Statement from Jane Lutnick, Program Analyst" }).own, false);
+  // Other agency heads: the same table.
+  assert.equal(own("https://home.treasury.gov/about/general-information/officials/scott-bessent", "bessent", "official page").kind, "agency_head");
+  assert.equal(own("https://www.state.gov/biographies/marco-rubio", "rubio", "official page").kind, "agency_head");
+  // Refused: a look-alike address, someone else's agency, a page that does not name them.
+  assert.equal(own("https://commerce.gov.evil.com/about/leadership/howard-lutnick", "lutnick", "official page").own, false);
+  assert.equal(own("https://evilcommerce.gov/about/leadership/howard-lutnick", "lutnick", "official page").own, false);
+  assert.equal(own("https://www.ed.gov/about/howard-lutnick", "lutnick", "official page").own, false);
+  assert.equal(own("https://www.commerce.gov/news/press-releases/2026/12/trade-update", "lutnick", "official page").own, false);
+  assert.equal(own("https://www.commerce.gov/about/leadership/jane-lutnick", "lutnick", "official page").own, false, "another person with the same surname");
+  assert.equal(own("https://www.commerce.gov/news/x", "lutnick", "official page", ["Jane Lutnick, a program analyst, said the form is online."]).own, false);
+  // Refused: a deputy, a former head, a state's secretary of state.
+  assert.equal(own("https://www.fbi.gov/about/leadership-and-structure/deputy-director-bongino", "dan_bongino", "official page").own, false);
+  assert.equal(own("https://www.dhs.gov/person/kristi-noem", "noem", "official page").own, false);
+  assert.equal(own("https://www.state.gov/biographies/jena-griswold", "jena_griswold", "official page").own, false);
+  assert.equal(own("https://www.transportation.gov/biography/pete-buttigieg", "pete_buttigieg", "official page").own, false);
+  // The titles that count are an exact table; Former / Deputy / Candidate / Acting / -elect never do.
+  const people = (o) => ({ x_head: { n: "Xavier Head", o, s: "Federal" } });
+  const via = (o) => PO.pageOwnership({ link: "https://www.commerce.gov/about/xavier-head", politicianId: "x_head", sourceType: "official page" }, { people: people(o) });
+  assert.equal(via("Secretary of Commerce").own, true);
+  for (const bad of ["Former Secretary of Commerce", "Deputy Secretary of Commerce", "Acting Secretary of Commerce", "Secretary of Commerce Candidate", "Secretary of Commerce-elect", "Secretary of State", "Attorney General", "Commerce Committee Chair"]) assert.equal(via(bad).own, false, bad);
+});
+
 console.log(fails.length ? `\n✗ locker-own-v1: ${pass} passed, ${fails.length} failed` : `\n✓ locker-own-v1: ${pass} passed, 0 failed`);
 process.exit(fails.length ? 1 : 0);

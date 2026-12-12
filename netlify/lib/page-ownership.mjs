@@ -47,6 +47,8 @@
 //                  own words), and Congress.gov pages of their own record.
 //   video          own-channel video (the video pipeline is out of scope here
 //                  and keeps its own rules).
+//   agency_head    a federal agency's own site, when they are the CURRENT head of that
+//                  agency (office title in the roster) and the page names them.
 //   named_speaker  a committee or agency site, accepted because the quote is
 //                  attributed to this politician ("…,” said Rep. X). Under
 //                  locker-attrib-v1 the line must not point at someone else.
@@ -76,7 +78,7 @@
 //                  (mikethompson.house.gov for Bennie Thompson).
 //   legislature_other  a legislature page that is not this member's own
 //                  (bill pages, other members, chamber news).
-//   agency         a federal agency site, unless the quote names them.
+//   agency         a federal agency site, unless the quote names them (or agency_head).
 //   foreign_site   any other site that neither names the politician nor is on
 //                  file as theirs, and has no attributed quote or cited act.
 //   not_evidence   a tier-3 page (opinion, scorecard, endorsement, reference).
@@ -94,7 +96,7 @@ import DIRECT_CITED from "../../db/raw-ingest-direct-cited-2026-11.json" with { 
 import DISCOVERED from "../../db/raw-ingest-discovered-2026-11.json" with { type: "json" };
 import { quotedSpeakerOf } from "./stance-score-core.mjs";
 
-export const OWNERSHIP_VERSION = "locker-own-v1";
+export const OWNERSHIP_VERSION = "locker-own-v2";
 
 const PEOPLE = (SHARE_INDEX && SHARE_INDEX.people) || {};
 // Roster aliases (alias → canonical id) both ways, so "celeste_maloy" / "maloy" find one name.
@@ -322,6 +324,52 @@ function execOfficeSite(host, t) {
 }
 
 /**
+ * A federal agency's site, when the politician is the CURRENT head of that agency
+ * (agency_head). The office title kept for them (db/share-index.json people[pid].o)
+ * is looked up, exactly, in the table below; the page host must be that agency's
+ * host or one of its subdomains (never a look-alike address or a substring). Titles
+ * that say Former, Deputy, Candidate, Acting or -elect never match, and a state's
+ * plain "Secretary of State" / "Attorney General" is not in the table. The page must
+ * also NAME them (their surname in the address slug, or in the page title / source
+ * label / an item line, as long as that text does not point at someone else) — agency sites keep pages from earlier heads, and no
+ * start dates are stored.
+ */
+const AGENCY_HEAD_HOSTS = {
+  "secretary of commerce": ["commerce.gov"],
+  "u.s. secretary of education": ["ed.gov"],
+  "fbi director": ["fbi.gov"],
+  "u.s. secretary of the treasury": ["treasury.gov"],
+  "u.s. secretary of the interior": ["doi.gov", "interior.gov"],
+  "u.s. secretary of labor": ["dol.gov"],
+  "u.s. secretary of energy": ["energy.gov"],
+  "u.s. secretary of veterans affairs": ["va.gov"],
+  "u.s. secretary of transportation": ["transportation.gov", "dot.gov"],
+  "secretary of defense": ["defense.gov", "war.gov"],
+  "secretary of homeland security": ["dhs.gov"],
+  "u.s. secretary of agriculture": ["usda.gov"],
+  "u.s. secretary of housing & urban development": ["hud.gov"],
+  "u.s. secretary of state": ["state.gov"],
+  "u.s. attorney general": ["justice.gov"],
+};
+const NOT_CURRENT_HEAD = /\b(?:former|deputy|candidate|acting|interim|nominee|designate)\b|-elect\b/i;
+const NAME_LEAD_EXTRA = new Set(["director", "fbi", "meet", "about", "from", "bio", "biography", "news", "release", "statement", "remarks", "by", "says"]);
+function agencyHeadSite(host, link, quotes, t) {
+  const office = String(t?.office || "").trim().replace(/\s+/g, " ");
+  if (!t || !t.known || !office || NOT_CURRENT_HEAD.test(office)) return false;
+  const hosts = AGENCY_HEAD_HOSTS[office.toLowerCase()];
+  if (!hosts || !hosts.some((h) => host === h || host.endsWith("." + h))) return false;
+  // The page names them: their surname as a word in the address ("howard-lutnick",
+  // "director-patel"; not another person's first name in front of it) ...
+  const words = pathOf(link).split(/[^a-z0-9]+/).filter(Boolean);
+  const own = new Set([...t.first, ...t.middle]);
+  const inPath = words.some((w, i) => t.surnames.includes(w) && w.length >= 3
+    && (i === 0 || /^\d+$/.test(words[i - 1]) || words[i - 1].length === 1 || own.has(words[i - 1]) || NAME_LEAD_EXTRA.has(words[i - 1]) || TITLE_WORDS.has(words[i - 1])));
+  // ... or in the page title, the source label or a line the item rests on, as long as that text does not point at someone else.
+  const inLine = (quotes || []).some((q) => { if (typeof q !== "string") return false; const id = identityOnLine(q, t, host); return id.named && !id.conflict; });
+  return inPath || inLine;
+}
+
+/**
  * Who owns the page? → { own: boolean, kind, reason }.
  * `page`: { link, politicianId, sourceType?, quotes? } — `quotes` are the
  * verbatim excerpts the item rests on (for the named-speaker exception).
@@ -434,11 +482,36 @@ export function isCspanSource({ sourceType = "", attribution = "", link = "", so
 }
 
 /**
+ * The original address of a Wayback Machine copy, else "". Only an exact
+ * https://web.archive.org/web/<timestamp>[<flag>_]/<http(s) original> address
+ * qualifies (host checked exactly, so look-alike hosts do not). A copy of a copy
+ * is not unwrapped. The caller judges the original with the usual rules, so an
+ * archive of a page that is not theirs stays not theirs.
+ */
+export function archivedOriginal(link) {
+  let u;
+  try { u = new URL(String(link)); } catch { return ""; }
+  if (u.protocol !== "https:" || u.hostname.toLowerCase() !== "web.archive.org") return "";
+  const m = /^\/web\/\d{4,14}(?:[a-z]{2}_)?\/(https?:\/\/.+)$/i.exec(u.pathname + u.search);
+  if (!m) return "";
+  let o;
+  try { o = new URL(m[1]); } catch { return ""; }
+  if (o.hostname.toLowerCase() === "web.archive.org" || o.hostname.toLowerCase().endsWith(".archive.org")) return "";
+  return o.href;
+}
+
+/**
  * Is this page the politician's own? The ownership rules below, then — for a
  * campaign-pages source only (`sourceId` "cp-…") — the discovery match: the
  * discovery job linked the page (`link` or one of `urls`) to them.
  */
 export function pageOwnership(args = {}, opts = {}) {
+  // A Wayback Machine copy is judged as the page it copies (see archivedOriginal).
+  const orig = archivedOriginal(args.link);
+  if (orig) {
+    const r = pageOwnership({ ...args, link: orig, urls: (args.urls || []).map((u) => archivedOriginal(u) || u) }, opts);
+    return r.own ? { ...r, reason: r.reason + " (read from an archived copy of that page)" } : r;
+  }
   // C-SPAN is not a source (see isCspanSource): never theirs, whatever the page.
   if (isCspanSource(args)) return { own: false, kind: "cspan", reason: "C-SPAN video is not used as a source" };
   const base = ruleOwnership(args, opts);
@@ -714,7 +787,7 @@ function attributedEvidence(base, { link, politicianId, sourceType = "", quotes 
   return why ? { ...refused, reason: `${refused.reason}; ${why}` } : refused;
 }
 
-function ruleOwnership({ link, politicianId, sourceType = "", quotes = [] } = {}, { people = PEOPLE } = {}) {
+function ruleOwnership({ link, politicianId, sourceType = "", quotes = [], title = "" } = {}, { people = PEOPLE } = {}) {
   const host = hostOf(link);
   const pid = String(politicianId || "");
   if (!host) return { own: false, kind: "foreign_site", reason: "the page has no readable address" };
@@ -745,6 +818,7 @@ function ruleOwnership({ link, politicianId, sourceType = "", quotes = [] } = {}
     if (named()) return { own: true, kind: "named_speaker", reason: `${host} is not their site, but the quote is attributed to them` };
     return { own: false, kind: "other_member", reason: `${host} is not their office site` };
   }
+  if (agencyHeadSite(host, link, [...(quotes || []), title, sourceType], t)) return { own: true, kind: "agency_head", reason: host + " is the agency site of the " + t.office + ", and the page names them" };
   if (FEDERAL_AGENCY.test(host)) {
     if (named()) return { own: true, kind: "named_speaker", reason: `agency site ${host}, but the quote is attributed to them` };
     return { own: false, kind: "agency", reason: `${host} speaks for the agency, not for them personally` };
@@ -812,5 +886,6 @@ export function itemOwnership(doc) {
     sourceId: d.source_id || pl.source_id,
     urls: [d.discovery_match?.url || pl.discovery_match?.url].filter(Boolean),
     quotes: [...(Array.isArray(d.excerpts) ? d.excerpts : []), d.excerpt || pl.excerpt].filter(Boolean),
+    title: d.title || d.source?.title || pl.title || "",
   }, { discovered: DISCOVERED });
 }
