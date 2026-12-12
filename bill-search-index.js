@@ -202,7 +202,7 @@ window.PDX_BILL_SEARCH = [
   ["119","H.R. 2304","Ensuring Access to Affordable and Quality Home Care for Seniors and People with Disabilities Act","pending","house",["minimum_wage"],{"minimum_wage":"o"}],
   ["119","H.R. 2317","Northern Nevada Economic Development and Conservation Act of 2026","passed_both","house",["lands_balance","housing","lands_keep_public","lands_local","lands_preserve","tribal_consultation","water_storage"]],
   ["119","H.R. 2352","Abolish Super PACs Act","pending","house",["campaign_finance"],{"campaign_finance":"s"}],
-  ["119","H.R. 2478","Financial Exploitation Prevention Act of 2025","passed_both","house",["financial_regulation"]],
+  ["119","H.R. 2478","Financial Exploitation Prevention Act of 2025","enacted","house",["financial_regulation"]],
   ["119","H.R. 2483","SUPPORT for Patients and Communities Reauthorization Act","enacted","house",["healthcare","family_support","health_mental","opioid_crisis","immig_fentanyl"],{"healthcare":"s","family_support":"s","health_mental":"s","opioid_crisis":"s","immig_fentanyl":"s"}],
   ["119","H.R. 2561","One Vote One Choice Act","pending","house",["ranked_choice_voting"],{"ranked_choice_voting":"o"}],
   ["119","H.R. 2601","Delete DOGE Act","pending","house",["doge"],{"doge":"o"}],

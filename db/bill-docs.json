@@ -7843,7 +7843,9 @@
      "valerie_hoyle",
      "judy_chu",
      "khanna",
-     "j_correa"
+     "j_correa",
+     "timothy_kennedy",
+     "steny_hoyer"
     ]
    },
    "su": {
@@ -15547,8 +15549,8 @@
    "n": "H.R. 2478",
    "c": "house",
    "t": "Financial Exploitation Prevention Act of 2025",
-   "st": "passed_both",
-   "sl": "Passed both chambers — not yet law",
+   "st": "enacted",
+   "sl": "Enacted — became law",
    "o": {
     "c": "house",
     "d": "2025-03-27"
@@ -15601,6 +15603,11 @@
      "d": "2026-12-01",
      "a": "Presented to the President",
      "x": "Presented to President."
+    },
+    {
+     "d": "2026-12-09",
+     "a": "Signed by the President",
+     "x": "Signed by President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2478",
@@ -24286,7 +24293,10 @@
      "eric_sorensen",
      "stephen_lynch",
      "ted_lieu",
-     "shontel_brown"
+     "shontel_brown",
+     "derek_tran",
+     "steven_horsford",
+     "brad_schneider"
     ]
    },
    "su": {
@@ -24567,7 +24577,8 @@
      "jahana_hayes",
      "joe_courtney",
      "gabe_amo",
-     "salud_carbajal"
+     "salud_carbajal",
+     "shontel_brown"
     ]
    },
    "h": [
@@ -25933,7 +25944,9 @@
      "suzanne_bonamici",
      "seth_moulton",
      "madeleine_dean",
-     "norma_torres"
+     "norma_torres",
+     "bill_foster",
+     "george_latimer"
     ]
    },
    "su": {
@@ -26091,7 +26104,18 @@
      "nanette_barragan",
      "doris_matsui",
      "robin_kelly",
-     "gilbert_cisneros"
+     "gilbert_cisneros",
+     "ted_lieu",
+     "j_correa",
+     "dina_titus",
+     "judy_chu",
+     "debbie_dingell",
+     "lauren_underwood",
+     "tlaib",
+     "steve_cohen",
+     "nicole_nikki_budzinski",
+     "jayapal",
+     "chris_deluzio"
     ]
    },
    "h": [
