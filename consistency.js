@@ -19196,6 +19196,38 @@
       "Would limit when courts can block or set aside forest-thinning projects.",
     'H.R. 471|119|lands_local':
       "Would require joint wildfire work with any governor or tribe that asks within 90 days.",
+    // Big-bill deep mapping, batch 5. Lines are from each bill's own sections (GovInfo BILLS-117s1605enr,
+    // -117hr7776enr, -117hr4346enr, -117hr3684enr).
+    'S. 1605|117|ukraine_aid':
+      "Extended the Ukraine Security Assistance Initiative into 2022 with $300 million.",
+    'S. 1605|117|taiwan_support':
+      "Backed defense ties with Taiwan and made it U.S. policy to be able to resist a forced takeover of Taiwan.",
+    'S. 1605|117|military_pay_families':
+      "Created a basic needs allowance for low-income troops and gave up to 12 weeks of parental leave.",
+    'S. 1605|117|child_care':
+      "Required safety checks of military child care centers and more child care for military families.",
+    'H.R. 7776|117|medical_freedom':
+      "Required the Pentagon to end the COVID-19 vaccine mandate for troops within 30 days.",
+    'H.R. 7776|117|ukraine_aid':
+      "Widened the Ukraine Security Assistance Initiative to cover more kinds of military aid, including aircraft.",
+    'H.R. 7776|117|taiwan_support':
+      "Set up a program to strengthen Taiwan's military and let the President send Taiwan defense items from U.S. stocks.",
+    'H.R. 7776|117|child_care':
+      "Let the Pentagon cut child care fees for its child care workers and set aside money to fix child care centers.",
+    'H.R. 7776|117|israel_military_aid':
+      "Made up to $80 million available to Israel for Iron Dome parts and joint missile defense work.",
+    'H.R. 4346|117|china_policy':
+      "Made chips-funding recipients agree not to expand chip plants in China and barred malign foreign talent programs.",
+    'H.R. 4346|117|nuclear_power':
+      "Created an Energy Department program to develop and demonstrate advanced nuclear reactors.",
+    'H.R. 3684|117|mine_cleanup':
+      "Put $11.3 billion into cleaning up abandoned coal mines and started a hardrock mine cleanup program.",
+    'H.R. 3684|117|nuclear_power':
+      "Created credits to keep existing nuclear power plants from closing.",
+    'H.R. 3684|117|cybersecurity':
+      "Created grants to help state and local governments defend against cyberattacks.",
+    'H.R. 3684|117|water_storage':
+      "Authorized $1.15 billion for Western water storage, groundwater storage and pipeline projects.",
     'H.R. 11235|119|stock_trading_ban':
       "Would bar members of Congress, the President, justices and their families from buying individual stocks; the House passed it 296-126.",
     'H.R. 11235|119|gov_transparency':
