@@ -88,6 +88,7 @@
     "pandemic_preparedness": "healthcare",
     "pesticide_rules": "healthcare",
     "food_drug_safety": "healthcare",
+    "gmo_rules": "healthcare",
     "spending_debt_waste": "spending_debt_waste",
     "lower_taxes": "spending_debt_waste",
     "gov_waste": "spending_debt_waste",

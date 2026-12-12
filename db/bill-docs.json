@@ -3918,6 +3918,14 @@
    "n": "H.R. 4366",
    "c": "house",
    "t": "Consolidated Appropriations Act, 2024",
+   "m": [
+    {
+     "i": "GMO Labeling & Safety Rules",
+     "k": "gmo_rules",
+     "l": "Would require the market name of genetically engineered salmon to start with the words genetically engineered.",
+     "d": "s"
+    }
+   ],
    "st": "enacted",
    "sl": "Enacted — became law",
    "o": {
@@ -22266,6 +22274,12 @@
      "k": "foreign_farmland_ownership",
      "l": "Would bar foreign adversaries from buying U.S. farmland and tighten reporting.",
      "d": "s"
+    },
+    {
+     "i": "GMO Labeling & Safety Rules",
+     "k": "gmo_rules",
+     "l": "Would exempt some pest-protection traits built into plants, including gene-edited plants, from EPA pesticide registration.",
+     "d": "o"
     },
     {
      "i": "Help Families with Kids",
