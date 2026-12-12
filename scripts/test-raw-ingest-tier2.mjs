@@ -232,11 +232,13 @@ await t("implied stances (R15) on a tier-2 page become weak items exactly as on 
 await t("a tier-2 own-channel YouTube video with a cached transcript is scored and written as tier 2, linked to the second", async () => {
   const vt = await import("../netlify/lib/video-transcripts.mjs");
   const id = "c7mYbUvbHq4";
-  const src = { politician_id: "tier_test", topic: "healthcare_costs", source_type: "campaign YouTube video (own channel)", source_class: "youtube_video", source_tier: 2, source_id: `tier2-watch-${id.toLowerCase()}`, url: `https://www.youtube.com/watch?v=${id}` };
+  const src = { politician_id: "tier_test", topic: "healthcare_costs", source_type: "campaign YouTube video (own channel)", source_class: "youtube_video", source_tier: 2, source_id: `tier2-watch-${id.toLowerCase()}`, own_channel_id: "UCtiertest0000000000000A", url: `https://www.youtube.com/watch?v=${id}` };
   const oembed = JSON.stringify({ title: "My health care plan", author_name: "Tier Test", author_url: "https://www.youtube.com/@tiertest" });
   const watched = [];
   const fetchFn = async (url) => {
     if (url.includes("/oembed?")) return { ...res(url, 200, oembed, "application/json"), json: async () => JSON.parse(oembed) };
+    // The verified own channel's public feed names the uploader (video-quality-v1 uploader check).
+    if (url.includes("feeds/videos.xml?channel_id=UCtiertest0000000000000A")) return res(url, 200, "<feed><author><name>Tier Test</name></author></feed>", "application/atom+xml");
     if (url.includes("/watch?v=")) watched.push(url);
     return res(url, 404, "");
   };

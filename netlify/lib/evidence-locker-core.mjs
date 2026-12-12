@@ -83,7 +83,7 @@ import { statedSourceRuleFor, r8Label, namesBillOrOutcome, quotedSpeakerOf, KIND
 import { readLockerDocs } from "./locker-read.mjs";
 import { pageOwnership, isCspanSource, itemOwnership, discoveryMatch, discoveryAttribution, attributedLine, bioSiteMatch, ATTRIBUTION_ONLY_KINDS } from "./page-ownership.mjs";
 import { lockedLabelFor } from "./locked-ground-truth.mjs";
-import { statementDateFor, statementDateLine, ownWordsCheck, SITE_POLICY } from "./evidence-statement.mjs";
+import { statementDateFor, statementDateLine, ownWordsCheck, SITE_POLICY, questionDowngrade } from "./evidence-statement.mjs";
 
 export const LOCKER_STORE_NAME = "evidence-locker";
 export const LOCKER_MIN_CONFIDENCE = 0.8;
@@ -129,6 +129,12 @@ export function institutionalChannelOf(sourceType) {
   return m ? m[1] : null;
 }
 
+/** Publisher named by a third-party video source type ("third-party video (PBS NewsHour) — interview"), else null. */
+export function thirdPartyPublisherOf(sourceType) {
+  const m = /^third-party video \(([^)]+)\)/i.exec(String(sourceType || ""));
+  return m ? m[1] : null;
+}
+
 /** "Source: campaign page" style attribution line from the source type + link. */
 export function attributionFor(sourceType, link) {
   const st = String(sourceType || "").toLowerCase();
@@ -139,6 +145,9 @@ export function attributionFor(sourceType, link) {
   // A committee / party conference channel video is named for that channel.
   const inst = institutionalChannelOf(sourceType);
   if (inst) return `Source: ${inst} video`;
+  // An allowlisted publisher's video of the politician is named for the publisher, never as their channel.
+  const pub = thirdPartyPublisherOf(sourceType);
+  if (pub) return `Source: ${pub} video (third-party)`;
   // A cited video from the politician's own channel (tier 2) is named as one.
   if (/(?:^|\.)(?:youtube\.com|youtu\.be)$/.test(host)) return `Source: ${/\bcampaign\b/.test(st) ? "campaign" : "official"} YouTube channel`;
   if (/\bofficial\b/.test(st) || /\.(gov|mil)$/.test(host)) {
@@ -510,6 +519,9 @@ export function buildLockerItem(candidate, raw, strength = lockerStrength(candid
     // Congressional Record floor remark the item was promoted from
     // (crec-floor-promote.mjs): remark id, Record date, chamber, speaker, URL.
     ...(raw?.floor_remark ? { floor_remark: raw.floor_remark } : {}),
+    // Video authenticity checks (own channel / institutional / third-party publisher), for audit.
+    ...(candidate.authenticity || raw?.authenticity ? { authenticity: { ...(raw?.authenticity || {}), ...(candidate.authenticity || {}) } } : {}),
+    ...(candidate.question_to_other ? { question_to_other: candidate.question_to_other } : {}),
     // Clear-position items (support / oppose) carry a full citation record.
     // Mentions ("no clear position" / "mixed" / low confidence) do not.
     ...(isClear(candidate.position) ? citationFields(candidate, raw, { link, source_type, date }) : {}),
@@ -614,7 +626,7 @@ export function toSpotlightEntry(item, { key = null, review = null } = {}) {
   // C-SPAN clip is a C-SPAN video, never the politician's campaign page.
   const cspan = isCspanItem(item);
   const page = KIND_LABELS[item.primary_kind] || (/YouTube channel/.test(item.attribution) ? "own YouTube channel" : /official/i.test(item.attribution) ? "official page" : item.attribution === "Source: personal site" ? "personal site" : "campaign page");
-  const inst = cspan ? null : institutionalChannelOf(item.source_type);
+  const inst = cspan ? null : institutionalChannelOf(item.source_type) || thirdPartyPublisherOf(item.source_type);
   const where = cspan ? "In a C-SPAN video" : inst ? `In a ${inst} video` : `${KIND_LABELS[item.primary_kind] ? "In" : "On"} ${who}'s ${page}`;
   const media = videoMediaFor(item);
   return {
@@ -671,6 +683,8 @@ export function toSpotlightEntry(item, { key = null, review = null } = {}) {
 export async function maybeWriteLockerItem(candidate, raw, { store, gt = null, log = console.log, flags = null } = {}) {
   const id = `${candidate?.politician_id}|${candidate?.topic}${raw?.source_id ? "|" + raw.source_id : ""}`;
   try {
+    // A video / speech read resting only on a question put to someone else is a mention (video-quality-v1).
+    candidate = questionDowngrade(candidate, raw, { log });
     const d = lockerDecision(candidate, raw, gt);
     if (!d.write) {
       log(`evidence-locker: SKIP ${id} — ${d.reason}`);

@@ -31,11 +31,11 @@ import { getStore } from "@netlify/blobs";
 
 import { processTranscriptQueue, scoreIntoLocker, nameFromId, acquireLock, releaseLock, TRANSCRIPT_STORE_NAME, TRANSCRIBE_CALL_DELAY_MS } from "../lib/video-transcripts.mjs";
 import { repairStep, LINK_REPAIR_STATE_KEY, LINK_REPAIR_BUDGET_MS } from "../lib/video-link-repair.mjs";
-import { processReprocessRequests, scoreRecordIntoLocker } from "../lib/video-reprocess.mjs";
+import { processReprocessRequests, scoreRecordIntoLocker, sweepStaleTranscripts } from "../lib/video-reprocess.mjs";
 import { RETIRED_STORE_NAME } from "../lib/locker-rescore.mjs";
 import reprocessFile from "../../db/video-reprocess.json" with { type: "json" };
 import { chamberForRow } from "../lib/raw-ingest-video.mjs";
-import { lockerEntriesFor, syncPolitician, stancePromotionEnabled } from "../lib/stated-positions-core.mjs";
+import { lockerEntriesFor, syncPolitician, stancePromotionEnabled, promotableWrite } from "../lib/stated-positions-core.mjs";
 import { switchedEnv } from "../lib/runtime-switches.mjs";
 import VS_MEMBER_MAP from "../../db/vr-member-map.json" with { type: "json" };
 import { RAW_STORE_NAME, ROSTER, RESOLVER_PEOPLE } from "../lib/raw-ingest-core.mjs";
@@ -47,6 +47,10 @@ import reviewFile from "../../db/evidence-locker-review.json" with { type: "json
 
 const NAMES = new Map<string, string>();
 for (const r of ROSTER as any[]) if (r?.politician_id && r?.name) NAMES.set(r.politician_id, r.name);
+// Reverse map (display name → id): old transcript docs carry only the speaker name.
+const PIDS = new Map<string, string>();
+for (const [pid, n] of NAMES) if (!PIDS.has(n.toLowerCase())) PIDS.set(n.toLowerCase(), pid);
+export const politicianIdOf = (name: string): string | null => PIDS.get(String(name || "").toLowerCase()) || null;
 export const politicianName = (pid: string): string => NAMES.get(pid) || (RESOLVER_PEOPLE as any)[pid]?.n || nameFromId(pid);
 
 // Roster tier per politician: the transcript queue's tiebreak after video kind.
@@ -76,7 +80,7 @@ export function tooManyFailures(summary: any): boolean {
   return calls > 0 && failures / calls > MAX_FAILURE_SHARE;
 }
 
-export async function transcribeRun(deps: { store?: any; rawStore?: any; lockerStore?: any; retiredStore?: any; generate?: any; log?: (l: string) => void; wake?: () => Promise<void>; sleep?: (ms: number) => Promise<void>; callDelayMs?: number; callTimeoutMs?: number; clock?: () => number; repair?: boolean; sync?: ((pid: string) => Promise<void>) | null; reprocess?: any } = {}) {
+export async function transcribeRun(deps: { store?: any; rawStore?: any; lockerStore?: any; retiredStore?: any; generate?: any; log?: (l: string) => void; wake?: () => Promise<void>; sleep?: (ms: number) => Promise<void>; callDelayMs?: number; callTimeoutMs?: number; clock?: () => number; repair?: boolean; sync?: ((pid: string) => Promise<void>) | null; reprocess?: any; staleSweep?: boolean } = {}) {
   const clock = deps.clock ?? Date.now;
   const startedAt = clock();
   const log = deps.log ?? ((l: string) => console.log(l));
@@ -96,6 +100,9 @@ export async function transcribeRun(deps: { store?: any; rawStore?: any; lockerS
   };
   const reprocessed = await processReprocessRequests(deps.reprocess ?? reprocessFile, { transcriptStore, rawStore, lockerStore, retiredStore, flags, gt: groundTruth, log, sync: syncFor })
     .catch((e: any) => { log(`video-reprocess: error — ${e?.message || e}`); return { done: [], skipped: [] }; });
+  // Pre-v3 transcripts are re-run a trickle at a time (≤ 1 a run, ≤ 6 an hour, never ahead of new videos).
+  const stale = await sweepStaleTranscripts({ transcriptStore, rawStore, pidOf: politicianIdOf, log, enabled: deps.staleSweep !== false });
+  if (stale.queued.length || /error/.test(stale.reason)) log(`video-reprocess: stale sweep — ${stale.queued.length} queued (${stale.reason})`);
   const summary = await processTranscriptQueue({
     // Strong consistency: a run woken right after another one finished must not
     // list the queue entries (or the worker lock) that run just deleted. With
@@ -122,6 +129,13 @@ export async function transcribeRun(deps: { store?: any; rawStore?: any; lockerS
       }
     },
   });
+  // New promotable Locker items reach stated positions now, not only when the
+  // raw-ingest cron next plans that person (video-quality-v1). syncPolitician
+  // keeps the kill switch and the promotion thresholds; ≤ 3 videos a run.
+  const promoted = [...new Set(writes.filter((w: any) => w?.politician_id && promotableWrite(w)).map((w: any) => w.politician_id))];
+  for (const pid of promoted) {
+    try { await syncFor(pid); } catch (e: any) { log(`video-transcribe: stated positions for ${pid} recompute later — ${e?.message || e}`); }
+  }
   log(`video-transcribe: ${writes.length} Evidence Locker item(s) written${writes.length ? ` (${writes.map((w) => `${w.politician_id}|${w.topic} ${w.strength}`).join(", ")})` : ""}`);
   // One-time Locker pass: timestamp links cut from clock-digit transcripts and
   // C-SPAN chamber labels (video-link-repair.mjs). Under the worker lock, in

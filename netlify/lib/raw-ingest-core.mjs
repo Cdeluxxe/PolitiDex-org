@@ -2,7 +2,7 @@ import { REQUESTED_POLITICIANS } from "./raw-ingest-expansion.mjs";
 import { describeFetchError, pullProbeFirst } from "./raw-ingest-hosts.mjs";
 import { EXTRA_SOURCES, NEW_STATE_LEGISLATORS, SOURCE_CLASSES, NEW_SOCIAL_ROSTER, SOCIAL_SOURCES, OWN_SITE_NEWSROOMS, NEWLY_ELECTED_SOURCES, OFFICIAL_FEEDS, FOCUS_LIST_SOURCES, WY_LEGISLATOR_SOURCES } from "./raw-ingest-source-types.mjs";
 import { pullYouTube, pullYouTubeVideo, pullOfficialFeed, isSocial, SOCIAL_CLASSES } from "./raw-ingest-social.mjs";
-import { pullSpeechTranscript } from "./raw-ingest-video.mjs";
+import { pullSpeechTranscript, VIDEO_SPEECH_SOURCES } from "./raw-ingest-video.mjs";
 import { preferWordGaps } from "./raw-ingest-word-gap.mjs";
 import POOL_EXPANSION from "../../db/raw-ingest-pool-expansion-2026-11.json" with { type: "json" };
 import FULL_ROSTER from "../../db/raw-ingest-full-roster-2026-11.json" with { type: "json" };
@@ -88,6 +88,24 @@ export function rawKey(src, fetchedAt) {
   return `${parts.join("/")}/${ts}.json`;
 }
 
+const CHANNEL_ID_RE = /\b(UC[A-Za-z0-9_-]{22})\b/;
+/** The politician's verified own YouTube channel ids: roster channel sources plus the video-speech config. */
+export function ownYouTubeChannels(pid) {
+  const ids = new Set();
+  const row = ROSTER.find((r) => r.politician_id === pid);
+  for (const s of row?.sources || []) {
+    if (s?.source_class !== "youtube") continue;
+    const id = s.channel_id || CHANNEL_ID_RE.exec(String(s.url || ""))?.[1];
+    if (id) ids.add(id);
+  }
+  for (const ch of VIDEO_SPEECH_SOURCES?.[pid]?.youtube_channels || []) if (ch?.channel_id) ids.add(ch.channel_id);
+  return [...ids];
+}
+/** The politician's display name from the roster (for the "named in the title" check). */
+export function politicianNameOf(pid) {
+  return ROSTER.find((r) => r.politician_id === pid)?.name || FULL_ROSTER.find?.((r) => r.politician_id === pid)?.name || "";
+}
+
 export async function pullOne(src, { fetch, store, now = () => new Date(), onRecord, log, transcriptStore = null }) {
   // A channel video with a cached transcript is scored like a page; the rest
   // stay unscored mentions and are queued for the background transcriber.
@@ -95,7 +113,9 @@ export async function pullOne(src, { fetch, store, now = () => new Date(), onRec
   // A cited video from the politician's own channel (tier 2): with a cached
   // transcript, one page-shaped raw record that IS scored like any page.
   if (src.source_class === "official_feed") return pullOfficialFeed(src, { fetch, store, now, onRecord, log: log ?? console.log, storeName: RAW_STORE_NAME });
-  if (src.source_class === "youtube_video") return pullYouTubeVideo(src, { fetch, store, now, onRecord, log: log ?? console.log, storeName: RAW_STORE_NAME, transcriptStore });
+  // The uploader must be the politician's verified channel, the listing
+  // institutional channel, or an allowlisted publisher naming them (video-quality-v1).
+  if (src.source_class === "youtube_video") return pullYouTubeVideo(src, { fetch, store, now, onRecord, log: log ?? console.log, storeName: RAW_STORE_NAME, transcriptStore, ownChannels: [...ownYouTubeChannels(src.politician_id), ...(/^UC[A-Za-z0-9_-]{22}$/.test(String(src.own_channel_id || "")) ? [src.own_channel_id] : [])], politicianName: politicianNameOf(src.politician_id) });
   // A floor speech / hearing transcript (raw-ingest-video.mjs): only the
   // member's own speaking turns become the record body, then the same hook.
   if (src.source_class === "floor_speech" || src.source_class === "hearing_transcript") return pullSpeechTranscript(src, { fetch, store, now, onRecord, log: log ?? console.log, storeName: RAW_STORE_NAME });
