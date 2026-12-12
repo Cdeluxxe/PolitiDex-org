@@ -1667,6 +1667,110 @@
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 1101 of Public Law 117-2 extends the temporary increase in SNAP benefits from June 30 to September 30, 2021, and adds money for SNAP administration. A yea votes to protect and extend SNAP benefits. Weighted 45, the weight this act's other single-section rows carry (econ_workers).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ2/html/PLAW-117publ2.htm"
+        },
+        {
+          "issueKey": "broadband",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VII, Sec. 7402. Sec. 7402 appropriates $7,171,000,000 to the Emergency Connectivity Fund to pay for internet service and connected devices for students and library patrons through eligible schools and libraries. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "transit",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title III, Sec. 3401. Sec. 3401 appropriates $30,461,355,534 for Federal Transit Administration grants to transit agencies. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "health_mental",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title II, Secs. 2701, 2702. Sec. 2701 appropriates $1,500,000,000 for block grants for community mental health services, and Sec. 2702 appropriates $1,500,000,000 for block grants for the prevention and treatment of substance abuse. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "medicaid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IX, Secs. 9812, 9814. Sec. 9812 lets states extend Medicaid coverage for women for 12 months after pregnancy, and Sec. 9814 raises the federal Medicaid matching rate by 5 percentage points for a state that begins covering the Medicaid expansion group. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "rural_ag",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title I, Secs. 1001, 1005. Sec. 1001 appropriates $4,000,000,000 for the food supply chain and agriculture pandemic response, including buying and distributing farm products, and Sec. 1005 pays up to 120 percent of the outstanding farm loan debt of each socially disadvantaged farmer or rancher. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "health_rural",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title I, Sec. 1002. Sec. 1002 sets up an emergency pilot program of rural development grants for rural health care, run by the Secretary of Agriculture. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "veterans",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VIII, Secs. 8002, 8006, 8007. Sec. 8002 appropriates $14,482,000,000 for VA medical care and health needs, Sec. 8006 gives eligible veterans up to 12 months of retraining assistance, and Sec. 8007 bars VA copayments and cost sharing during the COVID-19 emergency period. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "student_debt_college_access",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IX, Sec. 9675; Title II, Sec. 2003. Sec. 9675 keeps student loans forgiven from 2021 through 2025 out of taxable income, and Sec. 2003 appropriates $39,584,570,000 to the Higher Education Emergency Relief Fund for colleges and their students. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "pandemic_preparedness",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title II, Sec. 2402. Sec. 2402 appropriates $1,750,000,000 to strengthen and expand genomic sequencing, analytics and disease surveillance. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "cybersecurity",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IV, Sec. 4009. Sec. 4009 appropriates $650,000,000 to the Cybersecurity and Infrastructure Security Agency for cybersecurity risk mitigation. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "paid_leave",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IX, Sec. 9641. Sec. 9641 adds payroll tax credits for employers that give paid sick leave and paid family leave. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "gov_services",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IX, Sec. 9901. Sec. 9901 creates the Coronavirus State and Local Fiscal Recovery Funds, which may be used, among other things, for the provision of government services to the extent of revenue lost to the COVID-19 emergency. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
+        },
+        {
+          "issueKey": "usaid_foreign_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title X, Sec. 10003. Sec. 10003 appropriates $8,675,000,000 to the Secretary of State under the Foreign Assistance Act of 1961 for health programs to prevent, prepare for and respond to coronavirus abroad. A yea funds foreign aid, the opposite of this topic's cut-aid side. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr1319.xml"
@@ -2056,6 +2160,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "The act opens VA health-care enrolment and treatment to veterans exposed to toxic substances and sets presumptions of service connection for conditions tied to burn pits and Agent Orange, so the mechanism is an expansion of who a federal health system will treat rather than only cash benefits; a yea counts as support. Weighted 50 because it widens one federal system for one population rather than coverage generally."
+        },
+        {
+          "issueKey": "health_rural",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IX, Sec. 901. Sec. 901 requires the Secretary of Veterans Affairs to develop and carry out a national rural recruitment and hiring plan to recruit health care professionals for rural and highly rural VA outpatient clinics and medical centers. This is the enacted text. Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117s3373enr/html/BILLS-117s3373enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/s/BILLSTATUS-117s3373.xml"
@@ -3047,6 +3159,62 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 7001 requires the Judicial Conference of the United States to issue a code of conduct that applies to each justice and judge of the United States — the Supreme Court included, which no statute has ever reached. A yea enacts that requirement. It is the ethics half of this issue and none of the tenure half: the bill says nothing about term limits for justices. Weighted 25, the floor of this record, for one section of a three-division act.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1eh/html/BILLS-117hr1eh.htm"
+        },
+        {
+          "issueKey": "mail_voting",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1621. Sec. 1621 adds a new section 307 to the Help America Vote Act so that any voter eligible to vote in a federal election may vote by absentee ballot, with no added condition or excuse required. This is the text the House passed (engrossed). Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1eh/html/BILLS-117hr1eh.htm"
+        },
+        {
+          "issueKey": "voter_id",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Div. A, Sec. 1903. Sec. 1903 requires a state that asks voters to show identification to let a voter sign a sworn written statement of identity instead. A yea loosens voter ID rules, the opposite of this topic's side. This is the text the House passed (engrossed). Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1eh/html/BILLS-117hr1eh.htm"
+        },
+        {
+          "issueKey": "redistricting_gerrymandering",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 2401, 2411. Sec. 2401 requires congressional redistricting to follow a plan drawn by an independent state redistricting commission, and Sec. 2411 sets up those commissions. This is the text the House passed (engrossed). Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1eh/html/BILLS-117hr1eh.htm"
+        },
+        {
+          "issueKey": "foreign_election_interference",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. B, Secs. 4101, 4104. Sec. 4101 widens the ban on foreign nationals taking part in election spending decisions, and Sec. 4104 extends the foreign money ban to state and local ballot initiatives and referenda. This is the text the House passed (engrossed). Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1eh/html/BILLS-117hr1eh.htm"
+        },
+        {
+          "issueKey": "dc_statehood",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 2201. Sec. 2201 states Congress's findings that the residents of the District of Columbia deserve voting representation in Congress and local self-government, which only statehood can provide. This is the text the House passed (engrossed). Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1eh/html/BILLS-117hr1eh.htm"
+        },
+        {
+          "issueKey": "scotus_ethics",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. C, Sec. 7001. Sec. 7001 requires the Judicial Conference to issue a code of conduct that applies to each justice and judge of the United States. This is the text the House passed (engrossed). Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1eh/html/BILLS-117hr1eh.htm"
+        },
+        {
+          "issueKey": "lobbying_revolving_door",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. C, Secs. 8003, 8005. Sec. 8003 adds enhanced revolving-door requirements for certain executive branch employees, and Sec. 8005 lengthens the ban on senior employees lobbying their former agency from one year to two years. This is the text the House passed (engrossed). Batch 6 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1eh/html/BILLS-117hr1eh.htm"
         }
       ]
