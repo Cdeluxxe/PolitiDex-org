@@ -18050,6 +18050,10 @@
      "d": "s"
     },
     {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power"
+    },
+    {
      "i": "Electric-Vehicle Rules & Credits",
      "k": "ev_mandates",
      "l": "Would end the Defense Department's preference for electric and hybrid vehicles.",
@@ -24015,6 +24019,10 @@
      "d": "s"
     },
     {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth"
+    },
+    {
      "i": "End DEI Programs",
      "k": "end_dei",
      "l": "Would require military promotions and assignments to rest only on merit and bar considering race.",
@@ -24350,6 +24358,24 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8940"
+  },
+  "119|H.R. 9019": {
+   "s": "119",
+   "n": "H.R. 9019",
+   "c": "house",
+   "t": "POWER Act",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have the Energy Department report yearly on water that covered data centers draw from public systems."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have the Energy Department report yearly on data center grid connection costs and who paid them."
+    }
+   ]
   },
   "119|H.R. 9237": {
    "s": "119",
@@ -25136,6 +25162,24 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9807"
   },
+  "119|H.R. 9825": {
+   "s": "119",
+   "n": "H.R. 9825",
+   "c": "house",
+   "t": "Data Center Water and Energy Transparency Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would require data centers of 25 megawatts or more to report their water use and its source to the state each year."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would require data centers of 25 megawatts or more to report monthly energy use and any on-site power source to the state."
+    }
+   ]
+  },
   "119|H.R. 9854": {
    "s": "119",
    "n": "H.R. 9854",
@@ -25669,6 +25713,24 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10044"
   },
+  "119|H.R. 10139": {
+   "s": "119",
+   "n": "H.R. 10139",
+   "c": "house",
+   "t": "Ratepayer Bill of Rights Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would require an independent water check before large data centers get water service, and bar priority over homes in a water emergency."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would require large data centers to pay all project-driven costs and bar shifting them to ratepayers through rates or surcharges."
+    }
+   ]
+  },
   "119|H.R. 10143": {
    "s": "119",
    "n": "H.R. 10143",
@@ -25854,6 +25916,19 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10261"
+  },
+  "119|H.R. 10322": {
+   "s": "119",
+   "n": "H.R. 10322",
+   "c": "house",
+   "t": "Data Center Fair Share Act",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would make very large power customers pay the full cost of grid upgrades built to serve them."
+    }
+   ]
   },
   "119|H.R. 10332": {
    "s": "119",
@@ -32333,6 +32408,24 @@
     "a": "2026-03-18"
    }
   },
+  "119|S. 4213": {
+   "s": "119",
+   "n": "S. 4213",
+   "c": "senate",
+   "t": "Data Center Water and Energy Transparency Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would require data centers of 25 megawatts or more to report their water use and its source to the state each year."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would require data centers of 25 megawatts or more to report monthly energy use and any on-site power source to the state."
+    }
+   ]
+  },
   "119|S. 4216": {
    "s": "119",
    "n": "S. 4216",
@@ -33146,6 +33239,19 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5022"
   },
+  "119|S. 5028": {
+   "s": "119",
+   "n": "S. 5028",
+   "c": "senate",
+   "t": "Ratepayer Protection Act",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would make very large data-computing customers pay the full cost of grid upgrades built to serve them."
+    }
+   ]
+  },
   "119|S. 5055": {
    "s": "119",
    "n": "S. 5055",
@@ -33157,6 +33263,12 @@
      "k": "ai_jobs_automation",
      "l": "Would create a national fund to help workers through job changes caused by AI.",
      "d": "s"
+    },
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would end bonus depreciation for property used in AI data centers, with the added revenue going to a worker transition fund.",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -33693,6 +33805,24 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5539"
+  },
+  "119|S. 5640": {
+   "s": "119",
+   "n": "S. 5640",
+   "c": "senate",
+   "t": "Data Center Transparency Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have EPA publish quarterly reports on data center water use and its effect on local water supplies."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have the Energy Information Administration publish data center energy use and household bill effects twice a year."
+    }
+   ]
   },
   "119|S. 5653": {
    "s": "119",
@@ -60060,6 +60190,13 @@
    "n": "H.B. 585",
    "c": "utah house",
    "t": "Data Center Amendments",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have required large data centers to report their energy use and power sources."
+    }
+   ],
    "st": "failed",
    "sl": "Failed — filed without passage",
    "o": {
@@ -60100,6 +60237,18 @@
    "n": "S.B. 282",
    "c": "utah senate",
    "t": "Electrical Grid Amendments",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have required large electric customers to report their water and electricity use each year."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have made new large electric loads pay all their grid costs and show no added cost to other customers."
+    }
+   ],
    "st": "failed",
    "sl": "Failed — died in committee",
    "o": {
@@ -60173,7 +60322,13 @@
      "x": "Senate/ filed — Senate file for bills not passed"
     }
    ],
-   "rs": "https://le.utah.gov/~2026/bills/static/SB0318.html"
+   "rs": "https://le.utah.gov/~2026/bills/static/SB0318.html",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth"
+    }
+   ]
   },
   "119|H.J.Res. 127": {
    "s": "119",
