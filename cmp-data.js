@@ -3121,12 +3121,30 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Immigration"
   ]
  },
+ // ══ Identity-only office correction — Attorney General changeover, Dec 2026 ═══
+ // Pam Bondi was fired as U.S. Attorney General on Apr. 2, 2026 (CNN,
+ // "Trump fires Pam Bondi as attorney general", Apr. 2, 2026; Reuters and CBS
+ // reported the same day). Deputy Attorney General Todd Blanche then served as
+ // Acting Attorney General; the Department of Justice biography lists Bondi as
+ // "87th Attorney General, 2025 - 2026" and says "On February 5, 2025,
+ // President Donald J. Trump appointed Bondi as the 87th Attorney General"
+ // (justice.gov/ag/bio/attorney-general-pamela-bondi). termEnd is April 2026,
+ // the month she left.
+ //
+ // Same move as mullin, graham, gomez and dunleavy: THIS IS NOT A MERGE AND NOT
+ // A DELETION. Only the identity fields below move: `office` gains "Former",
+ // which is what _pdxOfficeStatusFromText() reads to drop the incumbent chip,
+ // and termStart/termEnd give the tenure pill its dates and make
+ // _homeIsOfficeholder() false. The pid, the score, the issue chips, every
+ // stance row and every attributed vote are untouched.
  "bondi": {
   "name": "Pam Bondi",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Pam_Bondi_official_portrait_%28cropped%29%282%29.jpg/500px-Pam_Bondi_official_portrait_%28cropped%29%282%29.jpg",
-  "office": "U.S. Attorney General",
+  "office": "Former U.S. Attorney General",
   "state": "Florida",
   "party": "R",
+  "termStart": "2025-02-05",
+  "termEnd": "2026-04",
   "score": 57,
   "kept": 0,
   "broken": 0,
@@ -3139,12 +3157,50 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Justice Dept"
   ]
  },
+ // ══ New profile — Attorney General changeover, Dec 2026 ═══════════════════════
+ // Todd Blanche is the sitting Attorney General. The Department of Justice
+ // biography (justice.gov/ag/staff-profile/meet-attorney-general, read
+ // Dec. 11, 2026): "The Honorable Todd Blanche is the 88th Attorney General of
+ // the United States." "He later served as Acting Attorney General and, on
+ // August 10, 2026, was sworn in as Attorney General." Dates of Service:
+ // "2026 - Present". The White House cabinet page lists him as "Attorney
+ // General". Identity row only: no score, no stances. Neither official bio
+ // gives a home state or party, so both are left blank; an empty state reads
+ // as "National" in the browse tree (_getBrowseLocation).
+ "todd_blanche": {
+  "name": "Todd Blanche",
+  "photo": "https://www.justice.gov/sites/default/files/styles/staff_profile_portrait_300h/public/2026-08/270810%20OAG%20AG%20Todd%20Blanche%20Official%20Portrait-08-RMB_0310.jpg?itok=F2_uV7HX",
+  "office": "U.S. Attorney General",
+  "state": "",
+  "party": "",
+  "termStart": "2026-08-10",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "⚖️",
+  "issues": []
+ },
+ // ══ Identity-only office correction — Homeland Security changeover, Dec 2026 ══
+ // DHS lists its secretaries with dates: "Kristi Noem January 25, 2025 – March 24,
+ // 2026" and "Markwayne Mullin March 24, 2026 –" (dhs.gov/secretaries-homeland-
+ // security). The Senate confirmed Mullin on March 23, 2026 (senate.gov roll call
+ // vote 119-2-63), and DHS says he "was sworn in as the Secretary of the Department
+ // of Homeland Security on March 24th, 2026" (dhs.gov/secretary).
+ //
+ // Same move as bondi, mullin, graham, gomez and dunleavy: THIS IS NOT A MERGE AND
+ // NOT A DELETION. Only the identity fields below move: `office` gains "Former",
+ // and termStart/termEnd give the tenure pill its dates and make
+ // _homeIsOfficeholder() false. The pid, the score, the issue chips, every stance
+ // row and every attributed vote are untouched.
  "noem": {
   "name": "Kristi Noem",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Official_Portrait_of_Secretary_Kristi_Noem.jpg/500px-Official_Portrait_of_Secretary_Kristi_Noem.jpg",
-  "office": "Secretary of Homeland Security",
+  "office": "Former Secretary of Homeland Security",
   "state": "South Dakota",
   "party": "R",
+  "termStart": "2025-01-25",
+  "termEnd": "2026-03-24",
   "score": 58,
   "kept": 0,
   "broken": 0,
@@ -7937,14 +7993,27 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // by its LAST segment (_getBrowseLocation), so writing the class into `state` would
  // move this published file out of Oklahoma and into a group named after a date. The
  // precise dates live in termStart/termEnd and in db/vr-federal-roster-r2-census.json.
+ // ══ Office correction — Homeland Security changeover, Dec 2026 ═══════════════
+ // Markwayne Mullin is the sitting Secretary of Homeland Security. DHS lists
+ // "Markwayne Mullin March 24, 2026 –" (dhs.gov/secretaries-homeland-security)
+ // and says he "was sworn in as the Secretary of the Department of Homeland
+ // Security on March 24th, 2026" (dhs.gov/secretary); the Senate confirmed him
+ // on March 23, 2026 (senate.gov roll call vote 119-2-63). His Senate term had
+ // ended 2026-03-23.
+ //
+ // Same pid (mullin), one file: THIS IS NOT A MERGE AND NOT A DELETION. Only
+ // the office label and the tenure dates move. office becomes the sitting
+ // title, termStart is the day he was sworn in, and the Senate termEnd comes
+ // off so _homeIsOfficeholder() reads him as a sitting officeholder. His
+ // Senate votes, score, issue chips and stance rows stay on this same pid;
+ // db/vr-member-map.json keeps serving119 false for his Senate seat.
  "mullin": {
   "name": "Markwayne Mullin",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001190.jpg",
-  "office": "Former U.S. Senator",
+  "office": "Secretary of Homeland Security",
   "state": "Oklahoma",
   "party": "R",
-  "termStart": "2023-01",
-  "termEnd": "2026-03",
+  "termStart": "2026-03-24",
   "score": 55,
   "kept": 0,
   "broken": 0,

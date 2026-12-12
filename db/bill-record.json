@@ -65277,6 +65277,39 @@
     }
    ]
   },
+  "119|H.R. 11235": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11235",
+   "ch": "house",
+   "in": "2026-12-04",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "S001213",
+     "n": "Rep. Steil, Bryan [R-WI-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000614",
+     "n": "Rep. Roy, Chip [R-TX-21]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-12-04",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-09",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 296 - 126 (Roll no. 346)."
+    }
+   ]
+  },
   "119|H.Res. 1398": {
    "src": "https://www.congress.gov/bill/119th-congress/house-resolution/1398",
    "ch": "house",
