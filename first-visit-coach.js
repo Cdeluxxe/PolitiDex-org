@@ -44,8 +44,8 @@
    step, "rooms") keeps the deep-forest ground and ballot gold of the
    homepage's District Voice card (.pdxhv-* in index.html). Since v620 the
    welcome opens on the site's full wordmark, and the other three sections
-   each carry one accent on that navy — gold (Join the people), steel blue
-   (Ballot and location), the wordmark's red (Explore the record) — as a left
+   each carry one accent on that navy — the wordmark's red (Join the people), steel blue
+   (Ballot and location), gold (Explore the record) — as a left
    rule, an icon tile shape and a faint tint. No new fonts or
    dependencies: emoji icons in gold rings, one placeholder "Your profile"
    card on "Join the people", an inline map-and-pin graphic on "Ballot and
@@ -332,7 +332,7 @@
               more: 'Every room is open to read. Only a verified resident of a seat gets a voice that counts there.' }
   };
   var ZONE_ORDER = ['join', 'ballot', 'record', 'voice'];
-  var FIRST_ZONE = 'join';                 // the tile that opens selected (the gold, primary one)
+  var FIRST_ZONE = 'join';                 // the tile that opens selected (the red, primary one, matching the top bar's red JOIN THE PEOPLE)
   var PANEL_PREFIX = 'pdxfc-pz-';          // each big card's id, so its tile can point at it
 
   function jump(href, key, label, cls) {
@@ -375,9 +375,9 @@
   // blank avatar, "Your name, your stances" and one short line — so the
   // section reads as "this one is yours". Decorative: no link, no real people.
   var ME_AVATAR = '<svg class="pdxfc-me-av" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
-      '<circle cx="24" cy="24" r="22.5" fill="rgba(245,200,66,0.06)" stroke="rgba(245,200,66,0.7)" stroke-width="1.5" stroke-dasharray="4 3"/>' +
-      '<circle cx="24" cy="19" r="7" fill="rgba(245,200,66,0.55)"/>' +
-      '<path d="M11 39C12.5 31.5 17.5 28 24 28S35.5 31.5 37 39" fill="rgba(245,200,66,0.55)"/>' +
+      '<circle cx="24" cy="24" r="22.5" fill="rgba(239,68,68,0.06)" stroke="rgba(239,68,68,0.7)" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+      '<circle cx="24" cy="19" r="7" fill="rgba(239,68,68,0.55)"/>' +
+      '<path d="M11 39C12.5 31.5 17.5 28 24 28S35.5 31.5 37 39" fill="rgba(239,68,68,0.55)"/>' +
     '</svg>';
   function profileCard() {
     return '<div class="pdxfc-me">' +
@@ -393,12 +393,12 @@
   // THE ALL-SEEING EYE. A large, faint eye-in-a-triangle with rays, set
   // behind the Explore the record text. Decorative and low opacity.
   var EYE_SVG = '<svg class="pdxfc-eye" viewBox="0 0 200 180" aria-hidden="true" focusable="false">' +
-      '<g fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linejoin="round">' +
+      '<g fill="none" stroke="#f5c842" stroke-width="2.5" stroke-linejoin="round">' +
         '<path d="M100 22L182 160H18Z"/>' +
         '<path d="M52 112C70 88 84 80 100 80S130 88 148 112C130 136 116 144 100 144S70 136 52 112Z"/>' +
       '</g>' +
-      '<circle cx="100" cy="112" r="17" fill="none" stroke="#fecaca" stroke-width="2.5"/>' +
-      '<circle cx="100" cy="112" r="7" fill="#ef4444"/>' +
+      '<circle cx="100" cy="112" r="17" fill="none" stroke="#fad96a" stroke-width="2.5"/>' +
+      '<circle cx="100" cy="112" r="7" fill="#f5c842"/>' +
       '<g stroke="#f5c842" stroke-width="2" stroke-linecap="round">' +
         '<path d="M100 2V12M66 10L72 19M134 10L128 19M40 30L49 36M160 30L151 36"/>' +
       '</g>' +
@@ -440,7 +440,7 @@
               '<div class="pdxfc-join-t">' +
                 '<p class="pdxfc-zl">' + esc(ZONES.join.line) + '</p>' +
                 '<p class="pdxfc-zd">' + esc(ZONES.join.more) + '</p>' +
-                jump(PROFILE, 'profile', 'Start my profile', 'pdxfc-jump pdxfc-jump--gold pdxfc-jump--lead') +
+                jump(PROFILE, 'profile', 'Start my profile', 'pdxfc-jump pdxfc-jump--red pdxfc-jump--lead') +
               '</div>' +
               profileCard() +
             '</div>' +
@@ -587,14 +587,15 @@
     '@media (max-width:479px){.pdxfc-welcome{font-size:1.75rem;}.pdxfc-intro{margin-bottom:0.55rem;font-size:0.88rem;line-height:1.4;}.pdxfc-gate .pdxfc-title{font-size:1.3rem;}}',
     '.pdxfc-zone{animation:pdxfc-rise 0.25s ease-out both;position:relative;margin:0;padding:0.85rem 0.9rem 0.9rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.85rem;background:rgba(10,15,30,0.7);transition:border-color 0.2s ease,background 0.2s ease;animation:pdxfc-rise 0.42s ease-out both;}',
     '.pdxfc-zone:hover,.pdxfc-zone:focus-within{border-color:rgba(245,200,66,0.45);}',
-    '.pdxfc-join{border-color:rgba(245,200,66,0.4);box-shadow:inset 3px 0 0 #f5c842;}',
+    '.pdxfc-join{border-color:rgba(239,68,68,0.4);box-shadow:inset 3px 0 0 #ef4444;}',
+    '.pdxfc-join:hover,.pdxfc-join:focus-within{border-color:rgba(239,68,68,0.6);}',
     '.pdxfc-join-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:0.9rem;align-items:center;}',
     '.pdxfc-jump--lead{min-height:46px !important;padding:0.6rem 1.2rem !important;font-size:0.9rem !important;}',
-    '.pdxfc-me{display:flex;align-items:center;gap:0.8rem;padding:0.85rem 0.95rem;border:1.5px dashed rgba(245,200,66,0.55);border-radius:0.85rem;background:linear-gradient(135deg,rgba(245,200,66,0.08),#0d1526 70%);}',
+    '.pdxfc-me{display:flex;align-items:center;gap:0.8rem;padding:0.85rem 0.95rem;border:1.5px dashed rgba(239,68,68,0.55);border-radius:0.85rem;background:linear-gradient(135deg,rgba(239,68,68,0.08),#0d1526 70%);}',
     '.pdxfc-me-av{flex:none;width:3.4rem;height:3.4rem;}',
     '.pdxfc-me-tx{display:flex;flex-direction:column;gap:0.15rem;min-width:0;}',
-    '.pdxfc-me-k{font:700 0.68rem/1.2 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#f5c842;}',
-    '.pdxfc-me-n{font:700 1.05rem/1.2 \'Barlow\',system-ui,sans-serif;color:#fad96a;}',
+    '.pdxfc-me-k{font:700 0.68rem/1.2 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#fecaca;}',
+    '.pdxfc-me-n{font:700 1.05rem/1.2 \'Barlow\',system-ui,sans-serif;color:#fecaca;}',
     '.pdxfc-me-o{font:400 0.82rem/1.4 \'Barlow\',system-ui,sans-serif;color:#9fb4d4;}',
     '.pdxfc-zones{margin-bottom:0.9rem;}',
     // All four cards share one grid cell, so the area is always as tall as the
@@ -616,20 +617,20 @@
     '.pdxfc-tile:hover{border-color:rgba(245,200,66,0.55);}',
     '.pdxfc-tile:focus-visible{outline:2px solid #fad96a;outline-offset:2px;}',
     '.pdxfc-tile--on,.pdxfc-tile[aria-pressed="true"]{border-color:#f5c842;box-shadow:0 0 0 1px #f5c842,0 4px 14px rgba(245,200,66,0.2);}',
-    '.pdxfc-tile[data-pdxfc-tile="join"]{box-shadow:inset 3px 0 0 #f5c842;background:linear-gradient(90deg,rgba(245,200,66,0.1),rgba(10,15,30,0.7) 60%);}',
-    '.pdxfc-tile[data-pdxfc-tile="join"] .pdxfc-ico{border-radius:0.35rem;border-color:rgba(245,200,66,0.7);background:rgba(245,200,66,0.16);}',
+    '.pdxfc-tile[data-pdxfc-tile="join"]{border-color:rgba(239,68,68,0.28);box-shadow:inset 3px 0 0 #ef4444;background:linear-gradient(90deg,rgba(185,28,28,0.14),rgba(10,15,30,0.7) 60%);}',
+    '.pdxfc-tile[data-pdxfc-tile="join"] .pdxfc-ico{border-radius:0.35rem;border-color:rgba(239,68,68,0.55);background:rgba(239,68,68,0.12);}',
+    '.pdxfc-tile[data-pdxfc-tile="join"] .pdxfc-tt{color:#fecaca;}',
     '.pdxfc-tile[data-pdxfc-tile="ballot"]{border-color:rgba(125,211,252,0.28);box-shadow:inset 3px 0 0 #7dd3fc;background:linear-gradient(180deg,rgba(56,120,190,0.16),rgba(10,15,30,0.72) 70%);}',
     '.pdxfc-tile[data-pdxfc-tile="ballot"] .pdxfc-ico{border-radius:0.6rem;border-color:rgba(125,211,252,0.55);background:rgba(125,211,252,0.12);}',
     '.pdxfc-tile[data-pdxfc-tile="ballot"] .pdxfc-tt{color:#bfe6fb;}',
-    '.pdxfc-tile[data-pdxfc-tile="record"]{border-color:rgba(239,68,68,0.28);box-shadow:inset 3px 0 0 #ef4444;background:linear-gradient(180deg,rgba(185,28,28,0.14),rgba(10,15,30,0.72) 70%);}',
-    '.pdxfc-tile[data-pdxfc-tile="record"] .pdxfc-ico{border-radius:999px;border-color:rgba(239,68,68,0.55);background:rgba(239,68,68,0.12);}',
-    '.pdxfc-tile[data-pdxfc-tile="record"] .pdxfc-tt{color:#fecaca;}',
+    '.pdxfc-tile[data-pdxfc-tile="record"]{border-color:rgba(245,200,66,0.28);box-shadow:inset 3px 0 0 #f5c842;background:linear-gradient(180deg,rgba(245,200,66,0.08),rgba(10,15,30,0.72) 70%);}',
+    '.pdxfc-tile[data-pdxfc-tile="record"] .pdxfc-ico{border-radius:999px;border-color:rgba(245,200,66,0.55);background:rgba(245,200,66,0.12);}',
     '.pdxfc-tile[data-pdxfc-tile="voice"]{border:1.5px solid rgba(245,200,66,0.55);background:' + FOREST + ';}',
     '.pdxfc-tile[data-pdxfc-tile="voice"] .pdxfc-ico{border-radius:999px;border:1.5px solid rgba(245,200,66,0.55);background:rgba(10,15,30,0.35);}',
     '.pdxfc-tile[data-pdxfc-tile="voice"] .pdxfc-tt{color:#fff7dc;}',
     '.pdxfc-tile[data-pdxfc-tile="ballot"][aria-pressed="true"]{border-color:#7dd3fc;box-shadow:inset 3px 0 0 #7dd3fc,0 0 0 1px #7dd3fc,0 4px 14px rgba(125,211,252,0.2);}',
-    '.pdxfc-tile[data-pdxfc-tile="record"][aria-pressed="true"]{border-color:#ef4444;box-shadow:inset 3px 0 0 #ef4444,0 0 0 1px #ef4444,0 4px 14px rgba(239,68,68,0.2);}',
-    '.pdxfc-tile[data-pdxfc-tile="join"][aria-pressed="true"]{box-shadow:inset 3px 0 0 #f5c842,0 0 0 1px #f5c842,0 4px 14px rgba(245,200,66,0.2);}',
+    '.pdxfc-tile[data-pdxfc-tile="record"][aria-pressed="true"]{border-color:#f5c842;box-shadow:inset 3px 0 0 #f5c842,0 0 0 1px #f5c842,0 4px 14px rgba(245,200,66,0.2);}',
+    '.pdxfc-tile[data-pdxfc-tile="join"][aria-pressed="true"]{border-color:#ef4444;box-shadow:inset 3px 0 0 #ef4444,0 0 0 1px #ef4444,0 4px 14px rgba(239,68,68,0.2);}',
     '.pdxfc-tile[data-pdxfc-tile="voice"][aria-pressed="true"]{border-color:#f5c842;box-shadow:0 0 0 1px #f5c842,0 4px 14px rgba(245,200,66,0.2);}',
     '.pdxfc-tile[aria-pressed="false"]{opacity:0.82;}',
     '.pdxfc-tile[aria-pressed="false"]:hover{opacity:1;}',
@@ -643,9 +644,9 @@
     '.pdxfc-zones .pdxfc-door,.pdxfc-jump{min-height:40px;padding:0.45rem 0.8rem;font-size:0.8rem;}',
     '.pdxfc-jump{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,0.14);border-radius:0.7rem;font-family:\'Barlow Condensed\',\'Barlow\',sans-serif;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;line-height:1;color:#fff;text-decoration:none;background:rgba(255,255,255,0.05);cursor:pointer;transition:border-color 0.2s ease,background 0.2s ease,transform 0.2s ease;}',
     '.pdxfc-jump::after,.pdxfc-zones .pdxfc-door::after{content:"\\203A";margin-left:0.4rem;font-size:1.15em;opacity:0.75;}',
-    '.pdxfc-jump--gold{color:#0a0f1e;border-color:rgba(245,200,66,0.9);background:linear-gradient(135deg,#fad96a,#e6b800);box-shadow:0 6px 18px rgba(245,200,66,0.18);}',
+    '.pdxfc-jump--red{color:#fff;border-color:rgba(239,68,68,0.9);background:#ef4444;box-shadow:0 6px 18px rgba(239,68,68,0.18);}',
     '.pdxfc-jump:hover,.pdxfc-jump:focus-visible,.pdxfc-zones .pdxfc-door:hover,.pdxfc-zones .pdxfc-door:focus-visible{border-color:rgba(245,200,66,0.9);transform:translateY(-1px);}',
-    '.pdxfc-jump:hover:not(.pdxfc-jump--gold),.pdxfc-jump:focus-visible:not(.pdxfc-jump--gold){background:rgba(255,255,255,0.1);}',
+    '.pdxfc-jump:hover:not(.pdxfc-jump--red),.pdxfc-jump:focus-visible:not(.pdxfc-jump--red){background:rgba(255,255,255,0.1);}',
     '.pdxfc-jump:focus-visible{outline:2px solid #fad96a;outline-offset:3px;}',
     // DISTRICT VOICE, unchanged: forest ground, gold border and gold-ringed
     // icon, cream title and gold-outlined pill jumps.
@@ -664,19 +665,19 @@
     '.pdxfc-logo{display:block;width:auto;height:clamp(3.6rem,11vw,4.6rem);margin:-0.2rem 0 0.35rem;}',
     // EACH SECTION ITS OWN ACCENT, all on the site's navy: a colored left
     // rule, a matching icon tile and a faint tint of the same color.
-    //   join    gold, the site's lead accent (square tile)
+    //   join    the wordmark's red, matching the top bar's JOIN THE PEOPLE (square tile)
     //   ballot  steel blue, the color of the map (rounded tile)
-    //   record  the wordmark's red (round tile)
-    '.pdxfc-zone[data-pdxfc-zone="join"]{background:linear-gradient(90deg,rgba(245,200,66,0.08),rgba(10,15,30,0.7) 45%);}',
-    '.pdxfc-zone[data-pdxfc-zone="join"] .pdxfc-ico{border-radius:0.35rem;border-color:rgba(245,200,66,0.7);background:rgba(245,200,66,0.16);}',
+    //   record  gold (round tile)
+    '.pdxfc-zone[data-pdxfc-zone="join"]{background:linear-gradient(90deg,rgba(185,28,28,0.12),rgba(10,15,30,0.7) 45%);}',
+    '.pdxfc-zone[data-pdxfc-zone="join"] .pdxfc-ico{border-radius:0.35rem;border-color:rgba(239,68,68,0.55);background:rgba(239,68,68,0.12);}',
+    '.pdxfc-zone[data-pdxfc-zone="join"] .pdxfc-zt{color:#fecaca;}',
     '.pdxfc-zone[data-pdxfc-zone="ballot"]{border-color:rgba(125,211,252,0.28);box-shadow:inset 3px 0 0 #7dd3fc;background:linear-gradient(180deg,rgba(56,120,190,0.14),rgba(10,15,30,0.72) 60%);}',
     '.pdxfc-zone[data-pdxfc-zone="ballot"]:hover,.pdxfc-zone[data-pdxfc-zone="ballot"]:focus-within{border-color:rgba(125,211,252,0.6);}',
     '.pdxfc-zone[data-pdxfc-zone="ballot"] .pdxfc-ico{border-radius:0.6rem;border-color:rgba(125,211,252,0.55);background:rgba(125,211,252,0.12);}',
     '.pdxfc-zone[data-pdxfc-zone="ballot"] .pdxfc-zt{color:#bfe6fb;}',
-    '.pdxfc-zone[data-pdxfc-zone="record"]{border-color:rgba(239,68,68,0.28);box-shadow:inset 3px 0 0 #ef4444;background:linear-gradient(180deg,rgba(185,28,28,0.12),rgba(10,15,30,0.72) 60%);}',
-    '.pdxfc-zone[data-pdxfc-zone="record"]:hover,.pdxfc-zone[data-pdxfc-zone="record"]:focus-within{border-color:rgba(239,68,68,0.6);}',
-    '.pdxfc-zone[data-pdxfc-zone="record"] .pdxfc-ico{border-radius:999px;border-color:rgba(239,68,68,0.55);background:rgba(239,68,68,0.12);}',
-    '.pdxfc-zone[data-pdxfc-zone="record"] .pdxfc-zt{color:#fecaca;}',
+    '.pdxfc-zone[data-pdxfc-zone="record"]{border-color:rgba(245,200,66,0.28);box-shadow:inset 3px 0 0 #f5c842;background:linear-gradient(180deg,rgba(245,200,66,0.07),rgba(10,15,30,0.72) 60%);}',
+    '.pdxfc-zone[data-pdxfc-zone="record"]:hover,.pdxfc-zone[data-pdxfc-zone="record"]:focus-within{border-color:rgba(245,200,66,0.6);}',
+    '.pdxfc-zone[data-pdxfc-zone="record"] .pdxfc-ico{border-radius:999px;border-color:rgba(245,200,66,0.55);background:rgba(245,200,66,0.12);}',
     // The record's faint all-seeing eye sits behind the text, and its
     // magnifying glass drifts in a slow searching loop.
     '.pdxfc-zone[data-pdxfc-zone="record"]{overflow:hidden;isolation:isolate;}',
