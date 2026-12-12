@@ -194,7 +194,7 @@ section("5 · Iran has no side: no for/against line, the acts still counted");
   const np = R("consistency.js").split("var _DOS_LEDGER_NO_SIDE = {")[1].split("};")[0];
   ok(/\biran_policy:\s*1/.test(np), "iran_policy is in _DOS_LEDGER_NO_SIDE");
   const t = text(CS.gapViewHtml("trump", IR) || "");
-  ok(!/Acts: \d+ for · \d+ against/.test(t), "Iran's ledger prints no for/against line");
+  ok(!/Measures: \d+ for · \d+ against/.test(t), "Iran's ledger prints no for/against line");
   ok(/On this issue: \d+ /.test(t), "Iran's tally line still counts the acts");
   ok(!/\b(supports|opposes) Iran\b/.test(t), "no pole is claimed on Iran");
 }
