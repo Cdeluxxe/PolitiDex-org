@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-core-categories.mjs (from CORE_NATIONAL_ISSUES in issue-map.js)",
-  "count": 245,
+  "count": 247,
   "categoryOf": {
     "aca_subsidies": "healthcare",
     "ai_content_labels": "economy_cost_of_living",
@@ -14,6 +14,7 @@
     "audit_spending": "spending_debt_waste",
     "back_police": "crime_safety",
     "bail_reform": "crime_safety",
+    "balanced_budget_amendment": "spending_debt_waste",
     "birthright_citizenship": "immigration_border",
     "border_security": "immigration_border",
     "border_wall": "immigration_border",
@@ -107,6 +108,7 @@
     "health_balance": "healthcare",
     "health_drug_prices": "healthcare",
     "health_mental": "healthcare",
+    "health_price_transparency": "healthcare",
     "health_rural": "healthcare",
     "healthcare": "healthcare",
     "healthcare_costs": "healthcare",

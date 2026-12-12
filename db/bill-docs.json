@@ -7020,6 +7020,12 @@
      "l": "Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless three-fifths of Congress allows it."
     },
     {
+     "i": "Balanced Budget Amendment",
+     "k": "balanced_budget_amendment",
+     "l": "Would amend the Constitution to bar outlays above receipts in a year unless three-fifths of each chamber votes to allow it.",
+     "d": "s"
+    },
+    {
      "i": "Cut Federal Spending & Waste",
      "k": "cut_spending",
      "l": "Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless three-fifths of Congress allows it.",
@@ -7279,6 +7285,12 @@
      "i": "Balance the Budget",
      "k": "gov_balance",
      "l": "Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless two-thirds of Congress allows it."
+    },
+    {
+     "i": "Balanced Budget Amendment",
+     "k": "balanced_budget_amendment",
+     "l": "Would amend the Constitution to bar outlays above receipts in a year unless two-thirds of each chamber votes to allow it.",
+     "d": "s"
     },
     {
      "i": "Cut Federal Spending & Waste",
@@ -8141,6 +8153,12 @@
      "i": "Balance the Budget",
      "k": "gov_balance",
      "l": "Would amend the Constitution to cap yearly federal spending at the average receipts of the three prior years."
+    },
+    {
+     "i": "Balanced Budget Amendment",
+     "k": "balanced_budget_amendment",
+     "l": "Would amend the Constitution to cap yearly spending at the average receipts of the three prior years; it failed on the House floor.",
+     "d": "s"
     },
     {
      "i": "Cut Federal Spending & Waste",
@@ -10561,6 +10579,12 @@
    "c": "house",
    "t": "Health Care PRICE Transparency Act",
    "m": [
+    {
+     "i": "Health Care Price Transparency",
+     "k": "health_price_transparency",
+     "l": "Would require hospitals and health plans to publish their negotiated rates and prices.",
+     "d": "s"
+    },
     {
      "i": "Market-Based Healthcare",
      "k": "healthcare_market",
@@ -20423,6 +20447,12 @@
    "t": "Patients Deserve Price Tags Act",
    "m": [
     {
+     "i": "Health Care Price Transparency",
+     "k": "health_price_transparency",
+     "l": "Would require hospitals, labs, imaging and surgery centers and insurers to publish prices and give patients itemized bills.",
+     "d": "s"
+    },
+    {
      "i": "Market-Based Healthcare",
      "k": "healthcare_market",
      "l": "Would require hospitals and insurers to make their prices public.",
@@ -24676,6 +24706,12 @@
    "c": "house",
    "t": "Lower Costs, More Transparency Act of 2026",
    "m": [
+    {
+     "i": "Health Care Price Transparency",
+     "k": "health_price_transparency",
+     "l": "Would require hospitals, labs, imaging and surgery centers and health plans to publish their prices.",
+     "d": "s"
+    },
     {
      "i": "Market-Based Healthcare",
      "k": "healthcare_market",
@@ -30895,6 +30931,12 @@
    "t": "Patients Deserve Price Tags Act",
    "m": [
     {
+     "i": "Health Care Price Transparency",
+     "k": "health_price_transparency",
+     "l": "Would require hospitals, labs, imaging and surgery centers and insurers to publish prices and give patients itemized bills.",
+     "d": "s"
+    },
+    {
      "i": "Market-Based Healthcare",
      "k": "healthcare_market",
      "l": "Would require hospitals and insurers to make their prices public.",
@@ -35600,6 +35642,12 @@
    "c": "senate",
    "t": "A joint resolution proposing a balanced budget amendment to the Constitution of the United States.",
    "m": [
+    {
+     "i": "Balanced Budget Amendment",
+     "k": "balanced_budget_amendment",
+     "l": "Would amend the Constitution to require balanced spending and receipts within 10 years of ratification.",
+     "d": "s"
+    },
     {
      "i": "Cut Federal Spending & Waste",
      "k": "cut_spending",

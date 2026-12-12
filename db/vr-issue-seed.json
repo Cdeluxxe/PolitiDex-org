@@ -8160,6 +8160,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Balance key (stored, never shown as a side): the amendment requires a balanced budget.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres10ih/html/BILLS-119hjres10ih.htm"
+        },
+        {
+          "issueKey": "balanced_budget_amendment",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text proposes an amendment to the Constitution: Sec. 1 bars total outlays from exceeding total receipts in a year unless three-fifths of each House votes by roll call for a specific excess; Sec. 2 limits raising the debt held by the public the same way; Sec. 4 needs a majority of the whole of each House for any bill raising revenue. A yea proposes a balanced budget amendment, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres10ih/html/BILLS-119hjres10ih.htm"
         }
       ]
     },
@@ -8184,6 +8192,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Balance key (stored, never shown as a side): the amendment requires a balanced budget.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres17ih/html/BILLS-119hjres17ih.htm"
+        },
+        {
+          "issueKey": "balanced_budget_amendment",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text proposes an amendment to the Constitution: Sec. 1 bars total outlays from exceeding total receipts in a year unless two-thirds of each House votes by roll call for a specific excess; Sec. 5 starts it in the fifth fiscal year after ratification. A yea proposes a balanced budget amendment, so it is scored Supports.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres17ih/html/BILLS-119hjres17ih.htm"
         }
       ]
@@ -8210,6 +8226,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Balance key (stored, never shown as a side): the amendment requires a balanced budget.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres139rh/html/BILLS-119hjres139rh.htm"
+        },
+        {
+          "issueKey": "balanced_budget_amendment",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Reported text proposes an amendment to the Constitution: Sec. 1 caps total expenditures for a year at the average annual receipts of the three prior years (adjusted for population and inflation); Sec. 2 lets Congress go over that limit only by a two-thirds roll call of each House; Sec. 4 needs two-thirds of each House to raise a tax. A yea proposes a balanced budget amendment, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres139rh/html/BILLS-119hjres139rh.htm"
         }
       ]
     },
@@ -8226,6 +8250,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "CRS summary: requires federal expenditures and receipts to be balanced within 10 years of ratification.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres97is/html/BILLS-119sjres97is.htm"
+        },
+        {
+          "issueKey": "balanced_budget_amendment",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text proposes an amendment to the Constitution: Sec. 1 requires expenditures and receipts to be balanced (which may take more than 1 year) and Congress to reach balance within 10 years of ratification; Sec. 2 allows emergency overspending only if two-thirds of the House and Senate agree. A yea proposes a balanced budget amendment, so it is scored Supports.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres97is/html/BILLS-119sjres97is.htm"
         }
       ]
@@ -9149,6 +9181,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "CRS summary: hospitals and health plans must publish their negotiated rates, cash prices and costs for services.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr267ih/html/BILLS-119hr267ih.htm"
+        },
+        {
+          "issueKey": "health_price_transparency",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: Sec. 2 amends Sec. 2718(e) of the Public Health Service Act so each hospital must post its standard charges in plain language, free, in a machine-readable format, including the gross charge, payer-specific negotiated charges, the minimum and maximum negotiated charges and the discounted cash price. A yea requires prices to be published, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr267ih/html/BILLS-119hr267ih.htm"
         }
       ]
     },
@@ -9165,6 +9205,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Official title: provides for hospital and insurer price transparency.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5582ih/html/BILLS-119hr5582ih.htm"
+        },
+        {
+          "issueKey": "health_price_transparency",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: Sec. 2 tightens hospital price posting (monthly, free, consumer-friendly format); Secs. 3-5 add price transparency for clinical lab tests, imaging and ambulatory surgery centers; Sec. 6 strengthens health coverage price transparency; Secs. 10-11 require an explanation of benefits and itemized bills. A yea requires prices and bills to be disclosed, so it is scored Supports.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5582ih/html/BILLS-119hr5582ih.htm"
         }
       ]
@@ -9183,6 +9231,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title: provides for hospital and insurer price transparency.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2355rs/html/BILLS-119s2355rs.htm"
+        },
+        {
+          "issueKey": "health_price_transparency",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text (same as H.R. 5582): Sec. 2 tightens hospital price posting; Secs. 3-5 add price transparency for clinical lab tests, imaging and ambulatory surgery centers; Sec. 6 strengthens health coverage price transparency; Secs. 10-11 require an explanation of benefits and itemized bills. A yea requires prices and bills to be disclosed, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2355is/html/BILLS-119s2355is.htm"
         }
       ]
     },
@@ -9199,6 +9255,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Official title: promotes price transparency in the health care sector.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9393ih/html/BILLS-119hr9393ih.htm"
+        },
+        {
+          "issueKey": "health_price_transparency",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: Sec. 2 requires hospitals that bill Medicare to publish their standard charges for each item and service (beginning January 1, 2028); Secs. 3-5 add price transparency for clinical lab tests, imaging and ambulatory surgery centers; Sec. 6 adds health coverage price transparency. A yea requires prices to be published, so it is scored Supports.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9393ih/html/BILLS-119hr9393ih.htm"
         }
       ]
