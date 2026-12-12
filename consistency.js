@@ -19650,6 +19650,12 @@
       "Would tighten the hemp THC limit by counting total THC, including THCA.",
     'H.R. 7567|119|pesticide_rules':
       "Would add endangered species steps to pesticide reviews but push the review deadline to 2031.",
+    'H.R. 7567|119|gmo_rules':
+      "Would exempt some pest-protection traits built into plants, including gene-edited plants, from EPA pesticide registration.",
+    'H.R. 5371|119|gmo_rules':
+      "Would require the market name of genetically engineered salmon to start with the words genetically engineered.",
+    'H.R. 4366|118|gmo_rules':
+      "Would require the market name of genetically engineered salmon to start with the words genetically engineered.",
     'H.R. 3838|119|military_pay_families':
       "Would raise the family separation allowance to $400 a month and widen the basic needs allowance.",
     'H.R. 3838|119|child_care':
