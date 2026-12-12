@@ -256,6 +256,23 @@ await t("an agency site is the page of the agency's CURRENT head, when the page 
   }
   // The page can name them in the item's own line instead of its address.
   assert.equal(own("https://www.commerce.gov/news/press-releases/2026/12/trade-update", "lutnick", "official page", ["Secretary Lutnick announced a new trade deal with the United Kingdom."]).own, true);
+  // The page can name them only in its title (first-person statement), or in the source label.
+  const SLUG = "https://www.commerce.gov/news/press-releases/2026/02/statement-secretary-howard-lutnick-massive-america-first-trade-win";
+  assert.equal(own(SLUG, "lutnick", "official press release").kind, "agency_head", "the address slug names him");
+  const NOSLUG = "https://www.commerce.gov/news/press-releases/2026/02/massive-america-first-trade-win";
+  assert.equal(PO.pageOwnership({ link: NOSLUG, politicianId: "lutnick", sourceType: "official press release", title: "Statement from Secretary Howard Lutnick: Massive America First Trade Win", quotes: ["Today we secured a historic trade agreement for American workers."] }).kind, "agency_head", "only the title names him");
+  assert.equal(PO.itemOwnership({ politician_id: "lutnick", link: NOSLUG, source_type: "official press release", title: "Statement from Secretary Howard Lutnick: Massive America First Trade Win", excerpts: ["Today we secured a historic trade agreement."] }).own, true);
+  assert.equal(own(NOSLUG, "lutnick", "official press release (Statement from Secretary Howard Lutnick)", ["We secured a historic agreement."]).own, true, "the source label names him");
+  // Old pages from former heads do not count for the current head.
+  for (const [url, pid, title] of [
+    ["https://www.commerce.gov/news/speeches/2023/09/remarks-secretary-gina-raimondo-semiconductors", "lutnick", "Remarks by U.S. Secretary of Commerce Gina Raimondo on Semiconductors"],
+    ["https://www.fbi.gov/news/press-releases/statement-from-director-wray", "patel", "Statement from Director Wray on the Annual Threat Report"],
+  ]) {
+    assert.equal(PO.pageOwnership({ link: url, politicianId: pid, sourceType: "official press release", title, quotes: ["We will keep working to protect the American people."] }).own, false, url);
+    assert.equal(own(W(url), pid, "official press release (Wayback Machine copy)", ["We will keep working to protect the American people."]).own, false, "archived " + url);
+  }
+  // A title that points at a different person with the same surname is refused.
+  assert.equal(PO.pageOwnership({ link: NOSLUG, politicianId: "lutnick", sourceType: "official press release", title: "Statement from Jane Lutnick, Program Analyst" }).own, false);
   // Other agency heads: the same table.
   assert.equal(own("https://home.treasury.gov/about/general-information/officials/scott-bessent", "bessent", "official page").kind, "agency_head");
   assert.equal(own("https://www.state.gov/biographies/marco-rubio", "rubio", "official page").kind, "agency_head");

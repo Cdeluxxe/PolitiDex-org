@@ -330,8 +330,8 @@ function execOfficeSite(host, t) {
  * host or one of its subdomains (never a look-alike address or a substring). Titles
  * that say Former, Deputy, Candidate, Acting or -elect never match, and a state's
  * plain "Secretary of State" / "Attorney General" is not in the table. The page must
- * also NAME them (their surname in the address, or in an item line that does not
- * point at someone else) — agency sites keep pages from earlier heads, and no
+ * also NAME them (their surname in the address slug, or in the page title / source
+ * label / an item line, as long as that text does not point at someone else) — agency sites keep pages from earlier heads, and no
  * start dates are stored.
  */
 const AGENCY_HEAD_HOSTS = {
@@ -364,7 +364,7 @@ function agencyHeadSite(host, link, quotes, t) {
   const own = new Set([...t.first, ...t.middle]);
   const inPath = words.some((w, i) => t.surnames.includes(w) && w.length >= 3
     && (i === 0 || /^\d+$/.test(words[i - 1]) || words[i - 1].length === 1 || own.has(words[i - 1]) || NAME_LEAD_EXTRA.has(words[i - 1]) || TITLE_WORDS.has(words[i - 1])));
-  // ... or in a line the item rests on, as long as that line does not point at someone else.
+  // ... or in the page title, the source label or a line the item rests on, as long as that text does not point at someone else.
   const inLine = (quotes || []).some((q) => { if (typeof q !== "string") return false; const id = identityOnLine(q, t, host); return id.named && !id.conflict; });
   return inPath || inLine;
 }
@@ -787,7 +787,7 @@ function attributedEvidence(base, { link, politicianId, sourceType = "", quotes 
   return why ? { ...refused, reason: `${refused.reason}; ${why}` } : refused;
 }
 
-function ruleOwnership({ link, politicianId, sourceType = "", quotes = [] } = {}, { people = PEOPLE } = {}) {
+function ruleOwnership({ link, politicianId, sourceType = "", quotes = [], title = "" } = {}, { people = PEOPLE } = {}) {
   const host = hostOf(link);
   const pid = String(politicianId || "");
   if (!host) return { own: false, kind: "foreign_site", reason: "the page has no readable address" };
@@ -818,7 +818,7 @@ function ruleOwnership({ link, politicianId, sourceType = "", quotes = [] } = {}
     if (named()) return { own: true, kind: "named_speaker", reason: `${host} is not their site, but the quote is attributed to them` };
     return { own: false, kind: "other_member", reason: `${host} is not their office site` };
   }
-  if (agencyHeadSite(host, link, quotes, t)) return { own: true, kind: "agency_head", reason: host + " is the agency site of the " + t.office + ", and the page names them" };
+  if (agencyHeadSite(host, link, [...(quotes || []), title, sourceType], t)) return { own: true, kind: "agency_head", reason: host + " is the agency site of the " + t.office + ", and the page names them" };
   if (FEDERAL_AGENCY.test(host)) {
     if (named()) return { own: true, kind: "named_speaker", reason: `agency site ${host}, but the quote is attributed to them` };
     return { own: false, kind: "agency", reason: `${host} speaks for the agency, not for them personally` };
@@ -886,5 +886,6 @@ export function itemOwnership(doc) {
     sourceId: d.source_id || pl.source_id,
     urls: [d.discovery_match?.url || pl.discovery_match?.url].filter(Boolean),
     quotes: [...(Array.isArray(d.excerpts) ? d.excerpts : []), d.excerpt || pl.excerpt].filter(Boolean),
+    title: d.title || d.source?.title || pl.title || "",
   }, { discovered: DISCOVERED });
 }
