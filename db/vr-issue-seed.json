@@ -3495,6 +3495,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Three of the six operative titles remove firearms or configurations from lawful acquisition or possession by an eligible adult: Title I bars 18-to-20-year-olds from an entire class of long gun, Title V reclassifies a bump stock under the National Firearms Act, and Title VI bans large-capacity magazines outright going forward. Title III's extension of serialization to a self-made frame or receiver is a further condition on lawful acquisition. Weighted 80 rather than 100 because that is provision arithmetic and not a hedge: Title II (trafficking and straw purchases) and Title IV (safe storage) take nothing away from an eligible adult — trafficking was already unlawful conduct and the storage offence carries an express exception for a firearm kept on or within immediate control, so neither reaches the scope of the right. The bill's six title-retention roll calls (117-2 rolls 237 through 242) are the best provision-level evidence in the window and are deliberately NOT ingested, because a curated mapping attaches to a measure and every roll of that measure would inherit this composite direction; only the passage roll is ingested.",
           "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/7910"
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title II, Secs. 201, 203. Sec. 201 adds a section 932 to title 18 making it unlawful to knowingly buy or try to buy a firearm for a third party, or to hire or persuade another person to buy one for that purpose (with exceptions for certain gifts and family members), and Sec. 203 sets a penalty of a fine, up to 10 years in prison, or both for knowingly violating section 922(a)(1)(A) or the new section 932. This is the text the House passed (engrossed). Batch 8 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr7910eh/html/BILLS-117hr7910eh.htm"
         }
       ]
     },
@@ -3512,6 +3520,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Federal Extreme Risk Protection Order Act of 2021, passed 224-202 on 2022-06-09. Creates a new 18 U.S.C. 932 authorising a United States district court to bar a named person from possessing, receiving, shipping or transporting a firearm or ammunition, on petition by a family or household member or a law-enforcement officer, where the court finds the person poses a significant danger of causing personal injury to self or others; provides an ex parte track with a prompt follow-on hearing, requires surrender to a designated law-enforcement officer, and penalises a knowingly false petition. Red-flag and extreme-risk removal is named in this facet's scope, and this is the only federal extreme-risk bill either chamber voted in the window, so a yea is the cleanest available record on that instrument.",
           "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/2377"
+        },
+        {
+          "issueKey": "gun_rights",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Secs. 2, 3. Sec. 2 adds a section 932 to title 18 letting a family or household member or a law enforcement officer petition a federal district court for an ex parte or long-term extreme risk protection order that bars a person from buying, possessing or receiving a firearm or ammunition, and Sec. 3 makes it unlawful under 18 U.S.C. 922(d) and (g) to sell a firearm to, or for a firearm to be possessed by, a person subject to such an order. A yea adds a new way to take away a person's gun rights, the opposite of this topic's side. This is the text the House passed (engrossed). Batch 8 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr2377eh/html/BILLS-117hr2377eh.htm"
         }
       ]
     },
@@ -4542,6 +4558,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "This is the key's own subject with nothing left over. SEC. 2 (NEPA REFORM) amends the National Environmental Policy Act itself; SEC. 3 (JUDICIAL REVIEW) sets the window and the standing conditions on which a completed environmental document may be challenged; SEC. 4 preserves ongoing administrative corrections. permitting_reform's written scope names exactly these limbs — 'the scope of environmental review, statutory page and deadline limits on it' and 'the window in which a completed permit may be sued over' — and its pole reads 'Advanced = narrower review and firm deadlines'. A yea narrowed the review and shortened the window to sue. Weight 100.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4776eh/html/BILLS-119hr4776eh.htm"
+        },
+        {
+          "issueKey": "judicial_check",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Sec. 3 (new NEPA Sec. 110B). Sec. 3 adds a section 110B to the National Environmental Policy Act: when a court holds that a final agency action does not comply with the Act, the only remedy it may order is to remand the action to the agency, without vacatur or injunction, with a deadline of no more than 180 days to fix it, and the action stays in effect meanwhile; claims are barred unless filed within 150 days by a party that commented on the issue and has suffered or will suffer direct harm, and courts must give the agency substantial deference. A yea limits courts' power to halt agency actions found unlawful under the Act, the opposite of this topic's side. This follows the batch 4 row on H.R. 471 Sec. 121, which limits when courts may block forest actions. This is the text the House passed (engrossed). Batch 8 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4776eh/html/BILLS-119hr4776eh.htm"
         }
       ]

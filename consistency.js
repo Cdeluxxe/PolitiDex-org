@@ -19308,6 +19308,14 @@
       "Would require voters to show photo ID to get a ballot in person in federal elections; the House passed it 218-213.",
     'H.R. 4|117|voter_id':
       "Would have required federal preclearance before covered places could adopt stricter voter ID rules; the House passed it 219-212.",
+    // Big-bill deep mapping, batch 8. Lines are from each bill's own sections (GovInfo BILLS-119hr4776eh,
+    // -117hr2377eh, -117hr7910eh).
+    'H.R. 4776|119|judicial_check':
+      "Would let courts only send flawed environmental reviews back to the agency, not block the project, and set a 150-day limit to sue; the House passed it 221-196.",
+    'H.R. 2377|117|gun_rights':
+      "Would have let federal courts order a person judged to be a danger to give up their guns, and made it a crime for that person to have one; the House passed it 224-202.",
+    'H.R. 7910|117|tough_on_crime':
+      "Would have made straw buying and gun trafficking federal crimes punishable by up to 10 years in prison; the House passed it 223-204.",
     // Big-bill deep mapping, batch 7 close calls, approved by the owner on Dec 11, 2026.
     'H.R. 3898|119|rural_ag':
       "Would spare farms from needing Clean Water Act permits for rain runoff from their fields; the House passed it 221-205.",
