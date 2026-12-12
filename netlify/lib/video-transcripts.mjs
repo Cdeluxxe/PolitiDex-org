@@ -235,11 +235,16 @@ export function normaliseSegments(json) {
   const rows = list.map((s) => {
     const v = s?.start ?? s?.t;
     const clock = parseClock(v);
-    return { clock, num: clock === null ? Math.max(0, Math.floor(Number(v) || 0)) : null, text: oneLine(s?.text), own: s?.speaker_is_politician !== false, low: String(s?.speaker_confidence || "").toLowerCase() === "low" };
+    // A segment with no speaker flag is NOT assumed to be the politician's:
+    // its words are kept, but marked unflagged (uncertain speaker), so a clear
+    // read that rests on them is read as a mention (uncertainSpeaker).
+    const flag = s?.speaker_is_politician;
+    const unflagged = flag !== true && flag !== false;
+    return { clock, num: clock === null ? Math.max(0, Math.floor(Number(v) || 0)) : null, text: oneLine(s?.text), own: flag !== false, low: unflagged || String(s?.speaker_confidence || "").toLowerCase() === "low", unflagged };
   });
   const digits = looksLikeClockDigits(rows.filter((r) => r.clock === null).map((r) => r.num));
   return rows
-    .map((r) => ({ t: r.clock !== null ? r.clock : digits ? clockDigitsToSeconds(r.num) : r.num, text: r.text, own: r.own, ...(r.low ? { low: true } : {}) }))
+    .map((r) => ({ t: r.clock !== null ? r.clock : digits ? clockDigitsToSeconds(r.num) : r.num, text: r.text, own: r.own, ...(r.low ? { low: true } : {}), ...(r.unflagged ? { unflagged: true } : {}) }))
     .filter((s) => s.text)
     .sort((a, b) => a.t - b.t);
 }
@@ -303,7 +308,9 @@ async function getJSON(store, key) {
 export const readTranscript = (store, videoId) => getJSON(store, cacheKey(videoId));
 
 /** The politician's own segments of a cached transcript doc. */
-export const ownSegments = (doc) => segmentSeconds(doc).filter((s) => s.own !== false && s.text);
+export const ownSegments = (doc) => segmentSeconds(doc).filter((s) => s.own !== false && s.text)
+  // A cached segment with no own flag at all is an uncertain speaker, never assumed to be them.
+  .map((s) => (s.own === true ? s : { ...s, low: true, unflagged: true }));
 
 /** Does this cached doc carry words by the politician (scorable)? */
 export const hasOwnSpeech = (doc) => doc?.status === "ok" && ownSegments(doc).length > 0;
@@ -332,6 +339,7 @@ export async function enqueueTranscript(store, src, { videoId, title = "", chann
       source_class: src.source_class,
       ...(src.source_id ? { source_id: src.source_id } : {}),
       ...(src.speech_kind ? { speech_kind: src.speech_kind } : {}),
+      ...(src.authenticity && typeof src.authenticity === "object" ? { authenticity: { ...src.authenticity } } : {}),
       source_tier: 2,
       url: src.url,
     },
@@ -383,6 +391,7 @@ export function retranscribeSrcFromRecord(rec) {
   return {
     politician_id: rec.politician_id, topic: rec.topic, source_type: rec.source_type, source_class: "youtube_video",
     ...(rec.source_id ? { source_id: rec.source_id } : {}), ...(rec.speech_kind ? { speech_kind: rec.speech_kind } : {}),
+    ...(rec.authenticity ? { authenticity: { ...rec.authenticity } } : {}),
     url: rec.url || watchUrl(rec.video_id),
   };
 }
@@ -460,7 +469,7 @@ export function buildVideoRecord({ src, videoId, title = "", doc, fetchedAt, pub
   for (const s of own) {
     if (body.length >= MAX_VIDEO_BODY_CHARS) break;
     if (segments.length && !/\s$/.test(body)) body += " ";
-    segments.push({ t: s.t, at: body.length, ...(s.low ? { low: true } : {}) });
+    segments.push({ t: s.t, at: body.length, ...(s.low ? { low: true } : {}), ...(s.unflagged ? { unflagged: true } : {}) });
     body += s.text;
   }
   body = body.slice(0, MAX_VIDEO_BODY_CHARS);
@@ -485,6 +494,9 @@ export function buildVideoRecord({ src, videoId, title = "", doc, fetchedAt, pub
     ...(channel ? { channel } : {}),
     segments,
     time_format: TIME_FORMAT,
+    // Own-channel / institutional / third-party checks made before the video
+    // was queued (raw-ingest-social.mjs uploaderCheck); audited on every item.
+    ...(src.authenticity && typeof src.authenticity === "object" ? { authenticity: { ...src.authenticity } } : {}),
     transcript: { provider: doc.provider || TRANSCRIPT_PROVIDER, model: doc.model || TRANSCRIPT_MODEL, transcribed_at: doc.transcribed_at || null, own_segments: own.length, all_segments: (doc.segments || []).length, ...versionFields(doc), ...(own.some((s) => s.low) ? { low_confidence_segments: own.filter((s) => s.low).length } : {}) },
   };
 }
@@ -598,7 +610,7 @@ export function isLongVideoRecord(rec) {
 export function videoWindows(rec, { windowSeconds = SCORE_WINDOW_SECONDS, gapSeconds = ANSWER_GAP_SECONDS } = {}) {
   const segs = segmentSeconds(rec);
   const body = String(rec?.body || "");
-  const pieces = segs.map((s, i) => ({ t: Math.max(0, Math.floor(Number(s.t) || 0)), text: body.slice(Number(s.at) || 0, i + 1 < segs.length ? Number(segs[i + 1].at) || body.length : body.length).trim() }))
+  const pieces = segs.map((s, i) => ({ t: Math.max(0, Math.floor(Number(s.t) || 0)), low: !!s.low, unflagged: !!s.unflagged, text: body.slice(Number(s.at) || 0, i + 1 < segs.length ? Number(segs[i + 1].at) || body.length : body.length).trim() }))
     .filter((p) => p.text);
   const out = [];
   let cur = null, prevT = null;
@@ -608,7 +620,7 @@ export function videoWindows(rec, { windowSeconds = SCORE_WINDOW_SECONDS, gapSec
       cur = { index: out.length, start: p.t, end: p.t, body: "", segments: [] };
     }
     if (cur.body) cur.body += " ";
-    cur.segments.push({ t: p.t, at: cur.body.length });
+    cur.segments.push({ t: p.t, at: cur.body.length, ...(p.low ? { low: true } : {}), ...(p.unflagged ? { unflagged: true } : {}) });
     cur.body += p.text;
     cur.end = p.t;
     prevT = p.t;
@@ -658,7 +670,7 @@ export function windowRecord(rec, w, of, topic = rec.topic) {
  * scored in time windows (see above).
  */
 export function scoreRecordCandidates(rec, { log = console.log } = {}) {
-  return scoreWholeOrWindows(rec, { log }).map((x) => uncertainSpeaker(x, rec, { log }));
+  return scoreWholeOrWindows(rec, { log }).map((x) => thirdPartyRule(uncertainSpeaker(x, rec, { log }), rec, { log }));
 }
 
 // ── Speaker confidence ─────────────────────────────────────────────────────
@@ -668,29 +680,103 @@ export function scoreRecordCandidates(rec, { log = console.log } = {}) {
 // LOW_SPEAKER_SHARE of the politician's segments are. Videos without
 // speaker confidence (every older transcript) are unaffected.
 export const LOW_SPEAKER_SHARE = 0.5;
+const LEGACY_PROMPTS = new Set(["transcript-prompt-v1", "transcript-prompt-v2"]);
+/** Did this record's transcript come from a prompt with no speaker confidence (v1 / v2, or unstamped)? */
+export const predatesSpeakerConfidence = (rec) => !rec?.transcript?.prompt_version || LEGACY_PROMPTS.has(String(rec.transcript.prompt_version));
+const toMention = (x, c, why, extra = {}) => {
+  const candidate = {
+    ...c,
+    position: "no clear position",
+    confidence: WEIGHTS.mentionOnlyConfidence,
+    confidence_reason: `${c.confidence_reason}; read as a mention: ${why}`,
+    ...extra,
+  };
+  delete candidate.stated_position;
+  delete candidate.primary_kind;
+  return { ...x, candidate };
+};
 function uncertainSpeaker(x, rec, { log }) {
   const c = x.candidate;
   if (!CLEAR(c) || rec?.type !== "video") return x;
   const t = rec.transcript || {};
   const mixed = Number(t.all_segments) > Number(t.own_segments);
   const segs = Array.isArray(rec.segments) ? rec.segments : [];
-  const lows = segs.filter((s) => s.low).length;
-  if (!mixed || !lows) return x;
   const cited = videoExcerptSegment(x.raw, c.sources?.[0]?.excerpt);
+  const id = `${rec.politician_id}|${c.topic}${rec.source_id ? "|" + rec.source_id : ""}`;
+  const down = (why) => {
+    log(`stance-score: SPEAKER UNCERTAIN ${id} — ${c.position} ${c.confidence} read as a mention: ${why}`);
+    return toMention(x, c, why, { speaker_uncertain: { was: c.position, confidence: c.confidence } });
+  };
+  // No speaker label on the cited words: never assumed to be the politician.
+  if (cited?.unflagged) return down("the transcriber gave no speaker label for the cited words");
+  if (!mixed) return x;
+  // Others speak in the video and the transcript has no speaker confidence at
+  // all (made before prompt v3): the attribution cannot be checked. Such
+  // transcripts are re-made over time (video-reprocess.mjs sweepStaleTranscripts).
+  if (predatesSpeakerConfidence(rec)) return down("the transcript predates speaker confidence (prompt v1 / v2) in a video with other speakers; re-transcription pending");
+  const lows = segs.filter((s) => s.low || s.unflagged).length;
+  if (!lows) return x;
   const share = lows / segs.length;
   if (!cited?.low && share < LOW_SPEAKER_SHARE) return x;
-  const why = cited?.low ? "the cited words are in a segment whose speaker the transcriber marked uncertain" : `${lows} of ${segs.length} of the politician's segments have an uncertain speaker`;
-  log(`stance-score: SPEAKER UNCERTAIN ${rec.politician_id}|${c.topic}${rec.source_id ? "|" + rec.source_id : ""} — ${c.position} ${c.confidence} read as a mention: ${why} in a video with other speakers`);
-  const candidate = {
-    ...c,
-    position: "no clear position",
-    confidence: WEIGHTS.mentionOnlyConfidence,
-    confidence_reason: `${c.confidence_reason}; read as a mention: ${why} in a video with other speakers`,
-    speaker_uncertain: { was: c.position, confidence: c.confidence },
+  return down(`${cited?.low ? "the cited words are in a segment whose speaker the transcriber marked uncertain" : `${lows} of ${segs.length} of the politician's segments have an uncertain speaker`} in a video with other speakers`);
+}
+
+// ── Authentic third-party video (publisher allowlist) ──────────────────────
+// A video uploaded by an allowlisted publisher (db/video-publishers.json), not
+// by the politician. It counts only when EVERY check holds; the checks are
+// stamped on the candidate (authenticity.checks) and the Locker item for audit:
+//   · uploader_allowlisted — uploader on the allowlist (checked before queueing);
+//   · named_in_title — the politician is named in the video title;
+//   · transcript_current — transcribed with the current prompt (speaker confidence);
+//   · speaker_high_confidence — the cited words are flagged as theirs with high
+//     confidence, and under LOW_SPEAKER_SHARE of their segments are uncertain;
+//   · corroborated — when the publisher's own transcript text is on the record,
+//     the cited quote is in it (a mismatch reads as a mention).
+// A failed check reads the item as a mention. With no corroboration the clear
+// read is capped at THIRD_PARTY_UNCORROBORATED_MAX: a weak item, never strong.
+export const THIRD_PARTY_UNCORROBORATED_MAX = 0.6;
+const squash = (t) => foldText(t).replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+export function quoteInText(text, excerpt) {
+  const needle = squash(String(excerpt || "").replace(/…\s*$/, "")).slice(0, 80);
+  if (needle.length < 12) return false;
+  return squash(text).includes(needle);
+}
+export function thirdPartyRule(x, rec, { log = () => {} } = {}) {
+  const a = rec?.authenticity;
+  if (rec?.type !== "video" || a?.tier !== "third_party") return x;
+  const c = x.candidate;
+  const segs = Array.isArray(rec.segments) ? rec.segments : [];
+  const checks = {
+    uploader_allowlisted: a.uploader_allowlisted === true,
+    named_in_title: a.named_in_title === true,
+    transcript_current: rec.transcript?.prompt_version === TRANSCRIPT_PROMPT_VERSION,
+    speaker_high_confidence: null,
+    corroborated: null,
   };
-  delete candidate.stated_position;
-  delete candidate.primary_kind;
-  return { ...x, candidate };
+  const stamp = (cand, extra = {}) => ({ ...cand, authenticity: { ...a, checks, ...extra } });
+  if (!CLEAR(c)) return { ...x, candidate: stamp(c) };
+  const cited = videoExcerptSegment(x.raw, c.sources?.[0]?.excerpt);
+  const lows = segs.filter((s) => s.low || s.unflagged).length;
+  checks.speaker_high_confidence = !!cited && !cited.low && !cited.unflagged && lows / Math.max(1, segs.length) < LOW_SPEAKER_SHARE;
+  const text = rec.corroboration?.text;
+  if (typeof text === "string" && text.trim()) checks.corroborated = quoteInText(text, c.sources?.[0]?.excerpt);
+  const fail = !checks.uploader_allowlisted ? "the uploader is not on the publisher allowlist"
+    : !checks.named_in_title ? "the politician is not named in the video title"
+    : !checks.transcript_current ? "the transcript predates speaker confidence"
+    : !checks.speaker_high_confidence ? "the cited words are not attributed to the politician with high confidence"
+    : checks.corroborated === false ? "the quote does not match the publisher's own transcript"
+    : null;
+  const id = `${rec.politician_id}|${c.topic}${rec.source_id ? "|" + rec.source_id : ""}`;
+  if (fail) {
+    log(`stance-score: THIRD-PARTY VIDEO ${id} — ${c.position} ${c.confidence} read as a mention: ${fail}`);
+    const m = toMention(x, c, `third-party video: ${fail}`);
+    return { ...m, candidate: stamp(m.candidate, { passed: false, failed: fail }) };
+  }
+  if (checks.corroborated !== true && c.confidence > THIRD_PARTY_UNCORROBORATED_MAX) {
+    log(`stance-score: THIRD-PARTY VIDEO ${id} — ${c.position} capped ${c.confidence} → ${THIRD_PARTY_UNCORROBORATED_MAX}: no publisher transcript corroborates the quote`);
+    return { ...x, candidate: stamp({ ...c, confidence: THIRD_PARTY_UNCORROBORATED_MAX, confidence_reason: `${c.confidence_reason}; third-party video not corroborated by a publisher transcript: capped at ${THIRD_PARTY_UNCORROBORATED_MAX} (weak)` }, { passed: true, cap: "weak" }) };
+  }
+  return { ...x, candidate: stamp(c, { passed: true }) };
 }
 
 function scoreWholeOrWindows(rec, { log }) {
@@ -770,7 +856,7 @@ export async function scoreIntoLocker(rec, { lockerStore, gt = null, flags = nul
   }
   for (const { candidate: c, raw } of scored) {
     const w = await maybeWriteLockerItem(c, lockerRawFor(c, raw), { store: lockerStore, gt, log, flags });
-    if (w.written) writes.push({ key: w.key, politician_id: c.politician_id, topic: c.topic, strength: w.item?.strength, link: w.item?.link });
+    if (w.written) writes.push({ key: w.key, politician_id: c.politician_id, topic: c.topic, strength: w.item?.strength, confidence: w.item?.confidence, link: w.item?.link });
   }
   return { candidates: scored.length, writes };
 }
@@ -919,7 +1005,7 @@ export async function processTranscriptQueue({
           summary.transcribed++;
           if (previous) summary.retranscribed++;
           const own = tr.segments.filter((s) => s.own).length;
-          doc = { video_id: videoId, status: tr.segments.length ? "ok" : "empty", provider: TRANSCRIPT_PROVIDER, model: TRANSCRIPT_MODEL, prompt_version: TRANSCRIPT_PROMPT_VERSION, schema_version: TRANSCRIPT_SCHEMA_VERSION, transcribed_at: now().toISOString(), speaker: name, max_seconds: readTo, ...(windowsRead > 1 ? { windows_read: windowsRead } : {}), time_format: TIME_FORMAT, segments: tr.segments,
+          doc = { video_id: videoId, politician_id: pid, status: tr.segments.length ? "ok" : "empty", provider: TRANSCRIPT_PROVIDER, model: TRANSCRIPT_MODEL, prompt_version: TRANSCRIPT_PROMPT_VERSION, schema_version: TRANSCRIPT_SCHEMA_VERSION, transcribed_at: now().toISOString(), speaker: name, max_seconds: readTo, ...(windowsRead > 1 ? { windows_read: windowsRead } : {}), time_format: TIME_FORMAT, segments: tr.segments,
             ...(previous ? { previous } : {}) };
           log(`video-transcribe: OK ${pid} ${watchUrl(videoId)} — ${tr.segments.length} segment(s), ${own} by ${name}`);
         }

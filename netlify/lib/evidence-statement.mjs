@@ -36,7 +36,7 @@
 // older or hand-built shapes) passes.
 
 import { statementDateOf } from "./evidence-locker-core.mjs";
-import { isNewsRepost } from "./stance-score-core.mjs";
+import { isNewsRepost, WEIGHTS } from "./stance-score-core.mjs";
 
 const isoOk = (y, m, d) => y >= 1990 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31;
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -170,4 +170,41 @@ export function ownWordsCheck(candidate, raw, { ownPage = true, attributedLine =
     return { ok: false, code: "no_own_words", reason: voiced.every((s) => s.headline) ? "no clear own words — only the page headline states it" : "no clear own words — only generic page boilerplate" };
   }
   return { ok: true, reason: `${substantive.length} own-voice line(s)` };
+}
+
+
+// ── QUESTION TO SOMEONE ELSE (video-quality-v1) ─────────────────────────────
+// In a video or a hearing / floor transcript, a question put to someone else
+// ("do you think we should …?", "can you shed light on …?", "how many times
+// have you voted …?") is not a statement of the speaker's own position, and in
+// an interview it is often the host's line. A clear read whose every
+// supporting own line is such a question is read as a mention. Only video and
+// speech records (raw.type "video" / "speech"); pages are unchanged.
+const SECOND_PERSON = /\b(?:you|your|yours|yourself|you're|you've|you'd|you'll)\b/i;
+/** Is this line a question put to someone else (ends in "?" and addresses "you")? */
+export function isQuestionToOther(text) {
+  const t = String(text || "").replace(/[”"’']+\s*$/, "").trim();
+  return /\?$/.test(t) && SECOND_PERSON.test(t);
+}
+/** The candidate, or a mention of it when its clear read rests only on questions to someone else. */
+export function questionDowngrade(candidate, raw, { log = () => {} } = {}) {
+  if (!candidate || !CLEAR(candidate.position)) return candidate;
+  if (raw?.type !== "video" && raw?.type !== "speech") return candidate;
+  const src = candidate.sources?.[0] || {};
+  const st = Array.isArray(src.statements) ? src.statements : [];
+  const side = candidate.position;
+  const supporting = st.filter((s) => s && typeof s.text === "string" && s.quoted_speaker !== "other" && ((s.kind === "clear" || s.kind === "implication") && s.side === side));
+  const lines = supporting.length ? supporting.map((s) => s.text) : [src.excerpt].filter((x) => typeof x === "string" && x.trim());
+  if (!lines.length || !lines.every(isQuestionToOther)) return candidate;
+  log(`stance-score: QUESTION ${candidate.politician_id}|${candidate.topic} — ${candidate.position} ${candidate.confidence} read as a mention: the cited words are a question put to someone else`);
+  const out = {
+    ...candidate,
+    position: "no clear position",
+    confidence: WEIGHTS.mentionOnlyConfidence,
+    confidence_reason: `${candidate.confidence_reason || ""}; read as a mention: the cited words are a question put to someone else, not a stated position`,
+    question_to_other: { was: candidate.position, confidence: candidate.confidence },
+  };
+  delete out.stated_position;
+  delete out.primary_kind;
+  return out;
 }

@@ -277,7 +277,14 @@ await t("short videos are scored exactly as before (same candidates, whole recor
   const G = JSON.parse(fs.readFileSync(path.join(root, "scripts/fixtures/video-G1xkgCCvPvY-transcript.json"), "utf8"));
   const g = vt.buildVideoRecord({ src: { ...VSRC, politician_id: "adelita_grijalva", topic: "epstein_files_transparency" }, videoId: "G1xkgCCvPvY", title: "Adelita Grijalva sworn in", doc: G, fetchedAt: "2026-11-21T00:00:00.000Z" });
   assert.equal(vt.isLongVideoRecord(g), false);
-  assert.deepEqual(vt.scoreRecordCandidates(g, { log: () => {} }).map((x) => x.candidate), ss.logCandidateStances(g, { log: () => {} }));
+  // A legacy (pre speaker-confidence) mixed transcript: the same issues, but a clear
+  // read waits for re-transcription as a mention (video-quality-v1); nothing else changes.
+  const gNow = vt.scoreRecordCandidates(g, { log: () => {} }).map((x) => x.candidate), gBefore = ss.logCandidateStances(g, { log: () => {} });
+  assert.deepEqual(gNow.map((c) => c.topic), gBefore.map((c) => c.topic));
+  for (let i = 0; i < gNow.length; i++) {
+    if (gBefore[i].position === "support" || gBefore[i].position === "oppose") { assert.equal(gNow[i].position, "no clear position"); assert.match(gNow[i].confidence_reason, /re-transcription|speaker/); }
+    else assert.deepEqual(gNow[i], gBefore[i]);
+  }
   // Non-video records are never windowed.
   const page = { ...short, type: "page", segments: undefined };
   assert.equal(vt.isLongVideoRecord(page), false);
