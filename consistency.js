@@ -21712,6 +21712,40 @@
       'Let confidential economic development information, including nondisclosure agreements, be withheld as protected records.',
     'H.B. 507|2026GS|enviro_energy':
       'Narrowed the bar on county and city incentives for baseload power projects outside energy development zones to nuclear projects.',
+    // DATA CENTER KEYS (Dec 2026). New sides on datacenter_water, datacenter_power and datacenter_growth
+    // (migration 20270101001023). No score, weight or key is read from here.
+    'H.R. 9825|119|datacenter_water':
+      "Would require data centers of 25 megawatts or more to report their water use and its source to the state each year.",
+    'H.R. 9825|119|datacenter_power':
+      "Would require data centers of 25 megawatts or more to report monthly energy use and any on-site power source to the state.",
+    'S. 4213|119|datacenter_water':
+      "Would require data centers of 25 megawatts or more to report their water use and its source to the state each year.",
+    'S. 4213|119|datacenter_power':
+      "Would require data centers of 25 megawatts or more to report monthly energy use and any on-site power source to the state.",
+    'H.R. 10139|119|datacenter_power':
+      "Would require large data centers to pay all project-driven costs and bar shifting them to ratepayers through rates or surcharges.",
+    'H.R. 10139|119|datacenter_water':
+      "Would require an independent water check before large data centers get water service, and bar priority over homes in a water emergency.",
+    'H.R. 10322|119|datacenter_power':
+      "Would make very large power customers pay the full cost of grid upgrades built to serve them.",
+    'S. 5028|119|datacenter_power':
+      "Would make very large data-computing customers pay the full cost of grid upgrades built to serve them.",
+    'S. 5640|119|datacenter_water':
+      "Would have EPA publish quarterly reports on data center water use and its effect on local water supplies.",
+    'S. 5640|119|datacenter_power':
+      "Would have the Energy Information Administration publish data center energy use and household bill effects twice a year.",
+    'H.R. 9019|119|datacenter_water':
+      "Would have the Energy Department report yearly on water that covered data centers draw from public systems.",
+    'H.R. 9019|119|datacenter_power':
+      "Would have the Energy Department report yearly on data center grid connection costs and who paid them.",
+    'S. 5055|119|datacenter_growth':
+      "Would end bonus depreciation for property used in AI data centers, with the added revenue going to a worker transition fund.",
+    'S.B. 282|2026GS|datacenter_power':
+      "Would have made new large electric loads pay all their grid costs and show no added cost to other customers.",
+    'S.B. 282|2026GS|datacenter_water':
+      "Would have required large electric customers to report their water and electricity use each year.",
+    'H.B. 585|2026GS|datacenter_power':
+      "Would have required large data centers to report their energy use and power sources.",
     // EPSTEIN FILES SLICE 21 (v396).
     // EPSTEIN FILES TRANSPARENCY ACT II. H.R. 9694 (119th) and its Senate
     // companion S. 5005, both introduced 2026-07-15 and still in committee, so

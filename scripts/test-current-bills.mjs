@@ -387,7 +387,9 @@ section("the tree");
     try { src = readFileSync(join(p, "migration.sql"), "utf8"); } catch { src = readFileSync(p, "utf8"); }
     return src.replace(/^--.*$/gm, "");
   };
-  const laterOther = readdirSync(join(ROOT, "netlify/database/migrations")).filter((f) => f > MIG_NAME && !LATER.includes(f));
+  const laterOther = readdirSync(join(ROOT, "netlify/database/migrations")).filter((f) => f > MIG_NAME && !LATER.includes(f)
+    // Colt's OK, Dec 11, 2026: 20270101001023 maps H.B. 585 and S.B. 282 (failed 2026GS data center bills) on purpose.
+    && f !== "20270101001023_vr_datacenter_keys.sql");
   for (const f of laterOther) {
     const src = sqlOf(f);
     const named = OWN.filter((n) => src.indexOf(`'${n}'`) >= 0);
