@@ -20622,6 +20622,25 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5891"
   },
+  "119|H.R. 5927": {
+   "s": "119",
+   "n": "H.R. 5927",
+   "c": "house",
+   "t": "Securing Reliable Power for Advanced Technologies Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would let the President fast-track federal permits and loans for large AI data centers and the power plants that serve them.",
+     "d": "s"
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would let the President exempt designated AI data center projects from new federal emissions limits."
+    }
+   ]
+  },
   "119|H.R. 6068": {
    "s": "119",
    "n": "H.R. 6068",
@@ -20839,6 +20858,19 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6508"
+  },
+  "119|H.R. 6529": {
+   "s": "119",
+   "n": "H.R. 6529",
+   "c": "house",
+   "t": "Protecting Families from AI Data Center Energy Costs Act",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have FERC hold a conference and report on ways to protect home and small-business power bills from large power users."
+    }
+   ]
   },
   "119|H.R. 6571": {
    "s": "119",
@@ -21356,6 +21388,19 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6955"
+  },
+  "119|H.R. 6983": {
+   "s": "119",
+   "n": "H.R. 6983",
+   "c": "house",
+   "t": "Preventing Rate Inflation in Consumer Energy Act",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would require data centers using 50 megawatts or more to make all their own power, with clean power required by 2035 and 2040."
+    }
+   ]
   },
   "119|H.R. 7008": {
    "s": "119",
@@ -24460,6 +24505,20 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9237"
   },
+  "119|H.R. 9262": {
+   "s": "119",
+   "n": "H.R. 9262",
+   "c": "house",
+   "t": "Local Control Protection Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would bar federal court challenges to local data center bans and tie data center tax credits to local benefit deals.",
+     "d": "o"
+    }
+   ]
+  },
   "119|H.R. 9289": {
    "s": "119",
    "n": "H.R. 9289",
@@ -24670,6 +24729,24 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9309"
   },
+  "119|H.R. 9372": {
+   "s": "119",
+   "n": "H.R. 9372",
+   "c": "house",
+   "t": "Data Infrastructure Energy Measurement and Standards Act",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have NIST research how to measure data center water use along with energy use."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have NIST research how to measure data center energy use and brief Congress on its progress."
+    }
+   ]
+  },
   "119|H.R. 9393": {
    "s": "119",
    "n": "H.R. 9393",
@@ -24847,6 +24924,25 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9421"
+  },
+  "119|H.R. 9442": {
+   "s": "119",
+   "n": "H.R. 9442",
+   "c": "house",
+   "t": "Artificial Intelligence Data Center Moratorium Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would stop building or upgrading AI data centers until Congress passes AI safety, worker and community protection laws.",
+     "d": "o"
+    },
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have the Energy Department report quarterly on each AI data center, including its water use."
+    }
+   ]
   },
   "119|H.R. 9519": {
    "s": "119",
@@ -25421,6 +25517,20 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9925"
+  },
+  "119|H.R. 9939": {
+   "s": "119",
+   "n": "H.R. 9939",
+   "c": "house",
+   "t": "No AI Data Centers on Federal Lands Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would ban building or running AI data centers on federal land and order existing ones removed.",
+     "d": "o"
+    }
+   ]
   },
   "119|H.R. 9941": {
    "s": "119",
@@ -26008,6 +26118,20 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10380"
   },
+  "119|H.R. 10448": {
+   "s": "119",
+   "n": "H.R. 10448",
+   "c": "house",
+   "t": "Reverse Big Ugly Tax Breaks for Data Centers Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would end bonus depreciation and opportunity zone tax treatment for data centers over 50 megawatts and their dedicated property.",
+     "d": "o"
+    }
+   ]
+  },
   "119|H.R. 10455": {
    "s": "119",
    "n": "H.R. 10455",
@@ -26062,6 +26186,37 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10455"
+  },
+  "119|H.R. 10467": {
+   "s": "119",
+   "n": "H.R. 10467",
+   "c": "house",
+   "t": "Data Center Fairness Fee Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have EPA require data centers over 50 megawatts to report their water use along with energy use and emissions."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would charge data centers over 50 megawatts a fee on the power they use, with the money going to state energy bill programs."
+    }
+   ]
+  },
+  "119|H.R. 10579": {
+   "s": "119",
+   "n": "H.R. 10579",
+   "c": "house",
+   "t": "Energy Cost Fairness and Reliability Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would make large power users over 50 megawatts pay all their assigned grid upgrade costs, with no refunds or credits."
+    }
+   ]
   },
   "119|H.R. 10586": {
    "s": "119",
@@ -26211,6 +26366,19 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10786"
   },
+  "119|H.R. 10809": {
+   "s": "119",
+   "n": "H.R. 10809",
+   "c": "house",
+   "t": "Make Data Centers Pay Act",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would bar passing the power and grid costs of data centers of 20 megawatts or more on to other customers."
+    }
+   ]
+  },
   "119|H.R. 10879": {
    "s": "119",
    "n": "H.R. 10879",
@@ -26313,6 +26481,20 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10974"
   },
+  "119|H.R. 11002": {
+   "s": "119",
+   "n": "H.R. 11002",
+   "c": "house",
+   "t": "Protecting Our Public Lands from Data Centers Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would ban building data centers on national forest and Interior land and take back sold federal land used for one.",
+     "d": "o"
+    }
+   ]
+  },
   "119|H.R. 11003": {
    "s": "119",
    "n": "H.R. 11003",
@@ -26406,6 +26588,30 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11143"
+  },
+  "119|H.R. 11175": {
+   "s": "119",
+   "n": "H.R. 11175",
+   "c": "house",
+   "t": "Federal Data Center Bill of Rights Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would require new data centers of 50 megawatts or more to get a federal permit and bar permits on federal land.",
+     "d": "o"
+    },
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would require data centers of 50 megawatts or more to report their water demand and source and pay for the water costs they cause."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would require data centers of 50 megawatts or more to get a federal permit and pay for the power and grid costs they cause."
+    }
+   ]
   },
   "119|H.R. 11194": {
    "s": "119",
@@ -31859,6 +32065,25 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3625"
   },
+  "119|S. 3682": {
+   "s": "119",
+   "n": "S. 3682",
+   "c": "senate",
+   "t": "Power for the People Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would let grid operators delay or deny a data center's grid connection if it would hurt reliability or other customers' costs.",
+     "d": "o"
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would make data centers over 50 megawatts bring their own power to move up the grid queue and pay for local grid upgrades."
+    }
+   ]
+  },
   "119|S. 3752": {
    "s": "119",
    "n": "S. 3752",
@@ -32042,6 +32267,24 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3821"
+  },
+  "119|S. 3852": {
+   "s": "119",
+   "n": "S. 3852",
+   "c": "senate",
+   "t": "Guaranteeing Rate Insulation from Data Centers Act",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would require data center owners to publicly report estimated and past use of utilities, which can include water."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would require new data centers of 20 megawatts or more to run off the grid and older ones to show they do not raise rates."
+    }
+   ]
   },
   "119|S. 3914": {
    "s": "119",
@@ -32426,6 +32669,25 @@
     }
    ]
   },
+  "119|S. 4214": {
+   "s": "119",
+   "n": "S. 4214",
+   "c": "senate",
+   "t": "Artificial Intelligence Data Center Moratorium Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would stop building or upgrading AI data centers until Congress passes AI safety, worker and community protection laws.",
+     "d": "o"
+    },
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have the Energy Department report quarterly on each AI data center, including its water use."
+    }
+   ]
+  },
   "119|S. 4216": {
    "s": "119",
    "n": "S. 4216",
@@ -32684,6 +32946,19 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4537"
   },
+  "119|S. 4559": {
+   "s": "119",
+   "n": "S. 4559",
+   "c": "senate",
+   "t": "Energy Cost Fairness and Reliability Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would make large power users over 50 megawatts pay all their assigned grid upgrade costs, with no refunds or credits."
+    }
+   ]
+  },
   "119|S. 4602": {
    "s": "119",
    "n": "S. 4602",
@@ -32857,6 +33132,24 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4622"
   },
+  "119|S. 4727": {
+   "s": "119",
+   "n": "S. 4727",
+   "c": "senate",
+   "t": "Artificial Intelligence Environmental Impacts Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would require AI data centers over 50 megawatts to send EPA a yearly report on water use, to be posted publicly."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would require AI data centers over 50 megawatts to report their electricity use and power sources to EPA each year."
+    }
+   ]
+  },
   "119|S. 4746": {
    "s": "119",
    "n": "S. 4746",
@@ -32896,6 +33189,19 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4746"
+  },
+  "119|S. 4806": {
+   "s": "119",
+   "n": "S. 4806",
+   "c": "senate",
+   "t": "Promoting Oversight of Wholesale Energy Reliability Act",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would give FERC authority over hooking large power users of 100 megawatts or more to the grid and set standard rules."
+    }
+   ]
   },
   "119|S. 4838": {
    "s": "119",
@@ -33252,6 +33558,30 @@
     }
    ]
   },
+  "119|S. 5054": {
+   "s": "119",
+   "n": "S. 5054",
+   "c": "senate",
+   "t": "Data Center Tax Accountability and Disclosure Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would end bonus depreciation for property in AI data centers unless the building earns a top green building rating.",
+     "d": "o"
+    },
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would require data centers of 25 megawatts or more to report their yearly water use and source and any water rights held."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would require data centers of 25 megawatts or more to report their yearly electricity use, backup power and power contracts."
+    }
+   ]
+  },
   "119|S. 5055": {
    "s": "119",
    "n": "S. 5055",
@@ -33584,6 +33914,19 @@
     "a": "2026-07-30"
    }
   },
+  "119|S. 5199": {
+   "s": "119",
+   "n": "S. 5199",
+   "c": "senate",
+   "t": "Guarding Ratepayers from Increased Demand-costs Savings Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would make large power users of 150 megawatts or more pay for their own grid hookup facilities and post security for costs."
+    }
+   ]
+  },
   "119|S. 5212": {
    "s": "119",
    "n": "S. 5212",
@@ -33705,6 +34048,20 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5403"
+  },
+  "119|S. 5418": {
+   "s": "119",
+   "n": "S. 5418",
+   "c": "senate",
+   "t": "No Tax Breaks for Data Centers Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would bar data centers from counting as opportunity zone businesses for that tax break.",
+     "d": "o"
+    }
+   ]
   },
   "119|S. 5507": {
    "s": "119",
@@ -33834,6 +34191,10 @@
      "i": "Court Orders on the Executive",
      "k": "judicial_check",
      "d": "o"
+    },
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water"
     },
     {
      "i": "Data Centers, Power & Ratepayers",
@@ -34360,6 +34721,20 @@
     "vr": true
    }
   },
+  "119|S. 5658": {
+   "s": "119",
+   "n": "S. 5658",
+   "c": "senate",
+   "t": "A bill to prohibit the construction of data centers on Federal land, and for other purposes.",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would ban building data centers on national forest and Interior land and take back sold federal land used for one.",
+     "d": "o"
+    }
+   ]
+  },
   "119|S. 5664": {
    "s": "119",
    "n": "S. 5664",
@@ -34431,6 +34806,20 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5671"
+  },
+  "119|S. 5689": {
+   "s": "119",
+   "n": "S. 5689",
+   "c": "senate",
+   "t": "Recapturing Excessive Corporate Largesse through Accountability and Incentive Measures Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would cut off federal aid and tax breaks to large AI data centers and tax 100 percent of any state or local incentive.",
+     "d": "o"
+    }
+   ]
   },
   "119|S. 5700": {
    "s": "119",
