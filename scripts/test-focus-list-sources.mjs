@@ -85,6 +85,32 @@ ok(B2.every((s) => !s.box_blocked && !s.source_class), "batch 2 rows are plain p
 ok(["dunleavy", "bondi", "noem", "hegseth", "duffy", "lutnick", "patel", "mcmahon", "vivek_ramaswamy", "zohran_mamdani", "john_sununu"].every((pid) => !B2.some((s) => s.politician_id === pid)), "blocked, stale-office and page-less people were not given a guessed page");
 for (const s of B2) { try { const u = new URL(s.url); ok(u.protocol === "https:" && !/[?#]/.test(s.url), `${s.url}: clean https url`); } catch { ok(false, `${s.url}: parses`); } }
 
+console.log("── 1f. 2026-12-11 batch 3: Wayback Machine copies of pages the crawler cannot load");
+const B3 = types.FOCUS_LIST_SOURCES_BATCH3;
+ok(Array.isArray(B3) && B3.length >= 10, "batch 3 list exists");
+ok(B3.every((s) => FS.includes(s)), "every batch 3 row is merged into FOCUS_LIST_SOURCES");
+ok(/^\d{4}-\d{2}-\d{2}$/.test(types.FOCUS_LIST_SOURCES_BATCH3_CHECKED), "batch 3 check date recorded");
+const B3_PIDS = ["lutnick", "patel", "mcmahon", "andy_beshear", "laura_kelly", "kelly_ayotte", "abdul_el_sayed", "david_jolly", "vivek_ramaswamy"];
+ok(B3.every((s) => B3_PIDS.includes(s.politician_id)) && B3_PIDS.every((pid) => B3.some((s) => s.politician_id === pid)), "batch 3 lists exactly the nine people it names");
+for (const pid of B3_PIDS) ok(B3.filter((s) => s.politician_id === pid).length <= 2, pid + ": at most two archive pages (the archive is one host with its own rate limit)");
+for (const s of B3) {
+  const m = /^https:\/\/web\.archive\.org\/web\/(\d{14})id_\/(https:\/\/[^?#\s]+)$/.exec(s.url);
+  ok(!!m, s.url + ": exact-copy archive address (14-digit timestamp, id_, https original)");
+  if (!m) continue;
+  ok(s.found_on === m[2], s.url + ": found_on is the live page the copy was taken of");
+  const host = new URL(m[2]).hostname.replace(/^www\./, "");
+  const date = m[1].slice(0, 4) + "-" + m[1].slice(4, 6) + "-" + m[1].slice(6, 8);
+  ok(s.source_type.includes("Wayback Machine copy of " + host + ", " + date), s.url + ": source type names the archive, the live host and the copy date");
+  ok(m[1] <= "20261211235959", s.url + ": copy is dated on or before 2026-12-11");
+  ok(!s.box_blocked && !s.source_class, s.url + ": plain page row");
+  ok(!BAD_HOST.test(new URL(m[2]).hostname), s.url + ": the copied page is not a news or social host");
+  if (/^campaign/.test(s.source_type)) ok(/\(the politician's own\)$/.test(s.source_type), s.url + ": a campaign copy says it is the politician's own site");
+  else ok(/^official /.test(s.source_type) && /\.gov$/.test(new URL(m[2]).hostname), s.url + ": an official copy is of a .gov page");
+  ok(locker.isCampaignOrOfficial(s.source_type, s.url), s.url + ": counts as a campaign or official page");
+}
+ok(["hegseth", "duffy", "zohran_mamdani", "bill_lee", "jim_tressel", "mike_dewine", "john_sununu", "vought", "dunleavy", "bondi", "noem"].every((pid) => !B3.some((s) => s.politician_id === pid)), "people whose copies hold no stance text, and stale-office people, were not given a page");
+ok(!B3.some((s) => /iamformamdani|nrsc\.org/.test(s.url) || /iamformamdani|nrsc\.org/.test(s.found_on)), "independent supporter and party committee sites are not used");
+
 console.log("── 2. skipped");
 for (const pid of SKIP) { ok(focus.has(pid), `${pid}: skipped member is on the focus list`); ok(!FS.some((s) => s.politician_id === pid), `${pid}: not in the rows`); }
 const byId = new Map(core.ROSTER.map((r) => [r.politician_id, r]));

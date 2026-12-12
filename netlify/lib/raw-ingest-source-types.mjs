@@ -945,6 +945,61 @@ export const FOCUS_LIST_SOURCES_BATCH2 = [
     url: "https://philforcolorado.com/issue/youth-mental-health/", found_on: "https://philforcolorado.com/issues/" },
 ];
 FOCUS_LIST_SOURCES.push(...FOCUS_LIST_SOURCES_BATCH2);
+
+// ── 2026-12-11, batch 3: Wayback Machine copies for pages our crawler cannot load ─────────
+// Batch 2 left these people with no page because their own site answers 403 or a bot check to a plain
+// request, or answers curl but 403 to the crawler's own user agent. The Internet Archive's copy of the SAME
+// page is public and answered the crawler's own user agent with HTTP 200 and text/html on 2026-12-11.
+// Each row below is a copy of one page the person's own office or 
+// campaign published; `found_on` is that live page, and the archive address is the exact copy that was
+// opened on 2026-12-11 ("<timestamp>id_" returns the page as it was published, with no Wayback toolbar).
+// Only copies that loaded, held the person's own text AND scored at least one stance read in a local
+// dry run (nothing written) are listed. Nothing here gets around a block: the live sites are left
+// alone, and the archive is a public service that answers an ordinary request. Its own
+// rate limit applies like any host's: the crawler's host-health rules (raw-ingest-hosts.mjs) already
+// skip a host that answers 429 and cool it down.
+// The text is the person's or office's own, as published on the date in the source type (the Lutnick
+// copy is from April; the others are from the last three months).
+// Locker note (unchanged rules): the page-ownership rule reads the HOST. A campaign copy carries
+// "(the politician's own)" in its source type, which that rule already accepts. A government copy is
+// judged like any official page that is not on the person's own host: it counts as evidence only for lines
+// that name them in a quote, vote or bill. Treating a Wayback copy as the live host would be a
+// page-ownership change and is NOT made here.
+// Not added, and why (a page with no stance text scores nothing, so it would only spend crawl slots):
+//   hegseth (war.gov bio copies score 0 reads; his govinfo hearing page is already a source), duffy (DOT
+//   bio copies 0 reads; his NASA bio loads but holds no stance text), mamdani (nyc.gov and zohranfornyc.com
+//   copies 0 reads; iamformamdani.com says it is an independent supporter site, so it is NOT used),
+//   bill_lee (tn.gov bio copy 0 reads), jim_tressel and mike_dewine (governor.ohio.gov bio copies 0 reads;
+//   the live pages answer 404 today), john_sununu (campaign site copy is a bio blurb with 0 reads; the live
+//   domain is a parked Wix page), vought (no page of his own; the White House Cabinet page names many
+//   people, so a read from it could belong to someone else). The NRSC page on Sununu is a party committee
+//   page, not his own, so it is not used.
+export const FOCUS_LIST_SOURCES_BATCH3_CHECKED = "2026-12-11";
+export const FOCUS_LIST_SOURCES_BATCH3 = [
+  { politician_id: "lutnick", topic: "cost_living", source_type: "official Secretary of Commerce biography page (Wayback Machine copy of commerce.gov, 2026-04-06)",
+    url: "https://web.archive.org/web/20260406210634id_/https://www.commerce.gov/about/leadership/howard-lutnick", found_on: "https://www.commerce.gov/about/leadership/howard-lutnick" },
+  { politician_id: "patel", topic: "cost_living", source_type: "official FBI Director biography page (Wayback Machine copy of fbi.gov, 2026-12-05)",
+    url: "https://web.archive.org/web/20261205115316id_/https://www.fbi.gov/about/leadership-and-structure/director-patel", found_on: "https://www.fbi.gov/about/leadership-and-structure/director-patel" },
+  { politician_id: "mcmahon", topic: "cost_living", source_type: "official Secretary of Education biography page (Wayback Machine copy of ed.gov, 2026-09-04)",
+    url: "https://web.archive.org/web/20260904072414id_/https://www.ed.gov/about/ed-organization/meet-secretary-of-education/linda-e-mcmahon", found_on: "https://www.ed.gov/about/ed-organization/meet-secretary-of-education/linda-e-mcmahon" },
+  { politician_id: "andy_beshear", topic: "cost_living", source_type: "official governor priorities page (Wayback Machine copy of governor.ky.gov, 2026-12-08)",
+    url: "https://web.archive.org/web/20261208235809id_/https://governor.ky.gov/priorities/better-kentucky-plan", found_on: "https://governor.ky.gov/priorities/better-kentucky-plan" },
+  { politician_id: "andy_beshear", topic: "cost_living", source_type: "official governor biography page (Wayback Machine copy of governor.ky.gov, 2026-12-06)",
+    url: "https://web.archive.org/web/20261206204547id_/https://governor.ky.gov/about/governor-andy-beshear", found_on: "https://governor.ky.gov/about/governor-andy-beshear" },
+  { politician_id: "laura_kelly", topic: "cost_living", source_type: "official governor biography page (Wayback Machine copy of governor.ks.gov, 2026-10-02)",
+    url: "https://web.archive.org/web/20261002184009id_/https://www.governor.ks.gov/about-the-office/governor-laura-kelly", found_on: "https://www.governor.ks.gov/about-the-office/governor-laura-kelly" },
+  { politician_id: "kelly_ayotte", topic: "cost_living", source_type: "official governor biography page (Wayback Machine copy of governor.nh.gov, 2026-12-08)",
+    url: "https://web.archive.org/web/20261208122047id_/https://www.governor.nh.gov/meet-governor-ayotte", found_on: "https://www.governor.nh.gov/meet-governor-ayotte" },
+  { politician_id: "abdul_el_sayed", topic: "cost_living", source_type: "campaign About page (Meet Abdul) (Wayback Machine copy of abdulforsenate.com, 2026-12-07) (the politician's own)",
+    url: "https://web.archive.org/web/20261207014527id_/https://abdulforsenate.com/about/", found_on: "https://abdulforsenate.com/about/" },
+  { politician_id: "abdul_el_sayed", topic: "cost_living", source_type: "campaign priorities page (Wayback Machine copy of abdulforsenate.com, 2026-12-09) (the politician's own)",
+    url: "https://web.archive.org/web/20261209042959id_/https://abdulforsenate.com/priorities/", found_on: "https://abdulforsenate.com/priorities/" },
+  { politician_id: "david_jolly", topic: "cost_living", source_type: "campaign About page (Meet David) (Wayback Machine copy of davidjolly.com, 2026-11-19) (the politician's own)",
+    url: "https://web.archive.org/web/20261119225915id_/https://davidjolly.com/about-david/", found_on: "https://davidjolly.com/about-david/" },
+  { politician_id: "vivek_ramaswamy", topic: "cost_living", source_type: "campaign plan page (Wayback Machine copy of vivekforohio.com, 2026-12-07) (the politician's own)",
+    url: "https://web.archive.org/web/20261207054710id_/https://vivekforohio.com/the-plan/", found_on: "https://vivekforohio.com/the-plan/" },
+];
+FOCUS_LIST_SOURCES.push(...FOCUS_LIST_SOURCES_BATCH3);
 // ── Wyoming state legislators (2026 sitting members with floor votes) ──
 // Official member pages and verified first-party campaign pages for the 93
 // legislators in db/wy-legislature-votes.json, so the raw-ingest rotation can
