@@ -76,6 +76,18 @@
         "k": "disability_services",
         "why": "Requires the health department to seek a Medicaid waiver for wraparound services to people with a disability. Listed on this topic; its side on this topic is not scored yet."
       }
+    ],
+    "119|H.R. 1145": [
+      {
+        "k": "doge",
+        "why": "Sec. 2 makes the special Government employee managing DOGE liable for claims against the Federal Government tied to DOGE activities. It does not create, fund, defund or end DOGE, so tagged only."
+      }
+    ],
+    "119|H.R. 3026": [
+      {
+        "k": "doge",
+        "why": "Sec. 3 bars funds for DOGE employees working at the Cybersecurity and Infrastructure Security Agency. It limits where DOGE staff may work at one agency; it does not defund or end DOGE, so tagged only."
+      }
     ]
   }
 }

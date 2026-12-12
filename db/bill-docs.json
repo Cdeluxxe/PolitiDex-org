@@ -12252,6 +12252,66 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1118"
   },
+  "119|H.R. 1145": {
+   "s": "119",
+   "n": "H.R. 1145",
+   "c": "house",
+   "t": "Nobody Elected Elon Musk Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-07"
+   },
+   "sp": {
+    "s": [
+     "melanie_stansbury"
+    ],
+    "c": [
+     "raskin",
+     "tlaib",
+     "hillary_scholten",
+     "gilbert_cisneros",
+     "shontel_brown",
+     "jonathan_jackson",
+     "dina_titus",
+     "hank_johnson",
+     "andre_carson",
+     "greg_landsman",
+     "summer_lee",
+     "yassamin_ansari",
+     "becca_balint",
+     "bonnie_watson_coleman",
+     "norma_torres",
+     "maxine_waters",
+     "nydia_velazquez",
+     "chuy_garcia",
+     "april_mcclain_delaney",
+     "lizzie_fletcher",
+     "diana_degette",
+     "valerie_foushee",
+     "seth_magaziner",
+     "judy_chu"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-02-07",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1145",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge"
+    }
+   ]
+  },
   "119|H.R. 1180": {
    "s": "119",
    "n": "H.R. 1180",
@@ -16453,6 +16513,37 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2881"
+  },
+  "119|H.R. 3026": {
+   "s": "119",
+   "n": "H.R. 3026",
+   "c": "house",
+   "t": "Protecting America's Cybersecurity Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-24"
+   },
+   "sp": {
+    "s": [
+     "norma_torres"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3026",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge"
+    }
+   ]
   },
   "119|H.R. 3040": {
    "s": "119",
