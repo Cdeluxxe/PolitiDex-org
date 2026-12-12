@@ -21836,6 +21836,17 @@
       'Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 49-50.',
     'S.J.Res. 181|119|iran_policy':
       'Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 49-50.',
+    // KEY BATCH ELEVEN SLICE 28 (v408). Key batch 11 (Dec 2026). Lines are from each bill's official text (GovInfo).
+    'H.R. 8884|119|disability_services':
+      'Would revive Social Security\'s disability-insurance work demonstration projects through 2030; the House passed it 232-188.',
+    'H.R. 4541|119|cancer_screening':
+      'Would extend young women\'s breast health education through 2031 and widen breast and cervical cancer screening; the House passed it 394-6.',
+    'S. 240|119|tribal_water_rights':
+      'Changed the Crow Tribe water settlement so its funds go to a new account for the Tribe\'s water projects and became law in October 2026.',
+    'S. 4890|119|tribal_water_rights':
+      'Would add yearly money to the Indian Water Rights Settlement Completion Fund to pay for current and new Tribal water settlements.',
+    'S. 283|119|illegal_fishing':
+      'Directs federal agencies to build a field test that shows where seafood came from, to fight illegal fishing and seafood fraud.',
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is

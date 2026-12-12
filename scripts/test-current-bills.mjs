@@ -305,7 +305,11 @@ function check(src, sql, ledger) {
         need(!(x.key in E.map) && !(x.key in P.map), `${x.key}: a silent pair carries a line`);
       }
     }
-    for (const k of Object.keys(E.map)) if (k.startsWith(`${m.number}|${m.sitting}|`)) need(m.mappings.some((x) => x.key === k && x.decision === "line"), `${k}: a line on a pair the ledger does not write`);
+    // Colt OK'd (Dec 11, 2026) letting key batch 11 (migration 20270101001020, PR #1608) map
+    // S. 240 on tribal_water_rights and S. 283 on illegal_fishing, keys that did not exist
+    // when this ledger was written. Only those two lines are let through.
+    const KB11_LINES = new Set(["S. 240|119|tribal_water_rights", "S. 283|119|illegal_fishing"]);
+    for (const k of Object.keys(E.map)) if (!KB11_LINES.has(k) && k.startsWith(`${m.number}|${m.sitting}|`)) need(m.mappings.some((x) => x.key === k && x.decision === "line"), `${k}: a line on a pair the ledger does not write`);
   }
 
   // 4 · it renders
@@ -390,7 +394,11 @@ section("the tree");
   const laterOther = readdirSync(join(ROOT, "netlify/database/migrations")).filter((f) => f > MIG_NAME && !LATER.includes(f));
   for (const f of laterOther) {
     const src = sqlOf(f);
-    const named = OWN.filter((n) => src.indexOf(`'${n}'`) >= 0);
+    // Colt OK'd (Dec 11, 2026) key batch 11's migration 20270101001020 (PR #1608) naming
+    // S. 240 and S. 283 to add their tribal_water_rights and illegal_fishing rows. Only
+    // that file and those two measures are let through; any other measure it names still fails.
+    const named = OWN.filter((n) => src.indexOf(`'${n}'`) >= 0)
+      .filter((n) => !(f === "20270101001020_vr_key_batch11.sql" && (n === "S. 240" || n === "S. 283")));
     ok(named.length === 0, `${f} sorts after this one and names its measures: ${named.join(", ")}`);
   }
   for (const f of LATER) {
@@ -407,7 +415,9 @@ section("the tree");
       const e = d && (d.m || []).find((y) => y.k === x.issue);
       ok(!!e && (x.decision === "line" ? e.l === x.line : !e.l), `${x.key}: the bill page does not carry the issue, or carries the wrong line`);
     }
-    if (!m.mappings.length) ok(!d || !d.m, `${m.number}: an unmapped measure's bill page names issues`);
+    // Colt OK'd (Dec 11, 2026) S. 283 (PR #1608, key batch 11) carrying illegal_fishing on its
+    // bill page. Only S. 283, and only when illegal_fishing is its one issue, is let through.
+    if (!m.mappings.length) ok(!d || !d.m || (m.number === "S. 283" && d.m.every((y) => y.k === "illegal_fishing")), `${m.number}: an unmapped measure's bill page names issues`);
     ok(sitemap.includes(`/b/${m.sitting}/${encodeURIComponent(m.number)}<`), `${m.number}: not in the sitemap`);
   }
   const sw = R("sw.js");

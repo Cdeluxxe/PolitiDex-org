@@ -57,6 +57,10 @@
       // Tribal sovereignty, land and cultural sites; 'oppose' = narrow or bypass them.
       // No `lean`.
       tribal_consultation: { label: '🪶 Tribal Consultation & Rights', chip: 'Government-to-government consultation, tribal sovereignty, and protection of tribal land, resources, and cultural sites', cat: 'land', stanceKeys: [], keywords: ['tribal consultation','government-to-government consultation','tribal sovereignty','tribal land','tribal historic preservation','sacred sites'] },
+      // Key batch 11 (Dec 2026); keys only, no position seeded. Added under the owner's Dec 8, 2026 rule.
+      // SCOPE (tribal_water_rights): water rights settlements between the United States and Tribal nations: approving them, funding them and carrying out their water projects. Other water supply and storage stays on water and water_storage; consultation in general stays on tribal_consultation.
+      // POLARITY: 'support' = approve, fund or carry out Tribal water rights settlements. 'oppose' = cut, delay or undo them. Child of tribal_consultation: protecting Tribal resources points the same way. No `lean`.
+      tribal_water_rights: { label: '🪶 Tribal Water Rights Settlements', chip: 'Approve, fund and carry out water rights settlements with Tribal nations', cat: 'land', parent: 'tribal_consultation', stanceKeys: [], keywords: ['indian water rights','tribal water rights','water rights settlement','water settlement','settlement completion fund','tribe water','crow tribe'] },
       lands_keep_public:  { label: '🏞 Keep Public Lands Public', chip: 'Keep public lands in public hands — oppose selling or transferring federal land to states or developers', cat: 'land', stanceKeys: [], keywords: ['public land','public lands','keep public lands','land sale','sell public land','land transfer','dispose of land','public access','hunting','fishing','recreation','blm','national forest','federal land'] },
       lands_energy:       { label: '⛏ Energy & Resource Development', chip: 'Expand domestic energy, mining & resource development', cat: 'land', lean: 'R', stanceKeys: ['dataCenters'], keywords: ['energy','oil','gas','drilling','mining','public land','state land','land rights','development','data center','grid','nuclear','fossil','extraction','growth','infrastructure'] },
       // Key sweep batch 2 (Dec 2026); keys only, no position seeded. Added with the owner's OK.
@@ -72,6 +76,10 @@
       // leaves behind. POLARITY: 'support' = fund cleanup and limit mining waste on
       // public land; 'oppose' = cut cleanup or widen where waste may be put. No `lean`.
       mine_cleanup:       { label: '🪨 Mine Cleanup & Mining Waste', chip: 'Clean up abandoned mines and limit mining waste dumped on public land', cat: 'land', stanceKeys: [], keywords: ['abandoned mine','abandoned mines','mine cleanup','mine reclamation','hardrock','mining waste','waste rock','tailings','mill site','good samaritan'] },
+      // Key batch 11 (Dec 2026); keys only, no position seeded. Added under the owner's Dec 8, 2026 rule.
+      // SCOPE (illegal_fishing): enforcement against illegal, unreported or unregulated (IUU) fishing and seafood fraud, including tools to trace where seafood came from. Ocean drilling stays on offshore_drilling; trade rules in general stay on econ_trade.
+      // POLARITY: 'support' = tighten or fund enforcement against illegal fishing and seafood fraud. 'oppose' = loosen or defund it. No `lean`. Added under the owner's Dec 8, 2026 rule that one-bill keys are fine (fisheries was refused as a one-bill key in key sweep batch 2).
+      illegal_fishing: { label: '🐟 Illegal Fishing & Seafood Fraud', chip: 'Crack down on illegal fishing and on seafood sold under a false origin', cat: 'enviro', stanceKeys: [], keywords: ['illegal fishing','iuu fishing','seafood fraud','unreported fishing','red snapper','tuna','seafood origin','fishing enforcement'] },
       // SCOPE (property_rights): what a government may do to a parcel its owner holds —
       // take it, or forbid a use of it. The instruments on file are the remedy side
       // (2026 H.B. 289, attorney fees, a civil penalty and consequential damages when a
@@ -570,6 +578,14 @@
       // POLARITY: 'support' = more funding or standards for long-term care. 'oppose' = cut it or block
       // the standards. No `lean`.
       long_term_care: { label: '🏡 Long-Term Care', chip: 'Expand and fund long-term care, including home care and nursing home staffing', cat: 'health', stanceKeys: [], keywords: ['long-term care','nursing homes','home care','home and community-based services','elder care'] },
+      // Key batch 11 (Dec 2026); keys only, no position seeded. Added under the owner's Dec 8, 2026 rule.
+      // SCOPE (disability_services): services, health coverage, cash benefits and work programs for people with disabilities: disability insurance, disability benefits for public workers, and Medicaid waivers for disability services. Guardianship and public-accommodation rules (refused as disability_rights in vocab wave V1) are out; Social Security retirement stays on social_security and nursing homes on long_term_care.
+      // POLARITY: 'support' = expand or extend services, coverage, benefits or work options for people with disabilities. 'oppose' = cut, end or narrow them. No `lean`.
+      disability_services: { label: '♿ Disability Services & Benefits', chip: 'Expand services, health coverage, benefits and work options for people with disabilities', cat: 'health', stanceKeys: [], keywords: ['disability','disabilities','disabled','disability benefits','disability insurance','ssdi','wraparound services','people with disabilities','disability coverage'] },
+      // Key batch 11 (Dec 2026); keys only, no position seeded. Added under the owner's Dec 8, 2026 rule.
+      // SCOPE (cancer_screening): federal programs that screen for, detect early or raise awareness of cancer, such as the National Breast and Cervical Cancer Early Detection Program. Drug prices stay on health_drug_prices and insurance coverage on the healthcare keys.
+      // POLARITY: 'support' = fund, extend or widen cancer screening and early-detection programs. 'oppose' = cut, end or narrow them. No `lean`.
+      cancer_screening: { label: '🎗 Cancer Screening & Early Detection', chip: 'Fund and widen cancer screening, early detection and awareness programs', cat: 'health', stanceKeys: [], keywords: ['cancer','cancer screening','early detection','breast cancer','cervical cancer','mammogram','early act','screens for cancer'] },
       // More keys pass, batch 3 (Dec 2026); keys only, no position seeded.
       // SCOPE (pandemic_preparedness): preparing for the next pandemic — stockpiles, disease monitoring, vaccine research
       // funding and early warning. A separate key: vaccine rules and mandates stay on
@@ -2038,7 +2054,7 @@
         keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas','border_wall','sanctuary_cities','e_verify','immigrant_benefits'] },
       { key: 'healthcare', label: '🏥 Healthcare Costs & Access',
         blurb: 'Coverage, premiums, drug prices, rural care, mental health, senior benefits, and the rules on tobacco and nicotine products.',
-        keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness','pesticide_rules','food_drug_safety'] },
+        keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness','pesticide_rules','food_drug_safety','disability_services','cancer_screening'] },
       { key: 'spending_debt_waste', label: '🧾 Government Spending, Debt & Waste',
         blurb: 'Federal spending, the national debt, balanced budgets, rooting out waste, and the case for funding public services instead.',
         keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness','debt_ceiling','snap_benefits','postal_service','federal_workforce_cuts','estate_tax','corporate_tax_rate','irs_funding','government_shutdowns','doge'] },
@@ -2050,7 +2066,7 @@
         keys: ['gun_rights','gun_balance','gun_safety'] },
       { key: 'climate_energy', label: '🌱 Climate, Energy & Land',
         blurb: 'Climate action, clean and domestic energy, water, disaster resilience, who owns and may use the public estate, and what a government may do to a parcel its owner holds.',
-        keys: ['climate_action','enviro_energy','enviro_balance','lands_energy','lands_preserve','lands_keep_public','lands_balance','lands_local','property_rights','datacenter_growth','datacenter_water','datacenter_power','disaster_resilience','water','great_salt_lake','water_storage','energy_production','permitting_reform','tribal_consultation','mine_cleanup','nuclear_power','nuclear_waste_storage','ev_mandates','offshore_drilling','building_appliance_efficiency'] },
+        keys: ['climate_action','enviro_energy','enviro_balance','lands_energy','lands_preserve','lands_keep_public','lands_balance','lands_local','property_rights','datacenter_growth','datacenter_water','datacenter_power','disaster_resilience','water','great_salt_lake','water_storage','energy_production','permitting_reform','tribal_consultation','mine_cleanup','nuclear_power','nuclear_waste_storage','ev_mandates','offshore_drilling','building_appliance_efficiency','tribal_water_rights','illegal_fishing'] },
       { key: 'crime_safety', label: '👮 Crime & Public Safety',
         blurb: 'Policing, violent crime, sentencing and justice reform, and public safety.',
         keys: ['back_police','justice_balance','justice_reform','cannabis_reform','tough_on_crime','death_penalty','police_reform','bail_reform','civil_asset_forfeiture','private_prisons'] },
