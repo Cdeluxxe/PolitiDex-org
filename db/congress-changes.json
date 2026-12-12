@@ -16250,6 +16250,34 @@
  ],
  "status": [
   {
+   "date": "2026-12-05",
+   "key": "119|H.R. 1145",
+   "sitting": "119",
+   "number": "H.R. 1145",
+   "title": "Nobody Elected Elon Musk Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1145"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 3026",
+   "sitting": "119",
+   "number": "H.R. 3026",
+   "title": "Protecting America's Cybersecurity Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3026"
+  },
+  {
    "date": "2026-12-11",
    "key": "119|H.R. 11235",
    "sitting": "119",
