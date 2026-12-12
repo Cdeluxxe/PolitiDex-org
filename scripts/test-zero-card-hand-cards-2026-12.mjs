@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+// ────────────────────────────────────────────────────────────────────────
+// test-zero-card-hand-cards-2026-12.mjs — hand-built stated-position cards for the
+// four focus-list people who had no card of any kind (Dec 2026): Vivek Ramaswamy,
+// David Jolly, John E. Sununu and Victoria Broderick.
+//
+// Each card is the person's own published position (their campaign page, or a
+// public-radio interview transcript for Sununu), in quotation marks, marked
+// claim:'campaign' (a stated position, not a vote). Nothing is inferred from party,
+// and no card carries a party label.
+//
+// WHAT THIS PROVES:
+//   1. THE SET: each of the four is on the roster and holds the expected number of cards.
+//   2. EACH CARD: a real issue key, issueStance equal to pos, a quoted phrase in the text,
+//      claim:'campaign', a "Campaign claim, not a vote" detail, and an https source on the
+//      host the record names (the person's own site, the Internet Archive copy of it, or the
+//      public-radio transcript).
+//   3. NO PARTY LABELS in any card text, topic or detail.
+//   4. THE SHARE FILE (db/share-stances.json) carries every card, same side, keyed
+//      '<rosterId>|<issueKey>'.
+//   5. NOTHING ELSE MOVED: every other person's stance entries are byte-identical to origin/main.
+//
+//   node scripts/test-zero-card-hand-cards-2026-12.mjs
+// ────────────────────────────────────────────────────────────────────────
+import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const R = (f) => readFileSync(join(ROOT, f), "utf8");
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ✗ " + m); } };
+const load = (code) => { const w = {}; w.window = w; vm.runInNewContext(code, w); return w.ISSUE_STANCE_DATA || {}; };
+
+const SET = {
+  vivek_ramaswamy: { n: 10, hosts: ["vivekforohio.com"] },
+  david_jolly: { n: 4, hosts: ["davidjolly.com"] },
+  john_sununu: { n: 8, hosts: ["web.archive.org", "www.nhpr.org"] },
+  victoria_broderick: { n: 5, hosts: ["www.victoria4tennessee.org"] },
+};
+const PARTY = /\b(democrat\w*|republican\w*|gop|bipartisan|nonpartisan|party|partisan)\b/i;
+
+const S = load(R("politician-stances.js"));
+const KEYS = new Set(JSON.parse(R("db/issue-keys.json")).keys);
+const CMP = R("cmp-data.js");
+const SHARE = JSON.parse(R("db/share-stances.json")).stances;
+
+console.log("── 1. the set");
+for (const [pid, spec] of Object.entries(SET)) {
+  ok(CMP.includes('"' + pid + '": {'), pid + ": on the roster");
+  ok((S[pid] || []).length === spec.n, pid + ": holds " + spec.n + " cards (" + (S[pid] || []).length + ")");
+}
+
+console.log("── 2. each card / 3. no party labels / 4. share file");
+for (const [pid, spec] of Object.entries(SET)) {
+  for (const c of S[pid] || []) {
+    const id = pid + "|" + c.issueKey;
+    ok(KEYS.has(c.issueKey), id + ": real issue key");
+    ok(c.issueStance === c.pos && ["support", "oppose", "mixed"].includes(c.pos), id + ": issueStance equals pos");
+    ok(c.claim === "campaign", id + ": marked a campaign claim");
+    ok(/"[^"]{8,}"/.test(c.text), id + ": text quotes the person's own words");
+    ok(/^Campaign claim, not a vote — /.test(c.detail || ""), id + ": detail says it is a claim, not a vote");
+    let host = ""; try { const u = new URL(c.source.url); host = u.hostname; ok(u.protocol === "https:", id + ": https source"); } catch { ok(false, id + ": source url parses"); }
+    ok(spec.hosts.includes(host), id + ": source host " + host + " is one the record names");
+    ok(!PARTY.test(c.text + " " + c.topic + " " + (c.detail || "") + " " + c.source.label), id + ": no party label");
+    const sh = SHARE[id];
+    ok(sh && sh.w === c.pos, id + ": in the share file on the same side");
+  }
+}
+ok(!/wikipedia|ballotpedia|iamformamdani/i.test(JSON.stringify(SET.john_sununu) + JSON.stringify((S.john_sununu || []).map((c) => c.source))), "no reference-page or supporter-site sources");
+
+console.log("── 5. nothing else moved");
+let base = null;
+try { base = execFileSync("git", ["show", "origin/main:politician-stances.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }); } catch { /* no origin/main in this checkout */ }
+if (base) {
+  const B = load(base);
+  const mine = new Set(Object.keys(SET));
+  const baseKeys = Object.keys(B);
+  ok(baseKeys.every((k) => JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
+  ok(Object.keys(S).filter((k) => !(k in B)).every((k) => mine.has(k)), "the only new people are the four named here");
+} else console.log("  (origin/main not available; skipped)");
+
+console.log(pass + " passed, " + fail + " failed");
+process.exit(fail ? 1 : 0);
