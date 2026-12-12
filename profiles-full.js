@@ -3603,7 +3603,7 @@
     { to: 'pdxsec-activity',        ico: '🕑', name: 'Activity',       what: 'what is on file and when' },
     { to: 'pdxsec-wordaction',      ico: '⚖️', name: 'Word vs Action', what: 'do their votes match their words?' },
     { to: 'pdxsec-stated',          ico: '🎯', name: 'Positions',      what: 'what they say they stand for' },
-    { to: 'pdxsec-stancetree',      ico: '🌳', name: 'By topic',       what: 'where they land, issue by issue' },
+    { to: 'pdxsec-stancetree',      ico: '🌳', name: 'By topic',       what: 'stated positions plus the formal record, by topic' },
     { to: 'pdxsec-evidence',        ico: '🧩', name: 'Evidence',       what: 'the sources behind it' },
     { to: 'pdxsec-official-record', ico: '🏛️', name: 'Record',         what: 'what they actually did' },
     { to: 'pdxsec-voting',          ico: '🗳️', name: 'All votes',      what: 'every vote on file' },
@@ -3715,6 +3715,12 @@
       var pill = byTo[g.to];
       if (pill && pill === votesPill && g.to !== 'pdxsec-voting') pill = null;
       var hit = fromPill(pill);
+      // By topic: the description line is the chip's own note (the stated /
+      // record-only split), read back off the pill so the board mirrors it.
+      if (g.to === 'pdxsec-stancetree' && pill && hit) {
+        var tn = pill.getAttribute('data-pdxnav-note');
+        if (tn) hit.what = tn;
+      }
       if (g.to === 'pdxsec-wordaction') {
         var cb = mc.querySelector('.profile-meta .pdxwa-cbadge');
         var cbt = _pdxHyText(cb);
@@ -4078,7 +4084,7 @@
             }
           }
         });
-        mo.observe(heroEl, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['data-pdxnav-pending', 'disabled', 'style'] });
+        mo.observe(heroEl, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['data-pdxnav-pending', 'data-pdxnav-note', 'disabled', 'style'] });
         // Sections mounted after first paint (Bills, Money) can add tiles too.
         setTimeout(function () { try { if (panel.isConnected) paint(); } catch (e) {} }, 2500);
         setTimeout(function () { try { if (panel.isConnected) paint(); } catch (e) {} }, 9000);
@@ -4376,6 +4382,31 @@
         }
       }
     } catch (e) {}
+    /* The By topic note, in plain words: how the tree's issues split between
+       issues with a stated position on file and issues that are on the tree only
+       because of the formal record (votes or actions). Read off the tree's own
+       leaves (PDXStanceTree.leaves). The split is used only when it adds up
+       to the chip's figure and its stated half equals the "N Stated" figure the
+       Positions chip prints; otherwise the note says what the number is without
+       numbers of its own, so no two figures on the page can disagree. */
+    function _pdxTopicsNote(id, trN) {
+      var plain = 'stated positions plus issues known only from the formal record, grouped by topic';
+      try {
+        var TR2 = window.PDXStanceTree;
+        if (!TR2 || typeof TR2.leaves !== 'function') return plain;
+        var ls = TR2.leaves(id) || [], statedN = 0;
+        ls.forEach(function (lf) { if (lf && lf.said && lf.said.stated) statedN++; });
+        var sp = { total: ls.length, stated: statedN, recordOnly: ls.length - statedN };
+        if (!sp || sp.total !== trN || sp.stated + sp.recordOnly !== sp.total) return plain;
+        if (counts && typeof counts.stated === 'number' && counts.stated !== sp.stated) return plain;
+        if (sp.stated > 0 && sp.recordOnly > 0) {
+          return sp.stated + ' stated + ' + sp.recordOnly + ' from the record only';
+        }
+        if (sp.stated > 0) return 'all ' + sp.stated + ' with a stated position';
+        if (sp.recordOnly > 0) return 'all ' + sp.recordOnly + ' from the record only, none stated';
+      } catch (e) {}
+      return plain;
+    }
     // 🌳 By topic — the browse gateway, and the widest door on the profile. The
     // figure is the number of issues the tree actually lists for this person, taken
     // from the tree's own leaf count rather than counted a second time here.
@@ -4385,7 +4416,7 @@
         var trN = TR.count(id) || 0;
         if (trN > 0) {
           out.topics = { value: trN + ' issue' + (trN === 1 ? '' : 's'), color: '#8fe0a8',
-            pending: false, note: 'every issue we track for them, grouped by topic: stated positions plus issues with only a voting record' };
+            pending: false, note: _pdxTopicsNote(id, trN) };
         }
       }
     } catch (e) {}
@@ -4677,6 +4708,7 @@
       try { val.style.color = c.color; } catch (e2) {}
       btn.setAttribute('aria-label',
         window._pdxNavChipAria(btn.getAttribute('data-pdxnav-label') || '', c.value, c.note));
+      if (btn.getAttribute('data-pdxnav-live') === 'topics' && c.note) btn.setAttribute('data-pdxnav-note', c.note);
       if (c.pending) btn.setAttribute('data-pdxnav-pending', '1');
       else btn.removeAttribute('data-pdxnav-pending');
     }
@@ -6029,6 +6061,7 @@
               // reading rather than looking like a settled figure.
               return '<button type="button" class="pdx-pnav-pill" data-target="' + n.target + '" ' +
                 (n.live ? 'data-pdxnav-live="' + n.live + '" data-pdxnav-label="' + n.label + '" ' : '') +
+                (n.live === 'topics' && n.note ? 'data-pdxnav-note="' + _pdxHyEsc(n.note) + '" ' : '') +
                 (n.pending ? 'data-pdxnav-pending="1" ' : '') +
                 'aria-label="' + window._pdxNavChipAria(n.label, n.value, n.note) + '" ' +
                 'onclick="window._pdxNavJump && window._pdxNavJump(\'' + n.target + '\', this)">' +
