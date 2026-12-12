@@ -18,7 +18,7 @@
   "groupBBelowCutoff": 225,
   "houseRankingMembers": 21,
   "T": 5,
-  "groupBHandAdded": 5
+  "groupBHandAdded": 13
  },
  "groups": {
   "A": {
@@ -2494,6 +2494,62 @@
      "office": "U.S. Secretary of State",
      "state": "Florida",
      "why": "hand_added_2026-12-11_audit"
+    },
+    {
+     "pid": "mark_lamb",
+     "name": "Mark Lamb",
+     "office": "U.S. House Candidate (AZ-5)",
+     "state": "Arizona",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "ben_mcadams",
+     "name": "Ben McAdams",
+     "office": "U.S. House Candidate (UT-1)",
+     "state": "Utah",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "mike_mazzei",
+     "name": "Mike Mazzei",
+     "office": "Governor Candidate",
+     "state": "Oklahoma",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "frederick_haynes",
+     "name": "Frederick D. Haynes III",
+     "office": "U.S. House Candidate (TX-30)",
+     "state": "Texas",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "tanya_miller",
+     "name": "Tanya Miller",
+     "office": "Attorney General Candidate",
+     "state": "Georgia",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "eli_savit",
+     "name": "Eli Savit",
+     "office": "Attorney General Candidate",
+     "state": "Michigan",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "joanna_mendoza",
+     "name": "JoAnna Mendoza",
+     "office": "U.S. House Candidate (AZ-6)",
+     "state": "Arizona",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "jasmine_clark",
+     "name": "Jasmine Clark",
+     "office": "U.S. House Candidate (GA-13)",
+     "state": "Georgia",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
     }
    ]
   },
@@ -2660,6 +2716,10 @@
  },
  "groupBHandAdded": {
   "date": "2026-12-11",
-  "note": "Added by hand after the overnight coverage audit. Donald Trump was skipped by the picker because his office text \"45th & 47th President\" read as a past-tense title (fixed in scripts/pick-priority-people.mjs: a multi-term title is current when any term is the sitting presidency, 47). Marco Rubio (Secretary of State, official page state.gov/biographies/marco-rubio/) was left out because he still has a Senate entry in db/vr-member-map.json (serving119 false); the picker now only counts members serving in the 119th as having a record. Neither has pageviews recorded here; they sit after the ranked 100."
+  "note": "Added by hand after the overnight coverage audit. Donald Trump was skipped by the picker because his office text \"45th & 47th President\" read as a past-tense title (fixed in scripts/pick-priority-people.mjs: a multi-term title is current when any term is the sitting presidency, 47). Marco Rubio (Secretary of State, official page state.gov/biographies/marco-rubio/) was left out because he still has a Senate entry in db/vr-member-map.json (serving119 false); the picker now only counts members serving in the 119th as having a record. Neither has pageviews recorded here; they sit after the ranked 100.",
+  "batch4": {
+   "date": "2026-12-12",
+   "note": "Zero-card batch 4, added by hand at Colt's request. Eight people who won on Nov. 3, 2026, ranked just below the Group B cutoff, had zero stance cards and no source page: Mark Lamb (AZ-5), Ben McAdams (UT-1), Mike Mazzei (Oklahoma governor-elect), Frederick D. Haynes III (TX-30), Tanya Miller (Georgia attorney general), Eli Savit (Michigan attorney general), JoAnna Mendoza (AZ-6) and Jasmine Clark (GA-13). Their campaign pages are in FOCUS_LIST_SOURCES_BATCH4. The office text is copied from db/share-index.json as it stands; it still reads Candidate because the roster has not been updated for the election. They sit after Trump and Rubio."
+  }
  }
 }
