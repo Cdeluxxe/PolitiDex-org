@@ -1725,6 +1725,38 @@
           "isPrimary": false,
           "supportMeaning": "yea_opposes",
           "rationale": "The act's new spending was only partially offset; a yea increases the deficit. Weighted low for the same reason as the climate slice — it is a consequence, not the stated purpose."
+        },
+        {
+          "issueKey": "mine_cleanup",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. D, Secs. 40701, 40704. Sec. 40701 authorizes $11,293,000,000 for the Abandoned Mine Reclamation Fund, and Sec. 40704 sets up a program to inventory, assess and reclaim abandoned hardrock mines. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr3684enr/html/BILLS-117hr3684enr.htm"
+        },
+        {
+          "issueKey": "nuclear_power",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. D, Sec. 40323. Sec. 40323 creates a civil nuclear credit program that pays certified nuclear reactors in competitive power markets to keep running. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr3684enr/html/BILLS-117hr3684enr.htm"
+        },
+        {
+          "issueKey": "cybersecurity",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. G, Sec. 70612. Sec. 70612 creates a State and Local Cybersecurity Grant Program under the Homeland Security Act to help state and local governments defend against cyber threats. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr3684enr/html/BILLS-117hr3684enr.htm"
+        },
+        {
+          "issueKey": "water_storage",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. D, Secs. 40901, 40902. Sec. 40901 authorizes $1,150,000,000 for water storage, groundwater storage and conveyance projects for fiscal years 2022 through 2026, and Sec. 40902 sets the rules for which projects can be funded. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr3684enr/html/BILLS-117hr3684enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr3684.xml"
@@ -1770,6 +1802,22 @@
           "supportMeaning": "yea_supports",
           "rationale": "Division A, the CHIPS Act of 2022 (Public Law 117-167), funds semiconductor manufacturing incentives (Secs. 102 and 103) and creates an advanced manufacturing investment tax credit (Sec. 107). Those subsidies and credits are this key's subject, so a yea votes for them. Weighted 100, the weight its tech_innovation row already carries.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ167/html/PLAW-117publ167.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 103; Div. B, Sec. 10632. Sec. 103 requires each CHIPS award recipient to agree not to expand chip making in a foreign country of concern, such as China, and adds an expansion clawback; Sec. 10632 makes federal research agencies bar staff on research awards from joining malign foreign talent recruitment programs. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr4346enr/html/BILLS-117hr4346enr.htm"
+        },
+        {
+          "issueKey": "nuclear_power",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. B, Sec. 10781. Sec. 10781 creates a Department of Energy program to research, develop and demonstrate advanced nuclear reactor technologies. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr4346enr/html/BILLS-117hr4346enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr4346.xml"
@@ -2103,6 +2151,38 @@
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 6610, the Blocking Deadly Fentanyl Imports Act, amends section 481(e) of the Foreign Assistance Act of 1961 (22 U.S.C. 2291(e)) to add a majors-list category for a country that is a significant source of illicit synthetic opioids significantly affecting the United States, and amends 22 U.S.C. 2291h(a) with a new paragraph (10) requiring the International Narcotics Control Strategy Report to identify the most significant source countries for illicit fentanyl and describe how far each is cooperating. A yea enacts that listing authority and that reporting duty. Weighted 25, the floor of this record: one section working through a designation criterion and a report, against the four-section BUST Fentanyl Act subtitle that carries the same key on S. 1071 at 40.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117s1605enr/html/BILLS-117s1605enr.htm"
+        },
+        {
+          "issueKey": "ukraine_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1232. Sec. 1232 extends the Ukraine Security Assistance Initiative into fiscal year 2022 and authorizes $300,000,000 for it. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117s1605enr/html/BILLS-117s1605enr.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1246, 1247. Sec. 1246 states the sense of Congress backing defense ties with Taiwan under the Taiwan Relations Act and the Six Assurances, and Sec. 1247 makes it U.S. policy to keep the ability to resist a takeover of Taiwan by force. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117s1605enr/html/BILLS-117s1605enr.htm"
+        },
+        {
+          "issueKey": "military_pay_families",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 601, 621. Sec. 601 creates a basic needs allowance for low-income members on active service, and Sec. 621 gives covered members up to 12 weeks of parental leave. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117s1605enr/html/BILLS-117s1605enr.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. B, Sec. 2816. Sec. 2816 requires safety inspections of military child development centers and steps to make more child care available for the children of military personnel. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117s1605enr/html/BILLS-117s1605enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/s/BILLSTATUS-117s1605.xml"
@@ -2119,6 +2199,46 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Annual defense authorization. Mapped on the enacted content only; the sole House roll BILLSTATUS attaches to this vehicle (roll 253/2022) is the suspension vote on the rivers-and-harbors bill the NDAA text later replaced, so no House margin is claimed for it."
+        },
+        {
+          "issueKey": "medical_freedom",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 525. Sec. 525 requires the Defense Secretary to rescind, within 30 days, the mandate that members of the Armed Forces be vaccinated against COVID-19. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr7776enr/html/BILLS-117hr7776enr.htm"
+        },
+        {
+          "issueKey": "ukraine_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1241. Sec. 1241 rewrites the Ukraine Security Assistance Initiative so its funds can give security aid, training, equipment and intelligence support to Ukraines military and other forces under its government, including aircraft. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr7776enr/html/BILLS-117hr7776enr.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. E, Secs. 5502, 5505. Sec. 5502 sets up a program to modernize Taiwans security capabilities against aggression by the Peoples Republic of China, including a regional stockpile of up to $100,000,000 a year, and Sec. 5505 adds drawdown authority to send Taiwan defense items. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr7776enr/html/BILLS-117hr7776enr.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 642; Div. B, Sec. 2871. Sec. 642 lets the Defense Department give military child care employees a parent fee discount, and Sec. 2871 sets aside facility funds to improve child development centers. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr7776enr/html/BILLS-117hr7776enr.htm"
+        },
+        {
+          "issueKey": "israel_military_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1659. Sec. 1659 makes up to $80,000,000 of fiscal year 2023 Missile Defense Agency funds available to Israel to buy Iron Dome components, along with co-development and co-production of Israeli cooperative missile defense programs. This is the enacted text. Batch 5 section mapping (Dec 2026); weight 20, the lowest weight this bills other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr7776enr/html/BILLS-117hr7776enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr7776.xml"
