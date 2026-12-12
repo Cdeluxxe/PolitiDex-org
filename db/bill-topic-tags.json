@@ -5,6 +5,10 @@
       {
         "k": "ukraine_policy",
         "why": "Sec. 1252 asks for a report on Russia targeting religious sites in Ukraine. A report with no aid and no clear side, so tagged only."
+      },
+      {
+        "k": "datacenter_growth",
+        "why": "Sec. 242 starts a Defense Department program to build and test highly secure AI data centers, and Sec. 2825 bars covered-nation equipment in data facilities on leased Defense land. Both are about security and defense use, not whether to welcome or limit data center investment, so tagged only."
       }
     ],
     "119|H.R. 7757": [
@@ -87,6 +91,18 @@
       {
         "k": "doge",
         "why": "Sec. 3 bars funds for DOGE employees working at the Cybersecurity and Infrastructure Security Agency. It limits where DOGE staff may work at one agency; it does not defund or end DOGE, so tagged only."
+      }
+    ],
+    "119|H.R. 3838": [
+      {
+        "k": "datacenter_power",
+        "why": "Sec. 318(c)(2) and (d)(1)(D) ask the Navy only to evaluate co-locating data centers with small reactors on Navy sites and to analyze nuclear power for data center demand. A study with no side, so tagged only."
+      }
+    ],
+    "2026GS|S.B. 318": [
+      {
+        "k": "datacenter_growth",
+        "why": "Secs. 1 and 2 (10-8-95, 17-60-509) bar cities and counties from signing nondisclosure agreements with prospective data centers of 20 megawatts or more and require public posting. It is about openness in siting deals and says nothing for or against welcoming the investment, so tagged only."
       }
     ]
   }

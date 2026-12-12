@@ -7787,6 +7787,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"A bill to establish a National Workforce Transition Board to support training and education activities for workers, in response to the adoption of artificial intelligence and emerging technology, and for other purposes.\" The introduced text in Sec. 2 replaces title III of the Workforce Innovation and Opportunity Act with \"Workforce Transition,\" whose purpose is to help workers navigate \"labor market transitions caused by increasing adoption of artificial intelligence\". A yea adds worker help for AI job loss.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5055is/html/BILLS-119s5055is.htm"
+        },
+        {
+          "issueKey": "datacenter_growth",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text, Sec. 3 adds a new exclusion in Internal Revenue Code Sec. 168(k)(9) so that property used in an AI data center (at least 20 percent used for AI) gets no bonus depreciation, and the added revenue goes to the National Workforce Transition Fund. Taking away a tax incentive cuts against welcoming data center investment, the same way H.B. 507 scored its bar on local incentives, so a yea is scored Opposes. Close call for Colt's OK: the bill never says to block data centers, and its main purpose is worker transition.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5055is/html/BILLS-119s5055is.htm"
         }
       ]
     },
@@ -12284,6 +12292,165 @@
           "supportMeaning": "yea_supports",
           "rationale": "Div. B, Title VII, Sec. 781 of the enrolled act: the acceptable market name of any engineered animal approved before February 19, 2019 (the genetically engineered salmon) must include the words genetically engineered before the existing market name. A yea enacts that labeling rule, so it is scored Supports. Weight 20: one provision inside a large appropriations act.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr4366enr/html/BILLS-118hr4366enr.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9825",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9825",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "weight": 80,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 3(a)(1): each data center operator must send its state a yearly report, for every data center of 25 megawatts or more, with monthly energy use, monthly water use and its source, and 5-year projections that include ways to cut both. Making data centers account for the water they draw is this key's protective position, so a yea is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9825ih/html/BILLS-119hr9825ih.htm"
+        },
+        {
+          "issueKey": "datacenter_power",
+          "weight": 50,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 3(a)(1): the same yearly state report must give monthly energy use and, for a data center that makes its own power on site, how it makes it. This is reporting only; it does not make data centers pay grid costs. Scored Supports at a low weight as a guardrail on the power side (close call).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9825ih/html/BILLS-119hr9825ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4213",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4213",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "weight": 80,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 3(a)(1): each data center operator must send its state a yearly report, for every data center of 25 megawatts or more, with monthly energy use, monthly water use and its source, and 5-year projections that include ways to cut both. Making data centers account for the water they draw is this key's protective position, so a yea is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4213is/html/BILLS-119s4213is.htm"
+        },
+        {
+          "issueKey": "datacenter_power",
+          "weight": 50,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 3(a)(1): the same yearly state report must give monthly energy use and, for a data center that makes its own power on site, how it makes it. This is reporting only; it does not make data centers pay grid costs. Scored Supports at a low weight as a guardrail on the power side (close call).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4213is/html/BILLS-119s4213is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10139",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10139",
+      "issues": [
+        {
+          "issueKey": "datacenter_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(b)(3): protected ratepayers have the right not to subsidize a covered data center; the company must pay all project-driven costs, sign a binding cost-recovery agreement and post financial security before construction, and no cost may be shifted through rates, riders or surcharges. This is the key's \"pay their own way\" position, so a yea is scored Supports. Read through Sec. 2(b)(7); enforcement text after that was not reviewed.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10139ih/html/BILLS-119hr10139ih.htm"
+        },
+        {
+          "issueKey": "datacenter_water",
+          "weight": 90,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(b)(4) and (5): before a final water-service commitment an independent assessment must confirm enough water remains for households, farms and businesses, including in a drought; a data center gets no priority over homes, hospitals or schools in a water emergency; and it may not draw from an overdrawn aquifer without an assessment showing no further harm. This is the key's protective position, so a yea is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10139ih/html/BILLS-119hr10139ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10322",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10322",
+      "issues": [
+        {
+          "issueKey": "datacenter_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2: adds a federal standard to PURPA Sec. 111(d) that a rate for a large-load customer (a non-residential customer of 100 megawatts or more at one site) must recover the full incremental cost of generation, transmission or distribution upgrades built to serve it, including if it cancels, and requires the customer to cover those costs up front. Sec. 3 withholds highway funds from states that do not act. This keeps those costs off other customers, so a yea is scored Supports. Close call: the text says \"large-load customer,\" not \"data center,\" though the title names data centers.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10322ih/html/BILLS-119hr10322ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5028",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5028",
+      "issues": [
+        {
+          "issueKey": "datacenter_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2: adds a federal standard to PURPA Sec. 111(d) that a rate for a large-load customer (100 megawatts or more, using power mainly for data storage and computing) must recover the full incremental cost of upgrades built to serve it, including if it cancels, and that the utility must get financial assurances before building. This keeps those costs off other customers, so a yea is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5028is/html/BILLS-119s5028is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5640",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5640",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(b): every 3 months EPA must publish a report on water used by data centers of 50 megawatts or more, how they reuse it, and effects on local water supply, service and rates. A public accounting of data center water use is this key's protective position, so a yea is scored Supports. Reports only, so the weight is moderate.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5640is/html/BILLS-119s5640is.htm"
+        },
+        {
+          "issueKey": "datacenter_power",
+          "weight": 40,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(c): the Energy Information Administration must collect and publish twice a year each data center's energy use, grid buildout for data centers, and effects on household energy bills. Reporting only, so scored Supports at a low weight (close call).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5640is/html/BILLS-119s5640is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9019",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9019",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "weight": 40,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 3: the Energy Secretary must report to Congress each year on water that covered data centers draw from public water systems, including reuse. Covered data centers are projects under Executive Order 14318. A report to Congress with no limit on use, so scored Supports at a low weight (close call).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9019ih/html/BILLS-119hr9019ih.htm"
+        },
+        {
+          "issueKey": "datacenter_power",
+          "weight": 30,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 3(2)-(4): the same yearly report must say how many covered data centers make all their own power and what grid connection cost and who paid it. A report only, so scored Supports at a low weight (close call).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9019ih/html/BILLS-119hr9019ih.htm"
         }
       ]
     }
