@@ -263,6 +263,12 @@
      "d": "s"
     },
     {
+     "i": "Voter ID & Election Integrity",
+     "k": "voter_id",
+     "l": "Would have required federal preclearance before covered places could adopt stricter voter ID rules; the House passed it 219-212.",
+     "d": "o"
+    },
+    {
      "i": "Whose Rule Governs: State or Federal",
      "k": "states_federal_power",
      "l": "Would have restored Voting Rights Act preclearance and barred states from new covered practices until cleared; the House passed it 219-212."
@@ -1020,6 +1026,12 @@
      "i": "Stronger Gun Safety Laws",
      "k": "gun_safety",
      "l": "Would have enacted an Assault Weapons Ban; the House passed it 217-213.",
+     "d": "s"
+    },
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Would have let federal crime-fighting grants pay for buy-backs of banned weapons and magazines; the House passed it 217-213.",
      "d": "s"
     }
    ],
@@ -18149,9 +18161,38 @@
    "t": "To amend the Federal Water Pollution Control Act with respect to water quality standards, certifications, general permits, and the terms of permits, and for other purposes.",
    "m": [
     {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Would drop Clean Water Act permits for farm stormwater runoff and for approved pesticide uses; the House passed it 221-205.",
+     "d": "s"
+    },
+    {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag",
+     "l": "Would spare farms from needing Clean Water Act permits for rain runoff from their fields; the House passed it 221-205.",
+     "d": "s"
+    },
+    {
      "i": "Faster Permits & Reviews",
      "k": "permitting_reform",
      "l": "Would narrow state water-quality certification for projects and widen general permits; the House passed it 221-205.",
+     "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
+     "l": "Would drop the Clean Water Act permit for spraying approved pesticides into or near waters; the House passed it 221-205.",
+     "d": "o"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Would take streams that flow only after rain and some farmland out of the Clean Water Act's protected waters; the House passed it 221-205.",
+     "d": "o"
+    },
+    {
+     "i": "Water Storage & Infrastructure",
+     "k": "water_storage",
      "d": "s"
     }
    ],
@@ -29321,6 +29362,17 @@
      "i": "Proof of Citizenship to Register",
      "k": "proof_of_citizenship",
      "d": "s"
+    },
+    {
+     "i": "Vote by Mail",
+     "k": "mail_voting",
+     "d": "o"
+    },
+    {
+     "i": "Voter ID & Election Integrity",
+     "k": "voter_id",
+     "l": "Would require voters to show photo ID to get a ballot in person in federal elections; the House passed it 218-213.",
+     "d": "s"
     }
    ],
    "st": "passed_both",
@@ -33505,6 +33557,11 @@
      "d": "s"
     },
     {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "d": "s"
+    },
+    {
      "i": "Practical Stewardship",
      "k": "enviro_balance"
     },
@@ -33896,9 +33953,21 @@
       "q": "``(ii) Inclusion.--The term `prescribed fire' includes cultural burning activities, as determined by an Indian tribe.''; (B) in paragraph (2), by striking subparagraph (B) and inserting the following: ``(B) Revision of regulations.-- ``(i) Proposed revisions.--Not later than 270 days after the date",
       "w": "Chip: \"Prepare for wildfires.\" Sec. 1601 (substitute only) makes prescribed fire, including Tribal cultural burning, an exceptional event for air-quality data, easing fuel-reduction burns. It is one section.",
       "u": "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm"
+     },
+     {
+      "k": "nuclear_power",
+      "i": "Nuclear Power",
+      "d": "yea_supports",
+      "r": [
+       "Div. A, Title V, Secs. 1501-1504 (substitute only)"
+      ],
+      "qr": "Div. A, Title V, Secs. 1501-1504 (substitute only)",
+      "q": "``(ii) The Commission may, in the absence of a request for a hearing by any person whose interest may be affected, issue a construction permit, an operating license, a combined construction permit and operating license, an amendment to a construction permit, an amendment to an operating license, or",
+      "w": "Chip: \"Build more nuclear power plants, including new small reactors.\" In the substitute, Sec. 1501 lets the NRC issue a reactor construction permit, operating license or combined license without a hearing when no one whose interest may be affected asks for one, and Sec. 1502 lets a uranium enrichment facility be built before its license is issued, on the same terms as other fuel cycle facilities. Both ease the licensing path for nuclear facilities. Sec. 1503 exempts nuclear authorizations from the Act's new environmental review deadlines, so the faster-review case rests on 1501 and 1502. Added Dec 11, 2026 with the owner's OK; carried into the Voting Record by migration 20270101001019.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm"
      }
     ],
-    "cn": "15 keys mapped in 18 rows, 15 considered and declined. Three keys are split under splitMappingRule: tribal_consultation (added to the register 2026-11-19, listed as a vocabulary gap in the first pass) into a yea_supports row (Secs. 2212, 2301 definition, 2302) and a yea_opposes row (Sec. 2301 adverse-effect standard and program suspension); property_rights, first declined as running both ways, into a yea_opposes row (Sec. 2101 transmission permits and the 216(e) condemnation changes) and a yea_supports row (Sec. 2211 drilling permits on non-federal land); mine_cleanup (added to the register 2026-11-20) into a yea_supports row (Sec. 2215(d) Abandoned Hardrock Mine Fund) and a yea_opposes row (Sec. 2215 unlimited mill sites for waste rock and tailings).",
+    "cn": "16 keys mapped in 19 rows, 15 considered and declined. Three keys are split under splitMappingRule: tribal_consultation (added to the register 2026-11-19, listed as a vocabulary gap in the first pass) into a yea_supports row (Secs. 2212, 2301 definition, 2302) and a yea_opposes row (Sec. 2301 adverse-effect standard and program suspension); property_rights, first declined as running both ways, into a yea_opposes row (Sec. 2101 transmission permits and the 216(e) condemnation changes) and a yea_supports row (Sec. 2211 drilling permits on non-federal land); mine_cleanup (added to the register 2026-11-20) into a yea_supports row (Sec. 2215(d) Abandoned Hardrock Mine Fund) and a yea_opposes row (Sec. 2215 unlimited mill sites for waste rock and tailings). nuclear_power (yea_supports, Div. A Title V Secs. 1501-1502, substitute only) was added on 2026-12-11 with the owner's OK and is carried into the Voting Record by migration 20270101001019.",
     "eq": "Every mapping row is equal. Rows carry no weight, no primary label and no rank, and their order is not a ranking. Each row records a key, a direction, the sections it rests on, a quote and a rationale.",
     "a": [
      "BAAJA",
@@ -33945,6 +34014,9 @@
       "Limits hydropower license conditions to those reasonably related to a project's effects, eases approval of small changes, and creates a license path for micro hydrokinetic projects up to 5 MW.",
       "Bars Interior from requiring a federal drilling permit for wells on non-federal land where the federal government owns under half the minerals in the unit, with State and Tribal rules still applying.",
       "Bars agencies from revoking, suspending or changing a permit that is in effect on or after September 16, 2026, except for court orders, violations, fraud, urgent new harms, or the holder's own request."
+     ],
+     "nuclear_power": [
+      "Lets the NRC issue reactor licenses without a hearing when no one asks for one, allows building uranium enrichment plants before licensing, and applies the new review deadlines to certain nuclear facilities."
      ],
      "disaster_resilience": [
       "Treats prescribed fires, including Tribal cultural burning, as \"exceptional events\" that EPA may leave out of air-quality compliance data (Senate substitute)."
