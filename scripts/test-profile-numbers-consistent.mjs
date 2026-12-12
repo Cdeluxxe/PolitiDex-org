@@ -101,7 +101,7 @@ for (const PID of ["massie", "khanna"]) {
   // ── the rail chips ──────────────────────────────────────────────────────
   const chips = win._pdxNavChips(PID, p);
   eq(num(/^(\d+) Stated$/, chips.positions && chips.positions.value), c.stated, `${PID}: 🎯 chip states the stated count`);
-  eq(num(/^(\d+) on file$/, chips.record && chips.record.value), c.onRecord, `${PID}: 🏛 Record chip states the on-file count`);
+  eq(num(/^(\d+) issues?$/, chips.record && chips.record.value), c.onRecord, `${PID}: 🏛 Record chip states the on-file count`);
   ok(String(chips.record.note).includes(`${c.tested} of ${c.scorable} tested`), `${PID}: Record chip note carries the one tested figure`);
   ok(String(chips.wordaction.note).includes(`tested on ${c.tested} of ${c.scorable}`), `${PID}: ⚖️ chip note carries the same tested figure`);
   if (chips.standout) {
@@ -157,7 +157,7 @@ section("trump · the executive lane's depth sentence counts the on-file issues"
   must(!!vol, "the executive volume sentence rendered nothing");
   eq(num(/across (\d+) issues?/, vol), c.onRecord, "the volume sentence's issues are the on-file issues");
   const chips = win._pdxNavChips(PID, p);
-  eq(num(/^(\d+) on file$/, chips.record && chips.record.value), c.onRecord, "trump: Record chip on file");
+  eq(num(/^(\d+) issues?$/, chips.record && chips.record.value), c.onRecord, "trump: Record chip on file");
   eq(num(/^(\d+) Stated$/, chips.positions && chips.positions.value), c.stated, "trump: 🎯 chip stated");
   const tree = text(win.PDXStanceTree.sectionHtml(PID, p));
   eq(num(/(\d+) with a formal record on file/, tree), c.onRecord, "trump: tree tally on file");

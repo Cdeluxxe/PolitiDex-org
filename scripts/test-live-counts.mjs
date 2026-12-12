@@ -184,9 +184,9 @@ section("1 · the chips are live, and they match the section they jump to");
   eq(chips.record.pending, false, "…and it is not pending once the record has arrived");
   // The Record chip states the ON-FILE figure; the one "tested" figure on the
   // profile is Direction Match's, and the chip's note carries it as such.
-  eq(chips.record.value, counts.onRecord + " on file",
+  eq(chips.record.value, counts.onRecord + " issue" + (counts.onRecord === 1 ? "" : "s"),
     "the Record chip's figure is the counts object's on-file count, not a second coverage read");
-  has(chips.record.note, counts.of.onRecord, "…and its accessible note names that figure's M");
+  has(chips.record.note, (counts.onRecord === 1 ? "has" : "have") + " a formal record on file", "…and its accessible note says the figure counts issues with a formal record on file");
   if (counts.scorable) {
     has(chips.record.note, counts.tested + " of " + counts.scorable + " tested by Direction Match",
       "…and carries the profile's one tested figure, not a second one");
@@ -432,7 +432,7 @@ section("4 · the executive lane has a Record too");
   const echips = WARM._pdxNavChips(EXEC, p);
   ok(!!echips.record, `${EXEC}: the rail carries a Record chip`);
   eq(echips.record.pending, false, "…not pending");
-  eq(echips.record.value, ec.onRecord + " on file",
+  eq(echips.record.value, ec.onRecord + " issue" + (ec.onRecord === 1 ? "" : "s"),
     `…and it states what is on file (got ${JSON.stringify(echips.record.value)})`);
   const eOr = CS.officialRecordSectionHtml(EXEC, p) || "";
   const eDigest = (eOr.match(/(\d+) issues? scored against orders, signings and vetoes/) || [])[1];

@@ -3603,7 +3603,7 @@
     { to: 'pdxsec-activity',        ico: '🕑', name: 'Activity',       what: 'what is on file and when' },
     { to: 'pdxsec-wordaction',      ico: '⚖️', name: 'Word vs Action', what: 'do their votes match their words?' },
     { to: 'pdxsec-stated',          ico: '🎯', name: 'Positions',      what: 'what they say they stand for' },
-    { to: 'pdxsec-stancetree',      ico: '🌳', name: 'By topic',       what: 'stated positions plus the formal record, by topic' },
+    { to: 'pdxsec-stancetree',      ico: '🌳', name: 'By topic',       what: 'stated positions plus votes and actions, by topic' },
     { to: 'pdxsec-evidence',        ico: '🧩', name: 'Evidence',       what: 'the sources behind it' },
     { to: 'pdxsec-official-record', ico: '🏛️', name: 'Record',         what: 'what they actually did' },
     { to: 'pdxsec-voting',          ico: '🗳️', name: 'All votes',      what: 'every vote on file' },
@@ -3711,7 +3711,33 @@
         var his = Array.prototype.map.call(ac.querySelectorAll('.pdx-mchip-hi'), _pdxHyText).filter(Boolean);
         return { val: _pdxHyText(ac.querySelector('.pdx-mchip-fig')), what: his.join(' · ') || g.what, src: ac };
       }
-      if (g.to === 'pdxsec-voting') return votesPill && votesPill !== byTo['pdxsec-official-record'] ? fromPill(votesPill) : null;
+      if (g.to === 'pdxsec-voting') {
+        if (!(votesPill && votesPill !== byTo['pdxsec-official-record'])) return null;
+        var vh = fromPill(votesPill);
+        // The pill reads "N Records". Say what those records are: roll-call
+        // votes, or, on an executive file, formal actions. Read from the same
+        // warm records the pill counts. Display only; the figure is unchanged.
+        var vm = vh && /^(\d[\d,]*) Records?$/.exec(vh.val || '');
+        if (vm) {
+          var vpid = nav ? (nav.getAttribute('data-pdxnav-pid') || '') : '';
+          var vrecs = null;
+          try { vrecs = (vpid && window.PDXVotingRecord && window.PDXVotingRecord.memberRecords) ? window.PDXVotingRecord.memberRecords(vpid) : null; } catch (e) { vrecs = null; }
+          var vVotes = 0, vActs = 0;
+          (vrecs || []).forEach(function (it) { if (!it) return; if (it.kind === 'position') vActs++; else vVotes++; });
+          var one = vm[1] === '1';
+          if (vrecs && vrecs.length && !vVotes) {
+            vh.val = vm[1] + (one ? ' action' : ' actions');
+            vh.what = 'every formal action on file';
+          } else if (vrecs && vrecs.length && vActs) {
+            vh.val = vm[1] + (one ? ' record' : ' records');
+            vh.what = 'every vote and action on file';
+          } else {
+            vh.val = vm[1] + (one ? ' vote' : ' votes');
+            vh.what = one ? 'the roll-call vote on file' : 'every roll-call vote on file';
+          }
+        }
+        return vh;
+      }
       var pill = byTo[g.to];
       if (pill && pill === votesPill && g.to !== 'pdxsec-voting') pill = null;
       var hit = fromPill(pill);
@@ -3720,6 +3746,12 @@
       if (g.to === 'pdxsec-stancetree' && pill && hit) {
         var tn = pill.getAttribute('data-pdxnav-note');
         if (tn) hit.what = tn;
+      }
+      // Record: the description line is the chip's own note ("have a formal
+      // record on file", plus the tested suffix), read back off the pill.
+      if (g.to === 'pdxsec-official-record' && pill && hit && hit.val) {
+        var rn = pill.getAttribute('data-pdxnav-note');
+        if (rn) hit.what = rn;
       }
       if (g.to === 'pdxsec-wordaction') {
         var cb = mc.querySelector('.profile-meta .pdxwa-cbadge');
@@ -4390,7 +4422,7 @@
        Positions chip prints; otherwise the note says what the number is without
        numbers of its own, so no two figures on the page can disagree. */
     function _pdxTopicsNote(id, trN) {
-      var plain = 'stated positions plus issues known only from the formal record, grouped by topic';
+      var plain = 'stated positions plus issues known only from votes and actions, grouped by topic';
       try {
         var TR2 = window.PDXStanceTree;
         if (!TR2 || typeof TR2.leaves !== 'function') return plain;
@@ -4400,10 +4432,10 @@
         if (!sp || sp.total !== trN || sp.stated + sp.recordOnly !== sp.total) return plain;
         if (counts && typeof counts.stated === 'number' && counts.stated !== sp.stated) return plain;
         if (sp.stated > 0 && sp.recordOnly > 0) {
-          return sp.stated + ' stated + ' + sp.recordOnly + ' from the record only';
+          return sp.stated + ' stated + ' + sp.recordOnly + ' known only from votes and actions';
         }
         if (sp.stated > 0) return 'all ' + sp.stated + ' with a stated position';
-        if (sp.recordOnly > 0) return 'all ' + sp.recordOnly + ' from the record only, none stated';
+        if (sp.recordOnly > 0) return 'all ' + sp.recordOnly + ' known only from votes and actions, none stated';
       } catch (e) {}
       return plain;
     }
@@ -4455,9 +4487,12 @@
       out.record = counts.warming
         ? { value: _NAV_PEND, color: '#9fdbd0', pending: true,
             note: 'still reading the formal record' }
-        : { value: counts.onRecord + ' on file', color: '#9fdbd0',
+        : { value: counts.onRecord + ' issue' + (counts.onRecord === 1 ? '' : 's'), color: '#9fdbd0',
             pending: false,
-            note: (of.onRecord || 'issues with a formal record on file') +
+            // Plain words for the board: the figure counts ISSUES that have a
+            // formal record, not records, so it cannot be read as the same
+            // thing as the All votes tile's count of votes.
+            note: (counts.onRecord === 1 ? 'has' : 'have') + ' a formal record on file' +
               (counts.scorable ? ' · ' + counts.tested + ' of ' + counts.scorable + ' tested by Direction Match' : '') };
     }
     // 🕑 Activity carries no "Updated <n> ago" figure any more — see the note
@@ -4708,7 +4743,7 @@
       try { val.style.color = c.color; } catch (e2) {}
       btn.setAttribute('aria-label',
         window._pdxNavChipAria(btn.getAttribute('data-pdxnav-label') || '', c.value, c.note));
-      if (btn.getAttribute('data-pdxnav-live') === 'topics' && c.note) btn.setAttribute('data-pdxnav-note', c.note);
+      if ((btn.getAttribute('data-pdxnav-live') === 'topics' || btn.getAttribute('data-pdxnav-live') === 'record') && c.note) btn.setAttribute('data-pdxnav-note', c.note);
       if (c.pending) btn.setAttribute('data-pdxnav-pending', '1');
       else btn.removeAttribute('data-pdxnav-pending');
     }
@@ -6061,7 +6096,7 @@
               // reading rather than looking like a settled figure.
               return '<button type="button" class="pdx-pnav-pill" data-target="' + n.target + '" ' +
                 (n.live ? 'data-pdxnav-live="' + n.live + '" data-pdxnav-label="' + n.label + '" ' : '') +
-                (n.live === 'topics' && n.note ? 'data-pdxnav-note="' + _pdxHyEsc(n.note) + '" ' : '') +
+                ((n.live === 'topics' || n.live === 'record') && n.note ? 'data-pdxnav-note="' + _pdxHyEsc(n.note) + '" ' : '') +
                 (n.pending ? 'data-pdxnav-pending="1" ' : '') +
                 'aria-label="' + window._pdxNavChipAria(n.label, n.value, n.note) + '" ' +
                 'onclick="window._pdxNavJump && window._pdxNavJump(\'' + n.target + '\', this)">' +
