@@ -64,6 +64,8 @@ const NUM = "S. 5653";
 const KEY = `119|${NUM}`;
 const PAGE = `/b/119/${encodeURIComponent(NUM)}`;
 const LEDGER = JSON.parse(R("db/bill-standard/119-s-5653.json"));
+// nuclear_power (Dec 11, 2026) is rolled forward by 001019, not written by the frozen seed migration.
+const SEEDED_ISSUES = LEDGER.issues.filter((x) => x.issueKey !== "nuclear_power");
 const SEEDED_ROLLS = LEDGER.votes.rollcalls.filter((r) => r.date <= "2026-11-18");
 const DOCS = JSON.parse(R("db/bill-docs.json")).docs;
 const DOC = DOCS[KEY];
@@ -143,9 +145,9 @@ has(alias.html, `<link rel="canonical" href="${ORIGIN}${PAGE}"`, "/b/S.%205653 c
 // ═════════════════════════════════════════════════════════════════════════════
 section("3 · every mapping row, with key, direction, quote and rationale");
 // ═════════════════════════════════════════════════════════════════════════════
-eq(LEDGER.issues.length, 18, "the ledger holds 18 mapping rows");
+eq(LEDGER.issues.length, 19, "the ledger holds 19 mapping rows (18 seeded, plus nuclear_power added Dec 11, 2026)");
 const items = [...body.matchAll(/<li data-pdx-bill-map data-key="([^"]+)" data-direction="([^"]+)">([\s\S]*?)<\/li>/g)];
-eq(items.length, 18, "the page lists 18 mapping rows");
+eq(items.length, 19, "the page lists 19 mapping rows");
 LEDGER.issues.forEach((row, i) => {
   const it = items[i];
   if (!it) return ok(false, `row ${i + 1} (${row.issueKey}) is missing`);
@@ -277,7 +279,7 @@ const sq = (x) => `'${String(x).replace(/'/g, "''")}'`;
 const issueBlock = MIG.slice(MIG.indexOf("INSERT INTO vr_measure_issues"), MIG.indexOf("ON CONFLICT (measure_id, issue_key, support_meaning)"));
 const migRows = [...issueBlock.matchAll(/\(m_s5653, '([a-z_]+)', 100, false, '(yea_supports|yea_opposes)',\n      ('(?:[^']|'')*'),\n      ('(?:[^']|'')*'), 'curated'\)/g)];
 eq(migRows.length, 18, "the migration writes 18 mapping rows");
-LEDGER.issues.forEach((row, i) => {
+SEEDED_ISSUES.forEach((row, i) => {
   const m = migRows[i];
   if (!m) return ok(false, `migration row ${i + 1} missing`);
   eq(m[1], row.issueKey, `migration row ${i + 1}: key`);
@@ -297,7 +299,7 @@ for (const rc of SEEDED_ROLLS) {
 eq((MIG.match(/^    \(rc, '/gm) || []).length, 600, "600 member votes, all 100 senators on each roll");
 const addr = measureAddresses(ROOT).published.find((a) => a.sitting === "119" && a.number === NUM);
 ok(!!addr, "the migration reader finds S. 5653");
-eq(addr && addr.mappings, 18, "the migration reader counts 18 mappings");
+eq(addr && addr.mappings, 19, "the migration reader counts 19 mappings (18 seeded, plus nuclear_power from 001019)");
 eq(addr && [...addr.issues].sort().join(","), [...new Set(LEDGER.issues.map((x) => x.issueKey))].sort().join(","), "over the ledger's 15 keys");
 const alreadyApplied = readdirSync(join(ROOT, "netlify/database/migrations")).filter((f) => f.startsWith("20261214"));
 eq(alreadyApplied.join(","), "20261214000000_vr_seed_baaja_s5653.sql", "exactly one new migration");
@@ -343,7 +345,7 @@ has(body, `<button type="button" data-pdx-bill-panel>`, "the bill page offers th
   ok(!html.includes("Could not load this bill right now."), "the panel does not print the load error");
   ok(!html.includes("aren’t available right now"), "the panel is the live detail, not the card-only fallback");
   ok(!win.__assigned, "the panel does not send the reader away");
-  eq((html.match(/<div class="bd-omni-row/g) || []).length, 18, "the panel lists all 18 mapping rows");
+  eq((html.match(/<div class="bd-omni-row/g) || []).length, 19, "the panel lists all 19 mapping rows");
   for (const rc of LEDGER.votes.rollcalls) has(html, esc(rc.question).replace(/"/g, "&quot;"), `the panel shows roll ${rc.roll}`);
 }
 

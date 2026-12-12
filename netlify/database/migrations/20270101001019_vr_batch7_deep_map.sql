@@ -1,5 +1,5 @@
 -- ────────────────────────────────────────────────────────────────────────────
--- Big-bill deep mapping, batch 7 (Dec 2026): H.R. 3898 (119th), H.R. 1808 (117th), S. 1383 (119th), H.R. 4 (117th)
+-- Big-bill deep mapping, batch 7 (Dec 2026): H.R. 3898 (119th), H.R. 1808 (117th), S. 1383 (119th), H.R. 4 (117th), S. 5653 (119th, BAAJA)
 -- ────────────────────────────────────────────────────────────────────────────
 -- MERGE ORDER. This is migration 20270101001019. It sorts after 001018 (batch 6, merged) and after the numbers
 -- held by open PRs: 001016 (#1593, key batch 11) and 001017 (#1587, DOGE). A migration that sorts
@@ -14,12 +14,13 @@
 --   (db/bill-topic-tags.json) is only for incidental mentions with no side or a section that cuts both ways.
 --   No new issue keys. No rows on no-pole or *_balance keys.
 --
---   S. 5653 (BAAJA) is not in this batch: its page and mapping table come from the ground-truth ledger
---   db/bill-standard/119-s-5653.json, so a side for it belongs in the ledger, not a loose migration row.
+--   S. 5653 (BAAJA) is included: nuclear_power yea_supports, added to its ground-truth ledger
+--   db/bill-standard/119-s-5653.json (owner's OK, Dec 11, 2026) so the bill page shows it, and added
+--   here as the roll-forward Voting Record row so it counts in scoring. Its votes, including House
+--   roll 332 (motion to concur in the Senate amendment, typed passage), sit on the S. 5653 measure.
 --
--- CLOSE CALLS. The blocks after the CLOSE CALLS banner below are proposed sides that need the owner's OK.
---   To drop them: delete those blocks, their rows in db/vr-issue-seed.json and their effect lines in
---   consistency.js (the "batch 7 close calls" group), and the matching counts in scripts/test-batch7.mjs.
+-- CLOSE CALLS, APPROVED. The five sides after the CLOSE CALLS banner below were proposed as close calls
+--   and approved by the owner on Dec 11, 2026. They stay in this migration.
 --
 -- Idempotent: a missing measure raises a NOTICE and is skipped; an existing
 -- (measure_id, issue_key, support_meaning) is not inserted twice; each provision is guarded by NOT EXISTS on its label.
@@ -98,10 +99,10 @@ BEGIN
 END $$;
 
 -- ════════════════════════════════════════════════════════════════════════════
--- CLOSE CALLS (needs the owner's OK). Proposed sides; each block below can be deleted on its own.
+-- CLOSE CALLS, APPROVED BY THE OWNER ON DEC 11, 2026. These five sides stay.
 -- ════════════════════════════════════════════════════════════════════════════
 
--- CLOSE CALL · H.R. 3898 · 119th · H.R. 3898 (PERMIT Act; GovInfo BILLS-119hr3898eh)
+-- CLOSE CALL (APPROVED DEC 11, 2026) · H.R. 3898 · 119th · H.R. 3898 (PERMIT Act; GovInfo BILLS-119hr3898eh)
 DO $$
 DECLARE m_id integer;
 BEGIN
@@ -138,7 +139,7 @@ BEGIN
   END IF;
 END $$;
 
--- CLOSE CALL · H.R. 1808 · 117th · H.R. 1808 (Assault Weapons Ban of 2022; GovInfo BILLS-117hr1808eh)
+-- CLOSE CALL (APPROVED DEC 11, 2026) · H.R. 1808 · 117th · H.R. 1808 (Assault Weapons Ban of 2022; GovInfo BILLS-117hr1808eh)
 DO $$
 DECLARE m_id integer;
 BEGIN
@@ -159,7 +160,7 @@ BEGIN
   END IF;
 END $$;
 
--- CLOSE CALL · S. 1383 · 119th · S. 1383 (SAVE America Act (House amendment); GovInfo BILLS-119s1383eah)
+-- CLOSE CALL (APPROVED DEC 11, 2026) · S. 1383 · 119th · S. 1383 (SAVE America Act (House amendment); GovInfo BILLS-119s1383eah)
 DO $$
 DECLARE m_id integer;
 BEGIN
@@ -177,5 +178,29 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'mail_voting' AND support_meaning = 'yea_opposes') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
     VALUES (m_id, 'mail_voting', 20, false, 'yea_opposes', 'Sec. 3 (new HAVA Sec. 303A(a)(2)). Sec. 3 bars an election official from accepting a federal-election ballot from a voter who votes other than in person unless it comes with a copy of a valid photo identification, or the last four digits of the voter''s Social Security number and an affidavit that the voter could not obtain a copy; ballots from absent uniformed services voters and certain others are excepted. A yea adds a requirement to voting by mail, the opposite of this topic''s protect-and-expand side. This is the House amendment the House passed (engrossed amendment). Batch 7 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.', 'https://www.govinfo.gov/content/pkg/BILLS-119s1383eah/html/BILLS-119s1383eah.htm');
+  END IF;
+END $$;
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- BAAJA roll-forward of the ledger seed (enacted text H.R. 2347, GovInfo BILLS-119hr2347enr).
+-- ════════════════════════════════════════════════════════════════════════════
+-- S. 5653 · 119th · S. 5653 (BAAJA; GovInfo BILLS-119hr2347enr)
+DO $$
+DECLARE m_id integer;
+BEGIN
+  SELECT id INTO m_id FROM vr_measures
+   WHERE chamber = 'senate' AND congress = 119 AND number = 'S. 5653' AND measure_type = 'bill'
+   ORDER BY id LIMIT 1;
+  IF m_id IS NULL THEN
+    RAISE NOTICE 'batch 7: vr_measures S. 5653 (119th) not on file; skipped';
+    RETURN;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = 'Nuclear licensing eased') THEN
+    INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)
+    VALUES (m_id, 'Nuclear licensing eased', 'Div. A, Title V, Secs. 1501-1502: Sec. 1501 lets the NRC issue a reactor construction permit, operating license or combined license without a hearing when no one whose interest may be affected asks for one, and Sec. 1502 lets a uranium enrichment facility be built before its license is issued.', 'nuclear_power', 'yea_supports', 'https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm', 300);
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'nuclear_power' AND support_meaning = 'yea_supports') THEN
+    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url, review_status)
+    VALUES (m_id, 'nuclear_power', 100, false, 'yea_supports', 'Div. A, Title V, Secs. 1501-1502. Sec. 1501 lets the NRC issue a reactor construction permit, operating license or combined license without a hearing when no one whose interest may be affected asks for one, and Sec. 1502 lets a uranium enrichment facility be built before its license is issued. This is the enacted text (H.R. 2347, Public Law 119-155, which carries the BAAJA substitute). Added to the S. 5653 ledger on Dec 11, 2026 with the owner''s OK; roll-forward of 20261214000000_vr_seed_baaja_s5653.sql.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm', 'curated');
   END IF;
 END $$;
