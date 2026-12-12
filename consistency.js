@@ -19228,6 +19228,50 @@
       "Created grants to help state and local governments defend against cyberattacks.",
     'H.R. 3684|117|water_storage':
       "Authorized $1.15 billion for Western water storage, groundwater storage and pipeline projects.",
+    // Big-bill deep mapping, batch 6. Lines are from each bill's own sections (GovInfo BILLS-117s3373enr,
+    // -117hr1319enr, -117hr1eh).
+    'S. 3373|117|health_rural':
+      "Required the VA to make a plan to recruit doctors and nurses for its rural clinics and medical centers.",
+    'H.R. 1319|117|broadband':
+      "Put $7.17 billion into an Emergency Connectivity Fund for internet service and devices through schools and libraries.",
+    'H.R. 1319|117|transit':
+      "Gave $30.5 billion in grants to public transit agencies.",
+    'H.R. 1319|117|health_mental':
+      "Gave $1.5 billion for community mental health block grants and $1.5 billion for addiction prevention and treatment.",
+    'H.R. 1319|117|medicaid':
+      "Let states cover new mothers on Medicaid for a full year and paid states more to expand Medicaid.",
+    'H.R. 1319|117|rural_ag':
+      "Gave $4 billion for the food and farm supply chain and paid off farm loans for socially disadvantaged farmers and ranchers.",
+    'H.R. 1319|117|health_rural':
+      "Set up emergency grants to support rural health care.",
+    'H.R. 1319|117|veterans':
+      "Gave the VA $14.5 billion for health care, offered veterans up to a year of job retraining and ended VA copays during the emergency.",
+    'H.R. 1319|117|student_debt_college_access':
+      "Made student loan forgiveness tax-free through 2025 and gave $39.6 billion in emergency aid to colleges and students.",
+    'H.R. 1319|117|pandemic_preparedness':
+      "Gave $1.75 billion to expand virus gene tracking and disease monitoring.",
+    'H.R. 1319|117|cybersecurity':
+      "Gave the federal cybersecurity agency $650 million to reduce cyber risks.",
+    'H.R. 1319|117|paid_leave':
+      "Gave employers tax credits for offering paid sick leave and paid family leave.",
+    'H.R. 1319|117|gov_services':
+      "Created state and local recovery funds that can pay for public services hurt by lost revenue.",
+    'H.R. 1319|117|usaid_foreign_aid':
+      "Gave $8.7 billion in foreign aid for global coronavirus health programs.",
+    'H.R. 1|117|mail_voting':
+      "Would have let every eligible voter vote by mail without giving a reason; the House passed it 220-210.",
+    'H.R. 1|117|voter_id':
+      "Would have let voters sign a sworn statement instead of showing ID in states that require ID; the House passed it 220-210.",
+    'H.R. 1|117|redistricting_gerrymandering':
+      "Would have required independent commissions to draw congressional district maps; the House passed it 220-210.",
+    'H.R. 1|117|foreign_election_interference':
+      "Would have widened the ban on foreign money in elections, including ballot measures; the House passed it 220-210.",
+    'H.R. 1|117|dc_statehood':
+      "Would have put Congress on record that D.C. residents deserve statehood; the House passed it 220-210.",
+    'H.R. 1|117|scotus_ethics':
+      "Would have required an ethics code that covers Supreme Court justices; the House passed it 220-210.",
+    'H.R. 1|117|lobbying_revolving_door':
+      "Would have doubled the wait before senior officials can lobby their old agency to two years; the House passed it 220-210.",
     'H.R. 11235|119|stock_trading_ban':
       "Would bar members of Congress, the President, justices and their families from buying individual stocks; the House passed it 296-126.",
     'H.R. 11235|119|gov_transparency':
