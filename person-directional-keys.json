@@ -1281,18 +1281,10 @@
       "mappings": [
         {
           "key": "rural_ag",
-          "one_of": [
-            {
-              "bill": "H.R. 7567",
-              "congress": 119,
-              "page": "/b/119/H.R.%207567"
-            },
-            {
-              "bill": "H.R. 11270",
-              "congress": 119,
-              "page": "/b/119/H.R.%2011270"
-            }
-          ],
+          "bill": "H.R. 7567",
+          "congress": 119,
+          "title": "Farm, Food, and National Security Act (2026 Farm Bill, House)",
+          "page": "/b/119/H.R.%207567",
           "confidence": "medium",
           "basis": "short title + subject words in the text",
           "justification": "Washington, D.C. – Congresswoman Julie Fedorchak (R-ND) today voted in favor of the Farm, Food, and National Security Act of 2026 , comprehensive legislation to strengthen the farm safety net, expand access to credit, and deliver…",
@@ -2105,18 +2097,10 @@
       "mappings": [
         {
           "key": "rural_ag",
-          "one_of": [
-            {
-              "bill": "H.R. 7567",
-              "congress": 119,
-              "page": "/b/119/H.R.%207567"
-            },
-            {
-              "bill": "H.R. 11270",
-              "congress": 119,
-              "page": "/b/119/H.R.%2011270"
-            }
-          ],
+          "bill": "H.R. 7567",
+          "congress": 119,
+          "title": "Farm, Food, and National Security Act (2026 Farm Bill, House)",
+          "page": "/b/119/H.R.%207567",
           "confidence": "medium",
           "basis": "short title + subject words in the text",
           "justification": "(PA-08) and the House Committee on Agriculture passed the Farm, Food, and National Security Act of 2026, this year’s Farm Bill, by a bipartisan vote of 34-17. … “Congress has a responsibility to ensure farm policy works for those who…",
@@ -2693,18 +2677,10 @@
       "mappings": [
         {
           "key": "rural_ag",
-          "one_of": [
-            {
-              "bill": "H.R. 7567",
-              "congress": 119,
-              "page": "/b/119/H.R.%207567"
-            },
-            {
-              "bill": "H.R. 11270",
-              "congress": 119,
-              "page": "/b/119/H.R.%2011270"
-            }
-          ],
+          "bill": "H.R. 7567",
+          "congress": 119,
+          "title": "Farm, Food, and National Security Act (2026 Farm Bill, House)",
+          "page": "/b/119/H.R.%207567",
           "confidence": "medium",
           "basis": "short title + subject words in the text",
           "justification": "WASHINGTON, D.C. — Representative Zach Nunn (IA-03) today released the following statement after the U.S. House of Representatives passed the Farm, Food, and National Security Act of 2026 in a bipartisan vote of 224-200. … The legislation…",

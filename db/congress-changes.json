@@ -16250,6 +16250,90 @@
  ],
  "status": [
   {
+   "date": "2026-12-12",
+   "key": "119|H.Con.Res. 126",
+   "sitting": "119",
+   "number": "H.Con.Res. 126",
+   "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/126"
+  },
+  {
+   "date": "2026-12-12",
+   "key": "119|H.R. 11270",
+   "sitting": "119",
+   "number": "H.R. 11270",
+   "title": "Farm, Food, and National Security Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
+  },
+  {
+   "date": "2026-12-12",
+   "key": "119|H.R. 1520",
+   "sitting": "119",
+   "number": "H.R. 1520",
+   "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1520"
+  },
+  {
+   "date": "2026-12-12",
+   "key": "119|H.R. 38",
+   "sitting": "119",
+   "number": "H.R. 38",
+   "title": "Constitutional Concealed Carry Reciprocity Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/38"
+  },
+  {
+   "date": "2026-12-12",
+   "key": "119|H.R. 645",
+   "sitting": "119",
+   "number": "H.R. 645",
+   "title": "National Constitutional Carry Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/645"
+  },
+  {
+   "date": "2026-12-12",
+   "key": "119|S. 4013",
+   "sitting": "119",
+   "number": "S. 4013",
+   "title": "National Constitutional Carry Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4013"
+  },
+  {
    "date": "2026-12-05",
    "key": "119|H.R. 1145",
    "sitting": "119",

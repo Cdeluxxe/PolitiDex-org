@@ -6928,7 +6928,34 @@
      "k": "war_powers",
      "l": "Would direct the President to pull U.S. forces out of hostilities with Iran unless Congress authorizes them; the House passed it 213-208."
     }
-   ]
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2026-11-10"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "khanna"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-10",
+     "a": "Introduced in the House",
+     "x": "Submitted in House"
+    },
+    {
+     "d": "2026-12-10",
+     "a": "Passed the House",
+     "x": "On agreeing to the resolution Agreed to by the Yeas and Nays: 213 - 208 (Roll no. 354). (text: CR H6842)"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/126"
   },
   "119|H.J.Res. 5": {
    "s": "119",
@@ -9921,7 +9948,222 @@
      "l": "Would make a home-state concealed carry permit good in other states; reported by the Judiciary Committee, no floor vote yet.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "hudson"
+    ],
+    "c": [
+     "gregory_murphy",
+     "kevin_hern",
+     "ronny_jackson",
+     "andrew_clyde",
+     "kat_cammack",
+     "dan_crenshaw",
+     "pat_harrigan",
+     "pfluger",
+     "jake_ellzey",
+     "claudia_tenney",
+     "aaron_bean",
+     "daniel_meuser",
+     "brad_finstad",
+     "keith_self",
+     "clay_higgins",
+     "mike_simpson",
+     "brian_babin",
+     "john_rose",
+     "ann_wagner",
+     "don_bacon",
+     "dusty_johnson",
+     "david_rouzer",
+     "diana_harshbarger",
+     "barry_moore",
+     "william_timmons",
+     "josh_brecheen",
+     "stephanie_bice",
+     "buddy_carter",
+     "foxx",
+     "rudy_yakym",
+     "steve_womack",
+     "glenn_grothman",
+     "nicholas_langworthy",
+     "michael_guest",
+     "mike_ezell",
+     "john_moolenaar",
+     "nancy_mace",
+     "john_joyce",
+     "pete_stauber",
+     "guy_reschenthaler",
+     "randy_feenstra",
+     "robert_latta",
+     "michelle_fischbach",
+     "robert_aderholt",
+     "glenn_thompson",
+     "scott_perry",
+     "andrew_ogles",
+     "sam_graves",
+     "eli_crane",
+     "roger_williams",
+     "john_rutherford",
+     "chuck_fleischmann",
+     "harriet_hageman",
+     "jeff_crank",
+     "nathaniel_moran",
+     "ashley_hinson",
+     "beth_van_duyne",
+     "ryan_zinke",
+     "mike_bost",
+     "gary_palmer",
+     "russell_fry",
+     "ron_estes",
+     "neal_dunn",
+     "guthrie",
+     "austin_scott",
+     "julia_letlow",
+     "darrell_issa",
+     "ben_cline",
+     "tom_cole",
+     "mary_miller",
+     "bmoore",
+     "randy_weber",
+     "troy_nehls",
+     "craig_goldman",
+     "russ_fulcher",
+     "andy_biggs",
+     "erin_houchin",
+     "c_franklin",
+     "vern_buchanan",
+     "rick_allen",
+     "david_kustoff",
+     "nicholas_begich",
+     "warren_davidson",
+     "brandon_gill",
+     "rob_bresnahan",
+     "joe_wilson",
+     "mark_alford",
+     "arrington",
+     "sheri_biggs",
+     "jack_bergman",
+     "lance_gooden",
+     "darin_lahood",
+     "luna",
+     "mike_collins",
+     "ralph_norman",
+     "juan_ciscomani",
+     "owens",
+     "troy_balderson",
+     "comer",
+     "dale_strong",
+     "jason_smith",
+     "morgan_luttrell",
+     "derek_schmidt",
+     "scott_fitzgerald",
+     "wesley_hunt",
+     "robert_wittman",
+     "carol_miller",
+     "jefferson_shreve",
+     "tracey_mann",
+     "tom_mcclintock",
+     "mark_amodei",
+     "jefferson_van_drew",
+     "bill_huizenga",
+     "mike_haridopolos",
+     "tim_moore",
+     "john_carter",
+     "frank_lucas",
+     "jay_obernolte",
+     "addison_mcdowell",
+     "david_taylor",
+     "french_hill",
+     "hal_rogers",
+     "monica_de_la_cruz",
+     "adrian_smith",
+     "andy_harris",
+     "jared_golden",
+     "gus_bilirakis",
+     "gabe_evans",
+     "thomas_tiffany",
+     "laurel_lee",
+     "tim_burchett",
+     "pat_fallon",
+     "pete_sessions",
+     "barry_loudermilk",
+     "daniel_webster",
+     "mark_messmer",
+     "riley_moore",
+     "eric_burlison",
+     "brad_knott",
+     "robert_onder",
+     "bruce_westerman",
+     "cliff_bentz",
+     "walberg",
+     "michael_rulli",
+     "troy_downing",
+     "mark_harris",
+     "michael_cloud",
+     "charles_chuck_edwards",
+     "derrick_van_orden",
+     "scott_desjarlais",
+     "w_steube",
+     "paul_gosar",
+     "mike_rogers_al",
+     "max_miller",
+     "marlin_stutzman",
+     "mike_flood",
+     "john_mcguire",
+     "vince_fong",
+     "bryan_steil",
+     "mariannette_miller_meeks",
+     "abraham_hamadeh",
+     "jennifer_kiggans",
+     "ken_calvert",
+     "dan_newhouse",
+     "michael_baumgartner",
+     "david_valadao",
+     "andy_barr",
+     "james_baird",
+     "lloyd_smucker",
+     "kennedy",
+     "cory_mills",
+     "tony_wied",
+     "jeff_hurd",
+     "tom_barrett",
+     "trent_kelly",
+     "stefanik",
+     "mtg",
+     "brian_jack",
+     "donalds",
+     "julie_fedorchak",
+     "rfine",
+     "rich_mccormick",
+     "mike_carey",
+     "mike_kelly",
+     "john_james",
+     "jimmy_patronis"
+    ]
+   },
+   "su": {
+    "c": 3
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2025-10-03",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Judiciary. H. Rept. 119-337."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/38"
   },
   "119|H.R. 51": {
    "s": "119",
@@ -11207,7 +11449,108 @@
      "l": "Would bar states from penalizing or limiting public carry of guns by citizens who may legally own one; in committee, no vote yet.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-23"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "boebert",
+     "andy_biggs",
+     "josh_brecheen",
+     "tim_burchett",
+     "eric_burlison",
+     "ben_cline",
+     "michael_cloud",
+     "mike_collins",
+     "eli_crane",
+     "paul_gosar",
+     "mtg",
+     "andy_harris",
+     "clay_higgins",
+     "nicholas_langworthy",
+     "luna",
+     "mary_miller",
+     "barry_moore",
+     "nathaniel_moran",
+     "andrew_ogles",
+     "john_rose",
+     "chip_roy",
+     "keith_self",
+     "victoria_spartz",
+     "claudia_tenney",
+     "thomas_tiffany",
+     "randy_weber",
+     "tony_wied",
+     "brandon_gill",
+     "pat_harrigan",
+     "mark_harris",
+     "scott_perry",
+     "ronny_jackson",
+     "sheri_biggs",
+     "russell_fry",
+     "troy_nehls",
+     "scott_desjarlais",
+     "harriet_hageman",
+     "morgan_luttrell",
+     "wesley_hunt",
+     "lance_gooden",
+     "buddy_carter",
+     "chuck_fleischmann",
+     "adrian_smith",
+     "pat_fallon",
+     "roger_williams",
+     "diana_harshbarger",
+     "dan_crenshaw",
+     "derrick_van_orden",
+     "glenn_grothman",
+     "troy_downing",
+     "gary_palmer",
+     "david_taylor",
+     "h_griffith",
+     "erin_houchin",
+     "cory_mills",
+     "william_timmons",
+     "russ_fulcher",
+     "warren_davidson",
+     "charles_chuck_edwards",
+     "tracey_mann",
+     "mike_kelly",
+     "clay_fuller",
+     "ralph_norman",
+     "brian_babin",
+     "david_schweikert",
+     "trent_kelly",
+     "ryan_zinke",
+     "mike_bost",
+     "austin_scott",
+     "jefferson_shreve",
+     "michael_baumgartner",
+     "john_rutherford",
+     "andrew_clyde",
+     "mike_ezell",
+     "joe_wilson",
+     "glenn_thompson",
+     "john_mcguire",
+     "rick_crawford",
+     "carol_miller",
+     "michael_rulli"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/645"
   },
   "119|H.R. 694": {
    "s": "119",
@@ -13538,6 +13881,86 @@
    "n": "H.R. 1520",
    "c": "house",
    "t": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "house",
+    "d": "2025-02-24"
+   },
+   "sp": {
+    "s": [
+     "kat_cammack"
+    ],
+    "c": [
+     "debbie_dingell",
+     "darrell_issa",
+     "debbie_wasserman_schultz",
+     "pete_sessions",
+     "fitzpatrick",
+     "paul_tonko",
+     "pete_stauber",
+     "mariannette_miller_meeks",
+     "claudia_tenney",
+     "seth_moulton",
+     "nanette_barragan",
+     "mary_miller",
+     "don_davis",
+     "maloy",
+     "steve_cohen",
+     "john_rutherford",
+     "ashley_hinson",
+     "diana_harshbarger",
+     "stephanie_bice",
+     "josh_gottheimer",
+     "robert_wittman",
+     "josh_harder",
+     "angie_craig",
+     "seth_magaziner",
+     "don_bacon",
+     "garbarino"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-02-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2025-06-12",
+     "a": "Reported from House committee",
+     "x": "Reported by the Committee on Energy and Commerce. H. Rept. 119-159."
+    },
+    {
+     "d": "2025-06-23",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H2858-2859)"
+    },
+    {
+     "d": "2026-11-19",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Health, Education, Labor, and Pensions discharged by Unanimous Consent."
+    },
+    {
+     "d": "2026-11-19",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-11",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate agreed to the House amendment to the Senate amendment to H.R. 1520 by Yea-Nay Vote. 82 - 14. Record Vote Number: 305."
+    },
+    {
+     "d": "2026-12-11",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
    "m": [
     {
      "i": "Government Shutdowns",
@@ -26610,7 +27033,34 @@
      "l": "Would push back the start of the SNAP state cost share from 2028 to 2030; the House passed it 376-43.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2026-12-09"
+   },
+   "sp": {
+    "s": [
+     "glenn_thompson"
+    ],
+    "c": [
+     "angie_craig"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-12-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-11",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
   },
   "119|H.Res. 1398": {
    "s": "119",
@@ -32412,7 +32862,32 @@
      "l": "Would bar states from penalizing or limiting public carry of guns by citizens who may legally own one; in committee, no vote yet.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-03-05"
+   },
+   "sp": {
+    "s": [
+     "lee"
+    ],
+    "c": [
+     "rand_paul",
+     "barrasso",
+     "daines",
+     "risch"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-05",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4013"
   },
   "119|S. 4066": {
    "s": "119",
