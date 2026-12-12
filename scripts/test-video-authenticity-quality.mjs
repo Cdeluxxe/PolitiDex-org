@@ -96,7 +96,62 @@ await t("'do you think we should reduce government spending?' in a video is a me
   const d = es.questionDowngrade(cand(q), { type: "video" });
   assert.equal(d.position, "no clear position"); assert.equal(d.confidence, ss.WEIGHTS.mentionOnlyConfidence); assert.equal(d.question_to_other.was, "support");
   assert.equal(es.questionDowngrade(cand(q), { type: "page" }).position, "support");
-  assert.equal(es.questionDowngrade(cand(q), { type: "speech" }).position, "no clear position");
+  // Updated (question-rule-narrow): a speech record holds only the member's own
+  // turns, split on the transcript's printed speaker labels, so the line is
+  // confidently attributed and the question rule no longer applies to it.
+  assert.equal(es.questionDowngrade(cand(q), { type: "speech" }).position, "support");
+});
+
+console.log("3b · question rule narrowed: uncertain speaker only, rhetorical / general 'you' exempt");
+const BECK = "The first is, do you think we should reduce government spending?";
+const vrec = (text, seg = {}, extra = {}) => { const body = "Welcome, everyone. " + text + " Thank you."; return { type: "video", body, segments: [{ t: 0, at: 0 }, { t: 295, at: 19, ...seg }], transcript: { prompt_version: "transcript-prompt-v3", own_segments: 2, all_segments: 4 }, ...extra }; };
+await t("Beck: 'do you think we should reduce government spending?' with an uncertain speaker label (low / unflagged / no segments) is still a mention", () => {
+  for (const seg of [{ low: true }, { low: true, unflagged: true }]) {
+    const d = es.questionDowngrade(cand(BECK), vrec(BECK, seg));
+    assert.equal(d.position, "no clear position", JSON.stringify(seg)); assert.equal(d.question_to_other.was, "support");
+  }
+  assert.equal(es.questionDowngrade(cand(BECK), { type: "video" }).position, "no clear position", "no segment data = cannot confirm the speaker");
+  const legacyMixed = vrec(BECK, {}, { transcript: { prompt_version: "transcript-prompt-v2", own_segments: 2, all_segments: 4 } });
+  assert.equal(es.questionDowngrade(cand(BECK), legacyMixed).position, "no clear position", "old mixed transcript");
+  assert.equal(es.questionDowngrade(cand("Can you shed light on the spending cuts?"), vrec("Can you shed light on the spending cuts?", { low: true })).position, "no clear position");
+});
+await t("the same Beck question, confidently labelled as the politician's own words, stays scored", () => {
+  assert.equal(es.questionDowngrade(cand(BECK), vrec(BECK)).position, "support");
+  assert.equal(es.speakerLabelUncertain(vrec(BECK), BECK), false);
+  assert.equal(es.speakerLabelUncertain(vrec(BECK, { low: true }), BECK), true);
+});
+await t("Jewett: 'how many times have you voted …?' is a rhetorical jab and stays scored, even with an uncertain speaker", () => {
+  for (const j of ["I would ask Scalise, how many times have you voted to raise the minimum wage, to which he would have to answer, zero?", "How many times have you voted to protect Social Security benefits from cuts?"]) {
+    assert.equal(es.questionDowngrade(cand(j), vrec(j, { low: true })).position, "support", j);
+    assert.equal(es.questionDowngrade(cand(j), { type: "video" }).position, "support", j);
+  }
+});
+await t("general-public 'you' questions stay scored: 'Can you imagine paying ten dollars for gas?' and similar", () => {
+  for (const g of ["Can you imagine paying ten dollars for gas?", "Do you know how much groceries cost now?", "Have you seen what rent costs?", "How are you supposed to raise a family on that?", "What would you do if your rent doubled?", "And if you take 100 teachers, does that make all teachers bad?"]) {
+    assert.equal(es.questionDowngrade(cand(g), vrec(g, { low: true })).position, "support", g);
+  }
+  assert.equal(es.isQuestionToOther("Do you think we should reduce government spending?"), true);
+  assert.equal(es.isQuestionToOther("Do you support cutting spending?"), true);
+});
+await t("a line confidently labelled saves the stance even when another backing line is an uncertain question", () => {
+  const c = cand(BECK);
+  c.sources[0].statements.push({ text: "We must cut wasteful spending.", kind: "clear", side: "support" });
+  assert.equal(es.questionDowngrade(c, vrec(BECK, { low: true })).position, "support");
+});
+await t("third-party debate clip: a plain statement beside you-questions keeps the stance, capped at weak 0.6", () => {
+  const stmt = "I will vote to raise the minimum wage for every worker in this state.";
+  const jab = "How many times have you voted to raise the minimum wage?";
+  const body = stmt + " " + jab + " " + BECK;
+  const rec = { type: "video", politician_id: "p", topic: "econ_workers", body, segments: [{ t: 5, at: 0 }, { t: 20, at: stmt.length + 1 }, { t: 30, at: stmt.length + jab.length + 2 }], transcript: { prompt_version: "transcript-prompt-v3", own_segments: 3, all_segments: 6 }, authenticity: { tier: "third_party", publisher: "CNN", uploader_allowlisted: true, named_in_title: true } };
+  const base = { politician_id: "p", topic: "econ_workers", position: "support", confidence: 0.9, confidence_reason: "x", stated_position: true, sources: [{ excerpt: stmt, statements: [{ text: stmt, kind: "clear", side: "support" }, { text: jab, kind: "clear", side: "support" }] }] };
+  const tp = vt.thirdPartyRule({ candidate: base, raw: rec }, rec, { log: () => {} }).candidate;
+  assert.equal(tp.position, "support"); assert.equal(tp.confidence, vt.THIRD_PARTY_UNCORROBORATED_MAX);
+  const d = es.questionDowngrade(tp, rec);
+  assert.equal(d.position, "support"); assert.equal(d.confidence, 0.6);
+  // Only the uncertain you-question, no statement: still a mention.
+  const q = { ...base, sources: [{ excerpt: BECK, statements: [{ text: BECK, kind: "clear", side: "support" }] }] };
+  const recLow = { ...rec, segments: rec.segments.map((s) => ({ ...s, low: true })) };
+  assert.equal(es.questionDowngrade(q, recLow).position, "no clear position");
 });
 await t("a rhetorical question without 'you', or a statement, is left alone", () => {
   assert.equal(es.questionDowngrade(cand("So how do we help small businesses to make a profit?"), { type: "video" }).position, "support");
