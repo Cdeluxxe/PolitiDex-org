@@ -57,7 +57,9 @@
 
 import { BILL_KEY_PATTERNS, MAPPED_KEYS, PATTERNS_VERSION } from "./bill-key-patterns.mjs";
 import { ISSUE_KEYS, suggestIssue } from "./vr-normalize.js";
-import { bodySections, sectionsNeeded, stripBoilerplate, stripForTopics, subjectIsAmbiguousOnly, isNonOperativeSection } from "./bill-text.js";
+import { bodySections, sectionsNeeded, stripBoilerplate, stripForTopics, stripNonOperativeSubsections, subjectIsAmbiguousOnly, isNonOperativeSection } from "./bill-text.js";
+import { REVERSAL_CUES, denoise, resolveTitles, topicDirection, mirrorKey, oppositeSide, parseCited, citedSectionIndexes, isOperativeSection, type Side } from "./tagger-side-rules.js";
+export { REVERSAL_CUES };
 import { REVIEW_STATUS } from "./vr-review-status.js";
 import { AUTO_REVIEWER as SHARED_AUTO_REVIEWER, autoApproveMinConfidence } from "./vr-auto-approve.js";
 
@@ -92,6 +94,12 @@ export type MeasureLite = {
   // its newest official long title, when the repo could read them.
   text?: string | null;
   officialTitle?: string | null;
+  // The short title the bill's own text gives itself. A stored title that shares no word with it
+  // (a vehicle bill's old name) is not read; the text's own short title is read instead.
+  textShortTitle?: string | null;
+  // Sections a reviewer cites for the sides ("24", "1501-1503", or { water_storage: ["24"] }).
+  // When given, a side is set ONLY by those sections; other matches still list the topic.
+  citedSections?: string[] | Record<string, string[]> | null;
 };
 
 export type ProposalCandidate = {
@@ -102,6 +110,14 @@ export type ProposalCandidate = {
   directionClear: boolean; // false when the measure's text carries a reversal cue
   supportMeaning: "yea_supports" | "yea_opposes"; // the direction rule's pick — see below
   signals: string[]; // the scoring rules that fired, for the rationale + tests
+  // SIDE EVIDENCE (tagger-side-rules.ts). supportMeaning is the suggestion as it always was (now read per
+  // topic, not per bill). side is the same suggestion ONLY when an operative body section (the cited ones,
+  // when cited sections were supplied) backs it, else null: a topic read from a title, CRS summary, subject
+  // term, definitions or non-cited section is listed but sets no side. Nothing here changes a score.
+  side?: Side | null;
+  sideSource?: "cited" | "body" | "none";
+  sideRule?: string | null;
+  mirror?: { issueKey: string; supportMeaning: Side }; // gun_safety <-> gun_rights
 };
 
 // ── Confidence (0..100) and the auto-approve cutoff ─────────────────────────
@@ -183,8 +199,7 @@ export const TITLE_ONLY_SIGNAL = "title-only";
 // Distinct subject/instrument terms a summary must name for a "clear" reading.
 export const SUMMARY_CLEAR_TERMS = 3;
 
-export const REVERSAL_CUES =
-  /\b(?:repeal\w*|rescind\w*|rescission\w*|disapprov\w*|nullif\w*|terminat\w*|prohibit\w*|ban|bans|banned|banning|restrict\w*|block\w*|defund\w*|roll(?:ing)?[- ]back|overturn\w*|eliminat\w*|limit|limits|limited|limiting|limitations?|freez\w*|deny\w*|denial|suspend\w*|suspension|withdraw\w*|revok\w*|revocation|exempt\w*|waiv\w+|delay\w*|cuts?|cutting|reduc\w+|proof of citizenship|voter id|concealed carry|reciprocity|deregulat\w*)\b/i;
+// REVERSAL_CUES (the bill-wide restriction / reversal cue list) lives in tagger-side-rules.ts and is re-exported above.
 
 export function confidenceBand(c: number): "high" | "medium" | "low" {
   return c >= HIGH_CONFIDENCE ? "high" : c >= MEDIUM_CONFIDENCE ? "medium" : "low";
@@ -261,14 +276,24 @@ export function distinctPatternTerms(key: string, text: string): number {
 
 // Propose issue keys for ONE measure, each scored. Returns accepted proposals
 // (known keys, capped, low weight) and the unknown keys the guard rejected.
-export function proposeIssueKeys(m: MeasureLite): {
+export function proposeIssueKeys(input: MeasureLite): {
   accepted: ProposalCandidate[];
   rejected: Array<{ issueKey: string; basis: string }>;
 } {
+  // Titles first: a stored display title that does not match the bill's own short title is not read, and the
+  // cue-word noise (utility "transmission tariffs", "Gold Book", "import" in a firearm ban) is removed.
+  const rt = resolveTitles(input);
+  const m: MeasureLite = { ...input, title: denoise(rt.title), shortTitle: denoise(rt.shortTitle), officialTitle: denoise(rt.officialTitle), summary: denoise(str(input.summary)) };
   const accepted: ProposalCandidate[] = [];
   const rejected: Array<{ issueKey: string; basis: string }> = [];
   if (PATTERN_MEASURE_TYPES_SKIPPED.has(String(m.measureType || ""))) return { accepted, rejected };
-  const sections = String(m.measureType || "") === "amendment" ? [] : bodySections(m.text);
+  const sections = String(m.measureType || "") === "amendment" ? [] : bodySections(m.text).map(denoise);
+  const secHitCache = new Map<number, string[]>();
+  const hitsAt = (i: number): string[] => {
+    let h = secHitCache.get(i);
+    if (!h) { h = patternHits(stripForTopics(sections[i]), true); secHitCache.set(i, h); }
+    return h;
+  };
   const text = measureText(m);
   if (!text && !sections.length) return { accepted, rejected };
 
@@ -333,9 +358,9 @@ export function proposeIssueKeys(m: MeasureLite): {
     const perKey = new Map<string, number>();
     const termText: Record<string, string[]> = {};
     const operativeKeys = new Set<string>();
-    for (const raw of sections) {
+    for (const [si, raw] of sections.entries()) {
       const sec = stripForTopics(raw);
-      for (const k of patternHits(sec, true)) {
+      for (const k of hitsAt(si)) {
         perKey.set(k, (perKey.get(k) || 0) + 1);
         (termText[k] ||= []).push(sec);
         if (!isNonOperativeSection(raw)) operativeKeys.add(k);
@@ -395,7 +420,33 @@ export function proposeIssueKeys(m: MeasureLite): {
     if (!directionClear) signals.push("reversal-cue");
     accepted.push({ issueKey: kw, weight: PROPOSAL_KEYWORD_WEIGHT, basis: "keyword-suggester", confidence: clamp(CONF.keywordOnly), directionClear, supportMeaning, signals });
   }
-  return { accepted, rejected };
+
+  // ── Direction PER TOPIC, and the section evidence behind a side ────────────
+  // The bill-wide cue above stays the fallback (and keeps feeding directionClear and every score, unchanged).
+  // A topic with its own rule (energy production, gun safety) reads its own text instead; a side is claimed only
+  // when an operative body section backs it (the cited sections, when cited sections were supplied).
+  const evidenceFor = (key: string): { texts: string[]; source: "cited" | "body" | "none" } => {
+    if (!sections.length) return { texts: [], source: "none" };
+    const cs = m.citedSections;
+    const spec = parseCited(Array.isArray(cs) ? cs : cs && typeof cs === "object" ? (cs as Record<string, string[]>)[key] : null);
+    if (spec) {
+      const texts = [...citedSectionIndexes(sections, spec)].sort((a, b) => a - b).filter((i) => isOperativeSection(sections[i])).map((i) => stripNonOperativeSubsections(sections[i]));
+      return { texts, source: texts.length ? "cited" : "none" };
+    }
+    const texts: string[] = [];
+    sections.forEach((sec, i) => { if (isOperativeSection(sec) && hitsAt(i).includes(key)) texts.push(stripNonOperativeSubsections(sec)); });
+    return { texts, source: texts.length ? "body" : "none" };
+  };
+  const withSide = (c: ProposalCandidate): ProposalCandidate => {
+    const ev = evidenceFor(c.issueKey);
+    const special = topicDirection(c.issueKey, ev.texts.length ? ev.texts : [text].filter(Boolean));
+    const sm: Side = special ? special.side : c.supportMeaning;
+    const out: ProposalCandidate = { ...c, supportMeaning: sm, side: ev.texts.length ? sm : null, sideSource: ev.source, sideRule: special ? special.rule : ev.texts.length ? "bill-cue" : null };
+    const mk = mirrorKey(c.issueKey);
+    if (mk) out.mirror = { issueKey: mk, supportMeaning: oppositeSide(sm) };
+    return out;
+  };
+  return { accepted: accepted.map(withSide), rejected };
 }
 
 // Should this scored candidate be promoted without a human? Never for a key the

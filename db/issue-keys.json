@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 240,
+  "count": 244,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -20,6 +20,7 @@
     "broadband",
     "building_appliance_efficiency",
     "campaign_finance",
+    "cancer_screening",
     "cannabis_reform",
     "cartel_strikes",
     "checks_balances",
@@ -51,6 +52,7 @@
     "democracy_balance",
     "deportations",
     "dev_district_finance",
+    "disability_services",
     "disaster_resilience",
     "doge",
     "e_verify",
@@ -113,6 +115,7 @@
     "housing_build",
     "housing_first_time",
     "housing_support",
+    "illegal_fishing",
     "immig_balance",
     "immig_fentanyl",
     "immig_legal",
@@ -229,6 +232,7 @@
     "transit",
     "travel_tourism",
     "tribal_consultation",
+    "tribal_water_rights",
     "ukraine_aid",
     "ukraine_policy",
     "union_rights",
@@ -418,6 +422,16 @@
       "special interests",
       "election reform",
       "disclosure"
+    ],
+    "cancer_screening": [
+      "cancer",
+      "cancer screening",
+      "early detection",
+      "breast cancer",
+      "cervical cancer",
+      "mammogram",
+      "early act",
+      "screens for cancer"
     ],
     "cannabis_reform": [
       "cannabis",
@@ -780,6 +794,17 @@
       "resort community",
       "bonding authority",
       "economic development zone"
+    ],
+    "disability_services": [
+      "disability",
+      "disabilities",
+      "disabled",
+      "disability benefits",
+      "disability insurance",
+      "ssdi",
+      "wraparound services",
+      "people with disabilities",
+      "disability coverage"
     ],
     "disaster_resilience": [
       "wildfire",
@@ -1529,6 +1554,16 @@
       "housing voucher",
       "eviction",
       "low-income"
+    ],
+    "illegal_fishing": [
+      "illegal fishing",
+      "iuu fishing",
+      "seafood fraud",
+      "unreported fishing",
+      "red snapper",
+      "tuna",
+      "seafood origin",
+      "fishing enforcement"
     ],
     "immig_balance": [
       "border",
@@ -2753,6 +2788,15 @@
       "tribal land",
       "tribal historic preservation",
       "sacred sites"
+    ],
+    "tribal_water_rights": [
+      "indian water rights",
+      "tribal water rights",
+      "water rights settlement",
+      "water settlement",
+      "settlement completion fund",
+      "tribe water",
+      "crow tribe"
     ],
     "ukraine_aid": [
       "further aid to ukraine",

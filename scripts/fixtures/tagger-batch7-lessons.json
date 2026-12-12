@@ -1,0 +1,163 @@
+{
+ "note": "Trimmed GovInfo sections and CRS summaries of BAAJA (H.R. 2347 / S. 5653), H.R. 3898, S. 1383, H.R. 4 (117th) and H.R. 1808 (117th), used by test-tagger-side-rules.mjs. Each section is cut to the part the tests read; nothing here is a whole bill.",
+ "bills": {
+  "baaja": {
+   "billKey": "us-119-s-5653",
+   "title": "Bipartisan American Affordability and Jobs Act of 2026",
+   "officialTitle": "A bill to prescribe permitting reform, and for other purposes.",
+   "summary": "Bipartisan American Affordability and Jobs Act of 2026 This bill modifies federal permitting processes, including environmental reviews, to expedite a wide range of projects. The bill limits the scope of the National Environmental Policy Act and expedites environmental reviews, including by further limiting the types of federal actions that trigger environmental review, narrowing the range of alternatives that must be considered in environmental reviews, and exempting additional types of projects from environmental review. It also establishes deadlines for issuing permits once an environmental review is complete. The bill also limits permit obligations under the Clean Water Act, including by narrowing the scope of review for water quality certifications, extending the term for permits issued under the National Pollutant Discharge Elimination System, and limiting the time period for review of permits for discharges of dredged or fill materials. It also modifies requirements concerning threatened or endangered species to expedite the review of federal permits, including by shortening the timeline for certain consultations. Additionally, the bill addresses numerous aspects of energy infrastructure permitting, including by expanding the authority of the Federal Energy Regulatory Commission (FERC) to issue construction permits for certain interstate electricity transmission projects; directing FERC to establish ratepayer protections related to certain large computational loads (e.g. data centers); removing permit requirements for onshore oil and gas drilling on nonfederal land; and accelerating renewable energy, geothermal, hydropower, or offshore energy projects. It also limits the scope of the National Historic Preservation Act, including by limiting what types of projects",
+   "subjects": [
+    "Administrative law and regulatory procedures",
+    "Advanced technology and technological innovations",
+    "Alternative and renewable resources",
+    "Building construction",
+    "Coal",
+    "Computers and information technology",
+    "Consumer affairs",
+    "Currency",
+    "Dams and canals",
+    "Data collection, sharing, protection",
+    "Department of the Interior",
+    "Digital media",
+    "Electric power generation and transmission",
+    "Endangered and threatened species",
+    "Energy efficiency and conservation",
+    "Energy prices",
+    "Energy revenues and royalties",
+    "Energy storage, supplies, demand",
+    "Environmental assessment, monitoring, research",
+    "Environmental regulatory procedures",
+    "Federal Energy Regulatory Commission (FERC)",
+    "Federal-Indian relations",
+    "Government information and archives",
+    "Government trust funds",
+    "Indian claims",
+    "Indian lands and resources rights",
+    "Industrial facilities",
+    "Industrial policy and productivity",
+    "Infrastructure development",
+    "Intergovernmental relations",
+    "Judicial review and appeals",
+    "Land use and conservation",
+    "Licensing and registrations",
+    "Lighting, heating, cooling",
+    "Marine pollution",
+    "Mining",
+    "Nuclear power",
+    "Oil and gas",
+    "Pipelines",
+    "Public participation and lobbying",
+    "Public utilities and utility rates",
+    "Seashores and lakeshores",
+    "State and local government operations",
+    "Tariffs",
+    "User charges and fees",
+    "Water quality",
+    "Water use and supply"
+   ],
+   "textShortTitle": "Bipartisan American Affordability and Jobs Act of 2026",
+   "sections": [
+    "1501. Updating Hearing Procedures (a) Hearings and judicial review Section 189 a. of the Atomic Energy Act of 1954 ( 42 U.S.C. 2239(a) ) is amended— (1) in paragraph (1)— (A) in subparagraph (A)— (i) by striking In any proceeding under this Act and inserting (i) In any proceeding under this Act ; and (ii) in clause (i) (as so designated), by striking The Commission shall hold a hearing and all that follows through upon a determination by the Commission that the amendment involves no significant hazards consideration. and inserting the following: (ii) The Commission may, in the absence of a request for a hearing by any person whose interest may be affected, issue a construction permit, an operating license, a combined construction permit and operating license, an amendment to a construction permit, an amendment to an operating license, or an amendment to a combined construction permit and operating license under section 103, 104 b., 104 c., or 185 b. for a facility or a testing facility, without a hearing, but upon thirty days notice and publication once in the Federal Register of its intent to do so. The Commission may dispense with such thirty days notice and publication with respect to any application for an amendment to a construction permit, an amendment to an operating license, or an amendment to a combined construction permit and operating license upon a determination by ",
+    "1502. Licensing of uranium enrichment facilities (a) In general Section 193 of the Atomic Energy Act of 1954 ( 42 U.S.C. 2243 ) is amended— (1) by striking subsections (a) through (c) and inserting the following: (a) At-risk construction (1) In general Construction of a uranium enrichment facility prior to the issuance of a license under sections 53 and 63 for that facility shall be permitted under the same terms and conditions applicable to other fuel cycle facilities licensed under those sections. (2) Rule of construction Paragraph (1) may not be construed to modify the licensing and regulatory authority of the Commission to issue a license under sections 53 and 63 for a uranium enrichment facility, including the authority to deny an application for such a license for the failure of an applicant to meet regulatory requirements. ; and (2) by redesignating subsections (d) through (f) as subsections (b) through (d), respectively. (b) Notification of enrichment construction As part of an application for a license under sections 53 and 63 of the Atomic Energy Act of 1954 ( 42 U.S.C. 2073 , 2093) for operation of a uranium enrichment facility, the Nuclear Regulatory Commission (referred to in this section as the Commission ) shall require that an applicant submit a certification that, not fewer than 15 days before commencing construction of the uranium enrichment facility pursuant ",
+    "1503. Applicability of deadlines to certain nuclear facilities Section 102 of the Nuclear Energy Innovation and Modernization Act ( 42 U.S.C. 2215 ) is amended— (1) by redesignating subsections (e), (f), and (g) as subsections (f), (g), and (h), respectively; (2) by inserting after subsection (d) the following: (e) Licensing deadlines (1) Definition of covered deadline In this subsection, the term covered deadline means— (A) with respect to environmental assessments, items (bb) and (cc) of paragraph (1)(A)(ii)(I) of section 107(g) of the National Environmental Policy Act of 1969 ( 42 U.S.C. 4336a(g) ); (B) with respect to environmental impact statements, paragraph (1)(B)(ii)(II) of that section; and (C) with respect to Federal authorizations and permits, section 1403(b) of the . (2) Applicability Notwithstanding any other provision of law, the covered deadlines shall not apply with respect to certifications, permits, approvals, licenses, license amendments, certificates of compliance, or other authorizations issued— (A) for a production facility or utilization facility (as those terms are defined in section 11 of the Atomic Energy Act of 1954 ( 42 U.S.C. 2014 )); (B) pursuant to sections 53, 63, or 81 of the Atomic Energy Act of 1954 ( 42 U.S.C. 2073 , 2093, 2111); or (C) under parts 60 or 61 of title 10, Code of Federal Regulations (or successor regulations). ; and (3) in subs",
+    "2228. Publication of Gold Book for geothermal operations on Federal land (a) Identification Not later than 1 year after the date of enactment of this Act, the Secretary of the Interior, in consultation with other relevant Federal agencies, shall identify standard procedures and guidelines for efficient and environmental",
+    "ivil Procedure. . (e) Cost allocation (1) In general Section 216 of the Federal Power Act ( 16 U.S.C. 824p ) is amended by striking subsection (f) and inserting the following: (f) Cost allocation (1) Transmission tariffs For the purposes of this section and except as provided in paragraph (2), any transmitting utility that owns, controls, or operates, or proposes to construct, electric transmission facilities with respect to which the Commission finds that the criteria set forth in paragraphs (2) through (5) and, if applicable, (6) of subsection (b) are satisfied, and any entity that will become a transmitting utility on completion of 1 or more proposed electric transmission facilities with "
+   ]
+  },
+  "hr3898": {
+   "billKey": "us-119-hr-3898",
+   "title": "PERMIT Act",
+   "officialTitle": "To amend the Federal Water Pollution Control Act to make targeted reforms with respect to waters of the United States and other matters, and for other purposes.",
+   "summary": "Promoting Efficient Review for Modern Infrastructure Today Act or the PERMIT Act This bill limits the scope of the Clean Water Act by redefining navigable waters to exclude (1) waste treatment systems, (2) ephemeral features that flow only in direct response to precipitation, (3) prior converted cropland, (4) groundwater, or (5) any other features determined to be excluded by the U.S. Army Corps of Engineers.",
+   "subjects": [
+    "Farmland",
+    "Marine pollution",
+    "Navigation, waterways, harbors",
+    "Seashores and lakeshores",
+    "Solid waste and recycling",
+    "Water quality"
+   ],
+   "textShortTitle": "Promoting Efficient Review for Modern Infrastructure Today Act or the PERMIT Act",
+   "sections": [
+    "10. Agricultural stormwater discharge Section 402(l) of the Federal Water Pollution Control Act ( 33 U.S.C. 1342(l) ) is amended by adding at the end the following: (4) Agricultural stormwater discharge (A) In general The Administrator shall not require a permit, nor directly or indirectly require any State to require a permit, under this section for discharges of stormwater, including from subsurface drainage, from agricultural land that occur in direct response to a precipitation event. (B) Agricultural land defined In this paragraph, the term agricultural land includes— (i) land on which an agricultural input (such as manure and other crop nutrients, crop protection, or seed) is applied; (ii) land on which animals (including fish and shellfish), crops (including fruit and nut trees), crop residue, plants, seed, or vegetation are present for purposes of farming or ranching; and (iii) land that is— (I) immediately adjacent to, and functionally related to, land described in clause (i) or (ii); and (II) necessary to support agricultural production, soil conservation, flood control, or water quality. .",
+    "11. Reducing regulatory burdens Section 402 of the Federal Water Pollution Control Act ( 33 U.S.C. 1342 ) is further amended by adding at the end the following: (u) Discharges of pesticides (1) No permit requirement Except as provided in paragraph (2), a permit shall not be required by the Administrator or a State under this Act for a discharge from a point source into navigable waters of a pesticide authorized for sale, distribution, or use under the Federal Insecticide, Fungicide, and Rodenticide Act, or the residue of such a pesticide, resulting from the application of such pesticide. (2) Exceptions Paragraph (1) shall not apply to the following discharges of a pesticide or pesticide residue: (A) A discharge resulting from the application of a pesticide in violation of a provision of the Federal Insecticide, Fungicide, and Rodenticide Act that is relevant to protecting water quality, if— (i) the discharge would not have occurred but for the violation; or (ii) the amount of pesticide or pesticide residue in the discharge is greater than would have occurred without the violation. (B) Stormwater discharges subject to regulation under subsection (p). (C) The following discharges subject to regulation under this section: (i) Manufacturing or industrial effluent. (ii) Treatment works effluent. (iii) Discharges incidental to the normal operation of a vessel, including a discharge resulting from ballasting operations or vessel biofouling prevention. .",
+    "20. Definition of navigable waters Section 502(7) of the Federal Water Pollution Control Act ( 33 U.S.C. 1362(7) ) is amended— (1) by striking (7) The term and inserting the following: (7) Navigable waters (A) In general The term ; and (2) by adding at the end the following: (B) Exclusions The term navigable waters does not include the following: (i) Any component of a waste treatment system, including any lagoon or treatment pond (such as a settling or cooling pond), designed to actively or passively— (I) convey or retain wastewater; or (II) concentrate, settle, reduce, or remove pollutants from wastewater. (ii) Ephemeral features that flow only in direct response to precipitation. (iii) Any area that— (I) prior to December 23, 1985, was drained or otherwise manipulated for the purpose, or having the effect, of making production of an agricultural product possible, as determined by the Administrator and the Secretary of the Army, acting through the Chief of Engineers, which determinations shall be consistent with any designations of prior converted cropland made by the Secretary of Agriculture; and (II) as determined by the Administrator— (aa) at least once in the immediately preceding ten years has been used for, or in support of, agricultural purposes, including grazing, haying, idling land for conservation use (such as habitat management, pollinator and wildlife management, water storage and supply management, and flood management), irrigation tailwater storage, farm-raised fish production, cranberry production, nutrient retention, and idling land for soil recovery after natural disasters such as hurricanes and drought; and (bb) has not reverted to wetlands (as defined in section 120.2 of title 40, Code of Federal Regulations, as in effect on the date of enactment o",
+    "24. Identification and permitting for water recharge on certain Federal lands (a) Review and identification Not later than 1 year after the date of enactment of this Act, the Secretary of the Army, acting through the Chief of Engineers, shall review lands under the jurisdiction of the Secretary to identify parcels of such lands that are hydrologically and geologically well-suited for water recharge efforts, including aquifer recharge, surface water infiltration, or managed aquifer recharge projects, taking into consideration factors such as soil permeability, proximity to water sources, and minimal environmental impact. (b) Streamlined permitting process The Secretary, in consultation with the Administrator of the Environmental Protection Agency and each relevant State water resource agency, shall— (1) establish clear and simple permitting processes for water recharge projects on parcels of land identified by the Secretary under subsection (a), including a process to facilitate (to the extent practicable)— (A) the actions of the Secretary under section 17 applicable to such projects; and (B) the expedited issuance of a permit under section 404 of the Federal Water Pollution Control Act ( 33 U.S.C. 1344 ), as amended by this Act, relating to such projects; and (2) ensure, to the extent practicable, that each process established under paragraph (1) minimizes regulatory burdens, provides for categorical exclusions or streamlined environmental assessments, and promotes collaboration with State and local entities to expand water recharge efforts. (c) Report to Congress Not later than 18 months after the date of enactment of this Act, the Secretary shall submit to Congress a report detailing the parcels identified under subsection (a) and each permitting process established u"
+   ]
+  },
+  "s1383": {
+   "billKey": "us-119-s-1383",
+   "title": "Veterans Accessibility Advisory Committee Act of 2025",
+   "officialTitle": "A bill to establish the Veterans Advisory Committee on Equal Access, and for other purposes.",
+   "summary": "Safeguard American Voter Eligibility Act or the SAVE America Act This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote, and requires photo identification to vote, in federal elections. Specifically, the bill prohibits states from accepting and processing an application to register to vote in a federal election unless the applicant presents documentary proof of U.S. citizenship. The bill specifies what documents are considered acceptable proof of U.S. citizenship, such as identification that complies with the REAL ID Act of 2005 that indicates U.S. citizenship, a valid U.S. passport, or a valid government-issued photo identification card that shows the applicant's place of birth was in the United States. Further, the bill (1) requires states to accept and process a voter registration application in the event of a name discrepancy in the applicant's documentation, as long as the applicant provides additional documentation; and (2) requires states to establish an alternative process to demonstrate U.S. citizenship. Within 30 days of the bill's enactment, each state must take affirmative steps on an ongoing basis to ensure that only U.S. citizens are registered to vote, which shall include establishing a program to identify individuals who are not U.S. citizens using information supplied by certain sources. Further, each state must submit its complete official list of eligible voters to the Department of Homeland Security for comparison with the Systematic Alien Verification for Entitlements system, which is used to verify immigration status. Individuals who are identified as noncitizens must be given the opportunity to provide documentary proof of U.S. citizenship. Additionally, states must remove noncitizens from their of",
+   "subjects": [
+    "Administrative law and regulatory procedures",
+    "Advisory bodies",
+    "Citizenship and naturalization",
+    "Civil actions and liability",
+    "Computers and information technology",
+    "Congressional oversight",
+    "Department of Veterans Affairs",
+    "Disability assistance",
+    "Election Assistance Commission",
+    "Elections, voting, political campaign regulation",
+    "Executive agency funding and structure",
+    "Government information and archives",
+    "Health care coverage and access",
+    "Licensing and registrations",
+    "State and local government operations",
+    "Veterans' medical care",
+    "Voting rights"
+   ],
+   "textShortTitle": "Safeguard American Voter Eligibility Act or the SAVE America Act",
+   "sections": [
+    "That the bill from the Senate (S. 1383) entitled An Act to establish the Veterans Advisory Committee on Equal Access, and for other purposes. , do pass with the following Strike out all after the enacting clause and insert:",
+    "3. Requiring voters to provide photo identification (a) Requirement to provide photo identification as condition of casting ballot (1) In general Title III of the Help America Vote Act of 2002 ( 52 U.S.C. 21081 et seq. ) is amended by inserting after section 303 the following new section:",
+    "303A. Photo identification requirements (a) Provision of identification required as condition of casting ballot (1) Individuals voting in person (A) Requirement to provide identification Notwithstanding any other provision of law and except as provided in subparagraph (B), the appropriate State or local election official may not provide a ballot for an election for Federal office to an individual who desires to vote in person unless the individual presents to the official a valid physical photo identification. (B) Availability of provisional ballot (i) In general If an individual does not present the identification required under subparagraph (A), the individual shall be permitted to cast a provisional ballot with respect to the election under section 302(a), except that the appropriate State or local election official may not make a determination under section 302(a)(4) that the individual is eligible under State law to vote in the election unless, not later than 3 days after casting the provisional ballot, the individual presents to the official— (I) the identification required under subparagraph (A); or (II) an affidavit developed and made available to the individual by the State attesting that the individual does not possess the identification required under subparagraph (A) because the individual has a religious objection to being photographed. (ii) No effect on other provisional balloting rules Nothing in clause (i) may be construed to apply to the casting of a provisional ballot pursuant to section 302(a) or any State law for reasons other than the failure to present the identification required under subparagraph (A). (2) Individuals voting other than in person (A) In general Notwithstanding any other provision of law and except as provided in subparagraph (B), the appropriate State or local election official may not accept any ballot for an election for Federal office provided by an individual who votes other than in person unless the individual submits with the ballot— (i) a copy of a valid photo identification; or (ii) the last four digits of the individual’s Social Security number and an affidavit developed and made available to the individual by the State attesting that the individual is unable to obtain a copy of a valid photo identification after making reasonable efforts to obtain such a copy. (B) Exceptions Subparagraph (A) does not apply with respect to a ballot provided by— (i) an absent uniformed services voter, as defined in section 107(1) of the Uniformed and Overseas Citizens Absentee Voting Act ( 52 U.S.C. 20310(1) ); or (ii) an individual provided the right to vote otherwise than in person under section 3(b)(2)(B)(ii) of the Voting Accessibility for the Elderly and Handicapped Act ( 52 U.S.C. 20102(b)(2)(B)(ii) ). (b) Providing public access to digital imaging devices With respect to each State, the appropriate State or local government official of the State shall ensure, to the extent practicable, public access to a digital imaging device, which shall include a printer, copier, image scanner, or multifunction machine, at State and local government buildings in the State, including courts, libraries, and police station"
+   ]
+  },
+  "hr4": {
+   "billKey": "us-117-hr-4",
+   "title": "John R. Lewis Voting Rights Advancement Act of 2021",
+   "officialTitle": "To amend the Voting Rights Act of 1965 to revise the criteria for determining which States and political subdivisions are subject to section 4 of the Act, and for other purposes.",
+   "summary": "John R. Lewis Voting Rights Advancement Act of 2021 This bill establishes new criteria for determining which states and political subdivisions must obtain preclearance before changes to voting practices may take effect. Preclearance is the process of receiving preapproval from the Department of Justice (DOJ) or the U.S. District Court for the District of Columbia before making legal changes that would affect voting rights. A state and all of its political subdivisions shall be subject to preclearance of voting practice changes for a 10-year period if 15 or more voting rights violations occurred in the state during the previous 25 years; 10 or more violations occurred during the previous 25 years, at least 1 of which was committed by the state itself; or 3 or more violations occurred during the previous 25 years and the state administers the elections. A political subdivision as a separate unit shall also be subject to preclearance for a 10-year period if three or more voting rights violations occurred there during the previous 25 years. States and political subdivisions that meet certain thresholds regarding minority groups must preclear covered practices before implementation, such as changes to methods of election and redistricting. Further, states and political subdivisions must notify the public of changes to voting practices. Next, the bill authorizes DOJ to require states or political subdivisions to provide certain documents or answers to questions for enforcing voting rights. The bill also outlines factors courts must consider when hearing challenges to voting practices, such as the extent of any history of official voting discrimination in the state or political subdivision.",
+   "subjects": [
+    "Administrative law and regulatory procedures",
+    "Constitution and constitutional amendments",
+    "Department of Justice",
+    "Elections, voting, political campaign regulation",
+    "Federal-Indian relations",
+    "Jurisdiction and venue",
+    "Racial and ethnic relations",
+    "State and local government operations",
+    "Voting rights"
+   ],
+   "textShortTitle": "John R. Lewis Voting Rights Advancement Act of 2021",
+   "sections": [
+    "4A. Determination of States and Political Subdivisions (excerpt) (4) Changes in documentation or qualifications to vote Any change to requirements for documentation or proof of identity to vote or register to vote that will exceed or be more stringent than such requirements under State law on the day before the date of enactment of the John R. Lewis Voting Rights Advancement Act of 2021; and further, if a State has in effect a requirement that an individual present identification as a condition of receiving and casting a ballot in an election for Federal office, if the State does not permit the individual to meet the requirement and cast a ballot in the election in the same manner as an individual who presents identification— (A) in the case of an individual who desires to vote in person, by presenting the appropriate State or local election official with a sworn written statement, signed by the individual under penalty of perjury, attesting to the individual’s identity and attesting that the individual is eligible to vote in the election; and (B) in the case of an individual who desires to vote by mail, by submitting with the ballot the statement described in subparagraph (A). (5) Changes to multilingual voting materials Any change that reduces multilingual voting materials or alters the manner in which such materials are provided or distribu"
+   ]
+  },
+  "hr1808": {
+   "billKey": "us-117-hr-1808",
+   "title": "Assault Weapons Ban of 2022",
+   "officialTitle": "To regulate assault weapons, to ensure that the right to keep and bear arms is not unlimited, and for other purposes.",
+   "summary": "Assault Weapons Ban of 2022 This bill makes it a crime to knowingly import, sell, manufacture, transfer, or possess a semiautomatic assault weapon (SAW) or large capacity ammunition feeding device (LCAFD). The prohibition does not apply to a firearm that is (1) manually operated by bolt, pump, lever, or slide action, except for certain shotguns; (2) permanently inoperable; (3) an antique; (4) only capable of firing rimfire ammunition; or (5) a rifle or shotgun specifically identified by make and model. The bill also exempts from the prohibition the following, with respect to a SAW or LCAFD: importation, sale, manufacture, transfer, or possession related to certain law enforcement efforts, or authorized tests or experiments; importation, sale, transfer, or possession related to securing nuclear materials; and possession by a retired law enforcement officer. The bill permits continued possession, sale, or transfer of a grandfathered SAW, which must be securely stored. A licensed gun dealer must conduct a background check prior to the sale or transfer of a grandfathered SAW between private parties. The bill permits continued possession of, but prohibits sale or transfer of, a grandfathered LCAFD. Newly manufactured LCAFDs must display serial number identification. Newly manufactured SAWs and LCAFDs must display the date of manufacture. The bill also allows a state or local government to use Edward Byrne Memorial Justice Assistance Grant Program funds to compensate individuals who surrender a SAW or LCAFD under a buy-back program.",
+   "subjects": [
+    "Administrative law and regulatory procedures",
+    "Criminal justice information and records",
+    "Criminal procedure and sentencing",
+    "Department of Justice",
+    "Firearms and explosives",
+    "Law enforcement administration and funding",
+    "Licensing and registrations",
+    "Retail and wholesale trades",
+    "Trade restrictions"
+   ],
+   "textShortTitle": "Assault Weapons Ban of 2022",
+   "sections": [
+    "3. Restrictions on assault weapons and large capacity ammunition feeding devices (a) In general Section 922 of title 18, United States Code, is amended— (1) by inserting after subsection (u) the following: (v) (1) It shall be unlawful for a person to import, sell, manufacture, transfer, or possess, in or affecting interstate or foreign commerce, a semiautomatic assault weapon. (2) Paragraph (1) shall not apply to the possession, sale, or transfer of any semiautomatic assault weapon otherwise lawfully possessed under Federal law on the date of enactment of the . (3) Paragraph (1) shall not apply to any firearm that— (A) is manually operated by bolt, pump, lever, or slide action, except for a shotgun described in section 921(a)(40)(G); (B) has been rendered permanently inoperable; (C) is an antique firearm, as defined in section 921 of this title; or (D) is only capable of firing rimfire ammunition. (4) Paragraph (1) shall not apply to— (A) the importation for, manufacture for, sale to, transfer to, or possession by— (i) the United States, or a department or agency of the United States; or (ii) a State, or a department, agency, or political subdivision of a State; (B) the sale to, transfer to, or possession by a qualified law enforcement officer employed by— (i) the United States, or a department or agency of the United States; or (ii) a State, or a department, agency, or political subdivision of a State, for purposes of law enforcement (whether on or off duty); (C) the sale to",
+    "6. Use of Byrne grants for buy-back programs for semiautomatic assault weapons and large capacity ammunition feeding devices Section 501(a)(1) of title I of the Omnibus Crime Control and Safe Streets Act of 1968 ( 34 U.S.C. 10152(a)(1) ) is amended by adding at the end the following: (J) Compensation for surrendered semiautomatic assault weapons and large capacity ammunition feeding devices, as those terms are defined in section 921 of title 18, United States Code, under buy-back programs for semiautomatic assault weapons and large capacity ammunition feeding devices. ."
+   ]
+  }
+ }
+}

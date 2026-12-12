@@ -19272,6 +19272,30 @@
       "Would have required an ethics code that covers Supreme Court justices; the House passed it 220-210.",
     'H.R. 1|117|lobbying_revolving_door':
       "Would have doubled the wait before senior officials can lobby their old agency to two years; the House passed it 220-210.",
+    // Big-bill deep mapping, batch 7. Lines are from each bill's own sections (GovInfo BILLS-119hr3898eh,
+    // -117hr1808eh, -119s1383eah, -117hr4eh).
+    'H.R. 3898|119|gov_regulation':
+      "Would drop Clean Water Act permits for farm stormwater runoff and for approved pesticide uses; the House passed it 221-205.",
+    'H.R. 3898|119|water':
+      "Would take streams that flow only after rain and some farmland out of the Clean Water Act's protected waters; the House passed it 221-205.",
+    'S. 1383|119|voter_id':
+      "Would require voters to show photo ID to get a ballot in person in federal elections; the House passed it 218-213.",
+    'H.R. 4|117|voter_id':
+      "Would have required federal preclearance before covered places could adopt stricter voter ID rules; the House passed it 219-212.",
+    // Big-bill deep mapping, batch 7 close calls, approved by the owner on Dec 11, 2026.
+    'H.R. 3898|119|rural_ag':
+      "Would spare farms from needing Clean Water Act permits for rain runoff from their fields; the House passed it 221-205.",
+    'H.R. 3898|119|water_storage':
+      "Would have the Army Corps find land suited for refilling aquifers and set simpler permits for recharge projects; the House passed it 221-205.",
+    'H.R. 3898|119|pesticide_rules':
+      "Would drop the Clean Water Act permit for spraying approved pesticides into or near waters; the House passed it 221-205.",
+    'H.R. 1808|117|tough_on_crime':
+      "Would have let federal crime-fighting grants pay for buy-backs of banned weapons and magazines; the House passed it 217-213.",
+    'S. 1383|119|mail_voting':
+      "Would require mail ballots to come with a copy of photo ID, or the last four Social Security digits and an affidavit; the House passed it 218-213.",
+    // Big-bill deep mapping, batch 7: S. 5653 (BAAJA), from the enacted text H.R. 2347 (GovInfo BILLS-119hr2347enr).
+    'S. 5653|119|nuclear_power':
+      "Eased nuclear licensing: the NRC may issue a reactor license without a hearing when no one asks for one, and uranium enrichment plants may be built before licensing.",
     'H.R. 11235|119|stock_trading_ban':
       "Would bar members of Congress, the President, justices and their families from buying individual stocks; the House passed it 296-126.",
     'H.R. 11235|119|gov_transparency':
@@ -21812,6 +21836,17 @@
       'Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 49-50.',
     'S.J.Res. 181|119|iran_policy':
       'Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 49-50.',
+    // KEY BATCH ELEVEN SLICE 28 (v408). Key batch 11 (Dec 2026). Lines are from each bill's official text (GovInfo).
+    'H.R. 8884|119|disability_services':
+      'Would revive Social Security\'s disability-insurance work demonstration projects through 2030; the House passed it 232-188.',
+    'H.R. 4541|119|cancer_screening':
+      'Would extend young women\'s breast health education through 2031 and widen breast and cervical cancer screening; the House passed it 394-6.',
+    'S. 240|119|tribal_water_rights':
+      'Changed the Crow Tribe water settlement so its funds go to a new account for the Tribe\'s water projects and became law in October 2026.',
+    'S. 4890|119|tribal_water_rights':
+      'Would add yearly money to the Indian Water Rights Settlement Completion Fund to pay for current and new Tribal water settlements.',
+    'S. 283|119|illegal_fishing':
+      'Directs federal agencies to build a field test that shows where seafood came from, to fight illegal fishing and seafood fraud.',
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is
