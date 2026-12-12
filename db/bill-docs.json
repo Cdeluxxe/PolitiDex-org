@@ -8,15 +8,45 @@
    "t": "For the People Act of 2021",
    "m": [
     {
+     "i": "D.C. Statehood",
+     "k": "dc_statehood",
+     "l": "Would have put Congress on record that D.C. residents deserve statehood; the House passed it 220-210.",
+     "d": "s"
+    },
+    {
      "i": "Expand Voting Access",
      "k": "voting_access",
      "l": "Would have required automatic and same-day registration and fifteen days of early voting in every state; the House passed it 220-210.",
      "d": "s"
     },
     {
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference",
+     "l": "Would have widened the ban on foreign money in elections, including ballot measures; the House passed it 220-210.",
+     "d": "s"
+    },
+    {
      "i": "Get Money Out of Politics",
      "k": "campaign_finance",
      "l": "Would have made groups spending over $10,000 name their donors and matched small House donations six to one; the House passed it 220-210.",
+     "d": "s"
+    },
+    {
+     "i": "Lobbying Revolving Door",
+     "k": "lobbying_revolving_door",
+     "l": "Would have doubled the wait before senior officials can lobby their old agency to two years; the House passed it 220-210.",
+     "d": "s"
+    },
+    {
+     "i": "Redistricting & Gerrymandering",
+     "k": "redistricting_gerrymandering",
+     "l": "Would have required independent commissions to draw congressional district maps; the House passed it 220-210.",
+     "d": "s"
+    },
+    {
+     "i": "Supreme Court Ethics Code",
+     "k": "scotus_ethics",
+     "l": "Would have required an ethics code that covers Supreme Court justices; the House passed it 220-210.",
      "d": "s"
     },
     {
@@ -30,6 +60,18 @@
      "k": "gov_transparency",
      "l": "Would have made presidential candidates publish ten years of tax returns and widened lobbying registration; the House passed it 220-210.",
      "d": "s"
+    },
+    {
+     "i": "Vote by Mail",
+     "k": "mail_voting",
+     "l": "Would have let every eligible voter vote by mail without giving a reason; the House passed it 220-210.",
+     "d": "s"
+    },
+    {
+     "i": "Voter ID & Election Integrity",
+     "k": "voter_id",
+     "l": "Would have let voters sign a sworn statement instead of showing ID in states that require ID; the House passed it 220-210.",
+     "d": "o"
     }
    ],
    "st": "failed",
@@ -621,9 +663,21 @@
      "d": "s"
     },
     {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Gave the federal cybersecurity agency $650 million to reduce cyber risks.",
+     "d": "s"
+    },
+    {
      "i": "Expand Healthcare Access",
      "k": "healthcare",
      "l": "Expanded Affordable Care Act premium tax credits; the House cleared it 220-211, the Senate 50-49.",
+     "d": "s"
+    },
+    {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag",
+     "l": "Gave $4 billion for the food and farm supply chain and paid off farm loans for socially disadvantaged farmers and ranchers.",
      "d": "s"
     },
     {
@@ -645,15 +699,57 @@
      "d": "s"
     },
     {
+     "i": "Invest in Public Services",
+     "k": "gov_services",
+     "l": "Created state and local recovery funds that can pay for public services hurt by lost revenue.",
+     "d": "s"
+    },
+    {
      "i": "Lower Healthcare Costs",
      "k": "healthcare_costs",
      "l": "Expanded ACA premium tax credits for 2021 and 2022 and subsidized COBRA coverage; the House cleared it 220-211, the Senate 50-49.",
      "d": "s"
     },
     {
+     "i": "Mental Health & Addiction",
+     "k": "health_mental",
+     "l": "Gave $1.5 billion for community mental health block grants and $1.5 billion for addiction prevention and treatment.",
+     "d": "s"
+    },
+    {
      "i": "Middle-Class Tax Relief",
      "k": "tax_middle_class",
      "l": "Expanded the child tax credit; the House cleared it 220-211, the Senate 50-49.",
+     "d": "s"
+    },
+    {
+     "i": "Paid Family & Medical Leave",
+     "k": "paid_leave",
+     "l": "Gave employers tax credits for offering paid sick leave and paid family leave.",
+     "d": "s"
+    },
+    {
+     "i": "Pandemic Preparedness",
+     "k": "pandemic_preparedness",
+     "l": "Gave $1.75 billion to expand virus gene tracking and disease monitoring.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Medicaid",
+     "k": "medicaid",
+     "l": "Let states cover new mothers on Medicaid for a full year and paid states more to expand Medicaid.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Rural Hospitals",
+     "k": "health_rural",
+     "l": "Set up emergency grants to support rural health care.",
+     "d": "s"
+    },
+    {
+     "i": "Public Transit & Transportation",
+     "k": "transit",
+     "l": "Gave $30.5 billion in grants to public transit agencies.",
      "d": "s"
     },
     {
@@ -668,6 +764,12 @@
      "d": "s"
     },
     {
+     "i": "Student Debt & College Access",
+     "k": "student_debt_college_access",
+     "l": "Made student loan forgiveness tax-free through 2025 and gave $39.6 billion in emergency aid to colleges and students.",
+     "d": "s"
+    },
+    {
      "i": "Tackle the Cost of Living",
      "k": "cost_living",
      "l": "Sent recovery rebates to households and funded emergency rental and utility aid; the House cleared it 220-211, the Senate 50-49.",
@@ -677,6 +779,24 @@
      "i": "Tackle the National Debt",
      "k": "national_debt",
      "l": "Roughly $1.9 trillion of pandemic relief, moved through budget reconciliation as emergency spending with no offsetting revenue or cuts.",
+     "d": "o"
+    },
+    {
+     "i": "Take Care of Veterans",
+     "k": "veterans",
+     "l": "Gave the VA $14.5 billion for health care, offered veterans up to a year of job retraining and ended VA copays during the emergency.",
+     "d": "s"
+    },
+    {
+     "i": "Universal Broadband",
+     "k": "broadband",
+     "l": "Put $7.17 billion into an Emergency Connectivity Fund for internet service and devices through schools and libraries.",
+     "d": "s"
+    },
+    {
+     "i": "USAID & Foreign Aid Cuts",
+     "k": "usaid_foreign_aid",
+     "l": "Gave $8.7 billion in foreign aid for global coronavirus health programs.",
      "d": "o"
     }
    ],
@@ -2603,6 +2723,12 @@
      "i": "Expand Healthcare Access",
      "k": "healthcare",
      "l": "Opened VA health care to veterans exposed to burn pits and Agent Orange; the House cleared it 342-88, the Senate 86-11.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Rural Hospitals",
+     "k": "health_rural",
+     "l": "Required the VA to make a plan to recruit doctors and nurses for its rural clinics and medical centers.",
      "d": "s"
     },
     {
