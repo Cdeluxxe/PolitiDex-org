@@ -104,6 +104,12 @@
         "k": "datacenter_growth",
         "why": "Secs. 1 and 2 (10-8-95, 17-60-509) bar cities and counties from signing nondisclosure agreements with prospective data centers of 20 megawatts or more and require public posting. It is about openness in siting deals and says nothing for or against welcoming the investment, so tagged only."
       }
+    ],
+    "119|H.R. 1520": [
+      {
+        "k": "government_shutdowns",
+        "why": "Division A extends stopgap funding to March 19, 2027, and Divisions B and C give full-year funding for the Legislative Branch and Military Construction and Veterans Affairs. It ends no shutdown rule and sets no automatic funding, and a nay can mean many things, so it is tagged only."
+      }
     ]
   }
 }

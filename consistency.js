@@ -19322,6 +19322,27 @@
     // Big-bill deep mapping, batch 7: S. 5653 (BAAJA), from the enacted text H.R. 2347 (GovInfo BILLS-119hr2347enr).
     'S. 5653|119|nuclear_power':
       "Eased nuclear licensing: the NRC may issue a reactor license without a hearing when no one asks for one, and uranium enrichment plants may be built before licensing.",
+    // This week's bills (Dec 7-11, 2026): scripts/week-dec12-bills.json, migration 20270101001027.
+    'H.Con.Res. 126|119|war_powers':
+      "Would direct the President to pull U.S. forces out of hostilities with Iran unless Congress authorizes them; the House passed it 213-208.",
+    'H.R. 11270|119|farm_programs':
+      "Would renew farm commodity programs and crop insurance through 2031; the House passed it 376-43.",
+    'H.R. 11270|119|rural_ag':
+      "Would renew rural development loans and grants for farm towns through 2031; the House passed it 376-43.",
+    'H.R. 11270|119|snap_benefits':
+      "Would push back the start of the SNAP state cost share from 2028 to 2030; the House passed it 376-43.",
+    'H.R. 11270|119|pesticide_rules':
+      "Would give EPA until 2031, not 2026, to finish its first pesticide registration reviews; the House passed it 376-43.",
+    'H.R. 11270|119|foreign_farmland_ownership':
+      "Would tighten reporting of foreign-owned and foreign-leased farmland; the House passed it 376-43.",
+    'H.R. 11270|119|cannabis_reform':
+      "Would count total THC, including THCA, when testing hemp crops; the House passed it 376-43.",
+    'S. 4013|119|gun_rights':
+      "Would bar states from penalizing or limiting public carry of guns by citizens who may legally own one; in committee, no vote yet.",
+    'H.R. 645|119|gun_rights':
+      "Would bar states from penalizing or limiting public carry of guns by citizens who may legally own one; in committee, no vote yet.",
+    'H.R. 38|119|gun_rights':
+      "Would make a home-state concealed carry permit good in other states; reported by the Judiciary Committee, no floor vote yet.",
     'H.R. 11235|119|stock_trading_ban':
       "Would bar members of Congress, the President, justices and their families from buying individual stocks; the House passed it 296-126.",
     'H.R. 11235|119|gov_transparency':

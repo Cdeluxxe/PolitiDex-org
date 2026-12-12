@@ -12453,6 +12453,131 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9019ih/html/BILLS-119hr9019ih.htm"
         }
       ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.Con.Res. 126",
+      "issues": [
+        {
+          "issueKey": "war_powers",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Resolving clause (War Powers Resolution sec. 5(c), 50 U.S.C. 1544(c)). Congress directs the President to remove U.S. Armed Forces from hostilities against Iran, except forces needed to defend the United States or a partner from imminent attack, unless Congress declares war or passes a specific authorization for force against Iran. A yea backs requiring a vote of Congress before U.S. forces stay in hostilities. The House agreed to it December 10, 2026, 213-208 (Roll no. 354). Weight 70 matches the earlier war powers resolutions on this key.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hconres126eh/html/BILLS-119hconres126eh.htm"
+        }
+      ],
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/126"
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11270",
+      "issues": [
+        {
+          "issueKey": "farm_programs",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title I (Commodities) and Title XI (Crop Insurance). The bill renews and changes USDA farm commodity programs and federal crop insurance through fiscal year 2031. A yea passes the farm bill. The House passed it December 11, 2026, 376-43 (Roll no. 355). Weight 100 matches H.R. 7567, the earlier farm bill.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "rural_ag",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VI (Rural Development). Title VI renews USDA rural development loans and grants, including rural water, broadband and community facility programs. A yea enacts it. The House passed it December 11, 2026, 376-43 (Roll no. 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "snap_benefits",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IV, Sec. 4102. Sec. 4102 changes 7 U.S.C. 2013(a)(2)(B) so the state share of SNAP benefit costs, set by each state's payment error rate, starts in fiscal year 2030 instead of 2028. Work requirements are not changed by this section. Delaying the state cost share keeps full federal funding of benefits for two more years, so a yea is scored Supports. The House passed it December 11, 2026, 376-43 (Roll no. 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "pesticide_rules",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title X, Sec. 10204. Sec. 10204 amends section 711 of the Pesticide Registration Improvement Act of 2022 by striking 2026 and inserting 2031, giving EPA five more years to finish its first registration reviews of pesticides. More time before reviews are due runs against strong review, so a yea is scored Opposes, as with H.R. 7567 Sec. 10204(a). The House passed it December 11, 2026, 376-43 (Roll no. 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "foreign_farmland_ownership",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title XII, Secs. 12401-12404. Sec. 12401 has USDA share foreign farmland reports with CFIUS, Sec. 12402 adds leases to AFIDA reporting, Sec. 12403 orders a report on farmland buying by state sponsors of terrorism and certain other countries, and Sec. 12404 sets up one public database of foreign land ownership. The bill has no ban on purchases. Tighter disclosure and review of foreign farmland holdings is this key's position, so a yea is scored Supports. The House passed it December 11, 2026, 376-43 (Roll no. 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "cannabis_reform",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title X, Sec. 10005(a). Sec. 10005(a) changes hemp plan testing from delta-9 THC to total THC, counting THCA, and makes growers say whether they grow only industrial hemp, which narrows what counts as legal hemp. Same text and side as H.R. 7567 Sec. 10005(a). The House passed it December 11, 2026, 376-43 (Roll no. 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        }
+      ],
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4013",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 3 (new 18 U.S.C. 927(a)). Sec. 3 rewrites 18 U.S.C. 927 so no state or locality may impose a criminal or civil penalty on, or otherwise limit, including through fees or other barriers, the public carry of firearms by citizens otherwise eligible to have firearms, residents or not. A carry expansion, the pro-rights side this key's chip states, so a yea is scored Supports. Referred to the Judiciary Committee; no vote.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4013is/html/BILLS-119s4013is.htm"
+        }
+      ],
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4013"
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 645",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 3 (new 18 U.S.C. 927(a)). Sec. 3 rewrites 18 U.S.C. 927 so no state or locality may impose a criminal or civil penalty on, or otherwise limit, including through fees or other barriers, the public carry of firearms by citizens otherwise eligible to have firearms, residents or not. A carry expansion, the pro-rights side this key's chip states, so a yea is scored Supports. Referred to the Judiciary Committee; no vote.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr645ih/html/BILLS-119hr645ih.htm"
+        }
+      ],
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/645"
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 38",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 2 (new 18 U.S.C. 926D). Sec. 2 adds 18 U.S.C. 926D, which lets a person who may legally have a gun, carries photo ID, and holds a valid state concealed carry permit or may carry in their home state, carry a concealed handgun in any other state, subject to that section's limits. A carry expansion, the pro-rights side this key's chip states, so a yea is scored Supports. Reported (amended) by the Judiciary Committee, H. Rept. 119-337, on October 3, 2025; on the Union Calendar, no floor vote.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr38rh/html/BILLS-119hr38rh.htm"
+        }
+      ],
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/38"
     }
   ],
   "_phase12_overlap_priority": {

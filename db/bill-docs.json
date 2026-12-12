@@ -6917,6 +6917,19 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/113"
   },
+  "119|H.Con.Res. 126": {
+   "s": "119",
+   "n": "H.Con.Res. 126",
+   "c": "house",
+   "t": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+   "m": [
+    {
+     "i": "Congress and War Powers",
+     "k": "war_powers",
+     "l": "Would direct the President to pull U.S. forces out of hostilities with Iran unless Congress authorizes them; the House passed it 213-208."
+    }
+   ]
+  },
   "119|H.J.Res. 5": {
    "s": "119",
    "n": "H.J.Res. 5",
@@ -9896,6 +9909,20 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/29"
   },
+  "119|H.R. 38": {
+   "s": "119",
+   "n": "H.R. 38",
+   "c": "house",
+   "t": "Constitutional Concealed Carry Reciprocity Act of 2025",
+   "m": [
+    {
+     "i": "Protect Gun Rights",
+     "k": "gun_rights",
+     "l": "Would make a home-state concealed carry permit good in other states; reported by the Judiciary Committee, no floor vote yet.",
+     "d": "s"
+    }
+   ]
+  },
   "119|H.R. 51": {
    "s": "119",
    "n": "H.R. 51",
@@ -11167,6 +11194,20 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/569"
+  },
+  "119|H.R. 645": {
+   "s": "119",
+   "n": "H.R. 645",
+   "c": "house",
+   "t": "National Constitutional Carry Act",
+   "m": [
+    {
+     "i": "Protect Gun Rights",
+     "k": "gun_rights",
+     "l": "Would bar states from penalizing or limiting public carry of guns by citizens who may legally own one; in committee, no vote yet.",
+     "d": "s"
+    }
+   ]
   },
   "119|H.R. 694": {
    "s": "119",
@@ -13491,6 +13532,18 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1511"
+  },
+  "119|H.R. 1520": {
+   "s": "119",
+   "n": "H.R. 1520",
+   "c": "house",
+   "t": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+   "m": [
+    {
+     "i": "Government Shutdowns",
+     "k": "government_shutdowns"
+    }
+   ]
   },
   "119|H.R. 1526": {
    "s": "119",
@@ -26515,6 +26568,50 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11235"
   },
+  "119|H.R. 11270": {
+   "s": "119",
+   "n": "H.R. 11270",
+   "c": "house",
+   "t": "Farm, Food, and National Security Act of 2026",
+   "m": [
+    {
+     "i": "Cannabis Reform",
+     "k": "cannabis_reform",
+     "l": "Would count total THC, including THCA, when testing hemp crops; the House passed it 376-43.",
+     "d": "o"
+    },
+    {
+     "i": "Farm Bill & Farm Programs",
+     "k": "farm_programs",
+     "l": "Would renew farm commodity programs and crop insurance through 2031; the House passed it 376-43.",
+     "d": "s"
+    },
+    {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag",
+     "l": "Would renew rural development loans and grants for farm towns through 2031; the House passed it 376-43.",
+     "d": "s"
+    },
+    {
+     "i": "Foreign Farmland Ownership",
+     "k": "foreign_farmland_ownership",
+     "l": "Would tighten reporting of foreign-owned and foreign-leased farmland; the House passed it 376-43.",
+     "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
+     "l": "Would give EPA until 2031, not 2026, to finish its first pesticide registration reviews; the House passed it 376-43.",
+     "d": "o"
+    },
+    {
+     "i": "SNAP Food Assistance",
+     "k": "snap_benefits",
+     "l": "Would push back the start of the SNAP state cost share from 2028 to 2030; the House passed it 376-43.",
+     "d": "s"
+    }
+   ]
+  },
   "119|H.Res. 1398": {
    "s": "119",
    "n": "H.Res. 1398",
@@ -32302,6 +32399,20 @@
     "d": "Introduced in Senate",
     "a": "2026-03-04"
    }
+  },
+  "119|S. 4013": {
+   "s": "119",
+   "n": "S. 4013",
+   "c": "senate",
+   "t": "National Constitutional Carry Act",
+   "m": [
+    {
+     "i": "Protect Gun Rights",
+     "k": "gun_rights",
+     "l": "Would bar states from penalizing or limiting public carry of guns by citizens who may legally own one; in committee, no vote yet.",
+     "d": "s"
+    }
+   ]
   },
   "119|S. 4066": {
    "s": "119",
