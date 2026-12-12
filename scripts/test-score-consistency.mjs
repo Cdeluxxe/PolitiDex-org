@@ -613,7 +613,7 @@ const [displayScore, promiseState] = (() => {
   const chipSrc = PROFILES.slice(PROFILES.indexOf("window._pdxNavChips = function"),
     PROFILES.indexOf("window._pdxNavChipAria = function"));
   must(chipSrc.length > 400, "could not isolate the nav chip derivation");
-  ok(/counts\.onRecord \+ ' on file'/.test(chipSrc) &&
+  ok(/counts\.onRecord \+ ' issue'/.test(chipSrc) &&
     /counts\.tested \+ ' of ' \+ counts\.scorable \+ ' tested by Direction Match'/.test(chipSrc) &&
     /out\.record = counts\.warming/.test(chipSrc),
     "the nav rail's Record pill no longer reports Official Record coverage — it is the\n" +
