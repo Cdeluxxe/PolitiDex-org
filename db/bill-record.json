@@ -107121,6 +107121,204 @@
     }
    ]
   },
+  "119|H.R. 1145": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1145",
+   "ch": "house",
+   "in": "2025-02-07",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "S001218",
+     "n": "Rep. Stansbury, Melanie A. [D-NM-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000606",
+     "n": "Rep. Raskin, Jamie [D-MD-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000481",
+     "n": "Rep. Tlaib, Rashida [D-MI-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001221",
+     "n": "Rep. Scholten, Hillary J. [D-MI-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001123",
+     "n": "Rep. Cisneros, Gilbert Ray, Jr. [D-CA-31]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001313",
+     "n": "Rep. Brown, Shontel M. [D-OH-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000309",
+     "n": "Rep. Jackson, Jonathan L. [D-IL-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000468",
+     "n": "Rep. Titus, Dina [D-NV-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000288",
+     "n": "Rep. Johnson, Henry C. \"Hank\" [D-GA-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001072",
+     "n": "Rep. Carson, André [D-IN-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000601",
+     "n": "Rep. Landsman, Greg [D-OH-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000602",
+     "n": "Rep. Lee, Summer L. [D-PA-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000381",
+     "n": "Rep. Ansari, Yassamin [D-AZ-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001318",
+     "n": "Rep. Balint, Becca [D-VT-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000822",
+     "n": "Rep. Watson Coleman, Bonnie [D-NJ-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000551",
+     "n": "Rep. Grijalva, Raúl M. [D-AZ-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000474",
+     "n": "Rep. Torres, Norma J. [D-CA-35]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000187",
+     "n": "Rep. Waters, Maxine [D-CA-43]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000081",
+     "n": "Rep. Velázquez, Nydia M. [D-NY-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000586",
+     "n": "Rep. García, Jesús G. \"Chuy\" [D-IL-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000147",
+     "n": "Del. Norton, Eleanor Holmes [D-DC-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001232",
+     "n": "Rep. McClain Delaney, April [D-MD-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000468",
+     "n": "Rep. Fletcher, Lizzie [D-TX-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000197",
+     "n": "Rep. DeGette, Diana [D-CO-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000477",
+     "n": "Rep. Foushee, Valerie P. [D-NC-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001223",
+     "n": "Rep. Magaziner, Seth [D-RI-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001080",
+     "n": "Rep. Chu, Judy [D-CA-28]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-07",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 3026": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3026",
+   "ch": "house",
+   "in": "2025-04-24",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "T000474",
+     "n": "Rep. Torres, Norma J. [D-CA-35]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-04-24",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 6665": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/6665",
    "ch": "house",
