@@ -11595,6 +11595,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Title X, Sec. 10204(a). Sec. 10204(a) pushes the deadline for pesticide registration reviews from 2022 to 2031, giving EPA more time before reviews are due. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "gmo_rules",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Sec. 10201(b) of the passed bill amends FIFRA section 25(b) so plant-incorporated protectants (pest-killing traits made inside a plant) that come from the plant's own gene pool, which includes gene-edited plants, are exempt from EPA pesticide registration, and their residues from the tolerance requirement, once EPA issues guidance. EPA can still pull a specific one back in. A yea enacts less federal review of those traits, so it is scored Opposes. Weight 20, like this bill's other section-level rows. Close call for Colt's OK: the exemption is narrow and EPA keeps a backstop.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
         }
       ]
     },
@@ -12242,6 +12250,40 @@
           "supportMeaning": "yea_supports",
           "rationale": "Enacted text: Sec. 2(b) directs NOAA and NIST, with Customs and Border Protection and the Coast Guard, to build a chemical-analysis method and field kit to find where seafood came from, to support enforcement against illegal, unreported or unregulated fishing and seafood fraud, starting with red snapper and tuna. A yea strengthens that enforcement, so it is scored Supports.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s283enr/html/BILLS-119s283enr.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5371",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5371",
+      "issues": [
+        {
+          "issueKey": "gmo_rules",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. B, Title VII, Sec. 761 of the enrolled act: the acceptable market name of any engineered animal approved before February 19, 2019 (the genetically engineered salmon) must include the words genetically engineered before the existing market name. A yea enacts that labeling rule, so it is scored Supports. Weight 20: one provision inside a large continuing-appropriations and agriculture bill.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5371enr/html/BILLS-119hr5371enr.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 118,
+      "chamber": "house",
+      "number": "H.R. 4366",
+      "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/4366",
+      "issues": [
+        {
+          "issueKey": "gmo_rules",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. B, Title VII, Sec. 781 of the enrolled act: the acceptable market name of any engineered animal approved before February 19, 2019 (the genetically engineered salmon) must include the words genetically engineered before the existing market name. A yea enacts that labeling rule, so it is scored Supports. Weight 20: one provision inside a large appropriations act.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr4366enr/html/BILLS-118hr4366enr.htm"
         }
       ]
     }
