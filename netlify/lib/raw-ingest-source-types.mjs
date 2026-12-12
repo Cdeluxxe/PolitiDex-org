@@ -843,6 +843,14 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://www.whitehouse.gov/administration/donald-j-trump/", found_on: "https://www.whitehouse.gov/administration/" },
   { politician_id: "rubio", topic: "cost_living", source_type: "official State Department bio page (Secretary of State)",
     url: "https://www.state.gov/biographies/marco-rubio/", found_on: "https://www.state.gov/secretary/", box_blocked: true },
+  // ── Attorney General changeover, Dec. 11, 2026: Todd Blanche takes Pam Bondi's Group B slot ──
+  // His official Department of Justice biography (answered HTTP 200 to plain curl on 2026-12-11).
+  { politician_id: "todd_blanche", topic: "cost_living", source_type: "official Justice Department bio page (Attorney General)",
+    url: "https://www.justice.gov/ag/staff-profile/meet-attorney-general", found_on: "https://www.justice.gov/ag" },
+  // ── Alaska governor changeover: Jonathan Kreiss-Tomkins took Dunleavy's Group B slot, Dec. 11, 2026 ──
+  // The official Office of the Governor home page, headed "Governor Home - Jonathan Kreiss-Tomkins" (HTTP 200 to plain curl on 2026-12-11).
+  { politician_id: "jonathan_tomkins", topic: "cost_living", source_type: "official governor page (Office of the Governor)",
+    url: "https://gov.alaska.gov/", found_on: "https://gov.alaska.gov/" },
 ];
 
 // Third pass (2026-12-05): the 11 focus-list people who still had no documented stance

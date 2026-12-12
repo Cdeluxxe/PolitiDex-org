@@ -259,8 +259,26 @@ section("4 · nothing else moved: every sitting member and every Utah batch");
   const blankMiller = (s) => blankAkGov(String(s)
     .replace(/\n \/\/ ══ Identity-only office correction — White House Chief of Staff, Nov 2026 ═+[\s\S]*?stance rows and votes are\n \/\/ untouched\.\n/, "\n")
     .replace(/"stephen_miller":\s*\{[\s\S]*?\n \},/, '"stephen_miller":{/*known-miller-chief-of-staff*/},'));
-  if (h != null && h.indexOf(BANNER) < 0) eq(blankMiller(h), blankMiller(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
-  else if (h != null) eq(blankMiller(carveDeclaredAdmissions(h)), blankMiller(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates, the Gomez resignation, the Alaska governor changeover and the Miller Chief of Staff correction");
+  // Attorney General changeover, Dec. 2026: Pam Bondi (outside any declared
+  // batch) became Former U.S. Attorney General, and Todd Blanche
+  // (todd_blanche) was added as the sitting U.S. Attorney General. Blank
+  // Bondi's identity row and its comment, and drop the new Blanche comment
+  // and row, on both sides.
+  const blankAg = (s) => blankMiller(String(s)
+    .replace(/\n \/\/ ══ Identity-only office correction — Attorney General changeover, Dec 2026 ═+\n \/\/ Pam Bondi was fired[\s\S]*?attributed vote are untouched\.\n/, "\n")
+    .replace(/"bondi":\s*\{[\s\S]*?\n \},/, '"bondi":{/*known-ag-changeover*/},')
+    .replace(/\n \/\/ ══ New profile — Attorney General changeover, Dec 2026 ═+[\s\S]*?_getBrowseLocation\)\.\n "todd_blanche": \{[\s\S]*?\n \},/, ""));
+  // Homeland Security changeover, Dec. 2026: Kristi Noem (outside any declared
+  // batch) became Former Secretary of Homeland Security, and Markwayne Mullin
+  // (mullin, a former-senator row) became the sitting Secretary. Blank both
+  // identity rows and their comments on both sides.
+  const blankDhs = (s) => blankAg(String(s)
+    .replace(/\n \/\/ ══ Identity-only office correction — Homeland Security changeover, Dec 2026 ═+[\s\S]*?attributed vote are untouched\.\n/, "\n")
+    .replace(/"noem":\s*\{[\s\S]*?\n \},/, '"noem":{/*known-dhs-changeover*/},')
+    .replace(/\n \/\/ ══ Office correction — Homeland Security changeover, Dec 2026 ═+[\s\S]*?serving119 false for his Senate seat\.\n/, "\n")
+    .replace(/"mullin":\s*\{[\s\S]*?\n \},/, '"mullin":{/*known-dhs-changeover*/},'));
+  if (h != null && h.indexOf(BANNER) < 0) eq(blankDhs(h), blankDhs(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
+  else if (h != null) eq(blankDhs(carveDeclaredAdmissions(h)), blankDhs(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates, the Gomez resignation, the Alaska governor changeover the Attorney General changeover and the Homeland Security changeover");
   else passed++;
   for (const d of DECLARED_ADMISSIONS.filter((x) => x.banner !== BANNER && /utah|davis/i.test(x.wave + x.banner))) {
     ok(d.pids.every((p) => RO[p] && JSON.stringify(RO[p]) === JSON.stringify(BASE[p])), `${d.wave}: every Utah row unchanged`);

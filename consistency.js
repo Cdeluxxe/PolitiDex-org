@@ -19157,7 +19157,7 @@
     'H.R. 815|118|privacy_rights':
       "Barred data brokers from selling Americans’ sensitive personal data to foreign adversary countries or companies they control.",
     // Big-bill deep mapping, batch 4. Lines are from each bill's own sections (GovInfo BILLS-118hr2670enr,
-    // -118hr5009enr, -119hr1968enr, -119hr471eh).
+    // -118hr5009enr, -119hr1968enr, -119hr471eh, -119hr11235ih).
     'H.R. 2670|118|end_dei':
       "Froze new DEI hiring at the Pentagon, capped DEI job pay at GS-10 and barred funds to endorse critical race theory in military training.",
     'H.R. 2670|118|ukraine_aid':
@@ -19196,6 +19196,10 @@
       "Would limit when courts can block or set aside forest-thinning projects.",
     'H.R. 471|119|lands_local':
       "Would require joint wildfire work with any governor or tribe that asks within 90 days.",
+    'H.R. 11235|119|stock_trading_ban':
+      "Would bar members of Congress, the President, justices and their families from buying individual stocks; the House passed it 296-126.",
+    'H.R. 11235|119|gov_transparency':
+      "Would require public notice 7 to 14 days before a covered official sells a stock; the House passed it 296-126.",
     'H.R. 8595|119|pro_life':
       'Would keep the bar on U.S. development funds paying for abortion as a method of family planning; the House passed it 217-209.',
     'H.R. 1181|119|privacy_rights':
