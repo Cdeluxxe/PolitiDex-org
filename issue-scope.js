@@ -598,6 +598,7 @@
     opioid_crisis: "Whether to fund treatment, overdose-reversal drugs and prevention to fight the opioid crisis.",
     food_safety: "Whether to limit artificial dyes, additives and ultra-processed ingredients in food.",
     food_drug_safety: "Whether to fund and strengthen federal food and drug safety oversight, including FDA and USDA food inspection.",
+    gmo_rules: "Whether to require clear labels and strong safety review for genetically engineered (GMO) foods, and let states set their own rules.",
     mifepristone: "Whether the abortion pill mifepristone should stay available, including by telehealth and mail.",
     contraception_access: "Whether to protect access to birth control, including over-the-counter sales and insurance coverage.",
     federal_workforce_cuts: "Whether to shrink the federal workforce through layoffs, buyouts and hiring freezes.",

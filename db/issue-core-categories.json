@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-core-categories.mjs (from CORE_NATIONAL_ISSUES in issue-map.js)",
-  "count": 240,
+  "count": 241,
   "categoryOf": {
     "aca_subsidies": "healthcare",
     "ai_content_labels": "economy_cost_of_living",
@@ -89,6 +89,7 @@
     "foreign_farmland_ownership": "foreign_policy_defense",
     "free_speech": "civil_rights_culture",
     "gig_worker_rights": "economy_cost_of_living",
+    "gmo_rules": "healthcare",
     "gov_balance": "spending_debt_waste",
     "gov_regulation": "spending_debt_waste",
     "gov_services": "spending_debt_waste",

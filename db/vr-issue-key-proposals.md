@@ -488,3 +488,10 @@ eight are standalone. No key was refused.
 - **Families:** daylight_saving_time, travel_tourism, financial_regulation and ai_content_labels sit under Economy, Cost of Living & Infrastructure; fisa_surveillance under Civil Rights, Culture & DEI; line_item_veto and one_subject_rule under Checks, Balances & Government Reform; civics_education under Education & Parental Rights; offshore_drilling and building_appliance_efficiency under Climate, Energy & Land.
 - **Refused or left out:** fisheries (S. 283, one bill, no topic). H.R. 1 benefit and offshore sections stay with the big-bill deep-mapping track. S. 146 (TAKE IT DOWN) is about taking down intimate images, not labels, so it is not on ai_content_labels.
 - **Not done here:** a `RULES_VERSION` bump. Near-unanimous House votes (H.R. 8897, H.R. 7128, H.R. 2478) are mapped with the normal side; whatever the site does for not-counted votes is unchanged.
+
+## GMO key (Dec 2026): gmo_rules
+
+- **New key:** gmo_rules, GMO Labeling & Safety Rules, standalone (no parent), family Healthcare. Added at the owner's request on Dec 11, 2026.
+- **Direction note:** 'support' = require or strengthen labeling and safety review of GMO foods and keep states free to set their own rules; 'oppose' = loosen or end that labeling or review, or bar states from setting different rules. Same direction as pesticide_rules and food_drug_safety. No parent: food_drug_safety is about funding and inspection, so the direction is not clean.
+- **Bills (all already on file):** H.R. 5371 (119th) Div. B Title VII Sec. 761 Supports; H.R. 4366 (118th) Div. B Title VII Sec. 781 Supports; H.R. 7567 (119th) Sec. 10201(b) Opposes. Weight 20 each (one provision inside a large bill).
+- **Left out on purpose:** H.R. 7567 Secs. 10006 and 10213 (lab organisms and a coordinating office); the LABEL Act (fish origin labeling); H.R. 8385; S. 5836 and S. 2692 (biotechnology coordination). H.R. 8646 (same salmon rule, House roll 205, 213-210) is not on file and needs a bill-record and roll-call ingest.
