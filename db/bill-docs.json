@@ -263,6 +263,12 @@
      "d": "s"
     },
     {
+     "i": "Voter ID & Election Integrity",
+     "k": "voter_id",
+     "l": "Would have required federal preclearance before covered places could adopt stricter voter ID rules; the House passed it 219-212.",
+     "d": "o"
+    },
+    {
      "i": "Whose Rule Governs: State or Federal",
      "k": "states_federal_power",
      "l": "Would have restored Voting Rights Act preclearance and barred states from new covered practices until cleared; the House passed it 219-212."
@@ -1020,6 +1026,12 @@
      "i": "Stronger Gun Safety Laws",
      "k": "gun_safety",
      "l": "Would have enacted an Assault Weapons Ban; the House passed it 217-213.",
+     "d": "s"
+    },
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Would have let federal crime-fighting grants pay for buy-backs of banned weapons and magazines; the House passed it 217-213.",
      "d": "s"
     }
    ],
@@ -18149,9 +18161,38 @@
    "t": "To amend the Federal Water Pollution Control Act with respect to water quality standards, certifications, general permits, and the terms of permits, and for other purposes.",
    "m": [
     {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Would drop Clean Water Act permits for farm stormwater runoff and for approved pesticide uses; the House passed it 221-205.",
+     "d": "s"
+    },
+    {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag",
+     "l": "Would spare farms from needing Clean Water Act permits for rain runoff from their fields; the House passed it 221-205.",
+     "d": "s"
+    },
+    {
      "i": "Faster Permits & Reviews",
      "k": "permitting_reform",
      "l": "Would narrow state water-quality certification for projects and widen general permits; the House passed it 221-205.",
+     "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
+     "l": "Would drop the Clean Water Act permit for spraying approved pesticides into or near waters; the House passed it 221-205.",
+     "d": "o"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Would take streams that flow only after rain and some farmland out of the Clean Water Act's protected waters; the House passed it 221-205.",
+     "d": "o"
+    },
+    {
+     "i": "Water Storage & Infrastructure",
+     "k": "water_storage",
      "d": "s"
     }
    ],
@@ -29320,6 +29361,17 @@
     {
      "i": "Proof of Citizenship to Register",
      "k": "proof_of_citizenship",
+     "d": "s"
+    },
+    {
+     "i": "Vote by Mail",
+     "k": "mail_voting",
+     "d": "o"
+    },
+    {
+     "i": "Voter ID & Election Integrity",
+     "k": "voter_id",
+     "l": "Would require voters to show photo ID to get a ballot in person in federal elections; the House passed it 218-213.",
      "d": "s"
     }
    ],
