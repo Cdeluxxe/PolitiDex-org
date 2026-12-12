@@ -498,3 +498,10 @@ eight are standalone. No key was refused.
 - **Dropped after the body check:** Utah S.B. 204 (2023) on disability_services (its text covers autism treatment under Medicaid and does not speak of disability; it stays on healthcare). A traffic and driving key (Utah H.B. 309 and H.B. 323 of 2024, H.B. 392 of 2025): the bodies are about concealed-carry permits, window-tint stops and penalties, already on gun_rights, justice_reform and tough_on_crime. Federal contracting (H.R. 1118) and federal workers' compensation (H.R. 8823): no clear two-sided direction.
 - **Tag-only:** H.R. 2304 (worker pay rules, not services). Utah H.B. 105 (2023), H.B. 137 (2024) and H.B. 310 (2025) are tag-only for now: Utah rows are written through the Utah mapping seeds, not this migration; their side is left for that path.
 - **Not done here:** a `RULES_VERSION` bump.
+
+## GMO key (Dec 2026): gmo_rules
+
+- **New key:** gmo_rules, GMO Labeling & Safety Rules, standalone (no parent), family Healthcare. Added at the owner's request on Dec 11, 2026.
+- **Direction note:** 'support' = require or strengthen labeling and safety review of GMO foods and keep states free to set their own rules; 'oppose' = loosen or end that labeling or review, or bar states from setting different rules. Same direction as pesticide_rules and food_drug_safety. No parent: food_drug_safety is about funding and inspection, so the direction is not clean.
+- **Bills (all already on file):** H.R. 5371 (119th) Div. B Title VII Sec. 761 Supports; H.R. 4366 (118th) Div. B Title VII Sec. 781 Supports; H.R. 7567 (119th) Sec. 10201(b) Opposes. Weight 20 each (one provision inside a large bill).
+- **Left out on purpose:** H.R. 7567 Secs. 10006 and 10213 (lab organisms and a coordinating office); the LABEL Act (fish origin labeling); H.R. 8385; S. 5836 and S. 2692 (biotechnology coordination). H.R. 8646 (same salmon rule, House roll 205, 213-210) is not on file and needs a bill-record and roll-call ingest.
