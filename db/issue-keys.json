@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 244,
+  "count": 245,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -91,6 +91,7 @@
     "foreign_farmland_ownership",
     "free_speech",
     "gig_worker_rights",
+    "gmo_rules",
     "gov_balance",
     "gov_regulation",
     "gov_services",
@@ -1215,6 +1216,17 @@
       "independent contractor",
       "worker classification",
       "rideshare drivers"
+    ],
+    "gmo_rules": [
+      "gmo",
+      "gmos",
+      "genetically engineered",
+      "genetically modified",
+      "bioengineered",
+      "bioengineered food",
+      "gmo labeling",
+      "plant-incorporated protectant",
+      "gene edited"
     ],
     "gov_balance": [
       "balanced budget",
