@@ -427,6 +427,8 @@
         '<div class="pdxfc-top">' +
           '<div class="pdxfc-hello">' +
             '<img class="pdxfc-logo" src="' + LOGO + '" alt="PolitiDex — Bound by Truth" width="360" height="197" decoding="async" />' +
+            '<p class="pdxfc-welcome">Welcome to PolitiDex</p>' +
+            '<p class="pdxfc-intro">See how lawmakers voted, from official, sourced records, and compare with your own stances.</p>' +
             '<h2 class="pdxfc-title" id="' + TITLE_ID + '" tabindex="-1">Pick a direction to start</h2>' +
           '</div>' +
         '</div>' +
@@ -577,6 +579,12 @@
     '.pdxfc-gate{max-width:42rem;padding:1.3rem 1.3rem 1.1rem;}',
     '.pdxfc-gate .pdxfc-title{margin:0 2.5rem 0.9rem 0;}',
     '.pdxfc-top{margin-bottom:0.7rem;}',
+    // THE WELCOME. A short greeting and one line on what the site does, between
+    // the wordmark and "Pick a direction to start".
+    '.pdxfc-welcome{margin:0.1rem 2.5rem 0.3rem 0;font:400 clamp(1.9rem,6vw,2.5rem)/1.05 \'Bebas Neue\',\'Barlow Condensed\',sans-serif;letter-spacing:0.05em;color:#fad96a;}',
+    '.pdxfc-intro{margin:0 0 0.75rem;font:400 0.95rem/1.5 \'Barlow\',system-ui,sans-serif;color:#cbd5e1;}',
+    '.pdxfc-gate .pdxfc-title{font-size:clamp(1.35rem,4vw,1.7rem);}',
+    '@media (max-width:479px){.pdxfc-welcome{font-size:1.75rem;}.pdxfc-intro{margin-bottom:0.55rem;font-size:0.88rem;line-height:1.4;}.pdxfc-gate .pdxfc-title{font-size:1.3rem;}}',
     '.pdxfc-zone{animation:pdxfc-rise 0.25s ease-out both;position:relative;margin:0;padding:0.85rem 0.9rem 0.9rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.85rem;background:rgba(10,15,30,0.7);transition:border-color 0.2s ease,background 0.2s ease;animation:pdxfc-rise 0.42s ease-out both;}',
     '.pdxfc-zone:hover,.pdxfc-zone:focus-within{border-color:rgba(245,200,66,0.45);}',
     '.pdxfc-join{border-color:rgba(245,200,66,0.4);box-shadow:inset 3px 0 0 #f5c842;}',
