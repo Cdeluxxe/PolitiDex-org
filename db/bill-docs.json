@@ -20204,6 +20204,19 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5214"
   },
+  "119|H.R. 5227": {
+   "s": "119",
+   "n": "H.R. 5227",
+   "c": "house",
+   "t": "Unleashing Low-Cost Rural AI Act",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have a national lab study how data center growth affects energy supply, reliability and costs to consumers."
+    }
+   ]
+  },
   "119|H.R. 5238": {
    "s": "119",
    "n": "H.R. 5238",
@@ -23496,6 +23509,24 @@
     "a": "2026-03-04"
    }
   },
+  "119|H.R. 7858": {
+   "s": "119",
+   "n": "H.R. 7858",
+   "c": "house",
+   "t": "Data Center Community Impact Act",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have the Energy Department study how much water data centers use and how it affects local supplies."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have the Energy Department study data center energy use, fossil fuel share and effect on peak grid demand."
+    }
+   ]
+  },
   "119|H.R. 7902": {
    "s": "119",
    "n": "H.R. 7902",
@@ -23823,6 +23854,19 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8031"
   },
+  "119|H.R. 8033": {
+   "s": "119",
+   "n": "H.R. 8033",
+   "c": "house",
+   "t": "No Harm Data Centers Act",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would make data centers over 50 megawatts pay the full cost of the grid and power plants built for them, not other customers."
+    }
+   ]
+  },
   "119|H.R. 8147": {
    "s": "119",
    "n": "H.R. 8147",
@@ -23866,6 +23910,25 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8147"
+  },
+  "119|H.R. 8241": {
+   "s": "119",
+   "n": "H.R. 8241",
+   "c": "house",
+   "t": "Power for the People Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would let grid operators delay or deny a data center's grid connection if it would hurt reliability or other customers' costs.",
+     "d": "o"
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would make data centers over 50 megawatts bring their own power to move up the grid queue and pay for local grid upgrades."
+    }
+   ]
   },
   "119|H.R. 8352": {
    "s": "119",
@@ -24098,6 +24161,20 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8447"
+  },
+  "119|H.R. 8488": {
+   "s": "119",
+   "n": "H.R. 8488",
+   "c": "house",
+   "t": "AI Data Center Site Selection Transparency Act of 2026",
+   "m": [
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would make AI data center developers disclose planned sites to the public and bar secrecy deals with government bodies.",
+     "d": "s"
+    }
+   ]
   },
   "119|H.R. 8595": {
    "s": "119",
@@ -25251,6 +25328,19 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9309"
   },
+  "119|H.R. 9340": {
+   "s": "119",
+   "n": "H.R. 9340",
+   "c": "house",
+   "t": "Ratepayer Protection Act",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have states consider making data centers of 100 megawatts or more pay the full cost of grid upgrades built for them."
+    }
+   ]
+  },
   "119|H.R. 9372": {
    "s": "119",
    "n": "H.R. 9372",
@@ -26262,6 +26352,19 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9963"
   },
+  "119|H.R. 10004": {
+   "s": "119",
+   "n": "H.R. 10004",
+   "c": "house",
+   "t": "Defending Our Energy and Water Act",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would require new federal data centers to protect water resources, including using the most water-efficient cooling."
+    }
+   ]
+  },
   "119|H.R. 10032": {
    "s": "119",
    "n": "H.R. 10032",
@@ -26554,6 +26657,24 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10261"
+  },
+  "119|H.R. 10321": {
+   "s": "119",
+   "n": "H.R. 10321",
+   "c": "house",
+   "t": "Responsible Data Center Siting Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have the Energy Department publish data center siting best practices that weigh water use and water for local residents."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have the Energy Department publish data center siting best practices that weigh grid strain and power prices."
+    }
+   ]
   },
   "119|H.R. 10322": {
    "s": "119",
@@ -27138,6 +27259,12 @@
      "i": "Data Centers, Power & Ratepayers",
      "k": "datacenter_power",
      "l": "Would require data centers of 50 megawatts or more to get a federal permit and pay for the power and grid costs they cause."
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would bar data center permit holders from seeking secrecy deals with outsiders and make permit reviews public.",
+     "d": "s"
     }
    ]
   },
@@ -30025,6 +30152,16 @@
    "t": "National Defense Authorization Act for Fiscal Year 2026",
    "m": [
     {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Required Defense plans for new data centers on bases to estimate water use and its effect on nearby communities."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Required Defense plans for new data centers on bases to estimate power use and avoid disrupting local utilities."
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Authorized FY2026 Defense Department activities, military construction and troop strengths; the House cleared it 312-112, the Senate 77-20.",
@@ -31447,6 +31584,16 @@
      "k": "cybersecurity",
      "l": "Would have strengthened cybersecurity for Defense Department networks.",
      "d": "s"
+    },
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have required Defense plans for new data centers on bases to estimate water use and community effects."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have required Defense plans for new data centers on bases to estimate power use and avoid utility disruptions."
     },
     {
      "i": "End DEI Programs",
@@ -32888,6 +33035,12 @@
      "i": "Data Centers, Power & Ratepayers",
      "k": "datacenter_power",
      "l": "Would require new data centers of 20 megawatts or more to run off the grid and older ones to show they do not raise rates."
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require public disclosure of data center land deals and utility deals, including deals with government bodies.",
+     "d": "s"
     }
    ]
   },
@@ -33552,6 +33705,19 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4369"
+  },
+  "119|S. 4506": {
+   "s": "119",
+   "n": "S. 4506",
+   "c": "senate",
+   "t": "Advancing Water Reuse Act",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would give a 30 percent tax credit for water recycling systems, including at data centers, to cut freshwater use."
+    }
+   ]
   },
   "119|S. 4537": {
    "s": "119",
@@ -34223,6 +34389,12 @@
      "i": "Data Centers, Power & Ratepayers",
      "k": "datacenter_power",
      "l": "Would require data centers of 25 megawatts or more to report their yearly electricity use, backup power and power contracts."
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would bar secrecy deals from hiding the water and power data that data centers must report.",
+     "d": "s"
     }
    ]
   },
@@ -61333,6 +61505,18 @@
    "n": "S.B. 318",
    "c": "utah senate",
    "t": "Data Center Non Disclosure Amendments",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would have barred Utah cities, counties and state agencies from signing secrecy deals with planned data centers.",
+     "d": "s"
+    }
+   ],
    "st": "failed",
    "sl": "Failed — filed without passage",
    "o": {
@@ -61361,13 +61545,7 @@
      "x": "Senate/ filed — Senate file for bills not passed"
     }
    ],
-   "rs": "https://le.utah.gov/~2026/bills/static/SB0318.html",
-   "m": [
-    {
-     "i": "Data Centers & AI Growth",
-     "k": "datacenter_growth"
-    }
-   ]
+   "rs": "https://le.utah.gov/~2026/bills/static/SB0318.html"
   },
   "119|H.J.Res. 127": {
    "s": "119",

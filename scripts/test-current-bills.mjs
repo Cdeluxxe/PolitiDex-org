@@ -400,7 +400,10 @@ section("the tree");
     // S. 240 and S. 283 to add their tribal_water_rights and illegal_fishing rows. Only
     // that file and those two measures are let through; any other measure it names still fails.
     const named = OWN.filter((n) => src.indexOf(`'${n}'`) >= 0)
-      .filter((n) => !(f === "20270101001020_vr_key_batch11.sql" && (n === "S. 240" || n === "S. 283")));
+      .filter((n) => !(f === "20270101001020_vr_key_batch11.sql" && (n === "S. 240" || n === "S. 283")))
+      // Colt's OK, Dec 11, 2026 (failed 2026GS data center bills): 20270101001028 (data center batch 3) maps S.B. 318 on
+      // gov_transparency. Only that file and that measure are let through.
+      .filter((n) => !(f === "20270101001028_vr_datacenter_keys_batch3.sql" && n === "S.B. 318"));
     ok(named.length === 0, `${f} sorts after this one and names its measures: ${named.join(", ")}`);
   }
   for (const f of LATER) {

@@ -21883,6 +21883,48 @@
       "Would bar federal court challenges to local data center bans and tie data center tax credits to local benefit deals.",
     'H.R. 5371|119|cannabis_reform':
       "Would cap total THC at 0.4 milligrams per container in final hemp products and bar synthetic cannabinoids in them, after 365 days.",
+    // DATA CENTER KEYS, BATCH 3 (Dec 2026). More sides on the data center keys and gov_transparency
+    // (migration 20270101001028). No score, weight or key is read from here.
+    'H.R. 9340|119|datacenter_power':
+      "Would have states consider making data centers of 100 megawatts or more pay the full cost of grid upgrades built for them.",
+    'H.R. 8033|119|datacenter_power':
+      "Would make data centers over 50 megawatts pay the full cost of the grid and power plants built for them, not other customers.",
+    'H.R. 8241|119|datacenter_power':
+      "Would make data centers over 50 megawatts bring their own power to move up the grid queue and pay for local grid upgrades.",
+    'H.R. 8241|119|datacenter_growth':
+      "Would let grid operators delay or deny a data center's grid connection if it would hurt reliability or other customers' costs.",
+    'H.R. 8488|119|gov_transparency':
+      "Would make AI data center developers disclose planned sites to the public and bar secrecy deals with government bodies.",
+    'H.R. 10004|119|datacenter_water':
+      "Would require new federal data centers to protect water resources, including using the most water-efficient cooling.",
+    'S. 4506|119|datacenter_water':
+      "Would give a 30 percent tax credit for water recycling systems, including at data centers, to cut freshwater use.",
+    'H.R. 10321|119|datacenter_water':
+      "Would have the Energy Department publish data center siting best practices that weigh water use and water for local residents.",
+    'H.R. 10321|119|datacenter_power':
+      "Would have the Energy Department publish data center siting best practices that weigh grid strain and power prices.",
+    'H.R. 7858|119|datacenter_water':
+      "Would have the Energy Department study how much water data centers use and how it affects local supplies.",
+    'H.R. 7858|119|datacenter_power':
+      "Would have the Energy Department study data center energy use, fossil fuel share and effect on peak grid demand.",
+    'H.R. 5227|119|datacenter_power':
+      "Would have a national lab study how data center growth affects energy supply, reliability and costs to consumers.",
+    'H.R. 11175|119|gov_transparency':
+      "Would bar data center permit holders from seeking secrecy deals with outsiders and make permit reviews public.",
+    'S. 5054|119|gov_transparency':
+      "Would bar secrecy deals from hiding the water and power data that data centers must report.",
+    'S. 3852|119|gov_transparency':
+      "Would require public disclosure of data center land deals and utility deals, including deals with government bodies.",
+    'S. 1071|119|datacenter_water':
+      "Required Defense plans for new data centers on bases to estimate water use and its effect on nearby communities.",
+    'S. 1071|119|datacenter_power':
+      "Required Defense plans for new data centers on bases to estimate power use and avoid disrupting local utilities.",
+    'S. 2296|119|datacenter_water':
+      "Would have required Defense plans for new data centers on bases to estimate water use and community effects.",
+    'S. 2296|119|datacenter_power':
+      "Would have required Defense plans for new data centers on bases to estimate power use and avoid utility disruptions.",
+    'S.B. 318|2026GS|gov_transparency':
+      "Would have barred Utah cities, counties and state agencies from signing secrecy deals with planned data centers.",
     // EPSTEIN FILES SLICE 21 (v396).
     // EPSTEIN FILES TRANSPARENCY ACT II. H.R. 9694 (119th) and its Senate
     // companion S. 5005, both introduced 2026-07-15 and still in committee, so
