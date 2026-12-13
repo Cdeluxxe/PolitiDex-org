@@ -21884,7 +21884,7 @@
     'H.R. 5371|119|cannabis_reform':
       "Would cap total THC at 0.4 milligrams per container in final hemp products and bar synthetic cannabinoids in them, after 365 days.",
     // DATA CENTER KEYS, BATCH 3 (Dec 2026). More sides on the data center keys and gov_transparency
-    // (migration 20270101001028). No score, weight or key is read from here.
+    // (migration 20270101001031). No score, weight or key is read from here.
     'H.R. 9340|119|datacenter_power':
       "Would have states consider making data centers of 100 megawatts or more pay the full cost of grid upgrades built for them.",
     'H.R. 8033|119|datacenter_power':

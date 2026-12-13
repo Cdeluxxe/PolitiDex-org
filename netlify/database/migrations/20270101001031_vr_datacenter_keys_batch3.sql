@@ -1,9 +1,9 @@
 -- ────────────────────────────────────────────────────────────────────────────
 -- Data center keys, batch 3 (Dec 2026): more bills on datacenter_water, datacenter_power, datacenter_growth and gov_transparency
 -- ────────────────────────────────────────────────────────────────────────────
--- MERGE ORDER. This is migration 20270101001028. Main's highest is 001027 (week bills, #1617), so this sorts after
--- it. A migration that sorts before one already applied makes the Netlify preview fail; renumber this one if main
--- moves past it.
+-- MERGE ORDER. This is migration 20270101001031. Main's highest was 001030 when this was renumbered (#1623, key batch 13;
+-- #1624 deep map batch 9 is 001029). A migration that sorts before one already applied makes the Netlify preview fail;
+-- renumber this one if main moves past it.
 --
 -- WHAT IT ADDS. No new keys. 9 119th Congress bills that are not on file get a vr_measures row (no roll call, no
 -- position, no sponsor_id, no sponsorship row), as in 20270101001024. Seven bills already on file get new rows:

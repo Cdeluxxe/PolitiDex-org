@@ -1,18 +1,18 @@
-// Data center batch 3 (Dec 2026, migration 001028). Pins that every scored row in the migration is mirrored in the seed
+// Data center batch 3 (Dec 2026, migration 001031). Pins that every scored row in the migration is mirrored in the seed
 // (federal bills), has an effect line of 140 characters or fewer, sits on an existing key with the expected side, is not also
 // tag-only, and that the migration only adds rows (no votes, no new keys) and sorts after 001027.
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const R = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
-const MIG = "20270101001028_vr_datacenter_keys_batch3.sql";
+const MIG = "20270101001031_vr_datacenter_keys_batch3.sql";
 const sql = R("netlify/database/migrations/" + MIG);
 const tags = JSON.parse(R("db/bill-topic-tags.json")).bills;
 const seed = JSON.parse(R("db/vr-issue-seed.json")).measures;
 const keys = JSON.parse(R("db/issue-keys.json")).keys;
 const cons = R("consistency.js");
 const migs = fs.readdirSync(new URL("../netlify/database/migrations/", import.meta.url)).filter((f) => /^20270101001\d{3}/.test(f)).sort();
-assert.equal(migs.filter((f) => f.startsWith("20270101001028")).length, 1, "one 001028 migration");
-for (const other of ["20270101001024", "20270101001027"]) assert.ok(MIG > other, "sorts after " + other);
+assert.equal(migs.filter((f) => f.startsWith("20270101001031")).length, 1, "one 001031 migration");
+for (const other of ["20270101001024", "20270101001027", "20270101001029"]) assert.ok(MIG > other, "sorts after " + other);
 const blocks = sql.split(/\n(?=-- (?:H\.R\.|S\.|S\.B\.) \d+ · )/).slice(1);
 const scored = {};
 for (const b of blocks) {
