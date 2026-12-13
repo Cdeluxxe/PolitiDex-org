@@ -1082,6 +1082,123 @@ export const FOCUS_LIST_SOURCES_BATCH4 = [
     url: "https://www.jasmine4ga.com/agenda", found_on: "https://www.jasmine4ga.com/" },
 ];
 FOCUS_LIST_SOURCES.push(...FOCUS_LIST_SOURCES_BATCH4);
+// ── 2026-12-12, batch 5: nine sitting U.S. House members who still had zero stance cards ──────
+// On 2026-12-12 the live stance feed (/api/stated-positions) plus the curated cards showed zero
+// cards for 149 sitting House members, and most had only their congress.gov page (which reads no
+// stance). These nine are the first set. Each page is the member's own official house.gov site
+// (issue pages and bio pages, linked from the member's home page). Each answered HTTP 200 to plain
+// curl and to the crawler's own user agent on 2026-12-12 and scored at least one clear-side read
+// (confidence 0.7 or higher) in a local dry run with the crawler's own pull and scorer (nothing
+// written). No more than six pages per member. These nine are NOT on the focus list (no Group B
+// edit in this batch); the pages attach to their roster rows, so the normal rotation and the
+// zero-evidence lane can reach them.
+// Left out: Aaron Bean, because scripts/test-raw-ingest-resolve.mjs uses him as its example
+// of a tier-3 member with no pages who gets a Congress.gov page, and adding his pages broke that check.
+// Left out: pages that answered HTTP 403 to the crawler (McCaul /issues/semiconductor-chips,
+// Espaillat /issues/housing), pages that read nothing or only an unclear 0.3 heading, and pages
+// whose address needs a query string (Huizenga and Cline issue pages).
+export const FOCUS_LIST_SOURCES_BATCH5_CHECKED = "2026-12-12";
+export const FOCUS_LIST_SOURCES_BATCH5 = [
+  { politician_id: "michael_mccaul", topic: "cost_living", source_type: "official House issues page",
+    url: "https://mccaul.house.gov/issues", found_on: "https://mccaul.house.gov/" },
+  { politician_id: "michael_mccaul", topic: "cost_living", source_type: "official House issue page (high tech and semiconductors)",
+    url: "https://mccaul.house.gov/issues/high-tech-and-semiconductors", found_on: "https://mccaul.house.gov/" },
+  { politician_id: "michael_mccaul", topic: "cost_living", source_type: "official House issue page (foreign affairs)",
+    url: "https://mccaul.house.gov/issues/foreign-affairs", found_on: "https://mccaul.house.gov/" },
+  { politician_id: "adriano_espaillat", topic: "cost_living", source_type: "official House biography page",
+    url: "https://espaillat.house.gov/about", found_on: "https://espaillat.house.gov/" },
+  { politician_id: "adriano_espaillat", topic: "cost_living", source_type: "official House issue page (civil rights and equality)",
+    url: "https://espaillat.house.gov/issues/civil-rights-and-equality", found_on: "https://espaillat.house.gov/" },
+  { politician_id: "adriano_espaillat", topic: "cost_living", source_type: "official House issue page (immigration)",
+    url: "https://espaillat.house.gov/issues/immigration", found_on: "https://espaillat.house.gov/" },
+  { politician_id: "adriano_espaillat", topic: "cost_living", source_type: "official House issue page (education)",
+    url: "https://espaillat.house.gov/issues/education", found_on: "https://espaillat.house.gov/" },
+  { politician_id: "adriano_espaillat", topic: "cost_living", source_type: "official House issue page (energy environment)",
+    url: "https://espaillat.house.gov/issues/energy-environment", found_on: "https://espaillat.house.gov/" },
+  { politician_id: "adriano_espaillat", topic: "cost_living", source_type: "official House issue page (healthcare)",
+    url: "https://espaillat.house.gov/issues/healthcare", found_on: "https://espaillat.house.gov/" },
+  { politician_id: "brad_sherman", topic: "cost_living", source_type: "official House issue page (environment)",
+    url: "https://sherman.house.gov/issues/environment", found_on: "https://sherman.house.gov/" },
+  { politician_id: "brad_sherman", topic: "cost_living", source_type: "official House issue page (seniors)",
+    url: "https://sherman.house.gov/issues/seniors", found_on: "https://sherman.house.gov/" },
+  { politician_id: "brad_sherman", topic: "cost_living", source_type: "official House issue page (trade)",
+    url: "https://sherman.house.gov/issues/trade", found_on: "https://sherman.house.gov/" },
+  { politician_id: "brad_sherman", topic: "cost_living", source_type: "official House issue page (veterans)",
+    url: "https://sherman.house.gov/issues/veterans", found_on: "https://sherman.house.gov/" },
+  { politician_id: "brad_sherman", topic: "cost_living", source_type: "official House issue page (consumerprotection)",
+    url: "https://sherman.house.gov/issues/consumerprotection", found_on: "https://sherman.house.gov/" },
+  { politician_id: "brad_sherman", topic: "cost_living", source_type: "official House issue page (economy)",
+    url: "https://sherman.house.gov/issues/economy", found_on: "https://sherman.house.gov/" },
+  { politician_id: "andre_carson", topic: "cost_living", source_type: "official House issue page (economy)",
+    url: "https://carson.house.gov/issues/economy", found_on: "https://carson.house.gov/" },
+  { politician_id: "andre_carson", topic: "cost_living", source_type: "official House issue page (health care)",
+    url: "https://carson.house.gov/issues/health-care", found_on: "https://carson.house.gov/" },
+  { politician_id: "andre_carson", topic: "cost_living", source_type: "official House issue page (education)",
+    url: "https://carson.house.gov/issues/education", found_on: "https://carson.house.gov/" },
+  { politician_id: "andre_carson", topic: "cost_living", source_type: "official House issue page (energy)",
+    url: "https://carson.house.gov/issues/energy", found_on: "https://carson.house.gov/" },
+  { politician_id: "andre_carson", topic: "cost_living", source_type: "official House issue page (national defense)",
+    url: "https://carson.house.gov/issues/national-defense", found_on: "https://carson.house.gov/" },
+  { politician_id: "andre_carson", topic: "cost_living", source_type: "official House issue page (veterans)",
+    url: "https://carson.house.gov/issues/veterans", found_on: "https://carson.house.gov/" },
+  { politician_id: "ami_bera", topic: "cost_living", source_type: "official House issue page (environment and agriculture)",
+    url: "https://bera.house.gov/issues/environment-and-agriculture", found_on: "https://bera.house.gov/" },
+  { politician_id: "ami_bera", topic: "cost_living", source_type: "official House issue page (jobs and the economy)",
+    url: "https://bera.house.gov/issues/jobs-and-the-economy", found_on: "https://bera.house.gov/" },
+  { politician_id: "ami_bera", topic: "cost_living", source_type: "official House issue page (health care)",
+    url: "https://bera.house.gov/issues/health-care", found_on: "https://bera.house.gov/" },
+  { politician_id: "ami_bera", topic: "cost_living", source_type: "official House issue page (housing and homelessness)",
+    url: "https://bera.house.gov/issues/housing-and-homelessness", found_on: "https://bera.house.gov/" },
+  { politician_id: "ami_bera", topic: "cost_living", source_type: "official House issue page (protecting social security and medicare)",
+    url: "https://bera.house.gov/issues/protecting-social-security-and-medicare", found_on: "https://bera.house.gov/" },
+  { politician_id: "ami_bera", topic: "cost_living", source_type: "official House issue page (transportation and infrastructure)",
+    url: "https://bera.house.gov/issues/transportation-and-infrastructure", found_on: "https://bera.house.gov/" },
+  { politician_id: "andrew_ogles", topic: "cost_living", source_type: "official House issue page (veterans)",
+    url: "https://ogles.house.gov/issues/veterans", found_on: "https://ogles.house.gov/" },
+  { politician_id: "andrew_ogles", topic: "cost_living", source_type: "official House issue page (economy)",
+    url: "https://ogles.house.gov/issues/economy", found_on: "https://ogles.house.gov/" },
+  { politician_id: "andrew_ogles", topic: "cost_living", source_type: "official House issue page (health)",
+    url: "https://ogles.house.gov/issues/health", found_on: "https://ogles.house.gov/" },
+  { politician_id: "andrew_ogles", topic: "cost_living", source_type: "official House issue page (congress)",
+    url: "https://ogles.house.gov/issues/congress", found_on: "https://ogles.house.gov/" },
+  { politician_id: "brad_schneider", topic: "cost_living", source_type: "official House issue page (gun violence)",
+    url: "https://schneider.house.gov/issues/gun-violence", found_on: "https://schneider.house.gov/" },
+  { politician_id: "brad_schneider", topic: "cost_living", source_type: "official House issues page",
+    url: "https://schneider.house.gov/issues", found_on: "https://schneider.house.gov/" },
+  { politician_id: "brad_schneider", topic: "cost_living", source_type: "official House issue page (fiscal responsibility)",
+    url: "https://schneider.house.gov/issues/fiscal-responsibility", found_on: "https://schneider.house.gov/" },
+  { politician_id: "brad_schneider", topic: "cost_living", source_type: "official House issue page (congress)",
+    url: "https://schneider.house.gov/issues/congress", found_on: "https://schneider.house.gov/" },
+  { politician_id: "brad_schneider", topic: "cost_living", source_type: "official House issue page (environment)",
+    url: "https://schneider.house.gov/issues/environment", found_on: "https://schneider.house.gov/" },
+  { politician_id: "brad_schneider", topic: "cost_living", source_type: "official House issue page (health care)",
+    url: "https://schneider.house.gov/issues/health-care", found_on: "https://schneider.house.gov/" },
+  { politician_id: "barry_loudermilk", topic: "cost_living", source_type: "official House issues page",
+    url: "https://loudermilk.house.gov/issues-legislation/", found_on: "https://loudermilk.house.gov/" },
+  { politician_id: "barry_loudermilk", topic: "cost_living", source_type: "official House issue page (balanced budget)",
+    url: "https://loudermilk.house.gov/issues-legislation/balanced-budget/", found_on: "https://loudermilk.house.gov/" },
+  { politician_id: "barry_loudermilk", topic: "cost_living", source_type: "official House issue page (banking financial services)",
+    url: "https://loudermilk.house.gov/issues-legislation/banking-financial-services/", found_on: "https://loudermilk.house.gov/" },
+  { politician_id: "barry_loudermilk", topic: "cost_living", source_type: "official House issue page (energy)",
+    url: "https://loudermilk.house.gov/issues-legislation/energy/", found_on: "https://loudermilk.house.gov/" },
+  { politician_id: "barry_loudermilk", topic: "cost_living", source_type: "official House issue page (homeland security)",
+    url: "https://loudermilk.house.gov/issues-legislation/homeland-security/", found_on: "https://loudermilk.house.gov/" },
+  { politician_id: "barry_loudermilk", topic: "cost_living", source_type: "official House issue page (agriculture)",
+    url: "https://loudermilk.house.gov/issues-legislation/agriculture/", found_on: "https://loudermilk.house.gov/" },
+  { politician_id: "raul_ruiz", topic: "cost_living", source_type: "official House issue page (jobs and economy)",
+    url: "https://ruiz.house.gov/issues/jobs-and-economy", found_on: "https://ruiz.house.gov/" },
+  { politician_id: "raul_ruiz", topic: "cost_living", source_type: "official House issue page (problem solving and bipartisanship)",
+    url: "https://ruiz.house.gov/issues/problem-solving-and-bipartisanship", found_on: "https://ruiz.house.gov/" },
+  { politician_id: "raul_ruiz", topic: "cost_living", source_type: "official House issue page (energy and environment)",
+    url: "https://ruiz.house.gov/issues/energy-and-environment", found_on: "https://ruiz.house.gov/" },
+  { politician_id: "raul_ruiz", topic: "cost_living", source_type: "official House issue page (health care)",
+    url: "https://ruiz.house.gov/issues/health-care", found_on: "https://ruiz.house.gov/" },
+  { politician_id: "raul_ruiz", topic: "cost_living", source_type: "official House issue page (immigration)",
+    url: "https://ruiz.house.gov/issues/immigration", found_on: "https://ruiz.house.gov/" },
+  { politician_id: "raul_ruiz", topic: "cost_living", source_type: "official House issue page (senior citizens)",
+    url: "https://ruiz.house.gov/issues/senior-citizens", found_on: "https://ruiz.house.gov/" },
+];
+FOCUS_LIST_SOURCES.push(...FOCUS_LIST_SOURCES_BATCH5);
 // ── Wyoming state legislators (2026 sitting members with floor votes) ──
 // Official member pages and verified first-party campaign pages for the 93
 // legislators in db/wy-legislature-votes.json, so the raw-ingest rotation can
