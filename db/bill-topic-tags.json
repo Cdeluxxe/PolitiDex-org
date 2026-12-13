@@ -110,6 +110,12 @@
         "k": "datacenter_water",
         "why": "Sec. 2117 (Data Center Community Assistance Program) has the Energy Department give state, local and tribal governments information and technical help on data center water and power impacts, and says it shall not recommend for or against any site. It is help with information and no side, so tagged only."
       }
+    ],
+    "119|H.R. 1520": [
+      {
+        "k": "government_shutdowns",
+        "why": "Division A extends stopgap funding to March 19, 2027, and Divisions B and C give full-year funding for the Legislative Branch and Military Construction and Veterans Affairs. It ends no shutdown rule and sets no automatic funding, and a nay can mean many things, so it is tagged only."
+      }
     ]
   }
 }
