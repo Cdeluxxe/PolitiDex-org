@@ -3792,6 +3792,70 @@
           "rationale": "Six provisions of the enacted text back Israel militarily. Sec. 864 establishes a United States-Israel Defense Industrial Base Working Group. Title XII, Subtitle D is headed \"Matters Relating to Israel\": Sec. 1231 extends and modifies anti-tunnel cooperation, Sec. 1232 extends and modifies cooperation to counter unmanned systems in all warfighting domains, and Sec. 1235 requires a report on joint United States-Israel military exercises. Sec. 1657 makes available not more than $60,000,000 to the Government of Israel for Iron Dome components, $40,000,000 for the David's Sling Weapon System and $100,000,000 for the Arrow 3 Upper Tier Interceptor Program, each through co-production in the United States. Sec. 1706 requires a continual assessment of the impact of international state arms embargoes on Israel. A yea enacts all of it. Weighted 35 rather than the FY2027 NDAA's 40 because this text folds in fourteen separately titled Acts across eight divisions, so the same subtitle is a smaller share of what was voted on."
         },
         {
+          "issueKey": "end_dei",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 901. Sec. 901 repeals the Defense Department's Chief Diversity Officer, the program on diversity in military leadership and the senior advisors for diversity and inclusion, strikes diversity and inclusion reporting from 10 U.S.C. 113, and in subsection (f) bars the Secretary of Defense from keeping any DEI or accessibility office, or a chief diversity officer, or any substantially similar office or officer. This is the enacted text both chambers voted on (enrolled, P.L. 119-60). Batch 9 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Secs. 1262, 1263, 8521. Sec. 1262 widens the Section 1260H list of Chinese military companies to firms owned, controlled or acting for the People's Liberation Army, Chinese security services or the Ministry of State Security, whether they operate inside or outside China; Sec. 1263 adds more entities to that list; and Sec. 8521 adds a new title VIII to the Defense Production Act letting the Treasury Secretary bar U.S. persons from knowingly making covered investments in prohibited technologies tied to a country of concern, including China, and requiring notice of other covered investments. This is the enacted text both chambers voted on (enrolled, P.L. 119-60). Batch 9 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm"
+        },
+        {
+          "issueKey": "ukraine_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 1243. Sec. 1243 amends section 1250 of the FY2016 NDAA (the Ukraine Security Assistance Initiative) to authorize $400,000,000 for fiscal year 2026 and $400,000,000 for fiscal year 2027, extends the program's end date past December 31, 2026, and lets its funds be used for programs that run up to two fiscal years after the year they are made available. This is the enacted text both chambers voted on (enrolled, P.L. 119-60). Batch 9 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Secs. 1265, 1266. Sec. 1265 amends the Taiwan Security Cooperation Initiative (section 1323 of the FY2025 NDAA) so not more than $1,000,000,000 of fiscal year 2026 Defense funds may be made available for it, and adds medical and combat casualty care to what it covers; Sec. 1266 directs the Secretary of Defense to seek a joint program with Taiwan to field uncrewed and counter-uncrewed systems. This is the enacted text both chambers voted on (enrolled, P.L. 119-60). Batch 9 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm"
+        },
+        {
+          "issueKey": "military_cyber_ai",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Secs. 1533, 1534, 1535. Sec. 1533 has the Secretary of Defense set up a cross-functional team for artificial intelligence model assessment and oversight that builds a standard framework to evaluate AI models used by the Department; Sec. 1534 sets up digital sandbox environments for testing AI; and Sec. 1535 creates an Artificial Intelligence Futures Steering Committee. This is the enacted text both chambers voted on (enrolled, P.L. 119-60). Batch 9 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm"
+        },
+        {
+          "issueKey": "military_pay_families",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 622. Sec. 622 amends 37 U.S.C. 427(a)(1) to raise the monthly family separation allowance for service members kept away from their families from $250 to $300. This is the enacted text both chambers voted on (enrolled, P.L. 119-60). Batch 9 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Secs. 586, 641. Sec. 586 extends the pilot program that gives service members financial help for in-home child care through December 31, 2029, and Sec. 641 requires the Secretary of Defense to review every year the financial assistance limits for child care and youth program providers, including the monthly maximum per child. This is the enacted text both chambers voted on (enrolled, P.L. 119-60). Batch 9 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm"
+        },
+        {
+          "issueKey": "nuclear_power",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Secs. 319, 321. Sec. 319 has the Secretary of Defense set up an Advanced Nuclear Transition Working Group, and Sec. 321 starts a ten-year Navy pilot program at one or more naval installations to test how small modular or mobile reactors could meet installation energy needs. This is the enacted text both chambers voted on (enrolled, P.L. 119-60). Batch 9 section mapping (Dec 2026); weight 20, the same weight the earlier deep-map batches give secondary section rows.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm"
+        },
+        {
           "issueKey": "datacenter_water",
           "weight": 20,
           "isPrimary": false,
