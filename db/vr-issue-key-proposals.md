@@ -505,3 +505,13 @@ eight are standalone. No key was refused.
 - **Direction note:** 'support' = require or strengthen labeling and safety review of GMO foods and keep states free to set their own rules; 'oppose' = loosen or end that labeling or review, or bar states from setting different rules. Same direction as pesticide_rules and food_drug_safety. No parent: food_drug_safety is about funding and inspection, so the direction is not clean.
 - **Bills (all already on file):** H.R. 5371 (119th) Div. B Title VII Sec. 761 Supports; H.R. 4366 (118th) Div. B Title VII Sec. 781 Supports; H.R. 7567 (119th) Sec. 10201(b) Opposes. Weight 20 each (one provision inside a large bill).
 - **Left out on purpose:** H.R. 7567 Secs. 10006 and 10213 (lab organisms and a coordinating office); the LABEL Act (fish origin labeling); H.R. 8385; S. 5836 and S. 2692 (biotechnology coordination). H.R. 8646 (same salmon rule, House roll 205, 213-210) is not on file and needs a bill-record and roll-call ingest.
+
+## Key batch 12 (2 keys)
+
+- **Standalone, no parent:** balanced_budget_amendment, health_price_transparency. A parent would borrow its direction, and each of these can point a different way from the nearest key (a member can back balancing the budget by law and still oppose changing the Constitution; back market healthcare and not a price-posting rule). Added under the owner's Dec 8, 2026 rule that every subject bills touch gets a key.
+- **Direction note:** 'support' on balanced_budget_amendment = propose or pass a balanced budget amendment to the Constitution; on health_price_transparency = require or strengthen the publishing of prices and billing details.
+- **Families:** balanced_budget_amendment under Government Spending, Debt & Waste; health_price_transparency under Healthcare Costs & Access.
+- **Bills (all already on file; rows added next to the bill's existing rows):** balanced_budget_amendment H.J.Res. 10, H.J.Res. 17, H.J.Res. 139, S.J.Res. 97; health_price_transparency H.R. 267, H.R. 5582, S. 2355, H.R. 9393. All Supports.
+- **Held back:** grid_reliability (H.R. 1047, 3616, 3628, 3632), because energy_production already reads "kept generation online"; Colt can ask for it later.
+- **Not built (existing key already covers it):** qualified_immunity (police_reform names qualified immunity in its chip and polarity), state_ai_laws (ai_regulation already covers who sets AI rules and a moratorium on state AI laws), occupational_licensing (econ_smallbiz), telemedicine and prior authorization (healthcare), AI chatbots and minors (kids_online_safety). H.R. 8947 (utility rate tracker) stays on gov_transparency and out of grid_reliability.
+- **Not done here:** a `RULES_VERSION` bump.

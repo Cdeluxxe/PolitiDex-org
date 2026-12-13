@@ -21997,6 +21997,23 @@
       'Would add yearly money to the Indian Water Rights Settlement Completion Fund to pay for current and new Tribal water settlements.',
     'S. 283|119|illegal_fishing':
       'Directs federal agencies to build a field test that shows where seafood came from, to fight illegal fishing and seafood fraud.',
+    // KEY BATCH TWELVE SLICE 29 (v409). Key batch 12 (Dec 2026). Lines are from each bill's official text (GovInfo).
+    'H.J.Res. 10|119|balanced_budget_amendment':
+      'Would amend the Constitution to bar outlays above receipts in a year unless three-fifths of each chamber votes to allow it.',
+    'H.J.Res. 17|119|balanced_budget_amendment':
+      'Would amend the Constitution to bar outlays above receipts in a year unless two-thirds of each chamber votes to allow it.',
+    'H.J.Res. 139|119|balanced_budget_amendment':
+      'Would amend the Constitution to cap yearly spending at the average receipts of the three prior years; it failed on the House floor.',
+    'S.J.Res. 97|119|balanced_budget_amendment':
+      'Would amend the Constitution to require balanced spending and receipts within 10 years of ratification.',
+    'H.R. 267|119|health_price_transparency':
+      'Would require hospitals and insurers to post standard charges, including negotiated rates, free and in plain language.',
+    'H.R. 5582|119|health_price_transparency':
+      'Would require hospitals, labs, imaging and surgery centers and insurers to publish prices and give patients itemized bills.',
+    'S. 2355|119|health_price_transparency':
+      'Would require hospitals, labs, imaging and surgery centers and insurers to publish prices and give patients itemized bills.',
+    'H.R. 9393|119|health_price_transparency':
+      'Would require hospitals, labs, imaging and surgery centers and health plans to publish their prices.',
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is

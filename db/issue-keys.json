@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 245,
+  "count": 247,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -14,6 +14,7 @@
     "audit_spending",
     "back_police",
     "bail_reform",
+    "balanced_budget_amendment",
     "birthright_citizenship",
     "border_security",
     "border_wall",
@@ -107,6 +108,7 @@
     "health_balance",
     "health_drug_prices",
     "health_mental",
+    "health_price_transparency",
     "health_rural",
     "healthcare",
     "healthcare_costs",
@@ -368,6 +370,14 @@
       "bail reform",
       "money bail",
       "pretrial release"
+    ],
+    "balanced_budget_amendment": [
+      "balanced budget amendment",
+      "balanced-budget amendment",
+      "balanced budget constitutional amendment",
+      "constitutional balanced budget",
+      "amend the constitution to balance",
+      "amendment to balance the budget"
     ],
     "birthright_citizenship": [
       "birthright citizenship",
@@ -1436,6 +1446,17 @@
       "crisis",
       "drug epidemic",
       "rehabilitation"
+    ],
+    "health_price_transparency": [
+      "price transparency",
+      "health care price transparency",
+      "healthcare price transparency",
+      "hospital price transparency",
+      "negotiated rates",
+      "standard charges",
+      "price tags",
+      "itemized bill",
+      "shoppable services"
     ],
     "health_rural": [
       "rural hospital",
