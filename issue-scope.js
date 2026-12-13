@@ -653,6 +653,7 @@
     illegal_fishing: "Whether to crack down on illegal fishing and on seafood sold under a false origin.",
     balanced_budget_amendment: "Whether to amend the Constitution to require a balanced federal budget.",
     health_price_transparency: "Whether to make hospitals, labs and health plans publish their real prices and give patients clear bills.",
+    grid_reliability: "Whether to add federal rules meant to keep enough steady power on the grid to prevent blackouts.",
     bail_reform: "Whether to end or limit cash bail so release depends on risk, not money.",
     civil_asset_forfeiture: "Whether to end or restrict police taking property without a criminal conviction.",
     private_prisons: "Whether to end federal contracts with private prisons and detention centers.",

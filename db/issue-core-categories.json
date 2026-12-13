@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-core-categories.mjs (from CORE_NATIONAL_ISSUES in issue-map.js)",
-  "count": 247,
+  "count": 248,
   "categoryOf": {
     "aca_subsidies": "healthcare",
     "ai_content_labels": "economy_cost_of_living",
@@ -100,6 +100,7 @@
     "gov_waste": "spending_debt_waste",
     "government_shutdowns": "spending_debt_waste",
     "great_salt_lake": "climate_energy",
+    "grid_reliability": "climate_energy",
     "guard_authority": "checks_and_balances",
     "gun_balance": "guns",
     "gun_rights": "guns",

@@ -22095,6 +22095,15 @@
       'Would require hospitals, labs, imaging and surgery centers and insurers to publish prices and give patients itemized bills.',
     'H.R. 9393|119|health_price_transparency':
       'Would require hospitals, labs, imaging and surgery centers and health plans to publish their prices.',
+    // KEY BATCH THIRTEEN SLICE 30 (v410). Key batch 13 (Dec 2026). Lines are from each bill's official text (GovInfo); tallies from the House roll calls.
+    'H.R. 1047|119|grid_reliability':
+      'Would let power plants that can run on demand jump ahead in the line to connect to the grid; the House passed it 216-206.',
+    'H.R. 3616|119|grid_reliability':
+      'Would add a yearly check on grid power supply and let regulators weigh in on rules that affect power plants; the House passed it 225-203.',
+    'H.R. 3628|119|grid_reliability':
+      'Would have states weigh making utilities plan 10 years ahead to keep enough reliable power plants; the House passed it 218-207.',
+    'H.R. 3632|119|grid_reliability':
+      'Would require 5 years\' notice before a power plant unit closes and let regulators act on likely shortfalls; the House passed it 222-202.',
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is
