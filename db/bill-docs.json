@@ -1219,6 +1219,11 @@
    "t": "Federal Extreme Risk Protection Order Act of 2021",
    "m": [
     {
+     "i": "Protect Gun Rights",
+     "k": "gun_rights",
+     "d": "o"
+    },
+    {
      "i": "Stronger Gun Safety Laws",
      "k": "gun_safety",
      "l": "Would have created a Federal Extreme Risk Protection Order; the House passed it 224-202.",
@@ -2135,6 +2140,12 @@
      "i": "Stronger Gun Safety Laws",
      "k": "gun_safety",
      "l": "Would have created federal straw-purchase and trafficking offences and required safe storage where a minor could gain access.",
+     "d": "s"
+    },
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Would have made straw buying and gun trafficking federal crimes punishable by up to 10 years in prison; the House passed it 223-204.",
      "d": "s"
     }
    ],
@@ -19198,6 +19209,11 @@
    "c": "house",
    "t": "To amend the National Environmental Policy Act of 1969 to clarify ambiguous provisions, and for other purposes.",
    "m": [
+    {
+     "i": "Court Orders on the Executive",
+     "k": "judicial_check",
+     "d": "o"
+    },
     {
      "i": "Faster Permits & Reviews",
      "k": "permitting_reform",
