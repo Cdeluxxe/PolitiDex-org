@@ -29,7 +29,7 @@ ok(/^\d{4}-\d{2}-\d{2}$/.test(types.FOCUS_LIST_SOURCES_CHECKED), "check date rec
 for (const s of FS) {
   const h = new URL(s.url).hostname;
   ok(/^https:\/\//.test(s.url), `${s.url}: https`);
-  ok(focus.has(s.politician_id), `${s.politician_id}: on the focus list`);
+  ok(focus.has(s.politician_id) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH5) && types.FOCUS_LIST_SOURCES_BATCH5.includes(s), `${s.politician_id}: on the focus list (batch 5 rows are roster-only, see section 1h)`);
   ok(typeof s.found_on === "string" && s.found_on.length > 0, `${s.url}: found_on recorded`);
   ok(!BAD_HOST.test(h), `${s.url}: not a news or social host`);
   if (s.source_class !== "youtube") ok(locker.isCampaignOrOfficial(s.source_type, s.url), `${s.url}: counts as a campaign or official page`);
@@ -128,8 +128,33 @@ for (const s of B4) {
   if (B4_WINNERS.includes(s.politician_id)) ok(/^campaign /.test(s.source_type), s.url + ": a winner's row is the person's own campaign page");
 }
 ok(!B4.some((s) => /marklamb\.us\/news$|congressional-priorities|haynesforcongress\.com\/issues|tanyaforgeorgia\.com\/$|joannamendoza\.com\/issues\/$/.test(s.url)), "pages with misleading or no stance reads are left out");
-ok(["christine_drazan", "lynne_walz", "cinde_warmington", "jennifer_balkcom", "helena_foulkes", "zack_mullock", "david_pepper", "kc_ohaebosim", "jerry_carl", "ralph_alvarado"].every((pid) => !B4.some((s) => s.politician_id === pid)), "people who lost, or whose pages were gone, empty, joint or blocked, were not added");
+ok(["christine_drazan", "lynne_walz", "cinde_warmington", "jennifer_balkcom", "helena_foulkes", "zack_mullock", "david_pepper", "kc_ohaebosim", "jerry_carl", "ralph_alvarado"].every((pid) => !B4.some((s) => s.politician_id === pid)), "people who lost, or whose pages were gone, empty, joint or blocked, were not added, or (Aaron Bean) is the resolver test example of a member with no pages");
 
+
+console.log("── 1h. 2026-12-12 batch 5: nine sitting House members with zero cards, official house.gov pages");
+const B5 = types.FOCUS_LIST_SOURCES_BATCH5;
+const B5_PIDS = ["michael_mccaul","adriano_espaillat","brad_sherman","andre_carson","ami_bera","andrew_ogles","brad_schneider","barry_loudermilk","raul_ruiz"];
+ok(Array.isArray(B5) && B5.length === 49, "batch 5 list exists with 49 rows (" + (B5 || []).length + ")");
+ok(B5.every((s) => FS.includes(s)), "every batch 5 row is merged into FOCUS_LIST_SOURCES");
+ok(types.FOCUS_LIST_SOURCES_BATCH5_CHECKED === "2026-12-12", "batch 5 check date recorded");
+ok(B5.every((s) => B5_PIDS.includes(s.politician_id)) && B5_PIDS.every((pid) => B5.some((s) => s.politician_id === pid)), "batch 5 lists exactly the nine people it names");
+const B5_HOST = { michael_mccaul: "mccaul.house.gov", adriano_espaillat: "espaillat.house.gov", brad_sherman: "sherman.house.gov", andre_carson: "carson.house.gov", ami_bera: "bera.house.gov", andrew_ogles: "ogles.house.gov", brad_schneider: "schneider.house.gov", barry_loudermilk: "loudermilk.house.gov", raul_ruiz: "ruiz.house.gov" };
+for (const pid of B5_PIDS) {
+  const rows = B5.filter((s) => s.politician_id === pid);
+  ok(rows.length >= 1 && rows.length <= 6, pid + ": 1 to 6 pages (" + rows.length + ")");
+  ok(rows.every((s) => new URL(s.url).hostname === B5_HOST[pid]), pid + ": every page is on the member's own house.gov site");
+  ok(core.ROSTER.some((r) => r.politician_id === pid), pid + ": is on the roster, so the pages attach to a row");
+}
+for (const s of B5) {
+  const u = new URL(s.url);
+  ok(u.protocol === "https:" && !/[?#]/.test(s.url) && u.hostname.endsWith(".house.gov"), s.url + ": clean https house.gov url");
+  ok(!s.box_blocked && !s.source_class, s.url + ": plain page row");
+  ok(/^official House (biography|issues|issue) page/.test(s.source_type), s.url + ": labelled as an official House page");
+  ok(s.found_on === "https://" + u.hostname + "/", s.url + ": linked from the member's own home page");
+}
+ok(!B5.some((s) => /semiconductor-chips|espaillat\.house\.gov\/issues\/housing|IssueID=/.test(s.url)), "pages that answered 403 or need a query string are left out");
+ok(["bob_menendez", "robert_menendez", "bill_huizenga", "ben_cline", "aaron_bean", "chuck_gray", "robert_short", "megan_degenfelder"].every((pid) => !B5.some((s) => s.politician_id === pid)), "people whose pages read nothing, were client-rendered or need a query string were not added, or (Aaron Bean) is the resolver test example of a member with no pages");
+ok(!B5.some((s) => FS.filter((x) => x !== s).some((x) => x.url === s.url)), "no batch 5 page is listed twice");
 
 console.log("── 2. skipped");
 for (const pid of SKIP) { ok(focus.has(pid), `${pid}: skipped member is on the focus list`); ok(!FS.some((s) => s.politician_id === pid), `${pid}: not in the rows`); }

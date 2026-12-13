@@ -19308,6 +19308,24 @@
       "Would require voters to show photo ID to get a ballot in person in federal elections; the House passed it 218-213.",
     'H.R. 4|117|voter_id':
       "Would have required federal preclearance before covered places could adopt stricter voter ID rules; the House passed it 219-212.",
+    // Big-bill deep mapping, batch 9. Lines are from the enacted FY2026 NDAA's own sections (GovInfo
+    // BILLS-119s1071enr).
+    'S. 1071|119|end_dei':
+      "Ended Defense Department DEI offices and officers and repealed the laws that created them; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|china_policy':
+      "Widened the list of Chinese military companies and let the Treasury bar U.S. investments in sensitive technology tied to China; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|ukraine_aid':
+      "Authorized $400 million a year for Ukraine security assistance in 2026 and 2027; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|taiwan_support':
+      "Made up to $1 billion available for Taiwan security cooperation and started a joint drone program with Taiwan; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|military_cyber_ai':
+      "Set up Defense Department teams to test and oversee military artificial intelligence; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|military_pay_families':
+      "Raised the monthly family separation allowance for service members from $250 to $300; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|child_care':
+      "Extended help with in-home child care for military families through 2029; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|nuclear_power':
+      "Started a Navy pilot program to power bases with small nuclear reactors; the House cleared it 312-112, the Senate 77-20.",
     // Big-bill deep mapping, batch 8. Lines are from each bill's own sections (GovInfo BILLS-119hr4776eh,
     // -117hr2377eh, -117hr7910eh).
     'H.R. 4776|119|judicial_check':

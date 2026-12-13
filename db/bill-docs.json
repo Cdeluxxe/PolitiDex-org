@@ -30049,6 +30049,47 @@
    "t": "National Defense Authorization Act for Fiscal Year 2026",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Extended help with in-home child care for military families through 2029; the House cleared it 312-112, the Senate 77-20.",
+     "d": "s"
+    },
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "d": "s"
+    },
+    {
+     "i": "End DEI Programs",
+     "k": "end_dei",
+     "l": "Ended Defense Department DEI offices and officers and repealed the laws that created them; the House cleared it 312-112, the Senate 77-20.",
+     "d": "s"
+    },
+    {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "l": "Authorized $400 million a year for Ukraine security assistance in 2026 and 2027; the House cleared it 312-112, the Senate 77-20.",
+     "d": "s"
+    },
+    {
+     "i": "Military Cyber & AI",
+     "k": "military_cyber_ai",
+     "l": "Set up Defense Department teams to test and oversee military artificial intelligence; the House cleared it 312-112, the Senate 77-20.",
+     "d": "s"
+    },
+    {
+     "i": "Military Pay & Families",
+     "k": "military_pay_families",
+     "l": "Raised the monthly family separation allowance for service members from $250 to $300; the House cleared it 312-112, the Senate 77-20.",
+     "d": "s"
+    },
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Started a Navy pilot program to power bases with small nuclear reactors; the House cleared it 312-112, the Senate 77-20.",
+     "d": "s"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Authorized FY2026 Defense Department activities, military construction and troop strengths; the House cleared it 312-112, the Senate 77-20.",
@@ -30058,6 +30099,11 @@
      "i": "Stop Fentanyl & Cartels",
      "k": "immig_fentanyl",
      "l": "Extended the Fentanyl Sanctions Act and ordered a study of fentanyl trafficking from China; the House cleared it 312-112, the Senate 77-20.",
+     "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
      "d": "s"
     },
     {
