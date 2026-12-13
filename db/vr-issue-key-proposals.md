@@ -515,3 +515,11 @@ eight are standalone. No key was refused.
 - **Held back:** grid_reliability (H.R. 1047, 3616, 3628, 3632), because energy_production already reads "kept generation online"; Colt can ask for it later.
 - **Not built (existing key already covers it):** qualified_immunity (police_reform names qualified immunity in its chip and polarity), state_ai_laws (ai_regulation already covers who sets AI rules and a moratorium on state AI laws), occupational_licensing (econ_smallbiz), telemedicine and prior authorization (healthcare), AI chatbots and minors (kids_online_safety). H.R. 8947 (utility rate tracker) stays on gov_transparency and out of grid_reliability.
 - **Not done here:** a `RULES_VERSION` bump.
+
+## Key batch 13 (1 key)
+
+- **Standalone, no parent:** grid_reliability. Held back from batch 12 because energy_production already reads "kept generation online"; added at the owner's request. A parent would make every reliability vote also count as support for more oil, gas and nuclear production, which these bills do not say.
+- **Direction note:** 'support' = add rules or steps meant to keep steady power available (reliability checks, priority hookups for on-demand plants, notice before plants close).
+- **Family:** Climate, Energy & Environment.
+- **Bills (all already on file with House roll calls; rows added next to each bill's energy_production row):** H.R. 1047 (216-206), H.R. 3616 (225-203), H.R. 3628 (218-207), H.R. 3632 (222-202). All Supports, weight 100, not primary.
+- **Not built (no gap left with 4 or more focused bills on file):** critical minerals and hardrock mining (3 bills, and lands_energy names mining), wildfire (disaster_resilience), regulatory review (gov_regulation), police cameras (2 bills), crime victims, college athletes, gambling and animal welfare (0 to 2 federal bills on file). H.R. 8947 stays on gov_transparency.

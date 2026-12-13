@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 247,
+  "count": 248,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -100,6 +100,7 @@
     "gov_waste",
     "government_shutdowns",
     "great_salt_lake",
+    "grid_reliability",
     "guard_authority",
     "gun_balance",
     "gun_rights",
@@ -1324,6 +1325,20 @@
     "great_salt_lake": [
       "great salt lake",
       "gsl"
+    ],
+    "grid_reliability": [
+      "grid reliability",
+      "reliable power",
+      "power grid reliability",
+      "blackout",
+      "blackouts",
+      "resource adequacy",
+      "dispatchable power",
+      "interconnection queue",
+      "plant retirement",
+      "power plant retirement",
+      "bulk-power system",
+      "electric reliability"
     ],
     "guard_authority": [
       "national guard",

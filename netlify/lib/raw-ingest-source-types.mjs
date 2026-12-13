@@ -1199,6 +1199,45 @@ export const FOCUS_LIST_SOURCES_BATCH5 = [
     url: "https://ruiz.house.gov/issues/senior-citizens", found_on: "https://ruiz.house.gov/" },
 ];
 FOCUS_LIST_SOURCES.push(...FOCUS_LIST_SOURCES_BATCH5);
+// ── 2026-12-13, Group B sources: official pages for focus-list Group B people with zero stance cards ──
+// On 2026-12-13, 35 of the 110 Group B people in db/priority-people.json had no card in /api/stated-positions.
+// Each page below is an official .gov page (or the candidate's own campaign page) that answered HTTP 200 to the
+// crawler's own user agent on 2026-12-13 and scored at least one clear-side read (confidence 0.7 or higher) in a
+// local dry run with the crawler's own pull and scorer (nothing written). Each page was then read by hand: the
+// position is in the person's own words (their prepared remarks, their speech, or a quote attributed to them).
+// Left out: pages that mix in other speakers (Mamdani press-conference transcripts with reporters' questions and
+// commissioners' remarks; govinfo Daily Compilation transcripts with the President and other officials; hearing
+// transcripts), Beshear priority pages written about him in the third person, agency-voice releases with no quote
+// from the official, pages that answered HTTP 403 or reset the connection (not worked around), and Walz release
+// pages, which reset the crawler's connection.
+export const FOCUS_LIST_SOURCES_GROUPB_CHECKED = "2026-12-13";
+export const FOCUS_LIST_SOURCES_GROUPB = [
+  { politician_id: "zohran_mamdani", topic: "cost_living", source_type: "official NYC mayor remarks as prepared (Tax the Rich to Cut Our Costs rally)",
+    url: "https://www.nyc.gov/mayors-office/news/2026/12/remarks-as-prepared--mayor-mamdani-delivers-remarks-at-the-tax-t", found_on: "web search for nyc.gov mayor remarks as prepared" },
+  { politician_id: "zohran_mamdani", topic: "cost_living", source_type: "official NYC mayor prepared remarks (2026 joint legislative budget hearing)",
+    url: "https://www.nyc.gov/mayors-office/news/2026/02/mayor-mamdani-s-prepared-remarks-at-the-2026-joint-legislative-b", found_on: "web search for nyc.gov mayor remarks as prepared" },
+  { politician_id: "mehmet_oz", topic: "cost_living", source_type: "official CMS press release (Dr. Oz shares vision for CMS, with his quote)",
+    url: "https://www.cms.gov/newsroom/press-releases/dr-mehmet-oz-shares-vision-cms", found_on: "web search for cms.gov press releases quoting Administrator Oz" },
+  { politician_id: "mehmet_oz", topic: "cost_living", source_type: "official CMS press release (health care fraud crackdown, with his quote)",
+    url: "https://www.cms.gov/newsroom/press-releases/trump-administration-prioritizes-affordability-announcing-major-crackdown-health-care-fraud", found_on: "web search for cms.gov press releases quoting Administrator Oz" },
+  { politician_id: "kelly_loeffler", topic: "cost_living", source_type: "official SBA newsroom statement (Administrator Loeffler)",
+    url: "https://www.sba.gov/sba-newsroom/2025/07/05/loeffler-issues-statement-one-big-beautiful-bill-signing/", found_on: "web search for sba.gov newsroom statements by Administrator Loeffler" },
+  { politician_id: "kelly_loeffler", topic: "cost_living", source_type: "official SBA newsroom release (iCAP loan system, with her quote)",
+    url: "https://www.sba.gov/sba-newsroom/2026/11/05/sba-launches-icap-modernize-7a-loan-origination-streamline-workflows-accelerate-small-business/", found_on: "web search for sba.gov newsroom statements by Administrator Loeffler" },
+  { politician_id: "ratcliffe", topic: "cost_living", source_type: "official CIA remarks (Director Ratcliffe at Amazon Web Services summit)",
+    url: "https://www.cia.gov/stories/story/director-ratcliffe-delivers-remarks-at-amazon-web-services-summit/", found_on: "web search for cia.gov speeches by Director Ratcliffe" },
+  { politician_id: "frederick_haynes", topic: "cost_living", source_type: "campaign issue page (congressional priorities for economic security)",
+    url: "https://www.haynesforcongress.com/issues/congressional-priorities-for-economic-security", found_on: "https://www.haynesforcongress.com/issues" },
+  { politician_id: "frederick_haynes", topic: "cost_living", source_type: "campaign issue page (legislative agenda for ethical accountability and public trust)",
+    url: "https://www.haynesforcongress.com/issues/legislative-agenda-for-ethical-accountability-and-public-trust", found_on: "https://www.haynesforcongress.com/issues" },
+  { politician_id: "kim_reynolds", topic: "cost_living", source_type: "official governor statement (2026 legislative session)",
+    url: "https://governor.iowa.gov/press-release/2026-05-03/gov-reynolds-releases-statement-2026-legislative-session", found_on: "web search for governor.iowa.gov press releases" },
+  { politician_id: "kim_reynolds", topic: "cost_living", source_type: "official governor press release (state aid to public schools, with her statement)",
+    url: "https://governor.iowa.gov/press-release/2026-02-26/gov-reynolds-signs-bill-increasing-state-aid-public-schools-82-million", found_on: "web search for governor.iowa.gov press releases" },
+  { politician_id: "kim_reynolds", topic: "cost_living", source_type: "official governor press release (property tax reform bill, with her quote)",
+    url: "https://governor.iowa.gov/press-release/2026-01-14/gov-reynolds-introduces-property-tax-reform-bill-projected-save-taxpayers-3b-over-six-years-0", found_on: "web search for governor.iowa.gov press releases" },
+];
+FOCUS_LIST_SOURCES.push(...FOCUS_LIST_SOURCES_GROUPB);
 // ── 2026-12-13, batch 6: 25 more sitting U.S. House members who still had zero stance cards ──────
 // Same method as batch 5 (see above). On 2026-12-13 the live stance feed (/api/stated-positions) plus the
 // curated cards still showed zero cards for the House members below (they have only a congress.gov page),
