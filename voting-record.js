@@ -865,6 +865,8 @@
               supports: null,
               isProcedural: !!rc.isProcedural,
               advanceInverted: !!rc.advanceInverted,
+              // The roll's yea/nay tally, for the "Compared to everyone" view.
+              tally: rc.tally || null,
               isAmendment: m.measureType === 'amendment',
               parentMeasureId: (m.parentMeasureId == null) ? null : m.parentMeasureId,
               rollcallId: ref.rollcallId,
@@ -3225,6 +3227,29 @@
       memberRecordCount: counts ? counts.votes : null,
       noun: o.noun, label: o.label
     });
+  };
+
+  // The same (member, issue) record read both ways — "How often" (every vote,
+  // the index above, unchanged) and "Compared to everyone" (close votes only) —
+  // plus the lopsided-share bar and the lone-dissent count. Display only; see
+  // _recordViews in stance-helpers.js. Null when nothing is warm.
+  window._pdxRecordViews = function (pid, issueKey, opts) {
+    if (typeof window._pdxRecordViewsOf !== 'function') return null;
+    var items = window._pdxRecordIssueItems(pid, issueKey);
+    if (!items) return null;
+    var counts = window._pdxRecordMappedCounts(pid);
+    var o = opts || {};
+    return window._pdxRecordViewsOf(issueKey, items, {
+      memberRecordCount: counts ? counts.votes : null,
+      noun: o.noun, label: o.label
+    });
+  };
+  window._pdxRecordViewsHtmlFor = function (pid, issueKey, opts) {
+    try {
+      if (typeof window._pdxRecordViewsHtml !== 'function') return '';
+      var v = window._pdxRecordViews(pid, issueKey, opts);
+      return v ? window._pdxRecordViewsHtml(v, opts) : '';
+    } catch (e) { return ''; }
   };
 
   // Companion to the summary above: where that (member, issue) verdict CAME from —

@@ -800,6 +800,22 @@
       '</div>';
   }
 
+  // TWO VIEWS OF ONE LEDGER on a single-topic page: each row carries both
+  // readings ("How often" / "Compared to everyone") in compact form, and one
+  // toggle above the list switches them all. Display only — the ranking, tiers
+  // and counts above are untouched. '' on a bundle page or a row with nothing
+  // that differs between the views.
+  var _rvKey = null, _rvView = 'often', _rvAny = false;
+  function rvRowHTML(r) {
+    if (!_rvKey || !r || !r.id) return '';
+    var f = G('_pdxRecordViewsHtmlFor');
+    if (typeof f !== 'function') return '';
+    var h = '';
+    try { h = f(r.id, _rvKey, { compact: true, view: _rvView }) || ''; } catch (e) { h = ''; }
+    if (h) _rvAny = true;
+    return h;
+  }
+
   function rowHTML(r, rank) {
     var party = r.party
       ? '<span class="iv-row-party" style="color:' + r.party.color + ';background:' + r.party.color +
@@ -843,6 +859,7 @@
             r.tier.ico + ' ' + esc(r.tier.label) + '</span>' +
             '<span class="iv-row-counts">' + esc(countsLine(r)) + '</span></div>' +
           meterHTML(r) +
+          rvRowHTML(r) +
         '</div>' +
         '<div class="iv-row-actions">' + receiptBtn + '</div>' +
       '</li>';
@@ -910,7 +927,21 @@
 
     var listHTML;
     if (rows.length) {
-      listHTML = '<ol class="iv-list">' + rows.map(function (r, i) { return rowHTML(r, i + 1); }).join('') + '</ol>';
+      try {
+        var _prevScope = host.querySelector && host.querySelector('[data-pdx-rv-scope]');
+        if (_prevScope) _rvView = _prevScope.getAttribute('data-pdx-rv-view') === 'close' ? 'close' : 'often';
+      } catch (e) {}
+      _rvKey = iss.focusKey || null;
+      _rvAny = false;
+      var _rowsHTML = rows.map(function (r, i) { return rowHTML(r, i + 1); }).join('');
+      var _tg = G('_pdxRecordViewsToggleHtml');
+      var _rvHead = (_rvAny && typeof _tg === 'function')
+        ? '<div class="iv-rv-head" style="margin:0.2rem 0 0.5rem;">' + _tg(_rvView) +
+          '<div style="font-size:0.74rem;color:#9fb4d4;">How often counts every recorded vote. ' +
+          'Compared to everyone counts only close votes, where at least 1 in 10 voted the other way.</div></div>'
+        : '';
+      listHTML = '<div data-pdx-rv-scope="1" data-pdx-rv-view="' + _rvView + '">' + _rvHead +
+        '<ol class="iv-list">' + _rowsHTML + '</ol></div>';
     } else if (_fScope === 'mine' && st && all.length) {
       // A local scope that comes up empty is a fact about coverage, not a dead end:
       // say it plainly and offer the national view rather than an empty wall.
