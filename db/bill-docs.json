@@ -12392,6 +12392,12 @@
      "k": "energy_production",
      "l": "Would have FERC open a rulemaking letting transmission providers move new dispatchable power projects up the interconnection queue.",
      "d": "s"
+    },
+    {
+     "i": "Power Grid Reliability",
+     "k": "grid_reliability",
+     "l": "Would let power plants that can run on demand jump ahead in the line to connect to the grid; the House passed it 216-206.",
+     "d": "s"
     }
    ],
    "st": "passed_house",
@@ -18122,6 +18128,12 @@
      "k": "energy_production",
      "l": "Would require public notice of power generation shortfalls and grid-reliability review of agency rules; the House passed it 225-203.",
      "d": "s"
+    },
+    {
+     "i": "Power Grid Reliability",
+     "k": "grid_reliability",
+     "l": "Would add a yearly check on grid power supply and let regulators weigh in on rules that affect power plants; the House passed it 225-203.",
+     "d": "s"
     }
    ],
    "st": "passed_house",
@@ -18187,6 +18199,12 @@
      "k": "energy_production",
      "l": "Would make state utility regulators consider reliable power generation as a ratemaking standard; the House passed it 218-207.",
      "d": "s"
+    },
+    {
+     "i": "Power Grid Reliability",
+     "k": "grid_reliability",
+     "l": "Would have states weigh making utilities plan 10 years ahead to keep enough reliable power plants; the House passed it 218-207.",
+     "d": "s"
     }
    ],
    "st": "passed_house",
@@ -18232,6 +18250,12 @@
      "i": "Expand Domestic Energy Production",
      "k": "energy_production",
      "l": "Would require power plant owners to give notice before retiring a generating unit; the House passed it 222-202.",
+     "d": "s"
+    },
+    {
+     "i": "Power Grid Reliability",
+     "k": "grid_reliability",
+     "l": "Would require 5 years' notice before a power plant unit closes and let regulators act on likely shortfalls; the House passed it 222-202.",
      "d": "s"
     }
    ],
