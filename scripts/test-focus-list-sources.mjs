@@ -29,7 +29,7 @@ ok(/^\d{4}-\d{2}-\d{2}$/.test(types.FOCUS_LIST_SOURCES_CHECKED), "check date rec
 for (const s of FS) {
   const h = new URL(s.url).hostname;
   ok(/^https:\/\//.test(s.url), `${s.url}: https`);
-  ok(focus.has(s.politician_id) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH5) && types.FOCUS_LIST_SOURCES_BATCH5.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH7) && types.FOCUS_LIST_SOURCES_BATCH7.includes(s), `${s.politician_id}: on the focus list (batch 5 and 7 rows are roster-only, see sections 1h and 1j)`);
+  ok(focus.has(s.politician_id) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH5) && types.FOCUS_LIST_SOURCES_BATCH5.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH6) && types.FOCUS_LIST_SOURCES_BATCH6.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH7) && types.FOCUS_LIST_SOURCES_BATCH7.includes(s), `${s.politician_id}: on the focus list (batch 5, 6 and 7 rows are roster-only, see sections 1h, 1i and 1j)`);
   ok(typeof s.found_on === "string" && s.found_on.length > 0, `${s.url}: found_on recorded`);
   ok(!BAD_HOST.test(h), `${s.url}: not a news or social host`);
   if (s.source_class !== "youtube") ok(locker.isCampaignOrOfficial(s.source_type, s.url), `${s.url}: counts as a campaign or official page`);
@@ -181,6 +181,30 @@ for (const s of B5) {
 ok(!B5.some((s) => /semiconductor-chips|espaillat\.house\.gov\/issues\/housing|IssueID=/.test(s.url)), "pages that answered 403 or need a query string are left out");
 ok(["bob_menendez", "robert_menendez", "bill_huizenga", "ben_cline", "aaron_bean", "chuck_gray", "robert_short", "megan_degenfelder"].every((pid) => !B5.some((s) => s.politician_id === pid)), "people whose pages read nothing, were client-rendered or need a query string were not added, or (Aaron Bean) is the resolver test example of a member with no pages");
 ok(!B5.some((s) => FS.filter((x) => x !== s).some((x) => x.url === s.url)), "no batch 5 page is listed twice");
+
+console.log("── 1i. 2026-12-13 batch 6: 25 more sitting House members with zero cards, official house.gov pages");
+const B6 = types.FOCUS_LIST_SOURCES_BATCH6;
+const B6_HOST = {"andrea_salinas":"salinas.house.gov","brad_knott":"knott.house.gov","carlos_gimenez":"gimenez.house.gov","chuck_fleischmann":"fleischmann.house.gov","chuy_garcia":"chuygarcia.house.gov","claudia_tenney":"tenney.house.gov","clay_higgins":"clayhiggins.house.gov","cliff_bentz":"bentz.house.gov","dale_strong":"strong.house.gov","darin_lahood":"lahood.house.gov","darren_soto":"soto.house.gov","david_kustoff":"kustoff.house.gov","derek_schmidt":"schmidt.house.gov","diana_harshbarger":"harshbarger.house.gov","donald_norcross":"norcross.house.gov","dusty_johnson":"dustyjohnson.house.gov","dwight_evans":"evans.house.gov","erin_houchin":"houchin.house.gov","frederica_wilson":"wilson.house.gov","george_whitesides":"whitesides.house.gov","gilbert_cisneros":"cisneros.house.gov","glenn_ivey":"ivey.house.gov","grace_meng":"meng.house.gov","greg_stanton":"stanton.house.gov","janelle_bynum":"bynum.house.gov"};
+const B6_PIDS = Object.keys(B6_HOST);
+ok(Array.isArray(B6) && B6.length === 135, "batch 6 list exists with 135 rows (" + (B6 || []).length + ")");
+ok(B6.every((s) => FS.includes(s)), "every batch 6 row is merged into FOCUS_LIST_SOURCES");
+ok(types.FOCUS_LIST_SOURCES_BATCH6_CHECKED === "2026-12-13", "batch 6 check date recorded");
+ok(B6_PIDS.length === 25 && B6.every((s) => B6_PIDS.includes(s.politician_id)) && B6_PIDS.every((pid) => B6.some((s) => s.politician_id === pid)), "batch 6 lists exactly the 25 people it names");
+for (const pid of B6_PIDS) {
+  const rows = B6.filter((s) => s.politician_id === pid);
+  ok(rows.length >= 3 && rows.length <= 6, pid + ": 3 to 6 pages (" + rows.length + ")");
+  ok(rows.every((s) => new URL(s.url).hostname === B6_HOST[pid]), pid + ": every page is on the member's own house.gov site");
+  ok(core.ROSTER.some((r) => r.politician_id === pid), pid + ": is on the roster, so the pages attach to a row");
+}
+for (const s of B6) {
+  const u = new URL(s.url);
+  ok(u.protocol === "https:" && !/[?#]/.test(s.url) && u.hostname.endsWith(".house.gov"), s.url + ": clean https house.gov url");
+  ok(!s.box_blocked && !s.source_class, s.url + ": plain page row");
+  ok(/^official House (biography|issues|issue) page/.test(s.source_type), s.url + ": labelled as an official House page");
+  ok(s.found_on === "https://" + u.hostname + "/", s.url + ": linked from the member's own home page");
+}
+ok(["aaron_bean", "craig_goldman", "bob_menendez", "robert_menendez", "jennifer_kiggans"].every((pid) => !B6.some((s) => s.politician_id === pid)), "Aaron Bean (resolver test example) and members with too few readable pages were not added");
+ok(!B6.some((s) => FS.filter((x) => x !== s).some((x) => x.url === s.url)), "no batch 6 page is listed twice");
 
 console.log("── 2. skipped");
 for (const pid of SKIP) { ok(focus.has(pid), `${pid}: skipped member is on the focus list`); ok(!FS.some((s) => s.politician_id === pid), `${pid}: not in the rows`); }
