@@ -818,6 +818,39 @@
         '<ul class="bd-same-list">' + rel + '</ul></details>' : '') +
       '</section>';
   }
+  // ── NO RECORDED VOTE ────────────────────────────────────────────────────────
+  // When the record shows a chamber passed the measure by unanimous consent or voice
+  // vote, a neutral note says so: no names are recorded, so nothing is credited to
+  // any member and no grade moves. Display only. A copy of
+  // netlify/lib/bill-no-recorded-vote.ts; scripts/test-no-recorded-vote-note.mjs
+  // runs both over every history row on file and fails if they disagree.
+  // <no-recorded-vote>
+  var NO_RECORDED_VOTE_LINE = {
+    unanimous_consent: 'Passed by unanimous consent \u2014 no recorded vote',
+    voice_vote: 'Passed by voice vote \u2014 no recorded vote'
+  };
+  var NO_RECORDED_VOTE_WHY =
+    'No names are recorded when a chamber passes a measure this way, so it is not counted for or against any member and does not change any grade.';
+  function noRecordedVoteKind(stage, text) {
+    var m = /^Passed the (House|Senate)$/.exec(String(stage || '').trim());
+    if (!m) return null;
+    var t = String(text || '');
+    if (/yea-nay|yeas and nays|recorded vote|record vote|roll no/i.test(t)) return null;
+    var kind = /\bby unanimous consent\b/i.test(t) ? 'unanimous_consent' : /\bby voice vote\b/i.test(t) ? 'voice_vote' : '';
+    return kind ? { chamber: m[1] === 'House' ? 'house' : 'senate', kind: kind } : null;
+  }
+  // </no-recorded-vote>
+  function noRecordedVoteHtml(h) {
+    var seen = {}, rows = '';
+    (h || []).forEach(function (x) {
+      var n = x && noRecordedVoteKind(x[1], x[2]);
+      if (!n || seen[n.chamber + n.kind]) return;
+      seen[n.chamber + n.kind] = 1;
+      rows += '<p class="bd-off-role" data-bd-norec-row data-chamber="' + n.chamber + '" data-kind="' + n.kind + '"><span class="bd-off-k">' +
+        (n.chamber === 'house' ? 'House' : 'Senate') + '</span> ' + esc(NO_RECORDED_VOTE_LINE[n.kind]) + '</p>';
+    });
+    return rows ? '<div class="bd-norec" data-bd-norec>' + rows + '<p class="bd-off-none">' + esc(NO_RECORDED_VOTE_WHY) + '</p></div>' : '';
+  }
   function officialHtml(e, sitting, number) {
     if (!e) return '';
     var state = /GS$/i.test(String(sitting || ''));
@@ -866,7 +899,7 @@
     if (h.length) {
       var host = '';
       try { host = e.rs ? new URL(e.rs).hostname.replace(/^www\./, '') : ''; } catch (err) { host = ''; }
-      out += '<section class="bd-sec bd-off-history" data-bd-official-history><h3 class="bd-h">History \u00b7 from the official record</h3><ol class="bd-off-steps">' +
+      out += '<section class="bd-sec bd-off-history" data-bd-official-history><h3 class="bd-h">History \u00b7 from the official record</h3>' + noRecordedVoteHtml(h) + '<ol class="bd-off-steps">' +
         h.map(function (x) {
           var d = offDay(x[0]);
           return '<li data-bd-official-step>' +
@@ -2828,6 +2861,8 @@
       '.bd-off-none,.bd-off-more{color:#9fb4d4;font-style:italic;}' +
       '.bd-off-person{color:#7fb4ff;text-decoration:none;}' +
       '.bd-off-person:hover{text-decoration:underline;}' +
+      '.bd-norec{margin:.3rem 0 .5rem;padding:.4rem .7rem;border:1px solid rgba(158,200,255,.2);border-radius:8px;background:rgba(158,200,255,.05);}' +
+      '.bd-norec .bd-off-none{font-style:normal;margin:.2rem 0 0;font-size:.8rem;}' +
       '.bd-off-steps{margin:.3rem 0 0;padding-left:1.1rem;font:500 .84rem/1.5 "Barlow",sans-serif;color:#dce6f7;}' +
       '.bd-off-steps li{margin:.18rem 0;}' +
       '.bd-same-fold{border-top:1px solid rgba(158,200,255,.14);}' +
