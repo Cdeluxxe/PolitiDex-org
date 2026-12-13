@@ -1008,6 +1008,80 @@ export const FOCUS_LIST_SOURCES_BATCH3 = [
     url: "https://web.archive.org/web/20261207054710id_/https://vivekforohio.com/the-plan/", found_on: "https://vivekforohio.com/the-plan/" },
 ];
 FOCUS_LIST_SOURCES.push(...FOCUS_LIST_SOURCES_BATCH3);
+
+// ── 2026-12-12, batch 4: Todd Blanche's press releases + eight Nov. 3, 2026 winners ─────────
+// On 2026-12-12 only three focus-list people had zero stance cards: Jennifer Kiggans and Xavier
+// Becerra (their pages already load and score, so they wait on the crawl) and Todd Blanche.
+// Blanche's official bio reads no stance; the four Department of Justice press releases below
+// quote him by name ("said Attorney General Todd Blanche") and each scored at least one stance
+// read in a local dry run with the crawler's own pull and scorer (nothing written).
+// The eight winners below ranked just under the Group B cutoff, have zero cards and had no source
+// page. They were hand-added to Group B (db/priority-people.json) at Colt's request on 2026-12-12.
+// Each page is the person's own campaign site, answered HTTP 200 to plain curl and to the
+// crawler's own user agent on 2026-12-12, and scored at least one stance read in the same dry run.
+// Left out: Lamb's /news and interview-priorities post (third-party paraphrase, and /news read
+// "back_police oppose" from a summary of his opposition to defunding police); Haynes /issues and
+// Tanya Miller's home page (0 reads); Mendoza's /issues/ index (only an unclear 0.3 heading read).
+export const FOCUS_LIST_SOURCES_BATCH4_CHECKED = "2026-12-12";
+export const FOCUS_LIST_SOURCES_BATCH4 = [
+  { politician_id: "todd_blanche", topic: "cost_living", source_type: "official Justice Department press release quoting the Attorney General (2026-11-23)",
+    url: "https://www.justice.gov/opa/pr/department-justice-announces-nearly-150-million-hire-over-1000-law-enforcement-officers-and", found_on: "https://www.justice.gov/ag/news" },
+  { politician_id: "todd_blanche", topic: "cost_living", source_type: "official Justice Department press release quoting the Attorney General (2026-11-20)",
+    url: "https://www.justice.gov/opa/pr/justice-department-announces-recipients-honor-honorable-attorney-generals-award", found_on: "https://www.justice.gov/ag/news" },
+  { politician_id: "todd_blanche", topic: "cost_living", source_type: "official Justice Department press release quoting the Attorney General (2026-12-08)",
+    url: "https://www.justice.gov/opa/pr/us-seizes-more-468000-kilograms-meth-precursor-chemicals-sent-china-destined-mexican-drug", found_on: "https://www.justice.gov/ag/news" },
+  { politician_id: "todd_blanche", topic: "cost_living", source_type: "official Justice Department press release quoting the Attorney General (2026-12-03)",
+    url: "https://www.justice.gov/opa/pr/department-justice-super-intelligence-task-force-issues-guidance-corporate-compliance", found_on: "https://www.justice.gov/ag/news" },
+  { politician_id: "mark_lamb", topic: "cost_living", source_type: "campaign About page",
+    url: "https://marklamb.us/about", found_on: "https://marklamb.us/" },
+  { politician_id: "mark_lamb", topic: "cost_living", source_type: "campaign post (first-person statement on policing and the border)",
+    url: "https://marklamb.us/post/you-cannot-secure-a-country-you-refuse-to-police", found_on: "https://marklamb.us/" },
+  { politician_id: "ben_mcadams", topic: "cost_living", source_type: "campaign priorities page",
+    url: "https://benmcadams.com/priorities/", found_on: "https://benmcadams.com/" },
+  { politician_id: "ben_mcadams", topic: "cost_living", source_type: "campaign FAQ page",
+    url: "https://benmcadams.com/faq/", found_on: "https://benmcadams.com/" },
+  { politician_id: "ben_mcadams", topic: "cost_living", source_type: "campaign platform page (environment)",
+    url: "https://benmcadams.com/platform/protecting-the-environment/", found_on: "https://benmcadams.com/priorities/" },
+  { politician_id: "ben_mcadams", topic: "cost_living", source_type: "campaign platform page (lowering costs)",
+    url: "https://benmcadams.com/platform/lowering-costs-and-building-economic-security-for-working-families/", found_on: "https://benmcadams.com/priorities/" },
+  { politician_id: "mike_mazzei", topic: "cost_living", source_type: "campaign plan page",
+    url: "https://mikeforok.com/the-plan/", found_on: "https://mikeforok.com/" },
+  { politician_id: "mike_mazzei", topic: "cost_living", source_type: "campaign issues page",
+    url: "https://mikeforok.com/the-issues/", found_on: "https://mikeforok.com/" },
+  { politician_id: "mike_mazzei", topic: "cost_living", source_type: "campaign About page (Why Mike)",
+    url: "https://mikeforok.com/why-mike/", found_on: "https://mikeforok.com/" },
+  { politician_id: "mike_mazzei", topic: "cost_living", source_type: "campaign FAQ page",
+    url: "https://mikeforok.com/faq/", found_on: "https://mikeforok.com/" },
+  { politician_id: "frederick_haynes", topic: "cost_living", source_type: "campaign About page (Who I Am)",
+    url: "https://www.haynesforcongress.com/about", found_on: "https://www.haynesforcongress.com/" },
+  { politician_id: "tanya_miller", topic: "cost_living", source_type: "campaign issues page",
+    url: "https://www.tanyaforgeorgia.com/issues", found_on: "https://www.tanyaforgeorgia.com/" },
+  { politician_id: "eli_savit", topic: "cost_living", source_type: "campaign About page",
+    url: "https://www.eliformichigan.com/about", found_on: "https://www.eliformichigan.com/" },
+  { politician_id: "eli_savit", topic: "cost_living", source_type: "campaign issues page",
+    url: "https://www.eliformichigan.com/issues", found_on: "https://www.eliformichigan.com/" },
+  { politician_id: "joanna_mendoza", topic: "cost_living", source_type: "campaign About page (Meet Jo)",
+    url: "https://www.joannamendoza.com/meet-jo/", found_on: "https://www.joannamendoza.com/" },
+  { politician_id: "joanna_mendoza", topic: "cost_living", source_type: "campaign issue page (jobs and workers)",
+    url: "https://www.joannamendoza.com/issues/good-jobs-and-protecting-workers/", found_on: "https://www.joannamendoza.com/issues/" },
+  { politician_id: "joanna_mendoza", topic: "cost_living", source_type: "campaign issue page (health care)",
+    url: "https://www.joannamendoza.com/issues/healthcare/", found_on: "https://www.joannamendoza.com/issues/" },
+  { politician_id: "joanna_mendoza", topic: "cost_living", source_type: "campaign issue page (lower costs and seniors)",
+    url: "https://www.joannamendoza.com/issues/mendoza-lower-costs-and-protecting-seniors/", found_on: "https://www.joannamendoza.com/issues/" },
+  { politician_id: "joanna_mendoza", topic: "cost_living", source_type: "campaign issue page (national security)",
+    url: "https://www.joannamendoza.com/issues/national-security/", found_on: "https://www.joannamendoza.com/issues/" },
+  { politician_id: "joanna_mendoza", topic: "cost_living", source_type: "campaign issue page (oversight and corruption)",
+    url: "https://www.joannamendoza.com/issues/oversight-corruption/", found_on: "https://www.joannamendoza.com/issues/" },
+  { politician_id: "joanna_mendoza", topic: "cost_living", source_type: "campaign issue page (police, border and immigration)",
+    url: "https://www.joannamendoza.com/issues/police-border-immigration/", found_on: "https://www.joannamendoza.com/issues/" },
+  { politician_id: "joanna_mendoza", topic: "cost_living", source_type: "campaign issue page (veterans)",
+    url: "https://www.joannamendoza.com/issues/veterans/", found_on: "https://www.joannamendoza.com/issues/" },
+  { politician_id: "joanna_mendoza", topic: "cost_living", source_type: "campaign issue page (water, energy and climate)",
+    url: "https://www.joannamendoza.com/issues/water-energy-climate-security/", found_on: "https://www.joannamendoza.com/issues/" },
+  { politician_id: "jasmine_clark", topic: "cost_living", source_type: "campaign agenda page",
+    url: "https://www.jasmine4ga.com/agenda", found_on: "https://www.jasmine4ga.com/" },
+];
+FOCUS_LIST_SOURCES.push(...FOCUS_LIST_SOURCES_BATCH4);
 // ── Wyoming state legislators (2026 sitting members with floor votes) ──
 // Official member pages and verified first-party campaign pages for the 93
 // legislators in db/wy-legislature-votes.json, so the raw-ingest rotation can

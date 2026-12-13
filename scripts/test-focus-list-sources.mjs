@@ -111,6 +111,26 @@ for (const s of B3) {
 ok(["hegseth", "duffy", "zohran_mamdani", "bill_lee", "jim_tressel", "mike_dewine", "john_sununu", "vought", "dunleavy", "bondi", "noem"].every((pid) => !B3.some((s) => s.politician_id === pid)), "people whose copies hold no stance text, and stale-office people, were not given a page");
 ok(!B3.some((s) => /iamformamdani|nrsc\.org/.test(s.url) || /iamformamdani|nrsc\.org/.test(s.found_on)), "independent supporter and party committee sites are not used");
 
+
+console.log("── 1g. 2026-12-12 batch 4: Blanche press releases + eight Nov. 3, 2026 winners hand-added to Group B");
+const B4 = types.FOCUS_LIST_SOURCES_BATCH4;
+ok(Array.isArray(B4) && B4.length === 28, "batch 4 list exists with 28 rows (" + (B4 || []).length + ")");
+ok(B4.every((s) => FS.includes(s)), "every batch 4 row is merged into FOCUS_LIST_SOURCES");
+ok(types.FOCUS_LIST_SOURCES_BATCH4_CHECKED === "2026-12-12", "batch 4 check date recorded");
+const B4_WINNERS = ["mark_lamb", "ben_mcadams", "mike_mazzei", "frederick_haynes", "tanya_miller", "eli_savit", "joanna_mendoza", "jasmine_clark"];
+const B4_PIDS = ["todd_blanche", ...B4_WINNERS];
+ok(B4.every((s) => B4_PIDS.includes(s.politician_id)) && B4_PIDS.every((pid) => B4.some((s) => s.politician_id === pid)), "batch 4 lists exactly the nine people it names");
+ok(B4.filter((s) => s.politician_id === "todd_blanche").length === 4 && B4.filter((s) => s.politician_id === "todd_blanche").every((s) => new URL(s.url).hostname === "www.justice.gov" && /^\/opa\/pr\//.test(new URL(s.url).pathname) && /^official Justice Department press release/.test(s.source_type)), "todd_blanche: four official justice.gov press releases");
+for (const pid of B4_WINNERS) ok(focus.has(pid), pid + ": hand-added to the focus list");
+for (const s of B4) {
+  try { const u = new URL(s.url); ok(u.protocol === "https:" && !/[?#]/.test(s.url) && u.hostname !== "web.archive.org", s.url + ": clean https url on the live site"); } catch { ok(false, s.url + ": parses"); }
+  ok(!s.box_blocked && !s.source_class, s.url + ": plain page row");
+  if (B4_WINNERS.includes(s.politician_id)) ok(/^campaign /.test(s.source_type), s.url + ": a winner's row is the person's own campaign page");
+}
+ok(!B4.some((s) => /marklamb\.us\/news$|congressional-priorities|haynesforcongress\.com\/issues|tanyaforgeorgia\.com\/$|joannamendoza\.com\/issues\/$/.test(s.url)), "pages with misleading or no stance reads are left out");
+ok(["christine_drazan", "lynne_walz", "cinde_warmington", "jennifer_balkcom", "helena_foulkes", "zack_mullock", "david_pepper", "kc_ohaebosim", "jerry_carl", "ralph_alvarado"].every((pid) => !B4.some((s) => s.politician_id === pid)), "people who lost, or whose pages were gone, empty, joint or blocked, were not added");
+
+
 console.log("── 2. skipped");
 for (const pid of SKIP) { ok(focus.has(pid), `${pid}: skipped member is on the focus list`); ok(!FS.some((s) => s.politician_id === pid), `${pid}: not in the rows`); }
 const byId = new Map(core.ROSTER.map((r) => [r.politician_id, r]));
