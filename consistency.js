@@ -22104,6 +22104,14 @@
       'Would have states weigh making utilities plan 10 years ahead to keep enough reliable power plants; the House passed it 218-207.',
     'H.R. 3632|119|grid_reliability':
       'Would require 5 years\' notice before a power plant unit closes and let regulators act on likely shortfalls; the House passed it 222-202.',
+    // BIG BILL DEEP MAPPING BATCH TEN SLICE 31 (v411). Lines are from each bill's own sections (GovInfo BILLS-119hr6703eh,
+    // -119hr2483enr, -119s1582enr). The H.R. 6703 pro_life line is worded apart from its healthcare_costs line.
+    'H.R. 6703|119|pro_life':
+      'Would withhold federal aid on deductibles from marketplace policies that include abortion, except to save the mother, rape or incest.',
+    'H.R. 2483|119|cybersecurity':
+      'Required the 988 suicide prevention lifeline to be protected from cyber incidents and to report them; the House passed it 366-57.',
+    'S. 1582|119|financial_regulation':
+      'Lifted the thrift lender test on stablecoin reserves and barred capital charges on stablecoins banks hold for customers; the Senate passed it 68-30, the House 308-122.',
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is

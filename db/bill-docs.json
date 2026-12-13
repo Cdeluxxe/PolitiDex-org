@@ -16345,6 +16345,12 @@
    "t": "SUPPORT for Patients and Communities Reauthorization Act",
    "m": [
     {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Required the 988 suicide prevention lifeline to be protected from cyber incidents and to report them; the House passed it 366-57.",
+     "d": "s"
+    },
+    {
      "i": "Expand Healthcare Access",
      "k": "healthcare",
      "l": "Would improve access to addiction-treatment medications and expand treatment through Medicare and Medicaid; the House passed it 366-57.",
@@ -21699,6 +21705,12 @@
      "i": "Market-Based Healthcare",
      "k": "healthcare_market",
      "l": "Would expand association health plans and individual-coverage arrangements; the House passed it 216-211.",
+     "d": "s"
+    },
+    {
+     "i": "Pro-Life Protections",
+     "k": "pro_life",
+     "l": "Would withhold federal aid on deductibles from marketplace policies that include abortion, except to save the mother, rape or incest.",
      "d": "s"
     }
    ],
@@ -30843,6 +30855,11 @@
    "c": "senate",
    "t": "Guiding and Establishing National Innovation for U.S. Stablecoins Act (GENIUS Act)",
    "m": [
+    {
+     "i": "Bank & Financial Rules",
+     "k": "financial_regulation",
+     "d": "s"
+    },
     {
      "i": "Cryptocurrency Rules & Digital Dollar",
      "k": "crypto_cbdc",
