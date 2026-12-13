@@ -19308,6 +19308,14 @@
       "Would require voters to show photo ID to get a ballot in person in federal elections; the House passed it 218-213.",
     'H.R. 4|117|voter_id':
       "Would have required federal preclearance before covered places could adopt stricter voter ID rules; the House passed it 219-212.",
+    // Big-bill deep mapping, batch 8. Lines are from each bill's own sections (GovInfo BILLS-119hr4776eh,
+    // -117hr2377eh, -117hr7910eh).
+    'H.R. 4776|119|judicial_check':
+      "Would let courts only send flawed environmental reviews back to the agency, not block the project, and set a 150-day limit to sue; the House passed it 221-196.",
+    'H.R. 2377|117|gun_rights':
+      "Would have let federal courts order a person judged to be a danger to give up their guns, and made it a crime for that person to have one; the House passed it 224-202.",
+    'H.R. 7910|117|tough_on_crime':
+      "Would have made straw buying and gun trafficking federal crimes punishable by up to 10 years in prison; the House passed it 223-204.",
     // Big-bill deep mapping, batch 7 close calls, approved by the owner on Dec 11, 2026.
     'H.R. 3898|119|rural_ag':
       "Would spare farms from needing Clean Water Act permits for rain runoff from their fields; the House passed it 221-205.",
@@ -21778,6 +21786,82 @@
       "Would have required large electric customers to report their water and electricity use each year.",
     'H.B. 585|2026GS|datacenter_power':
       "Would have required large data centers to report their energy use and power sources.",
+    // DATA CENTER KEYS, BATCH 2 (Dec 2026). More sides on the three data center keys, and one hemp row on cannabis_reform
+    // (migration 20270101001024). No score, weight or key is read from here.
+    'H.R. 10809|119|datacenter_power':
+      "Would bar passing the power and grid costs of data centers of 20 megawatts or more on to other customers.",
+    'H.R. 10467|119|datacenter_power':
+      "Would charge data centers over 50 megawatts a fee on the power they use, with the money going to state energy bill programs.",
+    'H.R. 10467|119|datacenter_water':
+      "Would have EPA require data centers over 50 megawatts to report their water use along with energy use and emissions.",
+    'H.R. 6983|119|datacenter_power':
+      "Would require data centers using 50 megawatts or more to make all their own power, with clean power required by 2035 and 2040.",
+    'S. 3852|119|datacenter_power':
+      "Would require new data centers of 20 megawatts or more to run off the grid and older ones to show they do not raise rates.",
+    'S. 3852|119|datacenter_water':
+      "Would require data center owners to publicly report estimated and past use of utilities, which can include water.",
+    'S. 3682|119|datacenter_power':
+      "Would make data centers over 50 megawatts bring their own power to move up the grid queue and pay for local grid upgrades.",
+    'S. 3682|119|datacenter_growth':
+      "Would let grid operators delay or deny a data center's grid connection if it would hurt reliability or other customers' costs.",
+    'H.R. 6529|119|datacenter_power':
+      "Would have FERC hold a conference and report on ways to protect home and small-business power bills from large power users.",
+    'H.R. 9372|119|datacenter_power':
+      "Would have NIST research how to measure data center energy use and brief Congress on its progress.",
+    'H.R. 9372|119|datacenter_water':
+      "Would have NIST research how to measure data center water use along with energy use.",
+    'S. 4727|119|datacenter_water':
+      "Would require AI data centers over 50 megawatts to send EPA a yearly report on water use, to be posted publicly.",
+    'S. 4727|119|datacenter_power':
+      "Would require AI data centers over 50 megawatts to report their electricity use and power sources to EPA each year.",
+    'S. 4806|119|datacenter_power':
+      "Would give FERC authority over hooking large power users of 100 megawatts or more to the grid and set standard rules.",
+    'S. 5199|119|datacenter_power':
+      "Would make large power users of 150 megawatts or more pay for their own grid hookup facilities and post security for costs.",
+    'S. 4559|119|datacenter_power':
+      "Would make large power users over 50 megawatts pay all their assigned grid upgrade costs, with no refunds or credits.",
+    'H.R. 10579|119|datacenter_power':
+      "Would make large power users over 50 megawatts pay all their assigned grid upgrade costs, with no refunds or credits.",
+    'H.R. 11175|119|datacenter_power':
+      "Would require data centers of 50 megawatts or more to get a federal permit and pay for the power and grid costs they cause.",
+    'H.R. 11175|119|datacenter_water':
+      "Would require data centers of 50 megawatts or more to report their water demand and source and pay for the water costs they cause.",
+    'H.R. 11175|119|datacenter_growth':
+      "Would require new data centers of 50 megawatts or more to get a federal permit and bar permits on federal land.",
+    'H.R. 9939|119|datacenter_growth':
+      "Would ban building or running AI data centers on federal land and order existing ones removed.",
+    'H.R. 11002|119|datacenter_growth':
+      "Would ban building data centers on national forest and Interior land and take back sold federal land used for one.",
+    'S. 5658|119|datacenter_growth':
+      "Would ban building data centers on national forest and Interior land and take back sold federal land used for one.",
+    'H.R. 9442|119|datacenter_growth':
+      "Would stop building or upgrading AI data centers until Congress passes AI safety, worker and community protection laws.",
+    'H.R. 9442|119|datacenter_water':
+      "Would have the Energy Department report quarterly on each AI data center, including its water use.",
+    'S. 4214|119|datacenter_growth':
+      "Would stop building or upgrading AI data centers until Congress passes AI safety, worker and community protection laws.",
+    'S. 4214|119|datacenter_water':
+      "Would have the Energy Department report quarterly on each AI data center, including its water use.",
+    'H.R. 10448|119|datacenter_growth':
+      "Would end bonus depreciation and opportunity zone tax treatment for data centers over 50 megawatts and their dedicated property.",
+    'S. 5418|119|datacenter_growth':
+      "Would bar data centers from counting as opportunity zone businesses for that tax break.",
+    'S. 5054|119|datacenter_water':
+      "Would require data centers of 25 megawatts or more to report their yearly water use and source and any water rights held.",
+    'S. 5054|119|datacenter_growth':
+      "Would end bonus depreciation for property in AI data centers unless the building earns a top green building rating.",
+    'S. 5054|119|datacenter_power':
+      "Would require data centers of 25 megawatts or more to report their yearly electricity use, backup power and power contracts.",
+    'S. 5689|119|datacenter_growth':
+      "Would cut off federal aid and tax breaks to large AI data centers and tax 100 percent of any state or local incentive.",
+    'H.R. 5927|119|datacenter_growth':
+      "Would let the President fast-track federal permits and loans for large AI data centers and the power plants that serve them.",
+    'H.R. 5927|119|datacenter_power':
+      "Would let the President exempt designated AI data center projects from new federal emissions limits.",
+    'H.R. 9262|119|datacenter_growth':
+      "Would bar federal court challenges to local data center bans and tie data center tax credits to local benefit deals.",
+    'H.R. 5371|119|cannabis_reform':
+      "Would cap total THC at 0.4 milligrams per container in final hemp products and bar synthetic cannabinoids in them, after 365 days.",
     // EPSTEIN FILES SLICE 21 (v396).
     // EPSTEIN FILES TRANSPARENCY ACT II. H.R. 9694 (119th) and its Senate
     // companion S. 5005, both introduced 2026-07-15 and still in committee, so

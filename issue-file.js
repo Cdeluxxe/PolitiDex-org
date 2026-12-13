@@ -1360,6 +1360,14 @@
   function familyJump(core) {
     var k = String(core == null ? '' : core).trim();
     if (!k) return false;
+    // ON /i/<key> THERE IS NO DESK TO LAND ON (issue.html ships the builder, not
+    // the mount), so closing the file and calling the desk went nowhere and the
+    // crumb looked dead. The family's own address paints its keys as links.
+    var D0 = desk(), mounted = true;
+    try { if (D0 && fn(D0._deskNode)) mounted = !!D0._deskNode(); } catch (e) { mounted = true; }
+    if (!mounted && window.PDXIssueBack) {
+      try { location.assign('/i/' + encodeURIComponent(k)); return false; } catch (e) {}
+    }
     close();
     try { if (fn(window.pdxDoor1Issue)) window.pdxDoor1Issue(k); } catch (e) {}
     var D = desk();
