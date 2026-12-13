@@ -466,7 +466,7 @@ window.PDX_BILL_SEARCH = [
   ["119","S. 869","Federal Reserve Board Abolition Act","pending","senate",["end_fed"],{"end_fed":"s"}],
   ["119","S. 894","Do No Harm Act","pending","senate",["religious_liberty"],{"religious_liberty":"o"}],
   ["119","S. 914","Protect Veteran Jobs Act","pending","senate",["federal_workforce_cuts"],{"federal_workforce_cuts":"o"}],
-  ["119","S. 1071","National Defense Authorization Act for Fiscal Year 2026","enacted","senate",["strong_defense","immig_fentanyl","states_federal_power"],{"strong_defense":"s","immig_fentanyl":"s"}],
+  ["119","S. 1071","National Defense Authorization Act for Fiscal Year 2026","enacted","senate",["child_care","china_policy","end_dei","ukraine_aid","military_cyber_ai","military_pay_families","nuclear_power","strong_defense","immig_fentanyl","taiwan_support","states_federal_power"],{"child_care":"s","china_policy":"s","end_dei":"s","ukraine_aid":"s","military_cyber_ai":"s","military_pay_families":"s","nuclear_power":"s","strong_defense":"s","immig_fentanyl":"s","taiwan_support":"s"}],
   ["119","S. 1096","Preserve Access to Affordable Generics and Biosimilars Act","pending","senate",["health_drug_prices"]],
   ["119","S. 1151","Accountability Through Electronic Verification Act","pending","senate",["e_verify"],{"e_verify":"s"}],
   ["119","S. 1213","Protect Elections from Deceptive AI Act","pending","senate",["ai_deepfakes_elections"],{"ai_deepfakes_elections":"s"}],
