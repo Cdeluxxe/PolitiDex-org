@@ -22159,7 +22159,7 @@
     'H.R. 2483|119|cybersecurity':
       'Required the 988 suicide prevention lifeline to be protected from cyber incidents and to report them; the House passed it 366-57.',
     'S. 1582|119|financial_regulation':
-      'Lifted the thrift lender test on stablecoin reserves and barred capital charges on stablecoins banks hold for customers; the Senate passed it 68-30, the House 308-122.',
+      'Eased bank rules on stablecoin reserves and on stablecoins banks hold for customers; the Senate passed it 68-30, the House 308-122.',
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is
