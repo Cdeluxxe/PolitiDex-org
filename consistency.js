@@ -21943,6 +21943,54 @@
       "Would have required Defense plans for new data centers on bases to estimate power use and avoid utility disruptions.",
     'S.B. 318|2026GS|gov_transparency':
       "Would have barred Utah cities, counties and state agencies from signing secrecy deals with planned data centers.",
+    // DATA CENTER KEYS, BATCH 4 (Dec 2026). More sides on the data center keys and gov_transparency
+    // (migration 20270101001032). No score, weight or key is read from here.
+    'H.R. 10950|119|datacenter_water':
+      "Would make data centers of 20 megawatts or more publicly report where their water comes from and how much they use.",
+    'H.R. 10950|119|datacenter_power':
+      "Would make data centers of 20 megawatts or more publicly report who pays for grid upgrades and how they affect household power bills.",
+    'H.R. 10950|119|gov_transparency':
+      "Would make data center sponsors state in a public database whether they signed secrecy deals with government officials.",
+    'H.R. 9777|119|datacenter_power':
+      "Would bar data centers of 5 megawatts or more from running unless all their power comes from sources off the electric grid.",
+    'H.R. 9777|119|datacenter_water':
+      "Would bar data centers of 5 megawatts or more from running unless all their water comes from sources off the public water system.",
+    'H.R. 6984|119|datacenter_water':
+      "Would have EPA report every 3 months on the water data centers use and how they affect local water supplies and rates.",
+    'H.R. 6984|119|datacenter_power':
+      "Would have the Energy Information Administration report twice a year on data center power use and household energy bills.",
+    'H.R. 7066|119|datacenter_power':
+      "Would have states consider making facilities over 75 megawatts pay in full for grid upgrades built to serve them.",
+    'H.R. 9419|119|datacenter_power':
+      "Would have states consider making customers of 100 megawatts or more pay in full for grid upgrades built to serve them.",
+    'H.R. 9419|119|datacenter_water':
+      "Would give a 30 percent tax credit for water recycling projects, including onsite recycling at data centers.",
+    'H.R. 10570|119|gov_transparency':
+      "Would void secrecy clauses in data center deals that involve public officials, public money or public land.",
+    'H.R. 10465|119|datacenter_water':
+      "Would require full environmental reviews of hyperscale data centers on public land, with analysis of water use and local supply.",
+    'H.R. 10465|119|datacenter_growth':
+      "Would require full environmental reviews and public hearings before hyperscale data centers can be built on public land.",
+    'H.R. 10169|119|datacenter_growth':
+      "Would bar federal money and tax breaks for data centers built on prime farmland.",
+    'H.R. 10005|119|datacenter_water':
+      "Would have the Commerce Department run a voluntary survey of data center water use and publish the results on a map.",
+    'H.R. 10005|119|datacenter_power':
+      "Would have the Commerce Department run a voluntary survey of data center energy use and publish the results on a map.",
+    'H.R. 9629|119|datacenter_water':
+      "Would have the National Academies study data center effects on water use, water supply and public health.",
+    'H.R. 11064|119|datacenter_water':
+      "Would have the Energy Department give local governments data center water-use guidance, a toolkit and optional project reviews.",
+    'H.R. 11064|119|datacenter_power':
+      "Would have the Energy Department help local governments weigh data center power demand and who pays for grid upgrades.",
+    'S. 5645|119|datacenter_water':
+      "Would have the Energy Department give local governments data center water-use guidance, a toolkit and optional project reviews.",
+    'S. 5645|119|datacenter_power':
+      "Would have the Energy Department help local governments weigh data center power demand and who pays for grid upgrades.",
+    'H.R. 10119|119|datacenter_growth':
+      "Would bar federal agencies from overriding state or local zoning and permit rules for data centers on private land.",
+    'H.R. 10976|119|datacenter_growth':
+      "Would bar federal money for data centers unless they follow state and local laws and get required local approvals.",
     // EPSTEIN FILES SLICE 21 (v396).
     // EPSTEIN FILES TRANSPARENCY ACT II. H.R. 9694 (119th) and its Senate
     // companion S. 5005, both introduced 2026-07-15 and still in committee, so

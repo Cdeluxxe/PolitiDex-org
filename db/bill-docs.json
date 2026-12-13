@@ -21973,6 +21973,24 @@
     }
    ]
   },
+  "119|H.R. 6984": {
+   "s": "119",
+   "n": "H.R. 6984",
+   "c": "house",
+   "t": "Data Center Transparency Act",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have EPA report every 3 months on the water data centers use and how they affect local water supplies and rates."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have the Energy Information Administration report twice a year on data center power use and household energy bills."
+    }
+   ]
+  },
   "119|H.R. 7008": {
    "s": "119",
    "n": "H.R. 7008",
@@ -22213,6 +22231,19 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7046"
+  },
+  "119|H.R. 7066": {
+   "s": "119",
+   "n": "H.R. 7066",
+   "c": "house",
+   "t": "Stopping Hikes In Electricity from Large Load Demands Act",
+   "m": [
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have states consider making facilities over 75 megawatts pay in full for grid upgrades built to serve them."
+    }
+   ]
   },
   "119|H.R. 7128": {
    "s": "119",
@@ -25527,6 +25558,24 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9414"
   },
+  "119|H.R. 9419": {
+   "s": "119",
+   "n": "H.R. 9419",
+   "c": "house",
+   "t": "Power and Water for Families Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would give a 30 percent tax credit for water recycling projects, including onsite recycling at data centers."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have states consider making customers of 100 megawatts or more pay in full for grid upgrades built to serve them."
+    }
+   ]
+  },
   "119|H.R. 9421": {
    "s": "119",
    "n": "H.R. 9421",
@@ -25728,6 +25777,19 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9578"
   },
+  "119|H.R. 9629": {
+   "s": "119",
+   "n": "H.R. 9629",
+   "c": "house",
+   "t": "Protecting Communities from Data Center Impacts Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have the National Academies study data center effects on water use, water supply and public health."
+    }
+   ]
+  },
   "119|H.R. 9634": {
    "s": "119",
    "n": "H.R. 9634",
@@ -25865,6 +25927,24 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9770"
+  },
+  "119|H.R. 9777": {
+   "s": "119",
+   "n": "H.R. 9777",
+   "c": "house",
+   "t": "Protecting Ratepayers Act",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would bar data centers of 5 megawatts or more from running unless all their water comes from sources off the public water system."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would bar data centers of 5 megawatts or more from running unless all their power comes from sources off the electric grid."
+    }
+   ]
   },
   "119|H.R. 9807": {
    "s": "119",
@@ -26401,6 +26481,24 @@
     }
    ]
   },
+  "119|H.R. 10005": {
+   "s": "119",
+   "n": "H.R. 10005",
+   "c": "house",
+   "t": "Data Center Resource Disclosure Act",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have the Commerce Department run a voluntary survey of data center water use and publish the results on a map."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have the Commerce Department run a voluntary survey of data center energy use and publish the results on a map."
+    }
+   ]
+  },
   "119|H.R. 10032": {
    "s": "119",
    "n": "H.R. 10032",
@@ -26489,6 +26587,20 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10044"
+  },
+  "119|H.R. 10119": {
+   "s": "119",
+   "n": "H.R. 10119",
+   "c": "house",
+   "t": "Protecting Local Control of Data Centers Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would bar federal agencies from overriding state or local zoning and permit rules for data centers on private land.",
+     "d": "o"
+    }
+   ]
   },
   "119|H.R. 10139": {
    "s": "119",
@@ -26582,6 +26694,20 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10144"
+  },
+  "119|H.R. 10169": {
+   "s": "119",
+   "n": "H.R. 10169",
+   "c": "house",
+   "t": "To prohibit the provision of Federal financial benefit for the construction, expansion, or substantial rehabilitation of data centers on prime farmland and other certain farmland.",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would bar federal money and tax breaks for data centers built on prime farmland.",
+     "d": "o"
+    }
+   ]
   },
   "119|H.R. 10215": {
    "s": "119",
@@ -26872,6 +26998,25 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10455"
   },
+  "119|H.R. 10465": {
+   "s": "119",
+   "n": "H.R. 10465",
+   "c": "house",
+   "t": "Public Lands Accountability Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would require full environmental reviews and public hearings before hyperscale data centers can be built on public land.",
+     "d": "o"
+    },
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would require full environmental reviews of hyperscale data centers on public land, with analysis of water use and local supply."
+    }
+   ]
+  },
   "119|H.R. 10467": {
    "s": "119",
    "n": "H.R. 10467",
@@ -26887,6 +27032,20 @@
      "i": "Data Centers, Power & Ratepayers",
      "k": "datacenter_power",
      "l": "Would charge data centers over 50 megawatts a fee on the power they use, with the money going to state energy bill programs."
+    }
+   ]
+  },
+  "119|H.R. 10570": {
+   "s": "119",
+   "n": "H.R. 10570",
+   "c": "house",
+   "t": "No Secrets for Data Centers Act of 2026",
+   "m": [
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would void secrecy clauses in data center deals that involve public officials, public money or public land.",
+     "d": "s"
     }
    ]
   },
@@ -27100,6 +27259,30 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10879"
   },
+  "119|H.R. 10950": {
+   "s": "119",
+   "n": "H.R. 10950",
+   "c": "house",
+   "t": "Data Center Oversight Act",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would make data centers of 20 megawatts or more publicly report where their water comes from and how much they use."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would make data centers of 20 megawatts or more publicly report who pays for grid upgrades and how they affect household power bills."
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would make data center sponsors state in a public database whether they signed secrecy deals with government officials.",
+     "d": "s"
+    }
+   ]
+  },
   "119|H.R. 10974": {
    "s": "119",
    "n": "H.R. 10974",
@@ -27165,6 +27348,20 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10974"
+  },
+  "119|H.R. 10976": {
+   "s": "119",
+   "n": "H.R. 10976",
+   "c": "house",
+   "t": "Community Control of Data Centers Act",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Would bar federal money for data centers unless they follow state and local laws and get required local approvals.",
+     "d": "o"
+    }
+   ]
   },
   "119|H.R. 11002": {
    "s": "119",
@@ -27234,6 +27431,24 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11003"
+  },
+  "119|H.R. 11064": {
+   "s": "119",
+   "n": "H.R. 11064",
+   "c": "house",
+   "t": "Data Center Community Empowerment Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have the Energy Department give local governments data center water-use guidance, a toolkit and optional project reviews."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have the Energy Department help local governments weigh data center power demand and who pays for grid upgrades."
+    }
+   ]
   },
   "119|H.R. 11143": {
    "s": "119",
@@ -35081,6 +35296,24 @@
      "i": "Data Centers, Power & Ratepayers",
      "k": "datacenter_power",
      "l": "Would have the Energy Information Administration publish data center energy use and household bill effects twice a year."
+    }
+   ]
+  },
+  "119|S. 5645": {
+   "s": "119",
+   "n": "S. 5645",
+   "c": "senate",
+   "t": "Data Center Community Empowerment Act of 2026",
+   "m": [
+    {
+     "i": "Data Centers & Water",
+     "k": "datacenter_water",
+     "l": "Would have the Energy Department give local governments data center water-use guidance, a toolkit and optional project reviews."
+    },
+    {
+     "i": "Data Centers, Power & Ratepayers",
+     "k": "datacenter_power",
+     "l": "Would have the Energy Department help local governments weigh data center power demand and who pays for grid upgrades."
     }
    ]
   },

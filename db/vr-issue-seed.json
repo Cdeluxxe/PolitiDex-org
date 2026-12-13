@@ -13507,6 +13507,316 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5227ih/html/BILLS-119hr5227ih.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10950",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10950",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "weight": 80,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(a), (b)(5) and Sec. 3: the sponsor of a data center of 20 megawatts or more (Sec. 4(7)) must file a statement before building, after opening and every year for 10 years, giving the source of all water it withdraws, the volume it withdraws, consumes and discharges, and how it is cooled. The Energy Department posts each statement in a public database, and a missing or false filing can bring a civil penalty of up to $1,000,000 a day (Sec. 2(d)). That is a public accounting of data center water use, so a yea is scored Supports. Weight 80, the same as the other mandatory yearly water reports (H.R. 9825, S. 5054).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10950ih/html/BILLS-119hr10950ih.htm"
+        },
+        {
+          "issueKey": "datacenter_power",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(b)(2)-(4) and Sec. 3: the same public statement must say what grid upgrades cost and who pays, how the data center is projected to change rates and average monthly bills for each class of customer for 10 years, and what power plants serve it. Reporting only: Sec. 2(f)(1) gives no power to approve, deny or change a data center. A yea is scored Supports. Weight 60: a little above the 50 given to other yearly reports (H.R. 9825, S. 5054) because the statement must cover cost sharing and bill effects, not only energy use. Close call.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10950ih/html/BILLS-119hr10950ih.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 40,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(b)(8): the public statement must say whether the sponsor has signed a nondisclosure agreement about the facility with any federal, state, tribal or local official, employee or agent, and Sec. 2(c)(2) says a redacted statement counts as incomplete. That requires more disclosure, so a yea is scored Supports. Weight 40, the same as S. 5054: one item in a bill whose main subject is resource use and cost.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10950ih/html/BILLS-119hr10950ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9777",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9777",
+      "issues": [
+        {
+          "issueKey": "datacenter_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 3(1) and Sec. 4: 180 days after enactment a private owner may not build, own or run a new or existing data center of 5 megawatts or more (Sec. 2(2)) unless all its energy, including backup, comes from sources separate from the electric grid. Sec. 4 also gives the March 9, 2026 Ratepayer Protection Pledge proclamation the force of law. Keeping data center power costs off the grid and other customers fits this key's protective position, so a yea is scored Supports. Weight 100, the same as the other off-grid bills (H.R. 6983, S. 3852).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9777ih/html/BILLS-119hr9777ih.htm"
+        },
+        {
+          "issueKey": "datacenter_water",
+          "weight": 80,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 3(2): the same rule says all water, including backup water, must come from an on-site source or other sources separate from the public water system. That keeps data centers off public water supplies, so a yea is scored Supports. Close call: it limits use of the public system but sets no cap on what a data center may pump from its own source, so the weight is 80, below H.R. 10139 at 90. No datacenter_growth row, matching S. 3852 and H.R. 6983.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9777ih/html/BILLS-119hr9777ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 6984",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6984",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(a): every 3 months EPA must report to Congress and post online the total water data centers use, how they reuse it, and how they affect local water systems, including drinking water supply, service interruptions, residential water rates and pollutants discharged. A public accounting of data center water use, so a yea is scored Supports. Weight 70, the same as S. 5640, whose text is similar. Close call: the duty falls on EPA, and the text sets no duty on data centers to hand over figures.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6984ih/html/BILLS-119hr6984ih.htm"
+        },
+        {
+          "issueKey": "datacenter_power",
+          "weight": 40,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(b): the Energy Information Administration must collect each data center's energy use every 6 months and report, by State, the total, the change, the number of new data centers and how household energy bills changed. Reporting only, so a yea is scored Supports at weight 40, the same as S. 5640.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6984ih/html/BILLS-119hr6984ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7066",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7066",
+      "issues": [
+        {
+          "issueKey": "datacenter_power",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(a) (new PURPA Sec. 111(d)(22)-(23)) and Sec. 2(c): facilities with a peak demand over 75 megawatts are a customer class, and the utility must recover from that class all costs of generation, transmission and distribution upgrades built to serve it, including if a facility closes or uses less than planned; utilities must also give priority to requests that cut peak demand and use zero-emission power. Keeping costs off other customers is this key's protective position, so a yea is scored Supports. Close call: like H.R. 9340, states must consider and decide on the standard within 2 years, not adopt it, so the weight is 70. The text says large load facility, not data center, so it is scored as a data center power bill under Colt's Dec 11, 2026 large-load call.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7066ih/html/BILLS-119hr7066ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9419",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9419",
+      "issues": [
+        {
+          "issueKey": "datacenter_power",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Secs. 101-103 and 105: a rate for a large-load customer (100 megawatts or more at one site) must recover the full incremental cost of generation, transmission and distribution upgrades, including if it ends its contract, and the utility must get financial assurances first. Utilities must also consider making large customers bring new generation (Sec. 102), and Sec. 105 adds a 30 percent tax credit for new generation that shares spare capacity with other customers without shifting costs to them. States must consider and decide on the standard within 2 years (Sec. 103). Keeping costs off other customers is this key's protective position, so a yea is scored Supports. Close call: a consider standard, as in H.R. 9340, so the weight is 70. The text says large-load customer, not data center, so it is scored under Colt's Dec 11, 2026 large-load call.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9419ih/html/BILLS-119hr9419ih.htm"
+        },
+        {
+          "issueKey": "datacenter_water",
+          "weight": 40,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 201 (new Internal Revenue Code Sec. 48F(a), (c)(1)): a 30 percent credit for a project that installs an onsite water recycling system in an industrial, manufacturing, data center or food processing facility, or replaces freshwater such as groundwater with recycled water. Cutting the freshwater data centers draw fits this key's protective position, so a yea is scored Supports. Close call: a voluntary tax credit that also covers other industries, as in S. 4506, so the weight is 40.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9419ih/html/BILLS-119hr9419ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10570",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10570",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(a)-(c): for building a data center of more than 50 megawatts (Sec. 2(c)(4)), a nondisclosure clause signed before any lawsuit is void and cannot be enforced in court or arbitration if a public official is a party in that role, or if it touches public funds, public land or a public incentive. A data center operator may not get a public incentive that depends on agreeing to secrecy. That requires more disclosure, so a yea is scored Supports. Weight 70, the same as Utah S.B. 318, which bars governments from signing such agreements.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10570ih/html/BILLS-119hr10570ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10465",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10465",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "weight": 40,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(a), (c): a Bureau of Land Management permit or lease for a hyperscale data center (50 megawatts or more, Sec. 2(e)(1)) is a major federal action, and the environmental impact statement must analyze the water the site will use over 10 years, including for cooling and on-site power, and the effect on regional water supply, drought resilience and the water source. A water guardrail, so a yea is scored Supports. Weight 40: it is an analysis duty and covers public land only.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10465ih/html/BILLS-119hr10465ih.htm"
+        },
+        {
+          "issueKey": "datacenter_growth",
+          "weight": 40,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text, Sec. 2(a), (b), (d): every BLM authorization for a hyperscale data center needs a full environmental impact statement, a public comment period of at least 45 days and a public hearing, and no categorical exclusion may be used. Sec. 3 adds a workforce plan for right-of-way applicants. These steps add hurdles to building on public land, so a yea is scored Opposes. Close call: it allows the projects and adds review, it does not ban them, so the weight is 40, below the 60 and 70 given to federal land bans (H.R. 11002, H.R. 9939).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10465ih/html/BILLS-119hr10465ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10169",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10169",
+      "issues": [
+        {
+          "issueKey": "datacenter_growth",
+          "weight": 40,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text, Sec. 1(a)-(b): no federal agency may give federal financial assistance, a tax credit, a tax deduction, accelerated depreciation or other federal financial benefit for building, expanding or substantially rebuilding a data center on prime farmland or other farmland described in the Farmland Protection Policy Act, for work that starts after enactment. Taking away federal incentives cuts against welcoming the investment, so a yea is scored Opposes. Weight 40: it reaches only farmland sites and only federal money, below S. 5689 at 90 and H.R. 10448 at 70.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10169ih/html/BILLS-119hr10169ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10005",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10005",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "weight": 30,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(a)-(b): every year the Assistant Secretary of Commerce for Communications and Information must ask each data center operator, on a voluntary basis, for its water use for the past year, take public comment, publish the results on an interactive map that names data centers that gave incomplete answers, and send Congress a report with recommendations. A voluntary survey, so a yea is scored Supports at a low weight, like other study and survey bills.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10005ih/html/BILLS-119hr10005ih.htm"
+        },
+        {
+          "issueKey": "datacenter_power",
+          "weight": 30,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(a)(1)(A) and (b): the same yearly voluntary survey asks each data center operator for its energy use for the past year, and the results are published on a map. Voluntary and reporting only, so a yea is scored Supports at a low weight.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10005ih/html/BILLS-119hr10005ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9629",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9629",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "weight": 30,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(1)-(3): EPA must seek an agreement with the National Academies to assess data center effects on the environment and public health, including water consumption and water supply (and noise, air pollution, carbon emissions and waste), write recommendations to reduce them, and report to Congress in 180 days. Study only, so a yea is scored Supports at a low weight.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9629ih/html/BILLS-119hr9629ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11064",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11064",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "weight": 30,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(b)(2)(D)-(F), (c) and (d): within 180 days the Energy Department sets up a program that gives state, local and tribal governments, on request, information on a proposed data center's water withdrawals, water sources and cooling choices, a plain-English toolkit, and an optional independent review of a developer's voluntary figures. Guidance only: Sec. 2(e) bars recommendations on whether to approve a project and Sec. 2(f) gives no power over siting. A yea is scored Supports at a low weight.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11064ih/html/BILLS-119hr11064ih.htm"
+        },
+        {
+          "issueKey": "datacenter_power",
+          "weight": 30,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(b)(2)(A)-(C), (G), (c) and (d): the same program gives local governments information on projected electricity demand, needed grid upgrades, who is expected to pay for them and the effect on other ratepayers, and on backup and onsite generation. Guidance only, so a yea is scored Supports at a low weight.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11064ih/html/BILLS-119hr11064ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5645",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5645",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "weight": 30,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text (Senate companion of H.R. 11064), Sec. 2(b)(2)(D)-(F), (c) and (d): within 180 days the Energy Department sets up a program that gives state, local and tribal governments, on request, information on a proposed data center's water withdrawals, water sources and cooling choices, a plain-English toolkit, and an optional independent review of a developer's voluntary figures. Guidance only: Sec. 2(e) bars recommendations on whether to approve a project. A yea is scored Supports at a low weight.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5645is/html/BILLS-119s5645is.htm"
+        },
+        {
+          "issueKey": "datacenter_power",
+          "weight": 30,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text, Sec. 2(b)(2)(A)-(C), (G), (c) and (d): the same program gives local governments information on projected electricity demand, needed grid upgrades, who is expected to pay for them and the effect on other ratepayers, and on backup and onsite generation. Guidance only, so a yea is scored Supports at a low weight.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5645is/html/BILLS-119s5645is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10119",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10119",
+      "issues": [
+        {
+          "issueKey": "datacenter_growth",
+          "weight": 30,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text, Sec. 2: a federal agency may not override, bypass or displace state or local land-use, zoning, siting or permitting authority for data centers on non-federal land, or make federal funds depend on a state or local government giving up that authority. It protects the power of local governments to say no or set conditions, so a yea is scored Opposes. Close call: it adds no new hurdle, it only blocks a federal shortcut, so the weight is 30, below H.R. 9262 at 50.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10119ih/html/BILLS-119hr10119ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10976",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10976",
+      "issues": [
+        {
+          "issueKey": "datacenter_growth",
+          "weight": 30,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text, Sec. 2: no federal funds may be used to build or run a data center unless it follows all state and local laws, including getting any required state or local approval, as the Energy Secretary decides with the Treasury Secretary. That ties federal money to local approval, so a yea is scored Opposes. Close call: it adds no new rule beyond following existing law, and it reaches only federally funded projects, so the weight is 30.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10976ih/html/BILLS-119hr10976ih.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {
