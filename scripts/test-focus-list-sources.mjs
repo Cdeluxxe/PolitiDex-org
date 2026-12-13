@@ -7,6 +7,7 @@
 //   3. Each page sits once in its member's row, tier 1, focus-list source_id; the off switch works.
 //   node scripts/test-focus-list-sources.mjs
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ✗ " + m); } };
 const _log = console.log; console.log = () => {};
@@ -29,7 +30,7 @@ ok(/^\d{4}-\d{2}-\d{2}$/.test(types.FOCUS_LIST_SOURCES_CHECKED), "check date rec
 for (const s of FS) {
   const h = new URL(s.url).hostname;
   ok(/^https:\/\//.test(s.url), `${s.url}: https`);
-  ok(focus.has(s.politician_id) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH5) && types.FOCUS_LIST_SOURCES_BATCH5.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH6) && types.FOCUS_LIST_SOURCES_BATCH6.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH7) && types.FOCUS_LIST_SOURCES_BATCH7.includes(s), `${s.politician_id}: on the focus list (batch 5, 6 and 7 rows are roster-only, see sections 1h, 1i and 1j)`);
+  ok(focus.has(s.politician_id) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH5) && types.FOCUS_LIST_SOURCES_BATCH5.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH6) && types.FOCUS_LIST_SOURCES_BATCH6.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH7) && types.FOCUS_LIST_SOURCES_BATCH7.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_SKIPLIST1) && types.FOCUS_LIST_SOURCES_SKIPLIST1.includes(s), `${s.politician_id}: on the focus list (batch 5, 6 and 7 rows are roster-only, see sections 1h, 1i and 1j)`);
   ok(typeof s.found_on === "string" && s.found_on.length > 0, `${s.url}: found_on recorded`);
   ok(!BAD_HOST.test(h), `${s.url}: not a news or social host`);
   if (s.source_class !== "youtube") ok(locker.isCampaignOrOfficial(s.source_type, s.url), `${s.url}: counts as a campaign or official page`);
@@ -156,6 +157,33 @@ ok(["aaron_bean", "jennifer_kiggans", "bob_menendez", "robert_menendez"].every((
 // Same-surname sites that belong to another member must not be used (andy harris, carol miller, roger williams, mike kelly, andy biggs, john carter).
 ok(["harris.house.gov", "miller.house.gov", "williams.house.gov", "biggs.house.gov"].every((h) => !B7.some((s) => new URL(s.url).hostname === h)) && !B7.some((s) => s.politician_id === "robin_kelly" && new URL(s.url).hostname === "kelly.house.gov"), "no batch 7 page is on a different member's same-surname site");
 ok(!B7.some((s) => FS.filter((x) => x !== s).some((x) => x.url === s.url)), "no batch 7 page is listed twice");
+
+console.log("── 1k. 2026-12-13 skip-list batch 1: 25 people the campaign-site finder found nothing for, own campaign pages found by hand");
+const SK = types.FOCUS_LIST_SOURCES_SKIPLIST1;
+const SK_HOST = {"ace_parsi":"www.aceforcongress.com","ahsen_malik":"ahsenmalik.com","alan_jimenez":"alanforutah.com","blake_townsend":"www.blakeforhouse36.com","brad_barnhill":"electbarnhill.net","brian_miller":"www.miller4congress.com","christine_drazan":"www.christinefororegon.com","collin_corbett":"collinforil.com","cynthia_wirth":"wirth4congress.com","david_chappell":"davidforutah.com","gromlich":"www.mattgromlichforcongress.com","guy_meilleur":"guy4nc.org","kevin_craig":"kevincraig.us","larry_marker":"larrymarker.com","lisa_kinney":"lisakinneyforcongress.com","michael_quirk":"www.michaelquirkforcongress.com","missi_hesketh":"www.missiformo.com","pat_dixon":"patdixon.org","patti_adair":"www.pattiforcongress.com","priscilla_gonzalez":"prisforcongress.com","shawn_harris":"www.shawnforgeorgia.com","steven_john":"chaplainstevenstjohnforcongress.com","tessa_hodge":"www.tessaforca.com","thomas_stalcup":"tomstalcup.com","trina_swanson":"trinaforcongress.com"};
+const SK_PIDS = Object.keys(SK_HOST);
+const SK_ATT = JSON.parse(readFileSync(new URL("../db/discovery-attempted-nov18.json", import.meta.url), "utf8")).attempted;
+ok(Array.isArray(SK) && SK.length === 103, "skip-list batch 1 has 103 rows (" + (SK || []).length + ")");
+ok(SK.every((s) => FS.includes(s)), "every skip-list batch 1 row is merged into FOCUS_LIST_SOURCES");
+ok(types.FOCUS_LIST_SOURCES_SKIPLIST1_CHECKED === "2026-12-13", "skip-list batch 1 check date recorded");
+ok(SK_PIDS.length === 25 && SK.every((s) => SK_PIDS.includes(s.politician_id)) && SK_PIDS.every((pid) => SK.some((s) => s.politician_id === pid)), "skip-list batch 1 lists exactly the 25 people it names");
+for (const pid of SK_PIDS) {
+  const r = SK.filter((s) => s.politician_id === pid);
+  ok(r.length >= 2 && r.length <= 6, pid + ": 2 to 6 pages (" + r.length + ")");
+  ok(r.every((s) => new URL(s.url).hostname === SK_HOST[pid]), pid + ": every page is on the person's own campaign site");
+  ok(core.ROSTER.some((x) => x.politician_id === pid), pid + ": is on the roster");
+  ok(!!SK_ATT[pid], pid + ": is on the 2026-11-18 finder skip list");
+  ok(!FS.some((s) => s.politician_id === pid && !SK.includes(s)), pid + ": had no other focus-list rows");
+}
+for (const s of SK) {
+  const u = new URL(s.url);
+  ok(u.protocol === "https:" && !/[?#]/.test(s.url), s.url + ": clean https url");
+  ok(!BAD_HOST.test(u.hostname) && !/\.house\.gov$/.test(u.hostname), s.url + ": not a news, social or house.gov host");
+  ok(!s.box_blocked && !s.source_class, s.url + ": plain page row");
+  ok(/^campaign issue page \(.+\) \(the politician's own\)$/.test(s.source_type), s.url + ": labelled as the politician's own campaign page");
+  ok(s.found_on === u.origin + "/", s.url + ": found_on is the site's home page");
+}
+ok(!SK.some((s) => FS.filter((x) => x !== s).some((x) => x.url === s.url)), "no skip-list batch 1 page is listed twice");
 
 console.log("── 1h. 2026-12-12 batch 5: nine sitting House members with zero cards, official house.gov pages");
 const B5 = types.FOCUS_LIST_SOURCES_BATCH5;
