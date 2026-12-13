@@ -4569,6 +4569,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "SEC. 3 (RULEMAKING TO IMPROVE INTERCONNECTION QUEUE FLEXIBILITY) gives the Commission ninety days to initiate a rulemaking that, in the Act's own words, ensures 'new dispatchable power projects that improve grid reliability and resource adequacy can interconnect to the electric grid quickly, cost-effectively, and reliably', and directs it to amend the pro forma Large Generator Interconnection Procedures promulgated under 18 C.F.R. 35.28(f). The direction on the policy is the word dispatchable: the Act does not shorten every queue, it moves firm generating capacity to the front of one. energy_production's written scope in issue-scope.js names 'how much conventional supply and firm generating capacity exists' as what is IN and names 'dispatchable-resource state policy' among its instruments, and its pole reads 'Advanced = the vote expanded conventional supply or kept generation online'. A yea did that.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1047eh/html/BILLS-119hr1047eh.htm"
+        },
+        {
+          "issueKey": "grid_reliability",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Engrossed text (GRID Power Act): Sec. 3 has FERC start a rulemaking within 90 days so new dispatchable power projects that improve grid reliability and resource adequacy can connect quickly, letting transmission providers propose moving those projects up the interconnection queue. A yea adds a step meant to keep steady power available, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1047eh/html/BILLS-119hr1047eh.htm"
         }
       ]
     },
@@ -4649,6 +4657,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "SEC. 2 amends section 215 of the Federal Power Act (16 U.S.C. 824o) to build a chain of binding duties, not a study. Subsection (g)(2) requires the Electric Reliability Organization's assessment to include an annual long-term assessment ending in 'a determination of whether additional generation resources are necessary'; (g)(3) requires that, on such a finding, the ERO 'shall publicly notify the Commission that the bulk-power system is in a state of generation inadequacy'; and new subsection (h) then requires the Commission to notify the Department of Energy, the Environmental Protection Agency and any other agency it names, after which 'the head of each Federal agency that received such notice shall provide to the Commission for review and comment any covered agency action' before that action reaches the Federal Register, and the Commission 'shall, by order' return comments. That is an operative interposition into other agencies' rulemakings, triggered by a generation-adequacy finding, and its object is keeping generation online — energy_production's pole in terms. Weight 90 because the long title names a motive beyond the key, the reliable operation of the bulk-power system.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3616eh/html/BILLS-119hr3616eh.htm"
+        },
+        {
+          "issueKey": "grid_reliability",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Engrossed text (Reliable Power Act): Sec. 2 amends Sec. 215 of the Federal Power Act to add an annual long-term assessment of whether the bulk-power system can supply enough electricity, and a FERC review and comment step for pending federal agency rules that affect generation resources. A yea adds reliability checks, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3616eh/html/BILLS-119hr3616eh.htm"
         }
       ]
     },
@@ -4666,6 +4682,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "SEC. 2 amends section 207 of the Federal Power Act and requires an owner or operator that retires an electric generating unit to give notice of the planned retirement before it happens. energy_production's written scope in issue-scope.js names, as part of what is IN, 'the determinations required before an existing plant may close' — this measure is that clause and nothing else, which is why the weight is 100 and why the key needed no argument beyond quoting itself.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3632eh/html/BILLS-119hr3632eh.htm"
+        },
+        {
+          "issueKey": "grid_reliability",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Engrossed text (Power Plant Reliability Act of 2025): Sec. 2 rewrites Sec. 207 of the Federal Power Act so FERC can act on service likely to become inadequate within 5 years, and requires owners to notify FERC and affected states at least 5 years before retiring a generating unit, with the notices made public. A yea adds notice before plants close, so it is scored Supports.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3632eh/html/BILLS-119hr3632eh.htm"
         }
       ]
@@ -4760,6 +4784,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "SEC. 2 amends section 111(d) of the Public Utility Regulatory Policies Act of 1978 (16 U.S.C. 2621(d)) by adding standard (22), 'Ensuring electric reliability with reliable generation facilities', which each State regulated electric utility's regulatory authority must consider. energy_production's written scope names 'dispatchable-resource state policy' among the instruments that are IN, and this is the federal instrument that creates one. Weight 90 because the Act's own short title names affordability alongside reliability, a motive beyond the key.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3628eh/html/BILLS-119hr3628eh.htm"
+        },
+        {
+          "issueKey": "grid_reliability",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Engrossed text (State Planning for Reliability and Affordability Act): Sec. 2 adds a PURPA Sec. 111(d) standard for states to consider: utilities that use integrated resource planning set measures to keep reliable generation running, or buy power from it, over a 10-year period. A yea adds a reliability planning standard, so it is scored Supports.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3628eh/html/BILLS-119hr3628eh.htm"
         }
       ]
