@@ -29,7 +29,7 @@ ok(/^\d{4}-\d{2}-\d{2}$/.test(types.FOCUS_LIST_SOURCES_CHECKED), "check date rec
 for (const s of FS) {
   const h = new URL(s.url).hostname;
   ok(/^https:\/\//.test(s.url), `${s.url}: https`);
-  ok(focus.has(s.politician_id) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH5) && types.FOCUS_LIST_SOURCES_BATCH5.includes(s), `${s.politician_id}: on the focus list (batch 5 rows are roster-only, see section 1h)`);
+  ok(focus.has(s.politician_id) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH5) && types.FOCUS_LIST_SOURCES_BATCH5.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH7) && types.FOCUS_LIST_SOURCES_BATCH7.includes(s), `${s.politician_id}: on the focus list (batch 5 and 7 rows are roster-only, see sections 1h and 1j)`);
   ok(typeof s.found_on === "string" && s.found_on.length > 0, `${s.url}: found_on recorded`);
   ok(!BAD_HOST.test(h), `${s.url}: not a news or social host`);
   if (s.source_class !== "youtube") ok(locker.isCampaignOrOfficial(s.source_type, s.url), `${s.url}: counts as a campaign or official page`);
@@ -130,6 +130,32 @@ for (const s of B4) {
 ok(!B4.some((s) => /marklamb\.us\/news$|congressional-priorities|haynesforcongress\.com\/issues|tanyaforgeorgia\.com\/$|joannamendoza\.com\/issues\/$/.test(s.url)), "pages with misleading or no stance reads are left out");
 ok(["christine_drazan", "lynne_walz", "cinde_warmington", "jennifer_balkcom", "helena_foulkes", "zack_mullock", "david_pepper", "kc_ohaebosim", "jerry_carl", "ralph_alvarado"].every((pid) => !B4.some((s) => s.politician_id === pid)), "people who lost, or whose pages were gone, empty, joint or blocked, were not added, or (Aaron Bean) is the resolver test example of a member with no pages");
 
+
+console.log("── 1j. 2026-12-13 batch 7: 25 more sitting House members with zero cards, official house.gov pages");
+const B7 = types.FOCUS_LIST_SOURCES_BATCH7;
+const B7_HOST = {"jeff_hurd":"hurd.house.gov","jim_costa":"costa.house.gov","jimmy_panetta":"panetta.house.gov","jimmy_patronis":"patronis.house.gov","john_larson":"larson.house.gov","john_mannion":"mannion.house.gov","john_mcguire":"mcguire.house.gov","john_moolenaar":"moolenaar.house.gov","john_rutherford":"rutherford.house.gov","josh_harder":"harder.house.gov","josh_riley":"riley.house.gov","juan_ciscomani":"ciscomani.house.gov","julia_brownley":"juliabrownley.house.gov","julie_johnson":"juliejohnson.house.gov","keith_self":"keithself.house.gov","kevin_mullin":"kevinmullin.house.gov","laura_gillen":"gillen.house.gov","laurel_lee":"laurellee.house.gov","linda_sanchez":"lindasanchez.house.gov","marc_veasey":"veasey.house.gov","mark_amodei":"amodei.house.gov","mark_harris":"markharris.house.gov","michael_baumgartner":"baumgartner.house.gov","michael_rulli":"rulli.house.gov","mike_carey":"carey.house.gov"};
+const B7_PIDS = Object.keys(B7_HOST);
+ok(Array.isArray(B7) && B7.length === 129, "batch 7 list exists with 129 rows (" + (B7 || []).length + ")");
+ok(B7.every((s) => FS.includes(s)), "every batch 7 row is merged into FOCUS_LIST_SOURCES");
+ok(types.FOCUS_LIST_SOURCES_BATCH7_CHECKED === "2026-12-13", "batch 7 check date recorded");
+ok(B7_PIDS.length === 25 && B7.every((s) => B7_PIDS.includes(s.politician_id)) && B7_PIDS.every((pid) => B7.some((s) => s.politician_id === pid)), "batch 7 lists exactly the 25 people it names");
+for (const pid of B7_PIDS) {
+  const rows = B7.filter((s) => s.politician_id === pid);
+  ok(rows.length >= 3 && rows.length <= 6, pid + ": 3 to 6 pages (" + rows.length + ")");
+  ok(rows.every((s) => new URL(s.url).hostname === B7_HOST[pid]), pid + ": every page is on the member's own house.gov site");
+  ok(core.ROSTER.some((r) => r.politician_id === pid), pid + ": is on the roster, so the pages attach to a row");
+}
+for (const s of B7) {
+  const u = new URL(s.url);
+  ok(u.protocol === "https:" && !/[?#]/.test(s.url) && u.hostname.endsWith(".house.gov"), s.url + ": clean https house.gov url");
+  ok(!s.box_blocked && !s.source_class, s.url + ": plain page row");
+  ok(/^official House (biography|issues|issue) page/.test(s.source_type), s.url + ": labelled as an official House page");
+  ok(s.found_on === "https://" + u.hostname + "/", s.url + ": linked from the member's own home page");
+}
+ok(["aaron_bean", "jennifer_kiggans", "bob_menendez", "robert_menendez"].every((pid) => !B7.some((s) => s.politician_id === pid)), "Aaron Bean (resolver test example) and Jennifer Kiggans were not added");
+// Same-surname sites that belong to another member must not be used (andy harris, carol miller, roger williams, mike kelly, andy biggs, john carter).
+ok(["harris.house.gov", "miller.house.gov", "williams.house.gov", "biggs.house.gov"].every((h) => !B7.some((s) => new URL(s.url).hostname === h)) && !B7.some((s) => s.politician_id === "robin_kelly" && new URL(s.url).hostname === "kelly.house.gov"), "no batch 7 page is on a different member's same-surname site");
+ok(!B7.some((s) => FS.filter((x) => x !== s).some((x) => x.url === s.url)), "no batch 7 page is listed twice");
 
 console.log("── 1h. 2026-12-12 batch 5: nine sitting House members with zero cards, official house.gov pages");
 const B5 = types.FOCUS_LIST_SOURCES_BATCH5;
