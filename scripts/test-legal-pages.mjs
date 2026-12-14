@@ -10,7 +10,8 @@
  *   3. netlify.toml rewrites /terms and /privacy (and their trailing slashes)
  *      to the documents.
  *   4. robots.txt still allows ordinary crawlers and still names one sitemap,
- *      and it disallows the listed AI-training / commercial-scraper bots.
+ *      and it disallows the listed AI-training / bulk-collection bots
+ *      while leaving AI answer and user-fetch bots allowed.
  *   5. No banned wording on the legal pages.
  *
  *   node scripts/test-legal-pages.mjs
@@ -34,14 +35,20 @@ const strip = (s) => s.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<styl
   .replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ").trim();
 
 const BANNED = /utah-first|equity language|\bequity\b|\bdei\b|underserved/i;
+// Training and bulk-collection bots: must stay blocked.
 const AI_BOTS = [
-  "GPTBot", "ChatGPT-User", "OAI-SearchBot", "CCBot", "Google-Extended",
+  "GPTBot", "CCBot", "Google-Extended",
   "Google-CloudVertexBot", "ClaudeBot", "anthropic-ai", "Claude-Web",
-  "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
-  "Bytespider", "Applebot-Extended", "meta-externalagent", "meta-externalfetcher",
+  "Bytespider", "Applebot-Extended", "meta-externalagent",
   "cohere-ai", "Diffbot", "Omgilibot", "Omgili", "Amazonbot", "Ai2Bot",
-  "Ai2Bot-Dolma", "YouBot", "DuckAssistBot", "ImagesiftBot", "Timpibot",
+  "Ai2Bot-Dolma", "YouBot", "ImagesiftBot", "Timpibot",
   "Webzio-Extended",
+];
+// AI answer and user-fetch bots (middle ground, owner decision Dec 14, 2026):
+// must NOT be blocked, so AI answers can quote and link the site.
+const ANSWER_BOTS = [
+  "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User",
+  "PerplexityBot", "Perplexity-User", "DuckAssistBot", "meta-externalfetcher",
 ];
 
 section("one shared contact address");
@@ -128,10 +135,15 @@ section("routes");
     );
     ok(block.test(toml), `netlify.toml is missing the ${from} → ${to} rewrite`);
   }
-  ok(/X-Robots-Tag = "noai, noimageai"/.test(toml), "netlify.toml has no site-wide noai header");
+  ok(/X-Robots-Tag = "noimageai"/.test(toml), "netlify.toml lost the site-wide noimageai header");
+  ok(!/X-Robots-Tag = "[^"]*\bnoai\b/.test(toml), "netlify.toml sends noai again, which also covers AI answers");
   ok(existsSync(join(ROOT, "ai.txt")), "ai.txt is missing");
   const ai = R("ai.txt");
-  ok(/User-Agent: \*/.test(ai) && /Disallow: \//.test(ai), "ai.txt does not opt out of training");
+  ok(/train/.test(ai) && /permission/.test(ai), "ai.txt does not state the training opt-out");
+  ok(!/User-Agent: \*\s*\nDisallow: \//.test(ai), "ai.txt disallows every agent, including AI answer bots");
+  for (const bot of ["GPTBot", "CCBot", "ClaudeBot", "Google-Extended"]) {
+    ok(new RegExp(`User-Agent: ${bot}\\b`).test(ai), `ai.txt does not name training bot ${bot}`);
+  }
 }
 
 section("robots.txt keeps search, blocks AI crawlers");
@@ -145,6 +157,10 @@ section("robots.txt keeps search, blocks AI crawlers");
   for (const bot of AI_BOTS) {
     const re = new RegExp(`User-agent:\\s*${bot}\\s*\\nDisallow:\\s*/`, "i");
     ok(re.test(robots), `robots.txt does not disallow ${bot}`);
+  }
+  for (const bot of ANSWER_BOTS) {
+    ok(!new RegExp(`User-agent:\\s*${bot}\\s*\\n`, "i").test(robots),
+      `robots.txt names AI answer bot ${bot}; it should fall under User-agent: * and be allowed`);
   }
   // Search engines must remain allowed under the * group, not listed as disallowed.
   for (const bot of ["Googlebot", "Bingbot", "DuckDuckBot"]) {
