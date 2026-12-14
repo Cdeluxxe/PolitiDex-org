@@ -1,12 +1,13 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 248,
+  "count": 249,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
     "ai_deepfakes_elections",
     "ai_jobs_automation",
     "ai_regulation",
+    "air_quality",
     "america_first",
     "america_first_fp",
     "antitrust_big_tech",
@@ -292,6 +293,22 @@
       "ai moratorium",
       "deepfake",
       "deepfakes"
+    ],
+    "air_quality": [
+      "air quality",
+      "air pollution",
+      "clean air",
+      "clean air act",
+      "particulate matter",
+      "pm2.5",
+      "ozone",
+      "smog",
+      "inversion",
+      "inversions",
+      "nitrogen oxides",
+      "nox",
+      "engine emission standards",
+      "dust pollution"
     ],
     "america_first": [
       "america first",

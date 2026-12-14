@@ -415,7 +415,13 @@
       out: 'The fiscal total and whether the deficit moved (Tackle the National Debt), auditing and waste as a process question, the balanced-budget framing, tax rates, and what the money buys — a Medicaid title is filed here for the reduction and on the programme’s own key for the contraction, and the reader is shown both.',
       pole: 'Advanced = the vote cancelled, reduced or held down federal spending.',
       note: 'Where the same act’s tax title runs the other way on the fiscal total, that is read on its own chip rather than netted out here. A reporting requirement is filed as a secondary and low-weight because it is not a cut.'
-    }
+    },
+    // Air quality key (Dec 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    air_quality: {
+      inn: 'Rules, standards and programmes about the pollutants people breathe: soot and fine particles, ozone and smog, nitrogen oxides, engine and ship emission standards under the Clean Air Act, winter inversions, dust from dry lakebeds, and state air-quality permits and plans.',
+      out: 'Programmes and credits aimed at greenhouse gases and clean energy (Climate Action & Clean Energy), zero-emission vehicle sales rules (Electric-Vehicle Rules & Credits), a data centre’s own pollution guardrails, lakebed dust as part of saving the Great Salt Lake, and how long a permit review takes.',
+      pole: 'Advanced = the vote set, kept or tightened limits on air pollution, or funded steps that cut it. Against = it repealed, cancelled, weakened or exempted sources from those limits.',
+    },
   };
 
   // The three data-center keys and the three tariff keys were argued out as
@@ -654,6 +660,7 @@
     balanced_budget_amendment: "Whether to amend the Constitution to require a balanced federal budget.",
     health_price_transparency: "Whether to make hospitals, labs and health plans publish their real prices and give patients clear bills.",
     grid_reliability: "Whether to add federal rules meant to keep enough steady power on the grid to prevent blackouts.",
+    air_quality: "Whether to limit air pollution, such as soot, smog and engine emissions, so the air is clean and safe to breathe.",
     bail_reform: "Whether to end or limit cash bail so release depends on risk, not money.",
     civil_asset_forfeiture: "Whether to end or restrict police taking property without a criminal conviction.",
     private_prisons: "Whether to end federal contracts with private prisons and detention centers.",
