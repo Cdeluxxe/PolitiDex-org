@@ -269,6 +269,9 @@
     window.addEventListener('pdx-consistency-warm', handler);
     window.addEventListener('pdx-record-noted', handler);
     window.addEventListener('pdx-coverage-note-ready', handler);
+    // The record (or the length check) can finish between mount and this bind,
+    // and its event is then missed. Paint once now so a fast answer is not lost.
+    try { handler(null); } catch (e) {}
   }
 
   // Emitted on every profile, empty until the roll-call record lands (the
