@@ -344,19 +344,18 @@ section("3 · the tally is arithmetic, and every mapped key is a live chip");
 {
   // The split is pinned by hand as well as counted, so a category-table drift
   // that quietly turns the fixtures into something else is caught here.
-  has(FED_LH, "4 topics mapped · 3 on-axis · 1 off-axis", "H.R. 6644: the pinned 3-on / 1-off tally moved");
-  has(UT_LH, "2 topics mapped · 2 on-axis · 0 off-axis", "H.B. 257: the pinned split tally moved");
-  has(FED, 'data-bd-axis="one"', "H.R. 6644: the axis line does not name one main category");
-  has(FED, "Main category: ", "H.R. 6644: the axis line does not say what the main category is");
-  has(FED, "— 3 of 4 mapped topics.", "H.R. 6644: the axis line does not count the main category");
-  has(UT, 'data-bd-axis="split"', "H.B. 257: a tied bill is not marked as split");
-  has(UT, "This bill is split across ", "H.B. 257: a tied bill does not say it is split");
-  has(UT, "1 mapped topic in each, so it has no single main category.", "H.B. 257: the split sentence is not the shipped one");
+  has(FED_LH, "4 topics mapped", "H.R. 6644: the pinned topic count moved");
+  has(UT_LH, "2 topics mapped", "H.B. 257: the pinned topic count moved");
+  for (const [nm, h] of [["H.R. 6644", FED], ["H.B. 257", UT]]) {
+    hasNot(h, "on-axis", nm + ": an on-axis label is back");
+    hasNot(h, "off-axis", nm + ": an off-axis label is back");
+    hasNot(h, "data-bd-axis", nm + ": a main-category axis line is back");
+    hasNot(h, "Main category: ", nm + ": a main category is named again");
+    hasNot(h, "no single main category", nm + ": a split-category sentence is back");
+  }
   for (const [name, lh, data] of [["H.R. 6644", FED_LH, HR6644], ["H.B. 257", UT_LH, HB257]]) {
     const n = data.issues.length;
-    const onKeys = expectOnAxis(data.issues);
-    const subj = onKeys.length;
-    has(lh, `${n} topics mapped · ${subj} on-axis · ${n - subj} off-axis`,
+    has(lh, n + " topics mapped",
       `${name}: the tally does not add up to the mappings the API handed over`);
     eq(count(lh, /class="bd-lh-chip"/g), n, `${name}: one chip per mapped key`);
     // Every chip is a door, and every door is paired with a scope control that
@@ -379,19 +378,9 @@ section("3 · the tally is arithmetic, and every mapped key is a live chip");
         has(lh, `data-pdxis-key="${m.issueKey}"`, `${name}: ${m.issueKey}'s chip has no scope control`);
       }
     }
-    // The lane words appear, and appear the same number of times as the lane
-    // they describe — neither is drawn as the bigger number.
-    eq(count(lh, />on-axis<\/span>/g), subj, `${name}: on-axis chips are not all labelled`);
-    eq(count(lh, />off-axis<\/span>/g), n - subj, `${name}: off-axis chips are not all labelled`);
-    eq(count(lh, /class="bd-lh-chip-lane"/g), n, `${name}: some chip omits its lane label entirely`);
-    for (const m of data.issues) {
-      const a = onKeys.includes(m.issueKey) ? "on" : "off";
-      ok(new RegExp(`data-issue="${m.issueKey}"[\\s\\S]*?<span class="bd-lh-chip-lane" data-pdx-axis="${a}" title="([^"]*)">${a}-axis</span>`).test(lh),
-        `${name}: ${m.issueKey}'s chip is not badged ${a}-axis`);
-    }
-    // The tooltips, verbatim.
-    if (subj) has(lh, 'title="On-axis — same topic as the bill’s main category"', `${name}: the on-axis tooltip is not the shipped words`);
-    if (n - subj) has(lh, 'title="Off-axis — different topic than the bill’s main category (rider-shaped)"', `${name}: the off-axis tooltip is not the shipped words`);
+    // No lane label on any chip: every topic counts the same.
+    eq(count(lh, /class="bd-lh-chip-lane"/g), 0, name + ": a chip carries a lane label again");
+    hasNot(lh, "data-pdx-axis", name + ": a chip carries an axis badge again");
   }
   // The acceptance pair, named because it is the case that used to fail: two
   // adjacent housing keys, both present, both tappable, resolved to different
@@ -597,7 +586,7 @@ section("6 · the census is first, and the prose is folded under it");
   const rodeKey = HR6644.issues.find((i) => !fedOn.includes(i.issueKey)).issueKey;
   ok(win.PDXIssueColors.styleFor(subjKey) !== undefined && win.PDXIssueColors.styleFor(rodeKey) !== undefined,
     "the colour module cannot resolve one of the fixture's keys");
-  // No second palette for provenance: the lane is a word on the chip, and the
+  // No second palette for provenance: no lane label exists, so the
   // only thing that decides a chip's colour is its key.
   const chipStyles = [...FED_LH.matchAll(/data-issue="([^"]+)"[^>]*style="([^"]*)"/g)];
   eq(chipStyles.length, HR6644.issues.length, "a chip's tint is not attached to its own key");
@@ -641,8 +630,8 @@ section("7 · the guards are load-bearing (mutations must break the claims)");
 
   // (a) cut the chip list the way the old jump chips were cut.
   const cut = await renderMutant(
-    mutate("var chips = ordered.map(function (it) {\n      var a = ax ? ax.axisOf(it.issueKey)",
-           "var chips = ordered.slice(0, 2).map(function (it) {\n      var a = ax ? ax.axisOf(it.issueKey)", "chip truncation"),
+    mutate("var chips = ordered.map(function (it) {\n      // The chip is the door",
+           "var chips = ordered.slice(0, 2).map(function (it) {\n      // The chip is the door", "chip truncation"),
     HR6644);
   ok(count(letterhead(cut), /class="bd-lh-chip"/g) < HR6644.issues.length,
     "a truncated chip list still renders every chip — the per-key count is not actually measuring the chips");
@@ -661,11 +650,11 @@ section("7 · the guards are load-bearing (mutations must break the claims)");
   ok(!letterhead(nosit).includes("2024 General Session"),
     "the Utah session line survives the removal of the only read that produces it");
 
-  // (d) let the tally count only the on-axis mappings, the way a membership gate would.
+  // (d) let the tally count only the first topic.
   const gated = await renderMutant(
-    mutate("var off = ax ? ordered.length - on : 0;", "var off = 0;", "off-axis tally"),
+    mutate("var tally = ordered.length + ' topic'", "var tally = Math.min(1, ordered.length) + ' topic'", "topic tally"),
     HR6644);
-  ok(!letterhead(gated).includes("1 off-axis"),
+  ok(!letterhead(gated).includes("4 topics mapped"),
     "the tally arithmetic reports the right number even when the source stops computing it");
 
   // (e) cut the colour tokens off the chips.
