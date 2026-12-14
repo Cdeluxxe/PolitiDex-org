@@ -48,6 +48,19 @@ import { loadProvisionPoints, pointsKey } from "./vr-provision-weights.js";
 
 const ISSUE_KEYS = new Set<string>((issueKeyData as { keys: string[] }).keys);
 
+
+// THE ROLL'S YEA/NAY TALLY, for the "Compared to everyone" view and the
+// lopsided-share bar (stance-helpers.js _pdxRollLopsided). Read from
+// vr_rollcalls.totals as stored at ingest; null when either side is missing,
+// so a roll with no stored tally is never called lopsided.
+function rollTally(t: unknown): { yea: number; nay: number } | null {
+  const o = (t && typeof t === "object") ? (t as Record<string, unknown>) : null;
+  if (!o) return null;
+  const y = Number(o.yea), n = Number(o.nay);
+  if (!Number.isFinite(y) || !Number.isFinite(n) || y < 0 || n < 0) return null;
+  return { yea: y, nay: n };
+}
+
 export const PACK_STORE = "vr-packs";
 const PACK_ITEM_CAP = 80; // plenty for offline; keeps the blob small
 const FETCH_CAP = 2000;
@@ -253,6 +266,7 @@ export async function buildMemberPack(politicianId: string) {
       result: vrRollcalls.result,
       rcSourceUrl: vrRollcalls.sourceUrl,
       rcSourceLabel: vrRollcalls.sourceLabel,
+      rcTotals: vrRollcalls.totals,
       // The measure's own provenance bag, projected below to the three
       // reader-facing keys in it — see measureIdent(). The tuple above is the
       // citation for a FEDERAL roll call and is null on every state one, so
@@ -333,6 +347,7 @@ export async function buildMemberPack(politicianId: string) {
       congress: v.congress ?? null,
       session: v.session ?? null,
       rollNumber: v.rollNumber ?? null,
+      tally: rollTally(v.rcTotals),
       measureIdent: measureIdent(v.externalIds),
       issues: issuesByMeasure.get(v.measureId) ?? [],
       source: { url: v.rcSourceUrl, label: v.rcSourceLabel },

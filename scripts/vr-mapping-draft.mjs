@@ -327,16 +327,18 @@ function measureChecks(m) {
     const share = total ? Math.max(a || 0, b || 0) / total : 0;
     list.push({
       id: "unanimity",
-      rule: "runbook rule 11 (and the near-unanimous skip)",
+      rule: "runbook rule 11 (reversed for federal roll calls Dec 13, 2026 — rule 11a)",
       required: true,
       // The margin is arithmetic; whether it differentiates anybody is not. Rule 11
       // is the case where a 366-58 vote that distinguished nobody on the general
       // foreign-policy keys was the entire point under israel_support.
       question:
         `The recorded margin is ${m.margin} — the majority side is ` +
-        `${Math.round(share * 100)} percent of votes cast. A near-unanimous measure ` +
-        `differentiates nobody and is normally skipped. Is this margin near-unanimous ` +
-        `RELATIVE TO THE KEY being scored, or is the small bloc the entire point on it?`,
+        `${Math.round(share * 100)} percent of votes cast. Under rule 11a a recorded ` +
+        `federal roll call is admitted and scored at full weight however lopsided it is ` +
+        `(the "Compared to everyone" view sets lopsided bills aside on its own). Read it ` +
+        `RELATIVE TO THE KEY being scored: is the small bloc the entire point on it, ` +
+        `and does the rationale say so?`,
       answer: null,
     });
   }

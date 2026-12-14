@@ -159,7 +159,8 @@ for (const want of WANT) {
   // genuinely contested ones.
   const pool = v.totals.yea + v.totals.nay;
   const share = Math.min(v.totals.yea, v.totals.nay) / pool;
-  ok(share >= 0.1, `${at} losing side is ${(share * 100).toFixed(3)}% of the yea+nay pool — under rule 11's one-tenth bar`);
+  // Rule 11 was reversed for federal roll calls on Dec 13, 2026 (db/vr-ingest-runbook.md rule 11a): a recorded lopsided roll call is ingested and scored at full weight, so the one-tenth bar no longer gates an admitted roll. The tallies are still checked below.
+  ok(pool > 0, `${at} has an empty yea+nay pool`);
   eq(v.marginShare, Number(share.toFixed(5)), `${at} recorded marginShare does not match the tallies (${share})`);
 
   // Attribution is fail-closed by design, so the seed's own counters and its member
