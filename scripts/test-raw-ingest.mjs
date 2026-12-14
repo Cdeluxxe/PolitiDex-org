@@ -723,7 +723,12 @@ await t('a rotated run includes politicians beyond the original five and at leas
 await t('successive runs rotate through the whole roster, and every run respects the cap', async () => {
   const rot = memStore(); const seen = new Set(); const sets = [];
   rot.data.set(core.ROTATION_KEY, { cursor: 4 }); // an older cursor doc starts a fresh cycle
-  for (let i = 0; i < ACTIVE_ROSTER.length * 2; i++) {
+  // Bounded: the full roster has thousands of active rows, and two full passes of
+  // real cron runs took 20+ minutes. A fixed number of real runs checks the cron
+  // path (caps, persisted state, rotation); the planRun walk below checks that
+  // every active politician is reached within the cycle.
+  const CRON_RUNS = Math.min(ACTIVE_ROSTER.length * 2, 60);
+  for (let i = 0; i < CRON_RUNS; i++) {
     const { value: res } = await quiet(() => fn.run({ fetch: fakeFetch(200, LONG_HTML), store: fakeStore(), now: NOW,
       rotate: { counts: {} }, rotationStore: rot, log: () => {} }));
     const r = await res.json();
@@ -734,10 +739,25 @@ await t('successive runs rotate through the whole roster, and every run respects
     assert.deepEqual(rot.data.get(core.ROTATION_KEY).done, r.plan.state.done, 'state persisted');
   }
   assert.notEqual(sets[0], sets[1], 'consecutive runs check different people');
-  assert.equal(seen.size, ACTIVE_ROSTER.length, 'every roster politician is reached');
+  // Every active politician is reached within one cycle (planRun walk, same planner the cron uses).
+  {
+    let st = {}; const reached = new Set();
+    for (let i = 0; i < ACTIVE_ROSTER.length + 5; i++) {
+      const p = core.planRun(st, { counts: {} });
+      if (!p.politicians.length || p.cycle > 0) break;
+      p.politicians.forEach((x) => reached.add(x));
+      st = p.state;
+    }
+    const active = new Set(ACTIVE_ROSTER.map((r) => r.politician_id));
+    const missed = [...active].filter((x) => !reached.has(x));
+    assert.equal(missed.length, 0, `every roster politician is reached in one cycle; missed ${missed.length}: ${missed.slice(0, 5).join(', ')}`);
+  }
   // Cap holds at every point in a cycle, including a cap smaller than one politician.
+  // Bounded sample of cycle positions (start, end, and evenly spaced in between).
   const ids = core.priorityOrder(ACTIVE_ROSTER, {}).map((x) => x.r.politician_id);
-  for (let c = 0; c < ids.length; c++) {
+  const CAP_POINTS = Math.min(ids.length, 150);
+  const capPositions = [...new Set(Array.from({ length: CAP_POINTS }, (_, k) => Math.round(k * (ids.length - 1) / Math.max(1, CAP_POINTS - 1))))];
+  for (const c of capPositions) {
     for (const max of [core.MAX_SOURCES_PER_RUN, 4, 1]) {
       const p = core.planRun({ done: ids.slice(0, c) }, { max });
       assert.ok(p.size <= max && p.size >= 1, `planRun(done ${c}, max ${max}) → ${p.size}`);
