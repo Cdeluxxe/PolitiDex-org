@@ -1,10 +1,10 @@
 -- ────────────────────────────────────────────────────────────────────────────
--- Lopsided House mapping, batch 1 (Dec 2026): five voted House measures that sat on no topic (data only)
+-- Lopsided House mapping, batch 1 (Dec 2026): four voted House measures that sat on no topic (data only)
 -- ────────────────────────────────────────────────────────────────────────────
 -- MERGE ORDER. This is migration 20270101001034. Main's highest is 001033 (deep-map batch 10, #1631, merged). A migration
 -- that sorts before one already applied makes the Netlify preview fail; renumber this one if main moves past it.
 --
--- WHAT IT ADDS. Five vr_measure_issues rows, one per measure, each is_primary = true because none of the five had any
+-- WHAT IT ADDS. Four vr_measure_issues rows, one per measure, each is_primary = true because none of the four had any
 -- topic row. No new keys, no votes, no measures, no roll calls, no positions. Every measure is already on file with its
 -- House roll call, so those roll calls now also read on the new key. No scoring, threshold, ground-truth, Evidence Locker
 -- or publish rule changes.
@@ -19,21 +19,20 @@
 --   H.R. 915   econ_smallbiz     Supports  100  Sec. 2(a), (b)   House roll 226 (Jun 24, 2026)  414-4    37 roster members: 34 yea, 2 nay
 --   H.R. 7401  gov_transparency  Supports   70  Sec. 2(a), (b)   House roll 225 (Jun 24, 2026)  415-0    37 roster members: 37 yea
 --   H.R. 8823  gov_waste         Supports   70  Sec. 2(a), (b)   House roll 251 (Jul 20, 2026)  396-0    37 roster members: 35 yea
---   H.R. 1069  china_policy      Supports   80  Sec. 2(a)-(c)    House roll 313 (Dec 4, 2025)   247-164  109 roster members: 61 yea, 38 nay
 --   H.Amdt. 85 lgbtq_rights      Opposes   100  amendment text   House roll 245 (Sep 10, 2025)  221-210  38 roster members on the roll
 --
 -- H.Amdt. 85 is a repeat. 20260724130000 filed the same row (lgbtq_rights, 100, primary, yea_opposes) from a VALUES list,
 -- and db/vr-issue-seed.json and consistency.js already carry it, but the generated bill page for it shows no topic. The row
 -- is guarded, so if production already has it this is a no-op and only the replayed record gains it.
 --
--- NOT ADDED (each is skipped for the reason given in the PR): H.R. 1118 (no side), H.R. 5362 (a naming), H.R. 3106 (a
+-- NOT ADDED (each is skipped for the reason given in the PR): H.R. 1069 (earlier waves F1, F2, F3 and F6 wrote that the vocabulary has
+-- no key for foreign influence in domestic institutions, and their tests assert it stays unmapped), H.R. 1118 (no side), H.R. 5362 (a naming), H.R. 3106 (a
 -- one-time exercise and report; no existing key fits), H.Amdt. 244 (no key fits), H.Amdt. 245 (points both ways on
 -- privacy_rights), H.Amdt. 259 (no key fits), H.Res. 1398, H.Res. 1423 and H.Res. 1438 (rule resolutions), H.R. 3944 and
 -- H.R. 4665 (vehicles; the House vote on file is on their amendments or none), S. 2403 (no vote on file).
 --
 -- CLOSE CALLS (each is also named in its own rationale): H.R. 7401 goes on gov_transparency, not econ_smallbiz, because it
--- sets an ethics step for SBA staff rather than helping small businesses; H.R. 1069 on china_policy is a stretch on the
--- key's chip; H.R. 8823 and H.R. 7401 are weighted 70 because each is a narrow or internal step.
+-- sets an ethics step for SBA staff rather than helping small businesses; H.R. 8823 and H.R. 7401 are weighted 70 because each is a narrow or internal step.
 --
 -- GRADE IMPACT (information only). Roster member counts are those in the stored vote seeds (db/vr-house-seed-119-s2.json,
 -- db/vr-federal-depth-vote-seed.json, the Clerk's roll 245). Each member with a yea or nay on a roll now reads on the new
@@ -98,25 +97,6 @@ BEGIN
       (m_id, 'gov_waste', 70, true, 'yea_supports',
        'Engrossed text (Putting Patients First by Strengthening Provider Accountability in FECA Act), Sec. 2(a): adds subsection (c) to 5 U.S.C. 8103 so the Secretary of Labor may suspend payments to a provider of services, appliances or supplies under the Federal Employees'' Compensation Act if the provider has been convicted of fraud against that program, against any federal health care benefit program, or against a similar state program; the Secretary writes the rules, and Sec. 2(b) applies it to payments made 180 days or more after enactment. A yea gives the government a way to stop paying providers convicted of fraud, so it is scored Supports. Weight 70: the power is a "may", not a "must".',
        'https://www.govinfo.gov/content/pkg/BILLS-119hr8823eh/html/BILLS-119hr8823eh.htm');
-  END IF;
-END $$;
-
--- H.R. 1069 · 119th · china_policy (Roll no. 313, Dec 4, 2025, 247-164)
-DO $$
-DECLARE m_id integer;
-BEGIN
-  SELECT id INTO m_id FROM vr_measures
-   WHERE chamber = 'house' AND congress = 119 AND number = 'H.R. 1069'
-   ORDER BY id LIMIT 1;
-  IF m_id IS NULL THEN
-    RAISE NOTICE 'lopsided mapping: vr_measures H.R. 1069 (119th) not on file; skipped';
-  ELSIF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'china_policy') THEN
-    INSERT INTO vr_measure_issues
-      (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES
-      (m_id, 'china_policy', 80, true, 'yea_supports',
-       'Engrossed text (PROTECT Our Kids Act), Sec. 2(a)-(c): one year after enactment, no funds under an applicable program (General Education Provisions Act, sec. 400(c)(1)) may go to an elementary or secondary school that has a partnership with a cultural or language institute funded directly or indirectly by the government of the People''s Republic of China, including a Confucius Institute, that runs a Confucius Classroom, or that otherwise gets support from someone acting for that government; a school with an older contract can ask the Secretary for a waiver until the contract ends. A yea cuts off federal school money for ties to the Chinese government, so it is scored Supports. Weight 80, and a close call: the key''s chip names technology, land and investment, and this bill limits the Chinese government''s reach into schools.',
-       'https://www.govinfo.gov/content/pkg/BILLS-119hr1069eh/html/BILLS-119hr1069eh.htm');
   END IF;
 END $$;
 

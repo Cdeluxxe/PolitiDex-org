@@ -1,7 +1,7 @@
 // Lopsided House mapping batch 1 (Dec 2026): migration 20270101001034 maps five voted House measures that sat on no topic.
-// Pins: exactly five scored rows (H.R. 915 econ_smallbiz, H.R. 7401 gov_transparency, H.R. 8823 gov_waste, H.R. 1069 china_policy,
+// Pins: exactly four scored rows (H.R. 915 econ_smallbiz, H.R. 7401 gov_transparency, H.R. 8823 gov_waste,
 // H.Amdt. 85 lgbtq_rights), each primary, each on an existing key with an official source URL and a section cited; a distinct effect
-// line (<= 140 chars) for the four new rows; the seed mirrors the four new rows; no rule resolution, cloture or skipped measure is
+// line (<= 140 chars) for the three new rows; the seed mirrors the three new rows; no rule resolution, cloture or skipped measure is
 // mapped; the migration sorts after 001033 and only adds rows (no votes, measures, keys or positions).
 import fs from "node:fs";
 import assert from "node:assert/strict";
@@ -22,11 +22,10 @@ const want = [
   ["H.R. 915", "econ_smallbiz", "yea_supports", 100, "Sec. 2(a)"],
   ["H.R. 7401", "gov_transparency", "yea_supports", 70, "Sec. 2(a)"],
   ["H.R. 8823", "gov_waste", "yea_supports", 70, "Sec. 2(a)"],
-  ["H.R. 1069", "china_policy", "yea_supports", 80, "Sec. 2(a)"],
   ["H.Amdt. 85", "lgbtq_rights", "yea_opposes", 100, "Part A of House Report 119-255"],
 ];
 const blocks = body.split(/(?=DO \$\$)/).filter((b) => b.startsWith("DO $$"));
-assert.equal(blocks.length, want.length, "five blocks");
+assert.equal(blocks.length, want.length, "four blocks");
 const lines = [];
 for (const [i, [num, key, side, w, cite]] of want.entries()) {
   const b = blocks[i];
@@ -57,11 +56,11 @@ for (const [i, [num, key, side, w, cite]] of want.entries()) {
     assert.ok(cons.includes("'H.Amdt. 85|119|lgbtq_rights':"), "H.Amdt. 85 already has an effect line");
   }
 }
-assert.equal(new Set(lines).size, 4, "four distinct effect lines");
+assert.equal(new Set(lines).size, 3, "three distinct effect lines");
 for (const [, , , , ] of want) { /* keys checked above */ }
 for (const l of lines) assert.ok(!/\bequity\b|bipartisan|Utah-first|Republican|Democrat/i.test(l), "effect-line copy rules");
 for (const l of lines) assert.ok(/the House passed it \d+-\d+\.$/.test(l), "line ends with the House tally");
-assert.ok(lines[0].includes("414-4") && lines[1].includes("415-0") && lines[2].includes("396-0") && lines[3].includes("247-164"), "tallies match the stored roll calls");
+assert.ok(lines[0].includes("414-4") && lines[1].includes("415-0") && lines[2].includes("396-0"), "tallies match the stored roll calls");
 assert.ok(!/\b(?:DELETE|UPDATE)\b/.test(body) && !/vr_positions|vr_rollcalls|vr_member_votes|dd_issue_keys|CREATE TABLE|ALTER TABLE/i.test(body), "only adds mapping rows; no votes, no new keys");
 assert.ok(!/INSERT INTO vr_measures\b/.test(body), "no measure is created");
 assert.ok(!/\bequity\b|bipartisan|Utah-first|Republican|Democrat/i.test(sql), "copy rules");
@@ -73,7 +72,7 @@ assert.ok(!/'econ_smallbiz'/.test(b7401), "H.R. 7401 has no econ_smallbiz row");
 assert.ok(blocks.find((b) => b.includes("number = 'H.R. 915'")).includes("'econ_smallbiz'"), "H.R. 915 is on econ_smallbiz");
 assert.ok(blocks.find((b) => b.includes("number = 'H.Amdt. 85'")).includes("'lgbtq_rights', 100, true, 'yea_opposes'"), "H.Amdt. 85 is on lgbtq_rights, a yea opposes");
 // Left out on purpose: rule resolutions, vehicles with no vote of their own, no-side bills, namings.
-for (const skipped of ["H.R. 1118", "H.R. 5362", "H.R. 3106", "H.Amdt. 244", "H.Amdt. 245", "H.Amdt. 259", "H.Res. 1398", "H.Res. 1423", "H.Res. 1438", "H.R. 3944", "H.R. 4665", "S. 2403"]) {
+for (const skipped of ["H.R. 1069", "H.R. 1118", "H.R. 5362", "H.R. 3106", "H.Amdt. 244", "H.Amdt. 245", "H.Amdt. 259", "H.Res. 1398", "H.Res. 1423", "H.Res. 1438", "H.R. 3944", "H.R. 4665", "S. 2403"]) {
   assert.ok(!body.includes("number = '" + skipped + "'"), skipped + " is not mapped here");
 }
 console.log("test-lopsided-mapping-batch1: ok", want.length, "rows");

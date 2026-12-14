@@ -13868,23 +13868,6 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8823eh/html/BILLS-119hr8823eh.htm"
         }
       ]
-    },
-    {
-      "measureType": "bill",
-      "congress": 119,
-      "chamber": "house",
-      "number": "H.R. 1069",
-      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1069",
-      "issues": [
-        {
-          "issueKey": "china_policy",
-          "weight": 80,
-          "isPrimary": true,
-          "supportMeaning": "yea_supports",
-          "rationale": "Engrossed text (PROTECT Our Kids Act), Sec. 2(a)-(c): one year after enactment, no funds under an applicable program (General Education Provisions Act, sec. 400(c)(1)) may go to an elementary or secondary school that has a partnership with a cultural or language institute funded directly or indirectly by the government of the People's Republic of China, including a Confucius Institute, that runs a Confucius Classroom, or that otherwise gets support from someone acting for that government; a school with an older contract can ask the Secretary for a waiver until the contract ends. A yea cuts off federal school money for ties to the Chinese government, so it is scored Supports. Weight 80, and a close call: the key's chip names technology, land and investment, and this bill limits the Chinese government's reach into schools.",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1069eh/html/BILLS-119hr1069eh.htm"
-        }
-      ]
     }
   ],
   "_phase12_overlap_priority": {
