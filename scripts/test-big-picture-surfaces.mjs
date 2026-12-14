@@ -118,10 +118,15 @@ section("1 · one shared order, and it cannot read the flag");
   // Stable: same input, same answer, so two surfaces never disagree about the act.
   eq(JSON.stringify(W._pdxBigPictureKeys(KEYS, { labelFn: label })), JSON.stringify(a),
     "the keys flavour and the mappings flavour of the shared order disagree");
-  // The score path itself is untouched — this is a fork, not a rewrite.
+  // The score path no longer sorts by weight either: it returns the same topics, and
+  // the same answer when the weights are inverted.
   const brk = W._measureComponentBreakdown(ITEM, {}, { labelFn: label });
-  eq(JSON.stringify(brk.components.map((c) => c.issueKey)), JSON.stringify(byScore),
-    "_measureComponentBreakdown no longer returns the score order — the engine sort was changed, not forked");
+  const brkKeys = brk.components.map((c) => c.issueKey);
+  eq(JSON.stringify([...brkKeys].sort()), JSON.stringify([...KEYS].sort()),
+    "_measureComponentBreakdown returned a different set of topics than the act maps");
+  const brk2 = W._measureComponentBreakdown({ ...ITEM, issues: (ITEM.issues || []).map((m, i) => ({ ...m, weight: 200 - (m.weight || 0) })) }, {}, { labelFn: label });
+  eq(JSON.stringify(brk2.components.map((c) => c.issueKey)), JSON.stringify(brkKeys),
+    "_measureComponentBreakdown's order changes when weight changes — it is reading curation");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -219,16 +224,13 @@ section("4 · the surfaces that are pinned in their source");
   ok(!/\(primary \? \[primary\] : \[\]\)\.concat\(keys\)/.test(bd),
     "bill-detail's offline fallback is building a primary-first chip row again");
 
-  // The example pick — allowed to prefer an on-axis mapping, required to prefer evidence.
+  // The example pick rules out procedural votes first, then amendments, then takes the newest.
   const rc = readFileSync(join(ROOT, "receipt-cards.js"), "utf8");
   const sort = (rc.match(/function rdStrongest[\s\S]*?\n    \}\);/) || [""])[0];
   ok(sort.length > 100, "rdStrongest's ranking could not be read out of receipt-cards.js");
   const iProc = sort.indexOf("isProcedural");
-  const iAxis = sort.indexOf("onAxis(a, issueKey)");
-  ok(iProc > -1 && iAxis > -1,
-    "rdStrongest no longer ranks on both procedural and the axis");
-  ok(iProc < iAxis,
-    "rdStrongest ranks on the axis before it rules out procedural votes — the badge is beating the evidence");
+  ok(iProc > -1, "rdStrongest no longer ranks on procedural votes");
+  ok(!/onAxis|axis/i.test(sort.replace(/\/\/[^\n]*/g, "")), "rdStrongest ranks on an on-axis read again");
   // Curated mapping weights are not a ranking signal (test-mapping-weights-inert.mjs).
   ok(!/\.weight\b/.test(sort.replace(/\/\/[^\n]*/g, "")), "rdStrongest ranks on a curated mapping weight again");
   ok(!/isPrimary/.test(sort), "rdStrongest reads the retired isPrimary flag again");
