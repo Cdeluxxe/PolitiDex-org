@@ -1870,7 +1870,6 @@
       // Warmer than the omnibus chip and allowed to wrap: this one is a sentence,
       // not a count, and truncating it to one line would lose the bill number that
       // makes it checkable.
-      '.pdxor-vehchip{display:inline-flex;align-items:center;gap:0.22rem;font-size:0.6rem;font-weight:700;color:#d0ab6e;border:1px dashed rgba(208,171,110,0.45);border-radius:999px;padding:0.05rem 0.45rem;white-space:normal;cursor:help;}' +
       // ── Stance-row proof (Says · Record · which vote) ────────────────────────
       // The row is a <details>: the summary carries the scannable answer (stated
       // position, what the record shows, the decisive bill), the body carries every
@@ -3230,20 +3229,12 @@
         '.pdxfpi-lbl{min-height:2.4rem;}}' +
       '.pdxfpi-chips{display:flex;align-items:center;flex-wrap:wrap;gap:0.26rem;}' +
       '.pdxfpi-meta{font-size:0.63rem;color:#6f88ab;white-space:nowrap;}' +
-      '.pdxfpi-veh{flex:0 0 100%;font-size:0.63rem;line-height:1.35;color:#d0ab6e;' +
         'display:block;letter-spacing:0.01em;}' +
-      '.pdxfpi-veh b{font-weight:400;opacity:0.9;}' +
       // The profile roll-up. Same amber as the row tag it aggregates, so a reader
       // who has learned one has learned the other — and one size step down from
       // the lede above it, because this is context and not a headline.
-      '.pdxvru{font-size:0.68rem;line-height:1.5;color:#c8a76b;margin:0.45rem 0 0;' +
         'padding:0.4rem 0.55rem;border-radius:0.4rem;' +
         'background:rgba(208,171,110,0.07);border:1px solid rgba(208,171,110,0.2);}' +
-      '.pdxvru b{font-weight:700;color:#e8c98a;}' +
-      '.pdxvru-t{opacity:0.85;}' +
-      '.pdxvru-n{color:#9a8355;font-size:0.94em;}' +
-      '.pdxvru-s{color:#b2955f;}' +
-      '.pdxvru-w{display:block;margin-top:0.22rem;font-size:0.63rem;color:#7f8fa8;' +
         'line-height:1.42;}' +
       '.pdxfpi-none{font-size:0.74rem;color:#8fa6c6;padding:0.5rem 0;}' +
       '.pdxfpi-foot{font-size:0.66rem;color:#6f88ab;line-height:1.45;margin:0.5rem 0 0;'
@@ -3293,7 +3284,6 @@
       '.pdxst-leadwrap{margin-top:0.24rem;}' +
       // Indented under the lead it qualifies, warm rather than alarming: this is
       // context about the vehicle, not a warning about the member.
-      '.pdxst-veh{margin:0.2rem 0 0;padding-left:0.5rem;border-left:2px solid rgba(208,171,110,0.45);' +
         'font-size:0.66rem;line-height:1.4;color:#d0ab6e;}' +
       '.pdxst-lead{display:flex;align-items:baseline;gap:0.34rem;flex-wrap:wrap;width:100%;text-align:left;' +
         'background:rgba(10,15,30,0.34);border:1px solid rgba(159,180,212,0.16);border-radius:0.4rem;' +
@@ -14205,7 +14195,7 @@
           // A held act is still a real document with a real address: the same door
           // a scored row gets, read from what the file stores, or none.
           docUrl: _dosOfficialUrl(h),
-          axis: null, axisSplit: false, narrow: false, multi: false, support: '', item: h.action || null
+          narrow: false, multi: false, support: '', item: h.action || null
         });
       });
     }
@@ -14393,11 +14383,7 @@
     if (d.counts) return d.counts;
     var lbl = _issueLabel(issueKey) || 'this issue';
     var noun = _dosNoun(d);
-    var link = (d.axis === 'on') ? (d.axisSplit
-                 ? 'one of the categories this ' + noun + ' is split across'
-                 : 'in this ' + noun + '’s main category')
-             : (d.axis === 'off') ? 'one of the subjects this ' + noun + ' was mapped to, outside its main category'
-             : 'mapped to this ' + noun;
+    var link = 'mapped to this ' + noun;
     return 'Counted on ' + lbl + ' because that is ' + link +
       (d.narrow ? ', on a link the curation records as a narrow one' : '') + '.';
   }

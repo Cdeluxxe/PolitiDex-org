@@ -2239,7 +2239,6 @@ async function getMeasures(url: URL): Promise<Response> {
 
   const items = pageRows.map((m) => {
     const issues = issuesByMeasure.get(m.id) ?? [];
-    const axis = measureAxis(issues.map((i) => i.issueKey));
     return {
       id: m.id,
       measureType: m.measureType,
@@ -2254,11 +2253,9 @@ async function getMeasures(url: URL): Promise<Response> {
       // A MEMBERSHIP HINT ONLY: the first mapped key in key order, kept so older
       // cached clients that add it to issueKeys still work. It names no axis.
       primaryIssue: issues[0] ? issues[0].issueKey : null,
-      // EVERY key inside the measure's dominant category (vr-axis.ts; on a split,
-      // every tied category), counted from the mapped leaf issues — the retired
-      // leaf `isPrimary` flag is not read. A caller filtered to one issue key reads
-      // on-axis / off-axis against the key it actually asked about.
-      onAxisIssueKeys: axis.onAxisKeys,
+      // No main-category / on-axis list is sent: every mapped key counts the same
+      // (owner's call, Dec 14, 2026). vr-axis.ts stays for the issue-impact
+      // attribution above and is not shown to readers.
       issueKeys: issues.map((i) => i.issueKey),
       isOmnibus: issues.length >= 2,
       rollcallCount: rollcallCount[m.id] ?? 0,
