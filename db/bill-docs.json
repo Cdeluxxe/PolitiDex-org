@@ -5299,6 +5299,14 @@
    "n": "H.Amdt. 85",
    "c": "house",
    "t": "H.Amdt. 85 (Norman) to H.R. 3838 — bar gender transition procedures under the Exceptional Family Member Program",
+   "m": [
+    {
+     "i": "Protect LGBTQ+ Rights",
+     "k": "lgbtq_rights",
+     "l": "Would bar gender transition procedures through the Exceptional Family Member Program; the House agreed to it 221-210.",
+     "d": "o"
+    }
+   ],
    "st": "adopted",
    "sl": "Adopted",
    "o": {
@@ -11979,6 +11987,14 @@
    "n": "H.R. 915",
    "c": "house",
    "t": "Small Business Technological Advancement Act",
+   "m": [
+    {
+     "i": "Help Small Businesses",
+     "k": "econ_smallbiz",
+     "l": "Would let SBA business loans pay for software, cloud services and AI business tools; the House passed it 414-4.",
+     "d": "s"
+    }
+   ],
    "st": "passed_house",
    "sl": "Passed the House — not law",
    "o": {
@@ -22630,6 +22646,14 @@
    "n": "H.R. 7401",
    "c": "house",
    "t": "Small Business Lending Fraud Prevention Act",
+   "m": [
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would make SBA staff certify in writing they have no loan conflict of interest, and step aside if one arises; the House passed it 415-0.",
+     "d": "s"
+    }
+   ],
    "st": "passed_house",
    "sl": "Passed the House — not law",
    "o": {
@@ -24866,6 +24890,14 @@
    "n": "H.R. 8823",
    "c": "house",
    "t": "Putting Patients First by Strengthening Provider Accountability in FECA Act",
+   "m": [
+    {
+     "i": "Cut Waste, Not Services",
+     "k": "gov_waste",
+     "l": "Would let the Labor Department stop federal workers’ comp payments to medical providers convicted of fraud; the House passed it 396-0.",
+     "d": "s"
+    }
+   ],
    "st": "passed_house",
    "sl": "Passed the House — not law",
    "o": {
