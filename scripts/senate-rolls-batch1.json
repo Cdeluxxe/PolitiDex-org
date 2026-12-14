@@ -1,0 +1,84 @@
+{
+  "_comment": "Senate roll calls batch 1 (Dec 13, 2026). Senate decisive votes on 119th Congress measures that are already mapped to topics and whose House vote is already on file, read from official senate.gov roll-call XML. Read by scripts/gen-senate-rolls-batch1-migration.mjs and scripts/test-vr-senate-rolls-batch1.mjs.",
+  "migration": "netlify/database/migrations/20270101001035_vr_senate_rolls_batch1.sql",
+  "rolls": [
+    {
+      "session": 1,
+      "roll": 191,
+      "date": "2025-04-05",
+      "measure": {
+        "number": "H.Con.Res. 14",
+        "congress": 119
+      },
+      "questionPattern": "^On the Concurrent Resolution H\\.Con\\.Res\\. 14$",
+      "actionType": "passage",
+      "requiredMajority": "1/2",
+      "expect": [
+        51,
+        48
+      ],
+      "file": "vote_119_1_00191.xml",
+      "houseRollOnFile": "house 119/1 roll 100 (On Motion to Concur in the Senate Amendment)",
+      "why": "The Senate agreed to the budget resolution as amended; the House then concurred in that same text (House roll 100, already on file). Senators now read on the same mapping rows House members already read on."
+    },
+    {
+      "session": 2,
+      "roll": 244,
+      "date": "2026-09-24",
+      "measure": {
+        "number": "H.Con.Res. 89",
+        "congress": 119
+      },
+      "questionPattern": "^On the Concurrent Resolution H\\.Con\\.Res\\. 89$",
+      "actionType": "passage",
+      "requiredMajority": "1/2",
+      "expect": [
+        49,
+        50
+      ],
+      "file": "vote_119_2_00244.xml",
+      "houseRollOnFile": "house 119/2 roll 282 (On Agreeing to the Resolution)",
+      "why": "The Senate's up-or-down vote on the concurrent resolution the House agreed to (House roll 282, already on file). It failed 49-50; a failed decisive vote is still the chamber's answer on the same text."
+    }
+  ],
+  "heldForColt": [
+    {
+      "session": 1,
+      "roll": 133,
+      "measure": "H.R. 1968",
+      "question": "On Passage of the Bill H.R. 1968",
+      "tally": "54-46",
+      "result": "Bill Passed (54-46)",
+      "why": "Full-year continuing appropriations. House roll 70 is already on file and scored on this measure's mappings, but db/vr-federal-mapping-seed-f7.json refused this exact Senate roll on F4's standing doctrine (no chamber vote on a whole-government appropriations package attached to subject rows). Overriding a written refusal is Colt's call."
+    },
+    {
+      "session": 2,
+      "roll": 20,
+      "measure": "H.R. 7148",
+      "question": "On Passage of the Bill H.R. 7148",
+      "tally": "71-29",
+      "result": "Bill Passed (71-29, 3/5 majority required)",
+      "why": "Consolidated appropriations for fiscal 2026. House roll 53 is already on file; F7 refused this Senate roll on the same doctrine as H.R. 1968."
+    },
+    {
+      "session": 1,
+      "roll": 618,
+      "measure": "H.R. 5371",
+      "question": "On Passage of the Bill H.R. 5371",
+      "tally": "60-40",
+      "result": "Bill Passed (60-40)",
+      "why": "The continuing appropriations act that ended the 2025 shutdown, as amended. Its only mappings are provision rows (gmo_rules, cannabis_reform via the hemp section) and no House roll is on file. A passage vote on the whole package would read as a stance on the hemp provision, which is the same appropriations-vehicle doctrine. Rolls 528 and 535 (rejected) were on an earlier text without the hemp section and are not candidates."
+    }
+  ],
+  "heldLopsided": [
+    {
+      "session": 2,
+      "roll": 182,
+      "measure": "H.R. 6644",
+      "question": "On the Motion (Motion to Concur in the House Amendment to the Senate Amendment to H.R. 6644 with an amendment)",
+      "tally": "85-5",
+      "losingSharePct": 5.6,
+      "why": "Below main's one-tenth near-unanimity gate (runbook rule 11) and already refused in db/vr-federal-mapping-seed-f2.json. It is also a motion to concur WITH an amendment, not a final concurrence; the House's final vote (House roll 224) and the Senate's passage roll 53 are already on file. Revisit only after #1634 merges, and only if the concur-with-amendment form is judged decisive."
+    }
+  ]
+}
