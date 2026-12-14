@@ -35,8 +35,8 @@
 //       "what it did", no legal wall on the face, "why it counts here" that names
 //       a mechanism instead of repeating the sentence above it, and a different
 //       sentence for every chip the same bill sits on.
-//   5 · LEDGER-FIRST STILL HOLDS. Narrow, off-axis and procedural acts are
-//       LABELLED, never dropped: each of those populations must still appear.
+//   5 · LEDGER-FIRST STILL HOLDS. Procedural acts are LABELLED, never dropped,
+//       and no act is called narrow or off-axis: every side counts the same.
 //   6 · THE FOLD KEEPS ITS PROMISE. The mapping's own rationale now rides down to
 //       L4 where no curated `more` exists — under its own label, because a
 //       curator explaining a link is not the document explaining itself.
@@ -264,35 +264,21 @@ section("4 · two plain sentences, no legal wall, a different sentence per chip"
   ok(multiChip >= 20, `only ${multiChip} multi-chip measures reached the per-issue uniqueness check`);
 }
 
-/* ═══ 5 · ledger-first: labels, never omissions ═══════════════════════════ */
-section("5 · narrow, off-axis and procedural acts are labelled and still listed");
+/* ═══ 5 · ledger-first: nothing dropped, nothing called lesser ════════════ */
+section("5 · procedural acts are labelled and still listed; none is called narrow or off-axis");
 {
-  const narrow = acts.filter((a) => a.d.narrow);
-  // OFF-AXIS: the issue sits outside the measure's dominant category — a badge,
-  // never a delete. (The retired leaf `isPrimary` flag is read by nothing.)
-  const offAxis = acts.filter((a) => a.d.axis === "off");
   const proc = acts.filter((a) => a.d.procedural);
-  ok(narrow.length > 0, "no narrow-weight act is on any face — weight is filtering the ledger again");
-  ok(offAxis.length > 0, "no off-axis act is on any face — the axis is filtering the ledger");
   ok(proc.length > 0, "no procedural act is on any face — procedural is filtering the ledger again");
-  console.log(`   narrow ${narrow.length} · off-axis ${offAxis.length} · procedural ${proc.length}, all listed`);
-  // And each of those populations teaches at the same rate as the rest. Curating
-  // only the on-axis rows would be hide-by-weight with extra steps.
-  for (const [name, pop] of [["narrow", narrow], ["off-axis", offAxis], ["procedural", proc]]) {
-    const cur = pop.filter((a) => a.m.countsBy === "curated").length;
-    ok(cur / pop.length >= 0.5,
-      `${name} acts are curated at ${Math.round((cur / pop.length) * 100)}% while the face overall is far higher — the pass skipped them for their weight`);
-  }
-  // A narrow or off-axis link says so in the sentence a reader actually reads.
-  const narrowCur = narrow.filter((a) => a.m.countsBy === "curated");
-  const said = narrowCur.filter((a) => /narrow link/i.test(a.m.counts)).length;
-  ok(narrowCur.length === 0 || said / narrowCur.length >= 0.78,
-    `only ${said} of ${narrowCur.length} curated narrow acts say "narrow link" on the face`);
-  // The rest disclose their reach in the sentence's own words rather than in that
-  // phrase — "one section of", "weighted 45", "it reaches military installations
-  // only". test-rollcall-mechanism.mjs holds every curated narrow (measure, issue)
-  // pair to the wider vocabulary at 100%; this line is the floor on the phrase
-  // itself, which is the one a reader scanning the face will actually catch.
+  console.log("   procedural " + proc.length + ", all listed of " + acts.length);
+  // Procedural acts teach at the same rate as the rest.
+  const cur = proc.filter((a) => a.m.countsBy === "curated").length;
+  ok(cur / proc.length >= 0.5,
+    "procedural acts are curated at " + Math.round((cur / proc.length) * 100) + "% while the face overall is far higher");
+  // No row is called narrow or off-axis, and no such field is carried.
+  ok(acts.every((a) => !a.d.narrow), "an act is marked narrow again");
+  ok(acts.every((a) => a.d.axis === undefined), "an act carries an on/off-axis read again");
+  ok(acts.every((a) => !/narrow link|off-axis|on-axis/i.test(String(a.m.counts || ""))),
+    "a face sentence calls an act a narrow link or names an axis");
 }
 
 /* ═══ 6 · the L4 fold, and whose voice is in it ═══════════════════════════ */
