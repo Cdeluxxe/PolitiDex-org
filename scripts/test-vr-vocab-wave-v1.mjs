@@ -351,7 +351,7 @@ for (const f of LEDGERS) {
   const now = J(f);
   const wave = WAVE.get(f) || new Set();
   const sig = (b) => (b.issues || [])
-    .map((i) => `${i.issueKey}/${i.weight}/${i.isPrimary ? "P" : "-"}/${i.supportMeaning}`)
+    .map((i) => `${i.issueKey}/${i.supportMeaning}`)
     .sort().join(",");
   const wasMapped = new Map((head.bills || []).map((b) => [b.bill, b]));
   const nowMapped = new Map((now.bills || []).map((b) => [b.bill, b]));
@@ -385,7 +385,19 @@ for (const f of LEDGERS) {
     ok(!nowRefused.has(b), `${f}: ${b} was admitted, so it is no longer a refusal`);
   }
 }
-eq(churned, 0, "no existing mapping changed key, weight, primary flag or direction");
+eq(churned, 0, "no existing mapping changed key or direction");
+// NO WEIGHTS EVER: no Utah or Wyoming state mapping row carries a weight or a primary label.
+{
+  const weighted = [];
+  for (const f of LEDGERS.concat(["db/vr-wyoming-bills.json"])) {
+    const d = J(f);
+    for (const key of ["bills", "measures"])
+      for (const b of d[key] || [])
+        for (const i of b.issues || [])
+          if ("weight" in i || "isPrimary" in i) weighted.push(`${f}:${b.bill || b.utahBill}`);
+  }
+  eq(weighted.length, 0, `no state mapping row carries a weight or a primary label${weighted.length ? ` (${weighted.slice(0, 5).join(", ")})` : ""}`);
+}
 eq(JSON.stringify(appeared.sort()), "[]",
   "no bill outside the wave's nine appeared in a ledger");
 eq(JSON.stringify(unrefused.sort()), "[]",
@@ -410,8 +422,7 @@ for (const a of ADDED) {
     mapped++;
     eq((row.issues || []).length, 1,
       `${b.bill} was admitted on the one key the wave gave it, not bundled`);
-    eq(it.weight, b.weight, `${b.bill}/${a.key}: weight is the reviewed one`);
-    eq(it.isPrimary, true, `${b.bill}/${a.key}: the new key is the bill's primary subject`);
+    ok(!("weight" in it) && !("isPrimary" in it), `${b.bill}/${a.key}: carries no weight and no primary label`);
     // Rule 2. Every one of these nine bills widens or tightens; not one of them is
     // admitted on a text that does both.
     eq(it.supportMeaning, "yea_supports",
@@ -535,7 +546,8 @@ const hb290 = (J("db/vr-utah-vote-seed.json").measures || [])
 must(!!hb290, "HB0290 is not in the 2025GS seed, so the road-safety refusal is unverifiable");
 eq((hb290.issues || [])[0].issueKey, "transit",
   "HB0290 is still mapped to transit — the refusal's premise holds");
-eq((hb290.issues || [])[0].weight, 50, "HB0290's transit weight was not touched by the wave");
+ok(!("weight" in ((hb290.issues || [])[0] || {})) && !("isPrimary" in ((hb290.issues || [])[0] || {})),
+  "HB0290's transit mapping carries no weight and no primary label");
 
 // ── Report ───────────────────────────────────────────────────────────────────
 console.log("");

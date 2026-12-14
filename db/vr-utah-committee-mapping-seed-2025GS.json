@@ -34,8 +34,6 @@
       "issues": [
         {
           "issueKey": "energy_production",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text bars a project entity from intentionally preventing the functionality of its existing coal-powered generation facility and requires it to maintain at least one operational coal unit connected to existing interconnection facilities and switchyard equipment so remaining units can be reactivated; the new Utah Energy Council exists to keep those assets generating under a competitively selected operator. A yea keeps thermal generating capacity on the grid."
         }
@@ -114,8 +112,6 @@
       "issues": [
         {
           "issueKey": "cost_living",
-          "weight": 50,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "First substitute text directs the Public Service Commission to prioritize Utah ratepayer interests when allocating utility costs, forbids recovering from Utah ratepayers the cost of facilities and programs primarily benefiting other states, and ends energy balancing account recovery for post-2024 costs. Every operative clause is about what shows up on a Utah household power bill, which is what this key measures."
         }
@@ -218,8 +214,6 @@
       "issues": [
         {
           "issueKey": "medical_freedom",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text prohibits adding fluoride to a public water system and moves fluoride to an individually prescribed supplement a pharmacist may order. The bill replaces a population-wide, non-consensual public health dosing with per-person choice, which is the exact substance of this key: personal choice over government-administered medical treatment."
         }
@@ -387,8 +381,6 @@
       "issues": [
         {
           "issueKey": "medical_freedom",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text designates food intended for human consumption that intentionally contains a vaccine or vaccine material as a drug, which drops it into the drug labeling and approval regime rather than the food regime. The operative effect is that no one is dosed with a vaccine through the food supply without the disclosure a drug requires."
         }
@@ -455,8 +447,6 @@
       "issues": [
         {
           "issueKey": "family_support",
-          "weight": 50,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text gives reduced-price-eligible students lunch at no charge, requires the State Board of Education to reimburse each LEA for those meals, bars an LEA from stigmatizing students who cannot pay, and directs meal debt communications to the parent rather than the child. This is direct household cost relief to families with children, which is what this key covers."
         }
@@ -559,8 +549,6 @@
       "issues": [
         {
           "issueKey": "prop_tax",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text repeals the weighted pupil unit value rate from the combination of statewide property tax rates levied for public education, and expressly preserves ongoing appropriations to the Teacher and Student Success Program so the repeal lands on the tax side rather than the spending side. A yea lowers the property tax a Utah owner pays."
         }
@@ -716,8 +704,6 @@
       "issues": [
         {
           "issueKey": "gun_safety",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "First substitute text creates a criminal penalty when an individual fails to lawfully store the individual's firearms and a minor then unlawfully accesses the firearm. A mandatory storage duty backed by criminal liability is a firearm regulation in the plain sense, and safe and secure storage is named vocabulary for this key."
         }
@@ -808,8 +794,6 @@
       "issues": [
         {
           "issueKey": "gun_rights",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Second substitute text is largely a recodification, but its substantive changes all run one way: it confirms that a person who may lawfully possess a firearm may openly carry in most public locations and conceal without a permit, removes the criminal provision for possessing a loaded rifle or shotgun in a vehicle, and repeals the crime of carrying a loaded firearm on a public street."
         }
@@ -959,10 +943,8 @@
       "issues": [
         {
           "issueKey": "tough_on_crime",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
-          "rationale": "First substitute text creates an aggravating factor for assault or threat of violence committed against a referee, which raises the offense level and therefore the sentence for one class of victim. It is a sentencing enhancement and nothing else, so the link is real but narrow, which is why the weight sits at the narrow-link floor."
+          "rationale": "First substitute text creates an aggravating factor for assault or threat of violence committed against a referee, which raises the offense level and therefore the sentence for one class of victim. It is a sentencing enhancement and nothing else, so the link is real but narrow, which is why the link is narrow."
         }
       ],
       "committeeActs": [
@@ -1068,8 +1050,6 @@
       "issues": [
         {
           "issueKey": "gun_safety",
-          "weight": 50,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Second substitute text establishes an annual week-long sales tax holiday for firearm safety devices and firearm storage devices and designates that week Firearm Safety Week. The operative mechanism is tax rather than mandate, but what it subsidizes is secure storage, which is named vocabulary for this key; the direction is toward more locked-up firearms."
         }
@@ -1130,8 +1110,6 @@
       "issues": [
         {
           "issueKey": "housing_support",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Introduced text requires a landlord to give a tenant notice of a rent increase a set period before it takes effect. It is a tenant protection in the landlord-tenant code, giving renters time to absorb or leave ahead of an increase, which is the renter-protection half of this key rather than a funding measure."
         }
@@ -1240,8 +1218,6 @@
       "issues": [
         {
           "issueKey": "tough_on_crime",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text requires mandatory imprisonment for repeat and habitual sex offenders, expands the child sexual abuse material definition, lowers the mental state needed for sexual exploitation of a minor, reaches accessing material with intent to view, and removes the lesser penalty tier for pubescent victims. Every change increases exposure to punishment."
         }
@@ -1338,8 +1314,6 @@
       "issues": [
         {
           "issueKey": "border_security",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text requires a county sheriff and the Department of Corrections to notify and coordinate with federal immigration authorities before releasing an inmate who is unlawfully present, and adds a rebuttable presumption of flight risk in pretrial release for the same class. The state is conscripted into federal removal, which is immigration enforcement as this key defines it."
         }
@@ -1530,8 +1504,6 @@
       "issues": [
         {
           "issueKey": "crypto_cbdc",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text bars state and local entities from restricting acceptance or custody of digital assets, establishes rights to run nodes, transfer assets and stake, and exempts described blockchain activity from money transmitter licensing. It is a rules-of-the-road statute for digital assets, which is the substance of this key."
         }
@@ -1610,8 +1582,6 @@
       "issues": [
         {
           "issueKey": "pro_life",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text prohibits a local education agency from allowing an entity that performs elective abortions to provide health-related instruction or materials in a public school. The classification the statute turns on is whether the provider performs abortions, so the bill's operative distinction is abortion itself."
         }
@@ -1773,8 +1743,6 @@
       "issues": [
         {
           "issueKey": "prop_tax",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text lets land qualify for the reduced urban farming property tax assessment on gross sales as well as agricultural production, lets it keep qualifying after missing certain timing requirements, allows part of a parcel to qualify on its own, and repeals the annual renewal application. Each change makes the lower assessment easier to get and keep, which is a property tax reduction for the owner."
         }
@@ -1883,10 +1851,8 @@
       "issues": [
         {
           "issueKey": "gov_transparency",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
-          "rationale": "Enrolled text requires the state board to post a report on the performance of each authorized online course provider on the Statewide Online Education Program website and adds accountability reporting for providers paid with public money. The disclosure duty is real but it is one program's provider reports, so the link sits at the narrow-link floor."
+          "rationale": "Enrolled text requires the state board to post a report on the performance of each authorized online course provider on the Statewide Online Education Program website and adds accountability reporting for providers paid with public money. The disclosure duty is real but it is one program's provider reports, so the link is narrow."
         }
       ],
       "committeeActs": [
@@ -1987,8 +1953,6 @@
       "issues": [
         {
           "issueKey": "lgbtq_rights",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "First substitute text bars an employer, the State Board of Education, or an LEA from disciplining an employee who refers to another individual by a name, pronoun, or other gender-specific language that conflicts with that individual's stated preference, and requires any accommodation policy to exempt the objecting employee. The protected conduct is defined by refusing a transgender person's pronouns."
         }
@@ -2061,8 +2025,6 @@
       "issues": [
         {
           "issueKey": "lgbtq_rights",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Enrolled text bars the state, while an individual is in state custody, from providing hormonal treatment or a surgical procedure to alter sex characteristics for the purpose of gender transition, while continuing to allow psychotherapy. The line the statute draws is transition-related medical care specifically, so the direction is on the face of the text."
         }
@@ -2206,8 +2168,6 @@
       "issues": [
         {
           "issueKey": "election_security",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text tightens custody and handling rules around ballots and election records and adds procedures the election officer must follow to secure them. The government records changes in the same bill cut both ways and were not given a second key; only the ballot-handling security provisions carry a single readable direction."
         }
@@ -2304,8 +2264,6 @@
       "issues": [
         {
           "issueKey": "climate_action",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Enrolled text repeals the individual and corporate income tax credits for residential and commercial solar and other alternative energy systems, ending the state subsidy for customer-sited renewable generation. Removing the renewable credit is a direct reduction in state support for clean energy deployment."
         }
@@ -2449,8 +2407,6 @@
       "issues": [
         {
           "issueKey": "edu_parental",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text requires any health care provider to obtain informed parental consent before providing or facilitating telehealth or another health care service to a student inside a public school, defines restricted services and who may not provide them, and adds parental notification duties. Parental consent gates school-delivered services, which is the core of this key."
         }
@@ -2629,10 +2585,8 @@
       "issues": [
         {
           "issueKey": "lower_taxes",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
-          "rationale": "First substitute text exempts the purchase price of the lower priced motor vehicle from sales and use tax when a person buys one vehicle and sells another in separate transactions, and sets out how to claim the exemption. It is a single new tax exemption with no offsetting increase, so the direction is a tax cut and the narrow scope is why the weight sits at the floor."
+          "rationale": "First substitute text exempts the purchase price of the lower priced motor vehicle from sales and use tax when a person buys one vehicle and sells another in separate transactions, and sets out how to claim the exemption. It is a single new tax exemption with no offsetting increase, so the direction is a tax cut and the narrow scope limits its reach."
         }
       ],
       "committeeActs": [
@@ -2691,15 +2645,11 @@
       "issues": [
         {
           "issueKey": "voter_id",
-          "weight": 75,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text requires a voter returning a mail ballot to provide identifying digits from a state identification document and requires the election officer to verify them before the ballot counts, replacing signature comparison as the sole check. That is an identification requirement attached to casting a ballot."
         },
         {
           "issueKey": "voting_access",
-          "weight": 45,
-          "isPrimary": false,
           "supportMeaning": "yea_opposes",
           "rationale": "A distinct provision of the same enrolled text ends universal mail balloting: beginning with the 2029 cycle a voter must opt in to receive a ballot by mail rather than being sent one automatically. That is a separate operative change from the identification requirement and it narrows how ballots reach voters, which earns its own key."
         }
@@ -2784,8 +2734,6 @@
       "issues": [
         {
           "issueKey": "healthcare",
-          "weight": 50,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text creates a state wraparound services benefit for qualified individuals with disabilities who hold minimum essential coverage other than Medicaid, with a sliding participant contribution that floors at ten percent above four hundred percent of the federal poverty level. It extends coverage for services insurance does not reach."
         }
@@ -2852,8 +2800,6 @@
       "issues": [
         {
           "issueKey": "family_support",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Introduced text extends the nonrefundable state child tax credit to dependents under one year old and keeps it available through age five, so a household with an infant may claim a credit it previously could not. This is per-child household tax relief, which is the substance of this key."
         }
@@ -2944,8 +2890,6 @@
       "issues": [
         {
           "issueKey": "edu_parental",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Introduced text creates a three-year Parent Access to Learning Materials Pilot Program under which participating LEAs make the instructional materials used in a child's classroom available for a parent to inspect. Curriculum transparency to parents is named vocabulary for this key."
         }
@@ -3042,17 +2986,13 @@
       "issues": [
         {
           "issueKey": "election_security",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Sixth substitute text adds verification and list-maintenance duties around voter registration records and ballot handling, including checks an election officer must run before a ballot is counted. The operative provisions are about confirming eligibility and securing the count."
         },
         {
           "issueKey": "voting_access",
-          "weight": 45,
-          "isPrimary": false,
           "supportMeaning": "yea_opposes",
-          "rationale": "A distinct provision shortens the window and narrows the means by which a voter may cure or return a ballot, which is a separate operative change from the verification duties and runs against ease of casting a counted ballot. It is narrow, so it sits at the narrow-link floor."
+          "rationale": "A distinct provision shortens the window and narrows the means by which a voter may cure or return a ballot, which is a separate operative change from the verification duties and runs against ease of casting a counted ballot. It is narrow, so the link is narrow."
         }
       ],
       "committeeActs": [
@@ -3230,8 +3170,6 @@
       "issues": [
         {
           "issueKey": "enviro_energy",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text adds district energy systems to the qualifying energy delivery projects eligible for the High Cost Infrastructure Development Tax Credit. It is one credit definition widened to cover shared thermal generation and distribution, so the energy-infrastructure link is real but narrow."
         }
@@ -3334,8 +3272,6 @@
       "issues": [
         {
           "issueKey": "tough_on_crime",
-          "weight": 50,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "First substitute text restricts a minor's eligibility for a nonjudicial adjustment when the referral involves certain offenses and bars a court from granting expungement of a juvenile record if the petitioner was adjudicated or convicted of certain drug offenses within the two years before the petition. Both changes keep juvenile records and cases in the formal system longer."
         }
@@ -3432,8 +3368,6 @@
       "issues": [
         {
           "issueKey": "reform_balance",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Second substitute text requires the state board of canvassers to appoint a conflict of interest elections officer to act in place of the lieutenant governor whenever an election complaint or controversy touches a race the lieutenant governor or governor is running in, and sets that officer's term and authority. It is a conflict-of-interest cure in office administration, which is what this good-governance key covers."
         }
@@ -3512,10 +3446,8 @@
       "issues": [
         {
           "issueKey": "climate_action",
-          "weight": 50,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
-          "rationale": "Enrolled text imposes new state assessments on wind and solar electricity generation facilities, raising the cost of the two renewable sources it names and no others. The weight is held at fifty rather than higher because the receipts are directed to species protection work, so the bill is not purely a penalty on renewables."
+          "rationale": "Enrolled text imposes new state assessments on wind and solar electricity generation facilities, raising the cost of the two renewable sources it names and no others. The bill's reach is limited because the receipts are directed to species protection work, so the bill is not purely a penalty on renewables."
         }
       ],
       "committeeActs": [
@@ -3574,8 +3506,6 @@
       "issues": [
         {
           "issueKey": "gun_safety",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Introduced text creates the criminal offenses of unlawful possession, manufacture, distribution, or sale of a machinegun firearm attachment, a class B misdemeanor for a first offense and a class A misdemeanor after that. A new criminal prohibition on a class of firearm hardware is a firearm restriction in the plain sense."
         }
@@ -3672,8 +3602,6 @@
       "issues": [
         {
           "issueKey": "child_care",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "First substitute text enacts nonrefundable corporate and individual income tax credits for employer-provided child care, subsidizing the cost of care an employer stands up or buys for its workforce. The credit exists only for child care spending, so the bill is squarely about the supply and cost of care."
         }
@@ -3782,15 +3710,11 @@
       "issues": [
         {
           "issueKey": "religious_liberty",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text bars an institution of higher education from denying recognition, registration, or other benefits to a belief-based student organization because the organization requires its leaders or members to adhere to its sincerely held beliefs and standards of conduct. The protected act is a religious membership requirement."
         },
         {
           "issueKey": "free_speech",
-          "weight": 45,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "A separate part of the same text limits how an institution may restrict expressive activity by student organizations on campus, which is a speech rule rather than an association-and-belief rule and therefore earns its own narrow key."
         }
@@ -3863,8 +3787,6 @@
       "issues": [
         {
           "issueKey": "tough_on_crime",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Third substitute text makes seizure of the vehicle mandatory rather than discretionary when an operator has no driving credential in their possession, adds driving without a credential to the impound form, requires an unlicensed driver stopped by a peace officer to present other government identification, and requires the officer to take a quick fingerprint queried against but not stored in the fingerprint system when the credential cannot be verified. Enforcement is escalated on a traffic offense, which is a narrow but single-direction link."
         }
@@ -4055,8 +3977,6 @@
       "issues": [
         {
           "issueKey": "tough_on_crime",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text increases the penalties for human trafficking for sexual exploitation and related trafficking offenses, raising the offense level and therefore the sentence exposure. Nothing in the bill runs the other way; every operative change increases punishment."
         }
@@ -4147,8 +4067,6 @@
       "issues": [
         {
           "issueKey": "voting_access",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Second substitute text establishes a process by which voters residing in a school district may hold a local referendum on a legislative action taken by their local school board, subject to stated exceptions. It creates a ballot route that did not exist before, so the direction is toward more voting on local decisions rather than less."
         }
@@ -4304,8 +4222,6 @@
       "issues": [
         {
           "issueKey": "child_care",
-          "weight": 50,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text credits time employed as a preschool teacher in a child care program toward educator relicensing and authorizes housing and transit reinvestment zone funds to be spent on constructing or expanding child care facilities inside the zone. Both changes enlarge the supply of licensed care and the workforce that staffs it."
         }
@@ -4366,15 +4282,11 @@
       "issues": [
         {
           "issueKey": "lgbtq_rights",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "First substitute text bars a peace officer or caseworker from taking action on the sole or partial basis that a parent asserts the gender or gender identity of the minor child is the same as the child's biological sex at birth, or does not allow, authorize, accommodate, or support a social or medical transition. The shield is defined by the parent's refusal to affirm."
         },
         {
           "issueKey": "cannabis_reform",
-          "weight": 45,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "A distinct provision of the same text bars action based solely on the possession or use of cannabis in a medicinal dosage form and forbids a negative inference from a parent's status as a cannabis establishment, medical cannabis pharmacy, or courier agent. That protects medical cannabis patients and workers from child-welfare consequences and is separate from the gender-identity shield."
         }
@@ -4465,8 +4377,6 @@
       "issues": [
         {
           "issueKey": "enviro_balance",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text allows the Division of Air Quality to complete a best available control technology emissions reduction plan for major halogen sources and sets the process for imposing the resulting controls. It puts a state agency to work reducing a named class of air emissions, which is the clean-air half of this key."
         }
@@ -4604,8 +4514,6 @@
       "issues": [
         {
           "issueKey": "edu_parental",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Second substitute text requires each LEA and school to ensure any school-provided device, database, or service a student can use runs a filter that blocks sensitive material, adds sensitive-material information to the state board parent portal, requires registration-time notice to parents and a reporting section on the LEA homepage, and lets the state board or LEA rescind a vendor contract after repeated violations. Parental notice plus material control is the substance of this key."
         }
@@ -4708,8 +4616,6 @@
       "issues": [
         {
           "issueKey": "gov_regulation",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text makes the Office of Professional Licensure Review publish a form on which any person may ask that an existing occupational regulation be repealed or modified, requires that feedback in the office's report to the Business and Labor Interim Committee, and caps the cost of implementing an agency generated rule. Every operative change points at trimming existing rules."
         }
@@ -4776,8 +4682,6 @@
       "issues": [
         {
           "issueKey": "free_speech",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text provides that public comment complying with valid time, place, manner and germaneness restrictions does not satisfy the intent element of criminal trespass, and narrows the school property to which the trespass offense applies. It removes a criminal exposure that attaches to speaking at a school board meeting, which is a speech protection, though a narrow one."
         }
@@ -4921,8 +4825,6 @@
       "issues": [
         {
           "issueKey": "states_federal_power",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text expands the Federalism Commission, raises the number of committee bill files it may open, and directs the Center for Constitutional Studies and the Herbert Institute to run federalism training for state and local employees, hold an annual federalism conference, study a state-led national federalism organization, and conduct out-of-state outreach, with executive agencies naming contacts. The bill exists to build state capacity against federal authority."
         }
@@ -5066,8 +4968,6 @@
       "issues": [
         {
           "issueKey": "judicial_check",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "First substitute text creates a Joint Legislative Committee on Judicial Performance that may evaluate a judge and publish a retention recommendation, requires the Judicial Performance Evaluation Commission to hand it the list of judges facing retention, requires the Judicial Conduct Committee to give it records, and puts its recommendation on the retention ballot. It is a legislative check placed directly on sitting judges."
         }
@@ -5152,8 +5052,6 @@
       "issues": [
         {
           "issueKey": "disaster_resilience",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Second substitute text creates the Utah Commission for Earthquake Preparedness with named membership, quorum and staffing from the Department of Natural Resources, assigns it preparedness duties, and makes its appropriations nonlapsing until a 2031 sunset. Standing state capacity for earthquake preparedness is exactly what this key measures, though a commission is a step short of a mitigation program."
         }
@@ -5303,8 +5201,6 @@
       "issues": [
         {
           "issueKey": "sound_money",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "First substitute text lets severance and income taxes be paid in gold, sets a reduced severance rate for a mine operator who remits in gold, and creates an income tax credit for doing so. Making the state accept metal as payment, and paying operators to use it, is the whole bill, so a yea widens the role of specie. The reduced rate and the credit are the inducement to remit in gold rather than a tax-policy ask of their own, which is why lower_taxes is not mapped here."
         }
@@ -5407,8 +5303,6 @@
       "issues": [
         {
           "issueKey": "family_support",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text requires the Department of Health and Human Services to award grants, within appropriations, to nonprofits that give out free diapering supplies, creates the Diapering Supplies Fund, and lets individual taxpayers contribute to it on their returns. The benefit reaches households with infants as a direct material cost, which is the substance of this key."
         }
@@ -5523,8 +5417,6 @@
       "issues": [
         {
           "issueKey": "privacy_rights",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Fourth substitute text bars a medical or genomic research facility from using a genetic sequencer or research software produced or distributed by a foreign adversary, bars storing genetic sequencing data inside a foreign adversary's boundaries or granting remote access from there without written approval, fines violations per genome, and protects an employee who reports a violation. The protected thing throughout is a person's genetic data."
         }
@@ -5645,8 +5537,6 @@
       "issues": [
         {
           "issueKey": "property_rights",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text requires anyone filing an eminent domain action for a high voltage power line to first complete an infrastructure siting analysis and coordinate with federal land management agencies before condemning private land, requires that documentation in the complaint, and makes the utility report annually on its eminent domain actions and use of federal public lands. It raises the bar before a private parcel can be taken."
         }
@@ -5743,8 +5633,6 @@
       "issues": [
         {
           "issueKey": "health_drug_prices",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text prohibits a pharmaceutical manufacturer from restricting the acquisition or delivery of 340B discounted drugs to a covered entity's contract pharmacy, and lets the Public Employees' Benefit and Insurance Program adjust practices to absorb the financial effect. Keeping the 340B discount flowing is a drug pricing measure in the plain sense."
         }
@@ -5829,8 +5717,6 @@
       "issues": [
         {
           "issueKey": "lower_taxes",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text raises the income thresholds at which the state income tax credit for social security benefits phases out, so more retirees keep more of the credit. The operative mechanism is a tax credit expansion with no offsetting increase anywhere in the bill, which is why this sits on the tax key rather than the benefits key."
         }
@@ -5909,8 +5795,6 @@
       "issues": [
         {
           "issueKey": "voting_access",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Enrolled text requires initiative sponsors to publish the initiative application the way a proposed constitutional amendment is published, and prohibits submitting the initiative or counting votes cast for or against it if sponsors fail to comply. A publication failure voids votes already cast, which is a restriction on a ballot route, though a narrow procedural one."
         }
@@ -6054,8 +5938,6 @@
       "issues": [
         {
           "issueKey": "tough_on_crime",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text requires a mandatory jail sentence for certain drug and theft offenses committed under stated conditions with specified prior convictions, and provides that a person serving such a sentence may not be handed to the federal government for deportation until the full mandatory term is served. Both halves keep people in custody longer."
         }
@@ -6134,8 +6016,6 @@
       "issues": [
         {
           "issueKey": "health_mental",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text requires state correctional facilities and county jails to screen inmates for substance use disorders, report the screening data, and use the results in treatment and programming decisions. It builds a treatment pathway for addiction inside custody, which is named vocabulary for this key."
         }
@@ -6220,8 +6100,6 @@
       "issues": [
         {
           "issueKey": "climate_action",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Fourth substitute text requires a procurement unit to buy electric-powered landscape maintenance equipment when the equipment will be used primarily at a state government facility, with exemptions the facilities director may grant for terrain or emergency impracticality. It cuts small-engine emissions on state grounds only, so the link is real and narrow."
         }
@@ -6324,8 +6202,6 @@
       "issues": [
         {
           "issueKey": "housing_support",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "First substitute text requires a new owner of a multifamily building to notify renters of the ownership change and of any rent increase of ten percent or more, lets a renter terminate an existing lease on sixty days written notice, and bars any rent increase during the new owner's first ninety days. Every operative clause is a renter protection."
         }
@@ -6404,8 +6280,6 @@
       "issues": [
         {
           "issueKey": "gun_safety",
-          "weight": 90,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Introduced text creates offenses for possessing a machinegun attachment, importing, selling, manufacturing, transferring, receiving or possessing a gas-operated semiautomatic firearm or a large capacity ammunition feeding device, adds a purchase-to-delivery waiting period, requires registration of pre-2027 covered firearms, reaches ammunition in the restricted person offense, and requires dealers to post negligent storage liability notice. The whole bill is firearm restriction."
         }
@@ -6478,8 +6352,6 @@
       "issues": [
         {
           "issueKey": "school_choice",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text creates an online course choice program specifically for private school students, run by an independent program manager under contract with the State Board of Education, which approves course providers, sets the payment structure, and is funded separately from public education programs. Public dollars follow a privately schooled student to a chosen course provider."
         }
@@ -6635,8 +6507,6 @@
       "issues": [
         {
           "issueKey": "tough_on_crime",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text widens the definitions of child sexual abuse material and sexually explicit conduct, lowers the mental state required for sexual exploitation of a minor, reaches accessing material with intent to view, and removes the lesser penalty for material depicting a pubescent victim, with a safe harbor only for employees who must view the material at work. Every change increases exposure to punishment."
         }
@@ -6721,8 +6591,6 @@
       "issues": [
         {
           "issueKey": "justice_reform",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Second substitute text shortens the time that must pass before an offender subject to lifetime registration may first petition for early removal from the Sex, Kidnap, and Child Abuse Offender Registry, and shortens the wait before filing again after a denial. It opens an exit from a lifetime collateral consequence, which is the second-chance half of this key."
         }
@@ -6813,8 +6681,6 @@
       "issues": [
         {
           "issueKey": "justice_reform",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text creates the Youth Defense Fund to pay for indigent defense for a minor referred to juvenile court, has the Utah Indigent Defense Commission set the rules for county participation, and assigns administration to the Office of Indigent Defense Services. Paying for counsel a child could not otherwise afford is a due process investment on the defense side of the system."
         }
@@ -6905,8 +6771,6 @@
       "issues": [
         {
           "issueKey": "homeless",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "First substitute text requires the Department of Health and Human Services to monitor National Weather Service forecasts each summer and issue a code red alert when a HeatRisk of moderate or greater is predicted, and attaches requirements inside affected counties of the first through fourth class. The alert exists to keep unsheltered people alive through extreme weather."
         }
@@ -6997,8 +6861,6 @@
       "issues": [
         {
           "issueKey": "tobacco_nicotine",
-          "weight": 80,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "First substitute text adds registry and search provisions for tobacco and electronic cigarette products, creates penalties for a retailer selling flavored electronic cigarette products, raises permit fees for general retailers and specialty businesses, and amends the criminal penalties for illegal sales. Enforcement against nicotine retailers is the whole bill, and every provision tightens it, so a yea tightens the rules."
         }
@@ -7071,10 +6933,8 @@
       "issues": [
         {
           "issueKey": "healthcare_costs",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
-          "rationale": "Enrolled text extends the prohibition on balance billing in workers' compensation claims to health care providers and expands the Labor Commission's authority over provider fees and disclosures. Surprise billing is named vocabulary for this key, and the bill removes it for one class of patient, which is why the weight sits at the narrow-link floor."
+          "rationale": "Enrolled text extends the prohibition on balance billing in workers' compensation claims to health care providers and expands the Labor Commission's authority over provider fees and disclosures. Surprise billing is named vocabulary for this key, and the bill removes it for one class of patient, which is why the link is narrow."
         }
       ],
       "committeeActs": [
@@ -7139,8 +6999,6 @@
       "issues": [
         {
           "issueKey": "judicial_check",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text writes the traditional standing requirement into statute for a private right of action and finds that letting a plaintiff who lacks injury in fact, causation and redressability assert a third party's constitutional rights infringes that third party's own right to sue and conflicts with real-party-in-interest law. It narrows what a court may hear, on separation of powers grounds the text states itself."
         }
@@ -7319,8 +7177,6 @@
       "issues": [
         {
           "issueKey": "judicial_check",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text grants a right of appeal, and adjusts Supreme Court and Court of Appeals jurisdiction, when a trial court issues an injunctive order restraining enforcement of a state law or any part of one. It puts a single judge's injunction against a statute automatically in front of an appellate court, which is a check on that injunction power."
         }
@@ -7411,8 +7267,6 @@
       "issues": [
         {
           "issueKey": "healthcare",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Second substitute text widens the insurance code definition of a diagnosis of autism spectrum disorder to include assessments, evaluations and tests performed by additional licensed professionals, so a diagnosis from those professionals triggers coverage. It is one definition, but it decides whether a family's assessment is covered at all."
         }
@@ -7473,8 +7327,6 @@
       "issues": [
         {
           "issueKey": "privacy_rights",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Introduced text provides that when a voter whose registration record is classified as private signs a petition, that voter's name, address and other petition information may be publicly disclosed to the same extent as any other signer, with a warning printed on the petition. The private classification stops protecting the voter at the moment of signing, which is a subtraction from personal data protection."
         }
@@ -7535,15 +7387,11 @@
       "issues": [
         {
           "issueKey": "lower_taxes",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Introduced text imposes a separate, higher income tax rate on individual, estate and trust income above one million dollars, indexed for inflation. A new top rate is a tax increase on the face of the statute, so a yea runs against this key."
         },
         {
           "issueKey": "tax_middle_class",
-          "weight": 45,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "A distinct provision of the same bill makes the state earned income tax credit refundable, which puts money in the hands of low and moderate wage households rather than only zeroing their liability. That is a separate operative change from the millionaire rate and earns its own key."
         }
@@ -7622,8 +7470,6 @@
       "issues": [
         {
           "issueKey": "religious_liberty",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text designates days and periods of special religious significance as state holy days, makes Easter Sunday a legal holiday, and provides that a state employee may use a personal preference day to observe a state holy day. The state is recognizing religious observance and making room for it in public employment."
         }
@@ -7714,8 +7560,6 @@
       "issues": [
         {
           "issueKey": "child_care",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Introduced text creates the Child Care Center Business Management Certificate Program at Utah State University to teach students licensing requirements and management skills for becoming a regulated provider and running a child care center, with reporting to legislative committees. It grows the provider pipeline, which is a supply measure, though one step removed from a care slot."
         }
@@ -7806,8 +7650,6 @@
       "issues": [
         {
           "issueKey": "healthcare",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text requires health insurers to give the Department of Insurance, patients, and health care providers information about preauthorization, with a repeal date attached. Making preauthorization rules visible to the patient and the provider who must satisfy them eases access to covered care, narrowly."
         }
@@ -7880,8 +7722,6 @@
       "issues": [
         {
           "issueKey": "judicial_check",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text moves selection of the chief justice of the Utah Supreme Court from the court's own membership to appointment by the governor, subject to the advice and consent of the Senate, and reworks interim chief justice provisions. Control of the court's internal leadership passes to the political branches."
         }
@@ -8025,8 +7865,6 @@
       "issues": [
         {
           "issueKey": "water",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Introduced text imposes water wise landscaping requirements on state government facilities, defining lawn or turf and functional turf so that nonfunctional turf is limited while golf courses, parks, athletic fields and sod farms are excluded. Restricting nonfunctional turf on state property is a conservation requirement on the state's own water use."
         }
@@ -8093,8 +7931,6 @@
       "issues": [
         {
           "issueKey": "econ_corp_account",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Introduced text extends the period in which a borrower may rescind a deferred deposit loan and requires the lender to give a notice of default in the language the loan was transacted in, with an English version available on request. These are consumer protections imposed on payday lenders, narrow in scope but pointed at the lender rather than the borrower."
         }
@@ -8173,8 +8009,6 @@
       "issues": [
         {
           "issueKey": "econ_smallbiz",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text restructures cosmetology license classifications and qualifications and establishes approved apprenticeship standards, so an individual may qualify for licensure through a supervised apprenticeship instead of only through school hours, and exempts a registered apprentice from needing a license while training. It opens a cheaper route into a licensed trade."
         }

@@ -4,7 +4,6 @@
   "jurisdiction": "WY",
   "sourceHome": "https://wyoleg.gov/",
   "basis": "Official long title (billTitle) from the Wyoming Legislative Service Office feed, checked against the bill digest PDF on wyoleg.gov (digestUrl). Outcome lines come from the digest.",
-  "_weights": "0-100, same scale as db/vr-utah-bills.json. Weight is how squarely the bill is ABOUT the issue. It is not a score. Like every curated mapping, the scorer counts each mapping as one unit (stance-helpers.js EVERY CURATED MAPPING IS EQUAL); weight is kept for review.",
   "_admission": "Applied in code (wyStateRecordFrom), not here: (1) recorded floor roll calls only, from db/wy-legislature-votes.json — no voice votes or unanimous consent, which leave no per-member record; (2) ONE counting vote per bill per chamber: that chamber's last '3rd Reading' roll call (amendments, Committee of the Whole, concurrence and veto overrides stay on the record as history and do not count); (3) a chamber's vote is skipped when the losing side is under 10% of yes+no (Utah's near-unanimity rule); (4) only a member's own Yes or No counts — Excused, Absent and Conflict carry no share; (5) names come only from the official file's one-member-one-profile match; unmatched names are never guessed.",
   "bills": [
     {
@@ -17,8 +16,6 @@
       "issues": [
         {
           "issueKey": "pro_life",
-          "weight": 85,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill requires surgical abortion facilities to be licensed, adds criminal penalties for violations and sets civil liability for damages from abortions. Each provision adds a legal limit on providing abortions, so a yes is a vote for more abortion restrictions."
         }
@@ -34,8 +31,6 @@
       "issues": [
         {
           "issueKey": "pro_life",
-          "weight": 85,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill requires an ultrasound before a chemical (pill) abortion, with verification rules and penalties. It adds a step and a penalty before an abortion can happen, so a yes is a vote for more abortion restrictions."
         }
@@ -51,8 +46,6 @@
       "issues": [
         {
           "issueKey": "pro_life",
-          "weight": 95,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The Human Heartbeat Act prohibits procedures that end a pregnancy once a heartbeat is detectable, with listed exceptions and penalties. Banning most abortions after that point is the bill's whole subject, so a yes is a vote for abortion restrictions."
         }
@@ -68,8 +61,6 @@
       "issues": [
         {
           "issueKey": "pro_life",
-          "weight": 75,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill requires informed-consent notices before an abortion, allows civil actions and sets remedies. It adds a required step and a way to sue before an abortion, so a yes is a vote for more abortion restrictions."
         }
@@ -85,10 +76,8 @@
       "issues": [
         {
           "issueKey": "pro_life",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
-          "rationale": "The bill bars the state and local governments from adopting laws, rules or policies that target pregnancy centers for oversight because the centers oppose abortion. It protects groups that counsel against abortion, so a yes is a vote on the pro-life side. Weighted lower because it does not itself limit abortion."
+          "rationale": "The bill bars the state and local governments from adopting laws, rules or policies that target pregnancy centers for oversight because the centers oppose abortion. It protects groups that counsel against abortion, so a yes is a vote on the pro-life side. It does not itself limit abortion."
         }
       ]
     },
@@ -102,8 +91,6 @@
       "issues": [
         {
           "issueKey": "gun_rights",
-          "weight": 90,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill repeals Wyoming's gun-free zones, allows concealed carry in places that banned it, makes it an offense to bar entry to someone lawfully carrying, and says only the Legislature may regulate firearms. Every provision widens where people may carry, so a yes is a vote to expand gun rights."
         }
@@ -119,8 +106,6 @@
       "issues": [
         {
           "issueKey": "border_security",
-          "weight": 85,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill bans immigration sanctuary policies by cities, towns, counties and the state, bans sanctuary designations and creates a new felony. Requiring local cooperation on immigration enforcement is its subject, so a yes is a vote for stronger enforcement."
         }
@@ -136,8 +121,6 @@
       "issues": [
         {
           "issueKey": "border_security",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill makes driver's licenses and driving cards issued by other states to people in the country without legal status invalid in Wyoming, with a penalty. It narrows what people without legal status may do, so a yes is a vote for stricter immigration enforcement."
         }
@@ -153,8 +136,6 @@
       "issues": [
         {
           "issueKey": "voter_id",
-          "weight": 85,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill requires voter ID to include a photo and removes Medicaid and Medicare cards from the accepted list. A stricter photo ID rule is the whole bill, so a yes is a vote for tighter voter ID."
         }
@@ -170,8 +151,6 @@
       "issues": [
         {
           "issueKey": "voter_id",
-          "weight": 75,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill removes school ID cards from the IDs accepted to vote in person. Fewer accepted IDs is a stricter voter ID rule, so a yes is a vote for tighter voter ID."
         }
@@ -187,8 +166,6 @@
       "issues": [
         {
           "issueKey": "election_security",
-          "weight": 85,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill requires proof of U.S. citizenship to register to vote and defines what counts as proof. Checking eligibility before registration is what this key names, so a yes is a vote for that safeguard."
         }
@@ -204,8 +181,6 @@
       "issues": [
         {
           "issueKey": "election_security",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill bans ballot drop boxes, as specified. Supporters call drop boxes a chain-of-custody risk, so a yes is a vote for tighter rules on how ballots are delivered."
         }
@@ -221,8 +196,6 @@
       "issues": [
         {
           "issueKey": "election_security",
-          "weight": 75,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill bars a person from delivering other voters' ballots to the county clerk, with exceptions and a penalty, and says such ballots are not counted as specified. Limiting who may handle ballots is its subject, so a yes is a vote for tighter ballot-handling rules."
         }
@@ -238,8 +211,6 @@
       "issues": [
         {
           "issueKey": "end_dei",
-          "weight": 90,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill generally prohibits diversity, equity and inclusion efforts and mandates by state agencies and public colleges, and ties spending of appropriated funds to that. Ending DEI programs is the bill's subject, so a yes is a vote to end them."
         }
@@ -255,8 +226,6 @@
       "issues": [
         {
           "issueKey": "end_dei",
-          "weight": 90,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill prohibits government entities from running any diversity, equity or inclusion program, activity or policy and bans required attendance at certain trainings. Ending DEI programs is the bill's subject, so a yes is a vote to end them."
         }
@@ -272,8 +241,6 @@
       "issues": [
         {
           "issueKey": "lgbtq_rights",
-          "weight": 75,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "The bill defines biological sex for state law, lets the law separate accommodations for males and females and requires records to list sex at birth. It removes gender identity as a basis in state law, so a yes is a vote against expanding transgender recognition. Same reading PolitiDex uses for Utah's H.B. 257 (2024)."
         }
@@ -289,8 +256,6 @@
       "issues": [
         {
           "issueKey": "lgbtq_rights",
-          "weight": 80,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "The bill sets rules for using sex-designated restrooms, showers, sleeping quarters and locker rooms in public facilities, with complaints and lawsuits. Limiting transgender people's access to these spaces is the operative subject, so a yes is a vote to restrict it. Same reading PolitiDex uses for Utah's H.B. 257 (2024)."
         }
@@ -306,8 +271,6 @@
       "issues": [
         {
           "issueKey": "lgbtq_rights",
-          "weight": 80,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "The bill requires public school students to use restrooms, changing rooms and sleeping quarters that match their sex at birth, with reasonable accommodations. Limiting transgender students' access to these spaces is the operative subject, so a yes is a vote to restrict it."
         }
@@ -323,8 +286,6 @@
       "issues": [
         {
           "issueKey": "lgbtq_rights",
-          "weight": 75,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "The bill requires University of Wyoming and community college athletes to compete based on biological sex. It bars transgender athletes from teams that match their gender identity, so a yes is a vote to restrict that participation."
         }
@@ -340,8 +301,6 @@
       "issues": [
         {
           "issueKey": "school_choice",
-          "weight": 90,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill renames and rewrites the education savings account program as the Steamboat Legacy Scholarship, raises the maximum award and changes who is eligible. Public money that families can spend on private schooling is what this key names, and the bill grows it, so a yes is a vote for school choice."
         }
@@ -357,8 +316,6 @@
       "issues": [
         {
           "issueKey": "school_choice",
-          "weight": 80,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill removes the cap on how many charter schools the state charter authorizing board may approve. More room for charter schools is more school choice, so a yes is a vote for it."
         }
@@ -374,8 +331,6 @@
       "issues": [
         {
           "issueKey": "prop_tax",
-          "weight": 90,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill creates a homeowner property tax exemption. Lowering homeowners' property tax is the bill's subject, so a yes is a vote for property tax relief."
         }
@@ -391,8 +346,6 @@
       "issues": [
         {
           "issueKey": "prop_tax",
-          "weight": 85,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill creates a homeowner property tax exemption for 2025 and 2026, with a sunset date and appropriations. Lowering homeowners' property tax is the bill's subject, so a yes is a vote for property tax relief."
         }
@@ -408,8 +361,6 @@
       "issues": [
         {
           "issueKey": "lower_taxes",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill creates a business property tax exemption, as specified. It lowers a tax businesses pay, so a yes is a vote to cut business taxes."
         }
@@ -425,8 +376,6 @@
       "issues": [
         {
           "issueKey": "foreign_farmland_ownership",
-          "weight": 85,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill restricts ownership of land and other interests in Wyoming by foreign adversaries, with enforcement and a civil penalty. Limiting adversary-linked land ownership is what this key names, so a yes is a vote for those limits."
         }
@@ -442,8 +391,6 @@
       "issues": [
         {
           "issueKey": "property_rights",
-          "weight": 80,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill limits the use of eminent domain (taking private land) for energy collector systems, sets compensation standards and requires notice. Narrowing when land can be taken from owners is a property-rights protection, so a yes is a vote for it."
         }
@@ -459,8 +406,6 @@
       "issues": [
         {
           "issueKey": "property_rights",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill repeals a provision that stops landowners from objecting to an annexation when part of the area borders the city or town. It gives landowners back a way to object to having their land annexed, so a yes is a vote for landowners' say over their property."
         }
@@ -476,8 +421,6 @@
       "issues": [
         {
           "issueKey": "permitting_reform",
-          "weight": 85,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The Fast Track Permits Act requires local governments to meet deadlines when reviewing land use requests that fit the property's zoning, with notice rules and penalties. Faster permit reviews is what this key names, so a yes is a vote for it."
         }
@@ -493,8 +436,6 @@
       "issues": [
         {
           "issueKey": "edu_parental",
-          "weight": 80,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill sets procedures for schools to notify parents about information on their children, requires parent permission before DEI instruction and bars schools from requiring staff and students to use pronouns that do not match a student's biological sex. Each provision adds parental notice or consent in schools, so a yes is a vote for parental rights in schools."
         }
@@ -510,10 +451,8 @@
       "issues": [
         {
           "issueKey": "edu_parental",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
-          "rationale": "The bill sets requirements for county and school libraries on minors' access to sexually explicit materials, with a cause of action and penalties. It gives parents and the law more control over what minors can check out, so a yes is a vote on the parental-rights side. Weighted lower because it also covers public libraries, not only schools."
+          "rationale": "The bill sets requirements for county and school libraries on minors' access to sexually explicit materials, with a cause of action and penalties. It gives parents and the law more control over what minors can check out, so a yes is a vote on the parental-rights side. It also covers public libraries, not only schools."
         }
       ]
     },
@@ -527,8 +466,6 @@
       "issues": [
         {
           "issueKey": "union_rights",
-          "weight": 80,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "The bill bars public employers from automatically deducting union dues and assessments from paychecks, with penalties. It makes it harder for public-sector unions to collect dues, so a yes is a vote against union bargaining power."
         }
@@ -544,8 +481,6 @@
       "issues": [
         {
           "issueKey": "econ_workers",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill makes contract clauses that bar workers from going to a competitor (non-competes) void, with exceptions and special rules for doctors. It lets workers change jobs more freely, so a yes is a vote for that worker protection."
         }
@@ -561,8 +496,6 @@
       "issues": [
         {
           "issueKey": "medical_freedom",
-          "weight": 85,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill bans discrimination based on a person's vaccination, mask or medical testing status, and lets people sue. Personal choice over vaccines and mandates is what this key names, so a yes is a vote for it."
         }
@@ -578,8 +511,6 @@
       "issues": [
         {
           "issueKey": "health_mental",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill expands court-supervised treatment programs to include mental health treatment and lets them accept people from anywhere in the state. It widens access to mental health and addiction treatment through the courts, so a yes is a vote for that."
         }
@@ -595,8 +526,6 @@
       "issues": [
         {
           "issueKey": "health_mental",
-          "weight": 75,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill creates a loan repayment program for veterans who provide mental health services to other veterans in Wyoming, with an appropriation. It pays to add mental health providers, so a yes is a vote for mental health services."
         }

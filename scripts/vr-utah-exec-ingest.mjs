@@ -340,7 +340,6 @@ function verify() {
     for (const i of b.issues || []) {
       if (!ISSUE_KEYS.has(i.issueKey)) problems.push(`${b.bill}: ${i.issueKey} is not a shipped issue key`);
       if (!MEANINGS.has(i.supportMeaning)) problems.push(`${b.bill}: bad supportMeaning ${i.supportMeaning}`);
-      if (!(i.weight > 0 && i.weight <= 100)) problems.push(`${b.bill}: weight out of range`);
       if (!String(i.rationale || "").trim()) problems.push(`${b.bill}: ${i.issueKey} has no rationale`);
     }
   }
@@ -482,9 +481,9 @@ function sqlDraft() {
       for (const i of dec.issues || []) {
         L.push("  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues");
         L.push(`                  WHERE measure_id = m_id AND issue_key = ${q(i.issueKey)}) THEN`);
-        L.push("    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary,");
+        L.push("    INSERT INTO vr_measure_issues (measure_id, issue_key,");
         L.push("      support_meaning, rationale, source_url)");
-        L.push(`    VALUES (m_id, ${q(i.issueKey)}, ${i.weight}, ${i.isPrimary ? "true" : "false"},`);
+        L.push(`    VALUES (m_id, ${q(i.issueKey)},`);
         L.push(`      ${q(i.supportMeaning)}, ${q(i.rationale)}, ${q(dec.textUrl || dec.sourceUrl)});`);
         L.push("  END IF;");
       }
