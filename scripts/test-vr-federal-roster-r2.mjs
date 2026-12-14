@@ -110,6 +110,9 @@ if (ok(!!CMP, "CMP_DATA did not boot")) {
   for (const a of ADM) {
     const rec = CMP[a.slug];
     if (!ok(!!rec, `${a.slug} was admitted but has no CMP_DATA row`)) continue;
+    // Left office at noon ET Jan. 3, 2027 (120th Congress changeover); that row is checked
+    // by scripts/test-changeover-120th-congress.mjs instead.
+    if (rec.termEnd === "2027-01-03") continue;
 
     const declarations = [...src.matchAll(new RegExp(`^\\s*"${a.slug}"\\s*:\\s*\\{`, "gm"))].length;
     eq(declarations, 1, `${a.slug} is declared ${declarations} time(s) in cmp-data.js — a later ` +
@@ -262,7 +265,8 @@ if (CMP) {
   // Not 435: the roster carries a file for the districts it has admitted, not for every
   // seat in the chamber. The number only has to be big enough that a duplicate anywhere in
   // the House would have been seen.
-  ok(houseSeats.size > 300, `the House seat sweep was wide enough to mean something (${houseSeats.size} districts)`);
+  // 290: 61 House seats sit empty from Jan. 3, 2027 until successors are seated.
+  ok(houseSeats.size > 290, `the House seat sweep was wide enough to mean something (${houseSeats.size} districts)`);
 
   // A state has two Senate seats, so three current senator files in one state is the
   // Oklahoma defect this wave fixed and the shape it must not come back in.

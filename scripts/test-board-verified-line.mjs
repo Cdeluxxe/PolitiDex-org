@@ -140,7 +140,8 @@ for (const [own, other] of [["ut-statehouse-29", "ut-statehouse-16"], ["ut-gov",
 // row for the next seat in the list (and for a Utah seat) leaves it locked.
 {
   const ALL = Object.entries(COMPOSER_SEATS).map(([k, a]) => ({ k, a }));
-  ok(ALL.length >= 2500, `every existing board is a composer seat (${ALL.length})`);
+  // 72 boards closed on Jan. 3, 2027 (120th Congress changeover: seats empty until successors are seated).
+  ok(ALL.length >= 2440, `every existing board is a composer seat (${ALL.length})`);
   const bad = [];
   for (let i = 0; i < ALL.length; i++) {
     const b = ALL[i], next = ALL[(i + 1) % ALL.length];
@@ -234,9 +235,11 @@ section("4 · generated and statewide boards carry the composer and poll hosts")
   const DB = R("district-board.js"), DP = R("district-poll.js");
   ok(!/composer: false/.test(DB), "no board row is composer: false");
   const MIG = R("netlify/database/migrations/20261203000000_dd_districts_every_existing_board_seat.sql");
+  const CLOSED_120 = new Set(["al-us-senate-tommy_tuberville","az-house-1","az-house-5","ca-house-11","ca-house-26","ca-house-48","co-house-1","ct-house-1","fl-house-11","fl-house-16","fl-house-19","fl-house-2","fl-house-24","fl-house-7","ga-house-1","ga-house-11","ia-house-4","ia-us-senate-ernst","il-house-2","il-house-4","il-house-7","il-house-8","il-house-9","il-us-senate-durbin","ky-us-senate-mcconnell","la-house-6","la-us-senate-cassidy","ma-house-6","md-house-5","me-house-2","mi-house-10","mi-house-11","mi-house-13","mi-us-senate-peters","mn-house-2","mn-us-senate-tina_smith","mo-house-6","mt-house-1","mt-us-senate-daines","nc-house-11","nc-us-senate-tillis","ne-house-2","nh-us-senate-shaheen","nj-house-12","nv-house-2","ny-house-10","ny-house-12","ny-house-13","ny-house-21","ny-house-7","pa-house-3","sc-house-1","sc-house-5","sd-house-1","tn-house-5","tn-house-6","tn-house-9","tx-house-10","tx-house-19","tx-house-2","tx-house-21","tx-house-22","tx-house-30","tx-house-32","tx-house-33","tx-house-37","tx-house-38","tx-house-8","tx-house-9","tx-us-senate-john_cornyn","wa-house-4","wi-house-7"]);
   const gaps = [];
   for (const k of was) {
     const a = COMPOSER_SEATS[k];
+    if (!a && CLOSED_120.has(k)) continue; // closed Jan. 3, 2027 (120th Congress changeover)
     if (!a) { gaps.push(`${k}: not a composer seat`); continue; }
     if (!COMPOSER.includes(`'${a}': 1,`) || !DP.includes(`'${a}': 1,`)) gaps.push(`${a}: client lists`);
     if (!R(`district-${a}.html`).includes(`<div id="pdx-district-composer" data-pdxdc-seat="${a}" data-pdxdc-state="locked">`)) gaps.push(`${a}: host`);
