@@ -5,7 +5,8 @@
 //   2  db/raw-ingest-pool-expansion-2026-11.json keeps Britt's five issue keys, now under the corrected
 //      /media/press-releases/ address (the stance cards still cite the old /news address)
 //   3  both builders agree with the committed files (--check)
-//   4  no scoring, Evidence Locker or ground-truth file is touched by this check
+//   4  a former senator whose current title is not "Former U.S. Senator" (Mullin) keeps only their own senate.gov pages
+//   5  no scoring, Evidence Locker or ground-truth file is touched by this check
 // node scripts/test-raw-ingest-keep-cited.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -39,6 +40,25 @@ ok(!!R.recognizeOfficial("https://www.lgraham.senate.gov", R.identityOf("graham"
 ok(!!R.recognizeOfficial("https://hern.house.gov/press/", R.identityOf("kevin_hern", SHARE.kevin_hern)), "resolver: a member listed in the other chamber keeps their own house.gov host");
 ok(!R.recognizeOfficial("https://hern.house.gov/press/", R.identityOf("x", { n: "Kevin Hern", o: "U.S. House Candidate (OK-1)", s: "Oklahoma" })), "resolver: a candidate (never seated) is not given a member-office host");
 ok(!R.recognizeOfficial("https://hern.house.gov/press/", R.identityOf("x", { n: "Pat Smith", o: "U.S. Senator", s: "Oklahoma" })), "resolver: a different surname never ties to the host");
+
+// A former senator whose roster title is no longer "Former U.S. Senator" (Mullin: "Secretary of Homeland Security")
+// keeps their OWN senate.gov office pages, because the Congress member roster lists them as a senator.
+const MEMBERS = J("db/vr-member-map.json").members;
+const ALIASES = J("db/share-index.json").personAliases || {};
+const served = (pid) => R.withServedSenate(R.identityOf(pid, SHARE[pid]), MEMBERS, ALIASES);
+ok(SHARE.mullin?.o === "Secretary of Homeland Security", "roster: mullin is listed as Secretary of Homeland Security");
+ok(served("mullin").servedSenate === true, "resolver: the member roster lists mullin as a senator");
+for (const u of ["https://www.mullin.senate.gov/press-releases/", "https://www.mullin.senate.gov/about/issues/border-security/"]) {
+  ok(!!R.recognizeOfficial(u, served("mullin")), `resolver: mullin keeps ${u}`);
+  ok(urls("mullin").includes(u), `cited: mullin keeps ${u}`);
+}
+ok(!R.recognizeOfficial("https://www.lgraham.senate.gov", served("mullin")), "resolver: mullin is not given another senator's senate.gov host");
+ok(!R.recognizeOfficial("https://www.mullin.senate.gov/press-releases/", served("someone_else")), "resolver: another roster row is not given mullin's senate.gov host");
+ok(!served("kevin_mullin").servedSenate, "resolver: kevin_mullin (House) is not marked as having served in the Senate");
+ok(!R.recognizeOfficial("https://www.mullin.senate.gov/press-releases/", R.identityOf("mullin", SHARE.mullin)), "resolver: without the member-roster signal the cabinet title alone gives no senate.gov host");
+ok(!R.recognizeOfficial("https://waltz.house.gov/issues/issue/?IssueID=14901", served("mike_waltz")), "resolver: a former House member with a new title is not given a house.gov host by this rule");
+ok(!R.withServedSenate(R.identityOf("x", { n: "Markwayne Mullin", o: "U.S. Senate Candidate", s: "Oklahoma" }), MEMBERS, ALIASES).servedSenate, "resolver: a different roster id is never marked as having served in the Senate");
+ok(!!R.recognizeOfficial("https://www.lgraham.senate.gov", served("graham")), "resolver: graham (Former U.S. Senator) still keeps his own senate.gov host");
 
 for (const g of ["build-raw-ingest-official-cited-2026-11.mjs", "build-raw-ingest-pool-expansion-2026-11.mjs"]) {
   let out = "";
