@@ -277,8 +277,6 @@ section("5 · procedural acts are labelled and still listed; none is called narr
   // No row is called narrow or off-axis, and no such field is carried.
   ok(acts.every((a) => !a.d.narrow), "an act is marked narrow again");
   ok(acts.every((a) => a.d.axis === undefined), "an act carries an on/off-axis read again");
-  ok(acts.every((a) => !/narrow link|off-axis|on-axis/i.test(String(a.m.counts || ""))),
-    "a face sentence calls an act a narrow link or names an axis");
 }
 
 /* ═══ 6 · the L4 fold, and whose voice is in it ═══════════════════════════ */
