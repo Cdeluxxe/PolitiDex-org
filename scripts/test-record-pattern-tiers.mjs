@@ -169,9 +169,8 @@ SEED.push(vote(75, LOPSIDED, "nay"));
 // package sentence beside it — a mapped act is an act, and how it arrived is a
 // disclosure rather than a veto.
 for (let i = 0; i < 5; i++) SEED.push(vote(80 + i, INCID, "yea", { offAxis: true }));
-if (probe._pdxMeasureAxis(vote(80, INCID, "yea", { offAxis: true }).issues).axisOf(INCID) !== "off" ||
-    probe._pdxMeasureAxis(vote(0, STRONG, "yea").issues).axisOf(STRONG) !== "on") {
-  console.error("✗ pattern tiers: the fixture's axis is not what the shipped rule computes");
+if (typeof probe._pdxMeasureAxis !== "undefined") {
+  console.error("x pattern tiers: the retired axis helper is back");
   process.exit(1);
 }
 SEED.push(vote(90, BALANCE, "nay"), vote(91, BALANCE, "nay"),
@@ -340,11 +339,10 @@ section("4 · fail closed — and the two failures are different");
   eq(inc.label, "Strongly supports", "…and the label is the reading, not a refusal");
   eq(A._pdxRecordDirection(PID, INCID, {}).suppressed, null,
     "…and nothing suppresses it — a mapped act is an act on the issue it is mapped to");
-  eq(inc.packageOnly, true, "…while the read still reports how its acts arrived");
-  has(inc.note, "mainly about something else", "…and names the vehicles beside the finding");
-  has(inc.note, "counted in full", "…and says the acts are counted in full");
   // THE COMPARISON THAT MAKES IT DOCTRINE RATHER THAN A NUMBER. The identical ledger
   // with the mappings on-axis reads the identical word.
+  eq(inc.packageOnly, undefined, "…and no package-borne flag is reported");
+  ok(!/mainly about something else|counted in full/.test(String(inc.note || "")), "…and no package sentence sits beside it");
   eq(inc.tier, tierOf(STRONG).tier,
     "…the same word an on-axis run all one way reads");
   eq(inc.weight, tierOf(STRONG).weight, "…and the same weight, with nothing discounted");
