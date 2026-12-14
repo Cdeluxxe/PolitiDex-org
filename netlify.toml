@@ -2910,20 +2910,6 @@
   to = "/district-al-us-senate-britt.html"
   status = 200
 
-# U.S. Senate - Tommy Tuberville — tommy_tuberville
-[[redirects]]
-  from = "/district/al-us-senate-tommy_tuberville"
-  to = "/district-al-us-senate-tommy_tuberville.html"
-  status = 200
-[[redirects]]
-  from = "/district/al-us-senate-tommy_tuberville/"
-  to = "/district-al-us-senate-tommy_tuberville.html"
-  status = 200
-[[redirects]]
-  from = "/district/al-us-senate-tommy_tuberville.html"
-  to = "/district-al-us-senate-tommy_tuberville.html"
-  status = 200
-
 # Alaska's At-Large Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ak-cd-1"
@@ -2966,20 +2952,6 @@
   to = "/district-ak-us-senate-dan_sullivan.html"
   status = 200
 
-# Arizona's 1st Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/az-cd-1"
-  to = "/district-az-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/az-cd-1/"
-  to = "/district-az-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/az-cd-1.html"
-  to = "/district-az-cd-1.html"
-  status = 200
-
 # Arizona's 2nd Congressional District — U.S. House join
 [[redirects]]
   from = "/district/az-cd-2"
@@ -3020,20 +2992,6 @@
 [[redirects]]
   from = "/district/az-cd-4.html"
   to = "/district-az-cd-4.html"
-  status = 200
-
-# Arizona's 5th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/az-cd-5"
-  to = "/district-az-cd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/az-cd-5/"
-  to = "/district-az-cd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/az-cd-5.html"
-  to = "/district-az-cd-5.html"
   status = 200
 
 # Arizona's 6th Congressional District — U.S. House join
@@ -3372,20 +3330,6 @@
   to = "/district-ca-cd-10.html"
   status = 200
 
-# California's 11th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ca-cd-11"
-  to = "/district-ca-cd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/ca-cd-11/"
-  to = "/district-ca-cd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/ca-cd-11.html"
-  to = "/district-ca-cd-11.html"
-  status = 200
-
 # California's 12th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ca-cd-12"
@@ -3608,20 +3552,6 @@
 [[redirects]]
   from = "/district/ca-cd-25.html"
   to = "/district-ca-cd-25.html"
-  status = 200
-
-# California's 26th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ca-cd-26"
-  to = "/district-ca-cd-26.html"
-  status = 200
-[[redirects]]
-  from = "/district/ca-cd-26/"
-  to = "/district-ca-cd-26.html"
-  status = 200
-[[redirects]]
-  from = "/district/ca-cd-26.html"
-  to = "/district-ca-cd-26.html"
   status = 200
 
 # California's 27th Congressional District — U.S. House join
@@ -3974,20 +3904,6 @@
   to = "/district-ca-cd-47.html"
   status = 200
 
-# California's 48th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ca-cd-48"
-  to = "/district-ca-cd-48.html"
-  status = 200
-[[redirects]]
-  from = "/district/ca-cd-48/"
-  to = "/district-ca-cd-48.html"
-  status = 200
-[[redirects]]
-  from = "/district/ca-cd-48.html"
-  to = "/district-ca-cd-48.html"
-  status = 200
-
 # California's 49th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ca-cd-49"
@@ -4070,20 +3986,6 @@
 [[redirects]]
   from = "/district/ca-us-senate-padilla.html"
   to = "/district-ca-us-senate-padilla.html"
-  status = 200
-
-# Colorado's 1st Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/co-cd-1"
-  to = "/district-co-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/co-cd-1/"
-  to = "/district-co-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/co-cd-1.html"
-  to = "/district-co-cd-1.html"
   status = 200
 
 # Colorado's 2nd Congressional District — U.S. House join
@@ -4210,20 +4112,6 @@
 [[redirects]]
   from = "/district/co-us-senate-hickenlooper.html"
   to = "/district-co-us-senate-hickenlooper.html"
-  status = 200
-
-# Connecticut's 1st Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ct-cd-1"
-  to = "/district-ct-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/ct-cd-1/"
-  to = "/district-ct-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/ct-cd-1.html"
-  to = "/district-ct-cd-1.html"
   status = 200
 
 # Connecticut's 2nd Congressional District — U.S. House join
@@ -4408,20 +4296,6 @@
   to = "/district-fl-cd-1.html"
   status = 200
 
-# Florida's 2nd Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/fl-cd-2"
-  to = "/district-fl-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-2/"
-  to = "/district-fl-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-2.html"
-  to = "/district-fl-cd-2.html"
-  status = 200
-
 # Florida's 3rd Congressional District — U.S. House join
 [[redirects]]
   from = "/district/fl-cd-3"
@@ -4478,20 +4352,6 @@
   to = "/district-fl-cd-6.html"
   status = 200
 
-# Florida's 7th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/fl-cd-7"
-  to = "/district-fl-cd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-7/"
-  to = "/district-fl-cd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-7.html"
-  to = "/district-fl-cd-7.html"
-  status = 200
-
 # Florida's 8th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/fl-cd-8"
@@ -4546,20 +4406,6 @@
 [[redirects]]
   from = "/district/fl-house-10.html"
   to = "/district-fl-cd-10.html"
-  status = 200
-
-# Florida's 11th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/fl-cd-11"
-  to = "/district-fl-cd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-11/"
-  to = "/district-fl-cd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-11.html"
-  to = "/district-fl-cd-11.html"
   status = 200
 
 # Florida's 12th Congressional District — U.S. House join
@@ -4632,20 +4478,6 @@
   to = "/district-fl-cd-15.html"
   status = 200
 
-# Florida's 16th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/fl-cd-16"
-  to = "/district-fl-cd-16.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-16/"
-  to = "/district-fl-cd-16.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-16.html"
-  to = "/district-fl-cd-16.html"
-  status = 200
-
 # Florida's 17th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/fl-cd-17"
@@ -4672,34 +4504,6 @@
 [[redirects]]
   from = "/district/fl-cd-18.html"
   to = "/district-fl-cd-18.html"
-  status = 200
-
-# Florida's 19th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/fl-cd-19"
-  to = "/district-fl-cd-19.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-19/"
-  to = "/district-fl-cd-19.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-19.html"
-  to = "/district-fl-cd-19.html"
-  status = 200
-
-# Florida's 19th Congressional District — seat-key path
-[[redirects]]
-  from = "/district/fl-house-19"
-  to = "/district-fl-cd-19.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-house-19/"
-  to = "/district-fl-cd-19.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-house-19.html"
-  to = "/district-fl-cd-19.html"
   status = 200
 
 # Florida's 21st Congressional District — U.S. House join
@@ -4756,20 +4560,6 @@
 [[redirects]]
   from = "/district/fl-cd-23.html"
   to = "/district-fl-cd-23.html"
-  status = 200
-
-# Florida's 24th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/fl-cd-24"
-  to = "/district-fl-cd-24.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-24/"
-  to = "/district-fl-cd-24.html"
-  status = 200
-[[redirects]]
-  from = "/district/fl-cd-24.html"
-  to = "/district-fl-cd-24.html"
   status = 200
 
 # Florida's 25th Congressional District — U.S. House join
@@ -4854,20 +4644,6 @@
 [[redirects]]
   from = "/district/fl-us-senate-rick_scott.html"
   to = "/district-fl-us-senate-rick_scott.html"
-  status = 200
-
-# Georgia's 1st Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ga-cd-1"
-  to = "/district-ga-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/ga-cd-1/"
-  to = "/district-ga-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/ga-cd-1.html"
-  to = "/district-ga-cd-1.html"
   status = 200
 
 # Georgia's 2nd Congressional District — U.S. House join
@@ -4994,20 +4770,6 @@
 [[redirects]]
   from = "/district/ga-cd-10.html"
   to = "/district-ga-cd-10.html"
-  status = 200
-
-# Georgia's 11th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ga-cd-11"
-  to = "/district-ga-cd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/ga-cd-11/"
-  to = "/district-ga-cd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/ga-cd-11.html"
-  to = "/district-ga-cd-11.html"
   status = 200
 
 # Georgia's 12th Congressional District — U.S. House join
@@ -5192,20 +4954,6 @@
   to = "/district-il-cd-1.html"
   status = 200
 
-# Illinois's 2nd Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/il-cd-2"
-  to = "/district-il-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-cd-2/"
-  to = "/district-il-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-cd-2.html"
-  to = "/district-il-cd-2.html"
-  status = 200
-
 # Illinois's 3rd Congressional District — U.S. House join
 [[redirects]]
   from = "/district/il-cd-3"
@@ -5234,20 +4982,6 @@
   to = "/district-il-cd-3.html"
   status = 200
 
-# Illinois's 4th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/il-cd-4"
-  to = "/district-il-cd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-cd-4/"
-  to = "/district-il-cd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-cd-4.html"
-  to = "/district-il-cd-4.html"
-  status = 200
-
 # Illinois's 5th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/il-cd-5"
@@ -5274,76 +5008,6 @@
 [[redirects]]
   from = "/district/il-cd-6.html"
   to = "/district-il-cd-6.html"
-  status = 200
-
-# Illinois's 7th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/il-cd-7"
-  to = "/district-il-cd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-cd-7/"
-  to = "/district-il-cd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-cd-7.html"
-  to = "/district-il-cd-7.html"
-  status = 200
-
-# Illinois's 8th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/il-cd-8"
-  to = "/district-il-cd-8.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-cd-8/"
-  to = "/district-il-cd-8.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-cd-8.html"
-  to = "/district-il-cd-8.html"
-  status = 200
-
-# Illinois's 8th Congressional District — seat-key path
-[[redirects]]
-  from = "/district/il-house-8"
-  to = "/district-il-cd-8.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-house-8/"
-  to = "/district-il-cd-8.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-house-8.html"
-  to = "/district-il-cd-8.html"
-  status = 200
-
-# Illinois's 9th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/il-cd-9"
-  to = "/district-il-cd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-cd-9/"
-  to = "/district-il-cd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-cd-9.html"
-  to = "/district-il-cd-9.html"
-  status = 200
-
-# Illinois's 9th Congressional District — seat-key path
-[[redirects]]
-  from = "/district/il-house-9"
-  to = "/district-il-cd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-house-9/"
-  to = "/district-il-cd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-house-9.html"
-  to = "/district-il-cd-9.html"
   status = 200
 
 # Illinois's 10th Congressional District — U.S. House join
@@ -5470,20 +5134,6 @@
 [[redirects]]
   from = "/district/il-cd-17.html"
   to = "/district-il-cd-17.html"
-  status = 200
-
-# U.S. Senate - Dick Durbin — durbin
-[[redirects]]
-  from = "/district/il-us-senate-durbin"
-  to = "/district-il-us-senate-durbin.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-us-senate-durbin/"
-  to = "/district-il-us-senate-durbin.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-us-senate-durbin.html"
-  to = "/district-il-us-senate-durbin.html"
   status = 200
 
 # U.S. Senate - Tammy Duckworth — duckworth
@@ -5696,20 +5346,6 @@
   to = "/district-ia-cd-3.html"
   status = 200
 
-# Iowa's 4th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ia-cd-4"
-  to = "/district-ia-cd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/ia-cd-4/"
-  to = "/district-ia-cd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/ia-cd-4.html"
-  to = "/district-ia-cd-4.html"
-  status = 200
-
 # U.S. Senate - Chuck Grassley — grassley
 [[redirects]]
   from = "/district/ia-us-senate-grassley"
@@ -5722,20 +5358,6 @@
 [[redirects]]
   from = "/district/ia-us-senate-grassley.html"
   to = "/district-ia-us-senate-grassley.html"
-  status = 200
-
-# U.S. Senate - Joni Ernst — ernst
-[[redirects]]
-  from = "/district/ia-us-senate-ernst"
-  to = "/district-ia-us-senate-ernst.html"
-  status = 200
-[[redirects]]
-  from = "/district/ia-us-senate-ernst/"
-  to = "/district-ia-us-senate-ernst.html"
-  status = 200
-[[redirects]]
-  from = "/district/ia-us-senate-ernst.html"
-  to = "/district-ia-us-senate-ernst.html"
   status = 200
 
 # Kansas's 1st Congressional District — U.S. House join
@@ -5920,20 +5542,6 @@
   to = "/district-ky-cd-6.html"
   status = 200
 
-# U.S. Senate - Mitch McConnell — mcconnell
-[[redirects]]
-  from = "/district/ky-us-senate-mcconnell"
-  to = "/district-ky-us-senate-mcconnell.html"
-  status = 200
-[[redirects]]
-  from = "/district/ky-us-senate-mcconnell/"
-  to = "/district-ky-us-senate-mcconnell.html"
-  status = 200
-[[redirects]]
-  from = "/district/ky-us-senate-mcconnell.html"
-  to = "/district-ky-us-senate-mcconnell.html"
-  status = 200
-
 # U.S. Senate - Rand Paul — rand_paul
 [[redirects]]
   from = "/district/ky-us-senate-rand_paul"
@@ -6046,20 +5654,6 @@
   to = "/district-la-cd-5.html"
   status = 200
 
-# Louisiana's 6th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/la-cd-6"
-  to = "/district-la-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/la-cd-6/"
-  to = "/district-la-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/la-cd-6.html"
-  to = "/district-la-cd-6.html"
-  status = 200
-
 # U.S. Senate - John Kennedy — kennedy_john
 [[redirects]]
   from = "/district/la-us-senate-kennedy_john"
@@ -6074,20 +5668,6 @@
   to = "/district-la-us-senate-kennedy_john.html"
   status = 200
 
-# U.S. Senate - Bill Cassidy — cassidy
-[[redirects]]
-  from = "/district/la-us-senate-cassidy"
-  to = "/district-la-us-senate-cassidy.html"
-  status = 200
-[[redirects]]
-  from = "/district/la-us-senate-cassidy/"
-  to = "/district-la-us-senate-cassidy.html"
-  status = 200
-[[redirects]]
-  from = "/district/la-us-senate-cassidy.html"
-  to = "/district-la-us-senate-cassidy.html"
-  status = 200
-
 # Maine's 1st Congressional District — U.S. House join
 [[redirects]]
   from = "/district/me-cd-1"
@@ -6100,20 +5680,6 @@
 [[redirects]]
   from = "/district/me-cd-1.html"
   to = "/district-me-cd-1.html"
-  status = 200
-
-# Maine's 2nd Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/me-cd-2"
-  to = "/district-me-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-cd-2/"
-  to = "/district-me-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-cd-2.html"
-  to = "/district-me-cd-2.html"
   status = 200
 
 # U.S. Senate - Susan Collins — collins
@@ -6212,34 +5778,6 @@
 [[redirects]]
   from = "/district/md-cd-4.html"
   to = "/district-md-cd-4.html"
-  status = 200
-
-# Maryland's 5th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/md-cd-5"
-  to = "/district-md-cd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/md-cd-5/"
-  to = "/district-md-cd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/md-cd-5.html"
-  to = "/district-md-cd-5.html"
-  status = 200
-
-# Maryland's 5th Congressional District — seat-key path
-[[redirects]]
-  from = "/district/md-house-5"
-  to = "/district-md-cd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/md-house-5/"
-  to = "/district-md-cd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/md-house-5.html"
-  to = "/district-md-cd-5.html"
   status = 200
 
 # Maryland's 6th Congressional District — U.S. House join
@@ -6452,34 +5990,6 @@
   to = "/district-ma-cd-5.html"
   status = 200
 
-# Massachusetts's 6th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ma-cd-6"
-  to = "/district-ma-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/ma-cd-6/"
-  to = "/district-ma-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/ma-cd-6.html"
-  to = "/district-ma-cd-6.html"
-  status = 200
-
-# Massachusetts's 6th Congressional District — seat-key path
-[[redirects]]
-  from = "/district/ma-house-6"
-  to = "/district-ma-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/ma-house-6/"
-  to = "/district-ma-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/ma-house-6.html"
-  to = "/district-ma-cd-6.html"
-  status = 200
-
 # Massachusetts's 7th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ma-cd-7"
@@ -6690,34 +6200,6 @@
   to = "/district-mi-cd-9.html"
   status = 200
 
-# Michigan's 10th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/mi-cd-10"
-  to = "/district-mi-cd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-cd-10/"
-  to = "/district-mi-cd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-cd-10.html"
-  to = "/district-mi-cd-10.html"
-  status = 200
-
-# Michigan's 11th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/mi-cd-11"
-  to = "/district-mi-cd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-cd-11/"
-  to = "/district-mi-cd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-cd-11.html"
-  to = "/district-mi-cd-11.html"
-  status = 200
-
 # Michigan's 12th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/mi-cd-12"
@@ -6730,20 +6212,6 @@
 [[redirects]]
   from = "/district/mi-cd-12.html"
   to = "/district-mi-cd-12.html"
-  status = 200
-
-# Michigan's 13th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/mi-cd-13"
-  to = "/district-mi-cd-13.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-cd-13/"
-  to = "/district-mi-cd-13.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-cd-13.html"
-  to = "/district-mi-cd-13.html"
   status = 200
 
 # U.S. Senate - Elissa Slotkin — slotkin
@@ -6760,20 +6228,6 @@
   to = "/district-mi-us-senate-slotkin.html"
   status = 200
 
-# U.S. Senate - Gary Peters — peters
-[[redirects]]
-  from = "/district/mi-us-senate-peters"
-  to = "/district-mi-us-senate-peters.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-us-senate-peters/"
-  to = "/district-mi-us-senate-peters.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-us-senate-peters.html"
-  to = "/district-mi-us-senate-peters.html"
-  status = 200
-
 # Minnesota's 1st Congressional District — U.S. House join
 [[redirects]]
   from = "/district/mn-cd-1"
@@ -6786,20 +6240,6 @@
 [[redirects]]
   from = "/district/mn-cd-1.html"
   to = "/district-mn-cd-1.html"
-  status = 200
-
-# Minnesota's 2nd Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/mn-cd-2"
-  to = "/district-mn-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/mn-cd-2/"
-  to = "/district-mn-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/mn-cd-2.html"
-  to = "/district-mn-cd-2.html"
   status = 200
 
 # Minnesota's 3rd Congressional District — U.S. House join
@@ -6898,20 +6338,6 @@
 [[redirects]]
   from = "/district/mn-us-senate-klobuchar.html"
   to = "/district-mn-us-senate-klobuchar.html"
-  status = 200
-
-# U.S. Senate - Tina Smith — tina_smith
-[[redirects]]
-  from = "/district/mn-us-senate-tina_smith"
-  to = "/district-mn-us-senate-tina_smith.html"
-  status = 200
-[[redirects]]
-  from = "/district/mn-us-senate-tina_smith/"
-  to = "/district-mn-us-senate-tina_smith.html"
-  status = 200
-[[redirects]]
-  from = "/district/mn-us-senate-tina_smith.html"
-  to = "/district-mn-us-senate-tina_smith.html"
   status = 200
 
 # Mississippi's 1st Congressional District — U.S. House join
@@ -7068,34 +6494,6 @@
   to = "/district-mo-cd-5.html"
   status = 200
 
-# Missouri's 6th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/mo-cd-6"
-  to = "/district-mo-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/mo-cd-6/"
-  to = "/district-mo-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/mo-cd-6.html"
-  to = "/district-mo-cd-6.html"
-  status = 200
-
-# Missouri's 6th Congressional District — seat-key path
-[[redirects]]
-  from = "/district/mo-house-6"
-  to = "/district-mo-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/mo-house-6/"
-  to = "/district-mo-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/mo-house-6.html"
-  to = "/district-mo-cd-6.html"
-  status = 200
-
 # Missouri's 7th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/mo-cd-7"
@@ -7166,20 +6564,6 @@
   to = "/district-mo-us-senate-schmitt.html"
   status = 200
 
-# Montana's 1st Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/mt-cd-1"
-  to = "/district-mt-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-cd-1/"
-  to = "/district-mt-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-cd-1.html"
-  to = "/district-mt-cd-1.html"
-  status = 200
-
 # Montana's 2nd Congressional District — U.S. House join
 [[redirects]]
   from = "/district/mt-cd-2"
@@ -7208,20 +6592,6 @@
   to = "/district-mt-us-senate-sheehy.html"
   status = 200
 
-# U.S. Senate - Steve Daines — daines
-[[redirects]]
-  from = "/district/mt-us-senate-daines"
-  to = "/district-mt-us-senate-daines.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-us-senate-daines/"
-  to = "/district-mt-us-senate-daines.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-us-senate-daines.html"
-  to = "/district-mt-us-senate-daines.html"
-  status = 200
-
 # Nebraska's 1st Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ne-cd-1"
@@ -7234,20 +6604,6 @@
 [[redirects]]
   from = "/district/ne-cd-1.html"
   to = "/district-ne-cd-1.html"
-  status = 200
-
-# Nebraska's 2nd Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ne-cd-2"
-  to = "/district-ne-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/ne-cd-2/"
-  to = "/district-ne-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/ne-cd-2.html"
-  to = "/district-ne-cd-2.html"
   status = 200
 
 # Nebraska's 3rd Congressional District — U.S. House join
@@ -7304,20 +6660,6 @@
 [[redirects]]
   from = "/district/nv-cd-1.html"
   to = "/district-nv-cd-1.html"
-  status = 200
-
-# Nevada's 2nd Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/nv-cd-2"
-  to = "/district-nv-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-cd-2/"
-  to = "/district-nv-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-cd-2.html"
-  to = "/district-nv-cd-2.html"
   status = 200
 
 # Nevada's 3rd Congressional District — U.S. House join
@@ -7402,20 +6744,6 @@
 [[redirects]]
   from = "/district/nh-cd-2.html"
   to = "/district-nh-cd-2.html"
-  status = 200
-
-# U.S. Senate - Jeanne Shaheen — shaheen
-[[redirects]]
-  from = "/district/nh-us-senate-shaheen"
-  to = "/district-nh-us-senate-shaheen.html"
-  status = 200
-[[redirects]]
-  from = "/district/nh-us-senate-shaheen/"
-  to = "/district-nh-us-senate-shaheen.html"
-  status = 200
-[[redirects]]
-  from = "/district/nh-us-senate-shaheen.html"
-  to = "/district-nh-us-senate-shaheen.html"
   status = 200
 
 # U.S. Senate - Maggie Hassan — maggie_hassan
@@ -7612,20 +6940,6 @@
 [[redirects]]
   from = "/district/nj-cd-11.html"
   to = "/district-nj-cd-11.html"
-  status = 200
-
-# New Jersey's 12th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/nj-cd-12"
-  to = "/district-nj-cd-12.html"
-  status = 200
-[[redirects]]
-  from = "/district/nj-cd-12/"
-  to = "/district-nj-cd-12.html"
-  status = 200
-[[redirects]]
-  from = "/district/nj-cd-12.html"
-  to = "/district-nj-cd-12.html"
   status = 200
 
 # U.S. Senate - Cory Booker — booker
@@ -7852,20 +7166,6 @@
   to = "/district-ny-cd-6.html"
   status = 200
 
-# New York's 7th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ny-cd-7"
-  to = "/district-ny-cd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-cd-7/"
-  to = "/district-ny-cd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-cd-7.html"
-  to = "/district-ny-cd-7.html"
-  status = 200
-
 # New York's 8th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ny-cd-8"
@@ -7894,34 +7194,6 @@
   to = "/district-ny-cd-8.html"
   status = 200
 
-# New York's 10th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ny-cd-10"
-  to = "/district-ny-cd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-cd-10/"
-  to = "/district-ny-cd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-cd-10.html"
-  to = "/district-ny-cd-10.html"
-  status = 200
-
-# New York's 10th Congressional District — seat-key path
-[[redirects]]
-  from = "/district/ny-house-10"
-  to = "/district-ny-cd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-house-10/"
-  to = "/district-ny-cd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-house-10.html"
-  to = "/district-ny-cd-10.html"
-  status = 200
-
 # New York's 11th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ny-cd-11"
@@ -7934,48 +7206,6 @@
 [[redirects]]
   from = "/district/ny-cd-11.html"
   to = "/district-ny-cd-11.html"
-  status = 200
-
-# New York's 12th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ny-cd-12"
-  to = "/district-ny-cd-12.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-cd-12/"
-  to = "/district-ny-cd-12.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-cd-12.html"
-  to = "/district-ny-cd-12.html"
-  status = 200
-
-# New York's 12th Congressional District — seat-key path
-[[redirects]]
-  from = "/district/ny-house-12"
-  to = "/district-ny-cd-12.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-house-12/"
-  to = "/district-ny-cd-12.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-house-12.html"
-  to = "/district-ny-cd-12.html"
-  status = 200
-
-# New York's 13th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ny-cd-13"
-  to = "/district-ny-cd-13.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-cd-13/"
-  to = "/district-ny-cd-13.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-cd-13.html"
-  to = "/district-ny-cd-13.html"
   status = 200
 
 # New York's 14th Congressional District — U.S. House join
@@ -8116,34 +7346,6 @@
 [[redirects]]
   from = "/district/ny-cd-20.html"
   to = "/district-ny-cd-20.html"
-  status = 200
-
-# New York's 21st Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ny-cd-21"
-  to = "/district-ny-cd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-cd-21/"
-  to = "/district-ny-cd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-cd-21.html"
-  to = "/district-ny-cd-21.html"
-  status = 200
-
-# New York's 21st Congressional District — seat-key path
-[[redirects]]
-  from = "/district/ny-house-21"
-  to = "/district-ny-cd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-house-21/"
-  to = "/district-ny-cd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-house-21.html"
-  to = "/district-ny-cd-21.html"
   status = 200
 
 # New York's 22nd Congressional District — U.S. House join
@@ -8384,20 +7586,6 @@
   to = "/district-nc-cd-10.html"
   status = 200
 
-# North Carolina's 11th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/nc-cd-11"
-  to = "/district-nc-cd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/nc-cd-11/"
-  to = "/district-nc-cd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/nc-cd-11.html"
-  to = "/district-nc-cd-11.html"
-  status = 200
-
 # North Carolina's 12th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/nc-cd-12"
@@ -8452,20 +7640,6 @@
 [[redirects]]
   from = "/district/nc-us-senate-ted_budd.html"
   to = "/district-nc-us-senate-ted_budd.html"
-  status = 200
-
-# U.S. Senate - Thom Tillis — tillis
-[[redirects]]
-  from = "/district/nc-us-senate-tillis"
-  to = "/district-nc-us-senate-tillis.html"
-  status = 200
-[[redirects]]
-  from = "/district/nc-us-senate-tillis/"
-  to = "/district-nc-us-senate-tillis.html"
-  status = 200
-[[redirects]]
-  from = "/district/nc-us-senate-tillis.html"
-  to = "/district-nc-us-senate-tillis.html"
   status = 200
 
 # North Dakota's At-Large Congressional District — U.S. House join
@@ -9070,20 +8244,6 @@
   to = "/district-pa-cd-2.html"
   status = 200
 
-# Pennsylvania's 3rd Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/pa-cd-3"
-  to = "/district-pa-cd-3.html"
-  status = 200
-[[redirects]]
-  from = "/district/pa-cd-3/"
-  to = "/district-pa-cd-3.html"
-  status = 200
-[[redirects]]
-  from = "/district/pa-cd-3.html"
-  to = "/district-pa-cd-3.html"
-  status = 200
-
 # Pennsylvania's 4th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/pa-cd-4"
@@ -9392,34 +8552,6 @@
   to = "/district-ri-us-senate-whitehouse.html"
   status = 200
 
-# South Carolina's 1st Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/sc-cd-1"
-  to = "/district-sc-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/sc-cd-1/"
-  to = "/district-sc-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/sc-cd-1.html"
-  to = "/district-sc-cd-1.html"
-  status = 200
-
-# South Carolina's 1st Congressional District — seat-key path
-[[redirects]]
-  from = "/district/sc-house-1"
-  to = "/district-sc-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/sc-house-1/"
-  to = "/district-sc-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/sc-house-1.html"
-  to = "/district-sc-cd-1.html"
-  status = 200
-
 # South Carolina's 2nd Congressional District — U.S. House join
 [[redirects]]
   from = "/district/sc-cd-2"
@@ -9460,20 +8592,6 @@
 [[redirects]]
   from = "/district/sc-cd-4.html"
   to = "/district-sc-cd-4.html"
-  status = 200
-
-# South Carolina's 5th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/sc-cd-5"
-  to = "/district-sc-cd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/sc-cd-5/"
-  to = "/district-sc-cd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/sc-cd-5.html"
-  to = "/district-sc-cd-5.html"
   status = 200
 
 # South Carolina's 6th Congressional District — U.S. House join
@@ -9544,20 +8662,6 @@
 [[redirects]]
   from = "/district/sc-us-senate-darline_graham.html"
   to = "/district-sc-us-senate-darline_graham.html"
-  status = 200
-
-# South Dakota's At-Large Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/sd-cd-1"
-  to = "/district-sd-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/sd-cd-1/"
-  to = "/district-sd-cd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/sd-cd-1.html"
-  to = "/district-sd-cd-1.html"
   status = 200
 
 # U.S. Senate - John Thune — thune
@@ -9644,34 +8748,6 @@
   to = "/district-tn-cd-4.html"
   status = 200
 
-# Tennessee's 5th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tn-cd-5"
-  to = "/district-tn-cd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/tn-cd-5/"
-  to = "/district-tn-cd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/tn-cd-5.html"
-  to = "/district-tn-cd-5.html"
-  status = 200
-
-# Tennessee's 6th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tn-cd-6"
-  to = "/district-tn-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/tn-cd-6/"
-  to = "/district-tn-cd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/tn-cd-6.html"
-  to = "/district-tn-cd-6.html"
-  status = 200
-
 # Tennessee's 7th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/tn-cd-7"
@@ -9698,20 +8774,6 @@
 [[redirects]]
   from = "/district/tn-cd-8.html"
   to = "/district-tn-cd-8.html"
-  status = 200
-
-# Tennessee's 9th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tn-cd-9"
-  to = "/district-tn-cd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/tn-cd-9/"
-  to = "/district-tn-cd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/tn-cd-9.html"
-  to = "/district-tn-cd-9.html"
   status = 200
 
 # U.S. Senate - Bill Hagerty — hagerty
@@ -9754,34 +8816,6 @@
 [[redirects]]
   from = "/district/tx-cd-1.html"
   to = "/district-tx-cd-1.html"
-  status = 200
-
-# Texas's 2nd Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-2"
-  to = "/district-tx-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-2/"
-  to = "/district-tx-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-2.html"
-  to = "/district-tx-cd-2.html"
-  status = 200
-
-# Texas's 2nd Congressional District — seat-key path
-[[redirects]]
-  from = "/district/tx-house-2"
-  to = "/district-tx-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-house-2/"
-  to = "/district-tx-cd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-house-2.html"
-  to = "/district-tx-cd-2.html"
   status = 200
 
 # Texas's 3rd Congressional District — U.S. House join
@@ -9852,48 +8886,6 @@
 [[redirects]]
   from = "/district/tx-cd-7.html"
   to = "/district-tx-cd-7.html"
-  status = 200
-
-# Texas's 8th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-8"
-  to = "/district-tx-cd-8.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-8/"
-  to = "/district-tx-cd-8.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-8.html"
-  to = "/district-tx-cd-8.html"
-  status = 200
-
-# Texas's 9th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-9"
-  to = "/district-tx-cd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-9/"
-  to = "/district-tx-cd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-9.html"
-  to = "/district-tx-cd-9.html"
-  status = 200
-
-# Texas's 10th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-10"
-  to = "/district-tx-cd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-10/"
-  to = "/district-tx-cd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-10.html"
-  to = "/district-tx-cd-10.html"
   status = 200
 
 # Texas's 12th Congressional District — U.S. House join
@@ -9994,34 +8986,6 @@
   to = "/district-tx-cd-18.html"
   status = 200
 
-# Texas's 19th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-19"
-  to = "/district-tx-cd-19.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-19/"
-  to = "/district-tx-cd-19.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-19.html"
-  to = "/district-tx-cd-19.html"
-  status = 200
-
-# Texas's 19th Congressional District — seat-key path
-[[redirects]]
-  from = "/district/tx-house-19"
-  to = "/district-tx-cd-19.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-house-19/"
-  to = "/district-tx-cd-19.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-house-19.html"
-  to = "/district-tx-cd-19.html"
-  status = 200
-
 # Texas's 20th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/tx-cd-20"
@@ -10034,48 +8998,6 @@
 [[redirects]]
   from = "/district/tx-cd-20.html"
   to = "/district-tx-cd-20.html"
-  status = 200
-
-# Texas's 21st Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-21"
-  to = "/district-tx-cd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-21/"
-  to = "/district-tx-cd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-21.html"
-  to = "/district-tx-cd-21.html"
-  status = 200
-
-# Texas's 21st Congressional District — seat-key path
-[[redirects]]
-  from = "/district/tx-house-21"
-  to = "/district-tx-cd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-house-21/"
-  to = "/district-tx-cd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-house-21.html"
-  to = "/district-tx-cd-21.html"
-  status = 200
-
-# Texas's 22nd Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-22"
-  to = "/district-tx-cd-22.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-22/"
-  to = "/district-tx-cd-22.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-22.html"
-  to = "/district-tx-cd-22.html"
   status = 200
 
 # Texas's 24th Congressional District — U.S. House join
@@ -10176,34 +9098,6 @@
   to = "/district-tx-cd-29.html"
   status = 200
 
-# Texas's 30th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-30"
-  to = "/district-tx-cd-30.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-30/"
-  to = "/district-tx-cd-30.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-30.html"
-  to = "/district-tx-cd-30.html"
-  status = 200
-
-# Texas's 30th Congressional District — seat-key path
-[[redirects]]
-  from = "/district/tx-house-30"
-  to = "/district-tx-cd-30.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-house-30/"
-  to = "/district-tx-cd-30.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-house-30.html"
-  to = "/district-tx-cd-30.html"
-  status = 200
-
 # Texas's 31st Congressional District — U.S. House join
 [[redirects]]
   from = "/district/tx-cd-31"
@@ -10216,34 +9110,6 @@
 [[redirects]]
   from = "/district/tx-cd-31.html"
   to = "/district-tx-cd-31.html"
-  status = 200
-
-# Texas's 32nd Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-32"
-  to = "/district-tx-cd-32.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-32/"
-  to = "/district-tx-cd-32.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-32.html"
-  to = "/district-tx-cd-32.html"
-  status = 200
-
-# Texas's 33rd Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-33"
-  to = "/district-tx-cd-33.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-33/"
-  to = "/district-tx-cd-33.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-33.html"
-  to = "/district-tx-cd-33.html"
   status = 200
 
 # Texas's 34th Congressional District — U.S. House join
@@ -10288,34 +9154,6 @@
   to = "/district-tx-cd-36.html"
   status = 200
 
-# Texas's 37th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-37"
-  to = "/district-tx-cd-37.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-37/"
-  to = "/district-tx-cd-37.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-37.html"
-  to = "/district-tx-cd-37.html"
-  status = 200
-
-# Texas's 38th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-38"
-  to = "/district-tx-cd-38.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-38/"
-  to = "/district-tx-cd-38.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-38.html"
-  to = "/district-tx-cd-38.html"
-  status = 200
-
 # U.S. Senate - Ted Cruz — cruz
 [[redirects]]
   from = "/district/tx-us-senate-cruz"
@@ -10328,20 +9166,6 @@
 [[redirects]]
   from = "/district/tx-us-senate-cruz.html"
   to = "/district-tx-us-senate-cruz.html"
-  status = 200
-
-# U.S. Senate - John Cornyn — john_cornyn
-[[redirects]]
-  from = "/district/tx-us-senate-john_cornyn"
-  to = "/district-tx-us-senate-john_cornyn.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-us-senate-john_cornyn/"
-  to = "/district-tx-us-senate-john_cornyn.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-us-senate-john_cornyn.html"
-  to = "/district-tx-us-senate-john_cornyn.html"
   status = 200
 
 # Vermont's At-Large Congressional District — U.S. House join
@@ -10638,20 +9462,6 @@
   to = "/district-wa-cd-3.html"
   status = 200
 
-# Washington's 4th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/wa-cd-4"
-  to = "/district-wa-cd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/wa-cd-4/"
-  to = "/district-wa-cd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/wa-cd-4.html"
-  to = "/district-wa-cd-4.html"
-  status = 200
-
 # Washington's 5th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/wa-cd-5"
@@ -10944,20 +9754,6 @@
 [[redirects]]
   from = "/district/wi-cd-6.html"
   to = "/district-wi-cd-6.html"
-  status = 200
-
-# Wisconsin's 7th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/wi-cd-7"
-  to = "/district-wi-cd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/wi-cd-7/"
-  to = "/district-wi-cd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/wi-cd-7.html"
-  to = "/district-wi-cd-7.html"
   status = 200
 
 # Wisconsin's 8th Congressional District — U.S. House join

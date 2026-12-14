@@ -74,7 +74,6 @@
     "dougherty_pa": {"name":"Sean Dougherty","office":"Pennsylvania State Representative","state":"Pennsylvania","district":"HD 172"},
     "dukes_pa": {"name":"Brandon Dukes","office":"Pennsylvania State Representative","state":"Pennsylvania","district":"HD 12"},
     "dush_pa": {"name":"Cris Dush","office":"Pennsylvania State Senator","state":"Pennsylvania","district":"SD 25"},
-    "dwight_evans": {"name":"Dwight Evans","office":"U.S. Representative","state":"Pennsylvania · PA-03","party":"D"},
     "emrick_pa": {"name":"Joe Emrick","office":"Pennsylvania State Representative","state":"Pennsylvania","district":"HD 137"},
     "eric_nelson_pa": {"name":"Eric R. Nelson","office":"Pennsylvania State Representative","state":"Pennsylvania","district":"HD 57"},
     "farry_pa": {"name":"Frank A. Farry","office":"Pennsylvania State Senator","state":"Pennsylvania","district":"SD 6"},

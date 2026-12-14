@@ -8,7 +8,6 @@
   var T = window.PDX_SEAT_ROSTER = window.PDX_SEAT_ROSTER || {};
   var rows = {
     "alexander_tn": {"name":"Rebecca K. Alexander","office":"Tennessee State Representative","state":"Tennessee","district":"HD 7"},
-    "andrew_ogles": {"name":"Andrew Ogles","office":"U.S. Representative","state":"Tennessee · TN-05","party":"R"},
     "atchley_tn": {"name":"Fred Atchley","office":"Tennessee State Representative","state":"Tennessee","district":"HD 12"},
     "bailey_tn": {"name":"Paul Bailey","office":"Tennessee State Senator","state":"Tennessee","district":"SD 15"},
     "barrett_tn": {"name":"Jody Barrett","office":"Tennessee State Representative","state":"Tennessee","district":"HD 69"},
@@ -78,7 +77,6 @@
     "hurt_tn": {"name":"Chris Hurt","office":"Tennessee State Representative","state":"Tennessee","district":"HD 82"},
     "jack_johnson_tn": {"name":"Jack Johnson","office":"Tennessee State Senator","state":"Tennessee","district":"SD 27","party":"R"},
     "jackson_tn": {"name":"Ed Jackson","office":"Tennessee State Senator","state":"Tennessee","district":"SD 25"},
-    "john_rose": {"name":"John W. Rose","office":"U.S. Representative","state":"Tennessee · TN-06","party":"R"},
     "john_stevens_tn": {"name":"John Stevens","office":"Tennessee State Senator","state":"Tennessee","district":"SD 24"},
     "johnny_garrett": {"name":"Johnny Garrett","office":"Tennessee State Representative","state":"Tennessee","district":"HD 45","party":"R"},
     "justin_jones_tn": {"name":"Justin Jones","office":"Tennessee State Representative","state":"Tennessee","district":"HD 52"},
@@ -133,7 +131,6 @@
     "slater_tn": {"name":"William Slater","office":"Tennessee State Representative","state":"Tennessee","district":"HD 35"},
     "southerland_tn": {"name":"Steve Southerland","office":"Tennessee State Senator","state":"Tennessee","district":"SD 9"},
     "sparks_tn": {"name":"Mike Sparks","office":"Tennessee State Representative","state":"Tennessee","district":"HD 49"},
-    "steve_cohen": {"name":"Steve Cohen","office":"U.S. Representative","state":"Tennessee · TN-09","party":"D"},
     "stinnett_tn": {"name":"Tom Stinnett","office":"Tennessee State Representative","state":"Tennessee","district":"HD 20"},
     "terry_tn": {"name":"Bryan Terry","office":"Tennessee State Representative","state":"Tennessee","district":"HD 48"},
     "tim_burchett": {"name":"Tim Burchett","office":"U.S. Representative","state":"Tennessee · TN-02","party":"R"},

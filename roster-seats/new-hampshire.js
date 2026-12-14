@@ -13,7 +13,6 @@
     "maggie_hassan": {"name":"Maggie Hassan","office":"U.S. Senator","state":"New Hampshire","party":"D"},
     "rebecca_perkins_kwoka": {"name":"Rebecca Perkins Kwoka","office":"New Hampshire State Senator","state":"New Hampshire","district":"SD 21","party":"D"},
     "regina_birdsell": {"name":"Regina Birdsell","office":"New Hampshire State Senator","state":"New Hampshire","district":"SD 19","party":"R"},
-    "shaheen": {"name":"Jeanne Shaheen","office":"Senate Foreign Relations Ranking Member","state":"New Hampshire","party":"D"},
     "sharon_carson": {"name":"Sharon Carson","office":"State Senate President","state":"New Hampshire","party":"R"}
   };
   for (var k in rows) { if (Object.prototype.hasOwnProperty.call(rows, k) && !T[k]) T[k] = rows[k]; }

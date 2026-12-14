@@ -33,7 +33,6 @@
     "snyder_wi": {"name":"Patrick Snyder","office":"Wisconsin State Representative","state":"Wisconsin","district":"HD 85"},
     "spaude_wi": {"name":"Ryan Spaude","office":"Wisconsin State Representative","state":"Wisconsin","district":"HD 89"},
     "tammy_baldwin": {"name":"Tammy Baldwin","office":"U.S. Senator","state":"Wisconsin","party":"D"},
-    "thomas_tiffany": {"name":"Thomas P. Tiffany","office":"U.S. Representative","state":"Wisconsin · WI-07","party":"R"},
     "tony_wied": {"name":"Tony Wied","office":"U.S. Representative","state":"Wisconsin · WI-08","party":"R"},
     "zimmerman_wi": {"name":"Shannon Zimmerman","office":"Wisconsin State Representative","state":"Wisconsin","district":"HD 30"}
   };

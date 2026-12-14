@@ -20,7 +20,6 @@
     "cleveland_wa": {"name":"Annette Cleveland","office":"Washington State Senator","state":"Washington","district":"LD 49"},
     "conway_wa": {"name":"Steve Conway","office":"Washington State Senator","state":"Washington","district":"LD 29"},
     "cortes_wa": {"name":"Adrian Cortes","office":"Washington State Senator","state":"Washington","district":"LD 18"},
-    "dan_newhouse": {"name":"Dan Newhouse","office":"U.S. Representative","state":"Washington · WA-04","party":"R"},
     "dave_paul_wa": {"name":"Dave Paul","office":"Washington State Representative","state":"Washington","district":"LD 10","position":2},
     "dozier_wa": {"name":"Perry Dozier","office":"Washington State Senator","state":"Washington","district":"LD 16"},
     "emily_randall": {"name":"Emily Randall","office":"U.S. Representative","state":"Washington · WA-06","party":"D"},

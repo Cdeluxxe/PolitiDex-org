@@ -99,7 +99,6 @@
     "ingwersen_me": {"name":"Henry Ingwersen","office":"Maine State Senator","state":"Maine","district":"SD 32"},
     "jackson_me": {"name":"Caldwell Jackson","office":"Maine State Representative","state":"Maine","district":"HD 80"},
     "janet_mills": {"name":"Janet Mills","office":"Governor","state":"Maine","party":"D"},
-    "jared_golden": {"name":"Jared Golden","office":"U.S. Representative","state":"Maine","district":"ME-2","party":"D"},
     "jim_libby_me": {"name":"Jim Libby","office":"Maine State Senator","state":"Maine","district":"SD 22"},
     "jim_white_me": {"name":"Jim White","office":"Maine State Representative","state":"Maine","district":"HD 30"},
     "julia_me": {"name":"Cassie Julia","office":"Maine State Representative","state":"Maine","district":"HD 65"},

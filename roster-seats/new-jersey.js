@@ -12,7 +12,6 @@
     "andy_kim": {"name":"Andy Kim","office":"U.S. Senator","state":"New Jersey","party":"D"},
     "anthony_bucco": {"name":"Anthony Bucco","office":"New Jersey State Senator","state":"New Jersey","district":"LD 25","party":"R"},
     "beach_nj": {"name":"James Beach","office":"New Jersey State Senator","state":"New Jersey","district":"LD 6"},
-    "bonnie_watson_coleman": {"name":"Bonnie Watson Coleman","office":"U.S. Representative","state":"New Jersey · NJ-12","party":"D"},
     "booker": {"name":"Cory Booker","office":"U.S. Senator","state":"New Jersey","party":"D"},
     "bramnick_nj": {"name":"Jon M. Bramnick","office":"New Jersey State Senator","state":"New Jersey","district":"LD 21"},
     "burgess_nj": {"name":"Renee C. Burgess","office":"New Jersey State Senator","state":"New Jersey","district":"LD 28"},

@@ -35,7 +35,6 @@
     "danielson_co": {"name":"Jessie Danielson","office":"Colorado State Senator","state":"Colorado","district":"SD 22"},
     "daugherty_co": {"name":"Lindsey Daugherty","office":"Colorado State Senator","state":"Colorado","district":"SD 19"},
     "degraaf_co": {"name":"Ken DeGraaf","office":"Colorado State Representative","state":"Colorado","district":"HD 22"},
-    "diana_degette": {"name":"Diana DeGette","office":"U.S. Representative","state":"Colorado","district":"CO-1","party":"D"},
     "duran_co": {"name":"Monica Duran","office":"Colorado State Representative","state":"Colorado","district":"HD 23"},
     "english_co": {"name":"Regina English","office":"Colorado State Representative","state":"Colorado","district":"HD 17"},
     "espenoza_co": {"name":"Cecelia Espenoza","office":"Colorado State Representative","state":"Colorado","district":"HD 4"},

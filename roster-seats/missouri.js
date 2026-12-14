@@ -158,7 +158,6 @@
     "robert_onder": {"name":"Robert F. Onder, Jr.","office":"U.S. Representative","state":"Missouri · MO-03","party":"R"},
     "rush_mo": {"name":"Tonya Rush","office":"Missouri State Representative","state":"Missouri","district":"HD 67"},
     "rusty_black_mo": {"name":"Rusty Black","office":"Missouri State Senator","state":"Missouri","district":"SD 12"},
-    "sam_graves": {"name":"Sam Graves","office":"House Transportation & Infrastructure Chair","state":"Missouri","district":"MO-6","party":"R"},
     "sassmann_mo": {"name":"Bruce Sassmann","office":"Missouri State Representative","state":"Missouri","district":"HD 61"},
     "schmidt_mo": {"name":"Melissa Schmidt","office":"Missouri State Representative","state":"Missouri","district":"HD 141"},
     "schmitt": {"name":"Eric Schmitt","office":"U.S. Senator","state":"Missouri","party":"R"},

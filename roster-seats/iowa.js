@@ -8,12 +8,10 @@
   var T = window.PDX_SEAT_ROSTER = window.PDX_SEAT_ROSTER || {};
   var rows = {
     "ashley_hinson": {"name":"Ashley Hinson","office":"U.S. Representative","state":"Iowa · IA-02","party":"R"},
-    "ernst": {"name":"Joni Ernst","office":"U.S. Senator","state":"Iowa","party":"R"},
     "grassley": {"name":"Chuck Grassley","office":"Senate Judiciary Chair & President pro tempore","state":"Iowa","party":"R"},
     "kim_reynolds": {"name":"Kim Reynolds","office":"Governor","state":"Iowa","party":"R"},
     "mariannette_miller_meeks": {"name":"Mariannette Miller-Meeks","office":"U.S. Representative","state":"Iowa · IA-01","party":"R"},
     "pat_grassley": {"name":"Pat Grassley","office":"State House Speaker","state":"Iowa","party":"R"},
-    "randy_feenstra": {"name":"Randy Feenstra","office":"U.S. Representative","state":"Iowa · IA-04","party":"R"},
     "zach_nunn": {"name":"Zach Nunn","office":"U.S. Representative","state":"Iowa · IA-03","party":"R"}
   };
   for (var k in rows) { if (Object.prototype.hasOwnProperty.call(rows, k) && !T[k]) T[k] = rows[k]; }

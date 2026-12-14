@@ -8,9 +8,7 @@
   var T = window.PDX_SEAT_ROSTER = window.PDX_SEAT_ROSTER || {};
   var rows = {
     "cameron_henry": {"name":"Cameron Henry","office":"Louisiana State Senator","state":"Louisiana","district":"SD 9","party":"R"},
-    "cassidy": {"name":"Bill Cassidy","office":"Senate HELP Committee Chair","state":"Louisiana","party":"R"},
     "clay_higgins": {"name":"Clay Higgins","office":"U.S. Representative","state":"Louisiana · LA-03","party":"R"},
-    "cleo_fields": {"name":"Cleo Fields","office":"U.S. Representative","state":"Louisiana · LA-06","party":"D"},
     "jeff_landry": {"name":"Jeff Landry","office":"Governor","state":"Louisiana","party":"R"},
     "jeremy_stine": {"name":"Jeremy Stine","office":"Louisiana State Senator","state":"Louisiana","district":"SD 27","party":"R"},
     "julia_letlow": {"name":"Julia Letlow","office":"U.S. Representative","state":"Louisiana · LA-05","party":"R"},

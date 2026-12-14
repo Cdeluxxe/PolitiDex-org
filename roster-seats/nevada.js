@@ -47,7 +47,6 @@
     "lange_nv": {"name":"Roberta Lange","office":"Nevada State Senator","state":"Nevada","district":"SD 7"},
     "lisa_cole_nv": {"name":"Lisa Cole","office":"Nevada State Assembly Member","state":"Nevada","district":"HD 4"},
     "marilyn_dondero_loop": {"name":"Marilyn Dondero Loop","office":"Nevada State Senator","state":"Nevada","district":"SD 8","party":"D"},
-    "mark_amodei": {"name":"Mark E. Amodei","office":"U.S. Representative","state":"Nevada · NV-02","party":"R"},
     "marzola_nv": {"name":"Elaine Marzola","office":"Nevada State Assembly Member","state":"Nevada","district":"HD 21"},
     "miller_nv": {"name":"Brittney Miller","office":"Nevada State Assembly Member","state":"Nevada","district":"HD 5"},
     "monroe_moreno_nv": {"name":"Daniele Monroe-Moreno","office":"Nevada State Assembly Member","state":"Nevada","district":"HD 1"},

@@ -14,7 +14,6 @@
     "guthrie": {"name":"Brett Guthrie","office":"House Energy & Commerce Committee Chair","state":"Kentucky","district":"KY-2","party":"R"},
     "hal_rogers": {"name":"Harold Rogers","office":"U.S. Representative","state":"Kentucky · KY-05","party":"R"},
     "max_wise": {"name":"Max Wise","office":"Kentucky State Senator","state":"Kentucky","district":"SD 16","party":"R"},
-    "mcconnell": {"name":"Mitch McConnell","office":"U.S. Senator","state":"Kentucky","party":"R"},
     "morgan_mcgarvey": {"name":"Morgan McGarvey","office":"U.S. Representative","state":"Kentucky · KY-03","party":"D"},
     "rand_paul": {"name":"Rand Paul","office":"Senate Homeland Security Chair","state":"Kentucky","party":"R"},
     "robert_stivers": {"name":"Robert Stivers","office":"State Senate President","state":"Kentucky","party":"R"}

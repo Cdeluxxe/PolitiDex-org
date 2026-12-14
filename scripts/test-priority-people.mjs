@@ -32,31 +32,31 @@ const servingSenate = vrMembers.filter((m) => m.serving119 && m.chamber === "sen
 const share = readJson("db/share-index.json").people;
 const rosterIds = new Set(core.ROSTER.map((r) => r.politician_id));
 
-await t("list: 220 in group A (199 + 21 ranking members), 97 ranked + 13 hand-added in group B, counts match the file's own summary", () => {
-  assert.equal(A.length, 220); assert.equal(B.length, 110);
-  assert.equal(doc.counts.A, 220); assert.equal(doc.counts.B, 100); assert.equal(doc.counts.groupBHandAdded, 13);
-  assert.equal(doc.counts.senators + doc.counts.houseLeadership + doc.counts.houseRankingMembers + doc.counts.houseFill, 220);
+await t("list: 192 in group A (173 + 19 ranking members; 28 members whose terms ended Jan. 3, 2027 moved to skipped), 97 ranked + 13 hand-added in group B, counts match the file's own summary", () => {
+  assert.equal(A.length, 192); assert.equal(B.length, 110);
+  assert.equal(doc.counts.A, 192); assert.equal(doc.counts.B, 100); assert.equal(doc.counts.groupBHandAdded, 13);
+  assert.equal(doc.counts.senators + doc.counts.houseLeadership + doc.counts.houseRankingMembers + doc.counts.houseFill, 192);
 });
 await t("list: no duplicates, A and B do not overlap, every id is on the raw-ingest roster and the share index", () => {
   const all = [...A, ...B].map((p) => p.pid);
-  assert.equal(new Set(all).size, 330);
+  assert.equal(new Set(all).size, 302);
   for (const p of all) { assert.ok(rosterIds.has(p), `${p} missing from ROSTER`); assert.ok(share[p], `${p} missing from share-index`); }
 });
-await t("group A: all 100 sitting senators are pinned, everyone has a federal voting record", () => {
+await t("group A: all 89 sitting senators are pinned (11 Senate seats sit empty from Jan. 3, 2027 until newcomers are seated), everyone has a federal voting record", () => {
   const aIds = new Set(A.map((p) => p.pid));
-  assert.equal(servingSenate.length, 100);
+  assert.equal(servingSenate.length, 89);
   for (const s of servingSenate) assert.ok(aIds.has(s), `senator ${s} not pinned`);
   for (const p of A) assert.ok(recordPids.has(p.pid), `${p.pid} has no entry in the vote map`);
   const why = (w) => A.filter((p) => p.why === w).length;
-  assert.equal(why("senate"), 100);
+  assert.equal(why("senate"), 89);
   assert.equal(why("house_leadership"), doc.counts.houseLeadership);
   assert.equal(why("house_no_stance_by_pageviews"), doc.counts.houseFill);
   assert.equal(why("house_ranking_member"), doc.counts.houseRankingMembers);
 });
 await t("group A: House committee ranking members are pinned, one per committee, each from its Clerk page", () => {
   const rm = A.filter((p) => p.why === "house_ranking_member");
-  assert.equal(rm.length, 21);
-  assert.equal(new Set(rm.map((p) => p.committee)).size, 21);
+  assert.equal(rm.length, 19); // Craig and Velázquez left Jan. 3, 2027
+  assert.equal(new Set(rm.map((p) => p.committee)).size, 19);
   for (const p of rm) assert.match(p.source, /^https:\/\/clerk\.house\.gov\/committees\/[A-Z]{2}00$/);
   for (const p of ["delauro", "raskin", "neal", "jim_himes", "adam_smith"]) assert.ok(rm.some((x) => x.pid === p), p);
 });
@@ -160,7 +160,7 @@ await t("focusListPids: group A then group B in file order, duplicates dropped, 
   const ids = core.focusListPids({ groups: { A: { people: [{ pid: "x" }, { pid: "y" }, { pid: "x" }, {}, "z"] }, B: { people: [{ pid: "y" }, { pid: "w" }] } } });
   assert.deepEqual(ids, ["x", "y", "z", "w"]);
   assert.deepEqual(core.focusListPids(null), []);
-  assert.equal(core.FOCUS_LIST.length, 330);
+  assert.equal(core.FOCUS_LIST.length, 303); // 302 in A+B, plus Pelosi, who stays in group T after leaving Jan. 3, 2027
 });
 
 // ── the lane ────────────────────────────────────────────────────────────────
@@ -291,7 +291,7 @@ await t("off: an empty list, or a list that matches nobody on the roster, plans 
 });
 await t("the real roster: the committed list plans (265+ plannable people) and the first run starts with list members", () => {
   const p = core.planRun({}, { counts: {} });
-  assert.ok(p.focus.list === 330 && p.focus.plannable >= 200, JSON.stringify(p.focus));
+  assert.ok(p.focus.list === 303 && p.focus.plannable >= 200, JSON.stringify(p.focus));
   assert.ok(p.focus.planned.length >= 7);
   assert.ok(p.politicians.length <= 12 && p.size <= 36);
 });

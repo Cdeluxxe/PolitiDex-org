@@ -26,7 +26,6 @@
     "derby_sd": {"name":"Mike Derby","office":"South Dakota State Representative","state":"South Dakota","district":"District 34","position":2},
     "duffy_sd": {"name":"Steve Duffy","office":"South Dakota State Representative","state":"South Dakota","district":"District 32","position":1},
     "duhamel_sd": {"name":"Helene Duhamel","office":"South Dakota State Senator","state":"South Dakota","district":"SD 32"},
-    "dusty_johnson": {"name":"Dusty Johnson","office":"U.S. Representative","state":"South Dakota · SD-AL","party":"R"},
     "emery_sd": {"name":"Eric Emery","office":"South Dakota State Representative","state":"South Dakota","district":"District 26A"},
     "fitzgerald_sd": {"name":"Mary Fitzgerald","office":"South Dakota State Representative","state":"South Dakota","district":"District 31","position":1},
     "fosness_sd": {"name":"Nick Fosness","office":"South Dakota State Representative","state":"South Dakota","district":"District 1","position":1},

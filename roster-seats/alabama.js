@@ -19,7 +19,6 @@
     "shomari_figures": {"name":"Shomari Figures","office":"U.S. Representative","state":"Alabama · AL-02","party":"D"},
     "steve_livingston": {"name":"Steve Livingston","office":"Alabama State Senator","state":"Alabama","district":"SD 8","party":"R"},
     "terri_sewell": {"name":"Terri A. Sewell","office":"U.S. Representative","state":"Alabama · AL-07","party":"D"},
-    "tommy_tuberville": {"name":"Tommy Tuberville","office":"U.S. Senator","state":"Alabama","party":"R"}
   };
   for (var k in rows) { if (Object.prototype.hasOwnProperty.call(rows, k) && !T[k]) T[k] = rows[k]; }
   var L = window.PDX_SEAT_ROSTER_STATES = window.PDX_SEAT_ROSTER_STATES || {};

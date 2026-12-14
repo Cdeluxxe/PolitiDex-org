@@ -1,7 +1,7 @@
 {
   "_comment": "bioguide -> roster slug for the Voting Record ingest. Regenerate with scripts/vr-gen-member-map.mjs. The ingest reads `map`; `members` is for human review only. Roster scope is db/vr-roster-admitted.json.",
   "count": 548,
-  "serving119": 531,
+  "serving119": 458,
   "annotated": true,
   "unadmittedPortraits": 1,
   "map": {
@@ -625,7 +625,7 @@
       "chamber": "house",
       "state": "NY",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "A000371",
@@ -661,7 +661,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "A000383",
@@ -742,7 +742,7 @@
       "chamber": "house",
       "state": "TN",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001282",
@@ -760,7 +760,7 @@
       "chamber": "house",
       "state": "AZ",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H001052",
@@ -787,7 +787,7 @@
       "chamber": "house",
       "state": "MN",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "K000383",
@@ -832,7 +832,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H001091",
@@ -895,7 +895,7 @@
       "chamber": "house",
       "state": "GA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001212",
@@ -1048,7 +1048,7 @@
       "chamber": "house",
       "state": "NJ",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001288",
@@ -1192,7 +1192,7 @@
       "chamber": "house",
       "state": "GA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "F000472",
@@ -1255,7 +1255,7 @@
       "chamber": "senate",
       "state": "LA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "E000246",
@@ -1264,7 +1264,7 @@
       "chamber": "house",
       "state": "NC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "P000597",
@@ -1282,7 +1282,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "D000530",
@@ -1354,7 +1354,7 @@
       "chamber": "house",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "T000478",
@@ -1390,7 +1390,7 @@
       "chamber": "house",
       "state": "LA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B000668",
@@ -1453,7 +1453,7 @@
       "chamber": "house",
       "state": "FL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001095",
@@ -1489,7 +1489,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001098",
@@ -1525,7 +1525,7 @@
       "chamber": "senate",
       "state": "MT",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001220",
@@ -1543,7 +1543,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "G000599",
@@ -1552,7 +1552,7 @@
       "chamber": "house",
       "state": "NY",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "N000189",
@@ -1561,7 +1561,7 @@
       "chamber": "house",
       "state": "WA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001198",
@@ -1588,7 +1588,7 @@
       "chamber": "house",
       "state": "FL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "D000096",
@@ -1597,7 +1597,7 @@
       "chamber": "house",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "L000585",
@@ -1624,7 +1624,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001200",
@@ -1678,7 +1678,7 @@
       "chamber": "house",
       "state": "AZ",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "T000490",
@@ -1795,7 +1795,7 @@
       "chamber": "house",
       "state": "CO",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H001086",
@@ -1822,7 +1822,7 @@
       "chamber": "house",
       "state": "NE",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "D000230",
@@ -1858,7 +1858,7 @@
       "chamber": "house",
       "state": "FL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001163",
@@ -1885,7 +1885,7 @@
       "chamber": "senate",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "J000301",
@@ -1894,7 +1894,7 @@
       "chamber": "house",
       "state": "SD",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "E000296",
@@ -1903,7 +1903,7 @@
       "chamber": "house",
       "state": "PA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001055",
@@ -1993,7 +1993,7 @@
       "chamber": "senate",
       "state": "IA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "V000138",
@@ -2056,7 +2056,7 @@
       "chamber": "house",
       "state": "FL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H001072",
@@ -2317,7 +2317,7 @@
       "chamber": "house",
       "state": "MI",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "J000288",
@@ -2515,7 +2515,7 @@
       "chamber": "house",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001326",
@@ -2533,7 +2533,7 @@
       "chamber": "house",
       "state": "ME",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H001068",
@@ -2785,7 +2785,7 @@
       "chamber": "senate",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "G000559",
@@ -2803,7 +2803,7 @@
       "chamber": "house",
       "state": "MI",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "J000302",
@@ -2821,7 +2821,7 @@
       "chamber": "house",
       "state": "CT",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001231",
@@ -2857,7 +2857,7 @@
       "chamber": "house",
       "state": "TN",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "R000609",
@@ -2992,7 +2992,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "L000595",
@@ -3019,7 +3019,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "K000384",
@@ -3298,7 +3298,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001199",
@@ -3415,7 +3415,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "K000009",
@@ -3487,7 +3487,7 @@
       "chamber": "house",
       "state": "NV",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "D000623",
@@ -3586,7 +3586,7 @@
       "chamber": "house",
       "state": "KY",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "V000139",
@@ -3649,7 +3649,7 @@
       "chamber": "senate",
       "state": "KY",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001243",
@@ -3721,7 +3721,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "R000619",
@@ -3937,7 +3937,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001220",
@@ -3991,7 +3991,7 @@
       "chamber": "house",
       "state": "NY",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M000194",
@@ -4000,7 +4000,7 @@
       "chamber": "house",
       "state": "SC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "P000197",
@@ -4009,7 +4009,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001300",
@@ -4045,7 +4045,7 @@
       "chamber": "house",
       "state": "FL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "N000191",
@@ -4135,7 +4135,7 @@
       "chamber": "house",
       "state": "NY",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "O000173",
@@ -4243,7 +4243,7 @@
       "chamber": "senate",
       "state": "MI",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "P000048",
@@ -4261,7 +4261,7 @@
       "chamber": "house",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "N000190",
@@ -4270,7 +4270,7 @@
       "chamber": "house",
       "state": "SC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "P000603",
@@ -4288,7 +4288,7 @@
       "chamber": "house",
       "state": "IA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "W000814",
@@ -4477,7 +4477,7 @@
       "chamber": "house",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001198",
@@ -4585,7 +4585,7 @@
       "chamber": "house",
       "state": "MT",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001112",
@@ -4603,7 +4603,7 @@
       "chamber": "house",
       "state": "MO",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "L000607",
@@ -4765,7 +4765,7 @@
       "chamber": "house",
       "state": "MA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001181",
@@ -4774,7 +4774,7 @@
       "chamber": "senate",
       "state": "NH",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "D000629",
@@ -4828,7 +4828,7 @@
       "chamber": "house",
       "state": "MI",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001208",
@@ -4846,7 +4846,7 @@
       "chamber": "house",
       "state": "NY",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H000874",
@@ -4855,7 +4855,7 @@
       "chamber": "house",
       "state": "MD",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B000740",
@@ -4882,7 +4882,7 @@
       "chamber": "house",
       "state": "TN",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "W000809",
@@ -5035,7 +5035,7 @@
       "chamber": "house",
       "state": "WI",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "T000250",
@@ -5053,7 +5053,7 @@
       "chamber": "senate",
       "state": "NC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001309",
@@ -5098,7 +5098,7 @@
       "chamber": "senate",
       "state": "MN",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "T000481",
@@ -5161,7 +5161,7 @@
       "chamber": "senate",
       "state": "AL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "W000829",
@@ -5233,7 +5233,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "F000477",
@@ -5269,7 +5269,7 @@
       "chamber": "house",
       "state": "FL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "E000299",
@@ -5386,7 +5386,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "W000802",

@@ -17,7 +17,6 @@
     "nancy_king": {"name":"Nancy King","office":"Maryland State Senator","state":"Maryland","district":"SD 39","party":"D"},
     "raskin": {"name":"Jamie Raskin","office":"House Judiciary Ranking Member","state":"Maryland","district":"MD-8","party":"D"},
     "sarah_elfreth": {"name":"Sarah Elfreth","office":"U.S. Representative","state":"Maryland · MD-03","party":"D"},
-    "steny_hoyer": {"name":"Steny Hoyer","office":"U.S. Representative","state":"Maryland","district":"MD-5","party":"D"},
     "steve_hershey": {"name":"Steve Hershey","office":"Maryland State Senator","state":"Maryland","district":"SD 36","party":"R"},
     "van_hollen": {"name":"Chris Van Hollen","office":"U.S. Senator","state":"Maryland","party":"D"},
     "wes_moore": {"name":"Wes Moore","office":"Governor","state":"Maryland","party":"D"}

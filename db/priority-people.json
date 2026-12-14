@@ -9,14 +9,14 @@
  },
  "source": "English Wikipedia pageviews, agent=user, all-access (https://pageviews.wmcloud.org)",
  "counts": {
-  "A": 220,
+  "A": 192,
   "B": 100,
-  "senators": 100,
-  "houseLeadership": 26,
-  "houseFill": 73,
-  "skipped": 21,
+  "senators": 89,
+  "houseLeadership": 24,
+  "houseFill": 60,
+  "skipped": 49,
   "groupBBelowCutoff": 225,
-  "houseRankingMembers": 21,
+  "houseRankingMembers": 19,
   "T": 5,
   "groupBHandAdded": 13
  },
@@ -130,13 +130,6 @@
      "why": "senate"
     },
     {
-     "pid": "cassidy",
-     "name": "Bill Cassidy",
-     "office": "Senate HELP Committee Chair",
-     "state": "Louisiana",
-     "why": "senate"
-    },
-    {
      "pid": "chris_murphy",
      "name": "Chris Murphy",
      "office": "U.S. Senator",
@@ -193,13 +186,6 @@
      "why": "senate"
     },
     {
-     "pid": "daines",
-     "name": "Steve Daines",
-     "office": "U.S. Senator",
-     "state": "Montana",
-     "why": "senate"
-    },
-    {
      "pid": "dan_sullivan",
      "name": "Dan Sullivan",
      "office": "U.S. Senator",
@@ -225,20 +211,6 @@
      "name": "Tammy Duckworth",
      "office": "U.S. Senator",
      "state": "Illinois",
-     "why": "senate"
-    },
-    {
-     "pid": "durbin",
-     "name": "Dick Durbin",
-     "office": "U.S. Senate Minority Whip",
-     "state": "Illinois",
-     "why": "senate"
-    },
-    {
-     "pid": "ernst",
-     "name": "Joni Ernst",
-     "office": "U.S. Senator",
-     "state": "Iowa",
      "why": "senate"
     },
     {
@@ -330,13 +302,6 @@
      "name": "Jim Justice",
      "office": "U.S. Senator",
      "state": "West Virginia",
-     "why": "senate"
-    },
-    {
-     "pid": "john_cornyn",
-     "name": "John Cornyn",
-     "office": "U.S. Senator",
-     "state": "Texas",
      "why": "senate"
     },
     {
@@ -438,13 +403,6 @@
      "why": "senate"
     },
     {
-     "pid": "mcconnell",
-     "name": "Mitch McConnell",
-     "office": "U.S. Senator",
-     "state": "Kentucky",
-     "why": "senate"
-    },
-    {
      "pid": "mccormick",
      "name": "Dave McCormick",
      "office": "U.S. Senator",
@@ -491,13 +449,6 @@
      "name": "Alex Padilla",
      "office": "U.S. Senator",
      "state": "California",
-     "why": "senate"
-    },
-    {
-     "pid": "peters",
-     "name": "Gary Peters",
-     "office": "Senate Homeland Security Ranking Member",
-     "state": "Michigan",
      "why": "senate"
     },
     {
@@ -592,13 +543,6 @@
      "why": "senate"
     },
     {
-     "pid": "shaheen",
-     "name": "Jeanne Shaheen",
-     "office": "Senate Foreign Relations Ranking Member",
-     "state": "New Hampshire",
-     "why": "senate"
-    },
-    {
      "pid": "sheehy",
      "name": "Tim Sheehy",
      "office": "U.S. Senator",
@@ -634,13 +578,6 @@
      "why": "senate"
     },
     {
-     "pid": "tillis",
-     "name": "Thom Tillis",
-     "office": "U.S. Senator",
-     "state": "North Carolina",
-     "why": "senate"
-    },
-    {
      "pid": "tim_scott",
      "name": "Tim Scott",
      "office": "Senate Banking Committee Chair",
@@ -648,24 +585,10 @@
      "why": "senate"
     },
     {
-     "pid": "tina_smith",
-     "name": "Tina Smith",
-     "office": "U.S. Senator",
-     "state": "Minnesota",
-     "why": "senate"
-    },
-    {
      "pid": "todd_young",
      "name": "Todd Young",
      "office": "U.S. Senator",
      "state": "Indiana",
-     "why": "senate"
-    },
-    {
-     "pid": "tommy_tuberville",
-     "name": "Tommy Tuberville",
-     "office": "U.S. Senator",
-     "state": "Alabama",
      "why": "senate"
     },
     {
@@ -729,13 +652,6 @@
      "name": "Pete Aguilar",
      "office": "House Democratic Caucus Chair",
      "state": "California",
-     "why": "house_leadership"
-    },
-    {
-     "pid": "arrington",
-     "name": "Jodey Arrington",
-     "office": "House Budget Committee Chair",
-     "state": "Texas",
      "why": "house_leadership"
     },
     {
@@ -872,13 +788,6 @@
      "why": "house_leadership"
     },
     {
-     "pid": "sam_graves",
-     "name": "Sam Graves",
-     "office": "House Transportation & Infrastructure Chair",
-     "state": "Missouri",
-     "why": "house_leadership"
-    },
-    {
      "pid": "scalise",
      "name": "Steve Scalise",
      "office": "House Majority Leader",
@@ -905,15 +814,6 @@
      "office": "House Education & Workforce Chair",
      "state": "Michigan",
      "why": "house_leadership"
-    },
-    {
-     "pid": "angie_craig",
-     "name": "Angie Craig",
-     "office": "House Agriculture Committee Ranking Member",
-     "state": "Minnesota",
-     "why": "house_ranking_member",
-     "committee": "Agriculture",
-     "source": "https://clerk.house.gov/committees/AG00"
     },
     {
      "pid": "delauro",
@@ -1042,15 +942,6 @@
      "source": "https://clerk.house.gov/committees/RU00"
     },
     {
-     "pid": "nydia_velazquez",
-     "name": "Nydia M. Velázquez",
-     "office": "House Small Business Committee Ranking Member",
-     "state": "New York",
-     "why": "house_ranking_member",
-     "committee": "Small Business",
-     "source": "https://clerk.house.gov/committees/SM00"
-    },
-    {
      "pid": "zoe_lofgren",
      "name": "Zoe Lofgren",
      "office": "House Science, Space, and Technology Committee Ranking Member",
@@ -1104,14 +995,6 @@
      "views90": 521019
     },
     {
-     "pid": "nancy_pelosi",
-     "name": "Nancy Pelosi",
-     "office": "U.S. Representative",
-     "state": "California · CA-11",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 466094
-    },
-    {
      "pid": "brandon_gill",
      "name": "Brandon Gill",
      "office": "U.S. Representative",
@@ -1144,14 +1027,6 @@
      "views90": 139918
     },
     {
-     "pid": "john_james",
-     "name": "John James",
-     "office": "U.S. Representative",
-     "state": "Michigan · MI-10",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 139288
-    },
-    {
      "pid": "max_miller",
      "name": "Max L. Miller",
      "office": "U.S. Representative",
@@ -1176,14 +1051,6 @@
      "views90": 115323
     },
     {
-     "pid": "thomas_tiffany",
-     "name": "Thomas P. Tiffany",
-     "office": "U.S. Representative",
-     "state": "Wisconsin · WI-07",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 112841
-    },
-    {
      "pid": "yassamin_ansari",
      "name": "Yassamin Ansari",
      "office": "U.S. Representative",
@@ -1198,14 +1065,6 @@
      "state": "Indiana · IN-05",
      "why": "house_no_stance_by_pageviews",
      "views90": 96773
-    },
-    {
-     "pid": "al_green",
-     "name": "Al Green",
-     "office": "U.S. Representative",
-     "state": "Texas · TX-09",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 93379
     },
     {
      "pid": "kevin_kiley",
@@ -1224,28 +1083,12 @@
      "views90": 79849
     },
     {
-     "pid": "andy_biggs",
-     "name": "Andy Biggs",
-     "office": "U.S. Representative",
-     "state": "Arizona · AZ-05",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 76200
-    },
-    {
      "pid": "scott_desjarlais",
      "name": "Scott DesJarlais",
      "office": "U.S. Representative",
      "state": "Tennessee · TN-04",
      "why": "house_no_stance_by_pageviews",
      "views90": 73350
-    },
-    {
-     "pid": "shri_thanedar",
-     "name": "Shri Thanedar",
-     "office": "U.S. Representative",
-     "state": "Michigan · MI-13",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 68986
     },
     {
      "pid": "thomas_kean",
@@ -1360,28 +1203,12 @@
      "views90": 50960
     },
     {
-     "pid": "wesley_hunt",
-     "name": "Wesley Hunt",
-     "office": "U.S. Representative",
-     "state": "Texas · TX-38",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 50026
-    },
-    {
      "pid": "abraham_hamadeh",
      "name": "Abraham J. Hamadeh",
      "office": "U.S. Representative",
      "state": "Arizona · AZ-08",
      "why": "house_no_stance_by_pageviews",
      "views90": 49492
-    },
-    {
-     "pid": "ralph_norman",
-     "name": "Ralph Norman",
-     "office": "U.S. Representative",
-     "state": "South Carolina · SC-05",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 49353
     },
     {
      "pid": "debbie_wasserman_schultz",
@@ -1406,14 +1233,6 @@
      "state": "Virginia · VA-10",
      "why": "house_no_stance_by_pageviews",
      "views90": 46548
-    },
-    {
-     "pid": "steve_cohen",
-     "name": "Steve Cohen",
-     "office": "U.S. Representative",
-     "state": "Tennessee · TN-09",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 46106
     },
     {
      "pid": "sharice_davids",
@@ -1472,14 +1291,6 @@
      "views90": 43010
     },
     {
-     "pid": "darrell_issa",
-     "name": "Darrell Issa",
-     "office": "U.S. Representative",
-     "state": "California · CA-48",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 42609
-    },
-    {
      "pid": "henry_cuellar",
      "name": "Henry Cuellar",
      "office": "U.S. Representative",
@@ -1518,14 +1329,6 @@
      "state": "Pennsylvania · PA-17",
      "why": "house_no_stance_by_pageviews",
      "views90": 40971
-    },
-    {
-     "pid": "ryan_zinke",
-     "name": "Ryan K. Zinke",
-     "office": "U.S. Representative",
-     "state": "Montana · MT-01",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 40285
     },
     {
      "pid": "chris_smith",
@@ -1590,14 +1393,6 @@
      "state": "New York · NY-18",
      "why": "house_no_stance_by_pageviews",
      "views90": 38617
-    },
-    {
-     "pid": "morgan_luttrell",
-     "name": "Morgan Luttrell",
-     "office": "U.S. Representative",
-     "state": "Texas · TX-08",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 38247
     },
     {
      "pid": "mike_thompson",
@@ -1670,14 +1465,6 @@
      "state": "Arizona · AZ-09",
      "why": "house_no_stance_by_pageviews",
      "views90": 33564
-    },
-    {
-     "pid": "charles_chuck_edwards",
-     "name": "Chuck Edwards",
-     "office": "U.S. Representative",
-     "state": "North Carolina · NC-11",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 33524
     }
    ]
   },
@@ -2601,6 +2388,26 @@
  },
  "skipped": [
   {
+   "pid": "al_green",
+   "name": "Al Green",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
+   "pid": "andy_biggs",
+   "name": "Andy Biggs",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
+   "pid": "angie_craig",
+   "name": "Angie Craig",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
+   "pid": "arrington",
+   "name": "Jodey Arrington",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
    "pid": "biden",
    "name": "Joe Biden",
    "reason": "office \"46th President\" is not a current role"
@@ -2621,9 +2428,24 @@
    "reason": "state / local office \"Mayor of Chicago\""
   },
   {
+   "pid": "cassidy",
+   "name": "Bill Cassidy",
+   "reason": "office \"Former U.S. Senator\" is not a current role"
+  },
+  {
+   "pid": "charles_chuck_edwards",
+   "name": "Chuck Edwards",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
    "pid": "cherelle_parker",
    "name": "Cherelle Parker",
    "reason": "state / local office \"Mayor of Philadelphia\""
+  },
+  {
+   "pid": "daines",
+   "name": "Steve Daines",
+   "reason": "office \"Former U.S. Senator\" is not a current role"
   },
   {
    "pid": "daniel_lurie",
@@ -2631,14 +2453,29 @@
    "reason": "state / local office \"Mayor of San Francisco\""
   },
   {
+   "pid": "darrell_issa",
+   "name": "Darrell Issa",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
    "pid": "dunleavy",
    "name": "Mike Dunleavy",
    "reason": "office \"Former Governor\" is not a current role"
   },
   {
+   "pid": "durbin",
+   "name": "Dick Durbin",
+   "reason": "office \"Former U.S. Senator\" is not a current role"
+  },
+  {
    "pid": "eric_johnson_dallas",
    "name": "Eric Johnson",
    "reason": "state / local office \"Mayor of Dallas\""
+  },
+  {
+   "pid": "ernst",
+   "name": "Joni Ernst",
+   "reason": "office \"Former U.S. Senator\" is not a current role"
   },
   {
    "pid": "gwbush",
@@ -2648,6 +2485,16 @@
   {
    "pid": "jimmy_gomez",
    "name": "Jimmy Gomez",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
+   "pid": "john_cornyn",
+   "name": "John Cornyn",
+   "reason": "office \"Former U.S. Senator\" is not a current role"
+  },
+  {
+   "pid": "john_james",
+   "name": "John James",
    "reason": "office \"Former U.S. Representative\" is not a current role"
   },
   {
@@ -2671,9 +2518,24 @@
    "reason": "state / local office \"Mayor of Fort Worth\""
   },
   {
+   "pid": "mcconnell",
+   "name": "Mitch McConnell",
+   "reason": "office \"Former U.S. Senator\" is not a current role"
+  },
+  {
    "pid": "mike_johnston",
    "name": "Mike Johnston",
    "reason": "state / local office \"Mayor of Denver\""
+  },
+  {
+   "pid": "morgan_luttrell",
+   "name": "Morgan Luttrell",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
+   "pid": "nancy_pelosi",
+   "name": "Nancy Pelosi",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
   },
   {
    "pid": "nhaley",
@@ -2686,6 +2548,11 @@
    "reason": "office \"Former Secretary of Homeland Security\" is not a current role"
   },
   {
+   "pid": "nydia_velazquez",
+   "name": "Nydia M. Velázquez",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
    "pid": "obama",
    "name": "Barack Obama",
    "reason": "office \"44th President\" is not a current role"
@@ -2696,14 +2563,74 @@
    "reason": "office \"Former U.S. Secretary of Transportation\" is not a current role"
   },
   {
+   "pid": "peters",
+   "name": "Gary Peters",
+   "reason": "office \"Former U.S. Senator\" is not a current role"
+  },
+  {
+   "pid": "ralph_norman",
+   "name": "Ralph Norman",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
+   "pid": "ryan_zinke",
+   "name": "Ryan K. Zinke",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
+   "pid": "sam_graves",
+   "name": "Sam Graves",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
    "pid": "sarah_palin",
    "name": "Sarah Palin",
    "reason": "office \"Former Governor of Alaska\" is not a current role"
   },
   {
+   "pid": "shaheen",
+   "name": "Jeanne Shaheen",
+   "reason": "office \"Former U.S. Senator\" is not a current role"
+  },
+  {
+   "pid": "shri_thanedar",
+   "name": "Shri Thanedar",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
+   "pid": "steve_cohen",
+   "name": "Steve Cohen",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
    "pid": "susie_wiles",
    "name": "Susie Wiles",
    "reason": "office \"Former White House Chief of Staff\" is not a current role"
+  },
+  {
+   "pid": "thomas_tiffany",
+   "name": "Thomas P. Tiffany",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
+   "pid": "tillis",
+   "name": "Thom Tillis",
+   "reason": "office \"Former U.S. Senator\" is not a current role"
+  },
+  {
+   "pid": "tina_smith",
+   "name": "Tina Smith",
+   "reason": "office \"Former U.S. Senator\" is not a current role"
+  },
+  {
+   "pid": "tommy_tuberville",
+   "name": "Tommy Tuberville",
+   "reason": "office \"Former U.S. Senator\" is not a current role"
+  },
+  {
+   "pid": "wesley_hunt",
+   "name": "Wesley Hunt",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
   }
  ],
  "rankingMembersAdded": {
@@ -2711,8 +2638,8 @@
   "note": "Ranking members (top minority-party member) of the 20 standing House committees plus the Permanent Select Committee on Intelligence, read from each committee's Office of the Clerk page (minority list, rank 1). Pinned at Colt's request; Group A grew to fit them, nothing was dropped."
  },
  "rosterUpdates": {
-  "date": "2026-12-04",
-  "note": "Jimmy Gomez resigned as U.S. Representative for CA-34 on Dec. 3, 2026 (Clerk vacancies list and Members/G000585; Congressional Record, Dec. 3, 2026, H6521). Dropped from Group A; the seat is vacant and no successor is seated. His profile, score, stances and votes stay on file as Former U.S. Representative. Also: Kevin Hern is Oklahoma's sitting senator and replaces Alan Armstrong (now a former senator); Darline Graham is South Carolina's sitting senator, no longer a candidate. Same 100 senators as db/vr-member-map.json. Dec. 11, 2026: Pam Bondi was fired as U.S. Attorney General on Apr. 2, 2026 (CNN, Reuters, CBS, Apr. 2, 2026; justice.gov lists her as 87th Attorney General, 2025 - 2026). She moved from Group B to skipped; her profile, score, stances and votes stay on file as Former U.S. Attorney General. Todd Blanche, the sitting Attorney General (justice.gov/ag/staff-profile/meet-attorney-general: 88th Attorney General, sworn in Aug. 10, 2026), takes her Group B slot. Dec. 11, 2026: Kristi Noem's term as Secretary of Homeland Security ended March 24, 2026, when Markwayne Mullin was sworn in (dhs.gov/secretaries-homeland-security: \"Kristi Noem January 25, 2025 – March 24, 2026\", \"Markwayne Mullin March 24, 2026 –\"). She moved from Group B to skipped; her profile, score, stances and votes stay on file as Former Secretary of Homeland Security. Mullin (pid mullin, already on file as a former U.S. senator) takes her Group B slot as Secretary of Homeland Security. Mike Dunleavy, Former Governor of Alaska since Dec. 7, 2026, also moved from Group B to skipped; his successor Jonathan Kreiss-Tomkins (jonathan_tomkins), Governor of Alaska, takes his Group B slot."
+  "date": "2027-01-03",
+  "note": "Jimmy Gomez resigned as U.S. Representative for CA-34 on Dec. 3, 2026 (Clerk vacancies list and Members/G000585; Congressional Record, Dec. 3, 2026, H6521). Dropped from Group A; the seat is vacant and no successor is seated. His profile, score, stances and votes stay on file as Former U.S. Representative. Also: Kevin Hern is Oklahoma's sitting senator and replaces Alan Armstrong (now a former senator); Darline Graham is South Carolina's sitting senator, no longer a candidate. Same 100 senators as db/vr-member-map.json. Dec. 11, 2026: Pam Bondi was fired as U.S. Attorney General on Apr. 2, 2026 (CNN, Reuters, CBS, Apr. 2, 2026; justice.gov lists her as 87th Attorney General, 2025 - 2026). She moved from Group B to skipped; her profile, score, stances and votes stay on file as Former U.S. Attorney General. Todd Blanche, the sitting Attorney General (justice.gov/ag/staff-profile/meet-attorney-general: 88th Attorney General, sworn in Aug. 10, 2026), takes her Group B slot. Dec. 11, 2026: Kristi Noem's term as Secretary of Homeland Security ended March 24, 2026, when Markwayne Mullin was sworn in (dhs.gov/secretaries-homeland-security: \"Kristi Noem January 25, 2025 – March 24, 2026\", \"Markwayne Mullin March 24, 2026 –\"). She moved from Group B to skipped; her profile, score, stances and votes stay on file as Former Secretary of Homeland Security. Mullin (pid mullin, already on file as a former U.S. senator) takes her Group B slot as Secretary of Homeland Security. Mike Dunleavy, Former Governor of Alaska since Dec. 7, 2026, also moved from Group B to skipped; his successor Jonathan Kreiss-Tomkins (jonathan_tomkins), Governor of Alaska, takes his Group B slot. Jan. 3, 2027 (120th Congress): 28 members whose terms ended at noon ET (Office of the Clerk, 120th Congress nominees list, Oct. 8, 2026: \"not a candidate\" or \"defeated in primary\") dropped from Group A and added to skipped; their profiles, scores, stances and votes stay on file as Former. Incoming members are not added here until they are officially seated."
  },
  "groupBHandAdded": {
   "date": "2026-12-11",

@@ -20,7 +20,6 @@
     "deb_fischer": {"name":"Deb Fischer","office":"U.S. Senator","state":"Nebraska","party":"R"},
     "deboer_ne": {"name":"Wendy DeBoer","office":"Nebraska State Senator","state":"Nebraska","district":"LD 10"},
     "dekay_ne": {"name":"Barry DeKay","office":"Nebraska State Senator","state":"Nebraska","district":"LD 40"},
-    "don_bacon": {"name":"Don Bacon","office":"U.S. Representative","state":"Nebraska","district":"2","party":"R"},
     "dorn_ne": {"name":"Myron Dorn","office":"Nebraska State Senator","state":"Nebraska","district":"LD 30"},
     "dover_ne": {"name":"Robert Dover","office":"Nebraska State Senator","state":"Nebraska","district":"LD 19"},
     "dungan_ne": {"name":"George Dungan","office":"Nebraska State Senator","state":"Nebraska","district":"LD 26"},

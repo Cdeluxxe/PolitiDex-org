@@ -184,7 +184,6 @@
     "scarsdale_ma": {"name":"Margaret Scarsdale","office":"Massachusetts State Representative","state":"Massachusetts","district":"1st Middlesex"},
     "schwartz_ma": {"name":"Greg Schwartz","office":"Massachusetts State Representative","state":"Massachusetts","district":"12th Middlesex"},
     "sena_ma": {"name":"Danillo Sena","office":"Massachusetts State Representative","state":"Massachusetts","district":"37th Middlesex"},
-    "seth_moulton": {"name":"Seth Moulton","office":"U.S. Representative","state":"Massachusetts","district":"MA-6","party":"D"},
     "shand_ma": {"name":"Dawne Shand","office":"Massachusetts State Representative","state":"Massachusetts","district":"1st Essex"},
     "silvia_ma": {"name":"Alan Silvia","office":"Massachusetts State Representative","state":"Massachusetts","district":"7th Bristol"},
     "smola_ma": {"name":"Todd Smola","office":"Massachusetts State Representative","state":"Massachusetts","district":"1st Hampden"},

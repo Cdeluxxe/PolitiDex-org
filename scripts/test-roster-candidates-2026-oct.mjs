@@ -277,8 +277,18 @@ section("4 · nothing else moved: every sitting member and every Utah batch");
     .replace(/"noem":\s*\{[\s\S]*?\n \},/, '"noem":{/*known-dhs-changeover*/},')
     .replace(/\n \/\/ ══ Office correction — Homeland Security changeover, Dec 2026 ═+[\s\S]*?serving119 false for his Senate seat\.\n/, "\n")
     .replace(/"mullin":\s*\{[\s\S]*?\n \},/, '"mullin":{/*known-dhs-changeover*/},'));
-  if (h != null && h.indexOf(BANNER) < 0) eq(blankDhs(h), blankDhs(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
-  else if (h != null) eq(blankDhs(carveDeclaredAdmissions(h)), blankDhs(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates, the Gomez resignation, the Alaska governor changeover the Attorney General changeover and the Homeland Security changeover");
+  // 120th Congress changeover, Jan. 3, 2027: 73 members whose terms ended
+  // (Clerk 120th Congress nominees list) became Former; blank each identity row
+  // and its comment on both sides (scripts/test-changeover-120th-congress.mjs
+  // checks every one of them).
+  const PIDS_120 = ["tommy_tuberville","dusty_johnson","david_schweikert","andy_biggs","nancy_pelosi","julia_brownley","darrell_issa","diana_degette","john_larson","neal_dunn","cory_mills","daniel_webster","vern_buchanan","donalds","frederica_wilson","buddy_carter","barry_loudermilk","durbin","robin_kelly","chuy_garcia","danny_davis","raja_krishnamoorthi","jan_schakowsky","ernst","randy_feenstra","mcconnell","massie","cassidy","cleo_fields","jared_golden","steny_hoyer","seth_moulton","peters","john_james","haley_stevens","shri_thanedar","tina_smith","angie_craig","sam_graves","daines","ryan_zinke","don_bacon","mark_amodei","shaheen","bonnie_watson_coleman","nydia_velazquez","dan_goldman","nadler","adriano_espaillat","stefanik","tillis","charles_chuck_edwards","dwight_evans","nancy_mace","ralph_norman","andrew_ogles","john_rose","steve_cohen","john_cornyn","dan_crenshaw","morgan_luttrell","al_green","michael_mccaul","arrington","chip_roy","troy_nehls","crockett","julie_johnson","marc_veasey","lloyd_doggett","wesley_hunt","dan_newhouse","thomas_tiffany"];
+  const blank120 = (s) => {
+    let out = String(s).replace(/\n \/\/ 120th Congress changeover, Jan\. 3, 2027:[^\n]*\n(?: \/\/[^\n]*\n)*?(?= "[a-z0-9_]+": \{\n)/g, "\n");
+    for (const pid of PIDS_120) out = out.replace(new RegExp('\\n "' + pid + '": \\{\\n[\\s\\S]*?\\n \\},'), '\n "' + pid + '":{/*known-120th-changeover*/},');
+    return blankDhs(out);
+  };
+  if (h != null && h.indexOf(BANNER) < 0) eq(blank120(h), blank120(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
+  else if (h != null) eq(blank120(carveDeclaredAdmissions(h)), blank120(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates, the Gomez resignation, the Alaska governor changeover the Attorney General changeover and the Homeland Security changeover");
   else passed++;
   for (const d of DECLARED_ADMISSIONS.filter((x) => x.banner !== BANNER && /utah|davis/i.test(x.wave + x.banner))) {
     ok(d.pids.every((p) => RO[p] && JSON.stringify(RO[p]) === JSON.stringify(BASE[p])), `${d.wave}: every Utah row unchanged`);
@@ -351,7 +361,10 @@ const join_ = (cmp) => {
   // (previously vacant). Gomez's Dec. 3, 2026 resignation then closed
   // California's 34th (vacant, no successor seated). Oklahoma and South
   // Carolina Senate boards changed holder keys, net zero.
-  eq(boards.filter((b) => !b.stateLeg && !b.outsideUtah && !FEDERAL_READ_ONLY_SEATS.has(b.seat)).length, 518, "the board plan is unchanged: no board opened for a candidate");
+  // 464: the Jan. 3, 2027 changeover (120th Congress) closed 54 more boards
+  // here, 43 U.S. House seats and 11 U.S. Senate seats whose members' terms
+  // ended and whose successors are not seated yet (same as CA-34 above).
+  eq(boards.filter((b) => !b.stateLeg && !b.outsideUtah && !FEDERAL_READ_ONLY_SEATS.has(b.seat)).length, 464, "the board plan is unchanged: no board opened for a candidate");
   // The four seated members hold their own seats' boards now; no one else here does.
   ok(!boards.some((b) => (NEWSET.has(b.pid) && !SEATED.has(b.pid)) || (NEWSET.has(b.joinPid) && !SEATED.has(b.joinPid))), "no board names a candidate as its member");
   const LISTS = R("netlify/functions/district-board.mts") + R("netlify/lib/district-board-voice-core.mjs") + R("district-composer.js") +

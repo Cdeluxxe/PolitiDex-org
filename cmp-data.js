@@ -2976,11 +2976,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Senate Institutions"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Mitch McConnell not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "mcconnell": {
   "name": "Mitch McConnell",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M000355.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Kentucky",
+  "termEnd": "2027-01-03",
   "party": "R",
   "score": 57,
   "kept": 0,
@@ -3287,11 +3293,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Energy"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Richard J. Durbin not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "durbin": {
   "name": "Dick Durbin",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000563.jpg",
-  "office": "U.S. Senate Minority Whip",
+  "office": "Former U.S. Senator",
   "state": "Illinois",
+  "termEnd": "2027-01-03",
   "party": "D",
   "score": 58,
   "kept": 0,
@@ -3612,11 +3624,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Immigration"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Jasmine Crockett not a candidate for re-election; unsuccessful candidate for nomination for Senator."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "crockett": {
   "name": "Jasmine Crockett",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001130.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Texas",
+  "termEnd": "2027-01-03",
   "district": "TX-30",
   "party": "D",
   "score": 59,
@@ -3982,11 +4000,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Tribal Affairs"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Jodey C. Arrington not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "arrington": {
   "name": "Jodey Arrington",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/A000375.jpg",
-  "office": "House Budget Committee Chair",
+  "office": "Former U.S. Representative",
   "state": "Texas",
+  "termEnd": "2027-01-03",
   "district": "TX-19",
   "party": "R",
   "score": 58,
@@ -4056,11 +4080,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Israel"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Joni Ernst not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "ernst": {
   "name": "Joni Ernst",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/E000295.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Iowa",
+  "termEnd": "2027-01-03",
   "party": "R",
   "score": 58,
   "kept": 0,
@@ -4368,11 +4398,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Veterans"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Jeanne Shaheen not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "shaheen": {
   "name": "Jeanne Shaheen",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001181.jpg",
-  "office": "Senate Foreign Relations Ranking Member",
+  "office": "Former U.S. Senator",
   "state": "New Hampshire",
+  "termEnd": "2027-01-03",
   "party": "D",
   "score": 59,
   "kept": 0,
@@ -4440,11 +4476,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Aviation"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Gary C. Peters not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "peters": {
   "name": "Gary Peters",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/P000595.jpg",
-  "office": "Senate Homeland Security Ranking Member",
+  "office": "Former U.S. Senator",
   "state": "Michigan",
+  "termEnd": "2027-01-03",
   "party": "D",
   "score": 58,
   "kept": 0,
@@ -4512,11 +4554,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Spending"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Chip Roy not a candidate for re-election; unsuccessful candidate for nomination for Attorney General."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "chip_roy": {
   "name": "Chip Roy",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/R000614.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Texas",
+  "termEnd": "2027-01-03",
   "district": "TX-21",
   "party": "R",
   "score": 55,
@@ -5794,11 +5842,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Housing"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Don Bacon not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "don_bacon": {
   "name": "Don Bacon",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001298.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Nebraska",
+  "termEnd": "2027-01-03",
   "district": "2",
   "party": "R",
   "score": 56,
@@ -7042,11 +7096,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Healthcare"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Nancy Mace not a candidate for re-election; unsuccessful candidate for nomination for Governor."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "nancy_mace": {
   "name": "Nancy Mace",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M000194.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "South Carolina",
+  "termEnd": "2027-01-03",
   "district": "SC-1",
   "party": "R",
   "score": 55,
@@ -7061,11 +7121,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Defense"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Tommy Tuberville not a candidate for re-election; nominated for Governor."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "tommy_tuberville": {
   "name": "Tommy Tuberville",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/T000278.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Alabama",
+  "termEnd": "2027-01-03",
   "party": "R",
   "score": 54,
   "kept": 0,
@@ -7174,11 +7240,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Seniors"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "John Cornyn defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "john_cornyn": {
   "name": "John Cornyn",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001056.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Texas",
+  "termEnd": "2027-01-03",
   "party": "R",
   "score": 55,
   "kept": 0,
@@ -7262,11 +7334,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "NATO"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Dan Crenshaw defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "dan_crenshaw": {
   "name": "Dan Crenshaw",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001120.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Texas",
+  "termEnd": "2027-01-03",
   "district": "TX-2",
   "party": "R",
   "score": 55,
@@ -7281,11 +7359,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Veterans"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Raja Krishnamoorthi not a candidate for re-election; unsuccessful candidate for nomination for Senator."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "raja_krishnamoorthi": {
   "name": "Raja Krishnamoorthi",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000391.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Illinois",
+  "termEnd": "2027-01-03",
   "district": "IL-8",
   "party": "D",
   "score": 57,
@@ -7319,11 +7403,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "National Security"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Seth Moulton not a candidate for re-election; unsuccessful candidate for nomination for Senator."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "seth_moulton": {
   "name": "Seth Moulton",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001196.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Massachusetts",
+  "termEnd": "2027-01-03",
   "district": "MA-6",
   "party": "D",
   "score": 57,
@@ -7520,11 +7610,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "China"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Janice D. Schakowsky not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "jan_schakowsky": {
   "name": "Jan Schakowsky",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001145.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Illinois",
+  "termEnd": "2027-01-03",
   "district": "IL-9",
   "party": "D",
   "score": 57,
@@ -7539,11 +7635,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Social Security"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Diana DeGette defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "diana_degette": {
   "name": "Diana DeGette",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000197.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Colorado",
+  "termEnd": "2027-01-03",
   "district": "CO-1",
   "party": "D",
   "score": 57,
@@ -7631,11 +7733,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Agriculture"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Steny H. Hoyer not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "steny_hoyer": {
   "name": "Steny Hoyer",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H000874.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Maryland",
+  "termEnd": "2027-01-03",
   "district": "MD-5",
   "party": "D",
   "score": 57,
@@ -8302,11 +8410,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Climate"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Tina Smith not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "tina_smith": {
   "name": "Tina Smith",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001203.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Minnesota",
+  "termEnd": "2027-01-03",
   "party": "D",
   "score": 57,
   "kept": 0,
@@ -8339,11 +8453,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Healthcare"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Steve Daines not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "daines": {
   "name": "Steve Daines",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000618.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Montana",
+  "termEnd": "2027-01-03",
   "party": "R",
   "score": 56,
   "kept": 0,
@@ -8502,11 +8622,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Healthcare"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Daniel S. Goldman defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "dan_goldman": {
   "name": "Dan Goldman",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000599.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "New York",
+  "termEnd": "2027-01-03",
   "district": "NY-10",
   "party": "D",
   "score": 56,
@@ -8666,11 +8792,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Civil Liberties"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Jerrold Nadler not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "nadler": {
   "name": "Jerry Nadler",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/N000002.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "New York",
+  "termEnd": "2027-01-03",
   "district": "NY-12",
   "party": "D",
   "score": 57,
@@ -8685,11 +8817,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Gun Safety"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Jared F. Golden not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "jared_golden": {
   "name": "Jared Golden",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000592.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Maine",
+  "termEnd": "2027-01-03",
   "district": "ME-2",
   "party": "D",
   "score": 57,
@@ -8757,11 +8895,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Parental Rights"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Thom Tillis not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "tillis": {
   "name": "Thom Tillis",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/T000476.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "North Carolina",
+  "termEnd": "2027-01-03",
   "party": "R",
   "score": 57,
   "kept": 0,
@@ -9228,11 +9372,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "National Security"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Byron Donalds not a candidate for re-election; nominated for Governor."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "donalds": {
   "name": "Byron Donalds",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000032.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Florida",
+  "termEnd": "2027-01-03",
   "district": "FL-19",
   "party": "R",
   "score": 55,
@@ -9247,11 +9397,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "School Choice"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Elise M. Stefanik not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "stefanik": {
   "name": "Elise Stefanik",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001196.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "New York",
+  "termEnd": "2027-01-03",
   "district": "NY-21",
   "party": "R",
   "score": 55,
@@ -9284,11 +9440,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Biofuels"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Bill Cassidy defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "cassidy": {
   "name": "Bill Cassidy",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001075.jpg",
-  "office": "Senate HELP Committee Chair",
+  "office": "Former U.S. Senator",
   "state": "Louisiana",
+  "termEnd": "2027-01-03",
   "party": "R",
   "score": 58,
   "kept": 0,
@@ -9302,11 +9464,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Energy"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Sam Graves not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "sam_graves": {
   "name": "Sam Graves",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000546.jpg",
-  "office": "House Transportation & Infrastructure Chair",
+  "office": "Former U.S. Representative",
   "state": "Missouri",
+  "termEnd": "2027-01-03",
   "district": "MO-6",
   "party": "R",
   "score": 57,
@@ -9358,11 +9526,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Agriculture"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Angie Craig not a candidate for re-election; unsuccessful candidate for nomination for Senator."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "angie_craig": {
   "name": "Angie Craig",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001119.jpg",
-  "office": "House Agriculture Ranking Member",
+  "office": "Former U.S. Representative",
   "state": "Minnesota",
+  "termEnd": "2027-01-03",
   "district": "MN-2",
   "party": "D",
   "score": 57,
@@ -9432,11 +9606,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Rural Broadband"
   ]
  },
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Thomas Massie defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "massie": {
   "name": "Thomas Massie",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001184.jpg",
-  "office": "U.S. Representative",
-  "state": "KY-04",
+  "office": "Former U.S. Representative",
+  "state": "Kentucky",
+  "termEnd": "2027-01-03",
   "party": "R",
   "termStart": "2012-11",
   "score": 73,
@@ -13538,10 +13718,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // AZ-01 · Bioguide S001183
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "David Schweikert not a candidate for re-election; unsuccessful candidate for nomination for Governor."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "david_schweikert": {
-  "name": "David Schweikert", "office": "U.S. Representative",
+  "name": "David Schweikert", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001183.jpg",
-  "state": "Arizona · AZ-01",
+  "state": "Arizona",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -13570,10 +13756,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // AZ-05 · Bioguide B001302
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Andy Biggs not a candidate for re-election; nominated for Governor."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "andy_biggs": {
-  "name": "Andy Biggs", "office": "U.S. Representative",
+  "name": "Andy Biggs", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001302.jpg",
-  "state": "Arizona · AZ-05",
+  "state": "Arizona",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -13682,10 +13874,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-11 · Bioguide P000197
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Nancy Pelosi not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "nancy_pelosi": {
-  "name": "Nancy Pelosi", "office": "U.S. Representative",
+  "name": "Nancy Pelosi", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/P000197.jpg",
-  "state": "California · CA-11",
+  "state": "California",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -13778,10 +13976,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-26 · Bioguide B001285
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Julia Brownley not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "julia_brownley": {
-  "name": "Julia Brownley", "office": "U.S. Representative",
+  "name": "Julia Brownley", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001285.jpg",
-  "state": "California · CA-26",
+  "state": "California",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -13939,10 +14143,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-48 · Bioguide I000056
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Darrell Issa not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "darrell_issa": {
-  "name": "Darrell Issa", "office": "U.S. Representative",
+  "name": "Darrell Issa", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/I000056.jpg",
-  "state": "California · CA-48",
+  "state": "California",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14019,10 +14229,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CT-01 · Bioguide L000557
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "John B. Larson defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "john_larson": {
-  "name": "John B. Larson", "office": "U.S. Representative",
+  "name": "John B. Larson", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000557.jpg",
-  "state": "Connecticut · CT-01",
+  "state": "Connecticut",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14051,10 +14267,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-02 · Bioguide D000628
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Neal P. Dunn not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "neal_dunn": {
-  "name": "Neal P. Dunn", "office": "U.S. Representative",
+  "name": "Neal P. Dunn", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000628.jpg",
-  "state": "Florida · FL-02",
+  "state": "Florida",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14083,10 +14305,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-07 · Bioguide M001216
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Cory Mills defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "cory_mills": {
-  "name": "Cory Mills", "office": "U.S. Representative",
+  "name": "Cory Mills", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001216.jpg",
-  "state": "Florida · FL-07",
+  "state": "Florida",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14107,10 +14335,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-11 · Bioguide W000806
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Daniel Webster not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "daniel_webster": {
-  "name": "Daniel Webster", "office": "U.S. Representative",
+  "name": "Daniel Webster", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/W000806.jpg",
-  "state": "Florida · FL-11",
+  "state": "Florida",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14139,10 +14373,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-16 · Bioguide B001260
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Vern Buchanan not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "vern_buchanan": {
-  "name": "Vern Buchanan", "office": "U.S. Representative",
+  "name": "Vern Buchanan", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001260.jpg",
-  "state": "Florida · FL-16",
+  "state": "Florida",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14179,10 +14419,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-24 · Bioguide W000808
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Frederica S. Wilson not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "frederica_wilson": {
-  "name": "Frederica S. Wilson", "office": "U.S. Representative",
+  "name": "Frederica S. Wilson", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/W000808.jpg",
-  "state": "Florida · FL-24",
+  "state": "Florida",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14219,10 +14465,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // GA-01 · Bioguide C001103
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Earl L. "Buddy" Carter not a candidate for re-election; unsuccessful candidate for nomination for Senator."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "buddy_carter": {
-  "name": "Earl L. \"Buddy\" Carter", "office": "U.S. Representative",
+  "name": "Earl L. \"Buddy\" Carter", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001103.jpg",
-  "state": "Georgia · GA-01",
+  "state": "Georgia",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14291,10 +14543,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // GA-11 · Bioguide L000583
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Barry Loudermilk not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "barry_loudermilk": {
-  "name": "Barry Loudermilk", "office": "U.S. Representative",
+  "name": "Barry Loudermilk", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000583.jpg",
-  "state": "Georgia · GA-11",
+  "state": "Georgia",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14339,10 +14597,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IA-04 · Bioguide F000446
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Randy Feenstra not a candidate for re-election; unsuccessful candidate for nomination for Governor."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "randy_feenstra": {
-  "name": "Randy Feenstra", "office": "U.S. Representative",
+  "name": "Randy Feenstra", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/F000446.jpg",
-  "state": "Iowa · IA-04",
+  "state": "Iowa",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14355,18 +14619,30 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IL-02 · Bioguide K000385
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Robin L. Kelly not a candidate for re-election; unsuccessful candidate for nomination for Senator."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "robin_kelly": {
-  "name": "Robin L. Kelly", "office": "U.S. Representative",
+  "name": "Robin L. Kelly", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000385.jpg",
-  "state": "Illinois · IL-02",
+  "state": "Illinois",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // IL-04 · Bioguide G000586
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Jesús G. "Chuy" García not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "chuy_garcia": {
-  "name": "Jesús G. \"Chuy\" García", "office": "U.S. Representative",
+  "name": "Jesús G. \"Chuy\" García", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000586.jpg",
-  "state": "Illinois · IL-04",
+  "state": "Illinois",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14387,10 +14663,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IL-07 · Bioguide D000096
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Danny K. Davis not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "danny_davis": {
-  "name": "Danny K. Davis", "office": "U.S. Representative",
+  "name": "Danny K. Davis", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000096.jpg",
-  "state": "Illinois · IL-07",
+  "state": "Illinois",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14603,10 +14885,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // LA-06 · Bioguide F000110
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Cleo Fields not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "cleo_fields": {
-  "name": "Cleo Fields", "office": "U.S. Representative",
+  "name": "Cleo Fields", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/F000110.jpg",
-  "state": "Louisiana · LA-06",
+  "state": "Louisiana",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14723,18 +15011,30 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MI-10 · Bioguide J000307
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "John James not a candidate for re-election; nominated for Governor."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "john_james": {
-  "name": "John James", "office": "U.S. Representative",
+  "name": "John James", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000307.jpg",
-  "state": "Michigan · MI-10",
+  "state": "Michigan",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // MI-13 · Bioguide T000488
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Shri Thanedar defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "shri_thanedar": {
-  "name": "Shri Thanedar", "office": "U.S. Representative",
+  "name": "Shri Thanedar", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/T000488.jpg",
-  "state": "Michigan · MI-13",
+  "state": "Michigan",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14827,10 +15127,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MT-01 · Bioguide Z000018
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Ryan K. Zinke not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "ryan_zinke": {
-  "name": "Ryan K. Zinke", "office": "U.S. Representative",
+  "name": "Ryan K. Zinke", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/Z000018.jpg",
-  "state": "Montana · MT-01",
+  "state": "Montana",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -14891,10 +15197,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-11 · Bioguide E000246
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Chuck Edwards not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "charles_chuck_edwards": {
-  "name": "Chuck Edwards", "office": "U.S. Representative",
+  "name": "Chuck Edwards", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/E000246.jpg",
-  "state": "North Carolina · NC-11",
+  "state": "North Carolina",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15011,18 +15323,30 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NJ-12 · Bioguide W000822
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Bonnie Watson Coleman not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "bonnie_watson_coleman": {
-  "name": "Bonnie Watson Coleman", "office": "U.S. Representative",
+  "name": "Bonnie Watson Coleman", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/W000822.jpg",
-  "state": "New Jersey · NJ-12",
+  "state": "New Jersey",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // NV-02 · Bioguide A000369
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Mark E. Amodei not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "mark_amodei": {
-  "name": "Mark E. Amodei", "office": "U.S. Representative",
+  "name": "Mark E. Amodei", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/A000369.jpg",
-  "state": "Nevada · NV-02",
+  "state": "Nevada",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15059,10 +15383,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NY-07 · Bioguide V000081
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Nydia M. Velázquez not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "nydia_velazquez": {
-  "name": "Nydia M. Velázquez", "office": "U.S. Representative",
+  "name": "Nydia M. Velázquez", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/V000081.jpg",
-  "state": "New York · NY-07",
+  "state": "New York",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15075,10 +15405,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NY-13 · Bioguide E000297
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Adriano Espaillat defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "adriano_espaillat": {
-  "name": "Adriano Espaillat", "office": "U.S. Representative",
+  "name": "Adriano Espaillat", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/E000297.jpg",
-  "state": "New York · NY-13",
+  "state": "New York",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15307,10 +15643,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // PA-03 · Bioguide E000296
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Dwight Evans not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "dwight_evans": {
-  "name": "Dwight Evans", "office": "U.S. Representative",
+  "name": "Dwight Evans", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/E000296.jpg",
-  "state": "Pennsylvania · PA-03",
+  "state": "Pennsylvania",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15427,10 +15769,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SC-05 · Bioguide N000190
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Ralph Norman not a candidate for re-election; unsuccessful candidate for nomination for Governor."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "ralph_norman": {
-  "name": "Ralph Norman", "office": "U.S. Representative",
+  "name": "Ralph Norman", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/N000190.jpg",
-  "state": "South Carolina · SC-05",
+  "state": "South Carolina",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15443,10 +15791,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SD-AL · Bioguide J000301
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Dusty Johnson not a candidate for re-election; unsuccessful candidate for nomination for Governor."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "dusty_johnson": {
-  "name": "Dusty Johnson", "office": "U.S. Representative",
+  "name": "Dusty Johnson", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000301.jpg",
-  "state": "South Dakota · SD-AL",
+  "state": "South Dakota",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15483,18 +15837,30 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TN-05 · Bioguide O000175
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Andrew Ogles defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "andrew_ogles": {
-  "name": "Andrew Ogles", "office": "U.S. Representative",
+  "name": "Andrew Ogles", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/O000175.jpg",
-  "state": "Tennessee · TN-05",
+  "state": "Tennessee",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // TN-06 · Bioguide R000612
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "John W. Rose not a candidate for re-election; unsuccessful candidate for nomination for Governor."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "john_rose": {
-  "name": "John W. Rose", "office": "U.S. Representative",
+  "name": "John W. Rose", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/R000612.jpg",
-  "state": "Tennessee · TN-06",
+  "state": "Tennessee",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15515,10 +15881,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TN-09 · Bioguide C001068
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Steve Cohen not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "steve_cohen": {
-  "name": "Steve Cohen", "office": "U.S. Representative",
+  "name": "Steve Cohen", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001068.jpg",
-  "state": "Tennessee · TN-09",
+  "state": "Tennessee",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15571,26 +15943,44 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-08 · Bioguide L000603
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Morgan Luttrell not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "morgan_luttrell": {
-  "name": "Morgan Luttrell", "office": "U.S. Representative",
+  "name": "Morgan Luttrell", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000603.jpg",
-  "state": "Texas · TX-08",
+  "state": "Texas",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // TX-09 · Bioguide G000553
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Al Green defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "al_green": {
-  "name": "Al Green", "office": "U.S. Representative",
+  "name": "Al Green", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000553.jpg",
-  "state": "Texas · TX-09",
+  "state": "Texas",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // TX-10 · Bioguide M001157
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Michael T. McCaul not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "michael_mccaul": {
-  "name": "Michael T. McCaul", "office": "U.S. Representative",
+  "name": "Michael T. McCaul", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001157.jpg",
-  "state": "Texas · TX-10",
+  "state": "Texas",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15659,10 +16049,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-22 · Bioguide N000026
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Troy E. Nehls not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "troy_nehls": {
-  "name": "Troy E. Nehls", "office": "U.S. Representative",
+  "name": "Troy E. Nehls", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/N000026.jpg",
-  "state": "Texas · TX-22",
+  "state": "Texas",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15715,18 +16111,30 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-32 · Bioguide J000310
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Julie Johnson defeated in primary."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "julie_johnson": {
-  "name": "Julie Johnson", "office": "U.S. Representative",
+  "name": "Julie Johnson", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000310.jpg",
-  "state": "Texas · TX-32",
+  "state": "Texas",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // TX-33 · Bioguide V000131
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Marc A. Veasey not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "marc_veasey": {
-  "name": "Marc A. Veasey", "office": "U.S. Representative",
+  "name": "Marc A. Veasey", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/V000131.jpg",
-  "state": "Texas · TX-33",
+  "state": "Texas",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15739,18 +16147,30 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-37 · Bioguide D000399
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Lloyd Doggett not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "lloyd_doggett": {
-  "name": "Lloyd Doggett", "office": "U.S. Representative",
+  "name": "Lloyd Doggett", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000399.jpg",
-  "state": "Texas · TX-37",
+  "state": "Texas",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // TX-38 · Bioguide H001095
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Wesley Hunt not a candidate for re-election; unsuccessful candidate for nomination for Senator."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "wesley_hunt": {
-  "name": "Wesley Hunt", "office": "U.S. Representative",
+  "name": "Wesley Hunt", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H001095.jpg",
-  "state": "Texas · TX-38",
+  "state": "Texas",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15843,10 +16263,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // WA-04 · Bioguide N000189
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Dan Newhouse not a candidate."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "dan_newhouse": {
-  "name": "Dan Newhouse", "office": "U.S. Representative",
+  "name": "Dan Newhouse", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/N000189.jpg",
-  "state": "Washington · WA-04",
+  "state": "Washington",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -15923,10 +16349,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // WI-07 · Bioguide T000165
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Thomas P. Tiffany not a candidate for re-election; nominated for Governor."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "thomas_tiffany": {
-  "name": "Thomas P. Tiffany", "office": "U.S. Representative",
+  "name": "Thomas P. Tiffany", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/T000165.jpg",
-  "state": "Wisconsin · WI-07",
+  "state": "Wisconsin",
+  "termEnd": "2027-01-03",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -16036,10 +16468,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MI-11 · Bioguide S001215
+ // 120th Congress changeover, Jan. 3, 2027: term ended at noon ET (U.S. Const.
+ // amend. XX). Office of the Clerk, "Nominees for the Offices of U.S. Senator and
+ // U.S. Representative in the 120th Congress" (published Oct. 8, 2026,
+ // clerk.house.gov/member_info/electionInfo/2026/120-nominations.pdf): "Haley M. Stevens not a candidate for re-election; unsuccessful candidate for nomination for Senator."
+ // Identity-only move, same as gomez/dunleavy: score, stances and votes untouched.
  "haley_stevens": {
-  "name": "Haley Stevens", "office": "U.S. Representative",
+  "name": "Haley Stevens", "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001215.jpg",
-  "state": "Michigan · MI-11",
+  "state": "Michigan",
+  "termEnd": "2027-01-03",
   "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
