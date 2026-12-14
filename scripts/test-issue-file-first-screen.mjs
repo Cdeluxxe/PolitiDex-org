@@ -416,10 +416,9 @@ ok(seedFlat.indexOf(flat(sents[0]).replace(/[.!?]+$/, "")) <= 12,
 console.log(`      /i/${KEY} · ${NUM} · ${sents.length} sentence(s), ${why.length} chars, every one off the seed`);
 console.log(`      "${why.slice(0, 92)}${why.length > 92 ? "…" : ""}"`);
 
-// THE LANE BADGE IS STILL THE LANE BADGE, and the why does not restate it.
-// On-axis by category count: the key sits in the bill's main category.
-has(ROW, '<span class="d1-led-btag is-on" data-pdx-axis="on" title="On-axis — same topic as the bill’s main category">on-axis</span>',
-  `${NUM}'s row lost the axis badge that says the issue is in the bill's main category`);
+// No lane or axis badge: every mapped row is just a row (Dec 14, 2026).
+no(ROW, "d1-led-btag", NUM + "'s row carries a lane badge again");
+no(ROW, "data-pdx-axis", NUM + "'s row carries an axis badge again");
 for (const slang of ["PRIMARY", "isPrimary", "weight", "seed", "on-axis", "off-axis"]) {
   no(why, slang, `the why-line prints curator slang ("${slang}")`);
 }
@@ -565,7 +564,7 @@ section("4 · an empty rationale prints the honest blank, never nothing");
   for (const r of rowsIn(led)) {
     if (r.indexOf(BLANK) < 0) continue;
     has(r, 'class="d1-led-bwhy"', "the honest blank is printed outside the why-line's own span");
-    ok(/class="d1-led-btag/.test(r), "a row with no rationale lost its lane badge too");
+    ok(!/class="d1-led-btag/.test(r), "a row with no rationale carries a lane badge");
   }
   console.log(`      /i/climate_action · ${idxBlanks} index-only row(s) → "${BLANK}"`);
 
@@ -990,7 +989,9 @@ section("6 · the measure list is in the first screen on a phone");
     console.log(`      ${d.name.padEnd(30)} measures at ≤${String(A).padStart(3)}px ` +
       `(fold ${d.dvh}px) · was ≥${String(B).padStart(3)}px`);
   }
-  ok(reproduced >= 4,
+  // The ledger's census copy got shorter when the package-only count and the lane
+  // badge were removed, so the old order now overflows on fewer devices than before.
+  ok(reproduced >= 2,
     `the model puts the OLD order above the fold on ${DEVICES.length - reproduced} of ` +
     `${DEVICES.length} devices — if the defect does not reproduce, this model stopped modelling it`);
 
