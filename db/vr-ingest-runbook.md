@@ -4,7 +4,7 @@ Turnkey operator steps to execute the staged overlap-first ingest. Everything be
 is already wired; the only thing this repo cannot supply is the two **secrets**. Once
 they are set, the wave is a copy-paste.
 
-## Counting rule: no weights, one per scored provision (Dec 13, 2026)
+## Counting rule: no weights, one per idea (Dec 13, 2026; updated Dec 14, 2026)
 
 **This rule overrides every older note in this runbook about weights, weight
 levels, "primary" or "main topic" rows, "narrow links" or "low weight" keys.**
@@ -22,10 +22,14 @@ Those notes are history.
   two unrelated ideas, which are two rows). Several different ideas in one bill
   that touch the same topic are separate rows and each count. **Never bundle a
   whole title or several ideas into one row.**
-- **Each scored provision counts 1.** A `vr_measure_provisions` row with an
-  issue key and a side, not removed, and `weight_level` above 0 counts exactly 1
-  on its topic. Its old level (1, 2 or 4) is not a multiplier. A bill with 3
-  separate ideas on a topic counts 3 there; a bill with 1 counts 1.
+- **Every idea counts 1, every bill (owner, Dec 14, 2026).** A
+  `vr_measure_provisions` row with an issue key and a side, not removed, counts
+  exactly 1 on its topic. Rows from one bill on the same topic and side add up:
+  a bill with 6 separate ideas on a topic counts 6 there; a bill with 1 counts 1.
+  `weight_level` and `weight_reason` are never read for counting. A row with no
+  level counts the same as any other (before Dec 14 a row with no level was
+  skipped, so those bills counted 1 per topic side). Do not set levels on new
+  rows.
 - **How to split a bill into ideas** (owner-approved Dec 14, 2026; same rules on
   every bill, and on How we score):
   1. **Stand-alone test.** If a piece could be pulled out as its own bill and
@@ -42,9 +46,11 @@ Those notes are history.
      not get a row.
   6. **Opposite directions get split.** Two ideas that pull opposite ways on one
      topic go on narrower topics (the one-side-per-topic-per-bill rule).
-- **No provision rows → 1.** A bill/topic side with no scored provision counts 1,
+- **No provision rows → 1.** A bill/topic side with no provision rows counts 1,
   one full vote.
-- **Level 0 is a tag.** A level-0 row has no side and stays unscored.
+- **No side, no count.** A row with no issue key, or a removed row, counts 0. A
+  row that takes no side in the final law must be marked removed or left without
+  a key; a level of 0 does not stop it from counting.
 - `weight_reason` is not shown to visitors.
 - Code: `netlify/lib/vr-provision-weights-core.mjs` (`sumProvisionPoints`) and
   `stance-helpers.js` (`_provisionFactor`). Test: `scripts/test-provision-weights.mjs`.

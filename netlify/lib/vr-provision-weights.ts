@@ -1,14 +1,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Provision counts — how much a bill counts on a topic
 // ─────────────────────────────────────────────────────────────────────────────
-// Owner decision, Dec 13, 2026 (replaces the Dec 9 level sum). No weights. Each
-// scored vr_measure_provisions row counts exactly 1 on its topic: a row with an
-// issue key and a side, not removed, and an old weight_level above 0. Its old
-// level (1, 2 or 4) is not a multiplier. A bill whose 3 sections hit a topic in
-// one direction counts 3 there; a bill that touches it with 1 section counts 1;
-// a bill/topic side with no scored provision counts 1, one full vote. Old level-0
-// rows are tags with no side and stay unscored. The weight_level and
-// weight_reason columns stay in the database and are otherwise unread.
+// Owner decisions, Dec 13 and Dec 14, 2026 (replace the Dec 9 level sum). No
+// weights. Each vr_measure_provisions row is one separate idea, and each row with
+// an issue key and a side, not removed, counts exactly 1 on its topic. Rows from
+// one bill on the same topic and direction add up: a bill with 6 separate ideas on
+// a topic counts 6 there; a bill with 1 counts 1; a bill/topic side with no
+// provision rows counts 1, one full vote. weight_level and weight_reason are not
+// read for counting: a row with no level counts like any other.
 //
 // THE SCORED MAPPING STILL DECIDES MEMBERSHIP. A provision count only says how
 // much an existing verdict-bearing vr_measure_issues row counts. It never creates
@@ -19,7 +18,7 @@
 // (netlify/functions/voting-record.mts) and the member pack (vr-pack.ts) both
 // call it, so the two can never disagree, and the pack's mapping version folds
 // in every provision, so a change reaches every cached pack.
-import { and, eq, gt, inArray, isNotNull } from "drizzle-orm";
+import { and, eq, inArray, isNotNull } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { vrMeasureProvisions } from "../../db/schema.js";
 
@@ -38,7 +37,6 @@ export async function loadProvisionPoints(measureIds: number[]): Promise<Map<str
         measureId: vrMeasureProvisions.measureId,
         issueKey: vrMeasureProvisions.issueKey,
         supportMeaning: vrMeasureProvisions.supportMeaning,
-        weightLevel: vrMeasureProvisions.weightLevel,
         removed: vrMeasureProvisions.removed,
       })
       .from(vrMeasureProvisions)
@@ -46,7 +44,6 @@ export async function loadProvisionPoints(measureIds: number[]): Promise<Map<str
         inArray(vrMeasureProvisions.measureId, measureIds),
         eq(vrMeasureProvisions.removed, false),
         isNotNull(vrMeasureProvisions.issueKey),
-        gt(vrMeasureProvisions.weightLevel, 0),
       ));
     return sumProvisionPoints(rows) as Map<string, ProvisionPoints>;
   } catch (e) {

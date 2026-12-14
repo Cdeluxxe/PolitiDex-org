@@ -487,15 +487,15 @@
       });
       return out;
     }
-    // ── ONE PER SCORED PROVISION, NO WEIGHTS (Dec 13, 2026) ──────────────────
+    // ── ONE PER IDEA, NO WEIGHTS (Dec 13 and Dec 14, 2026) ───────────────────
     // Bill weights are retired. Nothing here reads a mapping's `weight` or its
-    // `isPrimary` flag, and provision levels are not multipliers. The API sends
-    // `provisionPoints` on a mapping = the NUMBER of the bill's scored provisions
-    // on that key and direction (each counts exactly 1; removed and old level-0
-    // tag-only rows count 0 — netlify/lib/vr-provision-weights-core.mjs). A bill
-    // whose 3 sections hit a topic counts 3 there; a bill with no scored provision
-    // on that side counts 1, one full vote. It sizes the bill by how many of its
-    // sections touch the topic; it never picks the bill's side.
+    // `isPrimary` flag, and provision levels are never read. The API sends
+    // `provisionPoints` on a mapping = the NUMBER of the bill's provision rows
+    // (separate ideas) on that key and direction: every row with a key and a side
+    // counts exactly 1, removed rows count 0 (netlify/lib/vr-provision-weights-core.mjs).
+    // A bill with 6 separate ideas on a topic counts 6 there; a bill with no
+    // provision rows on that side counts 1, one full vote. It sizes the bill by how
+    // many of its ideas touch the topic; it never picks the bill's side.
     var _PROVISION_DEFAULT_POINTS = 1;
     function _provisionFactor(mapping) {
       var p = mapping ? Number(mapping.provisionPoints) : NaN;

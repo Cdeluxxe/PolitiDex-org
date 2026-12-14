@@ -5,23 +5,25 @@ export const PROVISION_LEVEL_NAMES = { 0: "neutral", 1: "minor", 2: "standard", 
 
 export const pointsKey = (measureId, issueKey, supportMeaning) => `${measureId}|${issueKey}|${supportMeaning}`;
 
-// ONE PER SCORED PROVISION (owner decision, Dec 13, 2026). Levels are no longer
-// weights: a scored provision counts exactly 1 on its topic, whatever its old
-// level (1, 2 or 4). So a bill whose 3 sections hit a topic counts 3 there, and a
-// bill that touches it with 1 section counts 1. A bill/topic side with no scored
-// provision counts 1 (the client default).
+// ONE PER IDEA (owner decisions, Dec 13 and Dec 14, 2026). No weights. Every
+// provision row is one separate idea in the bill, and every row with a topic key
+// and a side (yea_supports or yea_opposes) that is not removed counts exactly 1
+// on its topic. Rows from one bill that land on the same topic and side add up:
+// a bill with 6 separate ideas on a topic counts 6 there, one with 1 counts 1. A
+// vote on a bill is a vote on everything in it. weight_level, weight_reason,
+// weight and is_primary are never read here: a row with no level counts the same
+// as any other. A bill/topic side with no provision rows counts 1 (the client
+// default).
 //
-// rows → Map("measure|key|direction" → { points, provisions }), points ===
-// provisions. Removed rows, rows with no key or direction, and old level-0
-// (tag-only, no side) rows add nothing. No per-bill cap.
+// rows -> Map("measure|key|direction" -> { points, provisions }), points ===
+// provisions. Removed rows and rows with no key or no direction add nothing. No
+// per-bill cap.
 export const POINTS_PER_PROVISION = 1;
 export function sumProvisionPoints(rows) {
   const out = new Map();
   for (const r of rows || []) {
     if (!r || r.removed) continue;
     if (!r.issueKey || !r.supportMeaning) continue;
-    const lv = Number(r.weightLevel);
-    if (!Number.isFinite(lv) || lv <= 0) continue; // level 0 = tag only, unscored
     const k = pointsKey(r.measureId, r.issueKey, r.supportMeaning);
     const cur = out.get(k) || { points: 0, provisions: 0 };
     cur.points += POINTS_PER_PROVISION;

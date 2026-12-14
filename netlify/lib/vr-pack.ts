@@ -133,10 +133,11 @@ export async function mappingVersion(): Promise<string> {
                ',' order by id)
                -- Provision counts move a member's numbers too (vr-provision-weights.ts),
                -- so a new, removed or re-tagged provision must move the key. The
-               -- pc1 tag names the counting rule (one per scored provision,
-               -- Dec 13, 2026; the retired level sum used a pw tag), so every
-               -- pack built under the old rule is retired the day this deploys.
-               || '#pc1#' || coalesce((
+               -- pc2 tag names the counting rule (one per idea: every row with a
+               -- key and a side, Dec 14, 2026; pc1 skipped rows with no level and
+               -- the retired level sum used pw), so every pack built under an old
+               -- rule is retired the day this deploys.
+               || '#pc2#' || coalesce((
                  select string_agg(
                           p.measure_id || ':' || coalesce(p.issue_key, '') || ':' ||
                           coalesce(p.support_meaning, '') || ':' ||
