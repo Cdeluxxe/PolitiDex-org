@@ -273,9 +273,13 @@ for (const pid of focus) {
 
 console.log("── 3. merged");
 ok(core.FOCUS_SOURCES_APPLIED && core.FOCUS_SOURCES_MISSING.length === 0, "every row's member has a roster row");
+const { RETIRED_SOURCES } = await import("../netlify/lib/raw-ingest-retired.mjs");
+const retiredUrls = new Set(RETIRED_SOURCES.map((x) => String(x.url).replace(/\/+$/, "").toLowerCase()));
 for (const s of FS) {
   const r = byId.get(s.politician_id);
   const hits = (r.sources || []).filter((x) => x.url === s.url);
+  // A retired URL (raw-ingest-retired.mjs) is never re-attached, even from this list.
+  if (retiredUrls.has(String(s.url).replace(/\/+$/, "").toLowerCase())) { ok(hits.length === 0, `${s.url}: retired, not re-attached to ${s.politician_id}'s row`); continue; }
   ok(hits.length === 1, `${s.url}: once in ${s.politician_id}'s row`);
   if (s.source_class === "youtube") ok(hits[0]?.source_class === "youtube" && hits[0]?.channel_id === s.channel_id, `${s.url}: merged as a youtube channel`);
   if (s.source_class === "official_feed") ok(hits[0]?.source_class === "official_feed" && hits[0]?.source_id === "official-feed", `${s.url}: merged as an official feed`);
