@@ -13868,6 +13868,300 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8823eh/html/BILLS-119hr8823eh.htm"
         }
       ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 210",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Congressional Review Act resolution that cancels the EPA notice authorizing California's amended Ocean-Going Vessels At-Berth rule. Uses the Congressional Review Act to cancel the rule; a yea strikes it from the books. The House passed it 216 to 211 (Roll no. 306) and the Senate 51 to 46 (Record Vote 288).",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210/text"
+        },
+        {
+          "issueKey": "states_federal_power",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Same one idea read on state authority: the EPA notice let California enforce its own stricter at-berth emission rule for ships. A yea takes that authorization away, so it cuts against the state's choice standing. Same side as H.J.Res. 89.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210/text"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 213",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/213",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Congressional Review Act resolution that cancels the EPA notice partly authorizing California's amended Commercial Harbor Craft rule. Uses the Congressional Review Act to cancel the rule; a yea strikes it from the books. The House passed it 214 to 208 (Roll no. 311) and the Senate 50 to 39 (Record Vote 291).",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/213/text"
+        },
+        {
+          "issueKey": "states_federal_power",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Same one idea read on state authority: the EPA notice let California enforce its own harbor craft emission standards. A yea takes that authorization away, so it cuts against the state's choice standing. Same side as H.J.Res. 89.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/213/text"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 77",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77",
+      "issues": [
+        {
+          "issueKey": "tariffs_authority",
+          "supportMeaning": "yea_supports",
+          "rationale": "Resolving clause: ends the national emergency that is the legal basis for the extra tariffs on goods from Canada. A yea takes back the emergency power used to set those tariffs, so it is read as Congress limiting presidential tariff power. Passed the Senate 50 to 46 (Record Vote 598); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77/text"
+        },
+        {
+          "issueKey": "tariffs_prices",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ending the emergency ends the extra tariffs on goods from Canada, which are paid on imported goods. A yea removes those import taxes. Passed the Senate 50 to 46 (Record Vote 598); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77/text"
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Same one idea read on household costs: a yea removes the extra tariffs on goods from Canada that are charged on imports people buy. Same side as S.J.Res. 37. Passed the Senate 50 to 46 (Record Vote 598); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77/text"
+        },
+        {
+          "issueKey": "econ_trade",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Same one idea read on using tariffs to defend industry: a yea removes the extra tariffs on goods from Canada, so it is read against using tariffs here. Same side as S.J.Res. 37. Passed the Senate 50 to 46 (Record Vote 598); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77/text"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 88",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88",
+      "issues": [
+        {
+          "issueKey": "tariffs_authority",
+          "supportMeaning": "yea_supports",
+          "rationale": "Resolving clause: ends the national emergency that is the legal basis for the 10% tariff on most imports and the higher tariffs on some trading partners. A yea takes back the emergency power used to set those tariffs, so it is read as Congress limiting presidential tariff power. Passed the Senate 51 to 47 (Record Vote 600); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88/text"
+        },
+        {
+          "issueKey": "tariffs_prices",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ending the emergency ends the 10% tariff on most imports and the higher tariffs on some trading partners, which are paid on imported goods. A yea removes those import taxes. Passed the Senate 51 to 47 (Record Vote 600); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88/text"
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Same one idea read on household costs: a yea removes the 10% tariff on most imports and the higher tariffs on some trading partners that are charged on imports people buy. Same side as S.J.Res. 37. Passed the Senate 51 to 47 (Record Vote 600); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88/text"
+        },
+        {
+          "issueKey": "econ_trade",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Same one idea read on using tariffs to defend industry: a yea removes the 10% tariff on most imports and the higher tariffs on some trading partners, so it is read against using tariffs here. Same side as S.J.Res. 37. Passed the Senate 51 to 47 (Record Vote 600); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88/text"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 81",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81",
+      "issues": [
+        {
+          "issueKey": "tariffs_authority",
+          "supportMeaning": "yea_supports",
+          "rationale": "Resolving clause: ends the national emergency that is the legal basis for the extra 40% tariff on goods from Brazil. A yea takes back the emergency power used to set those tariffs, so it is read as Congress limiting presidential tariff power. Passed the Senate 52 to 48 (Record Vote 594); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81/text"
+        },
+        {
+          "issueKey": "tariffs_prices",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ending the emergency ends the extra 40% tariff on goods from Brazil, which are paid on imported goods. A yea removes those import taxes. Passed the Senate 52 to 48 (Record Vote 594); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81/text"
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Same one idea read on household costs: a yea removes the extra 40% tariff on goods from Brazil that are charged on imports people buy. Same side as S.J.Res. 37. Passed the Senate 52 to 48 (Record Vote 594); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81/text"
+        },
+        {
+          "issueKey": "econ_trade",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Same one idea read on using tariffs to defend industry: a yea removes the extra 40% tariff on goods from Brazil, so it is read against using tariffs here. Same side as S.J.Res. 37. Passed the Senate 52 to 48 (Record Vote 594); held at the House desk.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81/text"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 49",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49",
+      "issues": [
+        {
+          "issueKey": "tariffs_authority",
+          "supportMeaning": "yea_supports",
+          "rationale": "Resolving clause: ends the national emergency that is the legal basis for the 10% tariff on most imports and the higher tariffs on some trading partners. A yea takes back the emergency power used to set those tariffs, so it is read as Congress limiting presidential tariff power. Failed in the Senate 49 to 49 (Record Vote 225).",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/text"
+        },
+        {
+          "issueKey": "tariffs_prices",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ending the emergency ends the 10% tariff on most imports and the higher tariffs on some trading partners, which are paid on imported goods. A yea removes those import taxes. Failed in the Senate 49 to 49 (Record Vote 225).",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/text"
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Same one idea read on household costs: a yea removes the 10% tariff on most imports and the higher tariffs on some trading partners that are charged on imports people buy. Same side as S.J.Res. 37. Failed in the Senate 49 to 49 (Record Vote 225).",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/text"
+        },
+        {
+          "issueKey": "econ_trade",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Same one idea read on using tariffs to defend industry: a yea removes the 10% tariff on most imports and the higher tariffs on some trading partners, so it is read against using tariffs here. Same side as S.J.Res. 37. Failed in the Senate 49 to 49 (Record Vote 225).",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/text"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 3",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/3",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Congressional Review Act resolution cancelling the IRS gross proceeds reporting rule for DeFi brokers. Uses the Congressional Review Act to cancel the rule; a yea strikes it from the books. Same rule and side as H.J.Res. 25. Passed the Senate 70 to 27 (Record Vote 102).",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/3/text"
+        },
+        {
+          "issueKey": "crypto_cbdc",
+          "supportMeaning": "yea_supports",
+          "rationale": "Same one idea read on digital assets: the rule set reporting duties for digital asset sales; a yea removes them. Same side as H.J.Res. 25.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/3/text"
+        },
+        {
+          "issueKey": "tech_innovation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Same one idea read on tech rules: a yea removes the reporting duty from decentralized software platforms. Same side as H.J.Res. 25.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/3/text"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 13",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/13",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Congressional Review Act resolution cancelling the OCC's Business Combinations Under the Bank Merger Act rule (Sept. 25, 2024). Uses the Congressional Review Act to cancel the rule; a yea strikes it from the books. Passed the Senate 52 to 47 (Record Vote 237); Public Law 119-19.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/13/text"
+        },
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Same one idea read on bank rules: the rule removed automatic approvals and streamlined forms for bank merger applications. A yea cancels it, easing merger review for banks.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/13/text"
+        },
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Same one idea read on merger and competition checks: the rule tightened review of bank mergers. A yea removes that tighter review, so it is read against antitrust-style checks here.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/13/text"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 28",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/28",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Congressional Review Act resolution cancelling the CFPB larger-participant rule for digital payment apps (Dec. 10, 2024). Uses the Congressional Review Act to cancel the rule; a yea strikes it from the books. Passed the Senate 51 to 47 (Record Vote 106); Public Law 119-11.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/28/text"
+        },
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Same one idea read on financial-firm rules: the rule brought large non-bank payment apps under CFPB supervision. A yea cancels it, easing rules on those financial firms.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/28/text"
+        },
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Same one idea read on consumer protection checks on large companies: a yea removes CFPB supervision of the largest payment apps. Same side as S.J.Res. 18 (CFPB overdraft rule).",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/28/text"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.Con.Res. 86",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86",
+      "issues": [
+        {
+          "issueKey": "war_powers",
+          "supportMeaning": "yea_supports",
+          "rationale": "War Powers Resolution sec. 5(c) concurrent resolution directing removal of U.S. forces from hostilities with Iran absent a declaration of war or authorization. A yea asserts Congress's war-powers role. Agreed to in the Senate 50 to 48 (Record Vote 184); the House agreed 215 to 208 (Roll no. 199). Same side as H.Con.Res. 89.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86/text"
+        },
+        {
+          "issueKey": "iran_hostilities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Same one idea read on the Iran-specific question: a yea requires Congress to authorize hostilities against Iran and ends those it has not authorized. Same side as H.Con.Res. 93.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86/text"
+        },
+        {
+          "issueKey": "iran_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Same one idea read on Iran policy: Iran is the resolution's own subject. Same side as H.Con.Res. 89.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86/text"
+        },
+        {
+          "issueKey": "restraint",
+          "supportMeaning": "yea_supports",
+          "rationale": "Same one idea read on military restraint: a yea ends U.S. part in hostilities Congress has not authorized. Same side as H.Con.Res. 89.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86/text"
+        },
+        {
+          "issueKey": "strong_defense",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Same one idea read on military action: a yea pulls U.S. forces out of an ongoing engagement absent authorization. Same side as H.Con.Res. 89.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86/text"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {
