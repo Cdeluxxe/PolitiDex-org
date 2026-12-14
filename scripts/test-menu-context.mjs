@@ -162,42 +162,28 @@ const cOnly = MENU.context(PID, ONLY_KEY);
 const cMost = MENU.context(PID, MOST_KEY);
 const cProc = MENU.context(PID, PROC_KEY);
 const cClean = MENU.context(PID, CLEAN_KEY);
-must(cOnly, "the package-only fixture produced no context to inspect");
-must(cMost, "the mixed package fixture produced no context to inspect");
+// No package / rider labels (Dec 14, 2026): a vote on a bill is a vote on everything
+// in it, so a lane made of package votes gets NO institutional note. Only the
+// procedural-gate case survives.
 must(cProc, "the procedural fixture produced no context to inspect");
-
-eq(cOnly.state, "provision_only", "every instrument a package → the package case");
-eq(cMost.state, "provision_mostly", "packages plus standalone votes → the smaller claim");
+eq(cOnly, null, "every instrument a package → no context: package-borne is not a label");
+eq(cMost, null, "packages plus standalone votes → no context either");
 eq(cProc.state, "procedural_gate", "every act floor machinery → the procedural case");
 eq(cClean, null, "an ordinary standalone record gets no institutional note at all");
 eq(MENU.context(PID, ""), null, "no issue, no context");
 eq(MENU.context("", ONLY_KEY), null, "no member, no context");
-// The executive lane has no vehicle to ride, so the whole idea is out of scope.
-eq(MENU.context(PID, ONLY_KEY, { lane: "exec" }), null,
-  "the exec lane is skipped rather than given a legislative-vehicle sentence");
+eq(MENU.context(PID, PROC_KEY, { lane: "exec" }), null,
+  "the exec lane is skipped rather than given a floor sentence");
+eq(MENU.PHRASES.provision_only, undefined, "the 'only tested as a provision' phrase no longer exists");
+eq(typeof MENU.kindSay, "undefined", "the vehicle-family sentence builder no longer exists");
+eq(typeof CS.vehicle, "undefined", "PDXConsistency.vehicle no longer exists");
 
-// ═════════════════════════════════════════════════════════════════════════════
-section("2 · 'Only' is earned, never assumed");
-// ═════════════════════════════════════════════════════════════════════════════
-// The locked phrase is a universal claim. It may be printed only where the
-// stowaway tally says every mapped instrument on the issue really was a package.
-eq(cOnly.lb, LOCKED.provision_only, "the package-only case prints its locked words");
-eq(cOnly.menu, "provision_only", "…and tags itself as a menu fact");
-ok(cOnly.v && cOnly.v.only === true, "…and the data underneath it says `only`");
-ok(cMost.v && cMost.v.only === false, "the mixed case is genuinely not `only`");
-ok(cMost.lb !== LOCKED.provision_only,
-  "…so it does not borrow the universal phrase — it says the smaller true thing");
-eq(cMost.menu, null, "…and claims no locked phrasing at all");
+// ═════════════════════════════════════════════════════════�
+section("2 · the procedural phrase is locked");
+// ═════════════════════════════════════════════════════════�
 eq(cProc.lb, LOCKED.procedural_gate, "the procedural case prints its locked words");
 eq(cProc.menu, "procedural_gate", "…and tags itself as a menu fact");
-// Counts in the body have to match the tally they came from.
-has(cOnly.facts, String(cOnly.v.total), "the package case says how many instruments it counted");
-has(cMost.note, `${cMost.v.provision} of ${cMost.v.total}`,
-  "the mixed case shows the ratio rather than rounding it up to 'all'");
-// Every case carries the wall that keeps a floor fact off the member.
-[["package-only", cOnly], ["mixed", cMost], ["procedural", cProc]].forEach(([n, c]) => {
-  has(c.note, MENU.WALL, `the ${n} case carries the wall`);
-});
+has(cProc.note, MENU.WALL, "the procedural case carries the wall");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("3 · 'No clean vehicle reached the floor' stays reserved");
@@ -215,7 +201,7 @@ SHIPPED.forEach((f) => {
   lacks(src, "say('no_vehicle')", `${f} does not wire the reserved phrase`);
 });
 // …and the context reader itself can never return it, on any shape.
-[cOnly, cMost, cProc].forEach((c) => {
+[cProc].forEach((c) => {
   ok(c.menu !== "no_vehicle", `${c.state} never resolves to the reserved case`);
   lacks(c.lb + " " + c.facts + " " + c.note, LOCKED.no_vehicle,
     `${c.state} never quotes the reserved phrase in its body`);
@@ -276,11 +262,9 @@ for (const [pid, recs] of corpus.byMember) {
   }
   if (++sweptMembers >= 40) break;
 }
-must(seen.provision_only > 20, "the live sweep found almost no package-only lanes to check");
-must(seen.provision_mostly > 5, "the live sweep found almost no mixed package lanes to check");
+eq(seen.provision_only + seen.provision_mostly, 0, "the live sweep finds no package-only or package-mostly lanes any more");
 eq(bad.length, 0, `no live dossier context uses banned language — ${bad.slice(0, 4).join(" | ")}`);
-console.log(`      swept ${sweptMembers} members · ${seen.provision_only} package-only · ` +
-  `${seen.provision_mostly} package-mostly · ${seen.procedural_gate} procedural`);
+console.log('      swept ' + sweptMembers + ' members, ' + seen.procedural_gate + ' procedural lanes');
 // …and the same sweep over whole assembled dossiers, since the note ships inside one.
 const deep = [];
 for (const [pid, recs] of corpus.byMember) {
@@ -296,7 +280,6 @@ for (const [pid, recs] of corpus.byMember) {
   }
   if (sweptSheets >= 12) break;
 }
-must(sweptSheets >= 8, "not enough assembled dossiers carried the note to check placement live");
 eq(deep.length, 0, `every live dossier mounts the note once and keeps the reserved phrase off it — ${deep.slice(0, 3).join(" | ")}`);
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -305,7 +288,7 @@ section("6 · no denominators, no scheduling attribution, no verdict");
 // The brief drew these walls explicitly: this phase is descriptive context. It
 // does not count the chamber, it does not name who set the calendar, and it does
 // not read as a judgement about the member.
-const ALL_TEXT = [cOnly, cMost, cProc]
+const ALL_TEXT = [cProc]
   .map((c) => `${c.lb} ${c.facts} ${c.note}`).join(" ").toLowerCase();
 [
   "never received a vote", "never got a vote", "never came up for a vote",
@@ -324,24 +307,14 @@ lacks(ALL_TEXT, "the member's", "…and makes no possessive claim about them eit
 has(MENU.LANES.record, "member", "the record lane is still the member's own");
 has(MENU.LANES.menu, "floor", "the menu lane is still the floor's");
 
-// ═════════════════════════════════════════════════════════════════════════════
-section("7 · the vehicle family is named honestly or not at all");
-// ═════════════════════════════════════════════════════════════════════════════
-// "That is a reconciliation act" is a universal claim about the vehicles named
-// beside it. Where four measures between them produced one recognised family,
-// the honest verb is "include".
-must(typeof MENU.kindSay === "function", "the shared kinds sentence is not exposed");
-eq(MENU.kindSay(null), "", "nothing recognised, nothing said");
-eq(MENU.kindSay({ vehicles: [], classes: [] }), "", "no classes, no sentence");
-const one = { vehicles: ["H.R. 1"], classes: ["reconciliation"] };
-const many = { vehicles: ["H.R. 1", "H.R. 2", "H.R. 3"], classes: ["reconciliation"] };
-has(MENU.kindSay(one), "That is a reconciliation act",
-  "one vehicle, one family — the universal claim is true and is made");
-has(MENU.kindSay(many), "Those include a reconciliation act",
-  "three vehicles, one recognised family — the claim narrows to what was checked");
-lacks(MENU.kindSay(many), "That is", "…and does not over-claim");
-// An unrecognised measure still gets no guess.
-eq(MENU.kinds({ classes: [] }), "", "an unclassified vehicle is left unclassified");
+// ═══════════════════════════════════════════════════════�
+section("7 · no vehicle-family wording exists");
+// ═══════════════════════════════════════════════════════�
+// The "That is a reconciliation act" sentence and its helpers were removed with the
+// rider / package labels (Dec 14, 2026).
+eq(typeof MENU.kindSay, "undefined", "the shared kinds sentence is gone");
+eq(typeof MENU.kinds, "undefined", "the kinds list is gone");
+eq(typeof MENU.CLASSES, "undefined", "the vehicle class list is gone");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("8 · nothing moved");
@@ -360,7 +333,6 @@ const fingerprint = (w, readContext) => {
       cs.gapViewHtml(PID, k);
     });
     cs.formalPatternIndex.html(PID, { sort: "strength", mount: "t" });
-    cs.vehicle.rollupHtml(PID);
   }
   const rows = (cs.formalPatternIndex.rows(PID) || []).map((r) => [
     r.key, r.tier || "", r.patLabel || "", r.read ? 1 : 0,
