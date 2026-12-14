@@ -45,6 +45,7 @@ import issueKeyData from "../../db/issue-keys.json" with { type: "json" };
 import { loadCorrections, applyCorrections } from "./vr-corrections.js";
 import { isVerdictBearingStatus } from "./vr-review-status.js";
 import { loadProvisionPoints, pointsKey } from "./vr-provision-weights.js";
+import { fullRecordCounts } from "./vr-mapped-counts.mjs";
 
 const ISSUE_KEYS = new Set<string>((issueKeyData as { keys: string[] }).keys);
 
@@ -412,6 +413,9 @@ export async function buildMemberPack(politicianId: string) {
       positions: total - votesOnly.length,
       withParty,
       againstParty,
+      // Whole-record counts for display lines, counted BEFORE the offline cap
+      // (see vr-mapped-counts.mjs). Same fields the live read carries.
+      ...fullRecordCounts(items),
     },
     items: capped,
     page: 1,

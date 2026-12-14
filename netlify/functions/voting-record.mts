@@ -109,6 +109,7 @@ import {
 } from "../lib/vr-pack.js";
 import { limitPublicRead } from "../lib/rate-limit.js";
 import { publicCdnHeaders } from "../lib/public-cdn-cache.mjs";
+import { fullRecordCounts } from "../lib/vr-mapped-counts.mjs";
 
 const ISSUE_KEYS = new Set<string>((issueKeyData as { keys: string[] }).keys);
 
@@ -879,6 +880,9 @@ async function assembleMemberPayload(politicianId: string, f: Filters) {
       // Disclosed so a client can say why no corrections are shown: none exist, or
       // the overlay could not be read at all (the migration has not landed yet).
       correctionsAvailable: !overlay.unavailable,
+      // The whole record's counts, for display lines only (see vr-mapped-counts.mjs):
+      // a profile loads one page of 100, so it cannot count past that on its own.
+      ...fullRecordCounts(all),
     },
     ...paged,
   };

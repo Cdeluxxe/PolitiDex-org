@@ -5645,7 +5645,9 @@
   function _orMappedSummaryHtml(pid) {
     var counts = null;
     try {
-      if (typeof window._pdxRecordMappedCounts === 'function') counts = window._pdxRecordMappedCounts(pid);
+      // The printed line: the whole record's figures when it runs past one page.
+      if (typeof window._pdxRecordMappedDisplayCounts === 'function') counts = window._pdxRecordMappedDisplayCounts(pid);
+      else if (typeof window._pdxRecordMappedCounts === 'function') counts = window._pdxRecordMappedCounts(pid);
     } catch (e) { counts = null; }
     var txt = _orMappedSummaryText(counts);
     if (!txt) return '';
