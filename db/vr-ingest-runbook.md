@@ -26,6 +26,22 @@ Those notes are history.
   issue key and a side, not removed, and `weight_level` above 0 counts exactly 1
   on its topic. Its old level (1, 2 or 4) is not a multiplier. A bill with 3
   separate ideas on a topic counts 3 there; a bill with 1 counts 1.
+- **How to split a bill into ideas** (owner-approved Dec 14, 2026; same rules on
+  every bill, and on How we score):
+  1. **Stand-alone test.** If a piece could be pulled out as its own bill and
+     still make sense and do something, it is a separate idea.
+  2. **Supporting parts join their idea.** Definitions, funding, deadlines,
+     enforcement and penalties for a program are part of that program and count
+     once with it, however many sections they span. Cite every section.
+  3. **Different target, different idea.** Pieces that change different programs,
+     rules or groups of people count separately, even on the same topic (a WIC
+     change and a school lunch change are two ideas on one topic).
+  4. **Repeats count once.** The same change made in several places, as one move,
+     is one idea.
+  5. **No policy effect, no count.** Short titles, typo fixes and renumbering do
+     not get a row.
+  6. **Opposite directions get split.** Two ideas that pull opposite ways on one
+     topic go on narrower topics (the one-side-per-topic-per-bill rule).
 - **No provision rows → 1.** A bill/topic side with no scored provision counts 1,
   one full vote.
 - **Level 0 is a tag.** A level-0 row has no side and stays unscored.
