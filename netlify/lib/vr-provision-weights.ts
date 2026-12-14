@@ -1,24 +1,24 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Provision weights — how much a bill counts on a topic
+// Provision counts — how much a bill counts on a topic
 // ─────────────────────────────────────────────────────────────────────────────
-// Approved by the owner Dec 9, 2026 (20270101001005_vr_provision_weights).
-// Each vr_measure_provisions row carries a weight level: 0 neutral (tag-only),
-// 1 minor, 2 standard, 4 major. A bill's weight on ONE topic in ONE direction is
-// the SUM of its live provisions there, with no per-bill cap, so an omnibus vote
-// is held to everything in it. A removed provision (struck before passage) and a
-// level-0 provision add nothing.
+// Owner decision, Dec 13, 2026 (replaces the Dec 9 level sum). No weights. Each
+// scored vr_measure_provisions row counts exactly 1 on its topic: a row with an
+// issue key and a side, not removed, and an old weight_level above 0. Its old
+// level (1, 2 or 4) is not a multiplier. A bill whose 3 sections hit a topic in
+// one direction counts 3 there; a bill that touches it with 1 section counts 1;
+// a bill/topic side with no scored provision counts 1, one full vote. Old level-0
+// rows are tags with no side and stay unscored. The weight_level and
+// weight_reason columns stay in the database and are otherwise unread.
 //
-// THE SCORED MAPPING STILL DECIDES MEMBERSHIP. A provision weight only says how
+// THE SCORED MAPPING STILL DECIDES MEMBERSHIP. A provision count only says how
 // much an existing verdict-bearing vr_measure_issues row counts. It never creates
 // a mapping, never flips a direction, and never reaches a proposed or rejected
-// row. A mapping with no leveled provision gets no `provisionPoints`, and the
-// client counts it at the standard default (stance-helpers.js,
-// _PROVISION_DEFAULT_POINTS = 2), so a bill nobody has dissected is unchanged.
+// row (one side per topic per bill is unchanged).
 //
 // This is the only scoring reader of vr_measure_provisions. The live read
 // (netlify/functions/voting-record.mts) and the member pack (vr-pack.ts) both
 // call it, so the two can never disagree, and the pack's mapping version folds
-// in every provision's level and removed flag, so a re-level reaches every cached pack.
+// in every provision, so a change reaches every cached pack.
 import { and, eq, gt, inArray, isNotNull } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { vrMeasureProvisions } from "../../db/schema.js";

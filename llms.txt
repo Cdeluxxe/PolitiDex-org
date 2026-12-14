@@ -1,0 +1,28 @@
+# PolitiDex
+
+> PolitiDex ("Bound by Truth") is a free, neutral website that checks what politicians say against how they vote. It is built from official public records, and every item links to a source you can open. It does not rank people by party, and it does not take sides.
+
+## How it works
+
+- Research: records come from official sources such as roll-call votes, bill records, campaign finance filings and lobbying reports.
+- Verify: every item has a source link.
+- Score: each bill is read against the topics it touches, and a vote counts toward a topic only by the bill's recorded direction. Each politician gets a "Word vs Action" read.
+
+## Main sections
+
+- [Home](https://politidex.fyi/): start here.
+- [About and methodology](https://politidex.fyi/about): how the site works and how it scores.
+- [Who represents me](https://politidex.fyi/reps): find your seats and the people who hold them.
+- [Politician pages](https://politidex.fyi/tracker): browse and compare people. Each page is at /p/<name>.
+- [Topics](https://politidex.fyi/stances): browse issues. Each topic page is at /i/<topic> and lists the bills that touch it.
+- Bill pages: each bill has a page at /b/<congress>/<bill number>, with its official title, history, sponsors and the topics it touches.
+- Issue Spotlights: long, sourced guides on big issues, at /issue/<name>. They are listed in the sitemap.
+- [Evidence Locker](https://politidex.fyi/evidence): floor and committee video, statements and official bill records.
+- [Follow the money](https://politidex.fyi/money): campaign finance filings and financial disclosures, shown as filed.
+
+## Using this content
+
+- You may share and quote PolitiDex, as long as you give clear credit to PolitiDex and link to the page you used.
+- Using PolitiDex content to train or fine-tune commercial AI or machine-learning models is not allowed without written permission.
+- Terms: https://politidex.fyi/terms
+- Full list of pages: https://politidex.fyi/sitemap.xml

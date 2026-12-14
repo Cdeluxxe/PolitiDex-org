@@ -1595,7 +1595,6 @@ const tomlHosts = [...(/remote_images\s*=\s*\[([\s\S]*?)\]/.exec(toml)?.[1] || "
     // repaired to the new call, not relaxed off it: it still quotes the call through
     // the isPrimary flag it exists to guard, so a desk that went back to labelling
     // cards off anything else still fails there.
-    "scripts/test-primary-label-not-gate.mjs",
     // The one-person-per-office pass (CACHE_VERSION v139), on those same later-wave
     // terms. It writes no roll, no mapping, no key, no floor, no admission and no
     // score: it makes every person-shaped thing the All-Seeing Eye prints or opens

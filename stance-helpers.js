@@ -487,22 +487,22 @@
       });
       return out;
     }
-    // ── PROVISION WEIGHTS (approved Dec 9, 2026) ─────────────────────────────
-    // A bill's point on an issue is sized by its provisions: the API sends
-    // `provisionPoints` on a mapping = the sum of the bill's live provision levels on
-    // that key and direction (0 neutral · 1 minor · 2 standard · 4 major; removed
-    // rows add nothing; no per-bill cap — netlify/lib/vr-provision-weights.ts). A
-    // mapping with no leveled provision counts at the standard default. The factor
-    // is points ÷ default, so a record with no leveled provisions scores exactly as
-    // before. It sizes the bill; it never picks the bill's side, and the curated
-    // `weight` is still not read.
-    var _PROVISION_DEFAULT_POINTS = 2;
+    // ── ONE PER SCORED PROVISION, NO WEIGHTS (Dec 13, 2026) ──────────────────
+    // Bill weights are retired. Nothing here reads a mapping's `weight` or its
+    // `isPrimary` flag, and provision levels are not multipliers. The API sends
+    // `provisionPoints` on a mapping = the NUMBER of the bill's scored provisions
+    // on that key and direction (each counts exactly 1; removed and old level-0
+    // tag-only rows count 0 — netlify/lib/vr-provision-weights-core.mjs). A bill
+    // whose 3 sections hit a topic counts 3 there; a bill with no scored provision
+    // on that side counts 1, one full vote. It sizes the bill by how many of its
+    // sections touch the topic; it never picks the bill's side.
+    var _PROVISION_DEFAULT_POINTS = 1;
     function _provisionFactor(mapping) {
       var p = mapping ? Number(mapping.provisionPoints) : NaN;
       return (isFinite(p) && p > 0) ? p / _PROVISION_DEFAULT_POINTS : 1;
     }
     // One factor per bill: the bill's own mapping (not an amendment's) when a vote on
-    // the bill itself is in the group, else the largest factor in the group.
+    // the bill itself is in the group, else the largest count in the group.
     function _billFactor(rows) {
       var own = null, max = 0, i;
       for (i = 0; i < rows.length; i++) {
@@ -807,8 +807,8 @@
         var verdict = _stanceVoteVerdict(stance, eff);
         // Every mapping is one unit; the curated `weight` is not read (see
         // EVERY CURATED MAPPING IS EQUAL). Only the vote's kind discounts it.
-        // PROVISION WEIGHTS: the bill's share is sized by its provision factor
-        // (1 when no provision is leveled), so a heavy omnibus counts for more.
+        // ONE PER SCORED PROVISION: the bill's share is sized by how many of its
+        // scored sections hit this topic (1 when none are listed). No weights.
         var w = _MAPPING_UNIT;
         var share = (pt ? pt.p : 1) * (pt ? pt.x : _provisionFactor(mapping));
         w = w * share * (pt ? pt.f : 1);
@@ -1178,50 +1178,6 @@
     // nothing but floor votes still says nothing, because its chip already counts
     // votes and a note repeating that is noise — and noise is how a real
     // disclosure gets learned as ignorable.
-    // ── AND THE SENTENCE FOR AN ISSUE THE MEMBER NEVER VOTED ON DIRECTLY ─────
-    // Composed from the index alone, because the surface that needs it most — the
-    // stance row's Record chip — holds an index and not a pid. `primary` is the
-    // judged, admitted, non-superseded subset that carried a PRIMARY mapping for
-    // this issue; where it is zero, every act the read is standing on reached the
-    // issue as a secondary subject of a measure that was mainly about something
-    // else. That is a fact about the vehicles, not a finding about the member, and
-    // it is the weaker, always-provable half of what _recordVehicleStats says with
-    // bill numbers attached — so this sentence never replaces the 🚂 line, it
-    // guarantees one is present when the richer detector is out of reach.
-    //   AND IT CLAIMS ONLY WHAT THE FLAG PROVES. `primary === 0` says the mapping
-    // was secondary; it does not say the vehicle was an omnibus, a CR or anything
-    // else large. _recordVehicleStats is the thing that can tell a rider in a
-    // 3,000-page package from a passing mention in a standalone bill, and where it
-    // can, its line says "as provisions inside larger measures" with the numbers.
-    // So this sentence stops at the part that is true either way — the measure was
-    // mainly about something else — and leaves the word "package" to the detector
-    // that has earned it.
-    //   ITS LAST CLAUSE USED TO BE A CEILING, IN WORDS, AND IS NOT ONE NOW. It read
-    // "so the side is stated thin and nothing here is characterised", which was the
-    // discount the code applied written out as prose. Both are gone. One instrument
-    // gets one official Yea or Nay, and every issue that instrument maps to gets
-    // that vote at full strength: a member who voted for the package voted for what
-    // was in it, and there is no honest arithmetic in which their vote counts less
-    // on the issue that travelled than on the issue on the cover. So the sentence
-    // now does the one job that survives — it names HOW the acts reached the issue,
-    // beside whatever the acts came to, never instead of it and never as a
-    // multiplier on it. A reader is told the vehicle and the finding, and the
-    // vehicle does not shrink the finding.
-    function _rdPackageNote(out, noun) {
-      var j = (out && out.judged) || 0;
-      if (!j) return '';
-      var n = noun || { one: 'vote', many: 'votes' };
-      var who = (j === 1)
-        ? ('The one ' + n.one + ' read here reached this issue inside a measure')
-        : ((j === 2 ? 'Both' : 'All ' + j) + ' ' + n.many +
-           ' read here reached this issue inside measures');
-      return who + ' that ' + (j === 1 ? 'was' : 'were') +
-        ' mainly about something else, rather than as ' +
-        (j === 1 ? 'a ' + n.one : n.many) + ' on this issue itself — a measure is ' +
-        'not a position on everything inside it, so the vehicle is named here ' +
-        'beside the finding, and the ' +
-        (j === 1 ? n.one + ' is' : n.many + ' are') + ' counted in full.';
-    }
     function _rdMixNote(out) {
       if (!out || !out.nonFloorActs) return '';
       var phrase = _rdMixPhrase(out.mix);
@@ -1245,13 +1201,6 @@
     var _RD_MIN_JUDGED = 4;      // …before the record is a full, untagged pattern ("Strongly")
     var _RD_DOMINANCE = 0.75;    // …of the weight, before one side is "the record"
     var _RD_THIN_MIN = 2;        // …items before even a uniform run is worth stating
-
-    // HOW MANY ON-AXIS ACTS BEFORE THE PACKAGE SENTENCE STAYS SILENT. An act is
-    // on-axis when this issue sits in its measure's dominant category
-    // (_pdxMeasureAxis). Below this, every act on the row rode in off-axis and the
-    // disclosure says so beside the finding. Words a sentence; gates nothing —
-    // the retired leaf `isPrimary` flag is read by nothing here.
-    var _RD_MIN_ON_AXIS = 1;
 
     // THE PUBLISH BAR FOR A RECORD THAT RAN BOTH WAYS. A split is not a
     // direction and never becomes one — but "they ran both ways" over twenty
@@ -1410,10 +1359,10 @@
         issueKey: issueKey || null,
         token: 'record_none', lead: null, characterised: false, counted: false,
         judged: 0, advances: 0, opposes: 0,
-        // Provision-weighted twins of advances/opposes (see PROVISION WEIGHTS). Equal
-        // to the counts when no provision on the record is leveled.
+        // Provision-count twins of advances/opposes (see ONE PER SCORED PROVISION).
+        // Equal to the counts when no bill lists scored provisions.
         advancePoints: 0, opposePoints: 0,
-        advanceScore: 0, opposeScore: 0, onAxis: 0, total: 0, procedural: 0,
+        advanceScore: 0, opposeScore: 0, total: 0, procedural: 0,
         // ── THE ACTS THAT TOOK NO SIDE ────────────────────────────────────────
         // A Present, a Did Not Vote, an absence, a vehicle whose `supports` was
         // never recorded: on file, mapped to this issue, and not a direction. They
@@ -1549,9 +1498,6 @@
         // that refuses can say "and all of them were procedural", which is a
         // materially different fact about a record than "we hold too few".
         if (item && item.isProcedural) out.procedural++;
-        // On-axis: this issue sits in the measure's dominant category. A count
-        // for the package sentence, read after every tier decision; never a gate.
-        if (_pdxMeasureAxis(item && item.issues).onAxis(mapping.issueKey)) out.onAxis++;
         var px = _provisionFactor(mapping);
         if (eff) { out.advances++; out.advancePoints += px; out.advanceScore += w * px; }
         else { out.opposes++; out.opposePoints += px; out.opposeScore += w * px; }
@@ -1585,7 +1531,6 @@
         out.actStrength += lead.cls.w;
         out.floorActs++; out.floorStrength += lead.cls.w;
         if (allProc) out.procedural++;
-        if (_pdxMeasureAxis(lead.item && lead.item.issues).onAxis(lead.mapping.issueKey)) out.onAxis++;
         if (advSide) { out.advances++; out.advancePoints += bx; out.advanceScore += bw; }
         else { out.opposes++; out.opposePoints += bx; out.opposeScore += bw; }
       });
@@ -1659,10 +1604,10 @@
       // connected to the issue only incidentally). Those are about what the record is
       // about, not about how much of it there is, and counting instead of weighing is
       // not licence to lower either.
-      // PROVISION WEIGHTS do not enter this test. The chip's sentence prints act
+      // Provision counts do not enter this test. The chip's sentence prints act
       // counts ("5 advanced · 1 against"), so its side is read from those counts;
-      // advancePoints / opposePoints ride along as a disclosure. The weighted read
-      // lives in _issueRecordSummary (the Word vs Action share).
+      // advancePoints / opposePoints ride along as a disclosure. The provision-count
+      // read lives in _issueRecordSummary (the Word vs Action share).
       var tw = out.advances + out.opposes; // === out.judged, named for the ratio below
       var uniform = (out.advances === 0 || out.opposes === 0);
       var dominant = tw > 0 &&
@@ -2240,13 +2185,7 @@
         // coincidence, not a lean", and that was this file deciding a member's
         // one recorded act on an issue did not happen because of the shape of the
         // bill it travelled in. A vote is a vote: it was cast, it is dated, it is
-        // sourced, and it went one way. HOW it arrived is a real fact and it has
-        // its own sentence — `pkgNote` below, printed beside the finding on every
-        // surface — which is where a fact about packaging belongs. It is not a
-        // gate on whether the act may be characterised at all.
-        //   This was the last of the primary locks, and the leaf flag itself is
-        // now retired and unread (see _pdxMeasureAxis). Do not put a gate back —
-        // see test-primary-label-not-gate.mjs.
+        // sourced, and it went one way. No label on the bill gates it.
         dir = _RD_TIER_DIR[idx.advances ? 'advances' : 'opposes'];
         t = _RD_TIERS.thin;
       }
@@ -2254,13 +2193,6 @@
 
       var showCounts = idx.judged > 0 && t.key !== 'none' &&
         (idx.counted === true || t.key === 'thin');
-      // HOW THE ACTS ARRIVED, FOR THE DISCLOSURE AND FOR NOTHING ELSE. Computed
-      // after every tier decision above is already made, which is the shape the
-      // doctrine requires: the dominant-category axis is a badge on the act, so
-      // it may be printed and may not be consulted. On a `none` read there is no
-      // finding to disclose beside, so the sentence stays empty.
-      var pkgOnly = (idx.onAxis || 0) < _RD_MIN_ON_AXIS;
-      var pkgNote = (pkgOnly && t.key !== 'none') ? _rdPackageNote(idx, noun) : '';
       return {
         tier: t.key,
         weight: t.weight,
@@ -2297,25 +2229,9 @@
         noSideCount: _rdNoSidePhrase(idx),
         directional: !!t.directional,
         token: idx.token,
-        // ── THE LANE DISCLOSURE, PLUS THE ARRIVAL SENTENCE ───────────────────
-        // The package sentence lives on this lane too, and it has to: since the
-        // primary gates came off the branches above, a deep one-sided run of
-        // package-borne acts is CHARACTERISED here rather than being handed down
-        // to the display lane, and that is exactly the row a reader most needs
-        // told how the acts arrived. Disclosure beside the finding, at every tier
-        // the finding can reach.
-        //   APPENDED, NEVER SUBSTITUTED. `note` is the pinned sentence that keeps
-        // this chip out of the integrity score and several files pin it in exactly
-        // its current words, so the second fact goes after it in the same field
-        // every surface already renders. See _rdPackageNote, whose last clause
-        // says the acts are counted in full — because they are.
-        note: pkgNote ? (_RD_TIER_NOTE + ' ' + pkgNote) : _RD_TIER_NOTE,
-        // …and the two of them under their own names, for a surface that places
-        // the package line itself. A report, not a gate and not a discount:
-        // nothing in this function reads `packageOnly` to decide a tier, and
-        // nothing downstream may multiply by it.
-        packageOnly: pkgOnly,
-        packageNote: pkgNote,
+        // THE LANE DISCLOSURE: the one pinned sentence that keeps this chip out of
+        // the integrity score. No package or main-category sentence is added to it.
+        note: _RD_TIER_NOTE,
         // ── THE ACT MIX, CARRIED BUT NEVER MERGED ────────────────────────────
         // Requirement 7's light disclosure, and it is a SECOND sentence on purpose.
         // `note` is the one fixed line every chip carries and every test pins; the
@@ -2365,13 +2281,8 @@
     //     depth-and-dominance pair any other record must clear to be led.
     //       WHAT IS NOT ON THAT LIST, DELIBERATELY: how the acts arrived. A vote
     //     cast on a measure that carried this issue is a vote on this issue, at full
-    //     strength, and `_RD_MIN_PRIMARY` is consulted on this lane for the
-    //     disclosure sentence alone. THAT IS NOW TRUE OF EVERY LANE IN THIS FILE:
-    //     the last primary term came off _recordPatternTier's one-vote lean, so the
-    //     constant no longer appears in any tier condition anywhere — only in the
-    //     two `pkgOnly` lines that word the package sentence. See the wall over that
-    //     lean, and test-characterise-every-act.mjs, which sets the constant to 99
-    //     and asserts that not one tier, label, count or percentage moves.
+    //     strength. No primary flag, weight or package label is consulted on any
+    //     lane in this file, for a tier or for a sentence.
     //
     // `display: true` marks a read that only exists because of this bar, `early`
     // marks the one-item read that must be worded as a beginning, and `partial`
@@ -2392,65 +2303,20 @@
       var noun = opts.noun || { one: 'vote', many: 'votes' };
       var adv = idx.advances || 0, opp = idx.opposes || 0;
       var uniform = (adv === 0 || opp === 0);
-      // ── THE PRIMARY FLAG IS A LABEL ON THE BILL, AND DECIDES NOTHING HERE ─────
-      // ONE INSTRUMENT, ONE OFFICIAL YEA OR NAY. Every issue that instrument maps
-      // to gets that vote, at full strength. `isPrimary` says whether the measure
-      // was ABOUT this issue or carried it — which is worth printing, because that
-      // is how policy travels and a reader deserves to see the stowaway — but it is
-      // not a weight, not a tier cap, not a gate on reading the row, and not a
-      // reason to print Thin. A member who voted for the package voted for what was
-      // inside it; there is no arithmetic in which their vote counts less on the
-      // issue that rode along than on the issue on the cover.
-      //   THIS LANE HAS HELD TWO WRONG SHAPES OF THAT FLAG AND NOW HOLDS NEITHER.
-      // It began as `return null` below _RD_MIN_PRIMARY, which printed "not about
-      // this issue" over an act that decided the issue — the exact concealment the
-      // vehicle work exists to expose. That was relaxed into a CEILING: the side
-      // was stated, but `deep` read `!pkgOnly` and a mixed package pile was refused
-      // outright, so no stack of riders could reach Mostly or Strongly and a pile
-      // that ran both ways printed nothing at all. A ceiling is a discount, and a
-      // discount on a recorded vote is the same false claim in a quieter voice.
-      // Both are gone. `pkgOnly` is computed on the next line for ONE purpose — the
-      // disclosure sentence — and nothing in the tier decision below reads it.
-      //   WHAT DECIDES THE TIER, THEREFORE: exactly what decides it for any other
-      // formal act. The depth floor (_RD_MIN_JUDGED), the act-strength floor
-      // (_RD_MIN_STRENGTH), the dominance floor (_RD_DOMINANCE), the coverage floor
-      // that produces `partial`, and the member floor the pattern engine already
-      // applied upstream. A uniform package-borne run that clears them reads Mostly
-      // or Strongly; one that does not reads Thin, because it is one act — not
-      // because it was a rider.
-      //   WHAT STILL DOES NOT MOVE, and neither of these is about packaging:
-      //   · NO POLE, NO DIRECTION. `_RD_TIER_MUTE` above still returns null.
-      //   · NOTHING WITHOUT A JUDGED SIDE GAINS ONE. `judged < 1` still returns
-      //     null, and a record that ran both ways still reads Split unless it
-      //     clears the same depth-and-dominance pair that lets any other record
-      //     be led — so mixed piles stay mixed, and they now SAY "mixed" instead of
-      //     printing a blank the reader has to interpret.
-      //   · THE ROW SAYS HOW ITS ACTS ARRIVED. `packageNote` below is appended to
-      //     the lane disclosure every surface already prints, so the vehicle
-      //     sentence travels beside the finding rather than being a separate
-      //     feature a surface could forget to mount. Beside it — never instead of
-      //     it, and never as a multiplier on it.
-      // WHAT DOES NOT CHANGE: this lane is still read by nothing that scores. The
-      // characterisation read and the `characterised` set are still
-      // _recordPatternTier's, on unchanged depth and dominance floors, and Direction
-      // Match still cannot see any of it.
-      //   AND _RD_MIN_PRIMARY NO LONGER GOVERNS THEM EITHER. It used to gate the
-      // pattern engine's one-vote lean; that term is gone, so beyond its declaration
-      // the constant is read on exactly two lines in this file — this one and its
-      // twin in _recordPatternTier — and both of them word a sentence.
-      var pkgOnly = (idx.onAxis || 0) < _RD_MIN_ON_AXIS;
+      // ONE INSTRUMENT, ONE OFFICIAL YEA OR NAY. Every topic side that instrument
+      // maps to gets that vote at full strength, and nothing about how a bill is
+      // packaged decides the tier. What decides it, as for any other formal act:
+      // the depth floor (_RD_MIN_JUDGED), the act-strength floor (_RD_MIN_STRENGTH),
+      // the dominance floor (_RD_DOMINANCE), the coverage floor that produces
+      // `partial`, and the member floor the pattern engine already applied upstream.
+      // No pole, no direction (`_RD_TIER_MUTE` returns null), and nothing without a
+      // judged side gains one. This lane is still read by nothing that scores.
       var partial = (sup === 'coverage_floor');
       // THE SAME TWO SIZE FLOORS THE PATTERN ENGINE ASKS, AND NO THIRD ONE. This
       // lane exists to stop a browse surface printing a blank over one real act,
       // and lowering the DEPTH bar is exactly what it is for — but "deep" here
       // still means the same thing it means everywhere else, and a stack of
       // co-sponsorships is not it.
-      //   `pkgOnly` was a third term here and has been removed. It made a record
-      // made entirely of package-borne acts un-deep whatever its size, which is a
-      // discount on official votes wearing the clothes of a depth floor. Depth is
-      // about how much record there is; packaging is about how the record arrived.
-      // The second question has an answer of its own — the sentence — and no
-      // business in the first.
       var deep = !partial && judged >= _RD_MIN_JUDGED &&
         (typeof idx.actStrength !== 'number' || idx.actStrength >= _RD_MIN_STRENGTH);
       // Act counts, not curator weight — the same ledger-first rule as the index
@@ -2462,7 +2328,6 @@
       var dominant = tw > 0 &&
         (adv >= tw * _RD_DOMINANCE || opp >= tw * _RD_DOMINANCE);
 
-      var pkgNote = pkgOnly ? _rdPackageNote(idx, noun) : '';
       var key, weight, tone, label, dir = null;
       if (!uniform && !(deep && dominant)) {
         // Ran both ways, and no lead is derived from it — 'Split' is the pattern
@@ -2504,21 +2369,9 @@
         noSideCount: _rdNoSidePhrase(idx),
         directional: key !== 'split',
         token: idx.token,
-        // THE LANE DISCLOSURE, plus the package sentence where that is how the acts
-        // arrived. Appended rather than substituted: `note` is the pinned sentence
-        // that keeps this chip out of the integrity score and it is tested
-        // elsewhere in exactly its current words, so the second fact goes after it
-        // in the same field every surface already renders. See _rdPackageNote.
-        note: pkgNote ? (_RD_TIER_NOTE + ' ' + pkgNote) : _RD_TIER_NOTE,
-        // …and the two of them under their own names, for a surface that wants to
-        // place the package line itself rather than take it inside the disclosure.
-        // `packageOnly` is a report, not a gate — and not a discount either. Nothing
-        // in this function's tier decision reads it and nothing downstream branches
-        // on it; a surface may print it, sort nothing by it and multiply nothing by
-        // it. If a future edit wants it back in the tier arithmetic, that edit is
-        // reintroducing a discount on official votes and should say so out loud.
-        packageOnly: pkgOnly,
-        packageNote: pkgNote,
+        // THE LANE DISCLOSURE: the one pinned sentence that keeps this chip out of
+        // the integrity score. Nothing is appended to it.
+        note: _RD_TIER_NOTE,
         // Carried in the same shape the pattern tier carries it, so a surface that
         // prints the mix does not have to know which of the two reads it got.
         //   THE ONE-ACT LEAN IS NOT GATED ON THIS LANE, and that is deliberate.
@@ -2556,14 +2409,13 @@
     //                 supportMeaning,rationale,sourceUrl}], position|supports, isProcedural }
     //   positionMap — _polPositionMap(id,p): { issueKey -> { stance } }   (optional)
     //   opts.labelFn(issueKey) -> display label                            (optional)
-    // Returns { isOmnibus, count, components:[…] } sorted by weight; each carries
-    // `axis` ('on' | 'off') from the measure's dominant category — a badge only.
+    // Returns { isOmnibus, count, components:[…] }; each topic
+    // side is listed with its effect and verdict, in the order the record lists them.
     function _measureComponentBreakdown(item, positionMap, opts) {
       opts = opts || {};
       positionMap = positionMap || {};
       var labelFn = (typeof opts.labelFn === 'function') ? opts.labelFn : function (k) { return k; };
       var issues = (item && Array.isArray(item.issues)) ? item.issues : [];
-      var ax = _pdxMeasureAxis(issues);
       var comps = issues.map(function (m) {
         var eff = _voteEffectiveSupport(item, m.supportMeaning); // true | false | null
         var pm = positionMap[m.issueKey];
@@ -2571,8 +2423,6 @@
         return {
           issueKey: m.issueKey,
           label: labelFn(m.issueKey),
-          weight: (typeof m.weight === 'number') ? m.weight : 100,
-          axis: ax.axisOf(m.issueKey),
           supportMeaning: m.supportMeaning || 'yea_supports',
           rationale: m.rationale || '',
           sourceUrl: m.sourceUrl || null,
@@ -2582,7 +2432,8 @@
           verdict: _stanceVoteVerdict(stance, eff) // 'no_stance' when stance is falsy
         };
       });
-      comps.sort(function (a, b) { return b.weight - a.weight; });
+      // No sort by weight: every topic on the bill counts the same, so the list
+      // keeps the order the record lists them in.
       return { isOmnibus: comps.length >= 2, count: comps.length, components: comps };
     }
     window._measureComponentBreakdown = _measureComponentBreakdown;
@@ -2743,379 +2594,11 @@
     }
     window._recordOmnibusStats = _recordOmnibusStats;
 
-    // ── THE VEHICLE, AND WHETHER THE POLICY WAS DRIVING IT ─────────────────────
-    // A large amount of real policy never gets a clean up-or-down vote. It rides
-    // inside an appropriations act, an NDAA, a reconciliation package or a
-    // continuing resolution, and the member votes on the vehicle. The formal record
-    // then reads exactly like a record of standalone votes on the policy, because
-    // nothing on the row says otherwise — which makes the legislative process look
-    // more deliberate than it was, in OUR favour.
-    //
-    // This counts the difference. It adds nothing to the mapping data: every field
-    // it reads is already curated and already printed one instrument at a time in
-    // the dossier ("supporting link", "narrow link"). What is new is only the
-    // aggregate — the row-level fact that this issue's whole formal signal travelled
-    // as provisions rather than as votes on the subject.
-    //
-    // WHAT COUNTS AS A STOWAWAY MAPPING — three conditions, all required, because
-    // any two of them are ordinary:
-    //   1. the instrument is MULTI-ISSUE. A standalone bill has no vehicle to be
-    //      a stowaway on.
-    //   2. the mapping is OFF-AXIS — outside the measure's dominant category
-    //      (_pdxMeasureAxis). On its own this marks every off-category mapping on
-    //      every two-issue bill — far too many to mean anything.
-    //   3. the curator weight is NARROW (<= _RD_NARROW_AT). This is the curation
-    //      saying, in the field it already has for it, that the link rests on a
-    //      small part of the document. It is the condition that separates "the
-    //      bill also did this" from "one subtitle of the bill did this".
-    // Requiring all three takes the flag from 47% of member-issue rows down to 17%,
-    // and what is left is the real population: Hyde riders inside a consolidated
-    // appropriations act, a fentanyl subtitle inside a defence authorization, a
-    // leasing title inside a reconciliation act.
-    //
-    // AND THE ROW ONLY WEARS IT WHEN THE POLICY WAS MOSTLY OR ONLY A PASSENGER.
-    // One provision among four real votes on the subject is not a story about the
-    // vehicle; it is one footnote, and the dossier already carries it per-item.
-    // _RD_STOWAWAY_AT is the share of the issue's mapped instruments that must be
-    // provision-borne before the ROW says so.
-    //
-    // PRESENTATION ONLY, exactly like _recordOmnibusStats above it: nothing here is
-    // read by a gate, a tier, a count or a percentage. It cannot move Direction
-    // Match, it cannot move the record's characterisation, and it cannot make an
-    // unreadable row readable or a readable row unreadable. It describes.
-    var _RD_NARROW_AT = 45;      // …the ✒️ section's own narrow-link threshold
-    var _RD_STOWAWAY_AT = 0.6;   // …the share of instruments that must be provisions
-
-    // ── WHAT A BILL IS MOSTLY ABOUT: THE DOMINANT CATEGORY ─────────────────────
-    // The leaf `isPrimary` flag is RETIRED. It was curation chrome, and every
-    // agent that met it read it as a membership gate. What a bill is mostly about
-    // is now counted, not flagged: each mapped leaf issue is filed under its core
-    // category (Climate, Energy & Land; Government Spending, Debt & Waste; …) and
-    // the category holding the most of this measure's mappings is DOMINANT.
-    //   · A TIE HAS NO WINNER. Two or more categories level at the top means the
-    //     bill is split across them, and it says so. Nothing breaks the tie — not
-    //     party, not score, not weight, not the order the chips arrived in.
-    //   · ON-AXIS is a mapping in the winning category (or in any tied one).
-    //     OFF-AXIS is a mapping outside it: the rider / hitchhiker read.
-    //   · OFF-AXIS IS A BADGE, NEVER A DELETE. Every surface that asks this still
-    //     prints every measure×issue pair; the answer changes a word beside a
-    //     chip and nothing else. No gate, tier, count, floor, percentage or
-    //     Direction Match input reads it.
-    // A key with no core category is its own bucket, so it can never merge with
-    // a neighbour it only resembles. Pure, and unread fields stay unread.
-    function _pdxAxisLabel(s) {
-      return String(s || '').replace(/^[^A-Za-z0-9]+/, '').trim();
-    }
-    function _pdxMeasureAxis(issues) {
-      var list = Array.isArray(issues) ? issues : [];
-      var catOf = Object.create(null), count = Object.create(null), label = Object.create(null);
-      var cats = [];
-      for (var i = 0; i < list.length; i++) {
-        var k = list[i] && list[i].issueKey;
-        if (!k || catOf[k]) continue;
-        var core = null;
-        try { core = (typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(k) : null; } catch (e) { core = null; }
-        var c = core && core.key ? String(core.key) : 'issue:' + k;
-        catOf[k] = c;
-        if (!count[c]) {
-          count[c] = 0; cats.push(c);
-          var il = null;
-          try { il = !core && window.ISSUE_MAP && window.ISSUE_MAP[k]; } catch (e2) { il = null; }
-          label[c] = _pdxAxisLabel(core ? core.label : (il && il.label) || k);
-        }
-        count[c]++;
-      }
-      var top = 0;
-      cats.forEach(function (c) { if (count[c] > top) top = count[c]; });
-      // Listed in a fixed, meaning-free order so no tied bucket reads as first.
-      var winners = cats.filter(function (c) { return top > 0 && count[c] === top; }).sort();
-      var win = Object.create(null);
-      winners.forEach(function (c) { win[c] = true; });
-      var split = winners.length > 1;
-      return {
-        winner: split ? null : (winners[0] || null),
-        split: split,
-        winners: winners,
-        top: top,
-        total: Object.keys(catOf).length,
-        count: count,
-        labelOf: function (c) { return label[c] || ''; },
-        catOf: function (k) { return catOf[k] || null; },
-        // 'on' | 'off' for a mapped key, '' for a key this measure does not carry.
-        axisOf: function (k) { var c = catOf[k]; return c ? (win[c] ? 'on' : 'off') : ''; },
-        onAxis: function (k) { var c = catOf[k]; return !!(c && win[c]); }
-      };
-    }
-    window._pdxMeasureAxis = _pdxMeasureAxis;
-    // The two tooltips, word for word, and the one sentence a split bill owes.
-    var _PDX_AXIS_TIP = {
-      on: 'On-axis — same topic as the bill’s main category',
-      off: 'Off-axis — different topic than the bill’s main category (rider-shaped)'
-    };
-    window._PDX_AXIS_TIP = _PDX_AXIS_TIP;
-    function _pdxAxisSummary(ax, noun) {
-      if (!ax || !ax.top) return '';
-      var n = noun || 'bill';
-      var names = ax.winners.map(ax.labelOf).filter(Boolean);
-      if (!names.length) return '';
-      if (ax.split) {
-        var list = names.length === 2 ? names.join(' and ')
-          : names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
-        return 'This ' + n + ' is split across ' + list + ' — ' + ax.top + ' mapped topic' +
-          (ax.top === 1 ? '' : 's') + ' in each, so it has no single main category.';
-      }
-      return 'Main category: ' + names[0] + ' — ' + ax.top + ' of ' + ax.total + ' mapped topic' +
-        (ax.total === 1 ? '' : 's') + '.';
-    }
-    window._pdxAxisSummary = _pdxAxisSummary;
-
-    // One mapping, one question: did this issue ride inside this instrument?
-    // "Not on the bill's axis" replaced "not the primary" here: a mapping inside
-    // the dominant category was what the bill was about, so it is no stowaway.
-    function _rdIsProvision(item, mapping) {
-      if (!item || !mapping) return false;
-      if (!item.issues || item.issues.length < 2) return false;   // no vehicle
-      if (_pdxMeasureAxis(item.issues).onAxis(mapping.issueKey)) return false; // it WAS the bill
-      var w = (typeof mapping.weight === 'number') ? mapping.weight : 100;
-      return w <= _RD_NARROW_AT;                                  // …and it is a slice
-    }
-    window._rdIsProvision = _rdIsProvision;
-
-    // ── WHAT KIND OF PACKAGE WAS IT? (light vehicle awareness) ────────────────
-    // The detector above answers "did this issue ride inside something larger?"
-    // and names the something by number. That is enough for a per-row disclosure
-    // and not enough for the question underneath it: some vehicles are the ONLY
-    // train that leaves the station. An omnibus, a defence authorization, a
-    // reconciliation act and a full-year CR are the measures that must pass, and
-    // policy that cannot get a floor date of its own gets attached to one of them.
-    // A reader who is told "this rode inside H.R. 7148" learns a bill number; a
-    // reader who is told "inside a defence authorization" learns why there may
-    // have been nowhere else for it to go.
-    //
-    // THIS IS THE WHOLE OF THE AWARENESS AND IT IS DELIBERATELY SMALL. It reads
-    // the title we already ship, matches it against a fixed list of recognised
-    // instrument families, and hands back a class word. It does not count what the
-    // chamber scheduled, it does not hold a denominator of bills that never got a
-    // vote, and it does not know who set the calendar — all of that is later work
-    // and none of it can be inferred from a member's own record. Unrecognised is
-    // the default and stays silent: `null` means "we do not classify this", never
-    // "this was an ordinary bill".
-    //
-    // PRESENTATION ONLY, on the same terms as everything else in this section: no
-    // gate, tier, count, floor, percentage or Direction Match input reads a class.
-    // A vehicle's class changes the WORDS a surface may use about a record it has
-    // already read; it can never change the reading.
-    var _RD_VEHICLE_CLASSES = [
-      // Order is match order, and it matters: a special rule "providing for
-      // consideration of" an appropriations bill is a procedural gate, not an
-      // appropriations act, so the rule pattern is tested first. An amendment is
-      // recognised off its instrument number, which is definitive, before any
-      // family word borrowed from the bill it was offered to can claim it.
-      // Likewise a reconciliation act and an NDAA are named as themselves before
-      // the generic appropriations catch-all (`generic: true`, tested last).
-      { key: 'rule', label: 'a special rule', article: 'a',
-        re: /providing for consideration of|special rule|^h\.?\s?res\.?\s/i,
-        gate: true },
-      // An amendment is a provision by construction: it exists only as text
-      // offered to a measure that already had a number. Where the mapping says
-      // this issue rode inside one, "an amendment to a larger measure" is the
-      // plainest true thing that can be said about where the vote happened. The
-      // pattern reads the instrument designator (H.Amdt., S.Amdt.), never the
-      // word "amendment" in a bill's own name, so the "Privacy Amendment Act"
-      // is not swept up.
-      { key: 'amendment', label: 'an amendment to a larger measure', article: 'an',
-        re: /\b[hs]\.?\s?amdt\b|\bamendment\s+(?:no\.?|number)\s?\d/i },
-      { key: 'reconciliation', label: 'a reconciliation act', article: 'a',
-        re: /reconciliation|inflation reduction act|american rescue plan|build back better|one big beautiful/i },
-      { key: 'ndaa', label: 'a defence authorization', article: 'a',
-        re: /national defense authorization|defense authorization act/i },
-      { key: 'cr', label: 'a continuing resolution', article: 'a',
-        re: /continuing appropriations|continuing resolution|further continuing|full-year continuing/i },
-      { key: 'omnibus', label: 'an omnibus appropriations act', article: 'an',
-        re: /omnibus|consolidated appropriations/i },
-      { key: 'supplemental', label: 'a supplemental appropriations act', article: 'a',
-        re: /supplemental appropriations/i },
-      // A rescissions act and a debt-limit act are must-pass in the same way an
-      // omnibus is — a deadline measure with a floor date that policy without one
-      // can be attached to. Both are named by their own titles, which is the
-      // practice the list already follows for the reconciliation acts above.
-      { key: 'rescissions', label: 'a rescissions act', article: 'a',
-        re: /\brescissions?\s+act\b/i },
-      { key: 'debt_limit', label: 'a debt-limit act', article: 'a',
-        re: /fiscal responsibility act|\bdebt (?:limit|ceiling)\b|statutory debt limit/i },
-      // Not must-pass, and included for the other reason a family is worth naming:
-      // a resolution of disapproval is a single-target instrument whose subject is
-      // an agency rule or a specific sale, so a reader told only "S.J.Res. 33"
-      // cannot tell that the vote was never about a policy area in general. Covers
-      // both flavours the corpus carries — Congressional Review Act rule
-      // disapprovals and Arms Export Control Act sale disapprovals.
-      { key: 'disapproval', label: 'a resolution of disapproval', article: 'a',
-        re: /congressional disapproval|joint resolution disapproving|disapproving the rule submitted by|congressional review act/i },
-      { key: 'approps', label: 'an appropriations act', article: 'an',
-        re: /appropriations act|making appropriations|division [a-z]{1,2}\b/i,
-        generic: true }
-    ];
-    // title/identity → class object, or null when nothing on the list matches.
-    // Both strings are searched because the corpus names some measures fully in
-    // the title and some only in the identity line.
-    function _rdVehicleClass(title, ident) {
-      var hay = String(title || '') + ' ' + String(ident || '');
-      if (!hay.replace(/\s/g, '')) return null;
-      for (var i = 0; i < _RD_VEHICLE_CLASSES.length; i++) {
-        if (_RD_VEHICLE_CLASSES[i].re.test(hay)) return _RD_VEHICLE_CLASSES[i];
-      }
-      return null;
-    }
-    window._rdVehicleClass = _rdVehicleClass;
-    window._PDX_RD_VEHICLE_CLASSES = _RD_VEHICLE_CLASSES;
-
-    // ── THE EXTENSION POINT ───────────────────────────────────────────────────
-    // The list above is a list of families someone recognised by hand, and it will
-    // always be shorter than the set of things a legislature can pass. Rather than
-    // let the next family be added by editing this file — which is how a fixed list
-    // becomes a fixed list nobody dares touch — registration is a supported call
-    // with the rules written down and enforced:
-    //
-    //   PDXVehicleFamilies.register({
-    //     key: 'wrda', label: 'a water resources development act',
-    //     re: /water resources development act/i
-    //   });                                            // → true, or false and why
-    //
-    // WHAT A FAMILY IS ALLOWED TO BE. A family is a NOUN PHRASE for an instrument
-    // kind, matched off the title the corpus already ships. That is the whole
-    // contract, and the validation is there to keep it:
-    //   • `key` is a short slug, unique — a second registration under a live key is
-    //     refused rather than silently shadowing it.
-    //   • `label` is a noun phrase with its article, because the shipped sentences
-    //     read "That is <label>." — a label that is a verb, a judgement or a
-    //     percentage produces a sentence this codebase is not allowed to print.
-    //   • `re` is a RegExp over title + identity. It is the caller's evidence that
-    //     the family is READ off the record rather than assumed.
-    //   • No intent, no verdict, no number. _BAD_LABEL below refuses the words this
-    //     project has banned everywhere else ("snuck", "buried", "hidden") plus any
-    //     label carrying a digit or a percent sign, because a family is a kind of
-    //     document and a kind of document is not a measurement.
-    //
-    // WHERE IT LANDS. Registered families are spliced in ahead of the generic
-    // catch-alls (`generic: true`) and behind the specific builtins, which is the
-    // only position that cannot change an existing classification: a title that
-    // already matched `omnibus` still matches `omnibus`, and a title that only ever
-    // reached `approps` can now be recognised as itself. Nothing here can UNname a
-    // vehicle, because nothing here can remove or reorder a builtin.
-    //
-    // AND IT IS STILL PRESENTATION ONLY. A registered family has exactly the powers
-    // a builtin has: it changes the words a surface may use about a record that has
-    // already been read. There is no path from this list to Direction Match, to a
-    // formal pattern tier, to a count, a floor, a share or a sort order — and the
-    // suite asserts it (scripts/test-vehicle-families.mjs).
-    var _BAD_LABEL = /\bsnuck|\bsneak|\bburied|\bhidden\b|\bslipped\b|\bcrammed|\brammed|\bshady|\bcorrupt|%|\d/i;
-    var _FAM_KEY = /^[a-z][a-z0-9_]{0,23}$/;
-    function _famRegister(fam) {
-      if (!fam || typeof fam !== 'object') return { ok: false, why: 'no family given' };
-      var key = String(fam.key || '');
-      if (!_FAM_KEY.test(key)) return { ok: false, why: 'key must match ' + String(_FAM_KEY) };
-      for (var i = 0; i < _RD_VEHICLE_CLASSES.length; i++) {
-        if (_RD_VEHICLE_CLASSES[i].key === key) return { ok: false, why: 'key already registered: ' + key };
-      }
-      var label = String(fam.label || '').replace(/\s+/g, ' ').trim();
-      if (label.length < 3 || label.length > 60) return { ok: false, why: 'label must be 3-60 chars' };
-      if (_BAD_LABEL.test(label)) return { ok: false, why: 'label carries intent, a verdict or a number' };
-      // Branded rather than `instanceof`, so a family registered from an iframe
-      // or a test realm is not refused for holding that realm's RegExp.
-      var re = fam.re;
-      if (!re || Object.prototype.toString.call(re) !== '[object RegExp]' ||
-          typeof re.test !== 'function') return { ok: false, why: 're must be a RegExp' };
-      var art = String(fam.article || '').trim();
-      if (!art) art = /^(a|an|the)\s/i.test(label) ? label.split(/\s/)[0].toLowerCase() : 'a';
-      var entry = { key: key, label: label, article: art, re: re, registered: true };
-      if (fam.gate) entry.gate = true;
-      // …in front of the first generic catch-all, or at the end when there is none.
-      var at = _RD_VEHICLE_CLASSES.length;
-      for (var j = 0; j < _RD_VEHICLE_CLASSES.length; j++) {
-        if (_RD_VEHICLE_CLASSES[j].generic) { at = j; break; }
-      }
-      _RD_VEHICLE_CLASSES.splice(at, 0, entry);
-      return { ok: true, key: key, at: at };
-    }
-    window.PDXVehicleFamilies = {
-      // The list, copied one level deep so a caller cannot reorder match order or
-      // rewrite a builtin's label by holding the array.
-      list: function () {
-        return _RD_VEHICLE_CLASSES.map(function (c) {
-          return { key: c.key, label: c.label, article: c.article, re: c.re,
-                   gate: !!c.gate, generic: !!c.generic, registered: !!c.registered };
-        });
-      },
-      register: _famRegister,
-      classify: function (title, ident) {
-        var c = _rdVehicleClass(title, ident);
-        return c ? { key: c.key, label: c.label, article: c.article, gate: !!c.gate } : null;
-      },
-      // Declared for readers and for the suite: this lane ends at words.
-      NEVER_FEEDS: ['directionMatch', 'formalPatternTier', 'publicationFloor',
-                    'issueCounts', 'ballotSort', 'anyPercentage'],
-      scored: false
-    };
-
-    // The row-level read. Same records _recordOmnibusStats takes, same shape of
-    // answer, and `null` is never returned for a real record — a row with no
-    // provisions reports `stowaway: false` rather than nothing, so a caller cannot
-    // mistake "we did not look" for "it is clean".
-    //   opts.identFn — instrument → its printable identity ("H.R. 7148"), so this
-    //            module does not have to know how a measure is named. Defaults to
-    //            the record's own number.
-    function _recordVehicleStats(issueKey, records, opts) {
-      opts = opts || {};
-      records = Array.isArray(records) ? records : [];
-      var identFn = (typeof opts.identFn === 'function') ? opts.identFn : function (it) {
-        return String((it && (it.number || it.title)) || '').trim();
-      };
-      var out = {
-        issueKey: issueKey || null,
-        total: 0, provision: 0, standalone: 0,
-        vehicles: [], titles: [], sole: null, soleTitle: null,
-        // Light vehicle awareness, added beside the counts rather than folded
-        // into them: `classes` are the recognised must-pass families among the
-        // vehicles above, in first-seen order; `major` is true when at least one
-        // vehicle was recognised; `gate` is true when at least one was a special
-        // rule rather than a policy measure. Every one of these is a word for a
-        // surface to use — `stowaway`, `only` and `share` are computed exactly as
-        // they were and read none of them.
-        classes: [], major: false, gate: false,
-        share: 0, stowaway: false, only: false, threshold: _RD_STOWAWAY_AT
-      };
-      var seenClass = {};
-      var seen = {};
-      records.forEach(function (item) {
-        var m = _findIssueMapping(item, issueKey);
-        if (!m) return;
-        out.total++;
-        if (!_rdIsProvision(item, m)) { out.standalone++; return; }
-        out.provision++;
-        var id = identFn(item);
-        if (id && !seen[id]) {
-          seen[id] = 1;
-          out.vehicles.push(id);
-          var ttl = String((item && item.title) || '').trim() || id;
-          out.titles.push(ttl);
-          var cls = _rdVehicleClass(ttl, id);
-          if (cls && !seenClass[cls.key]) { seenClass[cls.key] = 1; out.classes.push(cls.key); }
-        }
-      });
-      if (!out.total) return out;
-      out.share = out.provision / out.total;
-      // "Only" is the stronger claim and it is exact: every mapped instrument on
-      // this issue was a vehicle. "Stowaway" is the readable-majority claim.
-      out.only = out.provision > 0 && out.provision === out.total;
-      out.stowaway = out.provision > 0 && out.share >= _RD_STOWAWAY_AT;
-      if (out.vehicles.length === 1) { out.sole = out.vehicles[0]; out.soleTitle = out.titles[0]; }
-      out.major = out.classes.length > 0;
-      out.gate = out.classes.indexOf('rule') >= 0;
-      return out;
-    }
-    window._recordVehicleStats = _recordVehicleStats;
-    window._PDX_RD_NARROW_AT = _RD_NARROW_AT;
-    window._PDX_RD_STOWAWAY_AT = _RD_STOWAWAY_AT;
+    // No vehicle, rider, stowaway or main-category reads live here any more
+    // (owner's call, Dec 14, 2026). A vote on a bill is a vote on everything in it,
+    // so no mapping is labelled as riding inside a larger measure and no topic is
+    // labelled the bill's main category. The Voting Record gives every mapped
+    // topic side the same standing.
 
     // ── Multi-issue SPREAD (presentation aggregate — invents no score) ─────────
     // _measureComponentBreakdown already decides, per component issue, what one vote

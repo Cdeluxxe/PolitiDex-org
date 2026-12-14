@@ -1,43 +1,38 @@
 #!/usr/bin/env node
-// ─────────────────────────────────────────────────────────────────────────────
-// test-ledger-first.mjs — a mapped act is on the ledger, whatever it weighs
-// ─────────────────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────
+// test-ledger-first.mjs — a mapped act is on the ledger, and every one counts the same
+// ───────────────────────────────────────────────────────
 // PolitiDex does not weigh bills. It publishes a ledger of formal receipts and
-// the reader weighs them. Two curation fields exist on every measure→issue
-// mapping — `weight` (0..100, how central the issue is to the measure) and
-// `is_primary` (the one issue the measure is filed under) — and the rule this
-// file pins is that neither of them may decide what a reader can SEE.
+// the reader weighs them. Every Supports or Opposes topic side on a bill counts as
+// one full vote, and every scored provision row counts once. Old curation columns
+// (`weight`, `is_primary`) may still sit in stored data, and the rule this file pins
+// is that none of them may decide what a reader can SEE or what a row is called.
 //
 //   THE MISSION RULE. If an instrument is mapped to an issue because its text
 //   touches, changes or influences that issue, that receipt appears on that
-//   issue's formal ledger. "Secondary", "narrow" and "low weight" are labels a
-//   row may WEAR. They are never a reason to omit the row.
+//   issue's formal ledger. No row is ever left out, and no row wears a label that
+//   calls it lesser (no "narrow", "supporting", "primary", on-axis or off-axis).
 //
-// The fixture is the hard case, on purpose: ONE measure mapped to three issues
-// with mixed primary/secondary and unequal weights — 100 primary, 60 supporting
-// and 12, which is well under the narrow-link threshold. A reader on any of the
+// The fixture is the hard case, on purpose: ONE measure mapped to three issues,
+// with unequal legacy weight values left in the stored data. A reader on any of the
 // three issues has an equal right to know this vote happened.
 //
 // What is checked, in the order a reader would doubt it:
 //
 //   1. THE ACT IS ON ALL THREE LEDGERS. The dossier's item list, the dossier's
 //      rendered rows, and the shared per-issue item accessor every surface reads
-//      all return it for the 12-weight secondary mapping exactly as for the
-//      100-weight primary one.
-//   2. LABEL, NEVER FILTER. The narrow mapping is TAGGED "narrow link", every
-//      row says whether it is on- or off-axis by the measure's dominant category
-//      (the retired primary flag is not read), and the sibling keys are named as
-//      "supporting link" — the words are there, and so is the row.
+//      all return it for every mapping alike.
+//   2. NO LABELS. Rows carry no narrow, supporting, primary or axis fields, and
+//      their opened detail says none of those words. The row is there either way.
 //   3. NOTHING CLAIMS AN EMPTY FILE. The issue index, the formal-pattern atlas
 //      and its shape never say "no formal record on this issue" about an issue
 //      that holds a mapped act.
 //   4. THE PATTERN IS COUNTED, NOT WEIGHED. The dominance test that decides
 //      whether a record gets characterised reads act counts. Structural probe:
-//      the two deciding functions no longer compare the curator-weight sums.
-//   5. DIRECTION MATCH IS UNTOUCHED. Weight is still a Direction Match input and
-//      that was deliberately left alone — proved by running the whole profile
-//      with the pattern engine switched off and byte-comparing every scored
-//      quantity, plus PDXWordAction.read(), against the shipped build.
+//      the two deciding functions never compare weight sums.
+//   5. DIRECTION MATCH IS UNTOUCHED BY THE PATTERN ENGINE — proved by running the
+//      whole profile with the pattern engine switched off and byte-comparing every
+//      scored quantity, plus PDXWordAction.read(), against the shipped build.
 //   6. NO NEW PERCENTAGE. The ledger-first surfaces publish counts, never a
 //      share of anything.
 //
@@ -221,7 +216,7 @@ section("1 · one act, three ledgers — the mapping got it there, so it is ther
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("2 · label, never filter — the words 'narrow' and 'supporting' are on the row");
+section("2 · every mapped row is on the page, with no centrality label");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const nrow = (CS.dossierItems(PID, NARROW) || [])
@@ -232,39 +227,31 @@ section("2 · label, never filter — the words 'narrow' and 'supporting' are on
     .filter((d) => d.item && d.item.measureId === OMNIBUS.measureId)[0];
   must(nrow && srow && prow, "section 1 already failed — the rows are not there to label");
 
-  eq(nrow.narrow, true, "the 12-weight mapping is marked narrow");
-  eq(srow.narrow, false, "the 60-weight mapping is not narrow");
-  // The retired primary/supporting flag is gone; how squarely a measure sits on
-  // an issue is now the dominant-category model (_pdxMeasureAxis), counted over
-  // the measure's mapped keys. Weight does not enter it, so each row's axis is
-  // exactly what the category count says — the 12-weight row included.
-  const AX = A._pdxMeasureAxis(OMNIBUS.issues);
-  must(AX, "window._pdxMeasureAxis is gone — the dominant-category model cannot be read");
+  // Nothing about how central a link is gets said on a row any more: no narrow
+  // flag, no main-category axis, no primary flag. Every mapped row is just a row.
   for (const [row, k] of [[prow, PRIMARY], [srow, SUPPORTING], [nrow, NARROW]]) {
-    eq(row.axis, AX.axisOf(k), `${nameOf(k)}: the row's axis is the category count's, not the weight's`);
-    eq(row.axisSplit, AX.split, `${nameOf(k)}: and a tied category count is flagged on the row`);
-    ok(!("primary" in row), `${nameOf(k)}: the retired primary flag is not carried`);
+    eq(row.narrow, false, nameOf(k) + ": a row is marked narrow");
+    eq(row.axis, undefined, nameOf(k) + ": a row carries an on/off-axis read");
+    eq(row.axisSplit, undefined, nameOf(k) + ": a row carries a tied-category flag");
+    ok(!("primary" in row), nameOf(k) + ": the retired primary flag is carried");
   }
+  eq(typeof A._pdxMeasureAxis, "undefined", "the retired axis helper is back");
 
-  // The tags render, on the row's own opened detail. This is the whole
-  // compromise the mission rule allows: the curation's opinion of how central
-  // the link is may be SAID, out loud, on the row it is about — and the row
-  // stays either way.
+  // The rows render with no centrality labels, and they stay on the page.
   const detailFor = (k) => {
     const items = CS.dossierItems(PID, k) || [];
     let at = -1;
     items.forEach((d, i) => { if (d.item && d.item.measureId === OMNIBUS.measureId) at = i; });
     return at < 0 ? "" : CS.dossierDetailHtml(PID, k, at, items);
   };
-  has(detailFor(NARROW), "narrow link", "the narrow mapping's row wears its label");
   has(CS.dossierRecordsHtml(PID, NARROW), OMNI_NUMBER,
-    "…on a row that is still on the page");
-  has(detailFor(SUPPORTING), "supporting link",
-    "the secondary mapping's row says it is supporting");
+    "the lightly-mapped issue's row is still on the page");
   for (const k of [PRIMARY, SUPPORTING, NARROW]) {
-    const want = AX.axisOf(k) === "on" ? ">on-axis</span>" : ">off-axis</span>";
-    has(detailFor(k), want, `${nameOf(k)}: the row's detail says whether it is on or off the measure's main category`);
-    ok(!detailFor(k).includes("primary link"), `${nameOf(k)}: and the retired primary wording is gone`);
+    const d = detailFor(k);
+    ok(d.length > 0, nameOf(k) + ": the row's detail renders");
+    for (const w of ["narrow link", "supporting link", "primary link", ">on-axis<", ">off-axis<"]) {
+      ok(!d.includes(w), nameOf(k) + ": the row's detail says " + w);
+    }
   }
 
   // And a procedural act says so, for the same reason the narrow one does: it is
@@ -411,7 +398,7 @@ section("4 · the pattern is counted, not weighed");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("5 · Direction Match untouched — weight is still ITS input, and only its");
+section("5 · Direction Match untouched by the pattern engine");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const rowsA = CS.issueRows(PID), rowsB = CSB.issueRows(PID);
@@ -523,14 +510,12 @@ section("7 · the groupings are not weight-decided, and there is no fold to deci
     "…and at least one group bigger than the old four-row cap, so 'no fold' is not vacuous either");
   eq(folds, 0,
     "an issue group still folds — the default view of an instrument must be every topic it touches");
-  ok(narrow > 0, "…and real narrow links, which is the row the old sort buried");
-  // The disclosure still ships; what changed is where it sits. The scope of a
-  // low-weight mapping is a sentence in the explanation now, not a chip in the row
-  // head, and the primary/supporting rank badge is gone outright.
-  has(html, "rather than the whole document",
-    "a mapping that rests on one part of a document no longer says so anywhere");
+  eq(narrow, 0, "a row still carries a 'one part of the document' scope note — every side counts the same");
+  // No disclosure of how central a mapping is: no scope sentence, no rank chip.
+  ok(html.indexOf("rather than the whole document") === -1,
+    "a mapping is still described as one part of a document rather than the whole");
   ok(!/pdxer-narrow|pdxer-primary|pdxer-second/.test(html),
-    "a rank or narrowness BADGE is back in the row head — this pass moved that disclosure into the explanation sentence on purpose");
+    "a rank or narrowness BADGE is back in the row head");
   ok(!/>\s*supporting\s*</.test(html),
     "a row is marked 'supporting' — no default UI string may mark a mapped topic as second-class");
 }
@@ -611,4 +596,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`\n✓ ledger-first: all ${passed} assertions passed — one act, every issue it touched, ` +
-  `labels on the rows and no weight deciding who sees what`);
+  `no labels on the rows and no weight deciding who sees what`);

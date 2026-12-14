@@ -4,6 +4,51 @@ Turnkey operator steps to execute the staged overlap-first ingest. Everything be
 is already wired; the only thing this repo cannot supply is the two **secrets**. Once
 they are set, the wave is a copy-paste.
 
+## Counting rule: no weights, one per scored provision (Dec 13, 2026)
+
+**This rule overrides every older note in this runbook about weights, weight
+levels, "primary" or "main topic" rows, "narrow links" or "low weight" keys.**
+Those notes are history.
+
+- **No weights.** `vr_measure_issues.weight` and `.is_primary` stay in the
+  database but nothing reads them. Do not set them, rank by them, or print them.
+  New mappings leave `weight` at its default. A vote on a bill is a vote on
+  everything in it, so no part of a bill counts as less important.
+- **One side per topic per bill** is unchanged.
+- **The unit is one idea.** A provision row is **each separate idea or policy
+  change in a bill**, not a section and not a title. Each idea gets its own
+  `vr_measure_provisions` row on its topic, and the row cites **every section
+  that idea uses** (one idea can run across Sec. 2, 3 and 4; one section can hold
+  two unrelated ideas, which are two rows). Several different ideas in one bill
+  that touch the same topic are separate rows and each count. **Never bundle a
+  whole title or several ideas into one row.**
+- **Each scored provision counts 1.** A `vr_measure_provisions` row with an
+  issue key and a side, not removed, and `weight_level` above 0 counts exactly 1
+  on its topic. Its old level (1, 2 or 4) is not a multiplier. A bill with 3
+  separate ideas on a topic counts 3 there; a bill with 1 counts 1.
+- **How to split a bill into ideas** (owner-approved Dec 14, 2026; same rules on
+  every bill, and on How we score):
+  1. **Stand-alone test.** If a piece could be pulled out as its own bill and
+     still make sense and do something, it is a separate idea.
+  2. **Supporting parts join their idea.** Definitions, funding, deadlines,
+     enforcement and penalties for a program are part of that program and count
+     once with it, however many sections they span. Cite every section.
+  3. **Different target, different idea.** Pieces that change different programs,
+     rules or groups of people count separately, even on the same topic (a WIC
+     change and a school lunch change are two ideas on one topic).
+  4. **Repeats count once.** The same change made in several places, as one move,
+     is one idea.
+  5. **No policy effect, no count.** Short titles, typo fixes and renumbering do
+     not get a row.
+  6. **Opposite directions get split.** Two ideas that pull opposite ways on one
+     topic go on narrower topics (the one-side-per-topic-per-bill rule).
+- **No provision rows → 1.** A bill/topic side with no scored provision counts 1,
+  one full vote.
+- **Level 0 is a tag.** A level-0 row has no side and stays unscored.
+- `weight_reason` is not shown to visitors.
+- Code: `netlify/lib/vr-provision-weights-core.mjs` (`sumProvisionPoints`) and
+  `stance-helpers.js` (`_provisionFactor`). Test: `scripts/test-provision-weights.mjs`.
+
 ## Blocker (why this wasn't auto-run)
 
 The ingest is safe-by-default and stays disabled until an operator supplies secrets:

@@ -20,8 +20,9 @@
 // migration SKELETON.
 //
 // IT DECIDES NOTHING. Every emitted candidate carries decision:"UNDECIDED",
-// supportMeaning:null and weight:null — and no isPrimary at all: the leaf flag is
-// retired, and a new mapping does not write it. There is no default
+// supportMeaning:null — and no weight and no isPrimary at all. Bill weights are
+// retired (Dec 13, 2026): every Supports or Opposes side counts as one full vote,
+// so a new mapping is not weighed, and the leaf primary flag is retired too. There is no default
 // direction — netlify/lib/vr-ingest.ts's optional title classifier writes
 // "yea_supports" as a placeholder and is off by default for exactly this reason,
 // and a placeholder direction is the one field a hurried curator would leave
@@ -226,10 +227,9 @@ function checksFor(m, cand) {
       rule: "runbook rule 22 (the section inside a vehicle)",
       required: true,
       question:
-        `Which SECTIONS of ${num} carry ${label}, and what share of the bill are they? ` +
-        `A provision does not stop counting because it travelled inside a larger bill — ` +
-        `but a subtitle inside an authorisation is a key at low weight, and off-axis when ` +
-        `it sits outside the bill's main category. Name the sections in the rationale.`,
+        `Which SECTIONS of ${num} carry ${label}? ` +
+        `A provision does not stop counting because it travelled inside a larger bill: ` +
+        `every side a bill is mapped to counts as one full vote. Name the sections in the rationale.`,
       answer: null,
     },
     {
@@ -345,24 +345,8 @@ function measureChecks(m) {
   return list;
 }
 
-// ── Weight guidance (a band, never a value) ──────────────────────────────────
-// Read off the corpus, so the guidance is what the archive actually did rather than
-// a number invented here. It is printed as a band with what each band has MEANT,
-// and the emitted row still carries weight:null — a weight is a judgement about how
-// much of a bill a provision represents, and no distribution can supply it.
-function weightBands() {
-  const buckets = new Map();
-  for (const m of SEED.measures || []) {
-    for (const i of m.issues || []) {
-      const w = i.weight;
-      if (typeof w !== "number") continue;
-      const b = buckets.get(w) || { weight: w, n: 0 };
-      b.n++;
-      buckets.set(w, b);
-    }
-  }
-  return [...buckets.values()].sort((a, b) => b.weight - a.weight);
-}
+// No weight guidance: bill weights are retired (Dec 13, 2026). Every side a bill
+// is mapped to counts as one full vote, so there is nothing to weigh.
 
 // ── Corpus lookup ────────────────────────────────────────────────────────────
 const normNum = (n) =>
@@ -385,7 +369,7 @@ function draftFor(m, cands) {
     _generatedBy: "scripts/vr-mapping-draft.mjs",
     _notice:
       "DRAFT — NOT APPLIABLE. Every issue below is UNDECIDED: no supportMeaning, no " +
-      "weight, no rationale. A curator answers every check, fills every " +
+      "rationale. Every side counts the same, so there is no weight to set. A curator answers every check, fills every " +
       "null, deletes every candidate they reject, and only then moves the surviving " +
       "rows into db/vr-issue-seed.json by hand. Nothing in this file is a mapping.",
     measure: {
@@ -408,7 +392,6 @@ function draftFor(m, cands) {
       // placeholder direction is the one field a hurried curator would leave standing,
       // and a placeholder direction is a backwards verdict waiting to happen.
       supportMeaning: null,
-      weight: null,
       rationale: null,
       evidence: {
         from: c.evidence,
@@ -439,13 +422,14 @@ function skeletonSql(m, cands, stampArg) {
   L.push("-- refusal list into this header with reasons, rename to `.sql`, and move it");
   L.push("-- into netlify/database/migrations/ yourself.");
   L.push("--");
-  L.push("-- WHY THE EXPLICIT NULLs ARE THE SAFETY. vr_measure_issues.weight and");
-  L.push("-- .support_meaning are both NOT NULL in db/schema.ts. This skeleton writes an");
-  L.push("-- explicit NULL into both rather than omitting the");
-  L.push("-- columns, so an unedited skeleton that someone renamed and moved into the");
+  L.push("-- WHY THE EXPLICIT NULLs ARE THE SAFETY. vr_measure_issues.support_meaning is");
+  L.push("-- NOT NULL in db/schema.ts. This skeleton writes an explicit NULL into it");
+  L.push("-- (and into rationale) rather than omitting the columns, so an unedited skeleton that someone renamed and moved into the");
   L.push("-- migrations directory regardless raises a not-null violation instead of quietly");
   L.push("-- inserting the schema defaults — which for support_meaning is 'yea_supports',");
   L.push("-- a direction no human chose. Filling these in is the work; it cannot be skipped.");
+  L.push("-- NO WEIGHT COLUMN. Bill weights are retired: every side counts as one full");
+  L.push("-- vote, so the insert leaves weight to its unread schema default.");
   L.push("--");
   L.push("-- THE REFUSALS BELONG IN THIS HEADER. runbook rule 22: when a provision is");
   L.push("-- real but the backwards read fails, the honest home for it is the refusal");
@@ -493,10 +477,9 @@ function skeletonSql(m, cands, stampArg) {
       (c.matchedInText.length ? ` — text: ${c.matchedInText.join(", ")}` : ""));
     L.push("--   -- REVIEW: backwards read (rule 22) — UNANSWERED");
     L.push("--   -- REVIEW: support_meaning — UNDECIDED (yea_supports | yea_opposes)");
-    L.push("--   -- REVIEW: weight — UNDECIDED");
     L.push("--   -- REVIEW: rationale — must name the sections that carry this key");
-    L.push("--   INSERT INTO vr_measure_issues (measure_id, issue_key, weight, support_meaning, rationale)");
-    L.push(`--   VALUES (mid, '${c.issueKey}', NULL /* TODO */, NULL /* TODO */, NULL /* TODO */)`);
+    L.push("--   INSERT INTO vr_measure_issues (measure_id, issue_key, support_meaning, rationale)");
+    L.push(`--   VALUES (mid, '${c.issueKey}', NULL /* TODO */, NULL /* TODO */)`);
     L.push("--   ON CONFLICT DO NOTHING;");
     L.push("");
   }
@@ -528,7 +511,7 @@ function report(m, cands, drafted) {
   if (m.existing && m.existing.length) {
     W(`  ── Already in db/vr-issue-seed.json (${m.existing.length}) ` + "─".repeat(24));
     for (const i of m.existing) {
-      W(`       ${i.issueKey.padEnd(26)} w${String(i.weight).padStart(3)}  ${i.supportMeaning}`);
+      W(`       ${i.issueKey.padEnd(26)} ${i.supportMeaning}`);
     }
     W("     runbook rule 21: the LIVE rationale is the first writer's. Re-asserting");
     W("     does not overwrite it — read what is stored before rewriting a sentence.");
@@ -559,23 +542,15 @@ function report(m, cands, drafted) {
     if (c.stored) {
       W(`       decision     LIVE_UNREVIEWED (this mapping is already shipped)`);
       W(`       direction    ${c.stored.supportMeaning}`);
-      W(`       weight       ${c.stored.weight}`);
     } else {
       W(`       decision     UNDECIDED`);
       W(`       direction    (undecided — yea_supports | yea_opposes)`);
-      W(`       weight       (undecided)`);
     }
     for (const ck of c.checks) {
       W("");
       W(`       [ ] ${ck.id}  ·  ${ck.rule}`);
       for (const line of wrap(ck.question, 64)) W(`           ${line}`);
     }
-  }
-  W("");
-  W("  ── Weight bands, as the corpus actually uses them " + "─".repeat(26));
-  W("     (guidance only — the emitted rows carry weight:null)");
-  for (const b of weightBands()) {
-    W(`       ${String(b.weight).padStart(3)}   ${String(b.n).padStart(3)} row(s)`);
   }
   W("");
   if (drafted.length) {
@@ -724,7 +699,6 @@ function main(argv) {
       evidence: "existing",
       stored: {
         supportMeaning: i.supportMeaning,
-        weight: i.weight,
       },
     }));
   } else {
@@ -771,7 +745,7 @@ function main(argv) {
 // the CLI does rather than shelling out and grepping stdout.
 export {
   FAMILIES, familyOf, candidates, checksFor, measureChecks, draftFor,
-  skeletonSql, weightBands, fromCorpus, assertWritable, FORBIDDEN, labelOf,
+  skeletonSql, fromCorpus, assertWritable, FORBIDDEN, labelOf,
 };
 
 if (import.meta.url === `file://${process.argv[1]}`) {
