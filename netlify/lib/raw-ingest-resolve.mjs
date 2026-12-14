@@ -130,6 +130,22 @@ export function identityOf(pid, person) {
   };
 }
 
+/**
+ * The identity plus `servedSenate`: true when the Congress member roster
+ * (db/vr-member-map.json `members`) lists this roster row as a U.S. senator,
+ * whatever the row's current title (a former senator who became a cabinet
+ * secretary, for example). The member entry must carry this row's id (or an
+ * alias of it), the same name and the same state, so nobody else's seat counts.
+ */
+export function withServedSenate(id, members = [], aliases = {}) {
+  if (!id) return id;
+  const servedSenate = (members || []).some((m) => m?.chamber === "senate"
+    && (m.slug === id.politician_id || (aliases?.[m.slug] || m.slug) === id.politician_id)
+    && sameName(m.name, id.name)
+    && (!id.state || !m.state || m.state === id.state));
+  return servedSenate ? { ...id, servedSenate: true } : id;
+}
+
 // ── Names ───────────────────────────────────────────────────────────────────
 const SUFFIX = new Set(["jr", "sr", "ii", "iii", "iv", "v", "md", "phd", "esq"]);
 const NICK = [
@@ -256,7 +272,11 @@ export function recognizeOfficial(url, id) {
     if (NOT_OWN_GOV.test(h) || !tied(mo[1])) return null;
     // Their own member-office host. A sitting or former member of Congress keeps it when a roster title changes
     // (Former U.S. Senator, or a House member who moved to the Senate): the surname still has to tie to the host.
-    if (!id.chamber && !id.heldChamber) return null;
+    if (!id.chamber && !id.heldChamber) {
+      // Someone who served as a U.S. senator (vr-member-map, see withServedSenate) keeps their OWN senate.gov office
+      // pages whatever their current title. Senate hosts only; the surname still has to tie to the host.
+      if (!(id.servedSenate && mo[2] === "senate")) return null;
+    }
     return { source_class: "congress_member", source_type: `official ${mo[2] === "house" ? "House" : "Senate"} member page` };
   }
   if (GENERAL_GOV.test(h) || NOT_OWN_GOV.test(h)) return null;
@@ -586,7 +606,7 @@ export function resolveRoster(roster, data = {}) {
   const eligible = roster.filter((r) => needsResolution(r, retiredSet));
   // Step 1 first pass: which bioguide does each page-less row match? A bioguide
   // matched by two rows is contested and resolves for neither.
-  const ids = new Map(eligible.map((r) => [r.politician_id, identityOf(r.politician_id, people[r.politician_id])]));
+  const ids = new Map(eligible.map((r) => [r.politician_id, withServedSenate(identityOf(r.politician_id, people[r.politician_id]), members, aliases)]));
   const firstPass = new Map();
   const byBioguide = new Map();
   for (const r of eligible) {

@@ -756,9 +756,9 @@ export const REQUESTED_POLITICIANS = [
   {
     "name": "Vivek Ramaswamy",
     "politician_id": "vivek_ramaswamy",
-    "tier": 3,
+    "tier": 2,
     "has_board": false,
-    "has_stances": false,
+    "has_stances": true,
     "note": "No usable official or campaign page found in the existing roster or source list; source skipped."
   },
   {
@@ -994,7 +994,7 @@ export const REQUESTED_POLITICIANS = [
     }
   },
   {
-    "name": "Bob Menendez",
+    "name": "Robert Menendez",
     "politician_id": "robert_menendez",
     "tier": 2,
     "has_board": true,
@@ -1675,8 +1675,8 @@ export const REQUESTED_POLITICIANS = [
   {
     "name": "Jonathan Kreiss-Tomkins",
     "politician_id": "jonathan_tomkins",
-    "tier": 3,
-    "has_board": false,
+    "tier": 2,
+    "has_board": true,
     "has_stances": false,
     "note": "No usable official or campaign page found in the existing roster or source list; source skipped."
   },

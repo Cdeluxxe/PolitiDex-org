@@ -435,18 +435,16 @@ section("5 · The honest empties are quoted, not written");
     console.log("      every measure in the index carries a mapping — refusal pinned by literal only");
   }
 
-  // A stowaway note only where the index already marks a package, and in the
-  // floor's own words. No detector runs on this desk.
-  const pkg = rows.find((b) => b.isOmnibus);
-  must(pkg, "no measure in the index is marked as a package any more");
-  const stow = D._stowaway(pkg);
-  ok(stow && stow.note === probe.PDXConsistency.menu.PHRASES.provision_only.note,
-    "the stowaway note is not the floor's own provision-only sentence");
-  eq(stow.tag, probe.PDXConsistency.vehicle.TAG, "the stowaway tag is not the shipped tag");
-  const plain = rows.find((b) => !b.isOmnibus);
-  if (plain) eq(D._stowaway(plain), null, `${plain.number} is not marked a package and got a package note`);
-  w.pdxDoor1Measure(pkg.number);
-  has(paint(w), probe.PDXConsistency.vehicle.TAG, "a package measure carries no package mark on the desk");
+  // No stowaway, package or rider note on this desk: every mapped topic counts the
+  // same (Dec 14, 2026). The helper and the tag are gone.
+  eq(typeof D._stowaway, "undefined", "the stowaway note helper is back");
+  for (const b of rows.slice(0, 12)) {
+    w.pdxDoor1Measure(b.number);
+    const h = paint(w);
+    for (const word of ["rode inside", "stowaway", "package-borne", "on-axis", "off-axis"]) {
+      ok(h.toLowerCase().indexOf(word) === -1, b.number + ": the desk prints " + word);
+    }
+  }
 
   // An UNKNOWN issue key is refused, and refused without a bundle being guessed
   // for it. The distinction this pins is the one that matters: a key ISSUE_MAP

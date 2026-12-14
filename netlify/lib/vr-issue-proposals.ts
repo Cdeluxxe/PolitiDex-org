@@ -634,7 +634,8 @@ function cleanReviewer(v: unknown): string {
   return s && s.toLowerCase() !== AUTO_REVIEWER ? s : "operator";
 }
 
-// body: { issueKey?, weight, supportMeaning, isPrimary?, rationale?, sourceUrl?, reviewer? }
+// body: { issueKey?, supportMeaning, rationale?, sourceUrl?, reviewer? }
+// (weight and isPrimary are retired; see below)
 export async function reviewProposal(repo: ProposalRepo, id: number, body: any): Promise<ReviewResult> {
   if (!Number.isInteger(id) || id <= 0) return fail(400, "id must be a positive integer");
   const row = await repo.getMapping(id);
@@ -648,10 +649,15 @@ export async function reviewProposal(repo: ProposalRepo, id: number, body: any):
   const issueKey = b.issueKey == null || b.issueKey === "" ? row.issueKey : String(b.issueKey).trim();
   if (!ISSUE_KEYS.has(issueKey)) return fail(400, `unknown issue key: ${issueKey}`);
 
-  const weight = Number(b.weight);
-  if (b.weight == null || !Number.isInteger(weight) || weight < 0 || weight > 100) {
-    return fail(400, "weight is required and must be an integer 0..100");
+  // Bill weights are retired (Dec 13, 2026): every side counts as one full vote and
+  // nothing reads the column. A reviewer no longer sets one; a confirmed row is
+  // written at the full default. An old client that still sends a weight must send
+  // a valid one, but it is not used.
+  if (b.weight != null) {
+    const w = Number(b.weight);
+    if (!Number.isInteger(w) || w < 0 || w > 100) return fail(400, "weight, if sent, must be an integer 0..100 (it is not used)");
   }
+  const weight = 100;
   const supportMeaning = String(b.supportMeaning ?? "");
   if (!SUPPORT_MEANINGS.has(supportMeaning)) {
     return fail(400, "supportMeaning is required: yea_supports or yea_opposes");
@@ -674,7 +680,8 @@ export async function reviewProposal(repo: ProposalRepo, id: number, body: any):
     issueKey,
     weight,
     supportMeaning,
-    isPrimary: b.isPrimary === true ? true : row.isPrimary,
+    // The primary flag is retired and unread; a review no longer sets it.
+    isPrimary: row.isPrimary,
     rationale,
     sourceUrl: sourceUrl || null,
     reviewStatus: REVIEW_STATUS.reviewed,

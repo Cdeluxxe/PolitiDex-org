@@ -38602,7 +38602,11 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     # Courtesy AI opt-out used by some crawlers. It does not replace robots.txt,
     # and it is not a noindex: ordinary search engines may still index the site.
-    X-Robots-Tag = "noai, noimageai"
+    # Only noimageai remains: "noai" asks AI tools not to use a page's text at
+    # all, which would also cover AI answers that quote and link the page
+    # (allowed since Dec 14, 2026). Training bots are blocked by name in
+    # robots.txt, and the Terms withhold commercial AI training.
+    X-Robots-Tag = "noimageai"
 
 # The raw-ingest cron's read-only opposing-evidence check (netlify/lib/stance-check.mjs)
 # reads the committed curated stance cards, so the stance data files ship with it.

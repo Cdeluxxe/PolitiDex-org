@@ -723,7 +723,12 @@ await t('a rotated run includes politicians beyond the original five and at leas
 await t('successive runs rotate through the whole roster, and every run respects the cap', async () => {
   const rot = memStore(); const seen = new Set(); const sets = [];
   rot.data.set(core.ROTATION_KEY, { cursor: 4 }); // an older cursor doc starts a fresh cycle
-  for (let i = 0; i < ACTIVE_ROSTER.length * 2; i++) {
+  // Bounded: the full roster has thousands of active rows, and two full passes of
+  // real cron runs took 20+ minutes. A fixed number of real runs checks the cron
+  // path (caps, persisted state, rotation); the planRun walk below checks that
+  // every active politician is reached within the cycle.
+  const CRON_RUNS = Math.min(ACTIVE_ROSTER.length * 2, 60);
+  for (let i = 0; i < CRON_RUNS; i++) {
     const { value: res } = await quiet(() => fn.run({ fetch: fakeFetch(200, LONG_HTML), store: fakeStore(), now: NOW,
       rotate: { counts: {} }, rotationStore: rot, log: () => {} }));
     const r = await res.json();
@@ -734,10 +739,25 @@ await t('successive runs rotate through the whole roster, and every run respects
     assert.deepEqual(rot.data.get(core.ROTATION_KEY).done, r.plan.state.done, 'state persisted');
   }
   assert.notEqual(sets[0], sets[1], 'consecutive runs check different people');
-  assert.equal(seen.size, ACTIVE_ROSTER.length, 'every roster politician is reached');
+  // Every active politician is reached within one cycle (planRun walk, same planner the cron uses).
+  {
+    let st = {}; const reached = new Set();
+    for (let i = 0; i < ACTIVE_ROSTER.length + 5; i++) {
+      const p = core.planRun(st, { counts: {} });
+      if (!p.politicians.length || p.cycle > 0) break;
+      p.politicians.forEach((x) => reached.add(x));
+      st = p.state;
+    }
+    const active = new Set(ACTIVE_ROSTER.map((r) => r.politician_id));
+    const missed = [...active].filter((x) => !reached.has(x));
+    assert.equal(missed.length, 0, `every roster politician is reached in one cycle; missed ${missed.length}: ${missed.slice(0, 5).join(', ')}`);
+  }
   // Cap holds at every point in a cycle, including a cap smaller than one politician.
+  // Bounded sample of cycle positions (start, end, and evenly spaced in between).
   const ids = core.priorityOrder(ACTIVE_ROSTER, {}).map((x) => x.r.politician_id);
-  for (let c = 0; c < ids.length; c++) {
+  const CAP_POINTS = Math.min(ids.length, 150);
+  const capPositions = [...new Set(Array.from({ length: CAP_POINTS }, (_, k) => Math.round(k * (ids.length - 1) / Math.max(1, CAP_POINTS - 1))))];
+  for (const c of capPositions) {
     for (const max of [core.MAX_SOURCES_PER_RUN, 4, 1]) {
       const p = core.planRun({ done: ids.slice(0, c) }, { max });
       assert.ok(p.size <= max && p.size >= 1, `planRun(done ${c}, max ${max}) → ${p.size}`);
@@ -910,7 +930,7 @@ await t('every-minute caps: 12 politicians, 6 sources each, 30–40 per run — 
 });
 
 await t('requested national expansion: all 212 unique names, known URLs or explicit skips, capped rotation', () => {
-  const expectedNames = ["Donald Trump", "JD Vance", "Joe Biden", "Kamala Harris", "Hakeem Jeffries", "Chuck Schumer", "Mike Johnson", "Bernie Sanders", "Alexandria Ocasio-Cortez", "Nancy Pelosi", "Ted Cruz", "Elizabeth Warren", "Thomas Massie", "Ilhan Omar", "Gavin Newsom", "Greg Abbott", "Ron DeSantis", "Marco Rubio", "Pete Hegseth", "Zohran Mamdani", "John Thune", "Steve Scalise", "Jim Jordan", "Mitch McConnell", "Chris Van Hollen", "Mark Kelly", "Jon Ossoff", "Raphael Warnock", "Susan Collins", "John Cornyn", "Mike Lee", "Byron Donalds", "Nancy Mace", "James Talarico", "Abdul El-Sayed", "Ken Paxton", "Kristi Noem", "Lindsey Graham", "Tim Scott", "Rick Scott", "Marjorie Taylor Greene", "Lauren Boebert", "Ayanna Pressley", "Rashida Tlaib", "Katie Porter", "Ro Khanna", "Pramila Jayapal", "Amy Klobuchar", "Cory Booker", "Chris Murphy", "Sheldon Whitehouse", "Thom Tillis", "Josh Hawley", "Marsha Blackburn", "Tommy Tuberville", "Gretchen Whitmer", "Josh Shapiro", "Wes Moore", "Brian Kemp", "Glenn Youngkin", "Adam Schiff", "Eric Swalwell", "Maxine Waters", "Cori Bush", "Jamaal Bowman", "Stephen Miller", "Jared Kushner", "Elon Musk", "Pete Buttigieg", "Nikki Haley", "Vivek Ramaswamy", "Robert F. Kennedy Jr.", "Tulsi Gabbard", "Bill Cassidy", "John Kennedy", "Rand Paul", "Ron Johnson", "Ted Budd", "Joni Ernst", "Deb Fischer", "John Hoeven", "Kevin Cramer", "Shelley Moore Capito", "Cynthia Lummis", "Dan Sullivan", "Lisa Murkowski", "Mitt Romney", "Kyrsten Sinema", "Joe Manchin", "Jon Tester", "Sherrod Brown", "Bob Casey", "John Fetterman", "Bob Menendez", "Chris Coons", "Tom Carper", "Dick Durbin", "Tammy Duckworth", "Tammy Baldwin", "Tina Smith", "Gary Peters", "Debbie Stabenow", "Kirsten Gillibrand", "Chuck Grassley",
+  const expectedNames = ["Donald Trump", "JD Vance", "Joe Biden", "Kamala Harris", "Hakeem Jeffries", "Chuck Schumer", "Mike Johnson", "Bernie Sanders", "Alexandria Ocasio-Cortez", "Nancy Pelosi", "Ted Cruz", "Elizabeth Warren", "Thomas Massie", "Ilhan Omar", "Gavin Newsom", "Greg Abbott", "Ron DeSantis", "Marco Rubio", "Pete Hegseth", "Zohran Mamdani", "John Thune", "Steve Scalise", "Jim Jordan", "Mitch McConnell", "Chris Van Hollen", "Mark Kelly", "Jon Ossoff", "Raphael Warnock", "Susan Collins", "John Cornyn", "Mike Lee", "Byron Donalds", "Nancy Mace", "James Talarico", "Abdul El-Sayed", "Ken Paxton", "Kristi Noem", "Lindsey Graham", "Tim Scott", "Rick Scott", "Marjorie Taylor Greene", "Lauren Boebert", "Ayanna Pressley", "Rashida Tlaib", "Katie Porter", "Ro Khanna", "Pramila Jayapal", "Amy Klobuchar", "Cory Booker", "Chris Murphy", "Sheldon Whitehouse", "Thom Tillis", "Josh Hawley", "Marsha Blackburn", "Tommy Tuberville", "Gretchen Whitmer", "Josh Shapiro", "Wes Moore", "Brian Kemp", "Glenn Youngkin", "Adam Schiff", "Eric Swalwell", "Maxine Waters", "Cori Bush", "Jamaal Bowman", "Stephen Miller", "Jared Kushner", "Elon Musk", "Pete Buttigieg", "Nikki Haley", "Vivek Ramaswamy", "Robert F. Kennedy Jr.", "Tulsi Gabbard", "Bill Cassidy", "John Kennedy", "Rand Paul", "Ron Johnson", "Ted Budd", "Joni Ernst", "Deb Fischer", "John Hoeven", "Kevin Cramer", "Shelley Moore Capito", "Cynthia Lummis", "Dan Sullivan", "Lisa Murkowski", "Mitt Romney", "Kyrsten Sinema", "Joe Manchin", "Jon Tester", "Sherrod Brown", "Bob Casey", "John Fetterman", "Robert Menendez", "Chris Coons", "Tom Carper", "Dick Durbin", "Tammy Duckworth", "Tammy Baldwin", "Tina Smith", "Gary Peters", "Debbie Stabenow", "Kirsten Gillibrand", "Chuck Grassley",
     // Next 200 high-visibility + 2026 winners: only the names not already in the roster.
     "Angela Alsobrooks", "Jon Husted", "Ron Wyden", "Roger Wicker", "Cindy Hyde-Smith", "Josh Gottheimer", "Summer Lee", "Maxwell Frost", "Matt Gaetz", "Elise Stefanik", "Tom Emmer", "Michael McCaul", "Katie Britt", "Pete Ricketts", "Elissa Slotkin", "Bernie Moreno", "Steve Daines", "John Barrasso", "Jim Justice", "Mark Warner", "Tim Kaine", "Richard Blumenthal", "Jeanne Shaheen", "Maggie Hassan", "Angus King", "Ed Markey", "Jack Reed", "Peter Welch", "Lisa Blunt Rochester", "Brian Schatz", "Mazie Hirono", "Catherine Cortez Masto", "Jacky Rosen", "Alex Padilla", "Patty Murray", "Maria Cantwell", "Jeff Merkley", "Todd Young", "Mike Braun", "Eric Schmitt", "John Boozman", "Tom Cotton", "Mike Rounds", "JB Pritzker", "Kathy Hochul", "Josh Stein", "Andy Beshear", "Roy Cooper", "Keisha Lance Bottoms", "Deb Haaland", "Jonathan Kreiss-Tomkins", "Amy Acton", "Rob Sand", "Katie Hobbs", "Andy Biggs", "Sarah Huckabee Sanders", "Jared Polis", "Tina Kotek", "Bob Ferguson", "Maura Healey", "Ned Lamont", "Dan McKee", "Janet Mills", "Phil Scott", "Josh Turek", "Adam Hamilton", "Troy Jackson", "Annie Andrews", "Scott Colom", "Mary Peltola", "Juliana Stratton", "Peggy Flanagan", "Chris Pappas", "Barry Moore", "Julia Letlow", "Andy Barr", "Ashley Moody", "Zach Dembo", "Sean McCann", "William Lawrence", "Christina Hines", "Richard Ojeda", "Mitchell Berman", "Rebecca Cooke", "Stefany Shaheen", "Cait Conley", "Zack Mullock", "Nancy Lacore", "JoAnna Mendoza", "Jessica Killin", "Sam Forstag", "Ben McAdams", "Bob Brooks", "Kristina Knickerbocker", "Melissa Bean", "Daniel Biss", "Jeremy Moss", "Darializa Avila Chevalier", "Aaron Ford", "Xavier Becerra", "Cindy Holscher", "Phil Weiser", "Jocelyn Benson", "Jim Pillen", "David Crowley", "Helena Foulkes", "Hannah Pingree", "Kelly Ayotte"];
   assert.deepEqual(REQUESTED_POLITICIANS.map((r) => r.name), expectedNames);

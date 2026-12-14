@@ -262,18 +262,12 @@
   }
 
   // ── BIG PICTURE ORDER: THE WHOLE MENU, UNRANKED ─────────────────────────────
-  // THE CITIZEN BIG PICTURE IGNORES `isPrimary` AS A VISIBILITY RULE. A mapping's
-  // primary flag and its curated `weight` decide nothing on this face: not whether
-  // a topic appears, not where it appears, not how loudly. Both still travel in the
-  // payload. `weight` is still read by the internal anti-noise machinery that
-  // depends on it — the strongest-citable-example pick in receipt-cards.js. As of
-  // August 2026 `isPrimary` is read by nothing that decides a read anywhere in the
-  // stack: _RD_MIN_PRIMARY words the "mainly about something else" sentence beside a
-  // finding and gates no tier, so a provision-borne act is characterised in full and
-  // discloses how it arrived. The leaf flag is now RETIRED and read by nothing: the
-  // on-axis / off-axis badge (see laneLabel below) is counted from the measure's
-  // dominant category instead. Nothing in this file may reintroduce weight or axis
-  // as a rank, and nothing anywhere may reintroduce `isPrimary`.
+  // THE CITIZEN BIG PICTURE HAS NO WEIGHT OR MAIN-TOPIC RANK. A mapping's curated
+  // weight and primary flag decide nothing on this face: not whether a topic
+  // appears, not where it appears, not how loudly. Every topic a bill is mapped to
+  // counts the same, and no topic is badged as the bill's main category or as a
+  // rider (owner's call, Dec 13-14, 2026). Nothing in this file may reintroduce
+  // weight, axis or primary as a rank.
   //   WHAT ORDERS THE LIST INSTEAD, in order of preference:
   //     1. the reader's own picked issues (window._alignIssues). The one legitimate
   //        reason to move a row up the page is that this reader asked for it.
@@ -396,25 +390,8 @@
   // sentence, which is the one place it can be read rather than ranked.
   // How a topic got into the act, in words, on the row. Both values are drawn the
   // same size and in the same place: one line of provenance, not a rank.
-  // The badge is counted from the measure's dominant category by the shared
-  // _pdxMeasureAxis (stance-helpers.js): a topic in that category — or in any
-  // category a split bill is tied across — is on-axis; anything else is
-  // off-axis, the rider read. A badge, never a filter on which rows exist. The
-  // retired leaf `isPrimary` flag is not read.
-  function axisOf(issues) {
-    try {
-      return (typeof window._pdxMeasureAxis === 'function') ? window._pdxMeasureAxis(issues || []) : null;
-    } catch (e) { return null; }
-  }
-  function axisTip(a) { var t = window._PDX_AXIS_TIP || {}; return t[a] || ''; }
-  function laneLabel(a) { return a === 'on' ? 'On-axis' : a === 'off' ? 'Off-axis' : ''; }
-  function axisLine(ax, m) {
-    var fn = window._pdxAxisSummary;
-    if (!ax || typeof fn !== 'function') return '';
-    var s = '';
-    try { s = fn(ax, isExecutiveAct(m) ? 'act' : 'bill') || ''; } catch (e) { s = ''; }
-    return s ? '<p class="bd-omni-axis" data-bd-axis="' + (ax.split ? 'split' : 'one') + '">' + esc(s) + '</p>' : '';
-  }
+  // No topic is badged as inside or outside the bill's main category (owner's
+  // call, Dec 14, 2026): every topic on a bill is listed and counted the same.
 
   // ── READER COPY ONLY ────────────────────────────────────────────────────────
   // `vr_measure_issues.rationale` is a working field. It carries the sentence this
@@ -512,7 +489,6 @@
   function omnibusSection(m, issues) {
     if (!issues || !issues.length) return '';
     var ordered = bigPictureOrder(issues);
-    var ax = axisOf(issues);
     // ONE SHORT ROW PER KEY, AND NOTHING ABOVE THEM. This section used to open with
     // a paragraph restating that a single vote decides every row, plus a lane
     // disclaimer, plus a direction tally — all three of which the letterhead
@@ -529,20 +505,13 @@
       var why = scopeSentence(it);
       var line = effectLineFor(billKeyOf(_current), it.issueKey);
       var sk = icSkin(it.issueKey);
-      // `data-bd-lane` is a FILTER KEY AND NOTHING ELSE. It carries the row's
-      // axis so the optional view control below has something to slice on; it
-      // sets no default, hides nothing on its own, and no styling reads it except
-      // the two display rules the filter itself installs.
-      var a = ax ? ax.axisOf(it.issueKey) : '';
       // THE ROW TAKES ITS CORE FAMILY'S COLOUR, from the same table the chips and
       // the issue tree read (icSkin → PDXIssueColors). A key the table does not hold
       // keeps the plain row. Which way the act cuts is the chip's job, not the spine's.
       return '<div class="bd-omni-row' + (opposes ? ' bd-omni-opp' : '') + '"' +
-          ' data-bd-lane="' + (a || 'on') + '"' +
           ' id="bd-topic-' + escAttr(it.issueKey) + '"' + icAttr(sk) + '>' +
         '<div class="bd-omni-head">' +
           '<button type="button" class="bd-omni-issue bd-omni-link' + sk.cls + '"' + icAttr(sk) + ' data-issue="' + escAttr(it.issueKey) + '" title="See the ' + escAttr(issueLabel(it.issueKey)) + ' spotlight">' + esc(issueLabel(it.issueKey)) + '</button>' +
-          (a ? '<span class="bd-omni-lane-l" data-pdx-axis="' + a + '" title="' + escAttr(axisTip(a)) + '">' + esc(laneLabel(a)) + '</span>' : '') +
           effectChip(m, opposes) +
         '</div>' +
         '<div class="bd-omni-eff" data-bd-eff-for="' + escAttr(it.issueKey) + '">' + esc(line) + '</div>' +
@@ -557,40 +526,9 @@
       '</div>';
     }).join('');
     return '<section class="bd-sec"><h3 class="bd-h">📦 Every topic this act touches</h3>' +
-      axisLine(ax, m) +
-      '<div class="bd-omni-view">' + viewFilter(ordered, ax) +
-        '<div class="bd-omni-list" data-bd-view="all">' + rows + '</div>' +
+      '<div class="bd-omni-view">' +
+        '<div class="bd-omni-list">' + rows + '</div>' +
       '</div></section>';
-  }
-
-  // ── the optional view filter ────────────────────────────────────────────────
-  // A VIEW FILTER, NOT A RANKING. These buttons slice a list the reader already
-  // has in front of them; they never decide which rows exist. Three properties
-  // hold that line and the tests pin all three:
-  //   · "All topics" is the default and the only state the panel ever opens in.
-  //   · The slice labels describe what a slice CONTAINS (on-axis: the bill's
-  //     main category; off-axis: a different topic) rather than promoting one
-  //     over the other. No button says primary, secondary or supporting.
-  //   · The control is only drawn when both slices are non-empty, so it can never
-  //     appear as a filter that filters to everything or to nothing.
-  // It fails open: with scripting unavailable the buttons are inert and every row
-  // stays on screen, because the visible state lives in one attribute whose
-  // shipped value is "all".
-  function viewFilter(ordered, ax) {
-    var main = 0, other = 0;
-    if (!ax) return '';
-    ordered.forEach(function (it) { if (ax.axisOf(it.issueKey) === 'off') other++; else main++; });
-    if (!main || !other) return '';
-    var btn = function (key, label, on) {
-      return '<button type="button" class="bd-vf-btn" data-bd-view-set="' + key + '"' +
-        ' aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>';
-    };
-    return '<div class="bd-viewfilter" role="group" aria-label="Filter the topic list">' +
-      '<span class="bd-vf-lab">View</span>' +
-      btn('all', 'All topics (' + ordered.length + ')', true) +
-      btn('on', 'On-axis — the bill’s main category (' + main + ')', false) +
-      btn('off', 'Off-axis — a different topic (' + other + ')', false) +
-    '</div>';
   }
 
   // The four positions a roll call records, in the order the tally prints them.
@@ -818,6 +756,39 @@
         '<ul class="bd-same-list">' + rel + '</ul></details>' : '') +
       '</section>';
   }
+  // ── NO RECORDED VOTE ────────────────────────────────────────────────────────
+  // When the record shows a chamber passed the measure by unanimous consent or voice
+  // vote, a neutral note says so: no names are recorded, so nothing is credited to
+  // any member and no grade moves. Display only. A copy of
+  // netlify/lib/bill-no-recorded-vote.ts; scripts/test-no-recorded-vote-note.mjs
+  // runs both over every history row on file and fails if they disagree.
+  // <no-recorded-vote>
+  var NO_RECORDED_VOTE_LINE = {
+    unanimous_consent: 'Passed by unanimous consent \u2014 no recorded vote',
+    voice_vote: 'Passed by voice vote \u2014 no recorded vote'
+  };
+  var NO_RECORDED_VOTE_WHY =
+    'No names are recorded when a chamber passes a measure this way, so it is not counted for or against any member and does not change any grade.';
+  function noRecordedVoteKind(stage, text) {
+    var m = /^Passed the (House|Senate)$/.exec(String(stage || '').trim());
+    if (!m) return null;
+    var t = String(text || '');
+    if (/yea-nay|yeas and nays|recorded vote|record vote|roll no/i.test(t)) return null;
+    var kind = /\bby unanimous consent\b/i.test(t) ? 'unanimous_consent' : /\bby voice vote\b/i.test(t) ? 'voice_vote' : '';
+    return kind ? { chamber: m[1] === 'House' ? 'house' : 'senate', kind: kind } : null;
+  }
+  // </no-recorded-vote>
+  function noRecordedVoteHtml(h) {
+    var seen = {}, rows = '';
+    (h || []).forEach(function (x) {
+      var n = x && noRecordedVoteKind(x[1], x[2]);
+      if (!n || seen[n.chamber + n.kind]) return;
+      seen[n.chamber + n.kind] = 1;
+      rows += '<p class="bd-off-role" data-bd-norec-row data-chamber="' + n.chamber + '" data-kind="' + n.kind + '"><span class="bd-off-k">' +
+        (n.chamber === 'house' ? 'House' : 'Senate') + '</span> ' + esc(NO_RECORDED_VOTE_LINE[n.kind]) + '</p>';
+    });
+    return rows ? '<div class="bd-norec" data-bd-norec>' + rows + '<p class="bd-off-none">' + esc(NO_RECORDED_VOTE_WHY) + '</p></div>' : '';
+  }
   function officialHtml(e, sitting, number) {
     if (!e) return '';
     var state = /GS$/i.test(String(sitting || ''));
@@ -866,7 +837,7 @@
     if (h.length) {
       var host = '';
       try { host = e.rs ? new URL(e.rs).hostname.replace(/^www\./, '') : ''; } catch (err) { host = ''; }
-      out += '<section class="bd-sec bd-off-history" data-bd-official-history><h3 class="bd-h">History \u00b7 from the official record</h3><ol class="bd-off-steps">' +
+      out += '<section class="bd-sec bd-off-history" data-bd-official-history><h3 class="bd-h">History \u00b7 from the official record</h3>' + noRecordedVoteHtml(h) + '<ol class="bd-off-steps">' +
         h.map(function (x) {
           var d = offDay(x[0]);
           return '<li data-bd-official-step>' +
@@ -1359,19 +1330,19 @@
     }, true);
   }
 
-  // PROVISION WEIGHT (approved Dec 9, 2026): each provision's level and the one-line
-  // reason for it. A bill's weight on a topic is the sum of its provisions there.
-  var PROV_WEIGHT_NAMES = { 0: 'Neutral', 1: 'Minor', 2: 'Standard', 4: 'Major' };
+  // NO WEIGHTS ON PROVISIONS (Dec 13, 2026). Every Supports or Opposes side on a
+  // bill counts the same, so a provision row shows no weight, level or "minor /
+  // major" label. It only says when a row is not scored: struck before passage,
+  // or a tag with no side.
   function provisionWeightLine(p) {
     if (!p) return '';
     if (p.removed) {
       return '<div class="bd-prov-weight" data-bd-prov-weight="removed">Removed before passage · not scored</div>';
     }
-    var lv = (typeof p.weightLevel === 'number') ? p.weightLevel : null;
-    if (lv === null || !PROV_WEIGHT_NAMES.hasOwnProperty(lv)) return '';
-    var head = lv === 0 ? 'Weight: Neutral · tag only, not scored' : 'Weight: ' + PROV_WEIGHT_NAMES[lv] + ' (' + lv + ')';
-    return '<div class="bd-prov-weight" data-bd-prov-weight="' + lv + '">' + esc(head) +
-      (p.weightReason ? ' — ' + esc(p.weightReason) : '') + '</div>';
+    if (p.tagOnly === true || p.weightLevel === 0) {
+      return '<div class="bd-prov-weight" data-bd-prov-weight="tag">Tag only · no side, not scored</div>';
+    }
+    return '';
   }
 
   // Named omnibus provisions (vr_measure_provisions) — one level finer than the
@@ -1462,22 +1433,7 @@
     return '<section class="bd-sec"><h3 class="bd-h">🔗 Related &amp; explore</h3>' + parts.join('') + '</section>';
   }
 
-  // Apply a view filter to the topic ledger. Presentation only: it flips one
-  // attribute that two display rules read, and it can reach nothing but the list
-  // it was clicked inside. The rows are never rebuilt, so no slice can drop one.
-  function setOmniView(btn) {
-    var wrap = btn.closest ? btn.closest('.bd-omni-view') : null;
-    if (!wrap) return;
-    var view = btn.getAttribute('data-bd-view-set') || 'all';
-    var list = wrap.querySelector('.bd-omni-list');
-    if (list) list.setAttribute('data-bd-view', view);
-    var btns = wrap.querySelectorAll('[data-bd-view-set]');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-bd-view-set') === view));
-    }
-  }
-
-  // The reader's slice of one roll call. Same shape as setOmniView above: the state
+  // The reader's slice of one roll call. Same shape as the other list filters: the state
   // lives on the list as an attribute, the stylesheet does the hiding, and no row is
   // removed from the DOM — so clearing the filter is free and nothing on this face
   // is ever counted from what is currently on screen.
@@ -2091,23 +2047,15 @@
     if (!ordered.length) {
       return '<p class="bd-lh-gap">No topics are mapped to this measure yet, so a vote on it is not counted on any issue.</p>';
     }
-    var ax = axisOf(issues || []);
-    var on = 0;
-    ordered.forEach(function (it) { if (ax && ax.axisOf(it.issueKey) === 'on') on++; });
-    var off = ax ? ordered.length - on : 0;
-    var tally = ordered.length + ' topic' + (ordered.length !== 1 ? 's' : '') + ' mapped' +
-      (ax ? ' · ' + on + ' on-axis · ' + off + ' off-axis' : '');
+    var tally = ordered.length + ' topic' + (ordered.length !== 1 ? 's' : '') + ' mapped';
     var anyLine = false;
     var chips = ordered.map(function (it) {
-      var a = ax ? ax.axisOf(it.issueKey) : '';
-      var lane = a === 'on' ? 'on-axis' : a === 'off' ? 'off-axis' : '';
       // The chip is the door; the ⓘ is its sibling, never its child.
       var chip = '<span class="bd-lh-chipw">' +
         '<button type="button" class="bd-lh-chip" data-issue="' + escAttr(it.issueKey) + '"' +
           issueTint(it.issueKey) +
           ' title="' + escAttr('Open the ' + issueLabel(it.issueKey) + ' face') + '">' +
           '<span class="bd-lh-chip-l">' + esc(issueLabel(it.issueKey)) + '</span>' +
-          (lane ? '<span class="bd-lh-chip-lane" data-pdx-axis="' + a + '" title="' + escAttr(axisTip(a)) + '">' + esc(lane) + '</span>' : '') +
         '</button>' + scopeControlHtml(it.issueKey) +
       '</span>';
       var lines = topicLinesFor(it, provisions);
@@ -2421,8 +2369,7 @@
       if (pb) { var pid = pb.getAttribute('data-pid'); if (pid && typeof window.showProfile === 'function') { if (pb.tagName === 'A' && !(e.metaKey || e.ctrlKey || e.shiftKey)) e.preventDefault(); else if (pb.tagName === 'A') return; close(); window.showProfile(pid); } return; }
       var sb = e.target.closest ? e.target.closest('[data-slug]') : null;
       if (sb) { var slug = sb.getAttribute('data-slug'); if (slug && window.PDXSpotlight && window.PDXSpotlight.open) { close(); window.PDXSpotlight.open(slug); } return; }
-      var ib = e.target.closest ? e.target.closest('[data-bd-view-set]') : null;
-      if (ib) { setOmniView(ib); return; }
+      var ib;
       var rf = e.target.closest ? e.target.closest('[data-bd-roll-set]') : null;
       if (rf) { setRollView(rf); return; }
       var gb = e.target.closest ? e.target.closest('[data-bd-goto]') : null;
@@ -2828,6 +2775,8 @@
       '.bd-off-none,.bd-off-more{color:#9fb4d4;font-style:italic;}' +
       '.bd-off-person{color:#7fb4ff;text-decoration:none;}' +
       '.bd-off-person:hover{text-decoration:underline;}' +
+      '.bd-norec{margin:.3rem 0 .5rem;padding:.4rem .7rem;border:1px solid rgba(158,200,255,.2);border-radius:8px;background:rgba(158,200,255,.05);}' +
+      '.bd-norec .bd-off-none{font-style:normal;margin:.2rem 0 0;font-size:.8rem;}' +
       '.bd-off-steps{margin:.3rem 0 0;padding-left:1.1rem;font:500 .84rem/1.5 "Barlow",sans-serif;color:#dce6f7;}' +
       '.bd-off-steps li{margin:.18rem 0;}' +
       '.bd-same-fold{border-top:1px solid rgba(158,200,255,.14);}' +
@@ -2900,7 +2849,6 @@
       '.bd-lh-chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.08rem;cursor:pointer;text-align:left;background:rgba(96,165,250,.1);border:1px solid rgba(126,180,255,.32);border-radius:.5rem;padding:.3rem .55rem;}' +
       '.bd-lh-chip:hover{background:rgba(96,165,250,.2);border-color:#9ec8ff;}' +
       '.bd-lh-chip-l{font:700 .8rem/1.15 "Barlow Condensed",sans-serif;color:#e6eefc;}' +
-      '.bd-lh-chip-lane{font:600 .58rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#9fb4d4;}' +
       // THE SAME COLOUR THIS TOPIC HAS EVERYWHERE ELSE. issue-colors.js hands the
       // chip its four tokens inline (see issueTint) and these rules spend them the
       // way the stance tree and the compare surfaces already do: `soft` for the
@@ -2929,7 +2877,6 @@
       '.bd-lh-vdnv{font:600 .68rem/1.2 "Barlow Condensed",sans-serif;letter-spacing:.03em;color:#8aa0c4;}' +
       '.bd-lh-vgap{color:#8aa0c4;font-style:italic;}' +
       '.bd-lh-vsep{color:rgba(159,180,212,.45);}' +
-      '.bd-omni-lane-l{font:600 .6rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#9fb4d4;background:rgba(159,180,212,.1);border:1px solid rgba(159,180,212,.2);border-radius:.3rem;padding:.2rem .4rem;}' +
       '.bd-h{font:700 1rem/1.1 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#fff;margin:0 0 .6rem;}' +
       '.bd-lead{font:500 .86rem/1.5 "Barlow",sans-serif;color:#9fb4d4;margin:0 0 .8rem;}' +
       '.bd-empty,.bd-note{font:500 .82rem/1.5 "Barlow",sans-serif;color:#8aa0c4;}' +
@@ -2954,18 +2901,8 @@
       '.bd-issuejump .bd-person-name{color:#9ec8ff;}' +
       '.bd-legis{margin-top:.6rem;display:inline-block;}' +
       '.bd-eye{margin-top:.2rem;display:inline-block;}' +
-      '.bd-viewfilter{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:-.2rem 0 .7rem;}' +
-      '.bd-vf-lab{font:800 .56rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7f93b4;margin-right:.15rem;}' +
-      '.bd-vf-btn{font:600 .66rem/1.2 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:#bcd0f0;background:rgba(159,180,212,.08);border:1px solid rgba(159,180,212,.22);border-radius:999px;padding:.3rem .6rem;cursor:pointer;}' +
-      '.bd-vf-btn:hover{color:#e6eefc;border-color:rgba(159,180,212,.4);}' +
-      '.bd-vf-btn[aria-pressed="true"]{color:#0a0f1e;background:#9ec8ff;border-color:#9ec8ff;font-weight:800;}' +
-      '.bd-vf-btn:focus-visible{outline:2px solid #7fb4ff;outline-offset:2px;}' +
       // The whole filter, in two rules. "all" matches neither, which is why the
       // default state shows every row and why a missing/unknown value does too.
-      '.bd-omni-list[data-bd-view="on"] .bd-omni-row[data-bd-lane="off"]{display:none;}' +
-      '.bd-omni-list[data-bd-view="off"] .bd-omni-row[data-bd-lane="on"]{display:none;}' +
-      '.bd-omni-axis{margin:-.2rem 0 .6rem;font-size:.78rem;opacity:.85;}' +
-      '.bd-omni-lane-l[data-pdx-axis="off"],.bd-lh-chip-lane[data-pdx-axis="off"]{font-style:italic;}' +
       '.bd-svd-cap{font:700 .6rem/1.3 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#8aa0c4;margin:.1rem 0 .3rem;}' +
       '.bd-svd-count{font:700 .6rem/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;color:#bcd0f0;background:rgba(159,180,212,.1);border:1px solid rgba(159,180,212,.22);border-radius:999px;padding:.16rem .45rem;}' +
       '.bd-eff{font:700 .6rem/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;border-radius:999px;padding:.16rem .45rem;white-space:nowrap;}' +
@@ -3159,7 +3096,6 @@
         // that has no inset, so this is the same declaration on every device.
         '.bd-scroll{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px));}' +
         '.bd-close{width:44px;height:44px;top:.35rem;right:.4rem;}' +
-        '.bd-vf-btn{min-height:44px;display:inline-flex;align-items:center;padding:.3rem .85rem;font-size:.72rem;}' +
         '.bd-rf-btn{min-height:44px;display:inline-flex;align-items:center;}' +
         '.bd-rf-in{min-height:44px;}' +
         '.bd-omni-link{min-height:44px;display:inline-flex;align-items:center;}' +

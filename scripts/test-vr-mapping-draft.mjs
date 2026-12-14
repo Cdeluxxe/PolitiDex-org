@@ -79,7 +79,7 @@ section("1 · nothing is decided");
   for (const c of DRAFT.candidates) {
     eq(c.decision, "UNDECIDED", `${c.issueKey}: decision is not UNDECIDED`);
     eq(c.supportMeaning, null, `${c.issueKey}: a direction was supplied by the tool`);
-    eq(c.weight, null, `${c.issueKey}: a weight was supplied by the tool`);
+    ok(!("weight" in c), `${c.issueKey}: the draft still carries a weight — bill weights are retired, every side counts as one full vote`);
     ok(!("isPrimary" in c), `${c.issueKey}: the draft still carries the retired isPrimary flag — new mappings do not write it`);
     eq(c.rationale, null, `${c.issueKey}: a rationale was written by the tool`);
     ok(c.checks.length >= 5, `${c.issueKey}: fewer than five checks`);
@@ -141,14 +141,14 @@ section("3 · the skeleton cannot be applied");
   // an unedited skeleton someone renamed anyway throws instead of inserting the
   // schema default direction.
   const schema = R("db/schema.ts");
-  for (const col of ["weight", "support_meaning"]) {
+  for (const col of ["support_meaning"]) {
     has(sql, col, `the skeleton does not name ${col}`);
   }
+  ok(!/INSERT INTO vr_measure_issues \([^)]*\bweight\b/.test(sql), "the skeleton still inserts a weight — bill weights are retired");
+  ok(!/REVIEW: weight/.test(sql), "the skeleton still asks a curator to decide a weight");
   ok(!/is_primary/.test(sql), "the skeleton still writes is_primary — the leaf flag is retired and new mappings do not write it");
   ok(/supportMeaning: text\("support_meaning"\)\.notNull\(\)/.test(schema),
     "support_meaning is no longer NOT NULL in db/schema.ts — the skeleton's explicit-NULL safety net depends on it");
-  ok(/weight: integer\(\)\.notNull\(\)/.test(schema),
-    "weight is no longer NOT NULL in db/schema.ts — the skeleton's explicit-NULL safety net depends on it");
   has(sql, "raises a not-null violation", "the skeleton does not explain why the explicit NULLs are the safety");
 
   // The extension is not one the platform's migration runner reads.
@@ -211,7 +211,7 @@ section("4 · it refuses to write where output becomes input");
   const jsonFile = wrote.find((f) => f.endsWith(".json"));
   const onDisk = JSON.parse(readFileSync(join(tmp, jsonFile), "utf8"));
   eq(onDisk._status, "draft", "the artifact on disk does not declare itself a draft");
-  ok(onDisk.candidates.every((c) => c.supportMeaning === null && c.weight === null),
+  ok(onDisk.candidates.every((c) => c.supportMeaning === null && !("weight" in c)),
     "the artifact on disk carries a decided direction or weight");
   rmSync(tmp, { recursive: true, force: true });
 }
@@ -328,11 +328,8 @@ section("7 · the vocabulary is the shipped one");
     "a title with no vocabulary hit produced candidates anyway");
   has(SRC, "stays unmapped rather than", "the tool does not say that an unmappable measure stays unmapped");
 
-  // Weight guidance is read off the corpus and printed as a band — the rows stay null.
-  const bands = M.weightBands();
-  ok(bands.length > 1, "no weight bands were read from the corpus");
-  ok(bands.every((b) => typeof b.weight === "number" && b.n > 0), "a weight band has no rows behind it");
-  has(SRC, "the emitted rows carry weight:null", "the weight bands are not labelled as guidance only");
+  // No weight guidance: bill weights are retired (Dec 13, 2026).
+  ok(!("weightBands" in M), "the tool still offers weight bands — bill weights are retired");
 
   // Audit mode runs the same checklist over work already shipped, and still decides
   // nothing: the stored row is shown as stored, not as accepted.
@@ -340,12 +337,12 @@ section("7 · the vocabulary is the shipped one");
   ok(!!hr1 && (hr1.issues || []).length >= 3, "H.R. 1 is no longer in the corpus with its mappings");
   const auditCands = hr1.issues.map((i) => ({
     issueKey: i.issueKey, label: M.labelOf(i.issueKey), matchedInTitle: [], matchedInText: [],
-    evidence: "existing", stored: { supportMeaning: i.supportMeaning, weight: i.weight },
+    evidence: "existing", stored: { supportMeaning: i.supportMeaning },
   }));
   const audit = M.draftFor({ ...MEASURE, number: "H.R. 1", existing: hr1.issues }, auditCands);
   ok(audit.candidates.every((c) => c.decision === "LIVE_UNREVIEWED"),
     "an audited live mapping is not marked LIVE_UNREVIEWED");
-  ok(audit.candidates.every((c) => c.supportMeaning === null && c.weight === null),
+  ok(audit.candidates.every((c) => c.supportMeaning === null && !("weight" in c)),
     "audit mode copied the stored judgement into the draft's own fields — the draft would look accepted");
   ok(audit.candidates.every((c) => c.stored && c.stored.supportMeaning),
     "audit mode does not show the curator what is currently stored");

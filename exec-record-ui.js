@@ -318,20 +318,17 @@
   // arrow cannot be checked against the document's title, so the row says why.
   function inverted(action, m) { return effDir(action, m) !== m.direction; }
 
-  // Below this weight a mapping is a real link but a narrow one — a single title of a
-  // reconciliation law, a report requirement, a delegated authority.
-  //   THIS IS A FACT ABOUT THE MAPPING, SO IT IS WRITTEN AS ONE. It used to print as
-  // a chip in the row head, sitting beside the issue name in the same slot a status
-  // badge occupies — which is how a true statement about scope became a mark that
-  // read the row down before the reader got to what the document did. It now lands
-  // in the explanation line, as a sentence, where it can be read instead of ranked.
+  // RETIRED Dec 13, 2026 with bill weights: no topic on a document is printed as
+  // a lesser "narrow" part of it, because every side counts the same. NARROW_AT is
+  // still published so older readers of it keep working; nothing compares a
+  // mapping's weight against it any more.
+  // (History: below this weight a mapping was called a narrow link.)
   var NARROW_AT = 45;
   var NARROW_NOTE = 'What this document does here is one part of it — a title, a ' +
     'requirement, an authority — rather than the whole document.';
 
   // What the reader gets per row: the issue, the direction on THIS issue, one plain
-  // sentence of mechanism, how much of this document that link rests on when the
-  // answer is "one part of it", and the curation rationale one tap down. The plain
+  // sentence of mechanism, and the curation rationale one tap down. The plain
   // sentence FAILS CLOSED — a mapping with no `plain` renders with no explanation
   // line rather than falling back to dumping the rationale, which is a paragraph of
   // quoted subsections and belongs behind the tap.
@@ -346,7 +343,7 @@
   function issueRowHtml(action, m) {
     var adv = effDir(action, m) === 'advances';
     var dcls = adv ? 'pdxer-dir-adv' : 'pdxer-dir-opp';
-    var narrow = typeof m.weight === 'number' && m.weight <= NARROW_AT;
+    var narrow = false; // bill weights are retired: no row is called a narrow part
     return '<div class="pdxer-issrow">' +
       '<span class="pdxer-iss-ico ' + dcls + '" aria-hidden="true">' + (adv ? '↑' : '↓') + '</span>' +
       '<span class="pdxer-iss-body">' +

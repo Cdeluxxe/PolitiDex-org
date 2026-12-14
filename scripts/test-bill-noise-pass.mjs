@@ -316,24 +316,14 @@ section("2 · one topic surface — one chip strip, one ledger, one row per key"
   const LEDGER = HTML.slice(HTML.indexOf("Every topic this act touches"));
   hasNot(LEDGER, 'class="bd-lead"', "the ledger restates the letterhead in a lead paragraph");
   hasNot(LEDGER, 'class="bd-omni-summary"', "the ledger has a direction tally above its rows");
-  // What each row DOES keep: the label, the lane word, the direction, and a
+  // What each row DOES keep: the direction, and a
   // sentence about what the act did there.
-  eq(count(LEDGER, /class="bd-omni-lane-l"/g), N, "some ledger row lost its on-axis/off-axis label");
+  eq(count(LEDGER, /class="bd-omni-lane-l"/g), 0, "a ledger row carries an on-axis/off-axis label again");
   eq(count(LEDGER, /A Yea (?:advances|cuts against) this/g), N,
     "some ledger row lost its Yea-advances / Yea-cuts direction");
-  // On-axis is counted here from the category table (coreIssueForKey): the
-  // category holding the most keys is the main one; a tie puts all tied on-axis.
-  const cat = {}, cnt = {};
-  for (const i of ISSUES) {
-    const core = B.win.coreIssueForKey(i.issueKey);
-    cat[i.issueKey] = core && core.key ? core.key : "issue:" + i.issueKey;
-    cnt[cat[i.issueKey]] = (cnt[cat[i.issueKey]] || 0) + 1;
-  }
-  const top = Math.max(...Object.values(cnt));
-  const subj = ISSUES.filter((i) => cnt[cat[i.issueKey]] === top).length;
-  ok(subj > 0 && subj < N, `fixture drift: H.R. 6644 no longer has both on- and off-axis rows (${subj}/${N})`);
-  eq(count(LEDGER, /data-pdx-axis="on"[^>]*>On-axis</g), subj, "the on-axis rows are not all labelled");
-  eq(count(LEDGER, /data-pdx-axis="off"[^>]*>Off-axis</g), N - subj, "the off-axis rows are not all labelled");
+  hasNot(LEDGER, "data-pdx-axis", "a ledger row carries an axis badge again");
+  hasNot(LEDGER, "On-axis", "an On-axis label is back in the ledger");
+  hasNot(LEDGER, "Off-axis", "an Off-axis label is back in the ledger");
   ok(count(LEDGER, /class="bd-omni-why"/g) >= 3,
     "the scrubber has eaten the scope sentences instead of the notes inside them");
 }
@@ -360,21 +350,17 @@ section("3 · reader copy only — no weight, no flag, no raw key, no label");
     const m = TEXT.match(re);
     ok(!m, `${label} is on the bill face: ${JSON.stringify(m && TEXT.slice(Math.max(0, m.index - 60), m.index + 80))}`);
   }
-  // THE ATTRIBUTION LINES ARE THE ONLY PLACES "mapped" BELONGS. "4 topics mapped ·
-  // 3 on-axis · 1 off-axis" is not homework, it is the disclosure
+  // THE ATTRIBUTION LINES ARE THE ONLY PLACES "mapped" BELONGS. "4 topics mapped"
+  // is not homework, it is the disclosure
   // that PolitiDex assigned these topics and Congress did not — a reader who
   // cannot tell those apart cannot argue with either. So the filing vocabulary is
   // banned everywhere a row explains itself, and permitted only in the tally that
-  // says who did the filing — and in its one sibling, the ledger's axis line
-  // ("Main category: … — 3 of 4 mapped topics."), which is the same count by
-  // category and sits above the rows, never inside one.
+  // says who did the filing.
   {
-    const AXIS = [...HTML.matchAll(/<p class="bd-omni-axis" data-bd-axis="(?:one|split)">([^<]*)<\/p>/g)];
-    eq(AXIS.length, 1, "the ledger does not carry exactly one axis line");
-    const axisText = AXIS.length ? AXIS[0][1].replace(/&#39;/g, "'").replace(/&amp;/g, "&") : "";
-    ok(/^Main category: .+ — \d+ of \d+ mapped topics\.$/.test(axisText), `the axis line is not the shipped sentence: ${JSON.stringify(axisText)}`);
-    ok(!/class="bd-omni-row[^"]*"[^>]*>(?:(?!<div class="bd-omni-row)[\s\S])*bd-omni-axis/.test(HTML),
-      "the axis line has moved inside a ledger row");
+    // No axis line exists any more: the ledger names no main category.
+    eq(count(HTML, /bd-omni-axis/g), 0, "the ledger carries an axis line again");
+    hasNot(HTML, "Main category: ", "the ledger names a main category again");
+    const axisText = "";
     const LEDGER_TEXT = TEXT.slice(TEXT.indexOf("Every topic this act touches")).replace(axisText, " ");
     for (const [label, re] of [
       ["the filing system", /\bmapp(?:ed|ing|ings)\b|\bunmapped\b|\bre-keyed\b|\btaxonomy\b/i],

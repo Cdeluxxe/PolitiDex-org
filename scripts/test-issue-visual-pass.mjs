@@ -287,13 +287,12 @@ section("2 · the measure row: one loud line, a badge, then the facts");
 
   const num = rem(propOf(css, ".pdxip-num", "font-size"));
   const ttl = rem(propOf(css, ".pdxip-ttl", "font-size"));
-  const lane = rem(propOf(css, ".pdxip-lane-t", "font-size"));
   const meta = rem(propOf(css, ".pdxip-meta", "font-size"));
-  ok([num, ttl, lane, meta].every((n) => !Number.isNaN(n)),
-    `a row font-size is unreadable — num ${num}, ttl ${ttl}, lane ${lane}, meta ${meta}`);
+  ok([num, ttl, meta].every((n) => !Number.isNaN(n)),
+    `a row font-size is unreadable — num ${num}, ttl ${ttl}, meta ${meta}`);
   // THE LOUD LINE. Both halves of it are larger than everything else in the row.
-  ok(num > meta && num > lane, `the bill number is not the loud line — ${num} vs meta ${meta}`);
-  ok(ttl > meta && ttl > lane, `the short title is not the loud line — ${ttl} vs meta ${meta}`);
+  ok(num > meta, `the bill number is not the loud line — ${num} vs meta ${meta}`);
+  ok(ttl > meta, `the short title is not the loud line — ${ttl} vs meta ${meta}`);
   // …and the roll line is a step above the smallest thing in the row rather than
   // level with the scope prose, which is what it used to be.
   ok(meta > rem(propOf(css, ".pdxip-note", "font-size")),
@@ -301,41 +300,30 @@ section("2 · the measure row: one loud line, a badge, then the facts");
   const mw = parseInt(propOf(css, ".pdxip-meta", "font-weight") || "400", 10);
   ok(mw >= 600, `the roll line is not weighted — font-weight ${mw}`);
 
-  // A REAL BADGE. Border, radius and padding are what make it one; 0.58rem muted
-  // uppercase text with none of the three is fine print.
-  const laneBody = ruleOf(css, ".pdxip-lane-t") || "";
-  has(laneBody, "border:", "the lane label has no border, so it is not a badge");
-  has(laneBody, "border-radius:", "the lane label has no radius, so it is not a badge");
-  has(laneBody, "padding:", "the lane label has no padding, so it is not a badge");
-  ok(lane > 0.6, `the lane badge is still fine print at ${lane}rem`);
+  // No lane badge exists any more: no rule for one, and no wording for it.
+  eq(ruleOf(css, ".pdxip-lane-t"), null, "a lane badge rule is back in the sheet");
+  ok(css.indexOf("data-pdxip-lane") === -1, "a lane rule is back in the sheet");
 
-  // ORDER, IN THE MARKUP: number, title, lane, roll line.
+  // ORDER, IN THE MARKUP: number, title, roll line.
   const IP = win.PDXIssuePage;
   const rows = IP.sortRows(IP.rowsFrom(ROWS, "housing"));
   eq(rows.length, 2, "the two fixture measures did not both make a row");
   const subj = IP.rowHtml(rows[0]);
   const iNum = subj.indexOf("pdxip-num");
   const iTtl = subj.indexOf("pdxip-ttl");
-  const iLane = subj.indexOf("pdxip-lane-t");
   const iMeta = subj.indexOf("pdxip-meta");
-  ok(iNum > -1 && iTtl > iNum && iLane > iTtl && iMeta > iLane,
-    "the row order is not number → title → lane badge → roll line");
+  ok(iNum > -1 && iTtl > iNum && iMeta > iTtl,
+    "the row order is not number → title → roll line");
   has(subj, "H.R. 6644", "the subject row does not print its number");
   has(subj, "Housing Affordability Act", "the subject row does not print its short title");
   has(subj, "219–205", "the subject row does not print the Yea–Nay");
 
-  // SUBJECT VS RIDER, AS A SHAPE.
-  has(subj, 'data-pdxip-lane="on"', "the on-axis row does not declare its lane");
+  // NO LANES: both rows look alike, and neither declares a lane or axis.
   const rider = IP.rowHtml(rows[1]);
-  has(rider, 'data-pdxip-lane="off"', "the off-axis row does not declare its lane");
-  const sRule = ruleOf(css, '.pdxip-row[data-pdxip-lane="on"]>.pdxip-open') || "";
-  has(sRule, "border-left:", "a subject row has no left edge of its own");
-  has(sRule, "var(--pdx-ic", "the subject row's left edge is not the issue's colour");
-  const rRule = ruleOf(css, '.pdxip-row[data-pdxip-lane="off"]>.pdxip-open') || "";
-  ok(rRule.length > 0, "the rider lane has no rule of its own, so it cannot stay flat");
-  hasNot(rRule, "var(--pdx-ic", "the rider row borrowed the issue's colour");
-  hasNot(rRule, "border-left:", "the rider row grew a left edge of its own");
-  hasNot(rRule, "display:none", "a rider row was hidden");
+  for (const h of [subj, rider]) {
+    hasNot(h, "data-pdxip-lane", "a row declares a lane again");
+    hasNot(h, "data-pdx-axis", "a row carries an axis badge again");
+  }
 
   // The colour has to REACH the row, and it arrives by inheritance from the
   // section — a left edge keyed to a custom property nobody set is no edge.
@@ -346,8 +334,8 @@ section("2 · the measure row: one loud line, a badge, then the facts");
     "the issue colour is not set on the section the rows inherit from");
   // RIDERS ARE NOT HIDDEN. Both measures, both labels, in the list.
   has(list, "H.B. 462", "the rider was dropped from the list");
-  has(list, IP.RODE, "the rider's lane label was dropped");
-  has(list, IP.SUBJECT, "the subject's lane label was dropped");
+  hasNot(list, "on-axis", "an on-axis label is back in the list");
+  hasNot(list, "off-axis", "an off-axis label is back in the list");
 }
 
 // ═══════════════ 3 · the member block ═══════════════════════════════════════
@@ -476,16 +464,6 @@ section("4 · the panel: capped, padded, and the close control untouched");
 section("5 · each fix is load-bearing");
 {
   const MUTANTS = [
-    ["the subject row loses its issue-coloured left edge",
-      (x) => x.replace("'.pdxip-row[data-pdxip-lane=\"on\"]>.pdxip-open{',", "'.pdxip-x-dead{',"),
-      (win) => {
-        const css = sheetOf(win);
-        return (ruleOf(css, '.pdxip-row[data-pdxip-lane="on"]>.pdxip-open') || "").indexOf("var(--pdx-ic") === -1;
-      }],
-    ["the lane label goes back to fine print",
-      (x) => x.replace("'font-weight:700;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;line-height:1.3;',",
-                       "'font-weight:700;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;',"),
-      (win) => rem(propOf(sheetOf(win), ".pdxip-lane-t", "font-size")) <= 0.6],
     ["the roll line goes back to body weight",
       (x) => x.replace("'.pdxip-meta{font-family:\\'Barlow Condensed\\',sans-serif;font-weight:600;font-size:0.84rem;',",
                        "'.pdxip-meta{font-size:0.74rem;',"),
