@@ -13154,7 +13154,25 @@
 //   and no location key moved. This bump does not change mapping, locker,
 //   scoring, or promotion rules.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v666';
+// v667 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v666. Deep-map batches 5
+//   to 10 and the key batches (11, 12 and 13, the GMO key, the DOGE tag-only
+//   keys and the data center keys) add bill mappings, and lopsided House
+//   mapping batch 1 maps 4 voted House measures (#1635). The Dec 12 week
+//   bills and H.R. 11235 join the bill record. The full ledger for federal
+//   roll calls gains a How often / Compared to everyone toggle (#1634). The
+//   About page gains a Corrections section with Report an error and a public
+//   corrections log (#1636). Profiles gain a small coverage note saying how
+//   much record the reading rests on (#1638, profile-coverage-note.js). Bills
+//   passed by unanimous consent or voice vote show a neutral no recorded
+//   vote note (#1640). The welcome tiles and popup, the topic chip split, the
+//   family landing dead end fix and the zero-card source batches also landed.
+//   These merges update index.html, person.html, about.html, consistency.js,
+//   bill-search-index.js, person-bills.json, bill-official.json and the share
+//   index. No new files are precached. The precache list, the runtime rules
+//   and the fingerprinting are unchanged, and no location key moved. This
+//   bump does not change mapping, locker, scoring, or promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v667';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
