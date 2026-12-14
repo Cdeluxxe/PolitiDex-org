@@ -23,15 +23,15 @@ export const MIGRATION = "netlify/database/migrations/20270101001037_vr_hr8646_a
 const q = (s) => (s == null ? "NULL" : "'" + String(s).replace(/'/g, "''") + "'");
 const gi = (pkg) => `https://www.govinfo.gov/content/pkg/${pkg}/html/${pkg}.htm`;
 
-// Group the provision list into one row per (issueKey, supportMeaning). The rationale joins every provision's
+// One provision row per separate idea (no weights: every idea counts the same). Group the provision list into one
+// vr_measure_issues row per (issueKey, supportMeaning). The rationale joins every provision's
 // section, text and reason; the trailing vote sentence is kept once, on the last provision.
 export function sides(issues) {
   const map = new Map();
   for (const s of issues) {
     const k = s.issueKey + "|" + s.supportMeaning;
-    if (!map.has(k)) map.set(k, { issueKey: s.issueKey, supportMeaning: s.supportMeaning, weight: s.weight, isPrimary: !!s.isPrimary, items: [] });
+    if (!map.has(k)) map.set(k, { issueKey: s.issueKey, supportMeaning: s.supportMeaning, items: [] });
     const g = map.get(k);
-    g.isPrimary = g.isPrimary || !!s.isPrimary;
     g.items.push(s);
   }
   const VOTE = / The House passed it .*\(Roll no\. \d+\)\.$/;
@@ -93,15 +93,15 @@ export function build(src) {
     P("  END IF;");
     for (const [i, s] of (M.issues || []).entries()) {
       P("  IF NOT EXISTS (SELECT 1 FROM vr_measure_provisions WHERE measure_id = m_id AND label = " + q(s.label) + ") THEN");
-      P("    INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order, weight_level, weight_reason)");
-      P("    VALUES (m_id, " + [q(s.label), q(s.section + ": " + s.text), q(s.issueKey), q(s.supportMeaning), q(M.textUrl), String(100 + i * 10), String(s.level), q(s.levelReason)].join(", ") + ");");
+      P("    INSERT INTO vr_measure_provisions (measure_id, label, description, issue_key, support_meaning, source_url, sort_order)");
+      P("    VALUES (m_id, " + [q(s.label), q(s.section + ": " + s.text), q(s.issueKey), q(s.supportMeaning), q(M.textUrl), String(100 + i * 10)].join(", ") + ");");
       P("  END IF;");
     }
     // One vr_measure_issues row per (key, side); its rationale carries every provision filed under it.
     for (const g of sides(M.issues || [])) {
       P("  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = " + q(g.issueKey) + " AND support_meaning = " + q(g.supportMeaning) + ") THEN");
-      P("    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)");
-      P("    VALUES (m_id, " + [q(g.issueKey), String(g.weight), String(!!g.isPrimary), q(g.supportMeaning), q(g.rationale), q(M.textUrl)].join(", ") + ");");
+      P("    INSERT INTO vr_measure_issues (measure_id, issue_key, support_meaning, rationale, source_url)");
+      P("    VALUES (m_id, " + [q(g.issueKey), q(g.supportMeaning), q(g.rationale), q(M.textUrl)].join(", ") + ");");
       P("  END IF;");
     }
     for (const R of M.rolls || []) {

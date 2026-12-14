@@ -13876,113 +13876,91 @@
       "number": "H.R. 8646",
       "issues": [
         {
-          "issueKey": "rural_ag",
-          "weight": 70,
-          "isPrimary": true,
+          "issueKey": "infrastructure",
           "supportMeaning": "yea_supports",
-          "rationale": "Title III (Rural Development Programs). Title III funds USDA rural development: $270,000,000 to run the programs, $1,795,000,000 for rural rental assistance, $385,343,050 for rural water and waste disposal loans and grants, $2,000,000,000 in rural business loan guarantees, and $73,160,198 for rural telemedicine and broadband. A yea funds the programs that serve rural towns, so it is scored Supports. Title I (Agricultural Programs). Title I funds USDA farm research and services: $1,046,500,000 for agricultural experiment stations and other research, $557,100,000 for extension, $1,157,850,000 for the Animal and Plant Health Inspection Service, and $204,551,000 for the Agricultural Marketing Service. A yea funds the research, disease watch and marketing help that farms and ranches use, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
+          "rationale": "Title III (Rural Utilities Service), Rural Water and Waste Disposal Program Account. Title III sets $1,015,000,000 in direct loans and $50,000,000 in guaranteed loans for rural water and waste systems, and provides $385,343,050 for the cost of loans and grants for rural water, waste water, waste disposal and solid waste programs. A yea pays for water and sewer systems in rural towns, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
+        },
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title III (Rural Business-Cooperative Service), Rural Business Program Account. Title III sets $2,000,000,000 in guaranteed loans under section 310B of the Consolidated Farm and Rural Development Act and provides $63,600,000 for the cost of those loan guarantees and rural business development grants. A yea backs loans and grants for businesses in rural areas, so it is scored Supports. Title III (Rural Utilities Service), Distance Learning, Telemedicine, and Broadband Program. Title III provides $33,160,198 for grants for telemedicine and distance learning services in rural areas (7 U.S.C. 950aaa et seq.). A yea pays for remote health care and classes for rural communities, so it is scored Supports. Title I (National Institute of Food and Agriculture), Research and Education Activities. Title I provides $1,046,500,000 for payments to agricultural experiment stations, for cooperative forestry and other research, and for research facilities. A yea funds the farm research that farms and ranches use, so it is scored Supports. Title I (National Institute of Food and Agriculture), Extension Activities. Title I provides $557,100,000 in payments to states and territories for cooperative extension, the local offices that bring farm research to growers. A yea funds the extension help farmers and ranchers use, so it is scored Supports. Title I (Animal and Plant Health Inspection Service), Salaries and Expenses. Title I provides $1,157,850,000 for the Animal and Plant Health Inspection Service, which guards crops and livestock against pests and disease. A yea funds the disease and pest watch that protects farms and ranches, so it is scored Supports. Title I (Agricultural Marketing Service), Marketing Services. Title I provides $204,551,000 for the Agricultural Marketing Service. A yea funds the marketing help that farmers use to sell their crops and livestock, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
+        },
+        {
+          "issueKey": "broadband",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title III (Rural Utilities Service), Distance Learning, Telemedicine, and Broadband Program. Title III provides $40,000,000 to continue the rural broadband loan and grant pilot from section 779 of the Consolidated Appropriations Act, 2018. At least 90 percent of the households a project serves must be in a rural area without 25/3 megabit service, and projects should build to 100/20 megabits where possible. A yea pays to bring internet to rural homes that lack it, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title III (Rural Housing Service), Rental Assistance Program. Title III provides $1,795,000,000 for rental assistance agreements under section 521(a)(2) of the Housing Act of 1949. A yea pays for rent help for low-income rural households, so it is scored Supports. Title III (Rural Housing Service), Rural Housing Voucher Account. Title III provides $48,000,000 for rural housing vouchers under section 542 of the Housing Act of 1949, for low-income households living in a property whose section 515 loan was prepaid or paid off after September 30, 2005. A yea pays for housing vouchers for low-income rural renters, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
         },
         {
           "issueKey": "farm_programs",
-          "weight": 45,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
-          "rationale": "Title II (Farm Production and Conservation Programs). Title II pays for the Farm Service Agency ($1,105,526,000), the Risk Management Agency ($60,345,000), the Federal Crop Insurance Corporation Fund (such sums as may be necessary) and dairy indemnity payments (such sums as may be necessary), and sets $4,663,756,000 in direct and guaranteed farm loan authority. It also reimburses the Commodity Credit Corporation for net realized losses (such sums as may be necessary). A yea funds the farm loan, crop insurance and farm payment offices, so it is scored Supports. This bill pays for the programs; it does not write the farm bill. Sec. 761. Sec. 761 adds paragraph (20) to section 522(c) of the Federal Crop Insurance Act. The Corporation must carry out, or contract for, research and development on frost or cold-weather insurance for crops such as grapes, tomatoes, peppers, sugarcane, strawberries, melons, citrus, peaches and blueberries. A yea adds a crop insurance study, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
+          "rationale": "Title II (Farm Service Agency), Agricultural Credit Insurance Fund Program Account. Title II sets farm loan amounts from the Agricultural Credit Insurance Fund: $4,663,756,000 in guaranteed and $1,241,992,000 in direct farm ownership loans, $2,000,000,000 in guaranteed and $1,633,000,000 in direct operating loans, plus emergency, conservation, tribal land and boll weevil loans. A yea funds the loans farmers use to buy land and run their farms, so it is scored Supports. This bill pays for the programs; it does not write the farm bill. Title II (Risk Management Agency; Federal Crop Insurance Corporation Fund). Title II provides such sums as may be necessary for the Federal Crop Insurance Corporation Fund and $60,345,000 for the Risk Management Agency that runs crop insurance. A yea pays for federal crop insurance, so it is scored Supports. Title II (Farm Service Agency), Dairy Indemnity Program. Title II provides such sums as may be necessary for indemnity payments to dairy farmers and makers of dairy products under the dairy indemnity program. A yea pays dairy farmers back for certain losses, so it is scored Supports. Title II (Commodity Credit Corporation Fund), Reimbursement for Net Realized Losses. Title II provides such sums as may be necessary to reimburse the Commodity Credit Corporation, which pays for farm commodity programs, for its net realized losses. A yea refills the fund that pays for farm commodity programs, so it is scored Supports. Title II (Farm Service Agency), Salaries and Expenses. Title II provides $1,105,526,000 for the Farm Service Agency, with at least $15,000,000 to hire new employees to fill vacancies at county offices and farm loan officer jobs. A yea funds the local offices that run farm programs, so it is scored Supports. Sec. 761. Sec. 761 adds paragraph (20) to section 522(c) of the Federal Crop Insurance Act. The Corporation must carry out, or contract for, research and development on frost or cold-weather insurance for crops such as grapes, tomatoes, peppers, sugarcane, strawberries, melons, citrus, peaches and blueberries. A yea adds a crop insurance study, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
         },
         {
           "issueKey": "snap_benefits",
-          "weight": 60,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Title IV (Domestic Food Programs), Supplemental Nutrition Assistance Program. The SNAP account provides $101,241,955,000, of which $3,000,000,000 is held in reserve for program operations. It is paid under the Food and Nutrition Act of 2008 and stays subject to the work registration and workfare rules in law. The title does not change who qualifies or how much a household gets. A yea pays for SNAP benefits for the year, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
         },
         {
           "issueKey": "family_support",
-          "weight": 50,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Title IV (Domestic Food Programs), Child Nutrition Programs. The child nutrition account provides $37,900,930,000 for the National School Lunch Act (except section 21) and the Child Nutrition Act (except sections 17 and 21), which covers school lunch and breakfast. It also sets $5,000,000 for school breakfast equipment grants. A yea pays for school meals for the year, so it is scored Supports. Title IV (Domestic Food Programs), WIC. The WIC account provides $8,000,000,000 for the Special Supplemental Nutrition Program for Women, Infants, and Children. It keeps the fruit and vegetable cash-value voucher at 267 percent of the 2020 amount for children and 428 percent for women, and sets at least $90,000,000 for breastfeeding peer counselors. A yea pays for WIC for the year, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
         },
         {
           "issueKey": "food_drug_safety",
-          "weight": 40,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
-          "rationale": "Title VI (FDA) and Title I (Food Safety and Inspection Service). Title VI provides $7,109,336,000 for the Food and Drug Administration, of which $1,279,088,000 is for the Human Foods Program, including at least $15,000,000 for inspections of foreign seafood makers. Title I provides $1,226,000,000 for the Food Safety and Inspection Service, with at least 148 positions for humane slaughter enforcement. A yea pays for FDA and USDA food inspection for the year, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
+          "rationale": "Title VI (Food and Drug Administration), Salaries and Expenses. Title VI provides $7,109,336,000 for the Food and Drug Administration, of which $1,279,088,000 is for the Human Foods Program, including at least $15,000,000 for inspections of foreign seafood makers. A yea pays for FDA oversight of food and drugs for the year, so it is scored Supports. Title I (Food Safety and Inspection Service). Title I provides $1,226,000,000 for the Food Safety and Inspection Service, which inspects meat, poultry and egg products, with at least 148 full-time positions for humane slaughter enforcement. A yea pays for USDA meat and poultry inspection for the year, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
         },
         {
           "issueKey": "food_drug_safety",
-          "weight": 30,
-          "isPrimary": false,
           "supportMeaning": "yea_opposes",
           "rationale": "Sec. 770. Sec. 770 bars funds to administer or enforce the FDA rule on additional traceability records for certain foods (87 Fed. Reg. 70910), or any other rule under section 204 of the FDA Food Safety Modernization Act, before July 20, 2028. FDA must keep looking for lot-tracking flexibilities and set up an expert panel on foodborne illness traceback. A yea delays a rule built to trace foods in a recall, so it is scored Opposes. Sec. 735. Sec. 735 bars funds to enforce the FDA produce safety rule published November 27, 2015, and the pending agricultural water rule (87 Fed. Reg. 42973), for anyone who grows, harvests, packs or holds wine grapes, hops, pulse crops or almonds. A yea exempts four crops from the produce safety rule, so it is scored Opposes. Sec. 752. Sec. 752 bars funds for FDA to issue or promote new guidelines or rules on Listeria monocytogenes for makers of low-risk ready-to-eat foods until FDA considers the available new science. A yea holds back new Listeria guidance, so it is scored Opposes. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
         },
         {
           "issueKey": "gmo_rules",
-          "weight": 20,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 760. Sec. 760 says the market name of any engineered animal approved before the National Bioengineered Food Disclosure Standard took effect (February 19, 2019) must include the words \"genetically engineered\". A yea requires a clear label on genetically engineered animals, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
         },
         {
           "issueKey": "tobacco_nicotine",
-          "weight": 20,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 766. Sec. 766 sets aside at least $200,000,000 of FDA tobacco user fees to enforce the rules on e-cigarettes, vapes and other electronic nicotine delivery systems, including at least $20,000,000 for a multi-agency enforcement task force. By November 12, 2026 FDA must update its enforcement priorities to cover flavored disposable products. A yea pays for tighter vape enforcement, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
         },
         {
           "issueKey": "foreign_farmland_ownership",
-          "weight": 20,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 739. Sec. 739 makes the Secretary of Agriculture a member of the Committee on Foreign Investment in the United States, case by case, for deals that involve agricultural land, agricultural biotechnology or the agriculture industry. The Secretary must tell CFIUS, as far as practicable, about farmland deals that may risk national security, especially by foreign governments and entities of concern such as China, North Korea, Russia and Iran. A yea adds a national security review step for farmland deals, so it is scored Supports. The section does not ban purchases. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
         },
         {
           "issueKey": "china_policy",
-          "weight": 20,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 742. Sec. 742 bars funds to buy raw or processed poultry or seafood imported from the People's Republic of China for the school lunch, child and adult care food, summer food service and school breakfast programs. A yea closes federal school food purchases to one country's imports, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
         },
         {
-          "issueKey": "broadband",
-          "weight": 20,
-          "isPrimary": false,
-          "supportMeaning": "yea_supports",
-          "rationale": "Title III (Rural Utilities Service). Title III provides $40,000,000 for the rural broadband loan and grant pilot (at least 90 percent of the households served must lack 25/3 megabit service) and $33,160,198 for telemedicine and distance learning grants. A yea pays for rural internet and distance learning grants, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
-        },
-        {
-          "issueKey": "housing_support",
-          "weight": 20,
-          "isPrimary": false,
-          "supportMeaning": "yea_supports",
-          "rationale": "Title III (Rural Housing Service). Title III provides $1,795,000,000 for rural rental assistance agreements and $48,000,000 for rural housing vouchers. A yea pays for rent help for low-income rural households, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
-        },
-        {
           "issueKey": "cannabis_reform",
-          "weight": 20,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 737. Sec. 737 bars funds from being used against section 7606 of the Agricultural Act of 2014, subtitle G of the Agricultural Marketing Act of 1946 or section 10114 of the Agriculture Improvement Act of 2018, or to prohibit moving, processing, selling or using hemp grown under those laws, in or out of the state where it is grown. A yea protects lawful hemp commerce, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"
         },
         {
           "issueKey": "religious_liberty",
-          "weight": 20,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 764. Sec. 764 bars funds in this Act and earlier appropriations Acts from being used for a discriminatory action against a person because they speak or act on a sincerely held religious belief or moral conviction that marriage is, or should be recognized as, a union of one man and one woman. It lists tax treatment, grants, contracts, benefits and access to federal property, and treats such a person as accredited, licensed or certified if only that belief stands in the way. A yea protects a religious and moral belief from federal penalties, so it is scored Supports. The House passed it June 4, 2026, 213-210 (Roll no. 205).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm"

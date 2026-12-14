@@ -18721,10 +18721,16 @@
     'H.R. 11270|119|cannabis_reform':
       "Would count total THC, including THCA, when testing hemp crops; the House passed it 376-43.",
     // H.R. 8646 (FY2027 Agriculture appropriations): scripts/hr8646-ag-bills.json, migration 20270101001037.
+    'H.R. 8646|119|infrastructure':
+      "Would fund $385 million in rural water and waste disposal loans and grants for 2027; the House passed it 213-210.",
     'H.R. 8646|119|rural_ag':
-      "Would fund USDA rural housing, water, business and broadband programs and farm research for 2027; the House passed it 213-210.",
+      "Would fund farm research and extension, crop and livestock health, rural business loans and telehealth grants; the House passed it 213-210.",
+    'H.R. 8646|119|broadband':
+      "Would fund a $40 million rural broadband loan and grant pilot for 2027; the House passed it 213-210.",
+    'H.R. 8646|119|housing_support':
+      "Would fund $1.8 billion in rural rental assistance and $48 million in rural housing vouchers; the House passed it 213-210.",
     'H.R. 8646|119|farm_programs':
-      "Would fund farm loans, crop insurance and USDA farm offices for 2027; the House passed it 213-210.",
+      "Would fund farm loans, crop insurance, dairy indemnity, commodity program losses and farm offices for 2027; the House passed it 213-210.",
     'H.R. 8646|119|snap_benefits':
       "Would provide $101.2 billion for SNAP in 2027, with $3 billion held in reserve; the House passed it 213-210.",
     'H.R. 8646|119|family_support':
@@ -18739,10 +18745,6 @@
       "Would put USDA on CFIUS reviews of farmland deals and tell it of risky ones; the House passed it 213-210.",
     'H.R. 8646|119|china_policy':
       "Would bar school meal purchases of poultry and seafood imported from China; the House passed it 213-210.",
-    'H.R. 8646|119|broadband':
-      "Would fund a rural broadband loan and grant pilot and distance learning grants; the House passed it 213-210.",
-    'H.R. 8646|119|housing_support':
-      "Would fund $1.8 billion in rural rental assistance and $48 million in rural housing vouchers; the House passed it 213-210.",
     'H.R. 8646|119|cannabis_reform':
       "Would bar funds used to block the moving, processing or sale of lawfully grown hemp; the House passed it 213-210.",
     'H.R. 8646|119|religious_liberty':

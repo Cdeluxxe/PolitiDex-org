@@ -24513,13 +24513,13 @@
     {
      "i": "Farm Bill & Farm Programs",
      "k": "farm_programs",
-     "l": "Would fund farm loans, crop insurance and USDA farm offices for 2027; the House passed it 213-210.",
+     "l": "Would fund farm loans, crop insurance, dairy indemnity, commodity program losses and farm offices for 2027; the House passed it 213-210.",
      "d": "s"
     },
     {
      "i": "Farmers & Rural Communities",
      "k": "rural_ag",
-     "l": "Would fund USDA rural housing, water, business and broadband programs and farm research for 2027; the House passed it 213-210.",
+     "l": "Would fund farm research and extension, crop and livestock health, rural business loans and telehealth grants; the House passed it 213-210.",
      "d": "s"
     },
     {
@@ -24547,6 +24547,12 @@
      "d": "s"
     },
     {
+     "i": "Rebuild Roads & Bridges",
+     "k": "infrastructure",
+     "l": "Would fund $385 million in rural water and waste disposal loans and grants for 2027; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
      "i": "Religious Liberty Focus",
      "k": "religious_liberty",
      "l": "Would bar federal penalties on people who act on a belief that marriage is one man and one woman; the House passed it 213-210.",
@@ -24567,7 +24573,7 @@
     {
      "i": "Universal Broadband",
      "k": "broadband",
-     "l": "Would fund a rural broadband loan and grant pilot and distance learning grants; the House passed it 213-210.",
+     "l": "Would fund a $40 million rural broadband loan and grant pilot for 2027; the House passed it 213-210.",
      "d": "s"
     }
    ]
