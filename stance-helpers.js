@@ -1762,6 +1762,194 @@
     }
 
     window._recordDirectionIndex = _recordDirectionIndex;
+
+    // ── TWO VIEWS OF ONE LEDGER (approved Dec 13, 2026) ──────────────────────
+    // Every recorded roll call is on file at full weight, lopsided ones included.
+    // The same record can be read two ways:
+    //   · "How often"            — _recordDirectionIndex over EVERY item, exactly
+    //                              as before. Nothing about that number changes.
+    //   · "Compared to everyone" — the same index over the CLOSE votes only: a bill
+    //                              whose deciding roll had a losing side under one
+    //                              tenth of yea+nay is left out of this view. It is
+    //                              never down-weighted anywhere; it is either in a
+    //                              view or not.
+    // A roll with no stored tally is never called lopsided. Unanimous consent and
+    // voice votes have no names and are not on file at all.
+    var _LOPSIDED_BELOW = 0.1;
+    function _rollMinorityShare(item) {
+      var t = item && item.tally;
+      if (!t) return null;
+      var y = Number(t.yea), n = Number(t.nay);
+      if (!isFinite(y) || !isFinite(n) || y < 0 || n < 0 || (y + n) <= 0) return null;
+      return Math.min(y, n) / (y + n);
+    }
+    function _rollLopsided(item) {
+      if (!item || item.kind !== 'vote') return false;
+      var s = _rollMinorityShare(item);
+      return s !== null && s < _LOPSIDED_BELOW;
+    }
+    // The member stood on the small losing side of a lopsided roll.
+    function _onSmallLosingSide(item) {
+      if (!_rollLopsided(item)) return false;
+      var y = Number(item.tally.yea), n = Number(item.tally.nay);
+      if (y === n) return false;
+      var p = String(item.position || '').toLowerCase();
+      var yea = (p === 'yea' || p === 'aye' || p === 'yes');
+      var nay = (p === 'nay' || p === 'no');
+      return (y < n) ? yea : nay;
+    }
+    // Bills (fold keys) on this issue whose deciding roll was lopsided. The
+    // deciding roll is the passage / concurrence vote; with none on file for the
+    // member, every vote on the bill decides. All of them must carry a tally and
+    // all must be lopsided — an unknown tally keeps the bill in the close view.
+    function _lopsidedBillSet(issueKey, records) {
+      var groups = {}, out = {};
+      (records || []).forEach(function (item) {
+        if (!_findIssueMapping(item, issueKey)) return;
+        var gk = _billFoldKey(item);
+        if (!gk) return;
+        (groups[gk] = groups[gk] || []).push(item);
+      });
+      Object.keys(groups).forEach(function (gk) {
+        var rows = groups[gk];
+        var dec = rows.filter(function (it) { return _isDispositionVote(it); });
+        var judge = dec.length ? dec : rows.filter(function (it) { return it && it.kind === 'vote'; });
+        if (!judge.length) return;
+        for (var i = 0; i < judge.length; i++) if (!_rollLopsided(judge[i])) return;
+        out[gk] = 1;
+      });
+      return out;
+    }
+    function _contestedRecords(issueKey, records) {
+      records = Array.isArray(records) ? records : [];
+      var lop = _lopsidedBillSet(issueKey, records);
+      return records.filter(function (it) { var gk = _billFoldKey(it); return !(gk && lop[gk]); });
+    }
+    // The contested-only twin of _recordDirectionIndex. Same function, fewer items.
+    function _recordDirectionIndexContested(issueKey, records, opts) {
+      return _recordDirectionIndex(issueKey, _contestedRecords(issueKey, records), opts);
+    }
+    // Both views plus the disclosures the toggle prints. Display only: nothing
+    // here feeds a verdict, a band, a floor or a ranking.
+    function _recordViews(issueKey, records, opts) {
+      records = Array.isArray(records) ? records : [];
+      if (_rdSuppressedKey(issueKey)) return null;   // no for-or-against pole to read
+      var all = _recordDirectionIndex(issueKey, records, opts);
+      var con = _recordDirectionIndexContested(issueKey, records, opts);
+      var lopBills = Object.keys(_lopsidedBillSet(issueKey, records)).length;
+      var pa = (all.advancePoints || 0) + (all.opposePoints || 0);
+      var pc = (con.advancePoints || 0) + (con.opposePoints || 0);
+      var against = 0, seen = {};
+      records.forEach(function (it, i) {
+        if (!_findIssueMapping(it, issueKey) || !_onSmallLosingSide(it)) return;
+        var rk = (it.rollcallId != null) ? 'r' + it.rollcallId : 'i' + i;
+        if (seen[rk]) return;
+        seen[rk] = 1; against++;
+      });
+      return {
+        issueKey: issueKey, all: all, contested: con,
+        bills: (all.advances || 0) + (all.opposes || 0),
+        closeBills: (con.advances || 0) + (con.opposes || 0),
+        lopsidedBills: lopBills,
+        allPoints: pa, closePoints: pc,
+        lopsidedShare: pa > 0 ? Math.max(0, Math.min(1, 1 - pc / pa)) : 0,
+        advancePct: pa > 0 ? Math.round(100 * (all.advancePoints || 0) / pa) : null,
+        closeAdvancePct: pc > 0 ? Math.round(100 * (con.advancePoints || 0) / pc) : null,
+        againstNearlyAll: against
+      };
+    }
+    function _rvEsc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    var _RV_TAB_ON = 'background:#1e3a5f;color:#e2ecf8;border-color:#60a5fa;';
+    var _RV_TAB_OFF = 'background:transparent;color:#9fb4d4;border-color:#334155;';
+    function _rvTab(view, label, on) {
+      return '<button type="button" data-pdx-rv-tab="' + view + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
+        ' style="font:inherit;font-size:0.74rem;padding:0.2rem 0.6rem;border:1px solid;border-radius:999px;cursor:pointer;' +
+        (on ? _RV_TAB_ON : _RV_TAB_OFF) + '">' + label + '</button>';
+    }
+    // The two buttons alone, for a surface that switches many rows at once (the
+    // topic page). Wrap the rows in an element carrying data-pdx-rv-scope.
+    function _recordViewsToggleHtml(view) {
+      var v = view === 'close' ? 'close' : 'often';
+      return '<div class="pdx-rv-tabs" role="group" aria-label="How to read the votes" ' +
+        'style="display:inline-flex;gap:0.35rem;flex-wrap:wrap;margin:0.3rem 0;">' +
+        _rvTab('often', 'How often', v === 'often') + _rvTab('close', 'Compared to everyone', v === 'close') + '</div>';
+    }
+    // HTML for one (member, issue): the two readings, the close-vs-lopsided bar and
+    // the "voted against nearly everyone" count. '' when both views are the same
+    // record (no lopsided vote and no lone dissent), so a row only grows where the
+    // toggle would show something different. opts.compact drops the buttons.
+    function _recordViewsHtml(v, opts) {
+      var o = opts || {};
+      if (!v || !v.allPoints || (!v.lopsidedBills && !v.againstNearlyAll)) return '';
+      var view = o.view === 'close' ? 'close' : 'often';
+      var bills = function (n) { return n + ' ' + (n === 1 ? 'bill' : 'bills'); };
+      var often = 'Every recorded vote counts. Counting each bill once, <b>' + v.advancePct +
+        '%</b> of their votes here pushed this topic forward (' + bills(v.bills) + ').';
+      var close = v.closeBills
+        ? 'Only close votes, where at least 1 in 10 voted the other way. <b>' + v.closeAdvancePct +
+          '%</b> of their votes pushed this topic forward (' + bills(v.closeBills) + ').'
+        : '<b>No close votes yet.</b> Every vote on file here was one nearly everyone agreed on.';
+      var lp = Math.round(100 * v.lopsidedShare), cp = 100 - lp;
+      var pane = function (name, html) {
+        return '<div data-pdx-rv-pane="' + name + '"' + (name === view ? '' : ' hidden') +
+          ' style="font-size:0.78rem;line-height:1.45;color:#cbd5e1;margin:0.25rem 0;">' + html + '</div>';
+      };
+      var bar = '<div class="pdx-rv-bar" role="img" aria-label="' + _rvEsc(cp + '% of this reading comes from close votes, ' +
+          lp + '% from votes nearly everyone agreed on') + '" style="display:flex;height:6px;border-radius:3px;overflow:hidden;' +
+          'background:#1f2937;margin:0.3rem 0 0.15rem;">' +
+        '<span style="width:' + cp + '%;background:#60a5fa;"></span>' +
+        '<span style="width:' + lp + '%;background:#64748b;"></span></div>' +
+        '<div style="font-size:0.7rem;color:#9fb4d4;">From close votes: ' + cp + '% · From votes nearly everyone agreed on: ' + lp + '%</div>';
+      var dissent = v.againstNearlyAll
+        ? '<div class="pdx-rv-dissent" title="' + _rvEsc('On these recorded votes, fewer than 1 in 10 members voted the way they did.') +
+          '" style="font-size:0.74rem;color:#fcd34d;margin-top:0.2rem;">Voted against nearly everyone: ' +
+          v.againstNearlyAll + (v.againstNearlyAll === 1 ? ' time' : ' times') + '</div>'
+        : '';
+      return '<div class="pdx-rv" data-pdx-rv="1" data-pdx-rv-view="' + view + '" data-pdx-rv-key="' + _rvEsc(v.issueKey) + '"' +
+        ' style="margin:0.4rem 0;padding:0.4rem 0.55rem;border:1px solid #1f2a3a;border-radius:8px;">' +
+        (o.compact ? '' : _recordViewsToggleHtml(view)) +
+        pane('often', often) + pane('close', close) + bar + dissent + '</div>';
+    }
+    function _rvSet(scope, view) {
+      if (!scope || !scope.querySelectorAll) return;
+      view = view === 'close' ? 'close' : 'often';
+      scope.setAttribute('data-pdx-rv-view', view);
+      var i, panes = scope.querySelectorAll('[data-pdx-rv-pane]');
+      for (i = 0; i < panes.length; i++) panes[i].hidden = panes[i].getAttribute('data-pdx-rv-pane') !== view;
+      var tabs = scope.querySelectorAll('[data-pdx-rv-tab]');
+      for (i = 0; i < tabs.length; i++) {
+        var on = tabs[i].getAttribute('data-pdx-rv-tab') === view;
+        tabs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        tabs[i].style.cssText = tabs[i].style.cssText.replace(/background:[^;]*;color:[^;]*;border-color:[^;]*;/, '') + (on ? _RV_TAB_ON : _RV_TAB_OFF);
+      }
+    }
+    try {
+      if (typeof document !== 'undefined' && document && document.addEventListener && !window._pdxRvBound) {
+        window._pdxRvBound = true;
+        document.addEventListener('click', function (e) {
+          var t = e && e.target && e.target.closest ? e.target.closest('[data-pdx-rv-tab]') : null;
+          if (!t) return;
+          var scope = t.closest('[data-pdx-rv-scope]') || t.closest('[data-pdx-rv]');
+          if (!scope) return;
+          e.preventDefault();
+          e.stopPropagation();
+          _rvSet(scope, t.getAttribute('data-pdx-rv-tab'));
+        }, true);
+      }
+    } catch (e) {}
+    window._PDX_LOPSIDED_BELOW = _LOPSIDED_BELOW;
+    window._pdxRollMinorityShare = _rollMinorityShare;
+    window._pdxRollLopsided = _rollLopsided;
+    window._pdxOnSmallLosingSide = _onSmallLosingSide;
+    window._pdxContestedRecords = _contestedRecords;
+    window._recordDirectionIndexContested = _recordDirectionIndexContested;
+    window._pdxRecordViewsOf = _recordViews;
+    window._pdxRecordViewsHtml = _recordViewsHtml;
+    window._pdxRecordViewsToggleHtml = _recordViewsToggleHtml;
+
     // Published so a surface can ask WHY an issue may not be characterised without
     // holding an index for it — the executive lane has no roll-call index at all,
     // and "this issue has no for-or-against pole" is a fact about the issue, not

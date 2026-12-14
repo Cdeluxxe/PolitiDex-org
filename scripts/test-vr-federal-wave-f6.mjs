@@ -272,7 +272,8 @@ const roster = J("db/vr-roster-admitted.json");
     eq(v.decisiveWhy, null, `${at}: carries a decisiveWhy, but "On Passage" needs no exception argued`);
     const pool = v.totals.yea + v.totals.nay;
     const losing = Math.min(v.totals.yea, v.totals.nay);
-    ok(losing >= pool / 10, `${at}: the losing side is ${losing} of ${pool} — below rule 11's one-tenth bar`);
+    // Rule 11 was reversed for federal roll calls on Dec 13, 2026 (db/vr-ingest-runbook.md rule 11a): a recorded lopsided roll call is ingested and scored at full weight, so the one-tenth bar no longer gates an admitted roll. The tallies are still checked below.
+    ok(pool > 0, `${at}: an empty yea+nay pool`);
     eq(v._poolYeaNay, pool, `${at}: the disclosed yea+nay pool is wrong`);
     eq(v._losingSide, losing, `${at}: the disclosed losing side is wrong`);
     ok(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00-0[45]:00$/.test(v.voteDate),

@@ -373,6 +373,9 @@ type RecordItem = {
   congress: number | null;
   session: number | null;
   rollNumber: number | null;
+  // The roll's yea/nay tally (votes only; null for positions and for a roll with
+  // no stored tally). Read by the contested view in stance-helpers.js.
+  tally: { yea: number; nay: number } | null;
   // WHICH SITTING THIS MEASURE BELONGS TO, when the tuple above cannot say it.
   // `congress` is the citation for a federal bill and is null for every state
   // one — a Utah bill belongs to a named session ("2025GS"), and bill numbers
@@ -522,6 +525,7 @@ function assembleRecordItems(
       congress: v.congress ?? null,
       session: v.session ?? null,
       rollNumber: v.rollNumber ?? null,
+      tally: rollTally(v.rcTotals),
       measureIdent: measureIdent(v.externalIds),
       issues: issuesByMeasure.get(v.measureId) ?? [],
       source: { url: v.rcSourceUrl, label: v.rcSourceLabel },
@@ -560,6 +564,7 @@ function assembleRecordItems(
       congress: p.congress ?? null,
       session: null,
       rollNumber: null,
+      tally: null,
       // …which is exactly why this one matters more here than on a vote row: a
       // committee vote or a co-sponsorship has no roll call to carry a sitting,
       // so without the measure's own session code the row cannot say which
@@ -612,6 +617,18 @@ function buildMemberQuery(politicianId: string, f: Filters, skipPosition = false
   return and(...conds);
 }
 
+// THE ROLL'S YEA/NAY TALLY, for the "Compared to everyone" view and the
+// lopsided-share bar (stance-helpers.js _pdxRollLopsided). Read from
+// vr_rollcalls.totals as stored at ingest; null when either side is missing,
+// so a roll with no stored tally is never called lopsided.
+function rollTally(t: unknown): { yea: number; nay: number } | null {
+  const o = (t && typeof t === "object") ? (t as Record<string, unknown>) : null;
+  if (!o) return null;
+  const y = Number(o.yea), n = Number(o.nay);
+  if (!Number.isFinite(y) || !Number.isFinite(n) || y < 0 || n < 0) return null;
+  return { yea: y, nay: n };
+}
+
 // The columns pulled for a vote row (join member_votes → rollcalls → measures).
 const VOTE_COLUMNS = {
   measureId: vrMeasures.id,
@@ -631,6 +648,7 @@ const VOTE_COLUMNS = {
   result: vrRollcalls.result,
   rcSourceUrl: vrRollcalls.sourceUrl,
   rcSourceLabel: vrRollcalls.sourceLabel,
+  rcTotals: vrRollcalls.totals,
   externalIds: vrMeasures.externalIds,
   position: vrMemberVotes.position,
   isParty: vrMemberVotes.isParty,
@@ -1984,6 +2002,7 @@ async function getIssueRecords(url: URL): Promise<Response> {
             result: it.result,
             isProcedural: it.isProcedural,
             advanceInverted: it.advanceInverted,
+            tally: it.tally ?? null,
             source: it.source,
           };
         }

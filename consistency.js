@@ -18577,6 +18577,14 @@
         (t.noSide ? ' · ' + t.noSide + ' took no side' : '') + '</div>' +
       '<div class="pdxlg-once" data-pdxlg-once="1">Each measure counts once, based on all its votes.</div>');
     out += _dosTermControlHtml(tf);
+    // TWO VIEWS OF ONE LEDGER: "How often" (every vote) / "Compared to everyone"
+    // (close votes only), the close-vs-lopsided bar and the lone-dissent count.
+    // Display only, and only on the whole record (not a term slice).
+    if (!tf.term && !_DOS_LEDGER_NO_SIDE[issueKey]) {
+      try {
+        if (typeof window._pdxRecordViewsHtmlFor === 'function') out += window._pdxRecordViewsHtmlFor(pid, issueKey, {}) || '';
+      } catch (e) {}
+    }
     // The lesson, stated rather than left to be noticed: one statute, several
     // recorded acts. Said where the repeated bill number is about to appear twice.
     if (t.same) {
