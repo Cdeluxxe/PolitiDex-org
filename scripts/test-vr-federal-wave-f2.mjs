@@ -125,7 +125,8 @@ for (const want of WANT) {
   // own already-live House roll is 8.205%, below the bar.
   const pool = v.totals.yea + v.totals.nay;
   const share = Math.min(v.totals.yea, v.totals.nay) / pool;
-  ok(share >= 0.1, `${at} losing side is ${(share * 100).toFixed(3)}% of the yea+nay pool — under rule 11's one-tenth bar`);
+  // Rule 11 was reversed for federal roll calls on Dec 13, 2026 (db/vr-ingest-runbook.md rule 11a): a recorded lopsided roll call is ingested and scored at full weight, so the one-tenth bar no longer gates an admitted roll. The tallies are still checked below.
+  ok(pool > 0, `${at} has an empty yea+nay pool`);
   // The seed stores marginShare rounded to five places (vr-build-federal-wave-f2-seed.mjs),
   // so that rounding is the contract asserted — not a tolerance window, which would let a
   // softened tally slip through as long as it landed close.

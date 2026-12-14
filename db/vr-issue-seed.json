@@ -13817,6 +13817,57 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10976ih/html/BILLS-119hr10976ih.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 915",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/915",
+      "issues": [
+        {
+          "issueKey": "econ_smallbiz",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Engrossed text (Small Business Technological Advancement Act), Sec. 2(a): adds paragraph (38) to section 7(a) of the Small Business Act so the Small Business Administration may make loans that pay, in whole or in part, for business software or cloud computing services, including tools that use artificial intelligence, for running a business, payroll, sales and billing, and accounting. Sec. 2(b) says it does not allow 7(a) loans for research and development. A yea widens what small business loans can pay for, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr915eh/html/BILLS-119hr915eh.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7401",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7401",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Engrossed text (Small Business Lending Fraud Prevention Act), Sec. 2(a)-(b): starting 270 days after enactment, a Small Business Administration employee who will personally and substantially take part in making, reviewing or approving a loan must first certify in writing to the Administrator that, to their knowledge, they have no conflict of interest barred by 18 U.S.C. 208 or 5 C.F.R. 2635.502, that they will report one they learn of to their supervisor and step away from the loan, and that they understand the conflict rules; the Administrator writes the rules within 180 days. A yea adds an ethics step for agency staff, so it is scored Supports. Weight 70: the certificate goes to the agency head, not to the public, and the bill sets rules for SBA staff, not for small businesses.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7401eh/html/BILLS-119hr7401eh.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8823",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8823",
+      "issues": [
+        {
+          "issueKey": "gov_waste",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Engrossed text (Putting Patients First by Strengthening Provider Accountability in FECA Act), Sec. 2(a): adds subsection (c) to 5 U.S.C. 8103 so the Secretary of Labor may suspend payments to a provider of services, appliances or supplies under the Federal Employees' Compensation Act if the provider has been convicted of fraud against that program, against any federal health care benefit program, or against a similar state program; the Secretary writes the rules, and Sec. 2(b) applies it to payments made 180 days or more after enactment. A yea gives the government a way to stop paying providers convicted of fraud, so it is scored Supports. Weight 70: the power is a \"may\", not a \"must\".",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8823eh/html/BILLS-119hr8823eh.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {
