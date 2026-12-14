@@ -8052,7 +8052,9 @@
      "valerie_hoyle",
      "judy_chu",
      "khanna",
-     "j_correa"
+     "j_correa",
+     "timothy_kennedy",
+     "steny_hoyer"
     ]
    },
    "su": {
@@ -16254,7 +16256,8 @@
      "gabe_amo",
      "mark_pocan",
      "judy_chu",
-     "neguse"
+     "neguse",
+     "brittany_pettersen"
     ]
    },
    "su": {
@@ -16274,8 +16277,8 @@
    "n": "H.R. 2478",
    "c": "house",
    "t": "Financial Exploitation Prevention Act of 2025",
-   "st": "passed_both",
-   "sl": "Passed both chambers — not yet law",
+   "st": "enacted",
+   "sl": "Enacted — became law",
    "o": {
     "c": "house",
     "d": "2025-03-27"
@@ -16328,6 +16331,16 @@
      "d": "2026-12-01",
      "a": "Presented to the President",
      "x": "Presented to President."
+    },
+    {
+     "d": "2026-12-09",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-12-09",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-159."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2478",
@@ -20550,8 +20563,8 @@
    "n": "H.R. 5362",
    "c": "house",
    "t": "To name the Department of Veterans Affairs multispecialty clinic in Marietta, Georgia, as the \"Colonel Michael H. Boyce Department of Veterans Affairs Multispecialty Clinic\".",
-   "st": "passed_house",
-   "sl": "Passed the House — not law",
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
    "o": {
     "c": "house",
     "d": "2025-09-15"
@@ -20588,6 +20601,16 @@
      "d": "2026-07-16",
      "a": "Passed the House",
      "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 418 - 0 (Roll no. 248)."
+    },
+    {
+     "d": "2026-12-10",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Veterans' Affairs discharged by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-10",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5362"
@@ -25327,7 +25350,10 @@
      "eric_sorensen",
      "stephen_lynch",
      "ted_lieu",
-     "shontel_brown"
+     "shontel_brown",
+     "derek_tran",
+     "steven_horsford",
+     "brad_schneider"
     ]
    },
    "su": {
@@ -25682,7 +25708,8 @@
      "jahana_hayes",
      "joe_courtney",
      "gabe_amo",
-     "salud_carbajal"
+     "salud_carbajal",
+     "shontel_brown"
     ]
    },
    "h": [
@@ -27334,7 +27361,9 @@
      "suzanne_bonamici",
      "seth_moulton",
      "madeleine_dean",
-     "norma_torres"
+     "norma_torres",
+     "bill_foster",
+     "george_latimer"
     ]
    },
    "su": {
@@ -27568,7 +27597,20 @@
      "nanette_barragan",
      "doris_matsui",
      "robin_kelly",
-     "gilbert_cisneros"
+     "gilbert_cisneros",
+     "ted_lieu",
+     "j_correa",
+     "dina_titus",
+     "judy_chu",
+     "debbie_dingell",
+     "lauren_underwood",
+     "tlaib",
+     "steve_cohen",
+     "nicole_nikki_budzinski",
+     "jayapal",
+     "chris_deluzio",
+     "janelle_bynum",
+     "eugene_vindman"
     ]
    },
    "h": [
@@ -35997,7 +36039,8 @@
      "booker",
      "markey",
      "gillibrand",
-     "klobuchar"
+     "klobuchar",
+     "rosen"
     ]
    },
    "h": [
