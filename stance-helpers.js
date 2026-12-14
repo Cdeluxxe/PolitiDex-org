@@ -2185,9 +2185,7 @@
         // coincidence, not a lean", and that was this file deciding a member's
         // one recorded act on an issue did not happen because of the shape of the
         // bill it travelled in. A vote is a vote: it was cast, it is dated, it is
-        // sourced, and it went one way. HOW it arrived is a real fact and it has
-        // the shape of the bill it travelled in. A vote is a vote: it was cast, it is
-        // dated, it is sourced, and it went one way. No label on the bill gates it.
+        // sourced, and it went one way. No label on the bill gates it.
         dir = _RD_TIER_DIR[idx.advances ? 'advances' : 'opposes'];
         t = _RD_TIERS.thin;
       }
@@ -2283,13 +2281,8 @@
     //     depth-and-dominance pair any other record must clear to be led.
     //       WHAT IS NOT ON THAT LIST, DELIBERATELY: how the acts arrived. A vote
     //     cast on a measure that carried this issue is a vote on this issue, at full
-    //     strength, and `_RD_MIN_PRIMARY` is consulted on this lane for the
-    //     disclosure sentence alone. THAT IS NOW TRUE OF EVERY LANE IN THIS FILE:
-    //     the last primary term came off _recordPatternTier's one-vote lean, so the
-    //     constant no longer appears in any tier condition anywhere — only in the
-    //     two `pkgOnly` lines that word the package sentence. See the wall over that
-    //     lean, and test-characterise-every-act.mjs, which sets the constant to 99
-    //     and asserts that not one tier, label, count or percentage moves.
+    //     strength. No primary flag, weight or package label is consulted on any
+    //     lane in this file, for a tier or for a sentence.
     //
     // `display: true` marks a read that only exists because of this bar, `early`
     // marks the one-item read that must be worded as a beginning, and `partial`
@@ -2416,7 +2409,7 @@
     //                 supportMeaning,rationale,sourceUrl}], position|supports, isProcedural }
     //   positionMap — _polPositionMap(id,p): { issueKey -> { stance } }   (optional)
     //   opts.labelFn(issueKey) -> display label                            (optional)
-    // Returns { isOmnibus, count, components:[…] } sorted by weight; each topic
+    // Returns { isOmnibus, count, components:[…] }; each topic
     // side is listed with its effect and verdict, in the order the record lists them.
     function _measureComponentBreakdown(item, positionMap, opts) {
       opts = opts || {};
