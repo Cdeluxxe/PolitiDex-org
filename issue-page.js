@@ -17,9 +17,8 @@
      • Counts, and only counts: measures on file, how many carry a floor roll,
        how many member rows can be read. No percentage, no score, no ranking.
      • THE LIST — every measure mapped to this key. Number, short title, whether
-       this issue is on-axis for the bill (inside its main category) or
-       off-axis (a rider), chamber · last roll date · Yea–Nay when a roll
-       exists. On-axis rows first, then newest roll. Each row opens that bill's profile.
+       chamber · last roll date · Yea–Nay when a roll exists. Newest roll
+       first. Each row opens that bill's profile.
      • WHO THE RECORD READS — members with a published direction on this key,
        folded below the list: supports / opposes / split / thin, with the same
        short pattern line the stance tree prints, and a tap into that person's
@@ -34,9 +33,9 @@
         cue to backfill from the inline paint index. The index is merged in only
         when the live read FAILED, because then the alternative is a blank page
         that claims nothing is mapped.
-     3. DO NOT DISCOUNT PACKAGE VOTES. An off-axis row and an on-axis row are the
-        same size, in the same list, with the same door. `isOmnibus` is not read
-        here at all.
+     3. DO NOT DISCOUNT PACKAGE VOTES. Every row is the same size, in the same
+        list, with the same door. No row is labelled by a main category or as a
+        rider (owner's call, Dec 14, 2026). `isOmnibus` is not read here at all.
      4. NO DIRECTION MATCH. The leaf's `record.pct` is the one percentage on a
         stance leaf and it is never projected onto this page. Nothing here sorts
         or groups people by anything but the direction they published.
@@ -84,14 +83,7 @@
   // The copy this page owns. Everything else it prints is read from the module
   // that owns it, so a sentence can only be changed in one place.
   var EMPTY = 'No mapped measure on file yet';
-  var SUBJECT = 'on-axis';
-  var RODE = 'off-axis';
-  var AXIS_TIP = {
-    on: 'On-axis — same topic as the bill’s main category',
-    off: 'Off-axis — different topic than the bill’s main category (rider-shaped)'
-  };
-  var PKG_NOTE = 'Every mapping is listed. A package that carried this issue ' +
-    'inside it counts in full — no rider is hidden and no package vote is discounted.';
+  var PKG_NOTE = 'Every mapping is listed, and every one counts in full.';
   var PEOPLE_TITLE = 'Who the record reads';
   var PEOPLE_WALL = 'A published position on this issue, and the formal record behind it. ' +
     'This is not a ranking and it is not a match score.';
@@ -178,10 +170,8 @@
     catch (e) { return String(iso).slice(0, 10); }
   }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : (many || (one + 's'))); }
-  // The lane labels and the roll line are written for a row, where they are
-  // fragments beside a title. An announced row is a SENTENCE, so it gets a capital
-  // — "on-axis" read aloud mid-sentence is the row's one label sounding
-  // like a clause that lost its verb.
+  // The roll line is written for a row, where it is a fragment beside a title.
+  // An announced row is a SENTENCE, so it gets a capital.
   function cap(s) {
     s = String(s == null ? '' : s);
     return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
@@ -249,34 +239,10 @@
   }
 
   // ── ONE MEASURE, ONE ROW ────────────────────────────────────────────────────
-  // ON-AXIS OR OFF-AXIS, read against THIS key. The measure's dominant category
-  // is the topic category holding the most of its mapped keys; a key inside it
-  // (or inside any category a split bill is tied across) is on-axis. The browse
-  // route counts it server-side as `onAxisIssueKeys`; the inline paint index does
-  // not, so there it is counted here from `issueKeys`. The retired leaf
-  // `isPrimary` flag, and the `primaryIssue` slot, decide nothing: every mapped
-  // row is listed either way — this is a badge, never a filter.
-  function axisOnFor(keys, key) {
-    var catOf = {}, count = {};
-    (keys || []).forEach(function (k) {
-      k = String(k || '');
-      if (!k || catOf[k]) return;
-      var core = null;
-      try { core = (typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(k) : null; } catch (e) { core = null; }
-      var c = core && core.key ? String(core.key) : 'issue:' + k;
-      catOf[k] = c; count[c] = (count[c] || 0) + 1;
-    });
-    var top = 0;
-    for (var c in count) if (count[c] > top) top = count[c];
-    var mine = catOf[String(key)];
-    return !!mine && count[mine] === top;
-  }
+  // No row is badged as inside or outside the bill's main category (owner's call,
+  // Dec 14, 2026): every mapped row is listed the same way.
   function rowOf(it, key) {
     if (!it || !key) return null;
-    var ok = Array.isArray(it.onAxisIssueKeys) ? it.onAxisIssueKeys : null;
-    var keys = (Array.isArray(it.issueKeys) ? it.issueKeys : []).slice();
-    if (keys.indexOf(key) < 0) keys.push(key);
-    var subject = ok ? ok.indexOf(key) > -1 : axisOnFor(keys, key);
     var lr = it.lastRoll && (it.lastRoll.voteDate || it.lastRoll.chamber) ? it.lastRoll : null;
     return {
       id: (it.id != null) ? it.id : null,
@@ -289,7 +255,6 @@
       // The measure's official address OFF this site, for the one row whose door
       // cannot be /b/ — a row with no printed number. http(s) only.
       url: sourceUrlOf(it),
-      subject: !!subject,
       rolls: (typeof it.rollcallCount === 'number') ? it.rollcallCount : 0,
       roll: lr ? {
         chamber: lr.chamber || '',
@@ -341,15 +306,12 @@
     return out;
   }
 
-  // ON-AXIS FIRST, THEN NEWEST ROLL. The lane is the sort's first key because it
-  // is the only thing on the row that says how much of the act this issue WAS;
-  // the roll date is second because among acts of the same standing, the reader
-  // wants the last thing that happened. A row with no roll sorts last inside its
-  // own lane and is NOT dropped — an unvoted mapped act is a fact about the
-  // archive, and hiding it would make the list agree with the roll count.
+  // NEWEST ROLL FIRST. No row is ranked by how much of the act this issue was:
+  // every mapped bill counts the same. A row with no roll sorts last and is NOT
+  // dropped — an unvoted mapped act is a fact about the archive, and hiding it
+  // would make the list agree with the roll count.
   function sortRows(rows) {
     return (rows || []).slice().sort(function (a, b) {
-      if (a.subject !== b.subject) return a.subject ? -1 : 1;
       var da = (a.roll && a.roll.date) ? String(a.roll.date) : '';
       var db = (b.roll && b.roll.date) ? String(b.roll.date) : '';
       if (da !== db) return da < db ? 1 : -1;
@@ -418,14 +380,14 @@
   function rowHtml(r) {
     var href = rowHref(r, r && r.key);
     var away = /^https?:/i.test(href);
-    return '<li class="pdxip-row" data-pdxip-lane="' + (r.subject ? 'on' : 'off') + '">' +
+    return '<li class="pdxip-row">' +
       '<a class="pdxip-open" href="' + escAttr(href) + '"' +
         (r.number ? ' data-pdxip-bill="' + escAttr(r.number) + '"' +
           ' data-pdxip-sitting="' + escAttr(r.sitting) + '"' : '') +
         (away ? ' target="_blank" rel="noopener"' : '') +
         (r.id != null ? ' data-pdxip-id="' + escAttr(r.id) + '"' : '') +
         ' aria-label="' + escAttr((r.number ? billLine(r.number, r.title) : r.title) + '. ' +
-          cap(r.subject ? SUBJECT : RODE) + '. ' + cap(rollLine(r)) + '. ' +
+          cap(rollLine(r)) + '. ' +
           (r.number ? 'Open this bill.' : away ? 'Open the official record.' : 'Open the issue file.')) + '">' +
         '<span class="pdxip-num">' + esc(r.number) + '</span>' +
         '<span class="pdxip-ttl">' + esc(r.number ? billTitle(r.number, r.title) : r.title) + '</span>' +
@@ -434,8 +396,6 @@
         // used to sit in their own grid cell at fine-print size, which is what made
         // the whole list read as one block.
         '<span class="pdxip-sub">' +
-          '<span class="pdxip-lane-t" data-pdx-axis="' + (r.subject ? 'on' : 'off') + '" title="' +
-            escAttr(AXIS_TIP[r.subject ? 'on' : 'off']) + '">' + esc(r.subject ? SUBJECT : RODE) + '</span>' +
           '<span class="pdxip-meta">' + esc(rollLine(r)) + '</span>' +
         '</span>' +
         '<span class="pdxip-go" aria-hidden="true">›</span>' +
@@ -1239,39 +1199,6 @@
       // Under it, on one wrapping strip: the lane, then the roll line.
       '.pdxip-sub{grid-column:1/span 2;display:flex;flex-wrap:wrap;align-items:center;gap:0.3rem 0.5rem;',
         'margin-top:0.15rem;}',
-      // A REAL BADGE, NOT FINE PRINT. Whether this issue is on-axis for an act or
-      // off-axis inside something larger is the single most load-bearing fact in the
-      // row, and it was set in 0.58rem muted uppercase - smaller than the roll line
-      // it sat above. It is a pill now, and it is the one thing in the row that
-      // changes shape between the two lanes.
-      '.pdxip-lane-t{display:inline-flex;align-items:center;font-family:\'Barlow Condensed\',sans-serif;',
-        'font-weight:700;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;line-height:1.3;',
-        'padding:0.14rem 0.45rem;border-radius:9999px;border:1px solid rgba(159,180,212,0.3);',
-        'color:#cbd9ee;background:rgba(127,180,255,0.07);white-space:nowrap;}',
-      // One step heavier than the fine print beneath the title, which is what it
-      // was indistinguishable from: chamber, date and the Yea-Nay are the facts a
-      // reader scans a list of measures for.
-      '.pdxip-meta{font-family:\'Barlow Condensed\',sans-serif;font-weight:600;font-size:0.84rem;',
-        'letter-spacing:0.015em;line-height:1.3;color:#cfe0f7;}',
-      // ── ON-AXIS VS OFF-AXIS, AS A SHAPE ───────────────────────────────────────
-      // The issue's own colour at low alpha on the left edge of a row this issue is
-      // on-axis for. Off-axis rows keep the flat card - dimmer, thinner edge, no wash -
-      // and are neither hidden nor folded away: a rider is still a mapping on file
-      // and the list still prints every one of them.
-      //   `--pdx-ic` arrives by inheritance from the section, so a boot without the
-      // colour table falls back to the neutral rule underneath rather than to no
-      // border at all, and a browser without color-mix drops only the wash.
-      '.pdxip-row[data-pdxip-lane="on"]{',
-        'border-left:3px solid color-mix(in srgb,var(--pdx-ic,#9fb4d4) 55%,transparent);',
-        'background:linear-gradient(90deg,color-mix(in srgb,var(--pdx-ic,#9fb4d4) 11%,transparent),',
-        'rgba(127,180,255,0.05) 40%);}',
-      '.pdxip-row[data-pdxip-lane="on"] .pdxip-lane-t{color:#eef4ff;',
-        'border-color:color-mix(in srgb,var(--pdx-ic,#9fb4d4) 55%,transparent);',
-        'background:color-mix(in srgb,var(--pdx-ic,#9fb4d4) 20%,transparent);}',
-      '.pdxip-row[data-pdxip-lane="off"]{background:rgba(127,180,255,0.025);',
-        'border-color:rgba(159,180,212,0.13);}',
-      '.pdxip-row[data-pdxip-lane="off"] .pdxip-lane-t{color:#9fb4d4;background:none;',
-        'border-color:rgba(159,180,212,0.24);}',
       '.pdxip-note{margin:0.6rem 0 0;font-size:0.72rem;line-height:1.5;color:#7596c0;}',
       // The held-back tally sits under a rule so it reads as a note ABOUT the
       // block rather than as another row in it.
@@ -1329,7 +1256,7 @@
     reads: reads, readRows: readRows,
     load: load,
     // The copy, as data.
-    EMPTY: EMPTY, SUBJECT: SUBJECT, RODE: RODE, BUCKETS: BUCKETS,
+    EMPTY: EMPTY, BUCKETS: BUCKETS,
     PKG_NOTE: PKG_NOTE, TOPIC_NOTES: TOPIC_NOTES, PEOPLE_TITLE: PEOPLE_TITLE, PEOPLE_WALL: PEOPLE_WALL,
     NO_PEOPLE: NO_PEOPLE, NO_READS: NO_READS, NO_FORMAL: NO_FORMAL, LANE_WARM: LANE_WARM
   };

@@ -2697,7 +2697,7 @@
       '.pdxlg-chip{font-size:0.58rem;padding:0.08rem 0.3rem;border-radius:999px;' +
         'border:1px solid rgba(255,255,255,0.14);color:#9fb4d4;white-space:nowrap;}' +
       '.pdxlg-chip-p{color:#cfe0f8;border-color:rgba(159,219,255,0.4);}' +
-      '.pdxlg-chip-off{border-style:dashed;}.pdxlg-ax{opacity:0.8;font-style:italic;}' +
+      '' +
       // The curator's coding notes, inside the scoring disclosure and labelled
       // as method — never under a vote.
       '.pdxlg-meth{margin-top:0.6rem;padding-top:0.45rem;border-top:1px dashed rgba(255,255,255,0.1);}' +
@@ -4093,27 +4093,6 @@
         ' from ' + LT('omnibus', 'multi-issue bills') + '</span>';
     } catch (e) { return ''; }
   }
-  // ── AND WHETHER THE POLICY WAS DRIVING THE BILL ─────────────────────────────
-  // The chip beside the one above, and the distinction between them is the whole
-  // point. 🧩 says this verdict shares roll calls with other issues — true of a
-  // great deal of ordinary legislating, and by itself no criticism of anything.
-  // 🚂 says something narrower and rarer: that on THIS issue the formal signal is
-  // mostly or wholly provisions carried inside larger measures, so there was no
-  // clean up-or-down vote to point at. Most multi-issue rows get 🧩 and not 🚂;
-  // the ones that get both are the ones worth reading twice.
-  //   The sentence is the index row's own — _vehLineAt reads it off _fpiRows — so
-  // the chip here and the line there can never word the same record differently.
-  function _orVehChip(pid, issueKey) {
-    try {
-      var got = _vehLineAt(pid, issueKey);
-      if (!got || !got.line) return '';
-      return '<span class="pdxor-vehchip" title="' + escAttr(got.note) + '"' +
-        ' data-pdxor-vehicle="' + escAttr((got.v && got.v.sole) || 'multiple') + '"' +
-        ' aria-label="' + escAttr(got.line + '. ' + got.note) + '">' +
-        '\uD83D\uDE82 ' + esc(got.line) + '</span>';
-    } catch (e) { return ''; }
-  }
-
   // ═══════════════════════════════════════════════════════════════════════════
   // SAY-VS-DO PROOF ON A STANCE ROW
   // ═══════════════════════════════════════════════════════════════════════════
@@ -7285,9 +7264,6 @@
   // it; the second half is what makes it a disclosure instead. Appended, never
   // substituted: the scored sentence keeps its place and its meaning, no tier is
   // stated here, and no number on this slot moves.
-  var _ST_REC_NOTE_PKG = 'The formal acts behind this reached the issue inside measures ' +
-    'that were mainly about something else, rather than as votes on the issue itself — ' +
-    'they are counted in full either way.';
   // THE SAME SENTENCE, IN THE LANE'S OWN COUNTABLE. The engine publishes one note
   // and it says "votes on file"; on the executive lane the countable is actions and
   // nothing else about the sentence changes. Fails safe by construction — if the
@@ -7334,12 +7310,11 @@
       var idx = { issueKey: r.key, token: 'record_exec', lead: null,
                   characterised: false, counted: false,
                   judged: 0, advances: 0, opposes: 0, advanceScore: 0, opposeScore: 0,
-                  onAxis: 0, total: 0, suppressed: null, clause: '', summary: '', label: '' };
+                  total: 0, suppressed: null, clause: '', summary: '', label: '' };
       for (var i = 0; i < acts.length; i++) {
         var a = acts[i];
         if (!a || (a.direction !== 'advances' && a.direction !== 'opposes')) continue;
         idx.total++; idx.judged++;
-        if (a.onAxis) idx.onAxis++;
         // Unweighted on purpose: an executive action has no mapping weight and no
         // procedural discount to apply, so every act counts once and the two
         // scores are the two counts. Nothing reads them as a magnitude.
@@ -7444,11 +7419,6 @@
       out.early = !!t.early; out.note = _stRecNote(r, t);
         out.strengthTag = t.strengthTag || '';
       out.says = t.says || null;
-      // THE ARRIVAL, UNDER ITS OWN NAME. Carried across so a surface that wants to
-      // place the package line itself — a caption, a footnote, a tooltip — does not
-      // have to re-derive it from the note it is already printing. Read-only on both
-      // counts: nothing below branches on either field, and neither one is a gate.
-      out.packageOnly = !!t.packageOnly; out.packageNote = t.packageNote || '';
     }
     // DEPTH IS THE INVENTORY, always — the number of formal items this row holds,
     // which is the number its dossier lists and the number _stResult prints. The
@@ -7497,9 +7467,7 @@
       out.pct = res.pct; out.metric = res.metric;
       out.label = res.label || (r.verdict && r.verdict.label) || '';
       out.color = res.color || '';
-      out.note = (t && t.packageOnly)
-        ? (_ST_REC_NOTE_SCORED + ' ' + _ST_REC_NOTE_PKG)
-        : _ST_REC_NOTE_SCORED;
+      out.note = _ST_REC_NOTE_SCORED;
       return out;
     }
     // ── direction ───────────────────────────────────────────────────────────
@@ -8276,23 +8244,6 @@
     return '<div class="pdxst-lead" data-pdxst-says="' + escAttr((d.says && d.says.key) || 'onfile') + '"' +
       ' role="img" aria-label="' + escAttr(say) + '" title="' + escAttr(say) + '">' + body + '</div>';
   }
-  // THE LINE DIRECTLY UNDER THE LEAD, and directly under it on purpose. The lead
-  // says what the record did; this says what the record was ATTACHED TO, which is
-  // the sentence a reader needs before they decide how deliberate the lead looks.
-  // It does not modify the lead, contradict it, or soften its word — the direction
-  // above stands exactly as it stood, and the counts beside it are the same counts.
-  // Rows whose record is ordinary votes render nothing here at all.
-  function _stVehHtml(r) {
-    if (!r || !r.pid || !r.key) return '';
-    var got;
-    try { got = _vehLineAt(r.pid, r.key); } catch (e) { return ''; }
-    if (!got || !got.line) return '';
-    return '<div class="pdxst-veh" role="note" title="' + escAttr(got.note) + '"' +
-      ' data-pdxst-vehicle="' + escAttr((got.v && got.v.sole) || 'multiple') + '"' +
-      ' aria-label="' + escAttr(got.line + '. ' + got.note) + '">' +
-      '<span aria-hidden="true">\uD83D\uDE82</span> ' + esc(got.line) + '</div>';
-  }
-
   // The result line: the number, what it is a percentage OF, and the outcome word.
   function _stResultHtml(r, res) {
     var n = _stNoun(r);
@@ -9809,16 +9760,7 @@
       // a provision inside H.R. 1319" under a row we have no side for at all
       // would be this feature over-claiming on exactly the population it has
       // least to say about.
-      //   THE GATE IS NO LONGER A PACKAGE FILTER, and that is the point. It used
-      // to swallow the disclosure on every row the primary lock had refused —
-      // which was disproportionately the package-borne rows, the exact population
-      // the sentence exists for. Now that a judged row always reads (see the third
-      // rung above), 994 rows across the shipped corpus carry the vehicle tag,
-      // 702 of them "nothing but". Those are findings with a disclosure beside
-      // them, which is what this field was for.
-      vehicle: t ? vehicleRead(r.pid, r.key) : null,
-      // THE ACT MIX. Presentation only, on exactly the same terms as the vehicle
-      // line above it, and for the same reason: it is a sentence about WHAT this
+      // THE ACT MIX. Presentation only, and for this reason: it is a sentence about WHAT this
       // row's formal signal is made of, not a quantity anything sorts, filters,
       // gates or scores by. The tier was already decided — by the act layer in
       // stance-helpers.js, which is the only thing that weighs these acts — and
@@ -9950,17 +9892,7 @@
       counts: x.counts || '', judged: x.judged || 0, held: x.held || 0,
       single: !!x.single, noun: x.noun,
       lead: lead, tag: _BL_TAG, notInDm: _BL_NOT_DM, note: _BL_NOTE,
-      // THE VEHICLE, CARRIED NOT RE-DERIVED. A baseline read off a record made of
-      // riders must be able to say so wherever it is printed — the tree, the
-      // alignment breakdown, the race sheet — without each of those surfaces
-      // learning the detection. Empty strings on an ordinary row, so a surface can
-      // print `vehicleLine` unconditionally and get nothing when there is nothing.
-      vehicle: x.vehicle || null,
-      vehicleLine: _vehLine(x.vehicle, x.tone),
-      vehicleShort: _vehShort(x.vehicle),
-      vehicleNote: _vehNote(x.vehicle),
-      // THE ACT MIX, CARRIED NOT RE-DERIVED, on exactly the terms the vehicle
-      // line above it is carried on. A baseline read off fourteen co-sponsorships
+      // THE ACT MIX, CARRIED NOT RE-DERIVED. A baseline read off fourteen co-sponsorships
       // and no roll call is a weaker thing than a baseline read off fourteen
       // votes, and it already SAYS so — the tier was capped at "Mostly" upstream
       // and the countable already reads "formal acts". This carries the third
@@ -10109,7 +10041,7 @@
     record: 'What the member did',
     menu: 'What the floor offered to vote on'
   };
-  var _MENU_ORDER = ['no_vehicle', 'provision_only', 'procedural_gate'];
+  var _MENU_ORDER = ['no_vehicle', 'procedural_gate'];
   var _MENU = {
     // "No clean vehicle reached the floor" — the empty case. Reserved: nothing
     // ships this yet, because knowing it requires chamber-level data we do not
@@ -10120,16 +10052,6 @@
       note: 'No standalone measure on this issue came up for a recorded vote in this ' +
         'chamber during the period we hold. An empty lane here is a fact about the ' +
         'calendar rather than about the member, and no direction is read from it.'
-    },
-    // "Only tested as a provision inside larger packages" — the case the stowaway
-    // detector already sees, and the only one with live data behind it today.
-    provision_only: {
-      key: 'provision_only',
-      lb: 'Only tested as a provision inside larger packages',
-      note: 'The only chances on file to act on this issue arrived folded inside larger ' +
-        'measures rather than as a vote on the issue itself. Those measures are real, ' +
-        'dated and in the dossier — but a package is not a position on everything ' +
-        'inside it, so no direction is claimed from one.'
     },
     // "Procedural gate rather than a policy vote" — the case the procedural tally
     // already sees: the chance that existed was floor machinery, not the thing.
@@ -10183,159 +10105,29 @@
       lane: _MENU_LANES.menu
     };
   }
-  // THE VEHICLE'S FAMILY, IN WORDS, where the light classifier recognised one.
-  // "inside H.R. 7148" is a bill number; "inside H.R. 7148, an omnibus
-  // appropriations act" is the reason there may have been nowhere else to put it.
-  // '' when nothing on the fixed list matched, because an unrecognised measure is
-  // an unrecognised measure and guessing at its family would be inventing data.
-  function _menuVehicleKinds(v) {
-    if (!v || !v.classes || !v.classes.length) return '';
-    var all = window._PDX_RD_VEHICLE_CLASSES || [];
-    var words = [];
-    v.classes.forEach(function (k) {
-      for (var i = 0; i < all.length; i++) {
-        if (all[i].key === k) { words.push(all[i].label); return; }
-      }
-    });
-    if (!words.length) return '';
-    if (words.length === 1) return words[0];
-    if (words.length === 2) return words[0] + ' and ' + words[1];
-    return words.slice(0, -1).join(', ') + ' and ' + words[words.length - 1];
-  }
-  // …and the sentence that carries it, so two surfaces cannot phrase the same fact
-  // two different ways. "That is a reconciliation act" is only true when every
-  // named vehicle is one; where four measures between them produced one recognised
-  // family, the honest verb is "include". '' when nothing was recognised.
-  function _menuKindSay(v) {
-    var kinds = _menuVehicleKinds(v);
-    if (!kinds) return '';
-    var named = (v && v.vehicles) ? v.vehicles.length : 0;
-    var fams = (v && v.classes) ? v.classes.length : 0;
-    return (named <= 1 || named === fams)
-      ? (' That is ' + kinds + '.')
-      : (' Those include ' + kinds + '.');
-  }
-
-  var _VEH_TAG = 'Rode inside a package';
-  var _VEH_NOTE = 'This issue\u2019s formal record here is made of provisions carried inside ' +
-    'larger measures rather than votes on the issue itself. The votes are real and are ' +
-    'listed in full \u2014 what they were votes ON was the package.';
-  // The face line, and the reason it is a function rather than a string: it names
-  // the vehicle where there is exactly one to name, and stays general where the
-  // policy rode several. `dir` is the row's own direction word if it has one, so the
-  // sentence matches the chip above it instead of arguing with it.
-  //   'support' -> "Advanced as a provision inside H.R. 7148, not as a standalone vote"
-  //   'oppose'  -> "Opposed as a provision inside H.R. 7148, not as a standalone vote"
-  //   null      -> "Carried as provisions inside larger measures, not as standalone votes"
-  // `tone` is the ROW's tone, taken from the row — this sentence never decides a
-  // direction of its own, and on a split or unread row it stays neutral.
-  function _vehLine(v, tone) {
-    if (!v || !v.stowaway) return '';
-    var verb = (tone === 'support') ? 'Advanced' : (tone === 'oppose') ? 'Opposed' : 'Carried';
-    var one = v.provision === 1;
-    var noun = one ? 'a provision' : 'provisions';
-    var tail = one ? ', not as a standalone vote' : ', not as standalone votes';
-    return verb + ' as ' + noun + ' ' + _vehWhere(v) + tail;
-  }
-  // NAME THE BILL WHERE NAMING IT FITS. "a larger measure" is a shape; "H.R. 7148"
-  // is something a reader can go and look up, and the brief asks for the name. Two
-  // fit on a row; beyond that the line stops being readable, so the count leads and
-  // the full list stays one hover (and one accessible name) away in _vehNote.
-  function _vehWhere(v) {
-    var n = v.vehicles.length;
-    if (n === 1) return 'inside ' + v.vehicles[0];
-    if (n === 2) return 'inside ' + v.vehicles[0] + ' and ' + v.vehicles[1];
-    return 'inside ' + n + ' larger measures';
-  }
-  // The same fact at chip length, for a slot that cannot hold a sentence.
-  function _vehShort(v) {
-    if (!v || !v.stowaway) return '';
-    return v.sole ? ('Inside ' + v.sole) : 'Inside larger measures';
-  }
-  // The full disclosure, for a title and an accessible name. Names the vehicles it
-  // can name, because "a larger measure" is not checkable and a bill number is.
-  function _vehNote(v) {
-    if (!v || !v.stowaway) return '';
-    var lead = v.only
-      ? 'Every mapped instrument on this issue was a larger measure carrying it as a provision.'
-      : (v.provision + ' of ' + v.total + ' mapped instruments on this issue carried it as a provision ' +
-         'inside a larger measure.');
-    var named = v.vehicles.length
-      ? (' The ' + (v.vehicles.length === 1 ? 'vehicle was ' : 'vehicles were ') + v.vehicles.join(', ') + '.')
-      : '';
-    // …and its family, where the light classifier recognised one. A must-pass
-    // measure is context for why a policy travelled the way it did; an
-    // unrecognised bill gets no guess.
-    named += _menuKindSay(v);
-    return lead + named + ' ' + _VEH_NOTE;
-  }
-  // MEMOIZED per (pid, issue) per epoch, on the same counter every other derived
-  // read here uses. The underlying tally walks the member's whole record once per
-  // issue and a profile asks for it once per row.
-  var _vehCache = {}, _vehEpoch = 0;
-  function vehicleRead(pid, issueKey) {
-    if (!pid || !issueKey) return null;
-    var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
-    if (_vehEpoch !== ep) { _vehCache = {}; _vehEpoch = ep; }
-    var k = norm(pid) + '||' + issueKey;
-    if (Object.prototype.hasOwnProperty.call(_vehCache, k)) return _vehCache[k];
-    var v = null;
-    try {
-      if (typeof window._pdxRecordVehicleStats === 'function') {
-        v = window._pdxRecordVehicleStats(pid, issueKey) || null;
-      }
-    } catch (e) { v = null; }
-    _vehCache[k] = v;
-    return v;
-  }
-  // True only when the row should WEAR it. Every caller below gates on this rather
-  // than on the raw counts, so "when does this show" is one decision in one place.
-  function vehicleStowaway(pid, issueKey) {
-    var v = vehicleRead(pid, issueKey);
-    return !!(v && v.stowaway);
-  }
-
   // ── THE MENU, BESIDE THE RECORD ─────────────────────────────────────────────
-  // What a thin formal record MEANS depends partly on what there was to vote on,
-  // and the issue dossier has never said anything at all about that half. It shows
-  // the member's file and stops, so a lane holding two package votes reads as a
-  // member who barely engaged, when what the file may actually record is an issue
-  // that only ever came up folded inside something else.
-  //
-  // This reads the two things already on hand and turns whichever one the data
-  // genuinely supports into one short phrase from the locked vocabulary:
-  //
-  //   · the stowaway tally (_recordVehicleStats, via vehicleRead) — was every
-  //     mapped instrument on this issue a provision inside a larger measure?
-  //   · the direction index's procedural count — was every judged act on file
-  //     floor machinery rather than a vote on the substance?
+  // What a thin formal record MEANS depends partly on what there was to vote on.
+  // This reads the direction index's procedural count — was every judged act on
+  // file floor machinery rather than a vote on the substance? — and turns it into
+  // one short phrase from the locked vocabulary. No package, rider or
+  // main-category label is read or printed here (owner's call, Dec 14, 2026):
+  // a vote on a bill is a vote on everything in it.
   //
   // WHAT IT DELIBERATELY WILL NOT SAY. _MENU.no_vehicle — "No clean vehicle
   // reached the floor" — is a claim about the whole chamber's calendar, and
-  // nothing here counts the chamber. One member's empty lane is not evidence for
-  // it. It stays reserved and unwired, and silence is the honest output when the
-  // only thing on hand is that this member's file is thin.
+  // nothing here counts the chamber, so it stays reserved and unwired.
   //
-  // AND WHY "Only" IS NOT USED LOOSELY. The locked phrase says "Only tested as a
-  // provision", so it prints only where v.only is true — every mapped instrument
-  // on the issue was a package. Where packages merely dominated, the phrase falls
-  // back to the vehicle wording already shipped on the rows (_VEH_TAG) and the
-  // counts underneath say exactly how far the claim goes.
-  //
-  // The subject of every sentence here is the measure or the floor. Never the
-  // member, never a party, never anyone's scheduling power — _menuScan is run over
-  // the assembled output by scripts/test-menu-context.mjs with the same banned
-  // list the copy was written against.
+  // The subject of every sentence here is the floor. Never the member, never a
+  // party, never anyone's scheduling power — _menuScan is run over the assembled
+  // output by scripts/test-menu-context.mjs with the same banned list the copy was
+  // written against.
   var _MENU_CTX_ICO = '📋';
   function _menuContext(pid, issueKey, opts) {
     if (!pid || !issueKey) return null;
     var o = opts || {};
-    // The exec lane is out of scope for the same reason _rdSlot skips it: "carried
-    // as a provision inside a larger measure" is a legislative-vehicle idea, and an
-    // executive order has no vehicle to ride.
+    // The executive lane has no floor to describe.
     if ((o.lane || '') === 'exec') return null;
-    var v = null, idx = null;
-    try { v = vehicleRead(pid, issueKey); } catch (e) { v = null; }
+    var idx = null;
     try {
       if (typeof window._pdxRecordDirection === 'function') {
         idx = window._pdxRecordDirection(pid, issueKey, {
@@ -10344,34 +10136,9 @@
         });
       }
     } catch (e) { idx = null; }
-    var kinds = _menuVehicleKinds(v);
-    var kindSay = _menuKindSay(v);
-
-    // ① Every mapped instrument was a package. The strongest thing this data
-    //    supports, and the one case the locked "Only tested…" phrase fits exactly.
-    if (v && v.stowaway && v.only) {
-      var say = _menuSay('provision_only');
-      // Names the vehicles while there are few enough to name, the same way the
-      // row's own sentence does; past two, "inside 8 larger measures" beside a
-      // count of 8 instruments reads like a coincidence, so the shape is stated
-      // instead and the full list stays one line down in the note.
-      var nveh = (v.vehicles && v.vehicles.length) || 0;
-      var subj = (v.total === 1)
-        ? 'The one mapped instrument on this issue arrived '
-        : 'All ' + v.total + ' mapped instruments on this issue arrived ';
-      var facts = !nveh
-        ? 'Every mapped instrument on this issue arrived inside a larger measure.'
-        : (nveh > 2)
-          ? subj + 'inside a larger measure, across ' + nveh + ' of them.'
-          : subj + _vehWhere(v) + '.';
-      return {
-        state: 'provision_only', menu: 'provision_only', lb: say.lb,
-        facts: facts + kindSay, note: say.note, kinds: kinds, v: v
-      };
-    }
-    // ② Everything on file was floor machinery. Read from the same comparison the
-    //    formal pattern's own `procedural_only` refusal uses, so the dossier and
-    //    the refusal ledger cannot describe the same lane two different ways.
+    // Everything on file was floor machinery. Read from the same comparison the
+    // formal pattern's own procedural_only refusal uses, so the dossier and the
+    // refusal ledger cannot describe the same lane two different ways.
     if (idx && (idx.judged || 0) > 0 && (idx.procedural || 0) >= (idx.judged || 0)) {
       var sayP = _menuSay('procedural_gate');
       return {
@@ -10379,16 +10146,7 @@
         facts: (idx.judged === 1)
           ? 'The one judged act on this issue was procedural.'
           : 'All ' + idx.judged + ' judged acts on this issue were procedural.',
-        note: sayP.note, kinds: kinds, v: v
-      };
-    }
-    // ③ Packages dominated but did not exhaust the file. `menu: null` because no
-    //    locked phrase is being asserted — this is the shipped row vocabulary
-    //    saying the smaller, checkable thing.
-    if (v && v.stowaway) {
-      return {
-        state: 'provision_mostly', menu: null, lb: _VEH_TAG,
-        facts: '', note: _vehNote(v) + ' ' + _MENU_WALL, kinds: kinds, v: v
+        note: sayP.note
       };
     }
     return null;
@@ -10405,7 +10163,6 @@
     // The package wording ("Only tested as a provision inside larger packages", and
     // "Rode inside a package") is no longer printed (owner's call, Dec 2026). The
     // procedural-gate wording and the read itself are unchanged.
-    if (c.state === 'provision_only' || c.state === 'provision_mostly') return '';
     var o = opts || {};
     var body = (c.facts ? c.facts + ' ' : '') + c.note;
     if (o.mode === 'flat') {
@@ -10420,202 +10177,6 @@
       '<div class="pdxgap-omni-b">' + esc(body) + '</div>' +
     '</details>';
   }
-  // THE ROW'S OWN SENTENCE, ADDRESSED BY KEY. Surfaces that hold a (pid, issue)
-  // rather than an index row — the Official Record list, a stance row — need the
-  // same wording the index prints, including its direction word, and must not
-  // compose a second one. So this reads the index once per politician per epoch
-  // and hands back what that row already says. Empty object when there is nothing
-  // to disclose, so every caller can print unconditionally.
-  var _vehLines = {}, _vehLinesEpoch = 0, _VEH_NONE = { line: '', short: '', note: '', v: null };
-  function _vehLineAt(pid, issueKey) {
-    if (!pid || !issueKey) return _VEH_NONE;
-    var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
-    if (_vehLinesEpoch !== ep) { _vehLines = {}; _vehLinesEpoch = ep; }
-    var mk = norm(pid) + '||' + execTermScope().key;
-    var m = _vehLines[mk];
-    if (!m) {
-      m = {};
-      try {
-        (_fpiRows(pid) || []).forEach(function (x) {
-          if (!x || !x.vehicle || !x.vehicle.stowaway) return;
-          m[x.key] = {
-            line: _vehLine(x.vehicle, x.tone),
-            short: _vehShort(x.vehicle),
-            note: _vehNote(x.vehicle),
-            v: x.vehicle
-          };
-        });
-      } catch (e) { m = {}; }
-      _vehLines[mk] = m;
-    }
-    return m[issueKey] || _VEH_NONE;
-  }
-
-  // ── 🚂 THE SAME DISCLOSURE, ASKED OF THE WHOLE PROFILE ──────────────────────
-  // The row tag answers "did THIS issue's formal signal ride inside something
-  // bigger". A reader who has met that tag three or four times down one list asks
-  // the obvious next question — "overall, how much of this person's record was
-  // package-borne?" — and until now had to count the 🚂 lines themselves.
-  //
-  // NOTHING NEW IS DETECTED HERE. This counts rows that already wear the tag. The
-  // numerator is `x.vehicle.stowaway`, which is _recordVehicleStats' own decision
-  // behind its own threshold; the denominator is `x.read`, which is the pattern
-  // engine's own decision about whether it would name a direction at all. If a
-  // future change moves either of those, this moves with it and cannot drift from
-  // what the rows below it say, because it is literally reading them.
-  //
-  // WHY THE DENOMINATOR IS `read` AND NOT `all`. The claim is about how a formal
-  // POSITION travelled, and an issue the engine refused to read has no position to
-  // have travelled anywhere — the vehicle field is null on exactly those rows for
-  // exactly that reason (see the gate over `vehicle:` in _fpiRows). Dividing into
-  // the whole index instead would put every executive action, every balance key
-  // and every "no side taken" row in the denominator, which would make the number
-  // smaller on every profile and mean nothing on any of them.
-  //
-  // WHAT IT MAY NOT BECOME. Not a score, not a grade, not a verdict, and not a
-  // percentage — the brief asks for counts and named bills, and a percentage is
-  // the exact shape that invites a league table. Nothing here is comparative,
-  // nothing is coloured by size, and no threshold turns a count into a word like
-  // "high". A vote cast on a package is a vote the member cast: this sentence sits
-  // beside the record and the per-row tags, never in place of them, and it changes
-  // no tier, no count, no confidence and nothing in Direction Match.
-  //
-  // AND IT STAYS QUIET WHERE IT WOULD BE OVER-READ. Three walls, all of them
-  // about honesty rather than tidiness — see _VRU_MIN_READ / _VRU_MIN_ISSUES and
-  // the `none` case below.
-  // TEN, AND THE REASON IS NOT ROUNDNESS. "3 of 6" is arithmetic about a sample
-  // printed in the grammar of a fact about a person, and a reader cannot un-see a
-  // ratio once it has been shown to them. Below ten readable issues the per-row
-  // tags are the honest carrier of this information — there are few enough of them
-  // to count by eye — and the aggregate adds a denominator without adding a fact.
-  var _VRU_MIN_READ = 10;
-  // TWO, BECAUSE ONE IS A ROW. See the `one_issue` silence below.
-  var _VRU_MIN_ISSUES = 2;
-  var _VRU_NAME_CAP = 3;
-  // The tail sentence, and the reason it is not optional: a bare "7 of 31" is a
-  // statistic, and a statistic with no frame is read as a mark out of ten.
-  var _VRU_WALL = 'This describes how the record traveled, not how good it is. ' +
-    'The votes are real, they are counted in full above, and each of these issues ' +
-    'carries the same note on its own row. Which measures carry which policy is ' +
-    'set by what reaches the floor, not by the member.';
-  var _vruCache = {}, _vruEpoch = 0;
-  function vehicleRollup(pid) {
-    if (!pid) return null;
-    var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
-    if (_vruEpoch !== ep) { _vruCache = {}; _vruEpoch = ep; }
-    var ck = norm(pid) + '||' + execTermScope().key;
-    if (Object.prototype.hasOwnProperty.call(_vruCache, ck)) return _vruCache[ck];
-    var rows = [];
-    try { rows = _fpiRows(pid) || []; } catch (e) { rows = []; }
-    var read = 0, marked = [], every = 0, byVeh = {}, order = [];
-    rows.forEach(function (x) {
-      if (!x || !x.read) return;
-      read++;
-      if (!(x.vehicle && x.vehicle.stowaway)) return;
-      marked.push(x);
-      // `only` is the exact case, not the majority one: every mapped instrument on
-      // that issue was a package. It is reported as a subset of the same rows
-      // rather than as a second, competing figure.
-      if (x.vehicle.only) every++;
-      (x.vehicle.vehicles || []).forEach(function (name) {
-        if (!name) return;
-        if (!Object.prototype.hasOwnProperty.call(byVeh, name)) { byVeh[name] = 0; order.push(name); }
-        byVeh[name]++;
-      });
-    });
-    // Most-carrying first, then alphabetically so the order is stable across
-    // renders and across members — not "most important", which is not a fact we
-    // hold. The count beside each name is ISSUES it carried for this member, which
-    // is the only sense in which one vehicle here is bigger than another.
-    order.sort(function (a, b) { return (byVeh[b] - byVeh[a]) || (a < b ? -1 : 1); });
-    var out = {
-      pid: pid, read: read, issues: marked.length, every: every,
-      keys: marked.map(function (x) { return x.key; }),
-      labels: marked.map(function (x) { return x.label; }),
-      vehicles: order.map(function (n) { return { name: n, issues: byVeh[n] }; }),
-      enough: false, quiet: ''
-    };
-    // ── THE THREE SILENCES ────────────────────────────────────────────────────
-    //   none        Nothing rode. Saying "0 of 31" would be a clean bill of health
-    //               in the shape of a statistic, and a clean bill of health is a
-    //               grade — the one thing this must not be. The per-row tags are
-    //               already the ground truth for "did this one ride"; their
-    //               absence is the answer, and it does not need announcing.
-    //   thin_file   Too few readable issues for a ratio to characterise anyone.
-    //               See the note over _VRU_MIN_READ.
-    //   one_issue   One marked issue is a ROW, and the row already says it. A
-    //               roll-up over a single item is the same sentence twice, the
-    //               second time with a denominator attached to make it look larger.
-    if (!marked.length) out.quiet = 'none';
-    else if (read < _VRU_MIN_READ) out.quiet = 'thin_file';
-    else if (marked.length < _VRU_MIN_ISSUES) out.quiet = 'one_issue';
-    else out.enough = true;
-    _vruCache[ck] = out;
-    return out;
-  }
-  // "H.R. 2617 (4 issues), H.R. 7148 (2)" — named, because a bill number is
-  // something a reader can go and check and "a larger measure" is not. Capped,
-  // because past three the line stops being readable, and the overflow is COUNTED
-  // rather than dropped silently.
-  function _vruVehicleList(v) {
-    var vs = v.vehicles || [];
-    if (!vs.length) return '';
-    var head = vs.slice(0, _VRU_NAME_CAP), more = vs.length - head.length;
-    var named = head.map(function (e) {
-      return esc(e.name) + (e.issues > 1 ? ' <span class="pdxvru-n">(' + e.issues + ' issues)</span>' : '');
-    });
-    var s = named.length === 1 ? named[0]
-      : named.slice(0, -1).join(', ') + ' and ' + named[named.length - 1];
-    return s + (more ? ' <span class="pdxvru-n">+ ' + more + ' more measure' +
-      (more === 1 ? '' : 's') + '</span>' : '');
-  }
-  // THE EXACT CASE INSIDE THE MAJORITY ONE. `only` means provision === total on
-  // that issue: not "mostly a package" but "nothing but". It is worth its own
-  // clause because it is the difference between a record that also voted on the
-  // subject directly and one that never did, and it is stated as the mechanical
-  // fact it is — no standalone instrument on file — rather than as a shortfall.
-  function _vruEveryText(v) {
-    if (!v || !v.every) return '';
-    return (v.every === v.issues ? 'On all ' + v.every + ' of them' : 'On ' + v.every + ' of those ' + v.issues) +
-      ', no standalone instrument was on file at all.';
-  }
-  // Plain-text twin of the sentence, for a title and an accessible name. Same
-  // numbers, same order, no markup.
-  function _vruText(v) {
-    if (!v || !v.enough) return '';
-    var s = v.issues + ' of ' + v.read + ' readable formal issues — the ones where the record ' +
-      'was clear enough to name a direction — were advanced or opposed primarily as provisions ' +
-      'inside larger packages.';
-    if (v.vehicles.length) {
-      s += ' The measures that carried them include ' +
-        v.vehicles.slice(0, _VRU_NAME_CAP).map(function (e) {
-          return e.name + (e.issues > 1 ? ' (' + e.issues + ' issues)' : '');
-        }).join(', ') + '.';
-    }
-    if (v.every) s += ' ' + _vruEveryText(v);
-    return s + ' ' + _VRU_WALL;
-  }
-  function vehicleRollupHtml(pid) {
-    var v = vehicleRollup(pid);
-    if (!v || !v.enough) return '';
-    ensureStyles();
-    var list = _vruVehicleList(v);
-    return '<p class="pdxvru" data-pdxvru-issues="' + v.issues + '"' +
-        ' data-pdxvru-read="' + v.read + '"' +
-        ' title="' + escAttr(_vruText(v)) + '"' +
-        ' aria-label="' + escAttr('Package-borne formal record: ' + _vruText(v)) + '">' +
-        '<span class="pdxvru-t" aria-hidden="true">🚂</span> ' +
-        '<b>' + v.issues + '</b> of ' + v.read + ' readable formal issues were advanced or ' +
-        'opposed primarily as provisions inside larger packages' +
-        (list ? ' — carried by ' + list : '') + '.' +
-        (v.every ? ' <span class="pdxvru-s">' +
-          (v.every === v.issues ? 'On all <b>' + v.every + '</b> of them'
-                                : 'On <b>' + v.every + '</b> of those ' + v.issues) +
-          ', no standalone instrument was on file at all.</span>' : '') +
-        ' <span class="pdxvru-w">' + esc(_VRU_WALL) + '</span>' +
-      '</p>';
-  }
-
   // ── 🏛 THE SHAPE OF THE RECORD, IN FOUR FACTS ───────────────────────────────
   // The index above is the LIST. This is its summary, and it exists because a
   // surface that has room for four lines cannot mount sixty rows — the profile
@@ -11641,11 +11202,6 @@
     // itself that it is not in Direction Match. Stated always wins the slot: the
     // baseline is only ever consulted when `x.stance` is empty.
     var says = x.stance ? _orStanceChip(x.pid, x.key) : _blChipHtml(x);
-    // AND WHAT IT RODE IN ON. Below the chips, full width, only on the rows where
-    // the formal signal is mostly or wholly provisions inside larger measures.
-    // A clean standalone record gets nothing here — the absence of this line is
-    // what keeps the two kinds of row distinguishable at a glance.
-    var veh = _vehLine(x.vehicle, x.tone);
     var meta = x.held > 0
       ? (x.held + ' ' + (x.held === 1 ? x.noun.one : x.noun.many) + ' on file')
       : '';
@@ -11656,7 +11212,6 @@
         ' data-pdxst-dos="' + escAttr(x.key) + '" data-pdxst-pid="' + escAttr(x.pid) + '"' +
         ' data-pdxst-origin="' + escAttr(_fpiRowId(mount, x.pid, x.key)) + '"' +
         ' data-pdxfpi-said="' + (x.said ? '1' : '0') + '"' +
-        (veh ? ' data-pdxfpi-vehicle="' + escAttr(x.vehicle.sole || 'multiple') + '"' : '') +
         (says && !x.stance ? ' data-pdxfpi-baseline="1"' : '') + '>' +
         '<button type="button" class="pdxfpi-lbl pdxst-open"' +
           ' data-pdxst-dos="' + escAttr(x.key) + '" data-pdxst-pid="' + escAttr(x.pid) + '"' +
@@ -11700,54 +11255,6 @@
   //     mapping cannot say what "advancing" this issue would even mean, so no
   //     direction is claimed from a record that may well be perfectly clear. This
   //     is the shortfall this surface owns, and it says so.
-  // ── IS THE NAMED MEASURE ACTUALLY ABOUT THIS ISSUE? ────────────────────────
-  // WHY THIS EXISTS. `idx.onAxis` counts on-axis acts that were ADMITTED, JUDGED
-  // and NOT SUPERSEDED — three filters that are right for the direction index
-  // and wrong for the sentence below it. A member whose one act on the measure
-  // that WAS about this issue was Present, or was superseded by a later vote,
-  // reads `onAxis: 0` while the dossier beside it names that measure.
-  //
-  // So the wall over that sentence is asked of the MEASURES ON FILE, not of the
-  // judged subset: does any instrument on file for this (member, issue) carry
-  // this issue inside its own dominant category (_pdxMeasureAxis)? Every mapped
-  // instrument is walked and counted in `total`; the axis decides only which of
-  // them the sentence may name. The retired leaf `isPrimary` flag is not read,
-  // no row is skipped for lacking it, and nothing here can grant a direction to
-  // anything. It can only stop one sentence from being printed.
-  //
-  // Memoised on the epoch idiom _insSpread uses, and asked only from inside the
-  // branch it guards, so a dense index pays for it once per refused row that
-  // would otherwise have printed the wrong sentence.
-  var _pmCache = {}, _pmEpoch = -1;
-  function _onAxisOnFile(pid, issueKey) {
-    var out = { any: false, count: 0, total: 0, idents: [] };
-    if (!pid || !issueKey) return out;
-    var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
-    if (_pmEpoch !== ep) { _pmCache = {}; _pmEpoch = ep; }
-    var k = norm(pid) + '||' + String(issueKey);
-    if (Object.prototype.hasOwnProperty.call(_pmCache, k)) return _pmCache[k];
-    try {
-      var VR = window.PDXVotingRecord;
-      var recs = (VR && typeof VR.memberRecords === 'function') ? VR.memberRecords(pid) : null;
-      var AX = window._pdxMeasureAxis;
-      if (Array.isArray(recs) && typeof AX === 'function') {
-        var seen = Object.create(null);
-        for (var i = 0; i < recs.length; i++) {
-          var it = recs[i], m = _dosMapping(it, issueKey);
-          if (!m) continue;
-          out.total++;
-          if (AX(it.issues).onAxis(issueKey)) {
-            out.count++;
-            var id = String((it && (it.number || it.title)) || '').trim();
-            if (id && !seen[id]) { seen[id] = 1; out.idents.push(id); }
-          }
-        }
-      }
-    } catch (e) {}
-    out.any = out.count > 0;
-    _pmCache[k] = out;
-    return out;
-  }
   // DID SOME OTHER SURFACE ALREADY PUBLISH A CHARACTERISATION FOR THIS ROW? The
   // stance tree's Record slot reads _recordDisplayTier directly (see
   // _stRecordDisplay); the refusals in this function are worded for rows where
@@ -11882,31 +11389,9 @@
       // off `x.vehicle`, which is no longer null there because the row is no longer
       // refused. Same words, same menu vocabulary, next to a side instead of instead
       // of one. See _fpiPublishedRead.
-      //   `_MENU.provision_only` therefore has no caller on this ladder. It is left
-      // in the vocabulary block because the vehicle line and the rollup word
-      // themselves from the same menu, and they are what print it now.
-      // ── "NOT ABOUT THIS ISSUE" IS OFF THIS LADDER ──────────────────────────
-      // There was a rung here that refused a direction because no mapping on the
-      // row was primary: "a bill that brushed the subject is not a vote on the
-      // subject, so no direction is claimed — however one-sided the arithmetic
-      // looks." That last clause is the whole problem with it. A rider that became
-      // law is a law; the member voted on it; and one instrument means one official
-      // Yea or Nay on every issue mapped to it. How the act arrived is a label,
-      // disclosed beside the reading by the 🚂 vehicle line and _rdPackageNote —
-      // never a reason to withhold the reading, and never a discount on it.
-      //   Two walls had already been built over that rung before it was removed,
-      // and both are worth keeping in view because they are why it was unreachable
-      // rather than merely wrong: our own curated mapping may be on-axis on the
-      // named measure whatever the judged subset came to (_onAxisOnFile), and the
-      // display read may already be showing this row a tier, in which case a
-      // refusal here would be a second answer to one question on one profile.
-      //   `_pmOK` survives because the block at the foot of this function words the
-      // narrow shortfall differently where an on-axis measure IS on file.
-      var _pmOK = false;
-      if ((idx.onAxis || 0) < 1) {
-        var _pm = _onAxisOnFile(r && r.pid, r && r.key);
-        _pmOK = !!(_pm && _pm.any);
-      }
+      // No "package" or "main category" rung exists on this ladder: one instrument
+      // means one official Yea or Nay on every issue mapped to it, and how an act
+      // arrived is not a reason to withhold the reading.
       if (idx.suppressed === 'coverage_floor') {
         return { id: 'coverage_floor', lb: 'Too little of their file held',
           note: 'We hold too few mapped ' + n.many + ' for this member overall to read any of them ' +
@@ -11975,27 +11460,6 @@
       // split still declines to publish a margin exactly as it always did. No floor
       // moved. What changed is that the row names its own shape instead of refusing
       // to, and the index and the stance tree now say the same thing about it.
-      // ── THE ONE THE WALL ABOVE LEAVES BEHIND ───────────────────────────────
-      // Reached only where a measure on file carries this issue on its own axis
-      // and the index still counted no on-axis act: the instrument that was about this
-      // issue holds nothing judged for this member — Present, Not Voting,
-      // superseded by a later act, or otherwise resolved to neither side — while
-      // the acts that WERE judged reached the issue through other measures. That
-      // is a real and specific shortfall, and it is not "not about this issue".
-      // It names the measure, claims no direction, and leaves the arithmetic
-      // exactly where the ledger has it.
-      if (_pmOK) {
-        var _pmn = _onAxisOnFile(r && r.pid, r && r.key);
-        var _pmWhich = (_pmn.idents.length === 1)
-          ? ' — ' + _pmn.idents[0] + ' — '
-          : (_pmn.idents.length > 1 ? ' — ' + _pmn.idents.slice(0, 3).join(', ') + ' — ' : ' ');
-        return { id: 'axis_unjudged', lb: 'Nothing judged on the measure about it',
-          note: 'The measure on file whose main category holds this issue' + _pmWhich +
-            'carries no judged ' + n.one + ' for this member: it was Present, Not Voting, ' +
-            'superseded by a later ' + n.one + ', or otherwise resolved to neither side. What was ' +
-            'judged here reached this issue through other measures, so no direction is claimed. ' +
-            'Everything on file is in the dossier.' };
-      }
     }
     // ── AND ONE LAST ONE THAT IS NOT ABOUT THEM AT ALL ────────────────────────
     // "No roll-call pattern on file yet" printed while the roll-call fetch is
@@ -12212,17 +11676,6 @@
         // is where this line is doing the most work: there is no record strip above
         // it there to have said any of it.
         _invLine(pid, ['formal']) +
-        // THE ROLL-UP SITS UNDER THE LEDE AND ABOVE THE FILTERS, and it is built
-        // from `pid` rather than from `shown` on purpose: it is a fact about the
-        // whole formal record, so it must not change when a reader filters the
-        // list to "Opposes-leaning" and back. It renders '' on every profile the
-        // three silences in vehicleRollup() cover, which is most of them.
-        //   `rollup: false` IS FOR ONE CALLER. The profile face mounts this index
-        // inside a CLOSED <details>, and a disclosure a reader has to go looking
-        // for is a disclosure most readers never meet. So that surface lifts the
-        // roll-up out and prints it above the fold itself, and switches this copy
-        // off rather than printing the same sentence twice in one block.
-        (opts.rollup === false ? '' : vehicleRollupHtml(pid)) +
         (segs ? '<div class="pdxfpi-segs" role="group" aria-label="Filter the formal record index">' + segs + '</div>' : '') +
         '<p class="pdxfpi-shown">Showing <b>' + shown.length + '</b> of ' + all.length +
           ' issue' + (all.length === 1 ? '' : 's') + ' on the formal record' + viewNote + '</p>' +
@@ -12916,14 +12369,6 @@
   }
   // The narrow-link threshold is the ✒️ section's, read from it rather than copied,
   // so the two surfaces cannot disagree about how much of a document a claim rests on.
-  // The measure's dominant category, from the one shared counter in
-  // stance-helpers.js. Null when that file is not loaded: every chip then prints
-  // with no badge, never with a guessed one.
-  function _dosAxis(issues) {
-    try {
-      return (typeof window._pdxMeasureAxis === 'function') ? window._pdxMeasureAxis(issues || []) : null;
-    } catch (e) { return null; }
-  }
   function _dosNarrowAt() {
     try {
       var U = window.PDXExecRecordUI;
@@ -14574,11 +14019,6 @@
     var withMapping = function (item, base, extra) {
       if (extra) for (var xk in extra) if (Object.prototype.hasOwnProperty.call(extra, xk)) base[xk] = extra[xk];
       var m = _dosMapping(item, issueKey);
-      // ON-AXIS OR OFF-AXIS, from the measure's dominant category — a badge on
-      // the row, never a filter on it. The retired leaf `isPrimary` is not read.
-      var ax = (m && typeof window._pdxMeasureAxis === 'function') ? window._pdxMeasureAxis(item && item.issues) : null;
-      base.axis = ax ? (ax.axisOf(issueKey) || null) : null;
-      base.axisSplit = !!(ax && ax.split);
       // Bill weights are retired (Dec 13, 2026): no mapping is a "narrow link".
       base.narrow = false;
       // PROCEDURAL, IN WORDS, ON THE ROW. The formal pattern used to discount a
@@ -15887,7 +15327,6 @@
     var list = (d && d.item && d.item.issues) || [];
     if (!list.length) return '';
     var narrowAt = _dosNarrowAt(), out = [];
-    var ax = _dosAxis(list);
     for (var i = 0; i < list.length; i++) {
       var it = list[i];
       if (!it || it.issueKey === issueKey) continue;
@@ -15895,7 +15334,7 @@
       if (!lb) continue;
       // Every topic on the bill counts the same, so no topic is named as a
       // "narrow" or "supporting" link. Bill weights are retired (Dec 13, 2026).
-      out.push(lb + ((ax && ax.axisOf(it.issueKey) === 'off') ? ' (off-axis there)' : ''));
+      out.push(lb);
     }
     if (!out.length) return '';
     return 'The same measure is also mapped to ' +
@@ -15911,13 +15350,6 @@
   // this for another surface:
   //   · d.procedural — the roll call was floor machinery. _MENU.procedural_gate's
   //     own label, so the row and the menu block cannot name it two ways.
-  //   · _rdIsProvision(item, mapping) — this issue rode INSIDE this measure rather
-  //     than being what the measure was about. The sentence is the drivers roll-up's
-  //     word for word, plus the vehicle family where the light classifier named one.
-  //   · _menuContext(...).state === 'provision_only' — and every mapped instrument
-  //     on this issue was one of those. The locked phrase, with the wall sentence
-  //     that keeps a statement about the calendar from reading as a mark against
-  //     the member.
   // No intent is assigned anywhere in here and none can be: nothing below knows who
   // scheduled anything, and the vocabulary it draws from bans the words that would
   // pretend otherwise.
@@ -15925,23 +15357,6 @@
     var bits = [];
     if (!d || d.held || d.lane !== 'record') return bits;
     if (d.procedural) bits.push(_MENU.procedural_gate.lb + ' — recorded and listed either way.');
-    var prov = false;
-    try {
-      prov = (typeof window._rdIsProvision === 'function') &&
-        window._rdIsProvision(d.item, _dosMapping(d.item, issueKey));
-    } catch (e) { prov = false; }
-    if (prov) {
-      var fam = '';
-      try {
-        var cls = (typeof window._rdVehicleClass === 'function')
-          ? window._rdVehicleClass(d.title || '', d.ident || '') : null;
-        if (cls && cls.label) fam = cls.label;
-      } catch (e) {}
-      bits.push('This issue rode inside it as a provision' + (fam ? ' — ' + fam : '') + '.');
-    }
-    var c = null;
-    try { c = _menuContext(pid, issueKey, { lane: d.lane }); } catch (e) { c = null; }
-    if (c && c.state === 'provision_only') bits.push(c.lb + '. ' + _MENU_WALL);
     return bits;
   }
 
@@ -16005,7 +15420,7 @@
     // ONE ARCHIVE, THREE FACES, AND THIS IS THE DOOR BETWEEN TWO OF THEM. What this
     // sheet shows is one issue's slice of a measure: this chip, this rationale, this
     // member's ballot. The measure has a face of its own — every topic it was mapped
-    // to, whether each was the bill's subject or rode inside it, and the whole roll
+    // to and the whole roll
     // list — and the same vote on this row counts in full on every one of those
     // topics. A reader who wants to check that has to be able to get there from here.
     //
@@ -16047,10 +15462,6 @@
     // weight — see _dosRowHtml. The face carries the "why it counts here" sentence;
     // this carries how squarely, and which other keys the same measure sits on.
     var tags = [];
-    if (d.axis === 'on') tags.push('<span class="pdxdos-tag pdxdos-tag-p" data-pdx-axis="on" title="' +
-      escAttr(window._PDX_AXIS_TIP ? window._PDX_AXIS_TIP.on : '') + '">on-axis</span>');
-    else if (d.axis === 'off') tags.push('<span class="pdxdos-tag" data-pdx-axis="off" title="' +
-      escAttr(window._PDX_AXIS_TIP ? window._PDX_AXIS_TIP.off : '') + '">off-axis</span>');
     if (d.narrow) tags.push('<span class="pdxdos-tag pdxdos-tag-n">narrow link</span>');
     if (d.procedural) tags.push('<span class="pdxdos-tag">procedural vote</span>');
     if (tags.length) {
@@ -16902,7 +16313,7 @@
   // disclosures to a list of instrument cards. Every fact a reader needed in
   // order to say what this member's formal record on this issue actually SHOWS
   // was on the page — the direction, the depth, whether it ran both ways,
-  // whether it rode inside packages, whether it was all one measure — and not
+  // whether it was all one measure — and not
   // one of them was in a sentence. The reader assembled it from chips, or they
   // did not get it. On a deep record that is a scavenger hunt; on a thin or a
   // package-borne one it is worse, because the default reading of a column of
@@ -16921,8 +16332,6 @@
   //                         same sentence _rdSlot's accessible name already used.
   //   why there is no read  _fpiUnreadWhy, which owns that vocabulary and names
   //                         which of the refusals this is.
-  //   package-borne         vehicleRead / _vehLine / _menuKindSay — the shipped
-  //                         stowaway layer, quoted, not re-detected.
   //   one instrument        _oneInstrumentVoice, the same memoised spread the
   //                         Official Record row's "1 measure" chip is drawn from.
   //   still arriving        _dosCoverage, the same judged-vs-listed gap L2 states.
@@ -17067,21 +16476,6 @@
           ' ' + _wd + '.';
       }
 
-      // ① PACKAGE-BORNE. The strongest qualifier this data supports, because it
-      //    changes what the votes were votes ON. Quoted from the row's own
-      //    sentence so the dossier and the stance row cannot disagree.
-      var v = null;
-      try { v = vehicleRead(pid, issueKey); } catch (e) { v = null; }
-      if (v && v.stowaway) {
-        var ln = _vehLine(v, t ? t.tone : null);
-        var howMany = v.only
-          ? 'Every mapped instrument on this issue arrived that way.'
-          : (v.provision + ' of ' + v.total + ' mapped instruments on this issue arrived that way.');
-        out.caveats.push({
-          id: 'package', ico: '🚂',
-          text: (ln ? ln + '. ' : '') + howMany + _menuKindSay(v)
-        });
-      }
       // ② ONE INSTRUMENT IS NOT A PATTERN. Verbatim from the shipped sentence.
       var one = null;
       try { one = _oneInstrumentVoice(pid, issueKey, ov); } catch (e) { one = null; }
@@ -17221,7 +16615,7 @@
   // The second half of "what actually happened here". The read above says which
   // way the record ran and how deep it is; this says WHAT it ran on — the named
   // instruments, how many items each produced, which way each of them cut, and
-  // which of them were packages this issue rode inside. Until now that answer
+  // and which way each of them cut. Until now that answer
   // existed only as an enumeration on the closed face of L2 (a run of bill
   // numbers separated by interpuncts) and as per-row cards one level further in,
   // so "which bills drove this" was a thing a reader reconstructed rather than
@@ -17229,11 +16623,8 @@
   //
   // EVERY FIGURE IS A COUNT OF ROWS ALREADY ON THE PAGE. The grouping key is the
   // instrument identity L2 prints; the direction is _dosItemDir, the same
-  // function each L2 row's own direction line uses; the package mark is the
-  // vehicle list _recordVehicleStats already named; the family word is the light
-  // classifier's, printed only over an instrument that layer named as a vehicle,
-  // because an unrecognised measure is unrecognised and guessing is inventing.
-  // Nothing is scored, weighted, ranked by importance or turned into a share.
+  // function each L2 row's own direction line uses. No measure is marked as
+  // riding inside another. Nothing is scored, weighted, ranked by importance or turned into a share.
   //
   // NO SILENT CAP. Long lists are clipped at _DOS_DRV_MAX, and the line that
   // clips them says how many were dropped and where all of them are.
@@ -17241,20 +16632,11 @@
   var _DOS_DRV_H = 'Which measures this came from';
   var _DOS_DRV_H1 = 'Which measure this came from';
   function _dosDrivers(pid, issueKey, ov) {
-    var out = { rows: [], docs: 0, more: 0, pkg: 0, items: 0 };
+    var out = { rows: [], docs: 0, more: 0, items: 0 };
     var items = [];
     try { items = _dosItems(pid, issueKey, ov) || []; } catch (e) { return out; }
     if (!items.length) return out;
     out.items = items.length;
-    var v = null;
-    try { v = vehicleRead(pid, issueKey); } catch (e) { v = null; }
-    var pkg = Object.create(null);
-    if (v && v.vehicles) {
-      v.vehicles.forEach(function (x) {
-        var k = String(x || '').trim().toLowerCase();
-        if (k) pkg[k] = 1;
-      });
-    }
     var by = Object.create(null), order = [];
     items.forEach(function (dItem, idxOf) {
       var id = String((dItem && dItem.ident) || '').trim() || 'Unnamed action';
@@ -17262,7 +16644,7 @@
       if (!by[k]) {
         by[k] = {
           ident: id, title: String((dItem && dItem.title) || '').trim(),
-          n: 0, adv: 0, opp: 0, held: 0, pkg: !!pkg[k], cls: '',
+          n: 0, adv: 0, opp: 0, held: 0,
           // WHY THIS MEASURE IS FILED ON THIS ISSUE, in the curator's own words.
           // It is the mapping's `rationale`, carried from the first item of the
           // group and never rewritten \u2014 the same field the row's own L4 fold
@@ -17300,15 +16682,6 @@
       else if (dir === 'opposes') g.opp++;
     });
     var rows = order.map(function (k) { return by[k]; });
-    rows.forEach(function (g) {
-      if (!g.pkg) return;
-      out.pkg++;
-      try {
-        var cls = (typeof window._rdVehicleClass === 'function')
-          ? window._rdVehicleClass(g.title, g.ident) : null;
-        if (cls && cls.label) g.cls = cls.label;
-      } catch (e) {}
-    });
     // Depth first, then how much of that depth took a side, then the name, so
     // two renders of the same record never disagree about the order.
     rows.sort(function (a, b) {
@@ -17409,7 +16782,7 @@
       // And with no bill panel on the page there is nothing for it to open — this
       // span cannot become the outbound link a card face can — so it stays text.
       var idAt = _billPanelOn() ? _billDoorAttrs(g.num, g.sit, g.ident) : '';
-      return '<li class="pdxgap-drv-r is-door' + (g.pkg ? ' is-pkg' : '') + '"' + door + '>' +
+      return '<li class="pdxgap-drv-r is-door"' + door + '>' +
         (idAt
           ? '<span class="pdxgap-drv-id pdxbill-door" role="button" tabindex="0"' + idAt +
             ' aria-label="' + escAttr('Open the bill file for ' + g.ident) + '">' +
@@ -17422,9 +16795,6 @@
         // sentence boundary and nothing rewrites the words; where the mapping
         // carries no rationale the line simply is not there.
         (why ? '<span class="pdxgap-drv-w">' + esc(why) + '</span>' : '') +
-        (g.pkg ? '<span class="pdxgap-drv-p"><span aria-hidden="true">🚂</span> ' +
-          esc('this issue rode inside it as a provision' + (g.cls ? ' — ' + g.cls : '')) +
-          '</span>' : '') +
         // The explainer's own focus stop, and the reason the row does not need one.
         // It was the ↗ affordance and nothing else; it is now the keyboard twin of
         // the pointer tap that the whole row still answers.
@@ -17444,8 +16814,7 @@
         // across, and "1 measure" beside "2 votes on file" is only confusing if
         // one of the two is left unlabelled.
         '<span class="pdxgap-drv-hn">' + esc(d.docs + ' ' + (d.docs === 1 ? 'measure' : 'measures') +
-          ' · ' + d.items + ' ' + (d.items === 1 ? 'item' : 'items') +
-          (d.pkg ? ' · ' + d.pkg + ' carried it as a provision' : '')) + '</span>' +
+          ' · ' + d.items + ' ' + (d.items === 1 ? 'item' : 'items')) + '</span>' +
       '</div>' +
       '<ul class="pdxgap-drv-l">' + rows + '</ul>' + more +
     '</div>';
@@ -17586,26 +16955,18 @@
 
   // The other issues this same act is mapped to, as chips. Names only: which way
   // each of them cut is a question answered on that issue's own sheet.
-  //   ON-AXIS / OFF-AXIS. Each chip wears one badge from the measure's dominant
-  // category (_pdxMeasureAxis): on-axis is the category the bill is mostly about
-  // (or any category a split bill is tied across); off-axis is everything else —
-  // the rider read. The off-axis chip carries one short word; both carry the
-  // tooltip. It is a badge, not a filter: every mapped issue other than this one
-  // is a chip here, whatever its axis, and the retired leaf flag is not read.
+  //   NO ON-AXIS / OFF-AXIS BADGE. Every mapped issue other than this one is a
+  // plain chip, and every one counts the same (owner's call, Dec 14, 2026).
   function _dosActChips(d, issueKey) {
     var list = (d && d.item && d.item.issues) || [];
     if (!list.length) return '';
-    var ax = _dosAxis(list), tip = window._PDX_AXIS_TIP || {}, out = [];
+    var out = [];
     for (var i = 0; i < list.length; i++) {
       var it = list[i];
       if (!it || !it.issueKey || it.issueKey === issueKey) continue;
       var lb = _issueLabel(it.issueKey);
       if (!lb) continue;
-      var a = ax ? ax.axisOf(it.issueKey) : '';
-      out.push('<span class="pdxlg-chip' + (a === 'on' ? ' pdxlg-chip-p' : a === 'off' ? ' pdxlg-chip-off' : '') + '"' +
-        (a ? ' data-pdx-axis="' + a + '"' : '') +
-        (a && tip[a] ? ' title="' + escAttr(tip[a]) + '"' : '') + '>' + esc(lb) +
-        (a === 'off' ? '<span class="pdxlg-ax"> · off-axis</span>' : '') + '</span>');
+      out.push('<span class="pdxlg-chip">' + esc(lb) + '</span>');
     }
     return out.length ? '<span class="pdxlg-chips">' + out.join('') + '</span>' : '';
   }
@@ -24351,16 +23712,13 @@
       // that licenses it rather than assert on rendered markup alone.
       context: _menuContext,
       contextHtml: _menuContextHtml,
-      kindSay: _menuKindSay,
       say: _menuSay,
       scan: _menuScan,
-      kinds: _menuVehicleKinds,
       PHRASES: _MENU,
       ORDER: _MENU_ORDER,
       LANES: _MENU_LANES,
       WALL: _MENU_WALL,
-      AVOID: _MENU_AVOID,
-      CLASSES: (window._PDX_RD_VEHICLE_CLASSES || [])
+      AVOID: _MENU_AVOID
     },
     // 🏛 FORMAL-RECORD PATTERN TIERS, for the row faces. `tier` returns the shape
     // (tier / weight / tone / label / counts) for one row, `html` the chip. Both
@@ -24488,42 +23846,6 @@
       NOT_DM: _BL_NOT_DM,
       NOTE: _BL_NOTE,
       SIDE: _BL_SIDE
-    },
-    // ── THE VEHICLE READ ────────────────────────────────────────────────────
-    // Read-only, memoized, presentation-only. Published so a surface can ask
-    // "did this issue's formal signal ride inside something bigger" and get the
-    // same answer and the same sentence the index prints, rather than counting
-    // riders for itself. Nothing here is a gate: no caller of this changes a
-    // tier, a count, a confidence or a percentage.
-    vehicle: {
-      stats: vehicleRead,
-      isStowaway: vehicleStowaway,
-      line: function (pid, key) { return _vehLineAt(pid, key).line; },
-      short: function (pid, key) { return _vehLineAt(pid, key).short; },
-      note: function (pid, key) { return _vehLineAt(pid, key).note; },
-      read: _vehLineAt,
-      rows: function (pid) {
-        try {
-          return (_fpiRows(pid) || []).filter(function (x) {
-            return !!(x.vehicle && x.vehicle.stowaway);
-          });
-        } catch (e) { return []; }
-      },
-      // ── THE PROFILE-LEVEL ROLL-UP ─────────────────────────────────────────
-      // Counts of the rows directly above, never a percentage and never a grade.
-      // `rollup()` always answers — `enough` says whether it is sayable and
-      // `quiet` says which silence applies — so a surface can ask without having
-      // to know the thresholds. `rollupHtml()` returns '' whenever it is not.
-      rollup: vehicleRollup,
-      rollupHtml: vehicleRollupHtml,
-      rollupText: function (pid) { return _vruText(vehicleRollup(pid)); },
-      MIN_READ: _VRU_MIN_READ,
-      MIN_ISSUES: _VRU_MIN_ISSUES,
-      ROLLUP_WALL: _VRU_WALL,
-      TAG: _VEH_TAG,
-      NOTE: _VEH_NOTE,
-      NARROW_AT: (window._PDX_RD_NARROW_AT || 45),
-      SHARE_AT: (window._PDX_RD_STOWAWAY_AT || 0.6)
     },
     formalPatternIndex: {
       rows: _fpiRows,
