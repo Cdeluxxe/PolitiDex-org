@@ -323,7 +323,9 @@ this fix were deliberately left as-is rather than rewritten in place.
    discipline as conviction. Leave rule resolutions unmapped.
 
 Also skip **unanimous / near-unanimous** measures: they differentiate nobody, so they add
-attribution without adding signal. And never stretch a bill onto an issue the shipped
+attribution without adding signal. **REVERSED Dec 13, 2026 for federal roll calls — see rule 11a.**
+A recorded federal roll call is no longer skipped for its margin; only unanimous consent and
+voice votes, which record no names, stay out. And never stretch a bill onto an issue the shipped
 vocabulary can't express — there is no `human_rights`, `foreign_aid` or `sanctions` key,
 so foreign-policy bills like H.R. 36 / H.R. 4423 stay unmapped rather than mis-keyed.
 
@@ -420,6 +422,8 @@ so foreign-policy bills like H.R. 36 / H.R. 4423 stay unmapped rather than mis-k
    `tech_balance` or `immig_fentanyl`, which are Divisions D and E. Divisions that passed
    near-unanimously are not worth ingesting at all — 366-58, 385-34 and 360-58 distinguish
    nobody — and declining them belongs in a ledger in the migration, not in silence.
+   **SUPERSEDED Dec 13, 2026 by rule 11a for federal roll calls:** a recorded division vote is
+   ingested at full weight whatever its margin. The child-measure rule above still applies.
 
 Two attribution rules that apply to every pass, not just this one: **the roster is the
 ceiling, not the chamber.** `db/vr-member-map.json` holds 63 entries, so a 435-member House
@@ -507,6 +511,36 @@ rule 2 forbids. Same reasoning as the S. 2503 ROTOR Act decline.
    may reverse it. Reverse it *in writing*: `db/vr-israel-vote-seed.json` carries a
    `reversals` block and the Phase A decline's `why` string now ends in "SUPERSEDED
    2026-08", in both the builder and the seed. Never quietly rewrite the earlier judgement.
+11a. **REVERSAL (Dec 13, 2026, approved by the owner): every recorded federal roll call is on
+   the ledger at full weight, lopsided ones included.** Rules 10 and 11 and the "skip
+   unanimous / near-unanimous" paragraph above declined a roll whose losing side was under one
+   tenth of the yea+nay pool, on the reasoning that it "differentiates nobody". That bar is
+   reversed for FEDERAL roll calls, in writing, here. The earlier ledgers keep their decline
+   text as history; they are not rewritten.
+   - **Ingest and score it.** A recorded House or Senate roll call that passes rule 8 / rule 12's
+     question-form gate is ingested and mapped like any other, at full weight. There is no
+     reduced weight for a lopsided vote anywhere — not in the mapping, not in the provision
+     level, not in the scorer. 417-3 counts the same as 218-212 in the "How often" reading.
+   - **Two readings of one ledger, not two weights.** The site shows the same record two ways
+     (stance-helpers.js `_recordViews`): **How often** is `_recordDirectionIndex` over every
+     item, exactly as before; **Compared to everyone** is the same index over close votes only —
+     a bill whose deciding roll had a losing side under one tenth of yea+nay
+     (`_PDX_LOPSIDED_BELOW = 0.1`) is left out of that view. That keeps the full record and
+     keeps real differences between members visible. A small bar shows how much of a reading
+     comes from lopsided votes, and a member on the small losing side of a lopsided roll is
+     counted as "voted against nearly everyone".
+   - **Still out: unanimous consent and voice votes.** They record no names, so there is no
+     member position to put on the ledger. Never attribute one to a member. A bill page may say
+     "passed by unanimous consent, no recorded vote" as a fact about the bill.
+   - **Unchanged: rule 8.** Cloture, motions to proceed, motions to table and budget waivers are
+     still not decisive questions. Rule 12's shape-gated exceptions are unchanged.
+   - **Margin is still recorded.** Seeds and migration headers keep printing the losing side's
+     share (`marginShare`); it is a disclosure now, not a gate.
+   - **Not in scope: state legislatures.** Utah (`scripts/vr-utah-ingest.mjs`,
+     `vr-utah-committee-ingest.mjs`, `MIN_MINORITY_SHARE`) and Wyoming
+     (`netlify/lib/wy-legislature-votes.ts`, `WY_LOPSIDED_BELOW`) keep the one-tenth bar until
+     that is decided separately. Rule 35 and the Utah section below still describe them.
+
 12. **The decisive-question gate takes shape-gated exceptions, never a loosened regex.**
    Rule 8 admits passage, concurrence and conference reports only. Two question forms
    decide substance without being any of those, and `scripts/test-vr-vote-seed.mjs` now

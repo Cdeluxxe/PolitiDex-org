@@ -18577,6 +18577,14 @@
         (t.noSide ? ' · ' + t.noSide + ' took no side' : '') + '</div>' +
       '<div class="pdxlg-once" data-pdxlg-once="1">Each measure counts once, based on all its votes.</div>');
     out += _dosTermControlHtml(tf);
+    // TWO VIEWS OF ONE LEDGER: "How often" (every vote) / "Compared to everyone"
+    // (close votes only), the close-vs-lopsided bar and the lone-dissent count.
+    // Display only, and only on the whole record (not a term slice).
+    if (!tf.term && !_DOS_LEDGER_NO_SIDE[issueKey]) {
+      try {
+        if (typeof window._pdxRecordViewsHtmlFor === 'function') out += window._pdxRecordViewsHtmlFor(pid, issueKey, {}) || '';
+      } catch (e) {}
+    }
     // The lesson, stated rather than left to be noticed: one statute, several
     // recorded acts. Said where the repeated bill number is about to appear twice.
     if (t.same) {
@@ -22160,6 +22168,14 @@
       'Required the 988 suicide prevention lifeline to be protected from cyber incidents and to report them; the House passed it 366-57.',
     'S. 1582|119|financial_regulation':
       'Eased bank rules on stablecoin reserves and on stablecoins banks hold for customers; the Senate passed it 68-30, the House 308-122.',
+    // LOPSIDED HOUSE MAPPING BATCH ONE SLICE 32 (v412). Lines are from each bill's own text (GovInfo BILLS-119hr915eh, -119hr7401eh,
+    // -119hr8823eh); tallies from the House roll calls. H.Amdt. 85 already has its line.
+    'H.R. 915|119|econ_smallbiz':
+      'Would let SBA business loans pay for software, cloud services and AI business tools; the House passed it 414-4.',
+    'H.R. 7401|119|gov_transparency':
+      'Would make SBA staff certify in writing they have no loan conflict of interest, and step aside if one arises; the House passed it 415-0.',
+    'H.R. 8823|119|gov_waste':
+      'Would let the Labor Department stop federal workers’ comp payments to medical providers convicted of fraud; the House passed it 396-0.',
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is
