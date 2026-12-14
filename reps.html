@@ -170,6 +170,17 @@
 </script>
 <script src="/firebase-boot.js" defer></script>
 
+  <link rel="stylesheet" href="/ballot-actions.css" />
+  <meta name="pdx-act-panel" content="off" />
+  <style>
+    .wrm-contact {
+      align-self: flex-start; margin: -0.15rem 0 0.35rem 0.75rem; cursor: pointer;
+      font-family: 'Barlow', sans-serif; font-size: 0.8rem; font-weight: 600;
+      color: #0a0f1e; background: #f5c842; border: 1px solid #f5c842;
+      border-radius: 0.55rem; padding: 0.3rem 0.65rem;
+    }
+    .wrm-contact:hover, .wrm-contact:focus-visible { background: #fad96a; }
+  </style>
 </head>
 <body class="bg-navy-900 text-white font-body">
 
@@ -785,6 +796,8 @@
   <script defer src="/ca-ballot-2026.js"></script>
   <script defer src="/wa-ballot-2026.js"></script>
   <script defer src="/who-represents-me.js"></script>
+  <!-- The contact composer for the Contact button on each seat (no panel here). -->
+  <script defer src="/ballot-actions.js"></script>
   <script defer src="/profiles-full.js"></script>
   <script defer src="/voter-hub-location.js"></script>
   <script defer src="/browse-photos.js"></script>

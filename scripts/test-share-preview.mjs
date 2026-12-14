@@ -771,6 +771,61 @@ const TOML = readFileSync(join(ROOT, "netlify.toml"), "utf8");
 ok(/from = "\/vote\/\*"[\s\S]{0,80}status = 200/.test(TOML), "route: /vote/* still rewrites to the app");
 ok(/from = "\/issue\/\*"[\s\S]{0,80}status = 200/.test(TOML), "route: /issue/* rewrite is unchanged");
 
+// share-og must stay a pure v2 Function. A named `handler` export makes Netlify
+// build it as a legacy Lambda-compat function, which is subject to a 4 KB limit
+// on environment variables — production's exceed it, so every deploy failed.
+const SHARE_OG_FN = readFileSync(join(ROOT, "netlify/functions/share-og.mts"), "utf8");
+ok(/export default /.test(SHARE_OG_FN) && /path:\s*"\/share-og"/.test(SHARE_OG_FN),
+  "share-og function: v2 default export that claims /share-og itself");
+ok(!/export\s+(const|async function|function)\s+handler\b|export\s*\{[^}]*\bhandler\b/.test(SHARE_OG_FN),
+  "share-og function: no named `handler` export (that would make it a Lambda-compat function)");
+ok(!/to = "\/\.netlify\/functions\/share-og"/.test(TOML),
+  "share-og function: no rewrite to /.netlify/functions/share-og (config.path owns the route)");
+
+// The share-og zip must not carry the .ts files from og-raster/. A v2 build
+// transpiles each .ts file it ships onto the function's own output path, which
+// overwrote the real code with an empty module ("D.handler is not a function").
+ok(/\[functions\."share-og"\][\s\S]{0,200}"!netlify\/lib\/og-raster\/\*\*\/\*\.ts"/.test(TOML),
+  "share-og function: included_files excludes og-raster/**/*.ts so no .ts file is transpiled over the function");
+
+// ── Bracketed party tags stored inside the office text ──────────────────────
+// #1508 stopped appending the roster party field. One office string still carries
+// a party word in brackets: Angus King, "U.S. Senator (Independent)". The title,
+// og/twitter tags, descriptions, og:image:alt and the card subtitle all come from
+// personLine(), and the hidden crawl block prints who.office. Both drop the tag.
+{
+  const king = await resolve("/p/angus_king");
+  eq(S.pageTitle(king), "Angus King — U.S. Senator · Maine · PolitiDex",
+    "party tag: Angus King's title is name, office and state, with no (Independent)");
+  ok(!/independent/i.test(king.description), "party tag: …and his share description carries no (Independent)");
+  ok(/U\.S\. Senator · Maine/.test(king.subtitle), "party tag: …and the card subtitle keeps office and state");
+  eq(king.person.office, "U.S. Senator (Independent)",
+    "party tag: the resolved record itself is unchanged (display-only cleanup)");
+
+  const lee = await resolve("/p/lee");
+  eq(S.pageTitle(lee), "Mike Lee — U.S. Senator · Utah · PolitiDex", "party tag: Lee's title is unchanged");
+  const curtis = await resolve("/p/curtis");
+  eq(S.pageTitle(curtis), "John Curtis — U.S. Senator · Utah · PolitiDex", "party tag: Curtis's title is unchanged");
+
+  const strip = S.stripPartyTag;
+  eq(strip("U.S. Senator (Independent)"), "U.S. Senator", "stripPartyTag: spelled-out party in brackets");
+  eq(strip("U.S. Senator (R)"), "U.S. Senator", "stripPartyTag: (R)");
+  eq(strip("State Senator (D-UT)"), "State Senator", "stripPartyTag: (D-UT)");
+  eq(strip("State Senator [I]"), "State Senator", "stripPartyTag: square brackets");
+  eq(strip("Utah State Senate Candidate (District 18)"), "Utah State Senate Candidate (District 18)",
+    "stripPartyTag: a district note in brackets is kept");
+  eq(strip("U.S. House Candidate (GA-1)"), "U.S. House Candidate (GA-1)",
+    "stripPartyTag: a district code in brackets is kept");
+  eq(strip("House Democratic Caucus Chair"), "House Democratic Caucus Chair",
+    "stripPartyTag: a party word that is part of the office name is kept");
+  eq(strip("Donald P. (Don) Wagner"), "Donald P. (Don) Wagner", "stripPartyTag: a nickname is kept");
+
+  // The crawl block is not exported, so pin its source: the office it prints
+  // goes through the same cleanup.
+  ok(/\[stripPartyTag\(who\.office\), placeText\(who\.state\)/.test(PRE_SRC),
+    "crawl block: the hidden person header prints the office through stripPartyTag");
+}
+
 // ── report ───────────────────────────────────────────────────────────────────
 if (failures.length) {
   console.error(`\n✗ share previews: ${failures.length} failure(s), ${passed} passed\n`);

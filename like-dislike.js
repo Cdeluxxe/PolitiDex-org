@@ -1014,7 +1014,7 @@
         '</div>' +
         '<div class="pdx-pinfo-row">' +
           '<span class="pdx-pinfo-row-ico">⚖️</span>' +
-          '<p>Kept and broken pledges feed the one read PolitiDex publishes — <strong>Word vs Action</strong>, "does what they say match what they do?" — where explicit pledges are the heaviest kind of word. There is no separate promise grade to compare it against.</p>' +
+          '<p>Kept and broken pledges feed the one read PolitiDex publishes — <strong>Word vs Action</strong>, "does what they say match what they do?" — where every promise, position and campaign issue counts the same. There is no separate promise grade to compare it against.</p>' +
         '</div>' +
         '<p class="pdx-pinfo-note">Verdicts update after each legislative session as pending promises resolve. Judgements built from public records — not official government findings.</p>' +
       '</div>';
@@ -1078,7 +1078,7 @@
           '<div class="pdx-pinfo-cmp-col" style="border-color:rgba(245,200,66,0.3);">' +
             '<div class="pdx-pinfo-cmp-h" style="color:#f5c842;">🤝 What counts as their word</div>' +
             '<div class="pdx-pinfo-cmp-sub">Pledges · positions · signature issues</div>' +
-            '<p>Explicit <strong>promises</strong> are the heaviest — each one listed with a kept, broken or pending verdict and its source. Sourced positions and the issues they campaign on count too, more lightly. <em>Counted, never averaged into a grade of their own.</em></p>' +
+            '<p>Explicit <strong>promises</strong> are each listed with a kept, broken or pending verdict and its source. Sourced positions and the issues they campaign on count too. Every promise, position and campaign issue counts the same. <em>Counted, never averaged into a grade of their own.</em></p>' +
           '</div>' +
           '<div class="pdx-pinfo-cmp-col" style="border-color:rgba(110,231,160,0.32);">' +
             '<div class="pdx-pinfo-cmp-h" style="color:#6ee7a0;">⚖️ What counts as their action</div>' +

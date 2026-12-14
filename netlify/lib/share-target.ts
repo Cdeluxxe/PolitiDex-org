@@ -39,6 +39,7 @@ import billDocsFile from "../../db/bill-docs.json" with { type: "json" };
 import { liveKeysFor, mergeDocIssues, type LiveBillIssues } from "./bill-live-issues.ts";
 import { pipelineKeys, pipelineFill, type PipelineKeys } from "./pipeline-positions.ts";
 import { provisionsForPage, type PagedProvisions } from "./bill-provisions-core.ts";
+import { lobbyingForPage } from "./lda-bill-core.mjs";
 import { familyToken } from "./issue-color-tokens.ts";
 
 // ── The generated index (see scripts/gen-share-index.mjs) ────────────────────
@@ -190,7 +191,25 @@ export type BillDoc = {
   // language, each beside the exact source wording it was rewritten from, and
   // the source itself. Null on every hand-built (snapshot) page.
   provisions: PagedProvisions | null;
+  // "LOBBYING REPORTS THAT NAME THIS BILL" — any federal page with a record in
+  // Blobs "bill-lobbying" (netlify/lib/lda-bill-core.mjs buildRecord): clients,
+  // firms, quarters, amounts as filed, lobbyists listed on the issue entries
+  // that cite the bill. Absent / null when the store holds no record for this
+  // address, and the page then prints no section at all.
+  lobbying?: BillLobbying | null;
   held: "doc" | "live";
+};
+
+export type BillLobbying = {
+  v: string; key: string; s: string; n: string; asOf: string; source: string;
+  years: number[]; reports: number; clients: number; withPast: number; quarters: string[]; partial: boolean;
+  search: string; moreRows: number;
+  rows: {
+    client: string; firm: string; reports: number; latest: string;
+    filings: { q: string; url: string; amount: number | null; kind: string }[];
+    lobbyists: { name: string; cp: string }[]; moreLobbyists: number;
+    quotes: { t: string; q: string; url: string }[];
+  }[];
 };
 
 const PID_RE = /^[a-z0-9_]{1,80}$/;
@@ -339,6 +358,26 @@ export const GENERATED_PAGE_TIMEOUT_MS = 1500;
 // timeout or a bad record just means the page prints without the section.
 let _provisionsReader: GeneratedBillPageReader | null = null;
 export function setBillProvisionsReader(r: GeneratedBillPageReader | null): void { _provisionsReader = r; }
+// The lobbying record for any federal page (Blobs "bill-lobbying", same key),
+// read after the document is found. Soft: no reader, a timeout, a bad record or
+// a record for another address all mean the page prints without the section.
+let _lobbyingReader: GeneratedBillPageReader | null = null;
+export function setBillLobbyingReader(r: GeneratedBillPageReader | null): void { _lobbyingReader = r; }
+export const LOBBYING_READ_TIMEOUT_MS = 1000;
+export async function billLobbyingFor(sitting: string, number: string): Promise<BillLobbying | null> {
+  const s = String(sitting || "").trim();
+  const n = String(number || "").replace(/\s+/g, " ").trim();
+  if (!_lobbyingReader || !/^\d{1,3}$/.test(s) || !n) return null;
+  const key = `us/${s}/${encodeURIComponent(n)}`;
+  try {
+    const rec = await Promise.race([
+      Promise.resolve().then(() => _lobbyingReader!(key)).catch(() => null),
+      new Promise((resolve) => setTimeout(() => resolve(null), LOBBYING_READ_TIMEOUT_MS)),
+    ]);
+    return lobbyingForPage(rec, s, n) as BillLobbying | null;
+  } catch { return null; }
+}
+
 export async function generatedBillDoc(sitting: string, number: string): Promise<BillDoc | null> {
   const s = String(sitting || "").trim();
   const n = String(number || "").replace(/\s+/g, " ").trim();
@@ -841,8 +880,22 @@ function stripEmoji(s: string): string {
   return String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
 }
 
+// A bracketed party tag written INTO the office text itself, like
+// "U.S. Senator (Independent)" or "Senator (R-UT)". Only a tag whose whole
+// bracket is a party word or letter (optionally a state code) is removed, so
+// district notes such as "(District 18)" and nicknames stay as they are.
+const PARTY_TAG = /\s*[\(\[]\s*(?:R|D|I|L|G|IND|Libertarian|Lib\.?|Democratic|Democrat|Dem\.?|Republican|Rep\.?|Independent|Ind\.?)(?:\s*[-\u2013]\s*[A-Z]{2})?\s*[\)\]]/gi;
+
+export function stripPartyTag(s: string): string {
+  return String(s || "").replace(PARTY_TAG, "").replace(/\s{2,}/g, " ").trim();
+}
+
+// Office and state only. A party letter is not part of the title, the share
+// description, or the card subtitle: the roster keeps party as data, and the
+// preview does not repeat it. A party tag stored inside the office text is
+// dropped here too, at display time only; the data is not changed.
 function personLine(rec: PersonRec): string {
-  return [rec.o, rec.s, rec.p ? `(${rec.p})` : ""].filter(Boolean).join(" · ");
+  return [stripPartyTag(rec.o || ""), stripPartyTag(rec.s || "")].filter(Boolean).join(" · ");
 }
 
 // ── The Voting Record API (the half that lives in the database) ──────────────
@@ -1063,9 +1116,8 @@ export async function resolveTarget(
       ogQuery: `kind=profile&id=${encodeURIComponent(t.id)}`,
       // t.id is already the canonical roster id — parseTarget resolved it — so the
       // crawl header, the canonical and the card all name the same person by the
-      // same id. Office and state are passed through as themselves; the "(R)" the
-      // title carries is office identity in a card headline and is deliberately
-      // NOT part of this, because the body block must not read as a grade.
+      // same id. Office and state are passed through as themselves. No party
+      // letter is in the title, the card or this block.
       person: {
         pid: t.id,
         name: rec.n,
@@ -1245,7 +1297,12 @@ export async function resolveTarget(
       };
     }
     // The live mapping table, laid over whichever document was found.
+    // Lobbying filings that name this bill are read beside it (federal pages
+    // only; no record → no section).
+    const lobbyingRead = billLobbyingFor(doc.sitting, doc.number);
     doc = withLiveIssues(doc, await liveBillIssues(origin));
+    const lobbying = await lobbyingRead;
+    if (lobbying) doc = { ...doc, lobbying };
     const head = measureHeadline({ number: doc.number, title: doc.title });
     return {
       kind: t.kind,

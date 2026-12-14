@@ -72,6 +72,7 @@ process.env.PDX_RAW_INGEST_NO_POOL_EXPANSION = "1";
 const core = await import("../netlify/lib/raw-ingest-core.mjs");
 const { RETIRED_SOURCES } = await import("../netlify/lib/raw-ingest-retired.mjs");
 const { hasRulesFor } = await import("../netlify/lib/stance-score-core.mjs");
+const { URL_CORRECTIONS } = await import("../netlify/lib/raw-ingest-corrections.mjs");
 
 const { SEAT_HOLDERS } = await import("../netlify/lib/seat-holders.mjs");
 // Priority flags follow the roster rule (raw-ingest-core.mjs): has_board = the
@@ -277,7 +278,9 @@ const issue_pairs = {};
 for (const r of core.ROSTER) {
   const pages = curatedPages(r.politician_id);
   for (const s of [...(r.sources || []), ...(r.official ? [r.official] : [])]) {
-    const p = pages.get(norm(s.url));
+    // A page the URL corrections moved (Britt: /news -> /media/press-releases/) is still backed by the keys cited under its old address.
+    const moved = URL_CORRECTIONS.find((c) => c.politician_id === r.politician_id && c.to?.url && norm(c.to.url) === norm(s.url) && pages.has(norm(c.from)));
+    const p = pages.get(norm(s.url)) || (moved ? pages.get(norm(moved.from)) : null);
     const keys = p ? p.keys.filter((k) => k !== s.topic) : [];
     if (keys.length) (issue_pairs[r.politician_id] ||= {})[norm(s.url)] = keys;
   }

@@ -54,7 +54,7 @@ const part = (j, k) => j.money.parts.find((p) => p.key === k);
 
 await t('FEC: green when recent and clean; yellow when stale or partly failed; red when all failed or long stopped', () => {
   assert.equal(part(jobs(), 'fec').tone, 'green');
-  assert.equal(part(jobs({ fec: { runs: [fecRun(15)] } }), 'fec').tone, 'yellow');
+  assert.equal(part(jobs({ fec: { runs: [fecRun(25)] } }), 'fec').tone, 'yellow'); // 10-min schedule: yellow after 20 min
   assert.equal(part(jobs({ fec: { runs: [fecRun(90)] } }), 'fec').tone, 'red');
   assert.equal(part(jobs({ fec: { runs: [fecRun(3, { failed: 2, ok: 5 })] } }), 'fec').tone, 'yellow');
   const all = part(jobs({ fec: { runs: [fecRun(3, { ok: 0, noData: 0, failed: 8 })] } }), 'fec');
@@ -68,8 +68,8 @@ await t('FEC: green when recent and clean; yellow when stale or partly failed; r
 await t('trades: stale / failed / mostly failing → yellow or red; per-person last good shown', () => {
   assert.equal(part(jobs(), 'ptr').tone, 'green');
   assert.equal(part(jobs(), 'ptr').last_good_at, ago(30));
-  assert.equal(part(jobs({ ptr: { hb: hb({ last_finished: ago(150) }), db: db() } }), 'ptr').tone, 'yellow'); // > 2 × 60 min
-  assert.equal(part(jobs({ ptr: { hb: hb({ last_finished: ago(500) }), db: db() } }), 'ptr').tone, 'red');
+  assert.equal(part(jobs({ ptr: { hb: hb({ last_finished: ago(300) }), db: db() } }), 'ptr').tone, 'yellow'); // > 2 × 120 min
+  assert.equal(part(jobs({ ptr: { hb: hb({ last_finished: ago(800) }), db: db() } }), 'ptr').tone, 'red'); // > 6 × 120 min
   const f = part(jobs({ ptr: { hb: hb({ ok: false, error: 'run aborted — db down', consecutive_failures: 1 }), db: db() } }), 'ptr');
   assert.equal(f.tone, 'yellow'); assert.match(f.status, /db down/);
   assert.equal(part(jobs({ ptr: { hb: hb({ ok: false, error: 'x', consecutive_failures: 3 }), db: db() } }), 'ptr').tone, 'red');
@@ -84,7 +84,7 @@ await t('trades: stale / failed / mostly failing → yellow or red; per-person l
 await t('lobbying: "nothing due" runs are normal; a dead job is still caught', () => {
   const idle = part(jobs(), 'lda');
   assert.equal(idle.tone, 'green'); assert.match(idle.status, /nothing due \(normal\)/);
-  assert.equal(part(jobs({ lda: { hb: hb({ counts: { attempted: 0 }, last_finished: ago(31) }), db: db({ last_attempt_at: ago(600) }) } }), 'lda').tone, 'yellow'); // 15-min schedule: yellow after 30 min
+  assert.equal(part(jobs({ lda: { hb: hb({ counts: { attempted: 0 }, last_finished: ago(61) }), db: db({ last_attempt_at: ago(600) }) } }), 'lda').tone, 'yellow'); // 30-min schedule: yellow after 60 min
   assert.equal(part(jobs({ lda: { hb: hb({ counts: { attempted: 0 }, last_finished: ago(300) }), db: db() } }), 'lda').tone, 'red');
   assert.equal(part(jobs({ lda: { hb: null, db: db({ last_attempt_at: ago(600) }) } }), 'lda').tone, 'green'); // db-only: daily refresh, 10 h is fine
   assert.equal(part(jobs({ lda: { hb: null, db: db({ last_attempt_at: ago(60 * 50) }) } }), 'lda').tone, 'yellow');
@@ -94,13 +94,13 @@ await t('lobbying: "nothing due" runs are normal; a dead job is still caught', (
 await t('bill provisions: heartbeat or the worker\'s own lastRun; stale, failed and queued', () => {
   assert.equal(jobs().bills.tone, 'green');
   assert.match(jobs().bills.status, /38 of 40 pages/);
-  assert.equal(jobs({ bills: { hb: hb({ last_finished: ago(90) }), last_run: null } }).bills.tone, 'yellow');
+  assert.equal(jobs({ bills: { hb: hb({ last_finished: ago(150) }), last_run: null } }).bills.tone, 'yellow');
   assert.equal(jobs({ bills: { hb: hb({ last_finished: ago(400) }), last_run: null } }).bills.tone, 'red');
   assert.equal(jobs({ bills: { hb: hb({ ok: false, error: 'run failed — x', consecutive_failures: 1 }), last_run: null } }).bills.tone, 'yellow');
   assert.equal(jobs({ bills: { hb: hb({ counts: { pages: 40, withSection: 30, failed: 3, pending: 5 } }), last_run: null } }).bills.tone, 'yellow');
   const fallback = jobs({ bills: { hb: null, last_run: { at: ago(10), pages: 40, withSection: 40, generated: 0, failed: 0, pending: 0 } } }).bills;
   assert.equal(fallback.tone, 'green'); assert.equal(fallback.last_run_at, ago(10));
-  assert.equal(jobs({ bills: { hb: null, last_run: { at: ago(100), failed: 0 } } }).bills.tone, 'yellow');
+  assert.equal(jobs({ bills: { hb: null, last_run: { at: ago(150), failed: 0 } } }).bills.tone, 'yellow');
   assert.equal(jobs({ bills: null }).bills.tone, 'none');
   assert.equal(S.engineJobsStatus(null, NOW.getTime()), null);
 });
@@ -122,11 +122,11 @@ await t('cards: Money and Bill provisions show real colors and text instead of "
   assert.equal(c.tone, 'green'); assert.match(c.status, /Running fine/); assert.ok(c.notes.some((n) => /last good data/.test(n)));
   c = cardOf(summaryWith(jobs({ fec: { runs: [fecRun(90)] } })), 'money');
   assert.equal(c.tone, 'red'); assert.match(c.status, /Campaign finance \(FEC\): Pulls look stopped/); assert.ok(c.todo);
-  c = cardOf(summaryWith(jobs({ ptr: { hb: hb({ last_finished: ago(150) }), db: db() } })), 'money');
+  c = cardOf(summaryWith(jobs({ ptr: { hb: hb({ last_finished: ago(300) }), db: db() } })), 'money');
   assert.equal(c.tone, 'yellow'); assert.match(c.status, /Stock trades/);
   const b = cardOf(summaryWith(jobs()), 'bills');
   assert.equal(b.tone, 'green'); assert.match(b.status, /Running fine/); assert.ok(b.last_run_at);
-  assert.equal(cardOf(summaryWith(jobs({ bills: { hb: hb({ last_finished: ago(90) }), last_run: null } })), 'bills').tone, 'yellow');
+  assert.equal(cardOf(summaryWith(jobs({ bills: { hb: hb({ last_finished: ago(150) }), last_run: null } })), 'bills').tone, 'yellow');
   assert.equal(cardOf({}, 'money').tone, 'none');
   assert.equal(cardOf(summaryWith(jobs({ fec: null, ptr: null, lda: null })), 'money').tone, 'none');
 });

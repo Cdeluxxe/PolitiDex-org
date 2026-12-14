@@ -1,0 +1,121 @@
+{
+  "_about": "Tag-only topics per bill (hand-kept). Each entry adds a topic to the bill's topic list in db/bill-docs.json (and so to the bill page and the topic page's bill list) with NO supports/opposes side and no effect line. No vr_measure_issues row is written, so nothing here is read by scoring. Standing rule (Dec 8, 2026): a bill that cuts both ways on a topic it is not scored under is added here rather than left off; it shows on the topic page and counts once. Read by scripts/gen-bill-docs.mjs; a bill or topic key that does not exist fails the build. A topic the bill already has from a scored mapping is skipped.",
+  "bills": {
+    "119|H.R. 8800": [
+      {
+        "k": "ukraine_policy",
+        "why": "Sec. 1252 asks for a report on Russia targeting religious sites in Ukraine. A report with no aid and no clear side, so tagged only."
+      },
+      {
+        "k": "datacenter_growth",
+        "why": "Sec. 242 starts a Defense Department program to build and test highly secure AI data centers, and Sec. 2825 bars covered-nation equipment in data facilities on leased Defense land. Both are about security and defense use, not whether to welcome or limit data center investment, so tagged only."
+      }
+    ],
+    "119|H.R. 7757": [
+      {
+        "k": "opioid_crisis",
+        "why": "Sec. 514 orders an FTC report on how minors can get fentanyl through social media. A report only, with no side."
+      }
+    ],
+    "118|H.R. 3746": [
+      {
+        "k": "snap_benefits",
+        "why": "Sec. 311 raises the age cutoff for the SNAP work rule but also exempts homeless people, veterans and former foster youth, so it cuts both ways on who qualifies; the work rule itself is scored on safety_net_work_requirements."
+      }
+    ],
+    "117|S. 2938": [
+      {
+        "k": "health_drug_prices",
+        "why": "Sec. 13101 pushes back to January 1, 2027 the rule that would end the anti-kickback safe harbor for drug rebates. The text states no price effect, so no side."
+      }
+    ],
+    "118|H.R. 2670": [
+      {
+        "k": "nato_commitment",
+        "why": "Sec. 1250A bars a president from leaving NATO without two-thirds of the Senate or an Act of Congress. It was added in the final House-Senate text; the July 2023 House vote (219-210) was on a text without it, so it is tag-only here."
+      },
+      {
+        "k": "china_policy",
+        "why": "Sec. 5413 states a policy of opposing China's treatment as a developing nation in treaties. It was added in the final text and is a policy statement only, so it is tag-only here."
+      }
+    ],
+    "119|H.R. 1968": [
+      {
+        "k": "cybersecurity",
+        "why": "Sec. 3104 only moves the end date of the National Cybersecurity Protection System authorization to September 30, 2025, a routine extension with no side."
+      }
+    ],
+    "119|H.R. 7128": [
+      {
+        "k": "financial_regulation",
+        "why": "Reauthorizes the Terrorism Risk Insurance Program through 2034, a federal insurance backstop. It neither eases nor tightens insurer rules, so tagged only."
+      }
+    ],
+    "119|H.R. 2478": [
+      {
+        "k": "financial_regulation",
+        "why": "Lets investment companies delay redemptions for up to 25 days when they suspect financial exploitation of an older or impaired adult. A fraud-protection rule with no easing or tightening side, so tagged only."
+      }
+    ],
+    "119|H.R. 2304": [
+      {
+        "k": "disability_services",
+        "why": "Keeps home care workers who provide companionship services to older people and people with disabilities exempt from federal minimum wage and overtime rules, including through agencies (Secs. 2-4). It changes worker pay rules, not disability services, so it is tagged only."
+      }
+    ],
+    "2023GS|H.B. 105": [
+      {
+        "k": "disability_services",
+        "why": "Sets a three-year pilot in which a public employee with a mental impairment gets the same long-term disability benefit as one with a physical impairment. Listed on this topic; its side on this topic is not scored yet."
+      }
+    ],
+    "2024GS|H.B. 137": [
+      {
+        "k": "disability_services",
+        "why": "Would have required the health department to seek a Medicaid waiver for wraparound services to people with a disability. Listed on this topic; its side on this topic is not scored yet."
+      }
+    ],
+    "2025GS|H.B. 310": [
+      {
+        "k": "disability_services",
+        "why": "Requires the health department to seek a Medicaid waiver for wraparound services to people with a disability. Listed on this topic; its side on this topic is not scored yet."
+      }
+    ],
+    "119|H.R. 1145": [
+      {
+        "k": "doge",
+        "why": "Sec. 2 makes the special Government employee managing DOGE liable for claims against the Federal Government tied to DOGE activities. It does not create, fund, defund or end DOGE, so tagged only."
+      }
+    ],
+    "119|H.R. 3026": [
+      {
+        "k": "doge",
+        "why": "Sec. 3 bars funds for DOGE employees working at the Cybersecurity and Infrastructure Security Agency. It limits where DOGE staff may work at one agency; it does not defund or end DOGE, so tagged only."
+      }
+    ],
+    "119|H.R. 3838": [
+      {
+        "k": "datacenter_power",
+        "why": "Sec. 318(c)(2) and (d)(1)(D) ask the Navy only to evaluate co-locating data centers with small reactors on Navy sites and to analyze nuclear power for data center demand. A study with no side, so tagged only."
+      }
+    ],
+    "2026GS|S.B. 318": [
+      {
+        "k": "datacenter_growth",
+        "why": "Secs. 1 and 2 (10-8-95, 17-60-509) bar cities and counties from signing nondisclosure agreements with prospective data centers of 20 megawatts or more and require public posting. It is about openness in siting deals and says nothing for or against welcoming the investment, so tagged only."
+      }
+    ],
+    "119|S. 5653": [
+      {
+        "k": "datacenter_water",
+        "why": "Sec. 2117 (Data Center Community Assistance Program) has the Energy Department give state, local and tribal governments information and technical help on data center water and power impacts, and says it shall not recommend for or against any site. It is help with information and no side, so tagged only."
+      }
+    ],
+    "119|H.R. 1520": [
+      {
+        "k": "government_shutdowns",
+        "why": "Division A extends stopgap funding to March 19, 2027, and Divisions B and C give full-year funding for the Legislative Branch and Military Construction and Veterans Affairs. It ends no shutdown rule and sets no automatic funding, and a nay can mean many things, so it is tagged only."
+      }
+    ]
+  }
+}

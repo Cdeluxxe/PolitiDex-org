@@ -14,10 +14,11 @@
   "senators": 100,
   "houseLeadership": 26,
   "houseFill": 73,
-  "skipped": 19,
+  "skipped": 21,
   "groupBBelowCutoff": 225,
   "houseRankingMembers": 21,
-  "T": 4
+  "T": 5,
+  "groupBHandAdded": 13
  },
  "groups": {
   "A": {
@@ -1734,7 +1735,7 @@
     {
      "pid": "stephen_miller",
      "name": "Stephen Miller",
-     "office": "White House Deputy Chief of Staff",
+     "office": "White House Chief of Staff",
      "state": "California",
      "why": "no_record_by_pageviews",
      "views90": 1491108
@@ -1932,12 +1933,11 @@
      "views90": 376331
     },
     {
-     "pid": "noem",
-     "name": "Kristi Noem",
+     "pid": "mullin",
+     "name": "Markwayne Mullin",
      "office": "Secretary of Homeland Security",
-     "state": "South Dakota",
-     "why": "no_record_by_pageviews",
-     "views90": 357718
+     "state": "Oklahoma",
+     "why": "hand_added_2026-12-11_dhs_changeover"
     },
     {
      "pid": "david_jolly",
@@ -2148,12 +2148,11 @@
      "views90": 171520
     },
     {
-     "pid": "bondi",
-     "name": "Pam Bondi",
+     "pid": "todd_blanche",
+     "name": "Todd Blanche",
      "office": "U.S. Attorney General",
-     "state": "Florida",
-     "why": "no_record_by_pageviews",
-     "views90": 166909
+     "state": "",
+     "why": "hand_added_2026-12-11_ag_changeover"
     },
     {
      "pid": "juliana_stratton",
@@ -2308,12 +2307,11 @@
      "views90": 114808
     },
     {
-     "pid": "dunleavy",
-     "name": "Mike Dunleavy",
+     "pid": "jonathan_tomkins",
+     "name": "Jonathan S. “JKT” Kreiss-Tomkins",
      "office": "Governor",
      "state": "Alaska",
-     "why": "no_record_by_pageviews",
-     "views90": 113670
+     "why": "hand_added_2026-12-11_ak_governor_changeover"
     },
     {
      "pid": "laura_kelly",
@@ -2482,6 +2480,76 @@
      "state": "Pennsylvania",
      "why": "no_record_by_pageviews",
      "views90": 83365
+    },
+    {
+     "pid": "trump",
+     "name": "Donald Trump",
+     "office": "45th & 47th President",
+     "state": "U.S.",
+     "why": "hand_added_2026-12-11_audit"
+    },
+    {
+     "pid": "rubio",
+     "name": "Marco Rubio",
+     "office": "U.S. Secretary of State",
+     "state": "Florida",
+     "why": "hand_added_2026-12-11_audit"
+    },
+    {
+     "pid": "mark_lamb",
+     "name": "Mark Lamb",
+     "office": "U.S. House Candidate (AZ-5)",
+     "state": "Arizona",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "ben_mcadams",
+     "name": "Ben McAdams",
+     "office": "U.S. House Candidate (UT-1)",
+     "state": "Utah",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "mike_mazzei",
+     "name": "Mike Mazzei",
+     "office": "Governor Candidate",
+     "state": "Oklahoma",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "frederick_haynes",
+     "name": "Frederick D. Haynes III",
+     "office": "U.S. House Candidate (TX-30)",
+     "state": "Texas",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "tanya_miller",
+     "name": "Tanya Miller",
+     "office": "Attorney General Candidate",
+     "state": "Georgia",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "eli_savit",
+     "name": "Eli Savit",
+     "office": "Attorney General Candidate",
+     "state": "Michigan",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "joanna_mendoza",
+     "name": "JoAnna Mendoza",
+     "office": "U.S. House Candidate (AZ-6)",
+     "state": "Arizona",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
+    },
+    {
+     "pid": "jasmine_clark",
+     "name": "Jasmine Clark",
+     "office": "U.S. House Candidate (GA-13)",
+     "state": "Georgia",
+     "why": "hand_added_2026-12-12_zero_card_batch4"
     }
    ]
   },
@@ -2489,27 +2557,11 @@
    "label": "Trending: thin or no stances, named in this week's sourced news (scripts/gen-trending-coverage.mjs). Read first by the focus lane; refreshed with the report.",
    "people": [
     {
-     "pid": "duffy",
-     "name": "Sean Duffy",
-     "office": "U.S. Secretary of Transportation",
-     "why": "trending_thin",
-     "bestDailyRank": 165,
-     "mentions": 0
-    },
-    {
-     "pid": "abdul_el_sayed",
-     "name": "Abdul El-Sayed",
-     "office": "U.S. Senate Candidate",
-     "why": "trending_thin",
-     "bestDailyRank": 250,
-     "mentions": 0
-    },
-    {
-     "pid": "blunt_rochester",
-     "name": "Lisa Blunt Rochester",
-     "office": "U.S. Senator",
-     "why": "trending_thin",
-     "bestDailyRank": 368,
+     "pid": "nancy_pelosi",
+     "name": "Nancy Pelosi",
+     "office": "U.S. Representative",
+     "why": "trending_no_stances",
+     "bestDailyRank": 53,
      "mentions": 0
     },
     {
@@ -2517,7 +2569,31 @@
      "name": "Jon Ossoff",
      "office": "U.S. Senator",
      "why": "trending_thin",
-     "bestDailyRank": 390,
+     "bestDailyRank": 138,
+     "mentions": 0
+    },
+    {
+     "pid": "abdul_el_sayed",
+     "name": "Abdul El-Sayed",
+     "office": "U.S. Senate Candidate",
+     "why": "trending_thin",
+     "bestDailyRank": 190,
+     "mentions": 0
+    },
+    {
+     "pid": "keisha_bottoms",
+     "name": "Keisha Lance Bottoms",
+     "office": "Governor Candidate",
+     "why": "trending_no_stances",
+     "bestDailyRank": 447,
+     "mentions": 0
+    },
+    {
+     "pid": "klobuchar",
+     "name": "Amy Klobuchar",
+     "office": "U.S. Senator",
+     "why": "trending_thin",
+     "bestDailyRank": 499,
      "mentions": 0
     }
    ]
@@ -2535,6 +2611,11 @@
    "reason": "office \"42nd President\" is not a current role"
   },
   {
+   "pid": "bondi",
+   "name": "Pam Bondi",
+   "reason": "office \"Former U.S. Attorney General\" is not a current role"
+  },
+  {
    "pid": "brandon_johnson",
    "name": "Brandon Johnson",
    "reason": "state / local office \"Mayor of Chicago\""
@@ -2548,6 +2629,11 @@
    "pid": "daniel_lurie",
    "name": "Daniel Lurie",
    "reason": "state / local office \"Mayor of San Francisco\""
+  },
+  {
+   "pid": "dunleavy",
+   "name": "Mike Dunleavy",
+   "reason": "office \"Former Governor\" is not a current role"
   },
   {
    "pid": "eric_johnson_dallas",
@@ -2595,6 +2681,11 @@
    "reason": "office \"Former UN Ambassador\" is not a current role"
   },
   {
+   "pid": "noem",
+   "name": "Kristi Noem",
+   "reason": "office \"Former Secretary of Homeland Security\" is not a current role"
+  },
+  {
    "pid": "obama",
    "name": "Barack Obama",
    "reason": "office \"44th President\" is not a current role"
@@ -2613,11 +2704,6 @@
    "pid": "susie_wiles",
    "name": "Susie Wiles",
    "reason": "office \"Former White House Chief of Staff\" is not a current role"
-  },
-  {
-   "pid": "trump",
-   "name": "Donald Trump",
-   "reason": "office \"45th & 47th President\" is not a current role"
   }
  ],
  "rankingMembersAdded": {
@@ -2626,6 +2712,14 @@
  },
  "rosterUpdates": {
   "date": "2026-12-04",
-  "note": "Jimmy Gomez resigned as U.S. Representative for CA-34 on Dec. 3, 2026 (Clerk vacancies list and Members/G000585; Congressional Record, Dec. 3, 2026, H6521). Dropped from Group A; the seat is vacant and no successor is seated. His profile, score, stances and votes stay on file as Former U.S. Representative. Also: Kevin Hern is Oklahoma's sitting senator and replaces Alan Armstrong (now a former senator); Darline Graham is South Carolina's sitting senator, no longer a candidate. Same 100 senators as db/vr-member-map.json."
+  "note": "Jimmy Gomez resigned as U.S. Representative for CA-34 on Dec. 3, 2026 (Clerk vacancies list and Members/G000585; Congressional Record, Dec. 3, 2026, H6521). Dropped from Group A; the seat is vacant and no successor is seated. His profile, score, stances and votes stay on file as Former U.S. Representative. Also: Kevin Hern is Oklahoma's sitting senator and replaces Alan Armstrong (now a former senator); Darline Graham is South Carolina's sitting senator, no longer a candidate. Same 100 senators as db/vr-member-map.json. Dec. 11, 2026: Pam Bondi was fired as U.S. Attorney General on Apr. 2, 2026 (CNN, Reuters, CBS, Apr. 2, 2026; justice.gov lists her as 87th Attorney General, 2025 - 2026). She moved from Group B to skipped; her profile, score, stances and votes stay on file as Former U.S. Attorney General. Todd Blanche, the sitting Attorney General (justice.gov/ag/staff-profile/meet-attorney-general: 88th Attorney General, sworn in Aug. 10, 2026), takes her Group B slot. Dec. 11, 2026: Kristi Noem's term as Secretary of Homeland Security ended March 24, 2026, when Markwayne Mullin was sworn in (dhs.gov/secretaries-homeland-security: \"Kristi Noem January 25, 2025 – March 24, 2026\", \"Markwayne Mullin March 24, 2026 –\"). She moved from Group B to skipped; her profile, score, stances and votes stay on file as Former Secretary of Homeland Security. Mullin (pid mullin, already on file as a former U.S. senator) takes her Group B slot as Secretary of Homeland Security. Mike Dunleavy, Former Governor of Alaska since Dec. 7, 2026, also moved from Group B to skipped; his successor Jonathan Kreiss-Tomkins (jonathan_tomkins), Governor of Alaska, takes his Group B slot."
+ },
+ "groupBHandAdded": {
+  "date": "2026-12-11",
+  "note": "Added by hand after the overnight coverage audit. Donald Trump was skipped by the picker because his office text \"45th & 47th President\" read as a past-tense title (fixed in scripts/pick-priority-people.mjs: a multi-term title is current when any term is the sitting presidency, 47). Marco Rubio (Secretary of State, official page state.gov/biographies/marco-rubio/) was left out because he still has a Senate entry in db/vr-member-map.json (serving119 false); the picker now only counts members serving in the 119th as having a record. Neither has pageviews recorded here; they sit after the ranked 100.",
+  "batch4": {
+   "date": "2026-12-12",
+   "note": "Zero-card batch 4, added by hand at Colt's request. Eight people who won on Nov. 3, 2026, ranked just below the Group B cutoff, had zero stance cards and no source page: Mark Lamb (AZ-5), Ben McAdams (UT-1), Mike Mazzei (Oklahoma governor-elect), Frederick D. Haynes III (TX-30), Tanya Miller (Georgia attorney general), Eli Savit (Michigan attorney general), JoAnna Mendoza (AZ-6) and Jasmine Clark (GA-13). Their campaign pages are in FOCUS_LIST_SOURCES_BATCH4. The office text is copied from db/share-index.json as it stands; it still reads Candidate because the roster has not been updated for the election. They sit after Trump and Rubio."
+  }
  }
 }

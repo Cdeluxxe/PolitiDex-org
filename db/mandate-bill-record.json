@@ -37,9 +37,6 @@
    "t": "Proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
    "m": [
     {
-     "k": "democracy_balance"
-    },
-    {
      "k": "term_limits"
     }
    ],
@@ -929,9 +926,6 @@
    "t": "Proposing an amendment to the Constitution of the United States to limit the number of terms that a Member of Congress may serve.",
    "m": [
     {
-     "k": "democracy_balance"
-    },
-    {
      "k": "term_limits"
     }
    ],
@@ -1309,10 +1303,7 @@
    "t": "Proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
    "m": [
     {
-     "k": "cut_spending"
-    },
-    {
-     "k": "democracy_balance"
+     "k": "campaign_finance"
     }
    ],
    "tx": {
@@ -2039,10 +2030,7 @@
    "t": "Proposing an amendment to the Constitution of the United States relating to the authority of Congress and the States to regulate contributions and expenditures intended to affect elections and to enact public financing systems for political campaigns.",
    "m": [
     {
-     "k": "cut_spending"
-    },
-    {
-     "k": "dev_district_finance"
+     "k": "campaign_finance"
     }
    ],
    "tx": {
@@ -3982,26 +3970,11 @@
      "k": "congress_oversight"
     },
     {
-     "k": "econ_corp_account"
-    },
-    {
      "k": "gov_balance"
     },
     {
      "k": "gov_regulation",
      "l": "This bill revises provisions relating to congressional review of agency rulemaking."
-    },
-    {
-     "k": "healthcare_market"
-    },
-    {
-     "k": "judicial_check"
-    },
-    {
-     "k": "national_debt"
-    },
-    {
-     "k": "tech_innovation"
     }
    ],
    "tx": {
@@ -4110,7 +4083,7 @@
    "t": "Election Day Act",
    "m": [
     {
-     "k": "gov_regulation"
+     "k": "voting_access"
     }
    ],
    "tx": {
@@ -4171,8 +4144,7 @@
    "t": "CLEAN Elections Act",
    "m": [
     {
-     "k": "voting_access",
-     "l": "This bill establishes requirements for nonpartisan redistricting."
+     "k": "redistricting_gerrymandering"
     }
    ],
    "tx": {
@@ -4490,8 +4462,7 @@
      "l": "The bill establishes a phased-in participation deadline for different sizes and categories of employers, including agricultural employers."
     },
     {
-     "k": "social_security",
-     "l": "The Social Security Administration shall notify employees if their Social Security number has been used multiple times in an unusual manner."
+     "k": "e_verify"
     }
    ],
    "tx": {
@@ -4521,15 +4492,6 @@
    ],
    "t": "Health Care PRICE Transparency Act",
    "m": [
-    {
-     "k": "gov_transparency"
-    },
-    {
-     "k": "health_drug_prices"
-    },
-    {
-     "k": "healthcare"
-    },
     {
      "k": "healthcare_market"
     }
@@ -5463,9 +5425,6 @@
    "t": "To repeal the Impoundment Control Act of 1974.",
    "m": [
     {
-     "k": "cut_spending"
-    },
-    {
      "k": "power_of_purse",
      "l": "This bill repeals the Impoundment Control Act of 1974 (ICA)."
     }
@@ -5499,9 +5458,6 @@
    "m": [
     {
      "k": "back_police"
-    },
-    {
-     "k": "tough_on_crime"
     }
    ],
    "tx": {
@@ -5538,13 +5494,10 @@
    "t": "Parental Oversight and Educational Transparency Act",
    "m": [
     {
-     "k": "congress_oversight"
-    },
-    {
-     "k": "gov_transparency"
-    },
-    {
      "k": "privacy_rights"
+    },
+    {
+     "k": "edu_parental"
     }
    ],
    "tx": {
@@ -6962,10 +6915,7 @@
    "t": "American Dream and Promise Act of 2025",
    "m": [
     {
-     "k": "border_security"
-    },
-    {
-     "k": "gun_safety"
+     "k": "immigration_reform"
     }
    ],
    "tx": {
@@ -7027,6 +6977,9 @@
    "m": [
     {
      "k": "gov_transparency"
+    },
+    {
+     "k": "stock_trading_ban"
     }
    ],
    "tx": {
@@ -7064,6 +7017,85 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2025-03-10"
+   }
+  },
+  "119|H.R. 2069": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2069",
+   "ch": "house",
+   "in": "2025-03-11",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001212",
+     "n": "Rep. Moore, Barry [R-AL-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000613",
+     "n": "Rep. Panetta, Jimmy [D-CA-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000604",
+     "n": "Rep. Goodlander, Maggie [D-NH-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001096",
+     "n": "Rep. Hageman, Harriet M. [R-WY-At Large]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-11",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-07-20",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H4657-4658)"
+    },
+    {
+     "d": "2026-08-07",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-09-03",
+     "s": "presented",
+     "c": "",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-09-11",
+     "s": "signed",
+     "c": "",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-09-11",
+     "s": "law",
+     "c": "",
+     "x": "Became Public Law No: 119-106."
+    }
+   ],
+   "t": "Stop Secret Spending Act of 2025",
+   "m": [
+    {
+     "k": "gov_transparency"
+    }
+   ],
+   "tx": {
+    "v": "United States Legislative Markup",
+    "d": "2026-09-12"
    }
   },
   "119|H.R. 2317": {
@@ -9551,11 +9583,6 @@
     }
    ],
    "t": "One Subject at a Time Act",
-   "m": [
-    {
-     "k": "power_of_purse"
-    }
-   ],
    "tx": {
     "v": "Introduced in House",
     "d": "2025-07-10"
@@ -10363,6 +10390,9 @@
    "m": [
     {
      "k": "gov_transparency"
+    },
+    {
+     "k": "stock_trading_ban"
     }
    ],
    "tx": {
@@ -10899,10 +10929,10 @@
    "t": "MORE Act",
    "m": [
     {
-     "k": "econ_trade"
+     "k": "justice_reform"
     },
     {
-     "k": "justice_reform"
+     "k": "cannabis_reform"
     }
    ],
    "tx": {
@@ -11989,7 +12019,7 @@
      "k": "econ_trade"
     },
     {
-     "k": "food_safety"
+     "k": "food_drug_safety"
     },
     {
      "k": "gov_transparency"
@@ -12087,7 +12117,7 @@
        "w": "commodity credit corporation export (loans) credit guarantee program account"
       },
       {
-       "k": "food_safety",
+       "k": "food_drug_safety",
        "w": "Office of the Under Secretary for Food Safety"
       },
       {
@@ -13926,8 +13956,7 @@
    "t": "Redistricting Reform Act of 2025",
    "m": [
     {
-     "k": "voting_access",
-     "l": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting."
+     "k": "redistricting_gerrymandering"
     }
    ],
    "tx": {
@@ -14030,10 +14059,7 @@
    "t": "Patients Deserve Price Tags Act",
    "m": [
     {
-     "k": "gov_regulation"
-    },
-    {
-     "k": "healthcare"
+     "k": "healthcare_market"
     }
    ],
    "tx": {
@@ -15787,7 +15813,7 @@
    "t": "Stopping Wall Street From Competing With Main Street Homebuyers Act",
    "m": [
     {
-     "k": "econ_smallbiz"
+     "k": "institutional_homebuyers"
     }
    ],
    "tx": {
@@ -17771,11 +17797,10 @@
      "k": "gov_transparency"
     },
     {
-     "k": "justice_reform",
-     "l": "A violator is subject to criminal penalties—a fine, a prison term of up to five years, or both."
+     "k": "campaign_finance"
     },
     {
-     "k": "voting_access"
+     "k": "foreign_election_interference"
     }
    ],
    "tx": {
@@ -17866,14 +17891,150 @@
     },
     {
      "k": "medicare"
-    },
-    {
-     "k": "social_security"
     }
    ],
    "tx": {
     "v": "Introduced in House",
     "d": "2026-03-12"
+   }
+  },
+  "119|H.R. 7974": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7974",
+   "ch": "house",
+   "in": "2026-03-18",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "B001317",
+     "n": "Rep. Brecheen, Josh [R-OK-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000613",
+     "n": "Rep. Panetta, Jimmy [D-CA-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000614",
+     "n": "Rep. Roy, Chip [R-TX-21]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001323",
+     "n": "Rep. Begich, Nicholas J. [R-AK-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001077",
+     "n": "Rep. Higgins, Clay [R-LA-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001115",
+     "n": "Rep. Cloud, Michael [R-TX-27]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000032",
+     "n": "Rep. Donalds, Byron [R-FL-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001086",
+     "n": "Rep. Harshbarger, Diana [R-TN-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001224",
+     "n": "Rep. Self, Keith [R-TX-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000484",
+     "n": "Rep. Fine, Randy [R-FL-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001055",
+     "n": "Rep. Case, Ed [D-HI-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001325",
+     "n": "Rep. Biggs, Sheri [R-SC-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000230",
+     "n": "Rep. Davis, Donald G. [D-NC-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000605",
+     "n": "Rep. Perry, Scott [R-PA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001102",
+     "n": "Rep. Harris, Mark [R-NC-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000609",
+     "n": "Rep. Palmer, Gary J. [R-AL-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001118",
+     "n": "Rep. Cline, Ben [R-VA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001240",
+     "n": "Rep. McDowell, Addison P. [R-NC-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000590",
+     "n": "Rep. Lee, Susie [D-NV-3]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-03-18",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ],
+   "t": "To amend the Federal Funding Accountability and Transparency Act of 2006 to ensure real-time public access to Federal award information.",
+   "m": [
+    {
+     "k": "gov_transparency"
+    }
+   ],
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-03-18"
    }
   },
   "119|H.R. 8147": {
@@ -18213,6 +18374,37 @@
     "d": "2026-07-14"
    }
   },
+  "119|H.R. 8947": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8947",
+   "ch": "house",
+   "in": "2026-05-20",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "V000138",
+     "n": "Rep. Vindman, Eugene Simon [D-VA-7]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-05-20",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ],
+   "t": "Utility Hikes Transparency Act",
+   "m": [
+    {
+     "k": "gov_transparency"
+    }
+   ],
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-05-20"
+   }
+  },
   "119|H.R. 9393": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/9393",
    "ch": "house",
@@ -18242,7 +18434,7 @@
    "t": "Lower Costs, More Transparency Act of 2026",
    "m": [
     {
-     "k": "healthcare"
+     "k": "healthcare_market"
     }
    ],
    "tx": {
@@ -18447,11 +18639,6 @@
     }
    ],
    "t": "Civic Literacy in Higher Education Act",
-   "m": [
-    {
-     "k": "edu_college_cost"
-    }
-   ],
    "tx": {
     "v": "Introduced in House",
     "d": "2026-10-09"
@@ -18515,6 +18702,9 @@
    "m": [
     {
      "k": "voting_access"
+    },
+    {
+     "k": "voter_id"
     }
    ],
    "tx": {
@@ -19004,24 +19194,15 @@
    "t": "SAVE Act",
    "m": [
     {
-     "k": "gov_regulation"
-    },
-    {
-     "k": "immig_balance"
-    },
-    {
-     "k": "immigration_reform"
-    },
-    {
-     "k": "postal_service"
-    },
-    {
      "k": "proof_of_citizenship",
      "l": "This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections."
     },
     {
      "k": "voting_access",
      "l": "This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections."
+    },
+    {
+     "k": "election_security"
     }
    ],
    "tx": {
@@ -19087,9 +19268,6 @@
    ],
    "t": "Colorado River Basin System Conservation Extension Act",
    "m": [
-    {
-     "k": "lands_preserve"
-    },
     {
      "k": "water"
     }
@@ -19331,15 +19509,6 @@
    "m": [
     {
      "k": "gov_regulation"
-    },
-    {
-     "k": "healthcare_market"
-    },
-    {
-     "k": "tech_balance"
-    },
-    {
-     "k": "tech_innovation"
     }
    ],
    "tx": {
@@ -19671,9 +19840,6 @@
     {
      "k": "health_drug_prices",
      "l": "Violators are subject to penalties including the forfeiture of the 180-day marketing exclusivity period for a generic drug."
-    },
-    {
-     "k": "tariffs_growth"
     }
    ],
    "tx": {
@@ -20028,6 +20194,9 @@
    "m": [
     {
      "k": "gov_transparency"
+    },
+    {
+     "k": "stock_trading_ban"
     }
    ],
    "tx": {
@@ -20512,10 +20681,7 @@
    "t": "Patients Deserve Price Tags Act",
    "m": [
     {
-     "k": "gov_regulation"
-    },
-    {
-     "k": "healthcare"
+     "k": "healthcare_market"
     }
    ],
    "tx": {
@@ -21016,6 +21182,9 @@
     {
      "k": "voting_access",
      "l": "Individuals voting in federal elections must present an eligible photo identification document."
+    },
+    {
+     "k": "election_security"
     }
    ],
    "tx": {
@@ -21325,11 +21494,10 @@
      "k": "gov_transparency"
     },
     {
-     "k": "justice_reform",
-     "l": "A violator is subject to criminal penalties—a fine, a prison term of up to five years, or both."
+     "k": "campaign_finance"
     },
     {
-     "k": "voting_access"
+     "k": "foreign_election_interference"
     }
    ],
    "tx": {
@@ -21990,9 +22158,6 @@
    "m": [
     {
      "k": "medicare"
-    },
-    {
-     "k": "social_security"
     }
    ],
    "tx": {
@@ -22142,9 +22307,6 @@
    ],
    "t": "A joint resolution proposing an amendment to the Constitution of the United States relative to limiting the number of terms that a Member of Congress may serve.",
    "m": [
-    {
-     "k": "democracy_balance"
-    },
     {
      "k": "term_limits"
     }
@@ -22423,10 +22585,7 @@
    "t": "A joint resolution proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
    "m": [
     {
-     "k": "cut_spending"
-    },
-    {
-     "k": "democracy_balance"
+     "k": "campaign_finance"
     }
    ],
    "tx": {

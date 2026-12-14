@@ -984,10 +984,55 @@
     if (x.tone === 'oppose') return d > 0;
     return false;
   }
-  function itemsOn(pid, key) {
+  // PROPERTY_TAX ON THE ISSUE FILE (Colt's small fix, Dec 10, 2026). property_tax
+  // is filed under prop_tax and has no mapping rows of its own, so this ledger
+  // listed nobody while /i/prop_tax lists the Utah property tax record. The
+  // issue-records read now returns that record for property_tax, marked
+  // `viaParent`. The ledger reads each person's FULL member record, though, and
+  // the profile fallback there borrows the parent only for a person with a
+  // property_tax stance. On this ledger only, and for this one key only, a person
+  // with no property_tax row of their own is read on prop_tax instead, and their
+  // prop_tax acts are copied onto property_tax with the same `viaParent` mark the
+  // profile fallback uses. Profiles, scoring and every other key are untouched.
+  var LEDGER_PARENT_READ = { property_tax: 'prop_tax' };
+  function ledgerParentOf(key) {
+    var par = LEDGER_PARENT_READ[key] || '';
+    if (!par) return '';
     try {
-      return fn(window._pdxRecordIssueItems) ? (window._pdxRecordIssueItems(pid, key) || []) : [];
-    } catch (e) { return []; }
+      var e = window.ISSUE_MAP && window.ISSUE_MAP[key];
+      return (e && e.parent === par) ? par : '';
+    } catch (e2) { return ''; }
+  }
+  function borrowFromParent(items, key, par) {
+    var out = [];
+    (items || []).forEach(function (it) {
+      if (!it || !it.issues) return;
+      var ms = it.issues.filter(function (m) { return m && m.issueKey === par; });
+      if (!ms.length) return;
+      out.push(Object.assign({}, it, {
+        issues: ms.map(function (m) { return Object.assign({}, m, { issueKey: key, viaParent: par }); })
+      }));
+    });
+    return out;
+  }
+  function itemsOn(pid, key) {
+    var own = [];
+    try {
+      own = fn(window._pdxRecordIssueItems) ? (window._pdxRecordIssueItems(pid, key) || []) : [];
+    } catch (e) { own = []; }
+    var par = ledgerParentOf(key);
+    if (!par) return own;
+    var onOwn = own.some(function (it) {
+      return it && it.issues && it.issues.some(function (m) { return m && m.issueKey === key && !m.viaParent; });
+    });
+    if (onOwn) return own;
+    var borrowed = [];
+    try {
+      var V = window.PDXVotingRecord;
+      var recs = (V && fn(V.memberRecords)) ? V.memberRecords(pid) : null;
+      borrowed = borrowFromParent(recs, key, par);
+    } catch (e3) { borrowed = []; }
+    return borrowed.length ? borrowed : own;
   }
   // Instrument identity, in the same shape voting-record.js and stance-helpers.js
   // both use, so "the same bill" means one thing across the three layers.
@@ -1115,6 +1160,7 @@
         var s = slot(measureKey(it), it.number || '', it.title || '', !!m && axisOn(it.issues, key),
           billSitOf(it), m && m.rationale);
         if (!s) return;
+        if (m && m.viaParent) s.viaParent = m.viaParent;
         s.seen = true;
         if (it.isProcedural) s.proc = true; else s.subst = true;
         addName(side === true ? s.adv : side === false ? s.opp : s.none, r.name);
@@ -1627,10 +1673,21 @@
       if (!recordWarm(p.id)) { cold++; return; }
       var x = null;
       try { x = F.rowFor(p.id, key); } catch (e) { x = null; }
+      // See PROPERTY_TAX ON THE ISSUE FILE above: no row of its own, read the parent's.
+      var rowPar = ledgerParentOf(key);
+      var rowVia = '';
+      if (!x && rowPar) {
+        try { x = F.rowFor(p.id, rowPar); } catch (e4) { x = null; }
+        if (x) rowVia = rowPar;
+      }
       if (!x) return;
       var band = '';
       try { band = F.band(x) || ''; } catch (e) { band = ''; }
       if (!band) return;
+      // A BORROWED ROW MAKES NO SIDE CLAIM. The parent's row read the parent's
+      // record; on this key the person said nothing, so the row sits in the
+      // neutral "On file, no side read" band with a muted chip.
+      if (rowVia) band = 'none';
       // The pattern chip, assembled exactly as the person file's formal brief
       // assembles it: the index's label, then the tally it published, then the
       // acts that took no side. `sideCounts` is the split brief's own field — a
@@ -1645,9 +1702,9 @@
         name: p.name || p.id,
         office: p.sub || '',
         band: band,
-        label: x.patLabel || '',
-        tally: n,
-        tone: x.tone || 'muted',
+        label: rowVia ? 'On file, no side read' : (x.patLabel || ''),
+        tally: rowVia ? '' : n,
+        tone: rowVia ? 'muted' : (x.tone || 'muted'),
         judged: x.judged || 0,
         held: x.held || 0,
         // The vehicle sentence, on the row that carries it, in the vehicle lane's
@@ -1663,22 +1720,23 @@
         vehClass: vehClassOf(x.vehicle),
         ch: chamberOf(p.id),
         mix: x.mix || null,
-        said: !!x.said,
+        said: !rowVia && !!x.said,
         // A SOURCED STANCE POINTING THE OTHER WAY, and only where both halves are
         // on file: the curated stance's own +1/-1 direction against the side the
         // index published for the record. Not a verdict, not a percentage, and
         // not the word-versus-action lane — a row with no stated position, a
         // stance curated as explicitly mixed, and a record with no side read all
         // answer false rather than guessing.
-        cross: crossRead(x),
+        cross: !rowVia && crossRead(x),
         // A STATED POSITION, WHERE ONE REALLY EXISTS. A tag, and only a tag: it
         // is appended after the pattern chip, it is not in any count above, and
         // no band, order or figure on this pane reads it.
-        stance: (x.said && x.stance) ? String(x.stance) : '',
+        stance: (!rowVia && x.said && x.stance) ? String(x.stance) : '',
+        viaParent: rowVia,
         // …and its opposite, marked. A row whose read rests on the record with
         // nothing stated to check it against wears the alignment lane's own
         // record-derived tag. It still feeds nothing.
-        base: (!x.said && x.read && BASE) ? BASE : ''
+        base: (!rowVia && !x.said && x.read && BASE) ? BASE : ''
       });
     });
 
@@ -1917,6 +1975,13 @@
     '</div>';
   }
 
+  // The profile's own words for a borrowed vote (consistency.js _orViaParentTag).
+  function viaParentWords(par) {
+    var e = null;
+    try { e = window.ISSUE_MAP && window.ISSUE_MAP[par]; } catch (e2) { e = null; }
+    return 'Vote on the broader topic: ' + ((e && e.label) ? e.label : par);
+  }
+
   function ledgerRowHtml(r, key) {
     var chip = '<span class="d1-led-pat is-' + esc(r.tone) + '">' + esc(r.label) +
       (r.tally ? ' <span class="d1-led-t">(' + esc(r.tally) + ')</span>' : '') + '</span>';
@@ -1930,7 +1995,7 @@
     var rowId = 'd1-led-' + String(r.pid).replace(/[^a-zA-Z0-9_-]/g, '') + '-' +
       String(key).replace(/[^a-zA-Z0-9_-]/g, '');
     var go = '<button type="button" class="d1-led-go pdxst-open"' +
-      ' data-pdxst-dos="' + esc(key) + '" data-pdxst-pid="' + esc(r.pid) + '"' +
+      ' data-pdxst-dos="' + esc(r.viaParent || key) + '" data-pdxst-pid="' + esc(r.pid) + '"' +
       ' data-pdxst-origin="' + esc(rowId) + '" data-pdxst-focus="record"' +
       ' aria-label="' + esc(r.name + ' — formal record: ' + (r.label || 'on file') +
         (r.tally ? ' (' + r.tally + ')' : '') + '. Open the acts behind it.') +
@@ -1949,6 +2014,8 @@
         personLink(r.pid, r.name, 'd1-led-a') +
         (r.office ? '<span class="d1-led-o">' + esc(r.office) + '</span>' : '') +
       '</span>' + chip +
+      (r.viaParent ? '<span class="d1-led-via" data-pdx-led-via="' + esc(r.viaParent) + '">' +
+        esc(viaParentWords(r.viaParent)) + '</span>' : '') +
       (r.base ? '<span class="d1-base">' + esc(r.base) + '</span>' : '') +
       (r.stance ? '<span class="d1-led-say">💬 Stated: ' + esc(r.stance) + '</span>' : '') +
       (r.veh ? '<span class="d1-led-veh" title="' + esc(r.vehNote) + '">🚂 ' + esc(r.veh) + '</span>' : '') +
@@ -2081,6 +2148,8 @@
     }
     function card(m) {
       var sides = who('Advanced it', m.adv) + who('Cut against it', m.opp) + who('No side recorded', m.none);
+      if (m.viaParent) sides = '<span class="d1-led-via" data-pdx-led-via="' + esc(m.viaParent) + '">' +
+        esc(viaParentWords(m.viaParent)) + '</span>' + sides;
       // ── THE IDENTITY IS THE DOOR TO THE INSTRUMENT ────────────────────────
       // This card already had one door — "Who voted on it", which opens the same
       // panel — and the number above it was text. That is the wrong way round for

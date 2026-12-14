@@ -12,7 +12,10 @@
 // not trusted) applies to phase9-v2 only — see CATCH_UP in the library. Under
 // phase9-v3 (polarity, R19) a fresh ordinary pass re-scores every older-rule item.
 //
-// Every minute, ~20 s of work per run, resumable. When the pass is complete the
+// Every 5 minutes (:02, :07, … — between raw-ingest's :00/:05 runs, which also
+// write the Locker), ~20 s of work per run, resumable. Was every minute; a pass
+// only starts on a RULES_VERSION bump, and between bumps every run is a no-op.
+// See SCHEDULES.md. When the pass is complete the
 // run is a no-op until the next RULES_VERSION bump starts a fresh pass. Each run
 // logs "locker-rescore: …" lines (one per changed item) and a closing summary;
 // the summary is also stored with the cursor for audit.
@@ -85,5 +88,5 @@ export default async (): Promise<Response> => {
 };
 
 export const config: Config = {
-  schedule: "* * * * *",
+  schedule: "2-59/5 * * * *",
 };

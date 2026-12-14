@@ -106,7 +106,7 @@ await t('each wired switch behaves as before when nothing is stored', () => {
   // Every cron with an on/off flag reads it through the switches.
   const wired = { 'exec-fr-cron': ['EXEC_FR_DISABLED'], 'vote-actions-cron': ['VOTE_ACTIONS_DISABLED'], 'crec-floor-cron': ['CREC_FLOOR_DISABLED'], 'crec-floor-score-cron': ['CREC_SCORE_DISABLED', 'CREC_PROMOTE_DISABLED'],
     'vr-derive-cron': ['VR_DERIVE_DISABLED'], 'vr-mapping-catchup-cron': ['VR_CATCHUP_DISABLED'], 'vr-ingest-cron': ['VR_RECONCILE_DISABLED'], 'fec-engine-cron': ['FEC_ENGINE_DISABLED'],
-    'ptr-trades-cron': ['PTR_TRADES_DISABLED'], 'lda-lobbying-cron': ['LDA_LOBBYING_DISABLED'], 'aipac-fec-cron': ['AIPAC_FEC_DISABLED'], 'bill-provisions': ['BILL_PROVISIONS_DISABLED'] };
+    'ptr-trades-cron': ['PTR_TRADES_DISABLED'], 'lda-lobbying-cron': ['LDA_LOBBYING_DISABLED'], 'lda-bill-lobbying-cron': ['LDA_BILL_LOBBYING_DISABLED'], 'aipac-fec-cron': ['AIPAC_FEC_DISABLED'], 'bill-provisions': ['BILL_PROVISIONS_DISABLED'] };
   for (const [f, names] of Object.entries(wired)) {
     const src = readFileSync(path.join(root, `netlify/functions/${f}.mts`), 'utf8');
     assert.ok(src.includes('await switchedEnv()'), `${f} reads the switches`);

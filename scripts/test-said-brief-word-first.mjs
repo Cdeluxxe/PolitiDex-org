@@ -347,12 +347,14 @@ for (const pid of EMPTY) {
   const html = WA.saidBriefHtml(pid, person(pid), set);
   const total = set.stated || set.cited;
   has(html, `See all ${total} position`, `${pid}: the overflow door does not name the true total`);
-  // Curator order, not a re-sort: the rows are the profile's own row order.
-  const keys = (CS.issueRows(pid) || [])
-    .filter((r) => r && r.key && r.stance && r.stance.key && r.stance.source && r.stance.source.url)
-    .map((r) => r.key).slice(0, WA.SAID_CAP);
-  eq(set.shown.map((x) => x.key).join(","), keys.join(","),
-    `${pid}: the brief re-ordered the cited cards instead of keeping the profile's order`);
+  // The topic tree's order (display only): the drawn cards never run backwards
+  // through the core topics, and nothing is dropped or invented.
+  const IC = W.PDXIssueColors;
+  const ranks = set.shown.map((x) => IC.topicRank(x.key));
+  ok(ranks.every((r, i) => i === 0 || ranks[i - 1] <= r),
+    `${pid}: the brief's cards are not in the topic tree's order (${ranks.join(",")})`);
+  const all = new Set((CS.issueRows(pid) || []).map((r) => r && r.key));
+  ok(set.shown.every((x) => all.has(x.key)), `${pid}: a drawn card is not one of the profile's own rows`);
 }
 // One subject on each side of the cap, so both branches are exercised.
 {

@@ -2,7 +2,7 @@
 // seat → the sitting member (the pid general comments are keyed to now) and
 // every previous holder, newest first, whose general thread stays readable.
 export const SEAT_HOLDERS = {
-  "ak-gov": {"pid":"dunleavy","name":"Mike Dunleavy","previous":[]},
+  "ak-gov": {"pid":"jonathan_tomkins","name":"Jonathan S. “JKT” Kreiss-Tomkins","previous":[{"pid":"dunleavy","name":"Mike Dunleavy"}]},
   "ak-house-1": {"pid":"nicholas_begich","name":"Nicholas J. Begich III","previous":[]},
   "ak-statehouse-1": {"pid":"bynum_ak","name":"Jeremy Bynum","previous":[]},
   "ak-statehouse-10": {"pid":"kopp_ak","name":"Chuck Kopp","previous":[]},

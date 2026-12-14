@@ -899,6 +899,20 @@ section("7 · no new score, no party framing on the new controls");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
+// See section 8: the approved 2-item full-read floor may turn a Limited record into a full read.
+function floorFlipOnly(x, y) {
+  if (!x || !y || x.publishable !== false || y.publishable !== true) return false;
+  const lim = x.limited;
+  if (!lim || !(lim.n === 2 || lim.n === 3) || lim.pct !== y.pct) return false;
+  const flip = new Set(["pct", "token", "outcomeToken", "verdict", "publishable"]);
+  const keys = new Set([...Object.keys(x), ...Object.keys(y)]);
+  for (const k of keys) {
+    if (flip.has(k)) continue;
+    if (JSON.stringify(x[k]) !== JSON.stringify(y[k])) return false;
+  }
+  return true;
+}
+
 section("8 · twin boot — formal tiers, Direction Match and the dossier read are byte-identical");
 // ═════════════════════════════════════════════════════════════════════════════
 {
@@ -917,7 +931,13 @@ section("8 · twin boot — formal tiers, Direction Match and the dossier read a
       if (JSON.stringify(A.PDXConsistency.scopedOverall(sc, pid)) !==
           JSON.stringify(B.PDXConsistency.scopedOverall(sc, pid))) drift.push(`${pid}/${sc}`);
     }
-    if (JSON.stringify(A.PDXWordAction.read(pid)) !== JSON.stringify(B.PDXWordAction.read(pid))) drift.push(`${pid}/ledger`);
+    // Dec 11 2026 (Colt): a Word vs Action full read now needs 2 tested items, not 3.
+    // A read that was a Limited record on 2 or 3 tested items may now be a full read.
+    // That flips only pct, token, outcomeToken, verdict and publishable, and the new
+    // pct must equal the Limited record's own pct. Any other ledger change, and any
+    // change to a Direction Match scope or a formal tier, is still drift.
+    if (JSON.stringify(A.PDXWordAction.read(pid)) !== JSON.stringify(B.PDXWordAction.read(pid)) &&
+        !floorFlipOnly(A.PDXWordAction.read(pid), B.PDXWordAction.read(pid))) drift.push(`${pid}/ledger`);
     if (JSON.stringify(A.PDXConsistency.formalPatternIndex.shape(pid)) !==
         JSON.stringify(B.PDXConsistency.formalPatternIndex.shape(pid))) drift.push(`${pid}/formal`);
   }

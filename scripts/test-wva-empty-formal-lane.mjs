@@ -500,7 +500,7 @@ eq(thinRead.publishable, false, "…and still fails the item floor, which no vet
 eq(thinRead.pct, null, "…so there is still no number");
 
 const SRC = R("word-action.js");
-has(SRC, "var publishable = !laneEmpty && !laneUntested && tested.length >= MIN_TESTED_ITEMS && wN >= MIN_TESTED_WEIGHT;",
+has(SRC, "var publishable = !laneEmpty && !laneUntested && tested.length >= FULL_READ_ITEMS && wN >= FULL_READ_WEIGHT;",
   "both vetoes sit in front of the floors rather than replacing them");
 has(SRC, "var MIN_TESTED_ITEMS = 3;", "the item floor constant is unchanged in source");
 has(SRC, "var MIN_TESTED_WEIGHT = 4;", "the weight floor constant is unchanged in source");

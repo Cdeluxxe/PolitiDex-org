@@ -11,18 +11,17 @@
 //      full Evidence Locker card under it), then the voting highlights, with the
 //      bills sponsored and co-sponsored placed under them and ahead of the 🕳
 //      gaps list, then everything else. The outline restates the same order.
-//   2. STATED ROWS. Every row carries exactly one "See proof" control that opens
-//      that row's own issue drawer ([data-pdxst-dos] for the row's key and person,
-//      landing on the drawer's Quick proof), as a sibling of the row's overlay
-//      link. A row whose issue has material in the Evidence section also carries
-//      "Evidence ↓", aimed at that issue's card id — and that card is in the
-//      Evidence section's markup. No other row carries one.
+//   2. STATED POSITIONS (the ✒️ list is retired; they are tree leaves now). Every
+//      stated position's leaf opens that issue's own drawer for the right person
+//      (data-pdxtree-dos / data-pdxtree-pid). An issue with material in the
+//      Evidence section has a card id aimed at it, and that card is in the
+//      Evidence section's markup.
 //   3. FORMAL-RECORD BARS. Every door row of "The formal record — what it looks
 //      like" (strongest patterns and ran both ways) carries the same proof
 //      control for its own key and person.
 //   4. EVIDENCE GROUPED BY THE SAME ISSUES. One card per issue, id = the jump's
 //      anchor, tinted with the issue's own colour, stated-position issues first
-//      in the stated list's order.
+//      in the stated list's topic-tree order (word-action.js statedKeys).
 //   5. THE DRAWER. Its 🧾 Quick proof sits directly under the Formal record head,
 //      above the vote table; its vote lines are acts from that table (no bill
 //      door, no ledger row classes) and its evidence links are links the drawer's
@@ -76,8 +75,8 @@ const WA = win.PDXWordAction, CS = win.PDXConsistency, SPINE = win.PDXProfileSpi
   const K = SPINE.STAGE_KEYS;
   const at = (k) => K.indexOf(k);
   ok(at("standout") + 1 === at("verdict"), "Word vs Action's stage sits directly under the formal-record summary");
-  ok(at("verdict") + 2 === at("explore") && at("verdict") + 1 === at("moneyglance"), "the topic tree's stage follows Word vs Action (Money at a glance sits between them since the profile trim)");
-  ok(at("explore") + 1 === at("receipts"), "the Evidence stage follows the topic tree's stage");
+  ok(at("verdict") + 1 === at("explore") && at("explore") + 1 === at("moneyglance"), "the topic tree's stage follows Word vs Action directly (Money at a glance sits under the tree since the compact profile pass)");
+  ok(at("moneyglance") + 1 === at("receipts"), "the Evidence stage follows Money at a glance, which follows the topic tree's stage");
   ok(at("receipts") + 1 === at("record"), "voting highlights and bills (record stage) follow the Evidence stage");
   for (const later of ["signature", "tension", "money", "you", "drawers"]) {
     ok(at(later) > at("record"), `${later} stays lower than the voting highlights and bills`);
@@ -112,7 +111,7 @@ const WA = win.PDXWordAction, CS = win.PDXConsistency, SPINE = win.PDXProfileSpi
   ok(BODY.split("window.PDXRelatedIssues.sectionHtml(id, p)").length === 2, "related issues is mounted exactly once");
   const between = BODY.slice(M.tree, M.related).replace(/<!--[\s\S]*?-->/g, "");
   ok((between.match(/\$\{/g) || []).length === 1, "nothing is mounted between the topic tree and related issues");
-  ok(/return html \+ statedListHtml\(pid\);/.test(R("word-action.js")), "Word vs Action's section still ends with the stated-positions list");
+  ok(/function statedListHtml\(pid\) \{\s*return '';/.test(R("word-action.js")), "the stated-positions list is retired: Word vs Action no longer ends with one");
   // The spine's registry agrees: gaps ride at the foot of record.
   ok(SPINE.stageOfTarget ? SPINE.stageOfTarget("pdxsec-gaps") === "behind" : /'pdxsec-gaps': 'behind'/.test(R("profile-spine.js")),
     "the gaps anchor is registered in the behind stage");
@@ -132,42 +131,37 @@ const WA = win.PDXWordAction, CS = win.PDXConsistency, SPINE = win.PDXProfileSpi
 }
 
 // ── 2 · stated rows ─────────────────────────────────────────────────────────
-const rowsOf = (h) => [...String(h).matchAll(/<li class="pdxwa-stated-row"[^>]*>[\s\S]*?<\/li>/g)].map((m) => m[0]);
+// The ✒️ stated-positions list is retired; "See proof" for a stated position is
+// the tree leaf's own door (data-pdxtree-dos → that issue's drawer, whose Quick
+// proof holds the evidence and the "Full evidence on the page ↓" jump).
 let swept = 0, rowsSeen = 0, evJumps = 0;
 for (const pid of Object.keys(win.CMP_DATA)) {
+  const keys = WA.statedKeys(pid);
+  if (!keys.length) continue;
   let html = "";
-  try { html = WA.statedListHtml(pid) || ""; } catch { html = ""; }
+  try { html = win.PDXStanceTree.html(pid, { uid: "pf" }) || ""; } catch { html = ""; }
   if (!html) continue;
   swept++;
   let evSection = "";
   try { evSection = win._renderEvidenceConnections(pid, win.CMP_DATA[pid]) || ""; } catch { evSection = ""; }
-  for (const li of rowsOf(html)) {
+  const doors = new Map([...html.matchAll(/data-pdxtree-dos="([^"]+)" data-pdxtree-pid="([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  for (const key of keys) {
+    if (!doors.has(key)) continue;
     rowsSeen++;
-    const key = (/data-pdxwa-stated="([^"]+)"/.exec(li) || [])[1];
-    const go = [...li.matchAll(/<button type="button" class="pdxwa-proof-go" data-pdxst-dos="([^"]+)" data-pdxst-pid="([^"]+)"[^>]*data-pdxst-focus="proof"[^>]*>([\s\S]*?)<\/button>/g)];
-    ok(go.length === 1, `${pid}/${key}: row has ${go.length} "See proof" controls`);
-    if (go.length) {
-      ok(go[0][1] === key && go[0][2] === pid, `${pid}/${key}: "See proof" opens ${go[0][2]}/${go[0][1]}`);
-      ok(/See proof/.test(go[0][3]), `${pid}/${key}: control does not read "See proof"`);
-    }
-    ok(!/<a class="pdxwa-stated-go"[^>]*>[^]*?pdxwa-proof[^]*?<\/a>/.test(li.replace(/<a class="pdxwa-stated-go"[^>]*><\/a>/, "")) ,
-      `${pid}/${key}: proof control nested in a link`);
+    ok(doors.get(key) === pid, `${pid}/${key}: the leaf's proof door opens ${doors.get(key)}`);
     const want = win._pdxEvHas(pid, key);
-    const ev = /<button type="button" class="pdxwa-proof-ev" data-pdxev-jump="([^"]+)"/.exec(li);
     if (want) {
       evJumps++;
-      ok(ev && ev[1] === want && want === win._pdxEvAnchor(pid, key), `${pid}/${key}: Evidence jump missing or aimed elsewhere`);
-      ok(evSection.includes(`id="${want}"`), `${pid}/${key}: the Evidence jump's card is not in the Evidence section`);
-    } else {
-      ok(!ev, `${pid}/${key}: an Evidence jump is drawn where the Evidence section has nothing`);
+      ok(want === win._pdxEvAnchor(pid, key), `${pid}/${key}: the evidence anchor is aimed elsewhere`);
+      ok(evSection.includes(`id="${want}"`), `${pid}/${key}: the issue's evidence card is not in the Evidence section`);
     }
   }
 }
-ok(swept > 50 && rowsSeen > 300, `stated sweep too thin: ${swept} profiles, ${rowsSeen} rows`);
-ok(evJumps > 5, `only ${evJumps} rows had an Evidence jump — the secondary path is vacuous`);
+ok(swept > 50 && rowsSeen > 300, `stated sweep too thin: ${swept} profiles, ${rowsSeen} leaves`);
+ok(evJumps > 5, `only ${evJumps} stated issues had an evidence card — the drawer's evidence jump is vacuous`);
 {
   const css = R("word-action.css");
-  ok(/\.pdxwa-proof-go,\s*\.pdxwa-proof-ev \{[^}]*position: relative; z-index: 2;/.test(css), "proof controls sit above the row's overlay link");
+  ok(/\.pdxwa-proof-go,\s*\.pdxwa-proof-ev \{[^}]*position: relative; z-index: 2;/.test(css), "proof controls (formal-record bars) keep their stacking rule");
 }
 
 // ── 3 · formal-record bars ───────────────────────────────────────────────────
@@ -212,7 +206,7 @@ for (const pid of Object.keys(win.CMP_DATA)) {
   try { h = win._renderEvidenceConnections(pid, win.CMP_DATA[pid]) || ""; } catch { h = ""; }
   if (!h) continue;
   const list = [...h.matchAll(/<div id="([^"]+)" class="evd-card [^"]*" data-pdx-ev-issue="([^"]+)"([^>]*)>/g)];
-  const stated = (CS.statedStances(pid) || []).map((s) => s.key);
+  const stated = (typeof WA.statedKeys === "function" ? WA.statedKeys(pid) : null) || (CS.statedStances(pid) || []).map((s) => s.key);
   const seen = new Set();
   for (const [, id, key, rest] of list) {
     cards++;
@@ -224,7 +218,8 @@ for (const pid of Object.keys(win.CMP_DATA)) {
       ok(rest.includes(`data-ic="on"`) && rest.includes(win.PDXIssueColors.styleFor(key)), `${pid}/${key}: card is not in its issue colour`);
     }
   }
-  // Inside the open lead (before any lid) the stated issues come first, in order.
+  // Inside the open lead (before any lid) the stated issues come first, in the
+  // same topic-tree order the stated list prints (word-action.js statedKeys).
   const lead = h.split("<!--PDXSP:lid")[0];
   const leadKeys = [...lead.matchAll(/data-pdx-ev-issue="([^"]+)"/g)].map((m) => m[1]);
   const pos = leadKeys.map((k) => (stated.indexOf(k) < 0 ? Infinity : stated.indexOf(k)));

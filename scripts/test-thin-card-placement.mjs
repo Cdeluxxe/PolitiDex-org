@@ -141,9 +141,8 @@ const rank = (at) => SPINE.STAGE_KEYS.indexOf(stageOf(at)) * 1e9 + at;
 const VERDICT = BODY.indexOf("<!--PDXSP:verdict-->");
 const WA_AT = BODY.indexOf("PDXWordAction.sectionHtml(id, p)");
 const TREE_AT = BODY.indexOf("PDXStanceTree.sectionHtml(id)");
-const AXES_AT = BODY.indexOf("PDXBallotAxes.profileHtml(id, p)");
 const CARD_AT = BODY.indexOf("${candidateSnapshot || thinNotice}");
-must(VERDICT !== -1 && WA_AT !== -1 && TREE_AT !== -1 && AXES_AT !== -1 && CARD_AT !== -1,
+must(VERDICT !== -1 && WA_AT !== -1 && TREE_AT !== -1 && CARD_AT !== -1,
   "one of the mounts this section orders was renamed — order cannot be read");
 
 // v598: the person page reads ⚖️ Word vs Action and its ✒️ stated positions
@@ -154,17 +153,11 @@ ok(rank(TREE_AT) < rank(CARD_AT),
   "order: the limited-record card reads ABOVE 🌳 All Issues by Topic again. It renders\n" +
   "    only on profiles where the tree is the entire substance of the page, so at that\n" +
   "    position it delays the browse gateway on exactly the profiles that have nothing else");
-ok(rank(AXES_AT) < rank(CARD_AT),
-  "order: the card slid above the multi-issue block. The card is the FOOT of the verdict\n" +
-  "    stage — everything that shows a reader something goes before the thing that explains\n" +
-  "    why there is not more to show");
 eq(stageOf(CARD_AT), "explore",
   "the card fell out of the explore stage (its home since verdict moved ahead of explore) — the\n" +
   "    spine restages the body by sentinel, so it would reappear a stage away from the tree it follows");
 eq(stageOf(TREE_AT), "explore",
   "the tree fell out of the gateway stage, which is the only reason it reads ahead of the score");
-eq(stageOf(AXES_AT), "explore",
-  "the multi-issue block was separated from the tree it annotates");
 eq(BODY.split("${candidateSnapshot || thinNotice}").length - 1, 1,
   "the card is mounted more than once in the profile body");
 

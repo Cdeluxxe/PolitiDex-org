@@ -464,7 +464,7 @@
         '<span class="wrm-rowsub">' + esc((person && person.office) || lv.tierLabel) + '</span>' +
       '</span>' +
       '<span class="wrm-rowgo" style="color:' + color + ';">See their record ›</span>' +
-    (plAttrs ? '</a>' : '</div>') + seatRecord(pid, lv) + seatCompare(lv) + districtRoom(lv, reps);
+    (plAttrs ? '</a>' : '</div>') + seatRecord(pid, lv) + seatContact(pid, name) + seatCompare(lv) + districtRoom(lv, reps);
   }
 
   // ── "District Voice" — the room for this district ──────────────────────────
@@ -532,6 +532,18 @@
     return '';
   }
 
+  // ── "Contact" — write to the person who holds this seat ──────────────────
+  // A SIBLING of the row, like seatCompare(), because the row is itself a link.
+  // The button opens the existing composer (ballot-actions.js, loaded on /reps)
+  // through its delegated [data-pdx-contact-rep] handler. PolitiDex sends
+  // nothing: the composer opens the reader's own email, phone or the official
+  // contact form. '' when there is no record to write about.
+  function seatContact(pid, name) {
+    if (!pid || !window.CMP_DATA || !window.CMP_DATA[pid]) return '';
+    return '<button type="button" class="wrm-contact" data-pdx-contact-rep="' + esc(pid) + '">' +
+      '\u2709\ufe0f Contact ' + esc(name || 'this official') + '</button>';
+  }
+
   function districtRoom(lv, reps) {
     var DR = window.PDXDistrictRoom;
     if (!DR || typeof DR.seatMountHtml !== 'function') return '';
@@ -577,18 +589,9 @@
     return '<div class="wrm-seatcompare">' + html + '</div>';
   }
 
+  // Party letters are not shown beside names (Dec 2026 party-framing cleanup).
   function partyMark(p) {
-    if (!p) return '';
-    var s = String(p).trim().toLowerCase();
-    var m = null;
-    if (s === 'r' || s === 'gop' || s.indexOf('republican') !== -1) m = { l: 'R', c: '#f87171' };
-    else if (s === 'd' || s.indexOf('democrat') !== -1) m = { l: 'D', c: '#60a5fa' };
-    else if (s === 'f' || s.indexOf('forward') !== -1) m = { l: 'F', c: '#22d3ee' };
-    else if (s === 'l' || s.indexOf('libertarian') !== -1) m = { l: 'L', c: '#fbbf24' };
-    else if (s === 'g' || s.indexOf('green') !== -1) m = { l: 'G', c: '#4ade80' };
-    else if (s === 'i' || s.indexOf('independent') !== -1 || s.indexOf('unaffiliated') !== -1) m = { l: 'I', c: '#a78bfa' };
-    if (!m) return '';
-    return ' <span class="wrm-party" style="color:' + m.c + ';">(' + m.l + ')</span>';
+    return '';
   }
 
   // ── The local-officials handoff, gated on an ANSWER not an inference ───────

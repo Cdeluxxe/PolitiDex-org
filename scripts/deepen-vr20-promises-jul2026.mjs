@@ -191,7 +191,7 @@ const PROMISES = {
   bennie_thompson: [
     { verdict: 'kept', issueKey: 'broadband',
       title: 'Connect rural Mississippi to high-speed internet',
-      detail: 'Voted for the bipartisan infrastructure law and announced the resulting $1.2 billion BEAD allocation to build out Mississippi broadband.',
+      detail: 'Voted for the 2021 infrastructure law and announced the resulting $1.2 billion BEAD allocation to build out Mississippi broadband.',
       sources: [{ label: 'House.gov', url: 'https://benniethompson.house.gov/media/press-releases/congressman-thompson-announces-12-billion-allocated-mississippi-broadband' }] },
     { verdict: 'kept', issueKey: 'water',
       title: 'Bring federal disaster-recovery money to Delta communities',
@@ -235,7 +235,7 @@ const PROMISES = {
   josh_brecheen: [
     { verdict: 'kept', issueKey: 'national_debt',
       title: 'Vote against spending he judges unaffordable, even against his own party',
-      detail: 'Names the national debt his top concern and presses for structural spending reductions. Cast 14 votes against his party in the June–July 2026 window, the most in this cohort — including a nay on final passage of the FY2027 National Defense Authorization Act (H.R. 8800, which passed 216–212 on July 22, 2026) and nays on the suspension bills H.R. 915, H.R. 2478 and H.R. 7128.',
+      detail: 'Names the national debt his top concern and presses for structural spending reductions. Broke from most of his own side on 14 votes in the June–July 2026 window, the most in this cohort — including a nay on final passage of the FY2027 National Defense Authorization Act (H.R. 8800, which passed 216–212 on July 22, 2026) and nays on the suspension bills H.R. 915, H.R. 2478 and H.R. 7128.',
       sources: [{ label: 'GovTrack', url: 'https://www.govtrack.us/congress/members/josh_brecheen/456931' }, { label: CGOV, url: bill(8800) }, { label: CLERK, url: clerk(278) }] },
     { verdict: 'partial', issueKey: 'enviro_energy',
       title: 'Enact the POWER Act',
@@ -251,7 +251,7 @@ const PROMISES = {
       sources: [{ label: 'Ballotpedia', url: 'https://ballotpedia.org/Trent_Kelly' }, { label: CGOV, url: bill(8800) }, { label: CLERK, url: clerk(278) }] },
     { verdict: 'pending', issueKey: 'rural_ag',
       title: 'Pass emergency payments for struggling crop producers',
-      detail: 'Introduced the bipartisan Farmer Assistance and Revenue Mitigation Act of 2024. It did not receive a floor vote and has not been enacted.',
+      detail: 'Introduced the Farmer Assistance and Revenue Mitigation Act of 2024. It did not receive a floor vote and has not been enacted.',
       sources: [{ label: 'House.gov', url: 'https://trentkelly.house.gov/newsroom/documentsingle.aspx?DocumentID=7467' }] },
   ],
 
@@ -259,7 +259,7 @@ const PROMISES = {
   don_davis: [
     { verdict: 'kept', issueKey: 'reform_balance',
       title: 'Vote across party lines when his district calls for it',
-      detail: 'Brands himself an independent-minded, bipartisan legislator. Cast 12 votes against his party in the June–July 2026 window — including yeas on final passage of the FY2027 National Defense Authorization Act (H.R. 8800), the Stop Insider Trading Act (H.R. 7008), the FY2027 continuing resolution (H.R. 9770) and the Removing Barriers to Work for Disabled Americans Act (H.R. 8884).',
+      detail: 'Brands himself an independent-minded legislator. Broke from most of his own side on 12 votes in the June–July 2026 window — including yeas on final passage of the FY2027 National Defense Authorization Act (H.R. 8800), the Stop Insider Trading Act (H.R. 7008), the FY2027 continuing resolution (H.R. 9770) and the Removing Barriers to Work for Disabled Americans Act (H.R. 8884).',
       sources: [{ label: 'dondavis.house.gov', url: 'https://dondavis.house.gov/media/press-releases/congressman-don-davis-votes-again-laken-riley-act' }, { label: CLERK, url: clerk(278) }, { label: CLERK, url: clerk(280) }, { label: CLERK, url: clerk(283) }] },
   ],
 

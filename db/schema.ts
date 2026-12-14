@@ -971,6 +971,17 @@ export const vrMeasureProvisions = pgTable(
     supportMeaning: text("support_meaning").default("yea_supports"),
     sourceUrl: text("source_url"),
     sortOrder: integer("sort_order").notNull().default(0),
+    // PROVISION WEIGHT (approved Dec 9, 2026). How strongly this provision pushes
+    // on its topic: 0 neutral (tag-only, no side), 1 minor, 2 standard, 4 major.
+    // A bill's weight on a topic is the SUM of its live provisions on that topic
+    // and direction (no per-bill cap). Null = not yet leveled (the mapping then
+    // counts at the standard default). Read by netlify/lib/vr-provision-weights.ts.
+    weightLevel: integer("weight_level"),
+    // One plain line saying why the provision got its level. Shown on bill pages.
+    weightReason: text("weight_reason"),
+    // True when the provision was struck before passage and is not in the final
+    // text. A removed row is shown as removed and never scored.
+    removed: boolean().notNull().default(false),
   },
   (t) => ({
     measureIdx: index("vr_measure_provisions_measure_idx").on(t.measureId),
@@ -1881,7 +1892,7 @@ export const voiceResidency = pgTable(
 
 // The membership flag: one row per ACCOUNT, never per seat. Membership is a $20
 // yearly Stripe subscription, and it does exactly one thing — it lifts the daily
-// cap (one comment, one poll vote a day per seat) on seats the account is ALREADY
+// cap (3 comments, 5 poll votes a day per seat) on seats the account is ALREADY
 // vendor-verified for. It is not residency: nothing here names a seat, nothing
 // here is read by the residency gate, and no code path turns a row here into a
 // voice_residency row.
@@ -1911,6 +1922,134 @@ export const voiceMembership = pgTable(
   (t) => [
     uniqueIndex("voice_membership_account_unique").on(t.accountHash),
     check("voice_membership_status_check", sql`${t.status} in ('active', 'inactive')`),
+  ]
+);
+
+// The ONE-TIME SELF-PAY CHECK: one row per paid Stripe Checkout session. A
+// signed-in account that is not a member may pay once ($3) for the ID and
+// address check; the signed Stripe webhook (checkout.session.completed for
+// STRIPE_VERIFY_PRICE_ID and nothing else) inserts one row granting 3 starts.
+// POST /api/residency-verify spends one start, with an atomic decrement, only
+// when Didit hands back a session URL. It is NOT residency: nothing here names
+// a seat, and only the signed Didit decision writes voice_residency. Paying,
+// refunding or a chargeback never writes or clears a residency row.
+//
+//   account_hash      sha256('member:' + uid), truncated — the same account hash
+//                     as voice_membership; not the uid, and not the seat-scoped
+//                     author hash, so a row cannot be joined to a post.
+//   checkout_id       the Stripe Checkout session that paid. Unique, so a
+//                     webhook Stripe sends twice grants once.
+//   starts_remaining  Didit starts left on this payment; never below zero.
+//
+// No name, email, customer id, card, amount or seat. Never on a board's JSON.
+export const voiceVerifyCredit = pgTable(
+  "voice_verify_credit",
+  {
+    id: serial().primaryKey(),
+    accountHash: text("account_hash").notNull(),
+    checkoutId: text("checkout_id").notNull(),
+    startsRemaining: integer("starts_remaining").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("voice_verify_credit_checkout_unique").on(t.checkoutId),
+    index("voice_verify_credit_account_idx").on(t.accountHash),
+    check("voice_verify_credit_starts_check", sql`${t.startsRemaining} >= 0`),
+  ]
+);
+
+// THE MEMBERS' LIFETIME LIMIT on Didit starts PolitiDex pays for: one row per
+// ACCOUNT, counting member starts that actually got a Didit session URL. After
+// MEMBER_VERIFY_STARTS (10) the start is refused with a line to contact
+// PolitiDex; a reset is a hand edit. Self-pay starts (voice_verify_credit) are
+// not counted here and have no overall limit.
+//
+//   account_hash  sha256('member:' + uid), truncated — as voice_membership.
+//   starts_used   member starts spent, raised by one atomic upsert per start.
+//
+// No name, email, customer id, card, amount or seat. Never on a board's JSON.
+export const voiceVerifyMemberStarts = pgTable(
+  "voice_verify_member_starts",
+  {
+    id: serial().primaryKey(),
+    accountHash: text("account_hash").notNull(),
+    startsUsed: integer("starts_used").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("voice_verify_member_starts_account_unique").on(t.accountHash),
+    check("voice_verify_member_starts_used_check", sql`${t.startsUsed} >= 0`),
+  ]
+);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Write Your Rep — voice_letter_budget + voice_letters (/api/district-letter)
+// ─────────────────────────────────────────────────────────────────────────────
+// TWO TABLES, KEPT APART ON PURPOSE, so no row links who a person is (the
+// account hash membership uses) to what they wrote about (a seat and an issue).
+// No letter text, name, email, address or party is stored in either.
+//
+// voice_letter_budget: the daily AI-draft cap. One row per ACCOUNT per
+// Mountain-time day. Verified free users get 1 AI draft a day, members a hidden
+// 30. Raised by one atomic upsert that refuses past the cap. No seat, no issue.
+//
+//   account_hash  sha256('member:' + uid), truncated — the same account hash as
+//                 voice_membership; never the uid, never the seat-scoped hash.
+//   day           the Mountain-time calendar day, 'YYYY-MM-DD'.
+//   drafts        AI drafts handed out that day; CHECK >= 0.
+export const voiceLetterBudget = pgTable(
+  "voice_letter_budget",
+  {
+    id: serial().primaryKey(),
+    accountHash: text("account_hash").notNull(),
+    day: text().notNull(),
+    drafts: integer().notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("voice_letter_budget_account_day_unique").on(t.accountHash, t.day),
+    check("voice_letter_budget_drafts_check", sql`${t.drafts} >= 0`),
+    check("voice_letter_budget_day_check", sql`${t.day} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'`),
+  ]
+);
+
+// voice_letters: "letters written". One row per verified resident, per seat,
+// per issue, per office level, per Mountain-time month, written when they tap
+// "Use this letter". The unique rule on those five makes a second tap that
+// month to the same kind of office a no-op. A letter to a House member and a
+// letter to a senator on the same issue both count. It feeds the district
+// tally (counts under 5 are never shown). NO account hash.
+//
+//   seat_key      the canonical composer seat (as voice_takes).
+//   issue_key     an ISSUE_MAP key (as voice_takes).
+//   month         the Mountain-time month, 'YYYY-MM'.
+//   office_level  us_senate | us_house | state_senate | state_house | governor,
+//                 set on the server from the seat. No official's name, no party.
+//   author_hash   the same seat-scoped hash the boards already use.
+export const voiceLetters = pgTable(
+  "voice_letters",
+  {
+    id: serial().primaryKey(),
+    seatKey: text("seat_key")
+      .notNull()
+      .references(() => ddDistricts.districtId, { onDelete: "restrict" }),
+    issueKey: text("issue_key")
+      .notNull()
+      .references(() => ddIssueKeys.issueKey, { onDelete: "restrict" }),
+    month: text().notNull(),
+    officeLevel: text("office_level").notNull(),
+    authorHash: text("author_hash").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("voice_letters_seat_issue_month_office_author_unique").on(t.seatKey, t.issueKey, t.month, t.officeLevel, t.authorHash),
+    index("voice_letters_seat_month_idx").on(t.seatKey, t.month),
+    index("voice_letters_seat_month_office_idx").on(t.seatKey, t.month, t.officeLevel),
+    check("voice_letters_month_check", sql`${t.month} ~ '^[0-9]{4}-[0-9]{2}$'`),
+    check("voice_letters_office_level_check", sql`${t.officeLevel} in ('us_senate', 'us_house', 'state_senate', 'state_house', 'governor')`),
   ]
 );
 

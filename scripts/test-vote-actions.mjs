@@ -104,6 +104,23 @@ eq(big.lowTags, [], "large appropriations bill: every tag is high tier");
 ok(big.highTags.length > 6, `large bill: more than six high-tier tags (got ${big.highTags.length})`);
 ok(big.detail.every((d) => d.tierReasons.includes("major-bill:appropriations")), "appropriations recognised as a major bill");
 
+// Text-first: "immigration officers" is a real border_security phrase; agency names alone are not.
+{
+  const SEP = "\n\u2029\n";
+  const io = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Duties The Secretary shall train immigration officers on the new forms."].join(SEP) });
+  ok(io.tags.includes("border_security"), `"immigration officers" tags border_security from the text (got ${io.tags.join(",")})`);
+  const cbp = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Notice The Secretary shall notify U.S. Customs and Border Protection and Immigration and Customs Enforcement of each case."].join(SEP) });
+  ok(!cbp.tags.includes("border_security"), `an agency name alone does not tag border_security (got ${cbp.tags.join(",")})`);
+  const le = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Cooperation The Secretary shall consult law enforcement officials and any law enforcement authority before the report is sent."].join(SEP) });
+  ok(!le.tags.includes("back_police"), `'law enforcement officials/authority' in passing does not tag back_police (got ${le.tags.join(",")})`);
+  const df = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Aid (a) Definition In this section, the term student means an individual who is inadmissible or deportable. (b) Payment The school shall pay the fee."].join(SEP) });
+  ok(!df.tags.includes("border_security") && !df.tags.includes("immig_balance"), `incidental words in a definition do not tag (got ${df.tags.join(",")})`);
+  const bd = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Land Beginning at a point; thence along the southern border of said property to the place of beginning, Square 221 Lot 40."].join(SEP) });
+  ok(!bd.tags.includes("border_security"), `boundary text does not tag border_security (got ${bd.tags.join(",")})`);
+  const ssn = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: ["2. Records The agency shall protect each Social Security number from release."].join(SEP) });
+  ok(!ssn.tags.includes("social_security") && !ssn.tags.includes("gov_services"), `'Social Security number' does not tag (got ${ssn.tags.join(",")})`);
+}
+
 section("impact tiers");
 // A post-office rename whose only match is the address's "Main Street".
 const po = C.tagMeasure({ measureType: "bill", title: "To designate the facility of the United States Postal Service located at 1 Main Street in Springfield, Ohio, as the \"Jane Doe Post Office\"." });
@@ -159,11 +176,11 @@ eq(C.scaleSignal("$9 million"), null, "under $10 million is not scale");
 eq(C.scaleSignal("reports every 2 years"), null, "'every' in an interval phrase is not scale");
 ok(C.scaleSignal("available nationwide"), "nationwide is scale");
 eq(["Department of Defense Appropriations Act, 2027", "National Defense Authorization Act for Fiscal Year 2027", "Providing for reconciliation pursuant to title II", "Coast Guard Authorization Act of 2025", "Major Richard Star Act"].map(C.majorBillKind), ["appropriations", "ndaa", "reconciliation", "major_authorization", null], "major bill kinds");
-ok([po, inc, buried, scaled, dollars].every((r) => r.detail.every((d) => d.signals.every((x) => /^(pattern|keyword|vocab|subject):/.test(x)))), "tier cases: every tag still comes from the bill's own text");
+ok([po, inc, buried, scaled, dollars].every((r) => r.detail.every((d) => d.signals.every((x) => /^(pattern|keyword|vocab|subject|phrase):/.test(x)))), "tier cases: every tag still comes from the bill's own text");
 // Only the bill's own text: curated keys and policy area are not signals.
 const nocur = C.tagMeasure({ measureType: "bill", title: "To designate a post office", curatedKeys: ["gov_transparency"], policyArea: "Immigration" });
 eq(nocur.tags, [], "curated keys / policy area do not create tags");
-ok(big.detail.every((d) => d.signals.every((s) => /^(pattern|keyword|vocab|subject):/.test(s))), "signals are text-derived only");
+ok(big.detail.every((d) => d.signals.every((s) => /^(pattern|keyword|vocab|subject|phrase):/.test(s))), "signals are text-derived only");
 ok(!("direction" in multi) && multi.detail.every((d) => !("supportMeaning" in d)), "no direction is assigned");
 ok(C.TAG_KEYS.size === reg.size, "tag allow-list = related-issues map ∩ register");
 
@@ -324,7 +341,7 @@ eq([h300.kind, h300.http_status, h300.roll, h300.fetched_at], ["house_vote", 200
 ok(h300.list_row && Number(h300.list_row.rollCallNumber) === 300, "House envelope keeps its vote-list row");
 eq(rs.m.get(`senate/119/2/roll-00500/${tsPart}.json`).body, senateVote, "Senate XML stored exactly as served");
 const b5000 = rs.m.get(`bills/us-119-hr-5000/${tsPart}.json`);
-eq(b5000.responses.map((r) => r.part), ["bill", "subjects", "summaries"], "bill envelope keeps every response in order");
+eq(b5000.responses.map((r) => r.part), ["bill", "subjects", "summaries", "titles", "text"], "bill envelope keeps every response in order (v16: titles + text list; the GovInfo XML only when a version has one)");
 ok(!JSON.stringify([...rs.m.values()]).includes("secret-key"), "no API key in any stored payload or URL");
 const rv = [...rr.votes.values()];
 ok(rv.length > 0 && rv.every((r) => r.rawRef && rs.m.has(r.rawRef)), "every vote row records the payload key it came from");

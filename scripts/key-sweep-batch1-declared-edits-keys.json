@@ -1,0 +1,46 @@
+{
+ "pass": "key_sweep_batch1_dec2026",
+ "file": "db/issue-keys.json",
+ "edits": [
+  {
+   "before": "  \"count\": 221,\n",
+   "after": "  \"count\": 225,\n"
+  },
+  {
+   "before": "",
+   "after": "    \"dc_home_rule\",\n"
+  },
+  {
+   "before": "",
+   "after": "    \"farm_programs\",\n"
+  },
+  {
+   "before": "",
+   "after": "    \"food_drug_safety\",\n"
+  },
+  {
+   "before": "",
+   "after": "    \"pesticide_rules\",\n"
+  },
+  {
+   "before": "",
+   "after": "    \"dc_home_rule\": [\n      \"dc home rule\",\n      \"d.c. home rule\",\n      \"home rule act\",\n      \"district of columbia home rule\"\n    ],\n"
+  },
+  {
+   "before": "",
+   "after": "    \"farm_programs\": [\n      \"farm bill\",\n      \"farm programs\",\n      \"commodity programs\",\n      \"crop insurance\",\n      \"reference prices\",\n      \"agriculture improvement act\",\n      \"price loss coverage\",\n      \"agriculture risk coverage\",\n      \"farm safety net\"\n    ],\n"
+  },
+  {
+   "before": "",
+   "after": "    \"food_drug_safety\": [\n      \"food safety\",\n      \"food safety inspection\",\n      \"foodborne illness\",\n      \"food recall\",\n      \"food and drug safety\",\n      \"fda funding\",\n      \"fda oversight\"\n    ],\n"
+  },
+  {
+   "before": "      \"red 3\",\n      \"food safety\"\n",
+   "after": "      \"red 3\"\n"
+  },
+  {
+   "before": "",
+   "after": "    \"pesticide_rules\": [\n      \"pesticide\",\n      \"pesticides\",\n      \"pesticide registration\",\n      \"pesticide review\",\n      \"registration review\",\n      \"fifra\",\n      \"federal insecticide, fungicide\",\n      \"pesticide labeling\",\n      \"pesticide preemption\"\n    ],\n"
+  }
+ ]
+}

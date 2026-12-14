@@ -191,7 +191,7 @@ const DBL = R("netlify/lib/fec-engine-db.ts");
 ok(/return row \? servedFec\(row\.record\) : null;/.test(DBL), "the reader serves through servedFec");
 ok(/async saveAttempt[\s\S]*?set: \{ lastAttemptAt: now, lastStatus: status, lastError: error \|\| null, updatedAt: now \}/.test(DBL), "saveAttempt's update never sets `record`");
 const CRON = R("netlify/functions/fec-engine-cron.mts");
-ok(/schedule: "\*\/6 \* \* \* \*"/.test(CRON), "the engine runs every 6 minutes");
+ok(/schedule: "4-59\/10 \* \* \* \*"/.test(CRON), "the engine runs every 10 minutes");
 ok(/person-fec-ids\.json/.test(CRON) && /fecIdsByPid/.test(R("scripts/gen-fec-ids.mjs")), "the engine reads the fec-core.mjs mapping");
 const IDMAP = JSON.parse(R("db/person-fec-ids.json")).people;
 ok(Object.keys(IDMAP).length > 400 && Object.values(IDMAP).every((p) => p.fec.length && p.fec.every((c) => /^[HSP][0-9A-Z]{8}$/.test(c))), "db/person-fec-ids.json maps the roster to FEC candidate ids");

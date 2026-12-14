@@ -574,7 +574,8 @@ for (const [name, body] of Object.entries(bodies)) {
     `${name}: an href carries a percent that is not an escape — ${hrefs}`);
   // THE ONLY NUMBER IN THIS REGION IS THE READER'S OWN DISTRICT. Anything else
   // is a count, a rate or a rank that arrived without a name.
-  const digits = texts[name].replace(/District \d+/g, "");
+  // (and the numbered steps "Step 1: set your location. Step 2: verify you live there.")
+  const digits = texts[name].replace(/District \d+/g, "").replace(/\bStep \d:/g, "");
   ok(!/[0-9]/.test(digits),
     `${name}: the only number a reader sees is their district — found "${digits.replace(/[^0-9]+/g, " ").trim()}"`);
   // PARTY CANNOT REACH IT.

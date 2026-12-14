@@ -258,7 +258,7 @@ section("2 · Trump: a line only where one was stored, no title in its place");
     ok(faults.length === 0, `trump × ${key}: drawer check`);
     if (items.length) {
       ok(findLine(html).includes(NO_SIDE), `trump × ${key}: eyebrow is ${JSON.stringify(findLine(html))}`);
-      ok(!/Acts: \d+ for · \d+ against/.test(text(html)), `trump × ${key}: a for/against line on a no-pole key`);
+      ok(!/Measures: \d+ for · \d+ against/.test(text(html)), `trump × ${key}: a for/against line on a no-pole key`);
     } else {
       eq(rs.length, 0, `trump × ${key}: an empty drawer prints rows`);
       ok(!html.includes('data-pdxlg-eff="1"'), `trump × ${key}: an empty drawer prints an effect line`);

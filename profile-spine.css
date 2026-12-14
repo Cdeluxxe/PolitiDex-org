@@ -250,6 +250,11 @@
   transition: border-color 0.18s, background 0.18s;
 }
 
+.pdxbr-sig[data-ic="on"] {
+  border-left-color: var(--pdx-ic);
+  background: linear-gradient(90deg, var(--pdx-ic-wash, transparent), rgba(10, 15, 30, 0.5) 70%);
+}
+
 .pdxbr-sig:hover,
 .pdxbr-sig:focus-visible {
   border-color: rgba(245, 200, 66, 0.4);
@@ -264,6 +269,9 @@
   color: #ffffff;
   line-height: 1.25;
 }
+/* "What defines them": each signature issue's name takes its topic's text colour
+   (issue-colors.js --pdx-ic-ink) once the button carries the topic tint. */
+.pdxbr-sig[data-ic="on"] .pdxbr-sig-lbl { color: var(--pdx-ic-ink, #ffffff); }
 
 .pdxbr-sig-why {
   font-size: 0.66rem;

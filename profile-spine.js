@@ -174,8 +174,8 @@
     { key: 'brief',     label: 'The short version',   ask: 'What should I look at first?' },
     { key: 'standout',  label: 'The record',          ask: 'What does their record point to?' },
     { key: 'verdict',   label: 'Word vs Action',      ask: 'Do they stand by what they said?' },
-    { key: 'moneyglance', label: 'Money at a glance', ask: 'Who funds them, in a few lines?' },
     { key: 'explore',   label: 'Explore by topic',    ask: 'Where do they land, issue by issue?' },
+    { key: 'moneyglance', label: 'Money at a glance', ask: 'Who funds them, in a few lines?' },
     { key: 'receipts',  label: 'Evidence',            ask: 'Where are the receipts?' },
     { key: 'record',    label: 'Official record',     ask: 'What did they actually do?' },
     { key: 'money',     label: 'Money',               ask: 'Who funds them, and who does the record touch?' },
@@ -222,6 +222,11 @@
     // verdict — the one primary score, and the only integrity section. Anchor
     // emitted by word-action.js.
     'pdxsec-wordaction': 'verdict',
+    // The statements fold inside Word vs Action, and the two old pledge anchors it
+    // carries so older jumps still land there.
+    'pdxsec-statements': 'verdict',
+    'pdxsec-score': 'verdict',
+    'pdxsec-record': 'verdict',
     // The stated-positions list (word-action.js), which the 🎯 Positions pill opens.
     'pdxsec-stated': 'verdict',
     // explore — 🌳 All Issues by Topic, the browse gateway, now mounted ABOVE the
@@ -295,11 +300,8 @@
     // drawers — destinations that really do sit inside the full-record drawers, and
     // are therefore reached through a reveal rather than a plain scroll. Anchor for
     // the voting record is emitted by voting-record.js into the votes drawer. The
-    // two pledge anchors joined them when the promise ledger stopped being a
-    // section: promises feed the one score, so they are raw material, not a stage.
-    'pdxsec-score': 'drawers',
-    'pdxsec-promise-tracker': 'drawers',
-    'pdxsec-record': 'drawers',
+    // pledge anchors used to sit here; the ledger is now a fold inside Word vs
+    // Action, so they are registered with the verdict stage instead.
     'pdxsec-voting': 'drawers',
     'pdxsec-activity': 'drawers'
   };
@@ -710,6 +712,14 @@
   // discarding the curated answer it says it prefers. _pdxKeyIssues() is the one
   // accessor for both spellings; the inline fallback keeps this module readable
   // on its own if profiles-full.js has not run yet.
+  // The chosen few are shown in the topic tree's order (issue-colors.js); which
+  // ones are chosen is unchanged.
+  function topicOrdered(list) {
+    try {
+      var IC = window.PDXIssueColors;
+      return (IC && typeof IC.sortByTopic === 'function') ? IC.sortByTopic(list, function (x) { return x.key; }) : list;
+    } catch (e) { return list; }
+  }
   function signatureIssues(pid, p, max) {
     max = max || 3;
     var out = [];
@@ -729,7 +739,7 @@
         } catch (e) {}
         out.push({ key: k, label: String(lbl), why: '' });
       });
-      return out;
+      return topicOrdered(out);
     }
     var stances = [];
     try {
@@ -758,7 +768,7 @@
         why: r.tied ? (r.tied + ' linked item' + (r.tied === 1 ? '' : 's')) : 'position on file'
       });
     });
-    return out;
+    return topicOrdered(out);
   }
 
   // The single sharpest tension: the top-ranked 🔥 Flashpoint, which is the
@@ -1255,7 +1265,7 @@
     var sigHtml = sigs.length
       ? '<div class="pdxbr-sigs">' + sigs.map(function (s) {
           var tap = s.key ? ' onclick="' + sigTapJs(s.key, pid) + '"' : '';
-          return '<button type="button" class="pdxbr-sig"' + tap +
+          return '<button type="button" class="pdxbr-sig"' + (s.key ? issueTint(s.key) : '') + tap +
               ' title="' + escAttr('Where ' + name + ' stands on ' + s.label) + '">' +
               '<span class="pdxbr-sig-lbl">' + esc(s.label) + '</span>' +
               (s.why ? '<span class="pdxbr-sig-why">' + esc(s.why) + '</span>' : '') +

@@ -106,7 +106,9 @@ function surfaces(win) {
   const set = WA.saidRowSet(PID, p);
   return {
     "person-file list": WA.saidBriefHtml(PID, p, { ...set, shown: set.rows }) || "",
+    // The Word vs Action stated list is retired; its stances read as leaves of the tree.
     "word vs action": WA.sectionHtml(PID, p) || "",
+    tree: win.PDXStanceTree.html(PID, { uid: "sr" }) || "",
     drawer: (k) => win.PDXConsistency.gapViewHtml(PID, k) || "",
   };
 }
@@ -146,9 +148,12 @@ function check(src) {
     const s = CS.statedStance(PID, k);
     const reads = {
       "person-file list": stanceEl(S["person-file list"], k),
-      "word vs action": stanceEl(S["word vs action"], k),
       drawer: stanceEl(S.drawer(k), k),
     };
+    // The retired list is not printed any more, and the tree leaf carries the store's side.
+    ok(!S["word vs action"].includes(`data-pdxwa-stated="${k}"`), `word vs action: ${k} is not listed twice (the stated list is retired)`);
+    const leafTag = (S.tree.match(new RegExp(`<div class="pdxtree-leaf[^"]*"[^>]*data-pdxtree-issue="${k}"[^>]*>`)) || [""])[0];
+    ok(leafTag.includes(`data-pdxtree-said="${s.side}"`), `tree: the ${k} leaf carries the store's side (${s.side})`);
     for (const [name, r] of Object.entries(reads)) {
       ok(!!r, `${name}: ${k} shows the stored stance`);
       if (!r) continue;
@@ -182,26 +187,23 @@ function check(src) {
     if (!held) ok(!/data-pdxlg-row=/.test(d), `drawer: ${k} prints no vote table for a formal record the store does not hold`);
   }
 
-  // ── 4 · topic colours: Word vs Action rows match the person file ─────────
+  // ── 4 · topic colours: tree leaves match the person file ─────────────────
   const IC = win.PDXIssueColors;
-  const tree = win.PDXStanceTree.sectionHtml(PID) || "";
+  const tree = S.tree;
   let tinted = 0;
   for (const k of present) {
-    const wa = stanceEl(S["word vs action"], k), top = stanceEl(S["person-file list"], k);
-    if (!wa || !top) continue;
-    const core = IC && IC.isCore(k);
-    if (!core) { ok(!/data-ic=/.test(wa.head), `word vs action: unresolved ${k} carries no tint`); continue; }
-    tinted++;
-    ok(/data-ic="on"/.test(wa.head), `word vs action: the ${k} row wears its topic colour`);
-    ok(icTokens(wa.head) && icTokens(wa.head) === icTokens(top.head),
-      `word vs action: the ${k} row colour matches the person-file list (${icTokens(wa.head)} vs ${icTokens(top.head)})`);
-    ok(icTokens(wa.head) === (IC.styleFor(k).match(/--pdx-ic:[^;"]+/) || [""])[0], `word vs action: the ${k} colour is PDXIssueColors'`);
+    const top = stanceEl(S["person-file list"], k);
     const leaf = (tree.match(new RegExp(`<div class="pdxtree-leaf[^"]*"[^>]*data-pdxtree-issue="${k}"[^>]*>`)) || [])[0] || "";
-    if (leaf && /--pdx-ic:/.test(leaf)) {
-      ok(icTokens(leaf) === icTokens(wa.head), `word vs action: the ${k} colour matches its All Issues by Topic leaf`);
-    }
+    if (!top || !leaf) continue;
+    const core = IC && IC.isCore(k);
+    if (!core) continue;
+    tinted++;
+    ok(/--pdx-ic:/.test(leaf), `tree: the ${k} leaf wears its topic colour`);
+    ok(icTokens(leaf) && icTokens(leaf) === icTokens(top.head),
+      `tree: the ${k} leaf colour matches the person-file list (${icTokens(leaf)} vs ${icTokens(top.head)})`);
+    ok(icTokens(leaf) === (IC.styleFor(k).match(/--pdx-ic:[^;"]+/) || [""])[0], `tree: the ${k} colour is PDXIssueColors'`);
   }
-  ok(tinted >= 3, `at least three Word vs Action stance rows were colour-checked (${tinted})`);
+  ok(tinted >= 3, `at least three tree leaves were colour-checked (${tinted})`);
   const lockerLines = [...S["word vs action"].matchAll(/<p class="pdxwa-line" data-pdxwa-locker-item="([^"]+)"([^>]*)>/g)];
   for (const m of lockerLines) {
     if (IC.isCore(m[1])) ok(/data-ic="on"/.test(m[2]), `word vs action: the Locker line on ${m[1]} wears its topic colour`);

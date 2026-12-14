@@ -7,7 +7,8 @@
    scripts:
 
        Who Represents Me   /reps              reps.html
-       Promise Tracker     /tracker           tracker.html
+       Politician Tracker  /tracker           tracker.html  (was the Promise Tracker)
+       Alignment Tool      /align             align.html    (its own page, Dec 2026)
        Submit Evidence     /evidence#submit   evidence.html
 
    This suite pins:
@@ -55,8 +56,11 @@ ok(!read("like-dislike.js").includes("function initChatSystem"), "like-dislike.j
 const head = INDEX.slice(0, INDEX.indexOf("<!-- ── Primary Meta"));
 const FORWARD = {
   "who-represents-me": "/reps", "wrm-reps": "/reps", "wrm-locbar": "/reps",
-  "compare-hub": "/tracker", "tracker": "/tracker", "myteam-import-banner": "/tracker",
-  "myteam-browse-panel": "/tracker#myteam-browse-panel", "alignment-panel": "/tracker#alignment-panel",
+  "compare-hub": "/tracker", "tracker": "/tracker",
+  // The Alignment Tool is its own page (/align) and a shared slate's import
+  // banner lives on the ballot (Dec 2026).
+  "myteam-import-banner": "/ballot", "alignment-panel": "/align",
+  "myteam-browse-panel": "/tracker#myteam-browse-panel",
   "submit": "/evidence#submit",
 };
 for (const [frag, to] of Object.entries(FORWARD)) ok(head.includes(`'${frag}': '${to}'`), `index head: #${frag} is not forwarded to ${to}`);
@@ -72,9 +76,9 @@ function forwardOf(href) {
   return to;
 }
 ok(forwardOf("/#who-represents-me") === "/reps", "forward: /#who-represents-me does not land on /reps");
-ok(forwardOf("/#alignment-panel") === "/tracker#alignment-panel", "forward: /#alignment-panel does not land on the tracker's panel");
+ok(forwardOf("/#alignment-panel") === "/align", "forward: /#alignment-panel does not land on /align");
 ok(forwardOf("/#submit") === "/evidence#submit", "forward: /#submit does not land on /evidence#submit");
-ok(forwardOf("/?team=abc#my-politicians") === "/tracker?team=abc", "forward: a shared ?team= link does not reach the tracker with its token");
+ok(forwardOf("/?team=abc#my-politicians") === "/ballot?team=abc", "forward: a shared ?team= link does not reach the ballot with its token");
 ok(forwardOf("/?p=lee#tracker") === "/tracker?p=lee", "forward: the query is not carried with a tool fragment");
 ok(forwardOf("/#voter-hub") === "/ballot", "forward: an unrelated moved fragment changed (#voter-hub)");
 ok(forwardOf("/#say-vs-do") === null, "forward: a fragment the homepage owns is being forwarded (#say-vs-do)");
@@ -139,12 +143,13 @@ for (const f of readdirSync(ROOT).filter((f) => f.endsWith(".html") && !f.starts
 // The homepage's own nav, mobile menu, footer and destinations grid.
 ok((INDEX.match(/<a href="\/reps" title="Your seats/g) || []).length === 2, "index: the nav pill and mobile entry do not both name /reps");
 ok(INDEX.includes('<a class="pdxdest" href="/reps"'), "index: the destinations grid does not name /reps");
-ok((INDEX.match(/href="\/tracker#alignment-panel"/g) || []).length >= 2, "index: the Alignment Tool nav entries do not name the tracker");
+ok((INDEX.match(/href="\/align"/g) || []).length >= 2, "index: the Alignment Tool nav entries do not name /align");
+ok(!INDEX.includes('href="/tracker#alignment-panel"'), "index: a nav entry still sends the Alignment Tool to the tracker");
 ok((INDEX.match(/href="\/evidence#submit"/g) || []).length >= 3, "index: the Submit entries do not name /evidence#submit");
 // The coach's guided path.
-ok(COACH.includes("var ALIGN_HREF = '/tracker#' + ALIGN_ID;") && COACH.includes("href=\"' + ALIGN_HREF + '\""), "coach: the alignment step does not open the tracker");
+ok(COACH.includes("var ALIGN_HREF = '/align';") && COACH.includes("href=\"' + ALIGN_HREF + '\""), "coach: the alignment step does not open /align");
 ok(/if \(window\.__PDX_REPS_DOC\) return 'reps';/.test(COACH) && /if \(window\.__PDX_TRACKER_DOC\) return 'tracker';/.test(COACH), "coach: the path does not know the two rooms");
-ok(/if \(pg === 'tracker'\) return st === 'align' \? 'end' : '';/.test(COACH), "coach: the last step is not shown on the tracker");
+ok(/if \(pg === 'align'\) return st === 'align' \? 'end' : '';/.test(COACH) && /if \(window\.__PDX_ALIGN_DOC\) return 'align';/.test(COACH), "coach: the last step is not shown on /align");
 ok(/step === 'see' && page\(\) !== 'reps'/.test(COACH), "coach: step 2 asked for off /reps does not go there");
 // PDXReturn: a settled save on /find comes back to /reps.
 for (const f of ["voter-hub-location.js", "pdx-return.js"]) {
@@ -152,8 +157,9 @@ for (const f of ["voter-hub-location.js", "pdx-return.js"]) {
   ok(s.includes("var BAND = '/reps';") && s.includes("window.location.assign(BAND)"), `${f}: settled() does not return to /reps`);
 }
 // The slate share link.
-ok(read("share-links.js").includes("origin() + '/tracker?team=' + encodeURIComponent(token)"), "share-links: a slate link is not a /tracker address");
-ok(read("ballot-breakdown.js").includes("location.origin + '/tracker?team=' + token"), "ballot-breakdown: the slate link fallback is not a /tracker address");
+// A slate is a ballot: links open /ballot, whose import banner reads the token.
+ok(read("share-links.js").includes("origin() + '/ballot?team=' + encodeURIComponent(token)"), "share-links: a slate link is not a /ballot address");
+ok(read("ballot-breakdown.js").includes("location.origin + '/ballot?team=' + token"), "ballot-breakdown: the slate link fallback is not a /ballot address");
 
 // ── 5. pdx-tools.js ────────────────────────────────────────────────────────
 {
@@ -165,7 +171,7 @@ ok(read("ballot-breakdown.js").includes("location.origin + '/tracker?team=' + to
   const T = win.PDXTools;
   ok(T && typeof T.open === "function", "pdx-tools: PDXTools.open is missing");
   for (const [id, to] of Object.entries(FORWARD)) ok(T.href(id) === to, `pdx-tools: ${id} maps to ${T.href(id)}, not ${to}`);
-  ok(T.open("#alignment-panel") === true && assigned === "/tracker#alignment-panel", "pdx-tools: open() off the room does not navigate to it");
+  ok(T.open("#alignment-panel") === true && assigned === "/align", "pdx-tools: open() off the room does not navigate to it");
   assigned = null; win._hasUserLocation = true; win.pdxFindMyReps();
   ok(assigned === "/reps", "pdx-tools: pdxFindMyReps() with a location does not go to /reps");
   assigned = null; win._hasUserLocation = false; win.pdxFindMyReps();

@@ -272,7 +272,7 @@ section("5. the quill on the control, the tally in the section");
 
   // Counts off the rows the list prints. 6 failed · 0 passed is Nate Blouin.
   const B = (() => { const sb = { window: {}, document: { readyState: "loading", addEventListener() {}, getElementById: () => null, querySelector: () => null } }; sb.window.document = sb.document; vm.runInNewContext(SRC, sb); return sb.window.PDXPersonBills; })();
-  const tally = (pid) => { const m = /<p class="pdx-spb-tally"[^>]*>([^<]*)<\/p>/.exec(B.html(B.rowsFor(TABLE, pid))); return m ? m[1] : null; };
+  const tally = (pid) => { const m = /<div class="pdx-spb-tally"[^>]*data-failed="(\d+)" data-passed="(\d+)" data-pending="(\d+)"/.exec(B.html(B.rowsFor(TABLE, pid))); return m ? `${m[1]} failed · ${m[2]} passed` + (+m[3] ? ` · ${m[3]} pending` : "") : null; };
   const expect = (pid) => {
     const g = TABLE.people[pid].map(([i]) => TABLE.bills[i][4]);
     const f = g.filter((x) => x === "failed").length, p = g.filter((x) => x === "enacted" || x === "passed").length, q = g.filter((x) => x === "pending").length;
@@ -288,13 +288,13 @@ section("5. the quill on the control, the tally in the section");
   const host = none.doc.getElementById("pdx-sponsored");
   ok(!host || !/pdx-spb-tally/.test(host.innerHTML), `${NONE}: a tally is on the page of a person with none`);
   const onHost = on.doc.getElementById("pdx-sponsored");
-  ok(onHost && /6 failed · 0 passed/.test(onHost.innerHTML), `${UTAH}: the mounted section does not carry the tally`);
+  ok(onHost && /data-failed="6" data-passed="0"/.test(onHost.innerHTML), `${UTAH}: the mounted section does not carry the tally`);
 
   // Mutations on the tally and the quill.
   const mut = (from, to) => { ok(SRC.split(from).length === 2, `mutation anchor not unique: ${from.slice(0, 40)}`); return SRC.split(from).join(to); };
   const run = (src) => { const sb = { window: {}, document: { readyState: "loading", addEventListener() {}, getElementById: () => null, querySelector: () => null } }; sb.window.document = sb.document; vm.runInNewContext(src, sb); return sb.window.PDXPersonBills; };
-  const tallyOf = (P, pid) => { const m = /<p class="pdx-spb-tally"[^>]*>([^<]*)<\/p>/.exec(P.html(P.rowsFor(TABLE, pid))); return m ? m[1] : null; };
-  const M1 = run(mut("else if (g === 'enacted' || g === 'passed') n.passed++;", "else if (g === 'passed') n.passed++;"));
+  const tallyOf = (P, pid) => { const m = /<div class="pdx-spb-tally"[^>]*data-failed="(\d+)" data-passed="(\d+)" data-pending="(\d+)"/.exec(P.html(P.rowsFor(TABLE, pid))); return m ? `${m[1]} failed · ${m[2]} passed` + (+m[3] ? ` · ${m[3]} pending` : "") : null; };
+  const M1 = run(mut("else if (g === 'enacted') { n.enacted++; n.passed++; }", "else if (g === 'enacted') { n.enacted++; }"));
   ok(Object.keys(TABLE.people).some((p) => tallyOf(M1, p) !== expect(p)), "mutation not caught: enacted bills dropped from passed");
   const M2 = run(mut("if (!rows || !rows.length) return '';", "if (!rows) return '';"));
   ok(/pdx-spb-tally/.test(M2.html([])), "mutation setup: empty tally mutant did not render");

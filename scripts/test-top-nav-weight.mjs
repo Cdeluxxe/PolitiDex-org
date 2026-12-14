@@ -345,9 +345,12 @@ eq((ROW.match(/class="nav-link clr-voter/g) || []).length, 0,
   /* Anchored on the heading ELEMENT, not the phrase: the phrase also appears in
      the two comments that record where these rows came from, and a slice starting
      at a comment would look in the wrong place and report them missing. */
-  const HD = '<div class="pdx-navmenu__hd">Your Vote · Door 2</div>';
+  /* Loop nav 4/7: the Door 2 group is the "Take action" group now, and Local
+     Issues left it as a duplicate of the "Issues & Stances" row (both /stances),
+     which now sits under "See the problem". */
+  const HD = '<div class="pdx-navmenu__hd">Take action</div>';
   const panelAt = ROW.indexOf(HD);
-  ok(panelAt > 0, 'the demoted views got a "Your Vote · Door 2" heading to live under');
+  ok(panelAt > 0, 'the demoted views got a "Take action" heading to live under');
   /* The group ends at its separator — the rows after that belong to Explore &
      Discover proper, and reading past it would let a discovery row satisfy a
      Door-2 assertion. */
@@ -364,12 +367,16 @@ eq((ROW.match(/class="nav-link clr-voter/g) || []).length, 0,
      sections of this page — their rows spell /ballot and /stances. They are
      still the same two demoted rows under the Door 2 heading, and that rank is
      what is held here. */
-  for (const href of ['/ballot', '/stances']) {
+  for (const href of ['/ballot', '#pdx-take-action']) {
     const row = (group.match(new RegExp('<a href="' + href + '"[\\s\\S]*?</a>')) || [])[0] || '';
     ok(!!row, `${href} is still reachable, as a row under that heading`);
     ok(/pdx-navmenu__item/.test(row), `${href} is nested as a menu item, not promoted back to a pill`);
     ok(!/box-shadow/.test(row), `${href} carries no glow at its new rank`);
   }
+  const probAt = ROW.indexOf('<div class="pdx-navmenu__hd">See the problem</div>');
+  const stances = (ROW.slice(probAt).match(/<a href="\/stances"[\s\S]*?<\/a>/) || [])[0] || '';
+  ok(probAt > 0 && /pdx-navmenu__item/.test(stances) && !/box-shadow/.test(stances),
+    '/stances is a quiet menu row under "See the problem"');
 }
 eq((ROW.match(/class="pdx-navmenu"/g) || []).length, 3, 'still three gateway menus');
 eq((ROW.match(/nav-mandate-btn/g) || []).length, 1, 'still one Mandate button');

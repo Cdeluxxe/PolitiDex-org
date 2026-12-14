@@ -39,6 +39,7 @@ import {
   frDocumentNumberOf,
   healthRunKey,
   lastSuccessfulRuns,
+  markResolvedOnsets,
   mismatchLine,
   nextRunRecord,
   pickSample,
@@ -421,10 +422,11 @@ export async function healthSection(deps: { store?: JsonStore | null; execStateS
     get(store, healthRunKey("exec-fr-cron")),
     get(execStateStore, EXEC_FR_STATE_KEY),
   ]);
+  const runs = lastSuccessfulRuns({ vrLatest, vrHistory, vrRun, execRun, execCursor });
   return {
     ...check,
-    recentFailures: Array.isArray(failureLog) ? failureLog.slice(0, 10) : [],
+    recentFailures: markResolvedOnsets(failureLog, runs, Array.isArray(check?.failures) ? check.failures.map((f: any) => f.id) : []).slice(0, 10),
     parity: parity ?? null,
-    lastSuccessfulRuns: lastSuccessfulRuns({ vrLatest, vrHistory, vrRun, execRun, execCursor }),
+    lastSuccessfulRuns: runs,
   };
 }

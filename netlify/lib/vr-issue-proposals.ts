@@ -57,6 +57,9 @@
 
 import { BILL_KEY_PATTERNS, MAPPED_KEYS, PATTERNS_VERSION } from "./bill-key-patterns.mjs";
 import { ISSUE_KEYS, suggestIssue } from "./vr-normalize.js";
+import { bodySections, sectionsNeeded, stripBoilerplate, stripForTopics, stripNonOperativeSubsections, subjectIsAmbiguousOnly, isNonOperativeSection } from "./bill-text.js";
+import { REVERSAL_CUES, denoise, resolveTitles, topicDirection, mirrorKey, oppositeSide, parseCited, citedSectionIndexes, isOperativeSection, type Side } from "./tagger-side-rules.js";
+export { REVERSAL_CUES };
 import { REVIEW_STATUS } from "./vr-review-status.js";
 import { AUTO_REVIEWER as SHARED_AUTO_REVIEWER, autoApproveMinConfidence } from "./vr-auto-approve.js";
 
@@ -87,6 +90,16 @@ export type MeasureLite = {
   shortTitle?: string | null;
   summary?: string | null;
   sourceUrl?: string | null;
+  // TEXT FIRST: the bill's own operative text (bill-text.ts billTextFromXml) and
+  // its newest official long title, when the repo could read them.
+  text?: string | null;
+  officialTitle?: string | null;
+  // The short title the bill's own text gives itself. A stored title that shares no word with it
+  // (a vehicle bill's old name) is not read; the text's own short title is read instead.
+  textShortTitle?: string | null;
+  // Sections a reviewer cites for the sides ("24", "1501-1503", or { water_storage: ["24"] }).
+  // When given, a side is set ONLY by those sections; other matches still list the topic.
+  citedSections?: string[] | Record<string, string[]> | null;
 };
 
 export type ProposalCandidate = {
@@ -97,6 +110,14 @@ export type ProposalCandidate = {
   directionClear: boolean; // false when the measure's text carries a reversal cue
   supportMeaning: "yea_supports" | "yea_opposes"; // the direction rule's pick — see below
   signals: string[]; // the scoring rules that fired, for the rationale + tests
+  // SIDE EVIDENCE (tagger-side-rules.ts). supportMeaning is the suggestion as it always was (now read per
+  // topic, not per bill). side is the same suggestion ONLY when an operative body section (the cited ones,
+  // when cited sections were supplied) backs it, else null: a topic read from a title, CRS summary, subject
+  // term, definitions or non-cited section is listed but sets no side. Nothing here changes a score.
+  side?: Side | null;
+  sideSource?: "cited" | "body" | "none";
+  sideRule?: string | null;
+  mirror?: { issueKey: string; supportMeaning: Side }; // gun_safety <-> gun_rights
 };
 
 // ── Confidence (0..100) and the auto-approve cutoff ─────────────────────────
@@ -128,6 +149,18 @@ export type ProposalCandidate = {
 //                issue. Without a cue: 'yea_supports'. A strong match is
 //                auto-approved in whichever direction the rule picks; a weak match
 //                stays proposed either way, and a human sets the final direction.
+// TEXT FIRST (owner-approved, Dec 2026). Where the bill's own text is on hand
+// the keys come from the TEXT, section by section (subject + instrument in one
+// section), ranked by how many sections name them:
+//                read in the text → 60, +10 when it is the only key the text
+//                  fits, +10 when the text names ≥ 3 distinct terms of the key;
+//                  a text reading that is not both is capped at 65, so a long
+//                  bill that touches many keys never auto-approves one alone
+//                the summary also fits it on its own → +10 (agreement)
+// ADD-ONLY: every key the v15 reading of title + summary proposes is still
+// proposed, with the same support_meaning; the text only adds keys. A TITLE is
+// never enough alone: a title match is 50, and a key read only in the title is
+// capped at 65 and is never auto-approved, whatever the cutoff is set to.
 // Bands: high ≥ 70, medium 60–69, low < 60. Scores ≥ AUTO_APPROVE_CUTOFF (70 by
 // default, so: high) are auto-approved — review_status 'reviewed', reviewed_by
 // 'auto' — and everything below it (medium and low, at the default) stays
@@ -141,7 +174,11 @@ export const HIGH_CONFIDENCE = 70;
 export const MEDIUM_CONFIDENCE = 60;
 export const AUTO_REVIEWER = SHARED_AUTO_REVIEWER;
 export const CONF = {
-  titleMatch: 75,
+  titleMatch: 50,
+  textMatch: 60,
+  textUnambiguous: 10,
+  textClear: 10,
+  textAndSummary: 10,
   summaryMatch: 55,
   summaryUnambiguous: 10,
   summaryClear: 10,
@@ -156,11 +193,13 @@ export const CONF = {
 // A summary reading that is not both unambiguous and clear never scores above
 // this, whatever bonuses fire — it stays below the default cutoff of 70.
 export const WEAK_SUMMARY_CAP = 65;
+// A key read only in a title never scores above this and is never auto-approved.
+export const TITLE_ONLY_CAP = 65;
+export const TITLE_ONLY_SIGNAL = "title-only";
 // Distinct subject/instrument terms a summary must name for a "clear" reading.
 export const SUMMARY_CLEAR_TERMS = 3;
 
-export const REVERSAL_CUES =
-  /\b(?:repeal\w*|rescind\w*|rescission\w*|disapprov\w*|nullif\w*|terminat\w*|prohibit\w*|ban|bans|banned|banning|restrict\w*|block\w*|defund\w*|roll(?:ing)?[- ]back|overturn\w*|eliminat\w*|limit|limits|limited|limiting|limitations?|freez\w*|deny\w*|denial|suspend\w*|suspension|withdraw\w*|revok\w*|revocation|exempt\w*|waiv\w+|delay\w*|cuts?|cutting|reduc\w+|proof of citizenship|voter id|concealed carry|reciprocity|deregulat\w*)\b/i;
+// REVERSAL_CUES (the bill-wide restriction / reversal cue list) lives in tagger-side-rules.ts and is re-exported above.
 
 export function confidenceBand(c: number): "high" | "medium" | "low" {
   return c >= HIGH_CONFIDENCE ? "high" : c >= MEDIUM_CONFIDENCE ? "medium" : "low";
@@ -198,7 +237,7 @@ export function directionFor(text: string): "yea_supports" | "yea_opposes" {
 // Every key whose bill-key-patterns subject AND instrument (and facet, when the
 // key has one) read in the measure's own text, in pattern order — the same order
 // the per-key yields rule uses, so an earlier key leads.
-function patternHits(text: string): string[] {
+function patternHits(text: string, bodyText = false): string[] {
   const hits: string[] = [];
   for (const key of MAPPED_KEYS as string[]) {
     const P: any = (BILL_KEY_PATTERNS as any)[key];
@@ -211,6 +250,7 @@ function patternHits(text: string): string[] {
     if (facet && !facet.test(text)) continue;
     const cedes = stateless(P.cedes);
     if (cedes && cedes.test(text)) continue;
+    if (bodyText && subjectIsAmbiguousOnly(P.subject, text, key)) continue;
     hits.push(key);
   }
   return hits;
@@ -236,74 +276,185 @@ export function distinctPatternTerms(key: string, text: string): number {
 
 // Propose issue keys for ONE measure, each scored. Returns accepted proposals
 // (known keys, capped, low weight) and the unknown keys the guard rejected.
-export function proposeIssueKeys(m: MeasureLite): {
+export function proposeIssueKeys(input: MeasureLite): {
   accepted: ProposalCandidate[];
   rejected: Array<{ issueKey: string; basis: string }>;
 } {
+  // Titles first: a stored display title that does not match the bill's own short title is not read, and the
+  // cue-word noise (utility "transmission tariffs", "Gold Book", "import" in a firearm ban) is removed.
+  const rt = resolveTitles(input);
+  const m: MeasureLite = { ...input, title: denoise(rt.title), shortTitle: denoise(rt.shortTitle), officialTitle: denoise(rt.officialTitle), summary: denoise(str(input.summary)) };
   const accepted: ProposalCandidate[] = [];
   const rejected: Array<{ issueKey: string; basis: string }> = [];
   if (PATTERN_MEASURE_TYPES_SKIPPED.has(String(m.measureType || ""))) return { accepted, rejected };
+  const sections = String(m.measureType || "") === "amendment" ? [] : bodySections(m.text).map(denoise);
+  const secHitCache = new Map<number, string[]>();
+  const hitsAt = (i: number): string[] => {
+    let h = secHitCache.get(i);
+    if (!h) { h = patternHits(stripForTopics(sections[i]), true); secHitCache.set(i, h); }
+    return h;
+  };
   const text = measureText(m);
-  if (!text) return { accepted, rejected };
+  if (!text && !sections.length) return { accepted, rejected };
 
-  const titleHits = new Set(patternHits(titleText(m)));
+  // The title fallback reads the official long title when there is one.
+  const titleRead = str(m.officialTitle) || titleText(m);
+  const titleHits = new Set(patternHits(titleRead));
   const summary = str(m.summary);
   const summaryHits = new Set(summary ? patternHits(summary) : []);
-  const allHits = patternHits(text);
-  const kw = suggestIssue(text);
+  const kw = suggestIssue(text || titleRead);
+  // Direction reads the same title + summary it always has (unchanged rule).
   const supportMeaning = directionFor(text);
   const directionClear = supportMeaning === "yea_supports";
 
-  const known = allHits.filter((k) => {
+  const guard = (keys: string[]) => keys.filter((k) => {
     if (ISSUE_KEYS.has(k)) return true;
     rejected.push({ issueKey: k, basis: PATTERNS_VERSION });
     return false;
   });
 
-  known.slice(0, PROPOSAL_MAX_PER_MEASURE).forEach((key, rank) => {
+  // ── The v15 reading (title + summary), scored exactly as v15 scored it ─────
+  // (a title alone is 50 and never auto-approves — the owner-approved change).
+  const allHits = [...new Set([...patternHits(text), ...patternHits([titleRead, summary].filter(Boolean).join(" — "))])];
+  for (const k of patternHits(titleText(m))) titleHits.add(k);
+  const v15Keys = guard(allHits);
+  const v15Cand = new Map<string, ProposalCandidate>();
+  v15Keys.slice(0, PROPOSAL_MAX_PER_MEASURE).forEach((key, rank) => {
     const P: any = (BILL_KEY_PATTERNS as any)[key];
     const signals: string[] = [];
     let c: number;
     let capped = false;
-    if (titleHits.has(key)) { c = CONF.titleMatch; signals.push("title-match"); }
-    else if (summaryHits.has(key)) {
+    let titleOnly = false;
+    if (summaryHits.has(key)) {
       c = CONF.summaryMatch; signals.push("summary-match");
-      const unambiguous = known.length === 1;
+      const unambiguous = v15Keys.length === 1;
       const clear = distinctPatternTerms(key, summary) >= SUMMARY_CLEAR_TERMS;
       if (unambiguous) { c += CONF.summaryUnambiguous; signals.push("summary-unambiguous"); }
       if (clear) { c += CONF.summaryClear; signals.push("summary-clear"); }
       capped = !(unambiguous && clear);
-    } else { c = CONF.combinedOnly; signals.push("combined-match"); capped = true; }
+    } else if (titleHits.has(key)) { c = CONF.titleMatch; signals.push("title-match", TITLE_ONLY_SIGNAL); titleOnly = true; }
+    else { c = CONF.combinedOnly; signals.push("combined-match"); capped = true; }
     if (P && P.facet) { c += CONF.facet; signals.push("facet"); }
     if (titleHits.has(key) && summaryHits.has(key)) { c += CONF.titleAndSummary; signals.push("title+summary-agree"); }
     if (kw === key) { c += CONF.keywordAgrees; signals.push("keyword-agrees"); }
-    if (known.length > 1) { c -= CONF.competing; signals.push("competing-keys"); }
+    if (v15Keys.length > 1) { c -= CONF.competing; signals.push("competing-keys"); }
     if (rank > 0) { c -= CONF.secondaryRank; signals.push("secondary-key"); }
     if (capped && c > WEAK_SUMMARY_CAP) { c = WEAK_SUMMARY_CAP; signals.push("weak-summary-cap"); }
+    if (titleOnly && c > TITLE_ONLY_CAP) { c = TITLE_ONLY_CAP; signals.push("title-only-cap"); }
     if (!directionClear) signals.push("reversal-cue");
-    accepted.push({
-      issueKey: key,
-      weight: rank === 0 ? PROPOSAL_PRIMARY_WEIGHT : PROPOSAL_SECONDARY_WEIGHT,
-      basis: PATTERNS_VERSION,
-      confidence: clamp(c),
-      directionClear,
-      supportMeaning,
-      signals,
-    });
+    v15Cand.set(key, { issueKey: key, weight: rank === 0 ? PROPOSAL_PRIMARY_WEIGHT : PROPOSAL_SECONDARY_WEIGHT, basis: PATTERNS_VERSION, confidence: clamp(c), directionClear, supportMeaning, signals });
   });
 
-  if (!accepted.length && kw && ISSUE_KEYS.has(kw)) {
+  // ── The bill's own text ADDS: keys the text names, and a text reading that
+  //    can lift a v15 key's score. A text reading reaches the auto-approve
+  //    cutoff only with two readings agreeing: the CRS summary names the same
+  //    key AND (when the bill has more than one operative section) a second
+  //    section names it too; competing keys count over v15 + text together.
+  //    A key the text alone adds (no summary or title reading) is capped below
+  //    the cutoff, so full text never auto-approves a key by itself.
+  const textCand = new Map<string, ProposalCandidate>();
+  const textOrder: string[] = [];
+  if (sections.length) {
+    const perKey = new Map<string, number>();
+    const termText: Record<string, string[]> = {};
+    const operativeKeys = new Set<string>();
+    for (const [si, raw] of sections.entries()) {
+      const sec = stripForTopics(raw);
+      for (const k of hitsAt(si)) {
+        perKey.set(k, (perKey.get(k) || 0) + 1);
+        (termText[k] ||= []).push(sec);
+        if (!isNonOperativeSection(raw)) operativeKeys.add(k);
+      }
+    }
+    const need = sectionsNeeded(sections.length);
+    // A key found only in definitions / findings / sense-of-Congress sections does not count.
+    for (const [k, n] of perKey) if (n < need || !operativeKeys.has(k)) perKey.delete(k);
+    const order = [...perKey.keys()];
+    const tKnown = guard(order.slice().sort((a, b) => (perKey.get(b)! - perKey.get(a)!) || order.indexOf(a) - order.indexOf(b)));
+    const operativeSections = sections.filter((x) => !isNonOperativeSection(x)).length;
+    const union = [...new Set([...v15Keys, ...tKnown])];
+    for (const key of tKnown) {
+      const P: any = (BILL_KEY_PATTERNS as any)[key];
+      const n = perKey.get(key)!;
+      const signals: string[] = ["text-match", `text-sections:${n}`];
+      let c: number = CONF.textMatch;
+      const unambiguous = union.length === 1;
+      const clear = distinctPatternTerms(key, termText[key].join(" ")) >= SUMMARY_CLEAR_TERMS;
+      if (unambiguous) { c += CONF.textUnambiguous; signals.push("text-unambiguous"); }
+      if (clear) { c += CONF.textClear; signals.push("text-clear"); }
+      if (P && P.facet) { c += CONF.facet; signals.push("facet"); }
+      if (summaryHits.has(key)) { c += CONF.textAndSummary; signals.push("text+summary-agree"); }
+      if (kw === key) { c += CONF.keywordAgrees; signals.push("keyword-agrees"); }
+      if (union.length > 1) { c -= CONF.competing; signals.push("competing-keys"); }
+      const rank = v15Cand.has(key) ? v15Keys.indexOf(key) : union.indexOf(key);
+      if (rank > 0) { c -= CONF.secondaryRank; signals.push("secondary-key"); }
+      const twoSections = n >= Math.min(2, operativeSections);
+      // Two readings must agree, in a bill whose text points at one topic: a bill
+      // that touches several keys never lifts one of them to auto-approve from text.
+      // The side (support_meaning) is a guess when the direction cue is unclear, so
+      // text never lifts such a mapping to auto-approve either.
+      if ((!summaryHits.has(key) || !twoSections || union.length > 1 || !directionClear) && c > WEAK_SUMMARY_CAP) {
+        c = WEAK_SUMMARY_CAP;
+        signals.push(!summaryHits.has(key) ? "weak-text-cap" : union.length > 1 ? "multi-topic-text-cap" : !directionClear ? "unclear-side-text-cap" : "single-section-cap");
+      }
+      if (!directionClear) signals.push("reversal-cue");
+      textCand.set(key, { issueKey: key, weight: rank === 0 ? PROPOSAL_PRIMARY_WEIGHT : PROPOSAL_SECONDARY_WEIGHT, basis: `${PATTERNS_VERSION}+text`, confidence: clamp(c), directionClear, supportMeaning, signals });
+      textOrder.push(key);
+    }
+  }
+  // v15 keys first, in v15 order (each at its v15 score, or the text score when
+  // that is higher — never lower), then the keys only the text names.
+  for (const [key, c15] of v15Cand) {
+    const ct = textCand.get(key);
+    accepted.push(ct && ct.confidence > c15.confidence ? { ...ct, weight: c15.weight, basis: `${PATTERNS_VERSION}+text` } : c15);
+  }
+  for (const key of textOrder) {
+    if (v15Cand.has(key) || accepted.length >= PROPOSAL_MAX_PER_MEASURE) continue;
+    accepted.push(textCand.get(key)!);
+  }
+
+  // The keyword suggester stands in when title + summary fit no pattern (as in v15), add-only.
+  if (!patternHits(text).some((k) => ISSUE_KEYS.has(k)) && kw && ISSUE_KEYS.has(kw) && !accepted.some((c) => c.issueKey === kw)) {
     const signals = ["keyword-only"];
+    if (!summary) signals.push(TITLE_ONLY_SIGNAL);
     if (!directionClear) signals.push("reversal-cue");
     accepted.push({ issueKey: kw, weight: PROPOSAL_KEYWORD_WEIGHT, basis: "keyword-suggester", confidence: clamp(CONF.keywordOnly), directionClear, supportMeaning, signals });
   }
-  return { accepted, rejected };
+
+  // ── Direction PER TOPIC, and the section evidence behind a side ────────────
+  // The bill-wide cue above stays the fallback (and keeps feeding directionClear and every score, unchanged).
+  // A topic with its own rule (energy production, gun safety) reads its own text instead; a side is claimed only
+  // when an operative body section backs it (the cited sections, when cited sections were supplied).
+  const evidenceFor = (key: string): { texts: string[]; source: "cited" | "body" | "none" } => {
+    if (!sections.length) return { texts: [], source: "none" };
+    const cs = m.citedSections;
+    const spec = parseCited(Array.isArray(cs) ? cs : cs && typeof cs === "object" ? (cs as Record<string, string[]>)[key] : null);
+    if (spec) {
+      const texts = [...citedSectionIndexes(sections, spec)].sort((a, b) => a - b).filter((i) => isOperativeSection(sections[i])).map((i) => stripNonOperativeSubsections(sections[i]));
+      return { texts, source: texts.length ? "cited" : "none" };
+    }
+    const texts: string[] = [];
+    sections.forEach((sec, i) => { if (isOperativeSection(sec) && hitsAt(i).includes(key)) texts.push(stripNonOperativeSubsections(sec)); });
+    return { texts, source: texts.length ? "body" : "none" };
+  };
+  const withSide = (c: ProposalCandidate): ProposalCandidate => {
+    const ev = evidenceFor(c.issueKey);
+    const special = topicDirection(c.issueKey, ev.texts.length ? ev.texts : [text].filter(Boolean));
+    const sm: Side = special ? special.side : c.supportMeaning;
+    const out: ProposalCandidate = { ...c, supportMeaning: sm, side: ev.texts.length ? sm : null, sideSource: ev.source, sideRule: special ? special.rule : ev.texts.length ? "bill-cue" : null };
+    const mk = mirrorKey(c.issueKey);
+    if (mk) out.mirror = { issueKey: mk, supportMeaning: oppositeSide(sm) };
+    return out;
+  };
+  return { accepted: accepted.map(withSide), rejected };
 }
 
 // Should this scored candidate be promoted without a human? Never for a key the
 // allow-list lacks, never below the cutoff. Direction does not gate it — the
 // direction rule only chooses the support_meaning the promotion writes.
-export function shouldAutoApprove(c: Pick<ProposalCandidate, "issueKey" | "confidence">): boolean {
+export function shouldAutoApprove(c: Pick<ProposalCandidate, "issueKey" | "confidence"> & { signals?: string[] }): boolean {
+  // A title alone is never enough, whatever the cutoff is tuned to.
+  if ((c.signals || []).includes(TITLE_ONLY_SIGNAL)) return false;
   return ISSUE_KEYS.has(c.issueKey) && c.confidence >= AUTO_APPROVE_CUTOFF;
 }
 

@@ -553,8 +553,9 @@ section("10 · the surfaces are wired");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   // The Promise Tracker and Who Represents Me left the homepage document for
-  // /tracker and /reps; together the three documents are what index.html was.
-  const html = (R("index.html") + R("tracker.html") + R("reps.html"));
+  // /tracker and /reps, and the Alignment Tool is its own page (/align), so the
+  // four documents together are what index.html was.
+  const html = (R("index.html") + R("tracker.html") + R("reps.html") + R("align.html"));
   has(html, 'id="align-mode-main"', "the tool has a mount for the toggle");
   // The My Key Alignments mirror lived in #relevant-section inside the Voter
   // Hub, which left the homepage for /ballot (Phase 2). The renderer must
@@ -562,7 +563,11 @@ section("10 · the surfaces are wired");
   lacks(html, 'id="relevant-section"', "the Voter Hub's My Key Alignments section left the homepage");
   ok(/if \(el\) el\.innerHTML = _alignModeToggleHtml/.test(R("alignment-tool.js")),
     "…and the mode row skips a mount that is not on the page");
-  has(html, 'id="align-compact-mode"', "…and the collapsed card echoes the live mode");
+  // The collapsed card that echoed the mode went with the tracker's panel; the
+  // /align hub shows the full toggle instead, so the echo must tolerate its
+  // mount being absent.
+  ok(/var cm = document\.getElementById\('align-compact-mode'\);\s*if \(cm\)/.test(R("alignment-tool.js")),
+    "…and the compact mode echo skips a mount that is not on the page");
   const bb = R("ballot-breakdown.js");
   ok((bb.match(/_alignSignalChipHtml\(it\)/g) || []).length >= 2,
     "both breakdown surfaces render the per-issue signal source");

@@ -172,6 +172,21 @@ export function withoutAccountabilityVocab(file, src) {
 }
 // An issue-key list with the accountability pass's three keys taken out.
 export const withoutAccountabilityKeyList = (keys) => withoutFamilyFairnessKeyList(keys).filter((k) => !ACCOUNTABILITY_KEYS.includes(k));
+// Key sweep, batch 1 (Dec 2026): four register keys (dc_home_rule, pesticide_rules,
+// farm_programs, food_drug_safety), their core slots, the label fix on
+// public_health_vs_chemical_liability and food_safety's new parent. Each declared
+// edit ("after" back to "before") is set aside only when it appears exactly once;
+// any other change to the file still compares.
+const _KS1_REG_EDITS = JSON.parse(_readFileSync(new URL("./key-sweep-batch1-declared-edits-reg.json", import.meta.url), "utf8")).edits;
+const _KS1_KEYS_EDITS = JSON.parse(_readFileSync(new URL("./key-sweep-batch1-declared-edits-keys.json", import.meta.url), "utf8")).edits;
+function _ks1Undo(src, edits) {
+  if (src == null) return src;
+  let s = String(src);
+  for (const e of edits) { if (s.split(e.after).length !== 2) return src; s = s.replace(e.after, () => e.before); }
+  return s;
+}
+export const withoutKeySweepBatch1RegisterBlock = (src) => _ks1Undo(src, _KS1_REG_EDITS);
+export const withoutKeySweepBatch1IssueKeys = (src) => _ks1Undo(src, _KS1_KEYS_EDITS);
 export function withoutAccountabilityRegisterBlock(src) {
   if (src == null) return src;
   return String(withoutFamilyFairnessRegisterBlock(src))
@@ -4120,6 +4135,13 @@ export const DECLARED_STANCE_PASSES = [
     // names no one.
     pass: CIVIC_KEYS_PASS,
     pids: [],
+  },
+  {
+    // Zero-card focus-list hand cards (Dec 2026): sourced campaign-claim cards for four
+    // people who had no card of any kind. Each card quotes the person's own campaign page
+    // (or a public-radio interview transcript for Sununu) and is marked claim:'campaign'.
+    pass: "zero_card_hand_cards_dec2026",
+    pids: ["vivek_ramaswamy", "david_jolly", "john_sununu", "victoria_broderick"],
   },
 ];
 /**

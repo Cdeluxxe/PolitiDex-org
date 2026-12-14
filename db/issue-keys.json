@@ -1,8 +1,9 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 220,
+  "count": 248,
   "keys": [
     "aca_subsidies",
+    "ai_content_labels",
     "ai_deepfakes_elections",
     "ai_jobs_automation",
     "ai_regulation",
@@ -13,11 +14,14 @@
     "audit_spending",
     "back_police",
     "bail_reform",
+    "balanced_budget_amendment",
     "birthright_citizenship",
     "border_security",
     "border_wall",
     "broadband",
+    "building_appliance_efficiency",
     "campaign_finance",
+    "cancer_screening",
     "cannabis_reform",
     "cartel_strikes",
     "checks_balances",
@@ -25,6 +29,7 @@
     "child_tax_credit",
     "china_policy",
     "chips_manufacturing",
+    "civics_education",
     "civil_asset_forfeiture",
     "civil_service_control",
     "climate_action",
@@ -40,13 +45,17 @@
     "datacenter_growth",
     "datacenter_power",
     "datacenter_water",
+    "daylight_saving_time",
+    "dc_home_rule",
     "dc_statehood",
     "death_penalty",
     "debt_ceiling",
     "democracy_balance",
     "deportations",
     "dev_district_finance",
+    "disability_services",
     "disaster_resilience",
+    "doge",
     "e_verify",
     "econ_balance",
     "econ_corp_account",
@@ -70,15 +79,20 @@
     "estate_tax",
     "ev_mandates",
     "family_support",
+    "farm_programs",
     "fed_independence",
     "federal_workforce_cuts",
+    "financial_regulation",
+    "fisa_surveillance",
     "flag_burning",
+    "food_drug_safety",
     "food_safety",
     "foreign_balance",
     "foreign_election_interference",
     "foreign_farmland_ownership",
     "free_speech",
     "gig_worker_rights",
+    "gmo_rules",
     "gov_balance",
     "gov_regulation",
     "gov_services",
@@ -86,6 +100,7 @@
     "gov_waste",
     "government_shutdowns",
     "great_salt_lake",
+    "grid_reliability",
     "guard_authority",
     "gun_balance",
     "gun_rights",
@@ -94,6 +109,7 @@
     "health_balance",
     "health_drug_prices",
     "health_mental",
+    "health_price_transparency",
     "health_rural",
     "healthcare",
     "healthcare_costs",
@@ -103,9 +119,11 @@
     "housing_build",
     "housing_first_time",
     "housing_support",
+    "illegal_fishing",
     "immig_balance",
     "immig_fentanyl",
     "immig_legal",
+    "immigrant_benefits",
     "immigration_reform",
     "infrastructure",
     "institutional_homebuyers",
@@ -126,6 +144,7 @@
     "lands_local",
     "lands_preserve",
     "lgbtq_rights",
+    "line_item_veto",
     "lobbying_revolving_door",
     "long_term_care",
     "lower_taxes",
@@ -135,7 +154,9 @@
     "medical_freedom",
     "medicare",
     "mifepristone",
+    "military_cyber_ai",
     "military_draft",
+    "military_pay_families",
     "mine_cleanup",
     "minimum_wage",
     "national_debt",
@@ -146,11 +167,16 @@
     "noncompete_agreements",
     "north_korea_policy",
     "nuclear_power",
+    "nuclear_waste_storage",
+    "nuclear_weapons",
+    "offshore_drilling",
+    "one_subject_rule",
     "opioid_crisis",
     "paid_leave",
     "pandemic_preparedness",
     "pardon_power",
     "permitting_reform",
+    "pesticide_rules",
     "police_reform",
     "postal_service",
     "power_of_purse",
@@ -208,7 +234,9 @@
     "tough_on_crime",
     "trans_athletes",
     "transit",
+    "travel_tourism",
     "tribal_consultation",
+    "tribal_water_rights",
     "ukraine_aid",
     "ukraine_policy",
     "union_rights",
@@ -231,6 +259,16 @@
       "obamacare subsidies",
       "enhanced premium tax credits",
       "marketplace subsidies"
+    ],
+    "ai_content_labels": [
+      "ai labels",
+      "ai-generated content",
+      "label ai",
+      "ai disclosure",
+      "generative ai disclosure",
+      "content provenance",
+      "watermark",
+      "labeled as ai"
     ],
     "ai_deepfakes_elections": [
       "deepfakes",
@@ -334,6 +372,14 @@
       "money bail",
       "pretrial release"
     ],
+    "balanced_budget_amendment": [
+      "balanced budget amendment",
+      "balanced-budget amendment",
+      "balanced budget constitutional amendment",
+      "constitutional balanced budget",
+      "amend the constitution to balance",
+      "amendment to balance the budget"
+    ],
     "birthright_citizenship": [
       "birthright citizenship",
       "citizenship clause",
@@ -366,6 +412,16 @@
       "fcc",
       "underserved"
     ],
+    "building_appliance_efficiency": [
+      "building efficiency",
+      "energy efficiency standards",
+      "appliance standards",
+      "energy codes",
+      "home energy rebates",
+      "federal building standards",
+      "weatherization",
+      "building energy codes"
+    ],
     "campaign_finance": [
       "campaign finance",
       "super pac",
@@ -378,6 +434,16 @@
       "special interests",
       "election reform",
       "disclosure"
+    ],
+    "cancer_screening": [
+      "cancer",
+      "cancer screening",
+      "early detection",
+      "breast cancer",
+      "cervical cancer",
+      "mammogram",
+      "early act",
+      "screens for cancer"
     ],
     "cannabis_reform": [
       "cannabis",
@@ -449,6 +515,16 @@
       "semiconductor",
       "chip plants",
       "advanced manufacturing credit"
+    ],
+    "civics_education": [
+      "civics",
+      "civics education",
+      "civic literacy",
+      "american history",
+      "constitution education",
+      "naturalization test",
+      "civics test",
+      "civic engagement"
     ],
     "civil_asset_forfeiture": [
       "civil asset forfeiture",
@@ -651,6 +727,20 @@
       "conservation",
       "stratos"
     ],
+    "daylight_saving_time": [
+      "daylight saving time",
+      "daylight savings time",
+      "sunshine protection act",
+      "permanent daylight time",
+      "clock change",
+      "spring forward"
+    ],
+    "dc_home_rule": [
+      "dc home rule",
+      "d.c. home rule",
+      "home rule act",
+      "district of columbia home rule"
+    ],
     "dc_statehood": [
       "dc statehood",
       "d.c. statehood",
@@ -717,6 +807,17 @@
       "bonding authority",
       "economic development zone"
     ],
+    "disability_services": [
+      "disability",
+      "disabilities",
+      "disabled",
+      "disability benefits",
+      "disability insurance",
+      "ssdi",
+      "wraparound services",
+      "people with disabilities",
+      "disability coverage"
+    ],
     "disaster_resilience": [
       "wildfire",
       "fire",
@@ -731,6 +832,13 @@
       "recovery",
       "natural disaster",
       "preparedness"
+    ],
+    "doge": [
+      "department of government efficiency",
+      "u.s. doge service",
+      "us doge service",
+      "doge service",
+      "doge codification"
     ],
     "e_verify": [
       "e-verify",
@@ -1003,6 +1111,17 @@
       "adoption",
       "parents"
     ],
+    "farm_programs": [
+      "farm bill",
+      "farm programs",
+      "commodity programs",
+      "crop insurance",
+      "reference prices",
+      "agriculture improvement act",
+      "price loss coverage",
+      "agriculture risk coverage",
+      "farm safety net"
+    ],
     "fed_independence": [
       "fed independence",
       "federal reserve independence",
@@ -1018,6 +1137,26 @@
       "deferred resignation",
       "federal workers"
     ],
+    "financial_regulation": [
+      "bank regulation",
+      "community banks",
+      "bank mergers",
+      "capital requirements",
+      "financial regulation",
+      "bank rules",
+      "dodd-frank",
+      "securities rules",
+      "insurance regulation"
+    ],
+    "fisa_surveillance": [
+      "fisa",
+      "section 702",
+      "foreign intelligence surveillance",
+      "warrantless surveillance",
+      "702 reauthorization",
+      "upstream collection",
+      "us person queries"
+    ],
     "flag_burning": [
       "flag burning",
       "burn the flag",
@@ -1025,14 +1164,22 @@
       "flag protection amendment",
       "burning the american flag"
     ],
+    "food_drug_safety": [
+      "food safety",
+      "food safety inspection",
+      "foodborne illness",
+      "food recall",
+      "food and drug safety",
+      "fda funding",
+      "fda oversight"
+    ],
     "food_safety": [
       "food dyes",
       "artificial dyes",
       "food additives",
       "ultra-processed",
       "gras loophole",
-      "red 3",
-      "food safety"
+      "red 3"
     ],
     "foreign_balance": [
       "foreign policy",
@@ -1080,6 +1227,17 @@
       "independent contractor",
       "worker classification",
       "rideshare drivers"
+    ],
+    "gmo_rules": [
+      "gmo",
+      "gmos",
+      "genetically engineered",
+      "genetically modified",
+      "bioengineered",
+      "bioengineered food",
+      "gmo labeling",
+      "plant-incorporated protectant",
+      "gene edited"
     ],
     "gov_balance": [
       "balanced budget",
@@ -1167,6 +1325,20 @@
     "great_salt_lake": [
       "great salt lake",
       "gsl"
+    ],
+    "grid_reliability": [
+      "grid reliability",
+      "reliable power",
+      "power grid reliability",
+      "blackout",
+      "blackouts",
+      "resource adequacy",
+      "dispatchable power",
+      "interconnection queue",
+      "plant retirement",
+      "power plant retirement",
+      "bulk-power system",
+      "electric reliability"
     ],
     "guard_authority": [
       "national guard",
@@ -1289,6 +1461,17 @@
       "crisis",
       "drug epidemic",
       "rehabilitation"
+    ],
+    "health_price_transparency": [
+      "price transparency",
+      "health care price transparency",
+      "healthcare price transparency",
+      "hospital price transparency",
+      "negotiated rates",
+      "standard charges",
+      "price tags",
+      "itemized bill",
+      "shoppable services"
     ],
     "health_rural": [
       "rural hospital",
@@ -1420,6 +1603,16 @@
       "eviction",
       "low-income"
     ],
+    "illegal_fishing": [
+      "illegal fishing",
+      "iuu fishing",
+      "seafood fraud",
+      "unreported fishing",
+      "red snapper",
+      "tuna",
+      "seafood origin",
+      "fishing enforcement"
+    ],
     "immig_balance": [
       "border",
       "immigration",
@@ -1457,6 +1650,17 @@
       "visa backlog",
       "employment",
       "agriculture labor"
+    ],
+    "immigrant_benefits": [
+      "benefits for illegal immigrants",
+      "benefits for undocumented immigrants",
+      "public benefits for immigrants",
+      "immigrant eligibility",
+      "housing assistance for illegal aliens",
+      "housing assistance for illegal immigrants",
+      "public charge",
+      "welfare for illegal immigrants",
+      "taxpayer-funded benefits"
     ],
     "immigration_reform": [
       "immigration reform",
@@ -1694,6 +1898,15 @@
       "pride",
       "equal protection"
     ],
+    "line_item_veto": [
+      "line item veto",
+      "line-item veto",
+      "legislative line item veto",
+      "expedited rescission",
+      "cancel spending items",
+      "rescission message",
+      "special message"
+    ],
     "lobbying_revolving_door": [
       "revolving door",
       "lobbying ban",
@@ -1768,6 +1981,16 @@
       "chemical abortion",
       "comstock act"
     ],
+    "military_cyber_ai": [
+      "cyber command",
+      "cybercom",
+      "cyber mission force",
+      "military ai",
+      "defense ai",
+      "artificial intelligence in the military",
+      "autonomous weapons",
+      "pentagon ai"
+    ],
     "military_draft": [
       "selective service",
       "military draft",
@@ -1775,6 +1998,18 @@
       "draft registration",
       "conscription",
       "register for the draft"
+    ],
+    "military_pay_families": [
+      "military pay",
+      "troop pay",
+      "pay raise for troops",
+      "basic allowance for housing",
+      "housing allowance",
+      "military families",
+      "military spouses",
+      "military child care",
+      "basic needs allowance",
+      "service member pay"
     ],
     "mine_cleanup": [
       "abandoned mine",
@@ -1856,6 +2091,51 @@
       "advanced nuclear",
       "nuclear plant"
     ],
+    "nuclear_waste_storage": [
+      "nuclear waste",
+      "spent nuclear fuel",
+      "spent fuel",
+      "high-level radioactive waste",
+      "yucca mountain",
+      "interim storage",
+      "consolidated interim storage",
+      "nuclear waste repository",
+      "nuclear waste storage"
+    ],
+    "nuclear_weapons": [
+      "nuclear weapons",
+      "nuclear deterrent",
+      "nuclear deterrence",
+      "nuclear triad",
+      "sentinel icbm",
+      "icbm",
+      "nuclear modernization",
+      "nnsa",
+      "nuclear stockpile",
+      "arms control",
+      "new start",
+      "nuclear arms"
+    ],
+    "offshore_drilling": [
+      "offshore drilling",
+      "offshore oil",
+      "offshore leasing",
+      "outer continental shelf",
+      "arctic drilling",
+      "oil and gas leasing",
+      "seismic testing",
+      "atlantic drilling",
+      "offshore oil and gas"
+    ],
+    "one_subject_rule": [
+      "one subject",
+      "single subject",
+      "single-subject rule",
+      "omnibus bills",
+      "germane",
+      "logrolling",
+      "one subject at a time"
+    ],
     "opioid_crisis": [
       "opioid crisis",
       "opioid epidemic",
@@ -1906,6 +2186,17 @@
       "ferc",
       "project delay",
       "litigation window"
+    ],
+    "pesticide_rules": [
+      "pesticide",
+      "pesticides",
+      "pesticide registration",
+      "pesticide review",
+      "registration review",
+      "fifra",
+      "federal insecticide, fungicide",
+      "pesticide labeling",
+      "pesticide preemption"
     ],
     "police_reform": [
       "police accountability",
@@ -2529,6 +2820,15 @@
       "mobility",
       "high-speed rail"
     ],
+    "travel_tourism": [
+      "tourism",
+      "travel promotion",
+      "visit america",
+      "tsa lanes",
+      "family travel",
+      "travel and tourism",
+      "music tourism"
+    ],
     "tribal_consultation": [
       "tribal consultation",
       "government-to-government consultation",
@@ -2536,6 +2836,15 @@
       "tribal land",
       "tribal historic preservation",
       "sacred sites"
+    ],
+    "tribal_water_rights": [
+      "indian water rights",
+      "tribal water rights",
+      "water rights settlement",
+      "water settlement",
+      "settlement completion fund",
+      "tribe water",
+      "crow tribe"
     ],
     "ukraine_aid": [
       "further aid to ukraine",

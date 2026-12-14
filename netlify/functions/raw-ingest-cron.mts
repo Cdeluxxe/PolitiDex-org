@@ -370,6 +370,7 @@ import {
 } from "../lib/raw-ingest-hosts.mjs";
 import { retiredSourcesLine, RETIRED_VERSION, RETIRED_LOG_KEY } from "../lib/raw-ingest-retired.mjs";
 import { TRANSCRIPT_STORE_NAME, lockerRawFor, scoreRecordCandidates } from "../lib/video-transcripts.mjs";
+import { PUBLISHER_CHANNELS } from "../lib/video-publishers.mjs";
 import { discoverVideoSpeech, addVideoSpeechSources, isVideoSpeechEntry, buildVideoSpeechConfigs, institutionalMembers, INSTITUTIONAL_CHANNELS, VIDEO_SPEECH_PER_POLITICIAN, planVideoLane, normaliseVideoLaneState, VIDEO_LANE_STATE_KEY, VIDEO_LANE_PER_RUN, createYoutubeMeter, readYoutubeUnits, saveYoutubeUnits, youtubeUnitsLine, YOUTUBE_SEARCH_GUARD_UNITS } from "../lib/raw-ingest-video.mjs";
 import VS_MEMBER_MAP from "../../db/vr-member-map.json" with { type: "json" };
 import PERSON_COMMITTEES from "../../db/person-committees.json" with { type: "json" };
@@ -713,6 +714,8 @@ export async function run(deps: {
         // roster (a video waits in its member's frontier until they are planned).
         ...(vo.channels === false ? {} : { institutional: {
           channels: Array.isArray(vo.channels) ? vo.channels : INSTITUTIONAL_CHANNELS,
+          // Allowlisted publisher channels (db/video-publishers.json); a test that names its own channels gets none unless it asks.
+          publishers: vo.publishers !== undefined ? vo.publishers : Array.isArray(vo.channels) ? [] : PUBLISHER_CHANNELS,
           members: institutionalMembers(roster.filter((r: any) => inScope(scope, r.politician_id)), { members: (VS_MEMBER_MAP as any).members || [], committees: PERSON_COMMITTEES, configs: vsConfigs }),
         } }),
         ...(vo.youtubeKey !== undefined ? { youtubeKey: vo.youtubeKey } : {}),

@@ -36,7 +36,7 @@
 // older or hand-built shapes) passes.
 
 import { statementDateOf } from "./evidence-locker-core.mjs";
-import { isNewsRepost } from "./stance-score-core.mjs";
+import { isNewsRepost, WEIGHTS } from "./stance-score-core.mjs";
 
 const isoOk = (y, m, d) => y >= 1990 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31;
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -170,4 +170,124 @@ export function ownWordsCheck(candidate, raw, { ownPage = true, attributedLine =
     return { ok: false, code: "no_own_words", reason: voiced.every((s) => s.headline) ? "no clear own words — only the page headline states it" : "no clear own words — only generic page boilerplate" };
   }
   return { ok: true, reason: `${substantive.length} own-voice line(s)` };
+}
+
+
+// ── QUESTION TO SOMEONE ELSE (video-quality-v1, narrowed) ───────────────────
+// In a video, a question put to someone else ("do you think we should …?",
+// "can you shed light on …?") is not a statement of the speaker's own
+// position, and in an interview it is often the host's line credited to the
+// politician. A clear read whose every supporting own line is such a question
+// is read as a mention — but only when the backing line's speaker label is
+// UNCERTAIN (not confidently attributed to the politician). When the
+// transcript confidently says the politician said it, the question is theirs
+// and the read is left as scored.
+//
+// Rhetorical jabs and questions where "you" means people in general
+// ("how many times have you voted …?", "can you imagine …?") are the
+// speaker's own point, so they never count as a question to someone else.
+// Only video and speech records (raw.type "video" / "speech"); pages are unchanged.
+const SECOND_PERSON = /\b(?:you|your|yours|yourself|you're|you've|you'd|you'll)\b/i;
+
+// Tight, documented list of second-person question phrasings that are the
+// speaker's own rhetorical point rather than a question put to the politician:
+//   · "how many times have / did you (vote) …?" — a jab at an opponent's record
+//   · "can / could you imagine …?", "can / could you believe …?" — appeal to the audience
+//   · "do you know how much / many …?", "do you know anybody / anyone …?" — appeal to the audience
+//   · "have you (ever) seen / heard …?" — appeal to the audience
+//   · "how are / can / could you supposed to …?", "what are you supposed to …?" — general "you"
+//   · "what would you do (if) …?" — general "you"
+//   · "if you take / look at …" — general "you" (a hypothetical example)
+// Interviewer phrasings ("do you think …?", "do you support …?", "can you shed
+// light on …?", "would you vote …?") are deliberately NOT listed.
+export const RHETORICAL_YOU_PATTERNS = Object.freeze([
+  /\bhow many times (?:have|did|do|would|will) you\b/i,
+  /\b(?:can|could) you (?:imagine|believe)\b/i,
+  /\bdo you know (?:how (?:much|many)|anybody|anyone)\b/i,
+  /\bhave you (?:ever )?(?:seen|heard)\b/i,
+  /\b(?:how (?:are|can|could)|what are) you supposed to\b/i,
+  /\bwhat would you do\b/i,
+  /\bif you (?:take|look at)\b/i,
+]);
+/** Is this second-person question a rhetorical jab or a general-public "you"? */
+export function isRhetoricalYouQuestion(text) {
+  const t = String(text || "").replace(/[‘’]/g, "'");
+  return RHETORICAL_YOU_PATTERNS.some((re) => re.test(t));
+}
+/** Is this line a question put to someone else (ends in "?" and addresses "you"), not a rhetorical / general-public one? */
+export function isQuestionToOther(text) {
+  const t = String(text || "").replace(/[”"’']+\s*$/, "").trim();
+  return /\?$/.test(t) && SECOND_PERSON.test(t) && !isRhetoricalYouQuestion(t);
+}
+
+const foldQ = (s) => String(s || "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").toLowerCase();
+/** The record segment ({ t, at, low?, unflagged? }) a line is in, or null (same lookup as videoExcerptSegment). */
+function segmentOfLine(raw, line) {
+  const segs = Array.isArray(raw?.segments) ? raw.segments : [];
+  if (!segs.length || !line) return null;
+  const needle = foldQ(String(line).replace(/…\s*$/, "")).trim().slice(0, 60);
+  if (needle.length < 8) return null;
+  const body = String(raw.body || "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s/g, " ").toLowerCase();
+  let at = body.indexOf(needle);
+  if (at < 0) {
+    const map = []; let flat = "";
+    for (let i = 0; i < body.length; i++) { if (body[i] === " " && flat.endsWith(" ")) continue; map.push(i); flat += body[i]; }
+    const j = flat.indexOf(needle);
+    if (j < 0) return null;
+    at = map[j];
+  }
+  let hit = null;
+  for (const s of segs) if (Number(s.at) <= at) hit = s; else break;
+  return hit;
+}
+const LEGACY_PROMPTS_Q = new Set(["transcript-prompt-v1", "transcript-prompt-v2"]);
+/**
+ * Is this backing line's speaker label uncertain (not confidently attributed
+ * to the politician)?
+ *   · speech (hearing / floor transcript, Record remark): the body is only the
+ *     member's own turns, split on the transcript's printed speaker labels →
+ *     confidently attributed → never uncertain.
+ *   · video: uncertain when the segment holding the line is `low` or
+ *     `unflagged`; when the line cannot be found in the record; when the record
+ *     has no segments; or when the transcript predates speaker confidence
+ *     (prompt v1 / v2 or unstamped) and others speak in the video.
+ */
+export function speakerLabelUncertain(raw, line) {
+  if (raw?.type === "speech") return false;
+  if (raw?.type !== "video") return false;
+  const segs = Array.isArray(raw.segments) ? raw.segments : [];
+  if (!segs.length) return true;
+  const seg = segmentOfLine(raw, line);
+  if (!seg) return true;
+  if (seg.low || seg.unflagged) return true;
+  const pv = raw.transcript?.prompt_version;
+  const legacy = !pv || LEGACY_PROMPTS_Q.has(String(pv));
+  const t = raw.transcript || {};
+  const mixed = Number(t.all_segments) > Number(t.own_segments);
+  return legacy && mixed;
+}
+
+/** The candidate, or a mention of it when its clear read rests only on questions to someone else whose speaker label is uncertain. */
+export function questionDowngrade(candidate, raw, { log = () => {} } = {}) {
+  if (!candidate || !CLEAR(candidate.position)) return candidate;
+  if (raw?.type !== "video" && raw?.type !== "speech") return candidate;
+  const src = candidate.sources?.[0] || {};
+  const st = Array.isArray(src.statements) ? src.statements : [];
+  const side = candidate.position;
+  const supporting = st.filter((s) => s && typeof s.text === "string" && s.quoted_speaker !== "other" && ((s.kind === "clear" || s.kind === "implication") && s.side === side));
+  const lines = supporting.length ? supporting.map((s) => s.text) : [src.excerpt].filter((x) => typeof x === "string" && x.trim());
+  if (!lines.length || !lines.every(isQuestionToOther)) return candidate;
+  // Narrowed: only when every backing line's speaker label is uncertain.
+  if (!lines.every((l) => speakerLabelUncertain(raw, l))) return candidate;
+  log(`stance-score: QUESTION ${candidate.politician_id}|${candidate.topic} — ${candidate.position} ${candidate.confidence} read as a mention: the cited words are a question put to someone else (speaker label uncertain)`);
+  const out = {
+    ...candidate,
+    position: "no clear position",
+    confidence: WEIGHTS.mentionOnlyConfidence,
+    confidence_reason: `${candidate.confidence_reason || ""}; read as a mention: the cited words are a question put to someone else, not a stated position`,
+    question_to_other: { was: candidate.position, confidence: candidate.confidence },
+  };
+  delete out.stated_position;
+  delete out.primary_kind;
+  return out;
 }

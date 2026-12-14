@@ -548,6 +548,65 @@
         (counts ? ': ' + others.join(' and ') + ' for this search.' : '.') + '</span>';
       return h + '</div>';
     }
+    // ── TYPE TABS INSIDE THE FORMAL LANE ──────────────────────────────────
+    // The Formal record lane holds four kinds of row under one number (62 for
+    // "campaign"): issue files and the families they sit in, people, and
+    // measures. A chip row under the lane control filters THAT SAME LIST by kind
+    // so a reader can reach the right kind in one tap. It is a view over the rows
+    // the lane already ranked: nothing is re-scored, re-ordered or re-fetched,
+    // the lane counts above are unchanged, and the chip counts are the lengths of
+    // the same lists, so Issues + Politicians + Bills is exactly the lane's total.
+    //   · All is the default and the current combined view, and it is also the
+    //     only view that carries the blocks no chip owns: the pasted-claim block,
+    //     the Sunlight thread and the judicial-retention group (a retention seat
+    //     is counted in no lane, by design).
+    //   · A kind with nothing in it prints no chip; the row itself is not printed
+    //     unless at least two kinds have rows, since one kind is the whole lane.
+    //   · A new question resets to All, so a chip picked for one query can never
+    //     hide the answer to the next.
+    var typeMode = 'all';
+    var typeShown = 'all';   // the chip in force for the paint in progress (see render)
+    var TYPE_TABS = [
+      { id: 'all', label: 'All' },
+      { id: 'issue', label: 'Issues' },
+      { id: 'pol', label: 'Politicians' },
+      { id: 'bill', label: 'Bills' }
+    ];
+    // Which result group belongs to which chip, and which warming lanes a chip
+    // may wait on.
+    var CAT_TYPE = { file: 'issue', fam: 'issue', pol: 'pol', polAlso: 'pol', bill: 'bill' };
+    var TYPE_LANES = { issue: ['files', 'issues'], pol: ['people'], bill: ['bills'] };
+    function isTypeMode(m) {
+      for (var i = 0; i < TYPE_TABS.length; i++) { if (TYPE_TABS[i].id === m) return true; }
+      return false;
+    }
+    function typeCountsOf(fils, fams, pols, polsAlso, bls) {
+      var c = { issue: fils.length + fams.length, pol: pols.length + polsAlso.length, bill: bls.length };
+      c.all = c.issue + c.pol + c.bill;
+      return c;
+    }
+    // The chip that is really in force: a chip with nothing behind it falls back
+    // to All instead of painting an empty lane.
+    function effectiveType(tc) {
+      return (typeMode !== 'all' && tc && tc[typeMode] > 0) ? typeMode : 'all';
+    }
+    function typeTabBar(tc, eff) {
+      var kinds = 0;
+      if (tc.issue) kinds++;
+      if (tc.pol) kinds++;
+      if (tc.bill) kinds++;
+      if (kinds < 2) return '';
+      var h = '<div class="pdx-eye-types" role="tablist" aria-label="Filter the formal record by type">';
+      for (var i = 0; i < TYPE_TABS.length; i++) {
+        var t = TYPE_TABS[i], n = tc[t.id] || 0;
+        if (t.id !== 'all' && !n) continue;
+        var on = (t.id === eff);
+        h += '<button type="button" role="tab" class="pdx-eye-type-btn' + (on ? ' is-on' : '') +
+          '" data-eye-type="' + t.id + '" aria-selected="' + (on ? 'true' : 'false') + '">' +
+          esc(t.label) + '<span class="pdx-eye-lane-n">' + n + '</span></button>';
+      }
+      return h + '</div>';
+    }
     // ── A ZERO IS A COUNT OF A RECORD THAT ARRIVED ────────────────────────
     // "Formal 0" is the same claim as "the eye finds nothing", printed as a
     // number, and 8245 was denied in both fonts at once: the memo lives only in
@@ -1247,6 +1306,9 @@
               topicKeys: namedKeys.slice(),
               icon: '🏛️', issueKey: b.primaryIssue || (ikeys[0] || ''), issueKeys: ikeys,
               status: b.status || '',
+              // The curated card's own keywords (hand-written: the plain terms a
+              // reader types for the bill's headline provisions). See billBoost.
+              kwLc: ' ' + norm(b.keywords || inlineKw[natKey] || '').replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ',
               hay: parts.filter(Boolean).join(' ').toLowerCase()
             };
             foldBillWords(billEntry, b);
@@ -1628,10 +1690,62 @@
       if (q.length <= 2 && !nameHit && idxName !== 0) return 0;
       return s;
     }
+    // BILL ORDER, TWO RULES ON TOP OF score(). (1) A query that IS a bill
+    // number ("H.R. 1", "HR1", "hr 1", "S. 45") puts that bill first — every
+    // sitting's bill of that number, the newest Congress first — so a growing
+    // archive of H.R. 1xxx bills can never bury H.R. 1. (2) A query that is
+    // exactly one of a bill's topic labels, or a whole phrase in its curated
+    // keywords (the plain terms an editor wrote for its headline provisions),
+    // counts as a title-side hit (+70, score()'s mid-title whole-query weight):
+    // the bill is about that by its own record, not by a passing word, so a
+    // pile of newer bills with the word in their titles cannot bury it.
+    // Ranking only: what is shown, and every score, stance or count, is unchanged.
+    function billNumKey(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    function billBoost(e, q) {
+      if (!e || e.kind !== 'bill') return 0;
+      var qk = billNumKey(q);
+      if (/^[a-z]+\d+$/.test(qk) && qk === billNumKey(e.number)) {
+        var cg = /^\d+$/.test(e.sitting || '') ? Number(e.sitting) : 0;
+        return 1000 + (cg > 0 && cg < 300 ? cg / 1000 : 0);
+      }
+      var ql = String(q || '').trim().toLowerCase();
+      if (ql.length < 3) return 0;
+      var qa = ql.replace(/[^\p{L}\p{N}]+/gu, '');
+      for (var i = 0; i < (e.topics || []).length; i++) if (String(e.topics[i]).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '') === qa) return 70;
+      var qw = ' ' + ql.replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+      if (qw.trim() && e.kwLc && e.kwLc.indexOf(qw) !== -1) return 70;
+      return 0;
+    }
+    // A FINISHED WORD IN A BILL SEARCH IS A WHOLE WORD. "STOCK Act" matched every
+    // "Stockpile Act" bill, because "stock" is the start of "stockpile", and the
+    // stockpile bills crowded the stock-trading bills out of the first rows. Only
+    // the LAST term may still be a half-typed word (typing "stock" on the way to
+    // "stockpile" still finds it); an earlier all-letter term has been finished,
+    // so a bill must hold it as a whole word (or its plural). This only trims the
+    // pool handed to rank(): score() and rank() are untouched, and a citation
+    // ("H.R. 7008") or any term with a digit or a dot is never filtered.
+    var wholeWordRe = {};
+    function wholeWord(hay, t) {
+      var re = wholeWordRe[t] || (wholeWordRe[t] = new RegExp('(^|[^\\p{L}\\p{N}])' + t + '(s|es)?($|[^\\p{L}\\p{N}])', 'u'));
+      return re.test(hay);
+    }
+    function finishedWordBills(list, terms) {
+      var done = [];
+      for (var i = 0; i < terms.length - 1; i++) if (/^\p{L}{3,}$/u.test(terms[i])) done.push(terms[i]);
+      if (!done.length) return list;
+      return list.filter(function (b) {
+        for (var j = 0; j < done.length; j++) if (!wholeWord(b.hay, done[j])) return false;
+        return true;
+      });
+    }
     function rank(list, q, terms, limit, ctx) {
       var out = [];
       for (var i = 0; i < list.length; i++) {
         var sc = score(list[i], q, terms);
+        var bb = billBoost(list[i], q);
+        if (bb >= 1000) sc = Math.max(sc, 1) + bb;
+        else if (bb < 0) sc = Math.max(sc, -bb);
+        else if (sc > 0) sc += bb;
         if (sc > 0) {
           // Personal nudge: only ever added on top of a genuine match, so the
           // gate above still decides *what* shows — this just reorders within it.
@@ -2705,10 +2819,15 @@
       var st = billStatusLabel(e.status);
       var badge = st ? '<span class="pdx-eye-tag pdx-eye-tag--src">' + esc(st) + '</span>' : '';
       var meta = billTopicChips(e) + badge + personalBadge(e);
+      var shown = e.title;
+      try {
+        var T = window.PDXBillTitle;
+        if (T && typeof T.title === 'function') shown = T.title(e.number, e.title) || e.title;
+      } catch (err) {}
       var attrs = ' role="option" class="pdx-eye-item pdx-eye-item--bill" data-i="' + idx + '" data-kind="bill" data-number="' + esc(e.number) + '"' +
         (e.sitting ? ' data-sitting="' + esc(e.sitting) + '"' : '');
       var body = '<span class="pdx-eye-thumb pdx-eye-thumb--issue">' + esc(e.icon) + '</span>' +
-        '<span class="pdx-eye-body"><span class="pdx-eye-name">' + highlight(e.title, q, terms) + '</span>' +
+        '<span class="pdx-eye-body"><span class="pdx-eye-name">' + highlight(shown, q, terms) + '</span>' +
         '<span class="pdx-eye-sub">' + esc(e.sub) + '</span>' +
         (meta ? '<span class="pdx-eye-meta">' + meta + '</span>' : '') +
         '</span>';
@@ -3920,12 +4039,13 @@
       // the pane's reserved height and its scroll position. Everything else —
       // a measures page, the depth index, the saved collection — is a REFRESH of
       // the same question and holds the geometry still. See commit() above.
-      var pKey = laneMode + '|' + q + '|' + expandKey() +
+      var pKey = laneMode + '|' + typeMode + '|' + q + '|' + expandKey() +
         '|' + (connOpen ? '1' : '0') + '|' + connSel;
       // Reset on a NEW QUERY only. Switching lane re-renders the same string, so
       // curQ matches and an expanded category survives the switch — the reader's
       // question did not change, only which lane of it they are reading.
-      if (q !== curQ) { expand = { pol: false, polAlso: false, stance: false, bill: false, file: false, fam: false, spot: false, mand: false, judge: false, saved: false, team: false }; curQ = q; }
+      if (q !== curQ) { expand = { pol: false, polAlso: false, stance: false, bill: false, file: false, fam: false, spot: false, mand: false, judge: false, saved: false, team: false }; curQ = q; typeMode = 'all'; }
+      typeShown = 'all';
       var isMandate = (laneMode === 'mandate');
 
       if (!q) {
@@ -3985,7 +4105,7 @@
       var LIM = 30; // rank deep enough to power "See more"; the cap of 6 is applied per category
       var pols = rank(data.people, q, terms, LIM, curCtx);
       var sts  = rank(data.stances || [], q, terms, LIM, curCtx);
-      var bls  = rank(data.bills || [], q, terms, LIM, curCtx);
+      var bls  = rank(finishedWordBills(data.bills || [], terms), q, terms, LIM, curCtx);
       // Three lists where there was one. Both modes are ranked on every paint,
       // because the toggle prints the OTHER lane's count and a number nobody
       // computed is a number that would be wrong.
@@ -4185,6 +4305,12 @@
       }
 
       html += laneModeBar(laneCounts, warm);
+      var typeCounts = typeCountsOf(fils, fams, pols, polsAlso, bls);
+      var typeEff = formal ? effectiveType(typeCounts) : 'all';
+      typeShown = typeEff;
+      if (formal) html += typeTabBar(typeCounts, typeEff);
+      // The blocks no chip owns are All-only; the issue key block is an issue row.
+      if (typeEff !== 'all') { claimHtml = ''; sunHtml = ''; }
       html += claimHtml;
       html += sunHtml;
       // A claim that ranked nothing still gets the honest note under its block,
@@ -4196,6 +4322,7 @@
             ? warmPanel(warm)
             : '<div class="pdx-eye-empty">Nothing else matched “<b>' + esc(q) + '</b>” as a search.<br>Try a name, an office, a state, an issue, or a bill number.</div>');
       }
+      if (typeEff !== 'all' && typeEff !== 'issue') keyHtml = '';
       html += keyHtml;
       html += ansHtml;
       // ── THE GROUPS, IN THE ORDER THE LANE ASKS FOR ──────────────────────
@@ -4248,10 +4375,11 @@
                   : shape === 'name' ? ['pol', 'polAlso', 'file', 'fam', 'bill']
                   : ['file', 'fam', 'bill', 'pol', 'polAlso'];
         order.forEach(function (k) {
+          if (typeEff !== 'all' && CAT_TYPE[k] !== typeEff) return;
           var b = SEQ[k];
           html += catBlock(b[0], b[1], b[2], b[3], b[4], q, terms, b[5]);
         });
-        html += judgeBlock(jdgs, q, terms);
+        if (typeEff === 'all') html += judgeBlock(jdgs, q, terms);
       } else {
         var SEQP = { spot: ['spot', 'Issue Spotlights · sourced investigations', '#fb923c', spots, issueItem],
                      stance: ['stance', 'Positions, Quotes &amp; Receipts', '#5eead4', sts, stanceItem],
@@ -4324,6 +4452,8 @@
       mandate: []
     };
     function laneShown(lane) {
+      // A type chip narrows the lane to one kind, so only that kind's sources wait.
+      if (typeShown !== 'all' && TYPE_LANES[typeShown].indexOf(lane) === -1) return false;
       var cats = MODE_CATS[laneMode] || [];
       for (var i = 0; i < cats.length; i++) { if (CAT_LANE[cats[i]] === lane) return true; }
       return false;
@@ -4476,6 +4606,21 @@
           var m = el.getAttribute('data-eye-lane') || '';
           if (!isLaneMode(m) || m === laneMode) return;
           laneMode = m;
+          render(input.value);
+          setActive(-1);
+          try { input.focus(); } catch (e) {}
+        });
+      });
+      // ── THE TYPE CHIPS (formal lane) ─────────────────────────────────
+      // Same contract as the lane toggle: the query is untouched, only the view
+      // over the rows already ranked moves.
+      panel.querySelectorAll('[data-eye-type]').forEach(function (el) {
+        el.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+        el.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var m = el.getAttribute('data-eye-type') || '';
+          if (!isTypeMode(m) || m === typeMode) return;
+          typeMode = m;
           render(input.value);
           setActive(-1);
           try { input.focus(); } catch (e) {}
@@ -4897,6 +5042,12 @@
       lane: function (m) {
         if (isLaneMode(m)) laneMode = m;
         return laneMode;
+      },
+      // The formal lane's type chip, read or set. Same contract as lane(): set
+      // does not re-render. A new query resets it to 'all'.
+      type: function (m) {
+        if (isTypeMode(m)) typeMode = m;
+        return typeMode;
       },
       // Open the eye pre-filled with a query and run it — used by other panels
       // (e.g. the bill detail) to "link back" into the central discovery hub.

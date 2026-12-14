@@ -47,6 +47,17 @@ export const HOUSE_LEADERSHIP = /^(Speaker of the U\.S\. House|U\.S\. House (Maj
 export const NOT_LEADERSHIP = /Ranking|Freedom Caucus|Progressive|Black Caucus|Study Committee|NRCC|DCCC/;
 export const STATE_OR_LOCAL = /state (representative|senator|house|senate|assembly)|assembly ?member|delegate|county|city council|school board|legislat|mayor of (?!new york)/i;
 export const NOT_CURRENT = /^Former|^\d+(st|nd|rd|th)( & \d+(st|nd|rd|th))? President$/;
+// The sitting presidency's ordinal (Trump's second term is the 47th). Bump on an inauguration.
+export const CURRENT_PRESIDENCY = 47;
+// A past-tense office: "Former ..." or an ordinal President title ("46th President"). A multi-term
+// title ("45th & 47th President") is current when ANY listed term is the sitting presidency.
+export function isNotCurrentOffice(office) {
+  const o = String(office || "").trim();
+  if (!NOT_CURRENT.test(o)) return false;
+  if (/^Former/.test(o)) return true;
+  const terms = (o.match(/\d+(?=(?:st|nd|rd|th))/g) || []).map(Number);
+  return !terms.includes(CURRENT_PRESIDENCY);
+}
 
 // Human, US citizen, no date of death. The weekly ranking also demands a
 // "politician" occupation to keep a top-articles scan from ranking CEOs; here
@@ -70,6 +81,8 @@ async function main() {
   const titles = readJson("db/most-talked-about-titles.json").titles;
   const w = windows();
   const recordPids = new Set(readJson("db/vr-member-map.json").members.map((m) => m.slug));
+  // Group B asks "no record yet": a former member now in an executive role (Rubio, Secretary of State) is not serving in the 119th.
+  const servingRecordPids = new Set(readJson("db/vr-member-map.json").members.filter((m) => m.serving119).map((m) => m.slug));
 
   const skipped = [];
   const person = (pid, why, extra = {}) => ({ pid, name: si[pid].n, office: si[pid].o, state: si[pid].s, why, ...extra });
@@ -101,11 +114,11 @@ async function main() {
 
   // ── Group B ────────────────────────────────────────────────────────────────
   const inA = new Set(A.map((p) => p.pid));
-  const cand = Object.entries(titles).filter(([pid]) => si[pid] && !recordPids.has(pid) && !inA.has(pid));
+  const cand = Object.entries(titles).filter(([pid]) => si[pid] && !servingRecordPids.has(pid) && !inA.has(pid));
   const eligible = [];
   for (const [pid, t] of cand) {
     const o = si[pid].o || "";
-    if (NOT_CURRENT.test(o)) { skipped.push({ pid, name: si[pid].n, reason: `office "${o}" is not a current role` }); continue; }
+    if (isNotCurrentOffice(o)) { skipped.push({ pid, name: si[pid].n, reason: `office "${o}" is not a current role` }); continue; }
     if (STATE_OR_LOCAL.test(o)) { skipped.push({ pid, name: si[pid].n, reason: `state / local office "${o}"` }); continue; }
     eligible.push([pid, t]);
   }

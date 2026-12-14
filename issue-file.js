@@ -480,24 +480,28 @@
   // citation, and the two things a reader wants from one are the shelf it came
   // off and the string they can paste.
   function jumpsHtml(key) {
-    var p = pathOf(key);
     return '<p class="pdxif-jumps">' +
         '<button type="button" class="pdxif-jump" ' +
           'onclick="return window.PDXIssueFile.deskJump(\'' + jsq(key) + '\')" ' +
-          'aria-label="' + esc('Open the issue desk on ' + labelOf(key)) + '">' +
-          'Desk<span class="pdxif-jump-h">scoped to this key</span></button>' +
+          'aria-label="' + esc('Open ' + labelOf(key) + ' in Desk') + '">' +
+          'Open in Desk<span class="pdxif-jump-h">See this topic\'s records</span></button>' +
         '<button type="button" class="pdxif-jump" ' +
           'onclick="return window.PDXIssueFile.share(\'' + jsq(key) + '\')" ' +
-          'aria-label="' + esc('Copy the link to this issue file') + '">' +
-          'Share<span class="pdxif-jump-h">' + esc(p ? 'copy ' + p : 'copy the link') +
-          '</span></button>' +
+          'aria-label="' + esc('Share this topic as an image or copy the link') + '">' +
+          'Share<span class="pdxif-jump-h">Image or link</span></button>' +
       '</p>';
   }
+
+  // Reader note for one topic only. Does not change the label, chip, key or score.
+  var TOPIC_NOTES = {
+    cut_spending: 'These bills cut or cap federal spending. Whether a cut targets waste is your call.'
+  };
 
   function headHtml(key) {
     var c = census(key);
     var chip = chipOf(key);
     var sc = scopeProse(key);
+    var topicNote = TOPIC_NOTES[key] || '';
     var inv = reading(c) ? '' : inventoryLine(c);
     // Printed in EITHER state, and outside the gate above: while a read is out it
     // is the one caveat the waiting line does not imply, and once the read has
@@ -535,6 +539,7 @@
     return '<div class="pdxif-head"' + skinAttr(key) + '>' +
         '<div class="pdxif-hid">' +
           '<p class="pdxif-scope' + (sc.defined ? '' : (sc.written ? ' is-def' : ' is-blank')) + '">' + esc(sc.text) + '</p>' +
+          (topicNote ? '<p class="pdxif-topicnote">' + esc(topicNote) + '</p>' : '') +
           (chip ? '<p class="pdxif-chip">' + esc(chip) + '</p>' : '') +
           (reading(c)
             ? '<p class="pdxif-busy" role="status">' + esc(BUSY) +
@@ -777,7 +782,14 @@
     // or *_balance key: it is a fact about the mapping, not a stance-engine side.
     // Nothing is printed when the direction is unknown. Display only.
     function item(h) {
-      var label = esc(h.number) + (h.title ? ' — ' + esc(h.title) : '');
+      var line = h.number ? (function () {
+        try {
+          var T = window.PDXBillTitle;
+          if (T && typeof T.line === 'function') return T.line(h.number, h.title);
+        } catch (e) {}
+        return String(h.number) + (h.title ? ' — ' + h.title : '');
+      }()) : (h.title || '');
+      var label = esc(line);
       var dl = dirLabel(h.dir);
       // Pill first, then the title, so the direction is the first thing on the card.
       // The card itself is tinted from the same reading; a bill with no direction
@@ -1340,14 +1352,22 @@
   // behind this panel already holds the pick (the arrival committed it through
   // the same door), so this is a re-sync and a landing rather than a new reading.
   //
-  // share(key) · the link. There is no issue lane in the share-card pipelines —
-  // those cards are about a person's own act — so what a reader gets is the one
-  // thing that is unambiguously theirs to paste: this file's address, from the
-  // module that owns it. Copied where the platform allows it and printed in the
+  // share(key) · the topic image picker (the same Short card / Full list sheet
+  // the bill-list chip opens), with Copy link on that sheet. If the image maker
+  // is not loaded, or it cannot build a card, the jump falls back to copying
+  // this file's address. Copied where the platform allows it and printed in the
   // toast where it does not, so the answer is never "nothing happened".
   function familyJump(core) {
     var k = String(core == null ? '' : core).trim();
     if (!k) return false;
+    // ON /i/<key> THERE IS NO DESK TO LAND ON (issue.html ships the builder, not
+    // the mount), so closing the file and calling the desk went nowhere and the
+    // crumb looked dead. The family's own address paints its keys as links.
+    var D0 = desk(), mounted = true;
+    try { if (D0 && fn(D0._deskNode)) mounted = !!D0._deskNode(); } catch (e) { mounted = true; }
+    if (!mounted && window.PDXIssueBack) {
+      try { location.assign('/i/' + encodeURIComponent(k)); return false; } catch (e) {}
+    }
     close();
     try { if (fn(window.pdxDoor1Issue)) window.pdxDoor1Issue(k); } catch (e) {}
     var D = desk();
@@ -1403,7 +1423,7 @@
   function said(msg) {
     try { if (fn(window._showToast)) window._showToast(msg); } catch (e) {}
   }
-  function share(key) {
+  function copyLink(key) {
     var A = addr();
     var u = '';
     try { if (A && fn(A.url)) u = A.url(key) || ''; } catch (e) { u = ''; }
@@ -1419,6 +1439,20 @@
     } catch (e) {}
     said(u);
     return false;
+  }
+  function share(key) {
+    var k = String(key == null ? '' : key).trim();
+    if (!k) return false;
+    var SL = window.PDXShareLinks;
+    if (SL && fn(SL.openTopicCardPicker)) {
+      try {
+        Promise.resolve(SL.openTopicCardPicker(k, null, { offerLink: true })).catch(function () {
+          copyLink(k);
+        });
+        return false;
+      } catch (e) {}
+    }
+    return copyLink(k);
   }
 
   // ── The keyboard, and the batches ─────────────────────────────────────────

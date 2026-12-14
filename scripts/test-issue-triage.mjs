@@ -6,9 +6,9 @@
 // section on the person file and the related-issues block in the issue drawer
 // all arrange their rows the same way (PDXRelatedIssues.triage):
 //
-//   1. FAMILIES: every family key is a related-issues MAP key and every MAP key
-//      sits in exactly one family; a key outside MAP reads "Other". The map is
-//      not touched.
+//   1. FAMILIES: the headers are the topic tree's own topics, in its order;
+//      every MAP key files under one of them; a key outside MAP reads "Other".
+//      The map is not touched.
 //   2. TENSION: a stated position whose record runs against it (Word vs
 //      Action's Contradicted / Mixed, or the line's own clash) is a tension
 //      row; a row with no stated position never is.
@@ -65,23 +65,26 @@ function bootLight(pos, rec, wva) {
 {
   const win = bootLight({}, {});
   const RI = win.PDXRelatedIssues;
-  const seen = {};
-  for (const f of RI.FAMILIES) {
-    ok(f.id && f.label, "a family has no id or label");
-    for (const k of f.keys) {
-      ok(k in RI.MAP, `family ${f.id} lists ${k}, which is not a related-issues map key`);
-      ok(!seen[k], `${k} sits in two families (${seen[k]} and ${f.id})`);
-      seen[k] = f.id;
-    }
+  const famsList = RI.families();
+  ok(famsList.length > 0, "families() is empty");
+  for (const f of famsList) ok(f.id && f.label, "a family has no id or label");
+  for (const k of Object.keys(RI.MAP)) {
+    const f = RI.familyOf(k);
+    ok(f && f.id && f.id !== "other", `map key ${k} belongs to no topic family`);
   }
-  for (const k of Object.keys(RI.MAP)) ok(!!seen[k], `map key ${k} belongs to no family`);
-  for (const lbl of ["Taxes & Government", "Economy & Jobs", "Energy", "Immigration & Border"]) {
-    ok(RI.FAMILIES.some((f) => f.label === lbl), `no "${lbl}" family header`);
+  const labels = famsList.map((f) => f.label);
+  for (const lbl of [
+    "💵 Economy, Cost of Living & Infrastructure",
+    "🛡 Immigration & Border Security",
+    "🌱 Climate, Energy & Land",
+    "🧾 Government Spending, Debt & Waste",
+  ]) {
+    ok(labels.includes(lbl), `no "${lbl}" family header`);
   }
-  eq(RI.familyOf("lower_taxes").label, "Taxes & Government", "lower_taxes is not under Taxes & Government");
-  eq(RI.familyOf("econ_growth").label, "Economy & Jobs", "econ_growth is not under Economy & Jobs");
-  eq(RI.familyOf("energy_production").label, "Energy", "energy_production is not under Energy");
-  eq(RI.familyOf("border_security").label, "Immigration & Border", "border_security is not under Immigration & Border");
+  eq(RI.familyOf("lower_taxes").label, "🧾 Government Spending, Debt & Waste", "lower_taxes is not under Government Spending, Debt & Waste");
+  eq(RI.familyOf("econ_growth").label, "💵 Economy, Cost of Living & Infrastructure", "econ_growth is not under Economy, Cost of Living & Infrastructure");
+  eq(RI.familyOf("energy_production").label, "🌱 Climate, Energy & Land", "energy_production is not under Climate, Energy & Land");
+  eq(RI.familyOf("border_security").label, "🛡 Immigration & Border Security", "border_security is not under Immigration & Border Security");
   eq(RI.familyOf("no_such_key").id, "other", "a key outside the map is not in Other");
   eq(RI.familyOf("").id, "other", "a card with no key is not in Other");
 }
@@ -130,10 +133,10 @@ const REC = {
   eq(JSON.stringify(tenseKeys), JSON.stringify(["lands_keep_public", "gov_regulation"]), "drawer: the tension block does not hold the contradicted and mixed lines");
   // Families follow, in FAMILIES order, each with its header.
   const fams = [...b.matchAll(/<li class="pdxri-sub" data-pdxri-family="([^"]+)"[^>]*>([^<]*)<\/li>/g)].map((m) => m[2].replace(/&amp;/g, "&"));
-  eq(JSON.stringify(fams), JSON.stringify(["Energy", "Public Lands & Water"]), "drawer: family headers are not the expected ones, in order");
+  eq(JSON.stringify(fams), JSON.stringify(["🌱 Climate, Energy & Land"]), "drawer: family headers are not the expected ones, in order");
   const famOf = (key) => { const at = b.indexOf(`data-pdxri-key="${key}"`); const hdr = b.lastIndexOf('<li class="pdxri-sub"', at); return text(b.slice(hdr, b.indexOf("</li>", hdr))); };
-  eq(famOf("energy_production"), "Energy", "drawer: energy_production is not under Energy");
-  eq(famOf("lands_local"), "Public Lands & Water", "drawer: lands_local is not under Public Lands & Water");
+  eq(famOf("energy_production"), "🌱 Climate, Energy & Land", "drawer: energy_production is not under Climate, Energy & Land");
+  eq(famOf("lands_local"), "🌱 Climate, Energy & Land", "drawer: lands_local is not under Climate, Energy & Land");
   // Record only: closed, after the families, holding the same lines.
   const ro = (/<details class="pdxri-ro"[^>]*>[\s\S]*?<\/details>/.exec(b) || [""])[0];
   ok(!!ro, "drawer: no Record only disclosure");
@@ -174,7 +177,7 @@ const REC = {
   ok(/data-pdxri-key="lands_keep_public"/.test(tBlock), "section: the contradicted issue is not in the tension block");
   const calm = RI.sectionHtml("calm", {});
   ok(calm && !calm.includes(TENSION), "section: a tension heading prints with nothing contradicted or mixed");
-  ok(/<div class="pdxri-sub">Public Lands &amp; Water<\/div>/.test(calm), "section: no Public Lands & Water family header");
+  ok(/<div class="pdxri-sub"[^>]*>[^<]*Climate, Energy &amp; Land<\/div>/.test(calm), "section: no Climate, Energy & Land family header");
   // A file with no stated position anywhere: every block is record only, closed.
   const ro = RI.sectionHtml("ro", {});
   ok(/<details class="pdxri-ro" data-pdxri-collapsed="record-only">/.test(ro) && !/<details[^>]*\sopen/.test(ro),
@@ -217,7 +220,7 @@ function bootFull() {
   win.CMP_DATA[PID] = P;
   const card = (issueKey, pos, topic) => ({ topic, icon: "•", pos, issueStance: pos, issueKey, text: `${topic} text` });
   const STANCES = [
-    card("lower_taxes", "support", "Cut Taxes"),          // Taxes & Government, record with
+    card("lower_taxes", "support", "Cut Taxes"),          // Government Spending, record with
     card("border_security", "support", "Border"),         // contradicted by Word vs Action
     card("energy_production", "oppose", "Energy Card"),   // Energy, record against (consistent)
     card("econ_growth", "mixed", "Growth"),               // Mixed by Word vs Action
@@ -242,10 +245,10 @@ function bootFull() {
   ok(!/Cut Taxes|Energy Card|Guns Record|Local Thing/.test(text(tb)), "Key Issue Stances: a card that is not contradicted or mixed is in the tension block");
   ok(h.indexOf("data-kis-block=\"tension\"") < h.indexOf("data-kis-family="), "Key Issue Stances: the tension block does not lead");
   const fams = [...h.matchAll(/<div class="stance-cat" data-kis-family="([^"]+)">\s*<div class="stance-cat-head"><span class="stance-cat-ico">[^<]*<\/span>([^<]*)</g)].map((m) => m[2]);
-  eq(JSON.stringify(fams), JSON.stringify(["Taxes & Government", "Energy", "Other"]), "Key Issue Stances: family headers are not the expected ones, in order");
+  eq(JSON.stringify(fams), JSON.stringify(["🧾 Government Spending, Debt & Waste", "🌱 Climate, Energy & Land", "Other"]), "Key Issue Stances: family headers are not the expected ones, in order");
   const famBlock = (id) => (new RegExp(`<div class="stance-cat" data-kis-family="${id}">[\\s\\S]*?(?=<div class="stance-cat"|<div class="stance-cat stance-|<details|<p class="src-note"|$)`).exec(h) || [""])[0];
-  ok(famBlock("taxes_gov").includes("Cut Taxes"), "Key Issue Stances: Cut Taxes is not under Taxes & Government");
-  ok(famBlock("energy").includes("Energy Card"), "Key Issue Stances: the energy card is not under Energy");
+  ok(famBlock("spending_debt_waste").includes("Cut Taxes"), "Key Issue Stances: Cut Taxes is not under Government Spending, Debt & Waste");
+  ok(famBlock("climate_energy").includes("Energy Card"), "Key Issue Stances: the energy card is not under Climate, Energy & Land");
   ok(famBlock("other").includes("Local Thing"), "Key Issue Stances: a key outside the map is not under Other");
   // Record only: closed, holding renderCard's own card.
   const ro = (/<details class="stance-cat stance-ro" data-kis-collapsed="record-only">[\s\S]*?<\/details>/.exec(h) || [""])[0];

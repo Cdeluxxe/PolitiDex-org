@@ -178,8 +178,8 @@ eq([ch.entry.old_effective, ch.entry.new_effective], ["off", "on"], "change log 
 eq(RS.applyChange(null, { name: "PDX_STATE_VOTES_ENABLED", value: "1", env: { PDX_STATE_VOTES_ENABLED: "1" } }).status, 409, "a Netlify env var locks it");
 const lim = RS.SWITCH_BY_NAME.PDX_STATE_VOTES_DAILY_REQUESTS;
 eq([lim.kind, lim.default, RS.switchState(lim, null, {}).number], ["number", 200, 200], "daily requests switch, default 200");
-ok(RS.ENGINES.some((e) => e.key === "state-votes" && e.schedule === "*/10 * * * *") && !RS.RUN_NOW["state-votes"], "engine listed with its schedule; no Run now (it writes the vote table)");
-ok(/PDX_STATE_VOTES_ENABLED !== "1"/.test(cron) && /schedule:\s*"\*\/10 \* \* \* \*"/.test(cron) && !/path:\s*"/.test(cron), "cron is scheduled, no route, and a no-op unless switched on");
+ok(RS.ENGINES.some((e) => e.key === "state-votes" && e.schedule === "13,33,53 * * * *") && !RS.RUN_NOW["state-votes"], "engine listed with its schedule; no Run now (it writes the vote table)");
+ok(/PDX_STATE_VOTES_ENABLED !== "1"/.test(cron) && /schedule:\s*"13,33,53 \* \* \* \*"/.test(cron) && !/path:\s*"/.test(cron), "cron is scheduled, no route, and a no-op unless switched on");
 ok(/budget_used: doc && doc\.budget\?\.day === dayKey/.test(cron), "run record counts only today's requests");
 
 const SS = await import(pathToFileURL(join(ROOT, "netlify/lib/system-summary.mjs")).href);

@@ -11,7 +11,7 @@
 //   energy_production      (v6 — "Expand Domestic Energy Production", register key)
 //   school_choice          (v6 — "School Choice & Education Freedom", register key)
 //   healthcare             (v6 — "Expand Healthcare Access", register key)
-//   cut_spending           (v6 — "Cut Federal Spending & Reduce Debt", register key)
+//   cut_spending           (v6 — "Cut Federal Spending & Waste", register key)
 //   climate_action         (v7 — "Climate Action & Clean Energy", register key)
 //   gun_safety             (v7 — "Stronger Gun Safety Laws", register key)
 //   pro_choice             (v7 — "Protect Reproductive Rights", register key)
@@ -200,7 +200,7 @@ export const BILL_KEY_PATTERNS = {
   // A bill that only spends money (an aid supplemental) is not the subject,
   // nor is the Congressional Budget Office.
   cut_spending: {
-    label: "Cut Federal Spending & Reduce Debt",
+    label: "Cut Federal Spending & Waste",
     words: true, yields: ["tariffs_china", "border_security"],
     subject: /\b(?:federal spending|government spending|wasteful spending|reckless spending|discretionary spending|mandatory spending|deficit spending|future spending|deficits?|national debt|debt (?:ceiling|limit)|balanced (?:federal )?budget|balance (?:the|its|our) budget|spending (?:cuts?|caps?|levels?)|rescissions?|(?:house |senate |concurrent )?budget resolution|fiscal (?:responsibility|discipline)|overspending)\b/i,
     instrument: /\b(?:cut\w*|reduc\w+|slash\w*|balanc\w+|rescind\w*|rescission\w*|caps?|capp\w+|freez\w+|trim\w*|sav(?:e|es|ed|ing|ings)|waste\w*|lower\w*|rein\w*|limit\w*|restrain\w*|reckless|discipline|responsib\w+|explod\w+|rais\w+|lift\w*|suspend\w*|align\w*)\b/i,

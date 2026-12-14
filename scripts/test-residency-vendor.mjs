@@ -103,9 +103,14 @@ for (const f of ["district-composer.js", "district-poll.js", "district-ut-sd-3.h
   ok(!/DIDIT_|VERIFF_|x-api-key|x-signature|shared.?secret|webhook.?secret/i.test(R(f)), `${f}: no vendor key, secret or signing in the browser`);
 }
 for (const f of ["netlify/functions/residency-verify.mts", "netlify/functions/residency-webhook.mts"]) {
-  const s = R(f);
+  // The start may also ask whether the one-time check's checkout is set up —
+  // reduced to ONE boolean (verifyCheckout), never a Stripe value passed on.
+  const raw = R(f);
+  const stripeAsk = /verifyCheckout: !!\(process\.env\.STRIPE_SECRET_KEY && process\.env\.STRIPE_VERIFY_PRICE_ID &&\s*process\.env\.STRIPE_VERIFY_PRICE_ID !== \(process\.env\.STRIPE_PRICE_ID \|\| ""\)\)/;
+  if (f.endsWith("residency-verify.mts")) ok(stripeAsk.test(raw), `${f}: the Stripe settings are read only as the verifyCheckout boolean`);
+  const s = raw.replace(stripeAsk, "");
   const envs = [...s.matchAll(/process\.env\.([A-Z_]+)/g)].map((m) => m[1]).sort();
-  ok(envs.every((n) => ["URL", "DIDIT_API_KEY", "DIDIT_WORKFLOW_ID", "DIDIT_WEBHOOK_SECRET"].includes(n)),
+  ok(envs.every((n) => ["URL", "DIDIT_API_KEY", "DIDIT_WORKFLOW_ID", "DIDIT_WORKFLOW_ID_USA", "DIDIT_WEBHOOK_SECRET"].includes(n)),
      `${f}: reads only the Didit settings and the site URL from env — ${envs.join(",")}`);
   ok(!/veriff/i.test(s), `${f}: no Veriff call remains`);
   ok(!/console\.(log|error)\([^)]*(raw|payload|body)\b/.test(s), `${f}: never logs a vendor payload`);
@@ -299,14 +304,22 @@ function verifyUser(req) {
 // Membership never gates the start. These suites default to a member row only
 // to prove it changes nothing; section 7 runs the same starts without one.
 const MEMBER = { status: "active", currentPeriodEnd: null };
-function startDeps({ rows = [], cfg = { apiKey: KEY, workflowId: WORKFLOW }, vendor, membership = MEMBER } = {}) {
+// WHO PAYS: a member's start is counted against MEMBER_VERIFY_STARTS
+// (memberStarts); anybody else spends a paid start (credit).
+function startDeps({ rows = [], cfg = { apiKey: KEY, workflowId: WORKFLOW, verifyCheckout: true }, vendor, membership = MEMBER,
+                     credit = 0, memberStarts = 0 } = {}) {
   const calls = [];
   const store = residencyStore(rows);
+  const pay = { credit, memberStarts, spends: 0 };
   const deps = {
     verifyUser: async (req) => verifyUser(req),
     config: () => cfg,
     findResidency: store.find,
     findMembership: async () => membership,
+    findVerifyCredit: async () => pay.credit,
+    async spendVerifyCredit() { if (pay.credit < 1) return false; pay.credit--; pay.spends++; return true; },
+    findMemberStarts: async () => pay.memberStarts,
+    async spendMemberStart(_h, max) { if (pay.memberStarts >= max) return false; pay.memberStarts++; return true; },
     callbackUrl: (_req, alias) => `https://politidex.fyi/district/${alias}?residency=returned`,
     async createSession(url, headers, body) {
       calls.push({ url, headers, body });
@@ -314,7 +327,7 @@ function startDeps({ rows = [], cfg = { apiKey: KEY, workflowId: WORKFLOW }, ven
       return { ok: true, data: { session_id: "sess-1", status: "Not Started", url: "https://verify.didit.me/session/abc" } };
     },
   };
-  return { deps, calls, store };
+  return { deps, calls, store, pay };
 }
 const start = (seat, token) => new Request("https://politidex.fyi/api/residency-verify", {
   method: "POST",
@@ -552,7 +565,7 @@ ok(/v281 - A MEMBER CAN START THE SEAT CHECK[\s\S]*?MIGRATION COST: none - no on
    "v281's log says no migration and why no counter is needed");
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("7 · any signed-in reader can start the seat check; membership is never asked; the year includes one");
+section("7 · who pays: a member starts free (10 in all); anybody else spends a start bought once");
 // ═════════════════════════════════════════════════════════════════════════════
 const NON_MEMBERS = [
   ["no membership row", null],
@@ -560,48 +573,150 @@ const NON_MEMBERS = [
   ["a lapsed membership", { status: "active", currentPeriodEnd: "2020-01-01T00:00:00Z" }],
 ];
 {
-  // A SIGNED-IN NON-MEMBER CAN START A SESSION — the Didit URL comes back.
+  // A NON-MEMBER WITH A PAID START: the Didit URL comes back and ONE start is spent.
   for (const [who, membership] of NON_MEMBERS) {
     for (const [alias, seat] of Object.entries(CLUSTER)) {
-      const t = startDeps({ membership });
+      const t = startDeps({ membership, credit: 3 });
       const res = await handleStart(start(alias, UID), t.deps);
-      eq(res.status, 200, `${who} on ${alias}: start is 200`);
+      eq(res.status, 200, `${who} on ${alias} with a paid start: 200`);
       const d = await res.json();
       eq(d.url, "https://verify.didit.me/session/abc", `${who} on ${alias}: …the Didit URL is returned`);
       eq(d.seat, alias, `${who} on ${alias}: …for this board`);
       eq(t.calls.length, 1, `${who} on ${alias}: one vendor session`);
       eq(JSON.parse(t.calls[0].body).vendor_data, JSON.stringify({ uid: UID, seat, seats: bound(seat) }),
          `${who} on ${alias}: the session is bound to ${seat}`);
-      eq(t.store.writes.length, 0, `${who} on ${alias}: nothing written`);
+      eq(t.pay.credit, 2, `${who} on ${alias}: one paid start spent`);
+      eq(t.pay.memberStarts, 0, `${who} on ${alias}: …and no member start counted`);
+      eq(t.store.writes.length, 0, `${who} on ${alias}: nothing written to residency`);
     }
   }
-  // No membership lookup at all, or one that throws: the start does not care.
-  const t = startDeps();
-  delete t.deps.findMembership;
-  eq((await handleStart(start("ut-sd-3", UID), t.deps)).status, 200, "no membership lookup: 200");
-  const thrown = startDeps();
-  thrown.deps.findMembership = async () => { throw new Error("db down"); };
-  eq((await handleStart(start("ut-sd-3", UID), thrown.deps)).status, 200, "membership lookup throws: 200");
+  // A NON-MEMBER WITH NO PAID START: 403 verify_payment_required, no session.
+  for (const [who, membership] of NON_MEMBERS) {
+    const t = startDeps({ membership });
+    const res = await handleStart(start("ut-sd-3", UID), t.deps);
+    eq(res.status, 403, `${who}, no paid start: 403`);
+    const d = await res.json();
+    eq(d.code, "verify_payment_required", "…verify_payment_required");
+    eq(d.price, "$3", "…with the price");
+    eq(d.tries, 3, "…and the tries it buys");
+    ok(!/\bmembers?\b|membership/i.test(d.error), "…and a line that never says member");
+    eq(t.calls.length, 0, "…no session, so nobody gets a free start");
+  }
+  // NO ONE-TIME PRICE CONFIGURED: a plain "not available", never a free start.
+  {
+    const t = startDeps({ membership: null, cfg: { apiKey: KEY, workflowId: WORKFLOW, verifyCheckout: false } });
+    const res = await handleStart(start("ut-sd-3", UID), t.deps);
+    eq(res.status, 503, "no one-time price: 503");
+    const d = await res.json();
+    eq(d.code, "verify_checkout_unavailable", "…verify_checkout_unavailable");
+    ok(/isn't available right now/.test(d.error), "…says checkout isn't available right now");
+    eq(t.calls.length, 0, "…no session");
+    // A start already bought still works with checkout switched off.
+    const paid = startDeps({ membership: null, credit: 1, cfg: { apiKey: KEY, workflowId: WORKFLOW, verifyCheckout: false } });
+    eq((await handleStart(start("ut-sd-3", UID), paid.deps)).status, 200, "a start bought earlier still works");
+  }
+  // SPENT ONLY WHEN DIDIT HANDS BACK A URL.
+  for (const vendor of [() => ({ ok: false, data: {} }), () => ({ ok: true, data: { url: "javascript:alert(1)" } }), () => { throw new Error("down"); }]) {
+    const t = startDeps({ membership: null, credit: 2, vendor });
+    const res = await handleStart(start("ut-sd-3", UID), t.deps);
+    eq(res.status, 502, "vendor failed: 502");
+    eq(t.pay.credit, 2, "…and no paid start spent");
+  }
+  // THE LAST START RACED AWAY between the read and the spend: no URL handed over.
+  {
+    const t = startDeps({ membership: null, credit: 1 });
+    t.deps.spendVerifyCredit = async () => false;
+    const res = await handleStart(start("ut-sd-3", UID), t.deps);
+    eq(res.status, 403, "decrement found nothing: 403");
+    const d = await res.json();
+    eq(d.code, "verify_payment_required", "…verify_payment_required");
+    eq(d.url, undefined, "…and the Didit URL is not handed over");
+  }
+  // FAILS CLOSED: no credit lookup, a throwing one, or no spend dep.
+  for (const breakIt of [(d) => { delete d.findVerifyCredit; }, (d) => { d.findVerifyCredit = async () => { throw new Error("db"); }; },
+                         (d) => { delete d.spendVerifyCredit; }]) {
+    const t = startDeps({ membership: null, credit: 3 });
+    breakIt(t.deps);
+    const res = await handleStart(start("ut-sd-3", UID), t.deps);
+    eq(res.status, 403, "a broken credit store is never a free start (403)");
+  }
+  // A membership lookup that throws or is missing is "not a member": it needs
+  // a paid start like anybody else (never a free one).
+  {
+    const t = startDeps();
+    delete t.deps.findMembership;
+    eq((await handleStart(start("ut-sd-3", UID), t.deps)).status, 403, "no membership lookup, no paid start: 403");
+    const thrown = startDeps({ credit: 1 });
+    thrown.deps.findMembership = async () => { throw new Error("db down"); };
+    eq((await handleStart(start("ut-sd-3", UID), thrown.deps)).status, 200, "membership lookup throws, a paid start: 200");
+    eq(thrown.pay.credit, 0, "…and the paid start is spent");
+  }
   // Signed out is still refused, member row or not.
   for (const membership of [null, MEMBER]) {
-    const so = startDeps({ membership });
+    const so = startDeps({ membership, credit: 3 });
     const res = await handleStart(start("ut-sd-3", null), so.deps);
     eq(res.status, 403, "signed out: 403");
     eq((await res.json()).code, "signed_out", "…signed_out");
     eq(so.calls.length, 0, "…no session");
   }
-  // Non-member with no secrets is 503: nothing is created.
-  const off = startDeps({ membership: null, cfg: { apiKey: "", workflowId: "" } });
+  // No Didit secrets is 503 before any payment question: nothing is created or spent.
+  const off = startDeps({ membership: null, credit: 3, cfg: { apiKey: "", workflowId: "" } });
   const offRes = await handleStart(start("ut-sd-3", UID), off.deps);
-  eq(offRes.status, 503, "non-member, no secrets: 503");
+  eq(offRes.status, 503, "no Didit secrets: 503");
   eq((await offRes.json()).code, "vendor_unavailable", "…vendor_unavailable");
   eq(off.calls.length, 0, "…no session");
-  // The members-only line is gone from the start function and the composer.
+  eq(off.pay.credit, 3, "…nothing spent");
   for (const f of ["netlify/lib/residency-vendor-core.mjs", "netlify/functions/residency-verify.mts", "district-composer.js"]) {
     ok(!/open to members/i.test(R(f)), `${f}: no members-only line`);
   }
-  ok(!/not_member|memberFor|findMembership/.test(R("netlify/lib/residency-vendor-core.mjs")),
-     "the start function never asks membership");
+}
+{
+  // DIDIT_WORKFLOW_ID_USA is for /usa only: every district and statewide board
+  // still runs DIDIT_WORKFLOW_ID (ID + proof of address).
+  for (const [alias] of Object.entries(CLUSTER).concat([["ut-gov"], ["ut-us-senate-lee"]])) {
+    const t = startDeps({ cfg: { apiKey: KEY, workflowId: WORKFLOW, workflowIdUsa: "usa-only-workflow", verifyCheckout: true } });
+    eq((await handleStart(start(alias, UID), t.deps)).status, 200, `${alias} with a /usa workflow set: 200`);
+    eq(JSON.parse(t.calls[0].body).workflow_id, WORKFLOW, `${alias}: …still on DIDIT_WORKFLOW_ID`);
+  }
+  ok(/workflowIdUsa: process\.env\.DIDIT_WORKFLOW_ID_USA \|\| ""/.test(R("netlify/functions/residency-verify.mts")), "the start reads DIDIT_WORKFLOW_ID_USA as optional");
+  ok(!/DIDIT_WORKFLOW_ID_USA/.test(R("netlify/functions/residency-webhook.mts")), "the webhook does not branch on the workflow");
+}
+{
+  // MEMBERS: FREE, UP TO 10 STARTS IN ALL, counted only when Didit hands back a URL.
+  const t = startDeps({ credit: 3 });
+  for (let i = 1; i <= 10; i++) {
+    eq((await handleStart(start("ut-sd-3", UID), t.deps)).status, 200, `member start ${i} of 10: 200`);
+  }
+  eq(t.pay.memberStarts, 10, "…10 member starts counted");
+  eq(t.pay.credit, 3, "…and a member never spends paid starts");
+  const eleventh = await handleStart(start("ut-sd-3", UID), t.deps);
+  eq(eleventh.status, 403, "member start 11: 403");
+  const d = await eleventh.json();
+  eq(d.code, "verify_tries_used", "…verify_tries_used");
+  ok(/contact PolitiDex/.test(d.error), "…and says to contact PolitiDex");
+  ok(!/\$|pay/i.test(d.error), "…and never pushes the member to pay");
+  ok(!/\bmembers?\b|membership/i.test(d.error), "…in a line the composer will show (no 'member')");
+  eq(d.price, undefined, "…with no price for a pay button");
+  eq(t.calls.length, 10, "…and no 11th session");
+  // A failed Didit call counts nothing.
+  const f = startDeps({ memberStarts: 9, vendor: () => ({ ok: false, data: {} }) });
+  eq((await handleStart(start("ut-sd-3", UID), f.deps)).status, 502, "member, vendor fails: 502");
+  eq(f.pay.memberStarts, 9, "…and the start is not counted");
+  // The upsert refuses at the limit (a race past the read): no URL handed over.
+  const r = startDeps({ memberStarts: 9 });
+  r.deps.spendMemberStart = async () => false;
+  const rr = await handleStart(start("ut-sd-3", UID), r.deps);
+  eq(rr.status, 403, "member upsert refused: 403");
+  eq((await rr.json()).url, undefined, "…no Didit URL");
+  // Fails closed: no counter, or one that throws, is the limit reached.
+  for (const breakIt of [(dd) => { delete dd.findMemberStarts; }, (dd) => { dd.findMemberStarts = async () => { throw new Error("db"); }; },
+                         (dd) => { delete dd.spendMemberStart; }]) {
+    const b = startDeps();
+    breakIt(b.deps);
+    const res = await handleStart(start("ut-sd-3", UID), b.deps);
+    eq(res.status, 403, "a broken member counter is never an uncounted start (403)");
+    eq((await res.json()).code, "verify_tries_used", "…verify_tries_used");
+  }
 }
 {
   // A MEMBER CAN START A SESSION FOR THE BOARD THEY ARE ON — and only that seat.
@@ -729,7 +844,10 @@ const NON_MEMBERS = [
   ok(/a second check is not included/i.test(one[0] || ""), "…and that a second check is not included");
   ok(/membership does not verify residency and does not open a seat/i.test(text), "/me: membership does not open a seat");
   ok(!/membership (opens|unlocks|verifies) (the|a|your) seat/i.test(text), "/me: never says membership opens the seat");
-  ok(!/\$3\b|a month\s*—|\/month|per month/i.test(text), "/me: no monthly price is added");
+  ok(!/a month\s*—|\/month|per month/i.test(text), "/me: no monthly price is added");
+  ok(/Pay \$3 once for just the ID and address check\. That includes 3 tries/.test(text) || /pay \$3 once for just the ID and address check\. That includes 3 tries/.test(text),
+     "/me: the one-time check is $3 once with 3 tries");
+  ok(/Membership includes the ID and address check and lifts the daily cap/.test(text), "/me: membership includes the check and lifts the cap");
   const copy = [text, R("district-composer.js"), JSON.stringify((await import("../netlify/lib/residency-vendor-core.mjs")).COPY)].join("\n");
   for (const w of ["stock", "stocks", "unit", "units", "share", "shares", "earn", "earns", "profit", "profits",
                    "Form C", "investor", "investors", "equity"]) {
@@ -746,9 +864,15 @@ const NON_MEMBERS = [
   const PLAIN_LINK = (src) => src
     .replace(/   ONE PLAIN DOOR TO MEMBERSHIP \(v428\)\.[\s\S]*?it never opens a seat\./, "")
     .replace("var MEMBER_API = '/api/membership';", "")
-    .replace("var MEMBER_LINK = 'Become a member';", "");
+    .replace("var MEMBER_LINK = 'Become a member';", "")
+    // THE ONE-TIME CHECK'S CHECKOUT (PAY ONCE FOR THE CHECK): asked only after
+    // the server answered verify_payment_required, with the server's price.
+    .replace("var VERIFY_PAY_API = '/api/membership';", "");
   const pay = boards.filter((f) => /\/api\/membership|checkout\.stripe|\$20|become a member/i.test(PLAIN_LINK(R(f).replace(CAP_LINE, ""))));
-  eq(pay.length, 0, `no board has a pay button — ${JSON.stringify(pay)}`);
+  eq(pay.length, 0, `no board has a membership pay button — ${JSON.stringify(pay)}`);
+  // The one board pay control is the one-time check's, its price from the server.
+  ok(!/\$3\b/.test(R("district-composer.js")), "the composer types no price; the server sends it");
+  ok(/res\.data\.code === 'verify_payment_required'/.test(R("district-composer.js")), "…painted only after verify_payment_required");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

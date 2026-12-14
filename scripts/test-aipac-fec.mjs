@@ -233,9 +233,9 @@ await t("record is only written whole: a bad stored value is not a record", asyn
   assert.ok(C.isRecord(await C.readRecord({ get: async () => JSON.stringify(good) })));
 });
 
-await t("cron: daily, own key, own switch, heartbeat, and the failure path keeps the old record", () => {
+await t("cron: hourly with a 20-hour freshness skip, own key, own switch, heartbeat, and the failure path keeps the old record", () => {
   const src = R("netlify/functions/aipac-fec-cron.mts");
-  assert.match(src, /schedule: "37 11 \* \* \*"/);
+  assert.match(src, /schedule: "37 \* \* \* \*"/);
   assert.ok(src.includes("process.env.FEC_API_KEY"));
   assert.ok(!/DEMO_KEY/.test(src) && !/DEMO_KEY/.test(R("netlify/lib/aipac-fec-core.mjs")), "the demo key is for local dry runs only");
   assert.ok(src.includes('await switchedEnv()') && src.includes('swEnv.AIPAC_FEC_DISABLED === "1"'));
@@ -244,7 +244,7 @@ await t("cron: daily, own key, own switch, heartbeat, and the failure path keeps
   assert.ok(HEARTBEAT_JOBS.includes("aipac-fec"));
   // setJSON comes after pullAipacFec resolves, and the catch only records the failure.
   assert.ok(src.indexOf("pullAipacFec(") < src.indexOf(".setJSON("));
-  assert.match(src, /catch \(e: any\) \{\s*await fail\(/);
+  assert.match(src, /catch \(e: any\) \{[^]*?await fail\(/);
   assert.ok(!/blob.*delete|\.delete\(/i.test(src));
 });
 

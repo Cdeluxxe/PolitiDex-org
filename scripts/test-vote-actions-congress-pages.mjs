@@ -215,6 +215,19 @@ eq([report.pagesGenerated, pages.m.get("us/119/H.R.%207000").doc.t], [1, "Secure
 const later = new Date(NOW.getTime() + 8 * 86_400_000);
 ({ report, state } = await C.runVoteActions(base({ repo, rawStore: raw, pageStore: pages, state, now: () => later, log: () => {} })));
 eq([report.pagesGenerated, report.pagesRefreshed], [0, 1], "a week-old sitting-Congress page is refreshed (status moves); ended Congresses are not");
+ok(typeof state.pages["us-119-hr-7000"].st === "string", "a built page records its status in the run state");
+{
+  // A page waiting on the President (passed both chambers) is rebuilt after a
+  // day, not a week: signing has no roll call to trigger a rebuild.
+  const twoDays = new Date(later.getTime() + 2 * 86_400_000);
+  const waiting = { ...state, pages: { ...state.pages, "us-119-hr-7000": { ...state.pages["us-119-hr-7000"], st: "passed_both" } } };
+  let r2;
+  ({ report: r2 } = await C.runVoteActions(base({ repo, rawStore: raw, pageStore: pages, state: waiting, now: () => twoDays, log: () => {} })));
+  eq(r2.pagesRefreshed, 1, "a passed-both-chambers page is refreshed after a day");
+  const settled = { ...state, pages: { ...state.pages, "us-119-hr-7000": { ...state.pages["us-119-hr-7000"], st: "pending" } } };
+  ({ report: r2 } = await C.runVoteActions(base({ repo, rawStore: raw, pageStore: pages, state: settled, now: () => twoDays, log: () => {} })));
+  eq(r2.pagesRefreshed, 0, "…a page at any other status keeps the weekly refresh");
+}
 
 // ── 4. retry + logging ───────────────────────────────────────────────────────
 section("4 · retry and logging");

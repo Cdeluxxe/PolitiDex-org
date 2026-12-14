@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Scheduled STOCK Act trades job — "Trades in office" for every federal member
 // ─────────────────────────────────────────────────────────────────────────────
-// Hourly. Reads the House Clerk's PTR filing indexes (2025 onward) and the
+// Every 2 hours at :18 (was hourly). Reads the House Clerk's PTR filing indexes (2025 onward) and the
 // Senate eFD search for every sitting member on db/person-ptr-roster.json,
 // reads each periodic transaction report it has not read before, and writes
 // ONE record per person to pdx_ptr_trades (shape: netlify/lib/ptr-core.mjs
@@ -13,9 +13,9 @@
 // deadline), then writes all records in a few batched statements. Read
 // filings are cached by id, so the first runs work through the backlog
 // (~1,060 electronic filings since Jan 2025, most of them in one run) and
-// each later run only reads new filings. Hourly, not daily, so a backlog or a
-// throttled eFD session is picked up again within the hour instead of the
-// next day. A person with filings still unread is logged PENDING and left as
+// each later run only reads new filings. Every 2 hours, not daily, so a new
+// filing (members have 30–45 days to file) shows within about 2 hours and a
+// throttled eFD session is picked up again the same morning, not the next day. A person with filings still unread is logged PENDING and left as
 // they were.
 //
 // Logging. One OK / FAIL / PENDING line per person and one summary line.
@@ -61,5 +61,5 @@ export default async (): Promise<void> => {
 };
 
 export const config: Config = {
-  schedule: "17 * * * *",
+  schedule: "18 */2 * * *",
 };

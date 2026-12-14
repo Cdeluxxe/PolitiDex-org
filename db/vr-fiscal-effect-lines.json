@@ -144,7 +144,7 @@
    "congress": 119,
    "issue": "climate_action",
    "status": "enacted",
-   "line": "Phased out and repealed the 2022 clean-energy and electric-vehicle tax credits; the House cleared it 218-214, the Senate 50-50.",
+   "line": "Phased out and repealed the 2022 clean-energy and electric-vehicle tax credits; the House cleared it 218-214, the Senate 51-50.",
    "term": "clean-energy and electric-vehicle tax credits",
    "source": "rationale",
    "sourceText": "Phases out and repeals clean-energy and electric-vehicle tax credits enacted in 2022; a yea vote cuts against climate-action goals.",
@@ -156,7 +156,7 @@
    "congress": 119,
    "issue": "deportations",
    "status": "enacted",
-   "line": "Appropriated tens of billions of dollars for immigration detention and removal; the House cleared it 218-214, the Senate 50-50.",
+   "line": "Appropriated tens of billions of dollars for immigration detention and removal; the House cleared it 218-214, the Senate 51-50.",
    "term": "immigration detention and removal",
    "source": "rationale",
    "sourceText": "Appropriates tens of billions of dollars for immigration detention and removal operations.",
@@ -180,7 +180,7 @@
    "congress": 119,
    "issue": "energy_production",
    "status": "enacted",
-   "line": "Expanded onshore and offshore oil, gas and coal leasing and sped fossil-fuel permitting; the House cleared it 218-214, the Senate 50-50.",
+   "line": "Expanded onshore and offshore oil, gas and coal leasing and sped fossil-fuel permitting; the House cleared it 218-214, the Senate 51-50.",
    "term": "onshore and offshore oil",
    "source": "rationale",
    "sourceText": "Expands onshore and offshore oil, gas, and coal leasing and speeds fossil-fuel permitting.",
@@ -192,7 +192,7 @@
    "congress": 119,
    "issue": "family_support",
    "status": "enacted",
-   "line": "Raised the child tax credit to $2,200 per child and made it permanent; the House cleared it 218-214, the Senate 50-50.",
+   "line": "Raised the child tax credit to $2,200 per child and made it permanent; the House cleared it 218-214, the Senate 51-50.",
    "term": "$2,200 per child",
    "source": "rationale",
    "sourceText": "Raises the child tax credit to $2,200 per child and makes it permanent.",
@@ -204,7 +204,7 @@
    "congress": 119,
    "issue": "national_debt",
    "status": "enacted",
-   "line": "Raised the statutory debt ceiling by $5 trillion; the House cleared it 218-214, the Senate 50-50.",
+   "line": "Raised the statutory debt ceiling by $5 trillion; the House cleared it 218-214, the Senate 51-50.",
    "term": "statutory debt ceiling",
    "source": "rationale",
    "sourceText": "Sec. 72001, Modification of limitation on the public debt, raises the statutory debt ceiling by 5 trillion dollars in the subtitle captioned Increase in Debt Limit — the act enacts the borrowing authority itself, which is the operative text this mapping rests on and which the Debt-limit increase provision on this bill cites. The Congressional Budget Office separately projects the act adds trillions to deficits over ten years; that projection corroborates the direction and is cited on the Deficit impact provision, but it is a forecast about the act rather than something the act says, so it is not what carries the mapping. A yea enacts the higher ceiling.",
@@ -216,7 +216,7 @@
    "congress": 119,
    "issue": "school_choice",
    "status": "enacted",
-   "line": "Created a federal tax credit for donations to K-12 private-school scholarship organizations; the House cleared it 218-214, the Senate 50-50.",
+   "line": "Created a federal tax credit for donations to K-12 private-school scholarship organizations; the House cleared it 218-214, the Senate 51-50.",
    "term": "K-12 private-school scholarship organizations",
    "source": "rationale",
    "sourceText": "Creates a federal tax credit for donations to K-12 private-school scholarship organizations.",
@@ -228,7 +228,7 @@
    "congress": 119,
    "issue": "strong_defense",
    "status": "enacted",
-   "line": "Added a large increase in defense and military spending; the House cleared it 218-214, the Senate 50-50.",
+   "line": "Added a large increase in defense and military spending; the House cleared it 218-214, the Senate 51-50.",
    "term": "increase in defense and military spending",
    "source": "rationale",
    "sourceText": "Adds a large increase in defense and military spending.",
@@ -491,11 +491,11 @@
    "shippedLines": {
     "H.R. 1|119|lower_taxes": {
      "from": "_DOS_EFFECT",
-     "line": "Made the 2017 tax cuts permanent and raised the child tax credit to $2,200, indexed; the House cleared it 218-214, the Senate 50-50."
+     "line": "Made the 2017 tax cuts permanent and raised the child tax credit to $2,200, indexed; the House cleared it 218-214, the Senate 51-50."
     },
     "H.R. 1|119|cut_spending": {
      "from": "_DOS_EFFECT",
-     "line": "Reduced federal Medicaid spending and raised the SNAP work-requirement age from 55 to 65; the House cleared it 218-214, the Senate 50-50."
+     "line": "Reduced federal Medicaid spending and raised the SNAP work-requirement age from 55 to 65; the House cleared it 218-214, the Senate 51-50."
     },
     "H.R. 1|119|healthcare": {
      "from": "did",

@@ -128,6 +128,14 @@
     // Only keys the table names as having a pattern.
     var mappings = (e.mappings || []).filter(function (m) { return keys[m.key]; });
     var stances = (e.stances || []).filter(function (s) { return keys[s.key]; });
+    // The topic tree's order (issue-colors.js), stable inside one topic.
+    try {
+      var IC = window.PDXIssueColors;
+      if (IC && typeof IC.sortByTopic === 'function') {
+        mappings = IC.sortByTopic(mappings, function (m) { return m.key; });
+        stances = IC.sortByTopic(stances, function (m) { return m.key; });
+      }
+    } catch (x) {}
     var auto = !!(e.tag && e.tag.source === 'auto');
     return mappings.length || stances.length ? { pid: String(pid), mappings: mappings, stances: stances, keys: keys, auto: auto } : null;
   }
@@ -145,6 +153,11 @@
     return st ? ' <span class="pdx-dk-st" data-pdx-dirkeys-check="' + st + '">' + STATUS[st] + '</span>' : '';
   }
 
+  // The topic colour of one key (issue-colors.js); '' where no core topic owns it.
+  function tintOf(key) {
+    try { return (window.PDXIssueColors && window.PDXIssueColors.tintAttr) ? window.PDXIssueColors.tintAttr(key) : ''; } catch (e) { return ''; }
+  }
+
   function mappingHtml(m, keys, auto) {
     var head = m.bill
       ? billHtml(m)
@@ -155,7 +168,7 @@
     var also = (m.also_found_in || []).map(sourceHtml).join('; ');
     return '<li data-pdx-dirkeys-mapping data-key="' + esc(m.key) + '" data-confidence="' + esc(m.confidence) + '">' +
       '<div class="pdx-dk-line">' + head +
-      ' <span class="pdx-dk-key">' + esc(keys[m.key].label) + '</span>' +
+      ' <span class="pdx-dk-key"' + tintOf(m.key) + '>' + esc(keys[m.key].label) + '</span>' +
       ' <span class="pdx-dk-conf" data-confidence="' + esc(m.confidence) + '">' + esc(CONF[m.confidence] || m.confidence) + '</span>' +
       statusHtml(m, auto) +
       '</div>' +
@@ -168,7 +181,7 @@
   function stanceHtml(s, keys, auto) {
     var srcs = (s.sources || []).map(sourceHtml).join('; ');
     return '<li data-pdx-dirkeys-stance data-key="' + esc(s.key) + '" data-position="' + esc(s.position) + '">' +
-      '<div class="pdx-dk-line"><span class="pdx-dk-keyname">' + esc(keys[s.key].label) + '</span>' +
+      '<div class="pdx-dk-line"><span class="pdx-dk-keyname"' + tintOf(s.key) + '>' + esc(keys[s.key].label) + '</span>' +
       ' <span class="pdx-dk-pos" data-position="' + esc(s.position) + '">' + esc(POSITION[s.position] || s.position) + '</span>' +
       ' <span class="pdx-dk-conf">Confidence ' + esc(Number(s.confidence).toFixed(2)) + '</span>' + statusHtml(s, auto) + '</div>' +
       '<div class="pdx-dk-t">' + esc(keys[s.key].pos) + '</div>' +
@@ -257,6 +270,8 @@
       '#pdx-dirkeys .pdx-dk-st{font-weight:400;font-size:0.72rem;color:#9fb4d4;}' +
       '#pdx-dirkeys .pdx-dk-sit{border-color:transparent;padding-left:0.2rem;color:#9fb4d4;}' +
       '#pdx-dirkeys .pdx-dk-key{background:rgba(96,165,250,0.1);}' +
+      '#pdx-dirkeys .pdx-dk-key[data-ic="on"]{background:var(--pdx-ic-wash);border-color:color-mix(in srgb,var(--pdx-ic) 52%,transparent);color:var(--pdx-ic-ink);}' +
+      '#pdx-dirkeys .pdx-dk-keyname[data-ic="on"]{color:var(--pdx-ic-ink);}' +
       '#pdx-dirkeys .pdx-dk-t{color:#c9d8f2;font-size:0.82rem;line-height:1.4;margin-top:0.2rem;}' +
       '#pdx-dirkeys .pdx-dk-note{font-weight:400;font-size:0.78rem;color:#9fb4d4;}' +
       '#pdx-dirkeys .pdx-dk-q{margin:0.35rem 0 0;padding:0.1rem 0 0.1rem 0.6rem;border-left:2px solid rgba(159,180,212,0.35);color:#dbe6f7;font-size:0.82rem;line-height:1.45;font-style:italic;overflow-wrap:anywhere;}' +

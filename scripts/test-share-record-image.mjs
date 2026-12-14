@@ -189,7 +189,7 @@ ok(plain.texts.some((t) => /Cut Income & Business Taxes/i.test(t)) && !plain.tex
 ok(plain.texts.includes("WHAT THEY DID") && plain.texts.some((t) => /Supports lower taxes/.test(t)) && !plain.texts.includes("THEIR WORDS"), "a paraphrase with no quote field is labeled WHAT THEY DID, not THEIR WORDS");
 const quoted = R.plan(R.normalize("stance", { topic: "Support for Israel", issueKey: "israel_support", issueStance: "support", quote: "Our support for Israel is unwavering, unbreakable, and unequivocal.", text: "Told the Senate floor that our support is unwavering.", source: { label: "barrasso.senate.gov", url: "https://www.barrasso.senate.gov/x" }, evidenceType: "own_words" }, "barrasso"), measure);
 ok(quoted.texts.includes("THEIR WORDS") && /Our support for Israel is unwavering, unbreakable, and unequivocal/.test(quoted.texts.join(" ")) && !quoted.texts.includes("WHAT THEY DID") && !quoted.texts.some((t) => /Told the Senate floor/.test(t)), "a sourced quote field is labeled THEIR WORDS and the quote is what is printed");
-ok(!full.texts.some((t) => /51\s*[–-]\s*50/.test(t)) && !em.texts.some((t) => /51\s*[–-]\s*50/.test(t)), "stance cards do not print the incorrect 51-50 Senate tally");
+ok(!full.texts.some((t) => /passed 50[–-]50 in the Senate/.test(t)) && !em.texts.some((t) => /passed 50[–-]50 in the Senate/.test(t)), "stance cards give the Senate result as 51-50 (congress.gov Record Vote 372), not a bare 50-50");
 
 function fontPx(font) {
   const m = /(\d+)px/.exec(font || "");
@@ -274,7 +274,7 @@ const chipXs = new Set(bc.ops.filter((o) => o.op === "pill" && o.h === 34).map((
 ok(chipXs.size === 1, "bill card: the chips are left-aligned on one x");
 ok(bc.texts.some((t) => /^\+\d+ more topics? at politidex\.fyi\/b\/119\/H\.R\. 1$/.test(t)), "bill card: leftover topics are counted on '+K more at politidex.fyi/b/119/H.R. 1'");
 ok(bc.texts.includes("TIMELINE: WHAT ENDS AND WHEN") && bc.ops.filter((o) => o.op === "arrow").length === 1 && bc.texts.includes("2036+") && bc.texts.includes("Tax rates and standard deduction") && bc.texts.some((t) => /^Tips, overtime, car-loan/.test(t)) && bc.texts.some((t) => /^Wind and solar credits/.test(t)) && bc.texts.some((t) => /^Defense and border money/.test(t)), "bill card: a compact timeline, one bar per time-limited part plus the open tax bar");
-ok(bc.texts.includes("HOW IT PASSED") && bc.texts.some((t) => /Passed 50–50\. The Vice President voted Yea to break the tie\./.test(t)) && bc.texts.some((t) => /Passed 218–214 on the final vote\./.test(t)) && bc.texts.includes("Jul 1, 2025") && bc.texts.includes("Jul 3, 2025") && !/51–50/.test(bt), "bill card: Senate 50–50 with the VP's Yea (roll 372) and House 218–214 (roll 190), dated; no 51–50");
+ok(bc.texts.includes("HOW IT PASSED") && bc.texts.some((t) => /Passed 51–50\. The Vice President voted Yea to break the 50–50 tie\./.test(t)) && bc.texts.some((t) => /Passed 218–214 on the final vote\./.test(t)) && bc.texts.includes("Jul 1, 2025") && bc.texts.includes("Jul 3, 2025") && /51–50/.test(bt), "bill card: Senate 51–50 with the VP's Yea (roll 372) and House 218–214 (roll 190), dated; no 51–50");
 ok(/govinfo\.gov/.test(bt) && /senate\.gov/.test(bt) && /clerk\.house\.gov/.test(bt) && /congress\.gov/.test(bt), "bill card: every source is written out (law text, CRS, Senate, House Clerk)");
 ok(bc.texts.includes("politidex.fyi/b/119/H.R. 1") && !bc.texts.some((t) => /%20/.test(t)) && !bc.texts.some((t) => /politidex\.fyi\/p\//.test(t)), "bill card: the footer is the bill's own existing page /b/119/H.R. 1, not a person's page");
 ok(/PDX_BILL_PAGES/.test(read("bill-pages.js")) && /"119\/H\.R\. 1": 1/.test(read("bill-pages.js")), "the footer address is an existing bill page (no new route)");
@@ -387,8 +387,10 @@ ok(["Reviews:", "Lawsuits:", "Data centers:", "Drilling:"].every((s) => baajaT.i
 ok(baajaPlan.texts.includes("2 YEARS") && baajaPlan.texts.includes("150 DAYS") && baajaPlan.texts.includes("FULL COST") && baajaPlan.texts.includes("UNDER 50%"), "BAAJA card: each shown row's key number is printed");
 ok(baajaPlan.texts.some((t) => /^\+\d+ more topics? at politidex\.fyi\/b\/119\/S\. 5653$/.test(t)), "BAAJA card: leftover topics are counted on '+K more at politidex.fyi/b/119/S. 5653'");
 ok(baajaPlan.texts.includes("TIMELINE: WHAT ENDS AND WHEN") && baajaPlan.texts.some((t) => /Permit-revocation limits/.test(t)) && baajaPlan.texts.some((t) => /Preservation Fund/.test(t)), "BAAJA card: a timeline of the time-limited authorizations and the open permit-revocation bar");
-ok(baajaPlan.texts.some((t) => /Agreed to 69–27/.test(t)) && baajaPlan.texts.some((t) => /Cloture invoked 65–31/.test(t)) && baajaPlan.texts.some((t) => /Still in committee/.test(t)) && baajaPlan.texts.some((t) => /no Senate passage vote/.test(t)), "BAAJA card: honest status — in committee, amendment agreed 69-27, cloture 65-31, no passage vote");
-ok(!/passed the Senate|became law|Public Law|voice vote/i.test(baajaT), "BAAJA card: does not treat the House voice vote on the tax-only vehicle, or a passage that has not happened, as a BAAJA passage");
+ok(baajaPlan.texts.some((t) => /Agreed to 69–27/.test(t)) && baajaPlan.texts.some((t) => /Senate passed it 62–33 \(Nov 19\)/.test(t)) && baajaPlan.texts.some((t) => /House agreed 249–176 \(Dec 1\)/.test(t)) && baajaPlan.texts.some((t) => /Signed Dec 3: Public Law 119-155/.test(baajaT.replace(/\s+/g, " "))) && /Still in committee as of Dec 8, 2026/.test(baajaT.replace(/\s+/g, " ")), "BAAJA card: current status — S. 5653 in committee, amendment agreed 69-27, H.R. 2347 passed Senate 62-33 and House 249-176, signed Dec 3 as Public Law 119-155");
+ok(!baajaPlan.texts.some((t) => /no Senate passage vote|Cloture invoked 65–31/.test(t)), "BAAJA card: the old 'no Senate passage vote' line is gone");
+ok(baajaData.outcomes.some((o) => o.label === "H.R. 2347" && o.date === "2026-12-03" && /congress\.gov\/bill\/119th-congress\/house-bill\/2347|Congress\.gov all-actions, H\.R\. 2347/.test(o.cite)), "BAAJA card: the H.R. 2347 status line is dated Dec 3, 2026 and cites Congress.gov");
+ok(!/voice vote/i.test(baajaT) && (baajaT.replace(/\s+/g, " ").match(/Public Law(?! 119-155)/gi) || []).length === 0 && /Public Law 119-155/.test(baajaT), "BAAJA card: does not treat the April 2026 House voice vote on the tax-only vehicle as a BAAJA passage; the only law named is Public Law 119-155");
 ok(/govinfo\.gov/.test(baajaT) && /senate\.gov/.test(baajaT) && /congress\.gov/.test(baajaT), "BAAJA card: sources are written out (introduced text, Senate rolls, congress.gov)");
 ok(baajaPlan.texts.includes("politidex.fyi/b/119/S. 5653") && !baajaPlan.texts.some((t) => /%20/.test(t)), "BAAJA card: the footer is the existing bill page /b/119/S. 5653");
 ok(/"119\/S\. 5653": 1/.test(read("bill-pages.js")), "the BAAJA footer address is an existing bill page (no new route)");
@@ -536,15 +538,71 @@ const PNG1 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ
   ok(hungShare === "sheet" && Date.now() - t0 < 1000, "offerBlob: a hanging native share opens the fallback sheet quickly");
   const sheet = kids.find((e) => e.id === "pdx-shr-sheet");
   ok(sheet && /Long-press the image to save it/.test(sheet.innerHTML), "offerBlob: the timeout message tells the reader to long-press or save the image");
+  ok(sheet && /Save image/.test(sheet.innerHTML) && /data-shr="save"/.test(sheet.innerHTML), "the fallback sheet still has a Save image button");
   kids.length = 0;
-  win.PDXShareLinks.native = () => Promise.resolve({ outcome: "shared" });
+  const payloads = [];
+  win.PDXShareLinks.native = (p) => { payloads.push(p); return Promise.resolve({ outcome: "shared" }); };
   const okShare = await R.offerBlob(tiny, taxRec);
   ok(okShare === "shared" && !kids.some((e) => e.id === "pdx-shr-sheet"), "offerBlob: a successful native share does not open the fallback sheet");
+  ok(payloads.length === 1 && payloads[0].files && payloads[0].files.length === 1 && !payloads[0].url && !payloads[0].text && !payloads[0].title,
+    "offerBlob: native share sends only the image file — the address is already on the card, and a url/text payload made Facebook drop the picture");
   win.document = prev.document; win.navigator = prev.navigator; win.URL = prev.URL;
   win.innerHeight = prev.innerHeight; win.getComputedStyle = prev.getComputedStyle; win.PDXShareLinks = prev.L;
 }
+// Save must work on Android Brave / in-app browsers, which ignore blob: downloads.
+{
+  const prev = { document: win.document, navigator: win.navigator, URL: win.URL, innerHeight: win.innerHeight, getComputedStyle: win.getComputedStyle, L: win.PDXShareLinks, FR: win.FileReader, open: win.open };
+  const kids = []; const clicks = []; const opened = []; let handler = null;
+  const imgEl = { src: "blob:test" }; const hintEl = { style: {}, textContent: "" };
+  win.innerHeight = 900;
+  win.getComputedStyle = () => ({ position: "static", display: "block", visibility: "visible", opacity: "1" });
+  win.URL = { createObjectURL: () => "blob:test", revokeObjectURL() {} };
+  win.FileReader = class { readAsDataURL() { this.result = PNG1; this.onload(); } };
+  win.open = () => { const w = { html: "", document: { write(h) { w.html += h; }, close() {} } }; opened.push(w); return w; };
+  win.PDXShareLinks = { blobOk: (b) => !!(b && b.size >= 64), native: () => Promise.resolve({ outcome: "unsupported" }), notice() {} };
+  const mkDoc = () => ({
+    hidden: false, visibilityState: "visible",
+    body: { appendChild(el) { kids.push(el); return el; }, getElementsByTagName: () => [] },
+    getElementById: (id) => kids.find((e) => e.id === id) || null,
+    createElement(tag) {
+      return { tag, style: {}, attrs: {}, id: "", _html: "", setAttribute(k, v) { this.attrs[k] = v; if (k === "id") this.id = v; }, getAttribute(k) { return this.attrs[k]; }, click() { clicks.push(this.href); },
+        addEventListener(t, f) { if (t === "click") handler = f; }, set innerHTML(v) { this._html = v; }, get innerHTML() { return this._html; },
+        querySelector(q) { return q === "img" ? imgEl : (/hint/.test(q) ? hintEl : null); } };
+    },
+    addEventListener() {}, removeEventListener() {}
+  });
+  const tiny = new Blob([new Uint8Array(80)], { type: "image/png" });
+  const rec = R.normalize("bill", Object.assign({}, hr1DataL, { lens: "taxes" }));
+  const tap = (act) => handler({ target: { closest: () => ({ getAttribute: () => act }) } });
+  for (const brave of [false, true]) {
+    kids.length = 0; clicks.length = 0; opened.length = 0; imgEl.src = "blob:test"; hintEl.style = {}; hintEl.textContent = "";
+    win.document = mkDoc(); win.navigator = brave ? { canShare: () => false, brave: { isBrave() {} } } : { canShare: () => false, userAgent: "Mozilla/5.0 (Linux; Android 14) Chrome/120 Mobile Safari/537.36" };
+    await R.offerBlob(tiny, rec);
+    const sheet = kids.find((e) => e.id === "pdx-shr-sheet");
+    ok(sheet && /Tip: press and hold the picture to save it\./.test(sheet.innerHTML), "sheet always shows the press-and-hold tip");
+    ok(imgEl.src === PNG1, "preview image is swapped to a data: URL so press-and-hold Download image works");
+    tap("save");
+    ok(clicks.length === 1 && clicks[0] === PNG1, "Save image downloads the data: URL, not the blob: URL");
+    ok(/Nothing downloaded\?/.test(hintEl.textContent) && hintEl.style.background, "after Save the hint is highlighted");
+    ok(brave ? (opened.length === 1 && opened[0].html.includes(PNG1) && /Download image/.test(opened[0].html)) : opened.length === 0,
+      brave ? "Brave: Save also opens the picture on its own page" : "other browsers: Save does not open an extra tab");
+  }
+  ok(R._needsTabFallback() === true, "needsTabFallback is true for Brave");
+  win.navigator = { userAgent: "Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 Instagram 300" };
+  ok(R._needsTabFallback() === true, "needsTabFallback is true for in-app browsers");
+  win.navigator = { userAgent: "Mozilla/5.0 (Linux; Android 14) Chrome/120 Mobile Safari/537.36" };
+  ok(R._needsTabFallback() === false, "needsTabFallback is false for plain Chrome");
+  win.document = prev.document; win.navigator = prev.navigator; win.URL = prev.URL; win.innerHeight = prev.innerHeight; win.getComputedStyle = prev.getComputedStyle; win.PDXShareLinks = prev.L; win.FileReader = prev.FR; win.open = prev.open;
+  const pc = read("profile-card.js");
+  ok(/data-act="open"/.test(pc) && /Press and hold the picture/.test(pc), "profile share menu offers an Open image button for press-and-hold saving");
+}
 ok(typeof R.offerBlob === "function" && /timeoutMs\('toBlob'/.test(read("share-record-image.js")) && /timeoutMs\('share'/.test(read("share-record-image.js")) && /timeoutMs\('watchdog'/.test(read("share-record-image.js")), "toBlob, native share, and the share() watchdog all have timeouts");
 ok(/n\.textContent = c\.note/.test(read("share-record-image.js")) && /Making image/.test(read("share-record-image.js")), "the bill picker still resets the Making image label when share settles");
+const sri = read("share-record-image.js");
+ok(/native\(\{ files: \[file\] \}\)/.test(sri) && /native\(\{ files: \[f\] \}\)/.test(sri) && !/native\(\{ files: \[[^\]]+\], title:/.test(sri),
+  "both native share call sites send only the file, with no title, text, or url");
+ok(pv.texts.some((t) => /politidex\.fyi\/p\//.test(t)) && stp.texts.some((t) => /politidex\.fyi\/p\//.test(t)) && bc.texts.some((t) => /politidex\.fyi\/b\//.test(t)),
+  "vote, stance and bill cards all print a politidex.fyi address on the image, so the share can drop the url without losing the way back");
 
 if (failures.length) { console.error("✗ share record image:\n  " + failures.join("\n  ")); process.exit(1); }
 console.log(`✓ share record image: all ${passed} assertions passed`);

@@ -547,6 +547,13 @@
     for (var i = 0; i < al.length; i++) if (topicMatches(al[i], q)) return true;
     var ts = measureTextsOf(lf.pid, lf.key);
     for (var j = 0; j < ts.length; j++) if (topicMatches(ts[j], q)) return true;
+    // The stance's own wording and topic name: the search the old stated-positions
+    // list carried, read from the one stance index (word-action.js).
+    try {
+      var W = window.PDXWordAction;
+      var sx = (W && typeof W.stanceFindText === 'function') ? W.stanceFindText(lf.pid, lf.key) : '';
+      if (sx && topicMatches(sx, q)) return true;
+    } catch (eS) {}
     for (var sk in FIND_SUBJECTS) {
       if (!Object.prototype.hasOwnProperty.call(FIND_SUBJECTS, sk) || sk === lf.key) continue;
       var sw = subjectWords(sk), hit = false;
@@ -1080,10 +1087,8 @@
     if (rc && rc.why && rc.why.note) s += rc.why.note + ' ';
     if (lf.cue && lf.said.stated && rc && rc.onRecord) s += lf.cue.label + ' — ' + lf.cue.note + ' ';
     if (lf.patternOnly) s += PATTERN_ONLY_NOTE + ' ';
-    // The vehicle, in full, after the record it qualifies — a screen reader that
-    // heard "Thin opposes, 3 on file" and nothing else has been told the same
-    // half-truth the printed tag exists to end.
-    if (lf.vehicle) s += lf.vehicle.line + '. ';
+    // The package tag and its spoken sentence are no longer printed on the profile page
+    // (owner's call, Dec 2026). lf.vehicle is still read; only the display came off.
     return s + 'Opens the issue dossier.';
   }
 
@@ -1207,8 +1212,6 @@
             (lf.cue ? '<span class="pdxtree-cue c-' + escAttr(lf.cue.key) + '">' +
                         esc(lf.cue.label) + '</span>' : '') +
             (lf.patternOnly ? '<span class="pdxtree-tag">' + esc(PATTERN_ONLY_TAG) + '</span>' : '') +
-            (lf.vehicle ? '<span class="pdxtree-veh" title="' + escAttr(lf.vehicle.note) + '">' +
-                            '\uD83D\uDE82 ' + esc(VEHICLE_TAG) + '</span>' : '') +
           '</span>' +
           '<span class="pdxtree-go" aria-hidden="true">›</span>' +
         '</button>' +
@@ -1285,12 +1288,45 @@
   // tier word, no direction of the branch's own — see wall 2. The summary is built
   // from the leaves this branch actually holds under the active filter, so a closed
   // header and its open panel can never disagree.
+  // ── THE STATED SPLIT ON THE FACE ──────────────────────────────────────────
+  // How the stated positions under this branch split — Support / Oppose / Mixed —
+  // as the same green / red / grey chips the stated list wore (it is folded into
+  // this tree now; the colours are the same tokens, kept in stance-tree.css). A count of leaves with a stated position, by the side they
+  // state; nothing averaged, no percentage, no verdict. A leaf with no stated
+  // position adds to none of the three.
+  function sideTally(list) {
+    var t = { support: 0, oppose: 0, mixed: 0 };
+    (list || []).forEach(function (lf) {
+      if (!lf || !lf.said || !lf.said.stated) return;
+      if (lf.said.key === 'support') t.support++;
+      else if (lf.said.key === 'oppose') t.oppose++;
+      else if (lf.said.key === 'mixed') t.mixed++;
+    });
+    return t;
+  }
+  function sideText(t) {
+    var bits = [];
+    if (t.support) bits.push(t.support + ' support');
+    if (t.oppose) bits.push(t.oppose + ' oppose');
+    if (t.mixed) bits.push(t.mixed + ' mixed');
+    return bits.join(' \u00b7 ');
+  }
+  function sideChipsHtml(t) {
+    // Always all three, in one order, zeros included (muted) so nothing is in doubt.
+    function chip(side, n, word) {
+      return '<span class="pdxtree-sidechip is-' + side + (n ? '' : ' is-zero') + '">' + esc(n + ' ' + word) + '</span>';
+    }
+    return '<span class="pdxtree-bside" data-pdxtree-bside="1">' +
+      chip('support', t.support, 'Support') + chip('oppose', t.oppose, 'Oppose') + chip('mixed', t.mixed, 'Mixed') + '</span>';
+  }
   function bsumHtml(g) {
-    var sm = g.summary || summaryOf(g.leaves);
-    if (!sm.bits.length) return '';
-    return '<span class="pdxtree-bsum">' + sm.bits.slice(0, SUMMARY_MAX).map(function (b, i) {
-      return '<span class="pdxtree-bsumbit b-' + escAttr(b.key) + (i ? ' is-extra' : '') + '">' +
-        esc(b.label) + '</span>';
+    var leaves = g.leaves || [];
+    var counts = {};
+    leaves.forEach(function (lf) { if (lf && lf.band) counts[lf.band] = (counts[lf.band] || 0) + 1; });
+    // Every band, in band order, zeros included.
+    return '<span class="pdxtree-bsum">' + sideChipsHtml(sideTally(leaves)) + BANDS.map(function (b, i) {
+      var n = counts[b] || 0;
+      return '<span class="pdxtree-bsumbit b-' + escAttr(b) + (n ? '' : ' is-zero') + '">' + esc(n + ' ' + BAND_WORD[b]) + '</span>';
     }).join('') + '</span>';
   }
   // ── THE FAMILY SCORE, INSIDE AN OPEN BRANCH ONLY ──────────────────────────
@@ -1324,7 +1360,8 @@
     // The whole sentence, on the face's own title: the visible bits are capped at
     // three so the header stays scannable, and nothing is only in the markup a
     // phone hides.
-    var ttl = g.label + ' \u00b7 ' + n + (sm.text ? ' \u00b7 ' + sm.text : '');
+    var sideTxt = sideText(sideTally(g.leaves));
+    var ttl = g.label + ' \u00b7 ' + n + (sideTxt ? ' \u00b7 ' + sideTxt : '') + (sm.text ? ' \u00b7 ' + sm.text : '');
     return '<div class="pdxtree-branch' + (g.skin.on ? ' pdxtree-ic' : '') + '"' +
         ' style="' + escAttr(g.skin.style) + '"' +
         ' data-pdxtree-branch="' + escAttr(g.key) + '"' +
@@ -1483,6 +1520,14 @@
   // is applied ONCE, here, to the leaf list, and everything below it (branches,
   // counts on the faces, summaries, the mode, the default-open branch) describes
   // that visible set. Nothing on this path reads or recomputes a score.
+  // The waiting-on-a-record line and word-only note from the retired
+  // "Stated positions on file" list (word-action.js owns the words).
+  function statedNoteBlock(pid) {
+    try {
+      var W = window.PDXWordAction;
+      return (W && typeof W.statedNoteHtml === 'function') ? (W.statedNoteHtml(pid) || '') : '';
+    } catch (e) { return ''; }
+  }
   function treeHtml(pid, opts) {
     opts = opts || {};
     var all = leaves(pid);
@@ -1558,6 +1603,7 @@
     // repaint that removed the rows it was disclosing.
     return head + body +
       '<p class="pdxtree-note">' + esc(TREE_NOTE) + '</p>' +
+      statedNoteBlock(pid) +
       (anyOnly ? '<p class="pdxtree-note pdxtree-note-only"><span class="pdxtree-tag">' +
         esc(PATTERN_ONLY_TAG) + '</span> ' + esc(PATTERN_ONLY_NOTE) + '</p>' : '') +
       (anyBase ? '<p class="pdxtree-note pdxtree-note-only"><span class="pdxtree-tag">' +
@@ -1634,6 +1680,7 @@
     }
     try { setTimeout(function () { bindHost(host, pid); }, 0); } catch (e) {}
     return '<span id="pdxsec-stancetree" class="pdx-nav-anchor" aria-hidden="true"></span>' +
+      '<span id="pdxsec-stated" class="pdx-nav-anchor" aria-hidden="true"></span>' +
       '<span id="pdxsec-glance" class="pdx-nav-anchor" aria-hidden="true"></span>' +
       '<span id="pdxsec-stances" class="pdx-nav-anchor" aria-hidden="true"></span>' +
       '<section class="modal-block pdxtree-sec" data-pdxtree-host="' + escAttr(host) + '">' +

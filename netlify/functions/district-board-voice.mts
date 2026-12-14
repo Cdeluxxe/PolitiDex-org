@@ -169,19 +169,20 @@ const deps = {
     return Number(row?.n) || 0;
   },
 
-  async insertPost(v: { seatKey: string; issueKey: string | null; holderPid?: string; body: string; authorHash: string; capSince?: Date }) {
-    // THE CAPPED WRITE IS ONE STATEMENT: it inserts only if this author has no
-    // post on this seat since the month began, so two racing requests cannot both
-    // land. Null when the cap refused it.
+  async insertPost(v: { seatKey: string; issueKey: string | null; holderPid?: string; body: string; authorHash: string; capSince?: Date; capLimit?: number }) {
+    // THE CAPPED WRITE IS ONE STATEMENT: it inserts only if this author has
+    // fewer than capLimit posts on this seat since the day began, so two racing
+    // requests cannot both land over the cap. Null when the cap refused it.
     if (v.capSince) {
       const since = v.capSince.toISOString();
+      const limit = Math.max(0, Math.floor(Number(v.capLimit) || 1));
       const res = (await db.execute(sql`
         insert into voice_takes (seat_key, issue_key, holder_pid, body, author_hash)
         select ${v.seatKey}, ${v.issueKey}, ${v.holderPid ?? null}, ${v.body}, ${v.authorHash}
-         where not exists (
-           select 1 from voice_takes
+         where (
+           select count(*) from voice_takes
             where seat_key = ${v.seatKey} and author_hash = ${v.authorHash}
-              and created_at >= ${since}::timestamptz)
+              and created_at >= ${since}::timestamptz) < ${limit}::int
         returning id, issue_key as "issueKey", holder_pid as "holderPid", body, created_at as "createdAt"
       `)) as any;
       return (Array.isArray(res) ? res[0] : res?.rows?.[0]) || null;

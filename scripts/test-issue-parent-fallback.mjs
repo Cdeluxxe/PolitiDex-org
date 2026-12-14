@@ -39,7 +39,7 @@ const EXPECT = {
   kids_online_safety: "tech_balance", taiwan_support: "china_policy", tiktok_ban: "china_policy",
   nato_commitment: "foreign_balance", daca_dreamers: "immigration_reform", asylum_rules: "border_security",
   h1b_visas: "immig_legal", proof_of_citizenship: "election_integrity", mail_voting: "voting_access",
-  ev_mandates: "climate_action", death_penalty: "tough_on_crime", trans_athletes: "lgbtq_rights",
+  ev_mandates: "climate_action", nuclear_waste_storage: "nuclear_power", death_penalty: "tough_on_crime", trans_athletes: "lgbtq_rights",
   // more keys pass, batch 2
   child_tax_credit: "family_support", snap_benefits: "gov_services", postal_service: "gov_services",
   antitrust_big_tech: "econ_corp_account", insulin_costs: "healthcare_costs", opioid_crisis: "health_mental",
@@ -52,6 +52,12 @@ const EXPECT = {
   e_verify: "border_security", bail_reform: "justice_reform", civil_asset_forfeiture: "justice_reform",
   private_prisons: "justice_reform", lobbying_revolving_door: "gov_transparency", pardon_power: "checks_balances",
   school_library_books: "edu_parental", foreign_farmland_ownership: "china_policy",
+  // tagger batch 9
+  doge: "gov_waste",
+  tribal_water_rights: "tribal_consultation",
+  offshore_drilling: "lands_energy", ai_content_labels: "tech_balance", building_appliance_efficiency: "climate_action",
+  // key sweep batch 1
+  dc_home_rule: "dc_statehood", pesticide_rules: "public_health_vs_chemical_liability", farm_programs: "rural_ag", food_safety: "food_drug_safety",
 };
 const parents = Object.keys(W.ISSUE_MAP).filter((k) => W.ISSUE_MAP[k].parent);
 eq(parents.sort().join(","), Object.keys(EXPECT).sort().join(","), "exactly the reviewed pairs declare a parent");

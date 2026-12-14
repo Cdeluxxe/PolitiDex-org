@@ -65,6 +65,7 @@
 
 import { RULES_VERSION, scoreAllTopics } from "./stance-score-core.mjs";
 import { scoreRecordCandidates, lockerRawFor } from "./video-transcripts.mjs";
+import { questionDowngrade } from "./evidence-statement.mjs";
 import { lockerKey, lockerDecision, buildLockerItem, storedStrength, reviewFor, withRescore, ownEvidenceRows, collapseRestatedItems, regradeStatedPosition } from "./evidence-locker-core.mjs";
 import { itemOwnership, OWNERSHIP_VERSION } from "./page-ownership.mjs";
 import { readLockerDocs, mapLimit } from "./locker-read.mjs";
@@ -113,7 +114,8 @@ export function rescoreItem(doc, raw, { gt = null, scored = new Map(), at = new 
   const pt = pageTopicOf(doc);
   let cands = scored.get(pt);
   if (!cands) { cands = scoreAllTopics({ ...raw, topic: pt }); scored.set(pt, cands); }
-  const c = cands.find((x) => x.topic === doc.topic);
+  const found = cands.find((x) => x.topic === doc.topic);
+  const c = found ? questionDowngrade(found, raw) : found;
   const from = { position: doc.position, strength: storedStrength(doc), confidence: doc.confidence ?? null, rules_version: doc.rules_version ?? null };
   if (!c) return { action: "retire", reason: doc.page_topic ? `the ${doc.page_topic} page no longer reads a position on ${doc.topic} (cross-topic rules)` : "the page no longer yields a candidate on its topic", changed: true, from, to: null };
   const d = lockerDecision(c, raw, gt);
@@ -141,6 +143,7 @@ export function rescoreVideoItem(doc, raw, { gt = null, scored = new Map(), at =
   const from = { position: doc.position, strength: storedStrength(doc), confidence: doc.confidence ?? null, rules_version: doc.rules_version ?? null };
   if (!hit) return { action: "retire", reason: doc.page_topic ? `the ${doc.page_topic} video no longer reads a position on ${doc.topic} (cross-topic rules)` : "the video no longer yields a candidate on its topic", changed: true, from, to: null };
   const forLocker = lockerRawFor(hit.candidate, hit.raw);
+  hit.candidate = questionDowngrade(hit.candidate, forLocker);
   const d = lockerDecision(hit.candidate, forLocker, gt);
   if (!d.write) return { action: "retire", reason: `today's read is not admissible: ${d.reason}`, changed: true, from, to: { position: hit.candidate.position, confidence: hit.candidate.confidence } };
   const item = withRescore(buildLockerItem(hit.candidate, forLocker, d.strength), doc, at);

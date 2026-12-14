@@ -203,7 +203,7 @@ const PEOPLE = [
       "tenure and record; his forward-looking pledges are marked pending until acted on." },
     promises: [
       { title: 'Support a strong farm safety net and the next Farm Bill', verdict: 'pending', issueKey: 'rural_ag',
-        detail: 'The most senior Republican on the Agriculture Committee and author of the 2014 Farm Bill, he campaigns on commodity programs, crop insurance, and conservation for Oklahoma farmers.', sources: ['https://lucas.house.gov/'] },
+        detail: 'A senior member of the Agriculture Committee and author of the 2014 Farm Bill, he campaigns on commodity programs, crop insurance, and conservation for Oklahoma farmers.', sources: ['https://lucas.house.gov/'] },
       { title: 'Advance agricultural research and biotechnology', verdict: 'pending', issueKey: 'tech_innovation',
         detail: 'Chairs the Agriculture Subcommittee on Conservation, Research, and Biotechnology and a former Science Committee chairman who backs federal research investment.', sources: ['https://lucas.house.gov/posts/lucas-to-chair-conservation-subcommittee'] },
       { title: 'Defend rural water and conservation programs', verdict: 'pending', issueKey: 'water',
@@ -247,7 +247,7 @@ const PEOPLE = [
       { title: 'Expand affordable housing', verdict: 'pending', issueKey: 'housing_support',
         detail: 'Campaigns on increasing the supply of affordable housing across the rural district.', sources: ['https://www.ballotready.org/people/suzie-byrd'] },
       { title: 'Increase government accountability and bipartisanship', verdict: 'pending', issueKey: 'gov_transparency',
-        detail: 'Frames a "Purple Campaign" centered on working across the aisle and increasing government accountability.', sources: ['https://nondoc.com/2026/06/01/cheat-sheet-democrats-go-head-to-head-in-2nd-3rd-4th-congressional-district-primaries/'] },
+        detail: 'Frames a "Purple Campaign" centered on working with colleagues of every view and increasing government accountability.', sources: ['https://nondoc.com/2026/06/01/cheat-sheet-democrats-go-head-to-head-in-2nd-3rd-4th-congressional-district-primaries/'] },
     ],
     positions: [
       { topic: 'Health Care', icon: '🏥', pos: 'support', issueKey: 'healthcare', issueStance: 'support',

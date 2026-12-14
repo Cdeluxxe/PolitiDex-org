@@ -1553,9 +1553,17 @@
   // Mirrors the Alignment Tool's warm queue: debounced, one attempt per member,
   // and fires a 'pdx-consistency-warm' event so any surface can re-render.
   var _tried = {}, _queue = [], _timer = null;
+  // QUEUE CAP. A surface that renders a card per politician (the /tracker browse
+  // grid is 9,051 of them) used to queue every one of them at load, and the queue
+  // drained as fast as the answers came back — including instant 429s. The queue
+  // now holds a bounded number of pending members. A pid that does not fit is NOT
+  // marked tried, so the next read that asks for it (a card scrolling into view
+  // asks again) queues it once there is room. Nothing is dropped for good.
+  var WARM_QUEUE_CAP = 120;
   function queueWarm(pid) {
     if (!pid || _tried[pid]) return;
     if (!(window.PDXVotingRecord && typeof window.PDXVotingRecord.fetchMember === 'function')) return;
+    if (_queue.length >= WARM_QUEUE_CAP) return;
     _tried[pid] = true; _queue.push(pid);
     if (!_timer) _timer = setTimeout(flushWarm, 150);
   }
@@ -1612,8 +1620,61 @@
   // record, still bumps the derivation epoch, and every surface upgrades then.
   var WARM_DEADLINE_MS = 9000;
   var _inFlight = 0;
+  // RATE-LIMIT BACKOFF. voting-record.js stamps PDXVotingRecord._rateLimitedUntil
+  // (epoch ms) when the member endpoint answers 429, from Retry-After when the
+  // response carries it. While that moment is in the future nothing new is sent;
+  // the pump sleeps until it passes, then carries on with the same queue.
+  var _backoffTimer = null;
+  var WARM_RETRY_MAX = 2;
+  var _retries = {};
+  function rateLimitedFor() {
+    var until = 0;
+    try { until = (window.PDXVotingRecord && window.PDXVotingRecord._rateLimitedUntil) || 0; } catch (e) { until = 0; }
+    var wait = until - Date.now();
+    return wait > 0 ? wait : 0;
+  }
   function pump() {
+    var wait = rateLimitedFor();
+    if (wait > 0 && _queue.length) {
+      if (!_backoffTimer) _backoffTimer = setTimeout(function () { _backoffTimer = null; pump(); }, wait + 50);
+      return;
+    }
     while (_inFlight < WARM_CONCURRENCY && _queue.length) warmOne(_queue.shift());
+  }
+
+  // COALESCED ARRIVALS. Each answer used to dispatch its own 'pdx-consistency-warm'
+  // the moment it landed, so a burst of results woke every listener once per
+  // result inside the same stretch of the page. Announcements now wait for the
+  // next animation frame and go out together, a few per frame, one event per
+  // member (listeners match on detail.pid, so the per-member shape is kept).
+  var _evPending = {}, _evOrder = [], _evRaf = null;
+  var WARM_EVENTS_PER_FRAME = 6;
+  function announceWarm(detail) {
+    var key = String(detail.pid);
+    if (_evPending[key]) {
+      // Same member twice in one window (a timeout and a late answer): the answer
+      // that carries a record wins over the failure.
+      if (_evPending[key].failed && !detail.failed) _evPending[key] = detail;
+      return;
+    }
+    _evPending[key] = detail; _evOrder.push(key);
+    if (_evRaf === null) scheduleAnnounce();
+  }
+  function scheduleAnnounce() {
+    var run = function () {
+      _evRaf = null;
+      var n = 0;
+      while (_evOrder.length && n < WARM_EVENTS_PER_FRAME) {
+        var k = _evOrder.shift(), d = _evPending[k];
+        delete _evPending[k];
+        n++;
+        try { window.dispatchEvent(new CustomEvent('pdx-consistency-warm', { detail: d })); } catch (e) {}
+      }
+      if (_evOrder.length) scheduleAnnounce();
+    };
+    try {
+      _evRaf = (typeof requestAnimationFrame === 'function') ? requestAnimationFrame(run) : setTimeout(run, 16);
+    } catch (e) { _evRaf = setTimeout(run, 16); }
   }
   function warmOne(pid) {
     _inFlight++;
@@ -1640,11 +1701,7 @@
         // there is nothing to show for this member. `timedOut` is carried for any
         // surface that wants to distinguish "came back empty" from "never came
         // back" — nothing needs to, and nothing should treat it as a finding.
-        try {
-          window.dispatchEvent(new CustomEvent('pdx-consistency-warm', {
-            detail: { pid: pid, failed: true, timedOut: true }
-          }));
-        } catch (e) {}
+        announceWarm({ pid: pid, failed: true, timedOut: true });
       }, WARM_DEADLINE_MS);
     } catch (e) { deadline = null; }
     try {
@@ -1653,21 +1710,25 @@
         if (data && data.items && data.items.length && typeof window.PDXVotingRecord.noteMember === 'function') {
           window.PDXVotingRecord.noteMember(pid, data.items);
         }
+        // A 429 is not an answer: put the member back (a couple of times at most)
+        // and let the backoff in pump() hold the queue until the limit lifts.
+        if (!(data && data.items) && rateLimitedFor() > 0 && (_retries[pid] || 0) < WARM_RETRY_MAX && !late) {
+          _retries[pid] = (_retries[pid] || 0) + 1;
+          _queue.unshift(pid);
+          done(); _settled[String(pid)] = false;
+          return;
+        }
         done();
         // A response that beat the deadline announces itself as an arrival; one
         // that lost to it still announces, so a surface that fell back to an
         // honest empty state picks the real record up on this pass.
-        try {
-          window.dispatchEvent(new CustomEvent('pdx-consistency-warm', {
-            detail: { pid: pid, late: late || undefined }
-          }));
-        } catch (e) {}
+        announceWarm({ pid: pid, late: late || undefined });
       }).catch(function () {
         // A failed fetch is still an answer. It used to announce nothing, so every
         // surface waiting on this member stayed in its loading state until a
         // grace-period sweep gave up on it.
         done();
-        try { window.dispatchEvent(new CustomEvent('pdx-consistency-warm', { detail: { pid: pid, failed: true } })); } catch (e) {}
+        announceWarm({ pid: pid, failed: true });
       });
     } catch (e) { done(); }
   }
@@ -2605,6 +2666,8 @@
       '.pdxlg-fold-h td{font-family:system-ui,sans-serif;}' +
       '.pdxlg-fold-sum{color:#e8eefc;font-size:0.73rem;line-height:1.4;}' +
       '.pdxlg-fold-mix{color:#c6d4ec;font-weight:500;}' +
+      '.pdxlg-fold-ln{display:block;overflow-wrap:anywhere;}' +
+      '.pdxlg-once{font-size:0.68rem;color:#8fa2c0;line-height:1.4;margin:0.1rem 0 0.2rem;}' +
       '.pdxlg-fold:not([data-pdxlg-fold-open]) tr:not(.pdxlg-fold-h){display:none;}' +
       '.pdxlg-fold[data-pdxlg-fold-open] tr.pdxlg-fold-h{border-bottom:1px solid rgba(159,219,255,0.18);}' +
       '.pdxlg-fold-tog{font:inherit;font-size:0.66rem;color:#9fdbff;background:transparent;border:none;cursor:pointer;' +
@@ -3555,8 +3618,8 @@
     ensureStyles();
     bindGateway();
     opts = opts || {};
-    return '<section class="pdxc-gate" data-pdxc-gate-pid="' + esc(pid) + '" aria-label="Promise Tracker">' +
-        '<div class="pdxc-gate-h"><span aria-hidden="true">📋</span> Promise Tracker</div>' +
+    return '<section class="pdxc-gate" data-pdxc-gate-pid="' + esc(pid) + '" aria-label="Promises">' +
+        '<div class="pdxc-gate-h"><span aria-hidden="true">📋</span> Promises</div>' +
         // Terms live in this line, not inside the two cards below: each card is a
         // <button>, and a definition button nested inside it would be invalid
         // markup and would swallow the card's own tap.
@@ -3564,7 +3627,7 @@
           '<b>🏛️ ' + LT('officialrecord', 'Official Record') + '</b> is the formal test: ' +
           (execEligible(pid) ? 'the laws they signed or vetoed and the orders they issued.' : 'the votes and official acts.') + ' ' +
           '<b>🧾 ' + LT('saydo', 'Say-vs-Do') + '</b> is the broader public picture, held as context rather than counted. ' +
-          'Discrete promises are tracked on their own, as the top tier of that read.</div>' +
+          'Discrete promises are tracked on their own and count the same as every other item in that read.</div>' +
         '<div class="pdxc-gate-cards">' + _gateCard('official', pid) + _gateCard('saydo', pid) + '</div>' +
         '<div class="pdxc-gate-actions">' +
           '<button type="button" class="pdxc-gate-method" data-pdxc-method aria-label="How we score this — methodology">ⓘ How we score this</button>' +
@@ -3914,9 +3977,13 @@
         if (_gapOpen && String(_gapOpen.pid) === String(pid) && gb && !gb.hidden) {
           var gbody = gb.querySelector && gb.querySelector('.pdxgap-body');
           if (gbody) {
-            var warmHtml = _gapViewHtml(_gapOpen.pid, _gapOpen.key);
-            gbody.innerHTML = warmHtml;
-            _xlAfterPaint(gb, _gapOpen.pid, _gapOpen.key, warmHtml);
+            var warmHtml = _gapKeepQp(gbody.__pdxgapHtml, _gapViewHtml(_gapOpen.pid, _gapOpen.key));
+            // A repaint that comes back empty must not wipe a sheet that is already showing.
+            if (warmHtml) {
+              gbody.innerHTML = warmHtml;
+              gbody.__pdxgapHtml = warmHtml;
+              _xlAfterPaint(gb, _gapOpen.pid, _gapOpen.key, warmHtml);
+            }
           }
         }
       } catch (eDos) {}
@@ -6437,7 +6504,7 @@
 
     var bodyParts = catKeys.map(function (ck) {
       var grp = byCat[ck];
-      var rows = grp.items.map(function (s) {
+      var rowArr = grp.items.map(function (s) {
         var v = s.ov.verdict;
         var pct = (typeof s.ov.score === 'number') ? '<span class="pdxor-pct" style="color:' + v.color + '">' + s.ov.score + '%</span>' : '';
         // Depth/composition of the record behind that %, immediately after it.
@@ -6466,7 +6533,6 @@
                 _orRecordChipHtml(s.ov) + pct + comp +
                 _orOneMeasureChip(pid, s.key, s.ov) +
                 _orOmniChip(pid, s.key) +
-                _orVehChip(pid, s.key) +
                 '<span class="pdxor-caret" aria-hidden="true">▾</span>' +
               '</div>' +
               _orProofHtml(pid, s.key, s.ov, inline) +
@@ -6479,8 +6545,9 @@
               '<div class="pdxor-share">' + _rcShareHtml(pid, s.key) + '</div>' +
             '</div>' +
           '</details>';
-      }).join('');
-      return '<div class="pdxor-cat"><div class="pdxor-cat-h">' + esc(grp.label) + '</div>' + rows + '</div>';
+      });
+      grp.rowArr = rowArr;
+      return '<div class="pdxor-cat"><div class="pdxor-cat-h">' + esc(grp.label) + '</div>' + rowArr.join('') + '</div>';
     });
 
     // The ranking put the sharpest tested issue first, and the category that owns it
@@ -6492,6 +6559,18 @@
     var lead = bodyParts.length ? bodyParts[0] : '';
     var restHtml = bodyParts.slice(1).join('');
     var leadCount = (byCat[catKeys[0]] && byCat[catKeys[0]].items.length) || 0;
+    // THE OPEN PART IS SHORT. A deep member's leading category alone could run to a
+    // dozen issue rows before the lid. Only the first OR_LEAD_MAX rows stay open; the
+    // rest of that category moves under the same lid, under its own heading, in the
+    // same ranked order. Display only: no row is dropped, re-ranked or re-scored.
+    var OR_LEAD_MAX = 5;
+    var leadGrp = byCat[catKeys[0]];
+    if (leadGrp && leadGrp.rowArr && leadGrp.rowArr.length > OR_LEAD_MAX) {
+      var catHead = '<div class="pdxor-cat-h">' + esc(leadGrp.label) + '</div>';
+      lead = '<div class="pdxor-cat">' + catHead + leadGrp.rowArr.slice(0, OR_LEAD_MAX).join('') + '</div>';
+      restHtml = '<div class="pdxor-cat">' + catHead + leadGrp.rowArr.slice(OR_LEAD_MAX).join('') + '</div>' + restHtml;
+      leadCount = OR_LEAD_MAX;
+    }
     var restCount = scored.length - leadCount;
     var body = lead;
     if (restHtml) {
@@ -8335,7 +8414,7 @@
       : '';
     var tLead = _stLeadHtml(r, res);
     return (tLead ? '<div class="pdxst-leadwrap">' + tLead + '</div>' : '') +
-      _stVehHtml(r) +
+      // The dossier package line (pdxst-veh) is no longer printed (owner's call, Dec 2026).
       '<div class="pdxst-result pdxst-r-' + res.cls + (tLead ? ' pdxst-r-demoted' : '') +
         '" title="' + escAttr(tip) + '" aria-label="' + escAttr(tip) + '">' +
         lane +
@@ -10323,6 +10402,10 @@
   function _menuContextHtml(pid, issueKey, opts) {
     var c = _menuContext(pid, issueKey, opts);
     if (!c) return '';
+    // The package wording ("Only tested as a provision inside larger packages", and
+    // "Rode inside a package") is no longer printed (owner's call, Dec 2026). The
+    // procedural-gate wording and the read itself are unchanged.
+    if (c.state === 'provision_only' || c.state === 'provision_mostly') return '';
     var o = opts || {};
     var body = (c.facts ? c.facts + ' ' : '') + c.note;
     if (o.mode === 'flat') {
@@ -10411,7 +10494,7 @@
   var _VRU_NAME_CAP = 3;
   // The tail sentence, and the reason it is not optional: a bare "7 of 31" is a
   // statistic, and a statistic with no frame is read as a mark out of ten.
-  var _VRU_WALL = 'This describes how the record travelled, not how good it is. ' +
+  var _VRU_WALL = 'This describes how the record traveled, not how good it is. ' +
     'The votes are real, they are counted in full above, and each of these issues ' +
     'carries the same note on its own row. Which measures carry which policy is ' +
     'set by what reaches the floor, not by the member.';
@@ -11584,10 +11667,6 @@
         '</button>' +
         '<span class="pdxfpi-chips">' + chip + says + '</span>' +
         (meta ? '<span class="pdxfpi-meta">' + esc(meta) + '</span>' : '') +
-        (veh
-          ? '<span class="pdxfpi-veh" title="' + escAttr(_vehNote(x.vehicle)) + '">' +
-              '<b aria-hidden="true">\uD83D\uDE82</b> ' + esc(veh) + '</span>'
-          : '') +
       '</div>';
   }
   // A ROW WITH A RECORD AND NO VERB FOR IT. The executive lane is the population
@@ -12657,7 +12736,7 @@
         (alignedRows.length === 1 ? '' : 's') + ' where both records agree" defer-->' +
         '<div class="pdxdv-rows">' + alignedRows.join('') + '</div><!--PDXSP:/lid-->';
     }
-    var covDv = '<div class="pdxcov" title="Only issues with a real score on BOTH sides can be compared head-to-head. The rest are one-sided so far and are summarised below.">' +
+    var covDv = '<div class="pdxcov" title="Only issues with a real score on BOTH sides can be compared head-to-head. The rest are one-sided so far and are summarized below.">' +
       '📊 Comparable on <b>' + d.both.length + '</b> of ~' + (d.both.length + d.oneSide) + ' issue' + ((d.both.length + d.oneSide) === 1 ? '' : 's') + ' with a score on either side.</div>';
     var note = d.oneSide > 0
       ? '<div class="pdxdv-note">➕ ' + d.oneSide + ' more issue' + (d.oneSide === 1 ? '' : 's') + ' ' + (d.oneSide === 1 ? 'has' : 'have') + ' a score on only one side — kept in their own feeds, not compared here.</div>'
@@ -12705,6 +12784,16 @@
     var photo = '';
     try { if (typeof window._getPhotoUrl === 'function') photo = window._getPhotoUrl(pid) || ''; } catch (e) {}
     if (!photo && p && p.photo) photo = String(p.photo);
+    // THE PHOTO MAY LIVE ON THE OTHER ROW. window.PROFILES[pid] can exist with no photo
+    // (the lazy profile row) while the bundled roster row carries one, and _getPhotoUrl is
+    // not loaded on /p/ pages. Without these fallbacks the first paint showed the face and
+    // the repaint after PROFILES filled in swapped it for initials. Display only.
+    if (!photo) {
+      try { var _cmpRow = window.CMP_DATA && window.CMP_DATA[pid]; if (_cmpRow && _cmpRow.photo) photo = String(_cmpRow.photo); } catch (e) {}
+    }
+    if (!photo) {
+      try { var _bp = window.BROWSE_PHOTOS || (typeof BROWSE_PHOTOS !== 'undefined' ? BROWSE_PHOTOS : null); if (_bp && _bp[pid]) photo = String(_bp[pid]); } catch (e) {}
+    }
     photo = String(photo || '').trim();
     return {
       name: String(name),
@@ -12757,13 +12846,21 @@
   // entirely rather than guessed — a cold arrival is better served by three true
   // facts than by four with one invented.
   function _gapSubHtml(id) {
-    var bits = [];
-    if (id.office) bits.push(esc(id.office));
-    if (id.district) bits.push(esc(id.district));
-    if (id.state) bits.push(esc(id.state));
-    var party = id.party
-      ? '<span class="pdxgap-party" style="--c:' + _gapPartyColor(id.party) + '">' + esc(id.party) + '</span>'
-      : '';
+    var bits = [], said = '';
+    // A piece already named by an earlier piece is not printed again: "U.S. Senator —
+    // Georgia · Georgia — U.S. Senate · Georgia" said the state three times.
+    var _add = function (v, firstSeg) {
+      v = String(v || '').trim();
+      if (!v) return;
+      var probe = String(firstSeg ? v.split(/\s+[—–-]\s+|\s+·\s+/)[0] : v).toLowerCase();
+      if (probe && said.toLowerCase().indexOf(probe) >= 0) return;
+      bits.push(esc(v)); said += ' ' + v;
+    };
+    _add(id.office, false);
+    _add(id.district, true);
+    _add(id.state, false);
+    // No party chip (site rule); id.party stays in the data.
+    var party = '';
     if (!bits.length && !party) return '';
     return '<div class="pdxgap-who-sub">' +
       (bits.length ? '<span>' + bits.join(' · ') + '</span>' : '') + party + '</div>';
@@ -13038,7 +13135,7 @@
     },
     'H.R. 1319|117|econ_workers': {
       did: 'Extended the pandemic unemployment compensation programs — the federal weekly supplement, Pandemic Unemployment Assistance and Pandemic Emergency Unemployment Compensation — through September 2021, and exempted a portion of 2020 unemployment benefits from income tax.',
-      why: 'Both provisions put money in the hands of people who had lost work, which is what this chip measures, so a yea counts as support here. Narrow link: one title of a $1.9 trillion relief act, extending programmes already running rather than changing anything about wages, bargaining or job protection.'
+      why: 'Both provisions put money in the hands of people who had lost work, which is what this chip measures, so a yea counts as support here. Narrow link: one title of a $1.9 trillion relief act, extending programs already running rather than changing anything about wages, bargaining or job protection.'
     },
     'H.R. 1319|117|national_debt': {
       did: 'Roughly $1.9 trillion of pandemic relief, moved through budget reconciliation as emergency spending with no offsetting revenue or cuts.',
@@ -13063,7 +13160,7 @@
       why: 'Those three raise revenue against the act’s spending, so a yea counts as support here — the opposite reading from the unoffset packages elsewhere on this list. Narrow link, weighted 45: the act’s net fiscal effect is contested and only that subtitle is read here.'
     },
     'H.R. 3684|117|infrastructure': {
-      did: 'The Infrastructure Investment and Jobs Act authorised and appropriated funds for roads and bridges, rail, transit, ports, airports, the electric grid, drinking water and wastewater systems, and broadband. Division A is the surface transportation reauthorisation.',
+      did: 'The Infrastructure Investment and Jobs Act authorized and appropriated funds for roads and bridges, rail, transit, ports, airports, the electric grid, drinking water and wastewater systems, and broadband. Division A is the surface transportation reauthorization.',
       why: 'Funding the physical networks is the whole subject of the act and of this chip, so a yea counts as support.'
     },
     'H.R. 3684|117|national_debt': {
@@ -13077,41 +13174,41 @@
       why: 'This chip measures how long a federal review takes before a project can proceed, and every one of those changes shortens it — so a yea counts as support.'
     },
     'H.R. 3746|118|energy_production': {
-      did: 'Sec. 324 ratified every existing federal authorisation for the Mountain Valley Pipeline, directed the issuance of any that remained, and removed them from judicial review.',
+      did: 'Sec. 324 ratified every existing federal authorization for the Mountain Valley Pipeline, directed the issuance of any that remained, and removed them from judicial review.',
       why: 'Clearing a named pipeline to be built is a vote for production on this chip. The confound is real and on the face: Sec. 324 is one section of a debt-limit deal, so a nay may be about the spending caps, the IRS rescission or the SNAP work requirements rather than about the pipeline.'
     },
 
     // ── CHIPS, 117th ───────────────────────────────────────────────────────────
     'H.R. 4346|117|tech_innovation': {
-      did: 'The CHIPS and Science Act: Division A created the CHIPS for America Fund and its financial assistance for semiconductor fabrication, assembly, testing and packaging, and Division B authorised research and innovation programs across NSF, NIST, DOE and NASA.',
+      did: 'The CHIPS and Science Act: Division A created the CHIPS for America Fund and its financial assistance for semiconductor fabrication, assembly, testing and packaging, and Division B authorized research and innovation programs across NSF, NIST, DOE and NASA.',
       why: 'Paying to build domestic chip capacity and to fund the federal science agencies is the act’s named subject and this chip’s, so a yea counts as support.'
     },
     'H.R. 4346|117|national_debt': {
       did: 'The CHIPS funds were appropriated as new spending without offsetting revenue or cuts.',
-      why: 'A yea increases federal borrowing, which this chip counts against. Narrow link, named rather than smoothed: the deficit effect is a by-product of the semiconductor programme rather than its purpose, and the act changes no fiscal rule.'
+      why: 'A yea increases federal borrowing, which this chip counts against. Narrow link, named rather than smoothed: the deficit effect is a by-product of the semiconductor program rather than its purpose, and the act changes no fiscal rule.'
     },
 
-    // ── Two defence authorisations, two congresses ─────────────────────────────
+    // ── Two defense authorizations, two congresses ─────────────────────────────
     'H.R. 2670|118|strong_defense': {
-      did: 'The annual defence authorisation for fiscal year 2024: the topline, and the procurement, research, operation and maintenance, military personnel, military construction and Department of Energy national-security programs under it.',
-      why: 'Authorising and equipping the armed forces for the year is what this chip measures, so a yea counts as support.'
+      did: 'The annual defense authorization for fiscal year 2024: the topline, and the procurement, research, operation and maintenance, military personnel, military construction and Department of Energy national-security programs under it.',
+      why: 'Authorizing and equipping the armed forces for the year is what this chip measures, so a yea counts as support.'
     },
     'H.R. 2670|118|privacy_rights': {
       did: 'Section 7902 of the enacted act extended Title VII of the Foreign Intelligence Surveillance Act — the authority section 702 collection against targets outside the United States runs under — through April 19, 2024.',
-      why: 'Extending warrantless collection cuts against this chip, so a yea counts against it. The confound is on the face: this is one section of a whole defence authorisation, which is why it is weighted as a provision-level slice and not as the bill’s headline.'
+      why: 'Extending warrantless collection cuts against this chip, so a yea counts against it. The confound is on the face: this is one section of a whole defense authorization, which is why it is weighted as a provision-level slice and not as the bill’s headline.'
     },
     'S. 1071|119|strong_defense': {
-      did: 'The annual defence authorisation for fiscal year 2026: Divisions A through H authorise Department of Defense activities, military construction, Department of Energy national security programs, personnel strengths, and the Intelligence Authorization Act for the same year.',
-      why: 'Authorising and equipping the armed forces for the year is what this chip measures, so a yea counts as support. The confound is on the face: the enacted text folds in fourteen separately titled Acts, several unrelated to defence posture, which is why the mapping is weighted 80 rather than 100.'
+      did: 'The annual defense authorization for fiscal year 2026: Divisions A through H authorize Department of Defense activities, military construction, Department of Energy national security programs, personnel strengths, and the Intelligence Authorization Act for the same year.',
+      why: 'Authorizing and equipping the armed forces for the year is what this chip measures, so a yea counts as support. The confound is on the face: the enacted text folds in fourteen separately titled Acts, several unrelated to defense posture, which is why the mapping is weighted 80 rather than 100.'
     },
     'S. 1071|119|israel_support': {
       did: 'Title XII, Subtitle D — headed "Matters Relating to Israel" — extended anti-tunnel and counter-unmanned-systems cooperation and required a report on joint exercises, and Sec. 1657 made available up to $60,000,000 for Iron Dome components, $40,000,000 for David’s Sling and $100,000,000 for Arrow 3, each through co-production in the United States.',
-      why: 'Money and joint programs for Israeli missile defence are what this chip measures, so a yea enacts them. The confound: that subtitle is a small share of an eight-division omnibus, so a nay may be about the rest of the bill — which is why the mapping is weighted 35.'
+      why: 'Money and joint programs for Israeli missile defense are what this chip measures, so a yea enacts them. The confound: that subtitle is a small share of an eight-division omnibus, so a nay may be about the rest of the bill — which is why the mapping is weighted 35.'
     },
 
     // ── Firearms, 117th: one yea, two chips, opposite directions ───────────────
     'S. 2938|117|gun_safety': {
-      did: 'Required an enhanced background check review for buyers aged 18 to 20, created federal straw purchasing and firearms trafficking offences, and extended the domestic violence possession prohibitor to dating partners. It also funded state crisis intervention programmes.',
+      did: 'Required an enhanced background check review for buyers aged 18 to 20, created federal straw purchasing and firearms trafficking offences, and extended the domestic violence possession prohibitor to dating partners. It also funded state crisis intervention programs.',
       why: 'Each of those narrows who may acquire or keep a firearm, which is what this chip measures, so a yea counts as support.'
     },
     'S. 2938|117|gun_rights': {
@@ -13121,11 +13218,11 @@
 
     // ── Surveillance, 118th ────────────────────────────────────────────────────
     'H.R. 7888|118|privacy_rights': {
-      did: 'Reauthorised Title VII of the Foreign Intelligence Surveillance Act, including section 702, for two years and widened the definition of an electronic communications service provider. The same act repealed "abouts" collection authority, required FBI supervisory and attorney approval for U.S.-person queries, and added penalties and 180-day Justice Department audits.',
+      did: 'Reauthorized Title VII of the Foreign Intelligence Surveillance Act, including section 702, for two years and widened the definition of an electronic communications service provider. The same act repealed "abouts" collection authority, required FBI supervisory and attorney approval for U.S.-person queries, and added penalties and 180-day Justice Department audits.',
       why: 'The net effect is an extension of warrantless collection, so a yea counts against this chip. The countervailing reforms in the second sentence are why the mapping is held at 85 rather than 100 — calling this one unmixed would misstate the text.'
     },
     'H.R. 7888|118|congress_oversight': {
-      did: 'Revoked the FBI’s statutory reporting exemption and added mandatory annual and quarterly reports to the intelligence and judiciary committees, required a Justice Department Inspector General report on querying practices, and required the Director of National Intelligence to notify the intelligence committees within seven days of any significant unauthorised disclosure of section 702 information.',
+      did: 'Revoked the FBI’s statutory reporting exemption and added mandatory annual and quarterly reports to the intelligence and judiciary committees, required a Justice Department Inspector General report on querying practices, and required the Director of National Intelligence to notify the intelligence committees within seven days of any significant unauthorized disclosure of section 702 information.',
       why: 'Every one of those creates a reporting duty running to Congress where none existed, and nothing in the act reduces one, so a yea counts as support on this chip. Weighted 45 because the act’s operative purpose is the two-year section 702 extension, not the oversight machinery built around it.'
     },
 
@@ -13135,7 +13232,7 @@
       why: 'Federal recognition and interstate recognition of same-sex marriage are what this chip measures, so a yea counts as support. No religious-liberty contradiction is scored against the same vote, because the enacted text expressly states it does not affect religious liberties and does not require a religious organisation to serve a marriage.'
     },
     'H.R. 8404|117|states_federal_power': {
-      did: 'Barred anyone acting under colour of state law from refusing to honour another state’s marriage record, or from denying a right that arises from such a marriage, enforceable by the Attorney General and by the couple themselves.',
+      did: 'Barred anyone acting under color of state law from refusing to honor another state’s marriage record, or from denying a right that arises from such a marriage, enforceable by the Attorney General and by the couple themselves.',
       why: 'That rule replaces a state’s own recognition law with a federal one, so on the preemption question a yea counts against state authority. This row is coded on preemption alone — the merits of the marriage question are the LGBTQ rights row on the same vote.',
       more: 'The provision is section 4 of the act, which adds a new 28 U.S.C. 1738C. The private right of action runs to the person harmed by the refusal, alongside the Attorney General’s.'
     },
@@ -13162,7 +13259,7 @@
     'H.R. 8595|119|voter_id': {
       did: 'Sec. 103 of the same Division B adds a new section 303A to the Help America Vote Act: an election official may not hand an in-person voter a federal ballot without a valid physical photo identification, and a mail voter must enclose a copy of one, or the last four digits of a Social Security number with an affidavit.',
       why: 'This chip tracks identity documents demanded of the voter, and this is the first instrument in the record to demand one at the casting step rather than at registration — so a yea counts as support.',
-      more: 'Section 303A(c) fixes what counts: a state driver’s licence or motor-vehicle identification card bearing a photo and an expiration date, a United States passport, a military identification, or a Tribal photo identification with an expiration date. Section 303A(d) requires every state to notify a registrant of the requirement when they apply, and online registration systems to do so before the application is completed.'
+      more: 'Section 303A(c) fixes what counts: a state driver’s license or motor-vehicle identification card bearing a photo and an expiration date, a United States passport, a military identification, or a Tribal photo identification with an expiration date. Section 303A(d) requires every state to notify a registrant of the requirement when they apply, and online registration systems to do so before the application is completed.'
     },
     'H.R. 8595|119|voting_access': {
       did: 'Both steps of casting a federal ballot are gated by Division B: documentary proof of citizenship before a state may put an applicant on the roll under Sec. 102, and photo identification before an official may issue or count a ballot under Sec. 103.',
@@ -13195,7 +13292,7 @@
     // ── S. 1071 · 119th Congress ──
     'S. 1071|119|immig_fentanyl': {
       did: 'A subtitle inside the FY2026 defense authorization — the BUST Fentanyl Act — extended the Fentanyl Sanctions Act, added fentanyl trafficking to the annual international narcotics-control report, and ordered a study of trafficking originating in China.',
-      why: 'This chip tracks measures aimed at the fentanyl supply, and a yea enacts new sanctions authority and reporting directed at traffickers. Narrow link: one named subtitle inside a defence omnibus, working through sanctions and reporting rather than a change to enforcement on the ground.'
+      why: 'This chip tracks measures aimed at the fentanyl supply, and a yea enacts new sanctions authority and reporting directed at traffickers. Narrow link: one named subtitle inside a defense omnibus, working through sanctions and reporting rather than a change to enforcement on the ground.'
     },
     'S. 1071|119|guard_authority': {
       did: 'One section of the FY2026 defense authorization let the governor of a state that has declared a disaster emergency order that state’s full-time National Guard members onto state disaster-response duty.',
@@ -13225,16 +13322,16 @@
     // ── H.R. 8800 · 119th Congress ──
     'H.R. 8800|119|strong_defense': {
       did: 'The FY2027 defense authorization: procurement including aircraft and ships, active-duty and reserve strength levels, military pay and health care, and the Energy Department’s nuclear-security programs. Passed the House 216-212 and was not enacted.',
-      why: 'Authorising what the armed forces may buy and field is this chip’s core question, so a yea authorises them. The same bill also carried unrelated social-policy riders, so passage is not a pure defence-posture signal.'
+      why: 'Authorizing what the armed forces may buy and field is this chip’s core question, so a yea authorizes them. The same bill also carried unrelated social-policy riders, so passage is not a pure defense-posture signal.'
     },
     'H.R. 8800|119|israel_support': {
       did: 'A subtitle headed "Matters relating to Israel" extended the U.S. war reserve stockpile there, anti-tunnel cooperation and joint work against drones, and set up a U.S.–Israel defense technology initiative.',
-      why: 'This chip tracks U.S. security cooperation with Israel and a yea enacts all four. Narrow link: one subtitle inside a defence authorisation, not the bill’s purpose.'
+      why: 'This chip tracks U.S. security cooperation with Israel and a yea enacts all four. Narrow link: one subtitle inside a defense authorization, not the bill’s purpose.'
     },
     // ── H.R. 8595 · 119th Congress ──
     'H.R. 8595|119|strong_defense': {
       did: 'Made the FY2027 appropriations for national security and State Department programs — the money behind those accounts for the year.',
-      why: 'This chip measures whether security programs get funded, and a yea funds them. Supporting link: an appropriations bill for State and related programs decides amounts, not defence posture.'
+      why: 'This chip measures whether security programs get funded, and a yea funds them. Supporting link: an appropriations bill for State and related programs decides amounts, not defense posture.'
     },
     'H.R. 8595|119|israel_support': {
       did: 'Directed not less than $3.3 billion in Foreign Military Financing grants to Israel alone and barred moving the U.S. embassy out of Jerusalem, while cutting off funds to UNRWA and to the U.N. human-rights bodies investigating Israel.',
@@ -13245,7 +13342,7 @@
       why: 'Restricting federal money for abortion is what this chip reads as a pro-life provision, so a yea keeps that restriction in force. Narrow link, recorded neutrally: a long-standing rider carried forward, not a new position taken on this vote.'
     },
     'H.R. 8595|119|gov_services': {
-      did: 'A full-year appropriations act funding the State Department, international organisations and commissions, related programs and independent agencies through FY2027.',
+      did: 'A full-year appropriations act funding the State Department, international organizations and commissions, related programs and independent agencies through FY2027.',
       why: 'Keeping federal operations and programs funded is what this chip measures, and a yea is the appropriation that does it.'
     },
     // ── H.R. 7008 · 119th Congress ──
@@ -13315,13 +13412,13 @@
     },
     // ── H.R. 7888 · 118th Congress ──
     'H.R. 7888|118|strong_defense': {
-      did: 'Reauthorised section 702 of the Foreign Intelligence Surveillance Act for two years — the warrantless collection of foreign targets’ communications — while repealing "abouts" collection and adding FBI approval requirements, penalties and audits for U.S.-person queries.',
+      did: 'Reauthorized section 702 of the Foreign Intelligence Surveillance Act for two years — the warrantless collection of foreign targets’ communications — while repealing "abouts" collection and adding FBI approval requirements, penalties and audits for U.S.-person queries.',
       why: 'This chip counts votes that sustain the tools the national-security agencies rely on, and a yea keeps a core collection authority alive. Supporting link: it is an intelligence authority, not a force-structure or funding vote — and the same bill is read on the privacy chip from the other side.'
     },
     // ── H.R. 5009 · 118th Congress ──
     'H.R. 5009|118|strong_defense': {
       did: 'The FY2025 defense authorization: Pentagon programs and military construction, Energy Department nuclear-security programs, and a servicemember quality-of-life title covering pay, housing, health care and family support.',
-      why: 'Authorising what the armed forces may field and what they pay their people is this chip’s core question, so a yea is a vote for it.'
+      why: 'Authorizing what the armed forces may field and what they pay their people is this chip’s core question, so a yea is a vote for it.'
     },
     'H.R. 5009|118|lgbtq_rights': {
       did: 'Barred TRICARE from covering treatment for gender dysphoria that could result in sterilisation for a military dependent under 18.',
@@ -13330,7 +13427,7 @@
     // ── H.R. 2670 · 118th Congress ──
     'H.R. 2670|118|israel_support': {
       did: 'A subtitle headed "Matters Relating to Israel" ran eight sections — anti-tunnel and counter-drone cooperation, directed-energy work, aerial refuelling assistance and tanker transfer rules — and a further section made up to $200 million available for co-production of Iron Dome, David’s Sling and Arrow 3 components in the United States.',
-      why: 'Joint weapons programs and security aid are what this chip reads, and a yea enacts all of them. Narrow link: it is one subtitle inside a defence authorisation — the widest of the three NDAAs on file, but still not the bill’s purpose.'
+      why: 'Joint weapons programs and security aid are what this chip reads, and a yea enacts all of them. Narrow link: it is one subtitle inside a defense authorization — the widest of the three NDAAs on file, but still not the bill’s purpose.'
     },
     // ── H.R. 3746 · 118th Congress ──
     'H.R. 3746|118|gov_services': {
@@ -13353,7 +13450,7 @@
     // ── H.R. 4346 · 117th Congress ──
     'H.R. 4346|117|strong_defense': {
       did: 'Set up the CHIPS for America Defense Fund for the national microelectronics research network, and an International Technology Security and Innovation Fund aimed at securing semiconductor supply chains.',
-      why: 'Supply of the chips defence systems are built from is what those two funds address, so a yea backs it. Narrow link: this is an industrial-policy act, and the defence funds are two of its four.'
+      why: 'Supply of the chips defense systems are built from is what those two funds address, so a yea backs it. Narrow link: this is an industrial-policy act, and the defense funds are two of its four.'
     },
     'H.R. 4346|117|econ_growth': {
       did: 'Expanded federal financial assistance for building and equipping semiconductor plants in the United States, including a dedicated program for mature technology nodes.',
@@ -13384,15 +13481,15 @@
     // ── S. 1605 · 117th Congress ──
     'S. 1605|117|strong_defense': {
       did: 'The FY2022 defense authorization: personnel end strengths, procurement, military construction, Energy Department nuclear-security programs and intelligence activities.',
-      why: 'Authorising what the armed forces may field is this chip’s core question, so a yea is a vote for it.'
+      why: 'Authorizing what the armed forces may field is this chip’s core question, so a yea is a vote for it.'
     },
     'S. 1605|117|israel_support': {
       did: 'Made up to $200 million available for U.S. co-production of Iron Dome, David’s Sling and Arrow 3 components, set up a joint U.S.–Israel cybersecurity grant program at Homeland Security, and created the Cyprus–Greece–Israel–U.S. interparliamentary group.',
-      why: 'Missile-defence co-production and joint security programs are what this chip reads, and a yea funds and continues them. Narrow link: the same act also carries a State Department authorisation and a division of unrelated matters.'
+      why: 'Missile-defense co-production and joint security programs are what this chip reads, and a yea funds and continues them. Narrow link: the same act also carries a State Department authorization and a division of unrelated matters.'
     },
     'S. 1605|117|immig_fentanyl': {
       did: 'One section — the Blocking Deadly Fentanyl Imports Act — added synthetic-opioid source countries to the narcotics "majors list" and required the annual narcotics report to name the biggest fentanyl source countries and say how far each is cooperating.',
-      why: 'This chip tracks pressure on the fentanyl supply, and a yea enacts a listing authority and a reporting duty aimed at it. Narrow link: one section working through a designation and a report, inside a defence authorisation.'
+      why: 'This chip tracks pressure on the fentanyl supply, and a yea enacts a listing authority and a reporting duty aimed at it. Narrow link: one section working through a designation and a report, inside a defense authorization.'
     },
     // ── H.R. 3076 · 117th Congress ──
     'H.R. 3076|117|gov_transparency': {
@@ -13418,7 +13515,7 @@
       why: 'Paying to cut emissions and clean up pollution is what this chip measures, so a yea counts as support. Narrow link: these are components of an infrastructure package rather than its organising purpose.'
     },
     'H.R. 3684|117|transit': {
-      did: 'Reauthorised the federal public transportation programs and funded passenger and freight rail, including the largest single investment in Amtrak since it was created.',
+      did: 'Reauthorized the federal public transportation programs and funded passenger and freight rail, including the largest single investment in Amtrak since it was created.',
       why: 'Whether buses and trains get federal money is this chip’s question, and a yea provides it.'
     },
     'H.R. 3684|117|broadband': {
@@ -13504,12 +13601,12 @@
     },
     // ── H.R. 8034 · 118th Congress ──
     'H.R. 8034|118|strong_defense': {
-      did: 'Appropriated roughly $7.8 billion to U.S. accounts rather than to Israel: replacing defence articles drawn from American stocks, Army ammunition procurement, Defense Production Act purchases, and U.S. force protection and operations in the Central Command region.',
+      did: 'Appropriated roughly $7.8 billion to U.S. accounts rather than to Israel: replacing defense articles drawn from American stocks, Army ammunition procurement, Defense Production Act purchases, and U.S. force protection and operations in the Central Command region.',
       why: 'Refilling American stocks and funding American forces is what this chip measures, so a yea counts as support. Supporting link: about $7.8 billion of a $26.4 billion act, with the aid itself read on the Israel chip.'
     },
     'H.R. 8034|118|israel_support': {
       did: 'A $26.4 billion emergency supplemental: Iron Dome and David’s Sling, Iron Beam procurement, Foreign Military Financing for Israel, replacement of U.S. articles already transferred, and humanitarian assistance for Gaza. Enacted as a division of Public Law 118-50.',
-      why: 'This is the most direct enacted test of the issue in this record — the 58 nays declined to fund Israel’s defence on a bill that asked nothing else of them — so a yea funds it.'
+      why: 'This is the most direct enacted test of the issue in this record — the 58 nays declined to fund Israel’s defense on a bill that asked nothing else of them — so a yea funds it.'
     },
     'H.R. 8034|118|america_first_fp': {
       did: 'Appropriated about $9.2 billion of foreign assistance that is not aid to Israel: international disaster assistance and migration and refugee assistance for humanitarian needs, narcotics enforcement in the Middle East, and the Sinai peacekeeping mission — all designated emergency spending and unoffset.',
@@ -13517,7 +13614,7 @@
     },
     // ── H.R. 8035 · 118th Congress ──
     'H.R. 8035|118|foreign_balance': {
-      did: 'A FY2024 emergency supplemental for Ukraine: Defense Department accounts, the Ukraine Security Assistance Initiative, replacement of defence articles already transferred, and State and USAID programs in the region.',
+      did: 'A FY2024 emergency supplemental for Ukraine: Defense Department accounts, the Ukraine Security Assistance Initiative, replacement of defense articles already transferred, and State and USAID programs in the region.',
       why: 'Sustaining an alliance commitment under fire is what this chip measures, so a yea funds it. It passed the House 311-112 and reached law only as a division of the combined package.'
     },
     'H.R. 8035|118|america_first_fp': {
@@ -13526,12 +13623,12 @@
     },
     'H.R. 8035|118|restraint': {
       did: 'Funded current U.S. military operations in the region and sustained American military support to an active war.',
-      why: 'This chip measures whether the United States steps back from military engagement, and the appropriation sustains one — so a yea counts against restraint. Supporting link: the bill funds an ally’s defence rather than committing U.S. forces to combat.'
+      why: 'This chip measures whether the United States steps back from military engagement, and the appropriation sustains one — so a yea counts against restraint. Supporting link: the bill funds an ally’s defense rather than committing U.S. forces to combat.'
     },
     // ── H.R. 7217 · 118th Congress ──
     'H.R. 7217|118|strong_defense': {
-      did: 'Appropriated across the U.S. military accounts — personnel, operations and maintenance, procurement, research, and revolving funds — to replace defence articles drawn from Pentagon stocks and sustain American forces in the region.',
-      why: 'Funding and refilling the U.S. force is this chip’s question, so a yea counts as support. Supporting link: the defence title is the bulk of the $17.6 billion bill, and the aid itself is read on the Israel chip.'
+      did: 'Appropriated across the U.S. military accounts — personnel, operations and maintenance, procurement, research, and revolving funds — to replace defense articles drawn from Pentagon stocks and sustain American forces in the region.',
+      why: 'Funding and refilling the U.S. force is this chip’s question, so a yea counts as support. Supporting link: the defense title is the bulk of the $17.6 billion bill, and the aid itself is read on the Israel chip.'
     },
     'H.R. 7217|118|israel_support': {
       did: 'A $17.6 billion emergency supplemental for Israel and for U.S. Central Command operations, with no offset, offered as a standalone alternative to the combined Ukraine–Israel–Indo-Pacific package. It was brought up under suspension and failed 250-180, short of two-thirds.',
@@ -13539,7 +13636,7 @@
     },
     // ── H.R. 6126 · 118th Congress ──
     'H.R. 6126|118|israel_support': {
-      did: 'A $14.3 billion emergency supplemental for Israel: cooperative missile-defence programs, Foreign Military Financing, and replacement of U.S. defence articles transferred after October 7.',
+      did: 'A $14.3 billion emergency supplemental for Israel: cooperative missile-defense programs, Foreign Military Financing, and replacement of U.S. defense articles transferred after October 7.',
       why: 'A yea appropriates the aid, which is this chip’s subject.'
     },
     'H.R. 6126|118|cut_spending': {
@@ -13567,11 +13664,11 @@
     // ── H.R. 7148 · 119th Congress ──
     'H.R. 7148|119|strong_defense': {
       did: 'Carried the whole FY2026 Department of Defense appropriation as Division A — the act’s largest division by dollars — including $1 billion in Defense-Wide operation and maintenance for the Taiwan Security Cooperation Initiative.',
-      why: 'A yea enacts those defence levels and a nay blocks the package carrying them, which is what this chip reads.'
+      why: 'A yea enacts those defense levels and a nay blocks the package carrying them, which is what this chip reads.'
     },
     'H.R. 7148|119|israel_support': {
-      did: 'Appropriated $500 million for Israeli cooperative missile-defence programs — Iron Dome, Short-Range Ballistic Missile Defense, Arrow 3 and the Arrow System Improvement Program — and directed not less than $3.3 billion in Foreign Military Financing grants for Israel, to be disbursed within 30 days of enactment.',
-      why: 'Funding Israel’s defence is this chip’s subject, so a yea funds it. Supporting link: those lines sit inside a five-bill consolidated appropriations act whose controlling subject is federal spending.'
+      did: 'Appropriated $500 million for Israeli cooperative missile-defense programs — Iron Dome, Short-Range Ballistic Missile Defense, Arrow 3 and the Arrow System Improvement Program — and directed not less than $3.3 billion in Foreign Military Financing grants for Israel, to be disbursed within 30 days of enactment.',
+      why: 'Funding Israel’s defense is this chip’s subject, so a yea funds it. Supporting link: those lines sit inside a five-bill consolidated appropriations act whose controlling subject is federal spending.'
     },
     'H.R. 7148|119|health_rural': {
       did: 'Extended the rural and safety-net health authorities that were about to lapse: eliminated the scheduled Medicaid disproportionate share hospital cuts, continued the low-volume hospital adjustment and the Medicare-Dependent Hospital program, extended ground ambulance add-on payments and telehealth flexibilities, and funded community health centers and the National Health Service Corps.',
@@ -13592,7 +13689,7 @@
     // ── H.Con.Res. 113 · 119th Congress ──
     'H.Con.Res. 113|119|national_debt': {
       did: 'Adopted the FY2027 congressional budget blueprint and instructed four House committees to report reconciliation legislation increasing the deficit over FY2027-FY2036 by up to stated amounts — $60 billion for Armed Services, $13 billion for Intelligence, $12 billion for Agriculture, and a further amount for House Administration.',
-      why: 'This chip measures the deficit, and the resolution’s own reconciliation instructions authorise increases to it, so a yea is coded against the chip. A budget resolution is not presented to the President and appropriates nothing; it sets the levels that later appropriations and reconciliation bills are enforced against.'
+      why: 'This chip measures the deficit, and the resolution’s own reconciliation instructions authorize increases to it, so a yea is coded against the chip. A budget resolution is not presented to the President and appropriates nothing; it sets the levels that later appropriations and reconciliation bills are enforced against.'
     },
     // ── H.R. 6644 · 119th Congress ──
     'H.R. 6644|119|housing_build': {
@@ -13610,7 +13707,7 @@
     },
     // ── H.Con.Res. 89 · 119th Congress ──
     'H.Con.Res. 89|119|restraint': {
-      did: 'Directed the President under the War Powers Resolution to remove U.S. Armed Forces from hostilities against Iran unless Congress declares war or specifically authorises force — while expressly preserving self-defence, a defensive presence in the region, and intelligence collection and sharing.',
+      did: 'Directed the President under the War Powers Resolution to remove U.S. Armed Forces from hostilities against Iran unless Congress declares war or specifically authorizes force — while expressly preserving self-defense, a defensive presence in the region, and intelligence collection and sharing.',
       why: 'Ending U.S. participation in an undeclared conflict is exactly what this chip measures, so a yea is a vote for restraint. The House agreed to it 214-208 and it went to the Senate Foreign Relations Committee; a concurrent resolution is not presented to the President.'
     },
     // ── H.Con.Res. 108 · 119th Congress ──
@@ -13651,13 +13748,13 @@
     },
     // ── H.R. 7776 · 117th Congress ──
     'H.R. 7776|117|strong_defense': {
-      did: 'Carried the FY2023 National Defense Authorization Act: end strengths for the Armed Forces and authorisations for procurement, operation and maintenance, military personnel and other defense programs.',
-      why: 'Authorising the force is this chip’s subject, so the enacted content is read as support. Identity note: the roll call attached to this vehicle is the earlier suspension vote on the rivers-and-harbors bill whose text the NDAA later replaced, so the mapping is read off the enacted content and no House margin is claimed for it.'
+      did: 'Carried the FY2023 National Defense Authorization Act: end strengths for the Armed Forces and authorizations for procurement, operation and maintenance, military personnel and other defense programs.',
+      why: 'Authorizing the force is this chip’s subject, so the enacted content is read as support. Identity note: the roll call attached to this vehicle is the earlier suspension vote on the rivers-and-harbors bill whose text the NDAA later replaced, so the mapping is read off the enacted content and no House margin is claimed for it.'
     },
     // ── S. 2296 · 119th Congress ──
     'S. 2296|119|israel_support': {
       did: 'Extended U.S.-Israel anti-tunnel cooperation through 2028 and raised its annual ceiling from $50 million to $80 million, extended counter-drone cooperation from $55 million to $75 million, and made up to $60 million of Missile Defense Agency procurement available for Iron Dome co-production in the United States and $40 million for David’s Sling.',
-      why: 'Keeping joint missile-defence and tunnel-detection work funded is this chip’s subject, so a yea enacts it. Narrow link: two sections in one subtitle plus one missile-defence section inside a ten-division authorization.'
+      why: 'Keeping joint missile-defense and tunnel-detection work funded is this chip’s subject, so a yea enacts it. Narrow link: two sections in one subtitle plus one missile-defense section inside a ten-division authorization.'
     },
     'S. 2296|119|immig_fentanyl': {
       did: 'Carried the BUST FENTANYL Act, widening the Fentanyl Sanctions Act to reach any foreign person who knowingly made a significant financial or material contribution to opioid trafficking, extending sanctions to foreign state agencies, and prioritising identification of traffickers in China.',
@@ -13665,10 +13762,10 @@
     },
     'S. 2296|119|strong_defense': {
       did: 'The Senate’s FY2026 National Defense Authorization Act: aircraft, ship and missile procurement, active and reserve personnel strengths, military construction, Energy Department defense programs, an extension of the Pacific Deterrence Initiative, and repeal of the department’s diversity, equity and inclusion provisions including the Chief Diversity Officer post.',
-      why: 'Authorising and shaping the armed forces is this chip’s subject, so a yea is support. The Senate passed it 77-20; it was held at the desk in the House and never enacted — S. 1071 is the vehicle that became law.'
+      why: 'Authorizing and shaping the armed forces is this chip’s subject, so a yea is support. The Senate passed it 77-20; it was held at the desk in the House and never enacted — S. 1071 is the vehicle that became law.'
     },
     'S. 2296|119|back_police': {
-      did: 'Carried the Law Enforcement and Crime Victims Support Package: protections against first-responder fentanyl exposure, reauthorised support and treatment for officers in crisis, death benefits for certain retired officers, trauma-kit standards, and a new COPS Strong Communities Program funding local and university-run police training.',
+      did: 'Carried the Law Enforcement and Crime Victims Support Package: protections against first-responder fentanyl exposure, reauthorized support and treatment for officers in crisis, death benefits for certain retired officers, trauma-kit standards, and a new COPS Strong Communities Program funding local and university-run police training.',
       why: 'Funding and supporting police is this chip’s subject, so a yea enacts it. Narrow link: one subtitle of one title inside a ten-division bill.'
     },
     'S. 2296|119|housing_build': {
@@ -13728,7 +13825,7 @@
     'H.J.Res. 131|119|lands_preserve': {
       did: 'Removed the conservation withdrawal from roughly 1.2 million acres inside the Arctic National Wildlife Refuge — acreage the 2024 Record of Decision had held back specifically to protect and conserve resources and certain uses.',
       why: 'The chip measures protection kept in place for wild country, and the resolution takes a protection away, so a yea is coded against it. Supporting link: the same acres are read as resource development on the domestic-energy chip.',
-      more: 'Weight and direction follow the H.J.Res. 78 precedent, including its written note that this conservation chip is the one used because the vocabulary carries no dedicated wildlife or endangered-species key. The row is secondary because the instrument acts on a leasing programme — the conservation loss is that same act read from the other side.'
+      more: 'Weight and direction follow the H.J.Res. 78 precedent, including its written note that this conservation chip is the one used because the vocabulary carries no dedicated wildlife or endangered-species key. The row is secondary because the instrument acts on a leasing program — the conservation loss is that same act read from the other side.'
     },
     'H.J.Res. 131|119|gov_regulation': {
       did: 'Used the Congressional Review Act to nullify an agency decision outright and bar a substantially similar one, which is the only thing a chapter 8 resolution of disapproval does.',
@@ -13738,7 +13835,7 @@
     'S.Amdt. 3535|119|congress_oversight': {
       did: 'Would have required Presidential appointment and Senate confirmation of the inspector general of the Federal Reserve Board of Governors and of the Consumer Financial Protection Bureau — an officer the Fed Chair designates under current law.',
       why: 'The chip is about the hold Congress has on officials who answer for the executive branch, and the amendment hands the Senate a confirmation vote over a watchdog it has no say in today — so a yea counts as support for that hold.',
-      more: 'Rejected 53-43 against a three-fifths threshold on 2025-10-09, so a majority of senators voting were recorded in favour and the amendment still fell. The counter-argument is real and was made on the floor: the 36 Democratic nays said confirmation politicises the auditor of an independent central bank. That is a dispute about how much political control the post should carry, which is this axis — the separation-of-powers half of it is refused on scope, since the general-posture chip takes no roll-call mappings at all.'
+      more: 'Rejected 53-43 against a three-fifths threshold on 2025-10-09, so a majority of senators voting were recorded in favor and the amendment still fell. The counter-argument is real and was made on the floor: the 36 Democratic nays said confirmation politicises the auditor of an independent central bank. That is a dispute about how much political control the post should carry, which is this axis — the separation-of-powers half of it is refused on scope, since the general-posture chip takes no roll-call mappings at all.'
     },
     'S.Amdt. 3535|119|audit_spending': {
       did: 'Changed how the internal auditor of the Federal Reserve and the CFPB is installed — Senate confirmation instead of designation by the Fed Chair — without changing what that auditor is allowed to examine.',
@@ -13754,7 +13851,7 @@
     // derived restatement reads worst: the reader sees an energy chip on a wildlife-refuge
     // resolution and needs the provision, not the category.
     'H.J.Res. 131|119|energy_production': {
-      did: 'Struck the Bureau of Land Management’s December 2024 Record of Decision for the Arctic National Wildlife Refuge coastal plain, which had made roughly 1.2 million of the programme area’s 1.6 million acres unavailable for leasing or exploration — restoring the 2020 position that the whole area is open.',
+      did: 'Struck the Bureau of Land Management’s December 2024 Record of Decision for the Arctic National Wildlife Refuge coastal plain, which had made roughly 1.2 million of the program area’s 1.6 million acres unavailable for leasing or exploration — restoring the 2020 position that the whole area is open.',
       why: 'Acreage reopened to oil and gas leasing is supply the chip counts directly, so a yea reads as a vote for more domestic production. Supporting link: the withdrawn acres are read as conservation on the public-lands chips, where the same yea runs the other way.',
       more: 'The statutory floor was never in doubt — current law requires at least 400,000 acres to be offered in a specified lease sale, sited in the areas of highest hydrocarbon potential — so what the 2024 Record of Decision changed, and what striking it changes back, is everything above that floor. This is a secondary row for that reason: the resolution’s controlling subject is the disapproval power itself, read on the red-tape chip, and its land effect is read on the public-lands chips. Passed the House 217-209 on 2025-11-18 (roll 119/1/295) and the Senate 49-45 on 2025-12-04 (roll 119/1/632); became Public Law 119-52 on 2025-12-11.'
     },
@@ -13766,7 +13863,7 @@
     'H.R. 5408|119|econ_workers': {
       did: 'Put a clock on a first union contract: bargaining must begin within 10 days of a written request from a newly certified representative, either side may call in Federal Mediation and Conciliation Service mediation after 90 days without agreement, and if mediation produces nothing in 30 more the dispute goes to an arbitration panel whose decision settles it for two years.',
       why: 'This chip is about the leverage employees have at the bargaining table, and the bill’s whole mechanism is to stop a first contract being defeated by delay rather than by disagreement — so a yea counts as support for that leverage.',
-      more: 'The bill also requires an employer to hold existing wages, hours and conditions in place while negotiations run, and keeps the duty to bargain alive where a representative has been decertified. The arbitration panel is directed to weigh the employer’s financial prospects alongside the employees’ cost of living, so the deadline does not by itself decide the terms. Passed the House 230-193 on 2026-06-09 (roll 119/2/216) with the parties inverted from the usual pattern — Democrats 210-0 in favour, Republicans 192-20 against — and was received in the Senate the next day with no further action: this is a House-passed bill, not law.'
+      more: 'The bill also requires an employer to hold existing wages, hours and conditions in place while negotiations run, and keeps the duty to bargain alive where a representative has been decertified. The arbitration panel is directed to weigh the employer’s financial prospects alongside the employees’ cost of living, so the deadline does not by itself decide the terms. Passed the House 230-193 on 2026-06-09 (roll 119/2/216) with the parties inverted from the usual pattern — Democrats 210-0 in favor, Republicans 192-20 against — and was received in the Senate the next day with no further action: this is a House-passed bill, not law.'
     },
     // ── Wave F2 · 119th Congress ── the two National Emergencies Act resolutions that
     // gave energy_production its first PRIMARY act a senator could vote on. Both are one
@@ -13791,14 +13888,14 @@
     // did, and which way a yea runs. The mirror secondary is written out too, because a
     // mirror row is the one a reader is most likely to think is a mistake.
     'S.J.Res. 7|119|broadband': {
-      did: 'A one-sentence Congressional Review Act resolution striking the Federal Communications Commission rule that let the E-Rate programme pay for Wi-Fi hotspots and service lent out by schools and libraries for use OFF the premises — at home, in other words, rather than in the building. Passed the Senate 50-38 on 2025-05-08.',
+      did: 'A one-sentence Congressional Review Act resolution striking the Federal Communications Commission rule that let the E-Rate program pay for Wi-Fi hotspots and service lent out by schools and libraries for use OFF the premises — at home, in other words, rather than in the building. Passed the Senate 50-38 on 2025-05-08.',
       why: 'This chip reads household internet access, and the rule the resolution strikes is a subsidy for exactly that: connectivity where the student is rather than where the school is. So a yea withdraws the support and reads against the chip, and a nay leaves it in place.',
       more: 'The rule was published at 89 Fed. Reg. 67303 and states its own reach — hotspots and services for “students, school staff, and library patrons for off-premises use”. Weighted 100 as the resolution’s entire subject, matching every other Congressional Review Act resolution in this record, and filed on the subject axis only: the process reading every other CRA here carries was drafted and then refused on a measurement, because adding it would have cost two senators a characterised row without gaining one. This is the record’s first broadband PRIMARY in either chamber; the only other federal row on the chip is a division-level secondary on the 2021 infrastructure act, which is why the formal index had been reading the axis as incidental for 88 of 99 senators.'
     },
     'H.J.Res. 140|119|lands_preserve': {
       did: 'A one-sentence Congressional Review Act resolution nullifying Public Land Order No. 7917, the Bureau of Land Management order that had withdrawn about 225,504 acres of National Forest System land in Cook, Lake and Saint Louis counties, Minnesota — the Rainy River watershed above the Boundary Waters — from mineral and geothermal leasing for twenty years. Passed the House 214-208 and the Senate 50-49; became Public Law 119-85 on 2026-04-27.',
       why: 'The order this resolution strikes was issued to protect that watershed from mining, and this chip’s support direction is keeping federal land protections in place — so a yea, which removes one, is coded against it. Supporting link: the acreage returned to leasing is read on the resource-development chip, where the same yea runs the other way.',
-      more: 'Filed as the primary row rather than as the mirror, and the discriminator is one the record already wrote down for itself. H.J.Res. 131, the other Bureau of Land Management resolution here, files resource development as primary and conservation as the mirror, and its rationale says why: the instrument it nullified was a LEASING programme decision. This one nullified a WITHDRAWAL order whose stated purpose is protection, so the two keys trade places. Mapped here at 90 — the weight the chip carries everywhere in this record — because the issue vocabulary has no dedicated wilderness or watershed chip.'
+      more: 'Filed as the primary row rather than as the mirror, and the discriminator is one the record already wrote down for itself. H.J.Res. 131, the other Bureau of Land Management resolution here, files resource development as primary and conservation as the mirror, and its rationale says why: the instrument it nullified was a LEASING program decision. This one nullified a WITHDRAWAL order whose stated purpose is protection, so the two keys trade places. Mapped here at 90 — the weight the chip carries everywhere in this record — because the issue vocabulary has no dedicated wilderness or watershed chip.'
     },
     'H.J.Res. 140|119|lands_energy': {
       did: 'The same resolution, read for what it returns rather than what it removes: the 225,504 acres come back into disposition specifically under the federal mineral and geothermal leasing laws, and the order it strikes had been imposed against “the potential adverse effects of mineral and geothermal exploration and development”.',
@@ -13849,20 +13946,20 @@
       why: 'Two appropriated accounts come down by the amount withheld, which is the spending effect this chip reads, so a yea cuts spending. It moves those two accounts in one bill and changes no spending rule.'
     },
     'H.Amdt. 242|119|gov_transparency': {
-      did: 'Struck section 1213 of the fiscal 2027 defence authorisation, which would have moved the Afghanistan War Commission’s final-report deadline from three years to four; striking it leaves the original three-year deadline standing.',
+      did: 'Struck section 1213 of the fiscal 2027 defense authorization, which would have moved the Afghanistan War Commission’s final-report deadline from three years to four; striking it leaves the original three-year deadline standing.',
       why: 'The commission’s report is the public accounting of that war, and a yea holds it to the schedule Congress first set instead of letting it slip a year. What the amendment reaches is when the report is delivered, not what has to be disclosed.'
     },
     'H.Amdt. 243|119|america_first_fp': {
-      did: 'Struck the fiscal 2027 defence authorisation’s section on foreign cadets and replaced it with a prohibition on foreign nationals attending the United States Military Academies.',
+      did: 'Struck the fiscal 2027 defense authorization’s section on foreign cadets and replaced it with a prohibition on foreign nationals attending the United States Military Academies.',
       why: 'Training partner-nation officers at U.S. expense is one of the standing commitments this chip measures, and the amendment ends it, so a yea counts as support for narrowing them.'
     },
     'H.Amdt. 248|119|energy_production': {
-      did: 'Kept the Santa Ynez production unit off the California coast operating rather than letting it shut down, as an amendment to the fiscal 2027 defence authorisation.',
+      did: 'Kept the Santa Ynez production unit off the California coast operating rather than letting it shut down, as an amendment to the fiscal 2027 defense authorization.',
       why: 'Whether domestic oil keeps flowing is what this chip measures, and the amendment holds one producing asset online, so a yea counts as support.'
     },
     'H.Amdt. 248|119|strong_defense': {
       did: 'The amendment’s stated purpose is protecting a critical component of the military’s fuel supply chain — the Santa Ynez unit — by keeping it in production.',
-      why: 'The link here is the fuel the armed forces buy: holding a domestic source open is read as backing supply-chain security, so a yea counts as support. It changes no force structure, procurement programme or readiness authority, which is why it is weighted below a full defence mapping.'
+      why: 'The link here is the fuel the armed forces buy: holding a domestic source open is read as backing supply-chain security, so a yea counts as support. It changes no force structure, procurement program or readiness authority, which is why it is weighted below a full defense mapping.'
     },
     'H.Amdt. 261|119|privacy_rights': {
       did: 'Barred federal funds from buying, installing, operating or maintaining an automated speed-enforcement camera system on a military installation, and required any already running to be decommissioned and removed within 180 days.',
@@ -13878,7 +13975,7 @@
     },
     'S.Amdt. 5813|119|immigration_reform': {
       did: 'An amendment to the border and immigration enforcement bill making funds available for the timely adjudication of DACA renewal applications. Rejected 47-52, so no renewal funding is in the enacted law.',
-      why: 'A DACA recipient loses work authorisation and protection from removal when a renewal lapses in the backlog, so a yea funds keeping long-settled recipients in status. The amendment pays to process an existing policy and creates no pathway of its own.'
+      why: 'A DACA recipient loses work authorization and protection from removal when a renewal lapses in the backlog, so a yea funds keeping long-settled recipients in status. The amendment pays to process an existing policy and creates no pathway of its own.'
     },
 
     // ── Arms Export Control Act disapprovals. Eight near-identical vehicles whose
@@ -13917,15 +14014,15 @@
       why: 'Guidance kits and small-diameter bombs are the precision half of the same air campaign, and a yea withholds them, so a yea reads against support and a nay for it.'
     },
     'S.J.Res. 115|118|israel_support': {
-      did: 'A resolution of disapproval under the Arms Export Control Act that would have blocked an export-licence amendment covering defense articles, services and technical data for Israel. The Senate refused to discharge it from the Foreign Relations Committee 17-80 on 2024-11-20, and the sale proceeded.',
-      why: 'This one reaches the licence rather than a single munition, but the effect is the same: a yea closes the channel the articles move through, so a yea is coded against support.'
+      did: 'A resolution of disapproval under the Arms Export Control Act that would have blocked an export-license amendment covering defense articles, services and technical data for Israel. The Senate refused to discharge it from the Foreign Relations Committee 17-80 on 2024-11-20, and the sale proceeded.',
+      why: 'This one reaches the license rather than a single munition, but the effect is the same: a yea closes the channel the articles move through, so a yea is coded against support.'
     },
 
     // ── The rest of the judged debt: standalone bills and resolutions whose faces
     // carried the roll-call question and nothing about the issue they were scored on.
     'H.R. 5323|117|israel_support': {
       did: 'Appropriated $1 billion to replace the Iron Dome interceptors and components Israel expended in the May 2021 conflict and for Israeli cooperative missile-defense procurement, designated as an emergency requirement.',
-      why: 'The bill was introduced as a standalone after the same money was stripped from a continuing resolution, so this vote is about Israeli missile defence and nothing else — a yea funds it.'
+      why: 'The bill was introduced as a standalone after the same money was stripped from a continuing resolution, so this vote is about Israeli missile defense and nothing else — a yea funds it.'
     },
     'H.R. 8369|118|israel_support': {
       did: 'Required the President to deliver to Israel the defense articles and services Congress had already authorized and appropriated, and froze salaries-and-expenses money at the Defense and State secretariats and the National Security Council until the withheld shipments went out.',
@@ -13987,7 +14084,7 @@
     },
     'H.R. 3062|119|permitting_reform': {
       did: 'Replaced the presidential-permit practice for oil, gas and electricity facilities that cross the national border with a statutory certificate of crossing, carrying its own decision deadline and its own deciding agency.',
-      why: 'Which agency issues a federal authorisation and by when is this chip’s subject, and the bill moves a border crossing off executive discretion onto a deadline, so a yea counts as support. Weighted below full because the long title also names an aim beyond process, the import and export of oil and natural gas.',
+      why: 'Which agency issues a federal authorization and by when is this chip’s subject, and the bill moves a border crossing off executive discretion onto a deadline, so a yea counts as support. Weighted below full because the long title also names an aim beyond process, the import and export of oil and natural gas.',
       more: 'Passed the House 224-203 on 2025-09-18 (roll 119/1/277). The certificate reaches the crossing itself; the pipeline or line on either side of the border is permitted under the statutes that already govern it.'
     },
     'H.R. 1366|119|lands_energy': {
@@ -14001,7 +14098,7 @@
       more: 'The judicial-review title is the operative half for anyone building: a document that can no longer be challenged after a fixed period is a different asset from one that can be challenged at any time, whatever the review itself required. Passed the House 221-196 on 2025-12-18 (roll 119/1/356).'
     },
     'H.R. 3616|119|energy_production': {
-      did: 'Required the grid reliability organisation to notify the Commission publicly when the bulk-power system is short of generation, and required every federal agency then notified to send the Commission any rule affecting reliability for review and comment before it reaches the Federal Register.',
+      did: 'Required the grid reliability organization to notify the Commission publicly when the bulk-power system is short of generation, and required every federal agency then notified to send the Commission any rule affecting reliability for review and comment before it reaches the Federal Register.',
       why: 'Keeping generation online is what this chip measures, and the bill interposes a reliability comment step into other agencies’ rulemakings once a shortage has been declared, so a yea counts as support. Weighted below full: the long title names the reliable operation of the whole system, which is broader than the chip.',
       more: 'Read for whether it was a study and admitted because it is not: the annual assessment ends in a determination, the determination triggers a public notification, and the notification triggers a duty on other agencies. Three sibling bills swept in the same census were refused precisely because they stop at a report. Passed the House 225-203 on 2025-12-17 (roll 119/1/347).'
     },
@@ -14011,13 +14108,13 @@
       more: 'Notice is not a veto: nothing here stops a retirement, it makes one visible in advance to the regulator that would have to replace the capacity. Passed the House 222-202 on 2025-12-16 (roll 119/1/342).'
     },
     'H.R. 3668|119|permitting_reform': {
-      did: 'Made the Federal Energy Regulatory Commission the lead agency for natural-gas import and export facility authorisations and bound every other agency whose sign-off a project needs to the Commission’s schedule.',
+      did: 'Made the Federal Energy Regulatory Commission the lead agency for natural-gas import and export facility authorizations and bound every other agency whose sign-off a project needs to the Commission’s schedule.',
       why: 'Lead-agency consolidation — one federal decision on one timetable — is named in this chip’s scope in those words, and the bill applies it to one statute, so a yea counts as support.',
       more: 'What changes is sequence and deadline rather than standard: each agency still applies its own law, and none of the substantive tests a crossing or terminal has to meet is altered. Passed the House 213-184 on 2025-12-12 (roll 119/1/334), the widest absence count in this wave at 36 members not voting.'
     },
     'H.R. 3898|119|permitting_reform': {
       did: 'Narrowed the state water-quality certification a project must obtain, widened what a general permit may cover in place of individual review, fixed the terms and finality of a discharge permit, and exempted agricultural stormwater discharge.',
-      why: 'Project-review scope, a general authorisation standing in for an individual one, and the ground on which a finished permit can be attacked are three of this chip’s own clauses, so a yea counts as support. Weighted 80, not 100, and the reason is on the record below.',
+      why: 'Project-review scope, a general authorization standing in for an individual one, and the ground on which a finished permit can be attacked are three of this chip’s own clauses, so a yea counts as support. Weighted 80, not 100, and the reason is on the record below.',
       more: 'DISCLOSED PARTIAL COVERAGE. Five of the act’s ten sections are the permit-process sections read above. Three more rewrite the substantive water-quality standard-setting rules and one concerns forest roads and firefighter safety, and no key on the live topic tree covers substantive water-quality standards — the water chip is conservation, whose pole is reduced or measured use, and the balance key is structurally unread. Those four sections are recorded as uncovered rather than folded into this row. Passed the House 221-205 on 2025-12-11 (roll 119/1/330).'
     },
     'H.R. 3628|119|energy_production': {
@@ -14061,107 +14158,111 @@
     //     what the instrument does NOT reach — the last of which is where a weight
     //     below 100 is actually argued.
     'S.J.Res. 83|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
+      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
       why: 'A yea ordered forces out of hostilities Congress never authorized absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. The resolution named no single theatre, which makes it the widest withdrawal question in the wave.',
-      more: 'The only resolution in this wave that names no theatre: it reaches any hostilities Congress has not authorized, wherever they are, which makes it the widest withdrawal question on file here. The saving clause preserves defence against an attack under way or imminent, so a yea was not a vote to leave forces exposed. The discharge motion was rejected 48-51 on 2025-10-08 (roll 119/1/555) with one senator not recorded, and a rejected discharge ends the measure — no vote on passage ever came.'
+      more: 'The only resolution in this wave that names no theatre: it reaches any hostilities Congress has not authorized, wherever they are, which makes it the widest withdrawal question on file here. The saving clause preserves defense against an attack under way or imminent, so a yea was not a vote to leave forces exposed. The discharge motion was rejected 48-51 on 2025-10-08 (roll 119/1/555) with one senator not recorded, and a rejected discharge ends the measure — no vote on passage ever came.'
     },
     'S.J.Res. 83|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
+      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'What this row adds to a member’s file is that they were present on a question of authorization, not where they stood on it. The instrument reached a vote at all only through the privileged track the War Powers Resolution creates, which is why the committee’s refusal to report it did not settle the matter. Roll 119/1/555, rejected 48-51 on 2025-10-08.'
     },
     'S.J.Res. 83|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
+      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
       why: 'A yea pulls United States forces out of an engagement already under way, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
       more: 'The opposed reading is deliberately narrow: the resolution reaches one class of engagement and says nothing about force levels, procurement or posture, so a member read as opposed here can be recorded as advancing the chip elsewhere in the same file. Six other withdrawal resolutions in this wave carry the same three-chip face, and seven more were ingested with none, because the same text voted again is one subject rather than seven. Roll 119/1/555, rejected 48-51.'
     },
+    'S.J.Res. 83|119|cartel_strikes': {
+      did: 'Directed the President to end the use of United States Armed Forces for hostilities against designated terrorist organizations and drug-trafficking groups, the basis for the September 2025 strikes on vessels, unless Congress declares war or authorizes force. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
+      why: 'A yea ordered the strikes on drug cartels to stop unless Congress authorized them, and this chip reads that as its opposed direction, since it asks to use military force against cartels. The row is secondary at weight 70 because cartels are one of three targets in a general withdrawal order.'
+    },
     'S.J.Res. 90|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
       why: 'A yea ordered forces out of Venezuela absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. The discharge motion fell 49-51, so this ballot is the only recorded position on the question.',
       more: 'The first of two Venezuela resolutions here. The discharge motion fell 49-51 on 2025-11-06 (roll 119/1/608) with the full chamber recorded, and because a rejected discharge ends the measure this ballot is the only record of where a senator stood on this text. The second Venezuela resolution reached the floor two months later and its motion carried, so both are mapped: the two rolls do not hold the same set of positions.'
     },
     'S.J.Res. 90|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Venezuela, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'Inventory on the widest reading of the wave’s subject: fourteen of these instruments were voted in this Congress and every one of them arrived by discharge, so what the chip records is participation in that pattern. The theatre named in the operative section is Venezuela. Roll 119/1/608, rejected 49-51 on 2025-11-06, with every senator recorded.'
     },
     'S.J.Res. 90|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Venezuela, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
-      more: 'Held at 55 because the resolution reaches the Venezuela deployment and stops: it takes no position on the fleet, the budget or the posture behind it, and a file that scored it higher would be reading a defence posture off a single engagement. Roll 119/1/608, rejected 49-51.'
+      more: 'Held at 55 because the resolution reaches the Venezuela deployment and stops: it takes no position on the fleet, the budget or the posture behind it, and a file that scored it higher would be reading a defense posture off a single engagement. Roll 119/1/608, rejected 49-51.'
     },
     'S.J.Res. 98|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
       why: 'A yea ordered forces out of Venezuela absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. The discharge motion carried 52-47, so the recorded majority here sits on the withdrawal side.',
       more: 'The discharge motion carried 52-47 on 2026-01-08 (roll 119/2/5), one of only two in the wave to do so, so the recorded majority on this row sits on the withdrawal side. Nothing became law: no vote on passage followed, and the resolution fell later that month when a point of order against it was sustained. A point of order is a form this ledger does not admit, so the discharge motion stays the only recorded position on the merits.'
     },
     'S.J.Res. 98|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Venezuela, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'That the motion carried changes nothing about what this row prints, because it prints no direction at all — the chip is inventory whichever way the tally fell. What it does record is the second Venezuela vote of the Congress, taken two months after the first. Roll 119/2/5, agreed to 52-47 on 2026-01-08.'
     },
     'S.J.Res. 98|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Venezuela, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
       more: 'One of two rolls in the wave where the side this chip reads as opposed was the winning side, which is worth knowing before reading the direction on any single row as a minority position. The reach is still one engagement: no force level, procurement line or posture question is touched. Roll 119/2/5, agreed to 52-47.'
     },
     'S.J.Res. 104|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
       why: 'A yea ordered forces out of Iran absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. Rejected 47-53, and because the committee was never discharged no vote on passage followed.',
       more: 'The first Iran resolution in this Congress to reach a vote, rejected 47-53 on 2026-03-04 (roll 119/2/46) with every senator recorded. Ten more Iran resolutions were voted after it. Four Iran texts in all are mapped and seven are ingested with no mapping, because the same question asked again is not a second subject — runbook rule 34 admits a repeat only where the roll is the only record of somebody’s position.'
     },
     'S.J.Res. 104|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'Inventory, and on this measure the inventory is the point: the committee was never discharged, so there is no passage roll anywhere in the record and this motion is the whole documentary trace of the question. The theatre named in the operative section is Iran. Roll 119/2/46, rejected 47-53 on 2026-03-04.'
     },
     'S.J.Res. 104|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Iran, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
-      more: 'Filed at 55 on the same reasoning every withdrawal resolution in this wave gets, which is why the eleven Iran rolls could not each be read as an escalating defence-posture judgment. The resolution reaches the Iran engagement and takes no view of force levels or budgets. Roll 119/2/46, rejected 47-53.'
+      more: 'Filed at 55 on the same reasoning every withdrawal resolution in this wave gets, which is why the eleven Iran rolls could not each be read as an escalating defense-posture judgment. The resolution reaches the Iran engagement and takes no view of force levels or budgets. Roll 119/2/46, rejected 47-53.'
     },
     'S.J.Res. 184|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
       why: 'A yea ordered forces out of Iran absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. Rejected 47-50 with three senators absent, and the discharge motion is the whole of the record here.',
       more: 'Rejected 47-50 on 2026-04-30 (roll 119/2/113) with three senators not recorded — an absence is not a position, so those three files gain nothing from this roll rather than gaining a nay. The operative section names Iran, and the saving clause for an attack under way or imminent is the same one every resolution in the wave carries. A rejected discharge ended the measure.'
     },
     'S.J.Res. 184|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'Inventory, so the row is a record of attendance on the authorization question and prints no stance. This is the third Iran text of the wave to be mapped, and the reason it is mapped rather than withheld is that the set of senators recorded on it is not the set recorded on the others. Roll 119/2/113, rejected 47-50 on 2026-04-30.'
     },
     'S.J.Res. 184|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Iran, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
       more: 'The narrow opposed reading again, at the same 55 the rest of the wave carries: one engagement, no posture. Three senators were not recorded and are absent from this row entirely. Roll 119/2/113, rejected 47-50.'
     },
     'S.J.Res. 163|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
       why: 'A yea ordered forces out of Iran absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. Rejected 49-50, one vote short of discharge, and the ballot on file is that motion rather than passage.',
       more: 'Rejected 49-50 on 2026-05-13 (roll 119/2/118), one vote short of discharge and the closest this question came to the floor before it got there. One senator was not recorded. Because the motion failed, the resolution never reached a vote on passage, and this ballot is the only place a senator’s position on the text appears.'
     },
     'S.J.Res. 163|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'Inventory. What it records is that the member was on the floor for the closest of the Iran discharge votes, decided by a single vote with one senator unrecorded. Roll 119/2/118, rejected 49-50 on 2026-05-13.'
     },
     'S.J.Res. 163|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Iran, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
       more: 'Held at 55 like the rest: the resolution reaches the Iran engagement and no more, so a member read as opposed on this row has said nothing here about force levels, procurement or posture. Roll 119/2/118, rejected 49-50.'
     },
     'S.J.Res. 185|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
       why: 'A yea ordered forces out of Iran absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. Carried 50-47; the motion to proceed that followed was rejected, so this is where positions are recorded.',
       more: 'The second and last discharge motion in the wave to carry, agreed to 50-47 on 2026-05-19 (roll 119/2/129) with three senators not recorded. Discharge did not put the resolution on the floor: the Senate then rejected the motion to proceed to it, 47-50, and a motion to proceed is a form this ledger does not admit. So this roll is where the positions live, and the resolution did not pass.'
     },
     'S.J.Res. 185|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'Inventory, and unaffected by the fact that the motion carried — the chip prints no direction either way. It records participation in the last of the eleven Iran votes of the Congress. Roll 119/2/129, agreed to 50-47 on 2026-05-19.'
     },
     'S.J.Res. 185|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Iran, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
       more: 'The second of the two rolls in this wave where the side this chip reads as opposed prevailed. The reach is unchanged: one engagement, and nothing about force levels or budgets, which is why the weight is the same 55 the losing rolls carry. Roll 119/2/129, agreed to 50-47.'
     },
@@ -14240,7 +14341,16 @@
       did: 'Exempted farm equipment from the Clean Air Act’s nonroad engine emission standards, out of the farm bill. Agreed to 215-213 on 2026-02-11.',
       why: 'The chip covers rules that cut emissions and their repeal, and carving a class of engines out of the standard that limits what they may emit is that repeal for those engines. A yea moves against the chip’s direction.',
       more: 'Read at SEC. 12422 of the engrossed text (BILLS-119hr7567eh), which exempts equipment used in agricultural operations from standards set under section 213 of the Clean Air Act. Two readings were declined. An agriculture reading was declined because that chip carries no argued-out written scope to state a boundary from, and inventing one to take this row is what vocab rule 5 forbids. A regulation reading was declined because a single-sector exemption is not a rule about the size of the regulatory state. The two-vote margin is the narrowest in the wave: 215-213 on roll 119/2/152, which means this act separates members that a wider vote would have merged.'
-    }
+    },
+    // ── Batch 1B (Dec 2026): did entries so the two new effect lines on these pairs are allowed ──
+    'H.R. 8595|119|america_first_fp': {
+      did: 'Would cut off U.S. foreign aid funds to the UN Relief and Works Agency and bar or restrict other UN funding.',
+      why: 'Sec. 7048 bars funds for UNRWA and limits other UN contributions, which is the foreign aid and commitments this chip reads, so a yea counts as support.'
+    },
+    'H.R. 3838|119|israel_support': {
+      did: 'Would extend the U.S. war reserve stockpile for Israel and joint defense programs.',
+      why: 'Secs. 1211-1217 extend U.S.-Israel defense cooperation, which is the backing for Israel this chip reads, so a yea counts as support.'
+    },
   };
   // Fails closed in three places, on purpose: a position (no congress, no ballot), a
   // missing number, and a missing or non-numeric congress all return null and leave
@@ -14317,11 +14427,11 @@
     // Six annual defence authorisations are on this list. They are different bills with
     // different contents, and only the fiscal year tells them apart.
     'H.R. 2670|118': 'This is the National Defense Authorization Act for fiscal year 2024. Five ' +
-      'other annual defence authorisations can appear on this list — S. 1605 (FY2022), H.R. 7776 ' +
+      'other annual defense authorizations can appear on this list — S. 1605 (FY2022), H.R. 7776 ' +
       '(FY2023), H.R. 5009 (FY2025), S. 1071 (FY2026) and H.R. 8800 (FY2027) — and each ' +
-      'authorises a different year and carries different provisions.',
+      'authorizes a different year and carries different provisions.',
     'S. 1071|119': 'This is the National Defense Authorization Act for fiscal year 2026, a Senate ' +
-      'bill. It is not the FY2027 authorisation (H.R. 8800), which may be its own row on this ' +
+      'bill. It is not the FY2027 authorization (H.R. 8800), which may be its own row on this ' +
       'list, and not the FY2024 or FY2025 acts from the 118th Congress.',
 
     // The fourth SAVE instrument, and the only one whose own title says nothing about
@@ -18398,7 +18508,7 @@
     return '<tr class="pdxlg-fold-h" data-pdxlg-fold-h="' + escAttr(cluster.key) + '">' +
       '<td class="pdxlg-d">' + esc(_dosFoldDate(rows)) + '</td>' +
       '<td colspan="3"><div class="pdxlg-fold-sum">' + num +
-        (kinds || votes ? '<span class="pdxlg-fold-mix"> \u00b7 ' + esc([kinds, votes].filter(Boolean).join(' \u00b7 ')) + '</span>' : '') +
+        (kinds || votes ? '<span class="pdxlg-fold-mix">' + (kinds ? '<span class="pdxlg-fold-ln">' + esc(kinds) + '</span>' : '') + (votes ? '<span class="pdxlg-fold-ln">' + esc(votes) + '</span>' : '') + '</span>' : '') +
       '</div></td>' +
       '<td class="pdxlg-c">' + _dosFoldDirHtml(rows, issueKey) +
         '<button type="button" class="pdxlg-fold-tog" data-pdxlg-fold-tog="' + escAttr(cluster.key) + '"' +
@@ -18446,7 +18556,7 @@
       // so the two can never disagree; no-pole issues get neither.
       (_DOS_LEDGER_NO_SIDE[issueKey] ? '' :
       '<div class="pdxlg-big" data-pdxlg-big="1" role="group" aria-label="' +
-        escAttr(t.advances + ' ' + (t.advances === 1 ? 'act' : 'acts') + ' for, ' + t.opposes + ' against') + '">' +
+        escAttr(t.advances + ' ' + (t.advances === 1 ? 'measure' : 'measures') + ' for, ' + t.opposes + ' against') + '">' +
         '<span class="pdxlg-big-a" data-pdxlg-big-for="' + t.advances + '"><b>' + t.advances + '</b><span>▲ for</span></span>' +
         '<span class="pdxlg-big-o" data-pdxlg-big-against="' + t.opposes + '"><b>' + t.opposes + '</b><span>▼ against</span></span>' +
       '</div>') +
@@ -18460,11 +18570,12 @@
       // read two folds down refuses to print. The tally line above still counts the
       // acts; only the side line goes.
       (_DOS_LEDGER_NO_SIDE[issueKey] ? '' :
-      '<div class="pdxlg-side" title="' + escAttr('Whether each act pushed this issue ' +
+      '<div class="pdxlg-side" title="' + escAttr('Whether each measure pushed this issue ' +
         'forward or held it back. Not whether it matched their stated position — ' +
         'that comparison is in How this is scored.') + '">' +
-        'Acts: ' + t.advances + ' for · ' + t.opposes + ' against' +
-        (t.noSide ? ' · ' + t.noSide + ' took no side' : '') + '</div>');
+        'Measures: ' + t.advances + ' for · ' + t.opposes + ' against' +
+        (t.noSide ? ' · ' + t.noSide + ' took no side' : '') + '</div>' +
+      '<div class="pdxlg-once" data-pdxlg-once="1">Each measure counts once, based on all its votes.</div>');
     out += _dosTermControlHtml(tf);
     // The lesson, stated rather than left to be noticed: one statute, several
     // recorded acts. Said where the repeated bill number is about to appear twice.
@@ -18803,7 +18914,7 @@
     'S.J.Res. 113|118|israel_support':
       'Would have blocked the sale to Israel of JDAM guidance kits and small-diameter bombs; the Senate refused to discharge it 19-78.',
     'S.J.Res. 115|118|israel_support':
-      'Would have blocked an export-licence amendment for defense articles and data for Israel; the Senate refused to discharge it 17-80.',
+      'Would have blocked an export-license amendment for defense articles and data for Israel; the Senate refused to discharge it 17-80.',
     'S. 1071|119|israel_support':
       'Funded U.S. co-production of Iron Dome, David’s Sling and Arrow 3 parts for Israel; the House cleared it 312-112, the Senate 77-20.',
     'S. 2296|119|israel_support':
@@ -18939,7 +19050,7 @@
     'H.Amdt. 79|119|climate_action':
       'Wrote repeal of the Pentagon’s electric and hybrid fleet-vehicle preference into the defense bill; the House agreed to it 224-208.',
     'H.R. 5376|117|climate_action':
-      'Extended and expanded wind, solar, geothermal and hydropower tax credits; the House cleared it 220-207, the Senate 50-50.',
+      'Extended and expanded wind, solar, geothermal and hydropower tax credits; the House cleared it 220-207, the Senate 51-50.',
     // Water.
     'H.R. 3684|117|water':
       'Funded drinking-water and wastewater systems, lead pipe removal and Western water storage; the House cleared it 228-206, the Senate 69-30.',
@@ -18997,9 +19108,9 @@
     'S. 1071|119|guard_authority':
       'Let a governor in a declared disaster put full-time National Guard members on state duty; the House cleared it 312-112, the Senate 77-20.',
     'H.R. 1|119|lower_taxes':
-      'Made the 2017 tax cuts permanent and raised the child tax credit to $2,200, indexed; the House cleared it 218-214, the Senate 50-50.',
+      'Made the 2017 tax cuts permanent and raised the child tax credit to $2,200, indexed; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|cut_spending':
-      'Reduced federal Medicaid spending and raised the SNAP work-requirement age from 55 to 65; the House cleared it 218-214, the Senate 50-50.',
+      'Reduced federal Medicaid spending and raised the SNAP work-requirement age from 55 to 65; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 6955|119|gov_regulation':
       'Would have financial regulators tailor their actions to a bank’s size and risk profile; the House passed it 270-155.',
     'H.R. 8595|119|gov_services':
@@ -19010,6 +19121,258 @@
       'Would widen small-bank and Main Street lending, with a three-year capital phase-in for new banks; the House passed it 270-155.',
     'H.R. 6955|119|econ_corp_account':
       'Would let regulators approve some bank mergers without weighing whether they are monopolistic; the House passed it 270-155.',
+    // Big-bill deep mapping, batch 2 (119th). Lines are from each bill's own sections (GovInfo
+    // BILLS-119hr3633eh, -6644enr, -6955eh, -7757eh).
+    'H.R. 3633|119|states_federal_power':
+      "Would treat digital commodities as covered securities, taking them out of state securities registration rules.",
+    'H.R. 6644|119|institutional_homebuyers':
+      "Limited large investors from buying more single-family homes, except new builds, resales after renovation and build-to-rent.",
+    'H.R. 6644|119|homeless':
+      "Let homeless aid recipients waive a spending cap and eased HUD-VASH housing rules for unhoused disabled veterans.",
+    'H.R. 6644|119|veterans':
+      "Left VA disability pay out of HUD-VASH income checks and added VA loans to FHA borrower disclosures.",
+    'H.R. 6644|119|disaster_resilience':
+      "Set up a HUD Long-Term Disaster Recovery Fund and made HUD lead its disaster recovery work.",
+    'H.R. 6644|119|congress_oversight':
+      "Required the HUD Secretary to testify to Congress every year on the department’s programs and housing.",
+    'H.R. 6644|119|gov_regulation':
+      "Let more community banks go longer between federal exams by raising the size limit from $3 billion to $6 billion.",
+    'H.R. 6955|119|congress_oversight':
+      "Would have the Treasury testify to Congress each year on the CDFI Fund when committee chairs ask.",
+    'H.R. 7757|119|ai_regulation':
+      "Would bar AI chatbots from falsely claiming to be licensed professionals and require disclosures and safety policies.",
+    // Batch 2 close call (Dec 2026): H.R. 7757 Title I, Sec. 103 (GovInfo BILLS-119hr7757eh).
+    'H.R. 7757|119|free_speech':
+      "Would require age checks before using some online services.",
+    // Big-bill deep mapping, batch 3 (enacted laws). Lines are from each bill's own sections (GovInfo
+    // BILLS-118hr3746enr, -118hr7888enr, -117s2938enr, -117hr5376enr, -118hr815enr).
+    'H.R. 3746|118|safety_net_work_requirements':
+      "Set the SNAP work rule age cutoff at 51, 53 and then 55 over three years and exempted homeless people, veterans and former foster youth.",
+    'H.R. 3746|118|student_debt_college_access':
+      "Ended the student loan payment pause 60 days after June 30, 2023 and barred another extension without a new law.",
+    'H.R. 3746|118|irs_funding':
+      "Took back about $1.4 billion of the IRS funding that the Inflation Reduction Act had provided.",
+    'H.R. 7888|118|immig_fentanyl':
+      "Added international drug production, distribution and financing to what counts as foreign intelligence under FISA.",
+    'H.R. 7888|118|border_security':
+      "Required Section 702 procedures to let agencies vet non-U.S. persons being processed for travel to the United States.",
+    'S. 2938|117|tough_on_crime':
+      "Made straw purchasing and trafficking of guns federal crimes, with up to 15 years in prison and up to 25 in the gravest cases.",
+    'S. 2938|117|back_police':
+      "Added $1.4 billion for state and local law enforcement grants and $100 million for COPS school-violence grants.",
+    'H.R. 5376|117|corporate_tax_rate':
+      "Set a 15% minimum tax on the reported profits of corporations averaging over $1 billion a year.",
+    'H.R. 5376|117|medicare':
+      "Capped yearly Part D out-of-pocket costs at $2,000 from 2025, covered adult vaccines and widened Part D low-income help.",
+    'H.R. 5376|117|nuclear_power':
+      "Created a tax credit for electricity from existing zero-emission nuclear plants and funded high-assay low-enriched uranium supply.",
+    'H.R. 5376|117|disaster_resilience':
+      "Funded $1.8 billion for wildfire fuels reduction, $2.6 billion for coastal resilience and $4 billion for drought mitigation.",
+    'H.R. 5376|117|water':
+      "Funded $4 billion in grants for voluntary cuts in water use and conservation projects in drought states, led by the Colorado River Basin.",
+    'H.R. 5376|117|water_storage':
+      "Funded $550 million for projects that bring reliable domestic water supplies to disadvantaged communities.",
+    'H.R. 5376|117|lands_preserve':
+      "Funded $500 million for conservation and restoration on park and BLM lands and $200 million for park repairs.",
+    'H.R. 5376|117|rural_ag':
+      "Funded $3.1 billion in relief for distressed Farm Service Agency borrowers whose farm operations are at financial risk.",
+    'H.R. 815|118|israel_military_aid':
+      "Funded $5.2 billion for Israeli missile defense (Iron Dome, David’s Sling, Iron Beam) and $3.5 billion in military financing.",
+    'H.R. 815|118|china_policy':
+      "Funded $1.9 billion for Taiwan, $2.2 billion for submarines and $2 billion in Indo-Pacific military financing.",
+    'H.R. 815|118|privacy_rights':
+      "Barred data brokers from selling Americans’ sensitive personal data to foreign adversary countries or companies they control.",
+    // Big-bill deep mapping, batch 4. Lines are from each bill's own sections (GovInfo BILLS-118hr2670enr,
+    // -118hr5009enr, -119hr1968enr, -119hr471eh, -119hr11235ih).
+    'H.R. 2670|118|end_dei':
+      "Froze new DEI hiring at the Pentagon, capped DEI job pay at GS-10 and barred funds to endorse critical race theory in military training.",
+    'H.R. 2670|118|ukraine_aid':
+      "Extended the Ukraine Security Assistance Initiative through 2026 with $300 million a year for 2024 and 2025.",
+    'H.R. 2670|118|taiwan_support':
+      "Backed defense ties with Taiwan, added oversight of Taiwan security aid and set up military cybersecurity work with Taiwan.",
+    'H.R. 2670|118|nuclear_weapons':
+      "Started a nuclear-armed sea-launched cruise missile program and required 150 working Sentinel missile silos at each of three bases.",
+    'H.R. 2670|118|child_care':
+      "Raised the funding target for military child care to 115% of the earlier level.",
+    'H.R. 2670|118|military_pay_families':
+      "Gave reserve members up to 12 training periods of paid parental leave after a birth or adoption.",
+    'H.R. 2670|118|immig_fentanyl':
+      "Required a Pentagon strategy to counter fentanyl trafficking.",
+    'H.R. 5009|118|military_pay_families':
+      "Set new monthly basic pay tables for service members starting April 1, 2025.",
+    'H.R. 5009|118|child_care':
+      "Required competitive pay for military child care workers and cut center fees for their own kids.",
+    'H.R. 5009|118|end_dei':
+      "Froze new DEI hiring at the Pentagon and barred funds to endorse critical race theory in military training.",
+    'H.R. 5009|118|edu_parental':
+      "Required military-run schools to tell parents when a third grader is not reading at grade level.",
+    'H.R. 5009|118|taiwan_support':
+      "Created the Taiwan Security Cooperation Initiative to aid Taiwan's military and a joint trauma care program.",
+    'H.R. 5009|118|china_policy':
+      "Widened the public list of Chinese military companies operating in the U.S.",
+    'H.R. 5009|118|nuclear_weapons':
+      "Let the Air Force make B-52s nuclear-capable again and kept the sea-launched nuclear cruise missile and Sentinel programs moving.",
+    'H.R. 5009|118|military_cyber_ai':
+      "Started Pentagon projects to build and test military AI systems.",
+    'H.R. 1968|119|medicaid':
+      "Delayed the cuts to Medicaid payments for hospitals that serve many low-income patients.",
+    'H.R. 1968|119|healthcare':
+      "Extended community health center funding and Medicare telehealth from home through September 2025.",
+    'H.R. 471|119|judicial_check':
+      "Would limit when courts can block or set aside forest-thinning projects.",
+    'H.R. 471|119|lands_local':
+      "Would require joint wildfire work with any governor or tribe that asks within 90 days.",
+    // Big-bill deep mapping, batch 5. Lines are from each bill's own sections (GovInfo BILLS-117s1605enr,
+    // -117hr7776enr, -117hr4346enr, -117hr3684enr).
+    'S. 1605|117|ukraine_aid':
+      "Extended the Ukraine Security Assistance Initiative into 2022 with $300 million.",
+    'S. 1605|117|taiwan_support':
+      "Backed defense ties with Taiwan and made it U.S. policy to be able to resist a forced takeover of Taiwan.",
+    'S. 1605|117|military_pay_families':
+      "Created a basic needs allowance for low-income troops and gave up to 12 weeks of parental leave.",
+    'S. 1605|117|child_care':
+      "Required safety checks of military child care centers and more child care for military families.",
+    'H.R. 7776|117|medical_freedom':
+      "Required the Pentagon to end the COVID-19 vaccine mandate for troops within 30 days.",
+    'H.R. 7776|117|ukraine_aid':
+      "Widened the Ukraine Security Assistance Initiative to cover more kinds of military aid, including aircraft.",
+    'H.R. 7776|117|taiwan_support':
+      "Set up a program to strengthen Taiwan's military and let the President send Taiwan defense items from U.S. stocks.",
+    'H.R. 7776|117|child_care':
+      "Let the Pentagon cut child care fees for its child care workers and set aside money to fix child care centers.",
+    'H.R. 7776|117|israel_military_aid':
+      "Made up to $80 million available to Israel for Iron Dome parts and joint missile defense work.",
+    'H.R. 4346|117|china_policy':
+      "Made chips-funding recipients agree not to expand chip plants in China and barred malign foreign talent programs.",
+    'H.R. 4346|117|nuclear_power':
+      "Created an Energy Department program to develop and demonstrate advanced nuclear reactors.",
+    'H.R. 3684|117|mine_cleanup':
+      "Put $11.3 billion into cleaning up abandoned coal mines and started a hardrock mine cleanup program.",
+    'H.R. 3684|117|nuclear_power':
+      "Created credits to keep existing nuclear power plants from closing.",
+    'H.R. 3684|117|cybersecurity':
+      "Created grants to help state and local governments defend against cyberattacks.",
+    'H.R. 3684|117|water_storage':
+      "Authorized $1.15 billion for Western water storage, groundwater storage and pipeline projects.",
+    // Big-bill deep mapping, batch 6. Lines are from each bill's own sections (GovInfo BILLS-117s3373enr,
+    // -117hr1319enr, -117hr1eh).
+    'S. 3373|117|health_rural':
+      "Required the VA to make a plan to recruit doctors and nurses for its rural clinics and medical centers.",
+    'H.R. 1319|117|broadband':
+      "Put $7.17 billion into an Emergency Connectivity Fund for internet service and devices through schools and libraries.",
+    'H.R. 1319|117|transit':
+      "Gave $30.5 billion in grants to public transit agencies.",
+    'H.R. 1319|117|health_mental':
+      "Gave $1.5 billion for community mental health block grants and $1.5 billion for addiction prevention and treatment.",
+    'H.R. 1319|117|medicaid':
+      "Let states cover new mothers on Medicaid for a full year and paid states more to expand Medicaid.",
+    'H.R. 1319|117|rural_ag':
+      "Gave $4 billion for the food and farm supply chain and paid off farm loans for socially disadvantaged farmers and ranchers.",
+    'H.R. 1319|117|health_rural':
+      "Set up emergency grants to support rural health care.",
+    'H.R. 1319|117|veterans':
+      "Gave the VA $14.5 billion for health care, offered veterans up to a year of job retraining and ended VA copays during the emergency.",
+    'H.R. 1319|117|student_debt_college_access':
+      "Made student loan forgiveness tax-free through 2025 and gave $39.6 billion in emergency aid to colleges and students.",
+    'H.R. 1319|117|pandemic_preparedness':
+      "Gave $1.75 billion to expand virus gene tracking and disease monitoring.",
+    'H.R. 1319|117|cybersecurity':
+      "Gave the federal cybersecurity agency $650 million to reduce cyber risks.",
+    'H.R. 1319|117|paid_leave':
+      "Gave employers tax credits for offering paid sick leave and paid family leave.",
+    'H.R. 1319|117|gov_services':
+      "Created state and local recovery funds that can pay for public services hurt by lost revenue.",
+    'H.R. 1319|117|usaid_foreign_aid':
+      "Gave $8.7 billion in foreign aid for global coronavirus health programs.",
+    'H.R. 1|117|mail_voting':
+      "Would have let every eligible voter vote by mail without giving a reason; the House passed it 220-210.",
+    'H.R. 1|117|voter_id':
+      "Would have let voters sign a sworn statement instead of showing ID in states that require ID; the House passed it 220-210.",
+    'H.R. 1|117|redistricting_gerrymandering':
+      "Would have required independent commissions to draw congressional district maps; the House passed it 220-210.",
+    'H.R. 1|117|foreign_election_interference':
+      "Would have widened the ban on foreign money in elections, including ballot measures; the House passed it 220-210.",
+    'H.R. 1|117|dc_statehood':
+      "Would have put Congress on record that D.C. residents deserve statehood; the House passed it 220-210.",
+    'H.R. 1|117|scotus_ethics':
+      "Would have required an ethics code that covers Supreme Court justices; the House passed it 220-210.",
+    'H.R. 1|117|lobbying_revolving_door':
+      "Would have doubled the wait before senior officials can lobby their old agency to two years; the House passed it 220-210.",
+    // Big-bill deep mapping, batch 7. Lines are from each bill's own sections (GovInfo BILLS-119hr3898eh,
+    // -117hr1808eh, -119s1383eah, -117hr4eh).
+    'H.R. 3898|119|gov_regulation':
+      "Would drop Clean Water Act permits for farm stormwater runoff and for approved pesticide uses; the House passed it 221-205.",
+    'H.R. 3898|119|water':
+      "Would take streams that flow only after rain and some farmland out of the Clean Water Act's protected waters; the House passed it 221-205.",
+    'S. 1383|119|voter_id':
+      "Would require voters to show photo ID to get a ballot in person in federal elections; the House passed it 218-213.",
+    'H.R. 4|117|voter_id':
+      "Would have required federal preclearance before covered places could adopt stricter voter ID rules; the House passed it 219-212.",
+    // Big-bill deep mapping, batch 9. Lines are from the enacted FY2026 NDAA's own sections (GovInfo
+    // BILLS-119s1071enr).
+    'S. 1071|119|end_dei':
+      "Ended Defense Department DEI offices and officers and repealed the laws that created them; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|china_policy':
+      "Widened the list of Chinese military companies and let the Treasury bar U.S. investments in sensitive technology tied to China; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|ukraine_aid':
+      "Authorized $400 million a year for Ukraine security assistance in 2026 and 2027; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|taiwan_support':
+      "Made up to $1 billion available for Taiwan security cooperation and started a joint drone program with Taiwan; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|military_cyber_ai':
+      "Set up Defense Department teams to test and oversee military artificial intelligence; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|military_pay_families':
+      "Raised the monthly family separation allowance for service members from $250 to $300; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|child_care':
+      "Extended help with in-home child care for military families through 2029; the House cleared it 312-112, the Senate 77-20.",
+    'S. 1071|119|nuclear_power':
+      "Started a Navy pilot program to power bases with small nuclear reactors; the House cleared it 312-112, the Senate 77-20.",
+    // Big-bill deep mapping, batch 8. Lines are from each bill's own sections (GovInfo BILLS-119hr4776eh,
+    // -117hr2377eh, -117hr7910eh).
+    'H.R. 4776|119|judicial_check':
+      "Would let courts only send flawed environmental reviews back to the agency, not block the project, and set a 150-day limit to sue; the House passed it 221-196.",
+    'H.R. 2377|117|gun_rights':
+      "Would have let federal courts order a person judged to be a danger to give up their guns, and made it a crime for that person to have one; the House passed it 224-202.",
+    'H.R. 7910|117|tough_on_crime':
+      "Would have made straw buying and gun trafficking federal crimes punishable by up to 10 years in prison; the House passed it 223-204.",
+    // Big-bill deep mapping, batch 7 close calls, approved by the owner on Dec 11, 2026.
+    'H.R. 3898|119|rural_ag':
+      "Would spare farms from needing Clean Water Act permits for rain runoff from their fields; the House passed it 221-205.",
+    'H.R. 3898|119|water_storage':
+      "Would have the Army Corps find land suited for refilling aquifers and set simpler permits for recharge projects; the House passed it 221-205.",
+    'H.R. 3898|119|pesticide_rules':
+      "Would drop the Clean Water Act permit for spraying approved pesticides into or near waters; the House passed it 221-205.",
+    'H.R. 1808|117|tough_on_crime':
+      "Would have let federal crime-fighting grants pay for buy-backs of banned weapons and magazines; the House passed it 217-213.",
+    'S. 1383|119|mail_voting':
+      "Would require mail ballots to come with a copy of photo ID, or the last four Social Security digits and an affidavit; the House passed it 218-213.",
+    // Big-bill deep mapping, batch 7: S. 5653 (BAAJA), from the enacted text H.R. 2347 (GovInfo BILLS-119hr2347enr).
+    'S. 5653|119|nuclear_power':
+      "Eased nuclear licensing: the NRC may issue a reactor license without a hearing when no one asks for one, and uranium enrichment plants may be built before licensing.",
+    // This week's bills (Dec 7-11, 2026): scripts/week-dec12-bills.json, migration 20270101001027.
+    'H.Con.Res. 126|119|war_powers':
+      "Would direct the President to pull U.S. forces out of hostilities with Iran unless Congress authorizes them; the House passed it 213-208.",
+    'H.R. 11270|119|farm_programs':
+      "Would renew farm commodity programs and crop insurance through 2031; the House passed it 376-43.",
+    'H.R. 11270|119|rural_ag':
+      "Would renew rural development loans and grants for farm towns through 2031; the House passed it 376-43.",
+    'H.R. 11270|119|snap_benefits':
+      "Would push back the start of the SNAP state cost share from 2028 to 2030; the House passed it 376-43.",
+    'H.R. 11270|119|pesticide_rules':
+      "Would give EPA until 2031, not 2026, to finish its first pesticide registration reviews; the House passed it 376-43.",
+    'H.R. 11270|119|foreign_farmland_ownership':
+      "Would tighten reporting of foreign-owned and foreign-leased farmland; the House passed it 376-43.",
+    'H.R. 11270|119|cannabis_reform':
+      "Would count total THC, including THCA, when testing hemp crops; the House passed it 376-43.",
+    'S. 4013|119|gun_rights':
+      "Would bar states from penalizing or limiting public carry of guns by citizens who may legally own one; in committee, no vote yet.",
+    'H.R. 645|119|gun_rights':
+      "Would bar states from penalizing or limiting public carry of guns by citizens who may legally own one; in committee, no vote yet.",
+    'H.R. 38|119|gun_rights':
+      "Would make a home-state concealed carry permit good in other states; reported by the Judiciary Committee, no floor vote yet.",
+    'H.R. 11235|119|stock_trading_ban':
+      "Would bar members of Congress, the President, justices and their families from buying individual stocks; the House passed it 296-126.",
+    'H.R. 11235|119|gov_transparency':
+      "Would require public notice 7 to 14 days before a covered official sells a stock; the House passed it 296-126.",
     'H.R. 8595|119|pro_life':
       'Would keep the bar on U.S. development funds paying for abortion as a method of family planning; the House passed it 217-209.',
     'H.R. 1181|119|privacy_rights':
@@ -19018,6 +19381,1063 @@
       'Would require a member to post public notice seven to fourteen days before selling a covered investment; the House passed it 232-198.',
     'H.R. 7008|119|stock_trading_ban':
       'Would bar members of Congress, spouses and dependent children from buying individual stocks; the House passed it 232-198.',
+    // S. 1879 and S. 4134 (119th). Both are still in committee, so each opens
+    // "Would". Lines are from the official title and introduced GovInfo text
+    // (S. 4134 also from its CRS summary). No House or Senate tally is on
+    // either bill's own actions list.
+    'S. 1879|119|stock_trading_ban':
+      'Would require members of Congress, their spouses and dependent children to place certain assets into blind trusts.',
+    'S. 4134|119|stock_trading_ban':
+      'Would bar members of Congress, spouses and dependent children from buying individual stocks.',
+    // Tagger audit batch 7 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS).
+    'H.R. 9854|119|birthright_citizenship':
+      "Would exclude the children of people who enter without authorization, or for birth tourism, from birthright citizenship.",
+    'S. 333|119|climate_action':
+      "Would repeal Inflation Reduction Act home electrification subsidies and take back unspent funds.",
+    'S. 333|119|cut_spending':
+      "Would repeal Inflation Reduction Act home electrification subsidies and take back unspent funds.",
+    'S. 914|119|federal_workforce_cuts':
+      "Would make veteran federal employees fired without cause eligible to get their jobs back.",
+    'S. 515|119|power_of_purse':
+      "Would repeal the Impoundment Control Act, which limits the President's power to withhold appropriated funds.",
+    'H.R. 10332|119|section_230':
+      "Would repeal Section 230 of the Communications Act.",
+    'S. 1628|119|safety_net_work_requirements':
+      "Would repeal the SNAP work requirement for able-bodied adults.",
+    'S. 1628|119|snap_benefits':
+      "Would repeal the SNAP work requirement for able-bodied adults.",
+    'H.J.Res. 33|119|broadband':
+      "Would cancel the FCC rule letting E-Rate schools and libraries buy Wi-Fi hotspots for off-site use.",
+    'S. 83|119|death_penalty':
+      "Would add killing or targeting a first responder as a death penalty factor.",
+    'S. 83|119|tough_on_crime':
+      "Would add killing or targeting a first responder as a death penalty factor.",
+    'S. 3104|119|death_penalty':
+      "Would make ideologically motivated crimes eligible for the death penalty.",
+    'H.R. 8766|119|death_penalty':
+      "Would provide the death penalty for dealing fentanyl to a person who dies from it.",
+    'H.R. 8766|119|immig_fentanyl':
+      "Would provide the death penalty for dealing fentanyl to a person who dies from it.",
+    'H.R. 7702|119|death_penalty':
+      "Would authorize the death penalty for certain sexual abuse offenses against children.",
+    'S. 256|119|pardon_power':
+      "Would require the President to publish a statement of reasons for pardons.",
+    'S. 5212|119|pardon_power':
+      "Would require pardon recipients to file disclosure reports and treat pardons as a thing of value under the bribery law.",
+    'H.J.Res. 13|119|pardon_power':
+      "Would propose an amendment limiting the President's pardon power.",
+    'H.J.Res. 135|119|pardon_power':
+      "Would propose an amendment limiting the President's pardon power.",
+    'S. 4622|119|medical_debt':
+      "Would bar medical debt from consumer credit reports.",
+    'S. 5017|119|paid_leave':
+      "Would fund state paid leave programs through Labor Department grants.",
+    'H.J.Res. 94|119|term_limits':
+      "Would propose an amendment limiting how many terms Members of Congress may serve.",
+    'S. 3028|119|foreign_election_interference':
+      "Would bar foreign money in ballot measure campaigns.",
+    'S. 5747|119|pandemic_preparedness':
+      "Would fund flu vaccine, treatment and stockpile programs against seasonal and pandemic influenza.",
+    'H.R. 1745|119|institutional_homebuyers':
+      "Would tax certain hedge funds that keep too many single-family homes.",
+    'S. 3930|119|institutional_homebuyers':
+      "Would tax hedge funds that buy single-family homes.",
+    'H.R. 8623|119|ai_regulation':
+      "Would require AI chatbots to verify ages and make certain disclosures.",
+    'H.R. 3460|119|ai_regulation':
+      "Would protect workers who report AI security problems or violations.",
+    'H.R. 3388|119|stock_trading_ban':
+      "Would bar Members of Congress from certain financial transactions.",
+    'H.R. 3388|119|gov_transparency':
+      "Would bar Members of Congress from certain financial transactions.",
+    'S. 1814|119|scotus_ethics':
+      "Would require the Supreme Court to adopt a code of conduct and gift and income disclosure rules.",
+    'S. 1814|119|scotus_reform':
+      "Would require the Supreme Court to adopt a code of conduct and gift and income disclosure rules.",
+    'S. 1814|119|gov_transparency':
+      "Would require the Supreme Court to adopt a code of conduct and gift and income disclosure rules.",
+    'S. 3914|119|scotus_ethics':
+      "Would set up ethics and investigative counsel offices within the Supreme Court.",
+    'S. 3914|119|scotus_reform':
+      "Would set up ethics and investigative counsel offices within the Supreme Court.",
+    'S. 3914|119|gov_transparency':
+      "Would set up ethics and investigative counsel offices within the Supreme Court.",
+    'H.R. 2111|119|tobacco_nicotine':
+      "Would take premium cigars out of the federal tobacco product definition and FDA rules.",
+    'S. 3922|119|tobacco_nicotine':
+      "Would exempt traditional and premium cigars from FDA rules and user fees.",
+    'H.R. 1980|119|pandemic_preparedness':
+      "Would renew the state medical stockpile pilot program through 2030.",
+    'S. 1631|119|mifepristone':
+      "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+    'S. 1631|119|pro_choice':
+      "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+    'S. 1631|119|pro_life':
+      "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+    // Tagger audit batch 9 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS).
+    'H.R. 2601|119|doge':
+      "Would cut off and take back federal funds for the Department of Government Efficiency (DOGE) and its executive orders.",
+    'H.R. 1535|119|doge':
+      "Would cancel the executive order that set up the Department of Government Efficiency (DOGE).",
+    'H.R. 1847|119|doge':
+      "Would write the executive order that set up the Department of Government Efficiency (DOGE) into law.",
+    'H.R. 3072|119|doge':
+      "Would write the actions and savings of the Department of Government Efficiency (DOGE) into law.",
+    'H.R. 2006|119|doge':
+      "Would write the Department of Government Efficiency (DOGE) workforce executive order into law.",
+    // Key sweep batch 2 (Dec 2026). Lines are from each bill's official title, CRS summary or text (GovInfo).
+    'H.R. 2848|119|offshore_drilling':
+      'Would ban new oil and gas leasing in the Arctic Ocean.',
+    'S. 1445|119|offshore_drilling':
+      'Would ban new oil and gas leasing in the Arctic Ocean.',
+    'H.R. 2881|119|offshore_drilling':
+      'Would permanently ban oil and gas leasing off the Atlantic coast and the Straits of Florida.',
+    'S. 1486|119|offshore_drilling':
+      'Would permanently ban oil and gas leasing off the Atlantic coast and the Straits of Florida.',
+    'H.R. 6068|119|offshore_drilling':
+      'Would pause oil and gas leasing and exploration off Florida until 2032.',
+    'H.R. 1979|119|line_item_veto':
+      'Would let the President propose canceling single spending and tax items, with Congress voting on each cancellation.',
+    'H.J.Res. 8|119|line_item_veto':
+      'Would amend the Constitution to let the President use a line item veto to reduce an appropriation.',
+    'H.R. 4324|119|one_subject_rule':
+      'Would limit each bill to one subject and void unrelated provisions.',
+    'H.R. 8402|119|civics_education':
+      'Would widen federal civics grants, including hands-on civic engagement and Constitution history.',
+    'S. 2841|119|civics_education':
+      'Would require federal civics grants to include hands-on civic engagement and teaching on the Constitution and Bill of Rights.',
+    'H.R. 10786|119|civics_education':
+      'Would require college students who are citizens by birth to pass the naturalization test to graduate.',
+    'H.R. 6571|119|ai_content_labels':
+      'Would require federal officials to label content they publish that was made or changed with AI.',
+    'H.R. 9578|119|ai_content_labels':
+      'Would require AI-generated content to be labeled in its metadata or by other technical means.',
+    'H.R. 7888|118|fisa_surveillance':
+      'Extended section 702 surveillance for two years; the House cleared it 273-147, the Senate 60-34.',
+    'H.R. 2670|118|fisa_surveillance':
+      'Extended section 702 surveillance through April 19, 2024; the House cleared it 310-118, the Senate 87-13.',
+    'H.R. 4690|119|building_appliance_efficiency':
+      'Would repeal the energy-efficiency standards for federal buildings; the House passed it 215-202.',
+    'H.R. 4758|119|building_appliance_efficiency':
+      'Would repeal the home energy-efficiency rebates and building-code aid and take back unspent funds.',
+    'H.R. 139|119|daylight_saving_time':
+      'Would make daylight saving time permanent; the House passed it 308-117.',
+    'H.R. 8897|119|travel_tourism':
+      'Would start a two-year TSA pilot with family screening lanes at five airports; the House passed it 398-12.',
+    'S. 195|119|travel_tourism':
+      'Would add music tourism to the Commerce Department\'s travel and tourism promotion duties.',
+    'H.R. 6955|119|financial_regulation':
+      'Would ease bank rules: tailored supervision, higher asset thresholds and easier mergers; the House passed it 270-155.',
+    'S. 4216|119|ai_regulation':
+      "Would cancel the December 2025 executive order that challenges state AI laws.",
+    'H.R. 8031|119|ai_regulation':
+      "Would cancel the December 2025 executive order that challenges state AI laws.",
+    'S. 3557|119|ai_regulation':
+      "Would bar federal funds for the December 2025 executive order that challenges state AI laws.",
+    'H.R. 10974|119|border_wall':
+      "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+    'H.R. 10974|119|deportations':
+      "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+    'H.R. 10974|119|border_security':
+      "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+    'S. 440|119|dc_statehood':
+      "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    'H.R. 1089|119|dc_statehood':
+      "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    // Batch 10 (119th). Lines are from each bill's introduced text (GovInfo BILLS-119hr<n>ih).
+    'H.R. 191|119|climate_action':
+      "Would repeal the Inflation Reduction Act of 2022, ending its clean energy tax credits and energy programs.",
+    'H.R. 191|119|health_drug_prices':
+      "Would repeal the 2022 law's Medicare drug price negotiation and its cap on Part D out-of-pocket costs.",
+    'H.R. 191|119|healthcare_costs':
+      "Would repeal the 2022 law's extension of the expanded health plan premium tax credit.",
+    'H.R. 191|119|aca_subsidies':
+      "Would repeal the 2022 law's extension of the expanded Affordable Care Act premium tax credit.",
+    'H.R. 191|119|insulin_costs':
+      "Would repeal the 2022 law's cap on what Medicare patients pay for insulin.",
+    'H.R. 191|119|econ_corp_account':
+      "Would repeal the 15% corporate minimum tax and the 1% stock buyback tax from the 2022 law.",
+    'H.R. 191|119|lower_taxes':
+      "Would repeal the 2022 law's corporate minimum tax and buyback tax, and also its energy and vehicle tax credits.",
+    'H.R. 191|119|energy_production':
+      "Would repeal the 2022 law's required oil and gas lease sales, and also its higher royalty rates.",
+    'H.R. 191|119|national_debt':
+      "Would repeal the 2022 law's \"Deficit Reduction\" subtitle: corporate minimum tax, buyback tax and IRS funding.",
+    'H.R. 191|119|irs_funding':
+      "Would repeal the 2022 law's added IRS funding and take back its unspent balance.",
+    'H.R. 191|119|ev_mandates':
+      "Would repeal the 2022 law's clean vehicle tax credit for electric cars and trucks.",
+    'H.R. 6665|119|nuclear_waste_storage':
+      "Would bar the NRC from licensing private spent-fuel storage away from reactors and cancel current licenses.",
+    'H.R. 10143|119|nuclear_waste_storage':
+      "Would end the Yucca Mountain licensing proceeding and bar the Energy Department from considering the site again.",
+    'H.R. 10225|119|immigrant_benefits':
+      "Would bar federal money for housing help, such as rental aid and vouchers, to people unlawfully present in the U.S.",
+    'H.R. 10225|119|housing_support':
+      "Would bar federal housing aid, such as rental aid and vouchers, for people unlawfully present in the U.S.",
+    // Key sweep, batch 1 (119th, plus H.R. 192 of the 118th). Lines are from each bill's official
+    // title or CRS summary (GovInfo BILLSTATUS).
+    'H.R. 192|118|dc_home_rule':
+      "Would bar non-citizens from voting in D.C. elections and repeal a D.C. voting law.",
+    'H.R. 884|119|dc_home_rule':
+      "Would bar non-citizens from voting in D.C. elections and repeal a D.C. voting law.",
+    'H.R. 2056|119|dc_home_rule':
+      "Would bar D.C. from limiting how its officials share immigration status or honor DHS detainers.",
+    'H.R. 4922|119|dc_home_rule':
+      "Would change D.C.'s juvenile sentencing law and stop its council from changing criminal sentences.",
+    'H.R. 5140|119|dc_home_rule':
+      "Would let D.C. minors aged 14 and up be tried as adults, changing D.C.'s own law.",
+    'H.R. 5214|119|dc_home_rule':
+      "Would require jail before trial and after conviction for violent crimes in D.C.",
+    'S. 440|119|dc_home_rule':
+      "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    'H.R. 1089|119|dc_home_rule':
+      "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    'H.R. 9528|119|pesticide_rules':
+      "Would protect state-law lawsuits over pesticide labels and packaging.",
+    'H.R. 9807|119|pesticide_rules':
+      "Would stop federal law from blocking state claims that match pesticide misbranding rules.",
+    'H.R. 10144|119|pesticide_rules':
+      "Would protect certain state-law pesticide injury claims from federal preemption.",
+    'S. 2324|119|pesticide_rules':
+      "Would let people sue over injuries caused by pesticides.",
+    'H.Amdt. 196|119|pesticide_rules':
+      "Would strike the farm bill sections limiting state and local pesticide rules and lawsuits.",
+    'H.R. 7567|119|farm_programs':
+      "Would renew farm commodity programs, dairy support and crop insurance through fiscal year 2031.",
+    'H.R. 1|119|farm_programs':
+      "Raised farm reference prices and crop insurance support, and extended Dairy Margin Coverage.",
+    // Big-bill deep mapping, batch 1B (119th). Lines are from each bill's own sections (GovInfo
+    // BILLS-119hr7148enr, -7567eh, -8595eh, -3838eh).
+    'H.R. 7148|119|military_pay_families':
+      "Funded military pay, allowances and moves for fiscal year 2026.",
+    'H.R. 7148|119|taiwan_support':
+      "Set aside $1 billion for Taiwan security cooperation.",
+    'H.R. 7148|119|child_care':
+      "Funded the child care block grant and Head Start for fiscal year 2026.",
+    'H.R. 7148|119|public_schools':
+      "Funded Title I grants to public school districts for the 2026-27 school year.",
+    'H.R. 7148|119|opioid_crisis':
+      "Funded substance use treatment, including State Opioid Response grants.",
+    'H.R. 7148|119|homeless':
+      "Funded $4.4 billion in homeless assistance grants.",
+    'H.R. 7148|119|free_speech':
+      "Barred the IRS from targeting people or groups for their speech or beliefs.",
+    'H.R. 7148|119|israel_military_aid':
+      "Provided $3.3 billion in military financing grants for Israel.",
+    'H.R. 7148|119|china_policy':
+      "Funded the Indo-Pacific Strategy and a fund to counter China's influence.",
+    'H.R. 7148|119|ukraine_policy':
+      "Barred aid to governments that back the annexation of Crimea and barred recognizing Russian rule there.",
+    'H.R. 7148|119|russia_sanctions':
+      "Barred aid to Russia's central government.",
+    'H.R. 7148|119|disaster_resilience':
+      "Extended the National Flood Insurance Program through September 2026.",
+    'H.R. 7148|119|cybersecurity':
+      "Extended cyber threat information sharing and state and local cybersecurity grants.",
+    'H.R. 7148|119|e_verify':
+      "Extended the E-Verify program through September 2026.",
+    'H.R. 7148|119|immig_legal':
+      "Extended religious worker visas and allowed extra H-2B seasonal work visas.",
+    'H.R. 7148|119|medicaid':
+      "Let working adults with disabilities 65 and older buy into Medicaid.",
+    'H.R. 7148|119|medicare':
+      "Extended Medicare telehealth flexibilities through 2027 and other Medicare programs.",
+    'H.R. 7148|119|family_support':
+      "Extended Temporary Assistance for Needy Families through 2026.",
+    'H.R. 7148|119|pandemic_preparedness':
+      "Extended national health security programs through December 2026.",
+    'H.R. 8595|119|proof_of_citizenship':
+      "Would require documentary proof of U.S. citizenship to register to vote in federal elections.",
+    'H.R. 8595|119|israel_military_aid':
+      "Would provide $3.3 billion in military financing grants for Israel.",
+    'H.R. 8595|119|china_policy':
+      "Would fund the Indo-Pacific Strategy and $400 million to counter China's influence.",
+    'H.R. 8595|119|taiwan_support':
+      "Would fund the American Institute in Taiwan and bar maps that wrongly show Taiwan's territory.",
+    'H.R. 8595|119|climate_action':
+      "Would bar funding for international climate funds and the Paris Agreement.",
+    'H.R. 8595|119|end_dei':
+      "Would bar State Department funds for DEI programs.",
+    'H.R. 8595|119|immig_fentanyl':
+      "Would provide at least $175 million to stop fentanyl coming into the U.S.",
+    'H.R. 8595|119|america_first_fp':
+      "Would cut off U.S. foreign aid funds to the UN Relief and Works Agency and bar or restrict other UN funding.",
+    'H.R. 8595|119|pandemic_preparedness':
+      "Would fund global outbreak response but bar funds for the WHO pandemic accord.",
+    'H.R. 8595|119|ukraine_policy':
+      "Would bar aid to governments that back the annexation of Crimea and bar recognizing Russian rule there.",
+    'H.R. 8595|119|russia_sanctions':
+      "Would bar aid to Russia's central government and bar funds for buying Russian goods through multilateral groups.",
+    'H.R. 7567|119|snap_benefits':
+      "Would make SNAP online grocery buying permanent.",
+    'H.R. 7567|119|broadband':
+      "Would update and continue rural broadband loans and grants.",
+    'H.R. 7567|119|child_care':
+      "Would set up an initiative to expand child care in rural areas.",
+    'H.R. 7567|119|health_rural':
+      "Would support rural telemedicine and help rural health facilities refinance debt.",
+    'H.R. 7567|119|infrastructure':
+      "Would extend rural water and wastewater grants through 2031.",
+    'H.R. 7567|119|permitting_reform':
+      "Would skip full environmental reviews for hazard tree removal and power line clearing in national forests.",
+    'H.R. 7567|119|disaster_resilience':
+      "Would extend wildfire mitigation work and fund hazardous fuel reduction.",
+    'H.R. 7567|119|gov_regulation':
+      "Would exempt farm tractors and equipment from federal engine emission standards.",
+    'H.R. 7567|119|states_federal_power':
+      "Would bar states from setting rules on how livestock raised in other states are kept.",
+    'H.R. 7567|119|foreign_farmland_ownership':
+      "Would bar foreign adversaries from buying U.S. farmland and tighten reporting.",
+    'H.R. 7567|119|climate_action':
+      "Would continue farm renewable energy aid but limit USDA farm solar funding and exempt farm equipment from engine rules.",
+    'H.R. 7567|119|cannabis_reform':
+      "Would tighten the hemp THC limit by counting total THC, including THCA.",
+    'H.R. 7567|119|pesticide_rules':
+      "Would add endangered species steps to pesticide reviews but push the review deadline to 2031.",
+    'H.R. 7567|119|gmo_rules':
+      "Would exempt some pest-protection traits built into plants, including gene-edited plants, from EPA pesticide registration.",
+    'H.R. 5371|119|gmo_rules':
+      "Would require the market name of genetically engineered salmon to start with the words genetically engineered.",
+    'H.R. 4366|118|gmo_rules':
+      "Would require the market name of genetically engineered salmon to start with the words genetically engineered.",
+    'H.R. 3838|119|military_pay_families':
+      "Would raise the family separation allowance to $400 a month and widen the basic needs allowance.",
+    'H.R. 3838|119|child_care':
+      "Would raise child care payments in high-cost areas and extend in-home child care help for military families.",
+    'H.R. 3838|119|end_dei':
+      "Would end diversity, equity and inclusion programs at the Defense Department.",
+    'H.R. 3838|119|lgbtq_rights':
+      "Would bar TRICARE coverage of gender transition care and remove gender identity questions from Defense Department forms.",
+    'H.R. 3838|119|trans_athletes':
+      "Would bar male cadets from women's sports at the service academies.",
+    'H.R. 3838|119|medical_freedom':
+      "Would bar a new COVID-19 vaccine mandate for service members.",
+    'H.R. 3838|119|union_rights':
+      "Would block the Defense Department from carrying out the order that ended union bargaining for many civilian workers.",
+    'H.R. 3838|119|ev_mandates':
+      "Would end the Defense Department's preference for electric and hybrid vehicles.",
+    'H.R. 3838|119|nuclear_power':
+      "Would push advanced nuclear power for military bases, including small reactors.",
+    'H.R. 3838|119|border_security':
+      "Would let the Defense Department sign contracts to help secure the southern border.",
+    'H.R. 3838|119|tough_on_crime':
+      "Would raise penalties for unlawfully entering military property.",
+    'H.R. 3838|119|gun_rights':
+      "Would let surplus military pistols be sold to the public through the Civilian Marksmanship Program.",
+    'H.R. 3838|119|israel_support':
+      "Would extend the U.S. war reserve stockpile for Israel and joint defense programs.",
+    'H.R. 3838|119|taiwan_support':
+      "Would make up to $1 billion available for Taiwan security cooperation.",
+    'H.R. 3838|119|ukraine_aid':
+      "Would authorize $300 million a year for Ukraine security assistance through 2027.",
+    'H.R. 3838|119|china_policy':
+      "Would bar the Defense Department from buying technology from Chinese-controlled companies.",
+    'H.R. 3838|119|cybersecurity':
+      "Would write cyber education centers into law and tighten telecom contract cyber rules.",
+    'H.R. 3838|119|military_cyber_ai':
+      "Would expand military cyber force reviews and set rules for military AI.",
+    'H.R. 3838|119|nuclear_weapons':
+      "Would fund the nuclear weapons complex and require a plan to modernize it.",
+    // Big-bill deep mapping, batch 1A (119th). Lines are from each bill's own sections (GovInfo
+    // BILLS-119hr8800eh, BILLS-119s2296es).
+    'H.R. 8800|119|military_pay_families':
+      "Would raise special and incentive pays, change the housing allowance and raise the death gratuity for service members.",
+    'H.R. 8800|119|child_care':
+      "Would add child care grants and in-home child care help for military families.",
+    'H.R. 8800|119|end_dei':
+      "Would require military promotions and assignments to rest only on merit and bar considering race.",
+    'H.R. 8800|119|religious_liberty':
+      "Would write protections for military chaplains into law.",
+    'H.R. 8800|119|taiwan_support':
+      "Would make up to $1 billion available for Taiwan security cooperation and start joint defense work with Taiwan.",
+    'H.R. 8800|119|china_policy':
+      "Would bar the Pentagon from buying certain Chinese-made goods and widen reporting on Chinese military companies.",
+    'H.R. 8800|119|border_security':
+      "Would make military support at the southwest border a named operation.",
+    'H.R. 8800|119|cybersecurity':
+      "Would reauthorize the Cybersecurity Act of 2015 and add cyber incident reporting for key defense contractors.",
+    'H.R. 8800|119|military_cyber_ai':
+      "Would speed up how the military adopts artificial intelligence.",
+    'H.R. 8800|119|nuclear_weapons':
+      "Would authorize funds for the nuclear weapons program and set rules for U.S. nuclear forces.",
+    'H.R. 8800|119|proof_of_citizenship':
+      "Would require documentary proof of U.S. citizenship, such as a passport, to register to vote in federal elections.",
+    'H.R. 8800|119|voter_id':
+      "Would require photo identification to vote in federal elections.",
+    'H.R. 8800|119|lgbtq_rights':
+      "Would bar TRICARE from covering gender-related medical treatment and bar males from female sports at Defense Department schools.",
+    'H.R. 8800|119|trans_athletes':
+      "Would bar males from taking part in female sports at Defense Department schools.",
+    'H.R. 8800|119|gun_rights':
+      "Would let service members and defense civilians carry firearms on bases with a commander's permission, denied only for individual reasons.",
+    'H.R. 8800|119|union_rights':
+      "Would bar Defense Department funds from carrying out the executive order that ended collective bargaining for many federal workers.",
+    'S. 2296|119|ukraine_aid':
+      "Would have extended the Ukraine Security Assistance Initiative and intelligence support for Ukraine.",
+    'S. 2296|119|ukraine_policy':
+      "Would have kept U.S. security help for Ukraine going and barred funds that recognize Russian control of Ukrainian land.",
+    'S. 2296|119|taiwan_support':
+      "Would have widened Taiwan security cooperation and started a joint drone program with Taiwan.",
+    'S. 2296|119|china_policy':
+      "Would have allowed sanctions on Chinese military-linked companies and limited some U.S. investment in Chinese technology.",
+    'S. 2296|119|nuclear_weapons':
+      "Would have set a 2033 deadline for the Sentinel missile and authorized funds for the nuclear weapons program.",
+    'S. 2296|119|military_cyber_ai':
+      "Would have built up Cyber Command and set rules for bringing AI into the military.",
+    'S. 2296|119|cybersecurity':
+      "Would have strengthened cybersecurity for Defense Department networks.",
+    'S. 2296|119|child_care':
+      "Would have supported more child care options and child care workers for military families.",
+    'S. 2296|119|military_pay_families':
+      "Would have set a floor so the enlisted food allowance cannot go down from one year to the next.",
+    // Tagger audit batch 8 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS).
+    'H.R. 7909|119|medicare':
+      "Would let people aged 50 to 64 buy into Medicare.",
+    'H.R. 7909|119|healthcare':
+      "Would let people aged 50 to 64 buy into Medicare.",
+    'S. 5700|119|medicare':
+      "Would let citizens and permanent residents aged 50 to 64 buy into Medicare.",
+    'S. 5700|119|healthcare':
+      "Would let citizens and permanent residents aged 50 to 64 buy into Medicare.",
+    'H.R. 213|119|transit':
+      "Would bar federal funds for California's high-speed rail project.",
+    'S. 4297|119|school_choice':
+      "Would repeal the federal tax credit for gifts to private school scholarship groups.",
+    'H.R. 9289|119|school_choice':
+      "Would repeal the federal tax credit for gifts to private school scholarship groups.",
+    'H.R. 10261|119|permitting_reform':
+      "Would require more analysis in environmental reviews of projects that take private property.",
+    'S. 1240|119|proof_of_citizenship':
+      "Would cancel the executive order requiring proof of citizenship on the federal voter registration form.",
+    'S. 1240|119|election_security':
+      "Would cancel the executive order requiring proof of citizenship on the federal voter registration form.",
+    'S. 4369|119|election_security':
+      "Would cancel the executive order on state citizenship lists and mail ballot delivery.",
+    'H.R. 3850|119|religious_liberty':
+      "Would end the Religious Freedom Restoration Act's protections in the District of Columbia.",
+    'S. 894|119|religious_liberty':
+      "Would bar use of the Religious Freedom Restoration Act against civil rights, wage and certain other laws.",
+    'H.R. 1954|119|religious_liberty':
+      "Would bar use of the Religious Freedom Restoration Act against civil rights, wage and certain other laws.",
+    'H.R. 3877|119|dc_statehood':
+      "Would return the District of Columbia's residential areas to Maryland instead of making it a state.",
+    'H.R. 9309|119|end_dei':
+      "Would expand federal financial agencies' inclusion offices to cover LGBTQI+ inclusion.",
+    'H.R. 1654|119|infrastructure':
+      "Would take back unspent COVID-19 relief and certain highway program funds.",
+    'H.R. 1654|119|cut_spending':
+      "Would take back unspent COVID-19 relief and certain highway program funds.",
+    'H.R. 7252|119|sanctuary_cities':
+      "Would repeal the federal law that bars local limits on sharing information with immigration officials.",
+    'H.R. 114|119|aca_subsidies':
+      "Would repeal the Affordable Care Act.",
+    // Tagger audit batch 6 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS).
+    'H.R. 12|119|pro_choice':
+      "Would bar government limits on providing or getting abortion services.",
+    'H.R. 12|119|pro_life':
+      "Would bar government limits on providing or getting abortion services.",
+    'S. 2150|119|pro_choice':
+      "Would bar government limits on providing or getting abortion services.",
+    'S. 2150|119|pro_life':
+      "Would bar government limits on providing or getting abortion services.",
+    'H.R. 4611|119|pro_choice':
+      "Would ensure affordable abortion coverage and care.",
+    'H.R. 4611|119|pro_life':
+      "Would ensure affordable abortion coverage and care.",
+    'S. 2377|119|pro_choice':
+      "Would ensure affordable abortion coverage and care.",
+    'S. 2377|119|pro_life':
+      "Would ensure affordable abortion coverage and care.",
+    'H.R. 1232|119|union_rights':
+      "Would bar making union membership or dues a condition of a job (right-to-work).",
+    'S. 533|119|union_rights':
+      "Would bar making union membership or dues a condition of a job (right-to-work).",
+    'H.R. 6508|119|nato_commitment':
+      "Would require the President to give notice that the U.S. is leaving NATO.",
+    'S. 2174|119|nato_commitment':
+      "Would require the President to give notice that the U.S. is leaving NATO.",
+    'H.J.Res. 218|119|electoral_college':
+      "Would propose an amendment to end the Electoral College and elect the President directly.",
+    'S.J.Res. 218|119|electoral_college':
+      "Would propose an amendment to end the Electoral College and elect the President directly.",
+    'H.R. 564|119|tiktok_ban':
+      "Would repeal the law that requires TikTok to be sold or banned.",
+    'S. 153|119|tiktok_ban':
+      "Would repeal the law that requires TikTok to be sold or banned.",
+    'H.R. 391|119|tiktok_ban':
+      "Would give TikTok more time to be sold before the ban takes effect.",
+    'S. 103|119|tiktok_ban':
+      "Would give TikTok more time to be sold before the ban takes effect.",
+    'H.R. 503|119|police_reform':
+      "Would write qualified immunity for law enforcement officers into federal law.",
+    'S. 122|119|police_reform':
+      "Would write qualified immunity for law enforcement officers into federal law.",
+    'H.R. 196|119|irs_funding':
+      "Would take back unspent Inflation Reduction Act money given to the IRS.",
+    'S. 175|119|irs_funding':
+      "Would take back unspent Inflation Reduction Act money given to the IRS.",
+    'H.R. 374|119|irs_funding':
+      "Would take back unspent IRS enforcement money and give it to CBP border agents.",
+    'H.R. 25|119|irs_funding':
+      "Would replace federal income and other taxes with a sales tax and end the IRS.",
+    'H.R. 2881|119|lands_energy':
+      "Would permanently ban offshore drilling off the Atlantic coast and the Straits of Florida.",
+    'S. 1486|119|lands_energy':
+      "Would permanently ban offshore drilling off the Atlantic coast and the Straits of Florida.",
+    'H.R. 2848|119|lands_energy':
+      "Would ban drilling in the Arctic Ocean.",
+    'S. 1445|119|lands_energy':
+      "Would ban drilling in the Arctic Ocean.",
+    'H.R. 6068|119|lands_energy':
+      "Would pause offshore oil and gas leasing and exploration off Florida until 2032.",
+    'H.R. 718|119|lands_keep_public':
+      "Would bar the Interior and Agriculture Departments from transferring certain federal land.",
+    'H.R. 718|119|lands_local':
+      "Would bar the Interior and Agriculture Departments from transferring certain federal land.",
+    'H.R. 7608|119|deportations':
+      "Would halt removal of certain nationals of Cambodia, Laos and Vietnam.",
+    'H.R. 8605|119|deportations':
+      "Would halt removal of certain nationals of Vietnam.",
+    'H.R. 2304|119|minimum_wage':
+      "Would keep the exemption from minimum wage and overtime for companionship services.",
+    'H.R. 3499|119|minimum_wage':
+      "Would exempt certain outdoor outfitting and guiding workers from minimum wage and overtime rules.",
+    'S. 4838|119|minimum_wage':
+      "Would exempt certain outdoor outfitting and guiding workers from minimum wage and overtime rules.",
+    'H.R. 2010|119|nato_commitment':
+      "Would stop the President from withdrawing the U.S. from NATO.",
+    'H.R. 10586|119|nato_commitment':
+      "Would end a NATO withdrawal after 30 days unless Congress approves it.",
+    'H.R. 3602|119|police_reform':
+      "Would end the qualified immunity defense in civil rights suits against officers.",
+    'S. 1913|119|police_reform':
+      "Would end the qualified immunity defense in civil rights suits against officers.",
+    'H.R. 7046|119|police_reform':
+      "Would end the qualified immunity defense in civil rights suits against officers.",
+    'S. 3625|119|police_reform':
+      "Would end the qualified immunity defense in civil rights suits against officers.",
+    'H.R. 9528|119|public_health_vs_chemical_liability':
+      "Would protect state-law lawsuits over pesticide labels and packaging.",
+    'H.R. 10144|119|public_health_vs_chemical_liability':
+      "Would protect certain state-law pesticide injury claims from federal preemption.",
+    'H.R. 9807|119|public_health_vs_chemical_liability':
+      "Would stop federal law from blocking state claims that match pesticide misbranding rules.",
+    'S. 2324|119|public_health_vs_chemical_liability':
+      "Would let people sue over injuries caused by pesticides.",
+    'S. 1745|119|end_dei':
+      "Would repeal DEI requirements and positions in CHIPS and Science Act programs.",
+    'H.J.Res. 81|119|cartel_strikes':
+      "Would authorize military force against certain Mexican cartels.",
+    // Tagger audit batch 5 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS).
+    'H.R. 1908|119|stock_trading_ban':
+      "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+    'H.R. 1908|119|gov_transparency':
+      "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+    'H.R. 4890|119|stock_trading_ban':
+      "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+    'H.R. 4890|119|gov_transparency':
+      "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+    'S. 1498|119|stock_trading_ban':
+      "Would bar the President, Vice President, members of Congress and their families from buying or selling individual stocks.",
+    'S. 1498|119|gov_transparency':
+      "Would bar the President, Vice President, members of Congress and their families from buying or selling individual stocks.",
+    'H.R. 24|119|audit_spending':
+      "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+    'H.R. 24|119|gov_transparency':
+      "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+    'S. 2327|119|audit_spending':
+      "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+    'S. 2327|119|gov_transparency':
+      "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+    'H.R. 7555|119|audit_spending':
+      "Would push the Department of Defense to pass a clean audit of its financial statements.",
+    'S. 5185|119|audit_spending':
+      "Would cut 2% from any Defense Department unit that does not pass a clean audit.",
+    'S. 5185|119|cut_spending':
+      "Would cut 2% from any Defense Department unit that does not pass a clean audit.",
+    'S. 485|119|gov_regulation':
+      "Would let a major federal rule take effect only if Congress passes a resolution approving it.",
+    'H.R. 3375|119|health_drug_prices':
+      "Would cap the U.S. list price of certain drugs at their average list price in certain other nations.",
+    'H.R. 3546|119|health_drug_prices':
+      "Would end exclusive rights for brand-name drugs priced higher than in other countries so cheaper versions can be sold.",
+    'H.R. 267|119|healthcare_market':
+      "Would require hospitals and health plans to publish their negotiated rates and prices.",
+    'H.R. 5582|119|healthcare_market':
+      "Would require hospitals and insurers to make their prices public.",
+    'S. 2355|119|healthcare_market':
+      "Would require hospitals and insurers to make their prices public.",
+    'H.R. 9393|119|healthcare_market':
+      "Would promote price transparency in health care.",
+    'H.R. 9519|119|social_security':
+      "Would protect the Social Security system and improve benefits for current and future generations.",
+    'H.R. 9519|119|gov_services':
+      "Would protect the Social Security system and improve benefits for current and future generations.",
+    'H.R. 833|119|school_choice':
+      "Would give a tax credit for donations to nonprofits that give K-12 education scholarships.",
+    'H.R. 3519|119|school_choice':
+      "Would give a tax credit for donations to nonprofits that give K-12 education scholarships.",
+    'H.R. 6860|119|edu_parental':
+      "Would let parents and eligible students sue to protect certain education-related rights.",
+    'H.R. 1416|119|edu_parental':
+      "Would require schools to get written parent consent before certain student surveys and screenings.",
+    'H.R. 1416|119|privacy_rights':
+      "Would require schools to get written parent consent before certain student surveys and screenings.",
+    'H.R. 3089|119|paid_leave':
+      "Would give grants to states to run paid family leave programs.",
+    'H.R. 7802|119|campaign_finance':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'H.R. 7802|119|foreign_election_interference':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'H.R. 7802|119|gov_transparency':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'S. 3991|119|campaign_finance':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'S. 3991|119|foreign_election_interference':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'S. 3991|119|gov_transparency':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'S. 154|119|water':
+      "Would extend pilot projects to raise water levels in the Upper Colorado River Basin and Lake Mead.",
+    'H.R. 3125|119|broadband':
+      "Would fund technical help and training to expand broadband in rural communities.",
+    'H.R. 3125|119|rural_ag':
+      "Would fund technical help and training to expand broadband in rural communities.",
+    'H.R. 8147|119|broadband':
+      "Would require rural broadband grants to consider whether the service is affordable.",
+    'H.R. 8147|119|rural_ag':
+      "Would require rural broadband grants to consider whether the service is affordable.",
+    'S. 2809|119|gov_transparency':
+      "Would require reporting of price increases on federal contracts awarded without competition.",
+    'S.Res. 526|119|congress_pay':
+      "Would hold senators' pay during a shutdown until it ends; the Senate adopted it by voice vote on May 14, 2026.",
+    // Tagger audit batch 3 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS). H.R. 2069 is law; the rest open "Would".
+    'H.J.Res. 10|119|cut_spending':
+      'Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless three-fifths of Congress allows it.',
+    'H.J.Res. 10|119|gov_balance':
+      'Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless three-fifths of Congress allows it.',
+    'H.J.Res. 17|119|cut_spending':
+      'Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless two-thirds of Congress allows it.',
+    'H.J.Res. 17|119|gov_balance':
+      'Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless two-thirds of Congress allows it.',
+    'H.J.Res. 139|119|cut_spending':
+      'Would amend the Constitution to cap yearly federal spending at the average receipts of the three prior years.',
+    'H.J.Res. 139|119|gov_balance':
+      'Would amend the Constitution to cap yearly federal spending at the average receipts of the three prior years.',
+    'S.J.Res. 97|119|cut_spending':
+      'Would amend the Constitution to require balanced federal spending and receipts within 10 years of ratification.',
+    'S. 45|119|cut_spending':
+      'Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution.',
+    'S. 45|119|gov_balance':
+      'Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution.',
+    'S. 45|119|congress_pay':
+      "Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget.",
+    'H.J.Res. 121|119|campaign_finance':
+      'Would amend the Constitution to let Congress and the states limit raising and spending money to influence elections.',
+    'H.J.Res. 122|119|campaign_finance':
+      'Would amend the Constitution to let Congress and the states limit election money and set up public campaign financing.',
+    'S.J.Res. 43|119|campaign_finance':
+      'Would amend the Constitution to let Congress and the states limit raising and spending money to influence elections.',
+    'H.J.Res. 5|119|term_limits':
+      'Would amend the Constitution to limit House members to six two-year terms and senators to two six-year terms.',
+    'H.J.Res. 12|119|term_limits':
+      'Would amend the Constitution to limit senators to two terms and House members to three terms.',
+    'S.J.Res. 1|119|term_limits':
+      'Would amend the Constitution to limit senators to two terms and House members to three terms.',
+    'H.R. 2743|119|minimum_wage':
+      'Would increase the federal minimum wage.',
+    'H.R. 2743|119|econ_workers':
+      'Would increase the federal minimum wage.',
+    'S. 1332|119|minimum_wage':
+      'Would increase the federal minimum wage.',
+    'S. 1332|119|econ_workers':
+      'Would increase the federal minimum wage.',
+    'H.R. 3554|119|lobbying_revolving_door':
+      'Would add tighter controls and limits on revolving-door lobbying.',
+    'S. 1850|119|lobbying_revolving_door':
+      'Would add tighter controls and limits on revolving-door lobbying.',
+    'H.R. 3513|119|scotus_ethics':
+      'Would require the Supreme Court to adopt a code of conduct and stricter gift and income disclosure rules for justices.',
+    'H.R. 3513|119|scotus_reform':
+      'Would require the Supreme Court to adopt a code of conduct and stricter gift and income disclosure rules for justices.',
+    'H.R. 3513|119|gov_transparency':
+      'Would require the Supreme Court to adopt a code of conduct and stricter gift and income disclosure rules for justices.',
+    'H.R. 7692|119|scotus_ethics':
+      'Would create an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.',
+    'H.R. 7692|119|scotus_reform':
+      'Would create an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.',
+    'H.R. 7692|119|gov_transparency':
+      'Would create an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.',
+    'S. 5121|119|scotus_ethics':
+      'Would set a code of conduct for federal justices and judges and require them to disclose recusals.',
+    'S. 5121|119|scotus_reform':
+      'Would set a code of conduct for federal justices and judges and require them to disclose recusals.',
+    'S. 5121|119|gov_transparency':
+      'Would set a code of conduct for federal justices and judges and require them to disclose recusals.',
+    'H.R. 2352|119|campaign_finance':
+      'Would place limits on contributions to super PACs that make independent expenditures.',
+    'S. 4602|119|campaign_finance':
+      'Would place limits on contributions to super PACs that make independent expenditures.',
+    'H.R. 5238|119|campaign_finance':
+      'Would treat spending coordinated with a candidate as a campaign contribution and penalize breaking the limits.',
+    'S. 128|119|voting_access':
+      'Would require documentary proof of U.S. citizenship to register to vote in federal elections.',
+    'S. 128|119|proof_of_citizenship':
+      'Would require documentary proof of U.S. citizenship to register to vote in federal elections.',
+    'S. 128|119|election_security':
+      'Would require documentary proof of U.S. citizenship to register to vote in federal elections.',
+    'S. 3752|119|voting_access':
+      'Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.',
+    'S. 3752|119|proof_of_citizenship':
+      'Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.',
+    'S. 3752|119|voter_id':
+      'Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.',
+    'S. 3752|119|mail_voting':
+      'Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.',
+    'S. 3752|119|election_security':
+      'Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.',
+    'H.R. 11143|119|voting_access':
+      'Would require voters to show identification to cast a ballot in federal elections.',
+    'H.R. 11143|119|voter_id':
+      'Would require voters to show identification to cast a ballot in federal elections.',
+    'S. 5022|119|cannabis_reform':
+      'Would decriminalize and deschedule cannabis and provide for expunging certain cannabis offenses.',
+    'H.R. 5068|119|cannabis_reform':
+      'Would decriminalize and deschedule cannabis and provide for expunging certain cannabis offenses.',
+    'H.R. 5068|119|justice_reform':
+      'Would decriminalize and deschedule cannabis and provide for expunging certain cannabis offenses.',
+    'H.J.Res. 8|119|power_of_purse':
+      'Would amend the Constitution to let the President use a line item veto to reduce an appropriation.',
+    'H.R. 1180|119|power_of_purse':
+      "Would repeal the Impoundment Control Act of 1974, which limits the President's power to withhold appropriated funds.",
+    'H.R. 5449|119|redistricting_gerrymandering':
+      'Would require congressional maps to be drawn by independent commissions and generally bar mid-decade redistricting.',
+    'H.R. 158|119|redistricting_gerrymandering':
+      'Would require independent nonpartisan commissions to draw congressional districts.',
+    'H.R. 2069|119|gov_transparency':
+      'Requires agencies to report other transaction agreement spending on USAspending.gov.',
+    'H.R. 7974|119|gov_transparency':
+      'Would require real-time public access to federal award information.',
+    'H.R. 1589|119|immigration_reform':
+      'Would let certain immigrants who arrived as minors earn conditional and then permanent resident status.',
+    'H.R. 7221|119|institutional_homebuyers':
+      'Would bar certain large private funds and investment companies from buying single-family homes.',
+    'H.R. 154|119|voting_access':
+      'Would make Election Day a federal holiday.',
+    // Empty-topic fills, batch 1 (119th). Lines are from each bill's official
+    // title and GovInfo text. All but H.R. 4405 (Public Law 119-38) are still
+    // pending, so they open "Would".
+    'H.R. 7767|119|wealth_inequality_tax_fairness':
+      'Would place a yearly 5% tax on the net assets of people and trusts worth more than $1 billion.',
+    'S. 3956|119|wealth_inequality_tax_fairness':
+      'Would place a yearly 5% tax on the net assets of people and trusts worth more than $1 billion.',
+    'H.R. 5427|119|wealth_inequality_tax_fairness':
+      'Would tax the yearly gains on the assets of the wealthiest taxpayers, instead of waiting until the assets are sold.',
+    'S. 2845|119|wealth_inequality_tax_fairness':
+      'Would tax the yearly gains on the assets of the wealthiest taxpayers, instead of waiting until the assets are sold.',
+    'H.R. 1301|119|estate_tax':
+      'Would repeal the federal estate tax and the generation-skipping transfer tax.',
+    'S. 587|119|estate_tax':
+      'Would repeal the federal estate tax and the generation-skipping transfer tax.',
+    'H.R. 5298|119|corporate_tax_rate':
+      'Would raise the corporate income tax rate for large companies that pay their top executive over 50 times the median worker.',
+    'S. 2818|119|corporate_tax_rate':
+      'Would raise the corporate income tax rate for large companies that pay their top executive over 50 times the median worker.',
+    'S. 4746|119|antitrust_big_tech':
+      'Would bar the largest online platforms from favoring their own products over rival businesses that use them.',
+    'S. 5007|119|antitrust_big_tech':
+      'Would set competition rules for the largest search engine and search ad companies.',
+    'H.R. 3209|119|antitrust_big_tech':
+      'Would require the largest app store and phone system owners to allow other app stores and payment systems.',
+    'S. 3062|119|ai_regulation':
+      'Would require AI chatbot companies to verify users\' ages and make certain disclosures to users.',
+    'H.R. 9925|119|ai_regulation':
+      'Would set federal oversight and minimum safety rules for the most advanced AI models.',
+    'S. 1792|119|ai_regulation':
+      'Would protect workers who report AI security risks or AI law violations from retaliation.',
+    'H.R. 4405|119|epstein_files_transparency':
+      'Required the Justice Department to publish its unclassified Epstein investigation records within 30 days; signed into law.',
+    'S. 2557|119|epstein_files_transparency':
+      'Would require the Justice Department to publish its unclassified Epstein investigation records.',
+    'H.R. 9694|119|epstein_files_transparency':
+      'Would let state attorneys general and victims sue to enforce the Epstein Files Transparency Act.',
+    'S. 5005|119|epstein_files_transparency':
+      'Would let state attorneys general sue to enforce the Epstein Files Transparency Act.',
+    'S. 88|119|congress_pay':
+      'Would stop pay for members of Congress after October 1 in any year the budget and spending bills are not passed.',
+    'H.R. 1973|119|congress_pay':
+      'Would cut members\' pay by one day for each day of a government shutdown or of reaching the debt limit.',
+    'H.R. 5891|119|congress_pay':
+      'Would withhold pay from members of Congress for each day of a government shutdown.',
+    'S. 86|119|congress_pay':
+      'Would end automatic yearly pay raises for members of Congress.',
+    'H.R. 9941|119|ivf_access':
+      'Would create a federal right to IVF and other fertility treatment and expand coverage for it.',
+    'S. 5108|119|ivf_access':
+      'Would create a federal right to IVF and other fertility treatment and expand coverage for it.',
+    'S. 2035|119|ivf_access':
+      'Would create federal rights to receive, provide and cover fertility treatments like IVF.',
+    'H.R. 2049|119|ivf_access':
+      'Would create a federal right to IVF and other assisted reproductive technology.',
+    'H.R. 569|119|birthright_citizenship':
+      'Would limit automatic citizenship at birth to children with a parent who is a citizen, green card holder or in the military.',
+    'S. 304|119|birthright_citizenship':
+      'Would limit automatic citizenship at birth to children with a parent who is a citizen, green card holder or in the military.',
+    'S. 4954|119|birthright_citizenship':
+      'Would exclude children of parents who entered without permission, or for birth tourism, from citizenship at birth.',
+    'S. 206|119|tariffs_china':
+      'Would end normal trade relations with China and set tariffs of at least 35% on Chinese imports.',
+    'H.R. 694|119|tariffs_china':
+      'Would end normal trade relations with China and set tariffs of at least 35% on Chinese imports.',
+    'H.R. 1504|119|tariffs_china':
+      'Would end normal trade relations treatment for Chinese products, so higher tariff rates apply.',
+    'S. 2168|119|tariffs_china':
+      'Would raise tariffs on drones and drone parts imported from China.',
+    'H.R. 1229|119|israel_military_aid':
+      'Would expand U.S.-Israel military cooperation and extend the U.S. weapons stockpile authority in Israel to 2029.',
+    'S. 554|119|israel_military_aid':
+      'Would expand U.S.-Israel military cooperation and extend the U.S. weapons stockpile authority in Israel to 2029.',
+    'H.R. 3565|119|israel_military_aid':
+      'Would bar sales and transfers of certain U.S. weapons to Israel unless a new law names their allowed uses.',
+
+    // Empty-topic fills, batch 2 (119th). Lines are from each bill's official
+    // title and GovInfo text. All are still pending, so each opens "Would".
+    'S. 2721|119|government_shutdowns':
+      'Would keep the government funded automatically if Congress misses a funding deadline.',
+    'H.R. 5870|119|government_shutdowns':
+      'Would keep the government funded automatically if Congress misses a funding deadline.',
+    'H.R. 5552|119|government_shutdowns':
+      'Would keep the government funded automatically if Congress misses a funding deadline.',
+    'S. 499|119|government_shutdowns':
+      'Would make funding continue automatically when a yearly spending bill has not passed.',
+    'H.R. 6305|119|h1b_visas':
+      'Would double the yearly H-1B visa cap from 65,000 to 130,000.',
+    'H.R. 7961|119|h1b_visas':
+      'Would exempt H-1B health care workers from the $100,000 payment set by a 2025 presidential proclamation.',
+    'H.R. 8443|119|h1b_visas':
+      'Would stop issuing H-1B visas for three years after the bill becomes law.',
+    'S. 5097|119|h1b_visas':
+      'Would stop issuing H-1B visas for three years after the bill becomes law.',
+    'H.R. 6937|119|h1b_visas':
+      'Would phase out the H-1B visa program by lowering the yearly cap each year.',
+    'H.R. 1566|119|right_to_repair':
+      'Would bar car makers from blocking owners and repair shops from vehicle data, repair information and tools.',
+    'S. 1379|119|right_to_repair':
+      'Would bar car makers from blocking owners and repair shops from vehicle data, repair information and tools.',
+    'S. 3821|119|right_to_repair':
+      'Would require makers of digital electronics to give owners and repair shops the parts, tools and manuals to fix them.',
+    'H.R. 7404|119|right_to_repair':
+      'Would require makers of digital electronics to give owners and repair shops the parts, tools and manuals to fix them.',
+    'S. 2031|119|noncompete_agreements':
+      'Would prohibit certain noncompete agreements between employers and workers.',
+    'H.R. 10215|119|noncompete_agreements':
+      'Would prohibit certain noncompete agreements between employers and workers.',
+    'H.R. 10879|119|noncompete_agreements':
+      'Would prohibit noncompete agreements for workers whose pay falls below set income levels.',
+    'S. 3546|119|section_230':
+      'Would repeal Section 230, the legal shield for websites over what their users post.',
+    'H.R. 7045|119|section_230':
+      'Would repeal Section 230, the legal shield for websites over what their users post.',
+    'S. 3193|119|section_230':
+      'Would limit Section 230 protection for social media platforms and add a duty of care for recommendation algorithms.',
+    'H.R. 6266|119|section_230':
+      'Would limit Section 230 protection for social media platforms and add a duty of care for recommendation algorithms.',
+    'H.R. 5272|119|ai_deepfakes_elections':
+      'Would bar distributing deceptive AI-made audio or video of federal candidates before an election.',
+    'S. 1213|119|ai_deepfakes_elections':
+      'Would bar distributing deceptive AI-made audio or video of federal candidates before an election.',
+    'H.R. 9421|119|mifepristone':
+      'Would strip a provider’s REMS certification for prescribing mifepristone without an in-person visit.',
+    'H.R. 5646|119|mifepristone':
+      'Would withdraw the current mifepristone safety plan and restore the version approved in June 2011.',
+    'H.R. 7902|119|mifepristone':
+      'Would withdraw FDA approval of mifepristone for ending a pregnancy.',
+    'S. 4066|119|mifepristone':
+      'Would withdraw FDA approval of mifepristone for ending a pregnancy.',
+    'H.R. 8734|119|mifepristone':
+      'Would state the sense of Congress that medication abortion is safe and that FDA approval overrides state limits.',
+    'H.R. 999|119|contraception_access':
+      'Would create a federal right to get and use contraception, and for providers to offer it.',
+    'S. 422|119|contraception_access':
+      'Would create a federal right to get and use contraception, and for providers to offer it.',
+    'H.R. 10597|119|contraception_access':
+      'Would require insurers to cover over-the-counter birth control with no cost-sharing.',
+    'S. 5539|119|contraception_access':
+      'Would require insurers to cover over-the-counter birth control with no cost-sharing.',
+    'H.R. 4084|119|contraception_access':
+      'Would set duties for pharmacies to make sure patients can get contraception.',
+    'S. 2302|119|contraception_access':
+      'Would set duties for pharmacies to make sure patients can get contraception.',
+    'H.R. 378|119|death_penalty':
+      'Would add killing a law enforcement officer as an aggravating factor for the federal death penalty.',
+    'H.R. 3764|119|death_penalty':
+      'Would allow the death penalty for distributing fentanyl when a death results.',
+    'H.R. 8940|119|death_penalty':
+      'Would bar death sentences and executions for any violation of federal law.',
+    'S. 4608|119|death_penalty':
+      'Would bar death sentences and executions for any violation of federal law.',
+    'H.R. 1438|119|foreign_farmland_ownership':
+      'Would direct the President to bar people tied to certain foreign governments from buying or leasing U.S. farmland.',
+    'H.R. 4706|119|foreign_farmland_ownership':
+      'Would make it unlawful for certain foreign entities to acquire or lease U.S. farmland.',
+    'H.R. 1920|119|foreign_farmland_ownership':
+      'Would tighten foreign farmland reporting rules and bar foreign persons from Farm Service Agency programs.',
+    'S. 179|119|foreign_farmland_ownership':
+      'Would add the Agriculture Secretary to the foreign-investment review panel and review foreign farmland deals.',
+    'H.R. 8707|119|iran_hostilities':
+      'Would bar funds for military force against Iran through 2026 unless Congress declares war or authorizes it.',
+    'S. 2087|119|iran_hostilities':
+      'Would bar funds for military force against Iran that Congress has not authorized.',
+    'H.R. 51|119|dc_statehood':
+      'Would admit Washington, D.C. as a state, with elections for its senators and a representative.',
+    'S. 51|119|dc_statehood':
+      'Would admit Washington, D.C. as a state, with elections for its senators and a representative.',
+    'H.R. 9634|119|ranked_choice_voting':
+      'Would give technical help and grants to states and cities moving to ranked-choice voting.',
+    'H.R. 3040|119|ranked_choice_voting':
+      'Would prohibit ranked-choice voting in federal elections.',
+    'H.R. 2561|119|ranked_choice_voting':
+      'Would bar states from using ranked-choice voting in federal elections.',
+    'H.R. 10455|119|student_debt_college_access':
+      'Would create state-federal partnerships so students can attend public colleges without debt.',
+    'S. 5403|119|student_debt_college_access':
+      'Would create state-federal partnerships so students can attend public colleges without debt.',
+    'H.R. 9414|119|student_debt_college_access':
+      'Would raise the maximum Pell Grant to $10,000 for 2026-27 and higher in later years.',
+    'S. 4859|119|student_debt_college_access':
+      'Would raise the maximum Pell Grant to $10,000 for 2026-27 and higher in later years.',
+    'H.R. 4444|119|student_debt_college_access':
+      'Would ease the bankruptcy standard for discharging student loan debt.',
+
+    // Empty-topic fills, batch 3 (119th). Lines are from each bill's official
+    // title and GovInfo text. All are still pending, so each opens "Would".
+    'H.R. 2696|119|retirement_savings':
+      'Would create the American Worker Retirement Plan with a government match tax credit to help workers save.',
+    'S. 1526|119|retirement_savings':
+      'Would create the American Worker Retirement Plan with a government match tax credit to help workers save.',
+    'S. 5507|119|retirement_savings':
+      'Would raise the Saver’s Match rate from 50 to 100 percent and lift its income limit from $41,000 to $85,000.',
+    'S. 1151|119|e_verify':
+      'Would make E-Verify permanent and required for employers.',
+    'S. 4620|119|e_verify':
+      'Would require every employer to use E-Verify to check that new hires can work in the United States.',
+    'H.R. 5283|119|immig_legal':
+      'Would recapture up to 40,000 unused employment-based visas for nurses and doctors.',
+    'S. 2759|119|immig_legal':
+      'Would recapture up to 40,000 unused employment-based visas for nurses and doctors.',
+    'H.R. 1312|119|asylum_rules':
+      'Would bar anyone convicted of a felony or misdemeanor from getting asylum.',
+    'H.R. 871|119|asylum_rules':
+      'Would let people apply for asylum only at a port of entry and bar release into the country while they wait.',
+    'S. 200|119|asylum_rules':
+      'Would let people apply for asylum only at a port of entry and bar release into the country while they wait.',
+    'H.R. 7691|119|school_library_books':
+      'Would repay school districts up to $100,000 per decision for the costs of keeping a challenged book.',
+    'H.R. 4827|119|medical_debt':
+      'Would keep medical debt off credit reports.',
+    'S. 2519|119|medical_debt':
+      'Would keep medical debt off credit reports.',
+    'H.R. 7478|119|medical_debt':
+      'Would set hospital financial aid and debt collection rules as a condition of taking Medicare.',
+    'H.R. 1108|119|pandemic_preparedness':
+      'Would require a public plan for quickly making and distributing tests in a health emergency.',
+    'H.R. 8447|119|pandemic_preparedness':
+      'Would set goals to deliver flu vaccine doses within 12 weeks of a new pandemic strain and to develop a universal flu vaccine.',
+    'S. 5671|119|pandemic_preparedness':
+      'Would extend a pilot program that supports state medical stockpiles.',
+    'H.R. 1528|119|safety_net_work_requirements':
+      'Would narrow the exceptions to the SNAP work requirement.',
+    'H.R. 1059|119|safety_net_work_requirements':
+      'Would stop Medicaid coverage for a month when an able-bodied adult has not met a work requirement.',
+    'S. 447|119|safety_net_work_requirements':
+      'Would stop Medicaid coverage for a month when an able-bodied adult has not met a work requirement.',
+    'H.R. 1279|119|safety_net_work_requirements':
+      'Would deny federal Medicaid funds for adults who miss a community engagement requirement for three or more months.',
+    'H.R. 7522|119|safety_net_work_requirements':
+      'Would end the SNAP work requirement.',
+    'H.R. 11194|119|safety_net_work_requirements':
+      'Would end the Medicaid community engagement requirement.',
+    'S. 4267|119|nuclear_power':
+      'Would make four 2025 executive orders on nuclear energy into law.',
+    'H.R. 3667|119|nuclear_power':
+      'Would make four 2025 executive orders on nuclear energy into law.',
+    'S. 3814|119|nuclear_power':
+      'Would set up a program that adds cost certainty to federal loan guarantees for advanced nuclear projects.',
+    'S. 788|119|institutional_homebuyers':
+      'Would tax hedge fund purchases of single-family homes.',
+    'H.R. 3745|119|institutional_homebuyers':
+      'Would tax covered owners $10,000 for each single-family home held above 75.',
+    'H.R. 3612|119|private_prisons':
+      'Would end private contracting for federal prison operations after six years.',
+    'H.R. 1772|119|english_official_language':
+      'Would make English the official language of the United States.',
+    'H.R. 1862|119|english_official_language':
+      'Would make English the official language of the United States.',
+    'S. 542|119|english_official_language':
+      'Would make English the official language of the United States.',
+    'S. 4537|119|military_draft':
+      'Would repeal the Military Selective Service Act.',
+    'H.R. 2622|119|north_korea_policy':
+      'Would require sanctions on those who help move North Korean arms to Russia for its war in Ukraine.',
+    'H.R. 9963|119|north_korea_policy':
+      'Would push allied sanctions and counter-evasion steps against North Korea’s remote worker revenue schemes.',
+    'H.R. 1575|119|china_policy':
+      'Would bar agents of China’s government from buying land next to certain federal lands.',
+    'H.R. 809|119|china_policy':
+      'Would bar Chinese Communist Party members and linked entities from buying land in the United States.',
+    'S. 2960|119|china_policy':
+      'Would set up a sanctions task force to deter China’s aggression against Taiwan.',
+    'S. 5664|119|ai_jobs_automation':
+      'Would set up federal job tracking, retraining and support for workers displaced by automation or AI.',
+    'S. 5055|119|ai_jobs_automation':
+      'Would create a national fund to help workers through job changes caused by AI.',
+    'H.R. 10044|119|ai_jobs_automation':
+      'Would tax AI token use to fund a Work Protection Administration and jobs grants.',
+    'H.R. 9874|119|foreign_election_interference':
+      'Would extend the ban on foreign election spending to U.S. businesses with set levels of foreign ownership.',
+    'S. 5075|119|foreign_election_interference':
+      'Would extend the ban on foreign election spending to U.S. businesses with set levels of foreign ownership.',
+    'H.R. 6738|119|foreign_election_interference':
+      'Would bar foreign nationals from giving money to state and local ballot measures.',
+    'H.R. 3535|119|foreign_election_interference':
+      'Would bar foreign money in ballot measures and recall elections.',
+    'S. 3129|119|foreign_election_interference':
+      'Would bar foreign donations used for voter registration, ballot collection and get-out-the-vote work.',
+    'H.R. 8721|119|foreign_election_interference':
+      'Would bar foreign donations used for voter registration, ballot collection and get-out-the-vote work.',
+    'H.R. 10380|119|redistricting_gerrymandering':
+      'Would require states to draw congressional maps through independent commissions or, if needed, the top state court.',
+    'H.R. 9860|119|pardon_power':
+      'Would require the President to publish written reasons for each pardon.',
+    'H.R. 11003|119|pardon_power':
+      'Would require an Inspector General review of certain pardons for conflicts of interest.',
+    'S. 5256|119|pardon_power':
+      'Would require an Inspector General investigation of certain pardons.',
+    'H.R. 10032|119|pardon_power':
+      'Would require clemency recipients to file financial disclosure reports.',
+    'H.R. 4975|119|fed_independence':
+      'Would let the President remove the Fed Chair if interest rates miss set benchmarks two quarters in a row.',
+    'H.R. 1846|119|end_fed':
+      'Would abolish the Federal Reserve Board and Reserve Banks and repeal the Federal Reserve Act after one year.',
+    'S. 869|119|end_fed':
+      'Would abolish the Federal Reserve Board and Reserve Banks and repeal the Federal Reserve Act after one year.',
+    'S. 295|119|federal_workforce_cuts':
+      'Would cap the federal workforce at 90 percent of its September 30, 2025 size starting in fiscal year 2028.',
+    'H.R. 1511|119|federal_workforce_cuts':
+      'Would limit agencies to one new hire for every four who leave, until staffing falls to 80 percent.',
+    'H.R. 7256|119|federal_workforce_cuts':
+      'Would change the cap on buyout payments for federal employees who leave voluntarily.',
+    'H.R. 2880|119|federal_workforce_cuts':
+      'Would reinstate certain probationary federal workers removed since January 20, 2025, with back pay.',
+    'H.R. 1637|119|federal_workforce_cuts':
+      'Would make veterans dismissed from federal jobs since January 20, 2025 eligible for reinstatement.',
     'H.R. 1181|119|states_federal_power':
       'Would pre-empt state and local laws on merchant category codes for firearms retailers; the House passed it 221-201.',
     'S. 331|119|health_mental':
@@ -19056,13 +20476,13 @@
     'H.R. 4346|117|tech_innovation':
       'Created the CHIPS for America Fund and authorized NSF, NIST, DOE and NASA research; the House cleared it 243-187, the Senate 64-33.',
     'H.R. 5376|117|econ_corp_account':
-      'Imposed a 15% minimum tax on corporations above $1 billion and a 1% buyback tax; the House cleared it 220-207, the Senate 50-50.',
+      'Imposed a 15% minimum tax on corporations above $1 billion and a 1% buyback tax; the House cleared it 220-207, the Senate 51-50.',
     'H.R. 5376|117|health_drug_prices':
-      'Required Medicare to negotiate high-spend drug prices and capped insulin cost sharing; the House cleared it 220-207, the Senate 50-50.',
+      'Required Medicare to negotiate high-spend drug prices and capped insulin cost sharing; the House cleared it 220-207, the Senate 51-50.',
     'H.R. 5376|117|healthcare_costs':
-      'Extended the enlarged Affordable Care Act premium tax credits through 2025; the House cleared it 220-207, the Senate 50-50.',
+      'Extended the enlarged Affordable Care Act premium tax credits through 2025; the House cleared it 220-207, the Senate 51-50.',
     'H.R. 5376|117|national_debt':
-      'Carried a Deficit Reduction subtitle with a corporate minimum tax and IRS enforcement; the House cleared it 220-207, the Senate 50-50.',
+      'Carried a Deficit Reduction subtitle with a corporate minimum tax and IRS enforcement; the House cleared it 220-207, the Senate 51-50.',
     'H.R. 8404|117|lgbtq_rights':
       'Repealed the Defense of Marriage Act’s definitions of marriage and spouse; the House cleared it 258-169, the Senate 61-36.',
     'H.R. 8404|117|states_federal_power':
@@ -19330,21 +20750,21 @@
     'H.R. 1968|119|immig_fentanyl':
       'Extended the order placing fentanyl-related substances in schedule I as a class to September 30, 2025; the House passed it 217-213.',
     'H.R. 1|119|climate_action':
-      'Phased out and repealed the 2022 clean-energy and electric-vehicle tax credits; the House cleared it 218-214, the Senate 50-50.',
+      'Phased out and repealed the 2022 clean-energy and electric-vehicle tax credits; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|deportations':
-      'Appropriated tens of billions of dollars for immigration detention and removal; the House cleared it 218-214, the Senate 50-50.',
+      'Appropriated tens of billions of dollars for immigration detention and removal; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|edu_college_cost':
       'Eliminated several income-driven student-loan repayment plans and capped graduate borrowing; the House cleared it 218-214.',
     'H.R. 1|119|energy_production':
       'Required quarterly onshore oil and gas lease sales, at least 30 Gulf lease sales and lease sales on pending coal lease applications.',
     'H.R. 1|119|family_support':
-      'Raised the child tax credit to $2,200 per child and made it permanent; the House cleared it 218-214, the Senate 50-50.',
+      'Raised the child tax credit to $2,200 per child and made it permanent; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|national_debt':
-      'Raised the statutory debt ceiling by $5 trillion; the House cleared it 218-214, the Senate 50-50.',
+      'Raised the statutory debt ceiling by $5 trillion; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|school_choice':
-      'Created a federal tax credit for donations to K-12 private-school scholarship organizations; the House cleared it 218-214, the Senate 50-50.',
+      'Created a federal tax credit for donations to K-12 private-school scholarship organizations; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|strong_defense':
-      'Added a large increase in defense and military spending; the House cleared it 218-214, the Senate 50-50.',
+      'Added a large increase in defense and military spending; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|tax_middle_class':
       'Made the 2017 individual income-tax rates permanent and added temporary deductions for tips and overtime pay; the House cleared it 218-214.',
     // LONG-DID OVERRIDES SLICE 3 (v362). The three pairs on H.R. 8595 of the
@@ -19381,6 +20801,8 @@
       'Would have ordered U.S. forces out of hostilities against Venezuela Congress had not authorized; the Senate refused to discharge it 49-51.',
     'S.J.Res. 98|119|venezuela_policy':
       'Would order U.S. forces out of hostilities against Venezuela that Congress has not authorized; the Senate voted 52-47 to discharge it.',
+    'S.J.Res. 83|119|cartel_strikes':
+      "Would have ended U.S. force against drug cartels that Congress had not authorized; the Senate refused to discharge it 48-51.",
     // BLANK ROWS SLICE 6 (v366). The next highest-volume pairs that printed
     // nothing: the 2026 farm bill, the Gulf of America and MEGOBARI acts, two
     // FY2026 defense amendments, the GENIUS Act, the Rescissions Act and the
@@ -20369,6 +21791,206 @@
       'Let confidential economic development information, including nondisclosure agreements, be withheld as protected records.',
     'H.B. 507|2026GS|enviro_energy':
       'Narrowed the bar on county and city incentives for baseload power projects outside energy development zones to nuclear projects.',
+    // DATA CENTER KEYS (Dec 2026). New sides on datacenter_water, datacenter_power and datacenter_growth
+    // (migration 20270101001023). No score, weight or key is read from here.
+    'H.R. 9825|119|datacenter_water':
+      "Would require data centers of 25 megawatts or more to report their water use and its source to the state each year.",
+    'H.R. 9825|119|datacenter_power':
+      "Would require data centers of 25 megawatts or more to report monthly energy use and any on-site power source to the state.",
+    'S. 4213|119|datacenter_water':
+      "Would require data centers of 25 megawatts or more to report their water use and its source to the state each year.",
+    'S. 4213|119|datacenter_power':
+      "Would require data centers of 25 megawatts or more to report monthly energy use and any on-site power source to the state.",
+    'H.R. 10139|119|datacenter_power':
+      "Would require large data centers to pay all project-driven costs and bar shifting them to ratepayers through rates or surcharges.",
+    'H.R. 10139|119|datacenter_water':
+      "Would require an independent water check before large data centers get water service, and bar priority over homes in a water emergency.",
+    'H.R. 10322|119|datacenter_power':
+      "Would make very large power customers pay the full cost of grid upgrades built to serve them.",
+    'S. 5028|119|datacenter_power':
+      "Would make very large data-computing customers pay the full cost of grid upgrades built to serve them.",
+    'S. 5640|119|datacenter_water':
+      "Would have EPA publish quarterly reports on data center water use and its effect on local water supplies.",
+    'S. 5640|119|datacenter_power':
+      "Would have the Energy Information Administration publish data center energy use and household bill effects twice a year.",
+    'H.R. 9019|119|datacenter_water':
+      "Would have the Energy Department report yearly on water that covered data centers draw from public systems.",
+    'H.R. 9019|119|datacenter_power':
+      "Would have the Energy Department report yearly on data center grid connection costs and who paid them.",
+    'S. 5055|119|datacenter_growth':
+      "Would end bonus depreciation for property used in AI data centers, with the added revenue going to a worker transition fund.",
+    'S.B. 282|2026GS|datacenter_power':
+      "Would have made new large electric loads pay all their grid costs and show no added cost to other customers.",
+    'S.B. 282|2026GS|datacenter_water':
+      "Would have required large electric customers to report their water and electricity use each year.",
+    'H.B. 585|2026GS|datacenter_power':
+      "Would have required large data centers to report their energy use and power sources.",
+    // DATA CENTER KEYS, BATCH 2 (Dec 2026). More sides on the three data center keys, and one hemp row on cannabis_reform
+    // (migration 20270101001024). No score, weight or key is read from here.
+    'H.R. 10809|119|datacenter_power':
+      "Would bar passing the power and grid costs of data centers of 20 megawatts or more on to other customers.",
+    'H.R. 10467|119|datacenter_power':
+      "Would charge data centers over 50 megawatts a fee on the power they use, with the money going to state energy bill programs.",
+    'H.R. 10467|119|datacenter_water':
+      "Would have EPA require data centers over 50 megawatts to report their water use along with energy use and emissions.",
+    'H.R. 6983|119|datacenter_power':
+      "Would require data centers using 50 megawatts or more to make all their own power, with clean power required by 2035 and 2040.",
+    'S. 3852|119|datacenter_power':
+      "Would require new data centers of 20 megawatts or more to run off the grid and older ones to show they do not raise rates.",
+    'S. 3852|119|datacenter_water':
+      "Would require data center owners to publicly report estimated and past use of utilities, which can include water.",
+    'S. 3682|119|datacenter_power':
+      "Would make data centers over 50 megawatts bring their own power to move up the grid queue and pay for local grid upgrades.",
+    'S. 3682|119|datacenter_growth':
+      "Would let grid operators delay or deny a data center's grid connection if it would hurt reliability or other customers' costs.",
+    'H.R. 6529|119|datacenter_power':
+      "Would have FERC hold a conference and report on ways to protect home and small-business power bills from large power users.",
+    'H.R. 9372|119|datacenter_power':
+      "Would have NIST research how to measure data center energy use and brief Congress on its progress.",
+    'H.R. 9372|119|datacenter_water':
+      "Would have NIST research how to measure data center water use along with energy use.",
+    'S. 4727|119|datacenter_water':
+      "Would require AI data centers over 50 megawatts to send EPA a yearly report on water use, to be posted publicly.",
+    'S. 4727|119|datacenter_power':
+      "Would require AI data centers over 50 megawatts to report their electricity use and power sources to EPA each year.",
+    'S. 4806|119|datacenter_power':
+      "Would give FERC authority over hooking large power users of 100 megawatts or more to the grid and set standard rules.",
+    'S. 5199|119|datacenter_power':
+      "Would make large power users of 150 megawatts or more pay for their own grid hookup facilities and post security for costs.",
+    'S. 4559|119|datacenter_power':
+      "Would make large power users over 50 megawatts pay all their assigned grid upgrade costs, with no refunds or credits.",
+    'H.R. 10579|119|datacenter_power':
+      "Would make large power users over 50 megawatts pay all their assigned grid upgrade costs, with no refunds or credits.",
+    'H.R. 11175|119|datacenter_power':
+      "Would require data centers of 50 megawatts or more to get a federal permit and pay for the power and grid costs they cause.",
+    'H.R. 11175|119|datacenter_water':
+      "Would require data centers of 50 megawatts or more to report their water demand and source and pay for the water costs they cause.",
+    'H.R. 11175|119|datacenter_growth':
+      "Would require new data centers of 50 megawatts or more to get a federal permit and bar permits on federal land.",
+    'H.R. 9939|119|datacenter_growth':
+      "Would ban building or running AI data centers on federal land and order existing ones removed.",
+    'H.R. 11002|119|datacenter_growth':
+      "Would ban building data centers on national forest and Interior land and take back sold federal land used for one.",
+    'S. 5658|119|datacenter_growth':
+      "Would ban building data centers on national forest and Interior land and take back sold federal land used for one.",
+    'H.R. 9442|119|datacenter_growth':
+      "Would stop building or upgrading AI data centers until Congress passes AI safety, worker and community protection laws.",
+    'H.R. 9442|119|datacenter_water':
+      "Would have the Energy Department report quarterly on each AI data center, including its water use.",
+    'S. 4214|119|datacenter_growth':
+      "Would stop building or upgrading AI data centers until Congress passes AI safety, worker and community protection laws.",
+    'S. 4214|119|datacenter_water':
+      "Would have the Energy Department report quarterly on each AI data center, including its water use.",
+    'H.R. 10448|119|datacenter_growth':
+      "Would end bonus depreciation and opportunity zone tax treatment for data centers over 50 megawatts and their dedicated property.",
+    'S. 5418|119|datacenter_growth':
+      "Would bar data centers from counting as opportunity zone businesses for that tax break.",
+    'S. 5054|119|datacenter_water':
+      "Would require data centers of 25 megawatts or more to report their yearly water use and source and any water rights held.",
+    'S. 5054|119|datacenter_growth':
+      "Would end bonus depreciation for property in AI data centers unless the building earns a top green building rating.",
+    'S. 5054|119|datacenter_power':
+      "Would require data centers of 25 megawatts or more to report their yearly electricity use, backup power and power contracts.",
+    'S. 5689|119|datacenter_growth':
+      "Would cut off federal aid and tax breaks to large AI data centers and tax 100 percent of any state or local incentive.",
+    'H.R. 5927|119|datacenter_growth':
+      "Would let the President fast-track federal permits and loans for large AI data centers and the power plants that serve them.",
+    'H.R. 5927|119|datacenter_power':
+      "Would let the President exempt designated AI data center projects from new federal emissions limits.",
+    'H.R. 9262|119|datacenter_growth':
+      "Would bar federal court challenges to local data center bans and tie data center tax credits to local benefit deals.",
+    'H.R. 5371|119|cannabis_reform':
+      "Would cap total THC at 0.4 milligrams per container in final hemp products and bar synthetic cannabinoids in them, after 365 days.",
+    // DATA CENTER KEYS, BATCH 3 (Dec 2026). More sides on the data center keys and gov_transparency
+    // (migration 20270101001031). No score, weight or key is read from here.
+    'H.R. 9340|119|datacenter_power':
+      "Would have states consider making data centers of 100 megawatts or more pay the full cost of grid upgrades built for them.",
+    'H.R. 8033|119|datacenter_power':
+      "Would make data centers over 50 megawatts pay the full cost of the grid and power plants built for them, not other customers.",
+    'H.R. 8241|119|datacenter_power':
+      "Would make data centers over 50 megawatts bring their own power to move up the grid queue and pay for local grid upgrades.",
+    'H.R. 8241|119|datacenter_growth':
+      "Would let grid operators delay or deny a data center's grid connection if it would hurt reliability or other customers' costs.",
+    'H.R. 8488|119|gov_transparency':
+      "Would make AI data center developers disclose planned sites to the public and bar secrecy deals with government bodies.",
+    'H.R. 10004|119|datacenter_water':
+      "Would require new federal data centers to protect water resources, including using the most water-efficient cooling.",
+    'S. 4506|119|datacenter_water':
+      "Would give a 30 percent tax credit for water recycling systems, including at data centers, to cut freshwater use.",
+    'H.R. 10321|119|datacenter_water':
+      "Would have the Energy Department publish data center siting best practices that weigh water use and water for local residents.",
+    'H.R. 10321|119|datacenter_power':
+      "Would have the Energy Department publish data center siting best practices that weigh grid strain and power prices.",
+    'H.R. 7858|119|datacenter_water':
+      "Would have the Energy Department study how much water data centers use and how it affects local supplies.",
+    'H.R. 7858|119|datacenter_power':
+      "Would have the Energy Department study data center energy use, fossil fuel share and effect on peak grid demand.",
+    'H.R. 5227|119|datacenter_power':
+      "Would have a national lab study how data center growth affects energy supply, reliability and costs to consumers.",
+    'H.R. 11175|119|gov_transparency':
+      "Would bar data center permit holders from seeking secrecy deals with outsiders and make permit reviews public.",
+    'S. 5054|119|gov_transparency':
+      "Would bar secrecy deals from hiding the water and power data that data centers must report.",
+    'S. 3852|119|gov_transparency':
+      "Would require public disclosure of data center land deals and utility deals, including deals with government bodies.",
+    'S. 1071|119|datacenter_water':
+      "Required Defense plans for new data centers on bases to estimate water use and its effect on nearby communities.",
+    'S. 1071|119|datacenter_power':
+      "Required Defense plans for new data centers on bases to estimate power use and avoid disrupting local utilities.",
+    'S. 2296|119|datacenter_water':
+      "Would have required Defense plans for new data centers on bases to estimate water use and community effects.",
+    'S. 2296|119|datacenter_power':
+      "Would have required Defense plans for new data centers on bases to estimate power use and avoid utility disruptions.",
+    'S.B. 318|2026GS|gov_transparency':
+      "Would have barred Utah cities, counties and state agencies from signing secrecy deals with planned data centers.",
+    // DATA CENTER KEYS, BATCH 4 (Dec 2026). More sides on the data center keys and gov_transparency
+    // (migration 20270101001032). No score, weight or key is read from here.
+    'H.R. 10950|119|datacenter_water':
+      "Would make data centers of 20 megawatts or more publicly report where their water comes from and how much they use.",
+    'H.R. 10950|119|datacenter_power':
+      "Would make data centers of 20 megawatts or more publicly report who pays for grid upgrades and how they affect household power bills.",
+    'H.R. 10950|119|gov_transparency':
+      "Would make data center sponsors state in a public database whether they signed secrecy deals with government officials.",
+    'H.R. 9777|119|datacenter_power':
+      "Would bar data centers of 5 megawatts or more from running unless all their power comes from sources off the electric grid.",
+    'H.R. 9777|119|datacenter_water':
+      "Would bar data centers of 5 megawatts or more from running unless all their water comes from sources off the public water system.",
+    'H.R. 6984|119|datacenter_water':
+      "Would have EPA report every 3 months on the water data centers use and how they affect local water supplies and rates.",
+    'H.R. 6984|119|datacenter_power':
+      "Would have the Energy Information Administration report twice a year on data center power use and household energy bills.",
+    'H.R. 7066|119|datacenter_power':
+      "Would have states consider making facilities over 75 megawatts pay in full for grid upgrades built to serve them.",
+    'H.R. 9419|119|datacenter_power':
+      "Would have states consider making customers of 100 megawatts or more pay in full for grid upgrades built to serve them.",
+    'H.R. 9419|119|datacenter_water':
+      "Would give a 30 percent tax credit for water recycling projects, including onsite recycling at data centers.",
+    'H.R. 10570|119|gov_transparency':
+      "Would void secrecy clauses in data center deals that involve public officials, public money or public land.",
+    'H.R. 10465|119|datacenter_water':
+      "Would require full environmental reviews of hyperscale data centers on public land, with analysis of water use and local supply.",
+    'H.R. 10465|119|datacenter_growth':
+      "Would require full environmental reviews and public hearings before hyperscale data centers can be built on public land.",
+    'H.R. 10169|119|datacenter_growth':
+      "Would bar federal money and tax breaks for data centers built on prime farmland.",
+    'H.R. 10005|119|datacenter_water':
+      "Would have the Commerce Department run a voluntary survey of data center water use and publish the results on a map.",
+    'H.R. 10005|119|datacenter_power':
+      "Would have the Commerce Department run a voluntary survey of data center energy use and publish the results on a map.",
+    'H.R. 9629|119|datacenter_water':
+      "Would have the National Academies study data center effects on water use, water supply and public health.",
+    'H.R. 11064|119|datacenter_water':
+      "Would have the Energy Department give local governments data center water-use guidance, a toolkit and optional project reviews.",
+    'H.R. 11064|119|datacenter_power':
+      "Would have the Energy Department help local governments weigh data center power demand and who pays for grid upgrades.",
+    'S. 5645|119|datacenter_water':
+      "Would have the Energy Department give local governments data center water-use guidance, a toolkit and optional project reviews.",
+    'S. 5645|119|datacenter_power':
+      "Would have the Energy Department help local governments weigh data center power demand and who pays for grid upgrades.",
+    'H.R. 10119|119|datacenter_growth':
+      "Would bar federal agencies from overriding state or local zoning and permit rules for data centers on private land.",
+    'H.R. 10976|119|datacenter_growth':
+      "Would bar federal money for data centers unless they follow state and local laws and get required local approvals.",
     // EPSTEIN FILES SLICE 21 (v396).
     // EPSTEIN FILES TRANSPARENCY ACT II. H.R. 9694 (119th) and its Senate
     // companion S. 5005, both introduced 2026-07-15 and still in committee, so
@@ -20395,7 +22017,7 @@
     // each written from the section its provision row names, in its siblings'
     // tense and tally. Its fourteen other lines are unchanged.
     'H.R. 1|119|gov_services':
-      'Cut Medicaid through work rules and provider-tax limits and shifted SNAP costs to states; the House cleared it 218-214, the Senate 50-50.',
+      'Cut Medicaid through work rules and provider-tax limits and shifted SNAP costs to states; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|rural_ag':
       'Raised farm reference prices, added up to 30 million base acres and lifted crop-insurance premium support; the House cleared it 218-214.',
     'H.R. 1|119|lands_preserve':
@@ -20405,7 +22027,7 @@
     'H.R. 1|119|health_drug_prices':
       'Exempted more orphan drugs from Medicare drug price negotiation, including those for several rare diseases; the House cleared it 218-214.',
     'H.R. 1|119|pro_life':
-      'Barred federal Medicaid payments for one year to large nonprofit abortion providers; the House cleared it 218-214, the Senate 50-50.',
+      'Barred federal Medicaid payments for one year to large nonprofit abortion providers; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|housing_support':
       'Permanently raised state low-income housing tax credit allocations by 12% and eased the bond-financing test; the House cleared it 218-214.',
     'H.R. 1|119|econ_corp_account':
@@ -20413,9 +22035,9 @@
     'H.R. 1|119|econ_smallbiz':
       'Raised the 1099 reporting threshold from $600 to $2,000 and restored the $20,000 payment-app reporting floor; the House cleared it 218-214.',
     'H.R. 1|119|permitting_reform':
-      'Let project sponsors pay for environmental reviews due within 180 days or one year; the House cleared it 218-214, the Senate 50-50.',
+      'Let project sponsors pay for environmental reviews due within 180 days or one year; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|water_storage':
-      'Appropriated $1 billion to expand Bureau of Reclamation canal and reservoir capacity; the House cleared it 218-214, the Senate 50-50.',
+      'Appropriated $1 billion to expand Bureau of Reclamation canal and reservoir capacity; the House cleared it 218-214, the Senate 51-50.',
     // PROTECTING PRIVACY IN PURCHASES ACT SLICE 25 (v404). H.R. 1181 (119th),
     // passed by the House and not law, so it opens "Would". Written from Sec.
     // 2(a)-(b) as its mapping row reads them, in its siblings' tally. Its three
@@ -20493,6 +22115,51 @@
       'Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 49-50.',
     'S.J.Res. 181|119|iran_policy':
       'Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 49-50.',
+    // KEY BATCH ELEVEN SLICE 28 (v408). Key batch 11 (Dec 2026). Lines are from each bill's official text (GovInfo).
+    'H.R. 8884|119|disability_services':
+      'Would revive Social Security\'s disability-insurance work demonstration projects through 2030; the House passed it 232-188.',
+    'H.R. 4541|119|cancer_screening':
+      'Would extend young women\'s breast health education through 2031 and widen breast and cervical cancer screening; the House passed it 394-6.',
+    'S. 240|119|tribal_water_rights':
+      'Changed the Crow Tribe water settlement so its funds go to a new account for the Tribe\'s water projects and became law in October 2026.',
+    'S. 4890|119|tribal_water_rights':
+      'Would add yearly money to the Indian Water Rights Settlement Completion Fund to pay for current and new Tribal water settlements.',
+    'S. 283|119|illegal_fishing':
+      'Directs federal agencies to build a field test that shows where seafood came from, to fight illegal fishing and seafood fraud.',
+    // KEY BATCH TWELVE SLICE 29 (v409). Key batch 12 (Dec 2026). Lines are from each bill's official text (GovInfo).
+    'H.J.Res. 10|119|balanced_budget_amendment':
+      'Would amend the Constitution to bar outlays above receipts in a year unless three-fifths of each chamber votes to allow it.',
+    'H.J.Res. 17|119|balanced_budget_amendment':
+      'Would amend the Constitution to bar outlays above receipts in a year unless two-thirds of each chamber votes to allow it.',
+    'H.J.Res. 139|119|balanced_budget_amendment':
+      'Would amend the Constitution to cap yearly spending at the average receipts of the three prior years; it failed on the House floor.',
+    'S.J.Res. 97|119|balanced_budget_amendment':
+      'Would amend the Constitution to require balanced spending and receipts within 10 years of ratification.',
+    'H.R. 267|119|health_price_transparency':
+      'Would require hospitals and insurers to post standard charges, including negotiated rates, free and in plain language.',
+    'H.R. 5582|119|health_price_transparency':
+      'Would require hospitals, labs, imaging and surgery centers and insurers to publish prices and give patients itemized bills.',
+    'S. 2355|119|health_price_transparency':
+      'Would require hospitals, labs, imaging and surgery centers and insurers to publish prices and give patients itemized bills.',
+    'H.R. 9393|119|health_price_transparency':
+      'Would require hospitals, labs, imaging and surgery centers and health plans to publish their prices.',
+    // KEY BATCH THIRTEEN SLICE 30 (v410). Key batch 13 (Dec 2026). Lines are from each bill's official text (GovInfo); tallies from the House roll calls.
+    'H.R. 1047|119|grid_reliability':
+      'Would let power plants that can run on demand jump ahead in the line to connect to the grid; the House passed it 216-206.',
+    'H.R. 3616|119|grid_reliability':
+      'Would add a yearly check on grid power supply and let regulators weigh in on rules that affect power plants; the House passed it 225-203.',
+    'H.R. 3628|119|grid_reliability':
+      'Would have states weigh making utilities plan 10 years ahead to keep enough reliable power plants; the House passed it 218-207.',
+    'H.R. 3632|119|grid_reliability':
+      'Would require 5 years\' notice before a power plant unit closes and let regulators act on likely shortfalls; the House passed it 222-202.',
+    // BIG BILL DEEP MAPPING BATCH TEN SLICE 31 (v411). Lines are from each bill's own sections (GovInfo BILLS-119hr6703eh,
+    // -119hr2483enr, -119s1582enr). The H.R. 6703 pro_life line is worded apart from its healthcare_costs line.
+    'H.R. 6703|119|pro_life':
+      'Would withhold federal aid on deductibles from marketplace policies that include abortion, except to save the mother, rape or incest.',
+    'H.R. 2483|119|cybersecurity':
+      'Required the 988 suicide prevention lifeline to be protected from cyber incidents and to report them; the House passed it 366-57.',
+    'S. 1582|119|financial_regulation':
+      'Eased bank rules on stablecoin reserves and on stablecoins banks hold for customers; the Senate passed it 68-30, the House 308-122.',
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is
@@ -21196,7 +22863,7 @@
       if (!gb || gb.hidden) return;
       var gbody = gb.querySelector && gb.querySelector('.pdxgap-body');
       if (!gbody) return;
-      var now = _gapViewHtml(_gapOpen.pid, _gapOpen.key) || '';
+      var now = _gapKeepQp(gbody.__pdxgapHtml, _gapViewHtml(_gapOpen.pid, _gapOpen.key) || '');
       if (!now || now === gbody.__pdxgapHtml) return;
       var sh = gb.querySelector('.pdxgap-sheet'), top = sh ? sh.scrollTop : 0;
       gbody.innerHTML = now;
@@ -21449,6 +23116,40 @@
       return (typeof window._pdxEvHas === 'function') ? (window._pdxEvHas(pid, issueKey) || '') : '';
     } catch (e) { return ''; }
   }
+  // REPAINT GUARD. The sheet is repainted in place when the Locker feed, the raw votes or the
+  // profile land. If a later paint comes back without the Quick proof block the earlier paint
+  // had, the earlier block is kept: a re-render must never leave the Formal record box empty.
+  var _GAP_QP_RE = /<section class="pdxgap-qp"[\s\S]*?<!--\/pdxgap-qp-->/;
+  var _GAP_REC_HEAD = '<div class="pdxgap-sec-h pdxgap-recsec" data-pdxgap-sec="record">Formal record</div>';
+  function _gapKeepQp(prev, now) {
+    try {
+      if (!now || !prev || _GAP_QP_RE.test(now)) return now;
+      var old = _GAP_QP_RE.exec(String(prev));
+      var at = String(now).indexOf(_GAP_REC_HEAD);
+      if (!old || at < 0) return now;
+      at += _GAP_REC_HEAD.length;
+      return String(now).slice(0, at) + old[0] + String(now).slice(at);
+    } catch (e) { return now; }
+  }
+  // The most recent measures on this issue, as short plain-text lines (at most three). The
+  // table below stays the one full list; these only name what is in it, so Quick proof shows
+  // more than one record when more than one exists. Reads the tally's rows; scores nothing.
+  var _GAP_QP_VOTES = 3;
+  function _gapQpVoteLines(t) {
+    var rows = (t && t.rows) || [];
+    if (!rows.length) return [];
+    var cl = [];
+    try { cl = _dosFoldClusters(rows); } catch (e) { return []; }
+    var items = cl.map(function (c) {
+      var d0 = c.rows[0].d || {}, last = '';
+      c.rows.forEach(function (p) { var dy = _dosDay(p.d && p.d.date) || ''; if (dy > last) last = dy; });
+      var mix = c.rows.length > 1 ? c.rows.length + ' votes' : '1 ' + (c.rows[0].kind && c.rows[0].kind.group === 'exec' ? 'act' : 'vote');
+      var vm = ''; try { vm = _dosVoteMix(c.rows); } catch (e2) { vm = ''; }
+      return { last: last, text: [d0.ident || d0.billNum || 'Measure', last, mix + (vm ? ': ' + vm : '')].filter(Boolean).join(' \u00b7 ') };
+    });
+    items.sort(function (a, b) { return a.last < b.last ? 1 : a.last > b.last ? -1 : 0; });
+    return items.slice(0, _GAP_QP_VOTES);
+  }
   function _gapQuickProofHtml(pid, issueKey, st, t) {
     var ev = [];
     try { ev = _gapEvidenceFor(pid, issueKey, st) || []; } catch (e) { ev = []; }
@@ -21472,6 +23173,14 @@
           }).join('') + '</ul>' +
         '</div>'
       : (st ? '' : '<p class="pdxgap-qp-none" data-pdxgap-qp-none="1">No stated position found yet · voting record only</p>');
+    var vl = acts ? _gapQpVoteLines(t) : [];
+    var voteHtml = vl.length
+      ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="votes">' +
+          '<div class="pdxgap-qp-gh">Latest measures</div>' +
+          '<ul class="pdxgap-qp-list">' + vl.map(function (x) {
+            return '<li class="pdxgap-qp-vote" data-pdxgap-qp-vote="1">' + esc(x.text) + '</li>';
+          }).join('') + '</ul></div>'
+      : '';
     var more = [];
     if (acts) {
       more.push('<button type="button" class="pdxgap-qp-more" data-pdxgap-qp-to="record">' +
@@ -21485,9 +23194,9 @@
         'Full evidence on the page <span aria-hidden="true">↓</span></button>');
     }
     return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxgap-qp-ev-n="' + ev.length + '"' +
-        ' data-pdxgap-qp-votes-n="0">' +
+        ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
-        evHtml +
+        evHtml + voteHtml +
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
       '</section><!--/pdxgap-qp-->';
   }
@@ -21509,7 +23218,7 @@
         var gbx = sheet.querySelector('.pdxgap-body');
         if (!gbx) return;
         var now = '';
-        try { now = _gapViewHtml(pid, issueKey) || ''; } catch (e) { return; }
+        try { now = _gapKeepQp(gbx.__pdxgapHtml, _gapViewHtml(pid, issueKey) || ''); } catch (e) { return; }
         if (now) { gbx.innerHTML = now; gbx.__pdxgapHtml = now; }
       }) || '';
     } catch (e) { return ''; }
@@ -21581,7 +23290,7 @@
     //
     //   · THE MEMBER WAS NEVER NAMED. The header printed an eyebrow, the issue
     //     label and two chips. Someone who tapped a card about Mike Simpson landed
-    //     on a page that says "Cut Federal Spending & Reduce Debt" and never says
+    //     on a page that says "Cut Federal Spending & Waste" and never says
     //     Mike Simpson. There is no way to tell it is the same object.
     //
     //   · THE COMPARISON FRAME MISFIRES ON EVERY SINGLE SHARED CARD. All 212 core
@@ -22304,9 +24013,9 @@
       _xlEnsure(pid, function () {
         if (!_gapOpen || String(_gapOpen.pid) !== String(pid) || sheet.hidden) return;
         var now = '';
-        try { now = _gapViewHtml(_gapOpen.pid, _gapOpen.key) || ''; } catch (eR) { return; }
         var gbx = sheet.querySelector('.pdxgap-body');
-        if (gbx && now && now !== (_gapOpen.key === issueKey ? html : '')) gbx.innerHTML = now;
+        try { now = _gapKeepQp(gbx && gbx.__pdxgapHtml, _gapViewHtml(_gapOpen.pid, _gapOpen.key) || ''); } catch (eR) { return; }
+        if (gbx && now && now !== (_gapOpen.key === issueKey ? html : '')) { gbx.innerHTML = now; gbx.__pdxgapHtml = now; }
       });
     } catch (eXl) {}
   }
@@ -22984,6 +24693,9 @@
     // The one stance store, read one way (see statedStance). The person-file
     // "Said" list, Word vs Action and the issue drawer all print these entries.
     statedStance: statedStance,
+    // Home record card: the sources behind a stated position, the same list the
+    // issue drawer's Evidence section lists (see _gapEvidence). Read-only.
+    statedStanceSources: _gapEvidence,
     stanceCoverage: stanceCoverage,
     stanceCoverageChipHtml: stanceCoverageChipHtml,
     stanceCoverageLineHtml: stanceCoverageLineHtml,

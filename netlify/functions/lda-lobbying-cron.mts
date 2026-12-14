@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Scheduled LDA lobbying job — the "Lobbying" glance line for every federal member
 // ─────────────────────────────────────────────────────────────────────────────
-// Every 15 minutes. Reads the public Lobbying Disclosure Act database
+// Every 30 minutes, :08 and :38 (was every 15). Reads the public Lobbying Disclosure Act database
 // (lda.gov/api/v1/filings) for each sitting member in db/person-lda-names.json
 // and writes ONE record per person to pdx_lda_lobbying (shape:
 // netlify/lib/lda-core.mjs buildRecord): the current cycle's LD-2 reports whose
@@ -13,8 +13,9 @@
 // makes at most 5, about 4 seconds apart, and stops at once on HTTP 429. With
 // LDA_API_KEY (free from lda.gov) a run makes up to 25. A long crawl is saved
 // between runs and resumed. The first full pass over all members takes about
-// a day; after that each record is refreshed daily by reading only what was
-// posted since the last read.
+// a day or two; after that each record is refreshed about daily (REFRESH_MS)
+// by reading only what was posted since the last read. LD-2 reports are filed
+// quarterly, so a slower refresh without a key loses nothing.
 //
 // Idle skip. A Netlify Blobs cursor (rotation store, lda-lobbying-due.json) is
 // checked before the database is opened. When nothing is due and the names
@@ -109,5 +110,5 @@ export default async (): Promise<void> => {
 };
 
 export const config: Config = {
-  schedule: "*/15 * * * *",
+  schedule: "8,38 * * * *",
 };

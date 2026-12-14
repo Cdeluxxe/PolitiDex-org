@@ -41,6 +41,7 @@ import type { Config } from "@netlify/functions";
 import crypto from "node:crypto";
 import { and, desc, eq, inArray, isNull, ne, or, sql } from "drizzle-orm";
 import Anthropic from "@anthropic-ai/sdk";
+import { smallModel, smallModelExtras } from "../lib/small-model.mjs";
 import { db } from "../../db/index.js";
 import {
   ceePosts,
@@ -1159,9 +1160,12 @@ async function runTriage(
   ].join("\n");
 
   const anthropic = new Anthropic();
+  // max_tokens is higher than the old 500: Haiku 5.5 thinking tokens count
+  // against the cap, and the same text uses about 30% more tokens.
   const msg = await anthropic.messages.create({
-    model: "claude-haiku-4-5",
-    max_tokens: 500,
+    model: smallModel(),
+    max_tokens: 1024,
+    ...smallModelExtras(),
     messages: [{ role: "user", content: prompt }],
   });
   const textPart = msg.content.find((c) => c.type === "text");

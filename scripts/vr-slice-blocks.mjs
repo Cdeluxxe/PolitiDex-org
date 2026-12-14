@@ -48,7 +48,8 @@ export function keysAfter(src, name, version) {
 // entry back out before hashing, so an addition is not mistaken for an edit and
 // an edit anywhere else still moves the hash.
 //   v398 · H.R. 22 (119th), the SAVE Act — states_federal_power.
-export const MECH_ADDED = ["H.R. 22|119|states_federal_power"];
+//   S.J.Res. 83 (119th), cartel_strikes — the row added by 20270101000300.
+export const MECH_ADDED = ["H.R. 22|119|states_federal_power", "S.J.Res. 83|119|cartel_strikes"];
 export function mechAsPinned(text) {
   let s = String(text == null ? "" : text);
   for (const k of MECH_ADDED) {

@@ -38,8 +38,8 @@
       "pos": "Expand healthcare access and coverage for everyone"
     },
     "cut_spending": {
-      "label": "Cut Federal Spending & Reduce Debt",
-      "pos": "Slash federal spending and the national debt by shrinking government"
+      "label": "Cut Federal Spending & Waste",
+      "pos": "Slash federal spending by cutting waste and shrinking government"
     },
     "climate_action": {
       "label": "Climate Action & Clean Energy",
@@ -907,7 +907,10 @@
       "mappings": [
         {
           "key": "lands_preserve",
-          "name": "Public Lands in Public Hands Act",
+          "bill": "H.R. 718",
+          "congress": 119,
+          "title": "Public Lands in Public Hands Act",
+          "page": "/b/119/H.R.%20718",
           "confidence": "medium",
           "basis": "short title + subject words in the text",
           "justification": "“Let me be absolutely clear—our public lands are not for sale. … New Mexicans cherish our open spaces, our national parks, and the public lands that fuel our outdoor economy and define us as Americans. … “I’ve worked across the aisle with…",

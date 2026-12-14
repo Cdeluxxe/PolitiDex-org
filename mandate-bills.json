@@ -2037,6 +2037,56 @@
     }
    ],
    "none": "No bill found that covers all three: the President, the Vice President and Supreme Court justices. These bills cover the President and Vice President."
+  },
+  "agenda-sunlight": {
+   "title": "Require Public Ledgers for Systems You Can't Opt Out Of",
+   "bills": [
+    {
+     "cit": "H.R. 2069",
+     "congress": 119,
+     "relation": "affects",
+     "title": "Stop Secret Spending Act of 2025",
+     "why": "Became Public Law 119-106. Adds spending under other transaction agreements to the federal spending site, USAspending.gov. It covers federal spending only, not utilities or banks.",
+     "status": "law",
+     "law": "119-106",
+     "latestDate": "2026-09-11",
+     "latestAction": "Became Public Law No: 119-106.",
+     "introduced": "2025-03-11",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/2069",
+     "page": "/b/119/H.R.%202069",
+     "summary": "This bill expands a requirement for federal agencies to report expenditures on the USAspending.gov website to include other transaction agreement expenditures. (Other transaction agreements, or OTAs, are contractual instruments other than standard procurement contracts, grants, or cooperative agreements; they are exempt from many federal procurement laws and regulations).",
+     "summaryMore": "Under current law, federal agencies must report expenditures on federal awards to USAspending.gov with the term federal award defined as federal grants, loans, cooperative agreements, contracts, and certain other types of expenditures. This bill expands the definition of federal award to include expenditures under OTAs, and therefore such expenditures must be included on the USAspending.gov website. The Department of the Treasury must ensure that data relating to OTAs are automatically transmitted to the website and a centralized view of this data is available on the website. Treasury must also annually post on the USAspending.gov website a report that includes (1) the total amount of federal spending on federal awards for which data has not been posted on the website, and (2) the reason why such spending data was not posted. For 10 years after enactment, the Office of Inspector General of specified federal agencies must periodically submit to Congress and make publicly available a report assessing the agency's spending data and use of data standards.",
+     "summarySource": "CRS summary · Introduced in House · Mar 11, 2025",
+     "summaryUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2069"
+    },
+    {
+     "cit": "H.R. 7974",
+     "congress": 119,
+     "relation": "affects",
+     "title": "To amend the Federal Funding Accountability and Transparency Act of 2006 to ensure real-time public access to Federal award information.",
+     "why": "Would cut the time to post a federal award on USAspending.gov from 30 days to 3 days. It covers federal awards only.",
+     "status": "committee",
+     "latestDate": "2026-03-18",
+     "latestAction": "Referred to the House Committee on Oversight and Government Reform.",
+     "introduced": "2026-03-18",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/7974",
+     "page": "/b/119/H.R.%207974"
+    },
+    {
+     "cit": "H.R. 8947",
+     "congress": 119,
+     "relation": "affects",
+     "title": "Utility Hikes Transparency Act",
+     "why": "Would set up a public, searchable database of approved electric and gas rate changes. It shows the rate change, not the utility's full costs, profits or contracts.",
+     "status": "committee",
+     "latestDate": "2026-05-20",
+     "latestAction": "Referred to the House Committee on Energy and Commerce.",
+     "introduced": "2026-05-20",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/8947",
+     "page": "/b/119/H.R.%208947"
+    }
+   ],
+   "none": "No bill found that requires full public ledgers (money in, money out, contracts and owners) from utilities, public contractors and banks together. These bills cover parts of it."
   }
  }
 }

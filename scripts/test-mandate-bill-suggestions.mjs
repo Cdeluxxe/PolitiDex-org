@@ -71,6 +71,16 @@ eq(aff.direct, false, "score: a grant bill is 'affects', not 'direct'");
 ok(!sc({ title: "Omnibus Crime Control technical correction act" , summary: ""}, "agenda-omnibus").score, "score: 'Omnibus Crime Control' is not an omnibus spending bill");
 ok(sc({ title: "Sunlight on SuperPACs Act of 2026" }, "agenda-superpac").direct === false, "score: disclosure of Super PACs is not 'abolish'");
 
+// 2b · keyword guards (Dec 2026): a phrase that only appears inside a longer, unrelated name never matches a card
+const t0 = (title, card, o = {}) => sc({ title, ...o }, card).score;
+eq(t0("Improving Seniors' Timely Access to Care Act: to amend title XVIII of the Social Security Act to change Medicare Advantage rules.", "agenda-birthcontrol"), 0, "guard: 'title XVIII' is not 'title X' (birth control)");
+ok(t0("A bill to fund family planning under title X of the Public Health Service Act.", "agenda-birthcontrol") >= S.THRESHOLD, "guard: 'title X' itself still matches birth control");
+eq(t0("A bill to amend title XVIII of the Social Security Act to impose requirements on Medicare Advantage plans.", "agenda-socsec400k"), 0, "guard: 'Social Security Act' alone is not the $400,000 wage tax card");
+eq(t0("Claiming Age Clarity Act", "agenda-socsec400k", { summary: "This bill requires the Social Security Administration to explain the claiming age." }), 0, "guard: a bare 'Social Security' summary mention does not match the $400,000 card");
+ok(t0("A bill to apply the Social Security payroll tax to wages above $400,000.", "agenda-socsec400k") >= S.THRESHOLD, "guard: the $400,000 wage tax still matches its card");
+eq(t0("Historic Greenwood District\u2014Black Wall Street National Monument Establishment Act", "agenda-corporatehomes"), 0, "guard: 'Black Wall Street' is not Wall Street investors buying homes");
+ok(t0("A bill to stop Wall Street investors from buying single-family homes.", "agenda-corporatehomes") >= S.THRESHOLD, "guard: Wall Street investors and single-family homes still matches");
+
 // ── 3 · suggest() ────────────────────────────────────────────────────────────
 const src = () => ({ mandates: {
   "agenda-termlimits": { title: "Term Limits for Congress", bills: [{ cit: "H.J.Res. 5", congress: 119, relation: "direct", why: "w" }] },

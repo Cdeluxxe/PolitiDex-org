@@ -107,7 +107,7 @@ function wantLine(win, pid, k) {
   }
   return rec == null ? null : `${lbl(win, k)}: ${d ? WORD[d] : "no stated position"} · ${rec}`;
 }
-// The drawer's print order (tension → families → record only) over a list of
+// The drawer's print order (tension → topics → record only) over a list of
 // related-issue items, as the two-part line texts. The lines themselves are the
 // map-order lines; only their order moves.
 function triLines(win, pid, items) {
@@ -115,7 +115,7 @@ function triLines(win, pid, items) {
   const tense = items.filter((it) => RI.tensionOf(pid, it.key, { dir: it.dir, item: it }));
   const ro = items.filter((it) => !tense.includes(it) && !it.dir);
   const rest = items.filter((it) => !tense.includes(it) && !ro.includes(it));
-  const fam = RI.FAMILIES.concat([RI.OTHER_FAMILY]).flatMap((f) => rest.filter((it) => RI.familyOf(it.key).id === f.id));
+  const fam = RI.families().concat([RI.OTHER_FAMILY]).flatMap((f) => rest.filter((it) => RI.familyOf(it.key).id === f.id));
   return tense.concat(fam, ro).flatMap(RI.lineTexts);
 }
 const PART_RE = /^.+?: (supports|opposes|no stated position) · (voting record runs with|voting record runs against|no record|\d+ for · \d+ against( · \d+ took no side)?|\d+ formal acts?|\d+ votes? on file)$/;
@@ -201,7 +201,7 @@ const PART_RE = /^.+?: (supports|opposes|no stated position) · (voting record r
   if (bare) {
     const L = String(win.ISSUE_MAP[bare].label).replace(/^[^A-Za-z0-9]+/, "").trim();
     // The tally is the one that key's own drawer prints on its "Acts:" line.
-    const own = /<div class="pdxlg-side"[^>]*>Acts: ([^<]*)<\/div>/.exec(CS.gapViewHtml("lee", bare) || "");
+    const own = /<div class="pdxlg-side"[^>]*>Measures: ([^<]*)<\/div>/.exec(CS.gapViewHtml("lee", bare) || "");
     ok(!!own, `${bare}: its own drawer prints no Acts tally`);
     if (own) eq(JSON.stringify(ln.filter((l) => l.startsWith(L))), JSON.stringify([`${L}: no stated position · ${own[1]}`]), `${bare}: a votes-only line shows the drawer tally`);
     const li = (new RegExp(`<li class="pdxri-item" data-pdxri-key="${bare}" data-pdxri-line="both"[^>]*>[\\s\\S]*?</li>`).exec(b) || [""])[0];
@@ -243,7 +243,7 @@ const PART_RE = /^.+?: (supports|opposes|no stated position) · (voting record r
 }
 
 // ── 1d · Lee × Tackle the National Debt: the split tally surfaces ──────────
-// Live, Lee's Middle-Class Tax Relief drawer prints "Acts: 1 for · 1 against"
+// Live, Lee's Middle-Class Tax Relief drawer prints "Measures: 1 for · 1 against"
 // and the record-direction index reads it as split (votes, no one-way lead).
 // The offline corpus is a projection of the seeds and may not hold those two
 // acts; where it does not, that live shape is laid over the two shared reads
@@ -264,7 +264,7 @@ const PART_RE = /^.+?: (supports|opposes|no stated position) · (voting record r
     CS.drawerTally = (pid, key) => (pid === "lee" && key === "tax_middle_class")
       ? { acts: 2, advances: 1, opposes: 1, tookNoSide: 0, noSide: false } : dt(pid, key);
   } else {
-    const own = /<div class="pdxlg-side"[^>]*>Acts: ([^<]*)<\/div>/.exec(CS.gapViewHtml("lee", "tax_middle_class") || "");
+    const own = /<div class="pdxlg-side"[^>]*>Measures: ([^<]*)<\/div>/.exec(CS.gapViewHtml("lee", "tax_middle_class") || "");
     ok(!!own && own[1] === "1 for · 1 against", `Lee's Middle-Class Tax Relief drawer tally moved: ${own && own[1]}`);
   }
   ok(!RI.recordOf("lee", "tax_middle_class"), "Lee's Middle-Class Tax Relief record now runs one way");
@@ -631,13 +631,13 @@ const FIX = {
   // Related issues: find a real drawer with five or more lines outside the
   // tension block and the Record only disclosure (the lines "Show N more"
   // folds), and one with four or fewer lines.
-  // The drawer's print order: tension lines, then each family's lines in
-  // FAMILIES order, then the Record only lines.
+  // The drawer's print order: tension lines, then each topic's lines in
+  // topic-tree order, then the Record only lines.
   const triOrder = (pid, key) => {
     const its = RI.itemsFor(pid, win.CMP_DATA[pid], key);
     const tense = its.filter((it) => RI.tensionOf(pid, it.key, { dir: it.dir, item: it }));
     const ro = its.filter((it) => !tense.includes(it) && !it.dir);
-    const fams = RI.FAMILIES.concat([RI.OTHER_FAMILY]);
+    const fams = RI.families().concat([RI.OTHER_FAMILY]);
     const rest = its.filter((it) => !tense.includes(it) && !ro.includes(it));
     const fam = fams.flatMap((f) => rest.filter((it) => RI.familyOf(it.key).id === f.id));
     return { tense, fam, ro, all: tense.concat(fam, ro) };

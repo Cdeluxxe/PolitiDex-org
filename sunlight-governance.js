@@ -80,6 +80,15 @@
       href: '/sunlight-concrete',
       blurb: 'Concrete, cement and aggregate supply for public works: ' +
         'who bids, who wins and who owns the nearby pits and plants.'
+    }),
+    Object.freeze({
+      key: 'sunlight_healthcare',
+      label: 'Sunlight Healthcare',
+      icon: '🩺',
+      parent: 'sunlight_governance',
+      href: '/sunlight-healthcare',
+      blurb: 'Hospitals, drug and device companies and nonprofit hospital books: ' +
+        'who posts prices, who pays doctors and what charity care is reported.'
     })
   ]);
   function subTagOf(key) {
@@ -133,7 +142,8 @@
     'psc', 'public service commission', 'puc', 'public utilities commission',
     'public utility commission', 'sunlight governance', 'sunlight',
     'regulated monopoly', 'regulated monopolies', 'bayanihan',
-    'sunlight banking', 'sunlight concrete', 'market power', 'market-power test'
+    'sunlight banking', 'sunlight concrete', 'market power', 'market-power test',
+    'sunlight healthcare'
   ]);
 
   // The subset strong enough to auto-tag an item's OWN text. Narrower than the

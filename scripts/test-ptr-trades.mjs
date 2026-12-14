@@ -17,7 +17,7 @@
 //   6. GLANCE. The job's records drive the same line wording as the
 //      hand-checked table; once checked, no "not yet checked" note; the other
 //      lines and the chip are unchanged.
-//   7. WIRING. Hourly schedule, no route; person-coverage serves `trades` on
+//   7. WIRING. Every-2-hours schedule, no route; person-coverage serves `trades` on
 //      the routes it already had; the roster file is current.
 //
 //   node scripts/test-ptr-trades.mjs
@@ -277,7 +277,7 @@ eq(G2.chipHtml("curtis", null), glance().chipHtml("curtis", null), "the chip is 
 // ── 7. wiring ───────────────────────────────────────────────────────────────
 section("7. wiring");
 const CRON = R("netlify/functions/ptr-trades-cron.mts");
-ok(/schedule:\s*"17 \* \* \* \*"/.test(CRON) && !/\bpath\s*:/.test(CRON), "the job runs hourly and has no route");
+ok(/schedule:\s*"18 \*\/2 \* \* \*"/.test(CRON) && !/\bpath\s*:/.test(CRON), "the job runs every 2 hours and has no route");
 ok(/PTR_TRADES_DISABLED/.test(CRON), "the job has an off switch");
 const PC = R("netlify/functions/person-coverage.mts");
 ok(/path: \["\/api\/person-coverage", "\/api\/bill-cosponsors"\]/.test(PC) && /ptrRecordFor\(pid\)/.test(PC) && /\n\s+trades,\n/.test(PC), "person-coverage serves `trades` on its existing routes");

@@ -14,6 +14,12 @@
 //          prints the function's message or the fallback line;
 //        · signed out → no button;
 //        · vendor-verified for this seat → no button.
+//   3. PAY ONCE FOR THE CHECK — a 403 verify_payment_required paints ONE more
+//      button built from the server's price and tries ("Pay $3 once for the ID
+//      and address check, includes 3 tries"); a click POSTs /api/membership
+//      { kind: "verify", return: this board } and opens the Stripe Checkout.
+//      Any other refusal paints no pay button; verify_tries_used shows its
+//      contact line; ?verify=paid prints the thank-you line and opens nothing.
 //
 //   node scripts/test-residency-prove-button.mjs
 //
@@ -114,7 +120,7 @@ function el() {
 
 // Mount the composer on `alias` with a fake Firebase user (or none). `verify`
 // answers POST /api/residency-verify.
-async function boardOn(alias, state, verify, { search = "", seats = null } = {}) {
+async function boardOn(alias, state, verify, { search = "", seats = null, pay = null } = {}) {
   const calls = [];
   const assigned = [];
   const nodes = {};
@@ -139,6 +145,10 @@ async function boardOn(alias, state, verify, { search = "", seats = null } = {})
     async fetch(url, init = {}) {
       const u = String(url);
       calls.push({ url: u, method: init.method || "GET", body: init.body ? JSON.parse(init.body) : null });
+      if (u === "/api/membership" && (init.method || "GET") === "POST") {
+        const r = pay || { status: 200, data: { url: "https://checkout.stripe.com/c/pay/cs_test_1" } };
+        return { ok: r.status >= 200 && r.status < 300, status: r.status, json: async () => r.data };
+      }
       if (u.startsWith("/api/residency-verify")) {
         const r = verify || { status: 200, data: { url: "https://verify.didit.me/session/abc" } };
         return { ok: r.status >= 200 && r.status < 300, status: r.status, json: async () => r.data };
@@ -162,6 +172,11 @@ async function boardOn(alias, state, verify, { search = "", seats = null } = {})
         if (!/data-pdxdc-prove-btn="1"/.test(this.innerHTML)) return null;
         this.__btn = el();
         return this.__btn;
+      }
+      if (sel === "[data-pdxdc-pay-btn]") {
+        if (!/data-pdxdc-pay-btn="1"/.test(this.innerHTML)) return null;
+        this.__pay = el();
+        return this.__pay;
       }
       return null;
     },
@@ -304,7 +319,73 @@ for (const alias of Object.keys(CLUSTER)) {
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("3 · the shell moved");
+section("3 · pay once for the check");
+// ═════════════════════════════════════════════════════════════════════════════
+const PAY_403 = { status: 403, data: { error: "The ID and address check costs $3, paid once, and that includes 3 tries. The $20 yearly plan includes the check at no extra cost.",
+  code: "verify_payment_required", price: "$3", tries: 3 } };
+for (const alias of Object.keys(CLUSTER)) {
+  {
+    const b = await boardOn(alias, { signedIn: true }, PAY_403);
+    ok(!/data-pdxdc-pay-btn/.test(b.host.innerHTML), `${alias}: no pay button before the server asks`);
+    if (b.host.__btn) b.host.__btn.__click();
+    await flush();
+    ok(b.host.innerHTML.includes("Pay $3 once for the ID and address check, includes 3 tries"), `${alias}: the pay button reads Colt's line`);
+    eq((b.host.innerHTML.match(/data-pdxdc-pay-btn="1"/g) || []).length, 1, `${alias}: …exactly one pay button`);
+    ok(b.host.innerHTML.includes("costs $3, paid once"), `${alias}: …under the server's own line`);
+    ok(b.has(), `${alias}: …and the prove button stays`);
+    eq(b.assigned.length, 0, `${alias}: …nothing opened yet`);
+    ok(b.host.__pay && typeof b.host.__pay.__click === "function", `${alias}: the pay button has a click handler`);
+    if (b.host.__pay) b.host.__pay.__click();
+    await flush();
+    const post = b.calls.find((c) => c.url === "/api/membership" && c.method === "POST");
+    eq(JSON.stringify(post && post.body), JSON.stringify({ kind: "verify", return: `/district/${alias}` }), `${alias}: the pay click asks for the one-time check, back to this board`);
+    eq(b.assigned[0], "https://checkout.stripe.com/c/pay/cs_test_1", `${alias}: …and opens Stripe Checkout`);
+  }
+  {
+    // A non-Stripe URL is never followed; the fallback line shows.
+    const b = await boardOn(alias, { signedIn: true }, PAY_403, { pay: { status: 200, data: { url: "https://evil.example/pay" } } });
+    if (b.host.__btn) b.host.__btn.__click();
+    await flush();
+    if (b.host.__pay) b.host.__pay.__click();
+    await flush();
+    eq(b.assigned.length, 0, `${alias}: a non-Stripe checkout URL is not opened`);
+    ok(b.host.innerHTML.includes("Checkout is not available right now"), `${alias}: …the fallback line shows`);
+  }
+  {
+    // A server price that is not a dollar amount paints no button.
+    const b = await boardOn(alias, { signedIn: true }, { status: 403, data: { ...PAY_403.data, price: "<b>free</b>" } });
+    if (b.host.__btn) b.host.__btn.__click();
+    await flush();
+    ok(!/data-pdxdc-pay-btn/.test(b.host.innerHTML), `${alias}: a malformed price paints no pay button`);
+  }
+  {
+    // A member past 10 starts: the contact line, no pay button.
+    const b = await boardOn(alias, { signedIn: true }, { status: 403, data: { error: "You've used all your ID and address check tries. Please contact PolitiDex for help.", code: "verify_tries_used" } });
+    if (b.host.__btn) b.host.__btn.__click();
+    await flush();
+    ok(b.host.innerHTML.includes("Please contact PolitiDex for help."), `${alias}: verify_tries_used shows the contact line`);
+    ok(!/data-pdxdc-pay-btn/.test(b.host.innerHTML), `${alias}: …and no pay button`);
+  }
+  {
+    // Checkout not configured: the plain line, no pay button.
+    const b = await boardOn(alias, { signedIn: true }, { status: 503, data: { error: "Verification checkout isn't available right now. Please try again later.", code: "verify_checkout_unavailable" } });
+    if (b.host.__btn) b.host.__btn.__click();
+    await flush();
+    ok(b.host.innerHTML.includes("isn't available right now".replace("'", "&#39;")), `${alias}: checkout off shows its plain line`);
+    ok(!/data-pdxdc-pay-btn/.test(b.host.innerHTML), `${alias}: …and no pay button`);
+  }
+  {
+    // Back from Stripe: a thank-you line, and the board still waits for the check.
+    const b = await boardOn(alias, { signedIn: true }, null, { search: "?verify=paid" });
+    ok(b.host.innerHTML.includes("Thanks for paying."), `${alias}: ?verify=paid prints the thank-you line`);
+    ok(b.has(), `${alias}: …the prove button is still the next step`);
+    const c = await boardOn(alias, { signedIn: true }, null, { search: "?verify=cancelled" });
+    ok(c.host.innerHTML.includes("Nothing was charged."), `${alias}: ?verify=cancelled says nothing was charged`);
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("4 · the shell moved");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const SW = R("sw.js");

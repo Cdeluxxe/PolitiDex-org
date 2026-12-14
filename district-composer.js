@@ -39,16 +39,29 @@
 
    THE LOCKED LINE, AND NOTHING ABOUT PRICE. Every state carries the locked
    line exactly once: as the locked notice while the box is off, and under the
-   heading once it opens. No price or cap copy is painted on any board — a
+   heading once it opens. No cap copy is painted on any board — a
    daily-cap refusal from the server is shown as a neutral line
-   (COPY.notTaken), never the server's own wording.
+   (COPY.notTaken), never the server's own wording. The one price a board
+   can show is the one-time check's, and only after the server asked for it
+   (PAY ONCE FOR THE CHECK, below); no price is typed into this file.
 
    ONE PLAIN DOOR TO MEMBERSHIP (v428). Under the locked line, a signed-in
    reader whom GET /api/membership calls not a member gets one link, "Become
    a member", to /me#membership — no price, no cap, no promise. A signed-out
    reader and a member get none. That read decides the link and nothing
-   else: canProve() and prove() never ask it, membership never gates the
-   residency check, and it never opens a seat.
+   else: canProve() and prove() never ask it, and it never opens a seat.
+
+   PAY ONCE FOR THE CHECK. Who pays Didit is the SERVER's call, made when
+   "Prove you live here" is pressed: a member's start is free; anybody else
+   spends a start they bought once. With none left, POST /api/residency-verify
+   answers 403 verify_payment_required with the price and the number of tries,
+   and only then does this file paint one more button — "Pay <price> once for
+   the ID and address check, includes <tries> tries" — built from the server's
+   own numbers, never typed here. It POSTs VERIFY_PAY_API
+   { kind: "verify" } for a Stripe Checkout URL and goes there; Stripe sends
+   the reader back here with ?verify=paid. Paying opens nothing: the reader
+   presses Prove you live here again, and only the vendor's signed decision
+   opens the box.
 
    THE GENERAL ROOM. Every board's first thread, painted into the frame
    district-board.js prints under the seat (#pdx-general-room) and repainted on
@@ -2615,10 +2628,20 @@
     prove: 'Prove you live here',
     proveSignin: 'Sign in to prove you live here',
     proving: 'Opening the ID check…',
+    proveTop: 'You can read this board now. To post here, ',
+    proveTopLink: 'prove you live here',
     proveNote: 'One ID and proof-of-address check covers this seat and the other boards your saved location names. ' +
       'PolitiDex keeps that you passed, not your ID or your address.',
     proveFailed: 'Residency check is not available right now',
     returned: 'Your check is with the vendor. This board opens once it confirms; that can take a few minutes.',
+    // The one-time check. The price and the tries come from the server.
+    payA: 'Pay ',
+    payB: ' once for the ID and address check, includes ',
+    payC: ' tries',
+    paying: 'Opening checkout…',
+    paid: 'Thanks for paying. Your tries turn on as soon as Stripe confirms, which can take a minute. Then press Prove you live here.',
+    payCancelled: 'Checkout was cancelled. Nothing was charged.',
+    payFailed: 'Checkout is not available right now. Please try again later.',
     // The topic jump (?topic=<issueKey>), from an issue file's poll.
     topicHd: 'What residents have said on ',
     topicEmpty: 'No comments on this issue on hand for this seat.',
@@ -2645,6 +2668,8 @@
   var MEMBER_API = '/api/membership';
   var MEMBER_HREF = '/me#membership';
   var MEMBER_LINK = 'Become a member';
+  // The one-time check's checkout, asked only after the server said to pay.
+  var VERIFY_PAY_API = '/api/membership';
 
   function fn(v) { return typeof v === 'function'; }
   function esc(s) {
@@ -2728,7 +2753,16 @@
   var _busy = false;
   var _proving = false;
   var _proveStatus = '';
+  // #prove in the address (the link /me and /voice send a signed-in, unverified
+  // reader to): scroll to the Prove button once and keep it highlighted.
+  var _wantProve = false;
+  var _proveHit = false;
+  var _proveJumped = false;
   var _returned = false;
+  // { price, tries } once the server answers verify_payment_required.
+  var _pay = null;
+  var _paying = false;
+  var _payBack = '';   // 'paid' | 'cancelled' — Stripe's return, copy only
   // ── THE TOPIC JUMP ────────────────────────────────────────────────────────
   // /district/<seat>?topic=<issueKey> opens this board on ONE issue's comments:
   // the feed is read for that issue only (GET ?issue=), titled with its label,
@@ -3082,11 +3116,14 @@
     if (reason === 'signed_out') return proveSigninHtml(reason);
     if (reason !== 'unverified' || !canProve()) return '';
     var dis = _proving ? ' disabled aria-disabled="true"' : '';
-    return '<div class="pdxdc-prove" data-pdxdc-prove="1">' +
+    var back = _payBack === 'paid' ? COPY.paid : (_payBack === 'cancelled' ? COPY.payCancelled : '');
+    return '<div class="pdxdc-prove" data-pdxdc-prove="1"' + (_proveHit ? ' data-pdxdc-hit="1"' : '') + '>' +
       '<button class="pdxdc-btn" type="button" data-pdxdc-prove-btn="1"' + dis + '>' +
         esc(_proving ? COPY.proving : COPY.prove) + '</button>' +
       '<p class="pdxdb-foot">' + esc(_returned ? COPY.returned : COPY.proveNote) + '</p>' +
+      (back ? '<p class="pdxdc-status" role="status" data-pdxdc-pay-back="1">' + esc(back) + '</p>' : '') +
       (_proveStatus ? '<p class="pdxdc-status" role="status">' + esc(_proveStatus) + '</p>' : '') +
+      payHtml() +
     '</div>';
   }
 
@@ -3113,6 +3150,7 @@
   function prove() {
     if (_proving || !canProve()) return;
     _proving = true;
+    _proveHit = false;
     _proveStatus = '';
     render();
     bearer().then(function (t) {
@@ -3130,11 +3168,54 @@
       var go = res.ok && res.data ? vendorUrl(res.data.url) : '';
       if (go) { window.location.assign(go); return; }
       if (res.ok && res.data && res.data.verified === true) { load(); return; }
+      // No start left: the server says to pay once, with its own price and tries.
+      _pay = (res.data && res.data.code === 'verify_payment_required' &&
+        typeof res.data.price === 'string' && /^\$\d{1,3}(?:\.\d{2})?$/.test(res.data.price) &&
+        Number(res.data.tries) > 0) ? { price: res.data.price, tries: Math.floor(Number(res.data.tries)) } : null;
       var said = (res.data && (res.data.error || res.data.message)) || '';
-      // Membership never gates the check; a members-only line is not shown.
+      // A members-only line is never shown; the pay line names no membership.
       if (res.data && res.data.code === 'not_member') said = '';
       if (/\bmembers?\b|membership/i.test(said)) said = '';
       _proveStatus = said || COPY.proveFailed;
+      render();
+    });
+  }
+
+  // ── PAY ONCE FOR THE CHECK ────────────────────────────────────────────────
+  // Painted only after the server answered verify_payment_required.
+  function payHtml() {
+    if (!_pay) return '';
+    var dis = _paying ? ' disabled aria-disabled="true"' : '';
+    return '<p class="pdxdc-pay" data-pdxdc-pay="1"><button class="pdxdc-btn" type="button" data-pdxdc-pay-btn="1"' + dis + '>' +
+      esc(_paying ? COPY.paying : (COPY.payA + _pay.price + COPY.payB + _pay.tries + COPY.payC)) + '</button></p>';
+  }
+
+  function payForCheck() {
+    if (_paying || !_pay) return;
+    _paying = true;
+    _proveStatus = '';
+    render();
+    var back = '';
+    try { back = String(window.location.pathname || '').replace(/\/+$/, ''); } catch (e) { back = ''; }
+    bearer().then(function (t) {
+      if (!t) return { ok: false, status: 403, data: {} };
+      return fetch(VERIFY_PAY_API, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+        cache: 'no-store',
+        body: JSON.stringify({ kind: 'verify', return: back })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, status: res.status, data: d || {} }; });
+      });
+    }).catch(function () { return { ok: false, status: 0, data: {} }; }).then(function (res) {
+      _paying = false;
+      var url = res.ok && res.data && typeof res.data.url === 'string' ? res.data.url : '';
+      if (/^https:\/\/checkout\.stripe\.com\//.test(url)) { window.location.assign(url); return; }
+      // Already covered (the yearly plan, starts left, or done): no pay button.
+      if (res.ok && res.data && (res.data.included || res.data.verified || Number(res.data.tries) > 0)) _pay = null;
+      var said = (res.data && (res.data.message || res.data.error)) || '';
+      if (/\bmembers?\b|membership/i.test(said)) said = '';
+      _proveStatus = said || COPY.payFailed;
       render();
     });
   }
@@ -3213,6 +3294,8 @@
   function wireForm() {
     var pb = _host.querySelector('[data-pdxdc-prove-btn]');
     if (pb) pb.addEventListener('click', function () { prove(); });
+    var pay = _host.querySelector('[data-pdxdc-pay-btn]');
+    if (pay) pay.addEventListener('click', function () { payForCheck(); });
     var all = _host.querySelector('[data-pdxdc-topic-all]');
     if (all) all.addEventListener('click', function () { showAll(); });
     var form = _host.querySelector('form');
@@ -3243,6 +3326,49 @@
     load();
   }
 
+  // THE PROVE STEP, FOUND FROM THE TOP. A signed-in reader the server calls
+  // unverified for this seat gets one short line above the board's record that
+  // links to the Prove button below; everyone else gets none (the line is
+  // removed when the answer changes). It opens nothing and starts nothing.
+  function paintTopLine() {
+    try {
+      var board = document.getElementById('pdx-district-board');
+      if (!board || !board.parentNode || typeof document.createElement !== 'function') return;
+      var line = document.getElementById('pdxdc-topline');
+      if (!canProve()) {
+        if (line && line.parentNode) line.parentNode.removeChild(line);
+        return;
+      }
+      if (line) return;
+      line = document.createElement('p');
+      line.id = 'pdxdc-topline';
+      line.className = 'pdxdc-topline';
+      line.setAttribute('data-pdxdc-topline', '1');
+      line.innerHTML = esc(COPY.proveTop) + '<a href="#prove" data-pdxdc-topline-a="1">' + esc(COPY.proveTopLink) + '</a>.';
+      board.parentNode.insertBefore(line, board);
+      var a = line.querySelector('a');
+      if (a) a.addEventListener('click', function (ev) { ev.preventDefault(); showProve(true); });
+    } catch (e) {}
+  }
+
+  // Bring the Prove button into view and mark it. `force` is the reader tapping
+  // the top line; otherwise it runs once, on arrival with #prove.
+  function showProve(force) {
+    if (!force && (!_wantProve || _proveJumped)) return;
+    if (!canProve()) return;
+    _proveJumped = true;
+    _proveHit = true;
+    render();
+    try {
+      var el = _host && _host.querySelector('[data-pdxdc-prove]');
+      if (!el) return;
+      var still = fn(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+      var b = el.querySelector('button');
+      if (b && fn(b.focus)) b.focus({ preventScroll: true });
+    } catch (e) {}
+  }
+
   // Once, after the first read on a topic jump: bring the topic's comments
   // into view. Never again on a later repaint, so it cannot pull a reader back.
   function jumpToTopic() {
@@ -3267,6 +3393,8 @@
       }
       render();
       jumpToTopic();
+      paintTopLine();
+      showProve(false);
       loadMember();
       // The server just opened this seat: let the poll re-ask too.
       if (!was && canPost()) {
@@ -3338,6 +3466,12 @@
     // ?verificationSessionId=…&status=… to the return address, so the marker
     // may be followed by a second '?'.
     try { _returned = /[?&]residency=returned(?=$|[&?#])/.test(String(window.location.search || '')); } catch (e) {}
+    // Back from Stripe's one-time checkout. Copy only — it opens nothing.
+    try {
+      var vq = /[?&]verify=(paid|cancelled)(?=$|[&#])/.exec(String(window.location.search || ''));
+      _payBack = vq ? vq[1] : '';
+    } catch (e) { _payBack = ''; }
+    try { _wantProve = /^#prove(?:$|[&?])/.test(String(window.location.hash || '')); } catch (e) { _wantProve = false; }
     try { _topic = topicFrom(window.location.search); } catch (e) { _topic = ''; }
     try { _g.holder = generalFrom(window.location.search); } catch (e) { _g.holder = ''; }
     if (_topic && !_issue) _issue = _topic;

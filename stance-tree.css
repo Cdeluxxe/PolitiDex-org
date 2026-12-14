@@ -55,6 +55,12 @@
 }
 .pdxtree-branch[data-pdxtree-open="1"] .pdxtree-caret { transform: rotate(90deg); }
 .pdxtree-btitle { flex: 1 1 auto; font-size: .92rem; font-weight: 750; }
+/* THE TOPIC'S NAME IN THE TOPIC'S OWN COLOUR. The branch already carries the
+   topic's --pdx-ic* properties (issue-colors.js skin), and --pdx-ic-ink is the
+   text shade the rest of the site uses for topic words on navy. A branch that is
+   no core topic ("Other tracked issues") has no pdxtree-ic and stays as it was.
+   The Support / Oppose chips keep their own green / red. */
+.pdxtree-branch.pdxtree-ic .pdxtree-btitle { color: var(--pdx-ic-ink, #eaf2ff); }
 .pdxtree-bn {
   flex: 0 0 auto; font-size: .7rem; font-weight: 700; color: #9fb4d4;
   padding: .1rem .42rem; border-radius: 999px;
@@ -70,15 +76,29 @@
    Counts of rows, in the bands' own words, so a CLOSED header still says what is
    underneath it. Quieter than the topic name and quieter than the count: it is a
    description of the panel, not a headline. Worst tension first, and on a phone
-   only that first bit survives — the count and the sharpest signal are what fit,
-   and the whole sentence is on the face's title either way. No percentage and no
-   ratio can appear here; see wall 2 in stance-tree.js. */
+   the bits wrap onto their own line instead of being cut — the Support / Oppose
+   chips and the whole band summary all show, and the same sentence is on the
+   face's title. No percentage and no ratio can appear here; see wall 2 in
+   stance-tree.js. */
 .pdxtree-bsum {
   flex: 0 0 auto; display: inline-flex; flex-wrap: wrap; align-items: baseline;
   gap: .1rem .34rem; font-size: .66rem; line-height: 1.3; color: #8fa6c6;
   font-variant-numeric: tabular-nums;
 }
 .pdxtree-bsumbit + .pdxtree-bsumbit::before { content: "·"; opacity: .55; margin-right: .3rem; }
+/* The stated split — the same green / red / amber chips the stated list wore. */
+.pdxtree-bside { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .2rem; margin-right: .3rem; }
+.pdxtree-sidechip {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .66rem;
+  letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  padding: .12rem .4rem; border-radius: .25rem; line-height: 1.2;
+  color: #c3d4ec; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .09);
+}
+/* Same tokens as the stated list's chips (.pdxwa-said-pat.is-*): green / red, mixed grey. */
+.pdxtree-sidechip.is-support { color: #052e16; background: #4ade80; border-color: #4ade80; }
+.pdxtree-sidechip.is-oppose  { color: #450a0a; background: #f87171; border-color: #f87171; }
+.pdxtree-sidechip.is-zero { color: #a9bddb; background: transparent; border-color: rgba(159,180,212,.28); font-weight: 600; }
+.pdxtree-bsumbit.is-zero { color: #a9bddb !important; font-weight: 400 !important; opacity: .85; }
 .pdxtree-bsumbit.b-cuts_against { color: #fca5a5; font-weight: 700; }
 .pdxtree-bsumbit.b-mixed        { color: #fbe08a; }
 .pdxtree-bsumbit.b-aligns       { color: #86efac; }
@@ -287,6 +307,12 @@
    counts, and the dashed border and dot .is-patternonly already draws. */
 .pdxtree-leaf.is-quiet { opacity: 1; }
 .pdxtree-leaf.is-quiet .pdxtree-name { font-weight: 600; }
+/* The issue rows inside a topic wear that topic's text colour too, the way the
+   stated list's rows do (.pdxwa-stated-row[data-ic] .pdx-stance-iss). Listed after
+   the pattern-only rule above so it wins on specificity for those rows as well. */
+.pdxtree-leaf.pdxtree-ic .pdxtree-name,
+.pdxtree-leaf.is-patternonly.pdxtree-ic .pdxtree-name,
+.pdxtree-leaf.is-quiet.pdxtree-ic .pdxtree-name { color: var(--pdx-ic-ink, #eaf2ff); }
 
 /* ── FIND A TOPIC ──────────────────────────────────────────────────────────
    One field above the tree. It sits outside the re-rendered block, so it keeps
@@ -402,11 +428,11 @@
   .pdxtree-face, .pdxtree-bface { min-height: 44px; }
   .pdxtree-slots { font-size: .7rem; }
   .pdxtree-bface { padding: .62rem .6rem; flex-wrap: wrap; }
-  /* NARROW: THE COUNT AND THE WORST SIGNAL FIRST. Only the leading summary bit is
-     kept — it is the highest-tension band present, because the bits are emitted in
-     band order — and the rest of the sentence stays on the face's title. */
-  .pdxtree-bsumbit.is-extra { display: none; }
-  .pdxtree-bsum { flex: 1 1 100%; }
+  /* NARROW: THE WHOLE BREAKDOWN, ON ITS OWN LINE. The Support / Oppose chips and
+     every summary bit (at most three, worst tension first) show on a phone too —
+     they wrap under the topic name rather than being cut to the first bit, which
+     is what left "Economy · 9 issues" saying nothing about the rows under it. */
+  .pdxtree-bsum { flex: 1 1 100%; align-items: center; }
   .pdxtree-fchip { padding: .4rem .62rem; }
   .pdxtree-schip { padding: .38rem .58rem; }
 }

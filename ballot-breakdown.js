@@ -3203,7 +3203,7 @@
       }
 
       var promiseHtml =
-        '<button type="button" onclick="event.stopPropagation();window._pdxPromiseInfo(event,\'' + pid + '\')" class="kr-score kr-score-wa" aria-label="' + aria + '">' +
+        '<button type="button" onclick="event.stopPropagation();window._pdxScoreCompareInfo(event,\'' + pid + '\')" class="kr-score kr-score-wa" aria-label="' + aria + '">' +
           '<span class="kr-score-ico">⚖️</span>' +
           '<span class="kr-score-meta">' +
             '<span class="kr-score-label">Word vs Action ⓘ</span>' +
@@ -3254,7 +3254,7 @@
           '<span class="kr-norecord-ico">🗳️</span>' +
           '<span class="kr-norecord-text">' +
             '<span class="kr-norecord-title">New candidate — no voting record yet</span>' +
-            '<span class="kr-norecord-sub">Promise &amp; Truth Scores appear once they hold office and cast votes. Compare their positions below.</span>' +
+            '<span class="kr-norecord-sub">A Word vs Action read appears once they hold office and cast votes. Compare their positions below.</span>' +
           '</span>' +
         '</div>';
     }
@@ -4964,11 +4964,11 @@
           title: _krStanceIssueLabel(best.k),
           teaser: best.t,
           body: best.t,
-          // Receipts, not a rate. This line used to end "(Promise 77%)", which put
-          // the retired pledge percentage back in front of a voter mid-ballot —
-          // the counts already say more, and they carry their own denominator.
+          // No promise tally here. This line used to end "(Promise 77%)", then
+          // listed promises kept and broken — the retired promise-ledger display.
+          // Promises are one input to ⚖️ Word vs Action, which lives on the profile.
           why: hasScore
-            ? ('Track record so far: ' + (d.kept || 0) + ' promises kept · ' + (d.broken || 0) + ' broken. Tap Profile for the receipts behind every one.')
+            ? 'Tap Profile for their Word vs Action read and the sourced record behind it.'
             : 'PolitiDex is still compiling this official’s full voting record — more lands on their profile soon.',
           total: 0
         };
@@ -4997,7 +4997,7 @@
           : 'PolitiDex is compiling this official’s voting record.',
         body: (d.office || '2026 candidate') + '. ' + (headlineIssue ? ('Signature focus: ' + headlineIssue + '. ') : '') +
           (isCandidate ? 'No public voting record yet — there is nothing to hold them to so far.' : 'A voting record is being compiled for this office right now.'),
-        why: 'Watch this space: the Promise % and Truth Score begin the moment they cast votes or make an on-the-record pledge.',
+        why: 'Watch this space: a Word vs Action read begins the moment they cast votes or make an on-the-record pledge.',
         total: 0
       };
     }
@@ -5984,7 +5984,7 @@
           return window.PDXShareLinks.team(token);
         }
       } catch (e) {}
-      return location.origin + '/tracker?team=' + token;
+      return location.origin + '/ballot?team=' + token;
     }
 
     // What a slate says when it leaves the device. Office labels and names, one
@@ -6370,7 +6370,10 @@
       _flashSavedBadge();
       window.myteamDismissImport();
       _showShareToast('Team loaded into your ballot — also kept under Saved Teams.');
-      var box = document.getElementById('myteam-summary-box');
+      // /ballot's desk paints from the same store but listens to ballotPickCard,
+      // not _ballotRender, so tell it the picks moved. No-op on other pages.
+      try { if (window.PDXBallotWorkspace && typeof window.PDXBallotWorkspace.sync === 'function') window.PDXBallotWorkspace.sync(); } catch (e) {}
+      var box = document.getElementById('myteam-summary-box') || document.getElementById('ballot-workspace');
       if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 

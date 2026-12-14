@@ -123,6 +123,8 @@ export function identityOf(pid, person) {
     office,
     state: stateCode(person.s),
     chamber: federalChamber(office),
+    // The chamber of a federal seat they held ("Former U.S. Senator"), for a person who is no longer sitting.
+    heldChamber: /\bformer\b/i.test(office) && !/\b(?:candidate|nominee|elect)\b/i.test(office) ? federalChamber(office.replace(/\bformer\s+/i, "")) : null,
     statewide: sitting ? (STATEWIDE.find((x) => x.re.test(office))?.kind || null) : null,
     state_legislator: sitting && STATE_LEGISLATOR.test(office),
   };
@@ -252,7 +254,9 @@ export function recognizeOfficial(url, id) {
   const mo = MEMBER_OFFICE_HOST.exec(h);
   if (mo) {
     if (NOT_OWN_GOV.test(h) || !tied(mo[1])) return null;
-    if (!id.chamber || id.chamber !== mo[2]) return null;
+    // Their own member-office host. A sitting or former member of Congress keeps it when a roster title changes
+    // (Former U.S. Senator, or a House member who moved to the Senate): the surname still has to tie to the host.
+    if (!id.chamber && !id.heldChamber) return null;
     return { source_class: "congress_member", source_type: `official ${mo[2] === "house" ? "House" : "Senate"} member page` };
   }
   if (GENERAL_GOV.test(h) || NOT_OWN_GOV.test(h)) return null;

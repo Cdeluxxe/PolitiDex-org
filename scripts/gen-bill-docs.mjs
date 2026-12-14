@@ -313,12 +313,43 @@ export function billDocs(root, opts = {}) {
   // Official CRS blurbs, last of all, on any document we have a summary for
   // (mandate bills, including ones the migrations already hold). A bill with
   // no CRS summary is left alone. Display only: this does not map or score.
+  // Tag-only topics, after direction so a tagged topic never picks up a side.
+  if (!opts.noTopicTags) applyTopicTags(docs, root || ROOT, labels);
   if (!opts.noCrs) attachCrsSummaries(docs, root || ROOT);
   return docs;
 }
 
 
 // Fold official CRS summaries onto documents we already built. Display only.
+// ── Tag-only topics (db/bill-topic-tags.json, hand-kept) ────────────────────
+// A topic a bill touches but is not scored under (e.g. a bill that cuts both
+// ways on it). The entry joins the bill's topic list `m` with the topic's label
+// only: no `d` (no supports/opposes side) and no `l` (no effect line). Nothing
+// is written to vr_measure_issues, so scoring never sees it. A topic the bill
+// already lists is skipped. A bill with no document, or a key with no label in
+// issue-map.js, throws.
+export function applyTopicTags(docs, root, labels) {
+  const f = path.join(root || ROOT, "db", "bill-topic-tags.json");
+  if (!fs.existsSync(f)) return 0;
+  const bills = JSON.parse(fs.readFileSync(f, "utf8")).bills || {};
+  let added = 0;
+  for (const [key, tags] of Object.entries(bills)) {
+    const doc = docs[key];
+    if (!doc) throw new Error(`db/bill-topic-tags.json: ${key} has no bill document`);
+    for (const t of Array.isArray(tags) ? tags : []) {
+      const k = t && t.k;
+      const label = stripEmoji((k && labels[k]) || "");
+      if (!label) throw new Error(`db/bill-topic-tags.json: ${key} names unknown topic key ${JSON.stringify(k)}`);
+      const m = doc.m || (doc.m = []);
+      if (m.some((x) => x.k === k)) continue;
+      m.push({ i: label, k });
+      m.sort((p, q) => p.i.localeCompare(q.i));
+      added++;
+    }
+  }
+  return added;
+}
+
 export function attachCrsSummaries(docs, root) {
   const f = path.join(root || ROOT, "db", "crs-bill-summaries.json");
   if (!fs.existsSync(f)) return docs;
@@ -444,7 +475,20 @@ export function ledgerDocs(root) {
     if (validateLedger(L, ctx).errors.length) continue; // below the publish bar
     const id = L.identity, sitting = String(id.congress), number = String(id.number).trim();
     const own = (L.status && L.status[number.replace(/[^A-Za-z0-9]/g, "")]) || {};
-    const [st, sl] = LEDGER_STATUS[own.status] || ["pending", "Pending — no final action yet"];
+    let [st, sl] = LEDGER_STATUS[own.status] || ["pending", "Pending — no final action yet"];
+    // A bill whose text became law through its floor vehicle (S. 5653 → H.R. 2347, P.L. 119-155).
+    // The bill itself did not pass, so its status key stays its own; only the printed label says
+    // what happened to the text, and that the bill is still where it was. Needs the vehicle's
+    // status to be enacted and the law's number and date to be on its last action.
+    const veh = L.identity.floorVehicle && L.status["vehicle_" + String(L.identity.floorVehicle.number).replace(/[^A-Za-z0-9]/g, "")];
+    const law = veh && /^(enacted|veto_overridden)$/.test(veh.status) && !/^(enacted|veto_overridden)$/.test(own.status || "")
+      ? /Became Public Law No:\s*(\d+-\d+)/i.exec((veh.lastAction && veh.lastAction.text) || "") : null;
+    const stillWord = { introduced: "has had no further action", in_committee: "is still in committee", reported: "was reported from committee and has had no floor vote" }[own.status];
+    if (law && stillWord) {
+      const [y, mo, dy] = veh.lastAction.date.split("-").map(Number);
+      const day = `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][mo - 1]} ${dy}, ${y}`;
+      sl = `Became law ${day} as Public Law ${law[1]} through ${L.identity.floorVehicle.number} — ${number} itself ${stillWord}`;
+    }
     const rows = L.issues.map((x) => ({
       k: x.issueKey, i: stripEmoji(labels[x.issueKey] || ""), d: x.supportMeaning,
       r: x.provisionRefs, qr: x.quoteRef, q: x.quote, w: x.rationale, u: x.sourceUrl,

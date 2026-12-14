@@ -434,7 +434,7 @@ const PEOPLE = [
       "forward-looking pledges are marked pending until acted on." },
     promises: [
       { title: 'Block backdoor sales of public lands', verdict: 'pending', issueKey: 'lands_keep_public',
-        detail: 'Introduced the bipartisan Public Lands Integrity Act to stop "backdoor" public-land sell-offs and pressed to keep leasing protections around Chaco Culture National Historical Park.', sources: ['https://vasquez.house.gov/media/press-releases'] },
+        detail: 'Introduced the Public Lands Integrity Act to stop "backdoor" public-land sell-offs and pressed to keep leasing protections around Chaco Culture National Historical Park.', sources: ['https://vasquez.house.gov/media/press-releases'] },
       { title: 'Address Rio Grande drought and fund water infrastructure', verdict: 'pending', issueKey: 'water',
         detail: 'Passed legislation requiring the Bureau of Reclamation to brief Congress on Rio Grande drought and secured millions in federal funding for water and safety infrastructure.', sources: ['https://vasquez.house.gov/media/press-releases/rep-gabe-vasquez-secures-48-million-federal-funding-better-public-safety-and'] },
       { title: 'Secure the border while expanding legal pathways', verdict: 'pending', issueKey: 'immig_balance',
@@ -442,7 +442,7 @@ const PEOPLE = [
     ],
     positions: [
       { topic: 'Public Lands', icon: '🏞', pos: 'support', issueKey: 'lands_keep_public', issueStance: 'support',
-        text: 'Introduced the bipartisan Public Lands Integrity Act to block "backdoor" public-land sell-offs and pressed to keep oil-and-gas leasing protections around Chaco Culture National Historical Park.', source: { label: 'House.gov', url: 'https://vasquez.house.gov/media/press-releases' } },
+        text: 'Introduced the Public Lands Integrity Act to block "backdoor" public-land sell-offs and pressed to keep oil-and-gas leasing protections around Chaco Culture National Historical Park.', source: { label: 'House.gov', url: 'https://vasquez.house.gov/media/press-releases' } },
       { topic: 'Energy', icon: '⚡', pos: 'support', issueKey: 'enviro_energy', issueStance: 'support',
         text: 'Takes an all-of-the-above energy approach, backing southeastern New Mexico as "an American energy powerhouse" and condemning federal cuts to oil-and-gas modernization in his district.', source: { label: 'House.gov', url: 'https://vasquez.house.gov/media/press-releases' } },
       { topic: 'Water & Drought', icon: '💧', pos: 'support', issueKey: 'water', issueStance: 'support',

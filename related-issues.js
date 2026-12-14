@@ -185,93 +185,95 @@
 
   // Issue key → related issue keys. Order here is print order.
   var MAP = {
-    lands_preserve: ['lands_keep_public', 'energy_production', 'gov_regulation', 'lands_local', 'lands_balance', 'lands_energy', 'property_rights', 'permitting_reform', 'water', 'water_storage', 'great_salt_lake', 'datacenter_water', 'disaster_resilience', 'climate_action', 'tribal_consultation', 'mine_cleanup'],
+    lands_preserve: ['lands_keep_public', 'energy_production', 'gov_regulation', 'lands_local', 'lands_balance', 'lands_energy', 'property_rights', 'permitting_reform', 'water', 'water_storage', 'great_salt_lake', 'datacenter_water', 'disaster_resilience', 'climate_action', 'tribal_consultation', 'mine_cleanup', 'nuclear_waste_storage', 'offshore_drilling'],
     lands_keep_public: ['lands_preserve', 'energy_production', 'gov_regulation', 'lands_local', 'lands_balance', 'lands_energy', 'property_rights', 'permitting_reform', 'water', 'water_storage', 'datacenter_water', 'housing_build', 'mine_cleanup'],
     lands_local: ['lands_preserve', 'lands_keep_public', 'lands_balance', 'lands_energy', 'property_rights', 'disaster_resilience', 'climate_action', 'states_federal_power', 'state_standing', 'guard_authority', 'housing_build', 'tribal_consultation'],
     lands_balance: ['lands_preserve', 'lands_keep_public', 'lands_local', 'lands_energy', 'property_rights', 'disaster_resilience', 'climate_action'],
-    lands_energy: ['lands_preserve', 'lands_keep_public', 'lands_local', 'lands_balance', 'property_rights', 'energy_production', 'permitting_reform', 'gov_regulation', 'enviro_energy', 'climate_action', 'enviro_balance', 'datacenter_power', 'mine_cleanup'],
+    lands_energy: ['lands_preserve', 'lands_keep_public', 'lands_local', 'lands_balance', 'property_rights', 'energy_production', 'permitting_reform', 'gov_regulation', 'enviro_energy', 'climate_action', 'enviro_balance', 'datacenter_power', 'mine_cleanup', 'offshore_drilling'],
     property_rights: ['lands_preserve', 'lands_keep_public', 'lands_local', 'lands_balance', 'lands_energy', 'civil_asset_forfeiture'],
-    energy_production: ['lands_preserve', 'lands_keep_public', 'lands_energy', 'permitting_reform', 'gov_regulation', 'enviro_energy', 'climate_action', 'enviro_balance', 'datacenter_power', 'cost_living', 'econ_growth', 'nuclear_power', 'ev_mandates'],
-    permitting_reform: ['lands_preserve', 'lands_keep_public', 'lands_energy', 'energy_production', 'gov_regulation', 'enviro_energy', 'climate_action', 'enviro_balance', 'datacenter_power', 'econ_growth', 'infrastructure', 'broadband', 'transit', 'water_storage', 'housing_build', 'tribal_consultation', 'nuclear_power'],
-    gov_regulation: ['lands_preserve', 'lands_keep_public', 'lands_energy', 'energy_production', 'permitting_reform', 'climate_action', 'enviro_balance', 'econ_growth', 'econ_smallbiz', 'econ_balance', 'econ_workers', 'econ_corp_account', 'lower_taxes', 'civil_service_control', 'gov_waste', 'housing_build', 'public_health_vs_chemical_liability', 'ev_mandates', 'postal_service', 'federal_workforce_cuts'],
-    water: ['water_storage', 'great_salt_lake', 'datacenter_water', 'lands_preserve', 'lands_keep_public', 'datacenter_growth', 'datacenter_power', 'tech_innovation', 'rural_ag', 'health_rural', 'broadband', 'mine_cleanup'],
-    water_storage: ['water', 'great_salt_lake', 'datacenter_water', 'lands_preserve', 'lands_keep_public', 'rural_ag', 'health_rural', 'broadband', 'infrastructure', 'transit', 'permitting_reform'],
+    energy_production: ['lands_preserve', 'lands_keep_public', 'lands_energy', 'permitting_reform', 'gov_regulation', 'enviro_energy', 'climate_action', 'enviro_balance', 'datacenter_power', 'cost_living', 'econ_growth', 'nuclear_power', 'ev_mandates', 'nuclear_waste_storage', 'offshore_drilling', 'building_appliance_efficiency', 'grid_reliability'],
+    permitting_reform: ['lands_preserve', 'lands_keep_public', 'lands_energy', 'energy_production', 'gov_regulation', 'enviro_energy', 'climate_action', 'enviro_balance', 'datacenter_power', 'econ_growth', 'infrastructure', 'broadband', 'transit', 'water_storage', 'housing_build', 'tribal_consultation', 'nuclear_power', 'nuclear_waste_storage', 'offshore_drilling', 'grid_reliability'],
+    gov_regulation: ['lands_preserve', 'lands_keep_public', 'lands_energy', 'energy_production', 'permitting_reform', 'climate_action', 'enviro_balance', 'econ_growth', 'econ_smallbiz', 'econ_balance', 'econ_workers', 'econ_corp_account', 'lower_taxes', 'civil_service_control', 'gov_waste', 'housing_build', 'public_health_vs_chemical_liability', 'ev_mandates', 'postal_service', 'federal_workforce_cuts', 'pesticide_rules', 'financial_regulation'],
+    water: ['water_storage', 'great_salt_lake', 'datacenter_water', 'lands_preserve', 'lands_keep_public', 'datacenter_growth', 'datacenter_power', 'tech_innovation', 'rural_ag', 'health_rural', 'broadband', 'mine_cleanup', 'farm_programs', 'tribal_water_rights'],
+    water_storage: ['water', 'great_salt_lake', 'datacenter_water', 'lands_preserve', 'lands_keep_public', 'rural_ag', 'health_rural', 'broadband', 'infrastructure', 'transit', 'permitting_reform', 'tribal_water_rights'],
     datacenter_water: ['water', 'water_storage', 'great_salt_lake', 'lands_preserve', 'lands_keep_public', 'datacenter_growth', 'datacenter_power', 'tech_innovation'],
     great_salt_lake: ['water', 'water_storage', 'datacenter_water', 'lands_preserve'],
     disaster_resilience: ['lands_preserve', 'lands_balance', 'lands_local', 'climate_action'],
-    climate_action: ['disaster_resilience', 'lands_preserve', 'lands_balance', 'lands_local', 'energy_production', 'enviro_energy', 'lands_energy', 'enviro_balance', 'datacenter_power', 'permitting_reform', 'gov_regulation', 'econ_growth', 'cost_living', 'nuclear_power', 'ev_mandates'],
-    enviro_energy: ['energy_production', 'climate_action', 'lands_energy', 'enviro_balance', 'datacenter_power', 'permitting_reform', 'cost_living', 'nuclear_power'],
-    enviro_balance: ['energy_production', 'enviro_energy', 'climate_action', 'lands_energy', 'datacenter_power', 'permitting_reform', 'gov_regulation', 'econ_growth'],
-    datacenter_power: ['energy_production', 'enviro_energy', 'climate_action', 'lands_energy', 'enviro_balance', 'permitting_reform', 'datacenter_growth', 'datacenter_water', 'tech_innovation', 'water', 'cost_living', 'nuclear_power'],
-    econ_growth: ['climate_action', 'enviro_balance', 'gov_regulation', 'permitting_reform', 'econ_smallbiz', 'econ_balance', 'econ_workers', 'econ_corp_account', 'lower_taxes', 'energy_production', 'wealth_inequality_tax_fairness'],
+    climate_action: ['disaster_resilience', 'lands_preserve', 'lands_balance', 'lands_local', 'energy_production', 'enviro_energy', 'lands_energy', 'enviro_balance', 'datacenter_power', 'permitting_reform', 'gov_regulation', 'econ_growth', 'cost_living', 'nuclear_power', 'ev_mandates', 'offshore_drilling', 'building_appliance_efficiency'],
+    enviro_energy: ['energy_production', 'climate_action', 'lands_energy', 'enviro_balance', 'datacenter_power', 'permitting_reform', 'cost_living', 'nuclear_power', 'nuclear_waste_storage', 'building_appliance_efficiency', 'grid_reliability'],
+    enviro_balance: ['energy_production', 'enviro_energy', 'climate_action', 'lands_energy', 'datacenter_power', 'permitting_reform', 'gov_regulation', 'econ_growth', 'illegal_fishing'],
+    datacenter_power: ['energy_production', 'enviro_energy', 'climate_action', 'lands_energy', 'enviro_balance', 'permitting_reform', 'datacenter_growth', 'datacenter_water', 'tech_innovation', 'water', 'cost_living', 'nuclear_power', 'grid_reliability'],
+    econ_growth: ['climate_action', 'enviro_balance', 'gov_regulation', 'permitting_reform', 'econ_smallbiz', 'econ_balance', 'econ_workers', 'econ_corp_account', 'lower_taxes', 'energy_production', 'wealth_inequality_tax_fairness', 'daylight_saving_time', 'travel_tourism'],
     datacenter_growth: ['datacenter_water', 'datacenter_power', 'tech_innovation', 'water', 'tech_balance', 'privacy_rights', 'crypto_cbdc', 'ai_regulation'],
     tech_innovation: ['datacenter_growth', 'datacenter_water', 'datacenter_power', 'water', 'free_speech', 'privacy_rights', 'tech_balance', 'crypto_cbdc', 'ai_regulation', 'h1b_visas', 'antitrust_big_tech', 'chips_manufacturing', 'ai_jobs_automation', 'net_neutrality'],
     lower_taxes: ['tax_middle_class', 'prop_tax', 'property_tax', 'national_debt', 'gov_balance', 'gov_services', 'econ_growth', 'econ_smallbiz', 'econ_balance', 'econ_workers', 'econ_corp_account', 'gov_regulation', 'child_tax_credit', 'retirement_savings', 'no_tax_on_tips', 'estate_tax', 'corporate_tax_rate', 'irs_funding'],
     tax_middle_class: ['lower_taxes', 'prop_tax', 'property_tax', 'national_debt', 'gov_balance', 'gov_services', 'child_care', 'paid_leave', 'family_support', 'cost_living', 'tariffs_prices', 'healthcare_costs', 'housing', 'child_tax_credit', 'retirement_savings', 'no_tax_on_tips', 'estate_tax'],
     prop_tax: ['lower_taxes', 'tax_middle_class', 'property_tax', 'national_debt', 'gov_balance', 'gov_services', 'dev_district_finance', 'gov_transparency', 'housing_build', 'housing', 'housing_support', 'housing_first_time', 'homeless', 'cost_living'],
     property_tax: ['lower_taxes', 'tax_middle_class', 'prop_tax', 'national_debt', 'gov_balance', 'gov_services', 'dev_district_finance', 'gov_transparency', 'housing_build', 'housing', 'housing_support', 'housing_first_time', 'homeless', 'cost_living'],
-    national_debt: ['lower_taxes', 'tax_middle_class', 'prop_tax', 'property_tax', 'gov_balance', 'gov_services', 'cut_spending', 'gov_waste', 'audit_spending', 'power_of_purse', 'social_security', 'healthcare', 'strong_defense', 'sound_money', 'crypto_cbdc', 'end_fed', 'debt_ceiling', 'corporate_tax_rate', 'irs_funding', 'government_shutdowns'],
-    gov_balance: ['lower_taxes', 'tax_middle_class', 'prop_tax', 'property_tax', 'national_debt', 'gov_services', 'cut_spending', 'gov_waste', 'audit_spending', 'power_of_purse', 'social_security', 'healthcare', 'debt_ceiling'],
+    national_debt: ['lower_taxes', 'tax_middle_class', 'prop_tax', 'property_tax', 'gov_balance', 'gov_services', 'cut_spending', 'gov_waste', 'audit_spending', 'power_of_purse', 'social_security', 'healthcare', 'strong_defense', 'sound_money', 'crypto_cbdc', 'end_fed', 'debt_ceiling', 'corporate_tax_rate', 'irs_funding', 'government_shutdowns', 'balanced_budget_amendment'],
+    gov_balance: ['lower_taxes', 'tax_middle_class', 'prop_tax', 'property_tax', 'national_debt', 'gov_services', 'cut_spending', 'gov_waste', 'audit_spending', 'power_of_purse', 'social_security', 'healthcare', 'debt_ceiling', 'balanced_budget_amendment'],
     gov_services: ['lower_taxes', 'tax_middle_class', 'prop_tax', 'property_tax', 'national_debt', 'gov_balance', 'cut_spending', 'gov_waste', 'audit_spending', 'power_of_purse', 'medicare', 'medicaid', 'snap_benefits', 'postal_service'],
-    cut_spending: ['gov_waste', 'gov_balance', 'national_debt', 'audit_spending', 'gov_services', 'power_of_purse', 'social_security', 'healthcare', 'strong_defense', 'gov_transparency', 'border_security', 'wealth_inequality_tax_fairness', 'safety_net_work_requirements', 'end_fed', 'debt_ceiling', 'federal_workforce_cuts', 'usaid_foreign_aid', 'irs_funding'],
-    gov_waste: ['cut_spending', 'gov_balance', 'national_debt', 'audit_spending', 'gov_services', 'power_of_purse', 'gov_transparency', 'civil_service_control', 'gov_regulation', 'federal_workforce_cuts', 'irs_funding'],
+    cut_spending: ['gov_waste', 'gov_balance', 'national_debt', 'audit_spending', 'gov_services', 'power_of_purse', 'social_security', 'healthcare', 'strong_defense', 'gov_transparency', 'border_security', 'wealth_inequality_tax_fairness', 'safety_net_work_requirements', 'end_fed', 'debt_ceiling', 'federal_workforce_cuts', 'usaid_foreign_aid', 'irs_funding', 'line_item_veto', 'balanced_budget_amendment'],
+    gov_waste: ['cut_spending', 'gov_balance', 'national_debt', 'audit_spending', 'gov_services', 'power_of_purse', 'gov_transparency', 'civil_service_control', 'gov_regulation', 'federal_workforce_cuts', 'irs_funding', 'doge', 'line_item_veto'],
+    doge: ['gov_waste', 'cut_spending', 'federal_workforce_cuts', 'audit_spending', 'civil_service_control'],
     audit_spending: ['cut_spending', 'gov_waste', 'gov_balance', 'national_debt', 'gov_services', 'power_of_purse', 'sound_money', 'crypto_cbdc', 'gov_transparency', 'fed_independence', 'end_fed'],
-    power_of_purse: ['cut_spending', 'gov_waste', 'gov_balance', 'national_debt', 'audit_spending', 'gov_services', 'checks_balances', 'war_powers', 'judicial_check', 'congress_oversight', 'tariffs_authority', 'civil_service_control', 'scotus_reform', 'senate_filibuster', 'debt_ceiling', 'usaid_foreign_aid', 'government_shutdowns'],
-    social_security: ['healthcare', 'national_debt', 'cut_spending', 'gov_balance', 'medicare', 'retirement_savings', 'long_term_care'],
-    healthcare: ['social_security', 'national_debt', 'cut_spending', 'gov_balance', 'healthcare_market', 'healthcare_costs', 'health_balance', 'health_drug_prices', 'health_rural', 'medical_freedom', 'health_mental', 'homeless', 'veterans', 'public_health_vs_chemical_liability', 'student_debt_college_access', 'safety_net_work_requirements', 'medicaid', 'aca_subsidies', 'insulin_costs', 'opioid_crisis', 'long_term_care'],
-    strong_defense: ['cut_spending', 'national_debt', 'foreign_balance', 'restraint', 'america_first', 'america_first_fp', 'veterans', 'israel_support', 'iran_policy', 'ukraine_policy', 'yemen_policy', 'venezuela_policy', 'war_powers', 'no_new_wars', 'israel_military_aid'],
+    power_of_purse: ['cut_spending', 'gov_waste', 'gov_balance', 'national_debt', 'audit_spending', 'gov_services', 'checks_balances', 'war_powers', 'judicial_check', 'congress_oversight', 'tariffs_authority', 'civil_service_control', 'scotus_reform', 'senate_filibuster', 'debt_ceiling', 'usaid_foreign_aid', 'government_shutdowns', 'line_item_veto', 'one_subject_rule', 'balanced_budget_amendment'],
+    social_security: ['healthcare', 'national_debt', 'cut_spending', 'gov_balance', 'medicare', 'retirement_savings', 'long_term_care', 'disability_services'],
+    healthcare: ['social_security', 'national_debt', 'cut_spending', 'gov_balance', 'healthcare_market', 'healthcare_costs', 'health_balance', 'health_drug_prices', 'health_rural', 'medical_freedom', 'health_mental', 'homeless', 'veterans', 'public_health_vs_chemical_liability', 'student_debt_college_access', 'safety_net_work_requirements', 'medicaid', 'aca_subsidies', 'insulin_costs', 'opioid_crisis', 'long_term_care', 'disability_services', 'cancer_screening', 'health_price_transparency'],
+    strong_defense: ['cut_spending', 'national_debt', 'foreign_balance', 'restraint', 'america_first', 'america_first_fp', 'veterans', 'israel_support', 'iran_policy', 'ukraine_policy', 'yemen_policy', 'venezuela_policy', 'war_powers', 'no_new_wars', 'israel_military_aid', 'fisa_surveillance'],
     sound_money: ['audit_spending', 'crypto_cbdc', 'national_debt', 'fed_independence', 'end_fed'],
-    crypto_cbdc: ['sound_money', 'audit_spending', 'national_debt', 'tech_innovation', 'tech_balance', 'privacy_rights', 'datacenter_growth'],
-    border_security: ['deportations', 'immig_fentanyl', 'immig_balance', 'immig_legal', 'immigration_reform', 'cut_spending', 'asylum_rules', 'border_wall', 'sanctuary_cities', 'e_verify'],
-    deportations: ['border_security', 'immig_fentanyl', 'immig_balance', 'immig_legal', 'immigration_reform', 'birthright_citizenship', 'daca_dreamers', 'asylum_rules', 'border_wall', 'sanctuary_cities', 'e_verify', 'private_prisons'],
+    crypto_cbdc: ['sound_money', 'audit_spending', 'national_debt', 'tech_innovation', 'tech_balance', 'privacy_rights', 'datacenter_growth', 'financial_regulation'],
+    border_security: ['deportations', 'immig_fentanyl', 'immig_balance', 'immig_legal', 'immigration_reform', 'cut_spending', 'asylum_rules', 'border_wall', 'sanctuary_cities', 'e_verify', 'immigrant_benefits'],
+    deportations: ['border_security', 'immig_fentanyl', 'immig_balance', 'immig_legal', 'immigration_reform', 'birthright_citizenship', 'daca_dreamers', 'asylum_rules', 'border_wall', 'sanctuary_cities', 'e_verify', 'private_prisons', 'immigrant_benefits'],
     immig_fentanyl: ['border_security', 'deportations', 'immig_balance', 'immig_legal', 'immigration_reform', 'back_police', 'tough_on_crime', 'justice_balance', 'justice_reform', 'cannabis_reform', 'opioid_crisis', 'cartel_strikes'],
     immig_balance: ['border_security', 'deportations', 'immig_fentanyl', 'immig_legal', 'immigration_reform', 'birthright_citizenship', 'daca_dreamers', 'asylum_rules', 'h1b_visas', 'border_wall'],
-    immig_legal: ['border_security', 'deportations', 'immig_fentanyl', 'immig_balance', 'immigration_reform', 'econ_workers', 'rural_ag', 'h1b_visas', 'english_official_language', 'e_verify'],
+    immig_legal: ['border_security', 'deportations', 'immig_fentanyl', 'immig_balance', 'immigration_reform', 'econ_workers', 'rural_ag', 'h1b_visas', 'english_official_language', 'e_verify', 'immigrant_benefits'],
     immigration_reform: ['border_security', 'deportations', 'immig_fentanyl', 'immig_balance', 'immig_legal', 'rural_ag', 'econ_workers', 'birthright_citizenship', 'daca_dreamers', 'asylum_rules', 'puerto_rico_status', 'english_official_language'],
     gun_rights: ['gun_balance', 'gun_safety'],
     gun_balance: ['gun_rights', 'gun_safety'],
     gun_safety: ['gun_rights', 'gun_balance', 'school_safety'],
     school_choice: ['public_schools', 'edu_parental', 'edu_balance'],
-    public_schools: ['school_choice', 'edu_parental', 'edu_balance', 'edu_college_cost', 'school_library_books', 'school_safety'],
-    edu_parental: ['school_choice', 'public_schools', 'edu_balance', 'kids_online_safety', 'trans_athletes', 'english_official_language', 'school_library_books'],
+    public_schools: ['school_choice', 'edu_parental', 'edu_balance', 'edu_college_cost', 'school_library_books', 'school_safety', 'civics_education'],
+    edu_parental: ['school_choice', 'public_schools', 'edu_balance', 'kids_online_safety', 'trans_athletes', 'english_official_language', 'school_library_books', 'civics_education'],
     edu_balance: ['school_choice', 'public_schools', 'edu_parental', 'edu_college_cost'],
     edu_college_cost: ['public_schools', 'edu_balance', 'student_debt_college_access'],
     child_care: ['paid_leave', 'family_support', 'cost_living', 'tax_middle_class', 'child_tax_credit'],
     paid_leave: ['child_care', 'family_support', 'cost_living', 'tax_middle_class'],
-    family_support: ['child_care', 'paid_leave', 'cost_living', 'tax_middle_class', 'safety_net_work_requirements', 'child_tax_credit'],
-    cost_living: ['child_care', 'paid_leave', 'family_support', 'tax_middle_class', 'tariffs_china', 'tariffs_growth', 'tariffs_prices', 'tariffs_authority', 'econ_trade', 'rural_ag', 'housing', 'housing_build', 'housing_support', 'housing_first_time', 'homeless', 'property_tax', 'prop_tax', 'healthcare_costs', 'energy_production', 'enviro_energy', 'datacenter_power', 'climate_action', 'public_health_vs_chemical_liability', 'wealth_inequality_tax_fairness', 'student_debt_college_access', 'fed_independence', 'minimum_wage', 'ev_mandates', 'snap_benefits'],
-    healthcare_market: ['healthcare', 'healthcare_costs', 'health_balance', 'health_drug_prices', 'health_rural', 'medical_freedom', 'aca_subsidies'],
-    healthcare_costs: ['healthcare', 'healthcare_market', 'health_balance', 'health_drug_prices', 'health_rural', 'medical_freedom', 'cost_living', 'tariffs_prices', 'housing', 'tax_middle_class', 'medicare', 'aca_subsidies', 'ivf_access', 'insulin_costs', 'food_safety', 'contraception_access', 'medical_debt', 'pandemic_preparedness'],
+    family_support: ['child_care', 'paid_leave', 'cost_living', 'tax_middle_class', 'safety_net_work_requirements', 'child_tax_credit', 'disability_services'],
+    cost_living: ['child_care', 'paid_leave', 'family_support', 'tax_middle_class', 'tariffs_china', 'tariffs_growth', 'tariffs_prices', 'tariffs_authority', 'econ_trade', 'rural_ag', 'housing', 'housing_build', 'housing_support', 'housing_first_time', 'homeless', 'property_tax', 'prop_tax', 'healthcare_costs', 'energy_production', 'enviro_energy', 'datacenter_power', 'climate_action', 'public_health_vs_chemical_liability', 'wealth_inequality_tax_fairness', 'student_debt_college_access', 'fed_independence', 'minimum_wage', 'ev_mandates', 'snap_benefits', 'farm_programs', 'building_appliance_efficiency', 'daylight_saving_time', 'travel_tourism'],
+    healthcare_market: ['healthcare', 'healthcare_costs', 'health_balance', 'health_drug_prices', 'health_rural', 'medical_freedom', 'aca_subsidies', 'health_price_transparency'],
+    healthcare_costs: ['healthcare', 'healthcare_market', 'health_balance', 'health_drug_prices', 'health_rural', 'medical_freedom', 'cost_living', 'tariffs_prices', 'housing', 'tax_middle_class', 'medicare', 'aca_subsidies', 'ivf_access', 'insulin_costs', 'food_safety', 'contraception_access', 'medical_debt', 'pandemic_preparedness', 'food_drug_safety', 'cancer_screening', 'health_price_transparency'],
     health_balance: ['healthcare', 'healthcare_market', 'healthcare_costs', 'health_drug_prices', 'health_rural', 'medical_freedom', 'insulin_costs', 'medical_debt'],
-    health_drug_prices: ['healthcare', 'healthcare_market', 'healthcare_costs', 'health_balance', 'health_rural', 'medical_freedom', 'medicare', 'insulin_costs'],
+    health_drug_prices: ['healthcare', 'healthcare_market', 'healthcare_costs', 'health_balance', 'health_rural', 'medical_freedom', 'medicare', 'insulin_costs', 'food_drug_safety', 'health_price_transparency'],
     health_rural: ['healthcare', 'healthcare_market', 'healthcare_costs', 'health_balance', 'health_drug_prices', 'medical_freedom', 'rural_ag', 'broadband', 'water', 'water_storage', 'safety_net_work_requirements', 'medicaid', 'long_term_care', 'pandemic_preparedness'],
     medical_freedom: ['healthcare', 'healthcare_market', 'healthcare_costs', 'health_balance', 'health_drug_prices', 'health_rural', 'tobacco_nicotine', 'cannabis_reform', 'food_safety', 'pandemic_preparedness'],
     health_mental: ['healthcare', 'homeless', 'veterans', 'opioid_crisis', 'school_safety'],
     homeless: ['health_mental', 'healthcare', 'veterans', 'housing', 'housing_build', 'housing_support', 'housing_first_time', 'cost_living', 'property_tax', 'prop_tax'],
     veterans: ['health_mental', 'healthcare', 'homeless', 'strong_defense', 'foreign_balance', 'restraint', 'america_first', 'america_first_fp', 'military_draft'],
-    tobacco_nicotine: ['medical_freedom', 'cannabis_reform', 'food_safety'],
+    tobacco_nicotine: ['medical_freedom', 'cannabis_reform', 'food_safety', 'food_drug_safety'],
     cannabis_reform: ['tobacco_nicotine', 'medical_freedom', 'back_police', 'tough_on_crime', 'justice_balance', 'justice_reform', 'immig_fentanyl'],
-    rural_ag: ['health_rural', 'broadband', 'water', 'water_storage', 'tariffs_china', 'tariffs_growth', 'tariffs_prices', 'tariffs_authority', 'econ_trade', 'cost_living', 'immig_legal', 'immigration_reform', 'snap_benefits', 'postal_service', 'estate_tax', 'right_to_repair', 'foreign_farmland_ownership'],
+    rural_ag: ['health_rural', 'broadband', 'water', 'water_storage', 'tariffs_china', 'tariffs_growth', 'tariffs_prices', 'tariffs_authority', 'econ_trade', 'cost_living', 'immig_legal', 'immigration_reform', 'snap_benefits', 'postal_service', 'estate_tax', 'right_to_repair', 'foreign_farmland_ownership', 'farm_programs', 'pesticide_rules', 'gmo_rules'],
+    farm_programs: ['rural_ag', 'pesticide_rules', 'snap_benefits', 'foreign_farmland_ownership', 'econ_trade', 'water', 'cost_living'],
     broadband: ['rural_ag', 'health_rural', 'water', 'water_storage', 'infrastructure', 'transit', 'permitting_reform', 'postal_service', 'net_neutrality'],
     tariffs_china: ['tariffs_growth', 'tariffs_prices', 'tariffs_authority', 'econ_trade', 'cost_living', 'rural_ag', 'china_policy'],
     tariffs_growth: ['tariffs_china', 'tariffs_prices', 'tariffs_authority', 'econ_trade', 'cost_living', 'rural_ag'],
     tariffs_prices: ['tariffs_china', 'tariffs_growth', 'tariffs_authority', 'econ_trade', 'cost_living', 'rural_ag', 'healthcare_costs', 'housing', 'tax_middle_class'],
     tariffs_authority: ['tariffs_china', 'tariffs_growth', 'tariffs_prices', 'econ_trade', 'cost_living', 'rural_ag', 'checks_balances', 'war_powers', 'judicial_check', 'power_of_purse', 'congress_oversight', 'civil_service_control', 'scotus_reform'],
-    econ_trade: ['tariffs_china', 'tariffs_growth', 'tariffs_prices', 'tariffs_authority', 'cost_living', 'rural_ag', 'chips_manufacturing'],
-    econ_smallbiz: ['econ_growth', 'econ_balance', 'econ_workers', 'econ_corp_account', 'gov_regulation', 'lower_taxes', 'minimum_wage', 'noncompete_agreements'],
+    econ_trade: ['tariffs_china', 'tariffs_growth', 'tariffs_prices', 'tariffs_authority', 'cost_living', 'rural_ag', 'chips_manufacturing', 'farm_programs', 'illegal_fishing'],
+    econ_smallbiz: ['econ_growth', 'econ_balance', 'econ_workers', 'econ_corp_account', 'gov_regulation', 'lower_taxes', 'minimum_wage', 'noncompete_agreements', 'travel_tourism', 'financial_regulation'],
     econ_balance: ['econ_growth', 'econ_smallbiz', 'econ_workers', 'econ_corp_account', 'gov_regulation', 'lower_taxes', 'union_rights'],
     econ_workers: ['econ_growth', 'econ_smallbiz', 'econ_balance', 'econ_corp_account', 'gov_regulation', 'lower_taxes', 'immig_legal', 'immigration_reform', 'student_debt_college_access', 'minimum_wage', 'union_rights', 'h1b_visas', 'retirement_savings', 'no_tax_on_tips', 'ai_jobs_automation', 'noncompete_agreements', 'gig_worker_rights'],
-    econ_corp_account: ['econ_growth', 'econ_smallbiz', 'econ_balance', 'econ_workers', 'gov_regulation', 'lower_taxes', 'antitrust_big_tech', 'corporate_tax_rate', 'right_to_repair', 'noncompete_agreements'],
+    econ_corp_account: ['econ_growth', 'econ_smallbiz', 'econ_balance', 'econ_workers', 'gov_regulation', 'lower_taxes', 'antitrust_big_tech', 'corporate_tax_rate', 'right_to_repair', 'noncompete_agreements', 'financial_regulation'],
     dev_district_finance: ['prop_tax', 'property_tax', 'gov_transparency', 'housing_build'],
-    gov_transparency: ['dev_district_finance', 'prop_tax', 'property_tax', 'housing_build', 'term_limits', 'campaign_finance', 'stock_trading_ban', 'reform_balance', 'congress_oversight', 'audit_spending', 'gov_waste', 'cut_spending', 'epstein_files_transparency', 'congress_pay', 'scotus_ethics', 'lobbying_revolving_door', 'pardon_power'],
+    gov_transparency: ['dev_district_finance', 'prop_tax', 'property_tax', 'housing_build', 'term_limits', 'campaign_finance', 'stock_trading_ban', 'reform_balance', 'congress_oversight', 'audit_spending', 'gov_waste', 'cut_spending', 'epstein_files_transparency', 'congress_pay', 'scotus_ethics', 'lobbying_revolving_door', 'pardon_power', 'one_subject_rule'],
     housing_build: ['dev_district_finance', 'prop_tax', 'property_tax', 'gov_transparency', 'housing', 'housing_support', 'housing_first_time', 'homeless', 'cost_living', 'lands_keep_public', 'lands_local', 'permitting_reform', 'gov_regulation', 'institutional_homebuyers'],
-    infrastructure: ['broadband', 'transit', 'permitting_reform', 'water_storage'],
+    infrastructure: ['broadband', 'transit', 'permitting_reform', 'water_storage', 'travel_tourism', 'tribal_water_rights', 'grid_reliability'],
     transit: ['infrastructure', 'broadband', 'permitting_reform', 'water_storage'],
-    housing: ['housing_build', 'housing_support', 'housing_first_time', 'homeless', 'cost_living', 'property_tax', 'prop_tax', 'tariffs_prices', 'healthcare_costs', 'tax_middle_class', 'institutional_homebuyers'],
-    housing_support: ['housing', 'housing_build', 'housing_first_time', 'homeless', 'cost_living', 'property_tax', 'prop_tax', 'institutional_homebuyers'],
+    housing: ['housing_build', 'housing_support', 'housing_first_time', 'homeless', 'cost_living', 'property_tax', 'prop_tax', 'tariffs_prices', 'healthcare_costs', 'tax_middle_class', 'institutional_homebuyers', 'financial_regulation'],
+    housing_support: ['housing', 'housing_build', 'housing_first_time', 'homeless', 'cost_living', 'property_tax', 'prop_tax', 'institutional_homebuyers', 'immigrant_benefits', 'building_appliance_efficiency'],
     housing_first_time: ['housing', 'housing_build', 'housing_support', 'homeless', 'cost_living', 'property_tax', 'prop_tax', 'institutional_homebuyers'],
     back_police: ['tough_on_crime', 'justice_balance', 'justice_reform', 'cannabis_reform', 'immig_fentanyl', 'death_penalty', 'police_reform', 'sanctuary_cities', 'bail_reform', 'school_safety'],
-    tough_on_crime: ['back_police', 'justice_balance', 'justice_reform', 'cannabis_reform', 'immig_fentanyl', 'death_penalty', 'police_reform', 'bail_reform', 'private_prisons'],
+    tough_on_crime: ['back_police', 'justice_balance', 'justice_reform', 'cannabis_reform', 'immig_fentanyl', 'death_penalty', 'police_reform', 'bail_reform', 'private_prisons', 'dc_home_rule'],
     justice_balance: ['back_police', 'tough_on_crime', 'justice_reform', 'cannabis_reform', 'immig_fentanyl', 'death_penalty', 'police_reform', 'bail_reform'],
     justice_reform: ['back_police', 'tough_on_crime', 'justice_balance', 'cannabis_reform', 'immig_fentanyl', 'death_penalty', 'police_reform', 'bail_reform', 'civil_asset_forfeiture', 'private_prisons'],
     pro_life: ['repro_balance', 'pro_choice', 'ivf_access', 'mifepristone', 'contraception_access'],
@@ -282,8 +284,8 @@
     lgbtq_rights: ['religious_liberty', 'rights_balance', 'free_speech', 'end_dei', 'trans_athletes', 'same_sex_marriage'],
     free_speech: ['religious_liberty', 'rights_balance', 'lgbtq_rights', 'end_dei', 'privacy_rights', 'tech_innovation', 'tech_balance', 'section_230', 'tiktok_ban', 'antitrust_big_tech', 'flag_burning', 'ai_deepfakes_elections', 'school_library_books'],
     end_dei: ['religious_liberty', 'rights_balance', 'lgbtq_rights', 'free_speech'],
-    privacy_rights: ['free_speech', 'tech_innovation', 'tech_balance', 'crypto_cbdc', 'datacenter_growth', 'congress_oversight', 'kids_online_safety', 'section_230', 'tiktok_ban', 'cybersecurity', 'civil_asset_forfeiture', 'net_neutrality'],
-    tech_balance: ['free_speech', 'privacy_rights', 'tech_innovation', 'crypto_cbdc', 'datacenter_growth', 'ai_regulation', 'kids_online_safety', 'section_230', 'tiktok_ban', 'antitrust_big_tech', 'cybersecurity', 'ai_jobs_automation', 'right_to_repair', 'net_neutrality'],
+    privacy_rights: ['free_speech', 'tech_innovation', 'tech_balance', 'crypto_cbdc', 'datacenter_growth', 'congress_oversight', 'kids_online_safety', 'section_230', 'tiktok_ban', 'cybersecurity', 'civil_asset_forfeiture', 'net_neutrality', 'fisa_surveillance'],
+    tech_balance: ['free_speech', 'privacy_rights', 'tech_innovation', 'crypto_cbdc', 'datacenter_growth', 'ai_regulation', 'kids_online_safety', 'section_230', 'tiktok_ban', 'antitrust_big_tech', 'cybersecurity', 'ai_jobs_automation', 'right_to_repair', 'net_neutrality', 'ai_content_labels', 'fisa_surveillance'],
     foreign_balance: ['strong_defense', 'restraint', 'america_first', 'america_first_fp', 'veterans', 'china_policy', 'taiwan_support', 'russia_sanctions', 'nato_commitment', 'usaid_foreign_aid', 'north_korea_policy'],
     restraint: ['strong_defense', 'foreign_balance', 'america_first', 'america_first_fp', 'veterans', 'israel_support', 'iran_policy', 'ukraine_policy', 'yemen_policy', 'venezuela_policy', 'war_powers', 'no_new_wars', 'ukraine_aid', 'iran_hostilities', 'israel_military_aid'],
     america_first: ['strong_defense', 'foreign_balance', 'restraint', 'america_first_fp', 'veterans', 'usaid_foreign_aid'],
@@ -297,21 +299,22 @@
     election_security: ['election_integrity', 'voter_id', 'democracy_balance', 'voting_access', 'proof_of_citizenship', 'mail_voting', 'foreign_election_interference', 'ai_deepfakes_elections'],
     election_integrity: ['election_security', 'voter_id', 'democracy_balance', 'voting_access', 'redistricting_gerrymandering', 'proof_of_citizenship', 'mail_voting', 'ranked_choice_voting', 'foreign_election_interference', 'ai_deepfakes_elections'],
     voter_id: ['election_security', 'election_integrity', 'democracy_balance', 'voting_access', 'proof_of_citizenship'],
-    democracy_balance: ['election_security', 'election_integrity', 'voter_id', 'voting_access', 'redistricting_gerrymandering', 'mail_voting', 'electoral_college', 'dc_statehood', 'ranked_choice_voting'],
-    voting_access: ['election_security', 'election_integrity', 'voter_id', 'democracy_balance', 'redistricting_gerrymandering', 'senate_filibuster', 'proof_of_citizenship', 'mail_voting', 'electoral_college', 'dc_statehood', 'puerto_rico_status', 'ranked_choice_voting', 'english_official_language'],
+    democracy_balance: ['election_security', 'election_integrity', 'voter_id', 'voting_access', 'redistricting_gerrymandering', 'mail_voting', 'electoral_college', 'dc_statehood', 'ranked_choice_voting', 'civics_education'],
+    voting_access: ['election_security', 'election_integrity', 'voter_id', 'democracy_balance', 'redistricting_gerrymandering', 'senate_filibuster', 'proof_of_citizenship', 'mail_voting', 'electoral_college', 'dc_statehood', 'puerto_rico_status', 'ranked_choice_voting', 'english_official_language', 'dc_home_rule'],
     term_limits: ['gov_transparency', 'campaign_finance', 'stock_trading_ban', 'reform_balance', 'congress_oversight', 'senate_filibuster', 'congress_pay', 'scotus_ethics', 'lobbying_revolving_door'],
     campaign_finance: ['term_limits', 'gov_transparency', 'stock_trading_ban', 'reform_balance', 'congress_oversight', 'foreign_election_interference', 'lobbying_revolving_door'],
     stock_trading_ban: ['term_limits', 'gov_transparency', 'campaign_finance', 'reform_balance', 'congress_oversight', 'congress_pay', 'lobbying_revolving_door'],
     reform_balance: ['term_limits', 'gov_transparency', 'campaign_finance', 'stock_trading_ban', 'congress_oversight', 'congress_pay'],
-    congress_oversight: ['term_limits', 'gov_transparency', 'campaign_finance', 'stock_trading_ban', 'reform_balance', 'checks_balances', 'war_powers', 'judicial_check', 'power_of_purse', 'tariffs_authority', 'civil_service_control', 'scotus_reform', 'privacy_rights', 'pardon_power'],
-    checks_balances: ['war_powers', 'judicial_check', 'power_of_purse', 'congress_oversight', 'tariffs_authority', 'civil_service_control', 'scotus_reform', 'guard_authority', 'fed_independence', 'senate_filibuster', 'pardon_power'],
+    congress_oversight: ['term_limits', 'gov_transparency', 'campaign_finance', 'stock_trading_ban', 'reform_balance', 'checks_balances', 'war_powers', 'judicial_check', 'power_of_purse', 'tariffs_authority', 'civil_service_control', 'scotus_reform', 'privacy_rights', 'pardon_power', 'fisa_surveillance'],
+    checks_balances: ['war_powers', 'judicial_check', 'power_of_purse', 'congress_oversight', 'tariffs_authority', 'civil_service_control', 'scotus_reform', 'guard_authority', 'fed_independence', 'senate_filibuster', 'pardon_power', 'line_item_veto'],
     judicial_check: ['checks_balances', 'war_powers', 'power_of_purse', 'congress_oversight', 'tariffs_authority', 'civil_service_control', 'scotus_reform', 'birthright_citizenship', 'scotus_ethics', 'pardon_power'],
     civil_service_control: ['checks_balances', 'war_powers', 'judicial_check', 'power_of_purse', 'congress_oversight', 'tariffs_authority', 'scotus_reform', 'gov_waste', 'gov_regulation', 'union_rights', 'federal_workforce_cuts'],
     scotus_reform: ['checks_balances', 'war_powers', 'judicial_check', 'power_of_purse', 'congress_oversight', 'tariffs_authority', 'civil_service_control', 'redistricting_gerrymandering', 'scotus_ethics'],
-    states_federal_power: ['state_standing', 'guard_authority', 'lands_local', 'tribal_consultation', 'ai_regulation', 'electoral_college', 'dc_statehood', 'sanctuary_cities'],
+    states_federal_power: ['state_standing', 'guard_authority', 'lands_local', 'tribal_consultation', 'ai_regulation', 'electoral_college', 'dc_statehood', 'sanctuary_cities', 'pesticide_rules', 'dc_home_rule', 'gmo_rules'],
     state_standing: ['states_federal_power', 'guard_authority', 'lands_local'],
     guard_authority: ['states_federal_power', 'state_standing', 'lands_local', 'war_powers', 'checks_balances'],
-    public_health_vs_chemical_liability: ['cost_living', 'gov_regulation', 'healthcare', 'food_safety'],
+    public_health_vs_chemical_liability: ['cost_living', 'gov_regulation', 'healthcare', 'food_safety', 'pesticide_rules', 'food_drug_safety'],
+    pesticide_rules: ['public_health_vs_chemical_liability', 'rural_ag', 'farm_programs', 'food_safety', 'gov_regulation', 'states_federal_power', 'gmo_rules'],
     epstein_files_transparency: ['gov_transparency'],
     no_new_wars: ['restraint', 'war_powers', 'strong_defense', 'iran_hostilities', 'cartel_strikes', 'military_draft'],
     wealth_inequality_tax_fairness: ['cut_spending', 'cost_living', 'econ_growth', 'estate_tax', 'corporate_tax_rate', 'irs_funding'],
@@ -322,20 +325,20 @@
     fed_independence: ['audit_spending', 'cost_living', 'checks_balances', 'sound_money', 'end_fed'],
     end_fed: ['audit_spending', 'cut_spending', 'national_debt', 'sound_money', 'fed_independence'],
     senate_filibuster: ['checks_balances', 'power_of_purse', 'voting_access', 'term_limits'],
-    tribal_consultation: ['lands_preserve', 'lands_local', 'permitting_reform', 'states_federal_power'],
+    tribal_consultation: ['lands_preserve', 'lands_local', 'permitting_reform', 'states_federal_power', 'tribal_water_rights'],
     ukraine_aid: ['ukraine_policy', 'america_first_fp', 'restraint', 'war_powers'],
     iran_hostilities: ['iran_policy', 'war_powers', 'restraint', 'no_new_wars'],
     israel_military_aid: ['israel_support', 'strong_defense', 'america_first_fp', 'restraint'],
     mine_cleanup: ['lands_energy', 'lands_preserve', 'lands_keep_public', 'water'],
     medicare: ['social_security', 'health_drug_prices', 'healthcare_costs', 'gov_services', 'long_term_care'],
-    medicaid: ['healthcare', 'safety_net_work_requirements', 'health_rural', 'gov_services', 'aca_subsidies', 'opioid_crisis', 'medical_debt', 'long_term_care'],
+    medicaid: ['healthcare', 'safety_net_work_requirements', 'health_rural', 'gov_services', 'aca_subsidies', 'opioid_crisis', 'medical_debt', 'long_term_care', 'disability_services', 'cancer_screening'],
     aca_subsidies: ['healthcare_costs', 'healthcare', 'healthcare_market', 'medicaid'],
     ivf_access: ['pro_life', 'pro_choice', 'repro_balance', 'healthcare_costs', 'mifepristone', 'contraception_access'],
     minimum_wage: ['econ_workers', 'cost_living', 'econ_smallbiz', 'union_rights', 'no_tax_on_tips', 'gig_worker_rights'],
     union_rights: ['econ_workers', 'econ_balance', 'minimum_wage', 'civil_service_control', 'gig_worker_rights'],
-    debt_ceiling: ['national_debt', 'cut_spending', 'gov_balance', 'power_of_purse', 'government_shutdowns'],
-    ai_regulation: ['tech_balance', 'tech_innovation', 'datacenter_growth', 'states_federal_power', 'kids_online_safety', 'ai_jobs_automation', 'ai_deepfakes_elections'],
-    kids_online_safety: ['tech_balance', 'privacy_rights', 'edu_parental', 'ai_regulation', 'section_230'],
+    debt_ceiling: ['national_debt', 'cut_spending', 'gov_balance', 'power_of_purse', 'government_shutdowns', 'balanced_budget_amendment'],
+    ai_regulation: ['tech_balance', 'tech_innovation', 'datacenter_growth', 'states_federal_power', 'kids_online_safety', 'ai_jobs_automation', 'ai_deepfakes_elections', 'ai_content_labels'],
+    kids_online_safety: ['tech_balance', 'privacy_rights', 'edu_parental', 'ai_regulation', 'section_230', 'ai_content_labels'],
     section_230: ['free_speech', 'privacy_rights', 'tech_balance', 'kids_online_safety'],
     china_policy: ['tariffs_china', 'foreign_balance', 'taiwan_support', 'tiktok_ban', 'chips_manufacturing', 'foreign_election_interference', 'cybersecurity', 'north_korea_policy', 'foreign_farmland_ownership'],
     taiwan_support: ['china_policy', 'foreign_balance'],
@@ -348,32 +351,39 @@
     proof_of_citizenship: ['election_security', 'voter_id', 'election_integrity', 'voting_access'],
     mail_voting: ['voting_access', 'election_security', 'democracy_balance', 'election_integrity'],
     electoral_college: ['redistricting_gerrymandering', 'democracy_balance', 'states_federal_power', 'voting_access', 'dc_statehood', 'puerto_rico_status'],
-    nuclear_power: ['enviro_energy', 'energy_production', 'climate_action', 'datacenter_power', 'permitting_reform'],
+    nuclear_power: ['enviro_energy', 'energy_production', 'climate_action', 'datacenter_power', 'permitting_reform', 'nuclear_waste_storage', 'grid_reliability'],
+    nuclear_waste_storage: ['nuclear_power', 'energy_production', 'enviro_energy', 'lands_preserve', 'permitting_reform'],
     ev_mandates: ['climate_action', 'energy_production', 'gov_regulation', 'cost_living'],
     death_penalty: ['tough_on_crime', 'justice_reform', 'back_police', 'justice_balance'],
     police_reform: ['back_police', 'justice_balance', 'justice_reform', 'tough_on_crime'],
     trans_athletes: ['lgbtq_rights', 'edu_parental', 'rights_balance', 'same_sex_marriage'],
     child_tax_credit: ['family_support', 'child_care', 'tax_middle_class', 'lower_taxes'],
-    snap_benefits: ['gov_services', 'safety_net_work_requirements', 'cost_living', 'rural_ag'],
+    snap_benefits: ['gov_services', 'safety_net_work_requirements', 'cost_living', 'rural_ag', 'farm_programs', 'immigrant_benefits'],
     postal_service: ['gov_services', 'gov_regulation', 'rural_ag', 'broadband'],
     antitrust_big_tech: ['econ_corp_account', 'tech_balance', 'tech_innovation', 'free_speech', 'right_to_repair'],
     chips_manufacturing: ['tech_innovation', 'econ_trade', 'china_policy'],
     retirement_savings: ['social_security', 'tax_middle_class', 'lower_taxes', 'econ_workers'],
     insulin_costs: ['health_drug_prices', 'healthcare_costs', 'healthcare', 'health_balance', 'medical_debt'],
     opioid_crisis: ['health_mental', 'immig_fentanyl', 'healthcare', 'medicaid'],
-    food_safety: ['tobacco_nicotine', 'medical_freedom', 'healthcare_costs', 'public_health_vs_chemical_liability', 'pandemic_preparedness'],
+    food_safety: ['tobacco_nicotine', 'medical_freedom', 'healthcare_costs', 'public_health_vs_chemical_liability', 'pandemic_preparedness', 'food_drug_safety', 'pesticide_rules', 'illegal_fishing', 'gmo_rules'],
+    food_drug_safety: ['food_safety', 'tobacco_nicotine', 'health_drug_prices', 'pandemic_preparedness', 'public_health_vs_chemical_liability', 'healthcare_costs', 'gmo_rules'],
+    gmo_rules: ['food_drug_safety', 'food_safety', 'pesticide_rules', 'rural_ag', 'states_federal_power'],
     mifepristone: ['pro_choice', 'pro_life', 'repro_balance', 'ivf_access'],
     contraception_access: ['pro_choice', 'pro_life', 'repro_balance', 'ivf_access', 'healthcare_costs'],
-    federal_workforce_cuts: ['cut_spending', 'civil_service_control', 'gov_waste', 'gov_regulation', 'government_shutdowns'],
+    federal_workforce_cuts: ['cut_spending', 'civil_service_control', 'gov_waste', 'gov_regulation', 'government_shutdowns', 'doge'],
     usaid_foreign_aid: ['america_first', 'foreign_balance', 'cut_spending', 'power_of_purse'],
     congress_pay: ['term_limits', 'stock_trading_ban', 'gov_transparency', 'reform_balance'],
     scotus_ethics: ['scotus_reform', 'judicial_check', 'gov_transparency', 'term_limits'],
-    dc_statehood: ['voting_access', 'electoral_college', 'states_federal_power', 'democracy_balance', 'puerto_rico_status'],
+    dc_statehood: ['voting_access', 'electoral_college', 'states_federal_power', 'democracy_balance', 'puerto_rico_status', 'dc_home_rule'],
+    dc_home_rule: ['dc_statehood', 'states_federal_power', 'voting_access', 'tough_on_crime', 'sanctuary_cities'],
     puerto_rico_status: ['dc_statehood', 'voting_access', 'electoral_college', 'immigration_reform'],
     ranked_choice_voting: ['voting_access', 'democracy_balance', 'election_integrity', 'redistricting_gerrymandering'],
     foreign_election_interference: ['election_security', 'election_integrity', 'campaign_finance', 'china_policy', 'ai_deepfakes_elections'],
     cartel_strikes: ['immig_fentanyl', 'no_new_wars'],
-    cybersecurity: ['privacy_rights', 'china_policy', 'tech_balance'],
+    cybersecurity: ['privacy_rights', 'china_policy', 'tech_balance', 'military_cyber_ai'],
+    military_pay_families: ['veterans', 'strong_defense', 'child_care', 'family_support'],
+    nuclear_weapons: ['strong_defense', 'north_korea_policy', 'iran_policy', 'restraint'],
+    military_cyber_ai: ['cybersecurity', 'ai_regulation', 'strong_defense', 'china_policy'],
     north_korea_policy: ['china_policy', 'foreign_balance'],
     military_draft: ['veterans', 'no_new_wars'],
     same_sex_marriage: ['lgbtq_rights', 'religious_liberty', 'rights_balance', 'trans_athletes'],
@@ -387,24 +397,42 @@
     right_to_repair: ['econ_corp_account', 'antitrust_big_tech', 'rural_ag', 'tech_balance'],
     noncompete_agreements: ['econ_workers', 'econ_corp_account', 'gig_worker_rights', 'econ_smallbiz'],
     gig_worker_rights: ['noncompete_agreements', 'econ_workers', 'union_rights', 'minimum_wage'],
-    medical_debt: ['healthcare_costs', 'insulin_costs', 'medicaid', 'health_balance'],
-    long_term_care: ['medicaid', 'medicare', 'healthcare', 'health_rural', 'social_security'],
-    pandemic_preparedness: ['health_rural', 'medical_freedom', 'food_safety', 'healthcare_costs'],
+    medical_debt: ['healthcare_costs', 'insulin_costs', 'medicaid', 'health_balance', 'health_price_transparency'],
+    long_term_care: ['medicaid', 'medicare', 'healthcare', 'health_rural', 'social_security', 'disability_services'],
+    pandemic_preparedness: ['health_rural', 'medical_freedom', 'food_safety', 'healthcare_costs', 'food_drug_safety', 'cancer_screening'],
     institutional_homebuyers: ['housing', 'housing_build', 'housing_support', 'housing_first_time'],
     border_wall: ['border_security', 'deportations', 'immig_balance'],
-    sanctuary_cities: ['border_security', 'deportations', 'back_police', 'states_federal_power'],
+    sanctuary_cities: ['border_security', 'deportations', 'back_police', 'states_federal_power', 'dc_home_rule'],
     e_verify: ['border_security', 'immig_legal', 'h1b_visas', 'deportations'],
+    immigrant_benefits: ['border_security', 'deportations', 'immig_legal', 'housing_support', 'snap_benefits'],
+    offshore_drilling: ['lands_energy', 'energy_production', 'lands_preserve', 'climate_action', 'permitting_reform', 'illegal_fishing'],
+    line_item_veto: ['power_of_purse', 'one_subject_rule', 'checks_balances', 'cut_spending', 'gov_waste'],
+    one_subject_rule: ['line_item_veto', 'power_of_purse', 'government_shutdowns', 'gov_transparency'],
+    civics_education: ['edu_parental', 'public_schools', 'school_library_books', 'democracy_balance'],
+    ai_content_labels: ['ai_regulation', 'tech_balance', 'ai_deepfakes_elections', 'kids_online_safety'],
+    fisa_surveillance: ['privacy_rights', 'congress_oversight', 'strong_defense', 'tech_balance'],
+    building_appliance_efficiency: ['climate_action', 'enviro_energy', 'cost_living', 'housing_support', 'energy_production'],
+    daylight_saving_time: ['cost_living', 'econ_growth'],
+    travel_tourism: ['econ_growth', 'infrastructure', 'econ_smallbiz', 'cost_living'],
+    financial_regulation: ['econ_corp_account', 'gov_regulation', 'econ_smallbiz', 'housing', 'crypto_cbdc'],
+    balanced_budget_amendment: ['gov_balance', 'cut_spending', 'national_debt', 'debt_ceiling', 'power_of_purse'],
+    health_price_transparency: ['healthcare_market', 'healthcare_costs', 'health_drug_prices', 'medical_debt', 'healthcare'],
+    grid_reliability: ['energy_production', 'infrastructure', 'datacenter_power', 'permitting_reform', 'enviro_energy', 'nuclear_power'],
+    disability_services: ['healthcare', 'medicaid', 'social_security', 'long_term_care', 'family_support'],
+    cancer_screening: ['healthcare', 'healthcare_costs', 'pandemic_preparedness', 'medicaid'],
+    tribal_water_rights: ['tribal_consultation', 'water', 'water_storage', 'infrastructure'],
+    illegal_fishing: ['econ_trade', 'food_safety', 'offshore_drilling', 'enviro_balance'],
     bail_reform: ['justice_reform', 'tough_on_crime', 'back_police', 'justice_balance'],
     civil_asset_forfeiture: ['justice_reform', 'property_rights', 'privacy_rights'],
     private_prisons: ['justice_reform', 'deportations', 'tough_on_crime'],
-    ai_deepfakes_elections: ['election_security', 'election_integrity', 'ai_regulation', 'free_speech', 'foreign_election_interference'],
+    ai_deepfakes_elections: ['election_security', 'election_integrity', 'ai_regulation', 'free_speech', 'foreign_election_interference', 'ai_content_labels'],
     lobbying_revolving_door: ['gov_transparency', 'stock_trading_ban', 'campaign_finance', 'term_limits'],
     pardon_power: ['checks_balances', 'judicial_check', 'gov_transparency', 'congress_oversight'],
-    government_shutdowns: ['debt_ceiling', 'power_of_purse', 'national_debt', 'federal_workforce_cuts'],
-    school_library_books: ['edu_parental', 'free_speech', 'public_schools'],
+    government_shutdowns: ['debt_ceiling', 'power_of_purse', 'national_debt', 'federal_workforce_cuts', 'one_subject_rule'],
+    school_library_books: ['edu_parental', 'free_speech', 'public_schools', 'civics_education'],
     school_safety: ['gun_safety', 'back_police', 'public_schools', 'health_mental'],
     net_neutrality: ['broadband', 'tech_balance', 'tech_innovation', 'privacy_rights'],
-    foreign_farmland_ownership: ['china_policy', 'rural_ag', 'tiktok_ban'],
+    foreign_farmland_ownership: ['china_policy', 'rural_ag', 'tiktok_ban', 'farm_programs'],
   };
 
   var WORD = { support: 'supports', oppose: 'opposes' };
@@ -568,41 +596,52 @@
   }
 
   // Person file: every issue with a stated or record direction and at least
-  // one related issue with one, in map order — collapsed so each issue is
-  // printed once. Walking the map in order, an issue's related issues that
-  // are already on the list are not printed again. When the issue itself is
-  // not on the list yet, it leads a new block; when it is already printed
-  // (as a lead or as a related line), its new related issues join that same
-  // block, right after it, instead of opening a repeat block under the same
-  // name. An issue whose related issues are all printed adds nothing. Because
-  // the map is symmetric, every issue with a line and a related line still
-  // appears exactly once, and every related line sits in the block of an issue
-  // the map relates it to (its lead, or the line it follows).
+  // one related issue with one, in map order. A block is ONE ISSUE AND ITS DIRECT
+  // MAP NEIGHBOURS — exactly the lines that issue's own drawer lists, and no
+  // more. It is never widened with what a neighbour relates to: the old walk
+  // spliced a printed line's own neighbours into the block it sat in, so one
+  // hub issue (Cost of Living, Cut Federal Red Tape) pulled taxes, health care,
+  // the border and foreign policy into the Domestic Energy Production block.
+  // To keep each issue printed once, a line already shown under an earlier
+  // block is not shown again, and an issue that is already printed does not lead
+  // a second block. An issue left with no unprinted neighbours is added to the
+  // block of a neighbour that LEADS one (so it still sits under an issue the map
+  // relates it to directly); if every neighbour it has is itself only a related
+  // line elsewhere, it is not repeated here — it is still on All Issues by Topic
+  // and in each neighbour's drawer.
   function groupsFor(pid, p) { return groupsVia(pid, p).groups; }
   // The same walk, also naming for each related line the issue whose related
-  // list brought it in (`via`): the lead of its block, or the printed line it
-  // follows. That issue's drawer is the one that lists the pair.
+  // list brought it in (`via`): the lead of its block. That issue's drawer is
+  // the one that lists the pair.
   function groupsVia(pid, p) {
     var pm = positionMap(pid, p);
-    var out = [], blockOf = {}, via = {};
+    var out = [], blockOf = {}, via = {}, orphans = [];
     Object.keys(MAP).forEach(function (k) {
+      if (blockOf[k]) return;
       var anchor = itemOf(pid, pm, k);
       if (!anchor) return;
-      var items = itemsFor(pid, p, k, pm).filter(function (it) { return !blockOf[it.key]; });
-      if (!items.length) return;
-      var g = blockOf[k];
-      if (!g) {
-        g = { issue: anchor, related: [] };
-        out.push(g);
-        blockOf[k] = g;
-        g.related = g.related.concat(items);
-      } else {
-        // After the printed line of k (the top of the block when k leads it).
-        var at = 0;
-        for (var i = 0; i < g.related.length; i++) if (g.related[i].key === k) { at = i + 1; break; }
-        Array.prototype.splice.apply(g.related, [at, 0].concat(items));
-      }
+      var direct = itemsFor(pid, p, k, pm);
+      if (!direct.length) return;
+      var items = direct.filter(function (it) { return !blockOf[it.key]; });
+      if (!items.length) { orphans.push({ item: anchor, direct: direct }); return; }
+      var g = { issue: anchor, related: items };
+      out.push(g);
+      blockOf[k] = g;
       items.forEach(function (it) { blockOf[it.key] = g; via[it.key] = k; });
+    });
+    // An issue that was visited before its neighbours were printed and still
+    // has none of its own to lead with: file it under a neighbour that leads.
+    orphans.forEach(function (o) {
+      if (blockOf[o.item.key]) return;
+      for (var i = 0; i < o.direct.length; i++) {
+        var g = blockOf[o.direct[i].key];
+        if (g && g.issue.key === o.direct[i].key) {
+          g.related.push(o.item);
+          blockOf[o.item.key] = g;
+          via[o.item.key] = g.issue.key;
+          return;
+        }
+      }
     });
     return { groups: out, via: via };
   }
@@ -672,39 +711,63 @@
   //      against, a stated oppose with a record that runs with, or a stated
   //      position over a tally that went both ways. No rows like that: no
   //      block, no heading.
-  //   2. FAMILIES. Every other row with a stated position sits under its topic
-  //      family's header, in FAMILIES order. A family is a set of keys of MAP,
-  //      read from MAP's own blocks — no key is added to MAP or the register by
-  //      it. A row whose key is not in MAP goes to a final "Other".
+  //   2. TOPICS. Every other row with a stated position sits under its topic's
+  //      header, in the topic tree's order (PDXStanceTree.TOPICS). The topic is
+  //      the one the tree files the issue under — no key is added to MAP or the
+  //      register by it. A row whose issue is in no topic goes to a final "Other".
   //   3. RECORD ONLY. A row with formal acts and no stated position sits behind
   //      a closed disclosure, RECORD_ONLY_HD. Opening it shows the very same
   //      rows. The open state is the browser's own <details>, not stored.
   var TENSION_HD = 'Where the record runs against the stated position';
   var RECORD_ONLY_HD = 'Record only';
-  var OTHER_FAMILY = { id: 'other', label: 'Other', icon: '🎯', keys: [] };
-  var FAMILIES = [
-    { id: 'taxes_gov', label: 'Taxes & Government', icon: '💰', keys: ['lower_taxes', 'tax_middle_class', 'prop_tax', 'property_tax', 'national_debt', 'gov_balance', 'gov_services', 'cut_spending', 'gov_waste', 'audit_spending', 'power_of_purse', 'sound_money', 'crypto_cbdc', 'fed_independence', 'end_fed', 'gov_regulation', 'dev_district_finance', 'wealth_inequality_tax_fairness', 'debt_ceiling', 'snap_benefits', 'postal_service', 'retirement_savings', 'federal_workforce_cuts', 'no_tax_on_tips', 'estate_tax', 'corporate_tax_rate', 'irs_funding', 'government_shutdowns'] },
-    { id: 'econ_jobs', label: 'Economy & Jobs', icon: '📈', keys: ['econ_growth', 'econ_smallbiz', 'econ_balance', 'econ_workers', 'econ_corp_account', 'econ_trade', 'tariffs_china', 'tariffs_growth', 'tariffs_prices', 'tariffs_authority', 'rural_ag', 'cost_living', 'minimum_wage', 'union_rights', 'antitrust_big_tech', 'ai_jobs_automation', 'right_to_repair', 'noncompete_agreements', 'gig_worker_rights'] },
-    { id: 'family_work', label: 'Family & Work', icon: '🧸', keys: ['child_care', 'paid_leave', 'family_support', 'safety_net_work_requirements', 'child_tax_credit'] },
-    { id: 'housing_infra', label: 'Housing & Infrastructure', icon: '🏠', keys: ['housing', 'housing_build', 'housing_support', 'housing_first_time', 'homeless', 'infrastructure', 'transit', 'broadband', 'institutional_homebuyers'] },
-    { id: 'energy', label: 'Energy', icon: '⚡', keys: ['energy_production', 'enviro_energy', 'enviro_balance', 'climate_action', 'datacenter_power', 'permitting_reform', 'nuclear_power', 'ev_mandates'] },
-    { id: 'lands_water', label: 'Public Lands & Water', icon: '🏔', keys: ['lands_preserve', 'lands_keep_public', 'lands_local', 'lands_balance', 'lands_energy', 'property_rights', 'water', 'great_salt_lake', 'water_storage', 'datacenter_water', 'disaster_resilience', 'tribal_consultation', 'mine_cleanup'] },
-    { id: 'tech', label: 'Technology & Privacy', icon: '🚀', keys: ['tech_innovation', 'tech_balance', 'datacenter_growth', 'privacy_rights', 'ai_regulation', 'kids_online_safety', 'section_230', 'chips_manufacturing', 'net_neutrality'] },
-    { id: 'immigration', label: 'Immigration & Border', icon: '🛡', keys: ['border_security', 'deportations', 'immig_fentanyl', 'immig_balance', 'immig_legal', 'immigration_reform', 'birthright_citizenship', 'daca_dreamers', 'asylum_rules', 'h1b_visas', 'border_wall', 'sanctuary_cities', 'e_verify'] },
-    { id: 'health', label: 'Healthcare', icon: '🏥', keys: ['healthcare', 'healthcare_market', 'healthcare_costs', 'health_balance', 'health_drug_prices', 'health_rural', 'medical_freedom', 'health_mental', 'social_security', 'tobacco_nicotine', 'public_health_vs_chemical_liability', 'medicare', 'medicaid', 'aca_subsidies', 'insulin_costs', 'opioid_crisis', 'food_safety', 'medical_debt', 'long_term_care', 'pandemic_preparedness'] },
-    { id: 'justice', label: 'Crime & Justice', icon: '👮', keys: ['back_police', 'tough_on_crime', 'justice_balance', 'justice_reform', 'cannabis_reform', 'death_penalty', 'police_reform', 'bail_reform', 'civil_asset_forfeiture', 'private_prisons'] },
-    { id: 'guns', label: 'Gun Policy', icon: '🔫', keys: ['gun_rights', 'gun_balance', 'gun_safety'] },
-    { id: 'education', label: 'Education', icon: '🎓', keys: ['school_choice', 'public_schools', 'edu_parental', 'edu_balance', 'edu_college_cost', 'student_debt_college_access', 'school_library_books', 'school_safety'] },
-    { id: 'repro', label: 'Abortion & Reproductive Rights', icon: '🕊', keys: ['pro_life', 'repro_balance', 'pro_choice', 'ivf_access', 'mifepristone', 'contraception_access'] },
-    { id: 'rights', label: 'Civil Rights & Speech', icon: '🗽', keys: ['religious_liberty', 'rights_balance', 'lgbtq_rights', 'free_speech', 'end_dei', 'trans_athletes', 'same_sex_marriage', 'english_official_language', 'flag_burning'] },
-    { id: 'foreign', label: 'Foreign Policy & Defense', icon: '🦅', keys: ['strong_defense', 'foreign_balance', 'restraint', 'america_first', 'america_first_fp', 'israel_support', 'iran_policy', 'ukraine_policy', 'yemen_policy', 'venezuela_policy', 'war_powers', 'no_new_wars', 'veterans', 'ukraine_aid', 'iran_hostilities', 'israel_military_aid', 'china_policy', 'taiwan_support', 'tiktok_ban', 'russia_sanctions', 'nato_commitment', 'usaid_foreign_aid', 'cartel_strikes', 'cybersecurity', 'north_korea_policy', 'military_draft', 'foreign_farmland_ownership'] },
-    { id: 'elections', label: 'Elections & Democracy', icon: '🗳', keys: ['election_security', 'election_integrity', 'voter_id', 'democracy_balance', 'voting_access', 'redistricting_gerrymandering', 'senate_filibuster', 'proof_of_citizenship', 'mail_voting', 'electoral_college', 'dc_statehood', 'puerto_rico_status', 'ranked_choice_voting', 'foreign_election_interference', 'ai_deepfakes_elections'] },
-    { id: 'reform', label: 'Government Reform & Checks', icon: '⚖️', keys: ['term_limits', 'campaign_finance', 'stock_trading_ban', 'reform_balance', 'congress_oversight', 'gov_transparency', 'epstein_files_transparency', 'checks_balances', 'judicial_check', 'civil_service_control', 'scotus_reform', 'states_federal_power', 'state_standing', 'guard_authority', 'congress_pay', 'scotus_ethics', 'lobbying_revolving_door', 'pardon_power'] }
-  ];
-  var FAMILY_OF = {};
-  FAMILIES.forEach(function (f) { f.keys.forEach(function (k) { if (MAP.hasOwnProperty(k) && !FAMILY_OF[k]) FAMILY_OF[k] = f; }); });
+  var OTHER_FAMILY = { id: 'other', label: 'Other', icon: '', keys: [], style: '' };
+  // THE HEADERS ARE THE TOPIC TREE'S OWN TOPICS. They used to be a fifteen-group
+  // list kept in this file (Crime & Justice, Gun Policy…) that matched no other
+  // surface on the profile. Now a header is one of the core topics All Issues by
+  // Topic files under — PDXStanceTree.TOPICS() (CORE_NATIONAL_ISSUES, in its own
+  // order), the same label, and the same colour PDXIssueColors gives that topic
+  // everywhere else. An issue's topic is read the way the tree reads it
+  // (PDXIssueFamily, then the colour module, then coreIssueForKey). Nothing is
+  // added to MAP; an issue outside every topic goes to a last "Other". Display
+  // only: it moves a header, never a line.
+  function topicList() {
+    var T = window.PDXStanceTree, list = [];
+    try { if (T && typeof T.TOPICS === 'function') list = T.TOPICS() || []; } catch (e) { list = []; }
+    if (!list.length) { try { list = window.CORE_NATIONAL_ISSUES || []; } catch (e2) { list = []; } }
+    var IC = window.PDXIssueColors, out = [];
+    list.forEach(function (t) {
+      if (!t || !t.key) return;
+      var style = '';
+      try {
+        var c = IC && typeof IC.getIssueColor === 'function' ? IC.getIssueColor(t.key) : null;
+        if (c && c.color) style = '--pdxri-c:' + c.color + ';color:' + (c.ink || c.color) + ';';
+      } catch (e3) { style = ''; }
+      out.push({ id: t.key, label: t.label || t.key, icon: '', keys: [], style: style });
+    });
+    return out;
+  }
+  function coreKeyOf(key) {
+    var F = window.PDXIssueFamily, IC = window.PDXIssueColors;
+    try { if (F && typeof F.coreOf === 'function') { var id = F.coreOf(key); if (id) return id; } } catch (e) {}
+    try { if (IC && typeof IC.coreKeyFor === 'function') { var k = IC.coreKeyFor(key); if (k) return k; } } catch (e2) {}
+    try {
+      var c = typeof window.coreIssueForKey === 'function' ? window.coreIssueForKey(key) : null;
+      if (c && c.key) return c.key;
+    } catch (e3) {}
+    return '';
+  }
+  // The topics in tree order, with the final "Other" last.
+  function families() { return topicList(); }
   function familyOf(key) {
-    return (key && Object.prototype.hasOwnProperty.call(FAMILY_OF, key)) ? FAMILY_OF[key] : OTHER_FAMILY;
+    var core = key ? coreKeyOf(key) : '';
+    if (core) {
+      var all = topicList();
+      for (var i = 0; i < all.length; i++) if (all[i].id === core) return all[i];
+    }
+    return OTHER_FAMILY;
+  }
+  function familyAttrs(f) {
+    return ' data-pdxri-family="' + esc(f.id) + '"' + (f.style ? ' style="' + esc(f.style) + '"' : '');
   }
 
   // Word vs Action's filed bucket per issue for this person — key → token —
@@ -762,7 +825,7 @@
       var f = familyOf(e.key);
       (byFam[f.id] = byFam[f.id] || []).push(e);
     });
-    FAMILIES.concat([OTHER_FAMILY]).forEach(function (f) {
+    families().concat([OTHER_FAMILY]).forEach(function (f) {
       if (byFam[f.id]) out.families.push({ family: f, entries: byFam[f.id] });
     });
     return out;
@@ -819,7 +882,7 @@
         : '') +
       t.families.map(function (f) {
         return '<div class="pdxri-block" data-pdxri-family="' + esc(f.family.id) + '">' +
-          '<div class="pdxri-sub">' + esc(f.family.label) + '</div>' + list(f.entries) + '</div>';
+          '<div class="pdxri-sub"' + familyAttrs(f.family) + '>' + esc(f.family.label) + '</div>' + list(f.entries) + '</div>';
       }).join('') +
       (t.recordOnly.length
         ? '<details class="pdxri-ro" data-pdxri-collapsed="record-only">' + roSummary(t.recordOnly.length) + list(t.recordOnly) + '</details>'
@@ -853,7 +916,7 @@
       });
       // A header whose every line is folded away folds with them.
       var allHidden = rows.every(function (r) { return r.indexOf(' data-pdxri-extra="1"') >= 0; });
-      html += '<li class="pdxri-sub" data-pdxri-family="' + esc(f.family.id) + '"' + (allHidden ? EXTRA_ATTR : '') + '>' +
+      html += '<li class="pdxri-sub"' + familyAttrs(f.family) + (allHidden ? EXTRA_ATTR : '') + '>' +
         esc(f.family.label) + '</li>' + rows.join('');
     });
     html += hidden ? moreHtml(shown + hidden, shown) : '';
@@ -912,6 +975,7 @@
     // Tension block, family headers and the Record only disclosure.
     '.pdxri .pdxri-sub{list-style:none;display:block;margin:0.55rem 0 0.1rem;font-size:0.62rem;font-weight:700;' +
       'letter-spacing:0.08em;text-transform:uppercase;color:#7f95b8;}' +
+    '.pdxri .pdxri-sub[data-pdxri-family][style]{border-left:3px solid var(--pdxri-c,#7f95b8);padding-left:0.45rem;}' +
     '.pdxri .pdxri-sub-tension{color:#f8a5a5;}' +
     '.pdxri-block.pdxri-tension,.pdxri-drawer .pdxri-sub-tension{border-left:2px solid rgba(248,113,113,0.55);padding-left:0.5rem;}' +
     '.pdxri .pdxri-ro{margin:0.55rem 0 0;}' +
@@ -1258,7 +1322,7 @@
     drawerHtml: drawerHtml,
     TENSION_HD: TENSION_HD,
     RECORD_ONLY_HD: RECORD_ONLY_HD,
-    FAMILIES: FAMILIES,
+    families: families,
     OTHER_FAMILY: OTHER_FAMILY,
     familyOf: familyOf,
     tensionOf: tensionOf,

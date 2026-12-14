@@ -80,7 +80,7 @@ function audit(pb, pid) {
     if (x.t && !li.includes(`<div class="pdx-spb-t">`)) bad.push(`${pid}: ${x.s}|${x.n} lost its short-title line`);
   });
   // 3. the header: first, holding the heading and the tally
-  const head = /^<div class="pdx-spb-head" data-pdx-sponsored-head>([\s\S]*?)<\/div><p class="modal-section-sub">/.exec(h);
+  const head = /^<div class="pdx-spb-head" data-pdx-sponsored-head>([\s\S]*?)<\/div><\/div><p class="modal-section-sub">/.exec(h);
   if (!head) bad.push(`${pid}: the section does not open on its header`);
   else if (!/Bills sponsored and co-sponsored/.test(head[1]) || !/pdx-spb-tally/.test(head[1])) bad.push(`${pid}: the header does not hold both the heading and the tally`);
   return bad;

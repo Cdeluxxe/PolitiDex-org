@@ -84,7 +84,9 @@ function hubHd(dv) {
   return (dv.slice(at, end + 2).match(/'(?:[^'\\]|\\.)*'/g) || []).map((q) => q.slice(1, -1)).join("");
 }
 function meSlice(src) {
-  return textOf((src.match(/<!-- pdx:me-membership:begin[\s\S]*?<!-- pdx:me-membership:end -->/) || [""])[0]);
+  // The block's two notes are static in me.html; the state lines ("Reading stays
+  // free for everyone", the cap sentence) are me-membership.js's COPY.
+  return textOf((src.match(/<!-- pdx:me-membership:begin[\s\S]*?<!-- pdx:me-membership:end -->/) || [""])[0] + " " + R("me-membership.js"));
 }
 function boardFeet(alias, src) {
   const win = makeSandbox();

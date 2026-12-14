@@ -67,6 +67,7 @@ import { topicHits, normUrl } from "./raw-ingest-fresh.mjs";
 import { hasRulesFor } from "./stance-score-core.mjs";
 import { describeFetchError } from "./raw-ingest-hosts.mjs";
 import { isCspanSource } from "./page-ownership.mjs";
+import { PUBLISHER_CHANNELS, PUBLISHER_MAX_PER_PASS } from "./video-publishers.mjs";
 import { wordGapRank, GAP_RANK } from "./raw-ingest-word-gap.mjs";
 import MEMBER_MAP from "../../db/vr-member-map.json" with { type: "json" };
 
@@ -157,6 +158,8 @@ const CHAIR_TITLE = /^(?:chair|chairman|chairwoman)$/i;
 
 /** Source type of an institutional channel video ("official House committee video (House Judiciary Committee) — hearing"). */
 export function institutionalSourceType(ch, kind = "") {
+  // An allowlisted publisher (db/video-publishers.json) is a third party, never "official".
+  if (ch.kind === "publisher") return `third-party video (${ch.label}) — ${kind || ch.publisher_kind || "news"}`;
   const ch2 = ch.chamber === "senate" ? "Senate" : "House";
   const base = ch.kind === "conference" ? `official ${ch2} party conference video (${ch.label})` : `official ${ch2} committee video (${ch.label})`;
   return kind ? `${base} — ${kind}` : base;
@@ -199,7 +202,9 @@ export function institutionalMembers(roster = [], { members = [], committees = n
       if (!codes[code]?.[2] && CHAIR_TITLE.test(String(title || ""))) chairs.add(code);
     }
     const tier = Number(row.tier);
-    out.push({ politician_id: pid, cfg: { ...cfg, chamber }, name_re, chamber, committees: tops, chairs, tier: Number.isFinite(tier) && tier > 0 ? tier : 9 });
+    // Full name only (first + optional initial + surname): what an allowlisted publisher's title must carry.
+    const full_re = new RegExp(`\\b(?:${firsts.map(reEsc).join("|")})\\s+(?:[A-Z]\\.\\s+)?${reEsc(cfg.surname)}\\b`, "i");
+    out.push({ politician_id: pid, cfg: { ...cfg, chamber }, name_re, full_re, chamber, committees: tops, chairs, tier: Number.isFinite(tier) && tier > 0 ? tier : 9 });
   }
   return out;
 }
@@ -210,6 +215,12 @@ export function institutionalMembers(roster = [], { members = [], committees = n
  */
 export function matchInstitutionalVideo(video, ch, members = [], { allowChair = true } = {}) {
   const title = String(video?.title || "");
+  // A publisher channel: any roster member named in full in the title; no chair fallback.
+  if (ch.kind === "publisher") {
+    const hit = members.filter((m) => m.full_re).map((m) => ({ m, at: title.search(m.full_re) })).filter((x) => x.at >= 0)
+      .sort((a, b) => (a.m.tier - b.m.tier) || (a.at - b.at) || a.m.politician_id.localeCompare(b.m.politician_id));
+    return hit.length ? { member: hit[0].m, via: "title" } : null;
+  }
   const pool = members.filter((m) => m.chamber === ch.chamber && (!ch.committee || m.committees.has(ch.committee)));
   const named = pool.map((m) => ({ m, at: title.search(m.name_re) })).filter((x) => x.at >= 0)
     .sort((a, b) => (a.m.tier - b.m.tier) || (a.at - b.at) || a.m.politician_id.localeCompare(b.m.politician_id));
@@ -242,11 +253,15 @@ async function discoverInstitutional({ channels, members, st, at, fresh, fetch, 
   for (const { ch, r } of results) {
     out.checked.push(ch.channel_id);
     let queued = 0, unmatched = 0, chairs = 0;
+    const publisher = ch.kind === "publisher";
     for (const v of r.items) {
+      // Bounded: at most PUBLISHER_MAX_PER_PASS videos per publisher per hourly check.
+      if (publisher && queued >= PUBLISHER_MAX_PER_PASS) break;
       const url = youtubeWatchUrl(v.video_id);
       const n = normUrl(url);
       if (fresh.seen?.[n] || inFrontier.has(n) || taken.has(n)) continue;
       const match = matchInstitutionalVideo(v, ch, members, { allowChair: chairs < INSTITUTIONAL_CHAIR_FALLBACK_PER_PASS });
+      if (!match && publisher) { unmatched++; continue; }
       if (!match) { unmatched++; log(`video/speech discovery: ${ch.label} ${url} "${oneLine(v.title).slice(0, 90)}" — names no roster member of this ${ch.kind}; not queued`); continue; }
       if (match.via === "chair") chairs++;
       const kind = institutionalKind(ch, v.title);
@@ -254,7 +269,11 @@ async function discoverInstitutional({ channels, members, st, at, fresh, fetch, 
         url, source_class: "youtube_video", source_type: institutionalSourceType(ch, kind),
         title: v.title, published: v.published, found_from: youtubeFeedUrl(ch.channel_id), kind, rank: 6, now: at,
       });
-      e.institutional = { channel: ch.label, matched_by: match.via };
+      if (publisher) {
+        // Re-checked at pull time (uploader handle + name via oEmbed) and at scoring (thirdPartyRule).
+        e.authenticity = { tier: "third_party", publisher: ch.label, channel_id: ch.channel_id, handle: ch.handle, publisher_kind: ch.publisher_kind || "", found_via: "publisher feed", named_in_title: true };
+        e.speaker_name = match.member.cfg?.name || "";
+      } else e.institutional = { channel: ch.label, matched_by: match.via };
       taken.add(n);
       out.entries.push(e);
       queued++;
@@ -877,7 +896,7 @@ export async function discoverVideoSpeech({
   // to the one roster politician it is matched to, into the same frontier.
   if (institutional) {
     const inst = await discoverInstitutional({
-      channels: institutional.channels || INSTITUTIONAL_CHANNELS, members: institutional.members || [],
+      channels: [...(institutional.channels || INSTITUTIONAL_CHANNELS), ...(Array.isArray(institutional.publishers) ? institutional.publishers : [])], members: institutional.members || [],
       st, at, fresh, fetch, youtubeKey, force, interval, log, meter,
     });
     out.channels_checked = inst.checked;
@@ -886,7 +905,7 @@ export async function discoverVideoSpeech({
       const n = typeof mergeFrontier === "function" ? mergeFrontier(fresh, inst.entries) : 0;
       out.added += n;
       out.entries.push(...inst.entries.filter((e) => (fresh.frontier[e.politician_id] || []).some((x) => x.url === e.url)));
-      for (const e of inst.entries) log(`discovery: QUEUE ${e.politician_id}|${e.topic} ${e.url} (${e.source_class} · ${e.speech_kind} · ${e.source_type}, matched by ${e.institutional.matched_by}) — committee/conference video frontier entry`);
+      for (const e of inst.entries) log(`discovery: QUEUE ${e.politician_id}|${e.topic} ${e.url} (${e.source_class} · ${e.speech_kind} · ${e.source_type}, ${e.institutional ? `, matched by ${e.institutional.matched_by}` : `, third-party publisher ${e.authenticity?.publisher}`}) — ${e.institutional ? "committee/conference" : "publisher"} video frontier entry`);
       log(`video/speech discovery: committee / conference channels — ${n} new video URL(s) queued into the frontier`);
     }
   }
@@ -1153,7 +1172,7 @@ export function planVideoLane(fresh, {
 // Rochester", "McClain Delaney"); a label that cannot be read still ENDS the
 // turn before it, so its words are never added to the previous speaker's.
 const NAME_TOKEN = "[A-Z][A-Za-z'’-]+";
-const SPEAKER_LINE = new RegExp(`^\\s{2,}((?:(?:Mr|Ms|Mrs|Miss|Dr)\\.\\s+${NAME_TOKEN}(?:\\s+${NAME_TOKEN}){0,2}(?:\\s+of\\s+[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)*)?)|(?:The\\s+(?:SPEAKER|CHAIR|CHAIRMAN|CHAIRWOMAN|PRESIDING OFFICER|ACTING PRESIDENT|CLERK|VICE PRESIDENT|PRESIDENT)(?:\\s+pro\\s+tempore)?(?:\\s+\\([^)]*\\))?)|(?:(?:Chairman|Chairwoman|Chair|Ranking Member|Senator|Representative|Secretary|Director|General|Judge|Attorney General)\\s+${NAME_TOKEN}(?:\\s+${NAME_TOKEN}){0,2}))\\.\\s+`);
+const SPEAKER_LINE = new RegExp(`^\\s{2,}((?:(?:Mr|Ms|Mrs|Miss|Dr)\\.\\s+${NAME_TOKEN}(?:\\s+${NAME_TOKEN}){0,2}(?:\\s+of\\s+[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)*)?)|(?:The\\s+(?:SPEAKER|CHAIR|CHAIRMAN|CHAIRWOMAN|PRESIDING OFFICER|ACTING PRESIDENT|CLERK|VICE PRESIDENT|PRESIDENT)(?:\\s+pro\\s+tempore)?(?:\\s+\\([^)]*\\))?)|(?:(?:Chairman|Chairwoman|Chair|Vice Chair|Vice Chairman|Ranking Member|Senator|Representative|Delegate|Secretary|Under Secretary|Assistant Secretary|Deputy Secretary|Director|Deputy Director|Inspector General|Attorney General|General|Judge|Justice|Admiral|Vice Admiral|Rear Admiral|Governor|Lieutenant Governor|Mayor|Commissioner|Ambassador|Administrator|Chief|Professor|Sheriff|Colonel|Lieutenant Colonel|Captain|Major|Lieutenant|Commander|Sergeant|Superintendent|Dean|Chancellor|President|Officer|Agent)\\s+${NAME_TOKEN}(?:\\s+${NAME_TOKEN}){0,2}))\\.\\s+`);
 const NOISE_LINE = /^\s*(?:\{time\}\s*\d+|\[\[Page [^\]]+\]\]|_{5,}|-{5,}|\[.*Congressional Record.*\]|\[(?:House|Senate)\]|\[Pages? [^\]]+\]|From the Congressional Record Online.*)\s*$/i;
 
 export const STATE_NAMES = {
@@ -1298,7 +1317,11 @@ export function ownSpeakingTurnsDetailed(html, who, { kind = "floor" } = {}) {
   };
   const turns = [];
   let cur = null;
-  for (const line of text.split(/\r?\n/)) {
+  // Inline speaker changes (video-quality-v1): a label run into the line after a
+  // sentence end or an interruption "----" ("…the bill.  Mr. MASSIE. I yield…")
+  // starts its own line, so the next speaker's words never join this turn.
+  const split = text.replace(MIDLINE_LABEL, (all, pre, label) => pre + "\n  " + label);
+  for (const line of split.split(/\r?\n/)) {
     if (NOISE_LINE.test(line)) continue;
     const m = SPEAKER_LINE.exec(line);
     if (m) {
@@ -1311,7 +1334,18 @@ export function ownSpeakingTurnsDetailed(html, who, { kind = "floor" } = {}) {
     if (cur) cur.push(line);
   }
   if (cur) turns.push(cur);
-  return { turns: turns.map((t) => oneLine(t.join(" "))).filter(Boolean), dropped };
+  return { turns: turns.map((t) => closeTurn(oneLine(t.join(" ")))).filter(Boolean), dropped };
+}
+
+// A mid-line CREC / hearing label: an ALL-CAPS surname after a title, following a
+// sentence end or an interruption "----" (a prose "Mr. Smith." is not split).
+const CAPS_NAME = "[A-Z][A-Z'’-]+(?:\\s+[A-Z][A-Z'’-]+){0,2}(?:\\s+of\\s+[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)*)?";
+const MIDLINE_LABEL = new RegExp("([.?!”\"]|-{2,}|—)[ \\t]+((?:(?:Mr|Ms|Mrs|Miss|Dr)\\.\\s+" + CAPS_NAME + "|The\\s+(?:SPEAKER|CHAIR|CHAIRMAN|CHAIRWOMAN|PRESIDING OFFICER|ACTING PRESIDENT|CLERK|VICE PRESIDENT|PRESIDENT)(?:\\s+pro\\s+tempore)?(?:\\s+\\([^)]*\\))?|(?:Chairman|Chairwoman|Senator|Admiral|General|Secretary|Governor)\\s+" + CAPS_NAME + ")\\.[ \\t]+)", "g");
+/** A turn ends a sentence: an interrupted "as----" closes, so it never runs into the next turn's words. */
+function closeTurn(t) {
+  const s = String(t || "").replace(/\s*(?:-{2,}|—)\s*$/, "—").trim();
+  if (!s) return "";
+  return /[.?!…”"'’)\]]$/.test(s) ? s : s + ".";
 }
 
 /** The member's own speaking turns, joined (see ownSpeakingTurnsDetailed). */

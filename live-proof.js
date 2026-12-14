@@ -156,7 +156,8 @@
           'newest vote first, nobody picked them. Tap one for the bill, the question, ' +
           'the date and the source.</p>' +
       '</div>' +
-      '<div class="pdxlp-row">' + items.map(chip).join('') + '</div>';
+      '<div class="pdxlp-row">' + items.map(chip).join('') + '</div>' +
+      '<p class="pdxlp-more"><a href="/evidence">See more receipts <span aria-hidden="true">→</span></a></p>';
     host.hidden = false;
   }
 

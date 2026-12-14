@@ -155,7 +155,7 @@
     "solache_ca": {"name":"José Luis Solache Jr.","office":"California State Assembly Member","state":"California","district":"District 62"},
     "soria_ca": {"name":"Esmeralda Z. Soria","office":"California State Assembly Member","state":"California","district":"District 27"},
     "stefani_ca": {"name":"Catherine Stefani","office":"California State Assembly Member","state":"California","district":"District 19"},
-    "stephen_miller": {"name":"Stephen Miller","office":"White House Deputy Chief of Staff","state":"California","party":"R"},
+    "stephen_miller": {"name":"Stephen Miller","office":"White House Chief of Staff","state":"California","party":"R"},
     "stern_ca": {"name":"Henry I. Stern","office":"California State Senator","state":"California","district":"SD 27"},
     "strickland_ca": {"name":"Tony Strickland","office":"California State Senator","state":"California","district":"SD 36"},
     "susan_rubio_ca": {"name":"Susan Rubio","office":"California State Senator","state":"California","district":"SD 22"},

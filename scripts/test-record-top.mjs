@@ -435,7 +435,7 @@ section("5 · the brief adds no arithmetic");
     "the deep depth line's issue count is not shape()'s");
   has(dt, `${shDeep.judged} votes and formal actions read`,
     "the deep depth line's judged count is not shape()'s");
-  has(dt, `${shDeep.characterised} deep enough to characterise`,
+  has(dt, `${shDeep.characterised} deep enough to characterize`,
     "the deep depth line's characterised count is not shape()'s");
   eq(shDeep.characterised, shDeep.strongN + shDeep.splitN,
     "shape()'s characterised count is not its two buckets — a third bucket appeared");

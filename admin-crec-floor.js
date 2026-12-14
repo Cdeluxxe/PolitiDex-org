@@ -18,7 +18,7 @@
   function render(d) {
     var runs = Array.isArray(d.runs) ? d.runs : [];
     var day = d.latestDay;
-    if (!runs.length && !day) { set('<p class="text-steel-400">No pull recorded yet. The job runs every 20 minutes.</p>' + scoringNote(d.scoring) + wrongReadsBlock(d)); return; }
+    if (!runs.length && !day) { set('<p class="text-steel-400">No pull recorded yet. The job runs every 30 minutes.</p>' + scoringNote(d.scoring) + wrongReadsBlock(d)); return; }
     var html = '';
     if (day) {
       var rows = (day.byChamber || []).map(function (c) {

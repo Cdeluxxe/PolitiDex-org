@@ -86,9 +86,8 @@
 
   function card(r) {
     var vkey = (r.verdict.key || 'note').replace(/[^a-z]/gi, '');
-    var party = r.party && r.party.label
-      ? '<span class="pdx-hr-party" style="--p:' + esc(r.party.color || '#94a3b8') + '">' + esc(r.party.label) + '</span>'
-      : '';
+    // No party label on the card (site rule); r.party stays in the data.
+    var party = '';
     var said = r.said && r.said.text
       ? '<p class="pdx-hr-line"><span class="pdx-hr-k">Said</span>' + esc(r.said.text) + '</p>'
       : '';
@@ -155,7 +154,7 @@
           : '') +
       '</div>' +
       '<p class="pdx-hr-intro">' +
-        'Don’t take our word for it — take theirs. One documented promise or position, ' +
+        'Don’t take our word for it — take theirs. One documented position, ' +
         'checked against what they actually did, with the source attached. ' +
         (data.length > 1 ? 'Every politician here carries the same record.' : '') +
       '</p>' +

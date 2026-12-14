@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Scheduled AIPAC PAC / United Democracy Project pull — straight from the FEC
 // ─────────────────────────────────────────────────────────────────────────────
-// Once a day. Reads the two AIPAC-run committees' own filings from the OpenFEC
+// Hourly, but it skips while the saved record is under 20 hours old (about one pull a day). Reads the two AIPAC-run committees' own filings from the OpenFEC
 // API for the current and previous two-year cycle:
 //   C00797670  AIPAC PAC               its gifts to candidate committees
 //                                      (Schedule A line 11C) and any independent
@@ -28,7 +28,7 @@ import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import idsFile from "../../db/person-fec-ids.json" with { type: "json" };
 import { makeGetter } from "../lib/fec-engine-core.mjs";
-import { AIPAC_FEC_STORE, AIPAC_FEC_KEY, cyclesFor, pullAipacFec, summaryLine } from "../lib/aipac-fec-core.mjs";
+import { AIPAC_FEC_STORE, AIPAC_FEC_KEY, cyclesFor, pullAipacFec, summaryLine, isRateLimit } from "../lib/aipac-fec-core.mjs";
 import { switchedEnv } from "../lib/runtime-switches.mjs";
 import { recordEngineHeartbeat, openHeartbeatStore } from "../lib/engine-heartbeat.mjs";
 
@@ -44,6 +44,12 @@ export default async (): Promise<void> => {
     console.log(`aipac-fec: FAILED — ${error} (previous record kept)`);
     await recordEngineHeartbeat(hb, "aipac-fec", { started, finished: new Date().toISOString(), ok: false, error, counts: {} });
   };
+  const FRESH_MS = 20 * 3600_000;
+  try {
+    const prev: any = await getStore(AIPAC_FEC_STORE).get(AIPAC_FEC_KEY, { type: "json" });
+    const asOf = prev && typeof prev.asOf === "string" ? Date.parse(prev.asOf) : NaN;
+    if (Number.isFinite(asOf) && Date.now() - asOf < FRESH_MS) { console.log("aipac-fec: record is under 20 hours old — skipping."); return; }
+  } catch { /* unreadable record: go on and pull */ }
   const apiKey = process.env.FEC_API_KEY || "";
   if (!apiKey) { await fail("FEC_API_KEY is not set in Netlify"); return; }
   try {
@@ -57,10 +63,19 @@ export default async (): Promise<void> => {
       counts: { rows: record.counts.rows, matched: record.counts.matched, unmatched: record.counts.unmatched, people: record.counts.people, calls: meter.calls },
     });
   } catch (e: any) {
-    await fail(String(e?.message || e).slice(0, 300));
+    const msg = String(e?.message || e).slice(0, 300);
+    if (isRateLimit(msg)) {
+      console.log(`aipac-fec: deferred — ${msg} (previous record kept; retries next hour)`);
+      await recordEngineHeartbeat(hb, "aipac-fec", { started, finished: new Date().toISOString(), counts: {}, deferred: msg });
+      return;
+    }
+    await fail(msg);
   }
 };
 
 export const config: Config = {
-  schedule: "37 11 * * *",
+  // Hourly, but a run is skipped while the saved record is under FRESH_HOURS old,
+  // so a normal day makes one real pull. A rate-limit stop is "deferred" (retried
+  // next hour), not a failure.
+  schedule: "37 * * * *",
 };

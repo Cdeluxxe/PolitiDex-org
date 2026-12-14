@@ -247,6 +247,7 @@
      hash by the time those modules boot and read location.hash. Existing hash
      links bypass it entirely. -->
 <script defer src="/share-links.js"></script>
+<script defer src="/bill-title-display.js"></script>
 <script defer src="/cmp-data.js"></script>
 <script defer src="/spotlight-cards-data.js"></script>
 <!-- ^ Run 2 perf: large curated data (roster, Spotlights, accountability) extracted from index.html; deferred + cached.
@@ -1737,7 +1738,7 @@
         // National 8 — Speaker, Cabinet, high-profile members
         'mike_johnson', 'rubio', 'bessent', 'cruz', 'aoc',
         // National 9 — Cabinet, floor leaders & whips
-        'bondi', 'noem', 'lutnick', 'scalise', 'barrasso', 'emmer', 'durbin', 'kclark',
+        'bondi', 'todd_blanche', 'noem', 'lutnick', 'scalise', 'barrasso', 'emmer', 'durbin', 'kclark',
         'jim_jordan', 'jason_smith', 'burgum', 'chris_wright', 'zeldin', 'vought', 'rollins',
         // National 10 — committee chairs & influential members
         'grassley', 'rand_paul', 'graham', 'hawley', 'murkowski', 'warren', 'fetterman',
@@ -2214,13 +2215,13 @@ window.PDXLazy = (function () {
       'm-disclaimer': '/about#m-disclaimer',
       'm-issues': '/about#m-issues',
       'm-neutrality': '/about#m-neutrality',
-      'm-promise': '/about#m-promise',
+      'm-promise': '/about#m-wordaction',
       'm-sources': '/about#m-sources',
       'm-strength': '/about#m-strength',
       'm-verify': '/about#m-verify',
       'm-wordaction': '/about#m-wordaction',
       'm-writing': '/about#m-writing',
-      /* THE THREE TOOLS. Who Represents Me, the Promise Tracker and Submit
+      /* THE THREE TOOLS. Who Represents Me, the Politician Tracker and Submit
          Evidence were the last closed sections of this document; each is a
          room of its own now (pdx-tools.js holds the same table for in-page
          callers), so their fragments forward like every other moved room. */
@@ -2230,22 +2231,23 @@ window.PDXLazy = (function () {
       'compare-hub': '/tracker',
       'tracker': '/tracker',
       'myteam-browse-panel': '/tracker#myteam-browse-panel',
-      'alignment-panel': '/tracker#alignment-panel',
-      'myteam-import-banner': '/tracker',
+      /* The Alignment Tool is its own page now (/align); a shared slate's
+         import banner lives on the ballot. */
+      'alignment-panel': '/align',
+      'align-board': '/align',
+      'myteam-import-banner': '/ballot',
       'submit': '/evidence#submit'
     };
-    /* A SHARED SLATE GOES TO THE TRACKER, whatever fragment it wears. A ?team=
-       link is /?team=<token>#my-politicians (share-links.js), and the import
-       banner that reads the token is in the Promise Tracker. Without this the
-       #my-politicians forward above would carry the token to /ballot, which
-       has no banner, and the slate someone sent would arrive as nothing. The
-       query is carried whole; the fragment is dropped, because the tracker
-       scrolls to its own banner when one appears. */
+    /* A SHARED SLATE GOES TO THE BALLOT, whatever fragment it wears. An old
+       ?team= link is /?team=<token>#my-politicians, and the import banner that
+       reads the token is on /ballot (ballot.html builds it, ballot-breakdown.js
+       fills it). The query is carried whole; the fragment is dropped, because
+       the ballot scrolls to its own banner when one appears. */
     function forwardTeam() {
       var q = '';
       try { q = String(location.search || ''); } catch (e) { return false; }
       if (!/[?&]team=[^&]/.test(q)) return false;
-      try { location.replace('/tracker' + q); return true; } catch (e) { return false; }
+      try { location.replace('/ballot' + q); return true; } catch (e) { return false; }
     }
     if (!forwardTeam()) forward();
     window.addEventListener('hashchange', forward);
@@ -2306,7 +2308,7 @@ window.PDXLazy = (function () {
     "@type": "WebSite",
     "name": "PolitiDex",
     "url": "https://politidex.fyi",
-    "description": "We track every promise, vote, and claim politicians make, then check what they say against how they vote — one transparent Word vs Action read.",
+    "description": "We check what politicians say against how they actually vote — one clear Word vs Action read, backed by sourced official records.",
     "publisher": {
       "@type": "Organization",
       "name": "PolitiDex",
@@ -3029,7 +3031,7 @@ window.PDXLazy = (function () {
     }
     .pdx-hs-fm-row { display: grid; gap: .3rem; margin-top: .45rem; }
     /* Wraps rather than truncates. Issue labels are the scan target and some of
-       them are long ("✂️ Cut Federal Spending & Reduce Debt"); on a card too narrow
+       them are long ("✂️ Cut Federal Spending & Waste"); on a card too narrow
        for one line the depth drops to a second line flush right instead of the
        label losing its last three words to an ellipsis. */
     .pdx-hs-fm-chip {
@@ -3304,6 +3306,71 @@ window.PDXLazy = (function () {
       .pdx-hs-bd-chip { font-size: .7rem; }
       .pdx-hs-intro { font-size: .8rem; }
     }
+
+    /* Home card rows: topic + stated side on line one; sources / votes / record
+       chips on line two. Injected-free: lives beside the other card styles. */
+    .pdx-hs-fm-chip { flex-direction: column; align-items: stretch; gap: .18rem; }
+    .pdx-hs-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: .15rem .5rem; flex-wrap: wrap; width: 100%; min-width: 0; }
+    .pdx-hs-said { flex: none; margin-left: auto; font-weight: 800; font-size: .78rem; white-space: nowrap; }
+    .pdx-hs-said-k { font-weight: 600; opacity: .8; }
+    .pdx-hs-said.is-support { color: #4ade80; }
+    .pdx-hs-said.is-oppose { color: #f87171; }
+    .pdx-hs-said.is-mixed { color: #f5c842; }
+    .pdx-hs-said.is-none { color: #7f92ad; font-weight: 600; font-style: italic; }
+    .pdx-hs-sum { display: flex; align-items: center; flex-wrap: wrap; gap: .18rem .35rem; width: 100%; min-width: 0; }
+    .pdx-hs-n {
+      display: inline-flex; align-items: center; font-size: .64rem; font-weight: 700; line-height: 1.3;
+      padding: .04rem .4rem; border-radius: 999px; color: #c3d0e4; border: 1px solid rgba(159,180,212,.28);
+      background: rgba(159,180,212,.08); white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .pdx-hs-n.is-zero { color: #6b7c96; border-color: rgba(159,180,212,.16); background: transparent; font-weight: 600; }
+    .pdx-hs-sum .pdx-hs-fm-v { font-size: .68rem; color: #9fb4d4; }
+    .pdx-hs-sum .pdx-hs-fm-b { flex: 0 1 auto; margin-top: 0; }
+    .pdx-hs-sum .pdx-hs-fm-d { margin-left: 0; }
+    .pdx-hs-rec-none { font-style: italic; }
+
+    /* Stated-positions card (no voting record yet): same frame, portrait, issue
+       colours and Word vs Action box as the record cards, given more weight with a
+       tinted ground, a top accent line and a set-off header. Look only: no score,
+       count, bar or verdict is added. Scoped with :has() to the card that holds the
+       .pdx-hs-stated wrapper hero-showcase.js prints. */
+    .pdx-hs-card:has(.pdx-hs-stated) {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(120% 70% at 0% 0%, rgba(96,165,250,.22), rgba(96,165,250,0) 58%),
+        radial-gradient(90% 60% at 100% 100%, rgba(245,200,66,.10), rgba(245,200,66,0) 60%),
+        linear-gradient(180deg, rgba(17,26,52,.94), rgba(10,15,30,.86));
+      border-color: rgba(147,197,253,.32);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .pdx-hs-card:has(.pdx-hs-stated)::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+      background: linear-gradient(90deg, #60a5fa, #93c5fd 45%, #f5c842);
+    }
+    .pdx-hs-stated .pdx-hs-head {
+      margin: -.2rem -.3rem 0; padding: .45rem .4rem .7rem;
+      border-bottom: 1px solid rgba(147,197,253,.20);
+    }
+    .pdx-hs-stated .pdx-hs-face {
+      border-color: rgba(147,197,253,.5);
+      box-shadow: 0 0 0 3px rgba(96,165,250,.16), 0 6px 16px rgba(0,0,0,.35);
+    }
+    .pdx-hs-stated .pdx-hs-face-mono {
+      background: linear-gradient(145deg, rgba(96,165,250,.38), rgba(30,58,110,.6));
+      color: #dbeafe;
+    }
+    .pdx-hs-stated .pdx-hs-fm { margin-top: .75rem; }
+    .pdx-hs-stated .pdx-hs-fm-chip { padding-top: .42rem; padding-bottom: .42rem; }
+    .pdx-hs-stated .pdx-hs-fm-chip[data-ic] {
+      border-color: rgba(255,255,255,.10); border-left-color: var(--pdx-ic);
+      background: linear-gradient(90deg, var(--pdx-ic-soft, var(--pdx-ic-wash, transparent)), rgba(255,255,255,.035) 80%);
+    }
+    .pdx-hs-stated .pdx-hs-signal {
+      margin-top: .75rem; padding: .55rem .7rem;
+      border: 1px dashed rgba(147,197,253,.40);
+      background: linear-gradient(90deg, rgba(96,165,250,.12), rgba(255,255,255,.02));
+    }
+    .pdx-hs-stated .pdx-hs-sig-read { color: #dbeafe; }
 
     /* Motion is opt-out, and the opt-out is total: no transition anywhere. The
        renderer independently refuses to auto-advance under this preference, so
@@ -3724,10 +3791,15 @@ window.PDXLazy = (function () {
          — a different class name, so every rule below silently stopped matching
          and the phone hero kept its full-size stack. They are anchored to the
          hero's own class names now, which responsive variants cannot rename. */
-      #hero > .hero-stack-top { margin-bottom: .75rem; }
+      /* Trim the empty band above the lockup on a phone. The unscoped rule is
+         margin-top: auto, which splits leftover viewport space above the logo
+         and leaves a tall black gap under the nav. Clearance still comes from
+         padding-top: var(--pdx-hero-top). Desktop keeps the auto margins.
+         The logo and headline stay centered in the column. */
+      #hero > .hero-stack-top { margin-top: 0; margin-bottom: .75rem; width: 100%; text-align: center; }
       #hero > .hero-stack-top > div:first-child { width: 4rem; height: 4rem; border-radius: .9rem; }
       #hero > .hero-stack-top .font-display { font-size: 1.6rem; }
-      #hero > .hero-brand { margin-bottom: .75rem; }
+      #hero > .hero-brand { margin-bottom: .75rem; width: 100%; text-align: center; }
       #hero > .hero-brand > .font-display { font-size: 1.6rem; }
       #hero > .hero-brand > div:last-child { margin-top: .4rem; }
       #hero h1 { margin-bottom: .75rem; }
@@ -3828,6 +3900,86 @@ window.PDXLazy = (function () {
        failed stylesheet or a stale shell to open a door that is not in the
        building. The three locks moved with the room. -->
 
+  <!-- ── SLIM HOMEPAGE ──────────────────────────────────────────────────────
+       The homepage is a front door, not a table of contents. This block is the
+       whole of the slimming that CSS can do: the "Read a record" strip becomes one
+       scrolling line, the tiles get short on a phone, the live-proof strip shows
+       one card with a "See more" link, the empty issue-compare mount and the
+       empty take-action card stop taking room, and the footer is tighter. No link
+       was removed by any rule here — a hidden description is still in the markup. -->
+  <style id="pdx-slim-home">
+    /* The work layer starts closed. It is revealed by a link or opener that names one
+       of the surfaces inside it, never by scrolling past. (These two rules lived in
+       the <style> of the "Start where you already are" chooser, which is gone.) */
+    #pdx-door-work { display: none; }
+    #pdx-door-work.is-open { display: block; }
+
+    /* "Read a record" — one line, scrolls sideways. All 17 links stay real anchors. */
+    .pdx-hs-crawl { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; width: 100%; max-width: 100%;
+      margin: 0 0 .75rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .pdx-hs-crawl::-webkit-scrollbar { display: none; }
+    .pdx-hs-crawl > * { flex: 0 0 auto; }
+    .pdx-hs-crawl-a { padding: .2rem 0; }
+
+    /* The promise line and the claim line: one short line each. */
+    #hero .hero-body { margin-bottom: .9rem; font-size: 1.05rem; line-height: 1.4; }
+    @media (min-width: 640px) { #hero .hero-body { font-size: 1.25rem; } }
+
+    /* The three rows. On a phone the tiles are one compact line each (icon + name);
+       the longer description stays in the markup for screen readers and shows from
+       481px up. */
+    @media (max-width: 480px) {
+      #pdx-home-destinations { margin-top: 1.1rem; }
+      #pdx-home-destinations p.pdxdest-row-h { margin: .7rem 0 .4rem; font-size: .85rem; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest { flex-direction: row; align-items: center; gap: .45rem; min-height: 0; padding: .55rem .6rem; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest-ico { font-size: 1.15rem; flex: 0 0 auto; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest-lb { font-size: 1.05rem; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest--talk { flex-direction: column; align-items: flex-start; justify-content: center; gap: .2rem; text-align: left; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest--talk .pdxdest-main { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: .45rem; text-decoration: none; text-align: left; width: 100%; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest--talk .pdxdest-subs { display: flex; justify-content: flex-start; gap: .7rem; width: 100%; padding-left: 1.6rem; font-size: .72rem; }
+    }
+
+    /* Live from the record: one card and a "See more" link. */
+    #live-proof { margin-top: 1.25rem; }
+    #live-proof .pdxlp-sub { display: none; }
+    #live-proof .pdxlp-head { margin-bottom: .5rem; }
+    #live-proof .pdxlp-row { grid-template-columns: 1fr; max-width: 26rem; margin: 0 auto; }
+    #live-proof .pdxlp-row > .pdxlp-chip:nth-child(n+2) { display: none; }
+    #live-proof .pdxlp-more { text-align: center; margin: .5rem 0 0; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+    #live-proof .pdxlp-more a { color: #9ec8ff; text-decoration: none; }
+    #live-proof .pdxlp-more a:hover, #live-proof .pdxlp-more a:focus-visible { text-decoration: underline; }
+
+    /* Issue comparison is a mount that only the tool fills; empty, it takes no room. */
+    #issue-compare:not(:has(#ic-body:not(:empty))) { display: none; }
+
+    /* Take action: the civic footprint lives on /me now, so here it is one line. */
+    #pdx-take-action { padding-top: .75rem; padding-bottom: .25rem; }
+    #pdx-take-action #pdx-impact { display: none; }
+    .pdx-fp-link { margin: 0 0 .6rem; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+    .pdx-fp-link a { color: #9ec8ff; text-decoration: none; }
+    .pdx-fp-link a:hover, .pdx-fp-link a:focus-visible { text-decoration: underline; }
+    #pdx-take-action #pdx-actions { padding: 0 0 .75rem; }
+    #pdx-take-action .pdx-act-card:not(:has(.pdx-act-group)) { padding: .75rem .9rem; }
+    #pdx-take-action .pdx-act-card:not(:has(.pdx-act-group)) .pdx-act-ico { width: 34px; height: 34px; font-size: 17px; }
+    #pdx-take-action .pdx-act-card:not(:has(.pdx-act-group)) .pdx-act-h { font-size: 1.1rem; }
+    #pdx-take-action .pdx-act-card:not(:has(.pdx-act-group)) .pdx-act-sub { font-size: .8rem; margin-top: .2rem; }
+
+    /* Footer: same links, less air. */
+    #pdx-home-footer { padding-top: 1.5rem; padding-bottom: 1.25rem; }
+    @media (max-width: 767px) {
+      #pdx-home-footer .pdx-ft-brand img { height: 3rem !important; }
+      #pdx-home-footer .pdx-ft-brand > div { margin-bottom: .6rem !important; }
+      #pdx-home-footer .pdx-ft-brand > p { margin-top: .5rem !important; }
+      #pdx-home-footer .pdx-ft-brand > div:last-child { display: none; }
+      #pdx-home-footer .pdx-ft-cols { gap: 1rem !important; }
+      #pdx-home-footer .pdx-ft-cols .flex-col { gap: .35rem !important; }
+      #pdx-home-footer .pdx-ft-cols > div > div:first-child { margin-bottom: .45rem !important; }
+    }
+  </style>
+
       </head>
 <body class="bg-navy-900 text-white font-body">
 
@@ -3897,22 +4049,36 @@ window.PDXLazy = (function () {
   </script>
 
   <!--pdx:boot-splash-->
-  <!-- PDX boot splash: a centered mark that waits ~300ms, cycles the 13
-       family colors, and always gets out of the way. Source of truth:
+  <!-- PDX boot splash: a centered mark that waits ~300ms, washes red,
+       white and blue through the PDX letters like ink in water, ripples
+       like a flag, and always gets out of the way. Source of truth:
        boot-splash.js. Identical on index, person, issue and bill. -->
   <script>
 /* ═══════════════════════════════════════════════════════════════════════════
    boot-splash.js — the PolitiDex boot mark
    ────────────────────────────────────────────────────────────────────────────
    A centered PDX mark on the site navy, shown only when the page is still
-   booting after ~300ms (no flash on a fast load). It cycles the 13 core
-   family colors from issue-colors.js and pulses gently, then fades out at
-   first meaningful paint (DOMContentLoaded + two animation frames) or when
-   anything calls PDXBoot.ready(). A safety timer always removes it at ~8s
-   so a hung request, including a Firestore quota error, can never trap the
-   page or hide "Reading the record…".
+   booting after ~300ms (no flash on a fast load). It washes the site's red,
+   white and blue through the mark like ink bleeding into water — a compact
+   blob that travels the P, the gold columns under it, the D, the X, then
+   the packed blue bars, hopping faster across the tight gaps — and the
+   mark itself ripples in vertical slices, left to right, like a flag in
+   the wind. It fades out at first meaningful paint (DOMContentLoaded +
+   two animation frames) or when anything calls PDXBoot.ready(). A safety
+   timer always removes it at ~8s so a hung request, including a Firestore
+   quota error, can never trap the page or hide "Reading the record…".
 
-   prefers-reduced-motion: the real mark, still, no color cycle and no pulse.
+   IN-APP OPENS. PDXBoot.cover() raises this same mark at once (no 300ms wait)
+   for ~3.5s, or until PDXBoot.ready(). A card or search result calls it just
+   before it navigates to /p/<pid>, so the page and menu being left are covered
+   instead of showing through, and person.html keeps it up until the profile
+   header is drawn. A person.html shell (<html data-pdx-boot-hold>) also shows
+   the mark at once, so the edge's plain-text preview, which stays in the HTML
+   for crawlers and no-JS readers, is never what a JS reader sees first.
+   cover() never throws, always has a cap, and a bfcache restore clears it.
+
+   prefers-reduced-motion: the real mark with a still red-white-blue wash,
+   no ink motion, no ripple and no sheen.
    The overlay never sets overflow on html or body, never captures taps
    (pointer-events: none), and adds no new asset beyond the existing
    /assets/pdx-mark-header.png already used in the chrome.
@@ -3927,15 +4093,40 @@ window.PDXLazy = (function () {
   try {
     if (window.PDXBoot) return;
 
-    // The 13 core family colors, in the same key order as PALETTE in
-    // issue-colors.js. Copied here because this script must run before that
-    // module has loaded. The test fails the build if the two lists drift.
-    var COLORS = ['#F5A623','#2EC4B6','#4EA8DE','#FF6B4A','#E83E8C','#8B9BB4','#2ECC71','#E74C3C','#6C5CE7','#64748B','#FB923C','#FD79A8','#0984E3'];
+    // Brand red, white and blue already used together on the academy
+    // progress bar and the ballot section rule (app.css). White is #ffffff
+    // so the mark still reads on the site navy. Copied here because this
+    // script must run before the rest of the page has loaded.
+    var COLORS = ['#c0152a','#ffffff','#3b82f6'];
     var MARK = '/assets/pdx-mark-header.png';
     var BG = '#0a0f1e'; // issue-colors.js DARK_BG — the site navy
     var DELAY = 300;
     var LIMIT = 8000;
+    // A shell that renders its real content after DOMContentLoaded (person.html,
+    // marked <html data-pdx-boot-hold>) keeps the mark up until that content
+    // calls PDXBoot.ready() — but never longer than HOLD. Fails open.
+    var HOLD = 3500;
     var FADE = 280;
+    var CYCLE = 2.1; // seconds — all three colors show clearly in the 4s demo
+    var COLS = 6;
+
+    // Centers (x%, y%, scale, t 0-1) along the logo. The path starts at the
+    // top of the P, runs down the stem and through the bowl, hops the tight
+    // gold columns, crosses the D, hops to the X, then hops the packed blue
+    // bars. Short gaps in t are the fast hops between close shapes.
+    var PATH = [
+      [22, 40, 0.32, 0],
+      [20, 64, 0.36, 0.14],
+      [30, 48, 0.40, 0.26],
+      [36, 68, 0.34, 0.32],
+      [52, 50, 0.42, 0.50],
+      [68, 48, 0.40, 0.58],
+      [80, 54, 0.45, 0.72],
+      [88, 62, 0.40, 0.80],
+      [76, 78, 0.38, 0.86],
+      [62, 80, 0.40, 0.91],
+      [48, 80, 0.42, 0.96]
+    ];
 
     var shown = false, done = false;
     var showT = 0, killT = 0, hideT = 0;
@@ -3981,71 +4172,160 @@ window.PDXLazy = (function () {
       hideT = setTimeout(drop, FADE + 80);
     }
 
-    function keyframes() {
-      var n = COLORS.length;
-      var lines = [];
-      var i;
-      for (i = 0; i < n; i++) {
-        lines.push((i * 100 / n).toFixed(2) + '%{background-color:' + COLORS[i] + '}');
-      }
-      lines.push('100%{background-color:' + COLORS[0] + '}');
-      return '@keyframes pdx-boot-colors{' + lines.join('') + '}';
+    // Raise the mark again for an in-app open. Same markup, same CSS, same
+    // fade; only the wait is gone and the cap is HOLD. Fails open: the cap
+    // timer, ready() and a bfcache restore all take it down.
+    function cover() {
+      try {
+        if (!document.body) return false;
+        // Already up and not leaving: the mark covering the page is this one.
+        var live = document.getElementById('pdx-boot-splash');
+        if (live && !done && live.classList.contains('is-on')) return true;
+        if (hideT) { clearTimeout(hideT); hideT = 0; }
+        if (showT) { clearTimeout(showT); showT = 0; }
+        if (killT) { clearTimeout(killT); killT = 0; }
+        var old = document.getElementById('pdx-boot-splash');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var oldCss = document.getElementById('pdx-boot-splash-css');
+        if (oldCss && oldCss.parentNode) oldCss.parentNode.removeChild(oldCss);
+        done = false;
+        shown = false;
+        killT = setTimeout(ready, HOLD);
+        covering = true;
+        show(true);
+        covering = false;
+        return shown;
+      } catch (e) { return false; }
     }
 
-    function css() {
-      var quiet = reduced();
+    function stillWash() {
+      return 'linear-gradient(125deg,' + COLORS[0] + ' 0%,' + COLORS[1] + ' 48%,' + COLORS[2] + ' 100%)';
+    }
+
+    // Soft, slightly irregular ink head — edges feather; the motion comes
+    // from transform on the layer, not from a wipe or a corner flood.
+    function inkBg(c) {
+      return 'radial-gradient(ellipse 70% 85% at 50% 50%,' + c + ' 0%,' + c + ' 28%,transparent 62%),' +
+        'radial-gradient(ellipse 90% 65% at 42% 58%,' + c + ' 0%,' + c + ' 18%,transparent 52%),' +
+        'radial-gradient(ellipse 60% 80% at 60% 40%,' + c + ' 0%,' + c + ' 16%,transparent 48%)';
+    }
+
+    function inkXf(pt) {
+      return 'transform:translate(' + (pt[0] - 50) + '%,' + (pt[1] - 50) + '%) scale(' + pt[2] + ')';
+    }
+
+    function inkKeys(name, color, start, end) {
+      var travelEnd = start + (end - start) * 0.86;
+      var frames = [];
+      var hideUntil = (start - 0.15).toFixed(2);
+      frames.push('0%,' + hideUntil + '%{opacity:0;' + inkXf(PATH[0]) + ';background-color:transparent}');
+      var i, pct;
+      for (i = 0; i < PATH.length; i++) {
+        pct = start + PATH[i][3] * (travelEnd - start);
+        frames.push(pct.toFixed(2) + '%{opacity:1;' + inkXf(PATH[i]) + ';background-color:transparent}');
+      }
+      frames.push(end.toFixed(2) + '%{opacity:1;transform:translate(0,0) scale(2.5);background-color:' + color + '}');
+      if (end < 99.5) {
+        frames.push((end + 0.15).toFixed(2) + '%,100%{opacity:0;' + inkXf(PATH[0]) + ';background-color:transparent}');
+      }
+      return '@keyframes ' + name + '{' + frames.join('') + '}';
+    }
+
+    function colRules() {
+      var out = '', i, left, right, delay;
+      for (i = 0; i < COLS; i++) {
+        left = (i * 100 / COLS).toFixed(3);
+        right = (100 - ((i + 1) * 100 / COLS)).toFixed(3);
+        delay = (i * 0.1 - 0.9).toFixed(2);
+        out += '#pdx-boot-splash .pdx-boot-col[data-c="' + i + '"]{clip-path:inset(0 ' + right + '% 0 ' + left + '%);-webkit-clip-path:inset(0 ' + right + '% 0 ' + left + '%);animation-delay:' + delay + 's}';
+      }
+      return out;
+    }
+
+    function css(quiet) {
+      var mask = '-webkit-mask:url(' + MARK + ') center/contain no-repeat;mask:url(' + MARK + ') center/contain no-repeat;';
       return (
         '#pdx-boot-splash{position:fixed;inset:0;z-index:8000;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:' + BG + ';pointer-events:none;opacity:0;transition:opacity ' + FADE + 'ms ease;}' +
         '#pdx-boot-splash.is-on{opacity:1;}' +
+        // An in-app cover sits above the menu, bottom bar and any first-visit
+        // sheet it is hiding, but still under the offline banner.
+        '#pdx-boot-splash.is-cover{z-index:2147482000;}' +
         '#pdx-boot-splash.is-off{opacity:0;}' +
-        '#pdx-boot-splash .pdx-boot-mark{display:block;width:6rem;height:6rem;max-width:40vw;max-height:40vw;}' +
+        '#pdx-boot-splash .pdx-boot-mark{position:relative;display:block;width:6rem;height:6rem;max-width:40vw;max-height:40vw;' +
+          (quiet ? ('background-image:' + stillWash() + ';background-size:100% 100%;' + mask) : 'background:transparent;') + '}' +
         (quiet ? '' : (
-          '#pdx-boot-splash .pdx-boot-mark{background-color:' + COLORS[0] + ';' +
-          '-webkit-mask:url(' + MARK + ') center/contain no-repeat;mask:url(' + MARK + ') center/contain no-repeat;' +
-          'animation:pdx-boot-colors 15.6s linear infinite,pdx-boot-pulse 1.8s ease-in-out infinite;}' +
-          '@keyframes pdx-boot-pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px rgba(255,255,255,.16))}50%{transform:scale(1.06);filter:drop-shadow(0 0 22px rgba(255,255,255,.34))}}' +
-          keyframes()
+          '#pdx-boot-splash .pdx-boot-col{position:absolute;inset:0;' + mask + 'animation:pdx-boot-ripple .9s ease-in-out infinite;}' +
+          colRules() +
+          '#pdx-boot-splash .pdx-boot-col::before{content:"";position:absolute;inset:0;background:' + COLORS[0] + ';animation:pdx-boot-fill ' + CYCLE + 's linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-col::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:pdx-boot-sheen 1s ease-in-out infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink{position:absolute;inset:0;opacity:0;pointer-events:none;}' +
+          '#pdx-boot-splash .pdx-boot-ink-w{background-image:' + inkBg(COLORS[1]) + ';animation:pdx-boot-ink-w ' + CYCLE + 's linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink-b{background-image:' + inkBg(COLORS[2]) + ';animation:pdx-boot-ink-b ' + CYCLE + 's linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink-r{background-image:' + inkBg(COLORS[0]) + ';animation:pdx-boot-ink-r ' + CYCLE + 's linear infinite;}' +
+          '@keyframes pdx-boot-ripple{0%,100%{transform:translateY(0)}25%{transform:translateY(-16%)}75%{transform:translateY(16%)}}' +
+          '@keyframes pdx-boot-sheen{0%{background-position:120% 0;opacity:0}25%{opacity:1}100%{background-position:-40% 0;opacity:0}}' +
+          '@keyframes pdx-boot-fill{0%,6%{background:' + COLORS[0] + '}33%,39%{background:' + COLORS[1] + '}66%,72%{background:' + COLORS[2] + '}100%{background:' + COLORS[0] + '}}' +
+          inkKeys('pdx-boot-ink-w', COLORS[1], 6, 33) +
+          inkKeys('pdx-boot-ink-b', COLORS[2], 39, 66) +
+          inkKeys('pdx-boot-ink-r', COLORS[0], 72, 100)
         )) +
         '#pdx-boot-splash .pdx-boot-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}'
       );
     }
 
-    function show() {
+    var covering = false;
+    function show(now) {
       if (done || shown) return;
       if (!document.body) return;
       shown = true;
       mark('boot-splash-shown');
+      var quiet = reduced();
       var st = document.createElement('style');
       st.id = 'pdx-boot-splash-css';
-      st.textContent = css();
+      st.textContent = css(quiet);
       (document.head || document.documentElement).appendChild(st);
       var el = document.createElement('div');
       el.id = 'pdx-boot-splash';
       el.setAttribute('role', 'status');
       el.setAttribute('aria-live', 'polite');
       el.setAttribute('aria-label', 'Loading PolitiDex');
-      var markEl = document.createElement(reduced() ? 'img' : 'span');
+      var markEl = document.createElement('span');
       markEl.className = 'pdx-boot-mark';
       markEl.setAttribute('aria-hidden', 'true');
-      if (reduced()) {
-        markEl.src = MARK;
-        markEl.alt = '';
-        markEl.width = 96;
-        markEl.height = 96;
-        markEl.decoding = 'async';
+      if (!quiet) {
+        var kinds = ['w', 'b', 'r'];
+        var c, k, col, ink;
+        for (c = 0; c < COLS; c++) {
+          col = document.createElement('span');
+          col.className = 'pdx-boot-col';
+          col.setAttribute('data-c', String(c));
+          for (k = 0; k < kinds.length; k++) {
+            ink = document.createElement('span');
+            ink.className = 'pdx-boot-ink pdx-boot-ink-' + kinds[k];
+            col.appendChild(ink);
+          }
+          markEl.appendChild(col);
+        }
       }
       var sr = document.createElement('span');
       sr.className = 'pdx-boot-sr';
       sr.textContent = 'Loading PolitiDex';
       el.appendChild(markEl);
       el.appendChild(sr);
+      // An immediate show (cover, or a holding shell) is opaque from its first
+      // paint, so nothing it is covering gets a frame of its own.
+      if (now === true) el.classList.add('is-on');
+      if (covering) el.classList.add('is-cover');
       document.body.appendChild(el);
       // Next frames so the opacity transition actually runs.
-      frames(function () { if (!done && el.parentNode) el.classList.add('is-on'); });
+      if (now !== true) frames(function () { if (!done && el.parentNode) el.classList.add('is-on'); });
     }
 
     function armReady() {
       if (demo) return; // stay up so the fade can be shown on purpose; LIMIT still wins
+      var hold = false;
+      try { hold = document.documentElement.hasAttribute('data-pdx-boot-hold'); } catch (e) {}
+      if (hold) { setTimeout(ready, HOLD); return; }
       if (document.readyState === 'interactive' || document.readyState === 'complete') {
         frames(ready);
       } else {
@@ -4053,9 +4333,15 @@ window.PDXLazy = (function () {
       }
     }
 
-    window.PDXBoot = { ready: ready, colors: COLORS, mark: MARK, delay: DELAY, limit: LIMIT };
+    window.PDXBoot = { ready: ready, cover: cover, colors: COLORS, mark: MARK, delay: DELAY, limit: LIMIT, hold: HOLD };
 
-    showT = setTimeout(show, demo ? 0 : DELAY);
+    // A shell that holds the mark (person.html) shows it at once: its first
+    // paint is the edge's plain-text preview, which a JS reader should never
+    // see. Every other shell keeps the 300ms wait so a fast load never flashes.
+    var holdShell = false;
+    try { holdShell = !demo && !!document.body && document.documentElement.hasAttribute('data-pdx-boot-hold'); } catch (e) {}
+    if (holdShell) show(true);
+    else showT = setTimeout(show, demo ? 0 : DELAY);
     killT = setTimeout(ready, LIMIT);
     if (demo) setTimeout(ready, 4000);
     armReady();
@@ -4162,6 +4448,15 @@ window.PDXLazy = (function () {
         </div>
       </div>
 
+      <!-- POWERED BY THE TRUTH fills the empty phone/tablet gap between the
+           compact PDX mark and the bell / account / menu. The gold → white →
+           blue fade is the same .pdx-truth-fade treatment as BOUND BY TRUTH
+           under the hero wordmark. Decorative; the packed desktop bar hides
+           it, and very narrow screens hide it rather than wrap. -->
+      <div class="pdx-nav-motto" aria-hidden="true">
+        <span class="pdx-truth-fade font-condensed font-700 uppercase">Powered by the Truth</span>
+      </div>
+
       <!-- ── RIGHT: secondary tools + standout buttons + account ─
            Flex priority: the link cluster may shrink and yields space first
            (min-w-0), while the account slot (#nav-auth-desktop) is pinned to the
@@ -4195,11 +4490,10 @@ window.PDXLazy = (function () {
             </button>
             <div class="pdx-navmenu__panel" role="menu" aria-label="Track & Compare menu">
               <div class="pdx-navmenu__hd">Track &amp; Compare</div>
-              <a href="#say-vs-do" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🧾</span><span class="pdx-navmenu__lb">Say vs. Do</span></a>
               <a href="/me" role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--locker" title="Your workspace — the receipts, issues and politicians you have saved"><span class="pdx-navmenu__ico" aria-hidden="true">🔖</span><span class="pdx-navmenu__lb">My Workspace</span><span class="pdx-saved-count" style="display:none;min-width:1.05rem;height:1.05rem;padding:0 0.3rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.62rem;line-height:1.05rem;text-align:center;font-weight:800;"></span></a>
               <!-- No "Evidence for My Vote" row. That panel and My Saved are one
                    region of /me now, and the row above is this menu's one way there. -->
-              <a href="/tracker#alignment-panel" role="menuitem" class="pdx-navmenu__item" title="Who matches what you stand for — and whether their record backs it up"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Alignment Tool</span></a>
+              <a href="/align" role="menuitem" class="pdx-navmenu__item pdx-align-entry" title="Who matches what you stand for — and whether their record backs it up"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Alignment Tool</span></a>
               <a href="#issue-compare" role="menuitem" class="pdx-navmenu__item" title="The Alignment Tool on one issue: who lines up, and whether their votes back it up"><span class="pdx-navmenu__ico" aria-hidden="true">⚖️</span><span class="pdx-navmenu__lb">Issue Comparison</span></a>
             </div>
           </div>
@@ -4224,7 +4518,7 @@ window.PDXLazy = (function () {
                    Kept first in the panel, ahead of the discovery rows, because a
                    visitor who came looking for their ballot should not have to read
                    past the archive to find it. -->
-              <div class="pdx-navmenu__hd">Your Vote · Door 2</div>
+              <div class="pdx-navmenu__hd">Take action</div>
               <!-- No "Your Ballot" row here. Door 2 is ONE address now (/ballot, its
                    own document), and the primary bar carries it as the ⭐ Your Ballot
                    pill two items to the left of the control this panel drops out of.
@@ -4233,7 +4527,7 @@ window.PDXLazy = (function () {
                    menu row instead. What stays here are the rooms that are still
                    rooms on this page: the Voter Hub and the local fights. -->
               <a href="/ballot" title="The Voter Hub — your seats, your races and what is on them" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🏛️</span><span class="pdx-navmenu__lb">Voter Hub</span></a>
-              <a href="/stances" title="The fights on your local ballot — set your location to see them" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🔦</span><span class="pdx-navmenu__lb">Local Issues</span></a>
+              <a href="#pdx-take-action" role="menuitem" class="pdx-navmenu__item" title="Write to the people who represent you. You send it yourself."><span class="pdx-navmenu__ico" aria-hidden="true">✉️</span><span class="pdx-navmenu__lb">Contact Your Rep</span></a>
               <a href="/courts" title="Judicial retention — the questions on your ballot, and the full Utah courts archive" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">⚖️</span><span class="pdx-navmenu__lb">Courts</span></a>
               <!-- DISTRICT VOICE GETS ITS FIRST FRONT-PAGE ROW HERE. The board only
                    ever existed inside /d/<seat-key>, which meant the one surface
@@ -4246,8 +4540,7 @@ window.PDXLazy = (function () {
                    at Who Represents Me. -->
               <a href="/voice" title="District Voice — the rooms for the seats you vote in. Anyone can read a board; only verified residents of that seat get a voice that counts. Not a poll of the internet, and not how the member voted." role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🗣️</span><span class="pdx-navmenu__lb">District Voice</span></a>
               <div class="pdx-navmenu__sep"></div>
-              <div class="pdx-navmenu__hd">Explore &amp; Discover</div>
-              <a href="/stances" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🔥</span><span class="pdx-navmenu__lb">Hot Topics / Spotlights</span></a>
+              <div class="pdx-navmenu__hd">See the problem</div>
               <!-- ONE ROW FOR ONE SHELF. "Issues & Stances" and "All Spotlights"
                    were two rows in this panel for one continuous shelf on the front
                    page — the Stance Library and the Spotlight collection directly
@@ -4261,8 +4554,10 @@ window.PDXLazy = (function () {
               <a href="#issue-front-door" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Browse Issues</span></a>
               <a href="/tracker#myteam-browse-panel" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🏛</span><span class="pdx-navmenu__lb">All Politicians</span></a>
               <a href="/money" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">💰</span><span class="pdx-navmenu__lb">Follow the Money</span></a>
-              <a href="/money" onclick="if(window.PDXContracts&&window.PDXContracts.open){event.preventDefault();window.PDXContracts.open();}" role="menuitem" class="pdx-navmenu__item" title="Federal Spending Tracker — major government contracts"><span class="pdx-navmenu__ico" aria-hidden="true">🏛️</span><span class="pdx-navmenu__lb">Government Contracts</span></a>
               <a href="/money#wealth-leaderboard" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">📈</span><span class="pdx-navmenu__lb">Wealth Leaderboard</span></a> <a href="/sunlight" role="menuitem" class="pdx-navmenu__item" data-pdx-sunlight-link title="Sunlight Governance — a full public ledger of costs, profits and contracts for regulated monopolies"><span class="pdx-navmenu__ico" aria-hidden="true">☀️</span><span class="pdx-navmenu__lb">Sunlight Governance</span></a>
+              <div class="pdx-navmenu__sep"></div>
+              <div class="pdx-navmenu__hd">See the solution</div>
+              <a href="/mandate" role="menuitem" class="pdx-navmenu__item" title="Changes people are asking for, and the bills tied to each one"><span class="pdx-navmenu__ico" aria-hidden="true">✊</span><span class="pdx-navmenu__lb">People's Mandate</span></a>
               <!-- THE TWO CURATOR ROWS ARE GONE, not hidden. "Expand Database"
                    and "Manage Politicians" sat here behind data-admin-only and an
                    inline display:none, flipped by the front page's admin gate.
@@ -4538,6 +4833,15 @@ window.PDXLazy = (function () {
       .pdx-eye-lane-n.is-warm{background:rgba(148,163,184,0.1);color:#8aa0c0;letter-spacing:0.04em;}
       /* The sentence takes the whole second line on a phone, because it is a
          sentence and not a caption. */
+      /* TYPE CHIPS inside the formal lane: one horizontally scrolling row that
+         never widens the panel. Chips do not shrink or wrap; on a very narrow
+         phone the row scrolls instead of overflowing. */
+      .pdx-eye-types{display:flex;flex-wrap:nowrap;gap:0.35rem;margin:0 0.25rem 0.45rem;padding:0.05rem 0.1rem 0.25rem;max-width:100%;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+      .pdx-eye-types::-webkit-scrollbar{display:none;}
+      .pdx-eye-type-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:0.3rem;padding:0.3rem 0.6rem;border:1px solid rgba(148,163,184,0.24);border-radius:9999px;background:none;color:#8aa0c0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .13s ease,border-color .13s ease,color .13s ease;}
+      .pdx-eye-type-btn:hover{border-color:rgba(245,200,66,0.4);color:#e7d9a8;}
+      .pdx-eye-type-btn.is-on{background:rgba(245,200,66,0.12);border-color:rgba(245,200,66,0.5);color:#ffe9a8;}
+      .pdx-eye-type-btn.is-on .pdx-eye-lane-n{background:rgba(245,200,66,0.22);color:#ffe9a8;}
       .pdx-eye-lane-say{flex:1 1 100%;padding:0 0.25rem;color:#7e93b0;font-size:0.68rem;line-height:1.45;}
       .pdx-eye-lane-say b{color:#c3d0e0;font-weight:700;}
       /* THE MANDATE LANE. A third lane, not a third filter: a People's Mandate
@@ -4891,19 +5195,26 @@ window.PDXLazy = (function () {
            the menu behind it — or, for a link that leaves the page, keeps it
            painted until the next page arrives (see the mobile-menu polish
            script), so the page underneath does not flash for a frame. -->
+      <!-- Pick Your Path is the loop: see the problem, see the solution, take action. -->
+      <style>#mobileMenu .mnav-lanes{grid-template-columns:repeat(3,minmax(0,1fr));}#mobileMenu .mnav-lanes a.mnav-tile--door{overflow-wrap:anywhere;}</style>
       <div class="mnav-section mnav-section--start">
       <div class="mnav-group-label">Pick Your Path</div>
       <div class="mnav-lanes">
-        <div class="mnav-lane mnav-lane--vote" role="group" aria-label="Your vote">
-          <div class="mnav-lane-head">Your Vote</div>
-          <a href="/reps" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="mnav-tile mnav-tile--door">🏛️ Who Represents Me</a>
-          <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">⭐ Your Ballot</a>
-        </div>
-        <div class="mnav-lane mnav-lane--record" role="group" aria-label="The record">
-          <div class="mnav-lane-head">The Record</div>
+        <div class="mnav-lane mnav-lane--record" role="group" aria-label="See the problem">
+          <div class="mnav-lane-head">See the problem</div>
           <a href="/library?mode=legislation" title="Bills &amp; measures — the Legislation library" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">📜 Bills</a>
           <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, or paste a claim and the Eye finds the voting record behind it" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="mnav-tile mnav-tile--door">👁️ Politicians</a>
           <a href="/evidence" title="Evidence Locker — every receipt in one place" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">📂 Evidence</a>
+        </div>
+        <div class="mnav-lane mnav-lane--solution" role="group" aria-label="See the solution">
+          <div class="mnav-lane-head">See the solution</div>
+          <a href="/mandate" title="Changes people are asking for, and the bills tied to each one" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">✊ People's Mandate</a>
+        </div>
+        <div class="mnav-lane mnav-lane--vote" role="group" aria-label="Take action">
+          <div class="mnav-lane-head">Take action</div>
+          <a href="/reps" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="mnav-tile mnav-tile--door">🏛️ Who Represents Me</a>
+          <a href="#pdx-take-action" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">✉️ Contact Your Rep</a>
+          <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">⭐ Your Ballot</a>
         </div>
       </div>
       </div>
@@ -4921,8 +5232,6 @@ window.PDXLazy = (function () {
       <div class="mnav-section mnav-section--vote">
       <div class="mnav-group-label">Your Vote</div>
       <div class="mnav-grid">
-        <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🗳️ Voter Hub</a>
-        <a href="/stances" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🔦 Local Issues</a>
         <a href="/courts" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">⚖️ Courts</a>
         <a href="/voice" title="District Voice — the rooms for the seats you vote in" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🗣️ District Voice</a>
       </div>
@@ -4932,9 +5241,7 @@ window.PDXLazy = (function () {
       <div class="mnav-group-label">Politicians</div>
       <div class="mnav-grid">
         <a href="/tracker#myteam-browse-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">👥 All Politicians</a>
-        <a href="#say-vs-do" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🧾 Say vs. Do</a>
-        <a href="/evidence" title="Evidence locker — every receipt in one place" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📂 Evidence Locker</a>
-        <a href="/tracker#alignment-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🧭 Alignment Tool</a>
+        <a href="/align" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile pdx-align-entry">🧭 Alignment Tool</a>
         <a href="#issue-compare" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">↔️ Issue Comparison</a>
       </div>
       </div>
@@ -4946,7 +5253,6 @@ window.PDXLazy = (function () {
       <div class="mnav-section mnav-section--issues">
       <div class="mnav-group-label">Issues &amp; Bills</div>
       <div class="mnav-grid">
-        <a href="/stances" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--hot">🔥 Hot Topics / Spotlights</a>
         <a href="/stances" title="Browse by issue: who stands where, the receipts, and every Issue Spotlight" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🎯 Issues &amp; Stances</a>
         <a href="/library" title="The Library — bills and measures by topic" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📜 Bills &amp; Legislation</a>
         <a href="#hr1-showcase" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenSurface)window.pdxOpenSurface('hr1-showcase');" class="mnav-tile">📑 H.R.1 / Omnibus Showcase</a>
@@ -4960,7 +5266,6 @@ window.PDXLazy = (function () {
       <div class="mnav-group-label">Money</div>
       <div class="mnav-grid">
         <a href="/money" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">💰 Follow the Money</a>
-        <a href="/money" title="Federal Spending Tracker — major government contracts by agency, company &amp; state" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.PDXContracts&&window.PDXContracts.open){event.preventDefault();window.PDXContracts.open();}" class="mnav-tile">🏢 Contracts &amp; Spending</a>
         <a href="/money#wealth-leaderboard" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📈 Wealth Leaderboard</a>
       </div>
       </div>
@@ -4999,8 +5304,6 @@ window.PDXLazy = (function () {
       <!-- Footer: Mandate and Support as small links. The drawer's curator
            rows stay gone; those tools live at /admin. -->
       <div class="mnav-footer">
-        <a href="/mandate" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-foot">✊ Mandate</a>
-        <span class="mnav-foot-dot" aria-hidden="true">·</span>
         <a href="/about#support-politidex" data-pdx-support onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-foot">💛 Support PolitiDex</a>
       </div>
     </div>
@@ -5572,34 +5875,6 @@ window.PDXLazy = (function () {
          exactly as it did before — no skeleton, no placeholder, no example. An
          empty proof slot is honest; a fake one is the one thing this product
          cannot ship. -->
-    <!-- pdx:hero-election-day:begin -->
-    <!-- ELECTION DAY, ONE LINE, NO BUTTON. Sits directly above the record
-         carousel so it is the first sentence a stranger reads after the
-         headline. It is text, not a control: the gold "See who has power over
-         me" button below stays the one primary action, and this line only
-         names it as step one. The served markup says "tomorrow"; the inline
-         script says "today" on November 3 and removes the line once the day
-         has passed, so it is never stale. -->
-    <p id="hero-election-day" data-pdx-election-date="2026-11-03"
-       class="max-w-2xl mx-auto mb-5 px-4 font-condensed font-700 text-base sm:text-xl tracking-wide text-gold-300 leading-snug drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
-      <span aria-hidden="true">🗳️</span>
-      <strong class="text-white font-900">Election Day is <span data-pdx-election-when>tomorrow</span> — Tuesday, November 3.</strong>
-      Step one: see who already holds power over you.
-    </p>
-    <script>
-      (function () {
-        var el = document.getElementById('hero-election-day');
-        if (!el) return;
-        var d = new Date(), y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
-        var key = y * 10000 + m * 100 + day;
-        if (key > 20261103) { el.remove(); return; }
-        if (key === 20261103) {
-          var w = el.querySelector('[data-pdx-election-when]');
-          if (w) w.textContent = 'today';
-        }
-      })();
-    </script>
-    <!-- pdx:hero-election-day:end -->
     <div id="hero-showcase" class="mb-6 px-2 sm:px-0" hidden></div>
 
     <!-- ── THE SAME PEOPLE, AS REAL LINKS ─────────────────────────────────────
@@ -5640,11 +5915,11 @@ window.PDXLazy = (function () {
       <a class="pdx-hs-crawl-a" href="/p/donalds" data-pdx-person-link="donalds">Byron Donalds</a>
       <a class="pdx-hs-crawl-a" href="/p/jeffries" data-pdx-person-link="jeffries">Hakeem Jeffries</a>
       <a class="pdx-hs-crawl-a" href="/p/rubio" data-pdx-person-link="rubio">Marco Rubio</a>
-      <a class="pdx-hs-crawl-a" href="/p/aoc" data-pdx-person-link="aoc">Alexandria Ocasio-Cortez</a>
+      <a class="pdx-hs-crawl-a" href="/p/van_hollen" data-pdx-person-link="van_hollen">Chris Van Hollen</a>
       <a class="pdx-hs-crawl-a" href="/p/massie" data-pdx-person-link="massie">Thomas Massie</a>
       <a class="pdx-hs-crawl-a" href="/p/gavin_newsom" data-pdx-person-link="gavin_newsom">Gavin Newsom</a>
       <a class="pdx-hs-crawl-a" href="/p/lee" data-pdx-person-link="lee">Mike Lee</a>
-      <a class="pdx-hs-crawl-a" href="/p/van_hollen" data-pdx-person-link="van_hollen">Chris Van Hollen</a>
+      <a class="pdx-hs-crawl-a" href="/p/aoc" data-pdx-person-link="aoc">Alexandria Ocasio-Cortez</a>
       <a class="pdx-hs-crawl-a" href="/p/scalise" data-pdx-person-link="scalise">Steve Scalise</a>
     </p>
     <!-- pdx:hero-crawl:end -->
@@ -5698,7 +5973,6 @@ window.PDXLazy = (function () {
            file, not a record of everything. -->
       <p class="hero-body max-w-2xl mx-auto mb-6 px-4 text-steel-100 text-base sm:text-xl leading-relaxed font-body filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
         <strong class="text-white font-extrabold">A free, nonpartisan record of what politicians say and how they actually vote.</strong>
-        Start with the people who already hold power over you.
       </p>
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
         <!-- The fallback chain matters: this button is in the first frame, and
@@ -5733,9 +6007,8 @@ window.PDXLazy = (function () {
            two labelled eye entries in the chrome are the ones the copy suite
            counts. -->
       <p class="mt-4 px-2 text-steel-300 text-sm sm:text-base leading-relaxed font-body">
-        Or paste something a politician said and PolitiDex looks for the vote behind it — the receipt, or the contradiction.
+        Paste a claim and we find the vote behind it.
         <button type="button" onclick="if(window.pdxOpenEye){window.pdxOpenEye();}" class="underline decoration-dotted underline-offset-4 text-gold-300 hover:text-gold-200 font-700">Search the record →</button>
-        <span class="block mt-1 text-steel-500 text-xs sm:text-sm italic">e.g. “They voted to protect Social Security.”</span>
       </p>
     </div>
 
@@ -5780,19 +6053,31 @@ window.PDXLazy = (function () {
           #pdx-home-destinations .pdxdest-lb{font-size:1.15rem;}
           #pdx-home-destinations .pdxdest-sub{font-size:0.74rem;}
         }
+        #pdx-home-destinations .pdxdest-row-h{margin:1.1rem 0 0.5rem;display:flex;align-items:center;gap:0.5rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.12em;text-transform:uppercase;color:#e7eefb;}
+        #pdx-home-destinations .pdxdest-row-h:first-of-type{margin-top:0;}
+        #pdx-home-destinations .pdxdest-step{display:inline-flex;align-items:center;justify-content:center;width:1.45rem;height:1.45rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.85rem;}
         @media (prefers-reduced-motion:reduce){#pdx-home-destinations .pdxdest{transition:none;}#pdx-home-destinations .pdxdest:hover{transform:none;}}
       </style>
-      <div class="pdxdest-grid">
+      <!-- THE LOOP, in three rows: see the problem (the record), see the solution
+           (the reforms), take action (your reps, your ballot, talk). Same tiles,
+           same addresses; grouped so the next step is always the next row. -->
+      <p class="pdxdest-row-h"><span class="pdxdest-step" aria-hidden="true">1</span> See the problem</p>
+      <div class="pdxdest-grid" data-pdxdest-row="problem">
         <a class="pdxdest" href="#say-vs-do" style="--pdxdest-c:#f5c842;" onclick="if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}"><span class="pdxdest-ico" aria-hidden="true">👁️</span><span class="pdxdest-lb">Find the Record</span><span class="pdxdest-sub">Search the archive by name, bill number or issue, or paste a claim</span></a>
-        <a class="pdxdest" href="/reps" style="--pdxdest-c:#60a5fa;" onclick="if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}"><span class="pdxdest-ico" aria-hidden="true">🏛️</span><span class="pdxdest-lb">Who Represents Me</span><span class="pdxdest-sub">Your seats &amp; races — who holds power over you</span></a>
-        <a class="pdxdest" href="/ballot" style="--pdxdest-c:#fbbf24;"><span class="pdxdest-ico" aria-hidden="true">⭐</span><span class="pdxdest-lb">Your Ballot</span><span class="pdxdest-sub">The picks you are working and finalizing</span></a>
-        <!-- District Voice tile folded into the Talk door below. -->
-        <!-- USA Voice tile folded into the Talk door; /usa stays a page. -->
         <a class="pdxdest" href="/stances" style="--pdxdest-c:#f472b6;"><span class="pdxdest-ico" aria-hidden="true">🎯</span><span class="pdxdest-lb">Issues &amp; Stances</span><span class="pdxdest-sub">Browse by issue: who stands where, the receipts, and every Issue Spotlight</span></a>
         <a class="pdxdest" href="/evidence" style="--pdxdest-c:#9ec8ff;"><span class="pdxdest-ico" aria-hidden="true">📂</span><span class="pdxdest-lb">Evidence Locker</span><span class="pdxdest-sub">Every receipt in one place</span></a>
-        <a class="pdxdest" href="/mandate" style="--pdxdest-c:#c084fc;"><span class="pdxdest-ico" aria-hidden="true">✊</span><span class="pdxdest-lb">Mandate</span><span class="pdxdest-sub">Reforms the public put forward, and the support behind each one</span></a>
         <a class="pdxdest" href="/money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰</span><span class="pdxdest-lb">Follow the Money</span><span class="pdxdest-sub">Who funds them</span></a>
         <a class="pdxdest" href="/library" style="--pdxdest-c:#5eead4;"><span class="pdxdest-ico" aria-hidden="true">📜</span><span class="pdxdest-lb">The Library</span><span class="pdxdest-sub">Bills and measures, sorted by topic</span></a>
+      </div>
+      <p class="pdxdest-row-h"><span class="pdxdest-step" aria-hidden="true">2</span> See the solution</p>
+      <div class="pdxdest-grid" data-pdxdest-row="solution">
+        <a class="pdxdest" href="/mandate" style="--pdxdest-c:#c084fc;"><span class="pdxdest-ico" aria-hidden="true">✊</span><span class="pdxdest-lb">People's Mandate</span><span class="pdxdest-sub">Changes people are asking for, the bills tied to each one, and the support behind them</span></a>
+      </div>
+      <p class="pdxdest-row-h"><span class="pdxdest-step" aria-hidden="true">3</span> Take action</p>
+      <div class="pdxdest-grid" data-pdxdest-row="action">
+        <a class="pdxdest" href="/reps" style="--pdxdest-c:#60a5fa;" onclick="if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}"><span class="pdxdest-ico" aria-hidden="true">🏛️</span><span class="pdxdest-lb">Who Represents Me</span><span class="pdxdest-sub">Your seats &amp; races — who holds power over you</span></a>
+        <a class="pdxdest" href="#pdx-take-action" style="--pdxdest-c:#4ade80;"><span class="pdxdest-ico" aria-hidden="true">✉️</span><span class="pdxdest-lb">Contact Your Rep</span><span class="pdxdest-sub">Write to the people who represent you. You send it yourself.</span></a>
+        <a class="pdxdest" href="/ballot" style="--pdxdest-c:#fbbf24;"><span class="pdxdest-ico" aria-hidden="true">⭐</span><span class="pdxdest-lb">Your Ballot</span><span class="pdxdest-sub">The picks you are working and finalizing</span></a>
         <div class="pdxdest pdxdest--talk" data-pdx-talk-door="1" style="--pdxdest-c:#fca5a5;"><a class="pdxdest-main" href="/voice"><span class="pdxdest-ico" aria-hidden="true">💬</span><span class="pdxdest-lb">Talk</span><span class="pdxdest-sub">Every room in one place: district, USA, forum, leads</span></a><span class="pdxdest-subs"><a href="/voice">My District</a><a href="/voice?room=usa">USA Voice</a></span></div>
         <a class="pdxdest" href="/me" style="--pdxdest-c:#e6c96a;"><span class="pdxdest-ico" aria-hidden="true">🗂️</span><span class="pdxdest-lb">PersonalDex</span><span class="pdxdest-sub">The receipts, issues and politicians you have saved</span></a>
       </div>
@@ -5990,27 +6275,10 @@ window.PDXLazy = (function () {
        which is the whole reason they were relocated in the first place: a section
        that paints at the top and then jumps somewhere else is worse than either
        position. Nothing observes or re-parents them at runtime. -->
-  <div id="pdx-door-truth" class="pdx-chapter-bridge" role="separator" style="display:none;"
-       aria-label="Door 1 — the record: what they said against what they did">
-    <style>
-      .pdx-chapter-bridge{max-width:64rem;margin:0 auto;padding:2.4rem 1.25rem 0.4rem;text-align:center;}
-      .pdx-chapter-bridge .pcb-eyebrow{display:flex;align-items:center;gap:0.9rem;justify-content:center;margin-bottom:0.9rem;}
-      .pdx-chapter-bridge .pcb-eyebrow span.pcb-line{flex:1 1 auto;height:1px;max-width:6rem;}
-      .pdx-chapter-bridge .pcb-eyebrow span.pcb-line.l{background:linear-gradient(90deg,transparent,rgba(148,163,184,0.35));}
-      .pdx-chapter-bridge .pcb-eyebrow span.pcb-line.r{background:linear-gradient(90deg,rgba(148,163,184,0.35),transparent);}
-      .pdx-chapter-bridge .pcb-kicker{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;font-size:0.68rem;color:#8aa0c4;white-space:nowrap;}
-      .pdx-chapter-bridge .pcb-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.55rem,4vw,2.35rem);letter-spacing:0.03em;color:#fff;line-height:1.06;margin:0 0 0.5rem;}
-      .pdx-chapter-bridge .pcb-title .pcb-accent{background:linear-gradient(90deg,#f87171,#fbbf24);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-      .pdx-chapter-bridge .pcb-title .pcb-accent-cool{background:linear-gradient(90deg,#60a5fa,#f5c842);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-      .pdx-chapter-bridge .pcb-sub{font-family:'Barlow',sans-serif;font-size:0.95rem;line-height:1.55;color:#9fb4d4;max-width:40rem;margin:0 auto;}
-      .pdx-chapter-bridge .pcb-sub strong{color:#e6eefb;font-weight:700;}
-      @media (max-width:480px){.pdx-chapter-bridge{padding-top:1.9rem;}.pdx-chapter-bridge .pcb-eyebrow span.pcb-line{max-width:2.5rem;}}
-    </style>
-    <div class="pcb-eyebrow"><span class="pcb-line l"></span><span class="pcb-kicker">Door 1 · The Record</span><span class="pcb-line r"></span></div>
-    <h2 class="pcb-title">Work inside the <span class="pcb-accent">record</span>.</h2>
-    <p class="pcb-sub">Pick a direction. Each one opens a working surface, not another explainer.</p>
-  </div>
-
+  <!-- The "DOOR 1 · THE RECORD" bridge (#pdx-door-truth) was cut from the
+       homepage: it only repeated the hero's own promise before the chooser it
+       headed, and the chooser is gone too (see below). The script near the end
+       of this block that fades the bridge in guards for its absence. -->
 
   <!-- ══════════════════ DOOR 1'S FIVE DOORS · the entry system ══════════════
        WHAT THIS REPLACED, AND WHY.
@@ -6050,64 +6318,12 @@ window.PDXLazy = (function () {
        is a fair question to ask before committing to a direction; it is one strip
        of three chips rather than three sections, so it is proof rather than
        another chapter. -->
-  <nav id="pdx-door-modes" aria-label="Door 1 — pick a direction into the record">
-    <style>
-      #pdx-door-modes{max-width:64rem;margin:0 auto;padding:0.9rem 1.25rem 0.2rem;}
-      #pdx-door-modes .pdm-grid{display:grid;gap:0.55rem;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));}
-      #pdx-door-modes .pdm{display:flex;flex-direction:column;align-items:flex-start;gap:0.18rem;
-        text-align:left;cursor:pointer;min-height:5.1rem;padding:0.6rem 0.7rem;border-radius:0.75rem;
-        background:linear-gradient(160deg,rgba(30,45,80,0.5),rgba(10,15,30,0.42));
-        border:1px solid rgba(148,163,184,0.24);border-left:3px solid var(--pdm-c,#60a5fa);
-        transition:transform .12s ease,border-color .15s ease,background .15s ease;}
-      #pdx-door-modes .pdm:hover,#pdx-door-modes .pdm:focus-visible{transform:translateY(-2px);
-        border-color:var(--pdm-c,#60a5fa);background:linear-gradient(160deg,rgba(40,60,105,0.6),rgba(12,18,36,0.5));}
-      #pdx-door-modes .pdm-ico{font-size:1.05rem;line-height:1;}
-      #pdx-door-modes .pdm-lb{font-family:'Bebas Neue',sans-serif;font-size:1.02rem;letter-spacing:0.035em;
-        color:#fff;line-height:1.05;}
-      #pdx-door-modes .pdm-sub{font-family:'Barlow',sans-serif;font-size:0.7rem;line-height:1.3;color:#9db1d0;}
-      #pdx-door-modes .pdm-hint{font-family:'Barlow Condensed',sans-serif;font-size:0.63rem;font-weight:800;
-        letter-spacing:0.13em;text-transform:uppercase;color:#7f93b4;margin:0.55rem 0 0.35rem;}
-      /* The work layer starts closed. It is revealed by a door, or by a hash
-         that names one of the surfaces inside it — never by scrolling past. */
-      #pdx-door-work{display:none;}
-      #pdx-door-work.is-open{display:block;}
-      @media (max-width:480px){
-        #pdx-door-modes{padding:0.7rem 0.9rem 0.2rem;}
-        #pdx-door-modes .pdm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0.45rem;}
-        #pdx-door-modes .pdm{min-height:4.6rem;padding:0.55rem 0.6rem;}
-        #pdx-door-modes .pdm-lb{font-size:0.94rem;}
-        #pdx-door-modes .pdm-sub{font-size:0.66rem;}
-      }
-    </style>
-    <div class="pdm-hint">Start where you already are</div>
-    <div class="pdm-grid">
-      <button type="button" class="pdm" style="--pdm-c:#60a5fa;" onclick="window.pdxDoor&&window.pdxDoor('person')">
-        <span class="pdm-ico" aria-hidden="true">🧑‍⚖️</span>
-        <span class="pdm-lb">A person</span>
-        <span class="pdm-sub">Look anyone up. Formal record first.</span>
-      </button>
-      <button type="button" class="pdm" style="--pdm-c:#f5c842;" onclick="window.pdxDoor&&window.pdxDoor('claim')">
-        <span class="pdm-ico" aria-hidden="true">👁️</span>
-        <span class="pdm-lb">A claim</span>
-        <span class="pdm-sub">Paste it. We check it against the receipts.</span>
-      </button>
-      <button type="button" class="pdm" style="--pdm-c:#4ade80;" onclick="window.pdxDoor&&window.pdxDoor('issue')">
-        <span class="pdm-ico" aria-hidden="true">🧭</span>
-        <span class="pdm-lb">An issue</span>
-        <span class="pdm-sub">Where everyone stands, on one issue.</span>
-      </button>
-      <button type="button" class="pdm" style="--pdm-c:#c084fc;" onclick="window.pdxDoor&&window.pdxDoor('bill')">
-        <span class="pdm-ico" aria-hidden="true">🏛️</span>
-        <span class="pdm-lb">A bill or vote</span>
-        <span class="pdm-sub">One measure, split by what it touches.</span>
-      </button>
-      <button type="button" class="pdm" style="--pdm-c:#fb923c;" onclick="window.pdxDoor&&window.pdxDoor('mine')">
-        <span class="pdm-ico" aria-hidden="true">📍</span>
-        <span class="pdm-lb">My people</span>
-        <span class="pdm-sub">Your resolved seats, and their records.</span>
-      </button>
-    </div>
-  </nav>
+  <!-- "Start where you already are" (#pdx-door-modes) was merged into the
+       three-row tiles in the hero. Its five buttons opened things the tiles
+       already name: a person / a claim → Find the Record (the search), an issue →
+       Issues & Stances, a bill or vote → The Library, my people → Who Represents
+       Me. The desk they scrolled to is still here, collapsed until something
+       opens it (a search result, a menu item or a link with a #hash). -->
 
 
   <!-- ── LIVE PROOF · the record as this browser actually has it ──────────────
@@ -6150,6 +6366,45 @@ window.PDXLazy = (function () {
   <section id="pdx-door1-workspace" hidden>
     <div id="pdx-d1-body"></div>
   </section>
+  <!-- THE DESK STARTS FOLDED ON THE HOMEPAGE. It used to be a 0.95-screen block
+       in the middle of the page that most visitors scrolled past. It is not gone:
+       the All-Seeing Eye, the menu items, the #say-vs-do / #issue-front-door /
+       #hr1-showcase links and every pdxDoor* opener still land on it, and each of
+       those unfolds it first. Nothing in door1-workspace.js changed. -->
+  <style>#pdx-door1-workspace:not(.pdx-d1-on){display:none!important;}</style>
+  <script>
+  (function () {
+    var sec = document.getElementById('pdx-door1-workspace');
+    if (!sec) return;
+    function on() { try { sec.classList.add('pdx-d1-on'); } catch (e) {} }
+    var WORK = /^#(hero-receipt|say-vs-do|issue-front-door|hr1-showcase|pdx-door1-workspace|pdx-d1-body)$/;
+    function chk() { if (WORK.test(location.hash || '')) on(); }
+    chk();
+    window.addEventListener('hashchange', chk);
+    function wrap(o, k) {
+      var f = o && o[k];
+      if (typeof f !== 'function' || f.__pdxD1) return;
+      var g = function () { on(); return f.apply(this, arguments); };
+      g.__pdxD1 = 1;
+      try { o[k] = g; } catch (e) {}
+    }
+    function wrapAll() {
+      try {
+        Object.keys(window).forEach(function (k) { if (/^pdxDoor/.test(k)) wrap(window, k); });
+        var D = window.PDXDoor1;
+        if (D) ['open', 'next', 'toDesk', 'arrive'].forEach(function (k) { wrap(D, k); });
+        var w = document.getElementById('pdx-door-work');
+        if (w && !wrapAll.obs && window.MutationObserver) {
+          wrapAll.obs = new MutationObserver(function () { if (w.classList.contains('is-open')) on(); });
+          wrapAll.obs.observe(w, { attributes: true, attributeFilter: ['class'] });
+          if (w.classList.contains('is-open')) on();
+        }
+      } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', wrapAll);
+    window.addEventListener('load', wrapAll);
+  })();
+  </script>
 
   <!-- ── THE WORK LAYER · what the doors open ─────────────────────────────────
        The four surfaces below were the mandatory middle of Door 1. They are byte
@@ -6228,7 +6483,7 @@ window.PDXLazy = (function () {
     (function () {
       var WORK_IDS = ['hero-receipt', 'say-vs-do', 'issue-front-door', 'hr1-showcase'];
 
-      // THE THREE TOOLS ARE ROOMS NOW. Who Represents Me, the Promise Tracker
+      // THE THREE TOOLS ARE ROOMS NOW. Who Represents Me, the Politician Tracker
       // and Submit Evidence left this document; pdx-tools.js holds their
       // addresses (/reps, /tracker, /evidence#submit) and opens them by
       // navigation. TOOL_OF stays as the list of ids that name one of them, so
@@ -6240,7 +6495,7 @@ window.PDXLazy = (function () {
       };
       function openTool(id) {
         try { if (window.PDXTools && window.PDXTools.open(id)) return true; } catch (e) {}
-        var to = { 'who-represents-me': '/reps', 'wrm-reps': '/reps', 'wrm-locbar': '/reps', 'submit': '/evidence#submit' }[id] || '/tracker';
+        var to = { 'who-represents-me': '/reps', 'wrm-reps': '/reps', 'wrm-locbar': '/reps', 'submit': '/evidence#submit', 'alignment-panel': '/align', 'myteam-import-banner': '/ballot' }[id] || '/tracker';
         try { location.assign(to); return true; } catch (e2) { return false; }
       }
 
@@ -7419,7 +7674,7 @@ window.PDXLazy = (function () {
           el.setAttribute('hidden', '');
         }
         function noticeBusy() {
-          // Do not stack over the "Pick a place to start" menu, or show the
+          // Do not stack over the "Pick a direction to start" menu, or show the
           // notice in the seconds before that menu is scheduled to appear.
           try { if (document.getElementById('pdx-first-visit-coach')) return true; } catch (e) {}
           try {
@@ -7655,15 +7910,28 @@ window.PDXLazy = (function () {
 
 
   <!-- Claim submission toasts -->
-  <div id="claim-success-toast" class="claim-success-toast">Claim submitted! Your contribution helps hold our leaders accountable.</div>
+  <div id="claim-success-toast" class="claim-success-toast">Source received. Community review of submissions is planned for later.</div>
   <div id="claim-signin-toast" class="claim-signin-toast">
-    <span>Sign in to submit claims and contribute to the community</span>
+    <span>Sign in to use the Submit Evidence form or join the community boards</span>
     <button class="signin-prompt-btn" onclick="if(typeof openAuthModal==='function')openAuthModal();_hideClaimSigninToast();">Sign In</button>
   </div>
 
 
   <!-- ═══════════════════════════════ FOOTER ════════════════ -->
-  <footer class="relative border-t border-white/5 py-10 md:py-14 px-4 overflow-hidden" style="background:linear-gradient(180deg,rgba(10,15,30,1) 0%,rgba(5,8,18,1) 100%);">
+  <!-- TAKE ACTION — a fixed home for the two panels that used to append
+       themselves after the footer (their old anchors, #your-ballot and
+       #voter-hub, left this page). impact-tracker.js and ballot-actions.js
+       adopt these nodes by id instead of creating their own. The "Contact your
+       rep" tile and menu rows link here. -->
+  <div id="pdx-take-action" class="max-w-5xl mx-auto px-4">
+    <!-- The civic-footprint card moved to /me (PersonalDex). #pdx-impact stays here,
+         hidden, because impact-tracker.js and ballot-actions.js adopt it by id. -->
+    <p class="pdx-fp-link"><a href="/me">📊 See your civic footprint →</a></p>
+    <section id="pdx-impact" class="pdx-impact" aria-label="Your personal impact"></section>
+    <section id="pdx-actions" aria-label="Take action on your ballot"></section>
+  </div>
+
+  <footer id="pdx-home-footer" class="relative border-t border-white/5 py-10 md:py-14 px-4 overflow-hidden" style="background:linear-gradient(180deg,rgba(10,15,30,1) 0%,rgba(5,8,18,1) 100%);">
     <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-crimson-600 via-white/80 to-blue-700"></div>
     <div class="absolute inset-0 pointer-events-none" style="opacity:0.03;">
       <div class="absolute top-12 left-[10%] text-5xl">&#9733;</div>
@@ -7675,26 +7943,27 @@ window.PDXLazy = (function () {
 
     <div class="relative max-w-6xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 mb-6">
-        <div class="md:col-span-4 text-center md:text-left">
+        <div class="md:col-span-4 text-center md:text-left pdx-ft-brand">
           <div class="flex items-center justify-center md:justify-start gap-2.5 mb-4">
             <img src="/assets/politidex-wordmark.png" alt="PolitiDex — Bound by Truth" width="720" height="393" loading="lazy" decoding="async" style="height:5.5rem;width:auto;max-width:100%;" />
             <sup class="font-display" style="font-size:0.75rem;opacity:0.7;align-self:flex-start;">™</sup>
           </div>
-          <p class="text-steel-400 text-sm max-w-xs leading-relaxed mx-auto md:mx-0">Neutral political accountability for all parties, all politicians, all promises.</p>
+          <p class="text-steel-400 text-sm max-w-xs leading-relaxed mx-auto md:mx-0">Neutral political accountability, built from official public records.</p>
           <p class="font-condensed text-xs tracking-widest uppercase mt-4" style="background:linear-gradient(90deg,#f5c842,#c0152a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Bound by Truth — no spin, no sides, just the record.</p>
           <div class="flex items-center justify-center md:justify-start gap-2 mt-4">
-            <span class="w-2 h-2 bg-green-400 rounded-full badge-live" style="box-shadow:0 0 6px rgba(74,222,128,0.4);"></span>
-            <span class="text-steel-500 text-xs font-condensed tracking-wider">Data updated live by community</span>
+            <span class="w-2 h-2 bg-green-400 rounded-full" style="box-shadow:0 0 6px rgba(74,222,128,0.4);"></span>
+            <span class="text-steel-500 text-xs font-condensed tracking-wider">Built from official public records, with sources you can open</span>
           </div>
         </div>
 
         <div class="md:col-span-8">
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 md:gap-5 text-sm font-condensed tracking-widest uppercase">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 md:gap-5 text-sm font-condensed tracking-widest uppercase pdx-ft-cols">
             <div>
               <div class="text-white font-700 mb-3 text-xs flex items-center gap-1.5"><span class="text-crimson-400">&#9670;</span> Platform</div>
               <div class="flex flex-col gap-2.5 text-steel-400">
                 <a href="#say-vs-do" class="hover:text-white transition-colors">Say vs. Do · Receipts</a>
-                <a href="/tracker" class="hover:text-white transition-colors">Promise Tracker</a>
+                <a href="/tracker" class="hover:text-white transition-colors">Politician Tracker</a>
+                <a href="/align" class="hover:text-white transition-colors pdx-align-entry">Alignment Tool</a>
                 <a href="/tracker#myteam-browse-panel" class="hover:text-white transition-colors">Browse Politicians</a>
                 <a href="/evidence#submit" class="hover:text-white transition-colors">Submit Evidence</a>
                 <a href="/mandate" class="hover:text-white transition-colors">People's Mandate</a>
@@ -7704,7 +7973,6 @@ window.PDXLazy = (function () {
               <div class="text-white font-700 mb-3 text-xs flex items-center gap-1.5"><span class="text-blue-400">&#9670;</span> Features</div>
               <div class="flex flex-col gap-2.5 text-steel-400">
                 <a href="/ballot" class="hover:text-white transition-colors">Voter Hub</a>
-                <a href="/ballot" class="hover:text-white transition-colors">Work Your Ballot</a>
                 <a href="/tracker" class="hover:text-white transition-colors">Compare Tool</a>
                 <a href="/money#wealth-leaderboard" class="hover:text-white transition-colors">Wealth Tracker</a>
                 <a href="/money" class="hover:text-white transition-colors">Follow the Money</a> <a href="/sunlight" data-pdx-sunlight-link class="hover:text-white transition-colors">Sunlight Governance</a>
@@ -7721,8 +7989,8 @@ window.PDXLazy = (function () {
                      reader who scrolled to the bottom looking for a way to give
                      does not end up on the People's Mandate instead. -->
                 <a href="/about#support-politidex" data-pdx-support class="hover:text-white transition-colors" style="color:#f2d38a;">Support PolitiDex</a>
-                <a href="#" class="hover:text-white transition-colors">Editorial Policy</a>
-                <a href="#" class="hover:text-white transition-colors">Contact</a>
+                <a href="/about#m-neutrality" class="hover:text-white transition-colors">Editorial Policy</a>
+                <a href="mailto:hello@politidex.fyi" data-pdx-legal-email class="hover:text-white transition-colors">Contact</a>
               </div>
             </div>
             <div>
@@ -7742,15 +8010,13 @@ window.PDXLazy = (function () {
 
       <div class="border-t border-white/5 pt-4 flex flex-col items-center gap-2.5">
         <div class="flex flex-wrap items-center justify-center gap-3 text-steel-400 text-xs font-condensed tracking-widest uppercase">
-          <a href="/ballot" class="hover:text-white transition-colors">Voter Hub</a>
-          <span class="text-steel-600">&#9733;</span>
           <a href="/ballot" class="hover:text-white transition-colors">Your Ballot</a>
           <span class="text-steel-600">&#9733;</span>
           <a href="/money" class="hover:text-white transition-colors">Follow the Money</a>
           <span class="text-steel-600">&#9733;</span>
           <a href="/money#dig-deeper" class="hover:text-white transition-colors">Dig Deeper</a>
           <span class="text-steel-600">&#9733;</span>
-          <a href="/mandate" class="hover:text-white transition-colors">People's Agenda</a>
+          <a href="/mandate" class="hover:text-white transition-colors">People's Mandate</a>
         </div>
         <p class="text-steel-500 text-xs font-condensed tracking-wider text-center">&copy; PolitiDex LLC 2026 &bull; All Rights Reserved &bull; Trademark Pending</p>
         <div class="flex items-center gap-3">
@@ -8177,7 +8443,6 @@ window.PDXLazy = (function () {
         <div class="cmp-guide-head"><span>🧭</span> How to read this comparison</div>
         <div class="cmp-guide-grid">
           <div class="cmp-guide-item"><span class="cmp-guide-ico">⚖️</span><span><strong>Word vs Action</strong> — does what they say match what they do? Each stated position is checked against their own roll-call votes. This is the one graded read on PolitiDex; everything else below feeds it.</span></div>
-          <div class="cmp-guide-item"><span class="cmp-guide-ico">🤝</span><span><strong>Pledge receipts</strong> — the promises counted <strong class="text-green-400">Kept</strong> or <strong class="text-red-400">Broken</strong>, as counts rather than a rate. Evidence for the read above, not a second score.</span></div>
           <div class="cmp-guide-item"><span class="cmp-guide-ico">🎯</span><span><strong>Your Alignment</strong> — how their record fits <em>your</em> values. Set your Support / Oppose / Mixed positions in <a href="/me" class="cmp-guide-link">🗂️ your file</a> to unlock it.</span></div>
           <div class="cmp-guide-item"><span class="cmp-guide-ico">🏛</span><span><strong>Where They Stand</strong> — their real, documented positions lined up issue by issue, with a ✓ Agree / ✗ Differ flag where two or more picks both have a stance.</span></div>
         </div>
@@ -8519,7 +8784,7 @@ window.PDXLazy = (function () {
           </li>
           <li class="flex items-center gap-2.5">
             <span class="flex-none w-5 h-5 rounded-full bg-crimson-600/25 border border-crimson-600/40 text-crimson-400 font-condensed font-700 text-[0.65rem] flex items-center justify-center">3</span>
-            <span class="text-steel-300 text-xs sm:text-sm font-body"><strong class="text-white">See their record</strong> — promises, votes and evidence behind each one</span>
+            <span class="text-steel-300 text-xs sm:text-sm font-body"><strong class="text-white">See their record</strong> — votes and evidence behind each one</span>
           </li>
         </ol>
         <p class="text-steel-400 text-[0.7rem] sm:text-xs font-body leading-snug mt-3">Your ballot is just the people you'd vote for — chosen by <strong class="text-steel-200">your values</strong> and the <strong class="text-steel-200">districts you live in</strong>, not by party. No rush — everything saves as you go.</p>
@@ -10292,10 +10557,10 @@ window.PDXLazy = (function () {
       return '<div class="ht-empty-card">' +
           '<div class="ht-empty-icon">📣</div>' +
           '<h3 class="ht-empty-title">Be the First Voice</h3>' +
-          '<p class="ht-empty-text">No claims are in the spotlight yet — this is where the community calls out promises kept and broken. Spot something? Submit the first claim and get the conversation started.</p>' +
+          '<p class="ht-empty-text">No claims are in the spotlight yet — this is where the community calls out claims. Spot something? Submit the first claim and get the conversation started.</p>' +
           '<button type="button" class="ht-empty-cta" onclick="(function(){var el=document.getElementById(\'submit\');if(el){el.scrollIntoView({behavior:\'smooth\',block:\'start\'});}})()">＋ Submit the First Claim</button>' +
           '<div class="ht-empty-steps">' +
-            '<span><b>1</b>Spot a promise</span>' +
+            '<span><b>1</b>Spot a claim</span>' +
             '<span class="ht-step-arrow">→</span>' +
             '<span><b>2</b>Add your evidence</span>' +
             '<span class="ht-step-arrow">→</span>' +
@@ -10718,7 +10983,8 @@ window.PDXLazy = (function () {
       var photo = r.photoUrl
         ? '<img loading="lazy" decoding="async" src="' + esc(r.photoUrl) + '" alt="' + esc(r.name) + '" onerror="this.style.display=\'none\';this.parentElement.innerHTML=\'<span class=&quot;pdx-ob-rep-fallback&quot;>' + (r.icon || '🏛') + '</span>\'">'
         : '<span class="pdx-ob-rep-fallback">' + (r.icon || '🏛') + '</span>';
-      var meta = [esc(r.office || r.seat), partyLabel(r.party)].filter(Boolean).join(' · ');
+      // No party label on a rep card (site rule); r.party stays in the data.
+      var meta = [esc(r.office || r.seat)].filter(Boolean).join(' · ');
       // The figure and its caption both come from _homePreview, which reads the
       // live all-time Direction Match through _pdxLedgerSlot — the same number and
       // the same fail-closed floor the profile uses. This card used to print
@@ -10942,8 +11208,8 @@ window.PDXLazy = (function () {
     }
 
     function _rfPartyTag(person) {
-      if (!person.party) return null;
-      return { cls: 'blue', label: person.party };
+      // No party tag on a race card (site rule); person.party stays in the data.
+      return null;
     }
 
     window.pdxRaceFocusShow = function (idx) {
@@ -11534,484 +11800,15 @@ window.PDXLazy = (function () {
     }
   </style>
 
-  <!-- ══════════════════════════════════════════════════════════════════════
-       BEST-MATCHES ALIGNMENT BOARD — cross-section "rank everyone by my values"
-       A single, reusable overlay that turns any browsing scope (your ballot,
-       2026 candidates, all politicians) into a ranked leaderboard of how well
-       each politician matches the issues the visitor cares about — with the
-       issue picker built right in, an honest "limited record" bucket for thin
-       2026 candidates (no fabricated scores), and one-tap "Add to team" on every
-       row. Reuses the live alignment engine on window (_calcAlignmentScore /
-       _calcAlignmentBreakdown / _alignIssues / _alignScoreColor) and the team
-       store (_pdxIsOnTeam / mypolToggle), so its numbers always agree with the
-       per-card and per-profile alignment shown elsewhere. Reachable from the FAB
-       and from a launcher in each browsing section, so values-based comparison no
-       longer requires opening one profile modal at a time. Dark patriotic palette,
-       purple/teal "match" accents inside a navy frame. -->
-  <style id="amb-styles">
-    #amb-overlay{position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;padding:max(0.75rem,env(safe-area-inset-top)) 0.75rem 0.75rem;background:rgba(3,7,18,0.86);backdrop-filter:blur(9px);opacity:0;transition:opacity 0.22s ease;overflow-y:auto;}
-    .amb-sheet{width:100%;max-width:760px;margin:auto;display:flex;flex-direction:column;max-height:94vh;border-radius:1.25rem;overflow:hidden;background:linear-gradient(160deg,#0d1530 0%,#0a0f24 50%,#150d22 100%);border:1px solid rgba(245,200,66,0.32);box-shadow:0 24px 70px rgba(0,0,0,0.6),0 0 50px rgba(139,92,246,0.16);}
-    .amb-head{position:relative;flex:none;padding:1rem 1.1rem 0.85rem;background:linear-gradient(135deg,rgba(76,29,149,0.4),rgba(10,15,30,0.5) 60%,rgba(13,148,136,0.18));border-bottom:1px solid rgba(255,255,255,0.07);}
-    .amb-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#c4b5fd;display:flex;align-items:center;gap:0.4rem;}
-    .amb-title{font-family:'Bebas Neue','Barlow Condensed',sans-serif;font-size:1.65rem;line-height:1.05;letter-spacing:0.02em;color:#fff;margin:0.15rem 0 0.1rem;}
-    .amb-tagline{font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;color:#9fb4d4;line-height:1.35;max-width:46ch;}
-    .amb-x{position:absolute;top:0.85rem;right:0.85rem;width:34px;height:34px;border-radius:0.6rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:#cbd9ec;cursor:pointer;font-size:1.05rem;line-height:1;}
-    .amb-x:hover{background:rgba(255,255,255,0.14);}
-    .amb-tabs{display:flex;gap:0.4rem;margin-top:0.8rem;flex-wrap:wrap;}
-    .amb-tab{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0.05rem;padding:0.5rem 0.55rem;border-radius:0.7rem;cursor:pointer;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);transition:all 0.18s ease;}
-    .amb-tab-ico{font-size:1rem;line-height:1;}
-    .amb-tab-lab{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.74rem;letter-spacing:0.02em;color:#cbd9ec;white-space:nowrap;}
-    .amb-tab-sub{font-family:'Barlow Condensed',sans-serif;font-size:0.56rem;letter-spacing:0.04em;text-transform:uppercase;color:#7596c0;white-space:nowrap;}
-    .amb-tab.on{background:linear-gradient(135deg,rgba(124,58,237,0.9),rgba(99,102,241,0.85));border-color:rgba(167,139,250,0.7);box-shadow:0 4px 16px rgba(139,92,246,0.3);}
-    .amb-tab.on .amb-tab-lab,.amb-tab.on .amb-tab-sub{color:#fff;}
-    .amb-body{flex:1 1 auto;overflow-y:auto;padding:0.9rem 1.1rem 0.4rem;-webkit-overflow-scrolling:touch;}
-    .amb-summary{background:rgba(139,92,246,0.07);border:1px solid rgba(139,92,246,0.22);border-radius:0.85rem;padding:0.7rem 0.8rem;margin-bottom:0.8rem;}
-    .amb-sum-row{display:flex;align-items:center;justify-content:space-between;gap:0.6rem;}
-    .amb-sum-t{font-family:'Barlow Condensed',sans-serif;font-size:0.86rem;color:#e9e0ff;}
-    .amb-sum-t b{color:#c4b5fd;}
-    .amb-adjbtn{flex:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.04em;text-transform:uppercase;color:#c4b5fd;background:rgba(139,92,246,0.16);border:1px solid rgba(139,92,246,0.4);border-radius:0.55rem;padding:0.35rem 0.7rem;cursor:pointer;white-space:nowrap;}
-    .amb-adjbtn:hover{background:rgba(139,92,246,0.28);}
-    .amb-selchips{display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.55rem;}
-    .amb-selchip{font-family:'Barlow Condensed',sans-serif;font-size:0.66rem;font-weight:600;color:#ddd6fe;background:rgba(139,92,246,0.18);border:1px solid rgba(139,92,246,0.4);border-radius:999px;padding:0.12rem 0.55rem;}
-    .amb-selmore{font-family:'Barlow Condensed',sans-serif;font-size:0.66rem;color:#a78bfa;align-self:center;}
-    .amb-picker{margin-top:0.7rem;}
-    .amb-search{display:flex;align-items:center;gap:0.4rem;background:rgba(10,15,30,0.7);border:1px solid rgba(255,255,255,0.12);border-radius:0.6rem;padding:0.4rem 0.6rem;}
-    .amb-search span{font-size:0.85rem;opacity:0.7;}
-    .amb-search input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:'Barlow',sans-serif;font-size:0.82rem;min-width:0;}
-    .amb-search button{background:none;border:none;color:#7596c0;cursor:pointer;font-size:0.8rem;padding:0 0.2rem;}
-    .amb-chips{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.6rem;}
-    .amb-chip{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.72rem;color:#cbd9ec;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.13);border-radius:999px;padding:0.25rem 0.62rem;cursor:pointer;display:inline-flex;align-items:center;gap:0.28rem;transition:all 0.15s ease;}
-    .amb-chip span{font-weight:800;color:#7596c0;}
-    .amb-chip:hover{border-color:rgba(167,139,250,0.6);color:#fff;}
-    .amb-chip.on{background:rgba(124,58,237,0.28);border-color:rgba(167,139,250,0.75);color:#fff;}
-    .amb-chip.on span{color:#a7f3d0;}
-    .amb-nochip{font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;color:#7596c0;}
-    .amb-pickhint{font-family:'Barlow Condensed',sans-serif;font-size:0.64rem;color:#7596c0;margin-top:0.5rem;line-height:1.4;}
-    .amb-resulthead{font-family:'Barlow Condensed',sans-serif;font-size:0.74rem;color:#9fb4d4;margin:0 0.15rem 0.6rem;letter-spacing:0.01em;}
-    .amb-resulthead b{color:#e9e0ff;}
-    .amb-rows{display:flex;flex-direction:column;gap:0.55rem;}
-    .amb-row{display:flex;align-items:flex-start;gap:0.7rem;padding:0.7rem 0.75rem;border-radius:0.9rem;background:linear-gradient(135deg,rgba(20,30,56,0.7),rgba(12,18,38,0.7));border:1px solid rgba(255,255,255,0.08);cursor:pointer;transition:border-color 0.15s ease,transform 0.12s ease;}
-    .amb-row:hover{border-color:rgba(167,139,250,0.45);transform:translateY(-1px);}
-    .amb-rank{flex:none;width:1.7rem;text-align:center;font-family:'Bebas Neue','Barlow Condensed',sans-serif;font-size:1.15rem;color:#f5c842;line-height:1.6;}
-    .amb-av{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;border:2px solid rgba(159,180,212,0.4);background:#0a0f1e;display:flex;align-items:center;justify-content:center;}
-    .amb-av img{width:100%;height:100%;object-fit:cover;}
-    .amb-av-ico{font-size:1.3rem;color:#9fb4d4;}
-    .amb-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:0.15rem;}
-    .amb-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1rem;color:#fff;line-height:1.1;}
-    .amb-subline{font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;color:#9fb4d4;line-height:1.2;}
-    .amb-badges{display:flex;flex-wrap:wrap;gap:0.25rem;margin-top:0.1rem;}
-    .amb-isswrap{display:flex;flex-wrap:wrap;gap:0.28rem;margin-top:0.28rem;}
-    .amb-iss{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:700;border:1px solid;border-radius:999px;padding:0.08rem 0.45rem;background:rgba(255,255,255,0.03);}
-    .amb-iss-clash{color:#fca5a5 !important;border-color:rgba(248,113,113,0.45) !important;}
-    .amb-matchline{font-family:'Barlow Condensed',sans-serif;font-size:0.66rem;color:#9fb4d4;margin-top:0.28rem;}
-    .amb-lim{font-family:'Barlow Condensed',sans-serif;font-size:0.66rem;color:#fcd9a6;margin-top:0.28rem;display:inline-block;}
-    .amb-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem;min-width:6.2rem;}
-    .amb-pct{font-family:'Bebas Neue','Barlow Condensed',sans-serif;font-size:1.85rem;line-height:0.9;letter-spacing:0.01em;text-shadow:0 0 14px currentColor;}
-    .amb-pct i{font-size:0.9rem;font-style:normal;}
-    .amb-na{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#5b6f8c;}
-    .amb-meter{width:6rem;height:6px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;}
-    .amb-meter>div{height:100%;border-radius:999px;}
-    .amb-add{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.66rem;letter-spacing:0.04em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#d97706,#f59e0b);border:none;border-radius:0.55rem;padding:0.4rem 0.65rem;cursor:pointer;white-space:nowrap;box-shadow:0 3px 12px rgba(245,158,11,0.3);}
-    .amb-add:hover{filter:brightness(1.08);}
-    .amb-add.on{background:rgba(34,197,94,0.16);color:#86efac;border:1px solid rgba(34,197,94,0.5);box-shadow:none;}
-    .amb-bd{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:0.04em;text-transform:uppercase;color:#93c5fd;}
-    .amb-unscored{margin-top:1rem;padding-top:0.8rem;border-top:1px dashed rgba(255,255,255,0.12);}
-    .amb-unscored-h{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.72rem;color:#fcd9a6;margin-bottom:0.5rem;letter-spacing:0.02em;}
-    .amb-unrow{display:flex;align-items:center;gap:0.55rem;width:100%;text-align:left;padding:0.45rem 0.55rem;border-radius:0.7rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);cursor:pointer;margin-bottom:0.35rem;}
-    .amb-unrow:hover{border-color:rgba(245,200,66,0.4);}
-    .amb-unrow .amb-av{width:34px;height:34px;}
-    .amb-unrow .amb-av-ico{font-size:1rem;}
-    .amb-unname{flex:1;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.84rem;color:#e2e8f5;}
-    .amb-unsee{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;text-transform:uppercase;letter-spacing:0.04em;color:#93c5fd;}
-    .amb-empty{text-align:center;padding:0.5rem 0.3rem 1rem;}
-    .amb-empty-ico{font-size:2rem;}
-    .amb-empty-t{font-family:'Bebas Neue','Barlow Condensed',sans-serif;font-size:1.3rem;color:#fff;margin:0.3rem 0 0.2rem;letter-spacing:0.01em;}
-    .amb-empty-s{font-family:'Barlow Condensed',sans-serif;font-size:0.82rem;color:#9fb4d4;line-height:1.4;max-width:42ch;margin:0 auto 0.5rem;}
-    .amb-empty .amb-picker{text-align:left;}
-    .amb-cta{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.74rem;letter-spacing:0.04em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#7c3aed,#6d28d9);border:none;border-radius:0.6rem;padding:0.55rem 1.1rem;cursor:pointer;box-shadow:0 4px 14px rgba(139,92,246,0.3);}
-    .amb-foot{flex:none;padding:0.7rem 1.1rem;background:rgba(8,12,26,0.7);border-top:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:space-between;gap:0.6rem;}
-    .amb-foot-note{font-family:'Barlow Condensed',sans-serif;font-size:0.66rem;color:#7596c0;line-height:1.3;flex:1;min-width:0;}
-    .amb-done{flex:none;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;color:#0a0f1e;background:linear-gradient(135deg,#f5c842,#f59e0b);border:none;border-radius:0.6rem;padding:0.55rem 1rem;cursor:pointer;}
-    .amb-unscored-sub{font-family:'Barlow Condensed',sans-serif;font-size:0.66rem;color:#7596c0;line-height:1.4;margin:-0.25rem 0 0.55rem;}
-    /* Top-match recommendation banner — the clear "best of these" call-to-action. */
-    .amb-hero{position:relative;margin:0 0 0.7rem;padding:0.85rem 0.85rem 0.7rem;border-radius:1rem;cursor:pointer;background:linear-gradient(135deg,rgba(245,200,66,0.12),rgba(20,30,56,0.7) 55%,rgba(124,58,237,0.16));border:1px solid rgba(245,200,66,0.4);transition:transform 0.12s ease,border-color 0.15s ease;}
-    .amb-hero:hover{transform:translateY(-1px);}
-    .amb-hero-tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:#fcd34d;margin-bottom:0.5rem;}
-    .amb-hero-row{display:flex;align-items:center;gap:0.7rem;}
-    .amb-hero .amb-av{width:52px;height:52px;border-width:2px;}
-    .amb-hero-main{flex:1 1 auto;min-width:0;}
-    .amb-hero-name{font-family:'Bebas Neue','Barlow Condensed',sans-serif;font-size:1.35rem;letter-spacing:0.01em;color:#fff;line-height:1.05;}
-    .amb-hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;color:#9fb4d4;line-height:1.2;margin-top:0.1rem;}
-    .amb-hero-pct{flex:none;font-family:'Bebas Neue','Barlow Condensed',sans-serif;font-size:2.3rem;line-height:0.85;letter-spacing:0.01em;text-shadow:0 0 16px currentColor;}
-    .amb-hero-pct i{font-size:1.05rem;font-style:normal;}
-    .amb-hero-actions{display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;margin-top:0.7rem;}
-    .amb-hero-add{flex:none;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.72rem;letter-spacing:0.04em;text-transform:uppercase;color:#0a0f1e;background:linear-gradient(135deg,#f5c842,#f59e0b);border:none;border-radius:0.6rem;padding:0.5rem 0.9rem;cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,0.32);}
-    .amb-hero-add:hover{filter:brightness(1.06);}
-    .amb-hero-add.on{background:rgba(34,197,94,0.16);color:#86efac;border:1px solid rgba(34,197,94,0.5);box-shadow:none;}
-    .amb-hero-bd{font-family:'Barlow Condensed',sans-serif;font-size:0.64rem;letter-spacing:0.03em;text-transform:uppercase;color:#93c5fd;}
-    /* Results filter row + match-tier dividers. */
-    .amb-controls{display:flex;flex-wrap:wrap;gap:0.4rem;margin:0 0.1rem 0.7rem;}
-    .amb-strongtoggle{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.03em;color:#cbd9ec;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.13);border-radius:999px;padding:0.32rem 0.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:0.3rem;transition:all 0.15s ease;}
-    .amb-strongtoggle b{color:#86efac;}
-    .amb-strongtoggle:hover{border-color:rgba(74,222,128,0.5);color:#fff;}
-    .amb-strongtoggle.on{background:rgba(34,197,94,0.16);border-color:rgba(34,197,94,0.6);color:#bbf7d0;}
-    .amb-tierhead{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin:0.85rem 0.15rem 0.45rem;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;}
-    .amb-tierhead b{font-family:'Bebas Neue','Barlow Condensed',sans-serif;font-weight:400;font-size:0.95rem;opacity:0.85;}
-    .amb-tier-strong{color:#86efac;}
-    .amb-tier-partial{color:#fcd34d;}
-    .amb-tier-weak{color:#fca5a5;}
-    .amb-nostrong{font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;color:#9fb4d4;line-height:1.45;text-align:center;padding:1.2rem 0.8rem;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.12);border-radius:0.85rem;}
-    .amb-nostrong button{font-family:inherit;font-weight:700;color:#c4b5fd;background:none;border:none;cursor:pointer;text-decoration:underline;padding:0;}
-    @media (max-width:560px){
-      .amb-title{font-size:1.4rem;}
-      .amb-right{min-width:5rem;}
-      .amb-pct{font-size:1.55rem;}
-      .amb-meter{width:4.6rem;}
-      .amb-tab-sub{display:none;}
-      .amb-add{font-size:0.6rem;padding:0.35rem 0.5rem;}
-      .amb-hero-name{font-size:1.2rem;}
-      .amb-hero-pct{font-size:1.95rem;}
-      .amb-hero-bd{display:none;}
-    }
-    @media (prefers-reduced-motion:reduce){#amb-overlay,.amb-row{transition:none;}}
-  </style>
-  <script>
-  (function(){
-    if (window.__ambInit) return; window.__ambInit = true;
-
-    function _e(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-    function D(pid){ try { return (typeof CMP_DATA!=='undefined' && CMP_DATA) ? CMP_DATA[pid] : null; } catch(e){ return null; } }
-    function IM(){ return window._alignIssueMap || {}; }
-    function ISS(){ return window._alignIssues || new Set(); }
-    function nIssues(){ var s=ISS(); return (s&&s.size)||0; }
-    function status(d){ return (typeof window._pdxOfficeStatus==='function') ? window._pdxOfficeStatus(d) : 'office'; }
-    function scoreOf(pid){ try { return (typeof window._calcAlignmentScore==='function') ? window._calcAlignmentScore(pid) : null; } catch(e){ return null; } }
-    function bdOf(pid){ try { return (typeof window._calcAlignmentBreakdown==='function') ? window._calcAlignmentBreakdown(pid) : null; } catch(e){ return null; } }
-    function col(s){ return (typeof window._alignScoreColor==='function') ? window._alignScoreColor(s) : (s>=70?'#4ade80':s>=50?'#f5c842':'#f87171'); }
-    function onTeam(pid){ return (typeof window._pdxIsOnTeam==='function') ? window._pdxIsOnTeam(pid) : false; }
-
-    var SCOPES = [
-      { key:'ballot',     label:'Your Ballot',     ico:'🗳️', sub:'On your ballot' },
-      { key:'candidates', label:'2026 Candidates', ico:'🚀', sub:'New names' },
-      { key:'all',        label:'All Politicians', ico:'🏛️', sub:'Everyone' }
-    ];
-    var _scope='ballot', _adjust=false, _q='', _strongOnly=false;
-    // When the board is launched from a specific browsing surface (the filtered
-    // All-Politicians list, or one office's field in the district tree), the
-    // caller hands us the exact set to rank. That becomes a "focused" tab so the
-    // board ranks precisely what the visitor was looking at — not the whole DB.
-    var _focus=null; // { pids:[], label:'', sub:'', ico:'' }
-
-    function scopePids(scope){
-      var out=[], seen={};
-      function add(p){ if(p && D(p) && !seen[p]){ seen[p]=1; out.push(p); } }
-      try {
-        if(scope==='__focus'){ ((_focus&&_focus.pids)||[]).forEach(add); }
-        else if(scope==='all'){ Object.keys(CMP_DATA).forEach(add); }
-        else if(scope==='candidates'){ Object.keys(CMP_DATA).forEach(function(p){ var d=D(p); if(d && status(d)==='candidate') add(p); }); }
-        else { // ballot — the location-personalised races (incumbents + challengers + statewide)
-          var kr=(typeof window.keyRacesRelevantData==='function')?window.keyRacesRelevantData():null;
-          if(kr){
-            Object.keys(kr.byRace||{}).forEach(function(k){ ((kr.byRace[k]&&kr.byRace[k].pids)||[]).forEach(add); });
-            Object.keys(kr.statewide||{}).forEach(function(k){ (kr.statewide[k]||[]).forEach(add); });
-          }
-        }
-      } catch(e){}
-      return out;
-    }
-
-    function party(p){ p=(p||'').toString().toUpperCase().charAt(0); if(p==='R') return {l:'Republican',c:'#f87171'}; if(p==='D') return {l:'Democrat',c:'#60a5fa'}; if(p==='I'||p==='L'||p==='G') return {l:'Independent',c:'#c4b5fd'}; return {l:'',c:'#9fb4d4'}; }
-
-    function avatar(pid,d,c,small){
-      var url=(typeof window._getPhotoUrl==='function')?window._getPhotoUrl(pid):'';
-      var ico=(d&&d.icon)||'🏛';
-      if(url){ return '<div class="amb-av" style="border-color:'+c+'66;"><img loading="lazy" decoding="async" src="'+_e(url)+'" alt="'+_e(d.name)+'" onerror="this.parentElement.classList.add(\'amb-av-ico\');this.parentElement.innerHTML=\''+ico+'\'"></div>'; }
-      return '<div class="amb-av amb-av-ico" style="border-color:'+c+'66;">'+ico+'</div>';
-    }
-
-    function badges(d){
-      var b='';
-      try {
-        if(typeof window._pdxStatusBadge==='function') b+=(window._pdxStatusBadge(d,{size:'sm'})||'');
-        if(typeof window._pdxDepthBadge==='function') b+=(window._pdxDepthBadge(d,{size:'sm'})||'');
-      } catch(e){}
-      return b;
-    }
-
-    function issChip(k,on){ var d=IM()[k]; if(!d) return ''; return '<button type="button" class="amb-chip'+(on?' on':'')+'" aria-pressed="'+(on?'true':'false')+'" onclick="ambToggleIssue(\''+k+'\')"><span>'+(on?'✓':'+')+'</span>'+_e(d.label)+'</button>'; }
-
-    function pickResultsHtml(){
-      var im=IM(), iss=ISS();
-      var q=(_q||'').trim().toLowerCase();
-      var list;
-      if(q){
-        list=Object.keys(im).filter(function(k){
-          var d=im[k]; if(!d) return false;
-          var hay=(d.label+' '+(d.keywords?d.keywords.join(' '):'')+' '+(d.chip||'')).toLowerCase();
-          return hay.indexOf(q)!==-1;
-        }).slice(0,40);
-      } else {
-        var sel=[]; iss.forEach(function(k){ if(im[k]) sel.push(k); });
-        var qp=(window._alignQuickPicks||[]).filter(function(k){ return im[k] && !iss.has(k); });
-        list=sel.concat(qp);
-      }
-      var chips=list.map(function(k){ return issChip(k, iss.has(k)); }).join('');
-      var total=Object.keys(im).length;
-      return '<div class="amb-chips">'+(chips||'<span class="amb-nochip">No issues match that search — try a broader word like taxes, climate, or guns.</span>')+'</div>'+
-        (q?'':'<div class="amb-pickhint">Popular issues shown — search to reach any of '+total+'+ positions. Tap to add or remove. Officeholders and 2026 candidates are both matched on their documented stances.</div>');
-    }
-
-    function pickerHtml(){
-      return '<div class="amb-picker">'+
-        '<div class="amb-search"><span>🔍</span><input id="amb-search" type="text" placeholder="Search issues — taxes, climate, guns, housing…" value="'+_e(_q)+'" oninput="ambSearch(this.value)" autocomplete="off" aria-label="Search alignment issues"><button type="button" onclick="ambSearch(\'\')" aria-label="Clear search">✕</button></div>'+
-        '<div id="amb-pick-results">'+pickResultsHtml()+'</div>'+
-      '</div>';
-    }
-
-    function summaryHtml(){
-      var n=nIssues(), iss=ISS(), im=IM();
-      var title=n
-        ? '<span class="amb-sum-t">Ranking by your <b>'+n+'</b> issue'+(n===1?'':'s')+'</span>'
-        : '<span class="amb-sum-t">Pick the issues you care about</span>';
-      var btn='<button type="button" class="amb-adjbtn" onclick="ambToggleAdjust()">'+(_adjust?'▲ Hide':(n?'⚙ Adjust':'＋ Pick'))+'</button>';
-      var chips='';
-      if(n){ var arr=[]; iss.forEach(function(k){ if(im[k]) arr.push(im[k].label); });
-        chips='<div class="amb-selchips">'+arr.slice(0,5).map(function(l){return '<span class="amb-selchip">'+_e(l)+'</span>';}).join('')+(arr.length>5?'<span class="amb-selmore">+'+(arr.length-5)+' more</span>':'')+'</div>'; }
-      return '<div class="amb-summary"><div class="amb-sum-row">'+title+btn+'</div>'+chips+(_adjust?pickerHtml():'')+'</div>';
-    }
-
-    function rowHtml(pid, rank){
-      var d=D(pid); if(!d) return '';
-      var s=scoreOf(pid), bd=bdOf(pid);
-      var c=col(s==null?0:s), pm=party(d.party);
-      var office=(d.office||'');
-      var topChips='', clash='', matchCount=0, total=0, directCount=0;
-      if(bd && bd.issues){
-        total=bd.issues.length;
-        var sorted=bd.issues.slice().sort(function(a,b){return b.score-a.score;});
-        sorted.forEach(function(it){ if(it.score>=60) matchCount++; if(it.direct) directCount++; });
-        topChips=sorted.slice(0,3).map(function(it){ var ic=col(it.score); return '<span class="amb-iss" style="border-color:'+ic+'55;color:'+ic+';">'+(it.direct?'📍 ':'')+_e(it.label)+' '+it.score+'%</span>'; }).join('');
-        var worst=sorted[sorted.length-1];
-        if(worst && worst.score<40 && total>1){ clash='<span class="amb-iss amb-iss-clash">⚠ differs on '+_e(worst.label)+'</span>'; }
-      }
-      var rankBadge = rank<=3 ? ['🥇','🥈','🥉'][rank-1] : '#'+rank;
-      var ot=onTeam(pid);
-      var teamBtn='<button type="button" class="amb-add'+(ot?' on':'')+'" onclick="event.stopPropagation();ambToggleTeam(\''+pid+'\')" aria-label="'+(ot?'Remove '+_e(d.name)+' from your ballot':'Add '+_e(d.name)+' to your ballot')+'">'+(ot?'✓ Your pick':'⭐ Add')+'</button>';
-      var bigNum=(s==null)?'<span class="amb-na">—</span>':'<span class="amb-pct" style="color:'+c+';">'+s+'<i>%</i></span>';
-      var meter=(s==null)?'':'<div class="amb-meter"><div style="width:'+s+'%;background:linear-gradient(90deg,'+c+'88,'+c+');"></div></div>';
-      var matchLine=(s==null)
-        ? '<span class="amb-lim">Limited record — tap to see stated positions</span>'
-        : '<span class="amb-matchline">Matches you on <b style="color:'+c+';">'+matchCount+'</b> of '+total+' issue'+(total===1?'':'s')+(directCount?' · <span style="color:#86efac;">'+directCount+' stated</span>':'')+'</span>';
-      return '<div class="amb-row" onclick="ambBreakdown(\''+pid+'\')">'+
-        '<div class="amb-rank">'+rankBadge+'</div>'+
-        avatar(pid,d,c)+
-        '<div class="amb-main">'+
-          '<div class="amb-name">'+_e(d.name)+'</div>'+
-          '<div class="amb-subline">'+(pm.l?'<span style="color:'+pm.c+';">'+pm.l+'</span>':'')+(office?(pm.l?' · ':'')+_e(office):'')+'</div>'+
-          (badges(d)?'<div class="amb-badges">'+badges(d)+'</div>':'')+
-          ((topChips||clash)?'<div class="amb-isswrap">'+topChips+clash+'</div>':'')+
-          matchLine+
-        '</div>'+
-        '<div class="amb-right">'+bigNum+meter+teamBtn+'<span class="amb-bd">Breakdown ›</span></div>'+
-      '</div>';
-    }
-
-    // Sort the ranked field into plain-language match tiers so a long list reads
-    // at a glance as "who actually fits me" rather than an undifferentiated column
-    // of numbers. Tiers use the score alone (same thresholds as every card), so
-    // they stay honest for thin 2026 records — anyone we can't score lands in the
-    // separate "limited record" bucket, never a tier.
-    var _TIERS=[
-      { key:'strong',  min:70, label:'Strong matches', ico:'🟢' },
-      { key:'partial', min:50, label:'Partial matches', ico:'🟡' },
-      { key:'weak',    min:0,  label:'Weaker matches',  ico:'🔴' }
-    ];
-    function tierOf(s){ return s>=70?'strong':(s>=50?'partial':'weak'); }
-
-    // The single best match, lifted out as a clear recommendation the visitor can
-    // act on in one tap — the most direct bridge from "compare" to "build my team".
-    function heroHtml(pid){
-      var d=D(pid); if(!d) return '';
-      var s=scoreOf(pid); var c=col(s==null?0:s); var ot=onTeam(pid);
-      var pm=party(d.party); var office=(d.office||'');
-      var sub=(pm.l?'<span style="color:'+pm.c+';">'+pm.l+'</span>':'')+(office?(pm.l?' · ':'')+_e(office):'');
-      var addBtn='<button type="button" class="amb-hero-add'+(ot?' on':'')+'" onclick="event.stopPropagation();ambToggleTeam(\''+pid+'\')" aria-label="'+(ot?'Remove '+_e(d.name)+' from your ballot':'Add '+_e(d.name)+' to your ballot')+'">'+(ot?'✓ Your pick':'⭐ Add to ballot')+'</button>';
-      var pct=(s==null)?'—':s+'<i>%</i>';
-      return '<div class="amb-hero" style="border-color:'+c+'66;box-shadow:0 0 24px '+c+'22, inset 0 1px 0 rgba(255,255,255,0.04);" onclick="ambBreakdown(\''+pid+'\')">'+
-          '<span class="amb-hero-tag">🏆 Your top match</span>'+
-          '<div class="amb-hero-row">'+
-            avatar(pid,d,c)+
-            '<div class="amb-hero-main"><div class="amb-hero-name">'+_e(d.name)+'</div>'+
-              (sub?'<div class="amb-hero-sub">'+sub+'</div>':'')+'</div>'+
-            '<div class="amb-hero-pct" style="color:'+c+';">'+pct+'</div>'+
-          '</div>'+
-          '<div class="amb-hero-actions">'+addBtn+'<span class="amb-hero-bd">See the issue-by-issue breakdown ›</span></div>'+
-        '</div>';
-    }
-
-    // Compact filter row above the results — lets the visitor cut a long field
-    // down to just the people who genuinely fit them. Only shown once there's a
-    // field big enough for the cut to matter.
-    function controlsHtml(scored){
-      if(scored.length<3) return '';
-      var strong=0; scored.forEach(function(o){ if(o.s>=70) strong++; });
-      return '<div class="amb-controls">'+
-        '<button type="button" class="amb-strongtoggle'+(_strongOnly?' on':'')+'" aria-pressed="'+(_strongOnly?'true':'false')+'" onclick="ambToggleStrong()">'+
-          '<span aria-hidden="true">'+(_strongOnly?'✓':'🟢')+'</span> Strong matches only'+(strong?' <b>'+strong+'</b>':'')+
-        '</button>'+
-      '</div>';
-    }
-
-    function renderBody(){
-      var host=document.getElementById('amb-body'); if(!host) return;
-      var n=nIssues();
-      if(n===0){
-        host.innerHTML='<div class="amb-summary"><div class="amb-sum-row"><span class="amb-sum-t">Pick the issues you care about</span></div></div>'+
-          '<div class="amb-empty"><div class="amb-empty-ico">🎯</div>'+
-            '<div class="amb-empty-t">Compare everyone by what <i>you</i> believe</div>'+
-            '<div class="amb-empty-s">Pick a few issues and we’ll rank these politicians by how well their record matches yours — then add your best matches to your ballot. No party labels.</div>'+
-            pickerHtml()+
-          '</div>';
-        return;
-      }
-      var pids=scopePids(_scope);
-      if(_scope==='__focus' && pids.length===0){
-        host.innerHTML=summaryHtml()+'<div class="amb-empty"><div class="amb-empty-ico">🔍</div>'+
-          '<div class="amb-empty-t">Nothing to rank in this view</div>'+
-          '<div class="amb-empty-s">This group is empty right now. See how everyone matches you instead:</div>'+
-          '<button type="button" class="amb-cta" onclick="ambSetScope(\'all\')">Rank all politicians →</button></div>';
-        return;
-      }
-      if(_scope==='ballot' && pids.length===0){
-        host.innerHTML=summaryHtml()+'<div class="amb-empty"><div class="amb-empty-ico">📍</div>'+
-          '<div class="amb-empty-t">Set your location to rank your ballot</div>'+
-          '<div class="amb-empty-s">Choose your area in “Relevant to Me” and we’ll rank the exact races on your ballot. Meanwhile, see how everyone matches you:</div>'+
-          '<button type="button" class="amb-cta" onclick="ambSetScope(\'all\')">Rank all politicians →</button></div>';
-        return;
-      }
-      var scored=[], unscored=[];
-      pids.forEach(function(p){ var s=scoreOf(p); if(s==null) unscored.push(p); else scored.push({p:p,s:s}); });
-      scored.sort(function(a,b){ return b.s-a.s; });
-      var rankOf={}; scored.forEach(function(o,i){ rankOf[o.p]=i+1; });
-      var _focusTag=(_scope==='__focus' && _focus && _focus.label) ? ' from <b style="color:#c4b5fd;">'+_e(_focus.label)+'</b>' : '';
-      var head='<div class="amb-resulthead">Showing <b>'+scored.length+'</b> of '+pids.length+_focusTag+' ranked by your <b>'+n+' issue'+(n===1?'':'s')+'</b> · best match first</div>';
-
-      // A clear, one-tap recommendation up top — but only when there's a field to
-      // rank, so it reads as "the best of these" rather than a lone profile.
-      var hero=(scored.length>=2)?heroHtml(scored[0].p):'';
-      var controls=controlsHtml(scored);
-
-      // Group the scored field into match tiers (optionally narrowed to strong
-      // matches) so the list scans as decisions, not a wall of percentages.
-      var shown=_strongOnly ? scored.filter(function(o){ return o.s>=70; }) : scored;
-      var rowsHtml='';
-      if(_strongOnly && !shown.length){
-        rowsHtml='<div class="amb-nostrong">No strong matches (70%+) in this group yet — the closest fits are still worth a look. '+
-          '<button type="button" onclick="ambToggleStrong()">Show all matches</button></div>';
-      } else {
-        _TIERS.forEach(function(t){
-          var arr=shown.filter(function(o){ return tierOf(o.s)===t.key; });
-          if(!arr.length) return;
-          rowsHtml+='<div class="amb-tierhead amb-tier-'+t.key+'"><span>'+t.ico+' '+t.label+'</span><b>'+arr.length+'</b></div>'+
-            '<div class="amb-rows">'+arr.map(function(o){ return rowHtml(o.p, rankOf[o.p]); }).join('')+'</div>';
-        });
-      }
-
-      var uns='';
-      if(unscored.length){
-        uns='<div class="amb-unscored"><div class="amb-unscored-h">🌱 '+unscored.length+' candidate'+(unscored.length===1?'':'s')+' with a limited record on your issues — no score invented</div>'+
-          '<div class="amb-unscored-sub">Many 2026 challengers haven’t built a documented record yet. Open one to read whatever positions they’ve stated.</div>'+
-          unscored.map(function(p){ var d=D(p); return '<button type="button" class="amb-unrow" onclick="ambBreakdown(\''+p+'\')">'+avatar(p,d,'#9fb4d4')+'<span class="amb-unname">'+_e(d.name)+'</span><span class="amb-unsee">See positions ›</span></button>'; }).join('')+'</div>';
-      }
-      host.innerHTML=summaryHtml()+head+hero+controls+rowsHtml+uns;
-    }
-
-    function renderTabs(){
-      var host=document.getElementById('amb-tabs'); if(!host) return;
-      var tabs=SCOPES.slice();
-      if(_focus){ tabs=[{ key:'__focus', label:(_focus.label||'These picks'), ico:(_focus.ico||'🎯'), sub:(_focus.sub||'What you’re browsing') }].concat(tabs); }
-      host.innerHTML=tabs.map(function(sc){
-        return '<button type="button" class="amb-tab'+(sc.key===_scope?' on':'')+'" onclick="ambSetScope(\''+sc.key+'\')">'+
-          '<span class="amb-tab-ico">'+sc.ico+'</span><span class="amb-tab-lab">'+_e(sc.label)+'</span><span class="amb-tab-sub">'+_e(sc.sub)+'</span></button>';
-      }).join('');
-    }
-
-    function ensureShell(){
-      if(document.getElementById('amb-overlay')) return;
-      var ov=document.createElement('div');
-      ov.id='amb-overlay';
-      ov.setAttribute('role','dialog');
-      ov.setAttribute('aria-modal','true');
-      ov.setAttribute('aria-label','Best matches — rank politicians by your values');
-      ov.innerHTML=
-        '<div class="amb-sheet" role="document">'+
-          '<div class="amb-head">'+
-            '<div class="amb-eyebrow">🏆 Values Match</div>'+
-            '<h2 class="amb-title">Your Best Matches</h2>'+
-            '<p class="amb-tagline">Rank these politicians by how their record lines up with the issues <em>you</em> care about — then add your top fits to your ballot.</p>'+
-            '<button type="button" class="amb-x" onclick="closeAlignBoard()" aria-label="Close">✕</button>'+
-            '<div class="amb-tabs" id="amb-tabs"></div>'+
-          '</div>'+
-          '<div class="amb-body" id="amb-body"></div>'+
-          '<div class="amb-foot">'+
-            '<span class="amb-foot-note">Your picks save to <b style="color:#cbd9ec;">your ballot</b> and your match shows on every card.</span>'+
-            '<button type="button" class="amb-done" onclick="ambDone()">Done</button>'+
-          '</div>'+
-        '</div>';
-      ov.addEventListener('click', function(e){ if(e.target===ov) closeAlignBoard(); });
-      document.body.appendChild(ov);
-      document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ var o=document.getElementById('amb-overlay'); if(o && o.style.display==='flex') closeAlignBoard(); } });
-    }
-
-    window.openAlignBoard=function(scope, ctx){
-      ensureShell();
-      // A focused launch hands us the exact set being browsed — rank just those,
-      // but keep the standard tabs so the visitor can widen to ballot/all.
-      if(ctx && ctx.pids && ctx.pids.length){
-        _focus={ pids:ctx.pids.slice(), label:(ctx.label||'These picks'), sub:(ctx.sub||''), ico:(ctx.ico||'🎯') };
-        _scope='__focus';
-      } else {
-        _focus=null;
-        var ballotHas=scopePids('ballot').length>0;
-        _scope=scope || (ballotHas?'ballot':'all');
-        if(_scope==='ballot' && !ballotHas && scope!=='ballot') _scope='all';
-      }
-      _adjust=(nIssues()===0);
-      _q='';
-      _strongOnly=false;
-      renderTabs();
-      renderBody();
-      var ov=document.getElementById('amb-overlay');
-      ov.style.display='flex';
-      document.body.style.overflow='hidden';
-      requestAnimationFrame(function(){ ov.style.opacity='1'; });
-    };
-
-    window.closeAlignBoard=function(){
-      var ov=document.getElementById('amb-overlay'); if(!ov) return;
-      ov.style.opacity='0';
-      setTimeout(function(){
-        ov.style.display='none';
-        var others=['modal-overlay','compare-overlay','auth-overlay','kr-align-overlay','kr-spot-overlay'];
-        var any=others.some(function(id){var el=document.getElementById(id); return el&&el.style.display&&el.style.display!=='none';});
-        if(!any) document.body.style.overflow='';
-      },200);
-    };
-
-    window.ambSetScope=function(scope){ _scope=scope; renderTabs(); renderBody(); var b=document.getElementById('amb-body'); if(b) b.scrollTop=0; };
-    window.ambToggleStrong=function(){ _strongOnly=!_strongOnly; renderBody(); };
-    window.ambToggleAdjust=function(){ _adjust=!_adjust; renderBody(); };
-    window.ambToggleIssue=function(k){ if(typeof window.alignToggleIssue==='function') window.alignToggleIssue(k); _adjust=true; renderBody(); };
-    window.ambSearch=function(v){ _q=v; var r=document.getElementById('amb-pick-results'); if(r){ r.innerHTML=pickResultsHtml(); } else { renderBody(); } };
-    window.ambToggleTeam=function(pid){ if(typeof window.mypolToggle==='function') window.mypolToggle(pid); renderBody(); };
-    window.ambBreakdown=function(pid){ if(typeof window.keyRacesAlignQuickView==='function') window.keyRacesAlignQuickView(pid); };
-    window.ambDone=function(){ closeAlignBoard(); };
-
-    // Keep an open board in sync if issues change from any surface (e.g. a chip
-    // toggled elsewhere). Cheap no-op while the board is closed.
-    window._ambSync=function(){ var o=document.getElementById('amb-overlay'); if(o && o.style.display==='flex') renderBody(); };
-  })();
-  </script>
+  <!-- ══ BEST-MATCHES ALIGNMENT BOARD — NOW A SHARED FILE ════════════════
+       The "rank everyone by my values" overlay used to be written out here, so
+       only this document had it and /tracker's "Rank these politicians by my
+       values" button did nothing. It is align-board.css + align-board.js now,
+       loaded by /, /tracker and /align alike. Same engine reads
+       (_calcAlignmentScore / _calcAlignmentBreakdown / _alignIssues), same team
+       store; no party labels; a pick made in it writes My Stances. -->
+  <link rel="stylesheet" href="/align-board.css" />
+  <script src="/align-board.js"></script>
 
   <!-- ══ THE LOCATION SURFACES ON THIS PAGE — WHAT THE MAP LEFT BEHIND ════════
        THIS IS WHAT DID NOT MOVE, and it did not move because it was never the
@@ -12871,6 +12668,10 @@ window.PDXLazy = (function () {
       try { if (typeof window.closeModal === 'function') window.closeModal(); } catch (e) {}
       try { if (typeof window.homeCompareClose === 'function') window.homeCompareClose(); } catch (e) {}
       var sec = document.getElementById('agenda');
+      // The Mandate lives at /mandate now; with no #agenda on this page, go to
+      // the first matching reform there (or the Mandate itself) instead of no-op.
+      if (!sec) { var _pdxIt = []; try { _pdxIt = window._pdxMandateForIssue(issueKey) || []; } catch (e) {}
+        location.assign(_pdxIt.length ? '/mandate#reform-' + String(_pdxIt[0].agendaId).replace(/^agenda-/, '') : '/mandate'); return; }
       if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () {
         var items = window._pdxMandateForIssue(issueKey);
@@ -12955,6 +12756,7 @@ window.PDXLazy = (function () {
       try { if (typeof window.closeMediumModal === 'function') window.closeMediumModal(); } catch (e) {}
       try { if (typeof window.homeCompareClose === 'function') window.homeCompareClose(); } catch (e) {}
       var sec = document.getElementById('agenda');
+      if (!sec) { location.assign('/mandate#reform-' + String(agendaId).replace(/^agenda-/, '')); return; }
       if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () {
         var card = document.querySelector('.agenda-card[data-agenda-id="' + agendaId + '"]');

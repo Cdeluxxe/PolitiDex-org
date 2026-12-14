@@ -295,7 +295,7 @@ ok(off.t.issues.filter((i) => i.id >= 100).every((i) => i.reviewStatus === "prop
 
 section("8. wiring");
 const cron = read("netlify/functions/vr-mapping-catchup-cron.mts");
-ok(/schedule:\s*"12,27,42,57 \* \* \* \*"/.test(cron), "catch-up cron runs every 15 min, before each derive tick");
+ok(/schedule:\s*"28,58 \* \* \* \*"/.test(cron), "catch-up cron runs at :28/:58, 5 min after vote-actions (:23) and 3 min before each derive tick (:31/:01)");
 ok(!/CONGRESS_GOV_API_KEY/.test(cron.replace(/\/\/.*$/gm, "")), "catch-up needs no API key");
 for (const f of ["netlify/lib/vr-derive.ts", "netlify/lib/vr-derive-db.ts", "netlify/functions/vr-derive-cron.mts"]) {
   const s = read(f).replace(/\/\/.*$/gm, "");

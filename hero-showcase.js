@@ -1,6 +1,4 @@
-// ─────────────────────────────────────────────────────────────────────────────
 // 🎴 Homepage record card — the shareable summary, in the hero
-// ─────────────────────────────────────────────────────────────────────────────
 // Paints a politician summary card into #hero-showcase: photo, the one ⚖️ Word vs
 // Action read, coverage, the backed-up/mixed/contradicted breakdown, proof in both
 // directions, branding — rotating through the best-covered profiles. Replaced a
@@ -31,7 +29,6 @@
 // the body and "Full record →" open the profile and jump to its record section; an
 // issue chip opens that issue's dossier at #record=<pid>~<issue>. Both addresses
 // are the app's own, not invented here.
-// ─────────────────────────────────────────────────────────────────────────────
 (function () {
   'use strict';
 
@@ -63,7 +60,7 @@
   // dot to the rail and nothing to the argument.
   var WARM_MAX = 8;
   var SHOW_MAX = 6;
-  var AUTO_MS = 9000;
+  var AUTO_MS = 18000;
 
   var warmSet = pool.slice(0, WARM_MAX);
 
@@ -84,6 +81,7 @@
   // "Has this member's record lane finished asking?" Owned by consistency.js, which
   // runs the fetch; absent means nothing is being waited on.
   function recordSettled(pid) {
+    if (answered[pid]) return true;
     try {
       var CS = window.PDXConsistency;
       if (!CS || typeof CS.recordSettled !== 'function') return true;
@@ -111,6 +109,30 @@
     for (var n = 0, i = 0; i < warmSet.length; i++) if (warmSet[i].state === st) n++;
     return n;
   }
+  // Cards that can be shown: a publishable read, or stated positions with no
+  // formal record to test them yet.
+  function filled() { return countState('publishable') + countState('stated'); }
+  function stalled() {
+    for (var n = 0, i = 0; i < warmSet.length; i++) {
+      if (warmSet[i].state === 'held' || (warmSet[i].failed && warmSet[i].state === 'unknown')) n++;
+    }
+    return n;
+  }
+  // Same memoised request the warm waits on, so no second fetch. Its arrival means
+  // the lane finished asking (an empty answer too); a failed request does not.
+  var answered = {};
+  function watch(pid) {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (!VR || typeof VR.fetchMember !== 'function') return;
+      VR.fetchMember(pid, { pageSize: 100 }).then(function (d) {
+        var c = byPid(warmSet, pid);
+        if (!c) return;
+        if (d) { answered[pid] = true; settleOne(pid); }
+        else { c.failed = true; askNext(); draw(); }
+      }, function () {});
+    } catch (e) {}
+  }
   function hasUnasked() {
     for (var i = 0; i < pool.length; i++) {
       if (!inWarm(pool[i]) && pool[i].state === 'unknown') return true;
@@ -119,8 +141,9 @@
   }
   function askNext() {
     var i, c, pc;
-    if (countState('publishable') >= SHOW_MAX) return;
-    while (warmSet.length - countState('ruled-out') < WARM_MAX) {
+    if (filled() >= SHOW_MAX) return;
+    // A stalled or failed ask frees its slot: refill it, or the rail ends short.
+    while (warmSet.length - countState('ruled-out') - stalled() < WARM_MAX) {
       c = null;
       for (i = 0; i < pool.length; i++) {
         if (!inWarm(pool[i]) && pool[i].state === 'unknown') { c = pool[i]; break; }
@@ -129,17 +152,18 @@
       warmSet.push(c);
       if (started) {
         try { pc = PC(); if (pc && typeof pc.warm === 'function') pc.warm(c.pid); } catch (e) {}
+        watch(c.pid);
       }
     }
   }
   function retireUnasked(final) {
-    if (!final && countState('publishable') < SHOW_MAX && hasUnasked()) return;
+    if (!final && filled() < SHOW_MAX && hasUnasked()) return;
     pool.forEach(function (c) {
       if (!inWarm(c) && c.state === 'unknown') c.state = 'ruled-out';
     });
   }
   function visible() {
-    return pool.filter(function (c) { return c.state !== 'ruled-out' && inWarm(c); }).slice(0, SHOW_MAX);
+    return pool.filter(function (c) { return c.state !== 'ruled-out' && c.state !== 'held' && inWarm(c); }).slice(0, SHOW_MAX);
   }
 
   // Cached per pid, dropped whenever a record warms — the only thing that can
@@ -168,7 +192,7 @@
     return d;
   }
 
-  // ── THE FIGURE, FROM THE ONE OWNER OF IT ───────────────────────────────────
+  // ── THE FIGURE, FROM THE ONE OWNER OF IT ──
   // Composing the ⚖️ pair here painted Mike Lee at 88% over five tested and then
   // settled to 72% over fifteen: the publication floor clears while the roll-call
   // record is still landing. figure() is the object the letterhead chip and the
@@ -199,7 +223,7 @@
     delete figCache[pid];
   }
 
-  // ── CARD · PDXProfileCard's output, in HTML instead of on a canvas ──────────
+  // ── CARD · PDXProfileCard's output, in HTML instead of on a canvas ──
 
   // Through the same-origin proxy at the displayed size, so the hero never
   // downloads a 1000px headshot to paint it at 72px. A missing address is not a
@@ -312,13 +336,13 @@
       '</div>';
   }
 
-  // ── THE FORMAL RECORD, IN ITS OWN LANE'S WORDS · THE CARD'S LEAD ───────────
+  // ── THE FORMAL RECORD, IN ITS OWN LANE'S WORDS · THE CARD'S LEAD ──
   // Headed and worded by the lane doing the testing: roll calls for a member,
   // signed and ordered instruments for a president. Neither can print the other's
   // nouns because neither is composed here — PDXProfileCard.read() hands over
   // `formal`, which IS the profile's own recordStandout / execRecordSummary pick,
   // under the profile's own floors. Empty exactly when the profile's strip is.
-  // ── THE ROW'S ISSUE COLOUR, FROM THE ONE PLACE THAT OWNS THEM ─────────────
+  // ── THE ROW'S ISSUE COLOUR, FROM THE ONE PLACE THAT OWNS THEM ──
   // The same ` data-ic="on" style="…"` fragment the profile brief's pattern rows
   // and the topic tree carry for the same key, out of PDXIssueColors.skin() rather
   // than retyped here: that shared helper is why a card row and a tree row for one
@@ -333,7 +357,7 @@
     } catch (e) { return ''; }
   }
 
-  // ── THE 🏛 RECORD BADGE ────────────────────────────────────────────────────
+  // ── THE 🏛 RECORD BADGE ──
   // Every word, every count and both colours arrive on `x.badge`, composed by
   // PDXProfileCard out of the engine's published tier and recordPattern.paint().
   // This decides nothing: it is markup for a badge the person file already prints in
@@ -350,6 +374,7 @@
       '</span>';
   }
 
+  function rc(m, a) { var p = PC(); return p && p.rc ? p.rc(m, a) : a[4]; }
   function formalHtml(d) {
     var f = d && d.formal;
     if (!f) return '';
@@ -363,10 +388,7 @@
       // Issue-scoped chip, issue-scoped door — see openIssue().
       return '<button type="button" class="pdx-hs-fm-chip" data-pid="' + esc(d.pid) + '" ' +
           'data-iss="' + esc(x.key) + '"' + icAttr(x.key) + ' aria-label="' + esc(say) + '">' +
-          '<span class="pdx-hs-fm-iss">' + esc(x.label) + '</span>' +
-          '<span class="pdx-hs-fm-v">' + esc(x.word) + '</span>' +
-          (x.depth ? '<span class="pdx-hs-fm-d">' + esc(x.depth) + '</span>' : '') +
-          badgeHtml(b) +
+          rc('row', [d.pid, x, f.lane, badgeHtml(b), esc(x.label)]) +
         '</button>';
     }).join('');
     var inv = (f.inventory || []).join(' · ');
@@ -463,10 +485,8 @@
           '<h2 class="pdx-hs-name">' + nameHtml(c, d) + '</h2>' +
           '<p class="pdx-hs-office">' + esc((d && d.office) || c.office) + '</p>' +
         '</div>' +
-        (party
-          ? '<span class="pdx-hs-party" style="--p:' + esc(party.color) + '">' +
-              esc(String(party.label || '').charAt(0)) + '</span>'
-          : '') +
+        // No party letter on the card (site rule); party stays in the data.
+        '' +
       '</div>';
   }
 
@@ -484,6 +504,46 @@
       '<p class="pdx-hs-cov pdx-hs-cov-wait">Reading their formal record to test what they have said.</p>';
   }
 
+  // ── STATED POSITIONS, NO FORMAL RECORD YET ──
+  // Stated positions but no votes still gets a card: it shows who they are and
+  // what they stand for. ⚖️ Word vs Action says "Not tested yet". No score.
+  var STATED_MAX = 6;
+  function statedPositions(d) {
+    var out = [], seen = {};
+    (((d && d._r) || {}).items || []).forEach(function (it) {
+      var label = String((it && it.label) || '').trim();
+      if (!label || seen[label.toLowerCase()]) return;
+      seen[label.toLowerCase()] = 1;
+      out.push({ label: label, key: it.issueKey || '' });
+    });
+    return out;
+  }
+  function statedCard(c, d) {
+    var all = statedPositions(d);
+    var shown = all.slice(0, STATED_MAX);
+    var ico = function (k) {
+      try { var m = /^\S+/.exec(String(window.ISSUE_MAP[k].label)); return m && !/^\w/.test(m[0]) ? m[0] + ' ' : ''; } catch (e) { return ''; }
+    };
+    var chips = shown.map(function (x) {
+      return '<span class="pdx-hs-fm-chip"' + icAttr(x.key) + '>' +
+        rc('row', [d.pid, x, 1, '', ico(x.key) + esc(x.label)]) + '</span>';
+    }).join('');
+    var more = all.length - shown.length;
+    return '<div class="pdx-hs-stated">' + headHtml(c, d) +
+      (chips
+        ? '<div class="pdx-hs-fm"><p class="pdx-hs-fm-h"><span aria-hidden="true">🧭</span><span class="pdx-hs-fm-t">Stated positions</span>' +
+            '<span class="pdx-hs-fm-n">' + all.length + ' on file</span></p>' +
+            '<div class="pdx-hs-fm-row">' + chips + '</div>' +
+            (more > 0 ? '<p class="pdx-hs-fm-inv">+' + more + ' more on their profile</p>' : '') +
+          '</div>'
+        : '') +
+      // The engine's own signal block, handed a plain "not tested" verdict and no
+      // figure, so no percentage and no breakdown can print.
+      signalHtml({ verdict: { ico: '\u2014', label: 'Not tested yet' },
+        signal: 'No voting record on file yet, so nothing they have said can be checked against a vote.' }, null) +
+      '</div>';
+  }
+
   // THE FORMAL RECORD LEADS, as it does on every other surface in the app: the
   // strip, the named acts that prove it, then ⚖️ Word vs Action as the secondary
   // check on all of it, then the coverage the whole card rests on. Reversed — as
@@ -497,7 +557,7 @@
            signalHtml(d, fig) + coverageHtml(d, fig);
   }
 
-  // ── FRAME · chrome that does not change between slides ─────────────────────
+  // ── FRAME · chrome that does not change between slides ──
   function talkedHtml(c) {
     var src = window.PDX_HERO_ATTENTION;
     return (c && c.attention && src && src.label)
@@ -557,7 +617,7 @@
     return out;
   }
 
-  // ── PAINT ──────────────────────────────────────────────────────────────────
+  // ── PAINT ──
   var rafPending = false;
   function draw() {
     if (rafPending) return;
@@ -580,8 +640,8 @@
       if (idx >= list.length) idx = 0;
       if (idx < 0) idx = list.length - 1;
       c = list[idx];
-      d = (c.state === 'publishable') ? liveRead(c.pid) : null;
-      if (d || c.state !== 'publishable') break;
+      d = (c.state === 'publishable' || c.state === 'stated') ? liveRead(c.pid) : null;
+      if (d || (c.state !== 'publishable' && c.state !== 'stated')) break;
       holdPlace(function () { c.state = 'ruled-out'; });
       c = null;
       list = visible();
@@ -594,7 +654,7 @@
       stopAuto();
       return;
     }
-    host.innerHTML = frame(c, d ? fullCard(c, d) : pendingCard(c), idx + 1, list.length);
+    host.innerHTML = frame(c, !d ? pendingCard(c) : (c.state === 'stated' ? statedCard(c, d) : fullCard(c, d)), idx + 1, list.length);
     host.hidden = false;
 
     // Rotating swaps the whole card and a screen-reader user otherwise hears
@@ -606,7 +666,7 @@
     try { host.setAttribute('aria-live', 'polite'); } catch (e) {}
   }
 
-  // ── ROTATION ───────────────────────────────────────────────────────────────
+  // ── ROTATION ──
   function go(n) {
     var list = visible();
     if (!list.length) return;
@@ -631,7 +691,7 @@
     // half-warmed set shows loaded and unloaded cards in turn. The sweep that
     // publishes a card calls startAuto() again.
     for (var i = 0; i < list.length; i++) {
-      if (list[i].state !== 'publishable') return;
+      if (list[i].state !== 'publishable' && list[i].state !== 'stated') return;
     }
     autoTimer = setInterval(function () {
       if (paused || document.hidden) return;
@@ -648,7 +708,7 @@
   host.addEventListener('focusout', function () { if (!paused) startAuto(); });
   host.addEventListener('touchstart', pause, { passive: true });
 
-  // ── LANDING · a card about the record opens on the record ──────────────────
+  // ── LANDING · a card about the record opens on the record ──
   // showProfile() lands at the top of the profile, which is the bio: a reader who
   // tapped a Direction Match figure arrives two screens above the thing that
   // produced it, and a card that agrees with the profile still reads as a different
@@ -679,7 +739,7 @@
     location.hash = '#compare-hub';
   }
 
-  // ── AN ISSUE CHIP GOES TO THE DOSSIER'S DOCUMENT ──────────────────────────
+  // ── AN ISSUE CHIP GOES TO THE DOSSIER'S DOCUMENT ──
   // This wrote `#record=<pid>~<issue>` into location.hash, which receipt-cards.js
   // painted as a sheet over the front page: no navigation, no history entry, '/'
   // still in the bar, and a Back that left the site instead of the card. The
@@ -777,7 +837,7 @@
     }, { passive: true });
   })();
 
-  // ── ENGINE PHASE · warm, read, rule out ────────────────────────────────────
+  // ── ENGINE PHASE · warm, read, rule out ──
 
   var engineStart = 0;
   // How long a candidate is given to start looking before silence counts against
@@ -794,6 +854,8 @@
   // EVERY candidate looks empty — ruling out there would hide the hero one tick
   // before the data arrived. Hence allowRuleOut, set only once the grace period has
   // elapsed: until then a candidate can be promoted but never eliminated.
+  function statedWord(b) { return !!(b && b.coverage && b.coverage.word > 0); }
+
   function settle(c, allowRuleOut, final) {
     // Already answered. brief() is a full PDXWordAction.read(), and a candidate
     // that cleared the publishing floor cannot be argued back below it by a later
@@ -818,7 +880,11 @@
     // ends with no rows, yet brief() keeps saying `warming`, which the rule below
     // held on "Loading the record…" until the 20s sweep. Reversible: a later
     // arrival re-runs settle().
-    if (b && recordSettled(c.pid) && recordHasNoRows(c.pid)) { c.state = 'ruled-out'; return; }
+    if (b && recordSettled(c.pid) && recordHasNoRows(c.pid)) {
+      // Stated positions but no formal record: still a card, shown as not tested yet.
+      c.state = statedWord(b) ? 'stated' : 'ruled-out';
+      return;
+    }
     if (!allowRuleOut) return;
     // Still fetching is not a verdict. Leave it unknown so a later event can
     // publish it, rather than burning a candidate on a slow request — but only
@@ -827,6 +893,7 @@
     // that stalled: an unlimited excuse is what held a spinner for a whole visit.
     // A late arrival can still promote it; warm events keep running settle().
     if (!final && b && b.coverage && b.coverage.warming) return;
+    if (final && b && b.coverage && b.coverage.warming) { c.state = 'held'; return; }
     c.state = 'ruled-out';
   }
 
@@ -848,7 +915,7 @@
     for (var i = 0; i < warmSet.length; i++) {
       if (warmSet[i].state === 'unknown') return false;
     }
-    return countState('publishable') >= SHOW_MAX || !hasUnasked();
+    return filled() >= SHOW_MAX || !hasUnasked();
   }
 
   // Hold the reader's place: stay on their card, or if it leaves, go to the next one.
@@ -934,6 +1001,7 @@
         var pc = PC();
         if (pc && typeof pc.warm === 'function') pc.warm(c.pid);
       } catch (e) {}
+      watch(c.pid);
     });
 
     // Records land one at a time; re-settling per event fills the hero in
@@ -952,7 +1020,7 @@
       if (!ids.length) { settleAll(); return; }
       ids.forEach(function (id) { settleOne(id); });
     };
-    // ── THE SAME ARRIVAL LIST THE FIGURE'S OWN SURFACES ARM ON ────────────────
+    // ── THE SAME ARRIVAL LIST THE FIGURE'S OWN SURFACES ARM ON ──
     // Printing the letterhead's object means hearing about arrivals at the
     // letterhead's moments, or holding an older age of it. Two of the four were
     // missing here: 'pdx-record-noted' is the arrival itself (anything that puts
@@ -989,7 +1057,7 @@
     try { setTimeout(function () { settleAll(true); }, FINAL_MS); } catch (e) {}
   }
 
-  // ── Phase 1 · identity, now. No engine, no data file, no network ────────────
+  // ── Phase 1 · identity, now. No engine, no data file, no network ──
   if (pool[0] && pool[0].attention) {
     idx = 0;
   } else {
@@ -998,7 +1066,7 @@
   }
   paint();
 
-  // ── Phase 2 · the read, when the engine warms ──────────────────────────────
+  // ── Phase 2 · the read, when the engine warms ──
   // THIS WAITS AND NEVER ASKS — the other footgun. acct-spotlight-data.js is
   // ~154 KB gzipped and stays exactly as lazy as it was; pulling it forward for the
   // hero would move all of it onto the critical path to buy a card that is one

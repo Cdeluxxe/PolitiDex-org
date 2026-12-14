@@ -245,7 +245,7 @@ const member = (bioguideId, party, vote, extra = {}) => ({ bioguideId, memberId:
 {
   const cron = readFileSync(join(ROOT, "netlify/functions/vr-derive-cron.mts"), "utf8");
   const m = cron.match(/schedule:\s*"([^"]+)"/);
-  ok(m && /^(\*\/(1[0-5]|[1-9])|\*) \* \* \* \*$/.test(m[1]), `7: cron runs at least every 15 minutes (${m && m[1]})`);
+  ok(m && m[1] === "1,31 * * * *", `7: cron runs twice an hour, 3 min after each mapping catch-up (${m && m[1]})`);
   ok(!/CONGRESS_GOV_API_KEY/.test(cron.replace(/\/\/.*$/gm, "")), "7: cron needs no Congress.gov key");
   for (const f of ["netlify/lib/vr-derive.ts", "netlify/lib/vr-derive-db.ts", "netlify/functions/vr-derive-cron.mts"]) {
     const src = readFileSync(join(ROOT, f), "utf8").replace(/\/\/.*$/gm, "");

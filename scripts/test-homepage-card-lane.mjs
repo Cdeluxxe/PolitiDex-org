@@ -190,7 +190,7 @@ function paint(engine, pid) {
     PDXWordAction: engine.PDXWordAction,
     PDXLazyData: { loaded: () => true },
     PDXDataEpoch: () => 1,
-    PDXProfileCard: { brief: () => brief, read: () => read, warm() {}, share() {} },
+    PDXProfileCard: { brief: () => brief, read: () => read, warm() {}, share() {}, rc: engine.PDXProfileCard && engine.PDXProfileCard.rc },
     _getPhotoUrl: () => "",
     showProfile() {},
     PDX_HERO_SHOWCASE: [{

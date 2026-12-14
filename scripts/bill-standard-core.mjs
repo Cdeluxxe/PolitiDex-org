@@ -432,7 +432,7 @@ export function statusFrom(timeline, number) {
   return { status, lastAction: last ? { date: last.date, text: last.text, sourceUrl: last.sourceUrl } : null };
 }
 
-const actionTypeOf = (q) => /cloture/i.test(q) ? "cloture" : /^On (the )?Amendment/i.test(q) ? "amendment" : /passage/i.test(q) ? "passage"
+const actionTypeOf = (q) => /cloture/i.test(q) ? "cloture" : /^On (the )?Amendment/i.test(q) ? "amendment" : /passage|concur/i.test(q) ? "passage"
   : /waive|point of order|table/i.test(q) ? "procedural" : "motion";
 
 export function rollcallFrom(rc, opts) {

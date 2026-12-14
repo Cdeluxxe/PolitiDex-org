@@ -656,7 +656,7 @@
   // cited vote moved. Wrapping that list with a one-line clamp ellipsized it
   // mid-label: the H.R. 1 card announced "THE SAME VOTE MOVED 14 MAPPED ISSUES"
   // and then printed "Cut Income & Business Taxes · Cut Federal Spending &
-  // Reduce Debt · Middle-Class Tax…" — two real names out of ten, followed by a
+  // Waste · Middle-Class Tax…" — two real names out of ten, followed by a
   // fragment that reads like a third issue and is not one. A reader has no way
   // to tell which of those is a whole name, and no way to look up the fragment.
   //
@@ -1488,7 +1488,7 @@
       if (r.split.opposes.length) lines.push('Opposes: ' + r.split.opposes.join(', '));
       // On a fourteen-issue package that list is long enough that a reader has to
       // hunt through it for the one issue the card is actually judging — and on
-      // H.R. 1 two of the names ("Cut Federal Spending & Reduce Debt" and "Tackle
+      // H.R. 1 two of the names ("Cut Federal Spending & Waste" and "Tackle
       // the National Debt") land on OPPOSITE sides, which reads as a mistake
       // until you know which one the card means. The image puts the focus issue
       // first in its own coloured row; a pasted caption has no colour, so it says

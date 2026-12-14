@@ -22,7 +22,7 @@
 //   2. AN UNVERIFIED POST OR VOTE on every one of those seats — signed out,
 //      anonymous, no row, a location_match row, a pending row, a member with
 //      no row — is 403 and writes nothing.
-//   3. THE DAILY CAP: a verified non-member gets one comment and one vote a
+//   3. THE DAILY CAP: a verified non-member gets 3 comments and 5 votes a
 //      Mountain-time day, refused with the line that names the cap; a member
 //      has no daily cap.
 //   4. A RESIDENCY FLAG FOR ONE SEAT does not open a neighbouring seat — the
@@ -109,7 +109,7 @@ function fakeStore(rows, opts = {}) {
     async findVendorVerified(pairs) {
       return s.residency.filter((r) => pairs.some((p) => p.seatKey === r.seatKey && p.authorHash === r.authorHash));
     },
-    async issueExists(k) { return k === "housing" || k === "water"; },
+    async issueExists(k) { return ["housing", "water", "transit", "schools", "taxes", "parks"].includes(k); },
     async findMembership(h) { return member && opts.memberHash === h ? member : null; },
     async listPosts() { return s.takes.slice(); },
     async listGeneral() { return []; },
@@ -232,24 +232,29 @@ section("2 · an unverified post or vote on any of those seats is 403 and writes
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("3 · the daily cap: one comment and one vote a Mountain day for a non-member; none for a member");
+section("3 · the daily cap: 3 comments and 5 votes a Mountain day for a non-member; none for a member");
 // ═════════════════════════════════════════════════════════════════════════════
-eq(DAILY_COMMENTS, 1, "the cap is one comment a day");
-eq(DAILY_VOTES, 1, "…and one poll vote a day");
+eq(DAILY_COMMENTS, 3, "the cap is 3 comments a day");
+eq(DAILY_VOTES, 5, "…and 5 poll votes a day");
 for (const b of SAMPLE) {
   const UID = `uid-${b.alias}`;
   const s = fakeStore([vendorRow(UID, b.seat)]);
-  eq((await voiceHandle(comment(b.alias, UID), s.deps)).status, 201, `${b.alias}: a verified non-member's first comment lands`);
-  const second = await voiceHandle(comment(b.alias, UID, "Another thing."), s.deps);
-  eq(second.status, 429, `${b.alias}: …the second the same day is refused`);
-  const sj = await second.json();
+  const POLL_ISSUES = ["housing", "water", "transit", "schools", "taxes", "parks"];
+  for (let i = 0; i < DAILY_COMMENTS; i++) {
+    eq((await voiceHandle(comment(b.alias, UID, `Take ${i + 1}.`), s.deps)).status, 201, `${b.alias}: verified non-member comment ${i + 1} lands`);
+  }
+  const extra = await voiceHandle(comment(b.alias, UID, "Another thing."), s.deps);
+  eq(extra.status, 429, `${b.alias}: …a further comment the same day is refused`);
+  const sj = await extra.json();
   eq(sj.code, "daily_cap", `${b.alias}: …coded as the daily cap`);
   eq(sj.error, CAP_COPY.comment, `${b.alias}: …with the line that names the cap`);
-  eq((await pollHandle(vote(b.alias, UID), s.deps)).status, 200, `${b.alias}: the day's one vote lands`);
-  const v2 = await pollHandle(vote(b.alias, UID, "support", "water"), s.deps);
-  eq(v2.status, 429, `${b.alias}: …a second vote the same day is refused`);
+  for (let i = 0; i < DAILY_VOTES; i++) {
+    eq((await pollHandle(vote(b.alias, UID, "support", POLL_ISSUES[i]), s.deps)).status, 200, `${b.alias}: poll vote ${i + 1} lands`);
+  }
+  const v2 = await pollHandle(vote(b.alias, UID, "support", POLL_ISSUES[DAILY_VOTES]), s.deps);
+  eq(v2.status, 429, `${b.alias}: …a further vote the same day is refused`);
   eq((await v2.json()).error, CAP_COPY.vote, `${b.alias}: …with the line that names the cap`);
-  eq(s.takes.length + s.votes.length, 2, `${b.alias}: one comment and one vote on file`);
+  eq(s.takes.length + s.votes.length, DAILY_COMMENTS + DAILY_VOTES, `${b.alias}: 3 comments and 5 votes on file`);
   s.clock = new Date("2026-10-28T06:01:00Z"); // 00:01 MDT the next day
   eq((await voiceHandle(comment(b.alias, UID, "Next day."), s.deps)).status, 201, `${b.alias}: the next Mountain day opens again`);
   eq((await pollHandle(vote(b.alias, UID, "support", "water"), s.deps)).status, 200, `${b.alias}: …for a vote too`);

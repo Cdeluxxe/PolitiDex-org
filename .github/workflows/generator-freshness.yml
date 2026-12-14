@@ -79,6 +79,14 @@ jobs:
           fi
           node scripts/sync-congress-snapshots.mjs --no-regen || echo "some jobs had no finished pass; see above"
 
+      # The same rebuild a tagger batch PR must run (db/vr-ingest-runbook.md,
+      # "After every tagger batch"): bill docs and pages, bill-pages.js, the
+      # directional keys, co-sponsorships and the sitemap, from the files
+      # above. The full check below then covers everything else and reports.
+      - name: Rebuild the bill-derived files
+        continue-on-error: true
+        run: node scripts/regen-bill-derived.mjs
+
       - name: Check and regenerate
         id: fix
         run: |

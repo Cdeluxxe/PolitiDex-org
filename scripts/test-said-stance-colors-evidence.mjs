@@ -146,10 +146,16 @@ ok(/\.pdxwa-said-pat\.is-support\s*\{[^}]*#4ade80/.test(CSS),
   "the support chip does not use the #4ade80 token");
 ok(/\.pdxwa-said-pat\.is-oppose\s*\{[^}]*#f87171/.test(CSS),
   "the oppose chip does not use the #f87171 token");
-ok(/\.pdxwa-shape-row\.pdxwa-said-row\[data-pdx-stance-side="support"\][^}]*#4ade80/.test(CSS),
-  "the support card's left rail is not the support green");
-ok(/\.pdxwa-shape-row\.pdxwa-said-row\[data-pdx-stance-side="oppose"\][^}]*#f87171/.test(CSS),
-  "the oppose card's left rail is not the oppose red");
+// The rail is the TOPIC colour, not the stance colour: no stance-side rule paints
+// a rail, and the [data-ic] rules carry var(--pdx-ic). The chips above keep the side.
+ok(!/\.pdxwa-(?:shape-row\.pdxwa-said-row|stated-row)(?:\[data-ic\])?\[data-pdx-stance-side="(?:support|oppose|mixed)"\][^{]*\{[^}]*border-left/.test(CSS),
+  "a stance-side rule still paints the card's left rail instead of the topic colour");
+ok(/\.pdxwa-shape-row\[data-ic\]\s*\{[^}]*border-left:\s*4px solid var\(--pdx-ic\)/.test(CSS),
+  "the said card's rail is not the topic colour");
+ok(/\.pdxwa-stated-row\[data-ic\]\s*\{[^}]*border-left:\s*4px solid var\(--pdx-ic\)/.test(CSS),
+  "the stated row's rail is not the topic colour");
+ok(/\.pdxwa-sg\[data-ic\]\s*\{[^}]*border-left:\s*4px solid var\(--pdx-ic\)/.test(CSS),
+  "the topic group header does not wear its topic colour");
 // Formal-record brief rows keep the issue-colour rail.
 ok(/\.pdxwa-shape-row\[data-ic\]\s*\{[^}]*var\(--pdx-ic\)/.test(CSS),
   "the formal-record brief row rail no longer uses the issue colour");
@@ -171,14 +177,22 @@ hasNot(plain(brief), "Source: Source:", "the brief prints Source: twice");
 ok(!CS.statedStanceEvidence(PID, { key: "healthcare", side: "support", source: "curated" }),
   "an issue with no sources still produced an evidence preview");
 
-section("4. the Word vs Action stated list stays consistent");
-const list = WA.statedListHtml(PID) || "";
-has(list, "pdx-stance-pos is-support", "the stated list support chip is not marked is-support");
-has(list, "pdx-stance-pos is-oppose", "the stated list oppose chip is not marked is-oppose");
-has(list, "pdxwa-said-ev", "the stated list has no evidence block");
-has(list, "View source", "the stated list evidence has no View source link");
-hasNot(plain(list), "Source: Source:", "the stated list prints Source: twice");
-has(list, 'data-pdx-stance-side="support"', "the stated list support row has no stance-side attribute");
+section("4. the retired Word vs Action stated list: its stances now read from the tree leaves");
+eq(WA.statedListHtml(PID) || "", "", "the retired stated list still prints");
+const skeys = WA.statedKeys(PID);
+ok(skeys.length > 0, "the stated positions are still counted");
+const TREE = win.PDXStanceTree;
+const th = TREE ? TREE.html(PID, { uid: "c" }) : "";
+ok(th.length > 0, "fixture: the tree renders for this person");
+const saidSides = [...th.matchAll(/data-pdxtree-said="(support|oppose|mixed|none)"/g)].map((m) => m[1]);
+ok(saidSides.includes("support"), "a tree leaf carries the support side");
+has(th, "pdxtree-said s-support", "the tree leaf Said chip for support is marked s-support");
+if (saidSides.includes("oppose")) has(th, "pdxtree-said s-oppose", "the tree leaf Said chip for oppose is marked s-oppose");
+const leafOf = (k) => (th.match(new RegExp('<div class="pdxtree-leaf[^"]*"[^>]*data-pdxtree-issue="' + k + '"[^>]*>')) || [""])[0];
+ok(skeys.every((k) => /data-pdxtree-said="(support|oppose|mixed)"/.test(leafOf(k))), "every stated position's leaf carries its stated side");
+// The wording and source open from the leaf's drawer, which reads the same evidence (section 3).
+ok(/data-pdxtree-dos="/.test(th), "each leaf still opens the issue drawer that shows the quote and its source");
+hasNot(plain(th), "Source: Source:", "the tree prints Source: twice");
 
 section("5. James Talarico's healthcare card does not double Source:");
 const JT = "james_talarico";

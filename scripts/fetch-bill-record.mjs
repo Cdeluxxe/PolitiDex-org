@@ -194,7 +194,9 @@ async function one(t) {
 if (import.meta.url === url.pathToFileURL(process.argv[1]).href) {
   if (!KEY) { console.error("CONGRESS_GOV_API_KEY is not set"); process.exit(1); }
   const prior = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")).records || {} : {};
-  const records = ONLY ? { ...prior } : {};
+  // Never fewer records: every committed record is kept unless this run reads
+  // a fresh one for the same measure (keyed by measure, as the scheduled job).
+  const records = { ...prior };
   const targets = recordTargets(ROOT).filter((t) => !ONLY || `${t.sitting}|${t.number}` === ONLY);
   const missing = [];
   let i = 0;

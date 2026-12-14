@@ -679,6 +679,10 @@
     var familyLabel = key ? issueLabelOf(key) : '';
     var ident = clean(b.number || b.ident);
     var title = clean(b.title);
+    try {
+      var T = window.PDXBillTitle;
+      if (T && typeof T.title === 'function') title = clean(T.title(ident, title)) || title;
+    } catch (e) {}
     var wid = whatItDoesOf(b);
     var cites = [];
     if (wid && wid.cite) cites.push('What it does: ' + wid.cite + (wid.host ? ' · ' + wid.host : ''));
@@ -1977,7 +1981,10 @@
   function nativeOrTimeout(file, rec) {
     var L = window.PDXShareLinks;
     if (!(file && L && L.native)) return Promise.resolve({ outcome: 'unsupported' });
-    var go = L.native({ files: [file], title: 'PolitiDex', text: caption(rec) });
+    // File only. Facebook (and some other apps) drop the picture when a url or
+    // caption travels with the file. The site address is already printed on every
+    // card (politidex.fyi/p/<slug>, /b/<bill>, or /i/<topic>).
+    var go = L.native({ files: [file] });
     var ms = timeoutMs('share', 4000);
     return new Promise(function (resolve) {
       var settled = false;
@@ -2048,15 +2055,43 @@
     var el = document.getElementById('pdx-shr-sheet');
     if (el && el.parentNode) el.parentNode.removeChild(el);
   }
-  function download(url, name) {
+  // Android Brave and some in-app browsers ignore <a download> on blob: links, so
+  // "Save image" can silently do nothing. The preview carries a data: URL (press and
+  // hold works in every browser), and on those browsers Save also opens the picture
+  // on its own page. Detection only; nothing is spoofed.
+  function needsTabFallback() {
+    try {
+      if (navigator.brave) return true;
+      var ua = String(navigator.userAgent || '');
+      return /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Snapchat|musical_ly|TikTok|Twitter|; wv\)/i.test(ua);
+    } catch (e) { return false; }
+  }
+  // A blank tab we write ourselves: data: URLs can't be navigated to, but they load fine as an <img> here.
+  function openImageTab(dataUrl) {
+    try {
+      var w = window.open('', '_blank');
+      if (!w || !w.document) return false;
+      w.document.write('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolitiDex image</title>' +
+        '<body style="margin:0;background:#0f1d36;color:#dbe6f5;font:500 15px/1.4 Arial,sans-serif;text-align:center">' +
+        '<p style="margin:12px">Press and hold the picture, then choose Download image.</p>' +
+        '<img alt="Share image" style="width:100%;height:auto" src="' + dataUrl + '"></body>');
+      w.document.close();
+      return true;
+    } catch (e) { return false; }
+  }
+  function download(url, name, dataUrl) {
     var a = document.createElement('a');
-    a.href = url; a.download = name; a.rel = 'noopener';
+    a.href = dataUrl || url; a.download = name; a.rel = 'noopener';
     document.body.appendChild(a); a.click();
     setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
+    // Where blob/data downloads are unreliable, also show the picture on its own page.
+    if (dataUrl && needsTabFallback()) return openImageTab(dataUrl) ? 'tab' : 'hint';
+    return 'hint';
   }
   function openSheet(blob, rec, msg) {
     closeSheet();
     var url = URL.createObjectURL(blob);
+    var dataUrl = '';
     var name = fileName(rec);
     var el = document.createElement('div');
     el.id = 'pdx-shr-sheet';
@@ -2069,24 +2104,44 @@
       '<div style="background:#0f1d36;border:1px solid rgba(159,180,212,.25);border-radius:14px;max-width:420px;width:100%;max-height:100%;overflow:auto;padding:14px;color:#dbe6f5;font:500 14px/1.4 Inter,Arial,sans-serif;">' +
         '<img alt="Share image preview" style="display:block;width:100%;height:auto;border-radius:8px;" src="' + url + '">' +
         (msg ? '<p style="margin:.6rem 0 0;color:#9fb4d4;font-size:13px;">' + msg + '</p>' : '') +
+        '<p data-shr="hint" style="margin:.5rem 0 0;padding:4px 6px;border-radius:6px;color:#9fb4d4;font-size:13px;font-weight:600;">Tip: press and hold the picture to save it.</p>' +
         '<div style="display:flex;gap:8px;margin-top:12px;">' +
           (canFiles ? '<button type="button" data-shr="share" style="flex:1;min-height:44px;border-radius:10px;border:0;background:#f5c842;color:#111;font-weight:700;">Share image</button>' : '') +
           '<button type="button" data-shr="save" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(159,180,212,.35);background:rgba(159,180,212,.1);color:#dbe6f5;font-weight:700;">Save image</button>' +
           '<button type="button" data-shr="close" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(159,180,212,.25);background:transparent;color:#9fb4d4;">Close</button>' +
         '</div>' +
       '</div>';
+    // Swap the preview to a data: URL so press-and-hold "Download image" works everywhere.
+    try {
+      if (typeof FileReader === 'function') {
+        var fr = new FileReader();
+        fr.onload = function () {
+          var r = String(fr.result || '');
+          if (r.slice(0, 5) !== 'data:' || r.length < 100) return;
+          dataUrl = r;
+          var im = el.querySelector && el.querySelector('img');
+          if (im) im.src = dataUrl;
+        };
+        fr.readAsDataURL(blob);
+      }
+    } catch (e) {}
+    function flashHint() {
+      var h = el.querySelector && el.querySelector('[data-shr="hint"]');
+      if (h) { h.style.background = '#f5c842'; h.style.color = '#111'; h.textContent = 'Nothing downloaded? Press and hold the picture, then choose Download image.'; }
+    }
     el.addEventListener('click', function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('[data-shr]') : null;
       if (!b) { if (ev.target === el) closeSheet(); return; }
       var a = b.getAttribute('data-shr');
       if (a === 'close') closeSheet();
-      else if (a === 'save') download(url, name);
+      else if (a === 'hint') return;
+      else if (a === 'save') { download(url, name, dataUrl); flashHint(); }
       else if (a === 'share') {
         var f = new File([blob], name, { type: 'image/png' });
         var L = window.PDXShareLinks;
-        var go = L && L.native ? L.native({ files: [f], title: 'PolitiDex', text: caption(rec) })
+        var go = L && L.native ? L.native({ files: [f] })
           : Promise.resolve({ outcome: 'unsupported' });
-        go.then(function (r) { if (r.outcome === 'shared') closeSheet(); else if (r.outcome !== 'cancelled') download(url, name); });
+        go.then(function (r) { if (r.outcome === 'shared') closeSheet(); else if (r.outcome !== 'cancelled') { download(url, name, dataUrl); flashHint(); } });
       }
     });
     document.body.appendChild(el);
@@ -2180,7 +2235,14 @@
     var line = STATUS_LINE[str(m.status)] || (m.status ? clean(str(m.status).replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); }) + '.' : '');
     if (line && /^https?:\/\//i.test(mu)) outcomes.push({ label: 'STATUS', text: line, cite: clean((m.source && m.source.label) || hostOf(mu)) });
     var srcs = [{ label: "What's in it: " + clean(m.number) + ' provisions', url: srcUrl }];
-    return { congress: cong, number: clean(m.number), title: clean(m.title || m.shortTitle), outcomesLabel: 'WHERE IT STANDS',
+    return { congress: cong, number: clean(m.number), title: (function () {
+      var raw = clean(m.title || m.shortTitle);
+      try {
+        var T = window.PDXBillTitle;
+        if (T && typeof T.title === 'function') return clean(T.title(clean(m.number), raw)) || raw;
+      } catch (e) {}
+      return raw;
+    }()), outcomesLabel: 'WHERE IT STANDS',
       rows: rows, lanes: [], sources: srcs, outcomes: outcomes };
   }
   // Which payload a bill gets: the hand-checked one for its key (a card is only ever drawn from what
@@ -2243,7 +2305,13 @@
     var lb = body.querySelector('[data-bc="link"]');
     if (lb) lb.addEventListener('click', function () {
       var L = window.PDXShareLinks, url = L && L.bill ? L.bill(link.sitting, link.number) : '';
-      var title = (link.number ? link.number + ' — ' : '') + (link.title || 'Bill');
+      var title = (function () {
+        try {
+          var T = window.PDXBillTitle;
+          if (T && typeof T.line === 'function') return T.line(link.number, link.title || 'Bill');
+        } catch (e) {}
+        return (link.number ? link.number + ' — ' : '') + (link.title || 'Bill');
+      }());
       var copy = function () { try { navigator.clipboard.writeText(url).then(function () { lb.textContent = '✓ Link copied'; }); } catch (e) { window.prompt('Copy this link', url); } };
       if (L && L.native) L.native({ title: title, text: title, url: url }).then(function (r) { if (r.outcome === 'shared') closePicker(); else if (r.outcome !== 'cancelled') copy(); }); else copy();
     });
@@ -2283,11 +2351,52 @@
   }
 
   // ── the topic picker: "Short card" or "Full list" ───────────────────────────────────────────
-  // pickTopic(key, btn): reads the same bills and lines the /i/ page lists (PDXIssueFile.topicShareData).
-  // A topic with up to four bills has one card, so it is shared straight away; with none there is no card.
+  // pickTopic(key, btn, opts): reads the same bills and lines the /i/ page lists (PDXIssueFile.topicShareData).
+  // A topic with up to four bills has one card, so it is shared straight away; with none there is no card,
+  // and the link is copied instead. opts.offerLink (the issue-page SHARE jump) also puts a Copy link
+  // choice on the sheet, and shows that choice even when there is only one card.
   function topicRecord(data, mode) { return normalize('topic', Object.assign({}, data, { mode: mode })); }
-  function pickTopic(key, btn) {
-    var el = pickerShell('Share this topic as an image');
+  function topicPageUrl(key) {
+    var A = window.PDXIssueProfile;
+    try { if (A && typeof A.url === 'function') { var u = A.url(key); if (u) return u; } } catch (e) {}
+    return 'https://' + SITE + '/i/' + String(key || '');
+  }
+  function copyTopicLink(key, noteEl) {
+    var url = topicPageUrl(key);
+    function done(ok) {
+      if (noteEl) noteEl.textContent = ok ? '✓ Copied' : url;
+      try { if (window._showToast) window._showToast(ok ? 'Link copied — it opens this issue file ✓' : url); } catch (e) {}
+    }
+    try {
+      var c = navigator && navigator.clipboard;
+      if (c && typeof c.writeText === 'function') {
+        c.writeText(url).then(function () { done(true); }, function () { done(false); });
+        return;
+      }
+    } catch (e) {}
+    done(false);
+  }
+  function choiceBtn(label, note, primary, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;border-radius:12px;text-align:left;cursor:pointer;color:#eef3fc;font:700 15px/1.2 Inter,Arial,sans-serif;' +
+      (primary ? 'border:1px solid #f5c842;background:rgba(245,200,66,.12);' : 'border:1px solid rgba(159,180,212,.3);background:rgba(159,180,212,.08);');
+    var a = document.createElement('span'); a.textContent = label;
+    var nn = document.createElement('span'); nn.textContent = note; nn.style.cssText = 'font:600 12px/1 Inter,Arial,sans-serif;color:#9fb4d4;white-space:nowrap;';
+    b.appendChild(a); b.appendChild(nn);
+    b.addEventListener('click', function () { onClick(b, nn); });
+    return b;
+  }
+  function addCopyLinkChoice(list, key) {
+    list.appendChild(choiceBtn('Copy link', 'The page address', false, function (b, nn) {
+      if (b.getAttribute('aria-busy') === 'true') return;
+      copyTopicLink(key, nn);
+    }));
+  }
+  function pickTopic(key, btn, opts) {
+    opts = opts || {};
+    var offerLink = !!opts.offerLink;
+    var el = pickerShell(offerLink ? 'Share this topic' : 'Share this topic as an image');
     pickerMsg(el, 'Getting the bills…');
     var F = window.PDXIssueFile;
     if (!F || typeof F.topicShareData !== 'function') { pickerMsg(el, 'Could not get this topic right now. Try again in a moment.'); return Promise.resolve(el); }
@@ -2295,30 +2404,32 @@
       if (!el.parentNode) return null;
       if (!data) { pickerMsg(el, 'Could not get this topic right now. Try again in a moment.'); return el; }
       var n = (data.rows || []).length;
-      if (!n) { pickerMsg(el, 'No bills are on file for this topic yet, so there is no picture card.'); return el; }
-      if (n <= 4) { closePicker(); return share(topicRecord(data, 'full'), btn).then(function () { return 'direct'; }); }
-      var choices = [
-        { id: 'short', label: 'Short card', note: 'Top bills, then “+N more”' },
-        { id: 'full', label: 'Full list', note: 'All ' + n + ' bills, taller image' }
-      ];
+      if (!n) {
+        var empty = el.querySelector('[data-bc="body"]');
+        empty.innerHTML = '<p style="margin:.4rem 0 .8rem;color:#9fb4d4;font-size:13px;"></p><div data-bc="list" style="display:flex;flex-direction:column;gap:8px;"></div>';
+        empty.querySelector('p').textContent = 'No bills are on file for this topic yet, so there is no picture card. You can copy the link instead.';
+        addCopyLinkChoice(empty.querySelector('[data-bc="list"]'), key);
+        copyTopicLink(key, null);
+        return el;
+      }
+      if (n <= 4 && !offerLink) { closePicker(); return share(topicRecord(data, 'full'), btn).then(function () { return 'direct'; }); }
+      var choices = n <= 4
+        ? [{ id: 'full', label: 'Share image', note: n === 1 ? '1 bill on file' : 'All ' + n + ' bills' }]
+        : [
+            { id: 'short', label: 'Short card', note: 'Top bills, then “+N more”' },
+            { id: 'full', label: 'Full list', note: 'All ' + n + ' bills, taller image' }
+          ];
       var body = el.querySelector('[data-bc="body"]');
-      body.innerHTML = '<p style="margin:.2rem 0 .7rem;color:#9fb4d4;font-size:13px;">Pick a card. Both split the bills into Supports and Opposes.</p><div data-bc="list" style="display:flex;flex-direction:column;gap:8px;"></div>';
+      body.innerHTML = '<p style="margin:.2rem 0 .7rem;color:#9fb4d4;font-size:13px;">' + (n <= 4 ? 'Share a picture of the bills on this topic, or copy the link.' : 'Pick a card. Both split the bills into Supports and Opposes.') + '</p><div data-bc="list" style="display:flex;flex-direction:column;gap:8px;"></div>';
       var list = body.querySelector('[data-bc="list"]');
       choices.forEach(function (c, i) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.setAttribute('data-bc-choice', c.id);
-        b.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;border-radius:12px;text-align:left;cursor:pointer;color:#eef3fc;font:700 15px/1.2 Inter,Arial,sans-serif;' +
-          (i === 0 ? 'border:1px solid #f5c842;background:rgba(245,200,66,.12);' : 'border:1px solid rgba(159,180,212,.3);background:rgba(159,180,212,.08);');
-        var a = document.createElement('span'); a.textContent = c.label;
-        var nn = document.createElement('span'); nn.textContent = c.note; nn.style.cssText = 'font:600 12px/1 Inter,Arial,sans-serif;color:#9fb4d4;white-space:nowrap;';
-        b.appendChild(a); b.appendChild(nn);
-        b.addEventListener('click', function () {
+        list.appendChild(choiceBtn(c.label, c.note, i === 0, function (b, nn) {
           if (b.getAttribute('aria-busy') === 'true') return;
           nn.textContent = 'Making image…';
           share(topicRecord(data, c.id), b).then(function (o) { nn.textContent = c.note; if (o === 'shared' || o === 'sheet') closePicker(); });
-        });
-        list.appendChild(b);
+        }));
       });
+      addCopyLinkChoice(list, key);
       return el;
     }, function () { if (el.parentNode) pickerMsg(el, 'Could not get this topic right now. Try again in a moment.'); return el; });
   }
@@ -2347,6 +2458,8 @@
     render: render,
     toBlob: toBlob,
     offerBlob: offerBlob,
+    _needsTabFallback: needsTabFallback,
+    _download: download,
     share: share,
     caption: caption,
     fileName: fileName,

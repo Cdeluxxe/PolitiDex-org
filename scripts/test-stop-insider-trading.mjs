@@ -60,7 +60,7 @@ import vm from "node:vm";
 import { ENGINE_FILES, makeSandbox } from "./gen-hero-showcase.mjs";
 import { buildCorpus } from "./vr-record-corpus.mjs";
 import { measureAddresses } from "./vr-measure-addresses.mjs";
-import { withoutAccountabilityRegisterBlock, withoutAccountabilityIssueKeys } from "./v103-chrome-seams.mjs";
+import { withoutAccountabilityRegisterBlock, withoutAccountabilityIssueKeys, withoutKeySweepBatch1RegisterBlock, withoutKeySweepBatch1IssueKeys } from "./v103-chrome-seams.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
@@ -161,8 +161,8 @@ section("1 · nothing moved");
     eq(JSON.stringify(seedOf()), JSON.stringify(seedOf(JSON.parse(head).measures)), "seed: H.R. 7008 is byte-identical to HEAD");
     const HE = tableOf(headCons, "_DOS_EFFECT");
     for (const k of KEYS) eq(lineOf(k), HE[`${NUM}|119|${k}`], `${k}: its line is the one already shipped`);
-    ok(withoutAccountabilityRegisterBlock(gitShow("issue-map.js")) === withoutAccountabilityRegisterBlock(R("issue-map.js")) /* both sides: HEAD may carry a declared pass */ /* the accountability pass's declared keys aside */, "issue-map.js is unchanged: no new issue key");
-    ok(withoutAccountabilityIssueKeys(gitShow("db/issue-keys.json")) === withoutAccountabilityIssueKeys(R("db/issue-keys.json")), "db/issue-keys.json is unchanged");
+    ok(withoutAccountabilityRegisterBlock(withoutKeySweepBatch1RegisterBlock(gitShow("issue-map.js"))) === withoutAccountabilityRegisterBlock(withoutKeySweepBatch1RegisterBlock(R("issue-map.js"))) /* both sides: HEAD may carry a declared pass */ /* the accountability pass's declared keys aside */, "issue-map.js is unchanged: no new issue key");
+    ok(withoutAccountabilityIssueKeys(withoutKeySweepBatch1IssueKeys(gitShow("db/issue-keys.json"))) === withoutAccountabilityIssueKeys(withoutKeySweepBatch1IssueKeys(R("db/issue-keys.json"))), "db/issue-keys.json is unchanged");
   }
 }
 
@@ -374,15 +374,44 @@ const QUERIES = [
   ["page + curated index", bootEye(ROWS, INLINE), [
     "H.R. 7008", "7008", TITLE, "insider trading", "stock trading", "stock trading ban", "congressional stock trading",
     "Ban Congressional Stock Trading", "stock ban", "stocks", "congress stocks", "members of Congress", "ethics",
-    "congressional ethics", "financial disclosure", "STOCK Act", "Transparency & Anti-Corruption",
+    "congressional ethics", "financial disclosure", "STOCK Act",
   ]],
 ];
+// The topic label alone is a wide query: many bills carry Transparency & Anti-Corruption,
+// so H.R. 7008 is not owed a top-6 spot there. What must hold: the top results all
+// carry that topic, and a direct query (its number, or "insider trading") puts it first.
+{
+  const search = bootEye(ROWS, INLINE);
+  const byPage = new Map(ROWS.map((r) => [`/b/${r[0]}/${encodeURIComponent(r[1])}`, r]));
+  const top = hrefs(search("Transparency & Anti-Corruption")).slice(0, 6);
+  ok(top.length > 0, '"Transparency & Anti-Corruption" returns bills');
+  console.log(`      "Transparency & Anti-Corruption" → top ${top.length}: ${top.map((h) => decodeURIComponent(h.split("/").pop())).join(", ")}`);
+  for (const h of top) ok(byPage.get(h) && [...byPage.get(h)[5]].includes("gov_transparency"), `"Transparency & Anti-Corruption": ${h} carries that topic`);
+  for (const q of ["H.R. 7008", "insider trading"]) {
+    const got = hrefs(search(q));
+    eq(got[0], PAGE, `"${q}" puts ${NUM} first`);
+  }
+}
 for (const [label, search, qs] of QUERIES) {
   for (const q of qs) {
     const got = hrefs(search(q));
     ok(got.includes(PAGE), `${label}: "${q}" finds ${NUM}`);
     console.log(`      ${label}: "${q}" → ${NUM} at row ${got.indexOf(PAGE) + 1} of ${got.length}`);
   }
+}
+// A finished word is a whole word: "STOCK Act" must not rank "Stockpile Act" bills
+// (H.R. 1980, S. 5671) among its first rows, while a half-typed "stock" / "stockpile"
+// still finds them, and the STOCK Act bills themselves still come first.
+{
+  const search = bootEye(ROWS, INLINE);
+  const top = hrefs(search("STOCK Act"));
+  const pg = (n) => `/b/119/${encodeURIComponent(n)}`;
+  ok(top.includes(PAGE), '"STOCK Act" still finds H.R. 7008');
+  ok(top.includes(pg("H.R. 1908")) && top.includes(pg("S. 1498")), '"STOCK Act" still finds the stock-trading ban bills');
+  ok(!top.includes(pg("H.R. 1980")) && !top.includes(pg("S. 5671")), '"STOCK Act" does not rank the Stockpile Act bills');
+  ok(hrefs(search("stockpile")).includes(pg("H.R. 1980")), '"stockpile" finds H.R. 1980');
+  ok(hrefs(search("stockpile act")).includes(pg("H.R. 1980")), '"stockpile act" finds H.R. 1980');
+  ok(hrefs(search("stock")).some((h) => h === pg("H.R. 1980") || h === pg("S. 5671") || h === PAGE), '"stock" (half-typed) still finds bills that start with it');
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

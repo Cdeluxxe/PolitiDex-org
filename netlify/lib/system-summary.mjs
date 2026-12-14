@@ -544,7 +544,8 @@ export function dailyCoverageSeries(snapshots, now = new Date()) {
 // lobbying job's runs with "nothing due" are normal. "Last good" comes from the
 // per-person as_of column (the last good read), never from the attempt time.
 const MIN = 60_000;
-const SCHEDULE_MS = { fec: 6 * MIN, ptr: 60 * MIN, lda: 15 * MIN, bills: 30 * MIN, stateVotes: 10 * MIN, aipac: 24 * 60 * MIN };
+// Each job's cron interval (see SCHEDULES.md); a run is "late" past twice this.
+const SCHEDULE_MS = { fec: 10 * MIN, ptr: 120 * MIN, lda: 30 * MIN, bills: 60 * MIN, stateVotes: 20 * MIN, aipac: 24 * 60 * MIN };
 const staleYellowMs = (sched) => Math.max(2 * sched, 10 * MIN);
 const staleRedMs = (sched) => Math.max(6 * sched, 60 * MIN);
 const tsOf = (v) => { const t = Date.parse(v || ""); return Number.isFinite(t) ? t : null; };
@@ -593,7 +594,12 @@ export function dbJobPart({ key, label, sched, hb, db, nowMs, idleNormal = false
     const c = h.counts || {};
     const attempted = c.attempted != null ? c.attempted : c.checked;
     if (stale) { tone = stale.tone; status = `Looks stopped — ${stale.text}.`; }
-    else if (h.ok === false) {
+    else if (h.deferred && h.ok !== false) {
+      // A rate-limit wait is not a failure: it shows as waiting, and only turns yellow when no good run has landed for 36 h.
+      const okMs = tsOf(h.last_ok_at);
+      tone = okMs != null && nowMs - okMs > 36 * 3600_000 ? "yellow" : "green";
+      status = `Waiting on a rate limit (${h.deferred}); it tries again next hour.${okMs != null ? ` Last good run ${spanText(nowMs - okMs)} ago.` : ""}`;
+    } else if (h.ok === false) {
       tone = h.consecutive_failures >= 3 ? "red" : "yellow";
       status = `The last run failed${h.consecutive_failures > 1 ? ` (${h.consecutive_failures} in a row)` : ""}: ${h.error || "no reason recorded"}.`;
     } else if (num(attempted) > 0 && num(c.failed) / num(attempted) >= 0.5) {

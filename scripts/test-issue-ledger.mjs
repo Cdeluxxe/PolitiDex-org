@@ -200,8 +200,8 @@ section("1 · the tally is always the same shape, and the grammar agrees with it
     const acts = `${t.acts} formal ${t.acts === 1 ? "act" : "acts"}`;
     has(l, `On this issue: ${bills} · ${acts}`, `${where}: the tally line is not in the fixed shape`);
     // A country subject (Ukraine, Yemen) prints no for/against line at all.
-    if (NO_SIDE_KEYS.has(x.key)) ok(!/pdxlg-side|Acts: \d+ for/.test(l), `${where}: a subject drawer prints a for/against line`);
-    else has(l, `Acts: ${t.advances} for · ${t.opposes} against`, `${where}: the for/against line does not match the engine`);
+    if (NO_SIDE_KEYS.has(x.key)) ok(!/pdxlg-side|Measures: \d+ for/.test(l), `${where}: a subject drawer prints a for/against line`);
+    else has(l, `Measures: ${t.advances} for · ${t.opposes} against`, `${where}: the for/against line does not match the engine`);
     if (t.noSide > 0 && !NO_SIDE_KEYS.has(x.key)) has(l, `· ${t.noSide} took no side`, `${where}: ${t.noSide} act(s) with no side are counted nowhere`);
     // DELIBERATE CHANGE (#1414): for/against now count one weighted point per bill,
     // same as the chip, so the three buckets add up to folded bill points (`t.points`),
@@ -234,7 +234,7 @@ section("2 · Massie × voter_id — the named fixture, pinned to the archive");
   eq(t.bills, 1, "massie × voter_id: the archive no longer holds exactly one bill");
   eq(t.acts, 1, "massie × voter_id: the archive no longer holds exactly one act");
   has(l, "On this issue: 1 bill · 1 formal act", "massie × voter_id: the tally line");
-  has(l, "Acts: 1 for · 0 against", "massie × voter_id: the for/against line");
+  has(l, "Measures: 1 for · 0 against", "massie × voter_id: the for/against line");
   // The row: date, number, kind, vote — all four, in words.
   const tb = table(h);
   has(tb, "H.R. 22", "massie × voter_id: the row does not name the bill");
@@ -807,7 +807,7 @@ const effectFault = (e) => {
   eq(t.acts, 2, "lee × lands_preserve: not 2 acts");
   eq(`${t.advances} for · ${t.opposes} against`, "0 for · 2 against", "lee × lands_preserve: the sides moved");
   has(l, "On this issue: 2 measures · 2 formal acts", "lee × lands_preserve: the tally line");
-  has(l, "Acts: 0 for · 2 against", "lee × lands_preserve: the for/against line");
+  has(l, "Measures: 0 for · 2 against", "lee × lands_preserve: the for/against line");
   has(l, "Too thin to call a pattern", "lee × lands_preserve: no longer read as thin");
   // THE CLERK'S WORD STAYS THE CLERK'S. Yea on a CRA that undoes a withdrawal is
   // against this chip, and the table says Yea — the direction lives in the tally.

@@ -13050,7 +13050,111 @@
 //   the changed client files are already in SHELL_ASSETS. This bump does not
 //   change scoring, mapping, locker, or promotion rules.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v658';
+// v659 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v658. Promises fold into
+//   Word vs Action as "Statements checked against the record," with crossed
+//   swords in the stage (#1488). The Bills jump lands once and stays, and the
+//   outcome line becomes All / Failed / Passed / Enacted / Pending tabs
+//   (#1489). Party labels are dropped from live promise titles and details
+//   (#1490). Every stated position weighs the same; percentages and verdicts
+//   did not change (#1491). Also ships earlier no-bump work since v658: the
+//   profile recap's game-HUD look (#1482), person-page cleanup and promise
+//   polish (#1478, #1485), the /align hub (#1475), tighter homepage hero and
+//   POWERED BY THE TRUTH in the phone top bar (#1477, #1467), search type
+//   tabs (#1450), issue and Android share fixes (#1451, #1479), Write Your
+//   Rep letter help (#1473), the boot-mark wash and About/copy fixes (#1462,
+//   #1461, #1463), Sunlight ledgers and People's Mandate cards (#1449, #1445,
+//   #1446, #1444), topic bill fills and tagger batches, and the bill-record
+//   pull and search fixes (#1486). No new files are precached; the changed
+//   client files are already in SHELL_ASSETS. This bump does not change
+//   mapping, locker, or promotion rules.
+//   MIGRATION COST: none.
+// v660 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v659. Profile topics and
+//   stances follow the topic tree order and wear their topic color: stated
+//   cards, stated position groups, Connected Evidence cards, vote and
+//   sponsored-bill chips, and "What defines them" (#1493). One topic gateway:
+//   All Issues by Topic is the browse surface, each closed topic card carries
+//   the green/red/grey Support / Oppose / Mixed chips, and the topic accordion
+//   in Stated positions on file folds into one closed "Read each stated
+//   position in full" disclosure. Related issues lists only the lead issue's
+//   direct neighbors, under topic-tree headers (#1494). No new files are
+//   precached; the changed client files are already in SHELL_ASSETS or are
+//   stale-while-revalidate runtime entries. This bump does not change
+//   mapping, locker, or promotion rules.
+//   MIGRATION COST: none.
+// v661 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v660. Profile shows the
+//   scale icon, one stance list, and always prints zero counts (#1502). The
+//   BAAJA share card's Where it stands now reads signed into law, Public Law
+//   119-155 (#1504). Bot refreshes for rankings, trending coverage, money data,
+//   mandate suggestions, and generator output also ride along (#1495-#1499,
+//   #1503). No new files are precached; the changed client files are already
+//   in SHELL_ASSETS or are stale-while-revalidate runtime entries. This bump
+//   does not change mapping, locker, or promotion rules.
+//   MIGRATION COST: none.
+// v662 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v661. The homepage no
+//   longer carries the stale Election Day line in its served HTML, and the
+//   H.R. 1 and H.R. 5376 effect lines say the official Senate 51-50 tally
+//   (#1510). Profile titles and share previews drop the party letter from the
+//   office line (#1508). Topic batch 7 adds more Supports and Opposes, and
+//   bill search matches whole words (#1506). Also picks up the later merges:
+//   About page methodology v1.4 and party-framing cleanup (#1512), the Alaska
+//   governor changeover (#1513), Word vs Action limited-record labels (#1514),
+//   Mandate page fixes (#1516) and the problem-solution-action navigation loop
+//   (#1517). No new files are precached; the
+//   changed client files are already in SHELL_ASSETS or are stale-while-
+//   revalidate runtime entries. This bump does not change mapping, locker,
+//   or promotion rules.
+//   MIGRATION COST: none.
+// v663 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v662. The slimmer
+//   homepage (#1523) and the stated-positions card polish (#1526) reach
+//   returning visitors. H.R. 1 Senate passage reads 51-50 with the Vice
+//   President breaking the 50-50 tie across stance cards and Spotlight
+//   (#1531, politician-stances-core.js). Also picks up #1515, #1519, #1520,
+//   #1521, #1522, #1524, #1525, #1527, #1528, #1529 and #1530. No new files
+//   are precached. This bump does not change mapping, locker, scoring, or
+//   promotion rules.
+//   MIGRATION COST: none.
+// v664 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v663. Word vs Action now
+//   counts promises, positions and branding the same (1x), and the leftover
+//   Promise Receipts block is gone from the compare table (#1560, about.html,
+//   word-action.js, pdx-learn.js, like-dislike.js, consistency.js,
+//   compare-table.js, ballot-breakdown.js). The tracker no longer freezes on
+//   load (#1559, compare-hub.js, compare-table.js, consistency.js,
+//   voting-record.js). The property tax topic page shows prop_tax votes
+//   (#1561, door1-workspace.js, door1-workspace.css). Also picks up the
+//   earlier no-bump merges since v663: #1534, #1536, #1537, #1544, #1547,
+//   #1548, #1550, #1551, #1552, #1553, #1554, #1555 and #1558. No new files
+//   are precached. The precache list, the runtime rules and the
+//   fingerprinting are unchanged, and no location key moved. This bump does
+//   not change mapping, locker, scoring, or promotion rules.
+//   MIGRATION COST: none.
+// v665 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v664. H.R. 7148 is scored
+//   Supports on russia_sanctions from Sec. 7047(a) (#1563). H.R. 7757 Sec. 103
+//   age checks score Opposes on free_speech (#1568). Batch 3 deep-maps
+//   H.R. 3746, H.R. 7888, S. 2938, H.R. 5376 and H.R. 815 by section (#1569).
+//   Those bill merges update consistency.js, bill-search-index.js,
+//   person-bills.json and bill-official.json. The compare table drops the
+//   kept/broken chip, and Word vs Action gives a full read from 2 tested
+//   items, with the small sample disclosed (#1566, about.html, app.css,
+//   compare-table.js, compare-tray.js, gaps.js, voting-record.js,
+//   word-action.js). The cosponsorship table now marks H.R. 10143,
+//   H.R. 6665, S. 1071 and H.R. 191 as on PolitiDex. #1553 merged before
+//   v664 and was already picked up there. No new files are precached. The
+//   precache list, the runtime rules and the fingerprinting are unchanged,
+//   and no location key moved. This bump does not change mapping, locker,
+//   scoring, or promotion rules.
+//   MIGRATION COST: none.
+// v666 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v665. Batch 4 deep-maps
+//   H.R. 2670 and H.R. 5009 (NDAA), H.R. 1968 and H.R. 471 by section (#1573).
+//   Key sweep batch 2 adds 10 topic keys across 21 bills, including
+//   offshore_drilling, line_item_veto, civics_education, ai_content_labels,
+//   fisa_surveillance and daylight_saving_time (#1574). Those merges update
+//   consistency.js, bill-search-index.js, person-bills.json,
+//   bill-official.json and the share index. No new files are precached. The
+//   precache list, the runtime rules and the fingerprinting are unchanged,
+//   and no location key moved. This bump does not change mapping, locker,
+//   scoring, or promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v666';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

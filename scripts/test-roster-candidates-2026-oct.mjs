@@ -245,8 +245,40 @@ section("4 · nothing else moved: every sitting member and every Utah batch");
   const blankGomez = (s) => blankWy(String(s)
     .replace(/\n \/\/ ══ Identity-only office correction — resignation catch-up, Dec 2026 ═+[\s\S]*?House roll calls still attribute\.\n/, "\n")
     .replace(/"jimmy_gomez":\s*\{[\s\S]*?\n \},/, '"jimmy_gomez":{/*known-gomez-resignation*/},'));
-  if (h != null && h.indexOf(BANNER) < 0) eq(blankGomez(h), blankGomez(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
-  else if (h != null) eq(blankGomez(carveDeclaredAdmissions(h)), blankGomez(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates and the Gomez resignation");
+  // Alaska governor changeover, Dec. 7, 2026: Mike Dunleavy (outside any
+  // declared batch) became Former Governor and Jonathan Kreiss-Tomkins
+  // (jonathan_tomkins, an October candidate row) became the sitting Governor.
+  // Blank both identity rows and their changeover comments on both sides.
+  const blankAkGov = (s) => blankGomez(String(s)
+    .replace(/\n \/\/ ══ Identity-only office correction — Alaska governor changeover, Dec 2026 ═+\n \/\/ Mike Dunleavy's term[\s\S]*?existing general-room threads stay reachable\.\n/, "\n")
+    .replace(/\n \/\/ ══ Identity-only office correction — Alaska governor changeover, Dec 2026 ═+\n \/\/ Jonathan Kreiss-Tomkins took office[\s\S]*?no House record is relabeled here\.\n/, "\n")
+    .replace(/"dunleavy":\s*\{[\s\S]*?\n \},/, '"dunleavy":{/*known-ak-governor-changeover*/},')
+    .replace(/"jonathan_tomkins":\s*\{[\s\S]*?\n \},/, '"jonathan_tomkins":{/*known-ak-governor-changeover*/},'));
+  // Stephen Miller became White House Chief of Staff on Nov. 9, 2026 (outside any
+  // declared batch). Blank his identity row and its correction comment on both sides.
+  const blankMiller = (s) => blankAkGov(String(s)
+    .replace(/\n \/\/ ══ Identity-only office correction — White House Chief of Staff, Nov 2026 ═+[\s\S]*?stance rows and votes are\n \/\/ untouched\.\n/, "\n")
+    .replace(/"stephen_miller":\s*\{[\s\S]*?\n \},/, '"stephen_miller":{/*known-miller-chief-of-staff*/},'));
+  // Attorney General changeover, Dec. 2026: Pam Bondi (outside any declared
+  // batch) became Former U.S. Attorney General, and Todd Blanche
+  // (todd_blanche) was added as the sitting U.S. Attorney General. Blank
+  // Bondi's identity row and its comment, and drop the new Blanche comment
+  // and row, on both sides.
+  const blankAg = (s) => blankMiller(String(s)
+    .replace(/\n \/\/ ══ Identity-only office correction — Attorney General changeover, Dec 2026 ═+\n \/\/ Pam Bondi was fired[\s\S]*?attributed vote are untouched\.\n/, "\n")
+    .replace(/"bondi":\s*\{[\s\S]*?\n \},/, '"bondi":{/*known-ag-changeover*/},')
+    .replace(/\n \/\/ ══ New profile — Attorney General changeover, Dec 2026 ═+[\s\S]*?_getBrowseLocation\)\.\n "todd_blanche": \{[\s\S]*?\n \},/, ""));
+  // Homeland Security changeover, Dec. 2026: Kristi Noem (outside any declared
+  // batch) became Former Secretary of Homeland Security, and Markwayne Mullin
+  // (mullin, a former-senator row) became the sitting Secretary. Blank both
+  // identity rows and their comments on both sides.
+  const blankDhs = (s) => blankAg(String(s)
+    .replace(/\n \/\/ ══ Identity-only office correction — Homeland Security changeover, Dec 2026 ═+[\s\S]*?attributed vote are untouched\.\n/, "\n")
+    .replace(/"noem":\s*\{[\s\S]*?\n \},/, '"noem":{/*known-dhs-changeover*/},')
+    .replace(/\n \/\/ ══ Office correction — Homeland Security changeover, Dec 2026 ═+[\s\S]*?serving119 false for his Senate seat\.\n/, "\n")
+    .replace(/"mullin":\s*\{[\s\S]*?\n \},/, '"mullin":{/*known-dhs-changeover*/},'));
+  if (h != null && h.indexOf(BANNER) < 0) eq(blankDhs(h), blankDhs(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
+  else if (h != null) eq(blankDhs(carveDeclaredAdmissions(h)), blankDhs(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates, the Gomez resignation, the Alaska governor changeover the Attorney General changeover and the Homeland Security changeover");
   else passed++;
   for (const d of DECLARED_ADMISSIONS.filter((x) => x.banner !== BANNER && /utah|davis/i.test(x.wave + x.banner))) {
     ok(d.pids.every((p) => RO[p] && JSON.stringify(RO[p]) === JSON.stringify(BASE[p])), `${d.wave}: every Utah row unchanged`);
@@ -291,8 +323,12 @@ const join_ = (cmp) => {
   for (const st of FEDERAL_STATES.concat([{ code: "ut", name: "Utah", seats: 4 }])) {
     const a = now._pdxStatewideSeats(st.name), b = before._pdxStatewideSeats(st.name);
     const sitOnly = (arr) => (arr || []).filter((p) => !SEATED.has(p)).slice().sort();
-    eq(JSON.stringify({ s: sitOnly(a.senators), g: a.governor, x: !!a.ambiguous }),
-      JSON.stringify({ s: sitOnly(b.senators), g: b.governor, x: !!b.ambiguous }), `${st.name}: both Senate seats and the governor answer as before`);
+    // An October candidate row that has since legally taken office (SEATED,
+    // db/roster-already-seated-catchup-2026-12.json) may hold the governorship:
+    // Alaska, Dec. 7, 2026, jonathan_tomkins.
+    const govOnly = (g) => (g && SEATED.has(g) ? null : g);
+    eq(JSON.stringify({ s: sitOnly(a.senators), g: govOnly(a.governor), x: !!a.ambiguous }),
+      JSON.stringify({ s: sitOnly(b.senators), g: govOnly(b.governor), x: !!b.ambiguous }), `${st.name}: both Senate seats and the governor answer as before`);
     for (let n = 1; n <= st.seats; n++) {
       const p = now._pdxUsHouseSeat(st.name, n) || "";
       const q = before._pdxUsHouseSeat(st.name, n) || "";

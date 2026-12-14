@@ -47,12 +47,12 @@
 // rows the counts endpoint reads.
 //
 // ── THE DAILY CAP, AFTER THE GATE ───────────────────────────────────────────
-// A verified resident who is not a member gets ONE comment a Mountain-time
+// A verified resident who is not a member gets 3 comments a Mountain-time
 // calendar day on this seat
 // (netlify/lib/membership-core.mjs). The cap is asked only AFTER the residency
 // gate and the post checks have passed, so membership can never stand in for a
 // vendor row: a member with no row for this seat is 403 like anybody else. A
-// second comment the same day is 429 with CAP_COPY.comment and
+// further comment the same day is 429 with CAP_COPY.comment and
 // writes nothing. The GET never carries the flag or an account id.
 //
 // ── WHO MAY START THE CHECK ─────────────────────────────────────────────────
@@ -2891,9 +2891,9 @@ function capRefusal() {
 //   issueExists(issueKey)           → boolean
 //   listPosts(seatKey, cap, issueKey?) → rows (with authorHash), newest first; one issue when given
 //   listGeneral(seatKey, holderPid, cap) → general rows (holderPid, no issue), newest first
-//   insertPost({ seatKey, issueKey, holderPid?, body, authorHash, capSince? }) → row | null
+//   insertPost({ seatKey, issueKey, holderPid?, body, authorHash, capSince?, capLimit? }) → row | null
 //                                   (with capSince: inserts only if this author
-//                                   has no post on this seat since then; null if not)
+//                                   has fewer than capLimit posts on this seat since then; null if not)
 //   findMembership(accountHash)     → voice_membership row | null
 //   countPostsSince(seatKey, hash, since) → integer
 //   findTake(id)                    → { id, seatKey } | null
@@ -3030,7 +3030,7 @@ export async function handle(req, deps) {
       ? Number(await deps.countPostsSince(verdict.seatKey, hash, since))
       : Infinity;
     if (!(used < DAILY_COMMENTS)) return capRefusal();
-    saved = await deps.insertPost({ ...values, capSince: since });
+    saved = await deps.insertPost({ ...values, capSince: since, capLimit: DAILY_COMMENTS });
     if (!saved) return capRefusal();
   }
   const out = publicPost({ ...saved, authorHash: hash }, hash);

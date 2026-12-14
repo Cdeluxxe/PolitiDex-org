@@ -271,7 +271,7 @@ section("the shape hero itself");
     "the depth line does not print the number of issues with formal inventory");
   has(t, `${SHAPE.judged} votes and formal actions read`,
     "the depth line does not print how many formal items were judged");
-  has(t, `${SHAPE.characterised} deep enough to characterise`,
+  has(t, `${SHAPE.characterised} deep enough to characterize`,
     "the depth line does not say how many issues were deep enough to characterise");
 
   // TOPS — ordinal tier words and counts, from the atlas's own chip renderer.

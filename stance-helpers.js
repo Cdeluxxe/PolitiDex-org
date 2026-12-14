@@ -487,8 +487,38 @@
       });
       return out;
     }
+    // ── PROVISION WEIGHTS (approved Dec 9, 2026) ─────────────────────────────
+    // A bill's point on an issue is sized by its provisions: the API sends
+    // `provisionPoints` on a mapping = the sum of the bill's live provision levels on
+    // that key and direction (0 neutral · 1 minor · 2 standard · 4 major; removed
+    // rows add nothing; no per-bill cap — netlify/lib/vr-provision-weights.ts). A
+    // mapping with no leveled provision counts at the standard default. The factor
+    // is points ÷ default, so a record with no leveled provisions scores exactly as
+    // before. It sizes the bill; it never picks the bill's side, and the curated
+    // `weight` is still not read.
+    var _PROVISION_DEFAULT_POINTS = 2;
+    function _provisionFactor(mapping) {
+      var p = mapping ? Number(mapping.provisionPoints) : NaN;
+      return (isFinite(p) && p > 0) ? p / _PROVISION_DEFAULT_POINTS : 1;
+    }
+    // One factor per bill: the bill's own mapping (not an amendment's) when a vote on
+    // the bill itself is in the group, else the largest factor in the group.
+    function _billFactor(rows) {
+      var own = null, max = 0, i;
+      for (i = 0; i < rows.length; i++) {
+        var it = rows[i].item, f = _provisionFactor(rows[i].mapping);
+        if (f > max) max = f;
+        if (own === null && it && !it.isAmendment && (!it.parentMeasureId || it.parentMeasureId === it.measureId)) own = f;
+      }
+      return own !== null ? own : (max || 1);
+    }
+    window._PDX_PROVISION_DEFAULT_POINTS = _PROVISION_DEFAULT_POINTS;
+    window._pdxProvisionFactor = _provisionFactor;
+    window._pdxBillFactor = _billFactor;
+
     // For _issueRecordSummary: Map(record item → { g: bill key, p: share of the bill's
-    // point, f: score-weight factor, first: true on the first row of each bill }).
+    // point, f: score-weight factor, x: the bill's provision-weight factor, first:
+    // true on the first row of each bill }).
     function _billPoints(issueKey, records) {
       var groups = {}, order = [], out = new Map();
       records.forEach(function (item, idx) {
@@ -496,7 +526,7 @@
         if (!m) return;
         var gk = _billFoldKey(item) || ('s|' + idx);
         if (!groups[gk]) { groups[gk] = []; order.push(gk); }
-        groups[gk].push({ item: item, eff: _voteEffectiveSupport(item, m.supportMeaning) });
+        groups[gk].push({ item: item, mapping: m, eff: _voteEffectiveSupport(item, m.supportMeaning) });
       });
       order.forEach(function (gk) {
         var rows = groups[gk], sh = _billShares(rows);
@@ -505,8 +535,9 @@
         // evidence units, never the percentage or a count.
         var dirRows = rows.filter(function (r) { return r.eff !== null && typeof r.eff !== 'undefined'; });
         var allProc = dirRows.length > 0 && dirRows.every(function (r) { return r.item && r.item.isProcedural; });
+        var bx = _billFactor(rows);
         rows.forEach(function (r, i) {
-          out.set(r.item, { g: gk, p: sh[i], f: allProc ? _RECORD_PROCEDURAL_FACTOR : 1, first: i === 0 });
+          out.set(r.item, { g: gk, p: sh[i], f: allProc ? _RECORD_PROCEDURAL_FACTOR : 1, x: bx, first: i === 0 });
         });
       });
       return out;
@@ -776,8 +807,10 @@
         var verdict = _stanceVoteVerdict(stance, eff);
         // Every mapping is one unit; the curated `weight` is not read (see
         // EVERY CURATED MAPPING IS EQUAL). Only the vote's kind discounts it.
+        // PROVISION WEIGHTS: the bill's share is sized by its provision factor
+        // (1 when no provision is leveled), so a heavy omnibus counts for more.
         var w = _MAPPING_UNIT;
-        var share = pt ? pt.p : 1;
+        var share = (pt ? pt.p : 1) * (pt ? pt.x : _provisionFactor(mapping));
         w = w * share * (pt ? pt.f : 1);
         if (verdict === 'consistent') {
           counts.consistent += share; consistentScore += w; if (pt && !billJudged[pt.g]) { billJudged[pt.g] = 1; judgedBills++; }
@@ -1377,6 +1410,9 @@
         issueKey: issueKey || null,
         token: 'record_none', lead: null, characterised: false, counted: false,
         judged: 0, advances: 0, opposes: 0,
+        // Provision-weighted twins of advances/opposes (see PROVISION WEIGHTS). Equal
+        // to the counts when no provision on the record is leveled.
+        advancePoints: 0, opposePoints: 0,
         advanceScore: 0, opposeScore: 0, onAxis: 0, total: 0, procedural: 0,
         // ── THE ACTS THAT TOOK NO SIDE ────────────────────────────────────────
         // A Present, a Did Not Vote, an absence, a vehicle whose `supports` was
@@ -1516,8 +1552,9 @@
         // On-axis: this issue sits in the measure's dominant category. A count
         // for the package sentence, read after every tier decision; never a gate.
         if (_pdxMeasureAxis(item && item.issues).onAxis(mapping.issueKey)) out.onAxis++;
-        if (eff) { out.advances++; out.advanceScore += w; }
-        else { out.opposes++; out.opposeScore += w; }
+        var px = _provisionFactor(mapping);
+        if (eff) { out.advances++; out.advancePoints += px; out.advanceScore += w * px; }
+        else { out.opposes++; out.opposePoints += px; out.opposeScore += w * px; }
       });
       // ── …AND THE FOLDED BILLS, ONE ACT EACH ──────────────────────────────────
       // A bill's point leans the way its weighted shares lean: passage / disposition
@@ -1540,7 +1577,8 @@
         var lead = recs[0], k2;
         for (k2 = 0; k2 < recs.length; k2++) if (_isDispositionVote(recs[k2].item)) { lead = recs[k2]; break; }
         var allProc = recs.every(function (r) { return r.item && r.item.isProcedural; });
-        var bw = _MAPPING_UNIT * (allProc ? _RECORD_PROCEDURAL_FACTOR : 1);
+        var bx = _billFactor(recs);
+        var bw = _MAPPING_UNIT * (allProc ? _RECORD_PROCEDURAL_FACTOR : 1) * bx;
         out.folded += recs.length - 1;
         out.judged++;
         out.mix[lead.cls.key] = (out.mix[lead.cls.key] || 0) + 1;
@@ -1548,8 +1586,8 @@
         out.floorActs++; out.floorStrength += lead.cls.w;
         if (allProc) out.procedural++;
         if (_pdxMeasureAxis(lead.item && lead.item.issues).onAxis(lead.mapping.issueKey)) out.onAxis++;
-        if (advSide) { out.advances++; out.advanceScore += bw; }
-        else { out.opposes++; out.opposeScore += bw; }
+        if (advSide) { out.advances++; out.advancePoints += bx; out.advanceScore += bw; }
+        else { out.opposes++; out.opposePoints += bx; out.opposeScore += bw; }
       });
       // Floor-led is a fact about depth, computed once, read by the tier layer to
       // cap its loudest word. A record with no admitted acts is floor-led by
@@ -1621,6 +1659,10 @@
       // connected to the issue only incidentally). Those are about what the record is
       // about, not about how much of it there is, and counting instead of weighing is
       // not licence to lower either.
+      // PROVISION WEIGHTS do not enter this test. The chip's sentence prints act
+      // counts ("5 advanced · 1 against"), so its side is read from those counts;
+      // advancePoints / opposePoints ride along as a disclosure. The weighted read
+      // lives in _issueRecordSummary (the Word vs Action share).
       var tw = out.advances + out.opposes; // === out.judged, named for the ratio below
       var uniform = (out.advances === 0 || out.opposes === 0);
       var dominant = tw > 0 &&

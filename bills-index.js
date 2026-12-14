@@ -24,7 +24,7 @@ window.PDX_BILLS_INDEX = [
       'climate_action', 'tax_middle_class', 'deportations', 'lands_energy', 'strong_defense',
       'energy_production', 'family_support', 'edu_college_cost', 'school_choice',
       'gov_services', 'rural_ag', 'lands_preserve', 'child_care', 'health_drug_prices', 'pro_life',
-      'housing_support', 'econ_corp_account', 'econ_smallbiz', 'permitting_reform', 'water_storage', 'medicaid', 'no_tax_on_tips', 'snap_benefits', 'border_wall', 'ev_mandates'],
+      'housing_support', 'econ_corp_account', 'econ_smallbiz', 'permitting_reform', 'water_storage', 'medicaid', 'no_tax_on_tips', 'snap_benefits', 'border_wall', 'ev_mandates', 'farm_programs'],
     isOmnibus: true,
     keywords: 'obbba obbb one big beautiful bill public law 119-21 reconciliation taxes tax cuts spending megabill omnibus budget medicaid snap border energy no tax on tips overtime debt limit child tax credit healthcare medicare defense military school choice scholarship oil gas leasing drilling energy production farm bill',
     source: { url: 'https://www.congress.gov/bill/119th-congress/house-bill/1', label: 'Congress.gov' }
@@ -306,13 +306,22 @@ window.PDX_BILLS_INDEX = [
     source: { url: 'https://www.congress.gov/bill/119th-congress/house-bill/3633', label: 'Congress.gov' }
   },
   {
-    number: 'H.R. 3838', title: 'National Defense Authorization Act for Fiscal Year 2026', shortTitle: 'FY2026 NDAA',
-    measureType: 'bill', chamber: 'house', congress: 119, status: 'enacted',
+    number: 'H.R. 3838', title: 'National Defense Authorization Act for Fiscal Year 2026', shortTitle: 'FY2026 NDAA (House bill)',
+    measureType: 'bill', chamber: 'house', congress: 119, status: 'passed_house',
     primaryIssue: 'strong_defense',
     issueKeys: ['strong_defense', 'veterans', 'national_debt'], isOmnibus: true,
     keywords: 'ndaa national defense authorization act fiscal year 2026 pentagon military pay raise ' +
-      'weapons acquisition defense spending armed services compromise enacted',
+      'weapons acquisition defense spending armed services house passed speed act',
     source: { url: 'https://www.congress.gov/bill/119th-congress/house-bill/3838', label: 'Congress.gov' }
+  },
+  {
+    number: 'S. 1071', title: 'National Defense Authorization Act for Fiscal Year 2026', shortTitle: 'FY2026 NDAA (law)',
+    measureType: 'bill', chamber: 'senate', congress: 119, status: 'enacted',
+    primaryIssue: 'strong_defense',
+    issueKeys: ['strong_defense', 'immig_fentanyl', 'states_federal_power'], isOmnibus: true,
+    keywords: 'ndaa national defense authorization act fiscal year 2026 public law 119-60 pentagon military pay raise ' +
+      'weapons acquisition defense spending armed services final bill enacted signed',
+    source: { url: 'https://www.congress.gov/bill/119th-congress/senate-bill/1071', label: 'Congress.gov' }
   },
   {
     number: 'H.R. 1949', title: 'Unlocking our Domestic LNG Potential Act of 2025', shortTitle: 'Unlocking Domestic LNG Potential Act',

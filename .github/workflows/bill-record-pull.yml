@@ -1,0 +1,92 @@
+# Bill record pull — writes the official Congress.gov record of named bills into
+# db/bill-record.json (scripts/fetch-bill-record.mjs, CONGRESS_GOV_API_KEY) and
+# rebuilds the bill-derived files (scripts/regen-bill-derived.mjs), then commits
+# them to a pull request branch. It never pushes to main and never merges.
+#
+# Why Actions: the API key lives only in this repo's GitHub secrets.
+#
+# Two ways to run it:
+#   · workflow_dispatch (once this file is on main): give the bill key(s) and the
+#     PR branch to commit to.
+#   · Label a pull request from this repo "pull-bill-record", with a line in the
+#     PR body such as:   bill-record-pull: 119|H.R. 11235
+#     (several keys separated by ";"). Fork PRs never run it (no secrets there).
+# Every key is checked against a strict pattern before it is used; the key and
+# branch reach the shell only through environment variables.
+name: Bill record pull
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Bill key(s), "<congress>|<number>", e.g. 119|H.R. 11235 (separate several with ";")'
+        required: true
+      branch:
+        description: "Pull request branch to commit the record to (not main)"
+        required: true
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bill-record-pull-${{ github.event.pull_request.number || github.event.inputs.branch }}
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.label.name == 'pull-bill-record' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BRANCH: ${{ github.event.pull_request.head.ref || github.event.inputs.branch }}
+      ONLY_INPUT: ${{ github.event.inputs.only }}
+      PR_BODY: ${{ github.event.pull_request.body }}
+    steps:
+      - name: Check the branch and bill keys
+        id: keys
+        run: |
+          node -e '
+            const b = process.env.BRANCH || "";
+            if (!/^[A-Za-z0-9._\/-]+$/.test(b) || b === "main") { console.error("bad or protected branch: " + b); process.exit(1); }
+            let raw = process.env.ONLY_INPUT || "";
+            if (!raw) { const m = /^bill-record-pull:\s*(.+)$/m.exec(process.env.PR_BODY || ""); raw = m ? m[1] : ""; }
+            const keys = raw.split(";").map((s) => s.trim()).filter(Boolean);
+            const ok = /^\d{2,3}\|(H\.R\.|S\.|H\.J\.Res\.|S\.J\.Res\.|H\.Con\.Res\.|S\.Con\.Res\.|H\.Res\.|S\.Res\.) \d{1,5}$/;
+            if (!keys.length || !keys.every((k) => ok.test(k))) { console.error("no valid bill key: " + JSON.stringify(keys)); process.exit(1); }
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, "keys=" + keys.join(";") + "\n");
+            console.log("keys:", keys.join("; "), "branch:", b);
+          '
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pull the official record (Congress.gov API)
+        env:
+          CONGRESS_GOV_API_KEY: ${{ secrets.CONGRESS_GOV_API_KEY }}
+          KEYS: ${{ steps.keys.outputs.keys }}
+        run: |
+          IFS=';' read -ra LIST <<< "$KEYS"
+          for k in "${LIST[@]}"; do
+            node scripts/fetch-bill-record.mjs --only "$k" | tee -a "$RUNNER_TEMP/pull.log"
+            if grep -q "no record for" "$RUNNER_TEMP/pull.log"; then echo "::error::no record came back for $k"; exit 1; fi
+            node -e 'const k=process.argv[1]; if(!require("./db/bill-record.json").records[k]){console.error("not in db/bill-record.json: "+k);process.exit(1)}' "$k"
+          done
+      - name: Rebuild the bill-derived files
+        run: node scripts/regen-bill-derived.mjs
+      - name: Commit to the pull request branch
+        env:
+          KEYS: ${{ steps.keys.outputs.keys }}
+        run: |
+          if git diff --quiet; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git commit -m "Pull the official Congress.gov record: $KEYS"
+          git push origin "HEAD:refs/heads/$BRANCH"

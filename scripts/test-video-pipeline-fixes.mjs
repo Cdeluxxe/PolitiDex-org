@@ -126,10 +126,12 @@ await t("REGRESSION G1xkgCCvPvY: the cached clock-digit transcript puts the disc
 await t("REGRESSION G1xkgCCvPvY: scored through the real writer, the Locker item links to &t=707s", async () => {
   const ls = memStore();
   const { value } = await quiet(() => vt.scoreIntoLocker(Object.freeze({ ...gRecord(), key: "k" }), { lockerStore: ls, log: () => {} }));
-  const item = [...ls.data.values()].find((v) => v.topic === "epstein_files_transparency" && v.position === "support");
-  assert.ok(item, `an Epstein-files support item (writes: ${JSON.stringify(value.writes)})`);
+  // A legacy (pre speaker-confidence) mixed transcript is held at a mention until it is
+  // re-transcribed (video-quality-v1); the link is what this regression checks.
+  const item = [...ls.data.values()].find((v) => v.topic === "epstein_files_transparency");
+  assert.ok(item, `an Epstein-files item (writes: ${JSON.stringify(value.writes)})`);
   assert.equal(item.link, `https://www.youtube.com/watch?v=${GID}&t=707s`);
-  assert.equal(item.citation.url, item.link);
+  if (item.citation) assert.equal(item.citation.url, item.link);
 });
 
 await t("new transcripts are cached in seconds and stamped time_format", async () => {
@@ -147,7 +149,7 @@ await t("link repair: an existing &t=1147s item is moved to its corrected key; r
   // The item as the writer stored it before the fix: link at the clock digits.
   const ls0 = memStore();
   await quiet(() => vt.scoreIntoLocker(Object.freeze({ ...gRecord(), key: "k" }), { lockerStore: ls0, log: () => {} }));
-  const good = [...ls0.data.values()].find((v) => v.topic === "epstein_files_transparency" && v.position === "support");
+  const good = [...ls0.data.values()].find((v) => v.topic === "epstein_files_transparency");
   const badLink = `https://www.youtube.com/watch?v=${GID}&t=1147s`;
   const bad = { ...good, link: badLink, citation: { ...good.citation, url: badLink } };
   const badKey = locker.lockerKey(bad);

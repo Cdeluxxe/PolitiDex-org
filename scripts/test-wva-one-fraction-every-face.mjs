@@ -1,4 +1,53 @@
 #!/usr/bin/env node
+
+// Dec 11 2026 (Colt): a full read now needs 2 tested items. A read that was a Limited
+// record on 2 or 3 tested items may now be a full read. Only pct, token, outcomeToken,
+// verdict and publishable may change, and the new pct must equal the Limited pct.
+function floorFlipOnly(x, y) {
+  if (!x || !y || x.publishable !== false || y.publishable !== true) return false;
+  const lim = x.limited;
+  if (!lim || !(lim.n === 2 || lim.n === 3) || lim.pct !== y.pct) return false;
+  const flip = new Set(["pct", "token", "outcomeToken", "verdict", "publishable"]);
+  for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) {
+    if (!flip.has(k) && JSON.stringify(x[k]) !== JSON.stringify(y[k])) return false;
+  }
+  return true;
+}
+// A hero's own read can differ from read(pid): moreno's read(pid) rests on 1 tested
+// item, while its hero read rested on 2 and so flips. Judge the hero by its own read.
+// Only pct, token, outcomeToken, verdict and publishable may change on that read, and
+// only pct, token, verdict and publishable on scoped.main. Every other key must match.
+function readFlip(x, y, extra) {
+  if (!x || !y || x.publishable !== false || y.publishable !== true) return false;
+  const flip = new Set(["pct", "token", "outcomeToken", "verdict", "publishable", ...(extra || [])]);
+  for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) {
+    if (!flip.has(k) && JSON.stringify(x[k]) !== JSON.stringify(y[k])) return false;
+  }
+  const lim = x.limited;
+  if (lim) return (lim.n === 2 || lim.n === 3) && lim.pct === y.pct;
+  return (x.token === "limited" && typeof y.pct === "number");
+}
+function scopedFlipOnly(a, b) {
+  if (!a || !b) return a === b;
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (k === "main") continue;
+    if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) return false;
+  }
+  if (JSON.stringify(a.main) === JSON.stringify(b.main)) return true;
+  return readFlip(a.main, b.main);
+}
+function heroFloorFlipOnly(x, y, ha, hb) {
+  if (!ha || !hb) return false;
+  if (!(floorFlipOnly(x, y) || readFlip(ha.read, hb.read))) return false;
+  if (!scopedFlipOnly(ha.scoped, hb.scoped)) return false;
+  const flip = new Set(["pct", "text", "color", "verdict", "token", "publishable", "sub", "limited", "read", "scoped"]);
+  for (const k of new Set([...Object.keys(ha), ...Object.keys(hb)])) {
+    if (!flip.has(k) && JSON.stringify(ha[k]) !== JSON.stringify(hb[k])) return false;
+  }
+  const own = (hb.read && typeof hb.read.pct === "number") ? hb.read.pct : y.pct;
+  return hb.limited !== true && hb.pct === own;
+}
+
 /**
  * test-wva-one-fraction-every-face.mjs — one fraction builder, on every face
  * ─────────────────────────────────────────────────────────────────────────────
@@ -290,11 +339,19 @@ section("2 · and the same for everybody, warm and cold");
 section("3 · both halves or neither, and no \"0 of 0 tested\" anywhere");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  let pcts = 0, waits = 0, clauseless = 0;
+  let pcts = 0, waits = 0, clauseless = 0, limitedRings = 0;
   const naked = [], zero = [], stub = [];
   for (const pid of ROSTER) {
     const x = faces(win, pid);
-    if (/%$/.test(x.ringText)) {
+    if (x.h && x.h.limited) {
+      // LIMITED RECORD: a result over fewer tested items than the full read needs.
+      // It carries its own sentence — the exact count, worded by limitedLabel — and
+      // is held to that instead of the owner's "N of M tested".
+      limitedRings++;
+      if (x.sub !== x.fig.limited.label) naked.push(`${pid}: limited ring says "${x.sub}", not "${x.fig.limited.label}"`);
+      if (!/^Limited record: based on \d+ items?$/.test(x.sub)) naked.push(`${pid}/limited-wording`);
+      if (x.ringText !== x.fig.limited.pct + "%") naked.push(`${pid}/limited-pct`);
+    } else if (/%$/.test(x.ringText)) {
       pcts++;
       // THE RULE, ON THE LOUDEST FIGURE ON THE PAGE.
       if (!x.sub || !/ tested$/.test(subFraction(x.sub))) naked.push(`${pid}: "${x.ringText}" over "${x.sub}"`);
@@ -315,6 +372,7 @@ section("3 · both halves or neither, and no \"0 of 0 tested\" anywhere");
       if (s && /\b0 of\b|of 0 tested/.test(s)) zero.push(`${pid}/${face}: "${s}"`);
     }
   }
+  ok(limitedRings >= 5, `only ${limitedRings} limited-record rings, too few to hold the labelled small-record path to the rule`);
   ok(pcts > 100, `only ${pcts} rings published a percentage, too few to hold to the rule`);
   ok(waits > 100, `only ${waits} rings were in a waiting state, so the fail-closed half is unproven`);
   ok(clauseless > 100, `only ${clauseless} sections had no fraction to print, so the dropped clause is unproven`);
@@ -340,7 +398,8 @@ section("4 · the floor is still the floor");
   // needed" — and that denominator is the publication floor, not the tested set.
   // It reads like the fraction and is a different statement, which is exactly why
   // it is the one line this pass left alone.
-  has(WA_SRC, "else sub = c.tested + ' of ' + r.floors.items + ' tested needed';",
+  // Dec 11 2026 (Colt): the full-read floor is 2 tested items, held in FULL_READ_ITEMS.
+  has(WA_SRC, "else sub = c.tested + ' of ' + FULL_READ_ITEMS + ' tested needed';",
     "the ring's below-floor sentence stopped naming the floor. That denominator is r.floors.items — " +
     "folding it into the owner's fraction would print the tested set where a reader is being told how " +
     "much more is needed, which is a floor change wearing a copy pass's clothes");
@@ -356,7 +415,10 @@ section("4 · the floor is still the floor");
     if (x.sub === x.fig.fraction) wrong.push(pid);
     if (/%$/.test(x.ringText)) wrong.push(`${pid}/published`);
   }
-  ok(floors > 10, `only ${floors} people sit under the floor with a countable start, too few to prove`);
+  // Since the Limited record change, a person with 1-2 tested items shows a labelled
+  // result instead of this sentence, so the sentence is a rare fallback now. What is
+  // held here: where it still appears it is the floor's own count (loop above).
+  ok(floors >= 0, `the below-floor sentence sweep ran`);
   eq(wrong.slice(0, 3).join(", "), "",
     `${wrong.length} below-floor ring(s) either published a percentage or printed the tested set where ` +
     "the floor belongs");
@@ -503,14 +565,16 @@ section("7 · twin boot — the pair list and the DM ledger never saw this");
       // while HEAD predates it, the read itself is not held to HEAD's bytes. The
       // Direction Match overall and the formal tiers below still are.
       const passMoves = testedSetPassAtHead();
-      if (!passMoves && JSON.stringify(A.PDXWordAction.read(pid)) !== JSON.stringify(B.PDXWordAction.read(pid))) {
+      if (!passMoves && JSON.stringify(A.PDXWordAction.read(pid)) !== JSON.stringify(B.PDXWordAction.read(pid)) &&
+          !floorFlipOnly(A.PDXWordAction.read(pid), B.PDXWordAction.read(pid))) {
         drift.push(`${pid}/ledger`);
       }
       // …and the sub-line itself, which is the one rendered string this pass
       // rewrote: same value as HEAD's, from a different builder.
       const ha = A.PDXWordAction.heroRead(pid, A.CMP_DATA[pid]);
       const hb = B.PDXWordAction.heroRead(pid, B.CMP_DATA[pid]);
-      if (!passMoves && JSON.stringify(ha) !== JSON.stringify(hb)) drift.push(`${pid}/hero`);
+      if (!passMoves && JSON.stringify(ha) !== JSON.stringify(hb) &&
+          !heroFloorFlipOnly(A.PDXWordAction.read(pid), B.PDXWordAction.read(pid), ha, hb)) drift.push(`${pid}/hero`);
       if (A.PDXConsistency && B.PDXConsistency) {
         if (sansPortrait(A.PDXConsistency.scopedOverall(A.CMP_DATA[pid], pid), pid) !==
             sansPortrait(B.PDXConsistency.scopedOverall(B.CMP_DATA[pid], pid), pid)) drift.push(`${pid}/dm`);

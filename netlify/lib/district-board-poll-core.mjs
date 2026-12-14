@@ -24,9 +24,9 @@
 // anybody else's. Anyone can read the tallies.
 //
 // ── THE DAILY CAP, AFTER THE GATE ───────────────────────────────────────────
-// A verified resident who is not a member gets ONE poll vote a Mountain-time
+// A verified resident who is not a member gets 5 poll votes a Mountain-time
 // calendar day on this seat, across its issues (netlify/lib/membership-core.mjs).
-// A vote used is a row cast or changed today; once it is used, a new or
+// A vote used is a row cast or changed today; once today's votes are used, a new or
 // changed vote is 429 with CAP_COPY.vote and writes nothing. Re-sending the vote
 // already on file is answered 200 and writes nothing. The cap is asked only
 // after the residency gate, so a member with no vendor row for this seat is

@@ -35,11 +35,12 @@
   function empty(msg) { return '<p class="text-steel-400">' + esc(msg) + '</p>'; }
 
   function failureItem(f, showFirst) {
-    return '<li class="py-2 border-b border-white/5">' +
-      '<div class="flex flex-wrap items-center gap-2 mb-1">' + pill(f.severity || 'error', f.severity) +
+    return '<li class="py-2 border-b border-white/5"' + (f.resolved ? ' data-resolved="1" style="opacity:.65"' : '') + '>' +
+      '<div class="flex flex-wrap items-center gap-2 mb-1">' + (f.resolved ? pill('resolved', 'ok') : pill(f.severity || 'error', f.severity)) +
       '<span class="font-condensed text-xs font-700 tracking-wide text-steel-300">' + esc(JOB_LABEL[f.job] || f.job) + (f.scope ? ' · ' + esc(f.scope) : '') + ' · ' + esc(String(f.kind || '').replace(/_/g, ' ')) + '</span></div>' +
       '<div>' + esc(f.message) + '</div>' +
       '<div class="text-xs text-steel-500 mt-1">' + (showFirst ? 'First detected ' + when(f.firstDetectedAt) : 'Detected ' + when(f.firstDetectedAt || f.detectedAt)) + '</div>' +
+      (f.resolved ? '<div class="text-xs text-green-200 mt-1">Resolved: a later run succeeded ' + when(f.resolvedAt) + '</div>' : '') +
       '</li>';
   }
 

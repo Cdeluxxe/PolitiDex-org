@@ -196,6 +196,10 @@ const ALLOWED = new Set([
   "www.oregonlegislature.gov",
   "www.pa.gov",
   "www.palegis.us",
+  // State legislator photos, pass 1 (Dec 2026): official legislature portraits
+  "nyassembly.gov",
+  "www.house.mn.gov",
+  "legislature.maine.gov",
   "www.phila.gov",
   "www.phoenix.gov",
   "www.richcounty.gov",

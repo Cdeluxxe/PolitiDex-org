@@ -210,3 +210,19 @@
 .pdx-act-sheet-actions .pdx-act-btn { flex: 1 1 auto; }
 .pdx-act-sheet-note { margin-top: 0.8rem; font-size: 0.7rem; color: #7f93b3; line-height: 1.5; }
 .pdx-act-sheet-note b { color: #b8c4dc; }
+
+/* ── Write Your Rep: AI help + facts used ────────────────────────────────── */
+.pdx-act-ai:empty { display: none; }
+.pdx-act-ai-card {
+  margin-top: 0.9rem; padding: 0.8rem 0.85rem; border-radius: 12px;
+  background: rgba(250, 217, 106, 0.06); border: 1px solid rgba(245, 200, 66, 0.28);
+}
+.pdx-act-ai-h { font-size: 0.86rem; font-weight: 800; color: #fad96a; margin-bottom: 0.45rem; }
+.pdx-act-ai-lbl { display: block; font-size: 0.72rem; font-weight: 700; color: #b8c4dc; margin: 0.45rem 0 0.25rem; }
+.pdx-act-ai-select { margin-bottom: 0.2rem; }
+.pdx-act-ai-story.pdx-act-textarea { min-height: 70px; }
+.pdx-act-ai-go { width: 100%; margin-top: 0.6rem; }
+.pdx-act-ai-note { margin: 0.6rem 0 0; font-size: 0.72rem; color: #9db0cf; line-height: 1.5; }
+.pdx-act-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.pdx-act-facts li { font-size: 0.74rem; line-height: 1.4; color: #93a6c6; }
+.pdx-act-facts a { color: #cfe0f5; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }

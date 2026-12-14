@@ -156,8 +156,9 @@ section("2 · every old way in still lands on the tree");
   const keys = SP.STAGE_KEYS;
   // v598: the gateway follows Word vs Action's stated positions directly — still
   // one browse path, one stage, read against the stated list just above it.
-  ok(keys.indexOf("explore") === keys.indexOf("verdict") + 1,
-    "the gateway stage no longer follows Word vs Action directly");
+  // (The money-at-a-glance strip now sits between them; nothing else may.)
+  ok(keys.indexOf("moneyglance") === keys.indexOf("verdict") + 1 && keys.indexOf("explore") === keys.indexOf("moneyglance") + 1,
+    "the gateway stage no longer follows Word vs Action directly (money at a glance aside)");
   eq(SP.targetStage("pdxsec-stances"), SP.targetStage("pdxsec-stancetree"),
     "#pdxsec-stances resolves to a different stage than the surface that now emits it");
   eq(SP.targetStage("pdxsec-glance"), SP.targetStage("pdxsec-stancetree"),
@@ -365,6 +366,53 @@ section("6 · an arrangement, not a second scoreboard");
   must(c, `${PRES} has no shared counts object`);
   eq(T.counts(PRES).tested, CS.profileCounts(PRES).tested,
     "the tree's tested count drifted from the shared counts object");
+}
+
+// ── 7 · ONE TOPIC GATEWAY ───────────────────────────────────────────────────
+// The stated list used to carry its own topic accordion (and then one closed fold)
+// — the same stances filed under the same topics as the tree. It is GONE now: the
+// tree is the one list. Its closed faces carry the Support / Oppose / Mixed split
+// (zeros included), the waiting-on-a-record line and the word-only note moved to the
+// tree's notes, the stance search reads the tree, and #pdxsec-stated is an alias
+// anchor on the tree.
+section("7 · one topic gateway — the stated list is gone, the tree faces carry the split");
+{
+  const WA = win.PDXWordAction;
+  must(WA && typeof WA.statedListHtml === "function", "PDXWordAction.statedListHtml is gone");
+  let withNotes = 0;
+  for (const pid of [PRES, THIN, "lee"]) {
+    eq(WA.statedListHtml(pid), "", `${pid}: the retired stated list still prints`);
+    if (!WA.statedCount(pid)) continue;
+    const html = T.html(pid, { uid: "t" });
+    ok(!/pdxwa-sg|Stated positions on file|Read each stated position in full/.test(html), `${pid}: a copy of the retired list is in the tree`);
+    const note = WA.statedNoteHtml(pid);
+    has(note, "Word only", `${pid}: the word-only note is missing from statedNoteHtml`);
+    has(html, "Word only", `${pid}: the word-only note did not move into the tree`);
+    withNotes++;
+    const sec = T.sectionHtml(pid) || "";
+    eq((sec.match(/id="pdxsec-stated"/g) || []).length, 1, `${pid}: #pdxsec-stated is not exactly one alias anchor on the tree`);
+    has(sec, 'id="pdxsec-stancetree"', `${pid}: the tree's own anchor is gone`);
+  }
+  must(withNotes > 0, "no fixture person has stated positions any more");
+  // The tree's faces: Support / Oppose / Mixed chips from the leaves' stated side.
+  for (const pid of [PRES, THIN]) {
+    const faces = T.groups(pid, T.leaves(pid));
+    const html = T.html(pid, { uid: "t" });
+    let chipFaces = 0;
+    for (const g of faces) {
+      const want = ["support", "oppose", "mixed"].map((k) => g.leaves.filter((lf) => lf.said.stated && lf.said.key === k).length);
+      const i = html.indexOf(`data-pdxtree-toggle="${g.key}"`);
+      const face = html.slice(i, html.indexOf("</button>", i));
+      const got = ["Support", "Oppose", "Mixed"].map((w) => +((face.match(new RegExp(`is-${w.toLowerCase()}(?: is-zero)?">(\\d+) ${w}<`)) || [])[1] || 0));
+      eq(got.join(","), want.join(","), `${pid} · ${g.key}: the face's Support / Oppose / Mixed chips are not the stated split of its leaves`);
+      eq((face.match(/pdxtree-sidechip is-/g) || []).length, 3, `${pid} · ${g.key}: the face does not always print all three side chips`);
+      if (want.some(Boolean)) chipFaces++;
+    }
+    ok(chipFaces > 0, `${pid}: no topic face carries a stated split`);
+  }
+  const css = R("stance-tree.css");
+  const phone = css.slice(css.indexOf("@media (max-width: 639px)"));
+  lacks(phone, ".pdxtree-bsumbit.is-extra { display: none; }", "a phone still hides the extra summary bits");
 }
 
 // ── REPORT ──────────────────────────────────────────────────────────────────

@@ -85,13 +85,20 @@ function fakeStore(prevCount) {
   const st = { sets: [], getMetadata: async () => (prevCount == null ? null : { metadata: { count: prevCount } }), set: async (k, v, o) => { st.sets.push({ k, v, o }); } };
   return st;
 }
-function fakeFetch({ tokenStatus = 200, pages = [{ documents: [REST("a"), REST("b")] }] } = {}) {
+function fakeFetch({ tokenStatus = 200, tokenBody, pages = [{ documents: [REST("a"), REST("b")] }] } = {}) {
   const calls = { token: [], list: [] };
   let i = 0;
   const f = async (url, init) => {
     if (url === core.TOKEN_URL) {
       calls.token.push(init);
-      return { ok: tokenStatus === 200, status: tokenStatus, json: async () => ({ access_token: "TOK" }) };
+      const body = tokenBody !== undefined ? tokenBody : { access_token: "TOK" };
+      const text = typeof body === "string" ? body : JSON.stringify(body);
+      return {
+        ok: tokenStatus === 200,
+        status: tokenStatus,
+        json: async () => (typeof body === "string" ? JSON.parse(body) : body),
+        text: async () => text,
+      };
     }
     calls.list.push({ url, init });
     const p = pages[Math.min(i++, pages.length - 1)];
@@ -136,11 +143,17 @@ for (const [label, env, reason] of [["missing", {}, "no-env"], ["blank", { FIREB
   const [h, c, s] = body.get("assertion").split(".");
   const un = (x) => Buffer.from(x.replace(/-/g, "+").replace(/_/g, "/"), "base64");
   ok(createVerify("RSA-SHA256").update(`${h}.${c}`).verify(publicKey, un(s)), "token request: the assertion signature verifies");
+  const header = JSON.parse(un(h).toString());
+  eq(header.alg, "RS256", "assertion: RS256 header");
+  eq(header.typ, "JWT", "assertion: typ JWT");
+  ok(![h, c, s].some((p) => p.includes("=") || p.includes("+") || p.includes("/")), "assertion: base64url with no padding");
   const claims = JSON.parse(un(c).toString());
   eq(claims.iss, SA.client_email, "assertion: issuer");
   eq(claims.scope, "https://www.googleapis.com/auth/datastore", "assertion: scope");
   eq(claims.aud, core.TOKEN_URL, "assertion: audience");
+  eq(claims.aud, "https://oauth2.googleapis.com/token", "assertion: audience is the token URL");
   ok(claims.exp - claims.iat <= 3600, "assertion: lives under an hour");
+  eq(claims.exp - claims.iat, 3000, "assertion: 50-minute life, under Google's 1-hour cap");
   eq(store.sets.length, 1, "good run: one write");
   eq(store.sets[0].k, "politicians-index.json", "good run: key");
   const snap = JSON.parse(store.sets[0].v);
@@ -177,6 +190,43 @@ for (const [label, env, reason] of [["missing", {}, "no-env"], ["blank", { FIREB
   store = { ...fakeStore(2), set: async () => { throw new Error("blob down"); } };
   r = (await run({ env, fetchFn: fakeFetch().f, store })).r;
   ok(!r.ok && !r.wrote, "a write failure does not throw out of the run");
+}
+
+// 5b: a 400 from the token endpoint includes Google's error fields, never the assertion
+{
+  const google = { error: "invalid_grant", error_description: "Invalid JWT Signature.", assertion: "eyJhbGciOiJSUzI1Ni.secret.secret" };
+  const sa = core.parseServiceAccount(JSON.stringify(SA));
+  const fetchFn = async () => ({
+    ok: false, status: 400,
+    text: async () => JSON.stringify(google),
+    json: async () => { throw new Error("should not read the body as a token"); },
+  });
+  let msg = "";
+  try { await core.getAccessToken(fetchFn, sa, 1700000000); } catch (e) { msg = String(e && e.message); }
+  eq(msg, "token request failed: HTTP 400 (invalid_grant: Invalid JWT Signature.)", "token 400: Google's error and description are in the message");
+  ok(!/eyJ/.test(msg) && !/assertion/.test(msg) && !/secret/.test(msg) && !/BEGIN /.test(msg), "token 400: the message has no assertion or key material");
+
+  let rawMsg = "";
+  const rawFetch = async () => ({ ok: false, status: 400, text: async () => "assertion=eyJhbGciOiJSUzI1Ni.aaa.bbb not json" });
+  try { await core.getAccessToken(rawFetch, sa, 1700000000); } catch (e) { rawMsg = String(e && e.message); }
+  eq(rawMsg, "token request failed: HTTP 400", "token 400 non-JSON: the raw body is not copied into the message");
+
+  const long = "x".repeat(500);
+  let longMsg = "";
+  const longFetch = async () => ({ ok: false, status: 400, text: async () => JSON.stringify({ error: "invalid_grant", error_description: long }) });
+  try { await core.getAccessToken(longFetch, sa, 1700000000); } catch (e) { longMsg = String(e && e.message); }
+  ok(longMsg.startsWith("token request failed: HTTP 400 (invalid_grant: ") && longMsg.endsWith(")") && !longMsg.includes(long), "token 400: a long description is truncated");
+  eq(longMsg.length, "token request failed: HTTP 400 (invalid_grant: ".length + 200 + 1, "token 400: the description is capped at 200 characters");
+
+  const { logs, r } = await run({
+    env: { FIREBASE_SERVICE_ACCOUNT: JSON.stringify(SA) },
+    fetchFn: fakeFetch({ tokenStatus: 400, tokenBody: google }).f,
+    store: fakeStore(),
+  });
+  ok(!r.wrote, "token 400 run: nothing written");
+  ok(logs.some((l) => l === "roster-snapshot: signing in as svc@proj-x.iam.gserviceaccount.com (project proj-x)."), "token 400 run: the log names the service account and project, not the key");
+  ok(logs.some((l) => /FAILED — token request failed: HTTP 400 \(invalid_grant: Invalid JWT Signature\.\)/.test(l)), "token 400 run: the FAILED line includes Google's reason");
+  ok(!logs.some((l) => /eyJ|BEGIN |private_key|secret\.secret/.test(l)), "token 400 run: logs contain no assertion or key material");
 }
 
 // ── BROWSER ────────────────────────────────────────────────────────────────

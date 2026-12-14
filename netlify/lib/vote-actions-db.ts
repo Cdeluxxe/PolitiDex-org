@@ -164,7 +164,14 @@ export const voteActionsRepo: VoteActionsRepo = {
 };
 
 // Read-only counts for the curator status endpoint.
-export async function voteActionsStatus() {
+// `publishBudgetMs`: the publish-gate counts (one GROUP BY over every bill and
+// every roll call) are the slow part of this read. They start alongside the table
+// counts and, when they take longer than the budget, the status is returned
+// without them (`publishPending: true`) instead of the whole admin read timing out.
+export async function voteActionsStatus({ publishBudgetMs }: { publishBudgetMs?: number } = {}) {
+  const TIMED_OUT = Symbol("timed out");
+  const publishP = Promise.all([billPublishStats(), rollPublishStats()]);
+  publishP.catch(() => {}); // a late failure after the budget must not go unhandled
   const rowsOf = (res: any) => (Array.isArray(res) ? res : res?.rows ?? []);
   const [bills]: any = rowsOf(await db.execute(sql`
     SELECT count(*)::int AS bills,
@@ -211,7 +218,16 @@ export async function voteActionsStatus() {
      GROUP BY member_id_scheme, member_id, bioguide_id
      ORDER BY (bioguide_id IS NULL) DESC, count(*) DESC, member_id
      LIMIT 25`));
-  return { bills, votes, tags, unmappedMembers, publishStats: await billPublishStats(), publishRollStats: await rollPublishStats() };
+  let timer: any = null;
+  const budget = Number(publishBudgetMs) > 0
+    ? new Promise<typeof TIMED_OUT>((res) => { timer = setTimeout(() => res(TIMED_OUT), Number(publishBudgetMs)); })
+    : null;
+  let pub: any;
+  try { pub = budget ? await Promise.race([publishP, budget]) : await publishP; }
+  catch { pub = TIMED_OUT; }
+  finally { if (timer) clearTimeout(timer); }
+  if (pub === TIMED_OUT) return { bills, votes, tags, unmappedMembers, publishStats: null, publishRollStats: null, publishPending: true };
+  return { bills, votes, tags, unmappedMembers, publishStats: pub[0], publishRollStats: pub[1] };
 }
 
 // Curator-only cross-links (GET /api/admin/vote-actions/cross-links): one

@@ -92,7 +92,7 @@ function audit(docs, table, pb = PB) {
     // The tally counts the rows the list prints.
     const n = { failed: 0, passed: 0, pending: 0 };
     for (const x of rows) { if (x.g === "failed") n.failed++; else if (x.g === "enacted" || x.g === "passed") n.passed++; else if (x.g === "pending") n.pending++; }
-    const t = /<p class="pdx-spb-tally"[^>]*data-failed="(\d+)" data-passed="(\d+)" data-pending="(\d+)"[^>]*>([^<]*)<\/p>/.exec(pb.html(rows));
+    const t = /<div class="pdx-spb-tally"[^>]*data-failed="(\d+)" data-passed="(\d+)" data-pending="(\d+)"[^>]*>(.*?)<\/div>/.exec(pb.html(rows));
     if (rows.length && !t) bad.push(`${pid}: no tally over ${rows.length} rows`);
     if (t && (+t[1] !== n.failed || +t[2] !== n.passed || +t[3] !== n.pending)) bad.push(`${pid}: tally ${t[4]} does not count the ${rows.length} rows`);
     const printed = (pb.html(rows).match(/data-pdx-sponsored-row/g) || []).length;
@@ -166,11 +166,11 @@ section("5. mutations fail");
   }
   {
     const src = R("person-bills.js");
-    const from = "else if (g === 'enacted' || g === 'passed') n.passed++;";
+    const from = "else if (g === 'enacted') { n.enacted++; n.passed++; }";
     ok(src.split(from).length === 2, "mutation anchor for the tally is not unique");
     const sb = { window: {}, document: { readyState: "loading", addEventListener() {}, getElementById: () => null, querySelector: () => null } };
     sb.window.document = sb.document;
-    vm.runInNewContext(src.split(from).join("else if (g === 'passed') n.passed++;"), sb);
+    vm.runInNewContext(src.split(from).join("else if (g === 'enacted') { n.enacted++; }"), sb);
     caught("a tally that skips enacted rows", audit(DOCS, TABLE, sb.window.PDXPersonBills).bad);
   }
 }

@@ -64,6 +64,9 @@ const NUM = "S. 5653";
 const KEY = `119|${NUM}`;
 const PAGE = `/b/119/${encodeURIComponent(NUM)}`;
 const LEDGER = JSON.parse(R("db/bill-standard/119-s-5653.json"));
+// nuclear_power (Dec 11, 2026) is rolled forward by 001019, not written by the frozen seed migration.
+const SEEDED_ISSUES = LEDGER.issues.filter((x) => x.issueKey !== "nuclear_power");
+const SEEDED_ROLLS = LEDGER.votes.rollcalls.filter((r) => r.date <= "2026-11-18");
 const DOCS = JSON.parse(R("db/bill-docs.json")).docs;
 const DOC = DOCS[KEY];
 must(LEDGER && Array.isArray(LEDGER.issues), "the S. 5653 ledger is readable");
@@ -78,8 +81,9 @@ ok(!!DOC, "db/bill-docs.json holds 119|S. 5653");
 must(DOC, "no S. 5653 document to test");
 eq(DOC.t, "Bipartisan American Affordability and Jobs Act of 2026", "the title is the ledger's short title");
 eq(DOC.c, "senate", "the chamber is the Senate");
-eq(DOC.st, "pending", "status: in committee is pending");
-has(DOC.sl, "in committee", "the status label says it is in committee");
+eq(DOC.st, "pending", "status key: S. 5653 itself is still pending (in committee), never enacted");
+const LAW_LABEL = "Became law Dec 3, 2026 as Public Law 119-155 through H.R. 2347 — S. 5653 itself is still in committee";
+eq(DOC.sl, LAW_LABEL, "the status label says the text became law Dec 3, 2026 as Public Law 119-155 through H.R. 2347, and that S. 5653 itself is still in committee");
 eq(JSON.stringify(DOC.sp), JSON.stringify({ s: ["capito"], c: ["lee", "whitehouse", "heinrich"] }), "the sponsor and three co-sponsors");
 eq(DOC.rs, LEDGER.identity.congressGovUrl, "the record page is the ledger's Congress.gov page");
 eq(DOC.h.length, LEDGER.status.timeline.length, "every timeline row is in the history");
@@ -122,7 +126,9 @@ has(body, `<h1 class="pdx-bill-num">${NUM}</h1>`, "the body names S. 5653 in its
 has(body, "Bipartisan American Affordability and Jobs Act of 2026", "the body carries the title");
 has(body, "BAAJA", "the body carries the short name BAAJA");
 has(body, "American Affordability", "the body carries the short name American Affordability");
-has(body, "Pending — in committee", "the body carries the status");
+has(body, LAW_LABEL, "the body carries the status");
+ok(!body.includes("Pending — in committee"), "the body no longer says only 'Pending — in committee'");
+ok(!/data-pdx-bill-status="enacted"/.test(body), "the status key on the page is not 'enacted': S. 5653 did not pass");
 for (const pid of ["capito", "lee", "whitehouse", "heinrich"]) has(body, `data-pdx-bill-sponsor="${pid}"`, `the body links sponsor ${pid}`);
 has(body, "History · from the official record", "the body carries the history block");
 has(body, 'data-pdx-bill-held="doc"', "the body is the snapshot document");
@@ -139,9 +145,9 @@ has(alias.html, `<link rel="canonical" href="${ORIGIN}${PAGE}"`, "/b/S.%205653 c
 // ═════════════════════════════════════════════════════════════════════════════
 section("3 · every mapping row, with key, direction, quote and rationale");
 // ═════════════════════════════════════════════════════════════════════════════
-eq(LEDGER.issues.length, 18, "the ledger holds 18 mapping rows");
+eq(LEDGER.issues.length, 19, "the ledger holds 19 mapping rows (18 seeded, plus nuclear_power added Dec 11, 2026)");
 const items = [...body.matchAll(/<li data-pdx-bill-map data-key="([^"]+)" data-direction="([^"]+)">([\s\S]*?)<\/li>/g)];
-eq(items.length, 18, "the page lists 18 mapping rows");
+eq(items.length, 19, "the page lists 19 mapping rows");
 LEDGER.issues.forEach((row, i) => {
   const it = items[i];
   if (!it) return ok(false, `row ${i + 1} (${row.issueKey}) is missing`);
@@ -273,7 +279,7 @@ const sq = (x) => `'${String(x).replace(/'/g, "''")}'`;
 const issueBlock = MIG.slice(MIG.indexOf("INSERT INTO vr_measure_issues"), MIG.indexOf("ON CONFLICT (measure_id, issue_key, support_meaning)"));
 const migRows = [...issueBlock.matchAll(/\(m_s5653, '([a-z_]+)', 100, false, '(yea_supports|yea_opposes)',\n      ('(?:[^']|'')*'),\n      ('(?:[^']|'')*'), 'curated'\)/g)];
 eq(migRows.length, 18, "the migration writes 18 mapping rows");
-LEDGER.issues.forEach((row, i) => {
+SEEDED_ISSUES.forEach((row, i) => {
   const m = migRows[i];
   if (!m) return ok(false, `migration row ${i + 1} missing`);
   eq(m[1], row.issueKey, `migration row ${i + 1}: key`);
@@ -287,15 +293,15 @@ for (const f of ["netlify/lib/vr-ingest.ts", "netlify/lib/vr-issue-proposals-db.
   ok(!/target: \[vrMeasureIssues\.measureId, vrMeasureIssues\.issueKey\]/.test(R(f)), `${f} no longer upserts against the retired two-column index`);
 }
 eq((MIG.match(/INSERT INTO vr_rollcalls/g) || []).length, 6, "six roll calls");
-for (const rc of LEDGER.votes.rollcalls) {
+for (const rc of SEEDED_ROLLS) {
   has(MIG, `'senate', 119, ${rc.session}, ${rc.roll}, TIMESTAMPTZ '${rc.date}T12:00:00-05:00', ${sq(rc.question)}, ${sq(rc.actionType)}`, `roll ${rc.roll} with its own question and type`);
 }
 eq((MIG.match(/^    \(rc, '/gm) || []).length, 600, "600 member votes, all 100 senators on each roll");
 const addr = measureAddresses(ROOT).published.find((a) => a.sitting === "119" && a.number === NUM);
 ok(!!addr, "the migration reader finds S. 5653");
-eq(addr && addr.mappings, 18, "the migration reader counts 18 mappings");
+eq(addr && addr.mappings, 19, "the migration reader counts 19 mappings (18 seeded, plus nuclear_power from 001019)");
 eq(addr && [...addr.issues].sort().join(","), [...new Set(LEDGER.issues.map((x) => x.issueKey))].sort().join(","), "over the ledger's 15 keys");
-const alreadyApplied = readdirSync(join(ROOT, "netlify/database/migrations")).filter((f) => f > "20261213000000_pdx_stated_positions_text_kind.sql");
+const alreadyApplied = readdirSync(join(ROOT, "netlify/database/migrations")).filter((f) => f.startsWith("20261214"));
 eq(alreadyApplied.join(","), "20261214000000_vr_seed_baaja_s5653.sql", "exactly one new migration");
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -339,8 +345,90 @@ has(body, `<button type="button" data-pdx-bill-panel>`, "the bill page offers th
   ok(!html.includes("Could not load this bill right now."), "the panel does not print the load error");
   ok(!html.includes("aren’t available right now"), "the panel is the live detail, not the card-only fallback");
   ok(!win.__assigned, "the panel does not send the reader away");
-  eq((html.match(/<div class="bd-omni-row/g) || []).length, 18, "the panel lists all 18 mapping rows");
+  eq((html.match(/<div class="bd-omni-row/g) || []).length, 19, "the panel lists all 19 mapping rows");
   for (const rc of LEDGER.votes.rollcalls) has(html, esc(rc.question).replace(/"/g, "&quot;"), `the panel shows roll ${rc.roll}`);
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("9 · the text became law through H.R. 2347; S. 5653 did not pass");
+// ═════════════════════════════════════════════════════════════════════════════
+// Congress.gov (read 2026-12-08): H.R. 2347 passed the Senate with the BAAJA amendment
+// 62-33 on 2026-11-19 (vote 270), the House agreed 249-176 on 2026-12-01 (roll 332), and it
+// became Public Law 119-155 on 2026-12-03. S. 5653 itself is still in committee.
+{
+  const VEH = LEDGER.status.vehicle_HR2347;
+  eq(VEH.status, "enacted", "ledger: the vehicle H.R. 2347 is enacted");
+  eq(VEH.lastAction.text, "Became Public Law No: 119-155.", "ledger: its last action is the public law");
+  eq(VEH.lastAction.date, "2026-12-03", "ledger: signed and enacted 2026-12-03");
+  eq(LEDGER.status.S5653.status, "in_committee", "ledger: S. 5653 itself is still in committee (never enacted)");
+  eq(LEDGER.status.S5653.lastAction.date, "2026-09-30", "ledger: S. 5653's own last action is still its committee referral");
+  eq(LEDGER.status.statusAsOf, "2026-12-08", "ledger: status as of 2026-12-08");
+  const after = LEDGER.status.timeline.filter((t) => t.date > "2026-11-18");
+  eq(after.map((t) => `${t.date}|${t.measure}|${t.stage}`).join(" "),
+    "2026-11-19|H.R. 2347|passed_senate 2026-12-01|H.R. 2347|resolving_differences 2026-12-03|H.R. 2347|to_president 2026-12-03|H.R. 2347|other 2026-12-03|H.R. 2347|enacted",
+    "ledger: the five steps after the seed are all on H.R. 2347, none on S. 5653");
+  ok(after.some((t) => /62 - 33.*Record Vote Number: 270/.test(t.text)) && after.some((t) => /249 - 176 \(Roll no\. 332\)/.test(t.text)), "ledger: the Senate 62-33 (vote 270) and House 249-176 (roll 332) tallies are on the record");
+  ok(LEDGER.status.timeline.filter((t) => t.measure === NUM).every((t) => t.stage !== "enacted" && t.stage !== "passed_senate" && t.stage !== "passed_house"), "ledger: no S. 5653 row says it passed or was enacted");
+
+  // the page
+  has(body, "Public Law 119-155", "page: names the public law");
+  has(body, "H.R. 2347 — Became law", "page: the history has the H.R. 2347 enacted row");
+  has(body, "H.R. 2347 — Passed the Senate", "page: the history has the Senate passage");
+  ok(!/S\. 5653 — Became law|S\. 5653 — Passed the (House|Senate)/.test(body), "page: no history row says S. 5653 itself passed or became law");
+  eq(DOC.h.filter((x) => x.d > "2026-11-18").length, 5, "doc: five history rows after the seed");
+
+  // the new migration
+  const NEW = "netlify/database/migrations/20270101001000_vr_baaja_enacted_via_hr2347.sql";
+  const NMIG = R(NEW);
+  const all = readdirSync(join(ROOT, "netlify/database/migrations")).filter((f) => /^\d{14}_/.test(f)).sort();
+  ok(all.indexOf(NEW.split("/").pop()) > all.indexOf("20270101000902_fy26_ndaa_vehicle_fix.sql"), "the new migration sorts after every migration that existed when it was added (later migrations may follow it)");
+  ok(all.indexOf("20270101001004_vr_baaja_final_votes_270_332.sql") > all.indexOf(NEW.split("/").pop()), "the BAAJA final-votes migration (001004) is present and sorts after it; other later migrations (001002, 001003, future ones) may follow");
+  ok(!/\bUPDATE\b|\bDELETE\b|\bDROP\b|\bALTER\b/i.test(NMIG.replace(/^--.*$/gm, "")), "the new migration only inserts");
+  ok(!/vr_rollcalls|vr_member_votes|vr_measure_issues|vr_measures\b[^\n]*\bSET\b|INSERT INTO vr_measures\b/.test(NMIG.replace(/^--.*$/gm, "")), "it touches no roll call, member vote, mapping, or the measure's status");
+  has(NMIG, "INSERT INTO vr_measure_actions", "it adds timeline rows");
+  eq((NMIG.match(/^    \(TIMESTAMPTZ '/gm) || []).length, after.length, "one row per ledger step after the seed");
+  for (const t of after) {
+    has(NMIG, `(TIMESTAMPTZ '${t.date}T00:00:00Z', ${t.stage === "passed_senate" ? "'senate'" : t.stage === "resolving_differences" ? "'house'" : "NULL"}, ${sq(t.text)}, `, `migration row ${t.date} ${t.stage}: date, chamber and official text verbatim`);
+  }
+  has(NMIG, "'other', v.chamber, v.action_date, 'H.R. 2347 (floor vehicle) — ' || v.txt", "rows are filed as stage 'other' with the floor-vehicle prefix, like the seed's vehicle rows");
+  ok(!/'enacted'/.test(NMIG.replace(/^--.*$/gm, "")), "no row is given the stage 'enacted' (which would say S. 5653 itself was enacted)");
+  has(NMIG, "WHERE NOT EXISTS", "it is idempotent");
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("10 · the two final votes: Senate roll 270 and House roll 332");
+// ═════════════════════════════════════════════════════════════════════════════
+{
+  const FIN = "netlify/database/migrations/20270101001004_vr_baaja_final_votes_270_332.sql";
+  const FM = R(FIN);
+  const code = FM.replace(/^--.*$/gm, "");
+  const r270 = LEDGER.votes.rollcalls.find((r) => r.roll === 270 && r.chamber === "senate");
+  const r332 = LEDGER.votes.rollcalls.find((r) => r.roll === 332 && r.chamber === "house");
+  ok(!!r270 && !!r332, "ledger: holds Senate roll 270 and House roll 332");
+  must(r270 && r332, "rolls 270 and 332 are in the ledger");
+  eq(`${r270.totals.yea}-${r270.totals.nay}`, "62-33", "roll 270 totals are the official 62-33 (senate.gov)");
+  eq(`${r332.totals.yea}-${r332.totals.nay}`, "249-176", "roll 332 totals are the official 249-176 (Clerk)");
+  eq(r270.totals.notVoting, 5, "roll 270: 5 not voting");
+  eq(r332.totals.notVoting, 8, "roll 332: 8 not voting");
+  eq(r270.members.length, 100, "roll 270: all 100 senators");
+  eq(r332.members.length, 433, "roll 332: 433 recorded voters");
+  eq(r332.rosterLinked, "432 of 433", "roll 332: 432 of 433 linked to the roster");
+  const blair = r332.members.find((m) => m.bioguideId === "B001328");
+  ok(blair && blair.politicianId === null && blair.vote === "Nay", "Rep. Everton Blair (B001328) is kept, voted Nay, politicianId null");
+  eq(r270.actionType, "passage", "roll 270 is typed passage");
+  eq(r332.actionType, "passage", "roll 332 (concurrence) is typed passage, like vr-normalize.ts");
+  ok(["capito", "lee", "whitehouse", "heinrich"].every((p) => r270.members.find((m) => m.politicianId === p).vote === "Yea"), "the four sponsors voted Yea on 270");
+  eq((code.match(/INSERT INTO vr_rollcalls/g) || []).length, 2, "migration: two roll calls");
+  has(FM, "'senate', 119, 2, 270, TIMESTAMPTZ '2026-11-19T12:00:00-05:00', 'On Passage of the Bill H.R. 2347', 'passage'", "migration: roll 270 with its own question and type");
+  has(FM, "'house', 119, 2, 332, TIMESTAMPTZ '2026-12-01T12:00:00-05:00', 'On Motion to Concur in the Senate Amendment H.R. 2347', 'passage'", "migration: roll 332 with its own question and type");
+  eq((code.match(/^    \(rc, '/gm) || []).length, 100 + 432, "migration: 100 senator votes + 432 House votes (Blair has no roster row)");
+  ok(!code.includes("B001328") && !/\(rc, NULL/.test(code), "migration: no row for the unlinked voter");
+  ok(!/\bUPDATE\b|\bDELETE\b|\bDROP\b|\bALTER\b|vr_measure_issues|vr_measures\b[^\n]*SET|INSERT INTO vr_measures\b/.test(code), "migration: only inserts roll calls and member votes; no mapping, status or scoring change");
+  ok((code.match(/ON CONFLICT/g) || []).length === 4, "migration: every insert is ON CONFLICT DO NOTHING");
+  for (const r of [r270, r332]) {
+    const yes = r.members.filter((m) => m.vote === "Yea").length, no = r.members.filter((m) => m.vote === "Nay").length;
+    ok(yes === r.totals.yea && no === r.totals.nay, `roll ${r.roll}: member rows add up to the totals`);
+  }
 }
 
 console.log(`\n   ${failures.length ? "✗" : "✓"} baaja bill file: ${passed} passed, ${failures.length} failed`);

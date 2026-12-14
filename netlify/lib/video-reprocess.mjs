@@ -24,7 +24,7 @@
 //     under the current rules, whatever their rules version.
 // Flagged (editor-reviewed) items are never touched.
 
-import { requestRetranscribe, retranscribeSrcFromRecord, scoreIntoLocker } from "./video-transcripts.mjs";
+import { requestRetranscribe, retranscribeSrcFromRecord, scoreIntoLocker, readTranscript, transcriptVersionOf, TRANSCRIBE_PER_RUN } from "./video-transcripts.mjs";
 import { rescoreVideoItems } from "./locker-rescore.mjs";
 
 export const REPROCESS_STATE_KEY = "reprocess-done.json";
@@ -42,7 +42,7 @@ export function readRequests(file) {
   return { ok, bad };
 }
 
-async function rawVideoRecord(rawStore, pid, videoId) {
+export async function rawVideoRecord(rawStore, pid, videoId) {
   if (!rawStore) return null;
   try {
     const { blobs = [] } = (await rawStore.list({ prefix: `${pid}/` })) || {};
@@ -95,6 +95,71 @@ export async function processReprocessRequests(file, deps = {}) {
   if (out.done.length) {
     try { await transcriptStore.setJSON(REPROCESS_STATE_KEY, { updated_at: now().toISOString(), done }); }
     catch (e) { log(`video-reprocess: state not saved — ${e?.message || e}`); }
+  }
+  return out;
+}
+
+// ── STALE TRANSCRIPT SWEEP (video-quality-v1) ───────────────────────────────
+// Transcripts made before speaker confidence (prompt v1 / v2, or unstamped)
+// are re-transcribed with the current prompt, a trickle at a time through the
+// same queue and worker (each re-run is one Gemini call). Bounded cost:
+//   · at most STALE_SWEEP_PER_RUN (1) video queued per worker run,
+//   · only while the queue holds fewer than TRANSCRIBE_PER_RUN entries, so new
+//     videos always go first,
+//   · at most one every STALE_SWEEP_MIN_GAP_MS (10 min) → ≤ 6 an hour, ≤ 144 a day,
+//   · at most STALE_SWEEP_SCAN cached docs read per run (a cursor walks the cache).
+// State (cursor, counts) is STALE_SWEEP_STATE_KEY in the transcript store.
+export const STALE_SWEEP_STATE_KEY = "stale-sweep.json";
+export const STALE_SWEEP_PER_RUN = 1;
+export const STALE_SWEEP_MIN_GAP_MS = 10 * 60_000;
+export const STALE_SWEEP_SCAN = 40;
+
+/**
+ * Queue up to STALE_SWEEP_PER_RUN stale transcripts for re-transcription.
+ * deps: { transcriptStore, rawStore, pidOf (speaker name → politician id), log, now, enabled }.
+ * Never throws. Returns { queued: [videoId], scanned, reason }.
+ */
+export async function sweepStaleTranscripts(deps = {}) {
+  const { transcriptStore, rawStore, pidOf = () => null, log = console.log } = deps;
+  const now = deps.now || (() => new Date());
+  const out = { queued: [], scanned: 0, reason: "" };
+  if (!transcriptStore || deps.enabled === false) { out.reason = "off"; return out; }
+  try {
+    const state = (await transcriptStore.get(STALE_SWEEP_STATE_KEY, { type: "json" }).catch(() => null)) || {};
+    const last = Date.parse(state.last_queued_at || "");
+    if (Number.isFinite(last) && now().getTime() - last < STALE_SWEEP_MIN_GAP_MS) { out.reason = "waiting (one every 10 minutes)"; return out; }
+    const { blobs: queue = [] } = (await transcriptStore.list({ prefix: "queue/" })) || {};
+    if (queue.length >= TRANSCRIBE_PER_RUN) { out.reason = `queue busy (${queue.length} waiting): new videos first`; return out; }
+    const { blobs = [] } = (await transcriptStore.list({ prefix: "video/" })) || {};
+    const keys = blobs.map((b) => b.key).sort();
+    const cursor = String(state.cursor || "");
+    let start = keys.findIndex((k) => k > cursor);
+    if (start < 0) start = 0; // wrapped: start the walk again
+    const queuedIds = new Set(queue.map((b) => b.key.replace(/^queue\//, "").replace(/\.json$/, "")));
+    let next = cursor;
+    const counts = { ...(state.counts || {}) };
+    for (let i = 0; i < Math.min(STALE_SWEEP_SCAN, keys.length) && out.queued.length < STALE_SWEEP_PER_RUN; i++) {
+      const key = keys[(start + i) % keys.length];
+      next = key;
+      out.scanned++;
+      const videoId = key.replace(/^video\//, "").replace(/\.json$/, "");
+      if (queuedIds.has(videoId)) continue;
+      const doc = await readTranscript(transcriptStore, videoId);
+      if (!doc || doc.status !== "ok" || transcriptVersionOf(doc).current) continue;
+      const pid = doc.politician_id || pidOf(doc.speaker || "") || null;
+      if (!pid) { counts.no_politician = (counts.no_politician || 0) + 1; continue; }
+      const rec = await rawVideoRecord(rawStore, pid, videoId);
+      const src = retranscribeSrcFromRecord(rec);
+      if (!src) { counts.no_record = (counts.no_record || 0) + 1; continue; }
+      const q = await requestRetranscribe(transcriptStore, { videoId, src, title: rec?.title || "", channel: rec?.channel || "", published: rec?.date || "", name: doc.speaker || "", reason: "stale transcript sweep (pre speaker-confidence prompt)", at: now().toISOString() });
+      log(`video-reprocess: STALE SWEEP ${pid} ${videoId} — ${q.queued ? "queued" : "not queued"}: ${q.reason}`);
+      if (q.queued) { out.queued.push(videoId); counts.queued = (counts.queued || 0) + 1; }
+    }
+    await transcriptStore.setJSON(STALE_SWEEP_STATE_KEY, { updated_at: now().toISOString(), cursor: next, counts, ...(out.queued.length ? { last_queued_at: now().toISOString() } : state.last_queued_at ? { last_queued_at: state.last_queued_at } : {}) });
+    out.reason = out.queued.length ? "queued" : `no stale transcript in the next ${out.scanned} cached doc(s)`;
+  } catch (e) {
+    out.reason = `error — ${e?.message || e}`;
+    log(`video-reprocess: stale sweep skipped this run — ${e?.message || e}`);
   }
   return out;
 }

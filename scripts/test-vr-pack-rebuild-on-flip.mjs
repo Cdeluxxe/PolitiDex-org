@@ -291,6 +291,13 @@ const requireShim = (spec) => {
     vm.runInThisContext(`(function (exports, module) {${js}\n})`, { filename: "vr-review-status.ts" })(m.exports, m);
     return m.exports;
   }
+  // Provision weights (approved Dec 9, 2026): this fixture levels no provision, so
+  // every mapping keeps the default and the fingerprint suffix is constant.
+  if (spec.endsWith("vr-provision-weights.js"))
+    return {
+      loadProvisionPoints: async () => new Map(),
+      pointsKey: (m, k, s) => `${m}|${k}|${s}`,
+    };
   throw new Error(`vr-pack.ts imported something this harness does not stub: ${spec}`);
 };
 

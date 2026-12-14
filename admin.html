@@ -423,6 +423,10 @@
         <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
           <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-300">Engines</h4>
           <span class="text-[11px] text-steel-500">Switches take effect on each engine's next run — no redeploy.</span>
+          <button type="button" id="engines-refresh"
+            class="inline-flex items-center gap-2 bg-navy-900/80 hover:bg-navy-700/80 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 hover:text-gold-200 font-condensed text-xs font-700 tracking-widest uppercase px-3 py-1.5 rounded-full transition-all">
+            <span aria-hidden="true">🔄</span> <span>Refresh</span>
+          </button>
         </div>
         <div id="engines-dash" class="text-sm text-steel-200 font-body">Loading…</div>
         <script src="/admin-engines.js"></script>

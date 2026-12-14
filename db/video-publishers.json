@@ -1,0 +1,108 @@
+{
+  "_comment": "Allowlisted third-party video publishers (video-quality-v1). A video uploaded by one of these channels may be evidence of what a politician SAID, but only when every authenticity check passes (netlify/lib/video-transcripts.mjs thirdPartyRule): the uploader is this exact channel (YouTube oEmbed author URL AND author name both match), the politician is named in the title, the transcript is current with high-confidence speaker labels on the cited words, and the quote matches the publisher's own transcript when one is on record. With no publisher transcript the item is capped at a weak read. Only established publishers belong here: never reupload, clip, compilation, reaction or fan channels. C-SPAN is not a source and must not be added. Each row was checked on 2026-12-11 against the channel's public feed (channel id -> name) and YouTube oEmbed (handle -> name). To add a publisher, verify the same two ways and add channel_id, handle, name and kind.",
+  "verified_at": "2026-12-11",
+  "publishers": [
+    {
+      "name": "PBS NewsHour",
+      "channel_id": "UC6ZFN9Tx6xh-skXCuRHCDpQ",
+      "handle": "@PBSNewsHour",
+      "kind": "public media"
+    },
+    {
+      "name": "ABC News",
+      "channel_id": "UCBi2mrWuNuyYy4gbM6fU18Q",
+      "handle": "@ABCNews",
+      "kind": "national network news"
+    },
+    {
+      "name": "CBS News",
+      "channel_id": "UC8p1vwvWtl6T73JiExfWs1g",
+      "handle": "@CBSNews",
+      "kind": "national network news"
+    },
+    {
+      "name": "NBC News",
+      "channel_id": "UCeY0bbntWzzVIaj2z3QigXg",
+      "handle": "@NBCNews",
+      "kind": "national network news"
+    },
+    {
+      "name": "CNN",
+      "channel_id": "UCupvZG-5ko_eiXAupbDfxWw",
+      "handle": "@CNN",
+      "kind": "cable news"
+    },
+    {
+      "name": "Fox News",
+      "channel_id": "UCXIJgqnII2ZOINSWNOGFThA",
+      "handle": "@FoxNews",
+      "kind": "cable news"
+    },
+    {
+      "name": "MS NOW",
+      "channel_id": "UCaXkIU1QidjPwiAYu6GcHjg",
+      "handle": "@msnow",
+      "kind": "cable news (formerly MSNBC)"
+    },
+    {
+      "name": "Fox Business",
+      "channel_id": "UCCXoCcu9Rp7NPbTzIvogpZg",
+      "handle": "@FoxBusiness",
+      "kind": "cable business news"
+    },
+    {
+      "name": "CNBC Television",
+      "channel_id": "UCrp_UI8XtuYfpiqluWLD7Lw",
+      "handle": "@CNBCtelevision",
+      "kind": "cable business news"
+    },
+    {
+      "name": "Bloomberg Television",
+      "channel_id": "UCIALMKvObZNtJ6AmdCLP7Lg",
+      "handle": "@markets",
+      "kind": "business news"
+    },
+    {
+      "name": "NewsNation",
+      "channel_id": "UCCjG8NtOig0USdrT5D1FpxQ",
+      "handle": "@NewsNation",
+      "kind": "cable news"
+    },
+    {
+      "name": "Associated Press",
+      "channel_id": "UC52X5wxOL_s5yw0dQk7NtgA",
+      "handle": "@AssociatedPress",
+      "kind": "wire service"
+    },
+    {
+      "name": "Reuters",
+      "channel_id": "UChqUTb7kYRX8-EiaN3XFrSQ",
+      "handle": "@Reuters",
+      "kind": "wire service"
+    },
+    {
+      "name": "The Wall Street Journal",
+      "channel_id": "UCK7tptUDHh-RYDsdxO1-5QQ",
+      "handle": "@wsj",
+      "kind": "newspaper"
+    },
+    {
+      "name": "Washington Post",
+      "channel_id": "UCHd62-u_v4DvJ8TCFtpi4GA",
+      "handle": "@WashingtonPost",
+      "kind": "newspaper"
+    },
+    {
+      "name": "POLITICO",
+      "channel_id": "UCgjtvMmHXbutALaw9XzRkAg",
+      "handle": "@POLITICO",
+      "kind": "political news outlet"
+    },
+    {
+      "name": "The Hill",
+      "channel_id": "UCPWXiRWZ29zrxPFIQT7eHSA",
+      "handle": "@thehill",
+      "kind": "political news outlet"
+    }
+  ]
+}

@@ -109,13 +109,8 @@
     try { if (typeof window._getPhotoUrl === 'function') return window._getPhotoUrl(id) || ''; } catch (e) {}
     return '';
   }
+  // Party letters are not shown on receipt cards (Dec 2026 party-framing cleanup).
   function partyChip(id) {
-    var p = polRec(id);
-    var raw = String((p && (p.party || p.partyLabel)) || '').trim().toUpperCase();
-    var c = raw.charAt(0);
-    if (c === 'R') return { label: 'R', color: '#f87171' };
-    if (c === 'D') return { label: 'D', color: '#60a5fa' };
-    if (c === 'I') return { label: 'IND', color: '#a78bfa' };
     return null;
   }
   function initials(name) {

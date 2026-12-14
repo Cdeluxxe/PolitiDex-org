@@ -184,9 +184,9 @@ section("1 · the chips are live, and they match the section they jump to");
   eq(chips.record.pending, false, "…and it is not pending once the record has arrived");
   // The Record chip states the ON-FILE figure; the one "tested" figure on the
   // profile is Direction Match's, and the chip's note carries it as such.
-  eq(chips.record.value, counts.onRecord + " on file",
+  eq(chips.record.value, counts.onRecord + " issue" + (counts.onRecord === 1 ? "" : "s"),
     "the Record chip's figure is the counts object's on-file count, not a second coverage read");
-  has(chips.record.note, counts.of.onRecord, "…and its accessible note names that figure's M");
+  has(chips.record.note, (counts.onRecord === 1 ? "has" : "have") + " a formal record on file", "…and its accessible note says the figure counts issues with a formal record on file");
   if (counts.scorable) {
     has(chips.record.note, counts.tested + " of " + counts.scorable + " tested by Direction Match",
       "…and carries the profile's one tested figure, not a second one");
@@ -304,9 +304,16 @@ section("2 · one formal item is already a record — for display only");
     .map((v) => JSON.parse(JSON.stringify(v))));
   const thin = FLOOR.PDXWordAction.read(PID, FLOOR.CMP_DATA[PID]);
   ok(!!thin && thin.coverage, "the thin fixture reads at all");
-  ok(thin.coverage.tested < 3,
-    `the thin fixture really is under the floor (tested ${thin.coverage.tested})`);
-  eq(thin.pct, null,
+  // Dec 11 2026 (Colt): the full-read floor is 2 tested items, so this two-issue
+  // fixture is now a full read that says it rests on only 2 tested items.
+  eq(thin.coverage.tested, 2, `the thin fixture has two tested issues (tested ${thin.coverage.tested})`);
+  ok(thin.pct !== null && thin.few && thin.few.n === 2,
+    "a profile with 2 tested items publishes a full read and says it rests on only 2 tested items");
+  const ONE = boot();
+  ONE.PDXVotingRecord.noteMember(PID, [vote(40, ONEVOTE, "yea")].map((v) => JSON.parse(JSON.stringify(v))));
+  const oneRead = ONE.PDXWordAction.read(PID, ONE.CMP_DATA[PID]);
+  ok(oneRead.coverage.tested < 2, `the one-issue fixture really is under the floor (tested ${oneRead.coverage.tested})`);
+  eq(oneRead.pct, null,
     "a profile under Direction Match's item floor still publishes NO pooled percentage");
   const thinLeaves = FLOOR.PDXStanceTree.leaves(PID);
   const thinByKey = {};
@@ -334,8 +341,9 @@ section("3 · the scoring floors are untouched");
 {
   // Direction Match's own floors, in the file that owns them.
   const WA = R("word-action.js");
-  has(WA, "var MIN_TESTED_ITEMS = 3;", "Direction Match still needs three tested items");
-  has(WA, "var MIN_TESTED_WEIGHT = 4;", "…and four weight");
+  has(WA, "var MIN_TESTED_ITEMS = 3;", "the reported item floor constant is still 3");
+  has(WA, "var MIN_TESTED_WEIGHT = 4;", "…and the reported weight floor constant is still 4");
+  has(WA, "var FULL_READ_ITEMS = 2;", "a full read needs two tested items");
   has(WA, "var EVIDENCE_CAP = 3;", "…and the evidence cap is unchanged");
   // The pattern engine's floors, which the display bar sits beside and never
   // rewrites.
@@ -424,7 +432,7 @@ section("4 · the executive lane has a Record too");
   const echips = WARM._pdxNavChips(EXEC, p);
   ok(!!echips.record, `${EXEC}: the rail carries a Record chip`);
   eq(echips.record.pending, false, "…not pending");
-  eq(echips.record.value, ec.onRecord + " on file",
+  eq(echips.record.value, ec.onRecord + " issue" + (ec.onRecord === 1 ? "" : "s"),
     `…and it states what is on file (got ${JSON.stringify(echips.record.value)})`);
   const eOr = CS.officialRecordSectionHtml(EXEC, p) || "";
   const eDigest = (eOr.match(/(\d+) issues? scored against orders, signings and vetoes/) || [])[1];

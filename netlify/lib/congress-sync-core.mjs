@@ -73,13 +73,14 @@ export const JOBS = ["bill-record", "cosponsorships", "committees"];
 // Schedules, UTC. Each job has its own hour so the two Congress.gov pulls never
 // share the key's hourly allowance, and all three finish before the 07:00
 // voting-record ingest and the 09:17 generator-freshness run. The bill
-// record's every-10-minutes window gives a pass 6 invocations; the co-sponsor
+// record's every-5-minutes window gives a pass 12 invocations (it was 6 when
+// the pass was ~200 measures; at ~465 a pass no longer fit in 6); the co-sponsor
 // pull (~540 members, plus a slice to build and publish when the last read
 // lands late) gets every 8 minutes, 06:00–06:56, so 8. A done pass makes the
-// rest a few-millisecond no-op. 15 invocations a day for the three.
+// rest a few-millisecond no-op. 21 invocations a day for the three.
 export const SCHEDULES = {
   committees: "40 4 * * *",
-  "bill-record": "*/10 5 * * *",
+  "bill-record": "*/5 5 * * *",
   cosponsorships: "*/8 6 * * *",
 };
 
@@ -191,7 +192,21 @@ export const JOB_DEFS = {
   // Inputs: { billDocs, billRecord }  (db/bill-docs.json, db/bill-record.json)
   "bill-record": {
     needsKey: true,
-    concurrency: 6,
+    // ~465 measures × 3 reads (the bill, its co-sponsors, its actions). Eight
+    // readers over twelve 5-minute slices (05:00–05:55 UTC) is ~1,400 requests
+    // in the hour, well inside Congress.gov's 5,000 an hour per key.
+    concurrency: 8,
+    // One measure that errors (an HTTP error or a bad answer) no longer drops
+    // the whole pass: it is read again by the next slices, and after this many
+    // failed reads the committed record is kept (build keeps every committed
+    // record anyway). More than maxCarried of them still fails the pass, so a
+    // key or API outage is a FAIL, not a quiet copy of the committed file.
+    errorAttempts: 3,
+    timeoutAttempts: 3,
+    maxCarried: (units) => Math.max(10, Math.ceil(units * 0.05)),
+    carryOver(unit, inputs) {
+      return inputs?.billRecord?.records?.[unit] || null;
+    },
     // A bill file published from its ground-truth ledger (`ld`, db/bill-standard/) is not an official-record pull target:
     // the ledger is its record, so the pass does not fetch it.
     units: ({ billDocs }) => Object.entries(billDocs?.docs || {}).filter(([, d]) => !(d && d.ld)).map(([k]) => k)
@@ -204,21 +219,23 @@ export const JOB_DEFS = {
     build(results, { billRecord }, today) {
       const prior = billRecord?.records || {};
       if (!Object.keys(prior).length) throw new Error("the committed db/bill-record.json has no records to build on");
-      const records = {};
-      // Utah entries come from le.utah.gov, which this job does not read.
-      for (const [k, v] of Object.entries(prior)) if (isUtahKey(k)) records[k] = v;
-      const lost = [];
+      // NEVER FEWER RECORDS. The published file starts from every committed
+      // record (Utah entries, which come from le.utah.gov and this job does not
+      // read, and any federal measure this pass did not read) and lays the
+      // fresh reads over it, keyed by measure. A measure the committed file has
+      // a record for keeps it when Congress.gov returns none.
+      const records = { ...prior };
+      let kept = 0;
       for (const [k, r] of Object.entries(results)) {
         if (r) records[k] = r;
-        else if (prior[k]) lost.push(k);
+        else if (prior[k]) kept++;
       }
-      // A measure the committed file has a record for cannot stop having one.
-      if (lost.length) throw new Error(`Congress.gov returned no record for ${lost.length} measure(s) on file: ${lost.slice(0, 5).join(", ")}`);
       for (const [k, r] of Object.entries(records)) {
         if (!r || typeof r.src !== "string" || !Array.isArray(r.sp) || !Array.isArray(r.a)) throw new Error(`record ${k} is not in the bill-record shape`);
       }
-      const federal = Object.keys(results).filter((k) => results[k]).length;
-      return { files: { "db/bill-record.json": renderBillRecord(records, today) }, summary: `${federal} federal records (+${Object.keys(records).length - federal} Utah carried over)` };
+      const fresh = Object.keys(results).filter((k) => results[k]).length;
+      const added = Object.keys(records).length - Object.keys(prior).length;
+      return { files: { "db/bill-record.json": renderBillRecord(records, today) }, summary: `${fresh} federal records (+${added} new), ${Object.keys(records).length - fresh} more kept from the committed file${kept ? ` (${kept} Congress.gov returned no record for)` : ""}` };
     },
   },
 
@@ -428,16 +445,19 @@ export async function runSlice(job, deps) {
       try { fresh[u] = await def.read(u, ctx); read++; }
       catch (e) {
         if (e instanceof Deferred) { deferred++; continue; }
-        if (e instanceof TimedOut && def.timeoutAttempts) {
+        const timedOut = e instanceof TimedOut;
+        const limit = timedOut ? def.timeoutAttempts : def.errorAttempts;
+        if (limit) {
           // Skip this unit, keep the pass: a later slice reads it again.
-          const timeouts = (state.timeouts ||= {});
-          const n = (timeouts[u] = (timeouts[u] || 0) + 1);
-          if (n >= def.timeoutAttempts && def.carryOver) {
+          const what = timedOut ? "timeout" : "error";
+          const tries = timedOut ? (state.timeouts ||= {}) : (state.errors ||= {});
+          const n = (tries[u] = (tries[u] || 0) + 1);
+          if (n >= limit && def.carryOver) {
             try { fresh[u] = def.carryOver(u, deps.inputs); (state.carried ||= []).push(u); }
             catch (c) { error = error || `${u}: ${c?.message || c}`; continue; }
-            log(`${tag} SKIP — ${u}: ${redact(e.message)} (timeout ${n}/${def.timeoutAttempts}); carried over the committed rows`);
+            log(`${tag} SKIP — ${u}: ${redact(e.message)} (${what} ${n}/${limit}); carried over the committed rows`);
           } else {
-            log(`${tag} SKIP — ${u}: ${redact(e.message)} (timeout ${n}/${def.timeoutAttempts}); read again next slice`);
+            log(`${tag} SKIP — ${u}: ${redact(e.message)} (${what} ${n}/${limit}); read again next slice`);
           }
           continue;
         }
@@ -447,6 +467,10 @@ export async function runSlice(job, deps) {
   };
   await Promise.all(Array.from({ length: Math.max(1, def.concurrency || 1) }, worker));
   if (error) return fail(state, error, read);
+  // Too many carried-over units means the source is down, not one bad record.
+  if (def.maxCarried && (state.carried || []).length > def.maxCarried(state.units.length)) {
+    return fail(state, `${state.carried.length} of ${state.units.length} units failed every read (more than ${def.maxCarried(state.units.length)}); first: ${state.carried.slice(0, 5).join(", ")}`, read);
+  }
 
   // Save the checkpoint: this slice's reads as their own part, then the
   // manifest that names it. A kill between the two leaves an unnamed part
@@ -490,7 +514,7 @@ export async function runSlice(job, deps) {
   let built;
   try { built = def.build(results, deps.inputs, today); }
   catch (e) { return fail(state, e?.message || String(e), read); }
-  if (state.carried?.length) built.summary += `; ${state.carried.length} member${state.carried.length === 1 ? "" : "s"} carried over after timeouts (${state.carried.slice(0, 5).join(", ")}${state.carried.length > 5 ? ", …" : ""})`;
+  if (state.carried?.length) built.summary += `; ${state.carried.length} ${job === "cosponsorships" ? "member" : "measure"}${state.carried.length === 1 ? "" : "s"} carried over after ${job === "cosponsorships" ? "timeouts" : "failed reads"} (${state.carried.slice(0, 5).join(", ")}${state.carried.length > 5 ? ", …" : ""})`;
 
   // Publish: every file of the pass, tagged with the pass id, then the state.
   try {

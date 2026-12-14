@@ -1,7 +1,7 @@
 import type { Config } from "@netlify/functions";
 
 // ──────────────────────────────────────────────────────────────────────────
-// Video transcriber — scheduled wake (every 10 minutes)
+// Video transcriber — scheduled wake (every 10 minutes, :09/:19/…)
 // ──────────────────────────────────────────────────────────────────────────
 // video-transcribe.mts is a BACKGROUND function (a batch of videos takes
 // minutes, far past the 30 s limit of a scheduled function), and Netlify does
@@ -17,12 +17,12 @@ import type { Config } from "@netlify/functions";
 // Locker writes and queue handling exactly as before; if a run is already
 // going, the worker lock turns this wake into a no-op.
 //
-// Every 3 minutes (was 10): a 3-video run with 18 s between Gemini calls
-// takes ~1–3 minutes, so a run normally ends before the next wake — about 3
-// videos every 3–4 minutes. One that runs long (no call starts after the
-// 11-min budget, each call is cut off after 2.5 min) still holds the 15-min
-// worker lock, so the wakes that overlap it are no-ops. A run that dies
-// leaves a lock that expires after 15 min.
+// Every 10 minutes (was 3). Throughput comes from the worker's own self-wake
+// chain: a run that leaves work in the queue wakes the next run itself (~3
+// videos every 3–4 minutes while there is a backlog). This wake only restarts
+// the chain after it stopped (a run where most Gemini calls failed, or a dead
+// run whose 15-min lock expired) or picks up videos queued while it was idle;
+// most 3-minute wakes landed on a held lock or an empty queue. See SCHEDULES.md.
 
 export default async (): Promise<void> => {
   const origin = process.env.URL || "https://politidex.fyi";
@@ -35,5 +35,5 @@ export default async (): Promise<void> => {
 };
 
 export const config: Config = {
-  schedule: "*/3 * * * *",
+  schedule: "9-59/10 * * * *",
 };

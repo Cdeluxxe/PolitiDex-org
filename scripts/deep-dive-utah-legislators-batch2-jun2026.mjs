@@ -342,7 +342,7 @@ const DATA = {
         detail: "Burton's HB300 (2025), phasing out automatic mail ballots and adding ID-number verification on return envelopes, passed both chambers and was signed by Gov. Cox on March 26, 2025.",
         sources: [{ label: 'KUER', url: 'https://www.kuer.org/politics-government/2025-03-06/utah-lawmakers-push-their-contested-vote-by-mail-changes-over-the-finish-line' }, { label: 'Utah Legislature', url: 'https://le.utah.gov/~2025/bills/static/HB0300.html' }] },
       { title: 'Remove partisan-balance requirements on state boards', verdict: 'kept',
-        detail: "Burton's HB412 (2025), eliminating same-party-membership caps on roughly 19 boards and commissions, passed the House 54-16-5 and cleared the Senate with House concurrence on March 7, 2025.",
+        detail: "Burton's HB412 (2025), eliminating membership-balance caps on roughly 19 boards and commissions, passed the House 54-16-5 and cleared the Senate with House concurrence on March 7, 2025.",
         sources: [{ label: 'Salt Lake Tribune', url: 'https://www.sltrib.com/news/politics/2025/02/18/republicans-may-soon-solely-rule/' }, { label: 'Utah Legislature', url: 'https://le.utah.gov/~2025/bills/static/HB0412.html' }] },
     ],
   },

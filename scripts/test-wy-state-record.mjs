@@ -238,7 +238,7 @@ section("4. client score uses the same math and floors; federal profiles do not 
   } catch (e) { loaded = false; console.log("    load error:", e.message); }
   const WA = win.PDXWordAction, SR = win.PDXStateRecord, S = win.PDXStateVotes;
   ok(loaded && WA && SR && typeof SR.read === "function" && S, "stance-helpers, word-action and voting-record load; PDXStateRecord is exposed");
-  eq([WA.MIN_TESTED_ITEMS, WA.MIN_TESTED_WEIGHT], [3, 4], "floors stay 3 tested topics and weight 4");
+  eq([WA.FULL_READ_ITEMS, WA.FULL_READ_WEIGHT], [2, 2], "floors follow the Word vs Action full-read floor: 2 tested topics and weight 2 (Dec 11 2026)");
 
   const quoted = (issueKey, stance = "support") => ({
     issueKey, topic: issueKey, pos: stance, issueStance: stance,
@@ -269,33 +269,50 @@ section("4. client score uses the same math and floors; federal profiles do not 
   eq(before === after, true, "a federal Word vs Action read is unchanged when a state record exists on the side");
   ok(!/wy-state|state record|Wyoming Legislature/i.test(after), "the federal headline copy never names the state record");
 
-  // State record itself: three matching topics clear the floors.
-  const rec3 = recOf([
+  // Equal weights (Dec 10 2026): every kind of word counts 1, so the weight floor
+  // of 4 is not met by three topics with one bill each. Floors are unchanged.
+  const rec3only = recOf([
     vote("HB0172", "yea", "gun_rights"),
     vote("HB0199", "yea", "school_choice"),
     vote("HB0133", "yea", "border_security"),
   ]);
   win._resolveStanceList = () => [quoted("gun_rights"), quoted("school_choice"), quoted("border_security")];
+  const r3only = SR.read("pat_wy", { office: "Wyoming State Representative", name: "Pat", promises: [] }, rec3only);
+  ok(r3only.publishable && r3only.tested.length === 3, "three one-bill topics clear the 2-topic floor");
+  // State record itself: four matching topics clear the floors.
+  const rec3 = recOf([
+    vote("HB0172", "yea", "gun_rights"),
+    vote("HB0199", "yea", "school_choice"),
+    vote("HB0133", "yea", "border_security"),
+    vote("HB0001", "yea", "econ_workers"),
+  ]);
+  win._resolveStanceList = () => [quoted("gun_rights"), quoted("school_choice"), quoted("border_security"), quoted("econ_workers")];
   const r3 = SR.read("pat_wy", { office: "Wyoming State Representative", name: "Pat", promises: [] }, rec3);
-  ok(r3.publishable && r3.pct === 100 && r3.tested.length === 3 && r3.weight >= 4, "three matching topics clear the floors and publish 100%");
-  eq(r3.tested.map((t) => t.token), ["consistent", "consistent", "consistent"], "a Yes on a yea_supports bill matches a support stance");
+  ok(r3.publishable && r3.pct === 100 && r3.tested.length === 4 && r3.weight >= 4, "four matching topics clear the floors and publish 100%");
+  eq(r3.tested.map((t) => t.token), ["consistent", "consistent", "consistent", "consistent"], "a Yes on a yea_supports bill matches a support stance");
 
   // Two topics, even at full weight, stay under the item floor.
   const rec2 = recOf([vote("HB0172", "yea", "gun_rights"), vote("HB0199", "yea", "school_choice")]);
   win._resolveStanceList = () => [quoted("gun_rights"), quoted("school_choice")];
   const r2 = SR.read("pat_wy", { office: "Wyoming State Representative", name: "Pat", promises: [] }, rec2);
-  ok(!r2.publishable && r2.pct === null && r2.tested.length === 2 && r2.minItems === 3 && r2.minWeight === 4, "two tested topics are not enough: no percentage is published");
+  ok(r2.publishable && r2.tested.length === 2 && r2.minItems === 2 && r2.minWeight === 2, "two tested topics now clear the floor and publish");
+  // One topic stays under the item floor.
+  const rec1 = recOf([vote("HB0172", "yea", "gun_rights")]);
+  win._resolveStanceList = () => [quoted("gun_rights")];
+  const r1 = SR.read("pat_wy", { office: "Wyoming State Representative", name: "Pat", promises: [] }, rec1);
+  ok(!r1.publishable && r1.pct === null && r1.tested.length === 1, "one tested topic is not enough: no percentage is published");
 
   // A contradicting vote and a yea_opposes mapping.
   const recMix = recOf([
     vote("HB0172", "nay", "gun_rights"),                 // support + nay on yea_supports → contradicts
     { ...vote("HB0072", "yea", "lgbtq_rights", "yea_opposes"), billRef: "2025/HB0072" }, // oppose + yea on yea_opposes → consistent
     vote("HB0133", "yea", "border_security"),
+    vote("HB0001", "yea", "econ_workers"),
   ]);
-  win._resolveStanceList = () => [quoted("gun_rights"), quoted("lgbtq_rights", "oppose"), quoted("border_security")];
+  win._resolveStanceList = () => [quoted("gun_rights"), quoted("lgbtq_rights", "oppose"), quoted("border_security"), quoted("econ_workers")];
   const rM = SR.read("pat_wy", { office: "Wyoming State Representative", name: "Pat", promises: [] }, recMix);
   const tokens = Object.fromEntries(rM.tested.map((t) => [t.issueKey, t.token]));
-  eq(tokens, { gun_rights: "contradicts", lgbtq_rights: "consistent", border_security: "consistent" }, "nay vs yea_supports contradicts; yea vs yea_opposes is consistent with an oppose stance");
+  eq(tokens, { gun_rights: "contradicts", lgbtq_rights: "consistent", border_security: "consistent", econ_workers: "consistent" }, "nay vs yea_supports contradicts; yea vs yea_opposes is consistent with an oppose stance");
   ok(rM.publishable && typeof rM.pct === "number" && rM.pct < 100, "a mixed record still publishes, below 100");
 
   // Unmapped / no word: nothing to test.
@@ -329,15 +346,15 @@ section("4. client score uses the same math and floors; federal profiles do not 
 
   // Block copy: floors, labels, official source. Tested topics still print
   // under the overall-score floor, the way federal issue rows do.
-  const htmlThin = SR.blockHtml(r2, rec2);
-  ok(/State record: 2 topics tested, need 3 for an overall score\./.test(htmlThin) && /data-sr-thin/.test(htmlThin) && !/data-sr-pct/.test(htmlThin), "under the floors, with tested topics, the line names how many are tested and prints no overall percentage");
+  const htmlThin = SR.blockHtml(r1, rec1);
+  ok(/State record: 1 topic tested, need 2 for an overall score\./.test(htmlThin) && /data-sr-thin/.test(htmlThin) && !/data-sr-pct/.test(htmlThin), "under the floors, with tested topics, the line names how many are tested and prints no overall percentage");
   ok(/pdx-sr-topics/.test(htmlThin) && /Backed up/.test(htmlThin) && /Early signal/.test(htmlThin) && /based on 1 vote/.test(htmlThin), "each tested topic still shows its result, Early signal, and based-on vote count under the floor");
   const htmlZero = SR.blockHtml(rNone, recOf([vote("HB0199", "yea", "school_choice")]));
   ok(/State record: not enough stated positions yet to score\./.test(htmlZero) && !/pdx-sr-topics/.test(htmlZero) && !/data-sr-pct/.test(htmlZero), "with no tested topics the block is one short line and lists no topics");
-  const htmlOne = SR.blockHtml(Object.assign({}, r2, { tested: r2.tested.slice(0, 1) }), rec2);
-  ok(/State record: 1 topic tested, need 3 for an overall score\./.test(htmlOne) && /based on 1 vote/.test(htmlOne), "one tested topic uses the singular headline");
+  const htmlOne = SR.blockHtml(r1, rec1);
+  ok(/State record: 1 topic tested, need 2 for an overall score\./.test(htmlOne) && /based on 1 vote/.test(htmlOne), "one tested topic uses the singular headline");
   const htmlGo = SR.blockHtml(r3, rec3);
-  ok(/data-sr-pct="100"/.test(htmlGo) && /State record: <b>100%<\/b> match · 3 topics/.test(htmlGo), "a publishable record prints a compact percentage line");
+  ok(/data-sr-pct="100"/.test(htmlGo) && /State record: <b>100%<\/b> match · 4 topics/.test(htmlGo), "a publishable record prints a compact percentage line");
   ok(/pdx-sr-topics/.test(htmlGo) && (htmlGo.match(/Backed up/g) || []).length >= 3 && /based on 1 vote/.test(htmlGo), "a publishable record still lists each topic's result");
   ok(/Official source/.test(htmlGo) && /wyoleg\.gov/.test(htmlGo), "counted votes name the official source");
   ok(/What\'s this\?/.test(htmlGo) && /This score uses only Wyoming floor votes\. It does not change the Direction Match number\./.test(htmlGo), "a short What's this? toggle explains that this is a separate state score");

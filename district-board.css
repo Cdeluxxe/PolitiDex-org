@@ -274,3 +274,11 @@
 .pdxdc-member { margin: 0.35rem 0 0.6rem; font-size: 0.88rem; }
 .pdxdc-member-a { color: #7fb2ff; text-decoration: underline; text-underline-offset: 2px; }
 .pdxdc-member-a:hover, .pdxdc-member-a:focus-visible { color: #b8d4ff; }
+
+/* The prove step, found from the top (district-composer.js): one short line above
+   the record for a signed-in, unverified reader, and a gold outline on the Prove
+   button's block when a link (#prove) sent the reader to it. */
+.pdxdc-topline { margin: 0.6rem 0 0.9rem; font-size: 0.92rem; line-height: 1.5; color: #b6c6de; }
+.pdxdc-topline a { color: #f5c842; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pdxdc-topline a:hover, .pdxdc-topline a:focus-visible { color: #fad96a; }
+.pdxdc-prove[data-pdxdc-hit] { padding: 0.6rem; border-radius: 0.7rem; border: 1px solid rgba(245, 200, 66, 0.85); box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.18); }

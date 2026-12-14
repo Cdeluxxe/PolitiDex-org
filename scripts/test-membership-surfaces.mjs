@@ -156,7 +156,10 @@ section("3 · the residency check never asks membership");
     ok(!/MEMBER_API|loadMember|(?<![a-z])_member\b|\/api\/membership/.test(b), `${f}() never reads membership`);
   }
   eq((COMPOSER.match(/fetch\(MEMBER_API/g) || []).length, 1, "the composer reads /api/membership in exactly one place (the link)");
-  ok(!/\/api\/membership['"]/.test(COMPOSER.replace(/var MEMBER_API = '\/api\/membership';/, "")), "…and names the endpoint only through MEMBER_API");
+  ok(!/\/api\/membership['"]/.test(COMPOSER.replace(/var MEMBER_API = '\/api\/membership';/, "").replace(/var VERIFY_PAY_API = '\/api\/membership';/, "")),
+     "…and names the endpoint only through MEMBER_API (the link) and VERIFY_PAY_API (the one-time check)");
+  eq((COMPOSER.match(/fetch\(VERIFY_PAY_API/g) || []).length, 1, "the one-time check's checkout is asked in exactly one place");
+  ok(/function payForCheck\(\)[\s\S]*?kind: 'verify'/.test(COMPOSER), "…which asks for { kind: 'verify' }");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

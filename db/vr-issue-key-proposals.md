@@ -443,3 +443,83 @@ eight are standalone. No key was refused.
 - **Direction note:** sanctuary_cities and school_library_books point the same way as their parents (end sanctuary policies; more parent and school-board say). The support side is the enforcement or parent-say side.
 - **Re-tagged bills:** none in this PR; vote rows are held back for the same reason as batches 1 and 2.
 - **Not done here:** a `RULES_VERSION` bump.
+
+
+## Tagger batch 9 (1 key)
+
+- **Under a parent:** doge (gov_waste). The owner asked for its own key on Dec 8, 2026, so DOGE bills stop landing on gov_waste: a bill against the DOGE office is not a vote against cutting waste.
+- **Direction note:** 'support' = create, fund, keep or codify DOGE or its orders; 'oppose' = defund, repeal or end them. Report, audit and disclosure bills are neither side.
+- **Re-tagged bills:** H.R. 2601 and H.R. 1535 (Opposes), H.R. 1847, H.R. 3072 and H.R. 2006 (Supports), in 20270101000600_vr_tagger_batch9_sides.sql, which also adds `doge` to dd_issue_keys.
+- **Not done here:** a `RULES_VERSION` bump.
+
+
+## Key sweep, batch 1 (4 keys)
+
+- **Under a parent:** dc_home_rule (dc_statehood), pesticide_rules (public_health_vs_chemical_liability), farm_programs (rural_ag). **Standalone parent:** food_drug_safety, with the existing food_safety (dyes and additives) now its child. The owner asked on Dec 8, 2026 for every subject bills touch to get a key, and said one-bill keys are fine.
+- **Direction note:** 'support' on dc_home_rule = leave D.C.'s own laws and Home Rule Act to its elected government (so it points the same way as D.C. statehood); on pesticide_rules = stricter or timelier federal review and keeping makers answerable in court; on farm_programs = renew or fund the farm programs.
+- **Label fix:** public_health_vs_chemical_liability is now "Chemical & Pesticide Maker Liability" (all four of its bills are about pesticides).
+- **Food key move:** H.R. 5371's topic tag (USDA's Office of the Under Secretary for Food Safety) and the reviewed correction rows for 118 H.R. 4366 and 119 H.R. 3944 (FDA and food-inspection funding) move from food_safety (dyes) to food_drug_safety. Spending bills have no side.
+- **Re-tagged bills:** dc_home_rule Opposes on 118 H.R. 192, H.R. 884, 2056, 4922, 5140, 5214, S. 440 and H.R. 1089; pesticide_rules Supports on H.R. 9528, 9807, 10144, S. 2324 and H.Amdt. 196; farm_programs Supports on H.R. 7567 and H.R. 1, in 20270101000900_vr_key_sweep_batch1.sql.
+- **Left out on purpose:** H.R. 7567 on pesticide_rules (its passed text delays pesticide registration review to 2031 and adds species-protection steps, so it cuts both ways); H.R. 3850 (takes D.C. out of the federal religious-freedom law, not a D.C. law); H.R. 3877 (return D.C. to Maryland, already on dc_statehood).
+- **Not done here:** a `RULES_VERSION` bump.
+
+
+## Batch 10 (2 keys)
+
+- **nuclear_waste_storage (child of nuclear_power):** where spent nuclear fuel and high-level waste is stored or buried, and the licenses that decide it. 'support' = license, fund or build storage and disposal sites, the same direction as backing nuclear power, so the parent fallback reads right. 'oppose' = bar those licenses or end a repository proceeding. The owner approved the child placement and this polarity on Dec 9, 2026. The nuclear_power scope line no longer lists waste storage.
+- **immigrant_benefits (no parent):** who qualifies for federal and state public benefits when immigration status decides it. 'support' = bar or narrow benefits by status; 'oppose' = widen or restore eligibility. No parent: border_security reads enforcement capacity, not who qualifies for aid.
+- **Mapped bills (119th, introduced only, no roll call):** H.R. 6665 and H.R. 10143 nuclear_waste_storage Opposes; H.R. 10225 immigrant_benefits Supports and housing_support Opposes; H.R. 191 (repeal of the Inflation Reduction Act of 2022) 11 topics, the sides of H.R. 5376 turned around. Migration 20270101001003_vr_batch10_hr191_waste_benefits.sql.
+- **Resolved (owner, Dec 10, 2026):** H.R. 10225 is scored on housing_support as Opposes. Sec. 2(a) and (d) bar federal housing aid (rental aid, vouchers, mortgage help) for people unlawfully present, and that key's support side is funding housing assistance.
+- **Open close calls:** H.R. 191 lower_taxes, energy_production and national_debt cut both ways and are scored as mirrors of H.R. 5376.
+- **Not done here:** a `RULES_VERSION` bump. No bills already on file needed a re-tag (none had waste-storage or benefit-eligibility text).
+
+## Big-bill deep mapping, batch 1A (3 keys)
+
+- **Standalone, no parent:** military_pay_families, nuclear_weapons, military_cyber_ai. Parent borrowing is live, and each can point a different way from strong_defense (a member can back troop pay or arms control and still vote against a defense bill). The owner approved three new keys on Dec 9, 2026.
+- **Direction note:** 'support' on military_pay_families = raise, widen or fund pay, allowances and military family programs; on nuclear_weapons = build, modernize or fund U.S. nuclear forces ('oppose' includes putting arms-control limits first); on military_cyber_ai = build up Cyber Command, cyber forces and military AI.
+- **Reused, not new:** defense network-defense sections go on the existing cybersecurity key, which already covers federal networks and incident reporting. ai_regulation (AI safety rules for the public) does not fit military AI adoption, so military AI sits on military_cyber_ai.
+- **Re-tagged bills:** H.R. 8800 and S. 2296 (119th), in 20270101001002_vr_batch1a_ndaa_deep_map.sql, which also adds the three keys to dd_issue_keys.
+- **Not done here:** stance-vocab entries (ISSUE_KEYS.md step 6, needs the owner's OK) and a `RULES_VERSION` bump.
+
+## Key sweep, batch 2 (10 keys)
+
+- **Under a parent:** offshore_drilling (lands_energy), ai_content_labels (tech_balance), building_appliance_efficiency (climate_action). **Standalone:** line_item_veto, one_subject_rule (the plan's single `bill_process_reform` was split because a member can back one and not the other), civics_education, fisa_surveillance, daylight_saving_time, travel_tourism, financial_regulation. The owner asked on Dec 8, 2026 for every subject bills touch to get a key, and said one-bill and weak keys are fine; on Dec 11, 2026 he left the close calls to the mapping review.
+- **Direction note:** 'support' on offshore_drilling = allow, hold or widen offshore oil and gas leasing; on line_item_veto = give the President a line-item veto or expedited cancellation power; on one_subject_rule = one subject per bill; on civics_education = require, fund or expand civics teaching; on ai_content_labels = require labels on AI-made content; on fisa_surveillance = renew, extend or widen Section 702 (a bill that renews 702 and also adds query limits is scored by what a yea keeps alive); on building_appliance_efficiency = set, keep or fund efficiency standards and rebates; on daylight_saving_time = make daylight saving time permanent; on travel_tourism = promote, fund or ease travel and tourism; on financial_regulation = ease or tailor bank and financial-firm rules.
+- **Families:** daylight_saving_time, travel_tourism, financial_regulation and ai_content_labels sit under Economy, Cost of Living & Infrastructure; fisa_surveillance under Civil Rights, Culture & DEI; line_item_veto and one_subject_rule under Checks, Balances & Government Reform; civics_education under Education & Parental Rights; offshore_drilling and building_appliance_efficiency under Climate, Energy & Land.
+- **Refused or left out:** fisheries (S. 283, one bill, no topic). H.R. 1 benefit and offshore sections stay with the big-bill deep-mapping track. S. 146 (TAKE IT DOWN) is about taking down intimate images, not labels, so it is not on ai_content_labels.
+- **Not done here:** a `RULES_VERSION` bump. Near-unanimous House votes (H.R. 8897, H.R. 7128, H.R. 2478) are mapped with the normal side; whatever the site does for not-counted votes is unchanged.
+
+## Key batch 11 (4 keys)
+
+- **Under a parent:** tribal_water_rights (tribal_consultation). **Standalone:** disability_services, cancer_screening, illegal_fishing. Added under the owner's Dec 8, 2026 rule that every subject bills touch gets a key and one-bill keys are fine.
+- **Direction note:** 'support' on disability_services = expand or extend services, coverage, benefits or work options for people with disabilities; on cancer_screening = fund, extend or widen cancer screening and early-detection programs; on tribal_water_rights = approve, fund or carry out Tribal water rights settlements; on illegal_fishing = tighten or fund enforcement against illegal fishing and seafood fraud.
+- **Not disability_rights:** the vocab wave V1 refusal stands. That key was about guardianship and public-accommodation duties; disability_services covers benefits, coverage and work programs, with new bills on file (H.R. 8884, H.R. 2304, Utah H.B. 105 (2023), H.B. 137 (2024), H.B. 310 (2025)).
+- **Families:** disability_services and cancer_screening sit under Healthcare Costs & Access; tribal_water_rights and illegal_fishing under Climate, Energy & Land.
+- **Dropped after the body check:** Utah S.B. 204 (2023) on disability_services (its text covers autism treatment under Medicaid and does not speak of disability; it stays on healthcare). A traffic and driving key (Utah H.B. 309 and H.B. 323 of 2024, H.B. 392 of 2025): the bodies are about concealed-carry permits, window-tint stops and penalties, already on gun_rights, justice_reform and tough_on_crime. Federal contracting (H.R. 1118) and federal workers' compensation (H.R. 8823): no clear two-sided direction.
+- **Tag-only:** H.R. 2304 (worker pay rules, not services). Utah H.B. 105 (2023), H.B. 137 (2024) and H.B. 310 (2025) are tag-only for now: Utah rows are written through the Utah mapping seeds, not this migration; their side is left for that path.
+- **Not done here:** a `RULES_VERSION` bump.
+
+## GMO key (Dec 2026): gmo_rules
+
+- **New key:** gmo_rules, GMO Labeling & Safety Rules, standalone (no parent), family Healthcare. Added at the owner's request on Dec 11, 2026.
+- **Direction note:** 'support' = require or strengthen labeling and safety review of GMO foods and keep states free to set their own rules; 'oppose' = loosen or end that labeling or review, or bar states from setting different rules. Same direction as pesticide_rules and food_drug_safety. No parent: food_drug_safety is about funding and inspection, so the direction is not clean.
+- **Bills (all already on file):** H.R. 5371 (119th) Div. B Title VII Sec. 761 Supports; H.R. 4366 (118th) Div. B Title VII Sec. 781 Supports; H.R. 7567 (119th) Sec. 10201(b) Opposes. Weight 20 each (one provision inside a large bill).
+- **Left out on purpose:** H.R. 7567 Secs. 10006 and 10213 (lab organisms and a coordinating office); the LABEL Act (fish origin labeling); H.R. 8385; S. 5836 and S. 2692 (biotechnology coordination). H.R. 8646 (same salmon rule, House roll 205, 213-210) is not on file and needs a bill-record and roll-call ingest.
+
+## Key batch 12 (2 keys)
+
+- **Standalone, no parent:** balanced_budget_amendment, health_price_transparency. A parent would borrow its direction, and each of these can point a different way from the nearest key (a member can back balancing the budget by law and still oppose changing the Constitution; back market healthcare and not a price-posting rule). Added under the owner's Dec 8, 2026 rule that every subject bills touch gets a key.
+- **Direction note:** 'support' on balanced_budget_amendment = propose or pass a balanced budget amendment to the Constitution; on health_price_transparency = require or strengthen the publishing of prices and billing details.
+- **Families:** balanced_budget_amendment under Government Spending, Debt & Waste; health_price_transparency under Healthcare Costs & Access.
+- **Bills (all already on file; rows added next to the bill's existing rows):** balanced_budget_amendment H.J.Res. 10, H.J.Res. 17, H.J.Res. 139, S.J.Res. 97; health_price_transparency H.R. 267, H.R. 5582, S. 2355, H.R. 9393. All Supports.
+- **Held back:** grid_reliability (H.R. 1047, 3616, 3628, 3632), because energy_production already reads "kept generation online"; Colt can ask for it later.
+- **Not built (existing key already covers it):** qualified_immunity (police_reform names qualified immunity in its chip and polarity), state_ai_laws (ai_regulation already covers who sets AI rules and a moratorium on state AI laws), occupational_licensing (econ_smallbiz), telemedicine and prior authorization (healthcare), AI chatbots and minors (kids_online_safety). H.R. 8947 (utility rate tracker) stays on gov_transparency and out of grid_reliability.
+- **Not done here:** a `RULES_VERSION` bump.
+
+## Key batch 13 (1 key)
+
+- **Standalone, no parent:** grid_reliability. Held back from batch 12 because energy_production already reads "kept generation online"; added at the owner's request. A parent would make every reliability vote also count as support for more oil, gas and nuclear production, which these bills do not say.
+- **Direction note:** 'support' = add rules or steps meant to keep steady power available (reliability checks, priority hookups for on-demand plants, notice before plants close).
+- **Family:** Climate, Energy & Environment.
+- **Bills (all already on file with House roll calls; rows added next to each bill's energy_production row):** H.R. 1047 (216-206), H.R. 3616 (225-203), H.R. 3628 (218-207), H.R. 3632 (222-202). All Supports, weight 100, not primary.
+- **Not built (no gap left with 4 or more focused bills on file):** critical minerals and hardrock mining (3 bills, and lands_energy names mining), wildfire (disaster_resilience), regulatory review (gov_regulation), police cameras (2 bills), crime victims, college athletes, gambling and animal welfare (0 to 2 federal bills on file). H.R. 8947 stays on gov_transparency.

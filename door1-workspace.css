@@ -438,6 +438,13 @@
   padding: 0.18rem 0.4rem; border-radius: 0.45rem;
   background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.12);
 }
+/* A vote borrowed from the broader parent topic (property_tax reading prop_tax).
+   The baseline mark's muted register: a small neutral note, not a grade. */
+.d1-led-via {
+  flex: none; font-size: 0.66rem; font-weight: 600; color: #a3b3c9;
+  padding: 0.14rem 0.4rem; border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.12);
+}
 .d1-cite {
   flex: none; min-height: 32px; padding: 0.25rem 0.55rem; border-radius: 0.55rem;
   cursor: pointer; font-size: 0.7rem; color: #dbeafe;

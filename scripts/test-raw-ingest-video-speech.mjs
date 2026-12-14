@@ -53,6 +53,7 @@ const PAGE = '<html><body><h1>Congressman Thomas Massie</h1>'
   + '</body></html>';
 const VID_FLOOR = 'HjQ1i2PnKF8', VID_POST = 'bZRy5fVe4Yg', VID_FAIL = 'RKmw1lEiyvk';
 const FEED = `<?xml version="1.0"?><feed>
+<author><name>RepThomasMassie</name><uri>https://www.youtube.com/channel/UCpmXOtvvXC3GE8o9VxYNK7g</uri></author>
 <entry><yt:videoId>${VID_FLOOR}</yt:videoId><title>Rep. Massie Speaks on Floor Against Warrantless Surveillance: 11/19/26</title><published>2026-11-19T20:14:49+00:00</published><media:description>Floor speech</media:description></entry>
 <entry><yt:videoId>${VID_POST}</yt:videoId><title>Rep. Massie on The Source 11/9/26</title><published>2026-11-10T19:34:14+00:00</published><media:description>Interview</media:description></entry>
 <entry><yt:videoId>${VID_FAIL}</yt:videoId><title>Rep. Massie at a Judiciary Committee hearing</title><published>2026-11-08T19:34:14+00:00</published><media:description>Hearing</media:description></entry>

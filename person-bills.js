@@ -43,11 +43,15 @@
    It leads with a quill (an inline SVG drawn in currentColor, so it takes the
    control's own neutral ink in both states, never a colour emoji).
 
-   THE TALLY. Under the section heading, one line counting the rows already in
-   the list by outcome: "6 failed · 0 passed". Passed counts the Enacted and
-   Passed groups; Pending is added only when there is one. It counts the list
-   and nothing else, so it cannot name a bill the list does not show, and a
-   person with no list has no tally.
+   THE TALLY, AND ITS TABS. Under the section heading, one line of tabs that
+   count the rows already in the list by outcome and filter it: "All 14 · Failed 9
+   · Passed 5 · Enacted 3 · Pending 0". Passed counts the Enacted and Passed
+   groups; Enacted shows only when one is on file (it is the part of Passed that
+   became law). Pressing a tab shows just that outcome's groups, in place — the
+   page is not scrolled, and the sponsor / co-sponsor label stays on every row. A
+   tab with no bill is dimmed and cannot be pressed. They count the list and
+   nothing else, so they cannot name a bill the list does not show, and a person
+   with no list has none.
 
    SCANNING A LONG LIST. Each row leads with one line — the number, then two
    small labels: the sitting ("2026 General Session"; a congress with its two
@@ -173,7 +177,12 @@
       var l = issueLabel(keys[i]);
       if (l) out.push({ k: keys[i], l: l });
     }
+    // The topic tree's order (issue-colors.js), then the label inside one topic.
     out.sort(function (a, b) { return a.l.localeCompare(b.l); });
+    try {
+      var IC = window.PDXIssueColors;
+      if (IC && typeof IC.sortByTopic === 'function') out = IC.sortByTopic(out, function (t) { return t.k; });
+    } catch (e) {}
     return out;
   }
 
@@ -193,27 +202,100 @@
     return out;
   }
 
-  // The outcome line, counted off the rows the groups below print.
-  function tallyHtml(rows) {
-    if (!rows || !rows.length) return '';
-    var n = { failed: 0, passed: 0, pending: 0 };
-    for (var i = 0; i < rows.length; i++) {
+  // The outcome line, counted off the rows the groups below print, and the
+  // filter for them: All, Failed, Passed (Enacted and Passed together, as the
+  // line has always counted it), Enacted (only when one is on file; it is the
+  // part of Passed that became law) and Pending. A tab with no bill is dimmed
+  // and cannot be pressed. Counts are the rows' own; nothing is made up.
+  var TABS = [
+    { k: 'all', l: 'All' },
+    { k: 'failed', l: 'Failed' },
+    { k: 'passed', l: 'Passed' },
+    { k: 'enacted', l: 'Enacted' },
+    { k: 'pending', l: 'Pending' }
+  ];
+  // Which outcome groups each tab shows.
+  var TAB_GROUPS = {
+    all: ['enacted', 'passed', 'failed', 'pending'],
+    failed: ['failed'],
+    passed: ['enacted', 'passed'],
+    enacted: ['enacted'],
+    pending: ['pending']
+  };
+  function tabCounts(rows) {
+    var n = { all: 0, failed: 0, passed: 0, enacted: 0, pending: 0 };
+    for (var i = 0; rows && i < rows.length; i++) {
       var g = rows[i].g;
       if (g === 'failed') n.failed++;
-      else if (g === 'enacted' || g === 'passed') n.passed++;
+      else if (g === 'enacted') { n.enacted++; n.passed++; }
+      else if (g === 'passed') n.passed++;
       else if (g === 'pending') n.pending++;
+      else continue;
+      n.all++;
     }
-    var bits = [n.failed + ' failed', n.passed + ' passed'];
-    if (n.pending) bits.push(n.pending + ' pending');
-    return '<p class="pdx-spb-tally" data-pdx-sponsored-tally data-failed="' + n.failed + '" data-passed="' + n.passed + '" data-pending="' + n.pending + '">' +
-      esc(bits.join(' \u00b7 ')) + '</p>';
+    return n;
   }
+  function tallyHtml(rows) {
+    if (!rows || !rows.length) return '';
+    var n = tabCounts(rows);
+    return '<div class="pdx-spb-tally" role="group" aria-label="Show bills by outcome" data-pdx-sponsored-tally data-failed="' + n.failed +
+      '" data-passed="' + n.passed + '" data-pending="' + n.pending + '" data-enacted="' + n.enacted + '" data-filter="all">' +
+      TABS.filter(function (t) { return t.k !== 'enacted' || n.enacted; }).map(function (t) {
+        var off = !n[t.k];
+        return '<button type="button" class="pdx-spb-tab" data-pdx-spb-tab="' + t.k + '" aria-pressed="' + (t.k === 'all' ? 'true' : 'false') + '"' +
+          (off ? ' disabled' : '') + '>' + t.l + ' <span class="pdx-spb-tabn">' + n[t.k] + '</span></button>';
+      }).join('') + '</div>';
+  }
+  // A tab press shows only that outcome's groups, in place: the page is not
+  // scrolled, nothing is fetched and no row is dropped or reordered. The first
+  // press also opens the short list ("Show N more bills"), so a filter always
+  // shows every bill it names.
+  function filter(btn) {
+    try {
+      var sec = btn && btn.closest ? btn.closest('#pdx-sponsored') : document.getElementById('pdx-sponsored');
+      var key = btn && btn.getAttribute ? btn.getAttribute('data-pdx-spb-tab') : '';
+      if (!sec || !TAB_GROUPS[key] || btn.disabled) return;
+      var more = sec.querySelector('[data-pdx-spb-more]');
+      if (key !== 'all' && more) window.PDXPersonBills.more(more);
+      var show = TAB_GROUPS[key];
+      var groups = sec.querySelectorAll('[data-pdx-sponsored-group]');
+      for (var i = 0; i < groups.length; i++) {
+        if (show.indexOf(groups[i].getAttribute('data-pdx-sponsored-group')) < 0) groups[i].setAttribute('data-pdx-spb-off', '');
+        else groups[i].removeAttribute('data-pdx-spb-off');
+      }
+      var tabs = sec.querySelectorAll('[data-pdx-spb-tab]');
+      for (var j = 0; j < tabs.length; j++) tabs[j].setAttribute('aria-pressed', tabs[j] === btn ? 'true' : 'false');
+      var tally = sec.querySelector('[data-pdx-sponsored-tally]');
+      if (tally) tally.setAttribute('data-filter', key);
+      // A reader deep in a long list, past where the shorter list now ends, would
+      // be left on whatever follows it. Bring them back to the heading; a reader
+      // already inside the list stays exactly where they are.
+      var body = document.getElementById('modal-body');
+      if (body && body.getBoundingClientRect) {
+        var head = sec.querySelector('[data-pdx-sponsored-head]');
+        var hb = body.getBoundingClientRect();
+        var floor = hb.top + (head ? head.offsetHeight : 0);
+        if (sec.getBoundingClientRect().bottom < floor + 40) {
+          stickTop(sec);
+          body.scrollTop = Math.max(0, body.scrollTop + sec.getBoundingClientRect().top - hb.top - 12);
+        }
+      }
+    } catch (e) {}
+  }
+  if (typeof document.addEventListener === 'function') document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-pdx-spb-tab]') : null;
+    if (!t || !t.closest('#pdx-sponsored')) return;
+    e.preventDefault();
+    filter(t);
+  });
 
   function tagsHtml(keys) {
     var tags = issueTags(keys);
     if (!tags.length) return '';
     return '<div class="pdx-spb-iss" data-pdx-sponsored-issues>' + tags.map(function (t) {
-      return '<a href="/i/' + encodeURIComponent(t.k) + '" data-pdx-sponsored-issue="' + esc(t.k) + '">' + esc(t.l) + '</a>';
+      var tint = '';
+      try { tint = (window.PDXIssueColors && window.PDXIssueColors.tintAttr) ? window.PDXIssueColors.tintAttr(t.k) : ''; } catch (e) { tint = ''; }
+      return '<a href="/i/' + encodeURIComponent(t.k) + '" data-pdx-sponsored-issue="' + esc(t.k) + '"' + tint + '>' + esc(t.l) + '</a>';
     }).join('') + '</div>';
   }
 
@@ -225,17 +307,34 @@
       ' <a href="' + esc(a.u) + '" rel="noopener" target="_blank" data-pdx-sponsored-source>' + esc(a.n || 'Official record') + '</a></div>';
   }
 
+  // THE LIST STARTS SHORT. The first SHOW_FIRST bill cards show (in the same
+  // group order); the rest are in the markup but hidden until "Show N more bills"
+  // is tapped. Nothing is dropped and the tally still counts every row.
+  var SHOW_FIRST = 5;
+  function more(btn) {
+    try {
+      var sec = btn && btn.closest ? btn.closest('#pdx-sponsored') : document.getElementById('pdx-sponsored');
+      if (!sec) return;
+      var hid = sec.querySelectorAll('[data-pdx-spb-extra]');
+      for (var i = 0; i < hid.length; i++) { hid[i].hidden = false; hid[i].removeAttribute('data-pdx-spb-extra'); }
+      if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
+    } catch (e) {}
+  }
   function html(rows) {
     var parts = [];
+    var shown = 0, extra = 0;
     for (var g = 0; g < GROUPS.length; g++) {
       var grp = GROUPS[g];
       var list = rows.filter(function (x) { return x.g === grp.key; });
       if (!list.length) continue;
+      var grpHidden = shown >= SHOW_FIRST;
       parts.push(
-        '<div class="pdx-spb-group" data-pdx-sponsored-group="' + grp.key + '">' +
+        '<div class="pdx-spb-group" data-pdx-sponsored-group="' + grp.key + '"' + (grpHidden ? ' hidden data-pdx-spb-extra' : '') + '>' +
         '<div class="pdx-spb-gh">' + esc(grp.title) + ' <span>' + list.length + '</span></div>' +
         '<ul>' + list.map(function (x) {
-          return '<li data-pdx-sponsored-row data-status="' + esc(x.st) + '">' +
+          var hide = shown >= SHOW_FIRST;
+          if (hide) extra++; else shown++;
+          return '<li data-pdx-sponsored-row data-status="' + esc(x.st) + '"' + (hide && !grpHidden ? ' hidden data-pdx-spb-extra' : '') + '>' +
             '<div class="pdx-spb-line">' +
             '<a href="' + esc(billHref(x.s, x.n)) + '" data-pdx-sponsored-bill="' + esc(x.s + '|' + x.n) + '">' + esc(x.n) + '</a>' +
             ' <span class="pdx-spb-sit" data-pdx-sponsored-sitting="' + esc(x.s) + '">' + esc(sittingLabel(x.s)) + '</span>' +
@@ -254,7 +353,8 @@
       tallyHtml(rows) +
       '</div>' +
       '<p class="modal-section-sub">The bills on file that name this person as a sponsor or co-sponsor on the official record, by what happened to them. Each opens the bill’s page, which links back here.</p>' +
-      parts.join('');
+      parts.join('') +
+      (extra ? '<button type="button" class="pdx-spb-more" data-pdx-spb-more onclick="window.PDXPersonBills&&window.PDXPersonBills.more(this)">Show ' + extra + ' more bill' + (extra === 1 ? '' : 's') + '</button>' : '');
   }
 
   var STYLE_ID = 'pdx-spb-style';
@@ -264,6 +364,9 @@
     st.id = STYLE_ID;
     st.textContent =
       '#pdx-sponsored .pdx-spb-group{margin:0 0 0.8rem;}' +
+      '#pdx-sponsored [hidden]{display:none !important;}' +
+      '#pdx-sponsored .pdx-spb-more{display:block;width:100%;margin:0.2rem 0 0.4rem;padding:0.7rem 1rem;border:1px dashed rgba(159,180,212,0.3);border-radius:0.7rem;background:rgba(10,15,30,0.35);color:#9fb4d4;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.74rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;}' +
+      '#pdx-sponsored .pdx-spb-more:hover{background:rgba(96,165,250,0.08);}' +
       '#pdx-sponsored .pdx-spb-gh{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:#9fb4d4;margin:0 0 0.35rem;}' +
       '#pdx-sponsored .pdx-spb-gh span{color:#7596c0;margin-left:0.25rem;}' +
       '#pdx-sponsored ul{margin:0;padding:0;list-style:none;}' +
@@ -282,12 +385,22 @@
       '#pdx-sponsored .pdx-spb-head{position:sticky;top:var(--pdx-spb-top,0px);z-index:5;margin:0 -0.25rem 0.35rem;padding:0.4rem 0.25rem 0.3rem;background:rgba(10,15,30,0.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid rgba(159,180,212,0.12);}' +
       '#pdx-sponsored .pdx-spb-head .modal-section-title{margin-bottom:0.2rem;}' +
       '#pdx-sponsored .pdx-spb-head .pdx-spb-tally{margin:0;}' +
+      // The outcome tabs: small pills on the heading's own line, the pressed one
+      // filled. A tab with no bill is dimmed. Touch targets are at least 2rem tall.
+      '#pdx-sponsored .pdx-spb-tally{display:flex;flex-wrap:wrap;gap:0.3rem;}' +
+      '#pdx-sponsored .pdx-spb-tab{display:inline-flex;align-items:center;gap:0.3rem;min-height:2rem;padding:0.2rem 0.65rem;border:1px solid rgba(159,180,212,0.3);border-radius:999px;background:transparent;color:#9fb4d4;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;}' +
+      '#pdx-sponsored .pdx-spb-tabn{font-weight:600;opacity:0.85;}' +
+      '#pdx-sponsored .pdx-spb-tab[aria-pressed="true"]{background:rgba(96,165,250,0.22);border-color:rgba(147,197,253,0.75);color:#eaf2ff;}' +
+      '#pdx-sponsored .pdx-spb-tab:focus-visible{outline:2px solid rgba(96,165,250,0.8);outline-offset:2px;}' +
+      '#pdx-sponsored .pdx-spb-tab[disabled]{opacity:0.38;cursor:default;border-style:dashed;}' +
+      '#pdx-sponsored [data-pdx-spb-off]{display:none !important;}' +
       '#pdx-sponsored .pdx-spb-t{color:#dbe6f7;font-size:0.84rem;line-height:1.4;margin-top:0.15rem;}' +
       '#pdx-sponsored .pdx-spb-st{font-size:0.78rem;margin-top:0.2rem;color:#c9d8f2;}' +
       '#pdx-sponsored .pdx-spb-st[data-group="failed"]{color:#fca5a5;}' +
       '#pdx-sponsored .pdx-spb-st[data-group="enacted"]{color:#86efac;}' +
       // The issue tags: the sitting capsule's shape, in a quieter ink.
       '#pdx-sponsored .pdx-spb-iss{display:flex;flex-wrap:wrap;gap:0.25rem 0.3rem;margin-top:0.3rem;}' +
+      '#pdx-sponsored .pdx-spb-iss a[data-ic="on"]{background:var(--pdx-ic-wash);border-color:color-mix(in srgb,var(--pdx-ic) 52%,transparent);color:var(--pdx-ic-ink);}' +
       '#pdx-sponsored .pdx-spb-iss a{display:inline-flex;align-items:center;font-size:0.68rem;font-weight:600;line-height:1.2;color:#c9d8f2;border:1px solid rgba(159,180,212,0.22);border-radius:999px;padding:0.1rem 0.5rem;background:rgba(96,165,250,0.06);}' +
       // The letterhead jump: the money chip's metrics (size, case, padding,
       // radius) so it sits at the same weight in the row, in the neutral ink.
@@ -461,7 +574,7 @@
     placeJump(pid);
   }
 
-  window.PDXPersonBills = { scan: scan, rowsFor: rowsFor, html: html, load: load, jumpHtml: jumpHtml, roleCounts: roleCounts, LABEL: LABEL, jump: jump, mergeKeys: mergeKeys, issueTags: issueTags };
+  window.PDXPersonBills = { more: more, filter: filter, tabCounts: tabCounts, SHOW_FIRST: SHOW_FIRST, scan: scan, rowsFor: rowsFor, html: html, load: load, jumpHtml: jumpHtml, roleCounts: roleCounts, LABEL: LABEL, jump: jump, mergeKeys: mergeKeys, issueTags: issueTags };
 
   // ── companion: directional-key bill matches and scorer reads (v554) ────────
   // person-directional-keys.js mounts its own #pdx-dirkeys section (see that

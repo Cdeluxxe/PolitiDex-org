@@ -1018,18 +1018,9 @@
       <th class="cmp-row-label" style="background:rgba(10,15,30,0.98);"></th>
       ${pids.map(pid => {
         const p = sc(pid);
-        // The column header used to carry the table's loudest percentage — a ring
-        // reading "77%" off the pledge ledger. That figure is retired: the header
-        // now reports the pledge RECEIPTS as counts, which is the attested part,
-        // and leaves rating to ⚖️ Word vs Action on the profile. `_pdxDisplayScore`
-        // survives here only as a has-a-closed-ledger flag, never as a figure.
-        const hasLedger = (typeof window._pdxDisplayScore === 'function')
-          ? (window._pdxDisplayScore(p) !== null && window._pdxDisplayScore(p) !== undefined)
-          : false;
-        const headCounts = (typeof window._pdxPledgeNote === 'function') ? window._pdxPledgeNote(p, 'short') : '';
-        const headTrack = (!headCounts && typeof window._pdxTrackingNote === 'function')
-          ? window._pdxTrackingNote(p, 'short') : '';
-        const col = headCounts ? '#9fb4d4' : (headTrack ? '#f5c842' : 'rgba(159,180,212,0.35)');
+        // The column header used to carry pledge receipts ("🤝 N kept · N broken",
+        // the tracking note, or "No pledge record yet"). That chip is removed:
+        // promises are one input to ⚖️ Word vs Action, shown in the table's own row.
         const photoUrl = _getPhoto(pid);
         const avatarHtml = photoUrl
           ? `<div class="cmp-col-avatar"><img loading="lazy" decoding="async" src="${photoUrl}" alt="${p.name}" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:1.5rem;\\'>${p.icon}</div>'"></div>`
@@ -1040,11 +1031,6 @@
             <div class="cmp-col-name">${_cmpNameLink(pid, p.name)}</div>
             <div class="cmp-col-office">${p.office} · ${p.state}</div>
             <div>${statusBadge(p, false)}</div>
-            ${headCounts
-              ? `<div class="cmp-score-note cmp-score-note-counts">🤝 ${headCounts}<br><span class="cmp-score-note-why">pledge receipts${hasLedger ? '' : ' · not itemized'}</span></div>`
-              : (headTrack
-                ? `<div class="cmp-score-note cmp-score-note-tracking">⏳ ${headTrack}</div>`
-                : `<div class="cmp-score-note" style="color:${col};">No pledge record yet</div>`)}
             ${_alignActive ? (() => { const aScore = _alignBy[pid]; if (aScore === null || aScore === undefined) return '<div style="margin-top:0.4rem;"><span style="font-family:Barlow Condensed,sans-serif;font-size:0.58rem;color:#7e8aa3;font-weight:600;letter-spacing:0.05em;border:1px dashed rgba(159,180,212,0.3);padding:0.12rem 0.5rem;border-radius:999px;">🎯 No match data yet</span></div>'; const aCol = aScore >= 70 ? '#4ade80' : aScore >= 50 ? '#f5c842' : '#f87171'; const isLeader = pid === _alignLeaderPid; const crown = isLeader ? '<div style="margin-top:0.3rem;"><span style="font-family:Barlow Condensed,sans-serif;font-size:0.6rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#0b1020;background:linear-gradient(135deg,#fde68a,#f5c842);padding:0.14rem 0.6rem;border-radius:999px;box-shadow:0 2px 10px rgba(245,200,66,0.35);">🏆 Best Match</span></div>' : ''; return '<div style="margin-top:0.4rem;display:flex;flex-direction:column;align-items:center;gap:0.15rem;"><span style="font-family:Barlow Condensed,sans-serif;font-size:0.62rem;color:' + aCol + ';font-weight:800;letter-spacing:0.06em;border:1px solid ' + aCol + (isLeader ? '99' : '55') + ';background:' + aCol + (isLeader ? '24' : '14') + ';padding:0.12rem 0.55rem;border-radius:999px;">🎯 ' + aScore + '% Aligned</span>' + crown + '</div>'; })() : ''}
           </div>
         </th>`;
@@ -1066,41 +1052,43 @@
     // "—" promise rows (see the `thinLineup` ordering below).
     let promiseBlock = '', alignBlock = '', focusBlock = '', standBlock = '';
 
-    promiseBlock += sectionRow('🤝 Promise Receipts');
-    // `_psVals` is a HAS-A-CLOSED-LEDGER flag, not a figure. Nothing below prints
-    // it: the retired Promise Score row it used to fill is gone, and the counts
-    // rows further down are the comparison now. It survives because the ordering
-    // logic (`thinLineup`) needs to know which picks have any pledge record.
-    const _psVals = pids.map(pid => { const s = window._pdxDisplayScore(sc(pid)); return (s === null || s === undefined) ? null : s; });
-    // One row, counts only: what each pick actually settled, and what is still
-    // open. A pick with a closed ledger reads as receipts; a pick with pledges
-    // still in flight reads as tracking; a blank record reads as blank — and none
-    // of the three gets rated here, because ⚖️ Word vs Action does the rating.
-    promiseBlock += row('Pledges settled', pids.map(pid => {
+    // ⚖️ WORD VS ACTION ROW — the same read the profile leads with, one cell per
+    // pick. A full read prints its percentage and verdict word. A LIMITED RECORD
+    // (1-2 tested items) prints its result with the profile's own label, "Limited
+    // record: based on N items", in the neutral colour and with no verdict word.
+    // Everything else prints coverage words, never a number. Display only: nothing
+    // here ranks, and the Bottom Line still reads full reads only.
+    promiseBlock += row('⚖️ Word vs Action', pids.map(pid => {
       const p = sc(pid);
-      const cn = (typeof window._pdxPledgeNote === 'function') ? window._pdxPledgeNote(p, 'short') : '';
-      const pend = (typeof window._pdxPendingNote === 'function') ? window._pdxPendingNote(p) : '';
-      if (cn) {
-        const itemized = (typeof window._pdxHasItemizedPledges === 'function') ? window._pdxHasItemizedPledges(p) : false;
-        return `<span class="cmp-ft-counts">🤝 ${cn}</span>`
-          + (pend ? `<div class="cmp-score-note">${pend}</div>` : '')
-          + `<div class="cmp-score-note-why">${itemized ? 'each pledge itemized' : 'counts on file · not itemized'}</div>`;
+      let r = null;
+      try {
+        const wa = window.PDXWordAction;
+        if (wa && typeof wa.read === 'function') r = wa.read(pid, p);
+      } catch (e) {}
+      const wrap = (big, sub, col) => `<div style="display:flex;flex-direction:column;align-items:center;gap:0.15rem;">
+          <span class="cmp-score-val" style="color:${col};font-size:1.2rem;">${big}</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;letter-spacing:0.04em;text-transform:uppercase;color:#9fb4d4;">${sub}</span>
+        </div>`;
+      if (r && r.publishable && typeof r.pct === 'number') {
+        const v = r.verdict || {};
+        const few = (r.few && r.few.label) ? `<span style="font-family:'Barlow Condensed',sans-serif;font-size:0.56rem;letter-spacing:0.03em;color:#9fb4d4;">${r.few.label}</span>` : '';
+        return wrap(r.pct + '%', (v.ico ? v.ico + ' ' : '') + (v.label || ''), v.color || '#9fb4d4').replace(/<\/div>$/, few + '</div>');
       }
-      const track = (typeof window._pdxTrackingNote === 'function') ? window._pdxTrackingNote(p) : '';
-      return track ? `<div class="cmp-score-note cmp-score-note-tracking">⏳ ${track}</div>` : na;
+      if (r && r.limited && r.limited.label) {
+        return wrap(r.limited.pct + '%', r.limited.label, '#9fb4d4');
+      }
+      const cov = (r && r.coverage) || null;
+      return `<span class="cmp-na">${cov && cov.word > 0 ? 'Not enough record yet' : 'No stated positions yet'}</span>`;
     }), '');
-    promiseBlock += row('Promises Kept', pids.map(pid => {
-      const p = sc(pid);
-      return `<span class="cmp-stat-pill" style="background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.25);color:#4ade80;">✓ ${p.kept}</span>`;
-    }), '');
-    promiseBlock += row('Promises Broken', pids.map(pid => {
-      const p = sc(pid);
-      return `<span class="cmp-stat-pill" style="background:rgba(248,113,113,0.12);border:1px solid rgba(248,113,113,0.25);color:#f87171;">✗ ${p.broken}</span>`;
-    }), '');
-    promiseBlock += row('Pending / In Progress', pids.map(pid => {
-      const p = sc(pid);
-      return `<span class="cmp-stat-pill" style="background:rgba(245,200,66,0.12);border:1px solid rgba(245,200,66,0.25);color:#f5c842;">⏳ ${p.pending}</span>`;
-    }), '');
+    // The old 🤝 Promise Receipts block (Pledges settled / Promises Kept / Promises
+    // Broken / Pending) is gone: promises were folded into ⚖️ Word vs Action in
+    // #1488 and the profile stopped showing that ledger. What is left below is plain
+    // office and status facts.
+    promiseBlock += sectionRow('🏛️ Office &amp; status');
+    // `_psVals` is a HAS-A-CLOSED-LEDGER flag, not a figure. Nothing prints it. It
+    // survives because the ordering logic (`thinLineup`) needs to know which picks
+    // have any pledge record.
+    const _psVals = pids.map(pid => { const s = window._pdxDisplayScore(sc(pid)); return (s === null || s === undefined) ? null : s; });
     promiseBlock += row('Office / Role', pids.map(pid => {
       const p = sc(pid);
       return `<span style="font-size:0.75rem;color:#9fb4d4;">${p.office}</span>`;
@@ -1970,6 +1958,22 @@
     return m ? m[1] : '';
   }
 
+  // pid lists keyed by state code, in roster (key) order. Built once and rebuilt
+  // only when the roster's size changes (the Firestore merge adds records).
+  let _cmpStateIdx = null, _cmpStateIdxN = -1;
+  function _cmpStateIndex() {
+    const keys = Object.keys(CMP_DATA);
+    if (_cmpStateIdx && _cmpStateIdxN === keys.length) return _cmpStateIdx;
+    const idx = {};
+    keys.forEach(p => {
+      const d = CMP_DATA[p]; if (!d) return;
+      const c = _cmpStateCode(d);
+      (idx[c] || (idx[c] = [])).push(p);
+    });
+    _cmpStateIdx = idx; _cmpStateIdxN = keys.length;
+    return idx;
+  }
+
   // Find a single politician's race rivals: same office category, same state,
   // and (for district seats) the same district when we can read one. Returns the
   // rival pids plus whether we're confident it's literally the same seat.
@@ -1984,11 +1988,16 @@
       const sc = national ? '' : _cmpStateCode(base);
       const dt = _cmpDistTok(base);
       let same = [];
-      Object.keys(CMP_DATA).forEach(p => {
+      // Candidates come from a state index built once (see _cmpStateIndex), so the
+      // costly race-key read runs on one state's people instead of all 9,051. The
+      // same three tests run on each candidate, in roster order, so the peers
+      // returned are exactly the ones the full scan returned.
+      const pool = national ? Object.keys(CMP_DATA) : (_cmpStateIndex()[sc] || []);
+      pool.forEach(p => {
         if (p === pid || _cmpSelected.has(p)) return;
         const d = CMP_DATA[p]; if (!d) return;
-        if (_cmpRaceKeyOf(p) !== rk) return;
         if (!national && _cmpStateCode(d) !== sc) return;
+        if (_cmpRaceKeyOf(p) !== rk) return;
         same.push(p);
       });
       if (!same.length) return out;
@@ -2765,7 +2774,7 @@
         var pmDepth=(typeof window._pdxDepthBadge==='function')?window._pdxDepthBadge(p,{size:'sm'}):'';
         var pmParty=(typeof window._pdxPartyChip==='function')?window._pdxPartyChip(p.party):'';
         var pmOffice=(typeof window._pdxOfficeLine==='function')?window._pdxOfficeLine(p):(p.office||'');
-        var pmStats=((plRes>0||plOpen>0)&&typeof window._pdxStatPills==='function')?window._pdxStatPills(p.kept,p.broken,p.pending,{record:p}):'';
+        var pmStats=((plRes>0||plOpen>0)&&typeof window._pdxStatPills==='function')?window._pdxStatPills(p.kept,p.broken,p.pending,{record:p,tally:false}):'';
         // First sentence of the bio as a one-line "impact" blurb. Guard the empty
         // case (no bio) so the row never renders as a lone period, and avoid cutting
         // at an abbreviation such as "U.S." or "Sen." by falling back to a longer
@@ -2881,7 +2890,7 @@
         if (label.querySelector('.pm-info-tip')) return;
         var tip = document.createElement('span');
         tip.className = 'pm-info-tip';
-        tip.innerHTML = '<span class="pm-info-icon">ⓘ</span><span class="pm-tooltip">These are their <strong>promise receipts</strong> — how many public pledges have actually settled, and how many of those were kept or broken, from verified sourced records. PolitiDex publishes no promise percentage: pledges are one input to the single <strong>⚖️ Word vs Action</strong> read on their profile, which tests everything they have said against how they voted.</span>';
+        tip.innerHTML = '<span class="pm-info-icon">ⓘ</span><span class="pm-tooltip">This is their <strong>⚖️ Word vs Action</strong> read — how often their own record backs up what they have said. Every tracked promise, stated position and campaign issue counts the same. Open their profile to see the full read.</span>';
         label.appendChild(tip);
       });
     }

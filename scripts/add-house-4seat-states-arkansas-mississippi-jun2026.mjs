@@ -349,7 +349,7 @@ const PEOPLE = [
       "forward-looking pledges are marked pending until acted on." },
     promises: [
       { title: 'Advance forest-management reform to cut wildfire risk', verdict: 'pending', issueKey: 'lands_balance',
-        detail: 'Continues to push the Fix Our Forests Act toward enactment after shepherding its bipartisan House passage in January 2025.', sources: ['https://www.congress.gov/bill/119th-congress/house-bill/471'] },
+        detail: 'Continues to push the Fix Our Forests Act toward enactment after shepherding its House passage in January 2025.', sources: ['https://www.congress.gov/bill/119th-congress/house-bill/471'] },
       { title: 'Direct public-lands and energy policy from Natural Resources', verdict: 'pending', issueKey: 'lands_energy',
         detail: 'As committee chairman, pledges to keep directing federal lands, forestry, and energy-production policy.', sources: ['https://en.wikipedia.org/wiki/Bruce_Westerman'] },
     ],
@@ -694,7 +694,7 @@ const PEOPLE = [
       { title: 'Fight for affordable, permanent health care', verdict: 'pending', issueKey: 'healthcare',
         detail: 'Says he will work for permanent, affordable health-care solutions and protect Mississippi\'s fragile rural health system.', sources: ['https://www.wlox.com/2026/02/08/state-rep-hulum-emphasizes-veterans-care-healthcare-congressional-bid/'] },
       { title: 'Work across the aisle for the district', verdict: 'pending', issueKey: 'gov_balance',
-        detail: 'Pledges to continue a bipartisan approach, "working on both sides of the aisle to get common-sense, realistic policies done for the people."', sources: ['https://www.wlox.com/2026/03/11/jeffrey-hulum-ii-wins-democratic-primary-mississippis-4th-congressional-district/'] },
+        detail: 'Pledges to keep working with colleagues of every view to get "common-sense, realistic policies done for the people."', sources: ['https://www.wlox.com/2026/03/11/jeffrey-hulum-ii-wins-democratic-primary-mississippis-4th-congressional-district/'] },
     ],
     positions: [
       { topic: 'Health Care', icon: '🏥', pos: 'support', issueKey: 'healthcare', issueStance: 'support',

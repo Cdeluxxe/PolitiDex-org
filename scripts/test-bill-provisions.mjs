@@ -204,7 +204,7 @@ section("5 · scope");
   ok(!/from ["'][^"']*(@netlify\/blobs|db\/(index|schema))/.test(read("netlify/lib/bill-provisions-core.ts") + read("netlify/lib/bill-provisions-run.ts")), "the core and run touch no Blobs or database themselves");
   const fn = read("netlify/functions/bill-provisions.mts");
   ok(!/\.(insert|update|delete)\(/.test(fn.replace(/store\.delete\(PROVISIONS_LOCK_KEY\)/, "")), "the worker writes no database rows");
-  ok(/background:\s*true/.test(fn) && /schedule:\s*"\*\/30 \* \* \* \*"/.test(read("netlify/functions/bill-provisions-cron.mts")), "a background worker woken every 30 minutes");
+  ok(/background:\s*true/.test(fn) && /schedule:\s*"48 \* \* \* \*"/.test(read("netlify/functions/bill-provisions-cron.mts")), "a background worker woken hourly at :48");
 }
 
 rmSync(dir, { recursive: true, force: true });

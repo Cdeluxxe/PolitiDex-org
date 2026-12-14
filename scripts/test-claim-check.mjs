@@ -186,7 +186,9 @@ ok(C.issueCandidates(
      "resolver: routed at /api/claim-resolve");
   ok(/export default async \(req: Request\)/.test(s),
      "resolver: v2 Function syntax — a v1 handler gets no AI Gateway key at runtime");
-  ok(s.includes('"claude-haiku-4-5"'), "resolver: uses a model the AI Gateway supports");
+  ok(/from "\.\.\/lib\/small-model\.mjs"/.test(s) && /smallModel\(\)/.test(s),
+     "resolver: uses the shared small-model helper (AI Gateway id, flip via PDX_SMALL_MODEL)");
+  ok(!/claude-haiku-4-5/.test(s), "resolver: does not hard-code Haiku 4.5");
   ok(/new Anthropic\(\)/.test(s), "resolver: zero-config SDK constructor, so no key is ever in source");
   ok(!/ANTHROPIC_API_KEY/.test(s), "resolver: no API key is read or logged in source");
 

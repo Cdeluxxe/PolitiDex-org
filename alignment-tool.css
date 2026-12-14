@@ -5,6 +5,30 @@
  * Original 3-state intensity styling (strong / moderate / opposed).
  */
 
+/* One accent for Alignment and My Stances, site-wide. Use it on the /align
+   chrome and on the links that lead there, as a cue, not as a fill. Topic
+   family colours stay their own palette. */
+:root {
+  --pdx-align: #7c3aed;
+  --pdx-align-deep: #6d28d9;
+  --pdx-align-ink: #c4b5fd;
+  --pdx-align-soft: rgba(124, 58, 237, 0.16);
+  --pdx-align-line: rgba(124, 58, 237, 0.4);
+}
+
+/* Entry points that open /align or My Stances. Subtle ink and a hairline,
+   so the tile is recognisable without painting the whole nav purple. */
+a.pdx-align-entry,
+.pdx-navmenu__item.pdx-align-entry .pdx-navmenu__lb {
+  color: var(--pdx-align-ink);
+}
+.pdx-navmenu__item.pdx-align-entry:hover .pdx-navmenu__lb,
+a.pdx-align-entry:hover { color: #fff; }
+#mobileMenu a.mnav-tile.pdx-align-entry {
+  border-color: var(--pdx-align-line);
+  background-color: var(--pdx-align-soft);
+}
+
 @media (max-width: 480px) {
   #align-chips { gap: 0.35rem !important; }
   #align-chips button { font-size: 0.6rem !important; padding: 0.3rem 0.5rem !important; }

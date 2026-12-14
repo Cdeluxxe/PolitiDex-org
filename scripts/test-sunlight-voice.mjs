@@ -193,8 +193,10 @@ const D = makeStore();
   eq(off.data.support.count, 0, "support withdrawn");
   await call(D, "POST", { token: "tok-hd68", body: { seat: "ut-hd-68", action: "support" } });
 
-  // District Voice's daily comment cap still applies.
-  const again = await call(D, "POST", { token: "tok-hd68", body: { seat: "ut-hd-68", action: "comment", body: "Second today" } });
+  // District Voice's daily comment cap still applies (3 a day for a verified non-member).
+  eq((await call(D, "POST", { token: "tok-hd68", body: { seat: "ut-hd-68", action: "comment", body: "Second today" } })).status, 201, "a second comment the same day writes");
+  eq((await call(D, "POST", { token: "tok-hd68", body: { seat: "ut-hd-68", action: "comment", body: "Third today" } })).status, 201, "a third comment the same day writes");
+  const again = await call(D, "POST", { token: "tok-hd68", body: { seat: "ut-hd-68", action: "comment", body: "Fourth today" } });
   eq(again.status, 429, "the daily comment cap applies");
   D.tick(26 * 3600 * 1000);
   const next = await call(D, "POST", { token: "tok-hd68", body: { seat: "ut-hd-68", action: "comment", body: "Next day" } });
@@ -241,10 +243,10 @@ section("the district sentiment view reflects engagement");
   const lines = g.data.sentiment;
   eq(lines.length, 2, "two districts have engagement");
   eq(lines[0].seat, "ut-hd-68", "the most-engaged district is first");
-  eq(lines[0].comments, 2, "HD-68 comments");
+  eq(lines[0].comments, 4, "HD-68 comments");
   eq(lines[0].support, 2, "HD-68 support signals");
   eq(lines[0].asks, 0, "HD-68 rep asks so far");
-  eq(lines[0].total, 4, "HD-68 total actions");
+  eq(lines[0].total, 6, "HD-68 total actions");
   eq(lines[0].href, "/district/ut-hd-68", "the line links the board");
   eq(lines[1].seat, "ut-sd-3", "SD-3 is listed");
   eq(lines[1].label, "Utah Senate District 3", "SD-3 label");
@@ -253,12 +255,12 @@ section("the district sentiment view reflects engagement");
   ok(/not a vote/i.test(g.data.sentimentNote), "the view does not say engagement is not a vote");
 
   // More engagement moves the order.
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 6; i++) {
     D.st.votes.push({ targetId: SV.supportTarget("ut-statesenate-3"), uid: "h" + i, vote: "support" });
   }
   const g2 = await call(D, "GET", {});
   eq(g2.data.sentiment[0].seat, "ut-sd-3", "the view re-orders as engagement changes");
-  eq(g2.data.sentiment[0].total, 5, "SD-3 total after new support");
+  eq(g2.data.sentiment[0].total, 7, "SD-3 total after new support");
 
   // Look-alike rows are never counted.
   const rows = [

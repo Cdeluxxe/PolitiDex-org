@@ -39,7 +39,7 @@
       },
       "_attention": {
         "rank": 1,
-        "views": 6893993
+        "views": 6885648
       }
     },
     {
@@ -57,7 +57,7 @@
       },
       "_attention": {
         "rank": 3,
-        "views": 3503502
+        "views": 3428415
       }
     },
     {
@@ -75,7 +75,7 @@
       },
       "_attention": {
         "rank": 2,
-        "views": 4366558
+        "views": 4354861
       }
     },
     {
@@ -93,7 +93,7 @@
       },
       "_attention": {
         "rank": 9,
-        "views": 1550631
+        "views": 1542626
       }
     },
     {
@@ -111,7 +111,7 @@
       },
       "_attention": {
         "rank": 4,
-        "views": 2914421
+        "views": 2912939
       }
     },
     {
@@ -128,8 +128,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 14,
-        "views": 1162795
+        "rank": 15,
+        "views": 1149637
       }
     },
     {
@@ -147,7 +147,7 @@
       },
       "_attention": {
         "rank": 6,
-        "views": 1819648
+        "views": 1812912
       }
     },
     {
@@ -165,7 +165,7 @@
       },
       "_attention": {
         "rank": 20,
-        "views": 1054134
+        "views": 1049050
       }
     },
     {
@@ -183,7 +183,7 @@
       },
       "_attention": {
         "rank": 7,
-        "views": 1767074
+        "views": 1781173
       }
     },
     {
@@ -201,7 +201,7 @@
       },
       "_attention": {
         "rank": 22,
-        "views": 975382
+        "views": 974626
       }
     },
     {
@@ -218,8 +218,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 15,
-        "views": 1140888
+        "rank": 14,
+        "views": 1150535
       }
     },
     {
@@ -237,25 +237,25 @@
       },
       "_attention": {
         "rank": 29,
-        "views": 831333
+        "views": 840542
       }
     },
     {
-      "pid": "aoc",
-      "name": "Alexandria Ocasio-Cortez",
-      "office": "U.S. Representative · NY-14 · New York",
+      "pid": "van_hollen",
+      "name": "Chris Van Hollen",
+      "office": "U.S. Senator · Maryland",
       "party": {
         "label": "D",
         "color": "#60a5fa"
       },
       "_coverage": {
-        "scorable": 9,
-        "word": 14,
+        "scorable": 6,
+        "word": 8,
         "actionIssues": 0
       },
       "_attention": {
         "rank": 23,
-        "views": 947576
+        "views": 952086
       }
     },
     {
@@ -287,7 +287,7 @@
       },
       "_attention": {
         "rank": 24,
-        "views": 946603
+        "views": 946162
       }
     },
     {
@@ -305,21 +305,21 @@
       }
     },
     {
-      "pid": "van_hollen",
-      "name": "Chris Van Hollen",
-      "office": "U.S. Senator · Maryland",
+      "pid": "aoc",
+      "name": "Alexandria Ocasio-Cortez",
+      "office": "U.S. Representative · NY-14 · New York",
       "party": {
         "label": "D",
         "color": "#60a5fa"
       },
       "_coverage": {
-        "scorable": 6,
-        "word": 8,
+        "scorable": 9,
+        "word": 14,
         "actionIssues": 0
       },
       "_attention": {
         "rank": 25,
-        "views": 935375
+        "views": 944898
       }
     },
     {
@@ -338,5 +338,5 @@
     }
   ];
   // Where "Most talked about" comes from (scripts/gen-most-talked-about.mjs).
-  window.PDX_HERO_ATTENTION = {"label":"Wikipedia pageviews, 90 days","start":"20260904","end":"20261202"};
+  window.PDX_HERO_ATTENTION = {"label":"Wikipedia pageviews, 90 days","start":"20260907","end":"20261205"};
 })();

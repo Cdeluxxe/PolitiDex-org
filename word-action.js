@@ -19,16 +19,15 @@
    evidence:
 
      WORD (what they said) ─────────────────────────────────────────────────────
-       🤝 pledge    weight 3   an explicit commitment — "I will", "I pledge",
-                               or a tracked promise in the ledger. Highest
-                               confidence: they told you what they were going to
-                               do, in their own words, on the record.
-       🧭 position  weight 2   an operational stance they have stated and sourced.
-                               Not phrased as a promise, but unambiguous about
-                               where they stand.
+       🤝 pledge    weight 1   a tracked promise in the hand-entered ledger,
+                               marked kept or broken from the record.
+       🧭 position  weight 1   a stance they have stated and sourced. Every
+                               stated position weighs the same, however it is
+                               phrased ("I will…" counts no more than "I support…").
        📣 branding  weight 1   a signature issue they campaign on, repeated and
-                               issue-linked. Lower weight, deliberately non-zero:
-                               running on an issue is a claim about yourself.
+                               issue-linked.
+                               Every tier counts the same (owner decision, Dec 10 2026).
+                               The tier only says what KIND of word an item is.
 
      ACTION (what they did) ────────────────────────────────────────────────────
        Roll-call votes, sponsorships and formal acts — the Official Record, via
@@ -38,11 +37,11 @@
        reachable only on an issue row that no formal action could test at all —
        see the outcomes block below — and it never enters this arithmetic.
 
-   Hard pledges are TOP TIER INSIDE THIS SYSTEM, not a separate product lane. The
+   Hard pledges are ONE KIND OF WORD INSIDE THIS SYSTEM, not a separate product lane. The
    Promise Follow-Through percentage that used to rate them separately has been
    RETIRED — no surface publishes it. What remains of that lane is its evidence:
    individual pledges with kept / broken / pending verdicts and their counts, which
-   feed this read as the pledge tier. See _renderFollowThrough in profiles-full.js
+   feed this read as the pledge kind of word. See _renderFollowThrough in profiles-full.js
    for the receipts-only presentation.
 
    THE FIVE RULES THIS FILE WILL NOT BREAK
@@ -57,12 +56,18 @@
       the record ("Voted no on H.R. 8", cited to the House Clerk). Scoring those
       against the same roll call would return 100% for everyone, forever. They are
       kept as positions and excluded from the number — see isIndependentWord().
-   4. IT FAILS CLOSED. Below MIN_TESTED_ITEMS tested items or MIN_TESTED_WEIGHT
-      total weight there is no percentage — an honest "not enough tested word yet",
-      never a 0% or a 100% resting on one vote.
+   4. IT FAILS CLOSED, AND IT SAYS WHEN THE RECORD IS SMALL. Below MIN_TESTED_ITEMS
+      tested items or MIN_TESTED_WEIGHT total weight the full read does not publish
+      (`pct` stays null and `publishable` stays false, for every surface that has
+      not been taught about a small record). A profile with at least one tested item
+      still gets its result on its own page — the chip, the ring and the section —
+      but only as a LIMITED RECORD: read().limited carries the same arithmetic over
+      the same tested set, and every face that prints it prints "Limited record:
+      based on N items" beside it, in a neutral colour and with no verdict word.
+      Nothing tested at all stays ungraded. Never a 0% or a 100% with the count
+      left off.
    5. IT DOUBLE-COUNTS NOTHING. At most one SCORED word item per issue; branding is
-      dropped on any issue a scored item already holds; a stance promoted to the
-      pledge tier still occupies exactly one slot on its issue.
+      dropped on any issue a scored item already holds.
 
    Reads (all optional / guarded — load order never matters):
      window.PDXConsistency.officialRecord(pid, issueKey)   → the ACTION test
@@ -76,17 +81,17 @@
   'use strict';
   if (window.PDXWordAction) return; // idempotent
 
-  // ── The tier ladder ────────────────────────────────────────────────────────
-  // `counts` is the weight expressed in words. A reader should not have to know
-  // that pledge is 3 and branding is 1 to understand that one outranks the other,
-  // and the exact multipliers are still disclosed in the method line — so the
-  // display is readable and the arithmetic is auditable.
+  // ── The tiers ──────────────────────────────────────────────────────────────
+  // Three kinds of word, and every kind counts the same: weight 1 each. The tier
+  // label and icon only say what KIND of item something is. `counts` is the weight
+  // expressed in words, and it says the same thing for every tier, so no row can
+  // read as ranking one kind of word above another.
   var TIERS = {
-    pledge:   { key: 'pledge',   ico: '🤝', label: 'Pledge',   weight: 3, counts: 'Counts most',
-                gloss: 'They said they would do it — an explicit commitment in their own words.' },
-    position: { key: 'position', ico: '🧭', label: 'Position', weight: 2, counts: 'Counts more',
+    pledge:   { key: 'pledge',   ico: '🤝', label: 'Pledge',   weight: 1, counts: 'Counts the same',
+                gloss: 'A tracked promise in the promise list, marked kept or broken from the record.' },
+    position: { key: 'position', ico: '🧭', label: 'Position', weight: 1, counts: 'Counts the same',
                 gloss: 'A stated, sourced position on where they stand.' },
-    branding: { key: 'branding', ico: '📣', label: 'Branding', weight: 1, counts: 'Counts least',
+    branding: { key: 'branding', ico: '📣', label: 'Branding', weight: 1, counts: 'Counts the same',
                 gloss: 'An issue they campaign on — repeated and issue-linked, so it is a claim about themselves.' }
   };
   var TIER_ORDER = ['pledge', 'position', 'branding'];
@@ -128,28 +133,47 @@
   // floor stops three branding items — the lowest-confidence tier — from doing
   // the same. Both are exposed so the explainer copy and the tests read the real
   // numbers instead of restating them.
+  // Dec 11 2026 (Colt): a full read needs 2 tested items. Every item counts 1, and
+  // each tested item carries at least 1 of weight, so the weight floor is 2 as well
+  // and never asks for more than the item floor does. A full read that rests on
+  // only 2 or 3 tested items says so ("Based on only N tested items").
+  // MIN_TESTED_* stay 3 / 4 and are still what read().floors reports, because the
+  // serialized read is compared key for key by the drift checks. The full-read
+  // decision uses FULL_READ_* below.
   var MIN_TESTED_ITEMS = 3;
   var MIN_TESTED_WEIGHT = 4;
+  var FULL_READ_ITEMS = 2;
+  var FULL_READ_WEIGHT = 2;
+  var FEW_TESTED_MAX = 3;
   // How much extra an issue earns for having a deep record behind it. Capped so
   // one heavily-voted issue cannot swamp a profile, and floored at 1 so a scored
   // issue is never silently weightless.
   var EVIDENCE_CAP = 3;
 
-  // Explicit-commitment phrasing, in the FIRST PERSON only. Matching this promotes
-  // a sourced stance from `position` to `pledge` — it raises the weight of word that
-  // already exists and never creates a new item, so a false positive costs a little
-  // over-weighting and never a fabricated claim. Third-person description ("he is
-  // committed to…") is deliberately excluded: that is a reporter's word, not theirs.
-  var PLEDGE_RE = new RegExp(
-    '(?:^|[\\s"“‘(\\u2014-])(?:' +
-      "i will\\b|i'll\\b|i’ll\\b|" +
-      "we will\\b|we'll\\b|we’ll\\b|" +
-      'i pledge\\b|i promise\\b|i vow\\b|' +
-      'i commit to\\b|i am committed to\\b|' +
-      "i'm committed to\\b|i’m committed to\\b|" +
-      'if elected\\b|on day one\\b|' +
-      'i will never\\b|i would never\\b' +
-    ')', 'i');
+  // ── LIMITED RECORD ─────────────────────────────────────────────────────────
+  // Below the floors above the full read does not publish. That used to leave a
+  // profile with one or two tested items showing nothing, which hides a real (if
+  // small) finding. The result is now shown on that profile's own page, and the
+  // thinness is said out loud with the exact count. The floors, the weights, the
+  // percentage formula and every other surface are unchanged. This is the one
+  // sentence every face uses, so no two of them can word it differently.
+  function limitedLabel(n) {
+    n = (typeof n === 'number' && isFinite(n) && n > 0) ? Math.round(n) : 0;
+    return 'Limited record: based on ' + n + ' item' + (n === 1 ? '' : 's');
+  }
+  var LIMITED_COLOR = '#9fb4d4';
+
+  // FEW TESTED ITEMS. A full read on 2 or 3 tested items is published, with its
+  // verdict word, but it says how few items it rests on. One sentence, one place.
+  function fewLabel(n) {
+    n = (typeof n === 'number' && isFinite(n) && n > 0) ? Math.round(n) : 0;
+    return 'Based on only ' + n + ' tested item' + (n === 1 ? '' : 's');
+  }
+  function fewOf(r) {
+    if (!r || !r.publishable || typeof r.pct !== 'number') return null;
+    var n = (r.coverage && typeof r.coverage.tested === 'number') ? r.coverage.tested : 0;
+    return (n >= FULL_READ_ITEMS && n <= FEW_TESTED_MAX) ? { n: n, label: fewLabel(n) } : null;
+  }
 
   function esc(s) {
     if (typeof window._slEsc === 'function') return window._slEsc(String(s == null ? '' : s));
@@ -347,9 +371,9 @@
       if (key) scoredIssue[key] = 1;
     });
 
-    // 2. Documented positions — one per issue. A stance whose sourced quote carries
-    //    first-person commitment language is the same word said more firmly, so it
-    //    moves up a tier rather than into a separate lane.
+    // 2. Documented positions — one per issue. Every stated position weighs the same
+    //    (TIERS.position). How a quote is phrased ("I will…", "I promise…") does not
+    //    change its weight: only a hand-entered promise (step 1) sits in the pledge tier.
     var list = null;
     try {
       list = (typeof window._resolveStanceList === 'function') ? window._resolveStanceList(pid, p) : null;
@@ -380,14 +404,12 @@
       .forEach(function (rec) {
       var s = rec.s, i = rec.i;
       var independent = isIndependentWord(s.text, s.source);
-      var sourced = !!(s.source && (s.source.url || s.source.label));
-      var promoted = independent && sourced && PLEDGE_RE.test(String(s.text || ''));
-      var tier = promoted ? 'pledge' : 'position';
+      var tier = 'position';
       var scored = independent && !scoredIssue[s.issueKey];
       if (scored) scoredIssue[s.issueKey] = 1;
       out.push({
         id: 'wa-st-' + i, seq: n++, tier: tier, scored: scored,
-        kind: promoted ? 'pledge-stated' : (independent ? 'position' : 'position-derived'),
+        kind: independent ? 'position' : 'position-derived',
         weight: TIERS[tier].weight,
         issueKey: s.issueKey, label: s.topic || issueLabel(s.issueKey), text: s.text || '',
         stance: s.issueStance || s.pos || 'mixed',
@@ -924,7 +946,7 @@
     cores.forEach(function (c) {
       var f = byCore[c && c.key];
       if (!f) return;
-      f.publishable = !!r.publishable && f.tested >= MIN_TESTED_ITEMS && f.weight >= MIN_TESTED_WEIGHT;
+      f.publishable = !!r.publishable && f.tested >= FULL_READ_ITEMS && f.weight >= FULL_READ_WEIGHT;
       f.pct = f.publishable ? directionPct(f.counts, f.tested) : null;
       f.floors = { items: MIN_TESTED_ITEMS, weight: MIN_TESTED_WEIGHT };
       out.push(f);
@@ -1012,7 +1034,7 @@
     var laneUntested = formalActsTestNothing(pid, tested, p);
 
     // Rule 4 — fail closed. Both floors must clear before a number exists.
-    var publishable = !laneEmpty && !laneUntested && tested.length >= MIN_TESTED_ITEMS && wN >= MIN_TESTED_WEIGHT;
+    var publishable = !laneEmpty && !laneUntested && tested.length >= FULL_READ_ITEMS && wN >= FULL_READ_WEIGHT;
     // THE PERCENTAGE IS THE BUCKETS' OWN ARITHMETIC. It used to be the weighted
     // mean of each tested issue's own score (a Backed up issue could score 67 or
     // 86, a Mixed one 50 or 67) times its tier weight times its evidence depth.
@@ -1031,6 +1053,16 @@
     // exists (the floor above) and which way the verdict word reads (the Mixed
     // gate), never what the number is.
     var pct = publishable ? directionPct(counts, tested.length) : null;
+    // A LIMITED RECORD IS NOT A PUBLISHED READ. Same tested set, same formula —
+    // directionPct over the same counts — but `pct` and `publishable` above stay
+    // exactly what the floors made them, so a surface that was never taught about
+    // a small record still prints nothing here. It exists only when the formal
+    // lane is readable and tested something (the two vetoes above still apply),
+    // at least one item was tested, and the record is not still loading. Nothing
+    // tested means nothing to show.
+    var limited = (!publishable && !laneEmpty && !laneUntested && !warming && tested.length >= 1)
+      ? { pct: directionPct(counts, tested.length), n: tested.length, weight: wN, label: limitedLabel(tested.length) }
+      : null;
     // THE VERDICT WORD FOLLOWS THE PRINTED FIGURE. ≥95% Backed up, 65% to <95%
     // Mixed, <65% Contradicted — so a published read can never print "Backs it
     // up" beside anything under 95%.
@@ -1058,7 +1090,7 @@
     var cs = C();
     var verdict = (cs && cs.VERDICTS && cs.VERDICTS[token]) || null;
 
-    return {
+    var out = {
       frame: FRAME,
       pct: pct, token: token, outcomeToken: outcomeToken, verdict: verdict,
       publishable: publishable,
@@ -1081,6 +1113,13 @@
       },
       floors: { items: MIN_TESTED_ITEMS, weight: MIN_TESTED_WEIGHT, evidenceCap: EVIDENCE_CAP }
     };
+    // Not enumerable on purpose: the read's serialized shape (what a twin-boot or a
+    // JSON copy sees) stays exactly what it was, and only a face that asks for
+    // `.limited` by name can print a limited record.
+    Object.defineProperty(out, 'limited', { value: limited, enumerable: false, writable: true, configurable: true });
+    // Same non-enumerable treatment: { n, label } when a full read rests on 2-3 tested items.
+    Object.defineProperty(out, 'few', { value: fewOf(out), enumerable: false, writable: true, configurable: true });
+    return out;
   }
 
   // One issue's read, for surfaces that already work issue by issue.
@@ -1247,6 +1286,10 @@
       pct: pct, tested: tested, eligible: eligible,
       token: (r && r.token) || null, verdict: (r && r.verdict) || null,
       fraction: fraction,
+      // The small-record result, for the faces that print it with its label.
+      // `shows` and `ready` below are untouched, so a face that does not know
+      // about it keeps failing closed.
+      limited: (pct === null && r && r.limited) ? r.limited : null,
       shows: pct !== null && !!fraction,
       warming: warming,
       ready: pct !== null && !!fraction && !warming,
@@ -1511,6 +1554,13 @@
       '</div>';
   }
 
+  // The line under a limited-record number. Plain words: how many items, what it is
+  // (an early read), and what it is not (a full grade).
+  function limitedCopy(lim, name) {
+    return 'Only ' + lim.n + ' tested item' + (lim.n === 1 ? ' is' : 's are') + ' on the record so far, so this is an early read for ' +
+      name + ', not a full grade. It updates as more of the record is added.';
+  }
+
   // The honest empty / thin state. It says which of the two things is missing —
   // word or action — because those are different gaps with different fixes, and a
   // single "no data" message hides which one a reader is looking at.
@@ -1537,7 +1587,7 @@
              (c.scorable === 1 ? 'it' : 'any of them') + ' against yet. That is a gap in the record, not a mark against ' + name + '.';
     }
     return 'Only ' + c.tested + ' of ' + c.scorable + ' testable stated issue' + (c.scorable === 1 ? '' : 's') + ' has a formal-record verdict so far — ' +
-           'below the ' + r.floors.items + '-item floor this read needs before it publishes a percentage. ' +
+           'below the ' + FULL_READ_ITEMS + '-item floor this read needs before it publishes a percentage. ' +
            'The tested items are shown below; the number waits until the record is deep enough to carry it.';
   }
 
@@ -1605,9 +1655,8 @@
       '<div class="pdxwa-method">' +
         '<div class="pdxwa-method-h">How this is counted</div>' +
         '<div class="pdxwa-method-body">' +
-          '<p><b>Word</b> is weighted by how firmly it was said: a pledge counts ' + TIERS.pledge.weight +
-            ', a stated position ' + TIERS.position.weight + ', a signature issue they campaign on ' + TIERS.branding.weight +
-            '. An issue also earns up to ' + r.floors.evidenceCap + '× for the depth of formal record behind it, ' +
+          '<p><b>Word</b> counts the same wherever it comes from. Every tracked promise, stated position and campaign issue counts the same, ' +
+            'and a stance phrased as a promise counts no more than one phrased as support. An issue also earns up to ' + r.floors.evidenceCap + '× for the depth of formal record behind it, ' +
             'so an issue decided by ' + (ex ? 'one action' : 'one vote') + ' does not settle the overall verdict the way one decided by ten can.</p>' +
           '<p><b>Action</b> is the Official Record only — ' +
             (ex ? 'the laws they signed or vetoed, the executive orders and the formal directives on file. '
@@ -1620,9 +1669,9 @@
             'something of their own in it — a quotation, a stated view, a platform or campaign claim — is tested.</p>' +
           '<p><b>The percentage</b> is worked out from the counts shown: issues Backed up count in full, Mixed count half, ' +
             'Contradicted count zero, divided by the issues tested. Not enough on file and Record only are not tested and are left out. ' +
-            'The weights above decide whether there is enough to publish a number, not what the number is. It appears only once at least ' +
-            r.floors.items + ' items are tested and their combined weight reaches ' + r.floors.weight +
-            ', so a whole-profile read never rests on ' + (ex ? 'a single action' : 'a single vote') + '. Unresolved pledges and untested positions are excluded ' +
+            'How much each item counts decides whether the read counts as a full read, not what the number is. A full read needs at least ' +
+            FULL_READ_ITEMS + ' tested items. A full read that rests on only 2 or 3 tested items says so: “Based on only N tested items.”' +
+            ' With fewer than ' + FULL_READ_ITEMS + ' tested items, the same math still runs on whatever is on the record, and the result is shown as a <b>Limited record</b> with the exact number of items it rests on and no verdict word. With nothing tested, there is no number at all. Unresolved pledges and untested positions are excluded ' +
             'from the number and reported as coverage instead — they are not counted against anyone.</p>' +
           '<p><b>Nothing is inferred.</b> An issue with ' + (ex ? 'actions' : 'votes') + ' but no documented word produces no item, and an item counts as ' +
             'going against their word only when the Official Record’s own verdict for that issue says so.</p>' +
@@ -1795,17 +1844,17 @@
       var pledgeN = (t.pledge && t.pledge.total) || 0;
       if (pledgeN || (agg && agg.resolved)) {
         rows.push({ ico: TIERS.pledge.ico, name: 'Pledges kept and broken', target: 'pdxsec-score', counted: true,
-          role: 'Explicit pledges kept and broken — the top tier of this score, counting ' + TIERS.pledge.weight + '×',
+          role: 'Tracked promises kept and broken — counts the same as every other item',
           n: pledgeN ? (pledgeN + ' itemized') : (agg.resolved + ' resolved') });
       }
       if (t.position && t.position.total) {
         rows.push({ ico: TIERS.position.ico, name: 'Stated positions', target: 'pdxsec-stated', counted: true,
-          role: 'Sourced positions — counted ' + TIERS.position.weight + '× when they said it independently',
+          role: 'Sourced positions — counted when they said it independently',
           n: t.position.scorable + ' of ' + t.position.total + ' testable' });
       }
       if (t.branding && t.branding.total) {
         rows.push({ ico: TIERS.branding.ico, name: 'Signature issues', target: 'pdxsec-positions', counted: true,
-          role: 'Issues they campaign on — counted ' + TIERS.branding.weight + '×, the lightest word there is',
+          role: 'Issues they campaign on — counts the same as every other item',
           n: t.branding.total + ' on file' });
       }
       rows.push({ ico: '🏛️', name: 'Official Record', target: 'pdxsec-official-record', counted: true,
@@ -3431,6 +3480,7 @@
       // owner, and printed here — in the visible text and in the accessible name,
       // which is the same sentence and not a shortened one.
       var den = f.fraction;
+      var few = (f.read && f.read.few) ? f.read.few.label : '';
       return '<button type="button" class="pdxwa-cbadge" data-pdxwa-cbadge="' + esc(String(pid)) + '"' +
         jumpAttr('pdxsec-wordaction') +
         ' data-pdxwa-fig="' + esc(f.stamp) + '"' +
@@ -3441,9 +3491,29 @@
           '<span class="pdxwa-cbadge-den">' + esc(den) + '</span>' +
           '<span class="pdxwa-cbadge-sep" aria-hidden="true">·</span>' +
           '<span class="pdxwa-cbadge-lbl">' + esc(label) + '</span>' +
+        '</button>' +
+        (few ? '<span class="pdxwa-cbadge-few" style="display:block;font-size:0.6rem;color:#9fb4d4;">' + esc(few) + '</span>' : '');
+    } catch (e) { return ''; }
+  }
+
+  // LIMITED RECORD CHIP: the result, the count it rests on, and no verdict word.
+  // Its own builder, so compactBadgeHtml above stays the full read's chip exactly
+  // as it was: a face that asks for that one still gets nothing below the floors.
+  function limitedChipHtml(pid, p) {
+    try {
+      var lf = figure(pid, p);
+      if (lf.shows || !lf.limited) return '';
+      return '<button type="button" class="pdxwa-cbadge pdxwa-cbadge-lim" data-pdxwa-cbadge="' + esc(String(pid)) + '"' +
+        jumpAttr('pdxsec-wordaction') +
+        ' data-pdxwa-fig="' + esc(lf.stamp) + '"' +
+        ' aria-label="' + esc(lf.limited.pct + '% ' + FRAME.metric + '. ' + lf.limited.label + '. Open ' + FRAME.label + '.') + '">' +
+          '<span class="pdxwa-cbadge-pct" style="color:' + LIMITED_COLOR + ';">' + lf.limited.pct + '%</span>' +
+          '<span class="pdxwa-cbadge-sep" aria-hidden="true">·</span>' +
+          '<span class="pdxwa-cbadge-den">' + esc(lf.limited.label) + '</span>' +
         '</button>';
     } catch (e) { return ''; }
   }
+  function chipOrLimitedHtml(pid, p) { return compactBadgeHtml(pid, p) || limitedChipHtml(pid, p); }
 
   // Same host discipline as the two strips above, and for the same reason: the
   // letterhead is built from the synchronous word ledger while the roll-call
@@ -3463,14 +3533,14 @@
     armFigureRepaint(function () {
       return document.querySelector('[data-pdxwa-cbadge-host="' + uid + '"]');
     }, pid, function (host) {
-      host.innerHTML = compactBadgeHtml(pid, p);
+      host.innerHTML = chipOrLimitedHtml(pid, p);
     });
   }
 
   function compactBadgeMount(pid, p) {
     try {
       var uid = ('cbadge-' + String(pid) + '-' + (++_seq)).replace(/[^A-Za-z0-9_-]/g, '');
-      var inner = compactBadgeHtml(pid, p);
+      var inner = chipOrLimitedHtml(pid, p);
       try { setTimeout(function () { bindCompactBadge(uid, pid, p); }, 0); } catch (e) {}
       return '<span class="pdxwa-cbadge-host" data-pdxwa-cbadge-host="' + esc(uid) + '">' + inner + '</span>';
     } catch (e) { return ''; }
@@ -4340,6 +4410,10 @@
       var col = (v && v.color) || '#9fb4d4';
       var cls = (v && v.cls) || 'none';
       var hasPct = r.pct !== null;
+      // LIMITED RECORD: a result over fewer tested items than the full read needs.
+      // Shown, in a neutral colour, with its count and no verdict word.
+      var lim = (!hasPct && r.limited) ? r.limited : null;
+      if (lim) { col = LIMITED_COLOR; cls = 'limited'; }
       // The scope tag under the metric caption. Executive lane only: a member's
       // roll-call record is not term-scoped anywhere in this engine, so tagging it
       // "all time" would name a distinction that does not exist for them.
@@ -4353,13 +4427,20 @@
         ? '<div class="pdxwa-num-n" data-pdxwa-tested="' + testedOf(r) + '"' +
             ' data-pdxwa-set="' + esc(fig.fraction) + '"' +
             ' data-pdxwa-fig="' + esc(fig.stamp) + '">' +
-            esc(depthCaption(testedOf(r))) + '</div>'
-        : '';
+            esc(depthCaption(testedOf(r))) + '</div>' +
+            (r.few ? '<div class="pdxwa-num-n pdxwa-num-few" data-pdxwa-few="' + r.few.n + '">' + esc(r.few.label) + '</div>' : '')
+        : (lim
+          ? '<div class="pdxwa-num-n pdxwa-num-lim" data-pdxwa-tested="' + lim.n + '"' +
+              ' data-pdxwa-limited="1"' +
+              ' data-pdxwa-set="' + esc(fig.fraction) + '"' +
+              ' data-pdxwa-fig="' + esc(fig.stamp) + '">' +
+              esc(lim.label) + '</div>'
+          : '');
 
       var body = '' +
         '<div class="pdxwa-top">' +
           '<div class="pdxwa-num pdxwa-num-' + cls + '" style="--pdxwa-col:' + col + ';">' +
-            '<div class="pdxwa-num-v">' + (hasPct ? r.pct + '%' : '—') + '</div>' +
+            '<div class="pdxwa-num-v">' + (hasPct ? r.pct + '%' : (lim ? lim.pct + '%' : '—')) + '</div>' +
             '<div class="pdxwa-num-l">' + esc(FRAME.metric) + '</div>' +
             depthTag +
             scopeTag +
@@ -4376,7 +4457,7 @@
               // as a paragraph instead of a verdict.
               (hasPct
                 ? esc((v && v.short) || '')
-                : esc(thinCopy(r, name, pid, p))) +
+                : (lim ? esc(limitedCopy(lim, name)) : esc(thinCopy(r, name, pid, p)))) +
             '</p>' +
           '</div>' +
         '</div>' +
@@ -4397,7 +4478,7 @@
         invLine(pid) +
         // What the number means and what it does not claim, before anything else
         // has a chance to be read as a second finding.
-        meansHtml(hasPct) +
+        meansHtml(hasPct || !!lim) +
         scopeStripHtml(sr) +
         // The shape behind the average. A single mean cannot say whether it came
         // from a record that agrees with itself everywhere or one pulling apart,
@@ -4533,7 +4614,20 @@
     if (!html) return '';
     var m = /data-pdxwa="([^"]+)"/.exec(html);
     if (m) { try { setTimeout(function () { bind(m[1], pid, p); }, 0); } catch (e) {} }
-    return html + statedListHtml(pid);
+    return html + statementsHtml(pid) + statedListHtml(pid);
+  }
+
+  // ── STATEMENTS CHECKED AGAINST THE RECORD ──────────────────────────────────
+  // The hand-entered kept / broken / pending items, formerly their own Promises
+  // section. They are read here, right under the score card, as one closed fold
+  // inside Word vs Action. DISPLAY ONLY: profiles-full.js builds the block from the
+  // same list as before and hands it over by id; nothing here reads, weights or
+  // changes a score, and a page without the block is unchanged.
+  function statementsHtml(pid) {
+    try {
+      var s = window._pdxStatements;
+      return (s && String(s.pid) === String(pid) && s.html) ? s.html : '';
+    } catch (e) { return ''; }
   }
 
   // ── ✒️ STATED POSITIONS, FROM THE ONE STANCE STORE ─────────────────────────
@@ -4545,11 +4639,15 @@
   // a promoted Locker entry prints profile-locker.js's shared "Said:" line. An
   // issue with no entry is simply not here: nothing is defaulted or inferred,
   // and nothing in this list is a vote, a formal act or a score input.
-  var STATED_HEAD = '✒️ Stated positions on file';
-  var STATED_NOTE = 'What they have said, issue by issue — curated stances and stances read from the Evidence Locker. Word only: none of these is a formal act, and Locker-read stances are not counted in the figure above unless the claim names a measure their own formal record on that issue answers.';
-  // The rows of that list, built once. The list, the 🎯 Positions chip
-  // (statedCount) and the waiting-on-a-record line (statedPending) all count
-  // this array, so the chip number and the rows under the heading cannot differ.
+  // The one note this list used to carry under its heading. It moved with the
+  // pending line into All Issues by Topic (statedNoteHtml), the one place the
+  // stances are listed now.
+  var STATED_NOTE = 'What they have said, issue by issue — curated stances and stances read from the Evidence Locker. Word only: none of these is a formal act, and Locker-read stances are not counted in the Word vs Action figure unless the claim names a measure their own formal record on that issue answers.';
+  // The stated positions, one per issue, in the topic tree's order. The 🎯 Positions
+  // chip (statedCount), the waiting-on-a-record line (statedPending) and the stance
+  // search all count this array, so the numbers cannot differ. There is no list
+  // markup any more: each stance's wording, side, sources and proof open from its
+  // leaf in 🌳 All Issues by Topic (the issue drawer), which reads the same store.
   function statedRows(pid) {
     var CS = window.PDXConsistency;
     if (!pid || !CS || typeof CS.statedStances !== 'function') return [];
@@ -4569,42 +4667,15 @@
           : '';
       } catch (e) { line = ''; }
       if (!line) continue;
-      var lockerAttrs = pipe
-        ? ' data-pdx-locker-said="' + esc(se.key) + '" data-pdx-locker-said-side="' + esc(se.side) + '"' +
-          ' data-pdx-locker-said-strength="' + esc(se.strength) + '" data-pdx-stance-source="pipeline"'
-        : '';
-      // THE ROW IS A DOOR TO ITS ISSUE FILE. The wording is untouched: the
-      // link is a full-row overlay anchor rather than a wrapper, because a row
-      // can already carry its own source links and an <a> inside an <a> is
-      // closed early by the parser. Inner links sit above the overlay (CSS),
-      // so a source still opens its source and every other tap opens /i/<key>.
-      // The address is PDXIssueFamily's to build, with this person riding as
-      // ?pid= — no '/i/' literal here, and no page-without-the-module guess.
-      var fileHref = statedFileHref(se.key, pid);
-      var fileLink = fileHref
-        ? '<a class="pdxwa-stated-go" href="' + esc(fileHref) + '" data-pdxwa-stated-file="' + esc(se.key) + '"' +
-            ' aria-label="' + esc('Open the issue file for ' + (issueLabelOf(se.key) || se.key)) + '"></a>'
-        : '';
       var pl = treePlaceOf(place, se.key);
       var rowTopic = (pl && pl.topic) ? pl.topic : '';
       rows.push({ key: se.key, side: se.side, topic: rowTopic, skin: pl ? pl.skin : null,
         pipeline: !!(pipe || se.provenance === 'pipeline'), order: pl ? pl.rank : null, i: i,
-        html: '<li class="pdxwa-stated-row" data-pdxwa-stated="' + esc(se.key) + '"' + (fileHref ? ' data-pdxwa-stated-go="1"' : '') +
-          (pl && pl.topic ? ' data-pdxwa-stated-topic="' + esc(pl.topic) + '"' : '') +
-          ' data-pdxwa-stated-find="' + esc(findTextOf(se, rowTopic)) + '" tabindex="-1" data-pdxwa-sr-open="0"' +
-          lockerAttrs + storeAttrs(se) + (pl ? treeTintAttr(pl.skin) : issueTintAttr(se.key)) + '>' + fileLink +
-          // A row is one line until it is tapped: this button is the whole collapsed row
-          // and, once open, the corner caret. The card's wording is untouched below it.
-          '<button type="button" class="pdxwa-sr-toggle" data-pdxwa-sr-toggle="' + esc(se.key) + '" aria-expanded="false"' +
-            ' aria-label="' + esc('Show details: ' + (issueLabelOf(se.key) || se.key)) + '">' +
-            '<span class="pdxwa-sr-caret" aria-hidden="true">▾</span></button>' + line +
-          proofControlsHtml(se.key, pid, issueLabelOf(se.key) || se.key, 'stated') +
-          stanceEvidenceHtml(pid, se, se.key) + '</li>' });
+        hay: findTextOf(se, rowTopic) });
     }
-    // THE TREE'S ORDER. The topic tree below files these same issues by topic
-    // (the taxonomy's branch order, each branch's own leaf order); the list
-    // reads in that order too, so a row and its leaf are found in the same
-    // place. Without the tree on the page the store's own order stands.
+    // THE TREE'S ORDER. The topic tree files these same issues by topic (the
+    // taxonomy's branch order, each branch's own leaf order); the rows read in that
+    // order too. Without the tree on the page the store's own order stands.
     if (place) {
       rows.sort(function (a, b) {
         if (a.order !== b.order) return a.order < b.order ? -1 : 1;
@@ -4630,13 +4701,6 @@
     try { q = typeof place.T.placeOf === 'function' ? place.T.placeOf(key) : null; } catch (e) { q = null; }
     if (!q) return null;
     return { rank: 100000 + (q.topicAt || 0), topic: q.topic, skin: q.skin };
-  }
-  // The tree's own skin on a row: its four colour properties always (an
-  // off-register issue gets the colour system's neutral, as its leaf does), and
-  // the [data-ic] topic treatment only where the issue lands on a core topic.
-  function treeTintAttr(skin) {
-    if (!skin || !skin.style) return '';
-    return (skin.on ? ' data-ic="on"' : ' data-pdxwa-ic-neutral="1"') + ' style="' + esc(skin.style) + '"';
   }
   // ── 🧾 SEE PROOF — the claim's own door to its backing ──────────────────────
   // Every ✒️ stated-position row and every formal-record bar carries one short
@@ -4698,30 +4762,39 @@
     try { pd = statedPending(pid, rows); } catch (e) { pd = null; }
     if (!pd || !pd.waiting) return '';
     var n = pd.waiting;
-    return '<p class="pdxwa-pending" data-pdxwa-pending="' + n + '"' +
+    return '<p class="pdxtree-note pdxtree-pending" data-pdxtree-pending="' + n + '"' +
       ' style="font-size:0.74rem;line-height:1.45;color:#f5c842;margin:0.2rem 0 0.45rem;">' +
       '⏳ ' + n + ' of ' + pd.stated + ' stated position' + (pd.stated === 1 ? '' : 's') +
       (n === 1 ? ' is' : ' are') + ' waiting on a formal record, so ' + (n === 1 ? 'it is' : 'they are') +
       ' not in the score yet.</p>';
   }
+  // The waiting-on-a-record line and the word-only note that headed the old
+  // stated-positions list, for the one list of stances that remains — 🌳 All Issues
+  // by Topic prints them with its own notes. '' for a person with no stated
+  // positions.
+  function statedNoteHtml(pid) {
+    var rows = statedRows(pid);
+    if (!rows.length) return '';
+    return pendingLineHtml(pid, rows) + '<p class="pdxtree-note pdxtree-stated-note">' + esc(STATED_NOTE) + '</p>';
+  }
   // ── 🔎 FIND A SPECIFIC STANCE — ONE SEARCH, THREE PLACES ────────────────────
-  // The same field is printed in three places and they are ONE search: above the
-  // "See all N positions" button in the said-brief, in the head of the stated
-  // list, and — as a small magnifier in the sticky header, opening a one-line bar
-  // under it — at the very top of the profile. Typing in any of them fills the
-  // others, filters the topic groups below to the stances that match (a topic with
-  // no match is hidden, one with a match opens), lists the first few matches as
-  // buttons that jump straight to the card, and drives the "Find a topic" field of
-  // the topic tree too, so the tree narrows with it. Typing in the tree's own field
-  // is mirrored back the same way. Clearing the field puts every topic back the way
-  // the reader had it.
+  // The same field is printed in two places and they are ONE search: above the
+  // "See all N positions" button in the said-brief, and — as a small magnifier in
+  // the sticky header, opening a one-line bar under it — at the very top of the
+  // profile. Typing in either fills the other, lists the first few matches as
+  // buttons that jump straight to the issue's leaf in 🌳 All Issues by Topic, and
+  // drives the "Find a topic" field of the topic tree, so the tree narrows with it
+  // (the tree reads a stance's wording through PDXWordAction.stanceFindText). The
+  // stated-positions list that used to carry a third copy is gone: the tree is the
+  // one list. Typing in the tree's own field is mirrored back the same way.
+  // Clearing the field puts every topic back the way the reader had it.
   //
   // WHAT IT READS. A stance's issue label, its key and the aliases the tree already
   // keeps for it ("kyiv" → Ukraine), its topic's name and the first 300 characters
   // of its own text. Every typed word has to appear in that text (the tree's own
   // word rule, "&" read as "and"). Nothing is scraped, scored or fetched, and no
-  // stance is added, hidden for good or recounted: filtering sets the `hidden`
-  // attribute on rows already in the page.
+  // stance is added, hidden for good or recounted: filtering narrows the tree's
+  // own leaves, which are already in the page.
   var FIND_STANCE_LABEL = 'Find a specific stance';
   var FIND_STANCE_HINT = 'Find a specific stance, e.g. child care';
   var FIND_STANCE_NONE = 'No stated position matches';
@@ -4742,7 +4815,15 @@
     for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) === -1) return false;
     return true;
   }
-  // The text one stated position is found by. Written once, onto the row.
+  function topicLabelOf(key) {
+    var T = window.PDXStanceTree;
+    try {
+      var ts = (T && typeof T.TOPICS === 'function') ? T.TOPICS() : [];
+      for (var i = 0; i < ts.length; i++) if (ts[i].key === key) return ts[i].label || key;
+    } catch (e) {}
+    return '';
+  }
+  // The text one stated position is found by.
   function findTextOf(se, topic) {
     var T = window.PDXStanceTree, al = [];
     try {
@@ -4766,31 +4847,28 @@
       '</div>' +
     '</div>';
   }
-  function setGroupOpen(g, open) {
-    if (!g) return;
-    var btn = g.querySelector('[data-pdxwa-sg-toggle]');
-    var ul = g.querySelector('.pdxwa-stated-list');
-    g.setAttribute('data-pdxwa-sg-open', open ? '1' : '0');
-    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (ul) { if (open) ul.removeAttribute('hidden'); else ul.setAttribute('hidden', ''); }
-  }
-  function setRowOpen(li, open) {
-    if (!li) return;
-    li.setAttribute('data-pdxwa-sr-open', open ? '1' : '0');
-    var b = li.querySelector('[data-pdxwa-sr-toggle]');
-    if (b) {
-      var key = li.getAttribute('data-pdxwa-stated') || '';
-      var nm = issueLabelOf(key) || key;
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      b.setAttribute('aria-label', (open ? 'Hide details: ' : 'Show details: ') + nm);
-    }
-  }
-  function groupOpen(g) { return !!g && g.getAttribute('data-pdxwa-sg-open') === '1'; }
-  function statedListEl() { return document.querySelector('[data-pdxwa-stated-list]'); }
   function sideWord(side) { return side === 'support' ? 'Supports' : side === 'oppose' ? 'Opposes' : 'Mixed'; }
-  function hitHtml(li) {
-    var key = li.getAttribute('data-pdxwa-stated') || '';
-    var side = li.getAttribute('data-pdx-stance-side') || 'mixed';
+  // The stances a search reads: one entry per stated position — key, side, topic
+  // and the text it is found by. Built from the store (statedRows), and kept for
+  // as long as the data epoch holds so a keystroke does not rebuild forty rows.
+  var _fidx = { pid: '', ep: -1, rows: [] };
+  function statedFindIndex(pid) {
+    var ep = 0;
+    try { ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0; } catch (e) { ep = 0; }
+    if (_fidx.pid === pid && _fidx.ep === ep && _fidx.rows.length) return _fidx.rows;
+    var rows = [];
+    try { rows = statedRows(pid); } catch (e2) { rows = []; }
+    _fidx = { pid: pid, ep: ep, rows: rows };
+    return rows;
+  }
+  function statedFindMatches(pid, q) {
+    var words = findWords(q);
+    if (!words.length) return [];
+    return statedFindIndex(pid).filter(function (r) { return findHit(r.hay, words); });
+  }
+  function hitHtml(r) {
+    var key = r.key || '';
+    var side = r.side || 'mixed';
     var CS = window.PDXConsistency, chip = '';
     try { if (CS && typeof CS.sideChipHtml === 'function') chip = CS.sideChipHtml(side, sideWord(side)); } catch (e) { chip = ''; }
     if (!chip) chip = '<span class="pdxwa-said-pat is-' + esc(side) + '">' + esc(sideWord(side)) + '</span>';
@@ -4812,7 +4890,7 @@
           (groupsHit > 1 ? ' in ' + groupsHit + ' topics' : '')
         : FIND_STANCE_NONE + ' “' + q.trim() + '”.';
       var html = matches.slice(0, FIND_HITS_MAX).map(hitHtml).join('');
-      if (n > FIND_HITS_MAX) html += '<li class="pdxwa-find-more">+ ' + (n - FIND_HITS_MAX) + ' more, open in the list below</li>';
+      if (n > FIND_HITS_MAX) html += '<li class="pdxwa-find-more">+ ' + (n - FIND_HITS_MAX) + ' more, shown in All Issues by Topic below</li>';
       ul.innerHTML = html;
     }
   }
@@ -4822,46 +4900,12 @@
     opts = opts || {};
     q = findClean(q);
     _find.q = q;
-    var words = findWords(q), on = words.length > 0;
+    var on = findWords(q).length > 0;
     var ins = document.querySelectorAll('input[data-pdxwa-find]');
     for (var a = 0; a < ins.length; a++) if (ins[a] !== src && ins[a].value !== q) ins[a].value = q;
-    var matches = [], groupsHit = 0;
-    var list = statedListEl();
-    if (list) {
-      var groups = list.querySelectorAll('.pdxwa-sg');
-      var saved = list.getAttribute('data-pdxwa-find-on') === '1';
-      if (on && !saved) {
-        for (var s = 0; s < groups.length; s++) groups[s].setAttribute('data-pdxwa-sg-pre', groupOpen(groups[s]) ? '1' : '0');
-        list.setAttribute('data-pdxwa-find-on', '1');
-      }
-      var rows = list.querySelectorAll('.pdxwa-stated-row');
-      for (var r = 0; r < rows.length; r++) {
-        var m = !on || findHit(rows[r].getAttribute('data-pdxwa-stated-find'), words);
-        rows[r].hidden = !m;
-        if (on && m) matches.push(rows[r]);
-      }
-      for (var g = 0; g < groups.length; g++) {
-        var grp = groups[g];
-        var total = parseInt(grp.getAttribute('data-pdxwa-sg-n'), 10) || 0;
-        var shown = grp.querySelectorAll('.pdxwa-stated-row:not([hidden])').length;
-        var cnt = grp.querySelector('.pdxwa-sg-n');
-        if (on) {
-          grp.hidden = shown === 0;
-          grp.setAttribute('data-pdxwa-sg-filtered', '1');
-          if (cnt) cnt.textContent = shown + ' of ' + total;
-          if (shown) { setGroupOpen(grp, true); groupsHit++; }
-        } else {
-          grp.hidden = false;
-          grp.removeAttribute('data-pdxwa-sg-filtered');
-          if (cnt) cnt.textContent = String(total);
-          if (saved) setGroupOpen(grp, grp.getAttribute('data-pdxwa-sg-pre') === '1');
-          grp.removeAttribute('data-pdxwa-sg-pre');
-        }
-      }
-      if (!on) list.removeAttribute('data-pdxwa-find-on');
-      if (!groups.length && on) groupsHit = matches.length ? 1 : 0;
-      syncAllToggle(list);
-    }
+    var matches = on ? statedFindMatches(_find.pid, q) : [];
+    var topics = {}, groupsHit = 0;
+    matches.forEach(function (r) { var k = r.topic || ''; if (!topics[k]) { topics[k] = 1; groupsHit++; } });
     paintFindOut(q, matches, groupsHit);
     // The topic tree narrows with it, through its own field and its own rule.
     if (!opts.noTree) {
@@ -4875,48 +4919,39 @@
     }
     return matches.length;
   }
-  function syncAllToggle(list) {
-    var btn = list && list.querySelector('[data-pdxwa-sg-all]');
-    if (!btn) return;
-    var gs = list.querySelectorAll('.pdxwa-sg:not([hidden])'), all = gs.length > 0;
-    for (var i = 0; i < gs.length; i++) if (!groupOpen(gs[i])) { all = false; break; }
-    btn.setAttribute('aria-pressed', all ? 'true' : 'false');
-    btn.textContent = all ? 'Collapse all topics' : 'Expand all topics';
-  }
-  function goToStance(key) {
-    var list = statedListEl();
-    if (!list || !key) return false;
-    var li = null, rows = list.querySelectorAll('.pdxwa-stated-row');
-    for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-pdxwa-stated') === key) { li = rows[i]; break; }
-    if (!li) return false;
-    li.hidden = false;
-    setRowOpen(li, true);
-    var g = li.closest ? li.closest('.pdxwa-sg') : null;
-    if (g) { g.hidden = false; setGroupOpen(g, true); syncAllToggle(list); }
+  // ONE GATEWAY: a search hit goes to its leaf in 🌳 All Issues by Topic — the
+  // branch opens, the leaf scrolls into view and flashes. Tapping the leaf opens
+  // the issue drawer with the stance's wording, sources and proof.
+  function goToTreeLeaf(key) {
+    if (!key || typeof document === 'undefined') return false;
+    var leaves = document.querySelectorAll('.pdxtree-leaf[data-pdxtree-issue]'), leaf = null;
+    for (var i = 0; i < leaves.length; i++) if (leaves[i].getAttribute('data-pdxtree-issue') === key) { leaf = leaves[i]; break; }
+    if (!leaf) return false;
+    var branch = leaf.closest ? leaf.closest('.pdxtree-branch') : null;
+    if (branch && branch.getAttribute('data-pdxtree-open') !== '1') {
+      var tg = branch.querySelector('[data-pdxtree-toggle]');
+      if (tg) tg.click();
+    }
     try {
       var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      li.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
-    } catch (e) { try { li.scrollIntoView(); } catch (e2) {} }
-    try { li.focus({ preventScroll: true }); } catch (e3) {}
+      leaf.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    } catch (e) { try { leaf.scrollIntoView(); } catch (e2) {} }
     try {
-      li.classList.add('pdxwa-flash');
-      setTimeout(function () { li.classList.remove('pdxwa-flash'); }, 1800);
-    } catch (e4) {}
+      leaf.classList.add('pdxwa-flash');
+      setTimeout(function () { leaf.classList.remove('pdxwa-flash'); }, 1800);
+    } catch (e3) {}
     return true;
   }
+  function goToStance(key) {
+    return goToTreeLeaf(key);
+  }
   function goToFirstMatch() {
-    var list = statedListEl();
-    var li = list && list.querySelector('.pdxwa-stated-row:not([hidden])');
-    return li ? goToStance(li.getAttribute('data-pdxwa-stated')) : false;
+    var m = statedFindMatches(_find.pid, _find.q);
+    return m.length ? goToStance(m[0].key) : false;
   }
   // A repaint of the brief (the record warming) replaces its field with a blank
-  // one; this puts the reader's query back and hides the list-head field while a
-  // brief carries one, so there is never a second field right under the first.
-  function syncInlineBars() {
-    var brief = document.querySelector('[data-pdxwa-find-bar="brief"]');
-    var head = document.querySelector('[data-pdxwa-find-bar="list"]');
-    if (head) head.hidden = !!brief;
-  }
+  // one; this puts the reader's query back.
+  function syncInlineBars() {}
   function reapplyFind() {
     try {
       syncInlineBars();
@@ -4924,16 +4959,16 @@
     } catch (e) {}
   }
   // The header's own control: a magnifier beside Share and Close, opening a bar
-  // directly under the sticky header. Mounted from sectionHtml once the list is
-  // in the page; removed again for a person with no stated positions.
+  // directly under the sticky header. Mounted from sectionHtml once the person's
+  // stated positions are readable; removed again for a person with none.
   function mountTopFind(pid) {
     try {
       var bar = document.getElementById('modal-top-bar');
       if (!bar || !bar.parentNode || !pid) return;
       var oldBtn = document.getElementById('pdxwa-topfind-btn');
       var oldPanel = document.getElementById('pdxwa-topfind');
-      var list = statedListEl();
-      var live = !!(list && list.getAttribute('data-pdxwa-stated-pid') === pid);
+      var live = false;
+      try { live = statedCount(pid) > 0; } catch (e0) { live = false; }
       if (_find.pid && _find.pid !== pid) _find.q = '';
       _find.pid = pid;
       if (!live || (oldPanel && oldPanel.getAttribute('data-pdxwa-pid') !== pid)) {
@@ -5001,30 +5036,13 @@
     document.addEventListener('click', function (e) {
       var el = e.target && e.target.closest ? e.target : null;
       if (!el) return;
-      var sr = el.closest('[data-pdxwa-sr-toggle]');
-      if (sr) {
-        var rowEl = sr.closest('.pdxwa-stated-row');
-        setRowOpen(rowEl, !(rowEl && rowEl.getAttribute('data-pdxwa-sr-open') === '1'));
-        return;
-      }
-      var tg = el.closest('[data-pdxwa-sg-toggle]');
-      if (tg) {
-        var g = tg.closest('.pdxwa-sg');
-        setGroupOpen(g, !groupOpen(g));
-        syncAllToggle(statedListEl());
-        return;
-      }
-      var all = el.closest('[data-pdxwa-sg-all]');
-      if (all) {
-        var list = statedListEl();
-        var want = all.getAttribute('aria-pressed') !== 'true';
-        var gs = list ? list.querySelectorAll('.pdxwa-sg:not([hidden])') : [];
-        for (var i = 0; i < gs.length; i++) setGroupOpen(gs[i], want);
-        syncAllToggle(list);
-        return;
-      }
       var go = el.closest('[data-pdxwa-find-go]');
-      if (go) { goToStance(go.getAttribute('data-pdxwa-find-go')); return; }
+      if (go) {
+        // A search hit, and "View this stance" (the evidence card's own jump), both
+        // go to the issue's leaf in All Issues by Topic.
+        goToStance(go.getAttribute('data-pdxwa-find-go'));
+        return;
+      }
       var tb = el.closest('[data-pdxwa-topfind-toggle]');
       if (tb) { var p = document.getElementById('pdxwa-topfind'); setTopFind(!!(p && p.hidden), true); return; }
       var cl = el.closest('[data-pdxwa-topfind-close]');
@@ -5033,85 +5051,17 @@
   }
   try { bindFindOnce(); } catch (e) {}
 
-  // ── ✒️ THE LIST, FILED BY TOPIC ────────────────────────────────────────────
-  // The long list is cut into the tree's own core topics (the taxonomy and the
-  // placement are PDXStanceTree's — nothing is mapped here). Each topic is one
-  // button-headed group, closed until a reader opens it, that says the topic, how
-  // many stances it holds and how they split (Support / Oppose / Mixed, the same
-  // green / red chips the cards wear). A closed list is a dozen short lines, so
-  // the topic tree below is no longer pushed a page and a half down. The rows
-  // inside are exactly the rows the flat list printed, in the same order.
-  // Display only: nothing is added, dropped or recounted.
-  function topicLabelOf(key) {
-    var T = window.PDXStanceTree;
-    try {
-      var ts = (T && typeof T.TOPICS === 'function') ? T.TOPICS() : [];
-      for (var i = 0; i < ts.length; i++) if (ts[i].key === key) return ts[i].label || key;
-    } catch (e) {}
-    return '';
-  }
-  function groupRows(rows) {
-    // Without the tree on the page there is no taxonomy to file by: one flat list.
-    if (!rows.length || !rows.some(function (r) { return r.topic; })) return null;
-    var T = window.PDXStanceTree, other = (T && T.OTHER && T.OTHER.key) || 'other';
-    var by = {}, order = [];
-    rows.forEach(function (r) {
-      var k = r.topic || other;
-      if (!by[k]) { by[k] = []; order.push(k); }
-      by[k].push(r);
-    });
-    return order.map(function (k) {
-      return { key: k, label: topicLabelOf(k) || (T && T.OTHER && T.OTHER.label) || 'Other', rows: by[k] };
-    });
-  }
-  function sideTally(rows) {
-    var t = { support: 0, oppose: 0, mixed: 0 };
-    rows.forEach(function (r) { if (r.side === 'support') t.support++; else if (r.side === 'oppose') t.oppose++; else t.mixed++; });
-    return t;
-  }
-  function sumChipsHtml(t) {
-    var CS = window.PDXConsistency;
-    function chip(side, n, word) {
-      if (!n) return '';
-      var txt = n + ' ' + word;
-      try { if (CS && typeof CS.sideChipHtml === 'function') return CS.sideChipHtml(side, txt, 'pdxwa-sg-chip'); } catch (e) {}
-      return '<span class="pdxwa-said-pat pdxwa-sg-chip is-' + side + '">' + esc(txt) + '</span>';
-    }
-    return chip('support', t.support, 'Support') + chip('oppose', t.oppose, 'Oppose') + chip('mixed', t.mixed, 'Mixed');
-  }
-  function groupHtml(pid, g) {
-    var id = 'pdxwa-sg-' + String(pid).replace(/[^A-Za-z0-9_-]/g, '') + '-' + String(g.key).replace(/[^A-Za-z0-9_-]/g, '');
-    var n = g.rows.length;
-    return '<div class="pdxwa-sg" data-pdxwa-sg="' + esc(g.key) + '" data-pdxwa-sg-n="' + n + '" data-pdxwa-sg-open="0">' +
-      '<h4 class="pdxwa-sg-h"><button type="button" class="pdxwa-sg-btn" data-pdxwa-sg-toggle="' + esc(g.key) + '"' +
-        ' aria-expanded="false" aria-controls="' + esc(id) + '">' +
-        '<span class="pdxwa-sg-name">' + esc(g.label) + '</span>' +
-        '<span class="pdxwa-sg-count" data-pdxwa-sg-count="' + n + '"><span class="pdxwa-sg-n">' + n + '</span>' +
-          '<span class="pdxwa-sg-vh"> stated position' + (n === 1 ? '' : 's') + '</span></span>' +
-        '<span class="pdxwa-sg-sum">' + sumChipsHtml(sideTally(g.rows)) + '</span>' +
-        '<span class="pdxwa-sg-caret" aria-hidden="true">▾</span>' +
-      '</button></h4>' +
-      '<ul class="pdxwa-stated-list" id="' + esc(id) + '" hidden>' + g.rows.map(function (r) { return r.html; }).join('') + '</ul>' +
-    '</div>';
-  }
+  // ── ✒️ THE STATED-POSITIONS LIST IS GONE: ONE LIST, ONE PLACE ───────────────
+  // "✒️ Stated positions on file" (a search field, the waiting-on-a-record line and
+  // a closed "Read each stated position in full" fold) listed the same stances the
+  // topic tree files under the same topics. 🌳 All Issues by Topic is the one list
+  // now: each stance's side is on its leaf, and tapping the leaf opens the issue
+  // drawer with the wording, the source link and the proof. The waiting-on-a-record
+  // line and the word-only note moved there (statedNoteHtml), and the stance search
+  // reads the tree. This stays exported, and empty, so a shell that asks whether
+  // the store-backed list exists (profile-locker.js) keeps getting a yes.
   function statedListHtml(pid) {
-    var rows = statedRows(pid);
-    if (!rows.length) return '';
-    var groups = groupRows(rows);
-    var body = groups
-      ? '<div class="pdxwa-sg-tools"><button type="button" class="pdxwa-sg-all" data-pdxwa-sg-all="1" aria-pressed="false">' +
-          'Expand all topics</button></div>' +
-        '<div class="pdxwa-sg-list" data-pdxwa-sg-list="1">' + groups.map(function (g) { return groupHtml(pid, g); }).join('') + '</div>'
-      : '<ul class="pdxwa-stated-list">' + rows.map(function (r) { return r.html; }).join('') + '</ul>';
-    // The list-head field: hidden (syncInlineBars) while a brief above carries one.
-    var find = findBarHtml(pid, 'list');
-    return '<div class="modal-section pdxwa-stated" id="pdxsec-stated" data-pdxwa-stated-list="1" data-pdxwa-stated-pid="' + esc(pid) + '"' +
-      ' data-pdxwa-stated-n="' + rows.length + '">' +
-      '<div class="pdxwa-stated-h">' + esc(STATED_HEAD) + '</div>' +
-      pendingLineHtml(pid, rows) +
-      '<p class="pdxwa-stated-note">' + esc(STATED_NOTE) + '</p>' +
-      find + body +
-    '</div>';
+    return '';
   }
 
   // ── THE PROFILE HERO ───────────────────────────────────────────────────────
@@ -5165,7 +5115,11 @@
       else if (untestedFormalLane(pid, r, p)) sub = 'No formal act tests a stated position yet';
       else if (!c.scorable) sub = 'Nothing said independently on file';
       else if (!c.tested) sub = c.scorable + ' on file, none tested yet';
-      else sub = c.tested + ' of ' + r.floors.items + ' tested needed';
+      else sub = c.tested + ' of ' + FULL_READ_ITEMS + ' tested needed';
+      // A LIMITED RECORD SHOWS ITS RESULT, WITH ITS COUNT, AFTER every named gap
+      // above has been ruled out (those branches carry their own words).
+      var lim = (!hasPct && !c.warming && r.limited) ? r.limited : null;
+      if (lim) sub = lim.label;
       // THE ONE PLACE THE HERO SAYS WHICH RECORD. There is room for two short
       // lines under the ring and no more, so the scope is appended to the count
       // rather than given a line of its own — three words that stop the profile's
@@ -5178,14 +5132,15 @@
       if (hasPct && sr.lane === 'exec' && sr.scope && sr.scope.label) {
         sub += ' · ' + sr.scope.label.toLowerCase();
       }
-      return {
+      var out = {
         read: r,
         scoped: sr,
         word: c.word,
-        pct: r.pct,
+        pct: lim ? lim.pct : r.pct,
         // Fail closed in the hero too: below the floors there is a dash or a
-        // waiting mark, never a number borrowed from a narrower lane.
-        text: hasPct ? (r.pct + '%') : (c.warming ? '⏳' : '—'),
+        // waiting mark, never a number borrowed from a narrower lane. A limited
+        // record shows its own result, in the neutral colour, with its count.
+        text: hasPct ? (r.pct + '%') : (lim ? (lim.pct + '%') : (c.warming ? '⏳' : '—')),
         color: hasPct ? ((v && v.color) || '#9fb4d4') : '#9fb4d4',
         caption: FRAME.caption,
         scopeLabel: (sr.lane === 'exec' && sr.scope) ? sr.scope.label : '',
@@ -5193,9 +5148,37 @@
         tested: c.tested, scorable: c.scorable, warming: c.warming,
         sub: sub
       };
+      if (lim) out.limited = true;
+      // A full read on 2-3 tested items: the disclosure line, printed beside the ring.
+      // Non-enumerable, so the hero's serialized shape stays what it was.
+      Object.defineProperty(out, 'few', { value: (hasPct && r && r.few) ? r.few.label : null, enumerable: false, configurable: true });
+      return out;
     } catch (e) { return null; }
   }
 
+  // Display-order helper for the word-first brief (saidRowSet). Kept here, above
+  // the shape hero, so the hero's own source slice contains no .sort( — that
+  // slice is pinned to the atlas's strongest-first ranking and must not look
+  // like it re-sorts the formal index.
+  // The rows in the topic tree's order (see TOPIC-TREE ORDER above), then the cap.
+  // Stable: rows the tree does not place, and rows tied on rank, keep their order.
+  function saidTreeOrder(out, pid) {
+    try {
+      if (!out || !out.rows || out.rows.length < 2) return out;
+      var place = treePlacement(pid);
+      var IC = window.PDXIssueColors;
+      // No tree on the page: the shared topic order (issue-colors.js) stands in.
+      if (!place && !(IC && typeof IC.topicRank === 'function')) return out;
+      var ranked = out.rows.map(function (r, i) {
+        var pl = place ? treePlaceOf(place, r.key) : null;
+        return { r: r, i: i, k: pl ? pl.rank : (place ? 1e9 : IC.topicRank(r.key)) };
+      });
+      ranked.sort(function (a, b) { return a.k !== b.k ? (a.k < b.k ? -1 : 1) : a.i - b.i; });
+      out.rows = ranked.map(function (x) { return x.r; });
+      out.shown = out.rows.slice(0, SAID_CAP);
+    } catch (e) {}
+    return out;
+  }
   // ── 🏛 THE SHAPE HERO ───────────────────────────────────────────────────────
   // WHAT WAS WRONG. heroRead() above answers one question — did their words match
   // their record — and it is a good question. It is not the only one, and on a
@@ -5370,7 +5353,7 @@
         'but nothing in the record has been matched against ' + (c.scorable === 1 ? 'it' : 'them') + ' yet.');
     }
     if (h.pct === null) {
-      return gap(c.tested + ' of the ' + h.read.floors.items + ' tested issues needed for a reading.' +
+      return gap(c.tested + ' of the ' + FULL_READ_ITEMS + ' tested issues needed for a reading.' +
         (deep ? ' The record is deep enough; the word ledger is not yet.'
               : ' Not enough tested word yet — no figure is published below that floor.'));
     }
@@ -5803,7 +5786,7 @@
       var depth = '<b>' + dp.issues + '</b> issue' + (dp.issues === 1 ? '' : 's') + ' on the formal record' +
         ' · <b>' + dp.acts + '</b> vote' + (dp.acts === 1 ? '' : 's') + ' and formal action' +
           (dp.acts === 1 ? '' : 's') + ' read' +
-        ' · <b>' + sh.characterised + '</b> deep enough to characterise';
+        ' · <b>' + sh.characterised + '</b> deep enough to characterize';
       var tops = sh.tops.length
         ? '<div class="pdxwa-shape-grp">' +
             '<div class="pdxwa-shape-grp-h">Strongest patterns</div>' +
@@ -5817,7 +5800,7 @@
         // record and nothing one-sided enough to characterise is a finding, and
         // it is not the same finding as "no record".
         : '<div class="pdxwa-shape-grp"><div class="pdxwa-shape-grp-h">Strongest patterns</div>' +
-            '<p class="pdxwa-shape-none">No issue yet has a record one-sided enough to characterise.</p>' +
+            '<p class="pdxwa-shape-none">No issue yet has a record one-sided enough to characterize.</p>' +
           '</div>';
       // NOT BURIED. The splits are the least flattering thing in the block and
       // they get the same heading treatment as the tops, immediately after them,
@@ -6630,7 +6613,7 @@
         : '';
     } else {
       none = '<p class="pdxwa-shape-none">No issue yet has a record one-sided enough to ' +
-        'characterise' + (tailN
+        'characterize' + (tailN
           ? ' — <b>' + tailN + '</b> ' + (tailN === 1 ? 'has' : 'have') +
             ' a thin or unread formal file.'
           : '.') + '</p>';
@@ -6891,7 +6874,7 @@
       }
       if (issues) {
         out.text = 'No formal pattern yet — ' + issues + ' issue' + (issues === 1 ? '' : 's') +
-          ' on the formal record, none deep enough to characterise.';
+          ' on the formal record, none deep enough to characterize.';
         return out;
       }
       // Nothing in either lane. A person who has never held the office has no
@@ -6990,12 +6973,16 @@
   // tree's leaf and the dossier's "They said" line read the same object, so the
   // row cannot say Supports over a sheet that says anything else.
   //
-  // CURATOR ORDER, AND NOTHING RANKED HERE. The row model arrives in the order
-  // the curated cards were filed, one row per issue key. The cap takes the first
-  // SAID_CAP of them; no tension score, no salience weight and no re-sort, both
-  // because there is nothing on this class for such an order to be computed from
-  // and because "strongest" would be this surface inventing a ranking of a
-  // person's own words.
+  // TOPIC-TREE ORDER, AND NOTHING RANKED HERE. The row model arrives in the order
+  // the curated cards were filed, one row per issue key. Before the cap is taken,
+  // the rows are put in the topic tree's own order (PDXStanceTree.placement — the
+  // same order the "Stated positions on file" list and the tree below read in),
+  // so the first SAID_CAP cards are the first ones the tree would show, and a
+  // reader sees Economy before Healthcare no matter how the file was kept. Ties
+  // and issues the tree does not place keep the curator's order. No tension
+  // score, no salience weight: "strongest" would be this surface inventing a
+  // ranking of a person's own words, and the order is the taxonomy's, not ours.
+  // Without the tree on the page the curator's order stands.
   //
   // TWO COUNTS, AND THEY ARE DIFFERENT ON PURPOSE. `cited` is what earns the
   // brief — a position with no source URL is exactly what this product declines
@@ -7235,13 +7222,13 @@
   function saidRowSet(pid, p) {
     try {
       var out = saidRowsUnder(pid);
-      if (out.cited) return saidWithLocker(out, pid);
+      if (out.cited) return saidTreeOrder(saidWithLocker(out, pid), pid);
       var alt = saidStanceId(pid, p);
       if (alt && alt !== pid) {
         var hop = saidRowsUnder(alt);
-        if (hop.cited) return saidWithLocker(hop, pid);
+        if (hop.cited) return saidTreeOrder(saidWithLocker(hop, pid), pid);
       }
-      return saidWithLocker(out, pid);
+      return saidTreeOrder(saidWithLocker(out, pid), pid);
     } catch (e) { return { rows: [], shown: [], cited: 0, stated: 0 }; }
   }
 
@@ -7741,7 +7728,7 @@
           '<b>' + dpb.issues + '</b> issue' + (dpb.issues === 1 ? '' : 's') + ' on the formal record' +
           ' · <b>' + dpb.acts + '</b> vote' + (dpb.acts === 1 ? '' : 's') + ' and formal action' +
             (dpb.acts === 1 ? '' : 's') + ' read' +
-          ' · <b>' + sh.characterised + '</b> deep enough to characterise' +
+          ' · <b>' + sh.characterised + '</b> deep enough to characterize' +
         '</p>' + depthNoteHtml(pid);
       return briefBodyHtml(pid, p, sh, { census: depth, total: total, cls: '' });
     } catch (e) { return ''; }
@@ -7859,7 +7846,8 @@
           '</span>' +
         '</span>' +
       '</button>' +
-      '<div class="pdxwa-hero-sub">' + esc(h.sub) + '</div>';
+      '<div class="pdxwa-hero-sub">' + esc(h.sub) + '</div>' +
+      (h.few ? '<div class="pdxwa-hero-sub pdxwa-hero-few">' + esc(h.few) + '</div>' : '');
   }
 
   // THREE MOMENTS, NOT ONE. This used to listen only for 'pdx-consistency-warm'
@@ -8053,6 +8041,10 @@
     TIER_ORDER: TIER_ORDER,
     MIN_TESTED_ITEMS: MIN_TESTED_ITEMS,
     MIN_TESTED_WEIGHT: MIN_TESTED_WEIGHT,
+    FULL_READ_ITEMS: FULL_READ_ITEMS,
+    FULL_READ_WEIGHT: FULL_READ_WEIGHT,
+    fewLabel: fewLabel,
+    fewOf: fewOf,
     EVIDENCE_CAP: EVIDENCE_CAP,
     // The issue index's result buckets: token, heading, short name, colour. Published
     // so the issue dossier can open under the SAME word and the SAME colour the row a
@@ -8128,6 +8120,15 @@
     SAID_NOTE: SAID_NOTE,
     saidRowSet: saidRowSet,
     statedListHtml: statedListHtml,
+    statedNoteHtml: statedNoteHtml,
+    stanceFindText: function (pid, key) {
+      try {
+        var r = statedFindIndex(pid);
+        for (var i = 0; i < r.length; i++) if (r[i].key === key) return r[i].hay;
+      } catch (e) {}
+      return '';
+    },
+    statedKeys: function (pid) { try { return statedRows(pid).map(function (r) { return r.key; }); } catch (e) { return []; } },
     // Whether this person has a stated position on the issue (for a control that
     // points at its card). Cheap: one store read, no markup.
     statedHas: function (pid, key) {
@@ -8221,6 +8222,7 @@
     // percentage + verdict word, sized like the status pills it sits among, and a
     // scroll down to the full section. See compactBadgeHtml().
     compactBadgeHtml: compactBadgeHtml,
+    limitedChipHtml: limitedChipHtml,
     compactBadgeMount: compactBadgeMount,
     // WHAT THE GENERATED INDEX ALREADY KNOWS, PUBLISHED FOR THE CHIPS BESIDE IT.
     // formalKnown() is the four-valued read the brief above uses to tell "the

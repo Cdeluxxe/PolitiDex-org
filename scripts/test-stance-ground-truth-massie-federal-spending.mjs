@@ -46,7 +46,7 @@ t('every required field present', () => {
 t('identity is massie × cut_spending, an existing key in the related-issues map', () => {
   assert.equal(rec.politician_id, 'massie');
   assert.equal(rec.topic, 'cut_spending');
-  assert.equal(vocab.ISSUE_TOPIC_LABELS.cut_spending, 'Cut Federal Spending & Reduce Debt');
+  assert.equal(vocab.ISSUE_TOPIC_LABELS.cut_spending, 'Cut Federal Spending & Waste');
   assert.ok(RELATED_ISSUE_KEYS.includes('cut_spending'), 'cut_spending must be in the related-issues map');
   assert.match(rec.stance_id, /^massie\|cut_spending\|gt-\d{3}$/);
 });

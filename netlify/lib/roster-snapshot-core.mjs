@@ -99,13 +99,34 @@ export function makeAssertion(sa, nowSec) {
   return `${head}.${body}.${b64u(sig)}`;
 }
 
+/** Pull only Google's `error` / `error_description` from a token-endpoint body.
+ *  Never returns the raw body: Google could echo the assertion, and the
+ *  assertion is signed key material that must not appear in logs. */
+export async function oauthErrorDetail(res) {
+  let text = "";
+  try { if (res && typeof res.text === "function") text = String(await res.text() || ""); } catch { text = ""; }
+  if (!text) return "";
+  try {
+    const j = JSON.parse(text);
+    if (!j || typeof j !== "object") return "";
+    const clean = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
+    const err = clean(j.error, 80), desc = clean(j.error_description, 200);
+    return [err, desc].filter(Boolean).join(": ");
+  } catch {
+    return "";
+  }
+}
+
 export async function getAccessToken(fetchFn, sa, nowSec = Math.floor(Date.now() / 1000)) {
   const res = await fetchFn(TOKEN_URL, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: `grant_type=${encodeURIComponent("urn:ietf:params:oauth:grant-type:jwt-bearer")}&assertion=${encodeURIComponent(makeAssertion(sa, nowSec))}`,
   });
-  if (!res.ok) throw new Error(`token request failed: HTTP ${res.status}`);
+  if (!res.ok) {
+    const detail = await oauthErrorDetail(res);
+    throw new Error(detail ? `token request failed: HTTP ${res.status} (${detail})` : `token request failed: HTTP ${res.status}`);
+  }
   const j = await res.json();
   if (!j || !j.access_token) throw new Error("token answer had no access_token");
   return String(j.access_token);
@@ -164,6 +185,9 @@ export async function runSnapshot({ env = {}, fetchFn, store, now = () => new Da
     if (!raw || !String(raw).trim()) { log("roster-snapshot: FIREBASE_SERVICE_ACCOUNT is not set in Netlify — nothing written; the site keeps reading the roster in the browser."); return { ok: false, wrote: false, reason: "no-env" }; }
     const sa = parseServiceAccount(raw);
     if (!sa) { log("roster-snapshot: FIREBASE_SERVICE_ACCOUNT is not a readable service account key (expected the key file's JSON, or that JSON base64-encoded) — nothing written."); return { ok: false, wrote: false, reason: "bad-env" }; }
+    // client_email and project_id are identifiers, not the private key. Logging
+    // them tells us which account signed in when Google refuses the token.
+    log(`roster-snapshot: signing in as ${sa.client_email} (project ${sa.project_id}).`);
     const token = await getAccessToken(fetchFn, sa);
     const { docs, count, pages } = await pullRoster({ fetchFn, token, projectId: sa.project_id });
     let prevCount = 0;

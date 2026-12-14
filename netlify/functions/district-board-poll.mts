@@ -114,7 +114,7 @@ const deps = {
   async upsertVote(v: { seatKey: string; issueKey: string; authorHash: string; choice: string; capSince?: Date; capLimit?: number }) {
     // THE CAPPED WRITE IS ONE STATEMENT: both the insert and the update arm only
     // fire if this author has fewer than capLimit votes on this seat cast or
-    // changed since the month began. False when the cap refused it.
+    // changed since the day began. False when the cap refused it.
     if (v.capSince) {
       const since = v.capSince.toISOString();
       const limit = Math.max(0, Math.floor(Number(v.capLimit) || 1));

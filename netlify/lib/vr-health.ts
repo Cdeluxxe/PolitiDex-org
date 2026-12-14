@@ -55,6 +55,9 @@ export function redactUrl(url: string): string {
 }
 
 const norm = (s: unknown) => String(s ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+// Result words compare without underscores or case: stored "Agreed_to" = live "Agreed to".
+// Used for the parity comparison only; nothing stored is rewritten.
+const normResult = (s: unknown) => norm(String(s ?? "").replace(/_/g, " "));
 const looseText = (s: unknown) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 
 function easternDate(d: Date): string {
@@ -121,7 +124,7 @@ export function compareRollcall(
   if (!stored) return { kind: "rollcall", item, status: "missing_stored", mismatches: [] };
   if (!live) return { kind: "rollcall", item, status: "missing_live", mismatches: [], note: "Congress.gov returned nothing usable for this roll call" };
   const mm: Mismatch[] = [];
-  if (norm(stored.result) !== norm(live.result)) mm.push({ field: "result", stored: stored.result, live: live.result });
+  if (normResult(stored.result) !== normResult(live.result)) mm.push({ field: "result", stored: stored.result, live: live.result });
   if (norm(stored.question) !== norm(live.question)) mm.push({ field: "question", stored: stored.question, live: live.question });
   if (!sameVoteDay(stored.voteDate, live.voteDate)) mm.push({ field: "voteDate", stored: stored.voteDate, live: live.voteDate });
   if (norm(stored.measureNumber) !== norm(live.measure?.number)) mm.push({ field: "measureNumber", stored: stored.measureNumber, live: live.measure?.number ?? null });
@@ -422,4 +425,21 @@ export function lastSuccessfulRuns(input: {
     "vr-ingest-cron": { lastSuccessAt: vrOk, lastRunAt: vrLast && input.vrRun?.at && input.vrRun.at > vrLast ? input.vrRun.at : vrLast || input.vrRun?.at || null },
     "exec-fr-cron": { lastSuccessAt: execOk, lastRunAt: input.execRun?.at || input.execCursor?.ranAt || null, cursor: input.execCursor?.cursor ?? (input.execRun?.cursorAfter as string | undefined) ?? null },
   };
+}
+
+
+/**
+ * Failure onsets with a "resolved" mark: an onset whose job has had a successful
+ * run AFTER the onset was detected, and that is not still failing now, is shown as
+ * resolved (with when) instead of as a live problem. Display only: the stored
+ * failure log is not rewritten.
+ */
+export function markResolvedOnsets(log: any[] | null | undefined, runs: Record<string, { lastSuccessAt?: string | null }> | null | undefined, activeIds: string[] = []) {
+  const active = new Set(activeIds);
+  return (Array.isArray(log) ? log : []).map((f) => {
+    const ok = runs && f && runs[f.job] ? Date.parse(runs[f.job].lastSuccessAt || "") : NaN;
+    const at = Date.parse((f && (f.detectedAt || f.firstDetectedAt)) || "");
+    if (f && Number.isFinite(ok) && Number.isFinite(at) && ok > at && !active.has(f.id)) return { ...f, resolved: true, resolvedAt: runs![f.job].lastSuccessAt };
+    return f;
+  });
 }
