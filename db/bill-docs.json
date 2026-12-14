@@ -24486,6 +24486,92 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8623"
   },
+  "119|H.R. 8646": {
+   "s": "119",
+   "n": "H.R. 8646",
+   "c": "house",
+   "t": "Agriculture, Rural Development, Food and Drug Administration, and Related Agency Appropriations Act, 2027",
+   "m": [
+    {
+     "i": "Affordable Housing & Renters",
+     "k": "housing_support",
+     "l": "Would fund $1.8 billion in rural rental assistance and $48 million in rural housing vouchers; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "Cannabis Reform",
+     "k": "cannabis_reform",
+     "l": "Would bar funds used to block the moving, processing or sale of lawfully grown hemp; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Would bar school meal purchases of poultry and seafood imported from China; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "Farm Bill & Farm Programs",
+     "k": "farm_programs",
+     "l": "Would fund farm loans, crop insurance and USDA farm offices for 2027; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag",
+     "l": "Would fund USDA rural housing, water, business and broadband programs and farm research for 2027; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "Food Safety & FDA Oversight",
+     "k": "food_drug_safety",
+     "l": "Would fund FDA and meat inspection but delay the food traceability rule to July 2028; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "Foreign Farmland Ownership",
+     "k": "foreign_farmland_ownership",
+     "l": "Would put USDA on CFIUS reviews of farmland deals and tell it of risky ones; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "GMO Labeling & Safety Rules",
+     "k": "gmo_rules",
+     "l": "Would require older engineered animals to be sold under a name that says genetically engineered; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "Help Families with Kids",
+     "k": "family_support",
+     "l": "Would fund school meals at $37.9 billion and WIC at $8 billion for 2027; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "Religious Liberty Focus",
+     "k": "religious_liberty",
+     "l": "Would bar federal penalties on people who act on a belief that marriage is one man and one woman; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "SNAP Food Assistance",
+     "k": "snap_benefits",
+     "l": "Would provide $101.2 billion for SNAP in 2027, with $3 billion held in reserve; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "Tobacco & Vaping Rules",
+     "k": "tobacco_nicotine",
+     "l": "Would set aside at least $200 million for FDA enforcement against illegal e-cigarettes and vapes; the House passed it 213-210.",
+     "d": "s"
+    },
+    {
+     "i": "Universal Broadband",
+     "k": "broadband",
+     "l": "Would fund a rural broadband loan and grant pilot and distance learning grants; the House passed it 213-210.",
+     "d": "s"
+    }
+   ]
+  },
   "119|H.R. 8707": {
    "s": "119",
    "n": "H.R. 8707",
