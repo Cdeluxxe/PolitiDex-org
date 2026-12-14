@@ -391,10 +391,8 @@
           (r.number ? 'Open this bill.' : away ? 'Open the official record.' : 'Open the issue file.')) + '">' +
         '<span class="pdxip-num">' + esc(r.number) + '</span>' +
         '<span class="pdxip-ttl">' + esc(r.number ? billTitle(r.number, r.title) : r.title) + '</span>' +
-        // The lane and the roll line share one strip under the loud line, in that
-        // order, so a row is two lines rather than four stacked fragments. Both
-        // used to sit in their own grid cell at fine-print size, which is what made
-        // the whole list read as one block.
+        // The roll line sits on its own strip under the loud line, so a row is two
+        // lines rather than stacked fragments.
         '<span class="pdxip-sub">' +
           '<span class="pdxip-meta">' + esc(rollLine(r)) + '</span>' +
         '</span>' +
@@ -1196,9 +1194,13 @@
       // sit at the bottom-right corner of the card instead of beside it.
       '.pdxip-go{align-self:center;color:#7596c0;}',
       '.pdxip-open>.pdxip-go{grid-column:3;grid-row:1/span 2;}',
-      // Under it, on one wrapping strip: the lane, then the roll line.
+      // Under it, on one wrapping strip: the roll line.
       '.pdxip-sub{grid-column:1/span 2;display:flex;flex-wrap:wrap;align-items:center;gap:0.3rem 0.5rem;',
         'margin-top:0.15rem;}',
+      // The roll line: chamber, date and the Yea-Nay are the facts a reader scans a
+      // list of measures for, so it sits one step above the fine print.
+      '.pdxip-meta{font-family:\'Barlow Condensed\',sans-serif;font-weight:600;font-size:0.84rem;',
+        'letter-spacing:0.015em;line-height:1.3;color:#cfe0f7;}',
       '.pdxip-note{margin:0.6rem 0 0;font-size:0.72rem;line-height:1.5;color:#7596c0;}',
       // The held-back tally sits under a rule so it reads as a note ABOUT the
       // block rather than as another row in it.
