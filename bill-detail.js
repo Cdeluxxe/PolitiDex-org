@@ -1392,19 +1392,19 @@
     }, true);
   }
 
-  // PROVISION WEIGHT (approved Dec 9, 2026): each provision's level and the one-line
-  // reason for it. A bill's weight on a topic is the sum of its provisions there.
-  var PROV_WEIGHT_NAMES = { 0: 'Neutral', 1: 'Minor', 2: 'Standard', 4: 'Major' };
+  // NO WEIGHTS ON PROVISIONS (Dec 13, 2026). Every Supports or Opposes side on a
+  // bill counts the same, so a provision row shows no weight, level or "minor /
+  // major" label. It only says when a row is not scored: struck before passage,
+  // or a tag with no side.
   function provisionWeightLine(p) {
     if (!p) return '';
     if (p.removed) {
       return '<div class="bd-prov-weight" data-bd-prov-weight="removed">Removed before passage · not scored</div>';
     }
-    var lv = (typeof p.weightLevel === 'number') ? p.weightLevel : null;
-    if (lv === null || !PROV_WEIGHT_NAMES.hasOwnProperty(lv)) return '';
-    var head = lv === 0 ? 'Weight: Neutral · tag only, not scored' : 'Weight: ' + PROV_WEIGHT_NAMES[lv] + ' (' + lv + ')';
-    return '<div class="bd-prov-weight" data-bd-prov-weight="' + lv + '">' + esc(head) +
-      (p.weightReason ? ' — ' + esc(p.weightReason) : '') + '</div>';
+    if (p.tagOnly === true || p.weightLevel === 0) {
+      return '<div class="bd-prov-weight" data-bd-prov-weight="tag">Tag only · no side, not scored</div>';
+    }
+    return '';
   }
 
   // Named omnibus provisions (vr_measure_provisions) — one level finer than the

@@ -318,8 +318,11 @@
   // arrow cannot be checked against the document's title, so the row says why.
   function inverted(action, m) { return effDir(action, m) !== m.direction; }
 
-  // Below this weight a mapping is a real link but a narrow one — a single title of a
-  // reconciliation law, a report requirement, a delegated authority.
+  // RETIRED Dec 13, 2026 with bill weights: no topic on a document is printed as
+  // a lesser "narrow" part of it, because every side counts the same. NARROW_AT is
+  // still published so older readers of it keep working; nothing compares a
+  // mapping's weight against it any more.
+  // (History: below this weight a mapping was called a narrow link.)
   //   THIS IS A FACT ABOUT THE MAPPING, SO IT IS WRITTEN AS ONE. It used to print as
   // a chip in the row head, sitting beside the issue name in the same slot a status
   // badge occupies — which is how a true statement about scope became a mark that
@@ -346,7 +349,7 @@
   function issueRowHtml(action, m) {
     var adv = effDir(action, m) === 'advances';
     var dcls = adv ? 'pdxer-dir-adv' : 'pdxer-dir-opp';
-    var narrow = typeof m.weight === 'number' && m.weight <= NARROW_AT;
+    var narrow = false; // bill weights are retired: no row is called a narrow part
     return '<div class="pdxer-issrow">' +
       '<span class="pdxer-iss-ico ' + dcls + '" aria-hidden="true">' + (adv ? '↑' : '↓') + '</span>' +
       '<span class="pdxer-iss-body">' +

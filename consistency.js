@@ -14579,7 +14579,8 @@
       var ax = (m && typeof window._pdxMeasureAxis === 'function') ? window._pdxMeasureAxis(item && item.issues) : null;
       base.axis = ax ? (ax.axisOf(issueKey) || null) : null;
       base.axisSplit = !!(ax && ax.split);
-      base.narrow = !!(m && typeof m.weight === 'number' && m.weight <= narrowAt);
+      // Bill weights are retired (Dec 13, 2026): no mapping is a "narrow link".
+      base.narrow = false;
       // PROCEDURAL, IN WORDS, ON THE ROW. The formal pattern used to discount a
       // procedural act to a quarter of its curator weight before deciding what to
       // call the record; it now counts acts, so a cloture vote and a passage vote
@@ -15892,10 +15893,9 @@
       if (!it || it.issueKey === issueKey) continue;
       var lb = _issueLabel(it.issueKey);
       if (!lb) continue;
-      var how = (typeof it.weight === 'number' && it.weight <= narrowAt) ? 'a narrow link'
-        : 'a supporting link';
-      if (ax && ax.axisOf(it.issueKey) === 'off') how += ', off-axis';
-      out.push(lb + ' (' + how + ' there)');
+      // Every topic on the bill counts the same, so no topic is named as a
+      // "narrow" or "supporting" link. Bill weights are retired (Dec 13, 2026).
+      out.push(lb + ((ax && ax.axisOf(it.issueKey) === 'off') ? ' (off-axis there)' : ''));
     }
     if (!out.length) return '';
     return 'The same measure is also mapped to ' +

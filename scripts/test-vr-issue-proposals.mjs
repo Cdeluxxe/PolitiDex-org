@@ -184,29 +184,28 @@ section("2. curated, reviewed and rejected mappings are never overwritten");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("3. review updates weight + supportMeaning and marks the row reviewed");
+section("3. review sets supportMeaning and marks the row reviewed (no weight, no primary)");
 {
   const repo = memRepo({ measures: [BORDER], votes: { 1: ["alice", "bob"] } });
   await P.proposeForMeasures(repo, [1], { refreshPacks: false });
   const prop = repo.state.mappings.find((r) => r.issueKey === "border_security");
   repo.state.packs.length = 0;
 
-  const bad1 = await P.reviewProposal(repo, prop.id, { supportMeaning: "yea_supports" });
-  eq(bad1.status, 400, "weight is required");
+  // Bill weights are retired (Dec 13, 2026): a review needs no weight.
   const bad2 = await P.reviewProposal(repo, prop.id, { weight: 80 });
   eq(bad2.status, 400, "supportMeaning is required");
   const bad3 = await P.reviewProposal(repo, prop.id, { weight: 101, supportMeaning: "yea_supports" });
-  eq(bad3.status, 400, "weight is capped at 100");
+  eq(bad3.status, 400, "an old client's out-of-range weight is still refused (it is never used)");
   const bad4 = await P.reviewProposal(repo, prop.id, { weight: 80, supportMeaning: "maybe" });
   eq(bad4.status, 400, "supportMeaning outside the vocabulary is refused");
   eq(prop.reviewStatus, "proposed", "invalid reviews leave the row a proposal");
 
   const res = await P.reviewProposal(repo, prop.id, { weight: 80, supportMeaning: "yea_opposes", isPrimary: true, reviewer: "tester" });
   eq(res.status, 200, "valid review succeeds");
-  eq(prop.weight, 80, "weight updated");
+  eq(prop.weight, 100, "the sent weight is ignored: the row counts as one full vote");
   eq(prop.supportMeaning, "yea_opposes", "supportMeaning updated");
   eq(prop.reviewStatus, "reviewed", "row marked reviewed");
-  eq(prop.isPrimary, true, "row marked primary");
+  eq(prop.isPrimary, false, "the retired primary flag is not set by a review");
   eq(prop.reviewedBy, "tester", "reviewer recorded");
   ok(prop.reviewedAt instanceof Date, "review time recorded");
   ok(prop.rationale !== "auto — review", "the 'auto — review' rationale is replaced on review");
@@ -264,7 +263,7 @@ section("4. the review endpoint rejects unauthenticated calls");
   const okRes = await call({ authorization: "Bearer test-token-123" });
   eq(okRes.status, 200, "authenticated review succeeds");
   eq(prop.reviewStatus, "reviewed", "authenticated review marked the row reviewed");
-  eq(prop.weight, 75, "authenticated review set the weight");
+  eq(prop.weight, 100, "authenticated review ignores the sent weight");
   const list = await handler(new Request("https://x.test/api/vr-ingest/proposals?status=reviewed", { headers: { authorization: "Bearer test-token-123" } }));
   eq((await list.json()).count, 1, "the queue lists by status");
   if (prevToken === undefined) delete process.env.VR_INGEST_TOKEN; else process.env.VR_INGEST_TOKEN = prevToken;

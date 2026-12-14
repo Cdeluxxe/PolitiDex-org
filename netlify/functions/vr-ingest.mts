@@ -38,8 +38,9 @@
 //   GET  /proposals                 the review queue
 //        ?status=proposed (default) | reviewed | rejected | curated | all, &limit=1..500
 //   POST /proposals/:id/review      promote a proposal to a normal mapping
-//        body: { issueKey?, weight (0..100), supportMeaning ("yea_supports"|"yea_opposes"),
-//                isPrimary?, rationale?, sourceUrl?, reviewer? }
+//        body: { issueKey?, supportMeaning ("yea_supports"|"yea_opposes"),
+//                rationale?, sourceUrl?, reviewer? }   (weight and isPrimary are retired:
+//                every side counts as one full vote; an old weight is checked, not used)
 //   POST /proposals/:id/reject      turn a proposal down (kept, so it is not re-proposed)
 //        body: { note?, reviewer? }
 //   POST /propose-issues            propose for named measures that have no mapping yet

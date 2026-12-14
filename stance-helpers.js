@@ -487,22 +487,22 @@
       });
       return out;
     }
-    // ── PROVISION WEIGHTS (approved Dec 9, 2026) ─────────────────────────────
-    // A bill's point on an issue is sized by its provisions: the API sends
-    // `provisionPoints` on a mapping = the sum of the bill's live provision levels on
-    // that key and direction (0 neutral · 1 minor · 2 standard · 4 major; removed
-    // rows add nothing; no per-bill cap — netlify/lib/vr-provision-weights.ts). A
-    // mapping with no leveled provision counts at the standard default. The factor
-    // is points ÷ default, so a record with no leveled provisions scores exactly as
-    // before. It sizes the bill; it never picks the bill's side, and the curated
-    // `weight` is still not read.
-    var _PROVISION_DEFAULT_POINTS = 2;
+    // ── ONE PER SCORED PROVISION, NO WEIGHTS (Dec 13, 2026) ──────────────────
+    // Bill weights are retired. Nothing here reads a mapping's `weight` or its
+    // `isPrimary` flag, and provision levels are not multipliers. The API sends
+    // `provisionPoints` on a mapping = the NUMBER of the bill's scored provisions
+    // on that key and direction (each counts exactly 1; removed and old level-0
+    // tag-only rows count 0 — netlify/lib/vr-provision-weights-core.mjs). A bill
+    // whose 3 sections hit a topic counts 3 there; a bill with no scored provision
+    // on that side counts 1, one full vote. It sizes the bill by how many of its
+    // sections touch the topic; it never picks the bill's side.
+    var _PROVISION_DEFAULT_POINTS = 1;
     function _provisionFactor(mapping) {
       var p = mapping ? Number(mapping.provisionPoints) : NaN;
       return (isFinite(p) && p > 0) ? p / _PROVISION_DEFAULT_POINTS : 1;
     }
     // One factor per bill: the bill's own mapping (not an amendment's) when a vote on
-    // the bill itself is in the group, else the largest factor in the group.
+    // the bill itself is in the group, else the largest count in the group.
     function _billFactor(rows) {
       var own = null, max = 0, i;
       for (i = 0; i < rows.length; i++) {
@@ -807,8 +807,8 @@
         var verdict = _stanceVoteVerdict(stance, eff);
         // Every mapping is one unit; the curated `weight` is not read (see
         // EVERY CURATED MAPPING IS EQUAL). Only the vote's kind discounts it.
-        // PROVISION WEIGHTS: the bill's share is sized by its provision factor
-        // (1 when no provision is leveled), so a heavy omnibus counts for more.
+        // ONE PER SCORED PROVISION: the bill's share is sized by how many of its
+        // scored sections hit this topic (1 when none are listed). No weights.
         var w = _MAPPING_UNIT;
         var share = (pt ? pt.p : 1) * (pt ? pt.x : _provisionFactor(mapping));
         w = w * share * (pt ? pt.f : 1);
@@ -1410,8 +1410,8 @@
         issueKey: issueKey || null,
         token: 'record_none', lead: null, characterised: false, counted: false,
         judged: 0, advances: 0, opposes: 0,
-        // Provision-weighted twins of advances/opposes (see PROVISION WEIGHTS). Equal
-        // to the counts when no provision on the record is leveled.
+        // Provision-count twins of advances/opposes (see ONE PER SCORED PROVISION).
+        // Equal to the counts when no bill lists scored provisions.
         advancePoints: 0, opposePoints: 0,
         advanceScore: 0, opposeScore: 0, onAxis: 0, total: 0, procedural: 0,
         // ── THE ACTS THAT TOOK NO SIDE ────────────────────────────────────────
@@ -1659,10 +1659,10 @@
       // connected to the issue only incidentally). Those are about what the record is
       // about, not about how much of it there is, and counting instead of weighing is
       // not licence to lower either.
-      // PROVISION WEIGHTS do not enter this test. The chip's sentence prints act
+      // Provision counts do not enter this test. The chip's sentence prints act
       // counts ("5 advanced · 1 against"), so its side is read from those counts;
-      // advancePoints / opposePoints ride along as a disclosure. The weighted read
-      // lives in _issueRecordSummary (the Word vs Action share).
+      // advancePoints / opposePoints ride along as a disclosure. The provision-count
+      // read lives in _issueRecordSummary (the Word vs Action share).
       var tw = out.advances + out.opposes; // === out.judged, named for the ratio below
       var uniform = (out.advances === 0 || out.opposes === 0);
       var dominant = tw > 0 &&
@@ -2571,7 +2571,6 @@
         return {
           issueKey: m.issueKey,
           label: labelFn(m.issueKey),
-          weight: (typeof m.weight === 'number') ? m.weight : 100,
           axis: ax.axisOf(m.issueKey),
           supportMeaning: m.supportMeaning || 'yea_supports',
           rationale: m.rationale || '',
@@ -2582,7 +2581,8 @@
           verdict: _stanceVoteVerdict(stance, eff) // 'no_stance' when stance is falsy
         };
       });
-      comps.sort(function (a, b) { return b.weight - a.weight; });
+      // No sort by weight: every topic on the bill counts the same, so the list
+      // keeps the order the record lists them in.
       return { isOmnibus: comps.length >= 2, count: comps.length, components: comps };
     }
     window._measureComponentBreakdown = _measureComponentBreakdown;
@@ -2872,12 +2872,13 @@
     // One mapping, one question: did this issue ride inside this instrument?
     // "Not on the bill's axis" replaced "not the primary" here: a mapping inside
     // the dominant category was what the bill was about, so it is no stowaway.
+    //   RETIRED Dec 13, 2026 with bill weights. The only thing that made a mapping
+    // a "slice" was its curated weight (<= _RD_NARROW_AT), and no part of a bill is
+    // a lesser part any more: a vote on a bill is a vote on everything in it. So no
+    // mapping is classed as a provision-borne stowaway, and every vehicle/stowaway
+    // read below reports none. Kept as a function so callers keep working.
     function _rdIsProvision(item, mapping) {
-      if (!item || !mapping) return false;
-      if (!item.issues || item.issues.length < 2) return false;   // no vehicle
-      if (_pdxMeasureAxis(item.issues).onAxis(mapping.issueKey)) return false; // it WAS the bill
-      var w = (typeof mapping.weight === 'number') ? mapping.weight : 100;
-      return w <= _RD_NARROW_AT;                                  // …and it is a slice
+      return false;
     }
     window._rdIsProvision = _rdIsProvision;
 
