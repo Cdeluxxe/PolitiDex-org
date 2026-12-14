@@ -46,6 +46,7 @@ import {
 } from "../lib/share-target.ts";
 import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones.ts";
+import { NO_RECORDED_VOTE_LINE, NO_RECORDED_VOTE_WHY, noRecordedVoteNotes } from "../lib/bill-no-recorded-vote.ts";
 import { topicLinesFrom, uniqueTopicItems } from "../lib/bill-topic-line.ts";
 
 // /b/ addresses the snapshot does not hold are also looked up among the bill
@@ -622,6 +623,17 @@ function groupLis(g: { head: { date: string; stage: string; text: string }; rest
     `<li class="pdx-bill-hx-li"><details class="pdx-bill-hx" data-pdx-bill-hx><summary>${more}</summary>` +
     `<ol class="pdx-bill-hx-list">${g.rest.map(billStepLi).join("")}</ol></details></li>`;
 }
+// A neutral note when the record shows a chamber passed the measure by unanimous
+// consent or voice vote: no names are recorded, so nothing is credited to any member.
+function billNoRecordedVoteBlock(d: BillDoc): string {
+  const notes = noRecordedVoteNotes(d.history);
+  if (!notes.length) return "";
+  return `<div class="pdx-bill-norec" data-pdx-bill-norec>` +
+    notes.map((n) =>
+      `<p data-pdx-bill-norec-row data-chamber="${n.chamber}" data-kind="${n.kind}"><span class="pdx-bill-k">${n.chamber === "house" ? "House" : "Senate"}</span> ${text(NO_RECORDED_VOTE_LINE[n.kind])}</p>`
+    ).join("") +
+    `<p class="pdx-bill-norec-why">${text(NO_RECORDED_VOTE_WHY)}</p></div>`;
+}
 function billHistoryBlock(d: BillDoc): string {
   if (!d.history.length) return "";
   const host = d.recordUrl ? new URL(d.recordUrl).hostname.replace(/^www\./, "") : "";
@@ -639,6 +651,7 @@ function billHistoryBlock(d: BillDoc): string {
     ? `<ol class="pdx-bill-hx-main" data-pdx-bill-hx-early>${earlier.map(groupLis).join("")}</ol>`
     : "";
   return `<section class="pdx-bill-history" data-pdx-bill-history><h2>History · from the official record</h2>` +
+    billNoRecordedVoteBlock(d) +
     earlyOl +
     `<ol class="pdx-bill-hx-main">${visible.map(groupLis).join("")}</ol>` +
     (more ? `<details class="pdx-bill-hx-all" data-pdx-bill-hx-full data-pdx-bill-hx-all><summary>Show full timeline (${d.history.length} actions)</summary></details>` : "") +
