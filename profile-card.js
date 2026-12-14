@@ -132,6 +132,13 @@
   function voteCoverage(pid) {
     try {
       if (typeof window._pdxRecordMappedCounts !== 'function') return null;
+      // Printed coverage only. When the record runs past the one page a profile
+      // loads, the whole record's figures ride in the API summary and
+      // _pdxRecordMappedDisplayCounts prints those; otherwise it is the loaded
+      // count. _pdxRecordMappedCounts itself, and everything that scores, is unchanged.
+      if (typeof window._pdxRecordMappedDisplayCounts === 'function') {
+        return window._pdxRecordMappedDisplayCounts(pid) || null;
+      }
       return window._pdxRecordMappedCounts(pid) || null;
     } catch (e) { return null; }
   }

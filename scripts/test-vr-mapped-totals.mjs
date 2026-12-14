@@ -154,10 +154,10 @@ section('4. Display only: the scoring feed does not move');
   ok(/_pdxRecordMappedCounts\(pid\)/.test(dir) && /memberRecordCount: counts \? counts\.votes : null/.test(dir), '_pdxRecordDirection still feeds memberRecordCount from _pdxRecordMappedCounts');
   ok(/_pdxRecordMappedCounts\(pid\)/.test(views) && /memberRecordCount: counts \? counts\.votes : null/.test(views), '_pdxRecordViews still feeds memberRecordCount from _pdxRecordMappedCounts');
   ok(!/DisplayCounts/.test(dir + views), 'neither scoring feed reads the display counts');
-  // Only the three printed lines (and the definition) mention the display function.
+  // Only the four printed lines (and the definition) mention the display function.
   const users = fs.readdirSync(ROOT).filter((f) => f.endsWith('.js') && f !== 'sw.js')
     .filter((f) => read(f).includes('_pdxRecordMappedDisplayCounts')).sort();
-  eq(users, ['consistency.js', 'voting-record.js', 'word-action.js'], 'only the three printing files read the display counts');
+  eq(users, ['consistency.js', 'profile-card.js', 'voting-record.js', 'word-action.js'], 'only the four printing files read the display counts');
 }
 
 // ═════════════════════════════════════════════════════════════════
@@ -172,7 +172,30 @@ section('5. The wiring');
   ok(/navPillCount[\s\S]*?_pdxRecordMappedDisplayCounts/.test(VR_SRC), 'the Votes pill reads the display counts');
   ok(/_pdxRecordMappedDisplayCounts\(pid\)/.test(read('consistency.js')), 'the Official Record line reads the display counts');
   ok(/_pdxRecordMappedDisplayCounts/.test(read('word-action.js')), 'the letterhead depth line reads the display counts');
+  ok(/function voteCoverage[\s\S]*?_pdxRecordMappedDisplayCounts\(pid\)[\s\S]*?\n  \}/.test(read('profile-card.js')), 'the profile card coverage line reads the display counts');
 }
 
+// ═════════════════════════════════════════════════════════════════
+section('6. The profile card\'s coverage line');
+{
+  const card = /  function voteCoverage\(pid\) \{[\s\S]*?\n  \}/.exec(read('profile-card.js'))[0];
+  function cardWin(page, totals) {
+    const win = browser();
+    if (page) win.PDXVotingRecord.noteMember('fx', page);
+    if (totals) win.PDXVotingRecord._noteTotals('fx', true, { hasMore: true, summary: totals }, false);
+    const ctx = vm.createContext({ window: win });
+    vm.runInContext(card + '\nthis.voteCoverage = voteCoverage;', ctx);
+    return { win, ctx };
+  }
+  const srv = fullRecordCounts(items);
+  const a = cardWin(items.slice(0, 100), null);
+  const before = JSON.stringify(a.win._pdxRecordMappedCounts('fx'));
+  eq(a.ctx.voteCoverage('fx').votes, a.win._pdxRecordMappedCounts('fx').votes, 'no totals (record fits one page, or old payload): the loaded count, as before');
+  const b = cardWin(items.slice(0, 100), srv);
+  eq([b.ctx.voteCoverage('fx').votes, b.ctx.voteCoverage('fx').issues], [srv.mappedVotes, srv.mappedIssues], 'past one page: the card prints the whole record');
+  eq(JSON.stringify(b.win._pdxRecordMappedCounts('fx')), before, '_pdxRecordMappedCounts (the scoring feed) is unchanged by it');
+  const c = cardWin(null, null);
+  ok(c.ctx.voteCoverage('fx') === null, 'record not landed: still null');
+}
 console.log('\n   ' + passed + ' passed, ' + failures.length + ' failed');
 if (failures.length) { failures.forEach((f) => console.log('   ✗ ' + f)); process.exit(1); }
