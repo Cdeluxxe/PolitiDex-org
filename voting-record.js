@@ -387,6 +387,7 @@
           // the session copy below, which are the two paths a cold profile open
           // actually takes. It is what a pack is later measured against.
           PDXVotingRecord._noteLiveGen(id, data);
+          PDXVotingRecord._noteTotals(id, qs === PDXVotingRecord._ssBaselineQs, data, false);
           // Keep the profile's first page for back/forward. Skipped when this
           // page CAME from the session copy, so a reader bouncing between two
           // files cannot keep renewing one entry past its five minutes.
@@ -500,6 +501,7 @@
     clearCache: function () {
       this._cache.clear(); this._compareCache.clear(); this._packCache.clear(); this._issueRecCache.clear();
       this._records = {};
+      this._totals = {};
       this._repeats = {};
       // Including the live-read claims: dropping the answers has to drop the
       // reservations, or the pack could never seed an offline open again.
@@ -607,6 +609,29 @@
       return true;
     },
     memberRecords: function (id) { return this._records[canonPid(id)] || null; },
+    // ── THE WHOLE RECORD'S COUNTS, FOR DISPLAY LINES ONLY ─────────────────────
+    // The profile loads one page of 100, so the counts below the page size are
+    // right and the counts past it are the newest page only. The API's summary
+    // carries the whole record's mappedVotes / mappedIssues / keptRecords (counted
+    // by netlify/lib/vr-mapped-counts.mjs with this file's own repeat-vote and
+    // replaced-committee-vote rules). They are kept here, per member, ONLY when the
+    // baseline read says the record runs past one page, and they are read ONLY by
+    // _pdxRecordMappedDisplayCounts, which only the printed lines call.
+    // NOTHING THAT SCORES READS THIS. _pdxRecordMappedCounts is unchanged and still
+    // feeds memberRecordCount (the coverage floor) and every verdict.
+    _totals: {},
+    _noteTotals: function (id, isBaseline, data, fromPack) {
+      try {
+        if (!isBaseline || !data || data.hasMore !== true || !data.summary) return;
+        var s = data.summary;
+        if (typeof s.mappedVotes !== 'number' || typeof s.mappedIssues !== 'number' ||
+            typeof s.keptRecords !== 'number') return;
+        var key = canonPid(id);
+        if (fromPack && this._totals[key] && !this._totals[key].fromPack) return; // live wins
+        this._totals[key] = { mappedVotes: s.mappedVotes, mappedIssues: s.mappedIssues,
+          keptRecords: s.keptRecords, fromPack: !!fromPack };
+      } catch (e) {}
+    },
     // The repeat votes held out of memberRecords() (see ONE POSITION PER TEXT):
     // real votes, listed in the History section and never scored a second time.
     memberRepeats: function (id) { return this._repeats[canonPid(id)] || []; },
@@ -768,6 +793,7 @@
           // which response arrives first, so the question has to be asked late.
           // The generation travels with the seed so _records knows what it holds.
           var gen = self._payloadGen(data);
+          self._noteTotals(id, true, data, true);
           if (data && Array.isArray(data.items) && self._packMaySeed(id, gen)) {
             self.noteMember(id, data.items, gen);
           }
@@ -2069,7 +2095,9 @@
   function navPillCount(count, pid) {
     try {
       if (pid && typeof window._pdxRecordMappedCounts === 'function') {
-        var mc = window._pdxRecordMappedCounts(pid);
+        // The printed figure: the whole record's count when it runs past one page.
+        var mc = (typeof window._pdxRecordMappedDisplayCounts === 'function')
+          ? window._pdxRecordMappedDisplayCounts(pid) : window._pdxRecordMappedCounts(pid);
         if (mc && mc.total > 0) return mc.total;
       }
     } catch (e) {}
@@ -3191,6 +3219,24 @@
       votes: votes, issues: keys.length, total: recs.length, issueKeys: keys,
       supersededActs: supersededActs
     };
+  };
+
+  // The same counts, for PRINTING. When the baseline read said the record runs past
+  // one page and carried the whole record's totals, those replace votes / issues /
+  // total (never lower than what is held). Otherwise this IS _pdxRecordMappedCounts.
+  // Used by the Official Record entry line, the letterhead depth line and the Votes
+  // pill. It is never an input to a verdict, a floor or a score: those keep reading
+  // _pdxRecordMappedCounts, whose result this does not alter.
+  window._pdxRecordMappedDisplayCounts = function (pid) {
+    var c = window._pdxRecordMappedCounts(pid);
+    if (!c) return null;
+    var t = PDXVotingRecord._totals[canonPid(pid)];
+    if (!t) return c;
+    return Object.assign({}, c, {
+      votes: Math.max(c.votes, t.mappedVotes),
+      issues: Math.max(c.issues, t.mappedIssues),
+      total: Math.max(c.total, t.keptRecords)
+    });
   };
 
   // Instrument identity for the count above — deliberately the same shape as
