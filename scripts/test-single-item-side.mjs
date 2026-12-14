@@ -144,11 +144,9 @@ const [K, K2] = SILENT;
 const POLELESS = Object.keys(NO_POLE).filter((k) => (probe.ISSUE_MAP || {})[k])[0];
 must(!!POLELESS, "the taxonomy no longer publishes a poleless issue to test the wall with");
 
-// `o.incidental` — the measure brushed the issue rather than being about it.
-//                 Counted, not flagged: the measure also carries two mappings in
-//                 one OTHER core category, which makes that its main category
-//                 and leaves `key` off-axis BY CATEGORY (_pdxMeasureAxis). The
-//                 weight stays 100, so it is no narrow provision either.
+// `o.incidental` — the measure also carries two mappings in one OTHER core category.
+//                 Every topic side counts the same, so this is a vote like any
+//                 other on `key`: no weight, no main-category, no package label.
 // `o.present`   — on the record, no side resolvable from it.
 const CAT = (k) => {
   const c = probe.coreIssueForKey && probe.coreIssueForKey(k);
@@ -170,9 +168,9 @@ const vote = (n, key, position, o) => ({
   date: "2025-0" + ((n % 9) + 1) + "-09", action: "On Passage",
   position: (o && o.present) ? "Present" : position,
   isProcedural: false, title: "Measure " + n,
-  issues: [{ issueKey: key, weight: 100, supportMeaning: "yea_supports" }].concat(
+  issues: [{ issueKey: key, supportMeaning: "yea_supports" }].concat(
     (o && o.incidental)
-      ? offAxisCompanions(key).map((k) => ({ issueKey: k, weight: 100, supportMeaning: "yea_supports" }))
+      ? offAxisCompanions(key).map((k) => ({ issueKey: k, supportMeaning: "yea_supports" }))
       : []),
   source: { url: "https://www.congress.gov/roll-call-vote/" + (7000 + n), label: "Congress.gov" },
 });
@@ -283,66 +281,42 @@ section("3 · the walls — depth was lowered, and meaning moved once, on purpos
     eq(w._calcAlignmentScore(A_PID, { mode: "record" }), null,
       "…and it must not make the axis live");
   }
-  // (b) One item that only brushed the issue — and this wall MOVED, in August
-  //     2026, deliberately. Withholding the side because the vehicle was an
-  //     omnibus is how a rider that became law printed a blank row: the menu hides
-  //     policy inside packages, and a display lane that refuses to read anything
-  //     but a PRIMARY reproduces the hiding. A judged act that went one way is a
-  //     judged act that went one way, so the side is published.
-  //
-  //     What the wall became is a CEILING, and the ceiling is what is pinned here:
-  //     the side is stated thin, the row says out loud that its vote reached the
-  //     issue sideways, nothing promotes past thin, and the compare axis may carry
-  //     it only at the confidence a thin record earns — which is the same ladder
-  //     section 4 pins for a primary-mapped single item, not one coined for riders.
-  //     Direction Match is untouched: it still needs a stated position and a
-  //     PRIMARY pair, and no percentage on it moves.
-  //
-  //     THE WALL MOVED A SECOND TIME, on the same reasoning, and this fixture is
-  //     where the second move is visible: the pattern engine used to refuse to
-  //     CHARACTERISE a package-borne act even while the display lane published its
-  //     side, so a rider's row read one way on the profile and nothing at all in
-  //     the engine. That was the last place a PRIMARY count decided whether an act
-  //     could be read, and it is gone. The engine now characterises this act too —
-  //     at thin, which is all one vote can ever be — and the disclosure of how the
-  //     vote arrived travels beside the finding instead of standing in for it.
+  // (b) One item on a measure that also touches other topics. Since Dec 14, 2026
+  //     there is no "brushed it" or "package-borne" reading at all: a vote on a bill
+  //     is a vote on everything in it, and every topic side counts as one full vote.
+  //     So the side is stated at thin like any single item, and NOTHING about how
+  //     the vote arrived is printed beside it: no vehicle line, no "mainly about
+  //     something else" note, no package flag. Nothing promotes past thin, and the
+  //     compare axis carries it at the confidence a thin record earns.
   {
     const inc = vote(3, K, "yea", { incidental: true });
-    eq(probe._pdxMeasureAxis(inc.issues).axisOf(K), "off", "fixture: the incidental measure files K off-axis");
+    eq(typeof probe._pdxMeasureAxis, "undefined", "the retired axis helper is back");
     const w = stage({ a: [inc].concat(runOf(11, K2, "yea", 20)) });
     const row = (w.PDXConsistency.issueRows(A_PID) || []).filter((r) => r && r.key === K)[0];
-    must(!!row, "the incidental single item has no row on the profile at all");
+    must(!!row, "the multi-topic single item has no row on the profile at all");
     const x = fpiRow(w, A_PID, K);
-    must(!!x, "the incidental single item fell out of the index entirely");
-    eq(x.directional, true, "a package-borne vote was refused the side it took");
+    must(!!x, "the multi-topic single item fell out of the index entirely");
+    eq(x.directional, true, "a multi-topic vote was refused the side it took");
     eq(x.tier, "thin", "…or was stated at something other than thin");
     eq(x.tone, "support", "…or lost which way it went");
     eq(x.why, null, "…or is still carrying a refusal reason under a published side");
-    // AND THE DIVISION OF LABOUR BETWEEN THE TWO DISCLOSURES, which this fixture
-    // happens to be the clean case for: the measure here is a standalone bill that
-    // touched K as a secondary subject, so _recordVehicleStats correctly declines to
-    // call it a package — `only` is false and the 🚂 line is empty. The row is still
-    // owed an explanation of how the vote reached the issue, and the note is what
-    // owes it. That is the whole reason the note is composed from the on-axis count
-    // rather than from the vehicle detector.
-    ok(x.vehicle && x.vehicle.only === false,
-      "the vehicle detector called a standalone bill a package");
+    eq(x.vehicle, undefined, "a vehicle read is back on the row");
     const d = w.PDXConsistency.recordPattern.display(row) || {};
-    eq(d.tier, "thin", "the display slot states the package-borne side above thin");
-    eq(d.packageOnly, true, "…or does not flag the row as package-borne");
-    has(d.note, "mainly about something else", "…or does not disclose how the vote arrived");
-    // The ceiling. Characterising a rider is not promoting one: thin is where a
+    eq(d.tier, "thin", "the display slot states the side above thin");
+    eq(d.packageOnly, undefined, "a package-borne flag is back on the display slot");
+    ok(!/mainly about something else/.test(String(d.note || "")), "a package disclosure is back on the display slot");
+    // The ceiling. Characterising one act is not promoting it: thin is where a
     // single act stops, on this lane as on every other.
     const pt = w.PDXConsistency.recordPattern.tier(row);
     must(!!pt, "the pattern engine returned nothing at all for a judged act");
-    eq(pt.tier, "thin", "the pattern engine refused to characterise a package-borne act");
-    eq(pt.packageOnly, true, "…or dropped the disclosure of how the vote arrived");
-    has(pt.note, "mainly about something else", "…or dropped the sentence that says it");
+    eq(pt.tier, "thin", "the pattern engine refused to characterise the act");
+    eq(pt.packageOnly, undefined, "a package-borne flag is back on the pattern tier");
+    ok(!/mainly about something else/.test(String(pt.note || "")), "a package disclosure is back on the pattern tier");
     ok(!/Strongly|Mostly/.test(String(pt.label || "")),
-      "…or promoted one package-borne vote into a career pattern");
+      "…or promoted one vote into a career pattern");
     const bd = w._calcAlignmentBreakdown(A_PID, { mode: "record" });
     const ax = ((bd && bd.issues) || []).filter((r) => r.key === K)[0];
-    must(!!ax, "the package-borne row is not a live axis in the breakdown");
+    must(!!ax, "the single item is not a live axis in the breakdown");
     eq(ax.pattern && ax.pattern.tier, "thin", "the compare axis carries it above the thin tier");
     eq(ax.pattern && ax.pattern.conf, w._PDX_ALIGN_PAT_CONF.thin,
       "…or at a confidence a thin record has not earned");
