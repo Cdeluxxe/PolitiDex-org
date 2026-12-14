@@ -30,7 +30,7 @@ ok(/^\d{4}-\d{2}-\d{2}$/.test(types.FOCUS_LIST_SOURCES_CHECKED), "check date rec
 for (const s of FS) {
   const h = new URL(s.url).hostname;
   ok(/^https:\/\//.test(s.url), `${s.url}: https`);
-  ok(focus.has(s.politician_id) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH5) && types.FOCUS_LIST_SOURCES_BATCH5.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH6) && types.FOCUS_LIST_SOURCES_BATCH6.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH7) && types.FOCUS_LIST_SOURCES_BATCH7.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH8) && types.FOCUS_LIST_SOURCES_BATCH8.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH9) && types.FOCUS_LIST_SOURCES_BATCH9.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_SKIPLIST1) && types.FOCUS_LIST_SOURCES_SKIPLIST1.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_SKIPLIST2) && types.FOCUS_LIST_SOURCES_SKIPLIST2.includes(s), `${s.politician_id}: on the focus list (batch 5 to 9 rows are roster-only, see sections 1h, 1i, 1j, 1m and 1n)`);
+  ok(focus.has(s.politician_id) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH5) && types.FOCUS_LIST_SOURCES_BATCH5.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH6) && types.FOCUS_LIST_SOURCES_BATCH6.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH7) && types.FOCUS_LIST_SOURCES_BATCH7.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH8) && types.FOCUS_LIST_SOURCES_BATCH8.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH9) && types.FOCUS_LIST_SOURCES_BATCH9.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_BATCH10) && types.FOCUS_LIST_SOURCES_BATCH10.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_SKIPLIST1) && types.FOCUS_LIST_SOURCES_SKIPLIST1.includes(s) || Array.isArray(types.FOCUS_LIST_SOURCES_SKIPLIST2) && types.FOCUS_LIST_SOURCES_SKIPLIST2.includes(s), `${s.politician_id}: on the focus list (batch 5 to 10 rows are roster-only, see sections 1h, 1i, 1j, 1m, 1n and 1o)`);
   ok(typeof s.found_on === "string" && s.found_on.length > 0, `${s.url}: found_on recorded`);
   ok(!BAD_HOST.test(h), `${s.url}: not a news or social host`);
   if (s.source_class !== "youtube") ok(locker.isCampaignOrOfficial(s.source_type, s.url), `${s.url}: counts as a campaign or official page`);
@@ -301,6 +301,35 @@ for (const s of B9) {
 ok(B9.filter((s) => B9_WY.includes(s.politician_id)).every((s) => ["edu.wyoming.gov", "www.kristiracines.com"].includes(new URL(s.url).hostname)), "the two Wyoming officials use only their agency and own campaign hosts");
 ok(["aaron_bean", "jennifer_kiggans", "robin_kelly", "troy_carter", "sheri_biggs", "nikema_williams", "mary_miller", "craig_goldman"].every((pid) => !B9.some((s) => s.politician_id === pid)), "resolver test example and same-surname wrong-member sites are not used");
 ok(!B9.some((s) => FS.filter((x) => x !== s).some((x) => x.url === s.url)), "no batch 9 page is listed twice");
+
+console.log("── 1o. 2026-12-14 batch 10: 19 more House members (press releases) with zero cards");
+const B10 = types.FOCUS_LIST_SOURCES_BATCH10;
+const B10_HOST = {"addison_mcdowell":"mcdowell.house.gov","ben_cline":"cline.house.gov","april_mcclain_delaney":"mcclaindelaney.house.gov","craig_goldman":"craiggoldman.house.gov","mary_miller":"marymiller.house.gov","nathaniel_moran":"moran.house.gov","norma_torres":"torres.house.gov","pat_fallon":"fallon.house.gov","randy_weber":"weber.house.gov","robert_menendez":"menendez.house.gov","robin_kelly":"robinkelly.house.gov","russell_fry":"fry.house.gov","sheri_biggs":"sheribiggs.house.gov","timothy_kennedy":"kennedy.house.gov","troy_balderson":"balderson.house.gov","troy_carter":"troycarter.house.gov","william_keating":"keating.house.gov","william_timmons":"timmons.house.gov","nikema_williams":"nikemawilliams.house.gov"};
+const B10_PIDS = Object.keys(B10_HOST);
+ok(Array.isArray(B10) && B10.length === 81, "batch 10 list exists with 81 rows (" + (B10 || []).length + ")");
+ok(B10.every((s) => FS.includes(s)), "every batch 10 row is merged into FOCUS_LIST_SOURCES");
+ok(types.FOCUS_LIST_SOURCES_BATCH10_CHECKED === "2026-12-14", "batch 10 check date recorded");
+ok(B10_PIDS.length === 19 && B10.every((s) => B10_PIDS.includes(s.politician_id)) && B10_PIDS.every((pid) => B10.some((s) => s.politician_id === pid)), "batch 10 lists exactly the 19 people it names");
+const OTHER_BATCHES_10 = ["FOCUS_LIST_SOURCES_BATCH5", "FOCUS_LIST_SOURCES_BATCH6", "FOCUS_LIST_SOURCES_BATCH7", "FOCUS_LIST_SOURCES_BATCH8", "FOCUS_LIST_SOURCES_BATCH9", "FOCUS_LIST_SOURCES_SKIPLIST1", "FOCUS_LIST_SOURCES_SKIPLIST2"];
+ok(!B10_PIDS.some((pid) => OTHER_BATCHES_10.some((k) => (types[k] || []).some((s) => s.politician_id === pid))), "no one in batch 10 is also in an earlier batch or skip list");
+for (const pid of B10_PIDS) {
+  const rows = B10.filter((s) => s.politician_id === pid);
+  ok(rows.length >= 3 && rows.length <= 6, pid + ": 3 to 6 pages (" + rows.length + ")");
+  ok(rows.every((s) => new URL(s.url).hostname === B10_HOST[pid]), pid + ": every page is on the person's own official host");
+  ok(core.ROSTER.some((r) => r.politician_id === pid), pid + ": is on the roster, so the pages attach to a row");
+  ok(!FS.some((s) => s.politician_id === pid && !B10.includes(s)), pid + ": had no other focus-list rows");
+}
+for (const s of B10) {
+  const u = new URL(s.url);
+  ok(u.protocol === "https:" && !u.hash && (!u.search || /^\/news\/documentsingle\.aspx$/i.test(u.pathname) && /^\?DocumentID=\d+$/.test(u.search)), s.url + ": clean https url (only a House DocumentID query is allowed)");
+  ok(!s.box_blocked && !s.source_class, s.url + ": plain page row");
+  ok(/\.house\.gov$/.test(u.hostname), s.url + ": is on a house.gov site");
+  ok(s.source_type === "official House press release", s.url + ": labelled as an official House press release");
+  ok(/^\/(media-center\/press-releases|media\/press-releases|news\/press-releases|press-releases|news\/documentsingle\.aspx)/i.test(u.pathname) || u.hostname === "nikemawilliams.house.gov" && /^\/posts\/[a-z0-9-]+$/.test(u.pathname), s.url + ": is a press release path on the member's own house.gov site (Nikema Williams' site posts them under /posts/)");
+  ok(s.found_on === "https://" + u.hostname + "/", s.url + ": found_on is the site's home page");
+}
+ok(["aaron_bean", "jennifer_kiggans", "brian_jack"].every((pid) => !B10.some((s) => s.politician_id === pid)), "resolver test example and members who did not pass the vetting are not used");
+ok(!B10.some((s) => FS.filter((x) => x !== s).some((x) => x.url === s.url)), "no batch 10 page is listed twice");
 
 console.log("── 1i. 2026-12-13 batch 6: 25 more sitting House members with zero cards, official house.gov pages");
 const B6 = types.FOCUS_LIST_SOURCES_BATCH6;
