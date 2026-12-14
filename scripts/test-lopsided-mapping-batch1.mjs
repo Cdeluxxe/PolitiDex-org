@@ -65,6 +65,13 @@ assert.ok(lines[0].includes("414-4") && lines[1].includes("415-0") && lines[2].i
 assert.ok(!/\b(?:DELETE|UPDATE)\b/.test(body) && !/vr_positions|vr_rollcalls|vr_member_votes|dd_issue_keys|CREATE TABLE|ALTER TABLE/i.test(body), "only adds mapping rows; no votes, no new keys");
 assert.ok(!/INSERT INTO vr_measures\b/.test(body), "no measure is created");
 assert.ok(!/\bequity\b|bipartisan|Utah-first|Republican|Democrat/i.test(sql), "copy rules");
+// Colt asked (Dec 13, 2026) for H.R. 915 and H.R. 7401 on econ_smallbiz and H.Amdt. 85 on lgbtq_rights. H.R. 915 and H.Amdt. 85 are rows above.
+// H.R. 7401 is NOT put on econ_smallbiz: its text sets a conflict-of-interest certificate for SBA staff, and the committee memo calls it an SBA
+// conflict-of-interest rule, so it is a close call and sits on gov_transparency only.
+const b7401 = blocks.find((b) => b.includes("number = 'H.R. 7401'"));
+assert.ok(!/'econ_smallbiz'/.test(b7401), "H.R. 7401 has no econ_smallbiz row");
+assert.ok(blocks.find((b) => b.includes("number = 'H.R. 915'")).includes("'econ_smallbiz'"), "H.R. 915 is on econ_smallbiz");
+assert.ok(blocks.find((b) => b.includes("number = 'H.Amdt. 85'")).includes("'lgbtq_rights', 100, true, 'yea_opposes'"), "H.Amdt. 85 is on lgbtq_rights, a yea opposes");
 // Left out on purpose: rule resolutions, vehicles with no vote of their own, no-side bills, namings.
 for (const skipped of ["H.R. 1118", "H.R. 5362", "H.R. 3106", "H.Amdt. 244", "H.Amdt. 245", "H.Amdt. 259", "H.Res. 1398", "H.Res. 1423", "H.Res. 1438", "H.R. 3944", "H.R. 4665", "S. 2403"]) {
   assert.ok(!body.includes("number = '" + skipped + "'"), skipped + " is not mapped here");
