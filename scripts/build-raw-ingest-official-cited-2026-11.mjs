@@ -34,7 +34,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { identityOf, recognizeOfficial, bioguideOf, normUrl } from "../netlify/lib/raw-ingest-resolve.mjs";
+import { identityOf, withServedSenate, recognizeOfficial, bioguideOf, normUrl } from "../netlify/lib/raw-ingest-resolve.mjs";
 import { hasRulesFor } from "../netlify/lib/stance-score-core.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -42,7 +42,9 @@ const OUT = path.join(root, "db/raw-ingest-official-cited-2026-11.json");
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
 const host = (u) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch { return ""; } };
 
-const people = read("db/share-index.json").people || {};
+const SHARE = read("db/share-index.json");
+const people = SHARE.people || {};
+const aliases = SHARE.personAliases || {};
 const members = read("db/vr-member-map.json").members || [];
 
 const ctx = { window: {} };
@@ -79,7 +81,7 @@ const politicians = {};
 const recognizedHosts = new Set();
 const perUrlHosts = new Set();
 for (const pid of Object.keys(people).sort()) {
-  const id = identityOf(pid, people[pid]);
+  const id = withServedSenate(identityOf(pid, people[pid]), members, aliases);
   const list = [...(citedBy.get(pid)?.values() || [])].map((e) => ({ e, rec: recognizeOfficial(e.url, id) })).filter((x) => x.rec)
     .sort((a, b) => a.e.url.localeCompare(b.e.url));
   if (!list.length) continue;

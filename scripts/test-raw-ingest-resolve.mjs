@@ -243,7 +243,7 @@ await t("the committed cited-pages index is current", async () => {
   const { execFileSync } = await import("node:child_process");
   execFileSync(process.execPath, [path.join(root, "scripts/build-raw-ingest-official-cited-2026-11.mjs"), "--check"], { stdio: "pipe" });
   for (const [pid, list] of Object.entries(CITED.politicians)) {
-    const id = R.identityOf(pid, SHARE.people[pid]);
+    const id = R.withServedSenate(R.identityOf(pid, SHARE.people[pid]), MEMBERS, SHARE.personAliases || {});
     for (const e of list) assert.ok(R.recognizeOfficial(e.url, id), `${pid}: ${e.url} is recognised as their own`);
   }
 });
