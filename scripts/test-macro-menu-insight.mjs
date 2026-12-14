@@ -151,8 +151,10 @@ section("1 · one line, above the full topic list, and only one topic list");
     "the one-instrument fact is stated somewhere else on the face as well");
   // It is an addition, not a replacement: the ledger is untouched underneath it.
   eq((HTML.match(/class="bd-omni-row/g) || []).length, N, "the ledger no longer renders one row per mapping");
-  eq((HTML.match(/data-bd-view="all"/g) || []).length, 1, "the ledger no longer opens in the all-topics state");
-  eq((HTML.match(/data-bd-lane="(?:on|off)"/g) || []).length, N, "the ledger's lane keys changed");
+  // No on-axis / off-axis lanes and no view filter exist any more (Dec 14, 2026):
+  // every topic counts the same, so the ledger is one plain list.
+  eq((HTML.match(/data-bd-view/g) || []).length, 0, "the ledger still carries a view filter");
+  eq((HTML.match(/data-bd-lane=/g) || []).length, 0, "the ledger still carries on/off-axis lane keys");
 
   // ONE LINE. Structurally: one paragraph, no heading, no list, no controls.
   eq((NOTE.match(/<p /g) || []).length, 1, "the note is more than one paragraph");
@@ -294,8 +296,7 @@ section("7 · nothing next to it moved");
   // suites pin them — this section is the local canary for that, so a change here
   // fails in the file that made it rather than three files away.
   eq((HTML.match(/class="bd-person bd-issuejump"/g) || []).length, N, "the explore chips changed count");
-  eq((HTML.match(/data-bd-view-set="[a-z]+"/g) || []).length, 3, "the ledger's view control changed shape");
-  has(HTML, 'data-bd-view-set="all" aria-pressed="true"', "the ledger no longer opens on all topics");
+  eq((HTML.match(/data-bd-view-set=/g) || []).length, 0, "the ledger has a view control again");
   eq((HTML.match(/class="bd-omni-head"/g) || []).length, N, "the ledger rows changed structure");
   // The note is presentation with no engine underneath: it appears in exactly one
   // file, is called from exactly one place, and nothing else renders it.

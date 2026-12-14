@@ -219,16 +219,13 @@ const eo = scored.find((d) => d.ident === "EO 14001");
 const law = scored.find((d) => d.ident === "Pub. L. 119-2");
 ok(eo && law, "L2 data: both documents are named by their document id");
 eq(eo.effect, "advances", "L2 data: direction on THIS issue comes off the mapping");
-// The retired primary/supporting flag is replaced by the dominant-category model:
-// a mapping is on-axis when this issue sits in the document's dominant category.
-eq(eo.axis, "on", "L2 data: the order is on-axis here — this issue is its dominant category");
-eq(eo.narrow, false, "L2 data: at full weight it is not a narrow link");
-// Weight no longer decides: the law's three mappings sit in three categories, one
-// each, so it has no single main category and every key on it — this one at
-// weight 20 included — is on-axis, with the split said rather than hidden.
-eq(law.axis, "on", "L2 data: the omnibus law is on-axis here — weight 20 does not demote it");
-eq(law.axisSplit, true, "L2 data: …because its categories tie, and the split is flagged");
-eq(law.narrow, true, "L2 data: and at weight 20 it is a narrow one");
+// No main-category model, no on/off-axis tag and no narrow/supporting links (Dec 14,
+// 2026): every mapped topic counts the same, so these fields do not exist.
+eq(eo.axis, undefined, "L2 data: a mapping carries no on/off-axis read");
+eq(eo.axisSplit, undefined, "L2 data: and no split-axis flag");
+eq(eo.narrow, false, "L2 data: no mapping is a narrow link");
+eq(law.axis, undefined, "L2 data: the omnibus law carries no axis read either");
+eq(law.narrow, false, "L2 data: and its low curated number does not make it a narrow link");
 ok(eo.plain.length > 0, "L2 data: the ✒️ lane's curated per-issue sentence is carried");
 
 // ── 2. L1 — the assembled answer, and the only level open ──────────────────
@@ -306,8 +303,9 @@ const mIdx = mItems.findIndex((d) => d.ident === "H.R. 1");
 const mDetail = C.dossierDetailHtml(MEMBER, ISSUE, mIdx);
 has(mDetail, "The question on the floor", "L3 🏛️: a roll call's mechanism IS its question");
 has(mDetail, "On Passage", "L3 🏛️: named");
-has(mDetail, 'data-pdx-axis="on"', "L3 🏛️: the axis tag is on the row");
-has(mDetail, '>on-axis</span>', "L3 🏛️: how squarely the bill sits on this issue, in words — on-axis");
+hasnt(mDetail, 'data-pdx-axis', "L3 🏛️: no axis tag is on the row");
+hasnt(mDetail, 'on-axis', "L3 🏛️: and no on-axis wording");
+hasnt(mDetail, 'main category', "L3 🏛️: and no main-category wording");
 hasnt(mDetail, "primary link", "L3 🏛️: the retired primary wording is gone");
 has(mDetail, 'class="pdxdos-src"', "L3 🏛️: the primary source is always offered");
 has(mDetail, "congress.gov", "L3 🏛️: pointing at the roll call itself");
@@ -334,8 +332,8 @@ eq(pcts(xDetail), 0, "L3 ✒️: no percentage");
 
 const lawIdx = xItems.findIndex((d) => d.ident === "Pub. L. 119-2");
 const lawDetail = C.dossierDetailHtml(PREZ, ISSUE, lawIdx);
-has(lawDetail, "narrow link", "L3 ✒️: a thin mapping is called a narrow link, the ✒️ section's own word");
-has(lawDetail, "supporting link", "L3 ✒️: and a non-primary mapping is called supporting");
+hasnt(lawDetail, "narrow link", "L3 ✒️: no mapping is called a narrow link");
+hasnt(lawDetail, "supporting link", "L3 ✒️: and none is called a supporting link");
 has(lawDetail, "one law, 3 issues", "L3 ✒️: the multi-issue block speaks of laws, never of votes");
 hasnt(lawDetail, "one vote", "L3 ✒️: a signature is not a vote, and the copy never says it is");
 const heldIdx = xItems.findIndex((d) => d.held);

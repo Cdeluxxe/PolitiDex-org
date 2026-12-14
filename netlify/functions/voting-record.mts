@@ -67,7 +67,7 @@
 import type { Config } from "@netlify/functions";
 import { and, count, desc, eq, gte, ilike, inArray, lte, notInArray, or } from "drizzle-orm";
 import { db } from "../../db/index.js";
-import { loadProvisionPoints, pointsKey, PROVISION_LEVEL_NAMES } from "../lib/vr-provision-weights.js";
+import { loadProvisionPoints, pointsKey } from "../lib/vr-provision-weights.js";
 import {
   vrMeasureActions,
   vrMeasureIssues,
@@ -402,11 +402,14 @@ type RecordItem = {
     issueKey: string;
     // Set on a copy borrowed from a declared parent key (see ISSUE_PARENT_READ).
     viaParent?: string;
+    // The stored curator weight. Bill weights are retired (Dec 13, 2026); no
+    // client code reads it.
     weight: number;
     supportMeaning: string;
     rationale: string | null;
-    // Sum of the bill's live provision weight levels on this key and direction
-    // (netlify/lib/vr-provision-weights.ts). Absent when no provision is leveled.
+    // How many scored provisions the bill has on this key and direction (each
+    // counts 1; netlify/lib/vr-provision-weights.ts). Absent when there are none,
+    // and the bill then counts 1.
     provisionPoints?: number;
     provisionCount?: number;
   }>;
@@ -483,10 +486,10 @@ async function loadIssuesByMeasure(
     });
     map.set(r.measureId, list);
   }
-  // Descending weight, then key, for stable client rendering. The retired leaf
-  // `isPrimary` flag is not read: order is display only, never membership.
+  // By key only, for stable client rendering. Neither the curator weight nor the
+  // retired leaf `isPrimary` flag decides the order (Dec 13, 2026).
   for (const list of map.values()) {
-    list.sort((a, b) => b.weight - a.weight || a.issueKey.localeCompare(b.issueKey));
+    list.sort((a, b) => a.issueKey.localeCompare(b.issueKey));
   }
   return map;
 }
@@ -1579,7 +1582,8 @@ async function getMeasure(measureId: number): Promise<Response> {
       supportMeaning: r.supportMeaning,
       rationale: r.rationale,
     }))
-    .sort((a, b) => b.weight - a.weight || a.issueKey.localeCompare(b.issueKey));
+    // By key only: no topic on a bill is ranked by weight (Dec 13, 2026).
+    .sort((a, b) => a.issueKey.localeCompare(b.issueKey));
 
   const rollcalls = await db
     .select()
@@ -1769,10 +1773,9 @@ async function getMeasure(measureId: number): Promise<Response> {
       // Only surface a valid issue key so the panel can safely link/tag it.
       issueKey: p.issueKey && assertIssueKey(p.issueKey) ? p.issueKey : null,
       supportMeaning: p.supportMeaning,
-      // Provision weight (0 neutral · 1 minor · 2 standard · 4 major) and its reason.
-      weightLevel: p.weightLevel ?? null,
-      weightName: p.weightLevel != null ? PROVISION_LEVEL_NAMES[p.weightLevel] ?? null : null,
-      weightReason: p.weightReason ?? null,
+      // No weight level or weight reason is sent (Dec 13, 2026): every scored
+      // provision counts 1. An old level-0 row is a tag with no side, unscored.
+      tagOnly: p.weightLevel === 0,
       removed: !!p.removed,
       source: p.sourceUrl ? { url: p.sourceUrl, label: measure.sourceLabel } : null,
     })),
@@ -2240,7 +2243,6 @@ async function getMeasures(url: URL): Promise<Response> {
 
   const items = pageRows.map((m) => {
     const issues = issuesByMeasure.get(m.id) ?? [];
-    const axis = measureAxis(issues.map((i) => i.issueKey));
     return {
       id: m.id,
       measureType: m.measureType,
@@ -2252,14 +2254,12 @@ async function getMeasures(url: URL): Promise<Response> {
       chamber: m.chamber,
       congress: m.congress,
       introducedAt: m.introducedAt ? m.introducedAt.toISOString() : null,
-      // A MEMBERSHIP HINT ONLY: the first mapped key in weight order, kept so older
+      // A MEMBERSHIP HINT ONLY: the first mapped key in key order, kept so older
       // cached clients that add it to issueKeys still work. It names no axis.
       primaryIssue: issues[0] ? issues[0].issueKey : null,
-      // EVERY key inside the measure's dominant category (vr-axis.ts; on a split,
-      // every tied category), counted from the mapped leaf issues — the retired
-      // leaf `isPrimary` flag is not read. A caller filtered to one issue key reads
-      // on-axis / off-axis against the key it actually asked about.
-      onAxisIssueKeys: axis.onAxisKeys,
+      // No main-category / on-axis list is sent: every mapped key counts the same
+      // (owner's call, Dec 14, 2026). vr-axis.ts stays for the issue-impact
+      // attribution above and is not shown to readers.
       issueKeys: issues.map((i) => i.issueKey),
       isOmnibus: issues.length >= 2,
       rollcallCount: rollcallCount[m.id] ?? 0,

@@ -205,43 +205,31 @@ section("the list: every mapping, one row");
 for (const n of ALL_NUMBERS) has(HTML, `data-pdxip-bill="${n}"`, `${n} is mapped to this key and is not on the list`);
 eq(ROWS.length, PAYLOAD.length, "the list is not every mapped measure");
 has(HTML, "21st Century ROAD to Housing Act", "the row carries no short title");
-// The acceptance sentence, as one assertion: 6644 is here AND it is the subject.
+// H.R. 6644 is listed, and no row is labelled on-axis, off-axis, subject or rode-inside:
+// every mapped bill counts the same (retired Dec 14, 2026).
 const R6644 = ROWS.find((r) => r.number === "H.R. 6644");
 ok(!!R6644, "H.R. 6644 is not on /issue/housing");
-eq(R6644.subject, true, "H.R. 6644 is not labelled on-axis on /issue/housing");
-eq(IP.SUBJECT, "on-axis", "the on-axis lane is not worded as the bill face words it");
-eq(IP.RODE, "off-axis", "the off-axis lane is not worded as the bill face words it");
-has(IP.rowHtml(R6644), 'data-pdx-axis="on"', "the on-axis badge carries no data-pdx-axis");
-has(IP.rowHtml(R6644), 'title="On-axis — same topic as the bill’s main category"',
-  "the on-axis badge does not carry its tooltip verbatim");
-has(IP.rowHtml(R6644), 'data-pdxip-lane="on"', "the on-axis row is not in the on lane");
-has(IP.rowHtml(R6644), IP.SUBJECT, "the subject row does not print the subject label");
 const RPKG = ROWS.find((r) => r.number === "H.R. 1");
-eq(RPKG.subject, false, "a package that carried this issue inside it was labelled the subject");
-has(IP.rowHtml(RPKG), IP.RODE, "the rode-inside row does not print the rode-inside label");
-has(IP.rowHtml(RPKG), 'data-pdx-axis="off"', "the off-axis badge carries no data-pdx-axis");
-has(IP.rowHtml(RPKG), 'title="Off-axis — different topic than the bill’s main category (rider-shaped)"',
-  "the off-axis badge does not carry its tooltip verbatim");
-has(IP.rowHtml(RPKG), 'data-pdxip-lane="off"', "the off-axis row is not in the off lane");
+ok(!!RPKG, "H.R. 1 is not on /issue/housing");
+eq(R6644.subject, undefined, "a row carries a subject / on-axis read again");
+eq(RPKG.subject, undefined, "a package row carries a subject / off-axis read again");
+eq(IP.SUBJECT, undefined, "the on-axis lane wording is back");
+eq(IP.RODE, undefined, "the off-axis lane wording is back");
+for (const w of ["data-pdx-axis", "data-pdxip-lane", "on-axis", "off-axis", "On-axis", "Off-axis", "rider-shaped"]) {
+  hasNot(HTML, w, "a lane or axis label (" + w + ") reached the issue page");
+  hasNot(IP.rowHtml(R6644), w, "a lane or axis label (" + w + ") reached a row");
+  hasNot(IP.rowHtml(RPKG), w, "a lane or axis label (" + w + ") reached a package row");
+}
 // chamber · last roll date · Yea–Nay
 eq(IP.rollLine(R6644), "Senate · Mar 12, 2026 · 89–10",
   "the row line is not chamber · last roll date · Yea–Nay");
 eq(IP.rollLine(ROWS.find((r) => r.number === "H.B. 360")), "Utah House · no floor roll on file yet",
   "a measure with no floor roll does not say so in words");
 has(HTML, "Senate · Mar 12, 2026 · 89–10", "the acceptance measure's roll line is not on the page");
-// The lane read is per key, not off the single primaryIssue slot.
-eq(IP.rowsFrom([M_6644], "housing_build")[0].subject, true,
-  "the other key H.R. 6644 is on-axis for does not read as on-axis either");
-// The inline paint index carries no onAxisIssueKeys: the page counts categories
-// over issueKeys itself, and the primaryIssue slot decides nothing.
-eq(IP.rowsFrom([{ number: "X. 1", primaryIssue: "lower_taxes", issueKeys: ["housing"] }], KEY)[0].subject, true,
-  "a single-key inline row was not read as on-axis when no per-key list exists");
-eq(IP.rowsFrom([{ number: "X. 2", primaryIssue: "housing", issueKeys: ["lower_taxes", "cut_spending", "housing"] }], KEY)[0].subject, false,
-  "an inline row whose main category is another topic was called on-axis for this key");
-eq(IP.rowsFrom([{ number: "X. 3", issueKeys: ["lower_taxes", "housing"] }], KEY)[0].subject, true,
-  "a split inline row (one key per category) did not put every tied category on-axis");
-eq(IP.rowsFrom([{ number: "X. 4", issueKeys: ["lower_taxes", "cut_spending", "housing"], onAxisIssueKeys: [KEY] }], KEY)[0].subject, true,
-  "the route's onAxisIssueKeys were not trusted over the local count");
+// No per-key lane read exists any more: the inline index rows carry no subject flag.
+eq(IP.rowsFrom([M_6644], "housing_build")[0].subject, undefined, "a per-key lane read is back");
+eq(IP.rowsFrom([{ number: "X. 3", issueKeys: ["lower_taxes", "housing"] }], KEY)[0].subject, undefined,
+  "an inline row carries a lane read again");
 // The door.
 has(HTML, 'data-pdxip-sitting="2025GS"', "a state row carries no session, so its door opens the wrong bill");
 has(HTML, 'data-pdxip-sitting="119"', "a federal row carries no congress");
@@ -257,16 +245,16 @@ eq(HTML.split("discount").length - 1, IP.PKG_NOTE.split("discount").length - 1,
   "the page discusses discounting outside the note that forbids it");
 
 // ── 4 · THE SORT ────────────────────────────────────────────────────────────
-section("the sort: on-axis first, then newest roll");
+section("the sort: newest roll first, no lanes");
 const ORDER = ROWS.map((r) => r.number);
-eq(ORDER[0], "H.R. 6644", "the newest subject-lane roll is not first");
-eq(ORDER[ORDER.length - 1], "H.R. 1",
-  "a rider with the newest roll on the page outranked the subject rows");
-const firstRider = ORDER.findIndex((n) => n === "H.R. 1");
-const lastSubject = Math.max(...ROWS.map((r, i) => (r.subject ? i : -1)));
-ok(lastSubject < firstRider, "a rode-inside row sorted above a subject-of-the-bill row");
+eq(ORDER[0], "H.R. 1", "the newest roll on the page is not first");
+{
+  const dates = ROWS.map((r) => (r.roll && r.roll.date) ? String(r.roll.date) : "");
+  const sortedDesc = dates.slice().sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+  eq(JSON.stringify(dates), JSON.stringify(sortedDesc), "the rows are not ordered newest roll first");
+}
 eq(ORDER.indexOf("S.B. 262") < ORDER.indexOf("H.B. 360"), true,
-  "inside one lane, a measure with a roll did not sort above one with none");
+  "a measure with a roll did not sort above one with none");
 // The unvoted act is still there — the list and the roll count are allowed to
 // disagree, and hiding the row is how they would be made to agree.
 ok(ROWS.some((r) => !r.roll), "a mapped measure with no floor roll was dropped from the list");
@@ -608,7 +596,7 @@ ok(/from = "\/issue\/\*"\s*\n\s*to = "\/spotlight\.html"/.test(NT),
 ok(/from = "\/i\/\*"\s*\n\s*to = "\/issue\.html"/.test(NT),
   "netlify.toml no longer serves issue.html for /i/<key> — that is where an unknown /issue/ slug is sent");
 const VR = readFileSync(join(ROOT, "netlify/functions/voting-record.mts"), "utf8");
-has(VR, "onAxisIssueKeys", "the browse route does not publish its per-key on-axis list");
+hasNot(VR, "onAxisIssueKeys", "the browse route publishes a per-key on-axis list again");
 hasNot(VR, "primaryIssueKeys", "the browse route still publishes the retired per-key primary flags");
 has(VR, "lastRoll", "the browse route does not publish the last floor roll");
 has(VR, "vrRollcalls.voteDate", "the last roll is not read from the roll-call table");
@@ -627,44 +615,32 @@ async function probe(src) {
   const out = [];
   // (a) the acceptance sentence
   const r = page.st.rows.find((x) => x.number === "H.R. 6644");
-  out.push(!!r && r.subject === true && h.includes(P.SUBJECT));
+  out.push(!!r && r.subject === undefined && !/data-pdx-axis|data-pdxip-lane/.test(h));
   // (b) every mapping, and the row line
   out.push(ALL_NUMBERS.every((n) => h.includes(`data-pdxip-bill="${n}"`)) &&
            h.includes("Senate · Mar 12, 2026 · 89–10"));
   // (c) the sort
-  out.push(order[0] === "H.R. 6644" && order[order.length - 1] === "H.R. 1" &&
-           order.indexOf("S.B. 262") < order.indexOf("H.B. 360"));
+  out.push(order[0] === "H.R. 1" && order.indexOf("S.B. 262") < order.indexOf("H.B. 360"));
   // (d) counts only, no percentage
   out.push(h.includes(P.countsLine(P.counts(page.st.rows, page.st.people))) && !/\d\s*%/.test(h));
   // (e) the empty key, and the gate
   const e = P.bodyHtml({ key: KEY, rows: [], people: [] });
   out.push(e.includes("No mapped measure on file yet") && e.includes(SCOPE.inn) &&
            !ALL_NUMBERS.some((n) => e.includes(n)) && P.has(KEY) && !P.has("not_a_real_issue_key"));
-  // (f) the inline index's local category count: a split is on-axis, a minority key is not
-  out.push(P.rowsFrom([{ number: "X. 3", issueKeys: ["lower_taxes", KEY] }], KEY)[0].subject === true &&
-           P.rowsFrom([{ number: "X. 2", issueKeys: ["lower_taxes", "cut_spending", KEY] }], KEY)[0].subject === false);
+  // (f) the inline index carries no lane read
+  out.push(P.rowsFrom([{ number: "X. 3", issueKeys: ["lower_taxes", KEY] }], KEY)[0].subject === undefined);
   return out;
 }
 const BASE = await probe(SRC);
 BASE.forEach((v, i) => ok(v, `the shipped module fails its own probe ${"abcdef"[i]}`));
 
 const MUTANTS = [
-  ["the lane is read off the single primaryIssue slot again",
-    (s) => s.replace("var subject = ok ? ok.indexOf(key) > -1 : axisOnFor(keys, key);",
-                     "var subject = (String(it.primaryIssue || '') === String(key));")],
-  ["a split bill's tied categories stop being on-axis",
-    (s) => s.replace("return !!mine && count[mine] === top;",
-                     "return !!mine && count[mine] === top && Object.keys(count).filter(function (c) { return count[c] === top; }).length === 1;")],
-  ["the local count ignores the category and calls every mapped key on-axis",
-    (s) => s.replace("return !!mine && count[mine] === top;", "return !!mine;")],
   ["the list is truncated",
     (s) => s.replace("'<ol class=\"pdxip-rows\">' + rows.map(rowHtml).join('')",
                      "'<ol class=\"pdxip-rows\">' + rows.slice(0, 2).map(rowHtml).join('')")],
   ["riders are sorted out of the list",
     (s) => s.replace("if (r && (r.number || (r.title && r.title !== r.number))) out.push(r);",
                      "if (r && (r.number || (r.title && r.title !== r.number)) && r.subject) out.push(r);")],
-  ["the lane stops outranking the date",
-    (s) => s.replace("if (a.subject !== b.subject) return a.subject ? -1 : 1;", "")],
   ["the roll is sorted oldest first",
     (s) => s.replace("if (da !== db) return da < db ? 1 : -1;", "if (da !== db) return da < db ? -1 : 1;")],
   ["the Yea–Nay is dropped from the row line",
