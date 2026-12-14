@@ -440,5 +440,14 @@
   <script src="/spotlights-data.js"></script>
   <script src="/spotlight-engine.js"></script>
 
+  <!-- THE STANCE RECORDS. Each "Who Stands Where" row is a lens over
+       window.ISSUE_STANCE_DATA, the same corpus person.html, issue.html and
+       stances.html load, with the same core/ext priority split. Without it every
+       row fell back to its pinned pill over "No public position on record".
+       Deferred scripts run before DOMContentLoaded, which is when the engine
+       boots, so the first paint already has them. -->
+  <script defer fetchpriority="high" src="/politician-stances-core.js"></script>
+  <script defer fetchpriority="low" src="/politician-stances-ext.js"></script>
+
 </body>
 </html>
