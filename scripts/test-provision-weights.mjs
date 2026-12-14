@@ -143,7 +143,7 @@ for (const [wA, pA, wB, pB] of [[100, true, 20, false], [20, false, 100, true], 
 const brk = win._measureComponentBreakdown(twoSides(100, true, 20, false)[0], {});
 ok(brk.components.every((c) => !("weight" in c)), "the bill breakdown carries no weight");
 eq(brk.components.map((c) => c.issueKey).join(","), [K, K2].join(","), "the breakdown keeps record order, not weight order");
-ok(win._rdIsProvision(twoSides(100, true, 20, false)[0], { issueKey: K2, weight: 20 }) === false, "a low old weight no longer marks a topic as a lesser slice");
+ok(typeof win._rdIsProvision === "undefined", "the retired provision / lesser-slice helper is back");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("4 · the read paths");
