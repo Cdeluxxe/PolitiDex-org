@@ -99,6 +99,30 @@
   }
   function iconFor(p) { var r = recFor(p.id); return (r && r.icon) || p.icon || '👤'; }
 
+  // ── Leaving office Jan 3, 2027 ────────────────────────────────────────────
+  // Members on a Spotlight whose seat changes hands when the 120th Congress
+  // convenes (noon ET, Jan 3, 2027): not running again, lost a primary or the
+  // Nov 3, 2026 general election, or ran for another office. Checked against the
+  // Clerk of the House nominee list for the 120th Congress (Oct 8, 2026) and
+  // certified state results. The note turns itself off at noon ET on Jan 3,
+  // 2027, when the changeover updates their titles.
+  var LEAVING_UNTIL = Date.UTC(2027, 0, 3, 17, 0, 0);
+  var LEAVING_JAN3_2027 = {};
+  [
+    'tommy_tuberville', 'durbin', 'ernst', 'mcconnell', 'cassidy', 'peters',
+    'tina_smith', 'daines', 'shaheen', 'tillis', 'john_cornyn', 'lummis',
+    'dan_sullivan', 'roger_marshall', 'collins', 'donalds', 'mike_collins', 'jan_schakowsky',
+    'jared_golden', 'steny_hoyer', 'seth_moulton', 'haley_stevens', 'angie_craig', 'sam_graves',
+    'don_bacon', 'stefanik', 'nancy_mace', 'arrington', 'chip_roy', 'crockett',
+    'diana_degette', 'massie', 'raja_krishnamoorthi', 'dan_goldman', 'nadler', 'dan_crenshaw',
+    'boebert', 'mariannette_miller_meeks', 'zach_nunn', 'foxx', 'hudson', 'fitzpatrick',
+    'rob_bresnahan'
+  ].forEach(function (id) { LEAVING_JAN3_2027[id] = true; });
+  function leavingNote(p) {
+    if (!p || !LEAVING_JAN3_2027[p.id] || Date.now() >= LEAVING_UNTIL) return '';
+    return '<span class="pdxis-p-leaving"> · Leaving office Jan 3, 2027</span>';
+  }
+
   var ST_LABEL = { strong: 'Strong', moderate: 'Moderate', limited: 'Limited', none: 'No record yet' };
   var ST_DOTS = { strong: '●●●', moderate: '●●○', limited: '●○○', none: '○○○' };
   function strengthBadge(level) {
@@ -182,7 +206,10 @@
       ? esc(st.text)
       : '<span class="pdxis-note">No public position on record for this issue yet.</span>';
     var level = st ? (p.strength || 'moderate') : 'none';
-    var stance = resolveStance(p, st);
+    // One state per row: with no stance record behind it, a pinned stance
+    // would put a pill like "Supported" over "No public position on record".
+    // Show only the no-position line in that case.
+    var stance = st ? resolveStance(p, st) : null;
     // Secondary meta: evidence strength + editorial impact + pledge flag.
     var meta = strengthBadge(level);
     if (p.impact) meta += '<span class="pdxis-badge pdxis-impact">' + esc(p.impact) + '</span>';
@@ -194,9 +221,9 @@
         '<div class="pdxis-p-ico">' + esc(iconFor(p)) + '</div>' +
         '<div class="pdxis-p-id">' +
           '<div class="pdxis-p-name">' + esc(nameFor(p)) + '</div>' +
-          '<div class="pdxis-p-office">' + esc(officeFor(p)) + '</div>' +
+          '<div class="pdxis-p-office">' + esc(officeFor(p)) + leavingNote(p) + '</div>' +
         '</div>' +
-        stancePill(stance) +
+        (stance ? stancePill(stance) : '') +
       '</div>' +
       '<div class="pdxis-p-meta">' +
         '<span class="pdxis-meta-k">Evidence</span>' + meta +
@@ -239,6 +266,7 @@
       return '<div class="pdxis-ev-group">' +
         '<div class="pdxis-group-h">' + esc(grp.label) + '</div>' + cards + '</div>';
     }).join('');
+    if (!groups) return '';   // no receipt resolved: hide the section, not an empty header
     return section('Strongest Evidence', 'Receipts from the Evidence Locker', groups +
       '<p class="pdxis-note">A focused selection — not every receipt. Each links to its original source so you can check it yourself.</p>');
   }
@@ -643,7 +671,9 @@
   // declares `standsOnIssue`, so the existing Spotlights are untouched.
   function renderStandsPersonRow(sp, p, keys, isRep) {
     var st = findStance(p.id, p.topic, keys);
-    var stance = resolveStance(p, st);   // honors a pinned issue-relative `stance`
+    // Honors a pinned issue-relative stance, but only when a record or an
+    // authored position backs it; otherwise the row shows only the no-position line.
+    var stance = (st || p.posText) ? resolveStance(p, st) : null;
     // Prefer the live stance record; fall back to an authored, sourced position
     // (`p.posText` + `p.source`) for topics the stance DB does not track — e.g. a
     // specific case rather than a policy issue. Existing cards set neither, so they
@@ -667,9 +697,9 @@
         '<div class="pdxis-p-ico">' + esc(iconFor(p)) + '</div>' +
         '<div class="pdxis-p-id">' +
           '<div class="pdxis-p-name">' + esc(nameFor(p)) + repBadge + '</div>' +
-          '<div class="pdxis-p-office">' + esc(officeFor(p)) + '</div>' +
+          '<div class="pdxis-p-office">' + esc(officeFor(p)) + leavingNote(p) + '</div>' +
         '</div>' +
-        stancePill(stance) +
+        (stance ? stancePill(stance) : '') +
       '</div>' +
       '<div class="pdxis-p-pos">' + posTxt + '</div>' +
       '<div class="pdxis-stverd" data-svd-pid="' + esc(p.id) + '">' + authoredVerdict + '</div>' +

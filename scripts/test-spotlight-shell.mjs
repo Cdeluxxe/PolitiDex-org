@@ -604,7 +604,11 @@ ok(/location\.replace\('\/'\)/.test(engine),
     sandbox.window = sandbox;
     sandbox.globalThis = sandbox;
     vm.createContext(sandbox);
-    for (const [name, src] of [["spotlights-data.js", read("spotlights-data.js")],
+    // The stance records spotlight.html defers, so the rows resolve the way the
+    // real document paints them (deferred scripts run before the engine boots).
+    for (const [name, src] of [["politician-stances-core.js", read("politician-stances-core.js")],
+                               ["politician-stances-ext.js", read("politician-stances-ext.js")],
+                               ["spotlights-data.js", read("spotlights-data.js")],
                                ["PDXStance", stance || ""],
                                ["spotlight-engine.js", engine]]) {
       new vm.Script(src, { filename: name }).runInContext(sandbox);
@@ -621,6 +625,21 @@ ok(/location\.replace\('\/'\)/.test(engine),
     "smoke: the painted writeup carries its own title");
   ok(hit.wrap.innerHTML.includes("pdxis-stance"),
     "smoke: the painted writeup carries stance pills — PDXStance resolved");
+  {
+    // One state per row: a stance pill and "No public position on record" never
+    // share a row. Checked across every Spotlight, not just the smoke slug.
+    let both = 0, rows = 0;
+    for (const slug of SLUGS) {
+      const one = slug === SLUG ? hit : boot("/issue/" + slug, "");
+      for (const row of one.wrap.innerHTML.split('<button type="button" class="pdxis-person').slice(1)) {
+        rows++;
+        const cut = row.split("</button>")[0];
+        if (cut.includes("pdxis-stance") && cut.includes("No public position on record")) both++;
+      }
+    }
+    ok(rows > 0 && both === 0,
+      `smoke: no politician row shows a stance pill over "No public position on record" (${both} of ${rows})`);
+  }
   ok(hit.host.hidden === false, "smoke: the overlay host is shown");
   ok(hit.pushed.length === 0, "smoke: painting a Spotlight pushes no history entry");
   const missPid = boot("/issue/housing", "?pid=lee");
