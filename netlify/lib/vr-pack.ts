@@ -45,6 +45,7 @@ import issueKeyData from "../../db/issue-keys.json" with { type: "json" };
 import { loadCorrections, applyCorrections } from "./vr-corrections.js";
 import { isVerdictBearingStatus } from "./vr-review-status.js";
 import { loadProvisionPoints, pointsKey } from "./vr-provision-weights.js";
+import { fullRecordCounts } from "./vr-mapped-counts.mjs";
 
 const ISSUE_KEYS = new Set<string>((issueKeyData as { keys: string[] }).keys);
 
@@ -130,9 +131,12 @@ export async function mappingVersion(): Promise<string> {
                support_meaning || ':' || coalesce(rationale, '') || ':' ||
                review_status,
                ',' order by id)
-               -- Provision weights move a member's numbers too (vr-provision-weights.ts),
-               -- so a re-level or a removed flag must move the key.
-               || '#pw#' || coalesce((
+               -- Provision counts move a member's numbers too (vr-provision-weights.ts),
+               -- so a new, removed or re-tagged provision must move the key. The
+               -- pc1 tag names the counting rule (one per scored provision,
+               -- Dec 13, 2026; the retired level sum used a pw tag), so every
+               -- pack built under the old rule is retired the day this deploys.
+               || '#pc1#' || coalesce((
                  select string_agg(
                           p.measure_id || ':' || coalesce(p.issue_key, '') || ':' ||
                           coalesce(p.support_meaning, '') || ':' ||
@@ -190,7 +194,7 @@ async function loadIssuesByMeasure(measureIds: number[]): Promise<Map<number, Pa
     .select()
     .from(vrMeasureIssues)
     .where(inArray(vrMeasureIssues.measureId, measureIds));
-  // Same provision weights as the live read (netlify/lib/vr-provision-weights.ts).
+  // Same provision counts as the live read (netlify/lib/vr-provision-weights.ts).
   const pts = await loadProvisionPoints(measureIds);
   for (const r of rows) {
     if (!ISSUE_KEYS.has(r.issueKey)) continue;
@@ -210,7 +214,8 @@ async function loadIssuesByMeasure(measureIds: number[]): Promise<Map<number, Pa
     map.set(r.measureId, list);
   }
   for (const list of map.values()) {
-    list.sort((a, b) => b.weight - a.weight || a.issueKey.localeCompare(b.issueKey));
+    // By key only: the curator weight does not rank a bill's topics.
+    list.sort((a, b) => a.issueKey.localeCompare(b.issueKey));
   }
   return map;
 }
@@ -412,6 +417,9 @@ export async function buildMemberPack(politicianId: string) {
       positions: total - votesOnly.length,
       withParty,
       againstParty,
+      // Whole-record counts for display lines, counted BEFORE the offline cap
+      // (see vr-mapped-counts.mjs). Same fields the live read carries.
+      ...fullRecordCounts(items),
     },
     items: capped,
     page: 1,

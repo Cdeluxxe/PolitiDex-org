@@ -19,9 +19,8 @@
  *      that jumps into them — and since the list arrived primary-first from the
  *      API, the six deleted were the six the curation had already ranked last.
  *   2. RANK. A `primary` badge on one row makes the other thirteen read as
- *      footnotes to it. The on-/off-axis read (counted from the act's dominant
- *      category) rides the markup only as a filter key: it may not set the
- *      default view, and no row may be labelled second-class on arrival.
+ *      footnotes to it. No on-/off-axis read, lane key or view filter exists:
+ *      every row is listed and none is labelled second-class.
  *   3. STANCE-GATED MEMBER ROWS. A member's expansion listed only the topics we
  *      happened to hold a documented stance on, so a fourteen-topic act could
  *      collapse to two. The vote is a fact about all fourteen; the stance
@@ -138,20 +137,6 @@ async function render(win, capture, data) {
 }
 
 const { win, capture } = boot();
-// The on-axis set, counted here from the category table: each key's core
-// category (coreIssueForKey); the category holding the most keys wins, and a tie
-// puts every tied category on-axis. No flag is read.
-const ON_AXIS = (() => {
-  const cat = {}, count = {};
-  for (const i of ISSUES) {
-    const core = win.coreIssueForKey(i.issueKey);
-    cat[i.issueKey] = core && core.key ? core.key : "issue:" + i.issueKey;
-    count[cat[i.issueKey]] = (count[cat[i.issueKey]] || 0) + 1;
-  }
-  const top = Math.max(...Object.values(count));
-  return ISSUES.filter((i) => count[cat[i.issueKey]] === top).map((i) => i.issueKey);
-})();
-const ON_N = ON_AXIS.length;
 RC.votes = pickVoters(win);
 ROSTER_PIDS.push(...RC.votes.map((v) => v.politicianId));
 const DATA = { measure: MEASURE, issues: ISSUES, rollcalls: [RC], positions: [], provisions: [], actions: [] };
@@ -202,38 +187,19 @@ section("1 · every mapped topic is on the act face, and none of them is cut");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("2 · the default view is all topics, and the filter is only a filter");
+section("2 · every topic is listed, with no filter or lane key");
 // ═════════════════════════════════════════════════════════════════════════════
 // A filter is allowed. A filter that ships pre-applied is a ranking wearing a
 // filter's clothes. The visible state lives in one attribute, and the value that
 // ships in the markup is "all" — which is also what a reader with no JavaScript
 // gets, permanently, because the buttons are inert without it.
 {
-  eq((HTML.match(/data-bd-view="all"/g) || []).length, 1,
-    "the topic list does not open in exactly one state, and that state is all-topics");
-  ok(!/data-bd-view="(on|off)"/.test(HTML),
-    "the topic list ships with a slice already applied — the default has to be every topic");
-  has(HTML, 'data-bd-view-set="all"', "there is no way back to the full list");
-  has(HTML, 'aria-pressed="true"', "no view button is marked as the current one");
-  // Only the all-topics button is pressed on arrival.
-  const pressed = [...HTML.matchAll(/data-bd-view-set="([a-z]+)" aria-pressed="true"/g)].map((m) => m[1]);
-  eq(JSON.stringify(pressed), JSON.stringify(["all"]),
-    "a slice other than all-topics is the pressed button when the panel opens");
-  // The lane attribute is a filter key. It has to be present on every row (or the
-  // filter would drop rows it cannot classify) and it may not be the thing that
-  // decides the order the rows arrive in.
-  eq((HTML.match(/data-bd-lane="(?:on|off)"/g) || []).length, N,
-    "some rows carry no lane, so a slice of the list would silently lose them");
-  eq((HTML.match(/data-bd-lane="on"/g) || []).length, ON_N,
-    "the on-axis lane does not match the mappings in the act's dominant category");
-  const onKeys = [...HTML.matchAll(/data-bd-lane="on">[\s\S]*?data-issue="([^"]+)"/g)].map((m) => m[1]).sort();
-  eq(JSON.stringify(onKeys), JSON.stringify([...ON_AXIS].sort()),
-    "the rows marked on-axis are not the ones in the act's dominant category");
-  // The control only exists when it would actually divide something.
-  const wantFilter = ON_N > 0 && ON_N < N;
-  eq(HTML.includes("bd-viewfilter"), wantFilter,
-    wantFilter ? "the view filter is missing on an act whose mappings split into two lanes"
-               : "a view filter is drawn on an act where one of its slices would be empty");
+  // The view filter and the on/off lane keys are gone (Dec 14, 2026): every topic
+  // is listed, in one state, with nothing to slice it by.
+  hasNot(HTML, "data-bd-view", "a view state is back on the topic list");
+  hasNot(HTML, "bd-viewfilter", "a view filter is back on the topic list");
+  hasNot(HTML, "data-bd-lane", "a lane key is back on the topic rows");
+  eq((HTML.match(/class="bd-omni-row/g) || []).length, N, "the list does not show every mapped topic");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -248,15 +214,6 @@ section("3 · nothing on the face marks a mapped topic as the lesser one");
   for (const w of ["Primary issue", "Secondary", "secondary", "Supporting only", "supporting only"]) {
     hasNot(HTML, w, `the act face calls one of its own topics ${JSON.stringify(w)}`);
   }
-  // No button in the view control names the flag either: the slices are described
-  // by what is in them, so choosing one is a question about the act rather than
-  // an invitation to agree with the curation.
-  const btnText = [...HTML.matchAll(/data-bd-view-set="[a-z]+" aria-pressed="(?:true|false)">([^<]*)</g)]
-    .map((m) => m[1]).join(" | ");
-  ok(btnText.length > 0, "the view buttons rendered without labels");
-  ok(!/primar|secondar|support|minor|major/i.test(btnText),
-    `a view button ranks the slices instead of describing them: ${JSON.stringify(btnText)}`);
-  has(btnText, "All topics", "the default slice is not called what it is");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -343,7 +300,7 @@ section("6 · a single-topic act says so plainly, and grows no filter");
   eq((one.match(/class="bd-omni-row/g) || []).length, 1, "the single-topic act did not render its one row");
   has(one, "1 topic mapped", "the single-topic act does not say plainly that it is one topic");
   hasNot(one, "bd-viewfilter", "a view filter was drawn over a list with one row in it");
-  has(one, 'data-bd-view="all"', "even a one-row list ships in the all-topics state");
+  hasNot(one, "data-bd-view", "a view state is on a one-row list");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

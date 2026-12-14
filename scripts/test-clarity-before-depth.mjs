@@ -256,14 +256,9 @@ const SHALLOW_FIX = {
   below1: { key: SILENT[0], desc: "n=1 support, below the floor",  recs: run(1, SILENT[0], "yea") },
   below2: { key: SILENT[1], desc: "2–0 support, below the floor",  recs: run(2, SILENT[1], "yea") },
 };
-// The fixture's packaging is real by the shipped rule, not by assertion: every
-// `incidental` act is off-axis for its target and every plain act is on-axis.
-["incidental", "inc_deep", "inc_mixed"].forEach((f) => DEEP_FIX[f].recs.forEach((r) => {
-  must(probe._pdxMeasureAxis(r.issues).axisOf(DEEP_FIX[f].key) === "off",
-    `${DEEP_FIX[f].desc}: the fixture's target is not off-axis by category`);
-}));
-must(probe._pdxMeasureAxis(DEEP_FIX.clear5.recs[0].issues).axisOf(DEEP_FIX.clear5.key) === "on",
-  "a single-issue fixture act is not on-axis");
+// No axis read exists any more: the helper is gone, and a multi-topic act counts
+// the same as a single-topic one.
+must(typeof probe._pdxMeasureAxis === "undefined", "the retired axis helper is back");
 
 function stage(opts) {
   const win = boot(opts);

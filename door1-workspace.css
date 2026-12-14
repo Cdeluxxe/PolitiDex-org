@@ -532,8 +532,6 @@
   margin: 0.35rem 0 0; font-size: 0.78rem; line-height: 1.6; color: #a9bcd6;
   font-variant-numeric: tabular-nums;
 }
-.d1-led-pkg { margin: 0.4rem 0 0; font-size: 0.74rem; line-height: 1.6; color: #d6c9a8; }
-.d1-led-pkg b { color: #fcd34d; }
 .d1-led-m { margin: 0.4rem 0 0; font-size: 0.76rem; color: #9fb2cc; }
 .d1-led-m b { color: #e8eefb; }
 
@@ -684,7 +682,6 @@
   padding: 0.16rem 0.4rem; border-radius: 0.45rem;
   background: rgba(129, 140, 248, 0.1); border: 1px solid rgba(129, 140, 248, 0.26);
 }
-.d1-led-veh { flex: 1 1 100%; font-size: 0.7rem; line-height: 1.5; color: #d6c9a8; }
 .d1-led-go {
   flex: none; min-height: 32px; padding: 0.25rem 0.55rem; border-radius: 0.55rem;
   cursor: pointer; font-size: 0.7rem; color: #dbeafe;
@@ -792,8 +789,6 @@
   padding: 0.16rem 0.38rem; border-radius: 0.4rem;
   background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
 }
-.d1-led-btag.is-on { color: #bfdbfe; background: rgba(96, 165, 250, 0.12); border-color: rgba(96, 165, 250, 0.32); }
-.d1-led-btag.is-off { border-style: dashed; }
 /* Floor machinery, marked. Amber is the vehicle lane's ink on this desk (see
    .d1-led-veh) and this is the same kind of fact: what the act was ON, never a
    judgement of the act. It sits beside the PRIMARY-or-provision tag rather than
@@ -816,7 +811,6 @@
 }
 /* The folded twin's disclosure. Full width under the tags, because it is a
    sentence about the row and not another pill on it. */
-.d1-led-balt { flex: 1 1 100%; font-size: 0.68rem; line-height: 1.5; color: #9fb2cc; }
 .d1-led-bwho { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; }
 .d1-led-w { font-size: 0.7rem; line-height: 1.5; color: #9fb2cc; }
 .d1-led-wall {
@@ -831,18 +825,6 @@
   font-size: 1.15rem; color: #fff; letter-spacing: 0.02em;
 }
 .d1-meas-t { margin: 0.15rem 0 0; font-size: 0.86rem; line-height: 1.45; color: #cbd5e1; }
-/* The stowaway note. Marked, quietly, as a fact about the vehicle — the note
-   itself is the floor vocabulary's own sentence about packages. */
-.d1-stow {
-  margin: 0.7rem 0 0; padding: 0.65rem 0.75rem; border-radius: 0.7rem;
-  background: rgba(251, 191, 36, 0.07); border: 1px solid rgba(251, 191, 36, 0.22);
-}
-.d1-stow-t {
-  display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
-  font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: #fcd34d;
-  margin-bottom: 0.25rem;
-}
-.d1-stow-n { display: block; font-size: 0.76rem; line-height: 1.6; color: #d6c9a8; }
 
 /* ── The footer: one control ──────────────────────────────────────────────── */
 /* One control, and it advances to a mode. There is no bar, no fill and no

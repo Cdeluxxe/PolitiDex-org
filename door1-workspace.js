@@ -472,22 +472,6 @@
     } catch (e) {}
     return '';
   }
-  // The stowaway note for a measure the index already marked as a package. The
-  // mark is `isOmnibus` on the row we were handed; the words are the menu
-  // vocabulary's provision_only note. No detector runs here.
-  function stowawayNote(card) {
-    if (!card || !card.isOmnibus) return null;
-    var C = window.PDXConsistency;
-    var tag = '', body = '';
-    try { tag = (C && C.vehicle && C.vehicle.TAG) ? String(C.vehicle.TAG) : ''; } catch (e) {}
-    try {
-      var p = C && C.menu && C.menu.PHRASES && C.menu.PHRASES.provision_only;
-      if (p && p.note) body = String(p.note);
-    } catch (e) {}
-    if (!body) return null;
-    return { tag: tag, note: body };
-  }
-
   // ── A name is the address of a file ───────────────────────────────────────
   // Same rule as the ballot workspace: every person named here is a real link to
   // /p/<pid>, so it can be middle-clicked and followed. `section:'record'` lands
@@ -787,46 +771,8 @@
     var n = F && F.TAIL_MIN;
     return (typeof n === 'number' && n > 0) ? n : 4;
   }
-  function vehRead(pid, key) {
-    try {
-      var V = window.PDXConsistency && window.PDXConsistency.vehicle;
-      return (V && fn(V.read)) ? (V.read(pid, key) || null) : null;
-    } catch (e) { return null; }
-  }
-
-  // ── HOW THIS PERSON'S ACTS ON THIS KEY TRAVELLED ──────────────────────────
-  // Three words for one already-published tally, and NOT a fourth test of what
-  // a package is. `_recordVehicleStats` counted the instruments long before this
-  // pass — `standalone` is the measures that were about the issue, `provision` is
-  // the ones that carried it inside something larger — and this reads those two
-  // integers and names the shape they make. Nothing here is a threshold: the
-  // stowaway share, the `only` flag and the disclosure sentence on the row all
-  // stay exactly where they were, and none of them is consulted here.
-  //   `''` FOR A ROW WITH NO VEHICLE READ, which is the same gate the row's own
-  // disclosure uses (see the wall over `vehicle:` in _fpiRowFor): a row we have
-  // no side for gets no sentence about how the side travelled, so it joins no
-  // vehicle slice either. `package` is the same population the census already
-  // prints as `pkg`, by construction rather than by a second count.
-  // ON-AXIS: `key` is in the measure's dominant category, counted over the
-  // measure's own mapped keys by the shared _pdxMeasureAxis. Accepts mapping
-  // objects or bare keys. False (off-axis) when stance-helpers.js is absent.
-  function axisOn(list, key) {
-    if (!fn(window._pdxMeasureAxis)) return false;
-    var issues = (list || []).map(function (g) { return typeof g === 'string' ? { issueKey: g } : g; });
-    try { return !!window._pdxMeasureAxis(issues).onAxis(key); } catch (e) { return false; }
-  }
-  function axisTip(a) {
-    var t = window._PDX_AXIS_TIP || {};
-    return t[a] || '';
-  }
-  function vehClassOf(v) {
-    if (!v) return '';
-    var st = v.standalone || 0, pr = v.provision || 0;
-    if (st > 0 && pr > 0) return 'mixed';
-    if (pr > 0) return 'package';
-    if (st > 0) return 'standalone';
-    return '';
-  }
+  // No vehicle, package or main-category reads here (owner's call, Dec 14, 2026):
+  // every mapped measure counts the same and none is labelled a rider.
   // ── WHICH CHAMBER, THROUGH THE ROSTER'S OWN CLASSIFIER ────────────────────
   // window._pdxBrowseType is the shipped office classifier — the one the archive
   // browser slices its chamber+state listings with, exported by compare-hub.js
@@ -1088,7 +1034,7 @@
   }
   function ledgerMeasures(rows, key) {
     var byKey = {}, order = [];
-    function slot(id, number, title, onAxis, sit, rat) {
+    function slot(id, number, title, sit, rat) {
       if (!id) return null;
       var fid = faceKey(id, number);
       if (!byKey[fid]) {
@@ -1099,12 +1045,7 @@
         // session. First non-empty wins: the index card and the record row spell
         // it in different fields and only one of them may be present.
         byKey[fid] = { id: fid, number: number || '', title: '', titles: [], sit: sit || '',
-          // THE AXIS BADGE, AND HOW MANY TIMES EACH WAS READ. `onAxis` is the
-          // strongest of the appearances — a measure whose dominant category
-          // holds this issue anywhere is on-axis — and `lab` keeps both tallies so
-          // a folded card can DISCLOSE a disagreement instead of swallowing one.
-          // Read from _pdxMeasureAxis; the retired leaf flag is not read.
-          onAxis: !!onAxis, lab: { on: 0, off: 0 }, apps: 0, alt: '',
+          apps: 0,
           // PROCEDURAL IS THE ITEM'S OWN FLAG, not a reading of the title. It is
           // set from `isProcedural` on the acts on file — the same flag that puts
           // the "Procedural" pill on a dossier row — and `subst` is its opposite,
@@ -1126,12 +1067,10 @@
       }
       var s = byKey[fid];
       s.apps++;
-      s.lab[onAxis ? 'on' : 'off']++;
       if (!s.number && number) s.number = number;
       if (!s.sit && sit) s.sit = sit;
       if (!s.rat && rat) s.rat = String(rat);
       if (title && s.titles.indexOf(title) < 0) s.titles.push(title);
-      if (onAxis) s.onAxis = true;
       return s;
     }
     // ONE NAME PER SIDE PER INSTRUMENT. Two rolls on one bill are two acts and one
@@ -1149,7 +1088,7 @@
       if (keys.indexOf(key) < 0) return;
       slot(b.measureId != null && b.measureId !== '' ? 'm:' + b.measureId
         : (b.number ? 'n:' + String(b.number).toLowerCase() : ''),
-        b.number, b.title || b.shortTitle || '', axisOn(keys, key), billSitOf(b));
+        b.number, b.title || b.shortTitle || '', billSitOf(b));
     });
     (rows || []).forEach(function (r) {
       itemsOn(r.pid, key).forEach(function (it) {
@@ -1157,7 +1096,7 @@
         if (typeof side === 'undefined') return;
         var m = null;
         (it.issues || []).forEach(function (g) { if (!m && g && g.issueKey === key) m = g; });
-        var s = slot(measureKey(it), it.number || '', it.title || '', !!m && axisOn(it.issues, key),
+        var s = slot(measureKey(it), it.number || '', it.title || '',
           billSitOf(it), m && m.rationale);
         if (!s) return;
         if (m && m.viaParent) s.viaParent = m.viaParent;
@@ -1169,9 +1108,6 @@
     return order.map(function (id) {
       var s = byKey[id];
       s.title = faceTitle(s);
-      // The disclosure, and only where the two appearances really disagree: the
-      // face says on-axis and one of the folded appearances read off-axis.
-      s.alt = (s.lab.on > 0 && s.lab.off > 0) ? 'off-axis' : '';
       // FLOOR MACHINERY ONLY, AND THE TEST IS "EVERY ACT", NOT "ANY ACT". A bill
       // with a substantive floor vote AND a motion to table is not a procedural
       // measure — it is a measure that also had machinery on it, and filing it
@@ -1207,22 +1143,18 @@
   // Every vote in every band counts.
   var MEAS_CAP = 4;      // cards shown per band before the remainder folds
   var MEAS_BANDS = [
-    { id: 'on', lb: 'on-axis',
-      note: 'This issue is in the measure’s main category — the topic most of its ' +
-        'mapped issues fall under. It is a count of the mapping, not a reading of anybody’s vote.' },
-    { id: 'off', lb: 'off-axis',
-      note: 'This issue is outside the measure’s main category, the way a rider is. The vote ' +
-        'still counts, and the badge is here so you can see which it was.' },
+    { id: 'all', lb: 'measures',
+      note: 'Every measure mapped to this issue counts the same. It is a count of the mapping, ' +
+        'not a reading of anybody’s vote.' },
     { id: 'procedural', lb: 'procedural',
       note: 'Everything on file for these was floor machinery — a motion, a cloture ' +
-        'vote, an amendment call. The vote still counts, and each card keeps the ' +
-        'on-axis or off-axis badge it came with.' }
+        'vote, an amendment call. The vote still counts.' }
   ];
   function cap1(t) { t = String(t == null ? '' : t); return t.charAt(0).toUpperCase() + t.slice(1); }
   function measBandOf(m) {
     if (!m) return '';
     if (m.procOnly) return 'procedural';
-    return m.onAxis ? 'on' : 'off';
+    return 'all';
   }
   function measBandAnchor(key, id) {
     var a = measAnchor(key);
@@ -1256,14 +1188,9 @@
   // WHAT THIS IS. Counts of things this pane already prints, sorted into the four
   // questions a reader actually has, and NOT A SCORE. Every integer below is the
   // length of something on file:
-  //   · MEASURES. PRIMARY vs provision is the label already on each measure card.
-  //     `procedural` is the acts' own isProcedural flag, counted per measure — the
-  //     same flag the dossier prints a pill from. It overlaps the first two by
-  //     design: a procedural vote on a provision is both, and pretending the three
-  //     numbers partition would be the arithmetic lie this block exists to avoid.
-  //   · PEOPLE. The three vehicle shapes from vehClassOf, which is two integers
-  //     _recordVehicleStats had already counted. `package` is the census's own
-  //     `pkg` population.
+  //   · MEASURES. `procedural` is the acts' own isProcedural flag, counted per
+  //     measure — the same flag the dossier prints a pill from. No measure is
+  //     labelled a main-topic or a rider (owner's call, Dec 14, 2026).
   //   · ACTS. The act mix the formal-pattern index publishes on the row, worded
   //     out of _PDX_ACT_CLASSES so a sponsorship is called a sponsorship. There is
   //     no weight, no strength and no total here — those live in the act layer and
@@ -1319,8 +1246,7 @@
     // filed them in is a question about the acts. A PRIMARY measure whose only
     // acts were machinery bands under `procedural` and must still stop this
     // sentence, because "only tested as a provision" would then be untrue.
-    if (t.mTotal > 0 && !t.mLabOn) want = 'provision_only';
-    else if (t.mSeen > 0 && t.mProc >= t.mSeen) want = 'procedural_gate';
+    if (t.mSeen > 0 && t.mProc >= t.mSeen) want = 'procedural_gate';
     if (!want) return null;
     var order = M.ORDER || [];
     if (order.length && order.indexOf(want) < 0) return null;
@@ -1331,29 +1257,22 @@
     return { key: want, lb: String(say.lb), note: String(say.note || '') };
   }
   function ledgerProcess(rows, ms, key) {
-    // TWO TALLIES OF THE SAME LIST, AND THEY ANSWER TWO QUESTIONS. `mLab*` counts
-    // the LABEL on each measure, which is what the locked menu sentence reads.
-    // `mPrimary`/`mProvision`/`mProc` are the BANDS the list below files those
-    // measures into, and those three partition — every measure is in exactly one,
-    // so they add up to `mTotal` and a reader can check them by counting cards.
-    var t = { mTotal: 0, mOn: 0, mOff: 0, mProc: 0, mSeen: 0,
-              mLabOn: 0, mLabOff: 0 };
+    // `mAll`/`mProc` are the BANDS the list below files the measures into, and
+    // the two partition — every measure is in exactly one, so they add up to
+    // `mTotal` and a reader can check them by counting cards.
+    var t = { mTotal: 0, mAll: 0, mProc: 0, mSeen: 0 };
     (ms || []).forEach(function (m) {
       if (!m) return;
       t.mTotal++;
-      if (m.onAxis) t.mLabOn++; else t.mLabOff++;
       var bid = measBandOf(m);
       if (bid === 'procedural') t.mProc++;
-      else if (bid === 'on') t.mOn++;
-      else t.mOff++;
+      else t.mAll++;
       if (m.seen) t.mSeen++;
     });
     var mb = measureBands(ms);
-    var veh = { standalone: 0, 'package': 0, mixed: 0 };
     var mix = { floor: 0, committee_vote: 0, sponsor: 0 };
     var said = 0, crossed = 0;
     (rows || []).forEach(function (r) {
-      if (r.vehClass && veh.hasOwnProperty(r.vehClass)) veh[r.vehClass]++;
       var m = r.mix || null;
       if (m) _PROC_ACTS.forEach(function (k) { mix[k] += (m[k] || 0); });
       if (r.said) said++;
@@ -1366,8 +1285,7 @@
       if (lb) acts.push({ k: k, n: mix[k], lb: lb });
     });
     return {
-      measures: { total: t.mTotal, onAxis: t.mOn, offAxis: t.mOff,
-                  procedural: t.mProc, id: measAnchor(key),
+      measures: { total: t.mTotal, procedural: t.mProc, id: measAnchor(key),
                   // THE BANDS, AS THE HEADINGS PRINT THEM, each with the anchor it
                   // wears. Published rather than spelled out by the reader for the
                   // same reason the section's own id is: the file's letterhead must
@@ -1377,7 +1295,6 @@
                     return { id: b.id, lb: b.lb, n: b.rows.length,
                              at: measBandAnchor(key, b.id) };
                   }) },
-      people: { standalone: veh.standalone, 'package': veh['package'], mixed: veh.mixed },
       acts: acts,
       menu: ledgerMenu(t),
       stances: { said: said, crossed: crossed }
@@ -1419,9 +1336,6 @@
   //     were.
   var SLICE_DIR = { advanced: 'Advanced', against: 'Cut against', both: 'Ran both ways',
                     thin: 'Too thin', none: 'No side' };
-  var SLICE_VEH = [{ v: 'standalone', lb: 'On-axis only' },
-                   { v: 'package', lb: 'Package-only' },
-                   { v: 'mixed',   lb: 'Mixed' }];
   var SLICE_CH  = [{ v: 'senate', lb: 'U.S. Senate' },
                    { v: 'house',  lb: 'U.S. House' },
                    { v: 'state',  lb: 'State' }];
@@ -1440,7 +1354,7 @@
       });
       return out;
     }
-    return { dir: dir, veh: tally(SLICE_VEH, 'vehClass'), ch: tally(SLICE_CH, 'ch') };
+    return { dir: dir, ch: tally(SLICE_CH, 'ch') };
   }
 
   // The live slice: one key's, one axis each, and DROPPED the moment the key
@@ -1451,17 +1365,16 @@
   // of it missing has been shown a smaller record without being told.
   //   State, not markup: nothing below is read by any builder, which is what
   // keeps the two doors one paint.
-  var _sl = { key: '', dir: '', veh: '', ch: '', q: '' };
-  function sliceOn() { return !!(_sl.dir || _sl.veh || _sl.ch || _sl.q); }
+  var _sl = { key: '', dir: '', ch: '', q: '' };
+  function sliceOn() { return !!(_sl.dir || _sl.ch || _sl.q); }
   function sliceFor(key) {
     var k = String(key || '');
-    if (_sl.key !== k) { _sl.key = k; _sl.dir = ''; _sl.veh = ''; _sl.ch = ''; _sl.q = ''; }
+    if (_sl.key !== k) { _sl.key = k; _sl.dir = ''; _sl.ch = ''; _sl.q = ''; }
     return _sl;
   }
   function sliceWords() {
     var w = [];
     if (_sl.dir) w.push(SLICE_DIR[_sl.dir] || _sl.dir);
-    SLICE_VEH.forEach(function (o) { if (o.v === _sl.veh) w.push(o.lb); });
     SLICE_CH.forEach(function (o) { if (o.v === _sl.ch) w.push(o.lb); });
     if (_sl.q) w.push('name contains \u201c' + _sl.q + '\u201d');
     return w.join(' · ');
@@ -1488,7 +1401,6 @@
     var c = led.slice || null;
     if (!c) return '';
     var groups = chipGroup('dir', 'Direction', c.dir) +
-                 chipGroup('veh', 'Vehicle', c.veh) +
                  chipGroup('ch', 'Chamber', c.ch);
     if (!groups) return '';
     sliceFor(led.key);
@@ -1577,7 +1489,6 @@
       var li = rows[i];
       all++;
       var ok = (!s.dir || (li.getAttribute('data-pdx-led-band') || '') === s.dir) &&
-               (!s.veh || (li.getAttribute('data-pdx-led-veh') || '') === s.veh) &&
                (!s.ch  || (li.getAttribute('data-pdx-led-ch')   || '') === s.ch) &&
                (!s.q   || (li.getAttribute('data-pdx-led-nm')   || '').indexOf(s.q) >= 0);
       li.hidden = !ok;
@@ -1696,7 +1607,6 @@
       var pat = x.pat || null;
       var n = (x.counts || (pat && pat.sideCounts) || '');
       if (x.noSideCount) n += (n ? ' · ' : '') + x.noSideCount;
-      var veh = vehRead(p.id, key);
       rows.push({
         pid: p.id,
         name: p.name || p.id,
@@ -1707,17 +1617,10 @@
         tone: rowVia ? 'muted' : (x.tone || 'muted'),
         judged: x.judged || 0,
         held: x.held || 0,
-        // The vehicle sentence, on the row that carries it, in the vehicle lane's
-        // own words. Presentation only — see the wall over the bands above.
-        veh: (veh && veh.line) ? veh.line : '',
-        vehNote: (veh && veh.note) ? veh.note : '',
-        pkgOnly: !!(x.vehicle && x.vehicle.only),
-        // THE THREE FIELDS THE FILTER ROW IS A VIEW OF, and all three are reads
-        // rather than derivations: the vehicle shape is vehClassOf over the two
-        // integers _recordVehicleStats already published, the chamber is the
-        // roster's own classifier, and the act mix is the index's own field. No
-        // count, band, order or sentence above this line reads any of them.
-        vehClass: vehClassOf(x.vehicle),
+        // THE FIELDS THE FILTER ROW IS A VIEW OF, reads rather than derivations:
+        // the chamber is the roster's own classifier, and the act mix is the
+        // index's own field. No count, band, order or sentence above this line
+        // reads either of them.
         ch: chamberOf(p.id),
         mix: x.mix || null,
         said: !rowVia && !!x.said,
@@ -1756,14 +1659,13 @@
     });
 
     var ms = ledgerMeasures(rows, key);
-    var pkg = rows.filter(function (r) { return r.pkgOnly; }).length;
     var by = {};
     bands.forEach(function (b) { by[b.id] = b.rows.length; });
     var tail = bands.filter(function (b) { return b.tail; })
       .reduce(function (n, b) { return n + b.rows.length; }, 0);
     return {
       key: key, label: issueLabel(key),
-      people: rows.length, cold: cold, pkg: pkg, tail: tail,
+      people: rows.length, cold: cold, tail: tail,
       by: by, bands: bands,
       measures: ms,
       // Two views of the rows above, both of them counts of rows this pane
@@ -1940,10 +1842,6 @@
           (busy ? ' <span class="d1-led-sofar">— of the rows back so far</span>' : '') + '</p>'
         : '') +
       (busy ? bandsSoonHtml(led) : '') +
-      (led.pkg
-        ? '<p class="d1-led-pkg">Of those, <b>' + led.pkg + '</b> touched it only inside a larger ' +
-          'measure. That is disclosed on the row, and it did not move anyone out of a band.</p>'
-        : '') +
       // The measure line is a read of the rows above it, so it is partial for
       // exactly as long as they are, and says which of the two it is.
       '<p class="d1-led-m">' + (busy
@@ -2007,7 +1905,6 @@
     // pill expects it. The name is lower-cased once here so the name filter is a
     // substring test and not a second normaliser.
     return '<li class="d1-led-p" id="' + esc(rowId) + '" data-pdx-led-band="' + esc(r.band) + '"' +
-      ' data-pdx-led-veh="' + esc(r.vehClass || '') + '"' +
       ' data-pdx-led-ch="' + esc(r.ch || '') + '"' +
       ' data-pdx-led-nm="' + esc(String(r.name || '').toLowerCase()) + '">' +
       '<span class="d1-led-hd">' +
@@ -2018,7 +1915,6 @@
         esc(viaParentWords(r.viaParent)) + '</span>' : '') +
       (r.base ? '<span class="d1-base">' + esc(r.base) + '</span>' : '') +
       (r.stance ? '<span class="d1-led-say">💬 Stated: ' + esc(r.stance) + '</span>' : '') +
-      (r.veh ? '<span class="d1-led-veh" title="' + esc(r.vehNote) + '">🚂 ' + esc(r.veh) + '</span>' : '') +
       go +
     '</li>';
   }
@@ -2185,10 +2081,6 @@
         // nothing; never substituted with a guess at what the measure was about.
         (m.title && m.title !== m.number
           ? bdoor('d1-led-btitle', 'is-ttl', esc(m.title)) : '') +
-        '<span class="d1-led-btag' + (m.onAxis ? ' is-on' : ' is-off') + '"' +
-          ' data-pdx-axis="' + (m.onAxis ? 'on' : 'off') + '"' +
-          ' title="' + esc(axisTip(m.onAxis ? 'on' : 'off')) + '">' +
-          (m.onAxis ? 'on-axis' : 'off-axis') + '</span>' +
         // FLOOR MACHINERY, MARKED ON THE CARD RATHER THAN ONLY IN A BAND. A bill
         // that had a substantive vote AND a motion on it bands with its label and
         // wears this pill, so the fact does not disappear when the band does not
@@ -2199,14 +2091,6 @@
         // the bill is doing here before they ask who voted on it. Plain text, by
         // the rule in the note over measureWhy.
         '<span class="d1-led-bwhy">' + esc(measureWhy(m)) + '</span>' +
-        // THE FOLDED TWIN, DISCLOSED INSIDE THE CARD. Two appearances of one
-        // instrument that disagreed about the label are one row and one door; the
-        // reader is told the other appearance exists instead of being shown it as
-        // a second card that opens the same thing.
-        (m.alt
-          ? '<span class="d1-led-balt">Also on file as an ' + esc(m.alt) +
-            ' mapping of this key — the same instrument, folded into this row.</span>'
-          : '') +
         (sides ? '<span class="d1-led-bwho">' + sides + '</span>' : '') +
         (m.number
           ? '<button type="button" class="d1-cite" onclick="return window.pdxDoor1Bill(\'' +
@@ -2237,14 +2121,10 @@
       // the first card now sits at the bottom, closed. Same words; the page opens on
       // the measures instead of on a paragraph about the badges.
       '<details class="d1-led-how" data-d1-how><summary class="d1-led-howsum">How to read this page</summary>' +
-        '<p class="d1-led-bnote">On-axis means this issue is in the measure’s main category; off-axis ' +
-          'means it rode in from a different topic. Either way the vote counts — the badge is here so you ' +
-          'can see which it was.</p>' +
-        '<p class="d1-led-bnote">Banded by that badge, and the bands add up: every measure above is in ' +
-          'exactly one of them, and each band opens its own remainder without opening the others. ' +
-          'One row per instrument, because one row opens one measure — a bill that reached this key ' +
-          'more than once is a single card, and a card whose appearances disagreed about the badge ' +
-          'says so on itself.</p>' +
+        '<p class="d1-led-bnote">Every measure mapped to this issue counts the same. The bands add up: ' +
+          'every measure above is in exactly one of them, and each band opens its own remainder ' +
+          'without opening the others. One row per instrument, because one row opens one measure — ' +
+          'a bill that reached this key more than once is a single card.</p>' +
         measureBands(led.measures).map(function (b) {
           return '<p class="d1-led-bnote"><b>' + esc(cap1(b.lb)) + '</b> (' + b.rows.length + '). ' + esc(b.note) + '</p>';
         }).join('') +
@@ -2411,7 +2291,6 @@
       label: led.label,
       people: led.people,
       measures: (led.measures || []).length,
-      pkg: led.pkg,
       cold: led.cold,
       pending: !!led.pending,
       // The third incompleteness, for the letterhead's own gate. `pending` and
@@ -2820,11 +2699,6 @@
         }).join('') + '</div>'
       : '<p class="d1-empty">' + esc(MEASURE_NO_MAP) + '</p>';
 
-    var stow = stowawayNote(card);
-    var stowHtml = stow
-      ? '<div class="d1-stow">' + (stow.tag ? '<span class="d1-stow-t">📦 ' + esc(stow.tag) + '</span>' : '') +
-        '<span class="d1-stow-n">' + esc(stow.note) + '</span></div>'
-      : '';
 
     return head + shelf +
       '<div class="d1-meas">' +
@@ -2838,7 +2712,7 @@
             ? '<a class="d1-src" href="' + esc(card.source.url) + '" target="_blank" rel="noopener">🔗 ' +
               esc((card.source && card.source.label) || 'Official record') + '</a>' : '') +
         '</div>' +
-        '<p class="d1-lead">Which issues it maps to</p>' + maps + stowHtml +
+        '<p class="d1-lead">Which issues it maps to</p>' + maps +
       '</div>';
   }
 
@@ -3354,9 +3228,9 @@
   // a slice has to be the same tap that got in.
   window.pdxDoor1Slice = function (kind, val) {
     var k = String(kind || ''), v = String(val == null ? '' : val);
-    if (k === 'clear') { _sl.dir = ''; _sl.veh = ''; _sl.ch = ''; _sl.q = ''; }
+    if (k === 'clear') { _sl.dir = ''; _sl.ch = ''; _sl.q = ''; }
     else if (k === 'q') { _sl.q = v.trim().toLowerCase(); }
-    else if (k === 'dir' || k === 'veh' || k === 'ch') { _sl[k] = (_sl[k] === v) ? '' : v; }
+    else if (k === 'dir' || k === 'ch') { _sl[k] = (_sl[k] === v) ? '' : v; }
     else return false;
     try { sliceApply(); } catch (e) {}
     return false;
@@ -3528,7 +3402,7 @@
     // inline handlers in the markup above and for a harness that has to prove the
     // builder's string does not change when a chip is pressed.
     issueSlice: window.pdxDoor1Slice,
-    _slice: function () { return { key: _sl.key, dir: _sl.dir, veh: _sl.veh, ch: _sl.ch, q: _sl.q }; },
+    _slice: function () { return { key: _sl.key, dir: _sl.dir, ch: _sl.ch, q: _sl.q }; },
     _sliceApply: sliceApply,
     // The lede's file control, for the inline handler in the markup above. It
     // decides one thing — whether the file's own door answered the tap — and
@@ -3562,7 +3436,6 @@
     _seek: window.pdxDoor1IssueSeek,
     _measures: measures,
     _emptyIssueNote: emptyIssueNote,
-    _stowaway: stowawayNote,
     _strip: viewStrip,
     _title: titleOf,
     // Is a desk painted right now — the single condition the collapse hangs on.

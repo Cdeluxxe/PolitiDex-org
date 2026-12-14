@@ -808,6 +808,23 @@ for (const f of OFFICIAL_FEEDS) {
   (row.sources ||= []).push(page);
 }
 
+// Retired sources (raw-ingest-retired.mjs): a URL removed from the rotation on
+// 2026-11-14 after 3+ failed pulls in a row is never put back by a later source
+// list. The focus-list pages had re-attached https://www.michigan.gov/whitmer/news
+// (source_id focus-list-1). Drop any attached page on the retired list, after
+// every source list has been applied. The official pattern slot is left alone.
+export const RETIRED_READDED_DROPPED = [];
+{
+  const retired = new Set(RETIRED_SOURCES.map((s) => normUrl(s.url)));
+  for (const row of ROSTER) {
+    if (!row.sources?.length) continue;
+    const keep = row.sources.filter((s) => !retired.has(normUrl(s.url)));
+    if (keep.length === row.sources.length) continue;
+    for (const s of row.sources) if (retired.has(normUrl(s.url))) RETIRED_READDED_DROPPED.push({ politician_id: row.politician_id, url: s.url, source_id: s.source_id });
+    row.sources = keep;
+  }
+}
+
 // The 13 politicians the rotation covered before the roster-priority pass.
 export const PREVIOUS_ROSTER = [
   "greg_abbott", "john_cornyn", "chip_roy", "crockett", "aoc", "maloy", "cox",

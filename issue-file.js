@@ -378,14 +378,10 @@
   // and a reader who is not told that will read the disagreement as an error.
   // Said here, in the note, rather than by renaming either line: both sets of
   // words are the ones the surfaces above and below this block already use.
-  var PROC_NOTE = 'Counts of what is on file, not a reading of it. PRIMARY and provision ' +
-    'are the labels on the measures, and procedural means every act on file for that ' +
-    'measure was floor machinery — the three are the bands the list below is filed ' +
-    'into, so they add up to the number of measures mapped here and each measure is ' +
-    'in exactly one of them. The people line asks a different question — how ' +
-    'each person\'s own acts on this key travelled, a vote on the measure itself or ' +
-    'one folded inside something larger — so it can read differently from the label ' +
-    'on the bill.';
+  var PROC_NOTE = 'Counts of what is on file, not a reading of it. Every measure mapped to ' +
+    'this issue counts the same. Procedural means every act on file for that measure was ' +
+    'floor machinery. The bands add up to the number of measures mapped here, and each ' +
+    'measure is in exactly one of them.';
   var PROC_SEE = 'See the measures';
 
   function procRow(lb, text) {
@@ -425,14 +421,6 @@
     return '<p class="pdxif-prow"><span class="pdxif-plb">Measures</span>' +
       '<span class="pdxif-pv">' + out.join(SEP) + '</span></p>';
   }
-  function peopleLine(o) {
-    if (!o) return '';
-    var parts = [];
-    if (o.standalone) parts.push(o.standalone + ' on-axis only');
-    if (o['package']) parts.push(o['package'] + ' package-only');
-    if (o.mixed) parts.push(o.mixed + ' mixed');
-    return parts.join(SEP);
-  }
   function actLine(list) {
     var parts = [];
     (list || []).forEach(function (a) { if (a && a.lb) parts.push(String(a.lb)); });
@@ -457,7 +445,6 @@
     if (!pr) return '';
     var m = measBandRow(pr.measures);
     var body = m +
-      procRow('People', peopleLine(pr.people)) +
       procRow('Acts', actLine(pr.acts)) +
       procRow('Stances', stanceLine(pr.stances));
     if (!body) return '';

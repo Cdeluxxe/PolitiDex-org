@@ -636,7 +636,7 @@ export const CJ_SEAMS_BELOW = [
   // line too. withMapping copies the extra fields onto the row before it reads
   // the mapping; with none it does exactly what it did.
   ["    var out = [], narrowAt = _dosNarrowAt();\n    var pool = ov.execPool || ov.execHeld || null;\n",
-   "      var m = _dosMapping(item, issueKey);\n      // ON-AXIS OR OFF-AXIS",
+   "      var m = _dosMapping(item, issueKey);\n      // Bill weights are retired",
    "the row builder's extra field set"],
   // L1a. THE EXEC ROW'S DOOR AND EFFECT LINE (v264). Four fields on the exec row
   // the dossier already builds: the bill number and sitting a veto names, the
@@ -720,7 +720,7 @@ export const CJ_SEAMS_BELOW = [
   ["  var _DOS_DRV_H = 'Which measures this came from';\n",
    "  function _dosDrivers(pid, issueKey, ov) {\n",
    "the singular heading, as a constant"],
-  ["          n: 0, adv: 0, opp: 0, held: 0, pkg: !!pkg[k], cls: '',\n",
+  ["          n: 0, adv: 0, opp: 0, held: 0,\n",
    "          // WHERE THIS MEASURE'S OWN SCREEN IS.",
    "the group's rationale field"],
   // L5. THE GROUP'S OWN ADDRESS, off the same first item its explainer opens. A
@@ -756,12 +756,12 @@ export const CJ_SEAMS_BELOW = [
    "        '<span class=\"pdxgap-drv-n\">' + esc(g.n + ' ' + (g.n === 1 ? 'item' : 'items')) + '</span>' +\n",
    "the roll-up identity, and where the row's name went"],
   ["        (ttl ? '<span class=\"pdxgap-drv-t\">' + esc(ttl) + '</span>' : '') +\n",
-   "        (g.pkg ? '<span class=\"pdxgap-drv-p\">",
+   "        // The explainer's own focus stop, and the reason the row does not need one.\n",
    "the rationale's own span on the row"],
   // L7. THE EXPLAINER'S OWN FOCUS STOP, and the reason the row no longer needs
   // one. The arrow was an affordance and nothing else; it is now the keyboard twin
   // of the pointer tap the whole row still answers.
-  ["          '</span>' : '') +\n",
+  ["        // The explainer's own focus stop, and the reason the row does not need one.\n",
    "      '</li>';\n",
    "the explainer's own focus stop"],
   ["    return '<div class=\"pdxgap-drv\" data-pdxgap-drv=\"' + escAttr(String(d.docs)) + '\">' +\n",

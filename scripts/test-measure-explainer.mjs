@@ -317,7 +317,7 @@ has(x208, "rewrites the criminal trespass statute", "did: from the mapping ratio
 // The clip is a claim about the SLOT, so it is read from the slot. Asserting it
 // against the whole screen would be wrong in the other direction: the paragraph
 // in full is supposed to be down in the fold, and is checked for there below.
-const slot2 = between(x208, "What the text did", "Why it is on this issue");
+const slot2 = between(x208, "What the text did", "What this person did");
 has(slot2, "The mapping rests on the penalty change", "did: three sentences of it");
 hasnt(slot2, "three-sentence clip has something to leave behind", "did: and only three — clipped on a sentence boundary, not mid-word");
 has(x208, "curator", "did: and it says whose sentence this is");
@@ -332,21 +332,19 @@ has(x451, "Public Safety Revisions", "gap: while still naming the measure it can
 hasnt(x451, 'class="pdxdos-fine"', "gap: with no fold, because there is no rationale to fold");
 
 console.log("── 4 · slot 3: how squarely, in words, and the other key by name");
-has(x208, "Why it is on this issue", "why: the slot is labelled");
-has(x208, 'data-pdx-axis="on"', "why: H.B. 208 is what the bill was about — Tough on Crime is on-axis");
-has(x208, ">on-axis</span>", "why: …and the tag says so in words");
-has(x208, "Counted on Tough on Crime because that is in this measure’s main category.", "why: …and the counts line says why");
-has(x208, 'title="On-axis — same topic as the bill’s main category"', "why: …with the shipped tooltip");
-hasnt(x208, "primary link", "why: the retired primary wording is gone");
-has(x208, "Property Rights", "why: the off-axis key is named…");
-has(x208, "Property Rights (a supporting link, off-axis there)", "why: …as a supporting, off-axis link on that issue, not a second headline");
-has(x208, "a supporting link there", "why: …and the on-axis sibling as a plain supporting link");
-has(xSBx(), ">off-axis</span>", "why: the stowaway's own key is tagged off-axis");
-has(xSBx(), 'title="Off-axis — different topic than the bill’s main category (rider-shaped)"', "why: …with the shipped tooltip");
-has(xSBx(), "outside its main category", "why: …and the counts line says it sits outside the main category");
+// No on/off-axis tag, no main-category sentence, no narrow or supporting links
+// (Dec 14, 2026): every mapped topic counts the same and none is labelled.
+for (const [nm, html] of [["H.B. 208", x208], ["the stowaway-shaped bill", xSBx()], ["H.B. 451", x451]]) {
+  hasnt(html, "data-pdx-axis", "why: " + nm + " carries no axis tag");
+  hasnt(html, "on-axis", "why: " + nm + " says nothing about on-axis");
+  hasnt(html, "off-axis", "why: " + nm + " says nothing about off-axis");
+  hasnt(html, "main category", "why: " + nm + " names no main category");
+  hasnt(html, "narrow link", "why: " + nm + " has no narrow link");
+  hasnt(html, "supporting link", "why: " + nm + " has no supporting link");
+  hasnt(html, "primary link", "why: " + nm + " has no primary wording");
+}
+has(x208, "Property Rights", "why: the other mapped key is still named");
 has(x208, "this screen answers for Tough on Crime only", "why: one instrument, one issue, one screen");
-has(x451, "narrow link", "why: a thin mapping is called a narrow link");
-has(x451, "supporting link", "why: and its other key supporting");
 eq(pcts(x208), 0, "why: no percentage anywhere on the on-axis explainer");
 eq(pcts(x451), 0, "why: nor on the narrow one");
 eq(pcts(X(iSB1)), 0, "why: nor on the stowaway");
@@ -391,10 +389,8 @@ has(x88, "Committee minutes", "committee: sourced to the minutes it came from");
 
 console.log("── 7 · slot 5: how it reached a vote, in the locked vocabulary");
 const xSB1 = X(iSB1);
-has(xSB1, "How it reached a vote", "process: the slot is labelled");
-has(xSB1, "data-pdxdos-proc", "process: and marked in the markup");
-has(xSB1, "This issue rode inside it as a provision", "process: the vehicle disclosure, in the shipped words");
-has(xSB1, "Public Education Base Budget Appropriations", "process: naming the package it rode in");
+hasnt(xSB1, "rode inside it as a provision", "process: no 'rode inside' label, even on a package bill");
+hasnt(xSB1, "How it reached a vote", "process: no vehicle slot is printed for a package bill");
 hasnt(x208, "data-pdxdos-proc", "process: silent on a clean standalone measure");
 hasnt(x208, "rode inside it as a provision", "process: which H.B. 208 is");
 // The intent bans, on every explainer this suite renders. The list is the menu
@@ -477,18 +473,16 @@ hasnt(xAgainst, "Water Efficiency Amendments", "split: …in either direction");
 eq(pcts(xFor) + pcts(xAgainst), 0, "split: and no number appears to resolve it");
 
 console.log("── 11 · the six slots arrive in the reader's order");
-const order = ["H.B. 208", "What the text did", "Why it is on this issue", "What this person did"];
+const order = ["H.B. 208", "What the text did", "What this person did"];
 let cursor = -1, ordered = true;
 for (const s of order) {
   const at2 = x208.indexOf(s);
   if (at2 <= cursor) ordered = false;
   cursor = at2;
 }
-ok(ordered, `order: identity → what the text did → why this issue → what they did (${order.join(" → ")})`);
+ok(ordered, `order: identity → what the text did → what they did (${order.join(" → ")})`);
 ok(x208.indexOf("pdxdos-src") < x208.indexOf("pdxdos-fine"),
   "order: the source a reader checks the claims against comes before the fold");
-ok(xSB1.indexOf("How it reached a vote") > xSB1.indexOf("What this person did"),
-  "order: process honesty sits after the act it is context for");
 ok(p208.indexOf('data-pdxdos-led="1"') > p208.indexOf("What this person did"),
   "order: and the Direction Match note is last of the six");
 

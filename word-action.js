@@ -3336,7 +3336,9 @@
         }
       } else if (typeof window._pdxRecordMappedCounts === 'function' &&
                  typeof window._pdxMappedSummaryText === 'function') {
-        var counts = window._pdxRecordMappedCounts(pid);
+        // Printed line: the whole record's figures when it runs past one page.
+        var counts = (typeof window._pdxRecordMappedDisplayCounts === 'function')
+          ? window._pdxRecordMappedDisplayCounts(pid) : window._pdxRecordMappedCounts(pid);
         if (counts && counts.votes) {
           txt = window._pdxMappedSummaryText(counts) || '';
           if (txt && typeof window._pdxMappedSummaryTip === 'function') {
