@@ -381,7 +381,7 @@ section("2 · One characterisation, not two");
   const sum = Object.keys(led.by).reduce((a, k) => a + led.by[k], 0);
   eq(sum, led.people, "the five bands do not sum to the census — a row was dropped or double-counted");
   eq(rows, led.people, "the bands hold a different number of rows than the census claims");
-  ok(led.pkg <= led.people, "more package-only rows than rows");
+  eq(led.pkg, undefined, "a package-only count is back on the census");
 
   // The same read, reached the way the PERSON file reaches it: the index's row
   // for that person on that key, taken out of the whole-file list. Two surfaces,
@@ -686,7 +686,7 @@ section("6 · No second lane in the new copy");
   const led = w.PDXDoor1._ledger(null, KEY);
   if (led.measures.length) {
     has(html, "d1-led-bills", "the ledger named no measures");
-    ok(/class="d1-led-btag is-(?:on|off)" data-pdx-axis="(?:on|off)"[^>]*>(?:on|off)-axis</.test(html), "the measure rows do not say which were about this issue (on-axis/off-axis badge)");
+    ok(!/d1-led-btag|data-pdx-axis|(?:on|off)-axis/.test(html), "the measure rows carry an on-axis/off-axis badge again");
     no(html, ">PRIMARY<", "the measure rows still print the retired PRIMARY label");
     has(html, "window.pdxDoor1Bill(", "a measure row does not open the existing explainer");
   } else {
