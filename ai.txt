@@ -4,8 +4,30 @@
 # Commercial use of this site to train or fine-tune AI or machine-learning
 # models is not allowed without written permission. See /terms.
 #
-# robots.txt is the main machine-readable signal. This file restates the
-# training opt-out for tools that look for /ai.txt.
+# robots.txt is the main machine-readable signal. It blocks AI training and
+# bulk-collection bots by name. AI bots that look up pages to answer a
+# person's question may read the public site, and should credit PolitiDex and
+# link to the page they used. This file restates the training opt-out for
+# tools that look for /ai.txt.
 
-User-Agent: *
+# AI training and bulk-collection bots
+User-Agent: GPTBot
+User-Agent: CCBot
+User-Agent: Google-Extended
+User-Agent: Google-CloudVertexBot
+User-Agent: ClaudeBot
+User-Agent: anthropic-ai
+User-Agent: Claude-Web
+User-Agent: Bytespider
+User-Agent: Applebot-Extended
+User-Agent: meta-externalagent
+User-Agent: cohere-ai
+User-Agent: Diffbot
+User-Agent: Amazonbot
+User-Agent: Ai2Bot
+User-Agent: Ai2Bot-Dolma
 Disallow: /
+
+# Everyone else, including ordinary search engines and AI answer bots
+User-Agent: *
+Allow: /

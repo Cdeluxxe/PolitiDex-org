@@ -484,34 +484,30 @@ function buildSitemap(urls) {
   return lines.join("\n") + "\n";
 }
 
-// AI training and commercial-scraper bots we opt out of. Ordinary search
+// AI training and bulk-collection bots we opt out of. Ordinary search
 // engines (Googlebot, Bingbot, DuckDuckBot, Applebot and the rest) still
 // follow the User-agent: * rules below and may index the public site.
 //
-// OAI-SearchBot is included on purpose: it is OpenAI's crawler for ChatGPT
-// search, not a general search engine that sends a reader to the page. It
-// feeds a commercial AI product, which is the use these terms withhold.
-// ChatGPT-User is the user-initiated fetcher in that same family.
+// Middle ground (owner decision, Dec 14, 2026): AI bots that look up pages to
+// answer a person's question, or fetch a page a person asked for, are NOT
+// listed here, so they follow User-agent: * and may read the public site.
+// Those are OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User,
+// PerplexityBot, Perplexity-User, DuckAssistBot and meta-externalfetcher.
+// Training and bulk-collection bots stay blocked below. The Terms still
+// withhold commercial AI training; see /terms and /ai.txt.
 // Google-Extended and Applebot-Extended are the AI-training opt-outs;
 // Googlebot and Applebot themselves stay allowed under User-agent: *.
 const AI_CRAWLERS = [
   "GPTBot",
-  "ChatGPT-User",
-  "OAI-SearchBot",
   "CCBot",
   "Google-Extended",
   "Google-CloudVertexBot",
   "ClaudeBot",
   "anthropic-ai",
   "Claude-Web",
-  "Claude-SearchBot",
-  "Claude-User",
-  "PerplexityBot",
-  "Perplexity-User",
   "Bytespider",
   "Applebot-Extended",
   "meta-externalagent",
-  "meta-externalfetcher",
   "cohere-ai",
   "Diffbot",
   "Omgilibot",
@@ -520,7 +516,6 @@ const AI_CRAWLERS = [
   "Ai2Bot",
   "Ai2Bot-Dolma",
   "YouBot",
-  "DuckAssistBot",
   "ImagesiftBot",
   "Timpibot",
   "Webzio-Extended",
@@ -535,8 +530,13 @@ function buildRobots() {
     "# PolitiDex — crawl rules.",
     "#",
     "# Ordinary search engines may index the public site. The User-agent blocks",
-    "# listed first opt out of AI training and commercial AI-scraper crawlers.",
+    "# listed first opt out of AI training and bulk-collection crawlers.",
     "# Those agents are asked not to fetch the site at all.",
+    "#",
+    "# AI bots that look up pages to answer a person's question, or fetch a page",
+    "# a person asked for, are not listed here and may read the public site under",
+    "# the User-agent: * rules. Using the site to train AI models still needs",
+    "# permission; see /terms and /ai.txt.",
     "#",
     "# The two exclusions under User-agent: * are not records and have no reason",
     "# to be indexed: /.netlify/ is the platform's own function and image",
