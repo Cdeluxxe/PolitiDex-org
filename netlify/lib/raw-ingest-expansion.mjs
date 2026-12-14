@@ -994,7 +994,7 @@ export const REQUESTED_POLITICIANS = [
     }
   },
   {
-    "name": "Bob Menendez",
+    "name": "Robert Menendez",
     "politician_id": "robert_menendez",
     "tier": 2,
     "has_board": true,

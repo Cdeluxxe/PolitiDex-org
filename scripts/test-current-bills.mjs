@@ -403,7 +403,11 @@ section("the tree");
       .filter((n) => !(f === "20270101001020_vr_key_batch11.sql" && (n === "S. 240" || n === "S. 283")))
       // Colt's OK, Dec 11, 2026 (failed 2026GS data center bills): 20270101001031 (data center batch 3) maps S.B. 318 on
       // gov_transparency. Only that file and that measure are let through.
-      .filter((n) => !(f === "20270101001031_vr_datacenter_keys_batch3.sql" && n === "S.B. 318"));
+      .filter((n) => !(f === "20270101001031_vr_datacenter_keys_batch3.sql" && n === "S.B. 318"))
+      // Key sweep batch 2 (#1574, migration 20270101001012) added the travel_tourism key and mapped
+      // S. 195 (American Music Tourism Act) on it, a key that did not exist when this ledger was written.
+      // Only that file and that measure are let through.
+      .filter((n) => !(f === "20270101001012_vr_key_sweep_batch2.sql" && n === "S. 195"));
     ok(named.length === 0, `${f} sorts after this one and names its measures: ${named.join(", ")}`);
   }
   for (const f of LATER) {
@@ -422,7 +426,10 @@ section("the tree");
     }
     // Colt OK'd (Dec 11, 2026) S. 283 (PR #1608, key batch 11) carrying illegal_fishing on its
     // bill page. Only S. 283, and only when illegal_fishing is its one issue, is let through.
-    if (!m.mappings.length) ok(!d || !d.m || (m.number === "S. 283" && d.m.every((y) => y.k === "illegal_fishing")), `${m.number}: an unmapped measure's bill page names issues`);
+    // S. 195 was mapped on travel_tourism by key sweep batch 2 (#1574). Only S. 195, and only when
+    // travel_tourism is its one issue, is let through.
+    if (!m.mappings.length) ok(!d || !d.m || (m.number === "S. 283" && d.m.every((y) => y.k === "illegal_fishing"))
+      || (m.number === "S. 195" && d.m.every((y) => y.k === "travel_tourism")), `${m.number}: an unmapped measure's bill page names issues`);
     ok(sitemap.includes(`/b/${m.sitting}/${encodeURIComponent(m.number)}<`), `${m.number}: not in the sitemap`);
   }
   const sw = R("sw.js");
