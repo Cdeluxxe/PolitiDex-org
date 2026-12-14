@@ -6505,6 +6505,15 @@
            word-action.js, and their skins remain in word-action.css and in the phone
            block in app.css; nothing on the profile calls them. -->
 
+      <!-- ONE SMALL LINE, NOT A STRIP: how much record the read above rests on
+           ("Based on 42 recorded votes across 9 topics and 6 stated positions.").
+           Counts only: no score, no tier, no percentage, and nothing above it
+           moves. profile-coverage-note.js reads the roll-call record the page
+           already holds; the host is empty (and takes no room) until that record
+           lands, and stays empty on executive files, which print their own
+           volume line. -->
+      ${(window.PDXCoverageNote && typeof window.PDXCoverageNote.mount === 'function') ? window.PDXCoverageNote.mount(id, p) : ''}
+
       <!-- The quick-jump chip row used to be here. It now sits at the top of the
            letterhead, directly under the seat line (see .profile-hero-id above). -->
 
