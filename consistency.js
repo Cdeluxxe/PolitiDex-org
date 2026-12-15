@@ -18730,6 +18730,75 @@
       "Would bar members of Congress, the President, justices and their families from buying individual stocks; the House passed it 296-126.",
     'H.R. 11235|119|gov_transparency':
       "Would require public notice 7 to 14 days before a covered official sells a stock; the House passed it 296-126.",
+    // Senate batch 1 (Dec 2026): scripts/senate-batch1-measures.json, migration 20270101001036.
+    'H.J.Res. 210|119|gov_regulation':
+      "Cancels EPA's approval of California's wider at-berth ship emissions rule; passed the House 216 to 211 and the Senate 51 to 46.",
+    'H.J.Res. 210|119|states_federal_power':
+      "Takes away California's approval to enforce its own at-berth ship emissions rule; passed the House 216 to 211 and the Senate 51 to 46.",
+    'H.J.Res. 213|119|gov_regulation':
+      "Cancels EPA's approval of California's harbor craft emissions rule; passed the House 214 to 208 and the Senate 50 to 39.",
+    'H.J.Res. 213|119|states_federal_power':
+      "Takes away California's approval to enforce its own harbor craft emissions rule; passed the House 214 to 208 and the Senate 50 to 39.",
+    'S.J.Res. 77|119|tariffs_authority':
+      "Would end the emergency behind the Canada tariffs; passed the Senate 50 to 46.",
+    'S.J.Res. 77|119|tariffs_prices':
+      "Would end the extra tariffs on goods from Canada; passed the Senate 50 to 46.",
+    'S.J.Res. 77|119|cost_living':
+      "Would end the extra tariffs on goods from Canada; passed the Senate 50 to 46.",
+    'S.J.Res. 77|119|econ_trade':
+      "Would end the extra tariffs on goods from Canada; passed the Senate 50 to 46.",
+    'S.J.Res. 88|119|tariffs_authority':
+      "Would end the emergency behind the global tariffs; passed the Senate 51 to 47.",
+    'S.J.Res. 88|119|tariffs_prices':
+      "Would end the 10% tariff on most imports; passed the Senate 51 to 47.",
+    'S.J.Res. 88|119|cost_living':
+      "Would end the 10% tariff on most imports; passed the Senate 51 to 47.",
+    'S.J.Res. 88|119|econ_trade':
+      "Would end the 10% tariff on most imports; passed the Senate 51 to 47.",
+    'S.J.Res. 81|119|tariffs_authority':
+      "Would end the emergency behind the Brazil tariffs; passed the Senate 52 to 48.",
+    'S.J.Res. 81|119|tariffs_prices':
+      "Would end the extra 40% tariff on goods from Brazil; passed the Senate 52 to 48.",
+    'S.J.Res. 81|119|cost_living':
+      "Would end the extra 40% tariff on goods from Brazil; passed the Senate 52 to 48.",
+    'S.J.Res. 81|119|econ_trade':
+      "Would end the extra 40% tariff on goods from Brazil; passed the Senate 52 to 48.",
+    'S.J.Res. 49|119|tariffs_authority':
+      "Would have ended the emergency behind the global tariffs; failed in the Senate 49 to 49.",
+    'S.J.Res. 49|119|tariffs_prices':
+      "Would have ended the 10% tariff on most imports; failed in the Senate 49 to 49.",
+    'S.J.Res. 49|119|cost_living':
+      "Would have ended the 10% tariff on most imports; failed in the Senate 49 to 49.",
+    'S.J.Res. 49|119|econ_trade':
+      "Would have ended the 10% tariff on most imports; failed in the Senate 49 to 49.",
+    'S.J.Res. 3|119|gov_regulation':
+      "Would cancel the IRS reporting rule for DeFi crypto platforms; passed the Senate 70 to 27.",
+    'S.J.Res. 3|119|crypto_cbdc':
+      "Would cancel the IRS reporting rule for DeFi crypto platforms; passed the Senate 70 to 27.",
+    'S.J.Res. 3|119|tech_innovation':
+      "Would cancel the IRS reporting rule for DeFi crypto platforms; passed the Senate 70 to 27.",
+    'S.J.Res. 13|119|gov_regulation':
+      "Cancelled the OCC's 2024 bank merger review rule; passed the Senate 52 to 47 and became law.",
+    'S.J.Res. 13|119|financial_regulation':
+      "Cancelled the OCC's 2024 bank merger review rule; passed the Senate 52 to 47 and became law.",
+    'S.J.Res. 13|119|econ_corp_account':
+      "Cancelled the OCC's tighter 2024 review of bank mergers; passed the Senate 52 to 47 and became law.",
+    'S.J.Res. 28|119|gov_regulation':
+      "Cancelled CFPB supervision of large payment apps; passed the Senate 51 to 47 and became law.",
+    'S.J.Res. 28|119|financial_regulation':
+      "Cancelled CFPB supervision of large payment apps; passed the Senate 51 to 47 and became law.",
+    'S.J.Res. 28|119|econ_corp_account':
+      "Cancelled CFPB supervision of large payment apps; passed the Senate 51 to 47 and became law.",
+    'H.Con.Res. 86|119|war_powers':
+      "Directs the President to remove U.S. forces from hostilities with Iran unless Congress authorizes them; the House agreed 215 to 208 and the Senate 50 to 48.",
+    'H.Con.Res. 86|119|iran_hostilities':
+      "Directs the President to remove U.S. forces from hostilities with Iran unless Congress authorizes them; the House agreed 215 to 208 and the Senate 50 to 48.",
+    'H.Con.Res. 86|119|iran_policy':
+      "Directs the President to remove U.S. forces from hostilities with Iran unless Congress authorizes them; the House agreed 215 to 208 and the Senate 50 to 48.",
+    'H.Con.Res. 86|119|restraint':
+      "Directs the President to remove U.S. forces from hostilities with Iran unless Congress authorizes them; the House agreed 215 to 208 and the Senate 50 to 48.",
+    'H.Con.Res. 86|119|strong_defense':
+      "Directs the President to remove U.S. forces from hostilities with Iran unless Congress authorizes them; the House agreed 215 to 208 and the Senate 50 to 48.",
     'H.R. 8595|119|pro_life':
       'Would keep the bar on U.S. development funds paying for abortion as a method of family planning; the House passed it 217-209.',
     'H.R. 1181|119|privacy_rights':
