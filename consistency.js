@@ -18720,6 +18720,35 @@
       "Would tighten reporting of foreign-owned and foreign-leased farmland; the House passed it 376-43.",
     'H.R. 11270|119|cannabis_reform':
       "Would count total THC, including THCA, when testing hemp crops; the House passed it 376-43.",
+    // H.R. 8646 (FY2027 Agriculture appropriations): scripts/hr8646-ag-bills.json, migration 20270101001037.
+    'H.R. 8646|119|infrastructure':
+      "Would fund $385 million in rural water and waste disposal loans and grants for 2027; the House passed it 213-210.",
+    'H.R. 8646|119|rural_ag':
+      "Would fund farm research and extension, crop and livestock health, rural business loans and telehealth grants; the House passed it 213-210.",
+    'H.R. 8646|119|broadband':
+      "Would fund a $40 million rural broadband loan and grant pilot for 2027; the House passed it 213-210.",
+    'H.R. 8646|119|housing_support':
+      "Would fund $1.8 billion in rural rental assistance and $48 million in rural housing vouchers; the House passed it 213-210.",
+    'H.R. 8646|119|farm_programs':
+      "Would fund farm loans, crop insurance, dairy indemnity, commodity program losses and farm offices for 2027; the House passed it 213-210.",
+    'H.R. 8646|119|snap_benefits':
+      "Would provide $101.2 billion for SNAP in 2027, with $3 billion held in reserve; the House passed it 213-210.",
+    'H.R. 8646|119|family_support':
+      "Would fund school meals at $37.9 billion and WIC at $8 billion for 2027; the House passed it 213-210.",
+    'H.R. 8646|119|food_drug_safety':
+      "Would fund FDA and meat inspection but delay the food traceability rule to July 2028; the House passed it 213-210.",
+    'H.R. 8646|119|gmo_rules':
+      "Would require older engineered animals to be sold under a name that says genetically engineered; the House passed it 213-210.",
+    'H.R. 8646|119|tobacco_nicotine':
+      "Would set aside at least $200 million for FDA enforcement against illegal e-cigarettes and vapes; the House passed it 213-210.",
+    'H.R. 8646|119|foreign_farmland_ownership':
+      "Would put USDA on CFIUS reviews of farmland deals and tell it of risky ones; the House passed it 213-210.",
+    'H.R. 8646|119|china_policy':
+      "Would bar school meal purchases of poultry and seafood imported from China; the House passed it 213-210.",
+    'H.R. 8646|119|cannabis_reform':
+      "Would bar funds used to block the moving, processing or sale of lawfully grown hemp; the House passed it 213-210.",
+    'H.R. 8646|119|religious_liberty':
+      "Would bar federal penalties on people who act on a belief that marriage is one man and one woman; the House passed it 213-210.",
     'S. 4013|119|gun_rights':
       "Would bar states from penalizing or limiting public carry of guns by citizens who may legally own one; in committee, no vote yet.",
     'H.R. 645|119|gun_rights':
