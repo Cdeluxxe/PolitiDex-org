@@ -39,7 +39,7 @@
       },
       "_attention": {
         "rank": 1,
-        "views": 6885648
+        "views": 6871194
       }
     },
     {
@@ -57,7 +57,7 @@
       },
       "_attention": {
         "rank": 3,
-        "views": 3428415
+        "views": 3305619
       }
     },
     {
@@ -75,7 +75,7 @@
       },
       "_attention": {
         "rank": 2,
-        "views": 4354861
+        "views": 4140329
       }
     },
     {
@@ -93,7 +93,7 @@
       },
       "_attention": {
         "rank": 9,
-        "views": 1542626
+        "views": 1540077
       }
     },
     {
@@ -111,7 +111,43 @@
       },
       "_attention": {
         "rank": 4,
-        "views": 2912939
+        "views": 2952950
+      }
+    },
+    {
+      "pid": "vivek_ramaswamy",
+      "name": "Vivek Ramaswamy",
+      "office": "Governor Candidate · Ohio",
+      "party": {
+        "label": "R",
+        "color": "#f87171"
+      },
+      "_coverage": {
+        "scorable": 10,
+        "word": 10,
+        "actionIssues": 0
+      },
+      "_attention": {
+        "rank": 12,
+        "views": 1425478
+      }
+    },
+    {
+      "pid": "haley_stevens",
+      "name": "Haley Stevens",
+      "office": "U.S. Representative · Michigan · MI-11",
+      "party": {
+        "label": "D",
+        "color": "#60a5fa"
+      },
+      "_coverage": {
+        "scorable": 7,
+        "word": 7,
+        "actionIssues": 0
+      },
+      "_attention": {
+        "rank": 6,
+        "views": 1817580
       }
     },
     {
@@ -128,8 +164,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 15,
-        "views": 1149637
+        "rank": 18,
+        "views": 1111612
       }
     },
     {
@@ -146,8 +182,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 6,
-        "views": 1812912
+        "rank": 7,
+        "views": 1683226
       }
     },
     {
@@ -165,25 +201,25 @@
       },
       "_attention": {
         "rank": 20,
-        "views": 1049050
+        "views": 1061778
       }
     },
     {
-      "pid": "haley_stevens",
-      "name": "Haley Stevens",
-      "office": "U.S. Representative · Michigan · MI-11",
+      "pid": "aoc",
+      "name": "Alexandria Ocasio-Cortez",
+      "office": "U.S. Representative · NY-14 · New York",
       "party": {
         "label": "D",
         "color": "#60a5fa"
       },
       "_coverage": {
-        "scorable": 7,
-        "word": 7,
+        "scorable": 9,
+        "word": 14,
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 7,
-        "views": 1781173
+        "rank": 14,
+        "views": 1404751
       }
     },
     {
@@ -200,8 +236,8 @@
         "actionIssues": 1
       },
       "_attention": {
-        "rank": 22,
-        "views": 974626
+        "rank": 25,
+        "views": 962296
       }
     },
     {
@@ -218,8 +254,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 14,
-        "views": 1150535
+        "rank": 15,
+        "views": 1170746
       }
     },
     {
@@ -237,7 +273,7 @@
       },
       "_attention": {
         "rank": 29,
-        "views": 840542
+        "views": 880579
       }
     },
     {
@@ -254,8 +290,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 23,
-        "views": 952086
+        "rank": 24,
+        "views": 973115
       }
     },
     {
@@ -286,8 +322,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 24,
-        "views": 946162
+        "rank": 26,
+        "views": 933312
       }
     },
     {
@@ -303,40 +339,8 @@
         "word": 22,
         "actionIssues": 1
       }
-    },
-    {
-      "pid": "aoc",
-      "name": "Alexandria Ocasio-Cortez",
-      "office": "U.S. Representative · NY-14 · New York",
-      "party": {
-        "label": "D",
-        "color": "#60a5fa"
-      },
-      "_coverage": {
-        "scorable": 9,
-        "word": 14,
-        "actionIssues": 0
-      },
-      "_attention": {
-        "rank": 25,
-        "views": 944898
-      }
-    },
-    {
-      "pid": "scalise",
-      "name": "Steve Scalise",
-      "office": "House Majority Leader · LA-1 · Louisiana",
-      "party": {
-        "label": "R",
-        "color": "#f87171"
-      },
-      "_coverage": {
-        "scorable": 14,
-        "word": 20,
-        "actionIssues": 1
-      }
     }
   ];
   // Where "Most talked about" comes from (scripts/gen-most-talked-about.mjs).
-  window.PDX_HERO_ATTENTION = {"label":"Wikipedia pageviews, 90 days","start":"20260907","end":"20261205"};
+  window.PDX_HERO_ATTENTION = {"label":"Wikipedia pageviews, 90 days","start":"20260915","end":"20261213"};
 })();

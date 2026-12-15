@@ -6,20 +6,20 @@
   "api": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{article}/daily/{start}/{end}",
   "metric": "English Wikipedia article views, agent=user, all-access"
  },
- "generated": "2026-12-07",
+ "generated": "2026-12-15",
  "window": {
   "days": 90,
-  "start": "20260907",
-  "end": "20261205"
+  "start": "20260915",
+  "end": "20261213"
  },
  "recentWindow": {
   "days": 30,
-  "start": "20261106",
-  "end": "20261205"
+  "start": "20261114",
+  "end": "20261213"
  },
  "counts": {
-  "profiles": 8904,
-  "withVerifiedArticle": 892,
+  "profiles": 8905,
+  "withVerifiedArticle": 893,
   "droppedOnRecheck": 0,
   "ranked": 30
  },
@@ -30,8 +30,8 @@
    "name": "Abdul El-Sayed",
    "title": "Abdul El-Sayed",
    "qid": "Q25752879",
-   "views30": 1985833,
-   "views90": 6885648
+   "views30": 575325,
+   "views90": 6871194
   },
   {
    "rank": 2,
@@ -39,8 +39,8 @@
    "name": "James Talarico",
    "title": "James Talarico",
    "qid": "Q100742942",
-   "views30": 955327,
-   "views90": 4354861
+   "views30": 348390,
+   "views90": 4140329
   },
   {
    "rank": 3,
@@ -48,8 +48,8 @@
    "name": "Donald Trump",
    "title": "Donald Trump",
    "qid": "Q22686",
-   "views30": 973632,
-   "views90": 3428415
+   "views30": 816732,
+   "views90": 3305619
   },
   {
    "rank": 4,
@@ -57,8 +57,8 @@
    "name": "Jon Ossoff",
    "title": "Jon Ossoff",
    "qid": "Q28839536",
-   "views30": 1047358,
-   "views90": 2912939
+   "views30": 464035,
+   "views90": 2952950
   },
   {
    "rank": 5,
@@ -66,26 +66,26 @@
    "name": "Gina Hinojosa",
    "title": "Gina Hinojosa",
    "qid": "Q28314533",
-   "views30": 596823,
-   "views90": 2543660
+   "views30": 232269,
+   "views90": 2545731
   },
   {
    "rank": 6,
-   "pid": "zohran_mamdani",
-   "name": "Zohran Mamdani",
-   "title": "Zohran Mamdani",
-   "qid": "Q28034971",
-   "views30": 593556,
-   "views90": 1812912
-  },
-  {
-   "rank": 7,
    "pid": "haley_stevens",
    "name": "Haley Stevens",
    "title": "Haley Stevens",
    "qid": "Q58322563",
-   "views30": 248866,
-   "views90": 1781173
+   "views30": 121806,
+   "views90": 1817580
+  },
+  {
+   "rank": 7,
+   "pid": "zohran_mamdani",
+   "name": "Zohran Mamdani",
+   "title": "Zohran Mamdani",
+   "qid": "Q28034971",
+   "views30": 530559,
+   "views90": 1683226
   },
   {
    "rank": 8,
@@ -93,8 +93,8 @@
    "name": "Barack Obama",
    "title": "Barack Obama",
    "qid": "Q76",
-   "views30": 509873,
-   "views90": 1564643
+   "views30": 423883,
+   "views90": 1555827
   },
   {
    "rank": 9,
@@ -102,8 +102,8 @@
    "name": "Pete Hegseth",
    "title": "Pete Hegseth",
    "qid": "Q7172014",
-   "views30": 737994,
-   "views90": 1542626
+   "views30": 248153,
+   "views90": 1540077
   },
   {
    "rank": 10,
@@ -111,8 +111,8 @@
    "name": "Ilhan Omar",
    "title": "Ilhan Omar",
    "qid": "Q26436159",
-   "views30": 209649,
-   "views90": 1526161
+   "views30": 153766,
+   "views90": 1517804
   },
   {
    "rank": 11,
@@ -120,80 +120,80 @@
    "name": "Stephen Miller",
    "title": "Stephen Miller",
    "qid": "Q27996060",
-   "views30": 1296096,
-   "views90": 1499527
+   "views30": 288898,
+   "views90": 1517312
   },
   {
    "rank": 12,
-   "pid": "amy_acton",
-   "name": "Amy Acton",
-   "title": "Amy Acton",
-   "qid": "Q87773723",
-   "views30": 220833,
-   "views90": 1480894
-  },
-  {
-   "rank": 13,
    "pid": "vivek_ramaswamy",
    "name": "Vivek Ramaswamy",
    "title": "Vivek Ramaswamy",
    "qid": "Q27881473",
-   "views30": 203644,
-   "views90": 1463752
+   "views30": 91933,
+   "views90": 1425478
+  },
+  {
+   "rank": 13,
+   "pid": "amy_acton",
+   "name": "Amy Acton",
+   "title": "Amy Acton",
+   "qid": "Q87773723",
+   "views30": 71539,
+   "views90": 1416966
   },
   {
    "rank": 14,
+   "pid": "aoc",
+   "name": "Alexandria Ocasio-Cortez",
+   "title": "Alexandria Ocasio-Cortez",
+   "qid": "Q55223040",
+   "views30": 712242,
+   "views90": 1404751
+  },
+  {
+   "rank": 15,
    "pid": "jeffries",
    "name": "Hakeem Jeffries",
    "title": "Hakeem Jeffries",
    "qid": "Q5640425",
-   "views30": 698969,
-   "views90": 1150535
-  },
-  {
-   "rank": 15,
-   "pid": "vance",
-   "name": "J.D. Vance",
-   "title": "JD Vance",
-   "qid": "Q28935729",
-   "views30": 353389,
-   "views90": 1149637
+   "views30": 420594,
+   "views90": 1170746
   },
   {
    "rank": 16,
+   "pid": "schumer",
+   "name": "Chuck Schumer",
+   "title": "Chuck Schumer",
+   "qid": "Q380900",
+   "views30": 607114,
+   "views90": 1166074
+  },
+  {
+   "rank": 17,
    "pid": "scott_colom",
    "name": "Scott Colom",
    "title": "Scott Colom",
    "qid": "Q115492489",
-   "views30": 763750,
-   "views90": 1142275
-  },
-  {
-   "rank": 17,
-   "pid": "gwbush",
-   "name": "George W. Bush",
-   "title": "George W. Bush",
-   "qid": "Q207",
-   "views30": 331101,
-   "views90": 1125194
+   "views30": 172862,
+   "views90": 1159155
   },
   {
    "rank": 18,
+   "pid": "vance",
+   "name": "J.D. Vance",
+   "title": "JD Vance",
+   "qid": "Q28935729",
+   "views30": 229689,
+   "views90": 1111612
+  },
+  {
+   "rank": 19,
    "pid": "duffy",
    "name": "Sean Duffy",
    "title": "Sean Duffy",
    "qid": "Q1729888",
-   "views30": 992468,
-   "views90": 1094408
-  },
-  {
-   "rank": 19,
-   "pid": "ken_paxton",
-   "name": "Ken Paxton",
-   "title": "Ken Paxton",
-   "qid": "Q6388290",
-   "views30": 144012,
-   "views90": 1086025
+   "views30": 952394,
+   "views90": 1095222
   },
   {
    "rank": 20,
@@ -201,8 +201,8 @@
    "name": "Mitch McConnell",
    "title": "Mitch McConnell",
    "qid": "Q355522",
-   "views30": 300475,
-   "views90": 1049050
+   "views30": 220585,
+   "views90": 1061778
   },
   {
    "rank": 21,
@@ -210,62 +210,62 @@
    "name": "Keisha Lance Bottoms",
    "title": "Keisha Lance Bottoms",
    "qid": "Q42770663",
-   "views30": 290469,
-   "views90": 1036168
+   "views30": 113411,
+   "views90": 1057967
   },
   {
    "rank": 22,
-   "pid": "donalds",
-   "name": "Byron Donalds",
-   "title": "Byron Donalds",
-   "qid": "Q59726216",
-   "views30": 220272,
-   "views90": 974626
+   "pid": "ken_paxton",
+   "name": "Ken Paxton",
+   "title": "Ken Paxton",
+   "qid": "Q6388290",
+   "views30": 66018,
+   "views90": 995328
   },
   {
    "rank": 23,
+   "pid": "gwbush",
+   "name": "George W. Bush",
+   "title": "George W. Bush",
+   "qid": "Q207",
+   "views30": 272349,
+   "views90": 981920
+  },
+  {
+   "rank": 24,
    "pid": "van_hollen",
    "name": "Chris Van Hollen",
    "title": "Chris Van Hollen",
    "qid": "Q1077819",
-   "views30": 856411,
-   "views90": 952086
+   "views30": 410272,
+   "views90": 973115
   },
   {
-   "rank": 24,
+   "rank": 25,
+   "pid": "donalds",
+   "name": "Byron Donalds",
+   "title": "Byron Donalds",
+   "qid": "Q59726216",
+   "views30": 101743,
+   "views90": 962296
+  },
+  {
+   "rank": 26,
    "pid": "gavin_newsom",
    "name": "Gavin Newsom",
    "title": "Gavin Newsom",
    "qid": "Q461391",
-   "views30": 212236,
-   "views90": 946162
+   "views30": 128670,
+   "views90": 933312
   },
   {
-   "rank": 25,
-   "pid": "aoc",
-   "name": "Alexandria Ocasio-Cortez",
-   "title": "Alexandria Ocasio-Cortez",
-   "qid": "Q55223040",
-   "views30": 337847,
-   "views90": 944898
-  },
-  {
-   "rank": 26,
+   "rank": 27,
    "pid": "biden",
    "name": "Joe Biden",
    "title": "Joe Biden",
    "qid": "Q6279",
-   "views30": 345336,
-   "views90": 928526
-  },
-  {
-   "rank": 27,
-   "pid": "schumer",
-   "name": "Chuck Schumer",
-   "title": "Chuck Schumer",
-   "qid": "Q380900",
-   "views30": 623510,
-   "views90": 911218
+   "views30": 272749,
+   "views90": 899233
   },
   {
    "rank": 28,
@@ -273,8 +273,8 @@
    "name": "Mary Peltola",
    "title": "Mary Peltola",
    "qid": "Q13562231",
-   "views30": 463811,
-   "views90": 903775
+   "views30": 343313,
+   "views90": 898124
   },
   {
    "rank": 29,
@@ -282,17 +282,17 @@
    "name": "Marco Rubio",
    "title": "Marco Rubio",
    "qid": "Q324546",
-   "views30": 368263,
-   "views90": 840542
+   "views30": 320953,
+   "views90": 880579
   },
   {
    "rank": 30,
-   "pid": "greg_abbott",
-   "name": "Greg Abbott",
-   "title": "Greg Abbott",
-   "qid": "Q5605224",
-   "views30": 191172,
-   "views90": 823884
+   "pid": "kennedy_john",
+   "name": "John Kennedy",
+   "title": "John Kennedy (Louisiana politician)",
+   "qid": "Q6250211",
+   "views30": 482537,
+   "views90": 847186
   }
  ],
  "notProfiled": [
@@ -300,9 +300,9 @@
    "rank": 1,
    "title": "Elon Musk",
    "qid": "Q317521",
-   "description": "American businessman (born 1971)",
-   "views30": 689606,
-   "views90": 2119776,
+   "description": "businessman (born 1971)",
+   "views30": 602385,
+   "views90": 2071916,
    "nameMatchesProfile": false
   },
   {
@@ -310,8 +310,8 @@
    "title": "Arnold Schwarzenegger",
    "qid": "Q2685",
    "description": "Austrian and American actor, bodybuilder, and politician (born 1947)",
-   "views30": 621298,
-   "views90": 1352662,
+   "views30": 704303,
+   "views90": 1487272,
    "nameMatchesProfile": false
   },
   {
@@ -319,8 +319,8 @@
    "title": "Clint Eastwood",
    "qid": "Q43203",
    "description": "American actor and film director (born 1930)",
-   "views30": 439979,
-   "views90": 1187058,
+   "views30": 407391,
+   "views90": 1165038,
    "nameMatchesProfile": false
   },
   {
@@ -328,8 +328,8 @@
    "title": "Jared Kushner",
    "qid": "Q13628723",
    "description": "American businessman and real estate investor (born 1981)",
-   "views30": 199654,
-   "views90": 526704,
+   "views30": 143674,
+   "views90": 497132,
    "nameMatchesProfile": false
   },
   {
@@ -337,35 +337,35 @@
    "title": "Anthony Scaramucci",
    "qid": "Q4773428",
    "description": "American financier and political figure (born 1964)",
-   "views30": 61950,
-   "views90": 467814,
+   "views30": 52287,
+   "views90": 463025,
    "nameMatchesProfile": false
   },
   {
    "rank": 6,
-   "title": "Steve Hilton",
-   "qid": "Q3498953",
-   "description": "British-American political advisor and television host (born 1969)",
-   "views30": 36733,
-   "views90": 409450,
-   "nameMatchesProfile": true
-  },
-  {
-   "rank": 7,
    "title": "Sean Hannity",
    "qid": "Q557730",
    "description": "American television host and political commentator (born 1961)",
-   "views30": 50806,
-   "views90": 402775,
+   "views30": 37744,
+   "views90": 404378,
    "nameMatchesProfile": false
+  },
+  {
+   "rank": 7,
+   "title": "Steve Hilton",
+   "qid": "Q3498953",
+   "description": "British-American political advisor and television host (born 1969)",
+   "views30": 18503,
+   "views90": 391158,
+   "nameMatchesProfile": true
   },
   {
    "rank": 8,
    "title": "Gilberto Hinojosa",
    "qid": "Q5561369",
    "description": "American politician",
-   "views30": 76172,
-   "views90": 324827,
+   "views30": 27735,
+   "views90": 323299,
    "nameMatchesProfile": false
   },
   {
@@ -373,35 +373,35 @@
    "title": "Richard Ojeda",
    "qid": "Q30121703",
    "description": "American politician and retired U.S. Army officer",
-   "views30": 229783,
-   "views90": 315966,
+   "views30": 70281,
+   "views90": 322639,
    "nameMatchesProfile": false
   },
   {
    "rank": 10,
-   "title": "Condoleezza Rice",
-   "qid": "Q47216",
-   "description": "American diplomat and political scientist (born 1954)",
-   "views30": 69936,
-   "views90": 268412,
+   "title": "Laura Loomer",
+   "qid": "Q30322608",
+   "description": "American political activist (born 1993)",
+   "views30": 48321,
+   "views90": 230485,
    "nameMatchesProfile": false
   },
   {
    "rank": 11,
-   "title": "Laura Loomer",
-   "qid": "Q30322608",
-   "description": "American political activist (born 1993)",
-   "views30": 69025,
-   "views90": 231510,
+   "title": "John Kerry",
+   "qid": "Q22316",
+   "description": "American politician and diplomat (born 1943)",
+   "views30": 71490,
+   "views90": 227478,
    "nameMatchesProfile": false
   },
   {
    "rank": 12,
-   "title": "John Kerry",
-   "qid": "Q22316",
-   "description": "American politician and diplomat (born 1943)",
-   "views30": 90490,
-   "views90": 227469,
+   "title": "Condoleezza Rice",
+   "qid": "Q47216",
+   "description": "American diplomat and political scientist (born 1954)",
+   "views30": 69459,
+   "views90": 218578,
    "nameMatchesProfile": false
   },
   {
@@ -409,8 +409,8 @@
    "title": "Stacey Abrams",
    "qid": "Q7595813",
    "description": "American politician, lawyer, voting rights activist, and author (born 1973)",
-   "views30": 76836,
-   "views90": 202866,
+   "views30": 32705,
+   "views90": 207094,
    "nameMatchesProfile": false
   },
   {
@@ -418,8 +418,8 @@
    "title": "Andrew Cuomo",
    "qid": "Q11673",
    "description": "American politician and lawyer (born 1957)",
-   "views30": 57825,
-   "views90": 185737,
+   "views30": 53313,
+   "views90": 185229,
    "nameMatchesProfile": false
   },
   {
@@ -427,8 +427,8 @@
    "title": "Elaine Chao",
    "qid": "Q263322",
    "description": "18th United States Secretary of Transportation and 24th United States Secretary of Labor",
-   "views30": 52747,
-   "views90": 165479,
+   "views30": 40102,
+   "views90": 162550,
    "nameMatchesProfile": false
   },
   {
@@ -436,8 +436,8 @@
    "title": "Graham Platner",
    "qid": "Q136001228",
    "description": "American political candidate (born 1984)",
-   "views30": 43397,
-   "views90": 165413,
+   "views30": 25670,
+   "views90": 162478,
    "nameMatchesProfile": false
   },
   {
@@ -445,8 +445,8 @@
    "title": "Abelardo de la Espriella",
    "qid": "Q137204778",
    "description": "43ᵗʰ President of Colombia since 2026",
-   "views30": 54096,
-   "views90": 160723,
+   "views30": 54500,
+   "views90": 159637,
    "nameMatchesProfile": false
   },
   {
@@ -454,8 +454,8 @@
    "title": "Chris Christie",
    "qid": "Q63879",
    "description": "55th Governor of New Jersey and former U.S. Attorney for the District of New Jersey",
-   "views30": 43197,
-   "views90": 128225,
+   "views30": 30860,
+   "views90": 128421,
    "nameMatchesProfile": false
   },
   {
@@ -463,8 +463,8 @@
    "title": "Eric Adams",
    "qid": "Q5385992",
    "description": "Mayor of New York City from 2022–2026",
-   "views30": 40641,
-   "views90": 120130,
+   "views30": 37136,
+   "views90": 113501,
    "nameMatchesProfile": false
   },
   {
@@ -472,8 +472,8 @@
    "title": "Liz Cheney",
    "qid": "Q5362573",
    "description": "United States Representative from Wyoming from 2017 to 2023",
-   "views30": 37604,
-   "views90": 105584,
+   "views30": 25047,
+   "views90": 103526,
    "nameMatchesProfile": false
   },
   {
@@ -481,8 +481,8 @@
    "title": "Francesca Hong",
    "qid": "Q102181078",
    "description": "American politician (born 1988)",
-   "views30": 18628,
-   "views90": 62147,
+   "views30": 14747,
+   "views90": 60320,
    "nameMatchesProfile": false
   }
  ]
