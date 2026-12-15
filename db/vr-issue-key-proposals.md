@@ -523,3 +523,11 @@ eight are standalone. No key was refused.
 - **Family:** Climate, Energy & Environment.
 - **Bills (all already on file with House roll calls; rows added next to each bill's energy_production row):** H.R. 1047 (216-206), H.R. 3616 (225-203), H.R. 3628 (218-207), H.R. 3632 (222-202). All Supports, weight 100, not primary.
 - **Not built (no gap left with 4 or more focused bills on file):** critical minerals and hardrock mining (3 bills, and lands_energy names mining), wildfire (disaster_resilience), regulatory review (gov_regulation), police cameras (2 bills), crime victims, college athletes, gambling and animal welfare (0 to 2 federal bills on file). H.R. 8947 stays on gov_transparency.
+
+## Air quality key (1 key)
+
+- **Standalone, no parent:** air_quality. Added at the owner's request (Dec 14, 2026). No existing key covers air quality: climate_action's written scope is programmes, subsidies and rules that cut emissions (mostly greenhouse gases and clean energy), and enviro_balance is the all-of-the-above stewardship framing. A parent under climate_action would make every air-pollution vote also read as a climate vote, which these rules do not say.
+- **Direction note:** 'support' = set, keep or tighten limits on air pollution, or fund steps that cut it. 'oppose' = repeal, cancel, weaken or exempt sources from those limits.
+- **Family:** Climate, Energy & Land.
+- **Bills:** none mapped in this change. Candidates for a later mapping pass: H.J.Res. 210 and H.J.Res. 213 (in open PR #1656), H.J.Res. 89 (Omnibus Low NOx rule), H.Amdt. 207 and H.R. 7567 (farm-equipment exemption from Clean Air Act engine standards), Utah 2025GS H.B. 420 (halogen emissions).
+- **Not done here:** no migration. The key is not yet in dd_issue_keys, so district threads, polls, voice posts and letters on this topic would be refused by the database until a later migration adds it.
