@@ -198,18 +198,12 @@ export function loadDecisions(session, { require: needFile = true } = {}) {
     seen.add(b.bill);
     const issues = b.issues || [];
     if (!issues.length) { errs.push(`${b.bill}: admitted with no issue mapping`); continue; }
-    let primaries = 0;
-    const keys = new Set();
     for (const it of issues) {
       if (!ISSUE_KEYS.has(it.issueKey)) errs.push(`${b.bill}: "${it.issueKey}" is not a shipped issue key`);
       if (!MEANINGS.has(it.supportMeaning)) errs.push(`${b.bill}/${it.issueKey}: supportMeaning states no direction`);
-      if (!Number.isInteger(it.weight) || it.weight <= 0 || it.weight > 100) errs.push(`${b.bill}/${it.issueKey}: weight is not 1–100`);
       if (typeof it.rationale !== "string" || it.rationale.trim().length < 80) errs.push(`${b.bill}/${it.issueKey}: rationale is not prose`);
-      if (keys.has(it.issueKey)) errs.push(`${b.bill}: issue key ${it.issueKey} appears twice`);
-      keys.add(it.issueKey);
-      if (it.isPrimary) primaries++;
+      // A bill may list the same issue key more than once: each separate idea counts 1.
     }
-    if (primaries !== 1) errs.push(`${b.bill}: has ${primaries} primary issues, not 1`);
   }
   for (const r of j._refused || []) {
     if (typeof r.why !== "string" || r.why.trim().length < 40) errs.push(`${r.bill}: refusal does not say why in prose`);
@@ -529,9 +523,9 @@ export function buildSql(session, opts) {
     for (const it of m.issues) {
       L.push(`  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues`);
       L.push(`                  WHERE measure_id = m_id AND issue_key = ${q(it.issueKey)}) THEN`);
-      L.push(`    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary,`);
+      L.push(`    INSERT INTO vr_measure_issues (measure_id, issue_key,`);
       L.push(`      support_meaning, rationale, source_url)`);
-      L.push(`    VALUES (m_id, ${q(it.issueKey)}, ${it.weight}, ${it.isPrimary ? "true" : "false"},`);
+      L.push(`    VALUES (m_id, ${q(it.issueKey)},`);
       L.push(`      ${q(it.supportMeaning)}, ${q(it.rationale)}, ${q(m.textUrl)});`);
       L.push(`  END IF;`);
     }

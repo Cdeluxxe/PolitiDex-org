@@ -99,7 +99,7 @@ export type StateVoteItem = {
   /** The issue keys that counting vote is mapped to (only with counted). */
   countsToward?: string[];
 };
-export type StateRecordIssue = { issueKey: string; weight: number; isPrimary: boolean; supportMeaning: "yea_supports" | "yea_opposes"; rationale: string };
+export type StateRecordIssue = { issueKey: string; supportMeaning: "yea_supports" | "yea_opposes"; rationale: string };
 export type StateRecordVote = {
   key: string; billRef: string; bill: string; title: string | null; chamber: string; chamberLabel: string; motion: string; date: string;
   position: "yea" | "nay"; voteWord: "Yes" | "No"; result: string | null; tally: { yes: number; no: number; other: number } | null;

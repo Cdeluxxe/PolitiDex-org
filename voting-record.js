@@ -2665,7 +2665,16 @@
       out.push({
         kind: 'vote', position: v.position, actionType: 'passage', action: v.motion || '3rd Reading',
         measureId: v.billRef, congress: 'wy-state', chamber: v.chamber, date: v.date,
-        issues: v.issues, _sr: v
+        // ONE PER IDEA: each mapping row counts 1 on its topic, and rows on the same
+        // topic and side add up, through the engine's provisionPoints count.
+        issues: v.issues.map(function (m) {
+          if (!m || !m.issueKey) return m;
+          var n = v.issues.filter(function (o) { return o && o.issueKey === m.issueKey && o.supportMeaning === m.supportMeaning; }).length;
+          var c = {};
+          for (var k in m) if (Object.prototype.hasOwnProperty.call(m, k)) c[k] = m[k];
+          c.provisionPoints = n;
+          return c;
+        }), _sr: v
       });
     });
     return out;

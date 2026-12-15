@@ -39,7 +39,7 @@ const LIVE = loadJson("db/wy-legislature-votes.json");
 const MAP = loadJson("db/vr-wyoming-bills.json");
 
 const issue = (key, meaning = "yea_supports") => ({
-  issueKey: key, weight: 80, isPrimary: true, supportMeaning: meaning,
+  issueKey: key, supportMeaning: meaning,
   rationale: "Official text points one way on this issue, checked against the bill digest.",
 });
 const mapping = (bill, issues) => ({
@@ -73,6 +73,20 @@ section("1. reviewed mapping file (db/vr-wyoming-bills.json)");
     if (MAP.bills.some((b) => b.bill === r.bill)) bad.push(`${r.bill} is both admitted and refused`);
   }
   eq(bad, [], "every admitted bill is a valid mapping on an official bill; every refusal has a reason");
+  // No weights ever: no WY mapping row carries a weight or a primary label.
+  const weighted = [];
+  for (const b of MAP.bills) for (const i of b.issues || []) {
+    for (const k of ["weight", "isPrimary", "primary", "level"]) if (k in i) weighted.push(`${b.bill} ${i.issueKey} has ${k}`);
+  }
+  if ("_weights" in MAP) weighted.push("file has _weights");
+  eq(weighted, [], "no Wyoming mapping row carries a weight or a primary label");
+  const plain = mapping("2025/HB0172", [{ issueKey: "gun_rights", supportMeaning: "yea_supports",
+    rationale: "Official text points one way on this issue, checked against the bill digest." }]);
+  ok(W.wyMappingOk(plain), "the mapping gate accepts a row with only a key, a direction and a rationale (no weight)");
+  ok(!W.wyMappingOk(mapping("2025/HB0172", [{ issueKey: "gun_rights", supportMeaning: "yea_supports", rationale: "" }])),
+    "the mapping gate still refuses a row with no rationale");
+  ok(!W.wyMappingOk(mapping("2025/HB0172", [{ issueKey: "gun_rights", rationale: "Official text points one way on this issue, checked.", weight: 80 }])),
+    "the mapping gate still refuses a row with no direction");
   const counted = W.wyCountingRolls(LIVE, MAP);
   const byBill = {};
   for (const [i, m] of counted) {
@@ -115,7 +129,7 @@ section("2. admission: one last 3rd Reading, no lopsided, no voice, no unmapped"
   const file = { bills: [
     mapping("2025/HB0172", [issue("gun_rights")]),
     mapping("2025/HB0199", [issue("school_choice")]),
-    { bill: "2025/SF0107", title: "Broken", sourceUrl: "https://wyoleg.gov/Legislation/2025/SF0107", issues: [{ issueKey: "econ_workers", weight: 65, isPrimary: true, supportMeaning: "yea_supports", rationale: "" }] },
+    { bill: "2025/SF0107", title: "Broken", sourceUrl: "https://wyoleg.gov/Legislation/2025/SF0107", issues: [{ issueKey: "econ_workers", supportMeaning: "yea_supports", rationale: "" }] },
   ] };
   const data = dataOf(rolls, votes);
   const counted = W.wyCountingRolls(data, file);
@@ -338,6 +352,24 @@ section("4. client score uses the same math and floors; federal profiles do not 
   });
   eq(items.length, 1, "Land Board pending votes and bills with no mapping never become scoring items");
   eq(items[0].actionType, "passage", "a counting vote is scored as a passage vote, one point per bill");
+
+  // ONE PER IDEA (Colt, Dec 14, 2026): each separate idea row counts 1 on its topic,
+  // and rows on the same topic and side in one bill add up.
+  {
+    const summ = win._issueRecordSummary;
+    const idea = (key, meaning = "yea_supports") => ({ issueKey: key, supportMeaning: meaning,
+      rationale: "Official text points one way on this issue, checked against the bill digest." });
+    const one = SR.items(recOf([{ ...vote("HB0172", "yea", "gun_rights"), issues: [idea("gun_rights")] }]));
+    const three = SR.items(recOf([{ ...vote("HB0172", "yea", "gun_rights"), issues: [idea("gun_rights"), idea("gun_rights"), idea("gun_rights")] }]));
+    const s1 = summ("gun_rights", "support", one), s3 = summ("gun_rights", "support", three);
+    eq(s1.consistent, 1, "one idea row on a topic counts 1");
+    eq(s3.consistent, 3, "three separate idea rows on the same topic and side in one bill count 3");
+    const shipped = SR.items(recOf(MAP.bills.map((b) => ({ ...vote(b.bill.split("/")[1], "yea", "gun_rights"), billRef: b.bill, issues: b.issues }))));
+    ok(shipped.every((it) => it.issues.every((m) => m.provisionPoints === 1 || MAP.bills.some((b) => b.bill === it.measureId && b.issues.filter((o) => o.issueKey === m.issueKey && o.supportMeaning === m.supportMeaning).length === m.provisionPoints))),
+      "every shipped Wyoming row carries its own idea count");
+    const noWeight = SR.items(recOf(MAP.bills.map((b) => ({ ...vote(b.bill.split("/")[1], "yea", "gun_rights"), billRef: b.bill, issues: b.issues }))));
+    ok(noWeight.every((it) => it.issues.every((m) => !("weight" in m) && !("isPrimary" in m))), "State record items carry no weight or primary label");
+  }
   const srSrc = read("voting-record.js");
   const srBlk = srSrc.slice(srSrc.indexOf("State record (Wyoming pilot)"), srSrc.indexOf("window.PDXStateRecord ="));
   ok(srBlk.length > 200 && !/\bnoteMember\s*\(/.test(srBlk) && !/memberRecords\s*[.=\[]/.test(srBlk) && !/\b_records\s*[.=\[]/.test(srBlk), "the State record helper never writes the federal record cache");

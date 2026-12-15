@@ -288,33 +288,27 @@ section("2 · no key was invented for this pass");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("3 · one primary per bill, and additional keys stay narrow");
+section("3 · no weights, no primary labels; each separate idea counts 1");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  const win = boot();
-  const NARROW = win._PDX_RD_NARROW_AT;
-  must(typeof NARROW === "number", "the narrow-mapping bar is no longer published on window");
+  // NO WEIGHTS EVER (Colt, Dec 13-14, 2026): no weight, no primary label, and a bill may
+  // list the same issue key more than once, because each separate idea counts 1.
   for (const s of SESSIONS) {
-    let secondaries = 0, overNarrow = [], badPrimary = [], badWeight = [], dup = [];
+    const weighted = [];
     for (const b of DEC[s].bills) {
-      const prim = b.issues.filter((i) => i.isPrimary);
-      if (prim.length !== 1) badPrimary.push(`${b.bill}:${prim.length}`);
-      if (new Set(b.issues.map((i) => i.issueKey)).size !== b.issues.length) dup.push(b.bill);
       for (const i of b.issues) {
-        if (!Number.isInteger(i.weight) || i.weight < 1 || i.weight > 100) badWeight.push(`${b.bill}:${i.weight}`);
-        if (!i.isPrimary) { secondaries++; if (i.weight > NARROW) overNarrow.push(`${b.bill}:${i.issueKey}@${i.weight}`); }
+        if ("weight" in i || "isPrimary" in i) weighted.push(`${b.bill}:${i.issueKey}`);
         ok(i.supportMeaning === "yea_supports" || i.supportMeaning === "yea_opposes",
           `${s} ${b.bill} ${i.issueKey}: the direction is one of the two the engine reads`);
         ok(String(i.rationale || "").trim().length >= 80,
           `${s} ${b.bill} ${i.issueKey}: the mapping is defended in prose, not asserted`);
       }
     }
-    eq(badPrimary.length, 0, `${s}: exactly one primary key per admitted bill${badPrimary.length ? ` (${badPrimary.join(", ")})` : ""}`);
-    eq(dup.length, 0, `${s}: no bill carries the same key twice`);
-    eq(badWeight.length, 0, `${s}: every weight is an integer 1–100`);
-    eq(overNarrow.length, 0, `${s}: every additional key sits at or under the narrow-link bar of ${NARROW}${overNarrow.length ? ` (${overNarrow.join(", ")})` : ""}`);
-    ok(secondaries === 0 || secondaries < DEC[s].bills.length / 4,
-      `${s}: additional keys are the exception (${secondaries} across ${DEC[s].bills.length} bills), not the pattern`);
+    eq(weighted.length, 0, `${s}: no mapping carries a weight or a primary label${weighted.length ? ` (${weighted.join(", ")})` : ""}`);
+  }
+  for (const s of SESSIONS) {
+    const seedWeighted = (SEED[s].measures || []).flatMap((m) => (m.issues || []).filter((i) => "weight" in i || "isPrimary" in i));
+    eq(seedWeighted.length, 0, `${s}: the committee mapping seed carries no weight or primary label`);
   }
   // Two-way bills stay refused, on the same standard the earlier waves set.
   for (const [s, bill] of [["2025GS", "SB0197"], ["2024GS", "HB0166"]]) {
@@ -507,9 +501,9 @@ section("5 · the migrations add mappings and committee positions, and nothing e
   // so the delta is checked to be exactly V1's four and nothing else.
   const floor = J("db/vr-utah-vote-seed.json");
   const mappings = floor.measures.reduce((n, m) => n + (m.issues || []).length, 0);
-  const primaries = floor.measures.reduce((n, m) => n + (m.issues || []).filter((i) => i.isPrimary).length, 0);
   eq(mappings, 58, "the wave-1/2 floor seed holds 58 mappings — V1's four, and nothing this lane wrote");
-  eq(primaries, 46, "…and 46 primaries, one per bill V1 mapped");
+  eq(floor.measures.reduce((n, m) => n + (m.issues || []).filter((i) => "weight" in i || "isPrimary" in i).length, 0), 0,
+    "…and none of them carries a weight or a primary label");
   const V1KEYS = new Set(["sound_money", "tobacco_nicotine", "dev_district_finance"]);
   const onFloor = floor.measures.flatMap((m) => (m.issues || [])
     .filter((i) => V1KEYS.has(i.issueKey)).map((i) => `${m.utahBill}:${i.issueKey}`));

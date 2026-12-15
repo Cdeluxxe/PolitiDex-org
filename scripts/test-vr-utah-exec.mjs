@@ -492,7 +492,7 @@ has(R("word-action.js"), "MIN_TESTED_WEIGHT = 4", "the Word-vs-Action weight flo
 section("7 · the lane a gubernatorial act routes to");
 // The acts, injected the way a completed /api/voting-record fetch leaves them.
 // Six is enough to establish the routing; the shape is the seed's own.
-const fixtureIssues = [{ issueKey: "sound_money", weight: 65, isPrimary: true,
+const fixtureIssues = [{ issueKey: "sound_money",
   supportMeaning: "yea_supports", rationale: "fixture" }];
 const asItem = (a, mid) => ({
   kind: "position", measureId: mid, measureType: "bill", number: a.number, title: a.title,
@@ -791,7 +791,7 @@ section("11 · the whole file, with every act carrying its own mapping");
   let mid = 800000, unmappedActs = 0;
   const full = SEED.acts.map((a) => {
     const iss = (shipped.get(`${a.session}|${a.bill}`) || []).map((i) => ({
-      issueKey: i.issueKey, weight: i.weight, isPrimary: i.isPrimary,
+      issueKey: i.issueKey,
       supportMeaning: i.supportMeaning || "yea_supports", rationale: i.rationale || "",
     }));
     if (!iss.length) unmappedActs++;
@@ -942,7 +942,7 @@ section("12 · the dossier's own sentences, over acts nobody cast");
   // exactly as they did: the ballot polarity lesson, the roll-call note, and a
   // door that counts votes. Injected as a real record and read off the rendered
   // dossier — the same call, the same surface, the other population.
-  const iss = [{ issueKey: KEY, weight: 70, isPrimary: true,
+  const iss = [{ issueKey: KEY,
     supportMeaning: "yea_supports", rationale: "Primary subject of this measure." }];
   const ballot = (n, num, pos) => ({ kind: "vote", measureId: n, measureType: "bill",
     number: num, title: `Crime Amendments ${num}`, chamber: "house", status: null,

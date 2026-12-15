@@ -44,9 +44,9 @@
 //
 //   · WHICH BILLS. db/vr-utah-bills.json is curator-authored. Nothing is ingested
 //     because a keyword fired.
-//   · WHICH ISSUE, WHICH DIRECTION, WHICH WEIGHT. Same file, same hand. Every
+//   · WHICH ISSUE, WHICH DIRECTION. Same file, same hand. Every
 //     mapping carries a `rationale` and the tool refuses a bill whose mapping has
-//     a null direction or weight, exactly like scripts/vr-mapping-draft.mjs.
+//     a null direction, exactly like scripts/vr-mapping-draft.mjs.
 //   · WHO A NAME IS. A vote page prints "Schultz, M." — never a roster id. The
 //     name→pid table is db/vr-utah-member-map.json, and it is HUMAN-ACCEPTED: the
 //     tool drafts it into the CACHE directory (never into db/) with its proposals
@@ -672,9 +672,9 @@ function seed() {
     const out = outOf(b.session);
     const st = tally(b.session);
     for (const m of b.issues || []) {
-      if (!m.issueKey || !m.supportMeaning || typeof m.weight !== "number" || !m.rationale) {
+      if (!m.issueKey || !m.supportMeaning || !m.rationale) {
         throw new Error(`${b.session}/${b.bill}: mapping for "${m.issueKey || "?"}" is not decided ` +
-          `(needs issueKey, supportMeaning, weight, rationale)`);
+          `(needs issueKey, supportMeaning, rationale)`);
       }
     }
     const originating = b.bill.startsWith("H") ? "utah house" : "utah senate";
@@ -871,9 +871,9 @@ function sqlDraft(session) {
     for (const i of m.issues) {
       L.push(`  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues`);
       L.push(`                  WHERE measure_id = m_id AND issue_key = ${q(i.issueKey)}) THEN`);
-      L.push("    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary,");
+      L.push("    INSERT INTO vr_measure_issues (measure_id, issue_key,");
       L.push("      support_meaning, rationale, source_url)");
-      L.push(`    VALUES (m_id, ${q(i.issueKey)}, ${i.weight}, ${i.isPrimary ? "true" : "false"},`);
+      L.push(`    VALUES (m_id, ${q(i.issueKey)},`);
       L.push(`      ${q(i.supportMeaning)}, ${q(i.rationale)}, ${q(m.sourceUrl)});`);
       L.push("  END IF;");
     }

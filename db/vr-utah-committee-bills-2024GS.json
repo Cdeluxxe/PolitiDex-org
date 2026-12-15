@@ -7,8 +7,6 @@
    "issues": [
     {
      "issueKey": "voting_access",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text lets a registered voter who is assisting with an emergency on election day outside the voter's county of residence cast an electronic ballot after filing a declaration of eligibility, and requires the lieutenant governor to report annually. It adds a way for one class of voter to cast a ballot they would otherwise lose, which is a narrow but real access gain."
     }
@@ -19,8 +17,6 @@
    "issues": [
     {
      "issueKey": "edu_parental",
-     "weight": 70,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Enrolled text requires that protecting children from illicit pornography be prioritized over other considerations when instructional material is evaluated, names who may trigger a formal sensitive material review, splits objective from subjective sensitive material, forces statewide removal once a threshold of LEAs finds material objectively sensitive, and orders a compliance audit. Parent-triggered control of classroom material is the whole bill."
     }
@@ -31,10 +27,8 @@
    "issues": [
     {
      "issueKey": "disaster_resilience",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
-     "rationale": "Second substitute text extends the sunset date on the Utah Seismic Safety Commission so the state's standing earthquake preparedness body keeps operating. Keeping preparedness capacity alive is the direction this key measures, and a sunset extension is the narrowest form of it, which is why the weight sits at the narrow-link floor."
+     "rationale": "Second substitute text extends the sunset date on the Utah Seismic Safety Commission so the state's standing earthquake preparedness body keeps operating. Keeping preparedness capacity alive is the direction this key measures, and a sunset extension is the narrowest form of it, which is why the link is narrow."
     }
    ]
   },
@@ -43,8 +37,6 @@
    "issues": [
     {
      "issueKey": "states_federal_power",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text requires a state agency seeking a federal funds reauthorization or a new federal request above a threshold to file a contingency disclosure, a contingency plan, and a state jurisdiction evaluation, and requires agencies above a federal funding threshold to keep a standing contingency plan. The bill exists to prepare the state to operate without federal money, which is the state-autonomy direction."
     }
@@ -55,10 +47,8 @@
    "issues": [
     {
      "issueKey": "water",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
-     "rationale": "First substitute text directs the Utah Water Ways partnership to work with the State Board of Education on standards-aligned conservation resources and professional development, and to promote coordination of grants, rebate programs, and localized conservation messaging, with annual reporting. Conservation outreach is a real but narrow water measure, so it sits at the narrow-link floor."
+     "rationale": "First substitute text directs the Utah Water Ways partnership to work with the State Board of Education on standards-aligned conservation resources and professional development, and to promote coordination of grants, rebate programs, and localized conservation messaging, with annual reporting. Conservation outreach is a real but narrow water measure, so the link is narrow."
     }
    ]
   },
@@ -67,8 +57,6 @@
    "issues": [
     {
      "issueKey": "gun_safety",
-     "weight": 75,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text creates a waiting period between the purchase of a firearm from a dealer and delivery of the firearm to the purchaser, with defined exceptions. A purchase-to-delivery delay is a firearm restriction in the plain sense and is the entire operative content of the bill."
     }
@@ -79,8 +67,6 @@
    "issues": [
     {
      "issueKey": "gun_safety",
-     "weight": 80,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text requires that a firearm be securely stored or rendered inoperable by a locking device and sets civil penalties for violations. A storage mandate backed by penalties is the core of the safe-storage agenda, and the bill does nothing else."
     }
@@ -91,8 +77,6 @@
    "issues": [
     {
      "issueKey": "end_dei",
-     "weight": 70,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text makes it employment discrimination for an employer to impose training or other requirements that compel adherence to or belief in specified concepts about race, sex, and related characteristics, while clarifying that objective discussion is still allowed, and adds a severability clause. Banning compelled-belief training is the operative anti-DEI mechanism."
     }
@@ -103,8 +87,6 @@
    "issues": [
     {
      "issueKey": "healthcare",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text requires the Department of Health and Human Services to seek a Medicaid waiver or state plan amendment providing wraparound services to qualified individuals with a disability, with sliding-scale cost sharing capped at stated percentages and maximums. It directs the state to add a Medicaid benefit that does not exist today."
     }
@@ -115,8 +97,6 @@
    "issues": [
     {
      "issueKey": "housing_support",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text requires the Division of Finance to transfer a set amount of state liquor sale revenue from the Liquor Control Fund to the Olene Walker Housing Loan Fund every year. It is a single provision, but it moves ongoing money into the state's affordable housing loan fund rather than studying or reorganizing it."
     }
@@ -127,8 +107,6 @@
    "issues": [
     {
      "issueKey": "tax_middle_class",
-     "weight": 60,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text makes the state earned income tax credit refundable, so a low or moderate wage household receives the credit amount that exceeds its liability instead of only zeroing the liability out. Refundability is the whole bill and the benefit lands entirely on working households below the median."
     }
@@ -139,8 +117,6 @@
    "issues": [
     {
      "issueKey": "voting_access",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text provides that a law passed by a local school board, other than one imposing a new tax or a tax increase, may be referred to the voters of the school district for approval or rejection, subject to stated exceptions. It creates a ballot route where none existed, which is an access gain, though confined to school district law."
     }
@@ -151,8 +127,6 @@
    "issues": [
     {
      "issueKey": "crypto_cbdc",
-     "weight": 60,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text amends the Uniform Commercial Code so that a central bank digital currency, defined as a digital currency issued by the Federal Reserve System, a federal agency, or a foreign government or central bank, is excluded from money and is not specie. Refusing CBDC legal status as money is the substance of this key."
     }
@@ -163,8 +137,6 @@
    "issues": [
     {
      "issueKey": "voting_access",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text provides that a law passed by a local school board that imposes a new tax or increases a tax may be referred to the voters of the school district for approval or rejection. Like its companion, it adds a referendum route that the electorate did not previously have, which is a narrow access gain."
     }
@@ -175,8 +147,6 @@
    "issues": [
     {
      "issueKey": "free_speech",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_opposes",
      "rationale": "First substitute text defines the words that may appear on a personalized license plate and prohibits the Motor Vehicle Division from issuing a plate whose requested combination is indecent, obscene, profane, or connotes certain illegal activities or substances, with a severability clause. The state is deciding which expressive combinations it will refuse, which is a speech restriction, narrow because the forum is a state-issued plate."
     }
@@ -187,8 +157,6 @@
    "issues": [
     {
      "issueKey": "energy_production",
-     "weight": 60,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text requires the Public Service Commission to act in accordance with the state energy policy, requires stated determinations before it may authorize the early retirement of an electrical generation facility, and requires annual reporting on retirement requests. The operative effect is to make it harder to close existing thermal generation."
     }
@@ -199,8 +167,6 @@
    "issues": [
     {
      "issueKey": "enviro_energy",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Third substitute text replaces renewable with clean throughout the energy statutes, and the clean energy source definition it relies on includes nuclear fuel and carbon capture utilization and sequestration. The qualifying set is broadened past renewables into the all-of-the-above framing this key measures rather than narrowed."
     }
@@ -211,8 +177,6 @@
    "issues": [
     {
      "issueKey": "water",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text requires state agencies to report water usage, directs the Division of Water Resources to study public school water use in stated areas and publish findings and recommendations, and provides for procurement of smart irrigation controllers. Measuring and then reducing the state's own water use is a conservation direction, with the controllers giving it operative teeth."
     }
@@ -223,8 +187,6 @@
    "issues": [
     {
      "issueKey": "healthcare",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text conditionally requires a health benefit plan to reimburse a provider for telemedicine services at no less than ninety percent of the rate the plan pays that provider for the same service delivered in person in Utah. Payment parity is what keeps a telehealth option available to patients, so the bill expands access rather than merely describing it."
     }
@@ -235,8 +197,6 @@
    "issues": [
     {
      "issueKey": "voting_access",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_opposes",
      "rationale": "Introduced text, contingent on a constitutional amendment, raises the vote percentage required for a statewide initiative that would impose a new tax or increase a tax rate to pass, and adds application and fiscal impact statement requirements about how a proposed law would be funded. A supermajority threshold means a majority of voters can approve an initiative and still lose, which is a restriction on the ballot route."
     }
@@ -247,8 +207,6 @@
    "issues": [
     {
      "issueKey": "property_rights",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text lets a party who prevails in court on an issue the Office of the Property Rights Ombudsman had already decided in that party's favor recover attorney fees, and in stated circumstances collect a civil penalty and consequential damages. It puts money behind a property owner's win against a government entity that ignored the ombudsman."
     }
@@ -259,8 +217,6 @@
    "issues": [
     {
      "issueKey": "free_speech",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_opposes",
      "rationale": "First substitute text prohibits school officials and employees from using instructional materials or a display of symbols, images, or language to endorse, promote, or disparage a religious belief or a political viewpoint, and has the attorney general defend and the state indemnify those enforcing the prohibition. Whatever the neutrality framing, the operative clause removes expression from public employees in the classroom."
     }
@@ -271,10 +227,8 @@
    "issues": [
     {
      "issueKey": "gun_safety",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
-     "rationale": "First substitute text requires law enforcement agencies to report lost or stolen firearms used in a crime and the disposition of firearms in agency custody, and requires the State Commission on Criminal and Juvenile Justice to compile and publish that data. Public firearm data is the evidentiary groundwork of this key, but it regulates no purchase or possession, so it stays at the narrow-link floor."
+     "rationale": "First substitute text requires law enforcement agencies to report lost or stolen firearms used in a crime and the disposition of firearms in agency custody, and requires the State Commission on Criminal and Juvenile Justice to compile and publish that data. Public firearm data is the evidentiary groundwork of this key, but it regulates no purchase or possession, so the link stays narrow."
     }
    ]
   },
@@ -283,8 +237,6 @@
    "issues": [
     {
      "issueKey": "gun_rights",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text lets a concealed firearm permit holder have the permit number printed on a driver license or identification card, lets that card be presented in place of the permit itself, and sets a five-year expiration for such a license. It removes a document a permit holder must otherwise carry to exercise the permit."
     }
@@ -295,8 +247,6 @@
    "issues": [
     {
      "issueKey": "lgbtq_rights",
-     "weight": 65,
-     "isPrimary": true,
      "supportMeaning": "yea_opposes",
      "rationale": "First substitute text prohibits the Department of Corrections and county jails, with limited exceptions, from assigning inmates of the opposite biological sex to the same housing area. Housing determined by birth sex rather than gender identity is the operative rule, which subtracts from the recognition this key measures."
     }
@@ -307,8 +257,6 @@
    "issues": [
     {
      "issueKey": "justice_reform",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text allows a peace officer to stop a vehicle for improper side window tinting only if the officer has already stopped the vehicle for another offense, and prohibits revoking or suspending a registration or driver license over a tint violation. Removing a stand-alone pretext for a traffic stop is a policing-practice reform."
     }
@@ -319,8 +267,6 @@
    "issues": [
     {
      "issueKey": "gun_safety",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Sixth substitute text enacts a nonrefundable individual income tax credit for the purchase of a firearm safety device, limits it to one claim per household, and provides for sunset review. It pays people to lock firearms up, which is the safe-storage direction, but it is an incentive rather than a requirement."
     }
@@ -331,8 +277,6 @@
    "issues": [
     {
      "issueKey": "audit_spending",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Fourth substitute text requires a state grant recipient to submit a proposed budget and agree to deliverables, reporting, audit, and clawback requirements before receiving any funds, sets the disbursement schedule, requires later review of grants funded by ongoing appropriations, and adds requirements specific to direct award and competitive grants. Every clause attaches accountability to public money."
     }
@@ -343,8 +287,6 @@
    "issues": [
     {
      "issueKey": "housing_support",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text establishes the period of advance notice a landlord must give a tenant before a rent increase takes effect. It is a single obligation, but it runs entirely in the renter's favor and gives a tenant time to respond to an increase, which is the protection this key measures."
     }
@@ -355,8 +297,6 @@
    "issues": [
     {
      "issueKey": "health_mental",
-     "weight": 60,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text broadens who is eligible for first responder mental health resources, keeps eligibility after a person leaves first responder employment, requires agencies to inform employees of resources and name a liaison, requires the Department of Public Safety to post resource information and investigate denials, and lets the criminal justice commission withhold grants from an agency that improperly denies care. Access to treatment is created and then enforced."
     }
@@ -367,8 +307,6 @@
    "issues": [
     {
      "issueKey": "religious_liberty",
-     "weight": 65,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text prohibits an employer from compelling an employee to communicate or act in a manner the employee believes would burden or offend the employee's sincerely held religious beliefs, and sets out a process for accommodating those beliefs. Protecting religious conscience inside employment is the substance of this key."
     }
@@ -379,8 +317,6 @@
    "issues": [
     {
      "issueKey": "gun_rights",
-     "weight": 60,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text prohibits the use of a firearms merchant category code in payment processing, creates a complaint process and civil penalties for violations, and gives the attorney general enforcement power. The bill exists to stop financial intermediaries from flagging lawful firearm purchases, which is a gun-owner protection."
     }
@@ -391,8 +327,6 @@
    "issues": [
     {
      "issueKey": "states_federal_power",
-     "weight": 70,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text declares that jurisdiction over subject matters not enumerated to the federal government remains with Utah, provides that any presumption against state jurisdiction is overcome only by a federal demonstration of specific constitutional authorization, places the burden on the federal government in non-enumerated disputes, and presumes the federal interest in federal lands is proprietary. The bill is a sovereignty claim from top to bottom."
     }
@@ -403,8 +337,6 @@
    "issues": [
     {
      "issueKey": "tough_on_crime",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Fourth substitute text rewrites the elements of lewdness involving a child, reaching simulated masturbation and restating exposure conduct in terms that no longer depend on the actor's gender. The offense covers conduct it did not clearly reach before, which is an expansion of criminal exposure."
     }
@@ -415,8 +347,6 @@
    "issues": [
     {
      "issueKey": "health_drug_prices",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text requires a health benefit plan to ensure pharmaceutical rebates are used for stated purposes, enacts pharmacy network requirements, modifies pharmacy audit rules, and requires a pharmacy benefit manager to offer specified options to self-funded plans. Directing rebate dollars and constraining benefit managers is drug-cost policy aimed at the middlemen."
     }
@@ -427,8 +357,6 @@
    "issues": [
     {
      "issueKey": "civil_service_control",
-     "weight": 65,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text classifies a state employee as exempt from career service status beginning January 2025 unless the position requires POST certification, career status is needed to keep federal funding, or the employee held career status before reclassification, and it redefines career service by reference to the system section. Stripping tenure protections from the state workforce is exactly what this key tracks."
     }
@@ -439,8 +367,6 @@
    "issues": [
     {
      "issueKey": "transit",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text lets local option sales tax revenue and Transit Transportation Investment Fund money pay for public transit innovation grants, has the Department of Transportation and the Transportation Commission administer and prioritize them, and requires a large transit district to report expenditures, service, and ridership to each municipality. New money for transit service plus accountability for it."
     }
@@ -451,8 +377,6 @@
    "issues": [
     {
      "issueKey": "justice_reform",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text prohibits a court from accepting a plea that blends a juvenile adjudication and disposition with an adult criminal conviction and sentence, and voids any conviction or sentence entered as a prohibited blended plea. It closes a route by which a minor picks up an adult sentence in the same breath as a juvenile disposition."
     }
@@ -463,8 +387,6 @@
    "issues": [
     {
      "issueKey": "religious_liberty",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Third substitute text requires a governmental entity to grant an employee's request to be relieved from performing a task that violates the employee's conscience, defined as a sincerely held belief about the rightness or wrongness of an action, unless doing so would impose undue hardship, and creates protections and a cause of action for a denied employee. Conscience protection with a remedy attached."
     }
@@ -475,8 +397,6 @@
    "issues": [
     {
      "issueKey": "healthcare",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_opposes",
      "rationale": "Second substitute text defines a Medicaid shortfall and requires that on a shortfall the responsible departments suspend hiring, suspend wage increases, suspend increases in provider payment rates, suspend expanding reimbursement benefits including drug reimbursements, and close enrollment to new members. A mandatory enrollment freeze is a coverage contraction written into statute ahead of time."
     }
@@ -487,8 +407,6 @@
    "issues": [
     {
      "issueKey": "housing_support",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Third substitute text authorizes redevelopment and community development agencies to fund acquisition, construction, or rehabilitation of income targeted housing, requires the Department of Workforce Services to create pass-through funding agreements that spend state funds on stated affordable housing investments, modifies the low-income housing tax credit, and adjusts moderate income housing reporting. The bill's money and mandates run toward income-targeted units."
     }
@@ -499,8 +417,6 @@
    "issues": [
     {
      "issueKey": "transit",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text creates the Transit Access Pass for Students pilot grant program with application requirements, rulemaking by the state board, reporting, and a sunset date. It puts state grant money behind transit passes for students, which is a service subsidy rather than a study."
     }
@@ -511,8 +427,6 @@
    "issues": [
     {
      "issueKey": "climate_action",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text replaces the declining schedule for the alternative fuel heavy duty vehicle tax credit, which was stepping down from fifteen thousand dollars to three thousand, with a flat fifteen thousand dollar credit, and adds a new credit for locomotive idle-reduction devices subject to an annual aggregate cap and a sunset. Emission-reducing equipment is made cheaper for the taxpayers who buy it."
     }
@@ -523,8 +437,6 @@
    "issues": [
     {
      "issueKey": "lands_balance",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text requires the Public Lands Policy Coordinating Office to recognize and promote the principles of multiple use and sustained yield on federal public lands within the state, and prohibits natural asset companies from purchasing or leasing state public lands. Multiple use and sustained yield is the stated standard, and the natural asset company ban forecloses the alternative of retiring land from use."
     }
@@ -535,8 +447,6 @@
    "issues": [
     {
      "issueKey": "religious_liberty",
-     "weight": 60,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text permits an LEA to allow a volunteer chaplain in its schools, requires LEAs that do so to adopt policies and requirements for chaplains, and requires the State Board of Education to report to the Education Interim Committee. Opening the public school building to religious volunteers is the operative change."
     }
@@ -547,8 +457,6 @@
    "issues": [
     {
      "issueKey": "edu_parental",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text requires half-day kindergarten instruction to meet minimum standards the State Board of Education sets, requires an LEA governing board to inform parents that the half-day option exists, and requires it to provide a designated half-day class once half-day enrollment reaches a threshold. A parent's option is disclosed and then guaranteed, which is the narrow parental-control end of this key."
     }
@@ -559,8 +467,6 @@
    "issues": [
     {
      "issueKey": "gov_waste",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text repeals roughly two dozen boards, commissions, task forces, and advisory councils outright and folds seven separate professional licensing boards into consolidated boards, along with repealing the COVID-19 Health and Economic Response Act chapter. It is a streamlining bill whose every clause removes or merges a standing body rather than creating one."
     }
@@ -571,8 +477,6 @@
    "issues": [
     {
      "issueKey": "pro_choice",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text deletes the prohibition on the state issuing a license for an abortion clinic after May 2, 2023 and the related bar on a licensed abortion clinic performing abortions, and restores type I and type II abortion clinics to the licensed facility categories. Removing the licensing shutdown is what keeps clinic-based abortion legally available in the state."
     }
@@ -583,8 +487,6 @@
    "issues": [
     {
      "issueKey": "cannabis_reform",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text enacts a nonrefundable income tax credit for business expenses related to selling medical cannabis in the state, and requires the Department of Agriculture and Food to report license applicants' tax identification numbers to the State Tax Commission. The credit exists to offset the federal deduction denial that makes cannabis retail uniquely expensive, which supports the legal medical market."
     }
@@ -595,8 +497,6 @@
    "issues": [
     {
      "issueKey": "back_police",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text creates the Law Enforcement Canine Grant Program to fund the purchase, training, handling, and insuring of law enforcement canines, has the Department of Public Safety administer it with priority to small agencies, and adds a sunset. It is direct state funding of police capability."
     }
@@ -607,8 +507,6 @@
    "issues": [
     {
      "issueKey": "water",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Fourth substitute text provides incentives for water efficient landscaping in new residential development, grants rulemaking authority to implement them, and sets a sunset date. Landscaping is where most residential water goes in this state, so incentivizing efficient installation at build time is a substantive conservation measure."
     }
@@ -619,8 +517,6 @@
    "issues": [
     {
      "issueKey": "lgbtq_rights",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text replaces the gestational agreement statute's references to a prospective gestational mother's husband with references to the mother's spouse, and removes the clause requiring that both spouses among the intended parents satisfy the married requirement in the gendered form. The statute stops assuming an opposite-sex marriage, which is a narrow recognition gain."
     }
@@ -631,8 +527,6 @@
    "issues": [
     {
      "issueKey": "justice_reform",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text doubles the monetary thresholds that set offense grades across the theft and fraud chapters, moving conduct down from felony to misdemeanor and from class A to class B, and the new sentencing section it enacts orders mental health or substance abuse screening on a second offense and supervised probation rather than prison on later ones. Both halves reduce severity."
     }
@@ -643,8 +537,6 @@
    "issues": [
     {
      "issueKey": "public_schools",
-     "weight": 55,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text requires the State Board of Education to solicit proposals and award grants that an LEA must use to employ an additional first year educator in a high-need school, with matching funds, reporting, and a sunset. State money buys teaching positions in the schools that have the hardest time staffing them."
     }
@@ -655,8 +547,6 @@
    "issues": [
     {
      "issueKey": "healthcare",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text defines a long-term drug as one an enrollee has been prescribed for at least one hundred eighty days and requires a health benefit plan to establish procedures, including notice, before requiring the enrollee to switch off that drug or when it leaves the formulary. Continuity of an established prescription is a narrow but real access protection."
     }
@@ -667,10 +557,8 @@
    "issues": [
     {
      "issueKey": "child_care",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
-     "rationale": "First substitute text enacts the Child Care Capacity Expansion Act, states its purpose, directs named state departments to collaborate on implementing it, and requires an annual report to legislative committees. The stated object is expanding capacity, but the mechanism is interagency coordination rather than money or slots, so it stays at the narrow-link floor."
+     "rationale": "First substitute text enacts the Child Care Capacity Expansion Act, states its purpose, directs named state departments to collaborate on implementing it, and requires an annual report to legislative committees. The stated object is expanding capacity, but the mechanism is interagency coordination rather than money or slots, so the link stays narrow."
     }
    ]
   },
@@ -679,8 +567,6 @@
    "issues": [
     {
      "issueKey": "prop_tax",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Fifth substitute text gives a property owner additional remedies when valuation alone raises an assessment past a threshold with no significant change to the property, changes the burdens of proof at the county board of equalization and the State Tax Commission so the carrying party need not show substantial error, requires reporting when a county exceeds the threshold, and sets deferral and partial payment rules. The taxpayer's position in a valuation fight improves."
     }
@@ -691,8 +577,6 @@
    "issues": [
     {
      "issueKey": "checks_balances",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Fourth substitute text requires the Legislature to approve the sentencing and supervision length guidelines and the juvenile disposition guidelines developed by the State Commission on Criminal and Juvenile Justice, and adjusts the membership and duties of that commission and the sentencing commission. Guideline-setting moves from an executive commission to legislative sign-off, which is an institutional power shift."
     }
@@ -703,8 +587,6 @@
    "issues": [
     {
      "issueKey": "gov_regulation",
-     "weight": 45,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text creates a certification allowing an optometrist to perform specified laser procedures after required training, imposes reporting and standards on certified optometrists, requires the Office of Professional Licensure Review to recommend whether the practice should continue based on outcome data, and sets a sunset. A licensure barrier to performing a procedure is lowered under review conditions."
     }
@@ -715,8 +597,6 @@
    "issues": [
     {
      "issueKey": "water_storage",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "First substitute text creates the Water District Water Development Council under the Interlocal Cooperation Act with powers, duties, reporting, and consultation requirements, addresses expenditures from the Water Infrastructure Restricted Account, and creates the Utah water agent to negotiate for new water supply with a sunset. The bill builds standing capacity to develop and import water supply."
     }
@@ -727,8 +607,6 @@
    "issues": [
     {
      "issueKey": "cannabis_reform",
-     "weight": 60,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Third substitute text widens the address types medical cannabis may be delivered to, permits targeted marketing by pharmacies, processors, and clinics, lets additional medical providers recommend to the Compassionate Use Board, eases felony-related license bars, strengthens public employee protections for medical cannabis use, and gives a public employee a Labor Commission complaint route. The advertising limits it keeps are guardrails on a net expansion."
     }
@@ -739,8 +617,6 @@
    "issues": [
     {
      "issueKey": "prop_tax",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text aligns the maximum annual renter's credit with the maximum allowed for the homeowner's credit, raising the ceiling on relief a qualifying renter can receive. It is one number, but unlike the two-way relief packages this wave refused, nothing in the bill withdraws relief from anyone."
     }
@@ -751,8 +627,6 @@
    "issues": [
     {
      "issueKey": "rural_ag",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text requires a manufacturer of agricultural equipment to give the owner or an unaffiliated repair provider access to the data, software, software updates, and parts needed to repair the equipment, and exempts the manufacturer from liability for repairs done by others. A farmer's ability to fix their own equipment is the whole point of the bill."
     }
@@ -763,8 +637,6 @@
    "issues": [
     {
      "issueKey": "healthcare",
-     "weight": 50,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Introduced text creates deadlines by which a managed care organization must respond to specified authorization requests and adds a reporting requirement. A hard clock on preauthorization decides whether covered care actually reaches the patient in time, which is why this outranks the disclosure-only preauthorization bills."
     }
@@ -775,8 +647,6 @@
    "issues": [
     {
      "issueKey": "dev_district_finance",
-     "weight": 80,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Second substitute text creates the Utah Fairpark Area Investment and Restoration District with a boundary and a board, gives it an array of new local taxes and a privilege tax on state land, prohibits certain impact fees, directs enhanced property tax revenue to it, and authorizes it to own and help build a qualified stadium. Standing up a tax-capture district to finance one project is the whole bill, so a yea creates the district."
     }
@@ -787,8 +657,6 @@
    "issues": [
     {
      "issueKey": "tobacco_nicotine",
-     "weight": 80,
-     "isPrimary": true,
      "supportMeaning": "yea_supports",
      "rationale": "Fifth substitute text prohibits the sale of an electronic cigarette product that lacks federal market authorization, codifies a nicotine limit, bans flavored electronic cigarette products, and creates a product registry retailers must sell from. Every operative provision narrows what may be sold and who may sell it, so a yea tightens the rules on nicotine products."
     }
