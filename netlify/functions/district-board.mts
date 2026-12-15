@@ -561,7 +561,7 @@ const BOARD_SEATS: Record<string, 1> = {
   "oh-house-14": 1,
   "oh-house-15": 1,
   "oh-us-senate-moreno": 1,
-  "oh-us-senate-jon_husted": 1,
+  "oh-us-senate-sherrod_brown": 1,
   "ok-house-1": 1,
   "ok-house-2": 1,
   "ok-house-3": 1,

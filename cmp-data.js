@@ -16101,10 +16101,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // OH · U.S. Senate Class III · Bioguide H001104
+ // ══ Identity-only office correction — Ohio Senate changeover, Dec 2026 ═══════
+ // Jon Husted's appointed Senate service ended Dec. 15, 2026, when Sherrod
+ // Brown was sworn in to the Class III seat (senate.gov/states/OH/senators.htm,
+ // Class III: "119th Jon Husted (R) Jan. 21, 2025 – Dec. 15, 2026, Appointed";
+ // senate.gov Senate contact XML lists Brown (D-OH) and no Husted). Same move
+ // as alan_armstrong and gomez: office gains "Former", termStart/termEnd close
+ // the tenure pill, and the score, issue chips, stance rows and votes are
+ // untouched. seat-holders keeps his board's thread reachable.
  "jon_husted": {
-  "name": "Jon Husted", "office": "U.S. Senator",
+  "name": "Jon Husted", "office": "Former U.S. Senator",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Sen._Jon_Husted_official_portrait%2C_119th_Congress.jpg/500px-Sen._Jon_Husted_official_portrait%2C_119th_Congress.jpg",
   "state": "Ohio",
+  "termStart": "2025-01-21",
+  "termEnd": "2026-12-15",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -60907,11 +60917,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. Senate · Democratic
+ // ══ Identity-only office correction — Ohio Senate changeover, Dec 2026 ═══════
+ // Sherrod Brown was sworn in as U.S. Senator from Ohio (Class III, the seat
+ // Jon Husted held by appointment) on Dec. 15, 2026, the oath given by
+ // President pro tempore Chuck Grassley (senate.gov/states/OH/senators.htm,
+ // Class III: "119th- Sherrod Brown (D) Dec. 15, 2026 – Present"; senate.gov
+ // Senate contact XML, updated 2026-12-15, lists "Brown (D-OH)", B000944).
+ // This row is no longer a candidate row: candidate / candidacyStatus /
+ // nextElection come off and office is the sitting title. One pid
+ // (sherrod_brown). termStart is the current term only; his earlier service
+ // (U.S. House 1993-2007, U.S. Senate 2007-2025) has no separate record on
+ // this roster, so nothing is merged and any House record stays labeled House.
  "sherrod_brown": {
-  "name": "Sherrod Brown", "office": "U.S. Senate Candidate",
+  "name": "Sherrod Brown", "office": "U.S. Senator",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Sherrod_Brown_117th_Congress_(2).jpg/500px-Sherrod_Brown_117th_Congress_(2).jpg",
   "state": "Ohio",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "party": "D", "partyFiled": "Democratic",
+  "termStart": "2026-12-15",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },

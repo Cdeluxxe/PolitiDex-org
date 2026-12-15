@@ -492,7 +492,7 @@
     'oh-cd-14': 1,
     'oh-cd-15': 1,
     'oh-us-senate-moreno': 1,
-    'oh-us-senate-jon_husted': 1,
+    'oh-us-senate-sherrod_brown': 1,
     'ok-cd-1': 1,
     'ok-cd-2': 1,
     'ok-cd-3': 1,

@@ -8762,18 +8762,18 @@
   to = "/district-oh-us-senate-moreno.html"
   status = 200
 
-# U.S. Senate - Jon Husted — jon_husted
+# U.S. Senate - Sherrod Brown — sherrod_brown
 [[redirects]]
-  from = "/district/oh-us-senate-jon_husted"
-  to = "/district-oh-us-senate-jon_husted.html"
+  from = "/district/oh-us-senate-sherrod_brown"
+  to = "/district-oh-us-senate-sherrod_brown.html"
   status = 200
 [[redirects]]
-  from = "/district/oh-us-senate-jon_husted/"
-  to = "/district-oh-us-senate-jon_husted.html"
+  from = "/district/oh-us-senate-sherrod_brown/"
+  to = "/district-oh-us-senate-sherrod_brown.html"
   status = 200
 [[redirects]]
-  from = "/district/oh-us-senate-jon_husted.html"
-  to = "/district-oh-us-senate-jon_husted.html"
+  from = "/district/oh-us-senate-sherrod_brown.html"
+  to = "/district-oh-us-senate-sherrod_brown.html"
   status = 200
 
 # Oklahoma's 1st Congressional District — U.S. House join

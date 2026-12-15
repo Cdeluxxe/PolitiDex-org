@@ -142,6 +142,7 @@ const SEED_SLUGS = {
   jon_husted: "H001104",             // Jon Husted — Sen, OH (LIS S438; appointed 2025-01-21)
   hyde_smith: "H001079",             // Cindy Hyde-Smith — Sen, MS (LIS S395)
   alan_armstrong: "A000383",         // Alan Armstrong — Sen, OK (LIS S440; sworn 2026-03-24)
+  sherrod_brown: "B000944",          // Sherrod Brown — Sen, OH (senate.gov contact XML bioguide_id; sworn 2026-12-15)
 
   // ── Former officials the most-talked-about ranking named (Dec 2026) ─────────
   // Al Gore has no file in unitedstates/images, so his official Vice Presidential portrait
@@ -542,6 +543,7 @@ const SEED_NAMES = {
   jon_husted: "Jon Husted",
   hyde_smith: "Cindy Hyde-Smith",
   alan_armstrong: "Alan Armstrong",
+  sherrod_brown: "Sherrod Brown",
 };
 
 // ── 1. slug → bioguide from BROWSE_PHOTOS congress portraits ──────────────────

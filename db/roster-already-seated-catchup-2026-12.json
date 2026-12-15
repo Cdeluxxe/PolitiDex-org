@@ -40,6 +40,16 @@
       "state": "AK",
       "termBegan": "2026-12-07",
       "source": "https://gov.alaska.gov/"
+    },
+    {
+      "pid": "sherrod_brown",
+      "name": "Sherrod Brown",
+      "holds": "U.S. Senator",
+      "office": "U.S. Senate Candidate",
+      "state": "OH",
+      "termBegan": "2026-12-15",
+      "oath": "2026-12-15",
+      "source": "https://www.senate.gov/states/OH/senators.htm"
     }
   ]
 }

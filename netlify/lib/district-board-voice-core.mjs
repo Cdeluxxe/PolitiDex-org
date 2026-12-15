@@ -559,7 +559,7 @@ export const COMPOSER_SEATS = {
   "oh-house-14": "oh-cd-14",
   "oh-house-15": "oh-cd-15",
   "oh-us-senate-moreno": "oh-us-senate-moreno",
-  "oh-us-senate-jon_husted": "oh-us-senate-jon_husted",
+  "oh-us-senate-sherrod_brown": "oh-us-senate-sherrod_brown",
   "ok-house-1": "ok-cd-1",
   "ok-house-2": "ok-cd-2",
   "ok-house-3": "ok-cd-3",
