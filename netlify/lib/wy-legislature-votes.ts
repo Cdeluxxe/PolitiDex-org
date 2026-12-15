@@ -73,12 +73,12 @@ export const WY_LOPSIDED_BELOW = 0.1;
 const SUPPORT = /^(yea_supports|yea_opposes)$/;
 const KEY = /^[a-z][a-z0-9_]{1,47}$/;
 
-/** A mapping is usable only with a key, a direction, a numeric weight and a rationale (same gate as the Utah ingest). */
+/** A mapping is usable only with a key, a direction and a rationale. No weight and no primary label (no-weights rule). */
 export function wyMappingOk(m: WyBillMapping | null | undefined): boolean {
   if (!m || typeof m.bill !== "string" || !/^https:\/\/wyoleg\.gov\//.test(String(m.sourceUrl || ""))) return false;
   const iss = Array.isArray(m.issues) ? m.issues : [];
   return iss.length > 0 && iss.every((x) => x && KEY.test(String(x.issueKey)) && SUPPORT.test(String(x.supportMeaning)) &&
-    typeof x.weight === "number" && x.weight > 0 && typeof x.rationale === "string" && x.rationale.trim().length >= 20);
+    typeof x.rationale === "string" && x.rationale.trim().length >= 20);
 }
 
 /** True when the losing side of a roll call is under 10% of yes+no (or nobody voted). */
@@ -150,7 +150,7 @@ export function wyStateRecordFrom(data: WyData, file: WyBillsFile, politicianId:
       sourceUrl: wyBillUrl(r.b),
       digestUrl: typeof m.digestUrl === "string" && /^https:\/\/wyoleg\.gov\//.test(m.digestUrl) ? m.digestUrl : null,
       outcome: m.outcome || null,
-      issues: m.issues.map((x) => ({ issueKey: x.issueKey, weight: x.weight, isPrimary: !!x.isPrimary, supportMeaning: x.supportMeaning, rationale: x.rationale })),
+      issues: m.issues.map((x) => ({ issueKey: x.issueKey, supportMeaning: x.supportMeaning, rationale: x.rationale })),
     });
   }
   if (!votes.length) return null;

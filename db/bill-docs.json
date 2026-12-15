@@ -6711,6 +6711,78 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/14"
   },
+  "119|H.Con.Res. 86": {
+   "s": "119",
+   "n": "H.Con.Res. 86",
+   "c": "house",
+   "t": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+   "m": [
+    {
+     "i": "Congress and War Powers",
+     "k": "war_powers"
+    },
+    {
+     "i": "Congress Must Authorize Hostilities with Iran",
+     "k": "iran_hostilities",
+     "d": "s"
+    },
+    {
+     "i": "Diplomacy & Restraint",
+     "k": "restraint",
+     "d": "s"
+    },
+    {
+     "i": "Iran",
+     "k": "iran_policy"
+    },
+    {
+     "i": "Peace Through Strength",
+     "k": "strong_defense",
+     "d": "o"
+    }
+   ],
+   "st": "adopted",
+   "sl": "Adopted",
+   "o": {
+    "c": "house",
+    "d": "2026-04-20"
+   },
+   "sp": {
+    "s": [
+     "meeks"
+    ],
+    "c": [
+     "jim_himes",
+     "adam_smith",
+     "gabe_amo",
+     "maggie_goodlander",
+     "massie"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-04-20",
+     "a": "Introduced in the House",
+     "x": "Submitted in House"
+    },
+    {
+     "d": "2026-06-03",
+     "a": "Passed the House",
+     "x": "On agreeing to the resolution Agreed to by the Yeas and Nays: 215 - 208 (Roll no. 199)."
+    },
+    {
+     "d": "2026-06-23",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Foreign Relations discharged pursuant to the order of 06/18/2026."
+    },
+    {
+     "d": "2026-06-23",
+     "a": "Passed the Senate",
+     "x": "Resolution agreed to in Senate without amendment by Yea-Nay Vote. 50 - 48. Record Vote Number: 184."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86"
+  },
   "119|H.Con.Res. 89": {
    "s": "119",
    "n": "H.Con.Res. 89",
@@ -8335,6 +8407,118 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/140"
+  },
+  "119|H.J.Res. 210": {
+   "s": "119",
+   "n": "H.J.Res. 210",
+   "c": "house",
+   "t": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision\".",
+   "m": [
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Cancels EPA's approval of California's wider at-berth ship emissions rule; passed the House 216 to 211 and the Senate 51 to 46.",
+     "d": "s"
+    },
+    {
+     "i": "Whose Rule Governs: State or Federal",
+     "k": "states_federal_power",
+     "l": "Takes away California's approval to enforce its own at-berth ship emissions rule; passed the House 216 to 211 and the Senate 51 to 46."
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "house",
+    "d": "2026-08-06"
+   },
+   "sp": {
+    "s": [
+     "vince_fong"
+    ],
+    "c": [
+     "james_gallagher",
+     "nicholas_begich",
+     "ken_calvert",
+     "randy_weber",
+     "wesley_hunt",
+     "darrell_issa",
+     "scott_perry"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-09-15",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 306)."
+    },
+    {
+     "d": "2026-12-03",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 51 - 46. Record Vote Number: 288."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210"
+  },
+  "119|H.J.Res. 213": {
+   "s": "119",
+   "n": "H.J.Res. 213",
+   "c": "house",
+   "t": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule issued by the Environmental Protection Agency relating to the \"California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision\".",
+   "m": [
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Cancels EPA's approval of California's harbor craft emissions rule; passed the House 214 to 208 and the Senate 50 to 39.",
+     "d": "s"
+    },
+    {
+     "i": "Whose Rule Governs: State or Federal",
+     "k": "states_federal_power",
+     "l": "Takes away California's approval to enforce its own harbor craft emissions rule; passed the House 214 to 208 and the Senate 50 to 39."
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "house",
+    "d": "2026-08-10"
+   },
+   "sp": {
+    "s": [
+     "james_gallagher"
+    ],
+    "c": [
+     "vince_fong",
+     "randy_weber",
+     "ken_calvert",
+     "mike_ezell",
+     "scott_perry"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-09-16",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 214 - 208 (Roll no. 311)."
+    },
+    {
+     "d": "2026-12-03",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 50 - 39. Record Vote Number: 291."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/213"
   },
   "119|H.J.Res. 218": {
    "s": "119",
@@ -36528,6 +36712,76 @@
     "a": "2025-01-07"
    }
   },
+  "119|S.J.Res. 3": {
+   "s": "119",
+   "n": "S.J.Res. 3",
+   "c": "senate",
+   "t": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Internal Revenue Service relating to \"Gross Proceeds Reporting by Brokers That Regularly Provide Services Effectuating Digital Asset Sales\".",
+   "m": [
+    {
+     "i": "Cryptocurrency Rules & Digital Dollar",
+     "k": "crypto_cbdc",
+     "l": "Would cancel the IRS reporting rule for DeFi crypto platforms; passed the Senate 70 to 27."
+    },
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Would cancel the IRS reporting rule for DeFi crypto platforms; passed the Senate 70 to 27.",
+     "d": "s"
+    },
+    {
+     "i": "Innovation & Light Rules",
+     "k": "tech_innovation",
+     "l": "Would cancel the IRS reporting rule for DeFi crypto platforms; passed the Senate 70 to 27.",
+     "d": "s"
+    }
+   ],
+   "st": "passed_senate",
+   "sl": "Passed the Senate — not law",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-21"
+   },
+   "sp": {
+    "s": [
+     "cruz"
+    ],
+    "c": [
+     "lummis",
+     "hagerty",
+     "tillis",
+     "sheehy",
+     "ted_budd",
+     "moreno",
+     "curtis",
+     "cotton",
+     "lee",
+     "banks",
+     "daines",
+     "blackburn",
+     "tim_scott",
+     "mccormick"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-02-12",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Finance discharged, by petition, pursuant to 5 U.S.C. 802(c)."
+    },
+    {
+     "d": "2025-03-04",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 70 - 27. Record Vote Number: 102."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/3"
+  },
   "119|S.J.Res. 7": {
    "s": "119",
    "n": "S.J.Res. 7",
@@ -36645,6 +36899,88 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/10"
   },
+  "119|S.J.Res. 13": {
+   "s": "119",
+   "n": "S.J.Res. 13",
+   "c": "senate",
+   "t": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of the Comptroller of the Currency of the Department of the Treasury relating to the review of applications under the Bank Merger Act.",
+   "m": [
+    {
+     "i": "Bank & Financial Rules",
+     "k": "financial_regulation",
+     "l": "Cancelled the OCC's 2024 bank merger review rule; passed the Senate 52 to 47 and became law.",
+     "d": "s"
+    },
+    {
+     "i": "Corporate Accountability",
+     "k": "econ_corp_account",
+     "l": "Cancelled the OCC's tighter 2024 review of bank mergers; passed the Senate 52 to 47 and became law.",
+     "d": "o"
+    },
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Cancelled the OCC's 2024 bank merger review rule; passed the Senate 52 to 47 and became law.",
+     "d": "s"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-04"
+   },
+   "sp": {
+    "s": [
+     "kennedy_john"
+    ],
+    "c": [
+     "hagerty",
+     "tillis",
+     "tim_scott",
+     "daines",
+     "moreno"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-04",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-05-06",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Banking, Housing, and Urban Affairs discharged by petition pursuant to 5 U.S.C. 802(c)."
+    },
+    {
+     "d": "2025-05-07",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 52 - 47. Record Vote Number: 237."
+    },
+    {
+     "d": "2025-05-20",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 220 - 207 (Roll no. 137)."
+    },
+    {
+     "d": "2025-06-10",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2025-06-20",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2025-06-20",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-19."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/13"
+  },
   "119|S.J.Res. 26": {
    "s": "119",
    "n": "S.J.Res. 26",
@@ -36682,6 +37018,88 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/26"
+  },
+  "119|S.J.Res. 28": {
+   "s": "119",
+   "n": "S.J.Res. 28",
+   "c": "senate",
+   "t": "A joint resolution disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Defining Larger Participants of a Market for General-Use Digital Consumer Payment Applications\".",
+   "m": [
+    {
+     "i": "Bank & Financial Rules",
+     "k": "financial_regulation",
+     "l": "Cancelled CFPB supervision of large payment apps; passed the Senate 51 to 47 and became law.",
+     "d": "s"
+    },
+    {
+     "i": "Corporate Accountability",
+     "k": "econ_corp_account",
+     "l": "Cancelled CFPB supervision of large payment apps; passed the Senate 51 to 47 and became law.",
+     "d": "o"
+    },
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Cancelled CFPB supervision of large payment apps; passed the Senate 51 to 47 and became law.",
+     "d": "s"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-27"
+   },
+   "sp": {
+    "s": [
+     "ricketts"
+    ],
+    "c": [
+     "ted_budd",
+     "banks",
+     "hagerty",
+     "deb_fischer",
+     "tim_scott"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-27",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-03-04",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Banking, Housing, and Urban Affairs discharged, by petition, pursuant to 5 U.S.C. 802(c)."
+    },
+    {
+     "d": "2025-03-05",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 51 - 47. Record Vote Number: 106."
+    },
+    {
+     "d": "2025-04-09",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 219 - 211 (Roll no. 95). (text: CR H1514: 2)"
+    },
+    {
+     "d": "2025-05-05",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2025-05-09",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2025-05-09",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-11."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/28"
   },
   "119|S.J.Res. 32": {
    "s": "119",
@@ -36996,6 +37414,73 @@
     "a": "2025-03-27"
    }
   },
+  "119|S.J.Res. 49": {
+   "s": "119",
+   "n": "S.J.Res. 49",
+   "c": "senate",
+   "t": "A joint resolution terminating the national emergency declared to impose global tariffs.",
+   "m": [
+    {
+     "i": "Protect American Jobs",
+     "k": "econ_trade",
+     "l": "Would have ended the 10% tariff on most imports; failed in the Senate 49 to 49.",
+     "d": "o"
+    },
+    {
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
+     "l": "Would have ended the 10% tariff on most imports; failed in the Senate 49 to 49.",
+     "d": "s"
+    },
+    {
+     "i": "Tariffs & Household Prices",
+     "k": "tariffs_prices",
+     "l": "Would have ended the 10% tariff on most imports; failed in the Senate 49 to 49."
+    },
+    {
+     "i": "Tariffs & Trade Authority",
+     "k": "tariffs_authority",
+     "l": "Would have ended the emergency behind the global tariffs; failed in the Senate 49 to 49."
+    }
+   ],
+   "st": "failed",
+   "sl": "Failed — failed on the floor",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-10"
+   },
+   "sp": {
+    "s": [
+     "wyden"
+    ],
+    "c": [
+     "rand_paul",
+     "schumer",
+     "kaine",
+     "shaheen",
+     "welch",
+     "warren"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-10",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-04-30",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Finance discharged by Unanimous Consent."
+    },
+    {
+     "d": "2025-04-30",
+     "a": "Failed on the Senate floor",
+     "x": "Failed of passage in Senate by Yea-Nay Vote. 49 - 49. Record Vote Number: 225."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49"
+  },
   "119|S.J.Res. 59": {
    "s": "119",
    "n": "S.J.Res. 59",
@@ -37105,6 +37590,154 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/71"
   },
+  "119|S.J.Res. 77": {
+   "s": "119",
+   "n": "S.J.Res. 77",
+   "c": "senate",
+   "t": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Canada.",
+   "m": [
+    {
+     "i": "Protect American Jobs",
+     "k": "econ_trade",
+     "l": "Would end the extra tariffs on goods from Canada; passed the Senate 50 to 46.",
+     "d": "o"
+    },
+    {
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
+     "l": "Would end the extra tariffs on goods from Canada; passed the Senate 50 to 46.",
+     "d": "s"
+    },
+    {
+     "i": "Tariffs & Household Prices",
+     "k": "tariffs_prices",
+     "l": "Would end the extra tariffs on goods from Canada; passed the Senate 50 to 46."
+    },
+    {
+     "i": "Tariffs & Trade Authority",
+     "k": "tariffs_authority",
+     "l": "Would end the emergency behind the Canada tariffs; passed the Senate 50 to 46."
+    }
+   ],
+   "st": "passed_senate",
+   "sl": "Passed the Senate — not law",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-16"
+   },
+   "sp": {
+    "s": [
+     "kaine"
+    ],
+    "c": [
+     "rand_paul",
+     "klobuchar",
+     "warner",
+     "schumer",
+     "collins",
+     "angus_king",
+     "murkowski",
+     "welch",
+     "coons",
+     "van_hollen",
+     "whitehouse",
+     "wyden",
+     "shaheen",
+     "sanders",
+     "schatz",
+     "reed"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-10-29",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Finance discharged pursuant to the order of 10/07/2025."
+    },
+    {
+     "d": "2025-10-29",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 50 - 46. Record Vote Number: 598."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77"
+  },
+  "119|S.J.Res. 81": {
+   "s": "119",
+   "n": "S.J.Res. 81",
+   "c": "senate",
+   "t": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Brazil.",
+   "m": [
+    {
+     "i": "Protect American Jobs",
+     "k": "econ_trade",
+     "l": "Would end the extra 40% tariff on goods from Brazil; passed the Senate 52 to 48.",
+     "d": "o"
+    },
+    {
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
+     "l": "Would end the extra 40% tariff on goods from Brazil; passed the Senate 52 to 48.",
+     "d": "s"
+    },
+    {
+     "i": "Tariffs & Household Prices",
+     "k": "tariffs_prices",
+     "l": "Would end the extra 40% tariff on goods from Brazil; passed the Senate 52 to 48."
+    },
+    {
+     "i": "Tariffs & Trade Authority",
+     "k": "tariffs_authority",
+     "l": "Would end the emergency behind the Brazil tariffs; passed the Senate 52 to 48."
+    }
+   ],
+   "st": "passed_senate",
+   "sl": "Passed the Senate — not law",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-18"
+   },
+   "sp": {
+    "s": [
+     "kaine"
+    ],
+    "c": [
+     "rand_paul",
+     "schumer",
+     "shaheen",
+     "wyden",
+     "welch",
+     "angus_king",
+     "cortez_masto",
+     "warner",
+     "sanders",
+     "reed"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-18",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-10-28",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Finance discharged pursuant to the order of 10/07/2025."
+    },
+    {
+     "d": "2025-10-28",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 52 - 48. Record Vote Number: 594."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81"
+  },
   "119|S.J.Res. 83": {
    "s": "119",
    "n": "S.J.Res. 83",
@@ -37169,6 +37802,73 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/83"
+  },
+  "119|S.J.Res. 88": {
+   "s": "119",
+   "n": "S.J.Res. 88",
+   "c": "senate",
+   "t": "A joint resolution terminating the national emergency declared to impose global tariffs.",
+   "m": [
+    {
+     "i": "Protect American Jobs",
+     "k": "econ_trade",
+     "l": "Would end the 10% tariff on most imports; passed the Senate 51 to 47.",
+     "d": "o"
+    },
+    {
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
+     "l": "Would end the 10% tariff on most imports; passed the Senate 51 to 47.",
+     "d": "s"
+    },
+    {
+     "i": "Tariffs & Household Prices",
+     "k": "tariffs_prices",
+     "l": "Would end the 10% tariff on most imports; passed the Senate 51 to 47."
+    },
+    {
+     "i": "Tariffs & Trade Authority",
+     "k": "tariffs_authority",
+     "l": "Would end the emergency behind the global tariffs; passed the Senate 51 to 47."
+    }
+   ],
+   "st": "passed_senate",
+   "sl": "Passed the Senate — not law",
+   "o": {
+    "c": "senate",
+    "d": "2025-10-07"
+   },
+   "sp": {
+    "s": [
+     "wyden"
+    ],
+    "c": [
+     "rand_paul",
+     "schumer",
+     "kaine",
+     "shaheen",
+     "welch",
+     "warren"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-10-07",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-10-30",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Finance discharged by Unanimous Consent."
+    },
+    {
+     "d": "2025-10-30",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 51 - 47. Record Vote Number: 600."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88"
   },
   "119|S.J.Res. 90": {
    "s": "119",

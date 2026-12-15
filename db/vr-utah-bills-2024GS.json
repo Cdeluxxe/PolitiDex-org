@@ -3,7 +3,6 @@
   "session": "2024GS",
   "jurisdiction": "Utah",
   "sourceHome": "https://le.utah.gov/",
-  "_weights": "0-100, same scale as db/vr-issue-seed.json and db/vr-utah-bills.json. Weight is how squarely the bill is ABOUT the issue. It is not a score, not a magnitude of approval, and act depth (floor vote vs co-sponsorship) is decided elsewhere, in stance-helpers.js.",
   "_surveyed": "db/../tmp survey artefact is regenerable: node scripts/vr-utah-ingest.mjs --survey --session 2024GS. 552 bills in the legislature's passed-bills index, 125 admissible contested final-passage roll calls across 103 bills, 264 recorded votes on action codes the ingest does not admit as final passage (conference reports, suspension passage, failed passage) — those are the same coverage gaps wave 1 left open, listed by the survey rather than dropped in silence.",
   "bills": [
     {
@@ -12,17 +11,13 @@
       "issues": [
         {
           "issueKey": "lgbtq_rights",
-          "weight": 85,
-          "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "The bill defines sex for the entire Utah Code, restricts sex-designated restroom, shower and locker room facilities in the public education system and in publicly owned or controlled buildings to the designated sex, and adds components to the crimes of voyeurism and criminal trespass for entering a covered facility. Transgender access to public facilities is the operative subject, and a yea is a vote to restrict it."
         },
         {
           "issueKey": "privacy_rights",
-          "weight": 30,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
-          "rationale": "The bill's own general provisions name individual privacy as the interest being protected, and it requires government entities to adopt privacy compliance plans and to provide a single-occupant facility in new construction. Secondary because those duties are the bill's mechanism, not its disputed subject."
+          "rationale": "The bill's own general provisions name individual privacy as the interest being protected, and it requires government entities to adopt privacy compliance plans and to provide a single-occupant facility in new construction. Also mapped because those duties are the bill's mechanism, not its disputed subject."
         }
       ]
     },
@@ -32,8 +27,6 @@
       "issues": [
         {
           "issueKey": "end_dei",
-          "weight": 90,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill prohibits institutions of higher education, the public education system and governmental employers from requiring diversity submissions or training that promotes differential treatment, from using protected characteristics in employment or admissions decisions, and from maintaining an office that engages in those practices. Dismantling diversity, equity and inclusion offices is the whole bill, so a yea is a vote for it."
         }
@@ -45,8 +38,6 @@
       "issues": [
         {
           "issueKey": "states_federal_power",
-          "weight": 90,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill enacts the Utah Constitutional Sovereignty Act, which establishes a framework for the Legislature to prohibit state officers from enforcing a federal directive it determines violates state sovereignty. Asserting state authority against federal directives is the entire operative content."
         }
@@ -58,8 +49,6 @@
       "issues": [
         {
           "issueKey": "school_choice",
-          "weight": 75,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill amends the Utah Fits All Scholarship Program: it extends eligibility to children of military service members and to adopting foster parents, opens local education agency participation to home-based scholarship students, and moves administration of appeals and cost-effectiveness review. Every operative provision widens or entrenches the state's education voucher programme."
         }
@@ -71,8 +60,6 @@
       "issues": [
         {
           "issueKey": "school_choice",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill merges the Carson Smith and Special Needs Opportunity scholarship programmes, extends eligibility to home-school and preschool-aged students, adds qualifying-provider expenses to allowable uses, and grants regulatory autonomy to qualifying schools and providers. It expands publicly funded private-education scholarships and reduces oversight of the providers."
         }
@@ -84,8 +71,6 @@
       "issues": [
         {
           "issueKey": "gun_rights",
-          "weight": 75,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill creates the Educator-Protector Program, which incentivises school teachers to secure or carry a firearm on school grounds. It expands where and by whom firearms may be carried, and a yea is a vote for that expansion."
         }
@@ -97,8 +82,6 @@
       "issues": [
         {
           "issueKey": "privacy_rights",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill requires social media companies to verify a new account holder's age through an approved system, to enable maximum default privacy settings on Utah minor accounts, to provide supervisory and verifiable parental consent tools, and to protect the confidentiality of minors' data, with Division of Consumer Protection enforcement behind it. The disputed question was how far the state may go in mandating data practices on behalf of minors."
         }
@@ -110,8 +93,6 @@
       "issues": [
         {
           "issueKey": "energy_production",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill rewrites the state energy policy to encourage the use of dispatchable energy resources, to focus the policy on human well-being and quality of life, and to require the Office of Energy Development to report on the state energy plan's compliance with it. 'Dispatchable' is the bill's own operative word and it points at thermal generation, so a yea is a vote to steer state policy toward conventional production."
         }
@@ -123,8 +104,6 @@
       "issues": [
         {
           "issueKey": "econ_corp_account",
-          "weight": 50,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill amends the Residential Solar Energy Disclosure Act to require a solar retailer to hand the customer a signed copy of the agreement, forbids beginning installation until four business days later, gives the customer a four-day cancellation window, and adds Division of Consumer Protection enforcement and court action. The subject is what a seller owes a household, not whether solar is built."
         }
@@ -136,8 +115,6 @@
       "issues": [
         {
           "issueKey": "energy_production",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill changes the factors the Public Service Commission must weigh in evaluating energy resource decisions, sets terms for a utility's recovery of costs for proven dispatchable generation located within the state, and encourages the commission to evaluate buying excess dispatchable capacity. It puts a thumb on the scale for in-state conventional generation."
         }
@@ -149,8 +126,6 @@
       "issues": [
         {
           "issueKey": "energy_production",
-          "weight": 75,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill lets the state buy an electrical generation facility that is slated for decommissioning, creates a Decommissioned Asset Disposition Authority to run it, and creates an alternative air permit track for project entities. It exists to keep generating plants operating past the point their owners would retire them."
         }
@@ -162,8 +137,6 @@
       "issues": [
         {
           "issueKey": "water",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill restricts the use of overhead spray irrigation by certain governmental entities. It is a single-subject conservation mandate on public landscaping, so a yea is a vote for state action on water use."
         }
@@ -175,17 +148,13 @@
       "issues": [
         {
           "issueKey": "housing",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill requires that 12% of proposed dwelling units in a housing and transit reinvestment zone be reserved for specified income levels, that the affordability requirement be met in each phase of development, and that a zone be at least ten acres, while clarifying tax-increment notice and capture. It tightens the affordability terms on which the zones get public financing."
         },
         {
           "issueKey": "transit",
-          "weight": 25,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
-          "rationale": "A housing and transit reinvestment zone is defined around transit infrastructure, and the bill amends how sales and use tax increment inside it is captured. Secondary because the amendments themselves are about housing terms rather than transit service."
+          "rationale": "A housing and transit reinvestment zone is defined around transit infrastructure, and the bill amends how sales and use tax increment inside it is captured. Also mapped because the amendments themselves are about housing terms rather than transit service."
         }
       ]
     },
@@ -195,17 +164,13 @@
       "issues": [
         {
           "issueKey": "housing_first_time",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill enacts the First Home Investment Zone Act, which lets a municipality create a zone that captures tax increment to finance affordable owner-occupied housing and sets requirements for density, affordability and development size. Increasing opportunities for home ownership is named in the bill's own list of objectives."
         },
         {
           "issueKey": "housing_build",
-          "weight": 40,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
-          "rationale": "The density and mixed-use requirements and the tax-increment financing are supply-side: they pay for units to be built. Secondary because the Act's stated target is first purchase specifically."
+          "rationale": "The density and mixed-use requirements and the tax-increment financing are supply-side: they pay for units to be built. Also mapped because the Act's stated target is first purchase specifically."
         }
       ]
     },
@@ -215,8 +180,6 @@
       "issues": [
         {
           "issueKey": "child_care",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill makes the Department of Health and Human Services certificate optional for residential child care, caps the number of under-threes an unlicensed home provider may take, requires criminal history checks of providers operating without a licence or certificate, and raises the age of a dependent for whom a child tax credit may be claimed. Its purpose is to enlarge the supply of home-based child care, and a yea is a vote for that trade of licensing for supply."
         }
@@ -228,8 +191,6 @@
       "issues": [
         {
           "issueKey": "child_care",
-          "weight": 50,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill authorises the Office of Child Care to award a full child care subsidy or grant to a child with at least one parent working full-time at a child care provider. It is a single-subject subsidy aimed at staffing the sector."
         }
@@ -241,8 +202,6 @@
       "issues": [
         {
           "issueKey": "public_schools",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill repeals and reenacts the Teacher Salary Supplement Program as a supplement for highly needed educators, creates an Excellence in Education and Leadership Supplement with eligibility criteria assessed by each local education agency and validated by the Center for the School of the Future, and directs the State Board of Education to disburse the funds. It is about how the state pays public school teachers."
         }
@@ -254,8 +213,6 @@
       "issues": [
         {
           "issueKey": "tough_on_crime",
-          "weight": 75,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill requires a court, with limited exceptions, to sentence a person convicted of distributing drugs to an indeterminate prison term where the person had a dangerous weapon readily accessible or distributed or possessed a firearm with intent to distribute. It removes judicial discretion in favour of prison, which is what this key names."
         }
@@ -267,8 +224,6 @@
       "issues": [
         {
           "issueKey": "tough_on_crime",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill renames the offence of negligently operating a vehicle resulting in death, creates a sentencing guideline for automobile homicide, and modifies impound fees and ignition-interlock election. The operative change is a sentencing guideline for a homicide offence."
         }
@@ -280,8 +235,6 @@
       "issues": [
         {
           "issueKey": "justice_reform",
-          "weight": 55,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill provides for the dismissal of a charge of possession of certain drug paraphernalia under specified conditions and sets the burden of proof for that dismissal. It narrows the reach of a possession offence, which is the reform direction of this key."
         }
@@ -293,17 +246,13 @@
       "issues": [
         {
           "issueKey": "lands_local",
-          "weight": 70,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill asserts state and county ownership and jurisdiction over roads on a county's class B and class D road map or travel plan unless closed through proper adjudicative proceedings, lets the state or a county disregard an attempted closure without due process, and places the burden of proof on the federal government. It is a claim of local control over land access."
         },
         {
           "issueKey": "states_federal_power",
-          "weight": 45,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
-          "rationale": "The burden-shifting clause is directed at the federal government by name. Secondary because the bill's subject is county roads rather than federal authority generally."
+          "rationale": "The burden-shifting clause is directed at the federal government by name. Also mapped because the bill's subject is county roads rather than federal authority generally."
         }
       ]
     },
@@ -313,8 +262,6 @@
       "issues": [
         {
           "issueKey": "lower_taxes",
-          "weight": 80,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill amends the corporate franchise and income tax rates and the individual income tax rate. It is a rate bill and nothing else; the 2024 session's rate change was a cut."
         }
@@ -326,8 +273,6 @@
       "issues": [
         {
           "issueKey": "border_security",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill requires a federal officer to follow specified procedures before releasing an alien within the state. It is a single-subject immigration-enforcement bill directed at federal release practices."
         }
@@ -339,17 +284,13 @@
       "issues": [
         {
           "issueKey": "religious_liberty",
-          "weight": 45,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill adds the Ten Commandments and the Magna Carta to the list of historical documents and principles that school curricula and activities may include for a thorough study. The contested addition is a religious text, and a yea is a vote to name it in statute."
         },
         {
           "issueKey": "edu_parental",
-          "weight": 20,
-          "isPrimary": false,
           "supportMeaning": "yea_supports",
-          "rationale": "The list the bill amends governs what public school curricula may include. Secondary because the bill grants no parental right and changes no consent requirement."
+          "rationale": "The list the bill amends governs what public school curricula may include. Also mapped because the bill grants no parental right and changes no consent requirement."
         }
       ]
     },
@@ -359,8 +300,6 @@
       "issues": [
         {
           "issueKey": "edu_parental",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill removes references to the statewide student health and risk prevention survey, requires annual written parental consent for certain student surveys and new consent for a transferring student, requires that parents be given the list of recipients of collected data, and forbids rewards or consequences tied to participation. Parental control over what a school asks a child is the whole subject."
         }
@@ -372,8 +311,6 @@
       "issues": [
         {
           "issueKey": "free_speech",
-          "weight": 60,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill repeals the offence of criminal defamation. Removing a speech crime from the code is a single-subject speech question."
         }
@@ -385,8 +322,6 @@
       "issues": [
         {
           "issueKey": "medical_freedom",
-          "weight": 65,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill narrows when the Department of Health and Human Services and a local health department may invoke an order of restriction, and repeals the exception that let institutions of higher education impose vaccination and face covering requirements on medical students. Both provisions cut public health authority over individuals."
         }
@@ -398,8 +333,6 @@
       "issues": [
         {
           "issueKey": "econ_growth",
-          "weight": 40,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill establishes procedures for a qualifying local government to create a capital city revitalization zone, authorises a sales and use tax within its boundaries for use in the project area, and provides for a project participation agreement letting a private participant share in the funds collected. It is a publicly financed development district, and the disagreement was over the subsidy."
         }
@@ -411,8 +344,6 @@
       "issues": [
         {
           "issueKey": "sound_money",
-          "weight": 80,
-          "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Enrolled text exempts a portion of the funds in certain budget reserve accounts from the State Money Management Act, authorizes the state treasurer to invest a portion of those reserve funds in precious metals, and requires the treasurer to conduct a precious-metals study. Taking part of the state's reserves out of the ordinary money-management rules in order to buy bullion is the whole bill, so a yea is a vote for the state holding metal."
         }

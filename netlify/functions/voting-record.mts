@@ -407,9 +407,9 @@ type RecordItem = {
     weight: number;
     supportMeaning: string;
     rationale: string | null;
-    // How many scored provisions the bill has on this key and direction (each
-    // counts 1; netlify/lib/vr-provision-weights.ts). Absent when there are none,
-    // and the bill then counts 1.
+    // How many provision rows (separate ideas) the bill has on this key and
+    // direction, each counting 1 (netlify/lib/vr-provision-weights.ts). Absent
+    // when there are none, and the bill then counts 1.
     provisionPoints?: number;
     provisionCount?: number;
   }>;
@@ -1773,8 +1773,10 @@ async function getMeasure(measureId: number): Promise<Response> {
       // Only surface a valid issue key so the panel can safely link/tag it.
       issueKey: p.issueKey && assertIssueKey(p.issueKey) ? p.issueKey : null,
       supportMeaning: p.supportMeaning,
-      // No weight level or weight reason is sent (Dec 13, 2026): every scored
-      // provision counts 1. An old level-0 row is a tag with no side, unscored.
+      // No weight level or weight reason is sent (Dec 13, 2026). Counting never
+      // reads the level (Dec 14, 2026): every row with a key and a side counts 1.
+      // tagOnly only labels the old neutral rows on the bill page; none of them
+      // has a key and side that matches a mapping on its bill today.
       tagOnly: p.weightLevel === 0,
       removed: !!p.removed,
       source: p.sourceUrl ? { url: p.sourceUrl, label: measure.sourceLabel } : null,

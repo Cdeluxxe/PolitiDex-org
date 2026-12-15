@@ -273,33 +273,26 @@ has(SQL, "not on the PolitiDex roster",
 // ── 6. Every mapping is defensible ───────────────────────────────────────────
 section("Every mapping is defensible");
 const MEANINGS = new Set(["yea_supports", "yea_opposes"]);
-let mappings = 0, primaries = 0;
+let mappings = 0;
 for (const m of measures) {
   const issues = m.issues || [];
   ok(issues.length > 0, `${m.utahBill} has at least one issue mapping`);
-  let localPrimary = 0;
-  const seenKeys = new Set();
   for (const it of issues) {
     mappings++;
     ok(ISSUE_KEYS.has(it.issueKey),
       `${m.utahBill}: "${it.issueKey}" is a real issue key`);
     ok(MEANINGS.has(it.supportMeaning),
       `${m.utahBill}/${it.issueKey}: supportMeaning states a direction`);
-    ok(Number.isInteger(it.weight) && it.weight > 0 && it.weight <= 100,
-      `${m.utahBill}/${it.issueKey}: weight is 1–100 (got ${it.weight})`);
+    ok(!("weight" in it) && !("isPrimary" in it),
+      `${m.utahBill}/${it.issueKey}: carries no weight and no primary label`);
     ok(typeof it.rationale === "string" && it.rationale.trim().length >= 80,
       `${m.utahBill}/${it.issueKey}: rationale is prose, not a label`);
-    ok(!seenKeys.has(it.issueKey),
-      `${m.utahBill}: issue key ${it.issueKey} appears once`);
-    seenKeys.add(it.issueKey);
-    if (it.isPrimary) { localPrimary++; primaries++; }
+    // A bill may list the same issue key more than once: each separate idea counts 1.
   }
-  eq(localPrimary, 1, `${m.utahBill} has exactly one primary issue`);
   ok(/^https:\/\/le\.utah\.gov\//.test(m.sourceUrl || ""),
     `${m.utahBill} cites a Utah Legislature URL`);
 }
 eq(mappings, 58, "issue mappings in the seed");
-eq(primaries, 46, "one primary mapping per measure");
 eq(w1Mappings, 54, "issue mappings owned by the 2025GS record migration");
 // A refusal is a recorded decision, not an absence.
 must(Array.isArray(BILLS._refused) && BILLS._refused.length > 0,
@@ -734,13 +727,11 @@ for (const A of ARCHIVE) {
     eq(b.session, T, `${T}/${b.bill}: the curator entry names its own session`);
     ok(!aSeen.has(b.bill), `${T}/${b.bill}: appears once in the curator file`);
     aSeen.add(b.bill);
-    const prim = (b.issues || []).filter((i) => i.isPrimary);
-    eq(prim.length, 1, `${T}/${b.bill}: exactly one primary issue`);
     for (const i of b.issues) {
       ok(ISSUE_KEYS.has(i.issueKey), `${T}/${b.bill}: '${i.issueKey}' is an existing issue key`);
       ok(MEANINGS.has(i.supportMeaning), `${T}/${b.bill}: '${i.issueKey}' says which way a yea points`);
-      ok(typeof i.weight === "number" && i.weight > 0 && i.weight <= 100,
-        `${T}/${b.bill}: '${i.issueKey}' carries a weight in range`);
+      ok(!("weight" in i) && !("isPrimary" in i),
+        `${T}/${b.bill}: '${i.issueKey}' carries no weight and no primary label`);
       ok(String(i.rationale || "").length >= 120,
         `${T}/${b.bill}: '${i.issueKey}' carries a rationale in prose, not a label`);
     }

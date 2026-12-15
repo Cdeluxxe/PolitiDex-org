@@ -16250,6 +16250,146 @@
  ],
  "status": [
   {
+   "date": "2026-12-14",
+   "key": "119|H.Con.Res. 86",
+   "sitting": "119",
+   "number": "H.Con.Res. 86",
+   "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "adopted",
+    "sl": "Adopted"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86"
+  },
+  {
+   "date": "2026-12-14",
+   "key": "119|H.J.Res. 210",
+   "sitting": "119",
+   "number": "H.J.Res. 210",
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision\".",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210"
+  },
+  {
+   "date": "2026-12-14",
+   "key": "119|H.J.Res. 213",
+   "sitting": "119",
+   "number": "H.J.Res. 213",
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule issued by the Environmental Protection Agency relating to the \"California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision\".",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/213"
+  },
+  {
+   "date": "2026-12-14",
+   "key": "119|S.J.Res. 13",
+   "sitting": "119",
+   "number": "S.J.Res. 13",
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of the Comptroller of the Currency of the Department of the Treasury relating to the review of applications under the Bank Merger Act.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/13"
+  },
+  {
+   "date": "2026-12-14",
+   "key": "119|S.J.Res. 28",
+   "sitting": "119",
+   "number": "S.J.Res. 28",
+   "title": "A joint resolution disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Defining Larger Participants of a Market for General-Use Digital Consumer Payment Applications\".",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/28"
+  },
+  {
+   "date": "2026-12-14",
+   "key": "119|S.J.Res. 3",
+   "sitting": "119",
+   "number": "S.J.Res. 3",
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Internal Revenue Service relating to \"Gross Proceeds Reporting by Brokers That Regularly Provide Services Effectuating Digital Asset Sales\".",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_senate",
+    "sl": "Passed the Senate — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/3"
+  },
+  {
+   "date": "2026-12-14",
+   "key": "119|S.J.Res. 49",
+   "sitting": "119",
+   "number": "S.J.Res. 49",
+   "title": "A joint resolution terminating the national emergency declared to impose global tariffs.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "failed",
+    "sl": "Failed — failed on the floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49"
+  },
+  {
+   "date": "2026-12-14",
+   "key": "119|S.J.Res. 77",
+   "sitting": "119",
+   "number": "S.J.Res. 77",
+   "title": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Canada.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_senate",
+    "sl": "Passed the Senate — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77"
+  },
+  {
+   "date": "2026-12-14",
+   "key": "119|S.J.Res. 81",
+   "sitting": "119",
+   "number": "S.J.Res. 81",
+   "title": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Brazil.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_senate",
+    "sl": "Passed the Senate — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81"
+  },
+  {
+   "date": "2026-12-14",
+   "key": "119|S.J.Res. 88",
+   "sitting": "119",
+   "number": "S.J.Res. 88",
+   "title": "A joint resolution terminating the national emergency declared to impose global tariffs.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_senate",
+    "sl": "Passed the Senate — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88"
+  },
+  {
    "date": "2026-12-12",
    "key": "119|H.Con.Res. 126",
    "sitting": "119",

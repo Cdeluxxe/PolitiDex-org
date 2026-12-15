@@ -12,7 +12,7 @@ for (const [name, src] of [["issue-map.js", im], ["alignment-tool.js", at]]) {
   assert.equal(m[3], "enviro");
   assert.equal(m[5] || undefined, undefined, K + " has no parent in " + name);
   assert.ok(!/\b(democrat|republican|bipartisan|equity|utah-first)\b/i.test(m[1] + m[2]), "neutral label and chip");
-  assert.ok(/keys: \['climate_action'[^\]]*'grid_reliability'\]/.test(src), "listed in the climate and energy family in " + name);
+  assert.ok(/keys: \['climate_action'[^\]]*'grid_reliability'[^\]]*\]/.test(src), "listed in the climate and energy family in " + name);
 }
 assert.equal(JSON.parse(R("netlify/lib/issue-core-of.json")).coreOf[K], "climate_energy");
 const keysJson = JSON.parse(R("db/issue-keys.json"));

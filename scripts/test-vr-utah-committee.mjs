@@ -481,7 +481,7 @@ function boot() {
   // A synthetic member with the exact shape wave 3 creates: a floor vote and a
   // committee vote on ONE bill, plus a committee vote on a bill with no floor
   // vote. Two acts, three records — that is the whole claim.
-  const issues = [{ issueKey: [...ISSUE_KEYS][0], weight: 1, isPrimary: true,
+  const issues = [{ issueKey: [...ISSUE_KEYS][0],
     supportMeaning: "supports", rationale: "fixture" }];
   const floorItem = (mid, num) => ({
     kind: "vote", measureId: mid, measureType: "bill", number: num, title: num,
