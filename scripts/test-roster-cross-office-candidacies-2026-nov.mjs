@@ -82,7 +82,9 @@ const block = SRC.slice(SRC.indexOf(BANNER));
 ok(SRC.indexOf(BANNER) > SRC.lastIndexOf("\n});"), "the block sits inside the candidacy table, after the roster's close");
 eq([...block.matchAll(/^ "([a-z0-9_]+)": \{ "office"/gm)].map((m) => m[1]).join(","), REC.rows.map((r) => r.pid).join(","), "the block holds exactly the record's rows, in order");
 ok(REC.rows.every((r) => DECLARED_CANDIDACIES.pids.indexOf(r.pid) >= 0), "every row is on the declared candidacy list");
-const expected = NOV.held.filter((h) => SIX.includes(h.state) && RO[h.pid] && !RO[h.pid].candidate && heldKind(RO[h.pid].office) !== seekKind(h.office));
+// A member who has since left office ("Former ...", e.g. Jon Husted after the Dec. 15, 2026
+// Ohio Senate changeover) is no longer a sitting `held` member.
+const expected = NOV.held.filter((h) => SIX.includes(h.state) && RO[h.pid] && !RO[h.pid].candidate && !/^Former /.test(RO[h.pid].office) && heldKind(RO[h.pid].office) !== seekKind(h.office));
 eq(REC.rows.map((r) => r.pid).sort().join(","), expected.map((h) => h.pid).sort().join(","), "the record is every sitting `held` member seeking a different office, and nobody else");
 for (const pid of ["barry_moore", "tommy_tuberville", "andy_biggs", "chris_pappas"]) ok(REC.rows.some((r) => r.pid === pid), `${pid}: in the record`);
 for (const r of REC.rows) {
