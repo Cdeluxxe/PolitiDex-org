@@ -1,17 +1,20 @@
 #!/usr/bin/env node
 // ─────────────────────────────────────────────────────────────────────────────
-// test-provision-weights.mjs — one per scored provision, no weights
+// test-provision-weights.mjs — one per idea, no weights
 // ─────────────────────────────────────────────────────────────────────────────
 // Provision rows from Dec 9, 2026 (20270101001005_vr_provision_weights). Counting
-// rule changed Dec 13, 2026 (owner): NO WEIGHTS. Each scored provision counts
-// exactly 1 on its topic whatever its old level; a bill/topic side with no scored
-// provision counts 1; level-0 rows are tags and stay unscored. Pins:
+// rule changed Dec 13, 2026 (owner): NO WEIGHTS. Dec 14, 2026 (owner): every
+// separate idea counts 1 on every bill, even on the same topic. Each provision row
+// with a key and a side, not removed, counts exactly 1 on its topic, whatever its
+// old level, and a row with no level counts too; a bill/topic side with no
+// provision rows counts 1. Pins:
 //   1. THE DATA. Every provision row on file has a level in {0,1,2,4} and a reason;
 //      the three H.R. 7567 pesticide rows carry the real removed flag; H.R. 1's
 //      deficit row is major, labelled a CBO estimate and cites CBO 61570; the
 //      migration matches its JSON source and sorts after every migration on main.
-//   2. THE COUNT. Removed and level-0 rows add nothing; every other scored row adds
-//      exactly 1, per bill, key and direction, whatever its old level, with no cap.
+//   2. THE COUNT. Removed rows and rows with no key or side add nothing; every other
+//      row adds exactly 1, per bill, key and direction, whatever its old level (or
+//      none), with no cap.
 //   3. THE ENGINE. A bill with no provision rows counts 1. A bill with 3 scored
 //      provisions on a topic counts 3 and one with 1 counts 1, regardless of old
 //      levels. The curated mapping weight and primary flag move nothing. The count
@@ -75,6 +78,11 @@ const m = sumProvisionPoints([
   { measureId: 1, issueKey: null, supportMeaning: "yea_supports", weightLevel: 2, removed: false },
   { measureId: 2, issueKey: "rural_ag", supportMeaning: "yea_supports", weightLevel: 4, removed: false },
   { measureId: 3, issueKey: "rural_ag", supportMeaning: "yea_supports", weightLevel: 1, removed: false },
+  // Dec 14, 2026: rows with no level are separate ideas and count too.
+  ...[1, 2, 3, 4, 5, 6].map(() => ({ measureId: 4, issueKey: "rural_ag", supportMeaning: "yea_supports", weightLevel: null, removed: false })),
+  { measureId: 5, issueKey: "rural_ag", supportMeaning: "yea_supports", weightLevel: null, removed: false },
+  { measureId: 5, issueKey: "rural_ag", supportMeaning: "yea_supports", weightLevel: 2, removed: false },
+  { measureId: 5, issueKey: "rural_ag", supportMeaning: null, weightLevel: null, removed: false },
 ]);
 const sums = Object.fromEntries(m);
 eq(JSON.stringify(sums["1|national_debt|yea_opposes"]), JSON.stringify({ points: 3, provisions: 3 }), "three scored rows (old levels 4, 1, 2) count 3");
@@ -82,7 +90,10 @@ eq(sums["1|national_debt|yea_supports"].points, 1, "each direction counts on its
 eq(sums["2|rural_ag|yea_supports"].points, 1, "one old 'major' row counts 1");
 eq(sums["3|rural_ag|yea_supports"].points, 1, "one old 'minor' row counts 1 — the same as a major one");
 ok(!sums["1|rural_ag|yea_opposes"], "a removed row adds nothing");
-ok(!sums["1|rural_ag|yea_supports"], "a level-0 tag row adds nothing");
+eq(sums["1|rural_ag|yea_supports"] && sums["1|rural_ag|yea_supports"].points, 1, "the level is never read: a level-0 row with a key and a side counts 1");
+eq(JSON.stringify(sums["4|rural_ag|yea_supports"]), JSON.stringify({ points: 6, provisions: 6 }), "6 separate ideas with no level on one topic count 6, not 1");
+eq(sums["5|rural_ag|yea_supports"].points, 2, "a row with no level and a leveled row on one side add up to 2");
+ok(!sums["5|rural_ag|yea_opposes"] && !sums["5|rural_ag|null"], "a row with no side adds nothing");
 for (const [k, v] of m) eq(v.points, v.provisions, `${k}: points equal the number of provisions`);
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -151,7 +162,10 @@ const live = R("netlify/functions/voting-record.mts"), pack = R("netlify/lib/vr-
 ok(/loadProvisionPoints\(measureIds\)/.test(live) && /provisionPoints: pp\.points/.test(live), "the live read attaches provisionPoints");
 ok(/loadProvisionPoints\(measureIds\)/.test(pack) && /provisionPoints: pp\.points/.test(pack), "the pack attaches provisionPoints the same way");
 ok(/from vr_measure_provisions p/.test(pack) && /p\.weight_level::text/.test(pack) && /p\.removed::text/.test(pack), "the pack key moves with the provisions");
-ok(/'#pc1#'/.test(pack) && !/'#pw#'/.test(pack), "the pack key names the one-per-provision rule, so packs built under the level sum retire");
+ok(/'#pc2#'/.test(pack) && !/'#pc1#'/.test(pack) && !/'#pw#'/.test(pack), "the pack key names the one-per-idea rule, so packs built under older rules retire");
+const core = R("netlify/lib/vr-provision-weights-core.mjs"), loader = R("netlify/lib/vr-provision-weights.ts");
+ok(!/weightLevel|weight_level/.test(core.replace(/^\s*\/\/.*$/gm, "")), "the counter never reads a level");
+ok(!/weightLevel/.test(loader.replace(/^\s*\/\/.*$/gm, "")), "the provision query neither selects nor filters on a level");
 ok(!/b\.weight - a\.weight/.test(live) && !/b\.weight - a\.weight/.test(pack), "no read path ranks a bill's topics by weight");
 ok(!/weightLevel:|weightReason:|weightName:/.test(live) && /tagOnly: p\.weightLevel === 0/.test(live) && /removed: !!p\.removed/.test(live), "the measure read sends no level or weight reason, only tag-only and removed flags");
 const bd = R("bill-detail.js");
