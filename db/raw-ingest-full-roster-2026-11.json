@@ -3,12 +3,12 @@
  "source": "db/share-index.json people",
  "summary": {
   "site_roster": 8905,
-  "already_rotating": 833,
-  "added_tier3": 8072,
+  "already_rotating": 835,
+  "added_tier3": 8070,
   "added_board_holders": 0,
   "board_holders_skipped": 0,
   "with_board": 2167,
-  "with_stances": 197
+  "with_stances": 195
  },
  "politicians": [
   {"politician_id":"a_dane_anderson","name":"A. Dane Anderson","tier":3,"has_board":false,"has_stances":true},
@@ -1831,7 +1831,6 @@
   {"politician_id":"david_hogue","name":"David Hogue","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"david_jacobs","name":"David M. Jacobs","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"david_johnson_sd","name":"David Johnson","tier":3,"has_board":false,"has_stances":false},
-  {"politician_id":"david_jolly","name":"David Jolly","tier":3,"has_board":false,"has_stances":true},
   {"politician_id":"david_joyce","name":"David P. Joyce","tier":3,"has_board":true,"has_stances":false},
   {"politician_id":"david_kustoff","name":"David Kustoff","tier":3,"has_board":true,"has_stances":false},
   {"politician_id":"david_marcum","name":"David Lee Marcum","tier":3,"has_board":false,"has_stances":false},
@@ -7686,7 +7685,6 @@
   {"politician_id":"victor_marx","name":"Victor Marx","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"victor_mellor","name":"Victor Mellor","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"victor_scoggin","name":"Victor L. Scoggin","tier":3,"has_board":false,"has_stances":false},
-  {"politician_id":"victoria_broderick","name":"Victoria Broderick","tier":3,"has_board":false,"has_stances":true},
   {"politician_id":"victoria_kornfield","name":"Victoria P. Kornfield","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"victoria_spartz","name":"Victoria Spartz","tier":3,"has_board":true,"has_stances":false},
   {"politician_id":"victory_mi","name":"Roger Victory","tier":3,"has_board":true,"has_stances":false},
