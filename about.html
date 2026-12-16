@@ -418,6 +418,7 @@
       <nav class="bg-navy-800/60 border border-white/8 rounded-2xl p-4 sm:p-5 mb-6" style="transition-delay:0.05s;" aria-label="Methodology contents">
         <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-3">On this page</div>
         <div class="flex flex-wrap gap-2">
+          <a href="#how-we-score" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">📖 How We Score <span class="text-gold-400/80">· plain words</span></a>
           <a href="#m-wordaction" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">⚖️ Word vs Action <span class="text-gold-400/80">· the one read</span></a>
           <a href="#m-sources" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">📚 Source Tiers</a>
           <a href="#m-strength" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🎚 Evidence Strength</a>
@@ -436,6 +437,72 @@
           <a href="#m-disclaimer" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">📋 Disclaimer</a>
         </div>
       </nav>
+
+      <!-- ⓪  HOW WE SCORE, IN PLAIN WORDS — a short, 8th-grade summary of the pages below.
+           Description only: it changes no scoring rule, floor or publish rule. Facts mirror
+           netlify/lib/stance-score-core.mjs (R1–R5, R8), stated-positions-core.mjs (a program-found
+           stance is served only with a source URL and accepted evidence; 822 of 6,388 hand-written
+           cards in politician-stances.js / state-senate-stances*.js had no source URL on 2026-12-05; recounted 2026-12-13 on main: 822 of 6,415, same per-file count), word-action.js
+           (FULL_READ_ITEMS = 2; 1 tested item shows as a labeled Limited record), scripts/test-stance-heldout-benchmark.mjs (held-out numbers,
+           rules phase9-v3) and ISSUE_KEYS.md (about every 2.5 days for the full roster).
+           Update the numbers here when that benchmark's numbers change. -->
+      <div id="how-we-score" class="bg-navy-800/70 border border-gold-400/20 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.06s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(245,200,66,0.10);">
+          <div class="w-9 h-9 rounded-xl bg-gold-400/15 border border-gold-400/25 flex items-center justify-center text-lg flex-shrink-0">📖</div>
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">How We Score, in Plain Words</h3>
+            <div class="font-condensed text-xs tracking-widest uppercase text-gold-400/80">The short version of everything below</div>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <p class="text-sm text-steel-300 leading-relaxed mb-5">PolitiDex does not tell you what to think of a politician. It shows what they said, what they did, and where we found it. Here is how that works.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">1</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">Where a stance comes from</div><p class="text-sm text-steel-300 leading-relaxed">We read what a politician says in their own voice: their official and campaign websites, press releases, speeches, floor remarks and the videos they post. Votes and bills come from official records, such as Congress.gov and state legislature websites. News stories and other people&rsquo;s summaries do not set a stance.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">2</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">What the program looks for</div><p class="text-sm text-steel-300 leading-relaxed">A computer program reads each page and looks for a clear statement of support or opposition on an issue. A clear statement counts. A passing mention counts for nothing. One odd line does not flip a stance. It only changes if the politician clearly says they changed their mind.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">3</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">Every stance links to its source</div><p class="text-sm text-steel-300 leading-relaxed">When the program finds a stance, the profile shows it with a link to the page it came from. No source link, no stance. You can click through and read it yourself. Some older stances written by hand still have no link yet. That is a gap we want to close.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">4</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">It stays quiet when it does not know</div><p class="text-sm text-steel-300 leading-relaxed">If the evidence is thin, PolitiDex says &ldquo;no clear position&rdquo; instead of guessing. A full Word vs Action read needs at least 2 tested items. If a full read rests on only 2 or 3 tested items, it says so. If a profile has only 1 tested item, it still shows its number, labeled &ldquo;Limited record,&rdquo; as an early read, not a full grade. If nothing has been tested yet, there is no number at all.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">5</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">Word vs Action</div><p class="text-sm text-steel-300 leading-relaxed">This compares what a politician says with how they vote. Only the official record counts as action: roll-call votes, bills they sponsor and official acts. Interviews and social posts never count as action.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">6</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">How often pages are re-read</div><p class="text-sm text-steel-300 leading-relaxed">The program re-reads pages all day on a rotation. Getting around to everyone takes about 2.5 days. People we are focusing on are checked sooner.</p></div>
+            </div>
+          </div>
+
+          <div class="bg-navy-900/70 border border-gold-400/20 rounded-xl p-4 sm:p-5 mb-5">
+            <div class="font-condensed text-xs tracking-widest uppercase text-gold-400 mb-2">How we check ourselves</div>
+            <p class="text-sm text-steel-300 leading-relaxed mb-3">A person wrote down the right answer for a set of 77 real cases. We kept 24 of them back as a <strong class="text-white">private test</strong>. The program is never allowed to study those 24, so it cannot be tuned to pass them. Our tests fail if one of them shows up in the program&rsquo;s rules.</p>
+            <p class="text-sm text-steel-300 leading-relaxed mb-3"><strong class="text-white">On the 24 private cases:</strong> the program matched the person&rsquo;s answer on 12, said &ldquo;no clear position&rdquo; on the other 12, and got <strong class="text-white">0 wrong</strong>.</p>
+            <p class="text-sm text-steel-300 leading-relaxed mb-3"><strong class="text-white">On all 77 cases:</strong> it matched 42, said &ldquo;no clear position&rdquo; on 29, and got 6 wrong. Those 6 are the ones we study to make the program better.</p>
+            <p class="text-xs text-steel-400 leading-relaxed">That is a small test, and the program is careful. It often says nothing instead of guessing, and we would rather it stay quiet than be wrong. These are the numbers from our latest check, December 2026.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-navy-900/50 border border-white/5 rounded-xl p-4">
+              <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-2">Found a mistake?</div>
+              <p class="text-xs text-steel-300 leading-relaxed">Tell us. <a href="/evidence#submit" class="text-gold-400 hover:text-gold-300 underline">Submit Evidence</a> with a source link. A correction has to meet the same source standard as the claim it fixes. See <a href="#m-corrections" class="text-gold-400 hover:text-gold-300 underline">our corrections policy</a>.</p>
+            </div>
+            <div class="bg-navy-900/50 border border-white/5 rounded-xl p-4">
+              <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-2">What is open, and what is not</div>
+              <p class="text-xs text-steel-300 leading-relaxed">Our data and written summaries are free to reuse with credit under <a href="/terms#data-license" class="text-gold-400 hover:text-gold-300 underline">CC BY 4.0</a>. The site&rsquo;s code and the private test stay private, so nobody can copy the engine or game the test.</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- ⓞ  ⚖️ Word vs Action — THE one graded read, documented first because it
            is the one the profile leads with. Everything in the sections below it
@@ -476,7 +543,7 @@
 
           <div class="bg-navy-900/70 border border-white/8 rounded-xl p-4 mb-5">
             <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-2">The number</div>
-            <p class="text-sm text-steel-300 leading-relaxed">The percentage is worked out from the counts of tested items: <strong class="text-white">Backed up</strong> items count in full, <strong class="text-white">Mixed</strong> items count half, and items that went against their word count zero. That total is divided by the number of tested items. You can redo this math yourself from the counts shown on the profile. Every item counts the same, and an issue can count up to <strong class="text-white">3×</strong> more for how much formal record backs it. It does not change the percentage. Untested word is never scored as agreement or disagreement; it is listed as untested. A full read that rests on only 2 or 3 tested items says so, for example "Based on only 2 tested items". A profile with only 1 tested item still shows its number, labeled <strong class="text-white">Limited record</strong>, as an early read, not a full grade (see below).</p>
+            <p class="text-sm text-steel-300 leading-relaxed">The percentage is worked out from the counts of tested items: <strong class="text-white">Backed up</strong> items count in full, <strong class="text-white">Mixed</strong> items count half, and items that went against their word count zero. That total is divided by the number of tested items. You can redo this math yourself from the counts shown on the profile. Every item counts the same. On the record side, each separate idea in a bill is mapped to its topic and counts 1, so one bill can count more than once on the same topic. Untested word is never scored as agreement or disagreement; it is listed as untested. A full read that rests on only 2 or 3 tested items says so, for example "Based on only 2 tested items". A profile with only 1 tested item still shows its number, labeled <strong class="text-white">Limited record</strong>, as an early read, not a full grade (see below).</p>
           </div>
 
           <div class="bg-navy-900/50 border border-crimson-500/20 rounded-xl p-4 mb-5">
@@ -722,7 +789,7 @@
                 </div>
                 <div class="flex-1 bg-navy-900/40 border border-white/5 rounded-xl p-3 sm:p-4">
                   <div class="font-condensed font-700 text-sm text-white tracking-wider mb-1">Editorial Board Decision (planned)</div>
-                  <p class="text-xs text-steel-300 leading-relaxed">A 3-person editorial panel will review the submission, the source, community votes, and the full context. They will assign a final verdict (Kept / Broken / Partial / Pending) and significance weight. Majority vote will rule; dissents will be logged.</p>
+                  <p class="text-xs text-steel-300 leading-relaxed">A 3-person editorial panel will review the submission, the source, community votes, and the full context. They will assign a final verdict (Kept / Broken / Partial / Pending). Majority vote will rule; dissents will be logged.</p>
                 </div>
               </div>
 
@@ -878,7 +945,7 @@
             <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">One side per bill per topic.</strong> If a bill pushes the same topic in two directions, we do not pick the half we like more. That bill is left off the topic.</span></li>
             <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">The direction comes from the bill itself:</strong> its official title, its Congressional Research Service summary, or its text. Each reading keeps a short reason and a link to the source.</span></li>
             <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">Studies and reports are not a side.</strong> A bill that only asks for a study or a report does not take a direction on the topic.</span></li>
-            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">No weights, no main topic.</strong> A vote on a bill is a vote on everything in it, so no part of a bill counts as less important. Each topic a bill supports or opposes counts as one full vote. When we break a bill down, we count <strong class="text-white">each separate idea or policy change</strong> in it. Each idea gets its own row on its topic and counts once, and that row lists every section of the bill the idea uses. If one bill has 3 different ideas that touch the same topic, it counts 3 there. A bill that touches the topic with 1 idea counts 1. We never lump a whole title or several ideas into one row. An idea that only tags a topic, with no side, is not counted.</span></li>
+            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">Every idea counts 1.</strong> A vote on a bill is a vote on everything in it, so no part of a bill counts as less important. Each topic a bill supports or opposes counts as one full vote. When we break a bill down, we count <strong class="text-white">each separate idea or policy change</strong> in it. Each idea gets its own row on its topic and counts once, and that row lists every section of the bill the idea uses. If one bill has 3 different ideas that touch the same topic, it counts 3 there. A bill that touches the topic with 1 idea counts 1. We never lump a whole title or several ideas into one row. An idea that only tags a topic, with no side, is not counted.</span></li>
             <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">How we split a bill into ideas.</strong> We use the same six rules on every bill:</span></li>
             <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">1. The stand-alone test.</strong> If a piece could be pulled out as its own bill and still make sense and do something, it is a separate idea.</span></li>
             <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">2. Supporting parts join their idea.</strong> Definitions, funding, deadlines, enforcement and penalties for a program are part of that program. They count once with it, however many sections they use.</span></li>
@@ -1154,7 +1221,7 @@
 
           <div class="border-t border-white/5 pt-4">
             <div class="bg-navy-900/60 border border-white/5 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p class="text-xs text-steel-400 font-condensed tracking-wider">© 2026 Colt Reber / PolitiDex · Methodology <a href="#m-changelog" class="text-gold-400 hover:text-gold-300 underline">v1.4</a> · Updated December 2026 · politidex.fyi</p>
+              <p class="text-xs text-steel-400 font-condensed tracking-wider">© 2026 Colt Reber / PolitiDex · Methodology <a href="#m-changelog" class="text-gold-400 hover:text-gold-300 underline">v1.4</a> · Updated December 2026 · politidex.fyi · Data: <a href="/terms#data-license" class="text-gold-400 hover:text-gold-300 underline">CC BY 4.0</a></p>
               <a href="/evidence#submit" class="btn-tap bg-navy-700 hover:bg-navy-600 border border-white/10 text-steel-300 hover:text-white font-condensed font-700 text-xs tracking-widest uppercase px-4 py-2 rounded-lg transition-all text-center">Submit a Correction →</a>
             </div>
           </div>

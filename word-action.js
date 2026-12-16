@@ -1656,8 +1656,9 @@
         '<div class="pdxwa-method-h">How this is counted</div>' +
         '<div class="pdxwa-method-body">' +
           '<p><b>Word</b> counts the same wherever it comes from. Every tracked promise, stated position and campaign issue counts the same, ' +
-            'and a stance phrased as a promise counts no more than one phrased as support. An issue also earns up to ' + r.floors.evidenceCap + '× for the depth of formal record behind it, ' +
-            'so an issue decided by ' + (ex ? 'one action' : 'one vote') + ' does not settle the overall verdict the way one decided by ten can.</p>' +
+            'and a stance phrased as a promise counts no more than one phrased as support.' +
+            (ex ? '' : ' On the record side, each separate idea in a bill is mapped to its topic and counts 1, ' +
+              'so one bill can count more than once on the same topic.') + '</p>' +
           '<p><b>Action</b> is the Official Record only — ' +
             (ex ? 'the laws they signed or vetoed, the executive orders and the formal directives on file. '
                 : 'roll-call votes, sponsorships and formal acts. ') +

@@ -53,7 +53,7 @@ ok(numCard.length > 0, "About: 'The number' card found");
 ok(!/weighted average|weighted mean|outcome score/i.test(visible), "About: no 'weighted average' / 'outcome score' wording for the percentage");
 ok(!/moves the number more/.test(visible), "About: no claim that a deeper record moves the number more");
 ok(/Backed up<\/strong> items count in full/.test(numCard) && /Mixed<\/strong> items count half/.test(numCard) && /went against their word count zero/.test(numCard) && /divided by the number of tested items/.test(numCard), "About: 'The number' says Backed up counts full, Mixed counts half, went-against counts zero, over tested items");
-ok(/Every item counts the same/.test(numCard) && /It does not change the percentage\./.test(numCard), "About: 'The number' says every item counts the same, and the depth weight only decides full read, not the percentage");
+ok(/Every item counts the same/.test(numCard) && /each separate idea in a bill is mapped to its topic and counts 1/.test(numCard) && /one bill can count more than once on the same topic/.test(numCard) && !/3×|count up to/.test(numCard), "About: 'The number' says every item counts the same, each separate idea in a bill counts 1 on its topic, and names no multiplier");
 ok(/function directionPct\(counts, n\)[\s\S]*?Math\.round\(100 \* \(c \+ m \/ 2\) \/ n\)/.test(wa), "word-action.js percentage is (Backed up + 1/2 Mixed) / tested");
 ok(/var pct = publishable \? directionPct\(counts, tested\.length\) : null;/.test(wa), "word-action.js read() uses directionPct, not applied weights");
 // Limited record (#1514, merged): small records still show their number, labeled.
