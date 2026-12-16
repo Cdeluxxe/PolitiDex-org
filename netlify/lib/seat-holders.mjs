@@ -1706,6 +1706,7 @@ export const SEAT_HOLDERS = {
   "oh-statesenate-29": {"pid":"timken_oh","name":"Jane M. Timken","previous":[]},
   "oh-us-senate-jon_husted": {"pid":"jon_husted","name":"Jon Husted","previous":[]},
   "oh-us-senate-moreno": {"pid":"moreno","name":"Bernie Moreno","previous":[]},
+  "oh-us-senate-sherrod_brown": {"pid":"sherrod_brown","name":"Sherrod Brown","previous":[]},
   "ok-gov": {"pid":"kevin_stitt","name":"Kevin Stitt","previous":[]},
   "ok-house-1": {"pid":"mark_tedford","name":"Mark Tedford","previous":[{"pid":"kevin_hern","name":"Kevin Hern"}]},
   "ok-house-2": {"pid":"josh_brecheen","name":"Josh Brecheen","previous":[]},

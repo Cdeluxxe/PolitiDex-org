@@ -584,7 +584,7 @@
     'oh-house-14': '/district/oh-cd-14',
     'oh-house-15': '/district/oh-cd-15',
     'oh-us-senate-moreno': '/district/oh-us-senate-moreno',
-    'oh-us-senate-jon_husted': '/district/oh-us-senate-jon_husted',
+    'oh-us-senate-sherrod_brown': '/district/oh-us-senate-sherrod_brown',
     'ok-house-1': '/district/ok-cd-1',
     'ok-house-2': '/district/ok-cd-2',
     'ok-house-3': '/district/ok-cd-3',

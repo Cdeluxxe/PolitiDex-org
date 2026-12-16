@@ -224,7 +224,10 @@ section("4 · nothing else moved: every sitting member and every Utah batch");
   const sitting = (o) => Object.keys(o).filter((k) => !o[k].candidate && !/\bcandidate\b|\bnominee\b|\bformer\b/i.test(String(o[k].office || ""))).sort().join(",");
   // …but for the four seated members, whose rows still sit in this block.
   const sittingNow = sitting(RO).split(",").filter((k) => !SEATED.has(k)).join(",");
-  eq(sittingNow, sitting(BASE), "the set of sitting members is unchanged");
+  // Sherrod Brown (Ohio Senate, sworn Dec. 15, 2026) is a SEATED row that is
+  // sitting in BASE as well, so hold him out of both sides.
+  const sittingBase = sitting(BASE).split(",").filter((k) => !SEATED.has(k)).join(",");
+  eq(sittingNow, sittingBase, "the set of sitting members is unchanged");
   ok(REC.rows.every((r) => r.state !== "ut") && NEW.every((p) => !/^(?:Utah|UT\b)/.test(String(RO[p].state))), "no Utah row");
   const h = HEAD("cmp-data.js");
   // Two existing Wyoming identity rows were updated outside any declared batch:
@@ -277,8 +280,17 @@ section("4 · nothing else moved: every sitting member and every Utah batch");
     .replace(/"noem":\s*\{[\s\S]*?\n \},/, '"noem":{/*known-dhs-changeover*/},')
     .replace(/\n \/\/ ══ Office correction — Homeland Security changeover, Dec 2026 ═+[\s\S]*?serving119 false for his Senate seat\.\n/, "\n")
     .replace(/"mullin":\s*\{[\s\S]*?\n \},/, '"mullin":{/*known-dhs-changeover*/},'));
-  if (h != null && h.indexOf(BANNER) < 0) eq(blankDhs(h), blankDhs(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
-  else if (h != null) eq(blankDhs(carveDeclaredAdmissions(h)), blankDhs(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates, the Gomez resignation, the Alaska governor changeover the Attorney General changeover and the Homeland Security changeover");
+  // Ohio Senate changeover, Dec. 15, 2026: Jon Husted (outside any declared
+  // batch) became Former U.S. Senator and Sherrod Brown (sherrod_brown, an
+  // October candidate row) became the sitting U.S. Senator. Blank both identity
+  // rows and their changeover comments on both sides.
+  const blankOhSen = (s) => blankDhs(String(s)
+    .replace(/\n \/\/ ══ Identity-only office correction — Ohio Senate changeover, Dec 2026 ═+\n \/\/ Jon Husted's appointed[\s\S]*?board's thread reachable\.\n/, "\n")
+    .replace(/\n \/\/ ══ Identity-only office correction — Ohio Senate changeover, Dec 2026 ═+\n \/\/ Sherrod Brown was sworn[\s\S]*?any House record stays labeled House\.\n/, "\n")
+    .replace(/"jon_husted":\s*\{[\s\S]*?\n \},/, '"jon_husted":{/*known-oh-senate-changeover*/},')
+    .replace(/"sherrod_brown":\s*\{[\s\S]*?\n \},/, '"sherrod_brown":{/*known-oh-senate-changeover*/},'));
+  if (h != null && h.indexOf(BANNER) < 0) eq(blankOhSen(h), blankOhSen(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
+  else if (h != null) eq(blankOhSen(carveDeclaredAdmissions(h)), blankOhSen(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates, the Gomez resignation, the Ohio Senate changeover, the Alaska governor changeover the Attorney General changeover and the Homeland Security changeover");
   else passed++;
   for (const d of DECLARED_ADMISSIONS.filter((x) => x.banner !== BANNER && /utah|davis/i.test(x.wave + x.banner))) {
     ok(d.pids.every((p) => RO[p] && JSON.stringify(RO[p]) === JSON.stringify(BASE[p])), `${d.wave}: every Utah row unchanged`);

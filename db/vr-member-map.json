@@ -1,9 +1,9 @@
 {
   "_comment": "bioguide -> roster slug for the Voting Record ingest. Regenerate with scripts/vr-gen-member-map.mjs. The ingest reads `map`; `members` is for human review only. Roster scope is db/vr-roster-admitted.json.",
-  "count": 548,
-  "serving119": 531,
+  "count": 549,
+  "serving119": 532,
   "annotated": true,
-  "unadmittedPortraits": 1,
+  "unadmittedPortraits": 11,
   "map": {
     "A000055": "robert_aderholt",
     "A000148": "jake_auchincloss",
@@ -21,6 +21,7 @@
     "B000668": "cliff_bentz",
     "B000740": "stephanie_bice",
     "B000825": "boebert",
+    "B000944": "sherrod_brown",
     "B001230": "tammy_baldwin",
     "B001236": "boozman",
     "B001243": "blackburn",
@@ -2722,7 +2723,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Democrat",
-      "serving119": false
+      "serving119": true
     },
     {
       "bioguide": "P000613",
@@ -2884,7 +2885,7 @@
       "chamber": "senate",
       "state": "OH",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "O000174",
@@ -4801,6 +4802,15 @@
       "chamber": "house",
       "state": "SC",
       "party": "Republican",
+      "serving119": true
+    },
+    {
+      "bioguide": "B000944",
+      "slug": "sherrod_brown",
+      "name": "Sherrod Brown",
+      "chamber": "senate",
+      "state": "OH",
+      "party": "Democrat",
       "serving119": true
     },
     {
