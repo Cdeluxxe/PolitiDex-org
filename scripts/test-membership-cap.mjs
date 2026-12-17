@@ -368,12 +368,33 @@ const mReq = (method, token) => new Request("https://politidex.fyi/api/membershi
   eq((await r.json()).url, "https://checkout.stripe.com/c/pay/cs_test", "…and returns only the Checkout URL");
   const p = s.calls[0];
   eq(p.mode, "subscription", "…a subscription");
+  eq(p.allow_promotion_codes, "true", "…with a promotion code box");
+  eq(p.payment_method_collection, "if_required", "…and no card asked when the total is $0");
   eq(p["line_items[0][price]"], PRICE, "…for STRIPE_PRICE_ID");
   ok(p.success_url.startsWith("https://politidex.fyi/me?"), "…returning to /me");
   ok(p.cancel_url.startsWith("https://politidex.fyi/me?"), "…cancel returns to /me too");
   eq(p["subscription_data[metadata][account]"], ACCT, "…carrying the account hash");
   ok(!JSON.stringify(p).includes(UID), "…and never the uid");
   ok(!("writeMembership" in s.deps), "starting checkout has no write to make");
+
+  // The one-time $3 check keeps its own checkout: no promotion code box.
+  const vt = checkoutDeps({ cfg: { secretKey: "sk_test_x", priceId: PRICE, verifyPriceId: "price_verify_once" } });
+  const vr = await handleMembership(new Request("https://politidex.fyi/api/membership", {
+    method: "POST", headers: { authorization: "Bearer " + UID, "content-type": "application/json" },
+    body: JSON.stringify({ kind: "verify" }),
+  }), vt.deps);
+  eq(vr.status, 200, "the one-time check checkout starts");
+  eq(vt.calls.length, 1, "…one Stripe call");
+  eq(vt.calls[0].mode, "payment", "…a one-time payment");
+  ok(!("allow_promotion_codes" in vt.calls[0]), "…with no promotion code box");
+  ok(!("payment_method_collection" in vt.calls[0]), "…and its card collection unchanged");
+
+  // A $0 subscription from a 100%-off code: Stripe reports it active, on our
+  // price, with the account hash the checkout put in the subscription metadata.
+  const free = hookStore();
+  const fr = await (await handleWebhook(hook(subEvent({ type: "customer.subscription.created", status: "active" })), free.deps)).json();
+  eq(fr.written, true, "a $0 subscription from a 100%-off code turns Membership on");
+  eq(free.row.status, "active", "…active");
 
   const off = checkoutDeps({ cfg: { secretKey: "", priceId: "" } });
   eq((await handleMembership(mReq("POST", UID), off.deps)).status, 503, "no Stripe env: 503");
