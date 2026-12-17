@@ -306,6 +306,46 @@ a.bw-cand-name:hover, a.bw-cand-name:focus-visible { color: #93c5fd; text-decora
 .bw-person { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 .bw-person-office { font-size: 0.76rem; color: #c8dccf; padding-left: calc(38px + 0.55rem); line-height: 1.4; }
 .bw-person .bw-cand-name { min-height: 44px; }
+.bw-person-wa {
+  padding-left: calc(38px + 0.55rem);
+  margin-top: 0.22rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.16rem;
+}
+.bw-person-wa .pdxwa-cbadge {
+  display: inline-flex; align-items: center; gap: 0.3rem; flex-wrap: wrap;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase;
+  border-radius: 999px; padding: 0.18rem 0.58rem;
+  background: rgba(159, 180, 212, 0.1);
+  border: 1px solid rgba(159, 180, 212, 0.3);
+  color: #9fb4d4;
+  line-height: 1.15; text-decoration: none; cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.bw-person-wa .pdxwa-cbadge:hover {
+  background: rgba(159, 180, 212, 0.18);
+  border-color: rgba(159, 180, 212, 0.5);
+}
+.bw-person-wa .pdxwa-cbadge:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.8);
+  outline-offset: 2px;
+}
+.bw-person-wa .pdxwa-cbadge-pct { font-size: 0.78rem; letter-spacing: 0.02em; }
+.bw-person-wa .pdxwa-cbadge-sep { opacity: 0.45; }
+.bw-person-wa .pdxwa-cbadge-den { opacity: 0.78; font-weight: 600; letter-spacing: 0.05em; }
+.bw-person-wa .pdxwa-cbadge-lim .pdxwa-cbadge-den { opacity: 0.92; }
+.bw-wa-few {
+  display: block;
+  font-size: 0.64rem;
+  color: #9fb4d4;
+  line-height: 1.3;
+}
+@media (hover: none), (pointer: coarse) {
+  .bw-person-wa .pdxwa-cbadge { min-height: 1.95rem; padding: 0.24rem 0.64rem; }
+}
 
 /* 2 · Align */
 .bw-stances { list-style: none; margin: 0 0 0.7rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
