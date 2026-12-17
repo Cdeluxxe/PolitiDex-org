@@ -25,8 +25,8 @@
   "db/own-campaign-hosts.json"
  ],
  "summary": {
-  "politicians": 195,
-  "pages": 254,
+  "politicians": 197,
+  "pages": 257,
   "shared_hosts": 0,
   "shared_urls": 2,
   "own_hosts": 2
@@ -671,6 +671,24 @@
     "label": "Campaign",
     "keys": [
      "social_security"
+    ]
+   }
+  ],
+  "david_jolly": [
+   {
+    "url": "https://davidjolly.com/about-david/",
+    "label": "David Jolly for Florida Governor — Meet David",
+    "keys": [
+     "cost_living",
+     "public_schools"
+    ]
+   },
+   {
+    "url": "https://davidjolly.com/as-governor/",
+    "label": "David Jolly for Florida Governor — As Governor",
+    "keys": [
+     "housing_support",
+     "healthcare"
     ]
    }
   ],
@@ -1407,6 +1425,20 @@
      "lands_preserve",
      "school_choice",
      "public_schools"
+    ]
+   }
+  ],
+  "john_sununu": [
+   {
+    "url": "https://www.nhpr.org/politics/2026-08-28/senate-primary-conversations-john-sununu-nh-newhampshire-midterms-elections-2026",
+    "label": "NHPR interview with John E. Sununu (Aug. 28, 2026)",
+    "keys": [
+     "healthcare_costs",
+     "housing_build",
+     "safety_net_work_requirements",
+     "checks_balances",
+     "tariffs_authority",
+     "iran_policy"
     ]
    }
   ],

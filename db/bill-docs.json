@@ -8132,7 +8132,9 @@
      "valerie_hoyle",
      "judy_chu",
      "khanna",
-     "j_correa"
+     "j_correa",
+     "timothy_kennedy",
+     "steny_hoyer"
     ]
    },
    "su": {
@@ -14122,8 +14124,8 @@
    "n": "H.R. 1520",
    "c": "house",
    "t": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
-   "st": "passed_both",
-   "sl": "Passed both chambers — not yet law",
+   "st": "enacted",
+   "sl": "Enacted — became law",
    "o": {
     "c": "house",
     "d": "2025-02-24"
@@ -14199,6 +14201,11 @@
      "d": "2026-12-11",
      "a": "Presented to the President",
      "x": "Presented to President."
+    },
+    {
+     "d": "2026-12-12",
+     "a": "Signed by the President",
+     "x": "Signed by President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
@@ -14435,7 +14442,8 @@
      "maggie_goodlander",
      "david_schweikert",
      "josh_harder",
-     "mark_messmer"
+     "mark_messmer",
+     "bill_foster"
     ]
    },
    "su": {
@@ -16454,7 +16462,8 @@
      "gabe_amo",
      "mark_pocan",
      "judy_chu",
-     "neguse"
+     "neguse",
+     "brittany_pettersen"
     ]
    },
    "su": {
@@ -16474,8 +16483,8 @@
    "n": "H.R. 2478",
    "c": "house",
    "t": "Financial Exploitation Prevention Act of 2025",
-   "st": "passed_both",
-   "sl": "Passed both chambers — not yet law",
+   "st": "enacted",
+   "sl": "Enacted — became law",
    "o": {
     "c": "house",
     "d": "2025-03-27"
@@ -16528,6 +16537,16 @@
      "d": "2026-12-01",
      "a": "Presented to the President",
      "x": "Presented to President."
+    },
+    {
+     "d": "2026-12-09",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-12-09",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-159."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2478",
@@ -17078,7 +17097,8 @@
      "nydia_velazquez",
      "john_larson",
      "ted_lieu",
-     "andrea_salinas"
+     "andrea_salinas",
+     "zoe_lofgren"
     ]
    },
    "su": {
@@ -20445,7 +20465,34 @@
      "k": "datacenter_power",
      "l": "Would have a national lab study how data center growth affects energy supply, reliability and costs to consumers."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-09"
+   },
+   "sp": {
+    "s": [
+     "jim_costa"
+    ],
+    "c": [
+     "bmoore",
+     "fitzpatrick",
+     "josh_harder",
+     "adam_gray",
+     "jefferson_van_drew",
+     "mike_lawler"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5227"
   },
   "119|H.R. 5238": {
    "s": "119",
@@ -20750,8 +20797,8 @@
    "n": "H.R. 5362",
    "c": "house",
    "t": "To name the Department of Veterans Affairs multispecialty clinic in Marietta, Georgia, as the \"Colonel Michael H. Boyce Department of Veterans Affairs Multispecialty Clinic\".",
-   "st": "passed_house",
-   "sl": "Passed the House — not law",
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
    "o": {
     "c": "house",
     "d": "2025-09-15"
@@ -20788,6 +20835,16 @@
      "d": "2026-07-16",
      "a": "Passed the House",
      "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 418 - 0 (Roll no. 248)."
+    },
+    {
+     "d": "2026-12-10",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Veterans' Affairs discharged by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-10",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5362"
@@ -21404,7 +21461,26 @@
      "k": "datacenter_power",
      "l": "Would let the President exempt designated AI data center projects from new federal emissions limits."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-11-07"
+   },
+   "sp": {
+    "s": [
+     "andy_barr"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-11-07",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5927"
   },
   "119|H.R. 6068": {
    "s": "119",
@@ -21635,7 +21711,55 @@
      "k": "datacenter_power",
      "l": "Would have FERC hold a conference and report on ways to protect home and small-business power bills from large power users."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-09"
+   },
+   "sp": {
+    "s": [
+     "greg_landsman"
+    ],
+    "c": [
+     "donald_beyer",
+     "mike_levin",
+     "paul_tonko",
+     "dwight_evans",
+     "mike_quigley",
+     "shri_thanedar",
+     "steve_cohen",
+     "chris_deluzio",
+     "john_larson",
+     "jahana_hayes",
+     "bonnie_watson_coleman",
+     "salud_carbajal",
+     "andre_carson",
+     "judy_chu",
+     "linda_sanchez",
+     "mark_desaulnier",
+     "eugene_vindman",
+     "h_griffith",
+     "henry_cuellar",
+     "delbene",
+     "shontel_brown",
+     "valerie_hoyle",
+     "jennifer_mcclellan",
+     "jim_costa"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-12-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6529"
   },
   "119|H.R. 6571": {
    "s": "119",
@@ -22171,7 +22295,34 @@
      "k": "datacenter_power",
      "l": "Would require data centers using 50 megawatts or more to make all their own power, with clean power required by 2035 and 2040."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-08"
+   },
+   "sp": {
+    "s": [
+     "robert_menendez"
+    ],
+    "c": [
+     "casar",
+     "adelita_grijalva",
+     "john_larson",
+     "nydia_velazquez",
+     "jim_mcgovern",
+     "jared_huffman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-08",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6983"
   },
   "119|H.R. 6984": {
    "s": "119",
@@ -22189,7 +22340,46 @@
      "k": "datacenter_power",
      "l": "Would have the Energy Information Administration report twice a year on data center power use and household energy bills."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-08"
+   },
+   "sp": {
+    "s": [
+     "robert_menendez"
+    ],
+    "c": [
+     "casar",
+     "chrissy_houlahan",
+     "andre_carson",
+     "angie_craig",
+     "sharice_davids",
+     "adelita_grijalva",
+     "john_larson",
+     "nydia_velazquez",
+     "kelly_morrison",
+     "fitzpatrick",
+     "gwen_moore",
+     "jim_mcgovern",
+     "mike_lawler",
+     "jared_huffman",
+     "kim_schrier"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-01-08",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6984"
   },
   "119|H.R. 7008": {
    "s": "119",
@@ -22443,7 +22633,42 @@
      "k": "datacenter_power",
      "l": "Would have states consider making facilities over 75 megawatts pay in full for grid upgrades built to serve them."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-14"
+   },
+   "sp": {
+    "s": [
+     "mike_levin"
+    ],
+    "c": [
+     "kathy_castor",
+     "mike_quigley",
+     "greg_landsman",
+     "dan_goldman",
+     "george_latimer",
+     "sean_casten",
+     "chellie_pingree",
+     "seth_magaziner",
+     "ted_lieu",
+     "kevin_mullin",
+     "salud_carbajal",
+     "emilia_sykes",
+     "chrissy_houlahan",
+     "lauren_underwood"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-14",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7066"
   },
   "119|H.R. 7128": {
    "s": "119",
@@ -23800,7 +24025,46 @@
      "k": "datacenter_power",
      "l": "Would have the Energy Department study data center energy use, fossil fuel share and effect on peak grid demand."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-05"
+   },
+   "sp": {
+    "s": [
+     "bonnie_watson_coleman"
+    ],
+    "c": [
+     "tlaib",
+     "summer_lee",
+     "valerie_foushee",
+     "steve_cohen",
+     "robert_menendez",
+     "shri_thanedar",
+     "adelita_grijalva",
+     "dan_goldman",
+     "jayapal",
+     "omar",
+     "betty_mccollum",
+     "lateefah_simon",
+     "veronica_escobar",
+     "mike_levin",
+     "debbie_wasserman_schultz"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-03-05",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7858"
   },
   "119|H.R. 7902": {
    "s": "119",
@@ -24140,7 +24404,29 @@
      "k": "datacenter_power",
      "l": "Would make data centers over 50 megawatts pay the full cost of the grid and power plants built for them, not other customers."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-20"
+   },
+   "sp": {
+    "s": [
+     "greg_landsman"
+    ],
+    "c": [
+     "john_larson"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8033"
   },
   "119|H.R. 8147": {
    "s": "119",
@@ -24203,7 +24489,58 @@
      "k": "datacenter_power",
      "l": "Would make data centers over 50 megawatts bring their own power to move up the grid queue and pay for local grid upgrades."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-04-09"
+   },
+   "sp": {
+    "s": [
+     "paul_tonko"
+    ],
+    "c": [
+     "kathy_castor",
+     "steve_cohen",
+     "sarah_elfreth",
+     "maxine_dexter",
+     "valerie_foushee",
+     "john_garamendi",
+     "dan_goldman",
+     "stephen_lynch",
+     "glenn_ivey",
+     "april_mcclain_delaney",
+     "jennifer_mcclellan",
+     "kweisi_mfume",
+     "johnny_olszewski",
+     "jan_schakowsky",
+     "mike_quigley",
+     "betty_mccollum",
+     "george_latimer",
+     "veronica_escobar",
+     "mark_desaulnier",
+     "becca_balint",
+     "chellie_pingree",
+     "mike_levin",
+     "lauren_underwood",
+     "kristen_mcdonald_rivet",
+     "brittany_pettersen",
+     "madeleine_dean",
+     "valerie_hoyle"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-04-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8241"
   },
   "119|H.R. 8352": {
    "s": "119",
@@ -24449,7 +24786,40 @@
      "l": "Would make AI data center developers disclose planned sites to the public and bar secrecy deals with government bodies.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-04-23"
+   },
+   "sp": {
+    "s": [
+     "lamonica_mciver"
+    ],
+    "c": [
+     "valerie_foushee",
+     "andre_carson",
+     "adelita_grijalva",
+     "tlaib",
+     "veronica_escobar",
+     "steve_cohen",
+     "jim_mcgovern",
+     "mike_quigley",
+     "lateefah_simon"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-04-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8488"
   },
   "119|H.R. 8595": {
    "s": "119",
@@ -25394,7 +25764,29 @@
      "k": "datacenter_power",
      "l": "Would have the Energy Department report yearly on data center grid connection costs and who paid them."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-05-22"
+   },
+   "sp": {
+    "s": [
+     "chip_roy"
+    ],
+    "c": [
+     "josh_brecheen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9019"
   },
   "119|H.R. 9237": {
    "s": "119",
@@ -25421,8 +25813,8 @@
      "d": "s"
     }
    ],
-   "st": "passed_house",
-   "sl": "Passed the House — not law",
+   "st": "passed_both",
+   "sl": "Passed the Senate with changes — back to the House",
    "o": {
     "c": "house",
     "d": "2026-06-10"
@@ -25475,6 +25867,11 @@
      "d": "2026-11-11",
      "a": "Passed the House",
      "x": "On passage Passed by voice vote."
+    },
+    {
+     "d": "2026-12-11",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment by Voice Vote."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9237"
@@ -25491,7 +25888,31 @@
      "l": "Would bar federal court challenges to local data center bans and tie data center tax credits to local benefit deals.",
      "d": "o"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-06-11"
+   },
+   "sp": {
+    "s": [
+     "rob_bresnahan"
+    ],
+    "c": [
+     "thomas_kean",
+     "daniel_meuser",
+     "kim_schrier"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9262"
   },
   "119|H.R. 9289": {
    "s": "119",
@@ -25635,7 +26056,10 @@
      "eric_sorensen",
      "stephen_lynch",
      "ted_lieu",
-     "shontel_brown"
+     "shontel_brown",
+     "derek_tran",
+     "steven_horsford",
+     "brad_schneider"
     ]
    },
    "su": {
@@ -25714,7 +26138,85 @@
      "k": "datacenter_power",
      "l": "Would have states consider making data centers of 100 megawatts or more pay the full cost of grid upgrades built for them."
     }
-   ]
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2026-06-18"
+   },
+   "sp": {
+    "s": [
+     "gabe_evans"
+    ],
+    "c": [
+     "kathy_castor",
+     "jefferson_van_drew",
+     "john_joyce",
+     "michael_mccaul",
+     "michael_baumgartner",
+     "clay_fuller",
+     "robert_wittman",
+     "robert_onder",
+     "harriet_hageman",
+     "thomas_kean",
+     "derrick_van_orden",
+     "john_mcguire",
+     "h_griffith",
+     "ryan_mackenzie",
+     "sanford_bishop",
+     "jennifer_mcclellan",
+     "josh_gottheimer",
+     "laurel_lee",
+     "henry_cuellar",
+     "ben_cline",
+     "fitzpatrick",
+     "kristen_mcdonald_rivet",
+     "boebert",
+     "mike_lawler",
+     "beth_van_duyne",
+     "brad_finstad",
+     "jeff_crank",
+     "riley_moore",
+     "buddy_carter",
+     "jim_jordan",
+     "jennifer_kiggans",
+     "john_moolenaar",
+     "randy_weber",
+     "chris_smith",
+     "maggie_goodlander",
+     "bill_huizenga",
+     "jeff_hurd",
+     "david_valadao",
+     "tom_barrett",
+     "monica_de_la_cruz",
+     "pat_fallon",
+     "mike_flood"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-09-10",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Energy and Commerce. H. Rept. 119-814."
+    },
+    {
+     "d": "2026-09-16",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 417 - 3 (Roll no. 312). (text: CR H5656-5657)"
+    },
+    {
+     "d": "2026-09-30",
+     "a": "Senate procedural vote against the measure",
+     "x": "Cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 57 - 43. Record Vote Number: 254."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9340"
   },
   "119|H.R. 9372": {
    "s": "119",
@@ -25732,7 +26234,41 @@
      "k": "datacenter_power",
      "l": "Would have NIST research how to measure data center energy use and brief Congress on its progress."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-06-18"
+   },
+   "sp": {
+    "s": [
+     "suhas_subramanyam"
+    ],
+    "c": [
+     "jay_obernolte",
+     "valerie_foushee",
+     "dina_titus",
+     "angie_craig",
+     "greg_stanton",
+     "eugene_vindman",
+     "hillary_scholten",
+     "fitzpatrick",
+     "josh_riley",
+     "chuck_fleischmann"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-06-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9372"
   },
   "119|H.R. 9393": {
    "s": "119",
@@ -25882,7 +26418,26 @@
      "k": "datacenter_power",
      "l": "Would have states consider making customers of 100 megawatts or more pay in full for grid upgrades built to serve them."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-06-24"
+   },
+   "sp": {
+    "s": [
+     "michael_baumgartner"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9419"
   },
   "119|H.R. 9421": {
    "s": "119",
@@ -25953,7 +26508,48 @@
      "k": "datacenter_water",
      "l": "Would have the Energy Department report quarterly on each AI data center, including its water use."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-06-24"
+   },
+   "sp": {
+    "s": [
+     "aoc"
+    ],
+    "c": [
+     "jim_mcgovern",
+     "tlaib",
+     "bonnie_watson_coleman",
+     "adelita_grijalva",
+     "terri_sewell",
+     "chuy_garcia",
+     "dan_goldman",
+     "steve_cohen",
+     "andre_carson",
+     "lamonica_mciver",
+     "maxine_waters",
+     "mark_desaulnier",
+     "shomari_figures",
+     "kweisi_mfume",
+     "chellie_pingree",
+     "summer_lee",
+     "casar",
+     "analilia_mejia",
+     "maxwell_frost",
+     "jared_huffman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9442"
   },
   "119|H.R. 9519": {
    "s": "119",
@@ -25990,7 +26586,8 @@
      "jahana_hayes",
      "joe_courtney",
      "gabe_amo",
-     "salud_carbajal"
+     "salud_carbajal",
+     "shontel_brown"
     ]
    },
    "h": [
@@ -26096,7 +26693,29 @@
      "k": "datacenter_water",
      "l": "Would have the National Academies study data center effects on water use, water supply and public health."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-09"
+   },
+   "sp": {
+    "s": [
+     "greg_landsman"
+    ],
+    "c": [
+     "vicente_gonzalez"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9629"
   },
   "119|H.R. 9634": {
    "s": "119",
@@ -26252,7 +26871,26 @@
      "k": "datacenter_power",
      "l": "Would bar data centers of 5 megawatts or more from running unless all their power comes from sources off the electric grid."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-20"
+   },
+   "sp": {
+    "s": [
+     "donalds"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9777"
   },
   "119|H.R. 9807": {
    "s": "119",
@@ -26316,7 +26954,29 @@
      "k": "datacenter_power",
      "l": "Would require data centers of 25 megawatts or more to report monthly energy use and any on-site power source to the state."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-22"
+   },
+   "sp": {
+    "s": [
+     "lauren_underwood"
+    ],
+    "c": [
+     "gabe_vasquez"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9825"
   },
   "119|H.R. 9854": {
    "s": "119",
@@ -26572,7 +27232,37 @@
      "l": "Would ban building or running AI data centers on federal land and order existing ones removed.",
      "d": "o"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-23"
+   },
+   "sp": {
+    "s": [
+     "tlaib"
+    ],
+    "c": [
+     "jim_mcgovern",
+     "adelita_grijalva",
+     "delia_ramirez",
+     "mark_pocan",
+     "bonnie_watson_coleman",
+     "judy_chu",
+     "andre_carson",
+     "maxwell_frost",
+     "summer_lee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9939"
   },
   "119|H.R. 9941": {
    "s": "119",
@@ -26787,7 +27477,29 @@
      "k": "datacenter_water",
      "l": "Would require new federal data centers to protect water resources, including using the most water-efficient cooling."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-30"
+   },
+   "sp": {
+    "s": [
+     "hillary_scholten"
+    ],
+    "c": [
+     "suhas_subramanyam"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-30",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10004"
   },
   "119|H.R. 10005": {
    "s": "119",
@@ -26805,7 +27517,31 @@
      "k": "datacenter_power",
      "l": "Would have the Commerce Department run a voluntary survey of data center energy use and publish the results on a map."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-30"
+   },
+   "sp": {
+    "s": [
+     "hillary_scholten"
+    ],
+    "c": [
+     "suhas_subramanyam",
+     "adelita_grijalva",
+     "eugene_vindman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-30",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10005"
   },
   "119|H.R. 10032": {
    "s": "119",
@@ -26908,7 +27644,32 @@
      "l": "Would bar federal agencies from overriding state or local zoning and permit rules for data centers on private land.",
      "d": "o"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-08-20"
+   },
+   "sp": {
+    "s": [
+     "tom_barrett"
+    ],
+    "c": [
+     "john_moolenaar",
+     "jefferson_shreve",
+     "tony_wied",
+     "chris_smith"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10119"
   },
   "119|H.R. 10139": {
    "s": "119",
@@ -26926,7 +27687,33 @@
      "k": "datacenter_power",
      "l": "Would require large data centers to pay all project-driven costs and bar shifting them to ratepayers through rates or surcharges."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-08-24"
+   },
+   "sp": {
+    "s": [
+     "henry_cuellar"
+    ],
+    "c": [
+     "vicente_gonzalez",
+     "veronica_escobar",
+     "eugene_vindman",
+     "suhas_subramanyam",
+     "crockett"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10139"
   },
   "119|H.R. 10143": {
    "s": "119",
@@ -27015,7 +27802,26 @@
      "l": "Would bar federal money and tax breaks for data centers built on prime farmland.",
      "d": "o"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-08-27"
+   },
+   "sp": {
+    "s": [
+     "mary_miller"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-27",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10169"
   },
   "119|H.R. 10215": {
    "s": "119",
@@ -27144,7 +27950,35 @@
      "k": "datacenter_power",
      "l": "Would have the Energy Department publish data center siting best practices that weigh grid strain and power prices."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-08"
+   },
+   "sp": {
+    "s": [
+     "suhas_subramanyam"
+    ],
+    "c": [
+     "mike_quigley",
+     "andre_carson",
+     "hillary_scholten",
+     "veronica_escobar",
+     "greg_stanton",
+     "mike_levin",
+     "frank_mrvan"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-08",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10321"
   },
   "119|H.R. 10322": {
    "s": "119",
@@ -27157,7 +27991,26 @@
      "k": "datacenter_power",
      "l": "Would make very large power customers pay the full cost of grid upgrades built to serve them."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-08"
+   },
+   "sp": {
+    "s": [
+     "suhas_subramanyam"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-08",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10322"
   },
   "119|H.R. 10332": {
    "s": "119",
@@ -27249,7 +28102,61 @@
      "l": "Would end bonus depreciation and opportunity zone tax treatment for data centers over 50 megawatts and their dedicated property.",
      "d": "o"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-16"
+   },
+   "sp": {
+    "s": [
+     "kristen_mcdonald_rivet"
+    ],
+    "c": [
+     "don_davis",
+     "kathy_castor",
+     "sharice_davids",
+     "madeleine_dean",
+     "chris_deluzio",
+     "vicente_gonzalez",
+     "adelita_grijalva",
+     "greg_landsman",
+     "john_mannion",
+     "mike_levin",
+     "april_mcclain_delaney",
+     "betty_mccollum",
+     "jimmy_panetta",
+     "chris_pappas",
+     "deborah_ross",
+     "greg_stanton",
+     "dina_titus",
+     "norma_torres",
+     "derek_tran",
+     "gabe_vasquez",
+     "eugene_vindman",
+     "debbie_wasserman_schultz",
+     "andrea_salinas",
+     "rick_larsen",
+     "chrissy_houlahan",
+     "marcy_kaptur",
+     "emilia_sykes",
+     "bill_foster",
+     "joe_courtney",
+     "delbene",
+     "hillary_scholten",
+     "valerie_hoyle",
+     "kim_schrier"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10448"
   },
   "119|H.R. 10455": {
    "s": "119",
@@ -27279,7 +28186,6 @@
      "morgan_mcgarvey",
      "chuy_garcia",
      "ayanna_pressley",
-     "don_davis",
      "tlaib",
      "bonnie_watson_coleman",
      "chellie_pingree",
@@ -27323,7 +28229,31 @@
      "k": "datacenter_water",
      "l": "Would require full environmental reviews of hyperscale data centers on public land, with analysis of water use and local supply."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-16"
+   },
+   "sp": {
+    "s": [
+     "dina_titus"
+    ],
+    "c": [
+     "valerie_hoyle",
+     "raul_ruiz",
+     "jared_huffman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10465"
   },
   "119|H.R. 10467": {
    "s": "119",
@@ -27341,7 +28271,26 @@
      "k": "datacenter_power",
      "l": "Would charge data centers over 50 megawatts a fee on the power they use, with the money going to state energy bill programs."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-16"
+   },
+   "sp": {
+    "s": [
+     "paul_tonko"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10467"
   },
   "119|H.R. 10570": {
    "s": "119",
@@ -27355,7 +28304,31 @@
      "l": "Would void secrecy clauses in data center deals that involve public officials, public money or public land.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-24"
+   },
+   "sp": {
+    "s": [
+     "greg_landsman"
+    ],
+    "c": [
+     "tom_barrett",
+     "raskin",
+     "jim_mcgovern"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10570"
   },
   "119|H.R. 10579": {
    "s": "119",
@@ -27368,7 +28341,29 @@
      "k": "datacenter_power",
      "l": "Would make large power users over 50 megawatts pay all their assigned grid upgrade costs, with no refunds or credits."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-24"
+   },
+   "sp": {
+    "s": [
+     "dave_min"
+    ],
+    "c": [
+     "dan_goldman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10579"
   },
   "119|H.R. 10586": {
    "s": "119",
@@ -27529,7 +28524,26 @@
      "k": "datacenter_power",
      "l": "Would bar passing the power and grid costs of data centers of 20 megawatts or more on to other customers."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-10-13"
+   },
+   "sp": {
+    "s": [
+     "eugene_vindman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-10-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10809"
   },
   "119|H.R. 10879": {
    "s": "119",
@@ -27589,7 +28603,26 @@
      "l": "Would make data center sponsors state in a public database whether they signed secrecy deals with government officials.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-10-29"
+   },
+   "sp": {
+    "s": [
+     "eugene_vindman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-10-29",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10950"
   },
   "119|H.R. 10974": {
    "s": "119",
@@ -27642,7 +28675,9 @@
      "suzanne_bonamici",
      "seth_moulton",
      "madeleine_dean",
-     "norma_torres"
+     "norma_torres",
+     "bill_foster",
+     "george_latimer"
     ]
    },
    "su": {
@@ -27669,7 +28704,26 @@
      "l": "Would bar federal money for data centers unless they follow state and local laws and get required local approvals.",
      "d": "o"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-11-10"
+   },
+   "sp": {
+    "s": [
+     "tim_burchett"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10976"
   },
   "119|H.R. 11002": {
    "s": "119",
@@ -27683,7 +28737,46 @@
      "l": "Would ban building data centers on national forest and Interior land and take back sold federal land used for one.",
      "d": "o"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-11-11"
+   },
+   "sp": {
+    "s": [
+     "maxine_dexter"
+    ],
+    "c": [
+     "madeleine_dean",
+     "emily_randall",
+     "raja_krishnamoorthi",
+     "melanie_stansbury",
+     "veronica_escobar",
+     "sydney_kamlager_dove",
+     "adelita_grijalva",
+     "mary_scanlon",
+     "maggie_goodlander",
+     "brittany_pettersen",
+     "aoc",
+     "jared_huffman",
+     "dave_min",
+     "chellie_pingree",
+     "suzanne_bonamici",
+     "sylvia_garcia",
+     "jahana_hayes",
+     "mike_levin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11002"
   },
   "119|H.R. 11003": {
    "s": "119",
@@ -27756,7 +28849,31 @@
      "k": "datacenter_power",
      "l": "Would have the Energy Department help local governments weigh data center power demand and who pays for grid upgrades."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-11-18"
+   },
+   "sp": {
+    "s": [
+     "sam_liccardo"
+    ],
+    "c": [
+     "nicholas_begich",
+     "scott_peters",
+     "erin_houchin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11064"
   },
   "119|H.R. 11143": {
    "s": "119",
@@ -27825,7 +28942,26 @@
      "l": "Would bar data center permit holders from seeking secrecy deals with outsiders and make permit reviews public.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-12-01"
+   },
+   "sp": {
+    "s": [
+     "debbie_dingell"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-12-01",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11175"
   },
   "119|H.R. 11194": {
    "s": "119",
@@ -27876,7 +29012,21 @@
      "nanette_barragan",
      "doris_matsui",
      "robin_kelly",
-     "gilbert_cisneros"
+     "gilbert_cisneros",
+     "ted_lieu",
+     "j_correa",
+     "dina_titus",
+     "judy_chu",
+     "debbie_dingell",
+     "lauren_underwood",
+     "tlaib",
+     "steve_cohen",
+     "nicole_nikki_budzinski",
+     "jayapal",
+     "chris_deluzio",
+     "janelle_bynum",
+     "eugene_vindman",
+     "bonnie_watson_coleman"
     ]
    },
    "h": [
@@ -33445,7 +34595,36 @@
      "k": "datacenter_power",
      "l": "Would make data centers over 50 megawatts bring their own power to move up the grid queue and pay for local grid upgrades."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-01-15"
+   },
+   "sp": {
+    "s": [
+     "van_hollen"
+    ],
+    "c": [
+     "durbin",
+     "blumenthal",
+     "booker",
+     "duckworth",
+     "tina_smith",
+     "welch",
+     "alsobrooks",
+     "warner"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-15",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3682"
   },
   "119|S. 3752": {
    "s": "119",
@@ -33653,7 +34832,30 @@
      "l": "Would require public disclosure of data center land deals and utility deals, including deals with government bodies.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-02-11"
+   },
+   "sp": {
+    "s": [
+     "hawley"
+    ],
+    "c": [
+     "blumenthal",
+     "roger_marshall"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-11",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3852"
   },
   "119|S. 3914": {
    "s": "119",
@@ -34075,7 +35277,31 @@
      "k": "datacenter_power",
      "l": "Would require data centers of 25 megawatts or more to report monthly energy use and any on-site power source to the state."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-03-25"
+   },
+   "sp": {
+    "s": [
+     "durbin"
+    ],
+    "c": [
+     "duckworth",
+     "cortez_masto",
+     "warnock"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-25",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4213"
   },
   "119|S. 4214": {
    "s": "119",
@@ -34094,7 +35320,26 @@
      "k": "datacenter_water",
      "l": "Would have the Energy Department report quarterly on each AI data center, including its water use."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-03-25"
+   },
+   "sp": {
+    "s": [
+     "sanders"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-25",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4214"
   },
   "119|S. 4216": {
    "s": "119",
@@ -34328,7 +35573,31 @@
      "k": "datacenter_water",
      "l": "Would give a 30 percent tax credit for water recycling systems, including at data centers, to cut freshwater use."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-05-13"
+   },
+   "sp": {
+    "s": [
+     "lujan"
+    ],
+    "c": [
+     "britt",
+     "cortez_masto",
+     "mark_kelly"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-13",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4506"
   },
   "119|S. 4537": {
    "s": "119",
@@ -34378,7 +35647,29 @@
      "k": "datacenter_power",
      "l": "Would make large power users over 50 megawatts pay all their assigned grid upgrade costs, with no refunds or credits."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-05-18"
+   },
+   "sp": {
+    "s": [
+     "schiff"
+    ],
+    "c": [
+     "duckworth"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-18",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4559"
   },
   "119|S. 4602": {
    "s": "119",
@@ -34569,7 +35860,32 @@
      "k": "datacenter_power",
      "l": "Would require AI data centers over 50 megawatts to report their electricity use and power sources to EPA each year."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-09"
+   },
+   "sp": {
+    "s": [
+     "markey"
+    ],
+    "c": [
+     "van_hollen",
+     "wyden",
+     "booker",
+     "welch"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-09",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4727"
   },
   "119|S. 4746": {
    "s": "119",
@@ -34622,7 +35938,26 @@
      "k": "datacenter_power",
      "l": "Would give FERC authority over hooking large power users of 100 megawatts or more to the grid and set standard rules."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-17"
+   },
+   "sp": {
+    "s": [
+     "lummis"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4806"
   },
   "119|S. 4838": {
    "s": "119",
@@ -34977,7 +36312,44 @@
      "k": "datacenter_power",
      "l": "Would make very large data-computing customers pay the full cost of grid upgrades built to serve them."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-16"
+   },
+   "sp": {
+    "s": [
+     "jon_husted"
+    ],
+    "c": [
+     "tommy_tuberville",
+     "ashley_moody",
+     "ricketts",
+     "roger_marshall",
+     "kennedy_john",
+     "collins",
+     "darline_graham",
+     "cotton",
+     "hoeven",
+     "britt",
+     "john_cornyn",
+     "ernst",
+     "alan_armstrong",
+     "hagerty",
+     "todd_young",
+     "deb_fischer"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5028"
   },
   "119|S. 5054": {
    "s": "119",
@@ -35007,7 +36379,29 @@
      "l": "Would bar secrecy deals from hiding the water and power data that data centers must report.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-21"
+   },
+   "sp": {
+    "s": [
+     "warner"
+    ],
+    "c": [
+     "duckworth"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-21",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5054"
   },
   "119|S. 5055": {
    "s": "119",
@@ -35352,7 +36746,30 @@
      "k": "datacenter_power",
      "l": "Would make large power users of 150 megawatts or more pay for their own grid hookup facilities and post security for costs."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-30"
+   },
+   "sp": {
+    "s": [
+     "heinrich"
+    ],
+    "c": [
+     "duckworth",
+     "cortez_masto"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-30",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5199"
   },
   "119|S. 5212": {
    "s": "119",
@@ -35488,7 +36905,26 @@
      "l": "Would bar data centers from counting as opportunity zone businesses for that tax break.",
      "d": "o"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-09-16"
+   },
+   "sp": {
+    "s": [
+     "hawley"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5418"
   },
   "119|S. 5507": {
    "s": "119",
@@ -35606,7 +37042,29 @@
      "k": "datacenter_power",
      "l": "Would have the Energy Information Administration publish data center energy use and household bill effects twice a year."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-09-30"
+   },
+   "sp": {
+    "s": [
+     "blunt_rochester"
+    ],
+    "c": [
+     "curtis"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-30",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5640"
   },
   "119|S. 5645": {
    "s": "119",
@@ -35624,7 +37082,29 @@
      "k": "datacenter_power",
      "l": "Would have the Energy Department help local governments weigh data center power demand and who pays for grid upgrades."
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-09-30"
+   },
+   "sp": {
+    "s": [
+     "curtis"
+    ],
+    "c": [
+     "blunt_rochester"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-30",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5645"
   },
   "119|S. 5653": {
    "s": "119",
@@ -36178,7 +37658,26 @@
      "l": "Would ban building data centers on national forest and Interior land and take back sold federal land used for one.",
      "d": "o"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-09-30"
+   },
+   "sp": {
+    "s": [
+     "wyden"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-30",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5658"
   },
   "119|S. 5664": {
    "s": "119",
@@ -36264,7 +37763,26 @@
      "l": "Would cut off federal aid and tax breaks to large AI data centers and tax 100 percent of any state or local incentive.",
      "d": "o"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-10-15"
+   },
+   "sp": {
+    "s": [
+     "moreno"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-10-15",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5689"
   },
   "119|S. 5700": {
    "s": "119",
@@ -36305,7 +37823,8 @@
      "booker",
      "markey",
      "gillibrand",
-     "klobuchar"
+     "klobuchar",
+     "rosen"
     ]
    },
    "h": [

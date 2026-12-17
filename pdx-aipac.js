@@ -188,7 +188,7 @@
   // against, and each committee's net direct contributions per cycle, as
   // reported — aipac: AIPAC PAC, norpac: NORPAC, proisrael: Pro-Israel America PAC.
   // Held for provenance and for the on-file test only; the chip prints none of it.
-  // 358 people with a net above zero across 2024 + 2026 (aipac 353, norpac 49, proisrael 0).
+  // 360 people with a net above zero across 2024 + 2026 (aipac 355, norpac 49, proisrael 0).
   var AIPAC_PAC = {
     aaron_bean: { fec: 'H2FL04211', aipac: { '2024': 10000, '2026': 10000 } },
     abraham_hamadeh: { fec: 'H4AZ08108', aipac: { '2026': 10000 } },
@@ -348,6 +348,7 @@
     jeffries: { fec: 'H2NY10092', aipac: { '2024': 7500 } },
     jennifer_kiggans: { fec: 'H2VA02064', aipac: { '2024': 5000, '2026': 10000 } },
     jennifer_mcclellan: { fec: 'H4VA04066', aipac: { '2024': 10000 } },
+    jerry_carl: { fec: 'H0AL01055', aipac: { '2024': 5000, '2026': 10000 } },
     jim_costa: { fec: 'H4CA20082', aipac: { '2024': 15000, '2026': 10000 } },
     jim_himes: { fec: 'H8CT04172', aipac: { '2024': 500 } },
     jim_jordan: { fec: 'H6OH04082', aipac: { '2024': 5000, '2026': 15000 } },
@@ -413,6 +414,7 @@
     mark_harris: { fec: 'H6NC09200', aipac: { '2024': 10000, '2026': 10000 } },
     mark_messmer: { fec: 'H4IN08249', aipac: { '2024': 5000, '2026': 10000 } },
     mary_miller: { fec: 'H0IL15129', aipac: { '2026': 5000 } },
+    mary_peltola: { fec: 'H2AK01158', aipac: { '2024': 10000 } },
     max_miller: { fec: 'H2OH16051', aipac: { '2024': 5000, '2026': 5000 }, norpac: { '2024': 14900 } },
     mcclain: { fec: 'H0MI10287', aipac: { '2024': 10000, '2026': 10000 } },
     meeks: { fec: 'H8NY06048', aipac: { '2024': 10000, '2026': 10000 } },
