@@ -99,6 +99,7 @@ import { canonicalPid } from "../lib/vr-normalize.js";
 import { pageParams, readStateVotes } from "../lib/state-votes-read.js";
 import { stateVotesDeps } from "../lib/state-votes-db.js";
 import { wyStateVotesPage } from "../lib/wy-legislature-votes.js";
+import { idAttachStateRecord } from "../lib/id-legislature-votes.js";
 import { measureAxis } from "../lib/vr-axis.js";
 // Offline-pack build/cache lives in the shared lib (shared with the ingest path).
 import {
@@ -768,8 +769,13 @@ async function getMember(politicianId: string, url: URL, req: Request): Promise<
 // See netlify/lib/state-votes-read.ts. Read-only, public record, cached briefly.
 // A Wyoming legislator with roll calls in db/wy-legislature-votes.json reads the
 // Legislature's own feed (netlify/lib/wy-legislature-votes.ts) instead.
+// An Idaho legislator's page carries the separate Idaho State record.
 async function getMemberStateVotes(politicianId: string, url: URL): Promise<Response> {
-  const body = wyStateVotesPage(politicianId, pageParams(url)) ?? await readStateVotes(stateVotesDeps, politicianId, pageParams(url));
+  const params = pageParams(url);
+  const body = wyStateVotesPage(politicianId, params) ??
+    // An Idaho legislator with counting votes in db/id-legislature-votes.json also gets
+    // the separate State record (netlify/lib/id-legislature-votes.ts); otherwise unchanged.
+    idAttachStateRecord(await readStateVotes(stateVotesDeps, politicianId, params), politicianId, params);
   return new Response(JSON.stringify(body), {
     status: 200,
     headers: { "content-type": "application/json", ...publicCdnHeaders({ status: 200, body, cacheControl: "public, max-age=120, stale-while-revalidate=600", varyQuery: true }) },

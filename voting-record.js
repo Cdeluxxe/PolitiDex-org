@@ -2664,7 +2664,7 @@
       if (!v || (v.position !== 'yea' && v.position !== 'nay') || !Array.isArray(v.issues) || !v.issues.length) return;
       out.push({
         kind: 'vote', position: v.position, actionType: 'passage', action: v.motion || '3rd Reading',
-        measureId: v.billRef, congress: 'wy-state', chamber: v.chamber, date: v.date,
+        measureId: v.billRef, congress: String((rec && rec.state) || 'WY').toLowerCase() + '-state', chamber: v.chamber, date: v.date,
         // ONE PER IDEA: each mapping row counts 1 on its topic, and rows on the same
         // topic and side add up, through the engine's provisionPoints count.
         issues: v.issues.map(function (m) {
@@ -2775,9 +2775,9 @@
     '</li>';
   }
   /** One short sentence behind a "What's this?" toggle. */
-  function srInfoHtml() {
+  function srInfoHtml(stateName) {
     return '<details class="pdx-sr-info"><summary>What\'s this?</summary>' +
-      '<p>This score uses only Wyoming floor votes. It does not change the Direction Match number.</p></details>';
+      '<p>This score uses only ' + esc(stateName || 'state') + ' floor votes. It does not change the Direction Match number.</p></details>';
   }
   /** The labelled State record block, drawn under the vote list. '' when the person has no counting state votes. */
   function srBlockHtml(r, rec) {
@@ -2787,12 +2787,12 @@
     html += '<div class="pdx-sr" data-sr-state="' + escAttr(r.state) + '" aria-label="' + escAttr('State record (' + where + ')') + '">';
     if (r.publishable && r.pct !== null) {
       html += '<p class="pdx-sr-line pdx-sr-score" data-sr-pct="' + r.pct + '">State record: <b>' + r.pct + '%</b> match · ' + n + ' topic' + (n === 1 ? '' : 's') +
-        (r.token && SR_TOKEN_WORD[r.token] ? ' · ' + esc(SR_TOKEN_WORD[r.token]) : '') + ' ' + srInfoHtml() + '</p>';
+        (r.token && SR_TOKEN_WORD[r.token] ? ' · ' + esc(SR_TOKEN_WORD[r.token]) : '') + ' ' + srInfoHtml(r.stateName) + '</p>';
     } else if (n) {
       html += '<p class="pdx-sr-line pdx-sr-thin" data-sr-thin="1">State record: ' + n + ' topic' + (n === 1 ? '' : 's') +
-        ' tested, need ' + r.minItems + ' for an overall score. ' + srInfoHtml() + '</p>';
+        ' tested, need ' + r.minItems + ' for an overall score. ' + srInfoHtml(r.stateName) + '</p>';
     } else {
-      html += '<p class="pdx-sr-line pdx-sr-thin" data-sr-thin="1">State record: not enough stated positions yet to score. ' + srInfoHtml() + '</p>';
+      html += '<p class="pdx-sr-line pdx-sr-thin" data-sr-thin="1">State record: not enough stated positions yet to score. ' + srInfoHtml(r.stateName) + '</p>';
     }
     if (n) html += '<ul class="pdx-sr-topics">' + r.tested.map(srTopicLine).join('') + '</ul>';
     var cv = rec.votes.length;
