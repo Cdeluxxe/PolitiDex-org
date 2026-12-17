@@ -15,8 +15,10 @@
 //   2. EVERY RECORD IS IN THE STORE: one card per record, under the store's
 //      roster id (massie, sanders, james_talarico), with the record's key and
 //      value, marked a campaign claim and naming its record in `groundTruth`;
-//      its `sources` are the record's sources (link, excerpt, date, type,
-//      weight), in order, and its `source` link is one of them. The Talarico
+//      its `sources` begin with the record's sources (link, excerpt, date, type,
+//      weight), in order, and its `source` link is one of them; newer verified
+//      sources may be appended after that locked baseline, each with the same
+//      fields (type, label, date, link, excerpt, weight). The Talarico
 //      cost-of-living record is the earlier flagstone card, unchanged.
 //   3. THE READERS SEE IT: the stance map, the one stance store reader
 //      (statedStance), the coverage chip and the issue drawer all read the
@@ -166,10 +168,27 @@ for (const { file, r } of records) {
   ok(/^Campaign claim, not a vote — /.test(c.detail || ""), `${id}: no campaign-claim line`);
   ok(!("evidence" in c), `${id}: carries an evidence field`);
   ok(typeof c.text === "string" && c.text.length > 20 && c.text.length <= 240, `${id}: text missing or too long`);
-  eq(c.sources.length, r.sources.length, `${id}: source count`);
+  // The locked baseline is the prefix: every record source stays intact, in
+  // order. Newer verified sources may be appended after it (Dec 17, 2026),
+  // and each appended source must follow the same source schema.
+  ok(c.sources.length >= r.sources.length, `${id}: source count — expected at least ${r.sources.length}, got ${c.sources.length}`);
   r.sources.forEach((s, i) => {
     const m = c.sources[i] || {};
     for (const k of ["type", "date", "link", "excerpt", "weight"]) eq(m[k], s[k], `${id}: source ${i} ${k}`);
+  });
+  const baseLinks = new Set(links);
+  c.sources.slice(r.sources.length).forEach((m, j) => {
+    const i = r.sources.length + j;
+    const at = `${id}: appended source ${i}`;
+    ok(m && typeof m === "object", `${at}: not an object`);
+    if (!m || typeof m !== "object") return;
+    for (const k of ["type", "label", "excerpt"]) ok(typeof m[k] === "string" && m[k].trim().length > 0, `${at}: missing ${k}`);
+    ok(m.date === null || (typeof m.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(m.date)), `${at}: date must be YYYY-MM-DD or null`);
+    ok(typeof m.link === "string" && /^https:\/\//.test(m.link), `${at}: link is not https`);
+    ok(["strong", "weak", "mention"].includes(m.weight), `${at}: weight must be strong, weak or mention`);
+    ok(!baseLinks.has(m.link), `${at}: repeats a locked baseline source`);
+    const sameKeys = Object.keys(m).sort().join(",") === "date,excerpt,label,link,type,weight";
+    ok(sameKeys, `${at}: fields differ from the source schema (${Object.keys(m).sort().join(",")})`);
   });
 }
 
