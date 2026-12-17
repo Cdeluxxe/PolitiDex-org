@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 249,
+  "count": 251,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -34,6 +34,7 @@
     "civil_asset_forfeiture",
     "civil_service_control",
     "climate_action",
+    "congress_accountability",
     "congress_oversight",
     "congress_pay",
     "contraception_access",
@@ -181,6 +182,7 @@
     "police_reform",
     "postal_service",
     "power_of_purse",
+    "prior_auth_reform",
     "privacy_rights",
     "private_prisons",
     "pro_choice",
@@ -587,6 +589,18 @@
       "conservation",
       "paris agreement",
       "electric vehicle"
+    ],
+    "congress_accountability": [
+      "congressional accountability",
+      "congress accountability",
+      "house rules",
+      "rules of the house",
+      "house employees",
+      "congressional staff",
+      "staff background checks",
+      "background checks for staff",
+      "foreign ties disclosure",
+      "payments from foreign governments"
     ],
     "congress_oversight": [
       "congressional oversight",
@@ -2247,6 +2261,19 @@
       "antideficiency",
       "separation of powers",
       "gao"
+    ],
+    "prior_auth_reform": [
+      "prior authorization",
+      "prior authorizations",
+      "prior auth",
+      "preauthorization",
+      "pre-authorization",
+      "electronic prior authorization",
+      "automated denials",
+      "ai denials",
+      "claim denials",
+      "medicare advantage prior authorization",
+      "step therapy"
     ],
     "privacy_rights": [
       "privacy",

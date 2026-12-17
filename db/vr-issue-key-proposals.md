@@ -531,3 +531,19 @@ eight are standalone. No key was refused.
 - **Family:** Climate, Energy & Land.
 - **Bills:** none mapped in this change. Candidates for a later mapping pass: H.J.Res. 210 and H.J.Res. 213 (in open PR #1656), H.J.Res. 89 (Omnibus Low NOx rule), H.Amdt. 207 and H.R. 7567 (farm-equipment exemption from Clean Air Act engine standards), Utah 2025GS H.B. 420 (halogen emissions).
 - **Not done here:** no migration. The key is not yet in dd_issue_keys, so district threads, polls, voice posts and letters on this topic would be refused by the database until a later migration adds it.
+
+## Congressional Accountability key (1 key)
+
+- **Standalone, no parent:** congress_accountability. Added at the owner's request (Dec 16, 2026, PD-339). No existing key covers how Congress polices its own staff and offices: congress_pay is member pay only, gov_transparency is disclosure and ethics law aimed at officials generally, and congress_oversight is Congress checking the executive.
+- **Direction note:** 'support' = add, keep or tighten checks, disclosure or rules that apply to Congress, its members or its staff. 'oppose' = drop, loosen or block them.
+- **Family:** Checks, Balances & Government Reform.
+- **Bills:** H.Res. 1696 (House staff background checks and foreign-ties disclosure; failed under suspension 220-202, Dec 15, 2026, roll 362), in migration 20270101001038.
+- **Database:** the key goes into dd_issue_keys in the same migration, so district threads, polls, voice posts and letters on this topic are accepted.
+
+## Prior Authorization Reform key (1 key)
+
+- **Standalone, no parent:** prior_auth_reform. Added at the owner's request (Dec 16, 2026, PD-339). No existing key covers prior authorization: medicare is the program itself, healthcare_costs and healthcare_market are prices and coverage, and ai_regulation is AI rules in general.
+- **Direction note:** 'support' = add, keep or tighten rules on how plans use prior authorization (faster decisions, public reporting, clinician review of denials). 'oppose' = repeal, loosen or block those rules.
+- **Family:** Healthcare Costs & Access.
+- **Bills:** H.R. 2290 Division A, Sec. 222 (prior authorization requirements for Medicare Advantage plans), carried by H.Res. 1697 (agreed 358-6, Dec 14, 2026, roll 356), in migration 20270101001038.
+- **Database:** the key goes into dd_issue_keys in the same migration, so district threads, polls, voice posts and letters on this topic are accepted.
