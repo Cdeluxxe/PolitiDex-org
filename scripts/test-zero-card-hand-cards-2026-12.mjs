@@ -83,6 +83,9 @@ if (base) {
   // Zero-stance backfill Batch 1 (Dec 17, 2026) adds first cards for these eight House members on purpose.
   const ZSB1 = ["barry_loudermilk", "john_moolenaar", "jeff_hurd", "mark_amodei", "greg_stanton", "juan_ciscomani", "brittany_pettersen", "austin_scott"];
   for (const k of ZSB1) mine.add(k);
+  // Zero-stance backfill Batch 2 (Dec 17, 2026) adds first cards for these eight House members on purpose.
+  const ZSB2 = ["nicholas_begich", "barry_moore", "shomari_figures", "mike_rogers_al", "robert_aderholt", "dale_strong", "terri_sewell", "david_schweikert"];
+  for (const k of ZSB2) mine.add(k);
   const baseKeys = Object.keys(B);
   ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
   ok(Object.keys(S).filter((k) => !(k in B)).every((k) => mine.has(k)), "the only new people are the four named here");
