@@ -91,9 +91,9 @@ for (const b of BILLS) {
   eq(seed.length, 1, `${b.n} has one seed entry`);
   const gt = seed[0] && seed[0].issues.find((i) => i.issueKey === "gov_transparency");
   const extra = seed[0] ? seed[0].issues.filter((i) => i.issueKey !== "gov_transparency") : [];
-  ok(seed[0] && seed[0].chamber === b.ch && gt && gt.isPrimary === false && gt.weight === Number(issues[0] && issues[0][2]),
+  ok(seed[0] && seed[0].chamber === b.ch && gt && !("isPrimary" in gt) && !("weight" in gt) && issues[0],
     `${b.n}'s seed still has the Act II migration's gov_transparency row`);
-  ok(extra.every((i) => i.issueKey === "epstein_files_transparency" && i.isPrimary === false),
+  ok(extra.every((i) => i.issueKey === "epstein_files_transparency" && !("isPrimary" in i) && !("weight" in i)),
     `${b.n}'s only extra seed row, if any, is a non-primary epstein_files_transparency row`);
   const d = DOCS[`119|${b.n}`];
   const gtPage = (d.m || []).find((x) => x.k === "gov_transparency");
@@ -286,8 +286,8 @@ section("5 · H.R. 4405 is unchanged");
     eq(pick(SEED), pick(JSON.parse(headSeed).measures), "H.R. 4405's seed entry, aside from a later epstein_files_transparency row");
     const now4405 = SEED.find((m) => m.number === "H.R. 4405" && m.congress === 119);
     const gt4405 = now4405 && now4405.issues.find((i) => i.issueKey === "gov_transparency");
-    ok(gt4405 && gt4405.isPrimary === true && gt4405.supportMeaning === "yea_supports",
-      "H.R. 4405's gov_transparency row stays primary");
+    ok(gt4405 && !("isPrimary" in gt4405) && !("weight" in gt4405) && gt4405.supportMeaning === "yea_supports",
+      "H.R. 4405's gov_transparency row is still yea_supports, with no weight or isPrimary");
     const stripDoc = (d) => JSON.stringify({ ...d, m: (d.m || []).filter((x) => x.k !== "epstein_files_transparency") });
     eq(stripDoc(DOCS["119|H.R. 4405"]), stripDoc(JSON.parse(headDocs).docs["119|H.R. 4405"]), "H.R. 4405's bill page, aside from the Epstein Files Transparency mapping");
     const lines = (src) => (src.match(/'H\.R\. 4405\|119\|[a-z_]+':\s*(?:\{[\s\S]*?\n    \}|\n?\s*'[^']*')/g) || []).filter((x) => !x.includes("epstein_files_transparency")).join("\n");

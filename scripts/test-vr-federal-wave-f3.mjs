@@ -268,8 +268,8 @@ for (const want of ROWS) {
   const live = ((J("db/vr-issue-seed.json").measures || []).find((m) => m.number === want.number) || { issues: [] })
     .issues.find((x) => x.issueKey === want.key);
   if (ok(!!live, `${at} is not in db/vr-issue-seed.json, which is the file the generator actually reads`)) {
-    eq(live.weight, want.weight, `${at} issue-seed weight disagrees with the decision seed`);
-    eq(live.isPrimary, want.primary, `${at} issue-seed is_primary disagrees with the decision seed`);
+    ok(!("weight" in live), `${at} issue-seed carries a weight`);
+    ok(!("isPrimary" in live), `${at} issue-seed carries isPrimary`);
     eq(live.supportMeaning, want.meaning, `${at} issue-seed polarity disagrees with the decision seed`);
   }
 }

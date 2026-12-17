@@ -445,8 +445,10 @@ const swNote = swWaveNote();
     eq(s9.shortTitle, m.shortTitle, `${m.number}: the curated seed's short title is not the record's`);
     eq(s9.issues.length, m.issues.length, `${m.number}: the two copies carry a different number of issue rows`);
     for (let k = 0; k < m.issues.length; k++) {
-      for (const f of ["issueKey", "weight", "isPrimary", "supportMeaning", "rationale"])
+      for (const f of ["issueKey", "supportMeaning", "rationale"])
         eq(s9.issues[k][f], m.issues[k][f], `${m.number}: the curated seed's ${f} is not the record's`);
+      for (const f of ["weight", "isPrimary"])
+        ok(!(f in s9.issues[k]), `${m.number}: the curated seed carries ${f}`);
     }
     ok(/Federal wave F9/.test(String(s9._comment)), `${m.number}: the curated seed entry does not name this wave`);
     ok(String(s9._comment).includes(MIGRATION), `${m.number}: the curated seed entry does not cite the migration it mirrors`);

@@ -233,7 +233,7 @@ section("2 · the descriptions match the official texts");
   // H.R. 8800 still lands on strong_defense as its primary, so the China card sits on the bill's own key.
   const seed = JSON.parse(R("db/vr-issue-seed.json"));
   const m = (function find(o) { if (!o || typeof o !== "object") return null; if (o.number === "H.R. 8800" && Array.isArray(o.issues)) return o; for (const v of Object.values(o)) { const r = find(v); if (r) return r; } return null; })(seed);
-  ok(m && m.issues.some((i) => i.issueKey === KCN && i.isPrimary === true), "H.R. 8800 is not mapped to strong_defense as its primary");
+  ok(m && m.issues.some((i) => i.issueKey === KCN) && m.issues.every((i) => !("isPrimary" in i) && !("weight" in i)), "H.R. 8800 is not mapped to strong_defense, or a seed row carries a weight or isPrimary");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

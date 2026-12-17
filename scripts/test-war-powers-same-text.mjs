@@ -175,7 +175,7 @@ function mappingFault(sql, seed = SEED) {
   // The same weight and polarity as every counted sibling.
   for (const n of COUNTED) for (const i of seedOf(n, seed).issues) {
     const want = SHAPE[i.issueKey];
-    if (!want || want[0] !== i.weight || want[1] !== i.supportMeaning) out.push(`${n} ${i.issueKey}: the counted sibling reads ${i.weight} ${i.supportMeaning}`);
+    if (!want || "weight" in i || "isPrimary" in i || want[1] !== i.supportMeaning) out.push(`${n} ${i.issueKey}: the counted sibling reads ${"weight" in i || "isPrimary" in i ? "a weight or isPrimary" : ""} ${i.supportMeaning}`);
   }
   return out;
 }
@@ -212,7 +212,7 @@ section("2 · the mappings");
   const h = A.find((x) => x.sitting === "119" && x.number === HCR);
   ok(h && h.issues.has("war_powers"), "H.Con.Res. 89: its war_powers mapping is on file");
   eq(h && JSON.stringify([...h.issues].sort()), JSON.stringify([...KEYS].sort()), "H.Con.Res. 89: the same four topics");
-  for (const n of COUNTED) eq(seedOf(n).issues.filter((i) => i.isPrimary).map((i) => i.issueKey).join(","), "restraint", `${n}: its primary is still restraint`);
+  for (const n of COUNTED) ok(seedOf(n).issues.some((i) => i.issueKey === "restraint") && seedOf(n).issues.every((i) => !("isPrimary" in i) && !("weight" in i)), `${n}: restraint is still on file, and no seed row carries a weight or isPrimary`);
   // The family is the F7 census, and the counted four are the ones F7 mapped.
   const f7 = JSON.parse(R("db/vr-federal-mapping-seed-f7.json"));
   const census = [];
