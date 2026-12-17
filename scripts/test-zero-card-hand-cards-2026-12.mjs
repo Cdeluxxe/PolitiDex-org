@@ -80,6 +80,9 @@ if (base) {
   // PD-339 rep stance batch (Dec 16, 2026) adds or extends cards for these people on purpose; every other person is still compared.
   const PD339 = ["russ_fulcher", "troy_downing", "eli_crane", "rand_paul", "kennedy", "gary_palmer", "capito", "thune", "daines", "kat_cammack", "gregory_murphy", "susie_lee", "lujan", "ronny_jackson"];
   for (const k of PD339) mine.add(k);
+  // Zero-stance backfill Batch 1 (Dec 17, 2026) adds first cards for these eight House members on purpose.
+  const ZSB1 = ["barry_loudermilk", "john_moolenaar", "jeff_hurd", "mark_amodei", "greg_stanton", "juan_ciscomani", "brittany_pettersen", "austin_scott"];
+  for (const k of ZSB1) mine.add(k);
   const baseKeys = Object.keys(B);
   ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
   ok(Object.keys(S).filter((k) => !(k in B)).every((k) => mine.has(k)), "the only new people are the four named here");
