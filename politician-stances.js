@@ -1324,7 +1324,7 @@
         detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-12.",
         source:{label:"x.com — social media post, 2026-12-12", url:"https://x.com/RepSusieLee/status/2131948690218889618"},
         sources:[
-          { type:"social media post (own X account, @RepSusieLee)", label:"x.com — social media post, 2026-12-12", date:"2026-12-12", link:"https://x.com/RepSusieLee/status/2131948690218889618", excerpt:"Since Republicans took away the ACA Tax Credit, over 5 million Americans have dropped their health insurance through the ACA Marketplace. I’m fighting to restore these tax credits so working people can afford the health care they need." },
+          { type:"social media post (own X account, @RepSusieLee)", label:"x.com — social media post, 2026-12-12", date:"2026-12-12", link:"https://x.com/RepSusieLee/status/2131948690218889618", excerpt:"I’m fighting to restore these tax credits so working people can afford the health care they need." },
         ] },
     ],
     marty_odonnell: [ // Marty O'Donnell — U.S. House — 2026 Republican Nominee (Nevada 3rd District)
