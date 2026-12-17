@@ -237,6 +237,8 @@ const ACTIVE = [
   // The Utah executive lane. Wave E1 covered 2024GS and 2025GS; the sessions
   // before that, and any later one, are a wave each, so it has waves left.
   "vr-utah-exec-ingest.mjs",
+  // Close-vote mappings (Dec 2026, migration 20270101001040), modeled on Senate batch 1.
+  "gen-close-vote-mappings-migration.mjs",
   // The skeleton every future wave starts from, whatever the jurisdiction.
   "vr-mapping-draft.mjs",
 ];

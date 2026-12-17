@@ -422,6 +422,18 @@
       out: 'Programmes and credits aimed at greenhouse gases and clean energy (Climate Action & Clean Energy), zero-emission vehicle sales rules (Electric-Vehicle Rules & Credits), a data centre’s own pollution guardrails, lakebed dust as part of saving the Great Salt Lake, and how long a permit review takes.',
       pole: 'Advanced = the vote set, kept or tightened limits on air pollution, or funded steps that cut it. Against = it repealed, cancelled, weakened or exempted sources from those limits.',
     },
+    // Congressional Accountability key (Dec 16, 2026, PD-339), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    congress_accountability: {
+      inn: 'Rules on how Congress holds its own members, staff and offices to account: criminal background checks for congressional staff, disclosure of staff ties to and payments from foreign governments, and House or Senate rules that apply checks and standards to Congress itself.',
+      out: 'Member pay (Congressional Pay), member stock trading and wider ethics and disclosure law (Transparency & Anti-Corruption), and Congress checking the executive branch.',
+      pole: 'Advanced = the vote added, kept or tightened checks, disclosure or rules that apply to Congress, its members or its staff. Against = it dropped, loosened or blocked them.',
+    },
+    // Prior Authorization Reform key (Dec 16, 2026, PD-339), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    prior_auth_reform: {
+      inn: 'Rules on how health plans, including Medicare Advantage, Medicaid managed care and private insurers, require approval before they cover care: electronic request systems, decision deadlines, public reporting of approval and denial rates, and limits on denials made by software or artificial intelligence without a clinician\'s review.',
+      out: 'Premium tax credits (ACA Premium Tax Credits), the size and benefits of Medicare (Protect Medicare), drug prices, price posting (Health Care Price Transparency) and general rules for artificial intelligence.',
+      pole: 'Advanced = the vote added, kept or tightened rules on how plans use prior authorization. Against = it repealed, loosened or blocked them.',
+    },
   };
 
   // The three data-center keys and the three tariff keys were argued out as
@@ -661,6 +673,8 @@
     health_price_transparency: "Whether to make hospitals, labs and health plans publish their real prices and give patients clear bills.",
     grid_reliability: "Whether to add federal rules meant to keep enough steady power on the grid to prevent blackouts.",
     air_quality: "Whether to limit air pollution, such as soot, smog and engine emissions, so the air is clean and safe to breathe.",
+    congress_accountability: "Whether Congress, its members and its staff should face background checks, disclosure and other rules that hold them to account.",
+    prior_auth_reform: "Whether to set rules on how health plans use prior authorization, such as decision deadlines, public reporting and limits on automated denials.",
     bail_reform: "Whether to end or limit cash bail so release depends on risk, not money.",
     civil_asset_forfeiture: "Whether to end or restrict police taking property without a criminal conviction.",
     private_prisons: "Whether to end federal contracts with private prisons and detention centers.",

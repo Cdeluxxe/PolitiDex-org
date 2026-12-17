@@ -30,7 +30,7 @@
 // only — nothing here writes a residency row, so nothing here can verify
 // anybody), voice_membership (read only — the daily cap; nothing here writes
 // it), dd_issue_keys (read only). No vr_*, pol_*, finance or stance table.
-// No update and no delete.
+// No update. A delete exists only for a person's own post (action "delete").
 
 import type { Config } from "@netlify/functions";
 import { and, count, desc, eq, gte, sql, inArray, isNotNull, isNull } from "drizzle-orm";
@@ -125,6 +125,16 @@ const deps = {
       .from(voiceTakes)
       .where(eq(voiceTakes.id, id));
     return row || null;
+  },
+
+  // Deletes one post only if it is on this seat AND written by this author hash.
+  // Returns how many rows went (0 or 1). Likes cascade.
+  async deleteOwnPost(v: { id: number; seatKey: string; authorHash: string }) {
+    const rows = await db
+      .delete(voiceTakes)
+      .where(and(eq(voiceTakes.id, v.id), eq(voiceTakes.seatKey, v.seatKey), eq(voiceTakes.authorHash, v.authorHash)))
+      .returning({ id: voiceTakes.id });
+    return rows.length;
   },
 
   // ON CONFLICT DO NOTHING against the (take, liker) unique index: a second like

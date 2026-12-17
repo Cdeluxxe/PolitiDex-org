@@ -49,6 +49,8 @@ const deps = {
   config() {
     return {
       apiKey: process.env.DIDIT_API_KEY || "",
+      // Seals vendor_data so the vendor never sees the account id. Same secret the webhook opens it with.
+      vendorSecret: process.env.DIDIT_WEBHOOK_SECRET || "",
       workflowId: process.env.DIDIT_WORKFLOW_ID || "",
       // Optional: the ID-only workflow for the all-America board (/usa). Unset
       // means /usa uses DIDIT_WORKFLOW_ID too. District boards never use it.

@@ -16901,6 +16901,9 @@
     if (/^on motion to commit\b/i.test(act)) return { word: 'Commit', group: 'result', known: true };
     if (at === 'passage') return { word: 'Passage', group: 'result', known: true };
     if (at === 'concurrence') return { word: 'Concurrence', group: 'result', known: true };
+    // Cloture is procedural (Dec 17, 2026) and scores like any motion; the label
+    // still names it, since "Cloture" tells a reader more than "Procedural".
+    if (at === 'cloture') return { word: 'Cloture', group: 'result', known: true };
     if (it.isProcedural === true) return { word: 'Procedural', group: 'result', known: true };
     return { word: act, group: 'result', known: false };
   }
@@ -18772,6 +18775,19 @@
       "Would bar funds used to block the moving, processing or sale of lawfully grown hemp; the House passed it 213-210.",
     'H.R. 8646|119|religious_liberty':
       "Would bar federal penalties on people who act on a belief that marriage is one man and one woman; the House passed it 213-210.",
+    // PD-339 rep stance batch: scripts/pd339-bills.json, migration 20270101001039.
+    'H.R. 2290|119|health_mental':
+      "Would let states keep covering community mobile crisis teams in Medicaid; the House agreed to it 358-6.",
+    'H.R. 2290|119|prior_auth_reform':
+      "Would set electronic prior authorization and reporting rules for Medicare Advantage plans; the House agreed to it 358-6.",
+    'H.R. 11373|119|retirement_savings':
+      "Would make technical corrections to the SECURE 2.0 retirement savings law; the House passed it 355-9.",
+    'H.R. 11373|119|gov_waste':
+      "Would set up a task force to recover pandemic unemployment fraud money held in banks; the House passed it 355-9.",
+    'H.Res. 1696|119|congress_accountability':
+      "Would require background checks and foreign-ties reports for House staff; it failed 220-202, short of two-thirds.",
+    'H.R. 7934|119|gov_transparency':
+      "Would make agencies post big settlement agreements in a public database; it passed both chambers without a roll call.",
     'S. 4013|119|gun_rights':
       "Would bar states from penalizing or limiting public carry of guns by citizens who may legally own one; in committee, no vote yet.",
     'H.R. 645|119|gun_rights':
@@ -21646,6 +21662,31 @@
       'Would make SBA staff certify in writing they have no loan conflict of interest, and step aside if one arises; the House passed it 415-0.',
     'H.R. 8823|119|gov_waste':
       'Would let the Labor Department stop federal workers’ comp payments to medical providers convicted of fraud; the House passed it 396-0.',
+    // Close-vote mappings (Dec 2026): scripts/close-vote-mappings.json, migration 20270101001040.
+    'H.R. 2913|119|ukraine_aid':
+      "Would authorize lend-lease, loans and military financing for Ukraine and extend its security assistance; the House passed it 226 to 195.",
+    'H.R. 2913|119|ukraine_policy':
+      "Would authorize support for Ukraine and sanctions on Russia; the House passed it 226 to 195.",
+    'S.J.Res. 199|119|child_care':
+      "Would cancel the HHS rule that removed the 7 percent cap on family child care co-payments; the Senate rejected taking it up 47 to 52.",
+    'S.J.Res. 209|119|gov_regulation':
+      "Would cancel EPA's approval of California's wider at-berth ship emissions rule, the same rule the House resolution cancels.",
+    'S.J.Res. 209|119|states_federal_power':
+      "Would take away California's approval to enforce its own at-berth ship emissions rule, as the House resolution does.",
+    'S.J.Res. 210|119|gov_regulation':
+      "Would cancel EPA's approval of California's harbor craft emissions rule, the same rule the House resolution cancels.",
+    'S.J.Res. 210|119|states_federal_power':
+      "Would take away California's approval to enforce its own harbor craft emissions rule, as the House resolution does.",
+    'S. 4784|119|strong_defense':
+      "Would authorize FY2027 military activities, military construction, defense energy programs and troop strength levels.",
+    'S.J.Res. 198|119|medicare':
+      "Would cancel the Medicare WISeR model, which requires prior authorization for selected services; the Senate rejected taking it up 46 to 50.",
+    'S.J.Res. 197|119|aca_subsidies':
+      "Would cancel the 2027 ACA marketplace rule that carries out limits on premium tax credits; the Senate rejected taking it up 48 to 51.",
+    'Blanche — AG|119|tough_on_crime':
+      "Confirmed Blanche as Attorney General, to lead the U.S. Department of Justice; confirmed 50 to 49.",
+    'Clayton — DNI|119|foreign_balance':
+      "Confirmed Clayton as Director of National Intelligence, to lead the intelligence community; confirmed 51 to 47.",
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is

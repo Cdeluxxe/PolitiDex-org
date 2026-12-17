@@ -242,6 +242,10 @@ export async function handleMembership(req, deps) {
   const origin = String(deps.origin(req) || "").replace(/\/+$/, "");
   const params = {
     mode: "subscription",
+    // A promotion code box at checkout, and no card asked when the total is $0
+    // (a 100%-off code), so complimentary Membership needs no payment method.
+    allow_promotion_codes: "true",
+    payment_method_collection: "if_required",
     "line_items[0][price]": cfg.priceId,
     "line_items[0][quantity]": "1",
     success_url: `${origin}/me?membership=returned`,
