@@ -41,7 +41,7 @@ const BOARD_TOTAL = HAND_SEATS.length + PLAN_BOARDS.length;
 const FEDERAL_TOTAL = PLAN_BOARDS.filter((b) => b.federal).length;
 import { COMPOSER_SEATS, LOCKED_LINE, handle as handleVoice, seatHash } from "../netlify/lib/district-board-voice-core.mjs";
 import { handle as handlePoll } from "../netlify/lib/district-board-poll-core.mjs";
-import { handleStart, handleWebhook, sign, canonicalJson } from "../netlify/lib/residency-vendor-core.mjs";
+import { handleStart, handleWebhook, sign, canonicalJson, openVendorData } from "../netlify/lib/residency-vendor-core.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
@@ -255,7 +255,7 @@ async function checkOn(alias) {
   const calls = [];
   const res = await handleStart(req("/api/residency-verify", { seat: alias }, UID), {
     verifyUser: async () => ({ uid: UID, isAnonymous: false }),
-    config: () => ({ apiKey: "test-key", workflowId: "test-workflow" }),
+    config: () => ({ apiKey: "test-key", workflowId: "test-workflow", vendorSecret: SECRET }),
     // A member starts the check free, counted toward the 10 a member gets.
     findMembership: async () => ({ status: "active", currentPeriodEnd: null }),
     findMemberStarts: async () => 0,
@@ -266,7 +266,8 @@ async function checkOn(alias) {
   });
   eq(res.status, 200, `${alias}: the start is 200`);
   const vd = calls.length ? JSON.parse(calls[0]).vendor_data : "";
-  const own = vd ? JSON.parse(vd).seat : "";
+  // vendor_data is sealed (#1673): open it with the test secret to read the seat.
+  const own = vd ? JSON.parse(openVendorData(vd, SECRET)).seat : "";
   await handleWebhook(decisionWith(vd), {
     config: () => ({ webhookSecret: SECRET }),
     now: () => NOW,

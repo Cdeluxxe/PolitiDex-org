@@ -272,6 +272,36 @@ export function seatsFromGeographies(geos) {
 // alias, a neighbour district or a padded key is not "the seat they started
 // from". `seats` keeps only exact canonical composer keys and always starts
 // with `seat`; a session from before the list existed covers its seat alone.
+// ── NO STABLE USER ID GOES TO THE VENDOR (approved Dec 15, 2026) ─────────────
+// vendor_data used to carry the account's Firebase uid, which is the same on
+// every check, so the vendor could link a person's checks to each other and to
+// that account. It now carries a sealed copy instead: AES-256-GCM under a key
+// derived from the webhook secret, with a fresh random IV each start, so the
+// same person gets a different value every time. Only our webhook can open it.
+// The webhook still reads the old plain {"uid","seat"} form, so a check started
+// before this change and finished after it still completes.
+const VD_PREFIX = "pdx1.";
+function vdKey(secret) {
+  return crypto.createHash("sha256").update("politidex-vendor-data:" + String(secret), "utf8").digest();
+}
+export function sealVendorData(plain, secret) {
+  if (!secret) return null;
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv("aes-256-gcm", vdKey(secret), iv);
+  const ct = Buffer.concat([c.update(String(plain), "utf8"), c.final()]);
+  return VD_PREFIX + Buffer.concat([iv, c.getAuthTag(), ct]).toString("base64url");
+}
+export function openVendorData(sealed, secret) {
+  if (!secret || typeof sealed !== "string" || !sealed.startsWith(VD_PREFIX)) return null;
+  try {
+    const buf = Buffer.from(sealed.slice(VD_PREFIX.length), "base64url");
+    if (buf.length < 12 + 16 + 1) return null;
+    const d = crypto.createDecipheriv("aes-256-gcm", vdKey(secret), buf.subarray(0, 12));
+    d.setAuthTag(buf.subarray(12, 28));
+    return Buffer.concat([d.update(buf.subarray(28)), d.final()]).toString("utf8");
+  } catch { return null; }
+}
+
 export function parseVendorData(raw) {
   if (typeof raw !== "string" || raw.length > 2000) return null;
   let v;
@@ -399,7 +429,7 @@ export async function handleStart(req, deps) {
   }
 
   const cfg = (await deps.config()) || {};
-  if (!cfg.apiKey || !cfg.workflowId) {
+  if (!cfg.apiKey || !cfg.workflowId || !cfg.vendorSecret) {
     return json({ error: COPY.unavailable, code: "vendor_unavailable" }, 503);
   }
 
@@ -411,7 +441,7 @@ export async function handleStart(req, deps) {
 
   const body = JSON.stringify({
     workflow_id: String(workflowFor(seatKey, cfg)),
-    vendor_data: vendorData(user.uid, seatKey),
+    vendor_data: sealVendorData(vendorData(user.uid, seatKey), cfg.vendorSecret),
     callback: deps.callbackUrl(req, seatAlias(seatKey)),
   });
   let res;
@@ -517,7 +547,12 @@ export async function handleWebhook(req, deps) {
   // nothing is written. In-progress and other session events land here too.
   // A national session (/usa) is judged on a U.S.-issued ID alone; every other
   // session on the district rule, unchanged.
-  const who = parseVendorData(vendorDataOf(payload));
+  const rawVendorData = vendorDataOf(payload);
+  const who = parseVendorData(
+    typeof rawVendorData === "string" && rawVendorData.startsWith(VD_PREFIX)
+      ? openVendorData(rawVendorData, cfg.webhookSecret)
+      : rawVendorData
+  );
   const passed = who && who.seat === NATIONAL_SEAT ? nationalDecisionPassed(payload) : decisionPassed(payload);
   if (!passed) return json({ ok: true, written: false, reason: "not_passed" });
 

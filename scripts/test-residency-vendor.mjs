@@ -32,6 +32,8 @@ import {
   sign,
   canonicalJson,
   parseVendorData,
+  openVendorData,
+  sealVendorData,
   decisionPassed,
   seatsFromGeographies,
 } from "../netlify/lib/residency-vendor-core.mjs";
@@ -339,7 +341,7 @@ function verifyUser(req) {
 const MEMBER = { status: "active", currentPeriodEnd: null };
 // WHO PAYS: a member's start is counted against MEMBER_VERIFY_STARTS
 // (memberStarts); anybody else spends a paid start (credit).
-function startDeps({ rows = [], cfg = { apiKey: KEY, workflowId: WORKFLOW, verifyCheckout: true }, vendor, membership = MEMBER,
+function startDeps({ rows = [], cfg = { apiKey: KEY, workflowId: WORKFLOW, verifyCheckout: true, vendorSecret: SECRET }, vendor, membership = MEMBER,
                      credit = 0, memberStarts = 0 } = {}) {
   const calls = [];
   const store = residencyStore(rows);
@@ -383,7 +385,7 @@ for (const [alias, seat] of [["ut-sd-6", "ut-statesenate-6"], ["ut-hd-29", "ut-s
   eq(res.status, 200, `${alias}: a signed-in start is 200`);
   eq(t.calls.length, 1, `${alias}: one session created`);
   const sent = t.calls.length ? JSON.parse(t.calls[0].body) : {};
-  eq(sent.vendor_data, JSON.stringify({ uid: UID, seat }), `${alias}: vendor_data names this seat and the statewide seats`);
+  eq(openVendorData(sent.vendor_data, SECRET), JSON.stringify({ uid: UID, seat }), `${alias}: vendor_data names this seat and the statewide seats`);
   ok(String(sent.callback || "").endsWith(`/district/${alias}?residency=returned`), `${alias}: returns to its own board`);
 }
 for (const [alias, seat] of Object.entries(CLUSTER)) {
@@ -396,7 +398,7 @@ for (const [alias, seat] of Object.entries(CLUSTER)) {
   eq(t.calls[0].url, "https://verification.didit.me/v3/session/", `${alias}: …at Didit's session endpoint`);
   const sent = JSON.parse(t.calls[0].body);
   eq(sent.workflow_id, WORKFLOW, `${alias}: on the configured workflow`);
-  eq(sent.vendor_data, JSON.stringify({ uid: UID, seat }),
+  eq(openVendorData(sent.vendor_data, SECRET), JSON.stringify({ uid: UID, seat }),
      `${alias}: vendor_data is { uid, seat, seats } for THIS board (no resolved seats sent → this seat and the statewide seats)`);
   ok(sent.callback.endsWith(`/district/${alias}?residency=returned`), `${alias}: returns to the board it started from`);
   eq(t.calls[0].headers["x-api-key"], KEY, `${alias}: authenticated server-side`);
@@ -408,7 +410,7 @@ for (const [alias, seat] of Object.entries(CLUSTER)) {
     body: JSON.stringify({ seat, uid: "uid-mallory" }),
   }), t2.deps);
   eq(r2.status, 200, `${alias}: canonical ${seat} starts too`);
-  ok(JSON.parse(t2.calls[0].body).vendor_data.includes(UID) && !t2.calls[0].body.includes("mallory"),
+  ok(!t2.calls[0].body.includes(UID) && (openVendorData(JSON.parse(t2.calls[0].body).vendor_data, SECRET) || "").includes(UID) && !t2.calls[0].body.includes("mallory"),
      `${alias}: the uid is the token's, not the body's`);
 }
 for (const [who, token] of [["signed out", null], ["anonymous", "anon"]]) {
@@ -616,7 +618,7 @@ const NON_MEMBERS = [
       eq(d.url, "https://verify.didit.me/session/abc", `${who} on ${alias}: …the Didit URL is returned`);
       eq(d.seat, alias, `${who} on ${alias}: …for this board`);
       eq(t.calls.length, 1, `${who} on ${alias}: one vendor session`);
-      eq(JSON.parse(t.calls[0].body).vendor_data, JSON.stringify({ uid: UID, seat }),
+      eq(openVendorData(JSON.parse(t.calls[0].body).vendor_data, SECRET), JSON.stringify({ uid: UID, seat }),
          `${who} on ${alias}: the session is bound to ${seat}`);
       eq(t.pay.credit, 2, `${who} on ${alias}: one paid start spent`);
       eq(t.pay.memberStarts, 0, `${who} on ${alias}: …and no member start counted`);
@@ -637,7 +639,7 @@ const NON_MEMBERS = [
   }
   // NO ONE-TIME PRICE CONFIGURED: a plain "not available", never a free start.
   {
-    const t = startDeps({ membership: null, cfg: { apiKey: KEY, workflowId: WORKFLOW, verifyCheckout: false } });
+    const t = startDeps({ membership: null, cfg: { apiKey: KEY, workflowId: WORKFLOW, verifyCheckout: false, vendorSecret: SECRET } });
     const res = await handleStart(start("ut-sd-3", UID), t.deps);
     eq(res.status, 503, "no one-time price: 503");
     const d = await res.json();
@@ -645,7 +647,7 @@ const NON_MEMBERS = [
     ok(/isn't available right now/.test(d.error), "…says checkout isn't available right now");
     eq(t.calls.length, 0, "…no session");
     // A start already bought still works with checkout switched off.
-    const paid = startDeps({ membership: null, credit: 1, cfg: { apiKey: KEY, workflowId: WORKFLOW, verifyCheckout: false } });
+    const paid = startDeps({ membership: null, credit: 1, cfg: { apiKey: KEY, workflowId: WORKFLOW, verifyCheckout: false, vendorSecret: SECRET } });
     eq((await handleStart(start("ut-sd-3", UID), paid.deps)).status, 200, "a start bought earlier still works");
   }
   // SPENT ONLY WHEN DIDIT HANDS BACK A URL.
@@ -707,7 +709,7 @@ const NON_MEMBERS = [
   // DIDIT_WORKFLOW_ID_USA is for /usa only: every district and statewide board
   // still runs DIDIT_WORKFLOW_ID (ID + proof of address).
   for (const [alias] of Object.entries(CLUSTER).concat([["ut-gov"], ["ut-us-senate-lee"]])) {
-    const t = startDeps({ cfg: { apiKey: KEY, workflowId: WORKFLOW, workflowIdUsa: "usa-only-workflow", verifyCheckout: true } });
+    const t = startDeps({ cfg: { apiKey: KEY, workflowId: WORKFLOW, workflowIdUsa: "usa-only-workflow", verifyCheckout: true, vendorSecret: SECRET } });
     eq((await handleStart(start(alias, UID), t.deps)).status, 200, `${alias} with a /usa workflow set: 200`);
     eq(JSON.parse(t.calls[0].body).workflow_id, WORKFLOW, `${alias}: …still on DIDIT_WORKFLOW_ID`);
   }
@@ -758,7 +760,7 @@ const NON_MEMBERS = [
     const res = await handleStart(start(alias, UID), t.deps);
     eq(res.status, 200, `member on ${alias}: start is 200`);
     eq((await res.json()).seat, alias, `member on ${alias}: …for this board`);
-    eq(JSON.parse(t.calls[0].body).vendor_data, JSON.stringify({ uid: UID, seat }),
+    eq(openVendorData(JSON.parse(t.calls[0].body).vendor_data, SECRET), JSON.stringify({ uid: UID, seat }),
        `member on ${alias}: the session is bound to ${seat}`);
     eq(t.store.writes.length, 0, `member on ${alias}: starting writes nothing`);
   }
@@ -944,7 +946,7 @@ async function startThenDecide(alias, resolved, store, lives = resolved) {
   // one district per chamber; the browser's list names five seats.)
   const LIVES = ["ut-house-2", "ut-statesenate-7", "ut-statehouse-15"];
   const { vd, res } = await startThenDecide("ut-cd-2", RESOLVED_ALL, store, LIVES);
-  const sess = JSON.parse(vd);
+  const sess = JSON.parse(openVendorData(vd, SECRET));
   eq(sess.seat, "ut-house-2", "the session's own seat is UT-2");
   eq(Object.keys(sess).sort().join(","), "seat,uid", "…and the session binds no browser seat list");
   const out = await res.json();

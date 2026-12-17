@@ -17,6 +17,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   handleStart,
+  openVendorData,
   handleWebhook,
   sign,
   canonicalJson,
@@ -180,7 +181,7 @@ section("4 · the start reuses the same Didit session");
 function startDeps(s, user = USER) {
   return {
     verifyUser: async () => user,
-    config: () => ({ apiKey: "k", workflowId: "w", verifyCheckout: true }),
+    config: () => ({ apiKey: "k", workflowId: "w", verifyCheckout: true, vendorSecret: SECRET }),
     findResidency: s.find,
     findVendorVerified: s.findVendorVerified,
     // Not a member: one paid one-time start (residency-vendor-core.mjs WHO PAYS).
@@ -198,8 +199,8 @@ function startDeps(s, user = USER) {
   eq(r.data.url, "https://verify.didit.me/session/abc", "the vendor URL comes back");
   eq(s.sessions.length, 1, "one session created");
   eq(s.sessions[0].body.workflow_id, "w", "on the same configured workflow");
-  eq(JSON.parse(s.sessions[0].body.vendor_data).seat, "usa", "bound to usa only");
-  eq(JSON.parse(s.sessions[0].body.vendor_data).seats, undefined, "…and the browser's seat list is never bound");
+  eq(JSON.parse(openVendorData(s.sessions[0].body.vendor_data, SECRET)).seat, "usa", "bound to usa only");
+  eq(JSON.parse(openVendorData(s.sessions[0].body.vendor_data, SECRET)).seats, undefined, "…and the browser's seat list is never bound");
   eq(s.sessions[0].body.callback, "https://politidex.fyi/usa?residency=returned", "and returns to /usa");
   eq(s.credit, 0, "…spending the one paid start");
 }
@@ -232,7 +233,7 @@ function startDeps(s, user = USER) {
 section("4b · two workflows: /usa may run an ID-only one; districts always ID + address");
 {
   // DIDIT_WORKFLOW_ID_USA set: /usa runs it, every district board runs the main one.
-  const cfg = { apiKey: "k", workflowId: "w-district", workflowIdUsa: "w-usa", verifyCheckout: true };
+  const cfg = { apiKey: "k", workflowId: "w-district", workflowIdUsa: "w-usa", verifyCheckout: true, vendorSecret: SECRET };
   eq(workflowFor("usa", cfg), "w-usa", "/usa uses DIDIT_WORKFLOW_ID_USA when set");
   for (const k of ["ut-statesenate-3", "ut-house-2", "ut-gov", "ut-us-senate-lee"]) {
     eq(workflowFor(k, cfg), "w-district", `${k} always uses DIDIT_WORKFLOW_ID`);
@@ -245,11 +246,11 @@ section("4b · two workflows: /usa may run an ID-only one; districts always ID +
   const s1 = store();
   eq((await read(await handleStart(post({ seat: "usa" }), withUsa(s1)))).status, 200, "a /usa start with both set: 200");
   eq(s1.sessions[0].body.workflow_id, "w-usa", "…on the ID-only workflow");
-  eq(JSON.parse(s1.sessions[0].body.vendor_data).seat, "usa", "…bound to usa only");
+  eq(JSON.parse(openVendorData(s1.sessions[0].body.vendor_data, SECRET)).seat, "usa", "…bound to usa only");
   const s2 = store();
   eq((await read(await handleStart(post({ seat: "ut-sd-3", seats: ["ut-statesenate-3"] }), withUsa(s2)))).status, 200, "a district start with both set: 200");
   eq(s2.sessions[0].body.workflow_id, "w-district", "…on the ID + address workflow");
-  ok(JSON.parse(s2.sessions[0].body.vendor_data).seat !== "usa" && JSON.parse(s2.sessions[0].body.vendor_data).seats === undefined, "…and never bound to usa");
+  ok(JSON.parse(openVendorData(s2.sessions[0].body.vendor_data, SECRET)).seat !== "usa" && JSON.parse(openVendorData(s2.sessions[0].body.vendor_data, SECRET)).seats === undefined, "…and never bound to usa");
   // Only DIDIT_WORKFLOW_ID_USA set (no main workflow): still 503, nothing created.
   const s3 = store();
   const off = { ...startDeps(s3), config: () => ({ apiKey: "k", workflowId: "", workflowIdUsa: "w-usa", verifyCheckout: true }) };

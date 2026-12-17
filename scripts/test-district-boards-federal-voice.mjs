@@ -31,7 +31,7 @@ import { fileURLToPath } from "node:url";
 import { planBoards } from "./gen-district-boards.mjs";
 import { COMPOSER_SEATS, LOCKED_LINE, handle as voiceHandle, seatHash } from "../netlify/lib/district-board-voice-core.mjs";
 import { handle as pollHandle } from "../netlify/lib/district-board-poll-core.mjs";
-import { coveredSeats, handleStart, handleWebhook, parseVendorData, sign, vendorData } from "../netlify/lib/residency-vendor-core.mjs";
+import { coveredSeats, handleStart, handleWebhook, parseVendorData, sign, vendorData, openVendorData } from "../netlify/lib/residency-vendor-core.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
@@ -251,12 +251,12 @@ for (const b of [HOUSE[0], SENATE[0], FED.filter((x) => x.alias === "mo-cd-5")[0
   // Configured, the start names this board's own seat and returns to its own address.
   let sent = null;
   // A member (the fake's findMembership) starts free and is counted toward the 10.
-  const deps2 = { ...deps, config: async () => ({ apiKey: "k", workflowId: "w" }),
+  const deps2 = { ...deps, config: async () => ({ apiKey: "k", workflowId: "w", vendorSecret: "test-secret" }),
     findMemberStarts: async () => 0, spendMemberStart: async () => true,
     createSession: async (url, h, bodyStr) => { sent = JSON.parse(bodyStr); return { ok: true, data: { url: "https://verify.example/s" } }; } };
   const r2 = await handleStart(postTo("https://politidex.fyi/api/residency-verify", { seat: b.alias }, "u-start"), deps2);
   eq(r2.status, 200, `${b.alias}: a configured start returns the session`);
-  eq(JSON.parse(sent.vendor_data).seat, b.seat, `${b.alias}: the session's seat is this board's`);
+  eq(JSON.parse(openVendorData(sent.vendor_data, "test-secret")).seat, b.seat, `${b.alias}: the session's seat is this board's`);
   eq(sent.callback, `https://politidex.fyi/district/${b.alias}?residency=returned`, `${b.alias}: the callback is this board`);
   eq(s.written.length, 0, `${b.alias}: starting a check writes nothing`);
 }

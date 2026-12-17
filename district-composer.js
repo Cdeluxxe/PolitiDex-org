@@ -2846,8 +2846,11 @@
         (when(p.createdAt) ? '<span>' + esc(when(p.createdAt)) + '</span>' : '') +
         (p.mine === true ? '<span class="pdxdc-post-mine">' + esc(COPY.mine) + '</span>' : '') +
       '</p>' +
+
       '<p class="pdxdc-post-body">' + esc(p.body) + '</p>' +
-      '<p class="pdxdc-post-likes">' + likeHtml(p) + '</p>' +
+      '<p class="pdxdc-post-likes">' + likeHtml(p) +
+        (p.mine === true ? ' <button type="button" class="pdxdc-delete" data-pdxdc-delete="' + esc(String(p.id)) + '">' + esc(COPY.deletePost || 'Delete') + '</button>' : '') +
+      '</p>' +
     '</li>';
   }
 
@@ -3004,6 +3007,24 @@
     });
   }
 
+  // Delete your own post, after a confirm. The server deletes it only if it is yours.
+  function deletePost(id) {
+    if (!(id > 0)) return;
+    if (typeof window !== 'undefined' && typeof window.confirm === 'function' &&
+        !window.confirm('Delete this post? This cannot be undone.')) return;
+    call('POST', '', { seat: _seat, action: 'delete', postId: id }).then(function (res) {
+      if (res.ok && res.data && res.data.deleted === true) {
+        _posts = (_posts || []).filter(function (p) { return !p || p.id !== id; });
+        if (_g && _g.posts) _g.posts = _g.posts.filter(function (p) { return !p || p.id !== id; });
+        render();
+        if (typeof renderGeneral === 'function') renderGeneral();
+      } else {
+        _status = 'That post could not be deleted. Please try again.';
+        render();
+      }
+    });
+  }
+
   // One like. The count comes back from the server; nothing here adds one.
   function likePost(id) {
     if (!canLike() || !(id > 0)) return;
@@ -3040,6 +3061,8 @@
       document.addEventListener('click', function (ev) {
         var t = ev && ev.target;
         if (!t || !fn(t.closest)) return;
+        var dl = t.closest('[data-pdxdc-delete]');
+        if (dl) { ev.preventDefault(); deletePost(Number(dl.getAttribute('data-pdxdc-delete'))); return; }
         var lk = t.closest('[data-pdxdc-like]');
         if (lk) { ev.preventDefault(); likePost(Number(lk.getAttribute('data-pdxdc-like'))); return; }
         var hp = t.closest('[data-pdxdc-g-holder]');

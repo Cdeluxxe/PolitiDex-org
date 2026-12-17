@@ -2991,6 +2991,11 @@ export async function handle(req, deps) {
     if (limited) return limited;
   }
   const hash = user && !user.isAnonymous ? seatHash(user.uid, seatKey) : "";
+  // Your own post can be deleted even if your check no longer lets you post.
+  if (payload.action === "delete") {
+    if (!user || user.isAnonymous || !hash) return json({ error: LOCKED_LINE, code: "signed_out" }, 403);
+    return removeOwn(deps, seatKey, hash, payload.postId);
+  }
   const row = await nationalRow(deps, user, hash ? await deps.findResidency(seatKey, hash) : null, seatKey);
 
   const verdict = gate(user, row, seatKey);
@@ -3035,6 +3040,20 @@ export async function handle(req, deps) {
   }
   const out = publicPost({ ...saved, authorHash: hash }, hash);
   return json(values.holderPid ? { post: out, room: "general", holder: values.holderPid } : { post: out }, 201);
+}
+
+// SELF-SERVE POST DELETE (approved Dec 15, 2026). After the same gate as a
+// post, a person can delete a post on this seat only when its author hash is
+// their own seat-scoped hash. Anything else — no such post, another seat, or
+// someone else's post — answers the same "no post" 404, so the reply never
+// says who wrote a post. The post's likes go with it (ON DELETE CASCADE).
+async function removeOwn(deps, seatKey, hash, rawId) {
+  const postId = Number(rawId);
+  if (!Number.isInteger(postId) || postId < 1) return json({ error: COPY.noPost, code: "no_post" }, 404);
+  if (typeof deps.deleteOwnPost !== "function") return json({ error: "Delete is not available right now." }, 503);
+  const gone = Number(await deps.deleteOwnPost({ id: postId, seatKey, authorHash: hash })) || 0;
+  if (!gone) return json({ error: COPY.noPost, code: "no_post" }, 404);
+  return json({ postId, deleted: true });
 }
 
 // One like, after the gate. Idempotent: the store's unique index answers a
