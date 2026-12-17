@@ -10,7 +10,9 @@
 //
 // Does nothing unless VR_BACKFILL_ENABLED=1. Once every target is complete each
 // tick is a cheap no-op; unset the flag at that point. Also configurable:
-//   VR_BACKFILL_TARGETS  — default "118:house,118:senate,119:house,119:senate"
+//   VR_BACKFILL_TARGETS  — default: both chambers from the 118th through the
+//                          Congress in session (118 and 119 until Jan. 3, 2027;
+//                          then 120 too). See defaultBackfillTargets().
 //   VR_BACKFILL_LIMIT    — roll calls per run (default 40)
 //   VR_INGEST_BUDGET_MS / VR_INGEST_FETCH_TIMEOUT_MS — shared with the daily cron
 //
