@@ -14266,6 +14266,74 @@
       "measureType": "bill",
       "congress": 119,
       "chamber": "house",
+      "number": "H.R. 2290",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Division A, Title I, Sec. 107. Sec. 107 amends section 1947 of the Social Security Act to drop the 5-year limit on the state option to cover qualifying community-based mobile crisis intervention services in Medicaid and updates who may serve on a mobile crisis team. A yea keeps and widens Medicaid mobile crisis care for people in a mental health or substance use crisis, so it is scored Supports. The House agreed to it Dec 14, 2026, 358-6 (Roll no. 356).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/CREC-2026-12-14/html/CREC-2026-12-14-pt1-PgH7072.htm"
+        },
+        {
+          "issueKey": "prior_auth_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Division A, Title II, Sec. 222. Sec. 222 requires a Medicare Advantage plan that uses prior authorization, for plan years from 2029, to run an electronic prior authorization program, publish which items and services need approval and how many requests it approves and denies, and meet enrollee protection standards. A yea sets rules on how Medicare Advantage plans use prior authorization, so it is scored Supports. The House agreed to it Dec 14, 2026, 358-6 (Roll no. 356).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/CREC-2026-12-14/html/CREC-2026-12-14-pt1-PgH7072.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11373",
+      "issues": [
+        {
+          "issueKey": "retirement_savings",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title I (SECURE 2.0 Technical Corrections Act of 2026), Secs. 1001-1004. Title I makes technical, clerical and clarifying amendments to the retirement savings provisions of the SECURE 2.0 Act of 2022, including automatic enrollment and contribution rules. A yea fixes and clarifies the SECURE 2.0 rules that help workers save for retirement, so it is scored Supports. The House passed it Dec 14, 2026, 355-9 (Roll no. 357).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373eh/html/BILLS-119hr11373eh.htm"
+        },
+        {
+          "issueKey": "gov_waste",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title III (Recover COVID Unemployment Fraud in Banks Act), Sec. 3002. Title III has the Secretary of Labor name a National Recovery Coordinator and convene a task force with Justice, Treasury, the Labor inspector general, the FDIC and the CFPB to find and recover fraudulent federal pandemic unemployment payments still held in bank accounts. A yea works to claw back improper federal payments, so it is scored Supports. The House passed it Dec 14, 2026, 355-9 (Roll no. 357).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11373eh/html/BILLS-119hr11373eh.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.Res. 1696",
+      "issues": [
+        {
+          "issueKey": "congress_accountability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 1. Sec. 1 adds a clause to Rule XXV directing the head of a covered House office to have the Capitol Police run a criminal background check on each employee within 90 days, with the results kept to the office head. A yea puts a check on the House's own staff, so it is scored Supports. It failed Dec 15, 2026, 220-202, short of the two-thirds a suspension needs (Roll no. 362). Sec. 2. Sec. 2 adds a clause to Rule XXV requiring employees in covered House offices to file a report with the Clerk if, in the 3 years before joining, they were an agent of a foreign principal or took a payment or contract from a foreign government, and to disclose any foreign citizenship. A yea adds disclosure rules for the House's own staff, so it is scored Supports. It failed Dec 15, 2026, 220-202, short of the two-thirds a suspension needs (Roll no. 362).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hres1696ih/html/BILLS-119hres1696ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7934",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 2. Sec. 2 adds section 307 to title 5, United States Code, requiring agencies to publish information on covered settlement agreements, such as those of $10,000,000 or more or with a special master or monitor, in a public database. A yea makes agency settlements public, so it is scored Supports. It passed the House by voice vote Nov 18, 2026 and the Senate by unanimous consent Dec 14, 2026, with no roll call.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7934enr/html/BILLS-119hr7934enr.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
       "number": "H.R. 2913",
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2913",
       "issues": [
