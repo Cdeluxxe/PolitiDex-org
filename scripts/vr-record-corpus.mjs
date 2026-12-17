@@ -117,7 +117,14 @@ export function buildCorpus(ROOT) {
       if (!issues || !issues.length) { unmapped++; continue; } // the API joins; no mapping, no issue row
       const ident = identity.get(key), sm = seedMeasures.get(key);
       const title = (mo && mo.title) || titleBy.get(key) || (ident && ident.title) || (sm && sm.title) || number;
-      const rk = [(mo && mo.chamber) || v.chamber || doc.chamber || "", congress,
+      // The roll's key is the VOTING chamber, never the measure's originating one.
+      // measure.chamber is where the bill started (an H.R. voted in the Senate is
+      // "house"), while a backfill seed that stores its measure as a bare string has
+      // no measure.chamber and falls back to the roll's own chamber. Keying on the
+      // origin split one Senate roll into a "house" copy and a "senate" copy, and a
+      // senator listed in both was emitted twice — once under each chamber label
+      // (kennedy_john, 12 rolls of the 117th/118th). Same for House rolls on Senate bills.
+      const rk = [v.chamber || doc.chamber || (mo && mo.chamber) || "", congress,
         v.session || doc.session || "", v.rollNumber].join("|");
       const already = seenRoll.get(rk) || null;
       const cellSeen = already || new Set();
