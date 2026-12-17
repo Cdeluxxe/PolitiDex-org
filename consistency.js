@@ -18145,7 +18145,7 @@
     'H.J.Res. 89|119|energy_production':
       'Struck the EPA waiver for California’s Omnibus Low NOx regulation and barred a substantially similar rule.',
     'H.J.Res. 89|119|climate_action':
-      'Struck the EPA waiver for California’s Advanced Clean Trucks regulations and barred a substantially similar rule.',
+      'Struck the EPA waiver for California’s Omnibus Low NOx emission standards and barred a substantially similar rule.',
     'H.J.Res. 44|118|gun_rights':
       'Would have struck the ATF rule reclassifying braced pistols as short-barrelled rifles; it failed the Senate 49-50.',
     'H.J.Res. 44|118|gun_safety':
@@ -20283,9 +20283,9 @@
     'H.J.Res. 88|119|cost_living':
       'Removed the rising zero-emission sales requirement in the adopting states, so the mix of new vehicles offered there is set by the market.',
     'H.J.Res. 89|119|states_federal_power':
-      'Repealed the federal waiver that let California set stricter heavy-truck standards than the national floor, narrowing that state authority.',
+      'Repealed the federal waiver that let California enforce its Omnibus Low NOx Regulation, narrowing that state authority.',
     'H.J.Res. 89|119|cost_living':
-      'Ended the zero-emission share required of new trucks sold in the adopting states, leaving fleet purchasers free to buy conventional trucks.',
+      'Ended California’s Omnibus Low NOx standards, so buyers are no longer required to purchase engines built to those standards.',
     // VENEZUELA LEAF SLICE 5 (v365). The two Senate war-powers resolutions whose
     // own subject is Venezuela, on the new venezuela_policy key. Each is written
     // from that pair's own mapping rationale and the roll on file, in the tense

@@ -280,7 +280,11 @@ function check(src, opts) {
           if (a[i] === b[i]) continue;
           const da = norm(a[i].replace(/<[^>]+>/g, "")).replace(/&#39;/g, "'").replace(/&amp;/g, "&");
           const db = norm(b[i].replace(/<[^>]+>/g, "")).replace(/&#39;/g, "'").replace(/&amp;/g, "&");
-          need(was.has(da) && audited.has(db), `${k}: an effect row changed that the audit did not rewrite (${JSON.stringify(da.slice(0, 60))})`);
+          // H.J.Res. 89 title fix (Dec 2026): its climate_action line named Advanced Clean
+          // Trucks, which is H.J.Res. 87. Only that one correction is allowed here.
+          const corrected = da.startsWith("Struck the EPA waiver for California’s Advanced Clean Trucks regulations and barred a substantially similar rule.")
+            && db.startsWith("Struck the EPA waiver for California’s Omnibus Low NOx emission standards and barred a substantially similar rule.");
+          need((was.has(da) && audited.has(db)) || corrected, `${k}: an effect row changed that the audit did not rewrite (${JSON.stringify(da.slice(0, 60))})`);
         }
       }
     }
