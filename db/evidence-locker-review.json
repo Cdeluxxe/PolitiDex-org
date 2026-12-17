@@ -273,6 +273,272 @@
       "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Troy A. Carter; it was said by Earl L. \"Buddy\" Carter (R-GA), labeled \"Mr. CARTER of Georgia.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
       "by": "speaker-match audit",
       "date": "2026-12-03"
+    },
+    {
+      "key": "murkowski/america_first/fcf7dc6c19709428.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Riley Rogerson), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/strong_defense/fcf7dc6c19709428.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Riley Rogerson), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/border_security/445019170f546af0.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Jack Barnwell), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/cannabis_reform/0ed2946b5bb8ea1a.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Riley Rogerson), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/states_federal_power/0ed2946b5bb8ea1a.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Riley Rogerson), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/climate_action/dc8eaac0a91348ec.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Duff Mitchell), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/cost_living/dc8eaac0a91348ec.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Duff Mitchell), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/enviro_balance/dc8eaac0a91348ec.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Duff Mitchell), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/deportations/e1c55af668b9acda.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Dave Kovaleski), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/disaster_resilience/6a0f2931e5abe805.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Katie Stavick), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/edu_parental/6c42fa9a1b33ad33.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Sean Maguire), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/gov_waste/70abc515232832e7.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Tess Kazdin), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/gun_rights/17137f599dceb686.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Georgina Fernandez), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/gun_rights/744c6292453bdd1a.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Kortnie Horazdovsky), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/gun_rights/8e5b2ffa3d80f700.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Weston Morrow), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/gun_safety/3e5520a08aff31c0.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Riley Rogerson), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/gun_safety/a0d7b158c43a0273.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Matthew Schultz, Abram Goodstein and Heather Robertson Barbour), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/immig_fentanyl/576d7b97af4203f9.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Cordova Times), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/strong_defense/576d7b97af4203f9.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Cordova Times), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/immig_fentanyl/b06f6638a376bc52.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Staff Report), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/infrastructure/485181ba0fe068ea.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Carol Ashlock), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/israel_support/9f1e1c4d79cfdcaf.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Chris Klint), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/lands_energy/87926d1fe9a88ee3.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Margaret Bauman), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/water/87926d1fe9a88ee3.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Margaret Bauman), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/tribal_consultation/aa5270fc14980093.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Leah Thom), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/public_schools/358611ce41c21767.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: KINY), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/religious_liberty/e809002c1f28b33f.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Shannon Cole), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/rural_ag/3e562e581e68ccd6.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Alex Benge), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/rural_ag/69b04a49c8de1043.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Nathan Strout), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/rural_ag/a887fe3c7ca71835.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Anthony Pahnke), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/rural_ag/ec091122a2123da0.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Linda Behnken), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/scotus_reform/10d9d47db976de49.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: News-miner Staff), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/scotus_reform/200cd67239881e44.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Riley Rogerson), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/scotus_reform/5b17fa8df9544032.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Lindsay Wise and Jess Bravin), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/scotus_reform/e48983c55634c9b9.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Cordova Times), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/strong_defense/2b84d48d98480c7d.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Riley Rogerson), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/tariffs_china/112831078a70549d.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Zachariah Hughes), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
+    },
+    {
+      "key": "murkowski/tariffs_growth/112831078a70549d.json",
+      "status": "hidden",
+      "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Zachariah Hughes), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
+      "by": "locker-guest-v1 review",
+      "date": "2026-12-16"
     }
   ]
 }
