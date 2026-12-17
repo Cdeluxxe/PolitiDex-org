@@ -139,7 +139,7 @@ async function loadRecords() {
     issuesByMeasure.set(r.measure_id, list);
   }
   for (const list of issuesByMeasure.values()) {
-    list.sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary) || b.weight - a.weight);
+    list.sort((a, b) => String(a.issueKey).localeCompare(String(b.issueKey)) || String(a.supportMeaning).localeCompare(String(b.supportMeaning)));
   }
 
   const voteRows = (await client.query(`

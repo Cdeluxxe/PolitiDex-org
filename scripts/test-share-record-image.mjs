@@ -311,9 +311,10 @@ const tItems = [
   { kind: "position", number: "S. 9", title: "A cosponsorship", supports: true, date: "2025-01-01T00:00:00.000Z", issues: [{ issueKey: "lower_taxes", supportMeaning: "yea_supports" }] }
 ];
 const tvA = R.topicVotes(stData, tItems);
-ok(tvA && tvA.votes === 6 && tvA.procedural === 2, "topic votes: counts the roll calls the stance engine would (exact issueKey, yea/nay only, no co-sponsorships, no both-ways records, no other topics)");
-ok(tvA && tvA.rows.length === 4, "topic votes: one row per bill and direction");
+ok(tvA && tvA.votes === 8 && tvA.procedural === 2, "topic votes: counts the roll calls the stance engine would (exact issueKey, yea/nay only, no co-sponsorships, no other topics); a both-ways record counts one vote on each side");
+ok(tvA && tvA.rows.length === 6, "topic votes: one row per bill and direction (the both-ways bill has one on each side)");
 const row = (id, v) => tvA.rows.find((r) => r.ident === id && r.verdict === v);
+ok(row("S. 4", "consistent") && row("S. 4", "contradicts"), "a bill filed both ways on the topic is listed once on each side");
 ok(row("H.R. 1", "consistent") && row("H.R. 1", "consistent").votes === 3 && row("H.R. 1", "consistent").vote === "Yea", "H.R. 1: three votes, the inverted Nay on a motion to commit reads as backing, row shows the passage vote");
 ok(row("H.R. 5376", "consistent") && row("H.R. 5376", "consistent").vote === "Nay", "a Nay on a bill mapped yea_opposes backs a support stance (the profile's direction rule)");
 ok(row("S. 1", "contradicts") && row("S. 1", "contradicts").vote === "Yea", "a Yea on a bill mapped yea_opposes cuts against a support stance");
@@ -321,12 +322,12 @@ ok(R.topicVotes(Object.assign({}, stData, { issueStance: "oppose" }), tItems).ro
 ok(R.topicVotes(Object.assign({}, stData, { issueStance: "mixed" }), tItems) === null && R.topicVotes(stData, []) === null && R.topicVotes({ issueStance: "support" }, tItems) === null, "mixed stance, no record or no issueKey: no list");
 const tcard = R.plan(R.normalize("stance", stData, "barrasso", { vote: lv, topic: tvA }), measure);
 const tct = tcard.texts.join("\n");
-ok(/VOTES ON THIS TOPIC/.test(tct) && tcard.texts.includes("Backs it up: 3") && tcard.texts.includes("Contradicts: 1"), "stance card: the votes block with the counts line (bills, profile wording)");
+ok(/VOTES ON THIS TOPIC/.test(tct) && tcard.texts.includes("Backs it up: 4") && tcard.texts.includes("Contradicts: 2"), "stance card: the votes block with the counts line (bills, profile wording)");
 ok(tcard.texts.includes("BACKS IT UP") && tcard.texts.includes("CONTRADICTS"), "stance card: backs-it-up group first, then contradicts");
 ok(tcard.texts.indexOf("BACKS IT UP") < tcard.texts.indexOf("CONTRADICTS") && tcard.texts.indexOf("H.Con.Res. 14") < tcard.texts.indexOf("S. 1"), "rows are grouped backs first");
 ok(tcard.texts.filter((t) => t === "H.R. 1").length === 1 && !tcard.texts.includes("VOTE RECORD"), "v13: H.R. 1 is in the votes list once, not repeated in a VOTE RECORD panel");
 ok(tcard.texts.some((t) => /^YEA · Jul 1, 2025$/.test(t)) && tcard.texts.some((t) => /^YEA · Apr 5, 2025$|^YEA · Apr 4, 2025$/.test(t)) && tcard.texts.some((t) => /^NAY · Aug 7, 2022$/.test(t)), "each row carries Yea/Nay and the date, including the H.R. 1 passage vote");
-ok(/6\s+recorded\s+votes\s+on\s+4\s+bills\s+\(2\s+procedural\)\./.test(tct) && !/is in the vote record below/.test(tct), "note says how many votes and bills, with no 'featured bill is below' line");
+ok(/8\s+recorded\s+votes\s+on\s+6\s+bills\s+\(2\s+procedural\)\./.test(tct) && !/is in the vote record below/.test(tct), "note says how many votes and bills, with no 'featured bill is below' line");
 ok(tcard.texts.indexOf("WHAT THEY DID") < tcard.texts.indexOf("VOTES ON THIS TOPIC") && tcard.texts.indexOf("VOTES ON THIS TOPIC") < tcard.texts.indexOf("ON THE BILL"), "v13: the topic lead, then the votes list as the main evidence, then the bill line");
 ok(!tcard.texts.includes("EVIDENCE") && !tcard.texts.some((t) => /Recorded a Yea vote on H\.R\. 1/.test(t)), "v13: the evidence line that only restates the H.R. 1 Yea is not repeated");
 ok(tcard.texts.some((t) => /^Votes listed: U\.S\. Senate roll calls /.test(t)) && !tcard.texts.some((t) => /LIS roll-call/.test(t)), "the listed votes are sourced in the SOURCE block");
@@ -337,9 +338,9 @@ cardContains(tcard, "stance card with the votes list");
 // 6-row cap and the "+K more" line
 const bigItems = tItems.concat([1, 2, 3, 4, 5].map((i) => mk("H.R. " + (100 + i), "Extra bill " + i, "yea", "2023-0" + i + "-01T12:00:00.000Z", 200 + i)));
 const bigTv = R.normalize("stance", stData, "barrasso", { vote: lv, topic: R.topicVotes(stData, bigItems) }).topicVotes;
-ok(bigTv.rows.length === 6 && bigTv.more === 3, "at most 6 rows, the rest are counted (H.R. 1 stays in the list)");
+ok(bigTv.rows.length === 6 && bigTv.more === 5, "at most 6 rows, the rest are counted (H.R. 1 stays in the list)");
 const bigPlan = R.plan(R.normalize("stance", stData, "barrasso", { vote: lv, topic: R.topicVotes(stData, bigItems) }), measure);
-ok(bigPlan.texts.includes("+3 more at politidex.fyi/p/barrasso") && bigPlan.H <= R.MAX_H && !bigPlan.overflow, "'+K more at politidex.fyi/p/<slug>' and still no overflow");
+ok(bigPlan.texts.includes("+5 more at politidex.fyi/p/barrasso") && bigPlan.H <= R.MAX_H && !bigPlan.overflow, "'+K more at politidex.fyi/p/<slug>' and still no overflow");
 noTextCollisions(bigPlan, "stance card with a full votes list");
 // one bill only: nothing extra
 const oneTv = R.topicVotes(stData, tItems.slice(0, 3));

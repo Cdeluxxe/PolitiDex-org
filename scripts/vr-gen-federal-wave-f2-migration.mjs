@@ -68,13 +68,14 @@ import fs from "node:fs";
 import path from "node:path";
 import url from "node:url";
 import { assertSeedPidsMatchMap } from "./vr-seed-pid-guard.mjs";
+import { withFrozenIssueWeights } from "./vr-frozen-issue-weights.mjs"; // legacy values, historical output only
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "..");
 const SEED_PATH = "db/vr-federal-wave-f2-vote-seed.json";
 const DECISION_PATH = "db/vr-federal-mapping-seed-f2.json";
 const J = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
 const seed = J(SEED_PATH);
-const issueSeed = J("db/vr-issue-seed.json");
+const issueSeed = withFrozenIssueWeights(J("db/vr-issue-seed.json"));
 const decision = J(DECISION_PATH);
 const memberMap = J("db/vr-member-map.json");
 // THE APPLIED MIGRATION IS THE ARTIFACT, SO THIS GENERATOR HAS TO STAY REPRODUCIBLE.

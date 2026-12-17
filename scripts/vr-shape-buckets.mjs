@@ -120,7 +120,7 @@ async function federalItems(pid) {
       supportMeaning: r.support_meaning, rationale: r.rationale || null });
     byMeasure.set(r.measure_id, l);
   }
-  for (const l of byMeasure.values()) l.sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary) || b.weight - a.weight);
+  for (const l of byMeasure.values()) l.sort((a, b) => String(a.issueKey).localeCompare(String(b.issueKey)) || String(a.supportMeaning).localeCompare(String(b.supportMeaning)));
   const items = [];
   for (const v of votes) {
     if (!v.source_url) continue;

@@ -24,10 +24,11 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { withFrozenIssueWeights } from "./vr-frozen-issue-weights.mjs"; // legacy values, historical output only
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const seed = JSON.parse(readFileSync(resolve(REPO, "db/vr-senate-seed.json"), "utf8"));
-const issueSeed = JSON.parse(readFileSync(resolve(REPO, "db/vr-issue-seed.json"), "utf8"));
+const issueSeed = withFrozenIssueWeights(JSON.parse(readFileSync(resolve(REPO, "db/vr-issue-seed.json"), "utf8")));
 const memberMap = JSON.parse(readFileSync(resolve(REPO, "db/vr-member-map.json"), "utf8"));
 const MAP = memberMap.map || {};
 

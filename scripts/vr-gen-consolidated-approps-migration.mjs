@@ -39,11 +39,12 @@ import fs from "node:fs";
 import path from "node:path";
 import url from "node:url";
 import { assertSeedPidsMatchMap } from "./vr-seed-pid-guard.mjs";
+import { withFrozenIssueWeights } from "./vr-frozen-issue-weights.mjs"; // legacy values, historical output only
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "..");
 const SEED_PATH = "db/vr-consolidated-approps-vote-seed.json";
 const seed = JSON.parse(fs.readFileSync(path.join(ROOT, SEED_PATH), "utf8"));
-const issueSeed = JSON.parse(fs.readFileSync(path.join(ROOT, "db/vr-issue-seed.json"), "utf8"));
+const issueSeed = withFrozenIssueWeights(JSON.parse(fs.readFileSync(path.join(ROOT, "db/vr-issue-seed.json"), "utf8")));
 const memberMap = JSON.parse(fs.readFileSync(path.join(ROOT, "db/vr-member-map.json"), "utf8"));
 
 const pidCheck = assertSeedPidsMatchMap(seed, memberMap, SEED_PATH);

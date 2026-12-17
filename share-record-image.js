@@ -400,7 +400,23 @@
     var both = {};
     for (var k in first) if (Object.prototype.hasOwnProperty.call(first, k)) both[k] = first[k];
     both.supportMeaning = BOTH_SIDES;
+    both.bothSides = true;
+    // BOTH SIDES EACH COUNT: one mapping per side (same as stance-helpers.js).
+    both.sides = [];
+    var seenSide = {};
+    for (var j = 0; j < item.issues.length; j++) {
+      var mj = item.issues[j];
+      if (!mj || mj.issueKey !== key) continue;
+      var sk = mj.supportMeaning === 'yea_opposes' ? 'yea_opposes' : 'yea_supports';
+      if (seenSide[sk]) continue;
+      seenSide[sk] = true;
+      both.sides.push(mj);
+    }
     return both;
+  }
+  function mappingForSide(item, key) {
+    try { if (typeof window._pdxIssueMapping === 'function') return window._pdxIssueMapping(item, key); } catch (e) {}
+    return mappingFor(item, key);
   }
   function effectiveSupport(item, meaning) {
     try { if (typeof window._voteEffectiveSupport === 'function') return window._voteEffectiveSupport(item, meaning); } catch (e) {}
@@ -435,8 +451,27 @@
     var groups = {}, order = [], votes = 0, procedural = 0;
     items.forEach(function (it) {
       if (!it || it.kind !== 'vote' || !/^(yea|nay)$/.test(str(it.position))) return;
-      var m = mappingFor(it, key);
+      var m = mappingForSide(it, key);
       if (!m) return;
+      // BOTH SIDES EACH COUNT: a bill filed both ways on this topic is listed once
+      // on each side (Backs it up and Contradicts), one vote each.
+      if (m.bothSides && m.sides && m.sides.length > 1) {
+        var advB = effectiveSupport(it, 'yea_supports');
+        if (advB === null || typeof advB === 'undefined') return;
+        m.sides.forEach(function (sm) {
+          var vb = stanceVerdict(stance, sm.supportMeaning === 'yea_opposes' ? !advB : advB);
+          if (vb !== 'consistent' && vb !== 'contradicts') return;
+          votes++;
+          if (it.isProcedural) procedural++;
+          var gkb = [it.congress, clean(it.number), vb].join('|');
+          var gb = groups[gkb];
+          if (!gb) { gb = groups[gkb] = { ident: clean(it.number), title: clean(it.title), congress: it.congress, verdict: vb, n: 0, best: null }; order.push(gkb); }
+          gb.n++;
+          var rankB = function (x) { return (x.isProcedural ? 0 : 1) * 1e15 + new Date(x.date).getTime(); };
+          if (!gb.best || rankB(it) > rankB(gb.best)) gb.best = it;
+        });
+        return;
+      }
       var v = stanceVerdict(stance, effectiveSupport(it, m.supportMeaning));
       if (v !== 'consistent' && v !== 'contradicts') return;
       votes++;

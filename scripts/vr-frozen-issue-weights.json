@@ -1,0 +1,10157 @@
+{
+"_comment": "FROZEN legacy weight / is_primary values that db/vr-issue-seed.json carried before the no-weights sweep. Read ONLY by the historical migration generators (scripts/vr-frozen-issue-weights.mjs) so that re-running them reproduces the migrations they already published, byte for byte as before the sweep. Nothing scores from this file. Never add rows for new mappings: new SQL must not write weight or is_primary (those columns keep their database defaults, 100 and false).",
+"rows": [
+[
+119,
+"house",
+"H.R. 1",
+"lower_taxes",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1",
+"cut_spending",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.R. 1",
+"healthcare",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 1",
+"border_security",
+"yea_supports",
+55,
+false
+],
+[
+119,
+"house",
+"H.R. 1",
+"lands_energy",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 1",
+"medicaid",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 1",
+"no_tax_on_tips",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 1",
+"snap_benefits",
+"yea_opposes",
+50,
+false
+],
+[
+119,
+"house",
+"H.R. 1",
+"border_wall",
+"yea_supports",
+55,
+false
+],
+[
+119,
+"house",
+"H.R. 1",
+"ev_mandates",
+"yea_opposes",
+55,
+false
+],
+[
+119,
+"house",
+"H.R. 1",
+"farm_programs",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 29",
+"deportations",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 29",
+"border_security",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.R. 29",
+"tough_on_crime",
+"yea_supports",
+55,
+false
+],
+[
+119,
+"house",
+"H.R. 29",
+"state_standing",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"senate",
+"S. 5",
+"deportations",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5",
+"border_security",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S. 5",
+"tough_on_crime",
+"yea_supports",
+55,
+false
+],
+[
+119,
+"senate",
+"S. 5",
+"state_standing",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 22",
+"election_integrity",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 22",
+"voter_id",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.R. 22",
+"voting_access",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 22",
+"election_security",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 22",
+"states_federal_power",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 22",
+"proof_of_citizenship",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.Con.Res. 14",
+"national_debt",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Con.Res. 14",
+"cut_spending",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.Con.Res. 14",
+"lower_taxes",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 25",
+"gov_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 25",
+"tech_innovation",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 37",
+"tariffs_authority",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 37",
+"econ_trade",
+"yea_opposes",
+70,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 37",
+"tariffs_prices",
+"yea_supports",
+55,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 59",
+"restraint",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 59",
+"war_powers",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 59",
+"strong_defense",
+"yea_opposes",
+55,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 59",
+"iran_policy",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S. 129",
+"tax_middle_class",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 129",
+"cost_living",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S. 129",
+"lower_taxes",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 88",
+"climate_action",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 88",
+"energy_production",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 88",
+"gov_regulation",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 88",
+"ev_mandates",
+"yea_opposes",
+100,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 89",
+"climate_action",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 89",
+"energy_production",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 89",
+"gov_regulation",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"strong_defense",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2296",
+"israel_support",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"housing_build",
+"yea_supports",
+35,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"immig_fentanyl",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"back_police",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"homeless",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"ukraine_aid",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"ukraine_policy",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"taiwan_support",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"china_policy",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"nuclear_weapons",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"military_cyber_ai",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"cybersecurity",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"child_care",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"military_pay_families",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"datacenter_water",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2296",
+"datacenter_power",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S.Amdt. 3428",
+"gov_transparency",
+"yea_opposes",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 4758",
+"climate_action",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4758",
+"cut_spending",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.R. 4758",
+"building_appliance_efficiency",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 6329",
+"gov_transparency",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 85",
+"lgbtq_rights",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 97",
+"lands_preserve",
+"yea_opposes",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 7008",
+"stock_trading_ban",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7008",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"strong_defense",
+"yea_supports",
+80,
+true
+],
+[
+119,
+"house",
+"H.R. 8800",
+"israel_support",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"military_pay_families",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"child_care",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"end_dei",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"religious_liberty",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"taiwan_support",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"china_policy",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"border_security",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"cybersecurity",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"military_cyber_ai",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"nuclear_weapons",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"proof_of_citizenship",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"voter_id",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"lgbtq_rights",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"trans_athletes",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"gun_rights",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8800",
+"union_rights",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 1181",
+"gun_rights",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1181",
+"privacy_rights",
+"yea_supports",
+55,
+false
+],
+[
+119,
+"house",
+"H.R. 1181",
+"states_federal_power",
+"yea_opposes",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 9237",
+"veterans",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6644",
+"housing_build",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6644",
+"housing",
+"yea_supports",
+80,
+true
+],
+[
+119,
+"house",
+"H.R. 6644",
+"institutional_homebuyers",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 6644",
+"homeless",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 6644",
+"veterans",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 6644",
+"disaster_resilience",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 6644",
+"congress_oversight",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 6644",
+"gov_regulation",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.Con.Res. 89",
+"restraint",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Con.Res. 89",
+"iran_policy",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.Con.Res. 108",
+"restraint",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 254",
+"lgbtq_rights",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 255",
+"lgbtq_rights",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 256",
+"lgbtq_rights",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 256",
+"trans_athletes",
+"yea_opposes",
+100,
+false
+],
+[
+119,
+"house",
+"H.Amdt. 257",
+"school_choice",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 253",
+"gun_rights",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 234",
+"climate_action",
+"yea_opposes",
+75,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 258",
+"religious_liberty",
+"yea_supports",
+85,
+true
+],
+[
+119,
+"house",
+"H.R. 6955",
+"econ_smallbiz",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6955",
+"gov_regulation",
+"yea_supports",
+85,
+false
+],
+[
+119,
+"house",
+"H.R. 6955",
+"econ_corp_account",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 6955",
+"congress_oversight",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 6955",
+"financial_regulation",
+"yea_supports",
+85,
+false
+],
+[
+119,
+"house",
+"H.Res. 1399",
+"gov_transparency",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8884",
+"social_security",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"house",
+"H.R. 8884",
+"disability_services",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.Amdt. 235",
+"america_first_fp",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 235",
+"cut_spending",
+"yea_supports",
+55,
+false
+],
+[
+119,
+"house",
+"H.Amdt. 235",
+"israel_support",
+"yea_opposes",
+95,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 236",
+"america_first_fp",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 236",
+"cut_spending",
+"yea_supports",
+55,
+false
+],
+[
+119,
+"house",
+"H.Amdt. 248",
+"energy_production",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 248",
+"strong_defense",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.R. 2965",
+"gov_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2965",
+"econ_smallbiz",
+"yea_supports",
+80,
+false
+],
+[
+119,
+"house",
+"H.R. 4305",
+"econ_smallbiz",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4305",
+"gov_regulation",
+"yea_supports",
+80,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 18",
+"gov_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 18",
+"econ_corp_account",
+"yea_opposes",
+75,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 78",
+"lands_preserve",
+"yea_opposes",
+90,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 78",
+"gov_regulation",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.R. 1005",
+"gov_transparency",
+"yea_supports",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 1049",
+"edu_parental",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1049",
+"gov_transparency",
+"yea_supports",
+65,
+false
+],
+[
+119,
+"house",
+"H.Con.Res. 113",
+"national_debt",
+"yea_opposes",
+85,
+true
+],
+[
+119,
+"house",
+"H.R. 7757",
+"tech_balance",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7757",
+"kids_online_safety",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 7757",
+"ai_regulation",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7757",
+"free_speech",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.Amdt. 243",
+"america_first_fp",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 243",
+"foreign_balance",
+"yea_opposes",
+70,
+false
+],
+[
+119,
+"house",
+"H.Amdt. 242",
+"gov_transparency",
+"yea_supports",
+65,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 261",
+"privacy_rights",
+"yea_supports",
+55,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 266",
+"gov_waste",
+"yea_supports",
+50,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 266",
+"cut_spending",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"house",
+"H.Amdt. 87",
+"lgbtq_rights",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 87",
+"trans_athletes",
+"yea_opposes",
+100,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"family_support",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 1319",
+"cost_living",
+"yea_supports",
+70,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"healthcare_costs",
+"yea_supports",
+60,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"national_debt",
+"yea_opposes",
+55,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"child_care",
+"yea_supports",
+55,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"public_schools",
+"yea_supports",
+50,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"econ_workers",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"econ_smallbiz",
+"yea_supports",
+40,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"aca_subsidies",
+"yea_supports",
+60,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"child_tax_credit",
+"yea_supports",
+70,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"snap_benefits",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"broadband",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"transit",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"health_mental",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"medicaid",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"rural_ag",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"health_rural",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"veterans",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"student_debt_college_access",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"pandemic_preparedness",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"cybersecurity",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"paid_leave",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"gov_services",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1319",
+"usaid_foreign_aid",
+"yea_opposes",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 3684",
+"infrastructure",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 3684",
+"transit",
+"yea_supports",
+70,
+false
+],
+[
+117,
+"house",
+"H.R. 3684",
+"broadband",
+"yea_supports",
+65,
+false
+],
+[
+117,
+"house",
+"H.R. 3684",
+"water",
+"yea_supports",
+60,
+false
+],
+[
+117,
+"house",
+"H.R. 3684",
+"disaster_resilience",
+"yea_supports",
+50,
+false
+],
+[
+117,
+"house",
+"H.R. 3684",
+"climate_action",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 3684",
+"national_debt",
+"yea_opposes",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 3684",
+"mine_cleanup",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 3684",
+"nuclear_power",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 3684",
+"cybersecurity",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 3684",
+"water_storage",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 4346",
+"tech_innovation",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 4346",
+"econ_growth",
+"yea_supports",
+65,
+false
+],
+[
+117,
+"house",
+"H.R. 4346",
+"strong_defense",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 4346",
+"national_debt",
+"yea_opposes",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 4346",
+"chips_manufacturing",
+"yea_supports",
+100,
+false
+],
+[
+117,
+"house",
+"H.R. 4346",
+"china_policy",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 4346",
+"nuclear_power",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"climate_action",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 5376",
+"health_drug_prices",
+"yea_supports",
+90,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"healthcare_costs",
+"yea_supports",
+70,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"econ_corp_account",
+"yea_supports",
+60,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"lower_taxes",
+"yea_opposes",
+55,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"energy_production",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"national_debt",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"aca_subsidies",
+"yea_supports",
+70,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"irs_funding",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"insulin_costs",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"ev_mandates",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"corporate_tax_rate",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"medicare",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"nuclear_power",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"disaster_resilience",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"water",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"water_storage",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"lands_preserve",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 5376",
+"rural_ag",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"senate",
+"S. 2938",
+"gun_safety",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"senate",
+"S. 2938",
+"health_mental",
+"yea_supports",
+70,
+false
+],
+[
+117,
+"senate",
+"S. 2938",
+"gun_rights",
+"yea_opposes",
+60,
+false
+],
+[
+117,
+"senate",
+"S. 2938",
+"public_schools",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"senate",
+"S. 2938",
+"school_safety",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"senate",
+"S. 2938",
+"tough_on_crime",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"senate",
+"S. 2938",
+"back_police",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"senate",
+"S. 3373",
+"veterans",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"senate",
+"S. 3373",
+"healthcare",
+"yea_supports",
+50,
+false
+],
+[
+117,
+"senate",
+"S. 3373",
+"health_rural",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 8404",
+"lgbtq_rights",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 8404",
+"states_federal_power",
+"yea_opposes",
+40,
+false
+],
+[
+117,
+"house",
+"H.R. 8404",
+"same_sex_marriage",
+"yea_supports",
+100,
+false
+],
+[
+117,
+"house",
+"H.R. 3076",
+"gov_services",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 3076",
+"gov_transparency",
+"yea_supports",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 3076",
+"postal_service",
+"yea_supports",
+100,
+false
+],
+[
+117,
+"senate",
+"S. 1605",
+"strong_defense",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"senate",
+"S. 1605",
+"israel_support",
+"yea_supports",
+35,
+false
+],
+[
+117,
+"senate",
+"S. 1605",
+"immig_fentanyl",
+"yea_supports",
+25,
+false
+],
+[
+117,
+"senate",
+"S. 1605",
+"ukraine_aid",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"senate",
+"S. 1605",
+"taiwan_support",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"senate",
+"S. 1605",
+"military_pay_families",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"senate",
+"S. 1605",
+"child_care",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 7776",
+"strong_defense",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 7776",
+"medical_freedom",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 7776",
+"ukraine_aid",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 7776",
+"taiwan_support",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 7776",
+"child_care",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 7776",
+"israel_military_aid",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 3746",
+"permitting_reform",
+"yea_supports",
+70,
+true
+],
+[
+118,
+"house",
+"H.R. 3746",
+"energy_production",
+"yea_supports",
+60,
+false
+],
+[
+118,
+"house",
+"H.R. 3746",
+"gov_services",
+"yea_opposes",
+50,
+false
+],
+[
+118,
+"house",
+"H.R. 3746",
+"edu_college_cost",
+"yea_opposes",
+50,
+false
+],
+[
+118,
+"house",
+"H.R. 3746",
+"debt_ceiling",
+"yea_supports",
+100,
+false
+],
+[
+118,
+"house",
+"H.R. 3746",
+"safety_net_work_requirements",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 3746",
+"student_debt_college_access",
+"yea_opposes",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 3746",
+"irs_funding",
+"yea_opposes",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 2670",
+"strong_defense",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.R. 2670",
+"privacy_rights",
+"yea_opposes",
+45,
+false
+],
+[
+118,
+"house",
+"H.R. 2670",
+"israel_support",
+"yea_supports",
+40,
+false
+],
+[
+118,
+"house",
+"H.R. 2670",
+"end_dei",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 2670",
+"ukraine_aid",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 2670",
+"taiwan_support",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 2670",
+"nuclear_weapons",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 2670",
+"child_care",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 2670",
+"military_pay_families",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 2670",
+"immig_fentanyl",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 2670",
+"fisa_surveillance",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 5009",
+"strong_defense",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.R. 5009",
+"lgbtq_rights",
+"yea_opposes",
+65,
+false
+],
+[
+118,
+"house",
+"H.R. 5009",
+"military_pay_families",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 5009",
+"child_care",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 5009",
+"end_dei",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 5009",
+"edu_parental",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 5009",
+"taiwan_support",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 5009",
+"china_policy",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 5009",
+"nuclear_weapons",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 5009",
+"military_cyber_ai",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 7888",
+"privacy_rights",
+"yea_opposes",
+85,
+true
+],
+[
+118,
+"house",
+"H.R. 7888",
+"strong_defense",
+"yea_supports",
+65,
+false
+],
+[
+118,
+"house",
+"H.R. 7888",
+"congress_oversight",
+"yea_supports",
+45,
+false
+],
+[
+118,
+"house",
+"H.R. 7888",
+"immig_fentanyl",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 7888",
+"border_security",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 7888",
+"fisa_surveillance",
+"yea_supports",
+60,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"foreign_balance",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.R. 815",
+"america_first_fp",
+"yea_opposes",
+70,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"restraint",
+"yea_opposes",
+65,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"tech_balance",
+"yea_supports",
+50,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"immig_fentanyl",
+"yea_supports",
+45,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"ukraine_policy",
+"yea_supports",
+60,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"ukraine_aid",
+"yea_supports",
+60,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"tiktok_ban",
+"yea_supports",
+50,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"taiwan_support",
+"yea_supports",
+45,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"russia_sanctions",
+"yea_supports",
+45,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"israel_military_aid",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"china_policy",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 815",
+"privacy_rights",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.R. 8035",
+"foreign_balance",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.R. 8035",
+"america_first_fp",
+"yea_opposes",
+70,
+false
+],
+[
+118,
+"house",
+"H.R. 8035",
+"restraint",
+"yea_opposes",
+65,
+false
+],
+[
+118,
+"house",
+"H.R. 8035",
+"ukraine_policy",
+"yea_supports",
+100,
+false
+],
+[
+118,
+"house",
+"H.R. 8035",
+"ukraine_aid",
+"yea_supports",
+100,
+false
+],
+[
+118,
+"house",
+"H.R. 8035",
+"usaid_foreign_aid",
+"yea_opposes",
+45,
+false
+],
+[
+117,
+"house",
+"H.R. 5323",
+"israel_support",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.Amdt. 478",
+"israel_support",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.R. 6126",
+"israel_support",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.R. 6126",
+"cut_spending",
+"yea_supports",
+60,
+false
+],
+[
+118,
+"house",
+"H.R. 7217",
+"israel_support",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.R. 7217",
+"strong_defense",
+"yea_supports",
+50,
+false
+],
+[
+118,
+"house",
+"H.R. 8034",
+"israel_support",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.R. 8034",
+"strong_defense",
+"yea_supports",
+55,
+false
+],
+[
+118,
+"house",
+"H.R. 8034",
+"america_first_fp",
+"yea_opposes",
+50,
+false
+],
+[
+118,
+"house",
+"H.R. 8369",
+"israel_support",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.R. 8369",
+"power_of_purse",
+"yea_supports",
+60,
+false
+],
+[
+118,
+"senate",
+"S.J.Res. 111",
+"israel_support",
+"yea_opposes",
+100,
+true
+],
+[
+118,
+"senate",
+"S.J.Res. 113",
+"israel_support",
+"yea_opposes",
+100,
+true
+],
+[
+118,
+"senate",
+"S.J.Res. 115",
+"israel_support",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 33",
+"israel_support",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 26",
+"israel_support",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 41",
+"israel_support",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 34",
+"israel_support",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 32",
+"israel_support",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 138",
+"israel_support",
+"yea_opposes",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 1",
+"voting_access",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 1",
+"campaign_finance",
+"yea_supports",
+70,
+false
+],
+[
+117,
+"house",
+"H.R. 1",
+"gov_transparency",
+"yea_supports",
+55,
+false
+],
+[
+117,
+"house",
+"H.R. 1",
+"scotus_reform",
+"yea_supports",
+25,
+false
+],
+[
+117,
+"house",
+"H.R. 1",
+"mail_voting",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1",
+"voter_id",
+"yea_opposes",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1",
+"redistricting_gerrymandering",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1",
+"foreign_election_interference",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1",
+"dc_statehood",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1",
+"scotus_ethics",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1",
+"lobbying_revolving_door",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 4",
+"voting_access",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 4",
+"states_federal_power",
+"yea_opposes",
+55,
+false
+],
+[
+117,
+"house",
+"H.R. 4",
+"voter_id",
+"yea_opposes",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 5746",
+"voting_access",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 5746",
+"campaign_finance",
+"yea_supports",
+55,
+false
+],
+[
+118,
+"house",
+"H.R. 192",
+"election_security",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.R. 192",
+"voting_access",
+"yea_opposes",
+60,
+false
+],
+[
+118,
+"house",
+"H.R. 192",
+"dc_home_rule",
+"yea_opposes",
+60,
+false
+],
+[
+118,
+"house",
+"H.R. 8281",
+"election_security",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.R. 8281",
+"voting_access",
+"yea_opposes",
+70,
+false
+],
+[
+118,
+"house",
+"H.R. 8281",
+"states_federal_power",
+"yea_opposes",
+45,
+false
+],
+[
+118,
+"house",
+"H.R. 8281",
+"proof_of_citizenship",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 884",
+"election_security",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 884",
+"voting_access",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 884",
+"dc_home_rule",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 1383",
+"election_security",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1383",
+"voting_access",
+"yea_opposes",
+80,
+true
+],
+[
+119,
+"senate",
+"S. 1383",
+"proof_of_citizenship",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S. 1383",
+"voter_id",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 1383",
+"mail_voting",
+"yea_opposes",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 8",
+"gun_safety",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 8",
+"gun_rights",
+"yea_opposes",
+55,
+false
+],
+[
+117,
+"house",
+"H.R. 1446",
+"gun_safety",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 7910",
+"gun_safety",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 7910",
+"gun_rights",
+"yea_opposes",
+80,
+false
+],
+[
+117,
+"house",
+"H.R. 7910",
+"tough_on_crime",
+"yea_supports",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 2377",
+"gun_safety",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 2377",
+"gun_rights",
+"yea_opposes",
+20,
+false
+],
+[
+117,
+"house",
+"H.R. 1808",
+"gun_safety",
+"yea_supports",
+100,
+true
+],
+[
+117,
+"house",
+"H.R. 1808",
+"gun_rights",
+"yea_opposes",
+95,
+false
+],
+[
+117,
+"house",
+"H.R. 1808",
+"tough_on_crime",
+"yea_supports",
+20,
+false
+],
+[
+118,
+"house",
+"H.J.Res. 44",
+"gun_rights",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"house",
+"H.J.Res. 44",
+"gun_safety",
+"yea_opposes",
+70,
+false
+],
+[
+118,
+"senate",
+"S.Amdt. 1354",
+"gun_rights",
+"yea_supports",
+100,
+true
+],
+[
+118,
+"senate",
+"S.Amdt. 1354",
+"gun_safety",
+"yea_opposes",
+75,
+false
+],
+[
+119,
+"house",
+"H.R. 1041",
+"gun_rights",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1041",
+"gun_safety",
+"yea_opposes",
+75,
+false
+],
+[
+119,
+"senate",
+"S.Amdt. 14",
+"deportations",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.Amdt. 14",
+"tough_on_crime",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S.Amdt. 8",
+"deportations",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.Amdt. 8",
+"tough_on_crime",
+"yea_supports",
+75,
+false
+],
+[
+119,
+"senate",
+"S.Amdt. 23",
+"state_standing",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4405",
+"gov_transparency",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4405",
+"epstein_files_transparency",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"strong_defense",
+"yea_supports",
+80,
+true
+],
+[
+119,
+"senate",
+"S. 1071",
+"immig_fentanyl",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"guard_authority",
+"yea_supports",
+25,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"israel_support",
+"yea_supports",
+35,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"end_dei",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"china_policy",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"ukraine_aid",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"taiwan_support",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"military_cyber_ai",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"military_pay_families",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"child_care",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"nuclear_power",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"datacenter_water",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 1071",
+"datacenter_power",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 2",
+"deportations",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2",
+"border_security",
+"yea_supports",
+90,
+true
+],
+[
+119,
+"senate",
+"S. 2",
+"immig_fentanyl",
+"yea_supports",
+50,
+false
+],
+[
+119,
+"senate",
+"S. 2",
+"tough_on_crime",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"senate",
+"S.Amdt. 5463",
+"back_police",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.Amdt. 5813",
+"immigration_reform",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.Amdt. 5813",
+"daca_dreamers",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 4",
+"cut_spending",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4",
+"gov_waste",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.R. 4",
+"national_debt",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 4",
+"america_first_fp",
+"yea_supports",
+65,
+false
+],
+[
+119,
+"house",
+"H.R. 4",
+"usaid_foreign_aid",
+"yea_supports",
+65,
+false
+],
+[
+119,
+"senate",
+"S. 331",
+"immig_fentanyl",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 331",
+"tough_on_crime",
+"yea_supports",
+75,
+false
+],
+[
+119,
+"senate",
+"S. 331",
+"health_mental",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 3486",
+"tough_on_crime",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3486",
+"border_security",
+"yea_supports",
+65,
+false
+],
+[
+119,
+"house",
+"H.R. 36",
+"foreign_balance",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7148",
+"strong_defense",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"house",
+"H.R. 7148",
+"israel_support",
+"yea_supports",
+50,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"health_rural",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"foreign_balance",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"health_drug_prices",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"pro_life",
+"yea_supports",
+35,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"military_pay_families",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"taiwan_support",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"child_care",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"public_schools",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"opioid_crisis",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"homeless",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"free_speech",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"israel_military_aid",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"china_policy",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"ukraine_policy",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"disaster_resilience",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"cybersecurity",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"e_verify",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"immig_legal",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"medicaid",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"medicare",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"family_support",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"pandemic_preparedness",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7148",
+"russia_sanctions",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"gov_services",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8595",
+"strong_defense",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"israel_support",
+"yea_supports",
+55,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"pro_life",
+"yea_supports",
+35,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"proof_of_citizenship",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"israel_military_aid",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"china_policy",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"taiwan_support",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"climate_action",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"end_dei",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"immig_fentanyl",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"america_first_fp",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"pandemic_preparedness",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"pandemic_preparedness",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"ukraine_policy",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 8595",
+"russia_sanctions",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 5408",
+"econ_workers",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5408",
+"union_rights",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 131",
+"lands_energy",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 131",
+"lands_preserve",
+"yea_opposes",
+90,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 131",
+"energy_production",
+"yea_supports",
+75,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 131",
+"gov_regulation",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S.Amdt. 3535",
+"congress_oversight",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.Amdt. 3535",
+"audit_spending",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 10",
+"energy_production",
+"yea_opposes",
+90,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 71",
+"energy_production",
+"yea_opposes",
+90,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 7",
+"broadband",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 140",
+"lands_preserve",
+"yea_opposes",
+90,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 140",
+"lands_energy",
+"yea_supports",
+75,
+false
+],
+[
+119,
+"house",
+"H.R. 1047",
+"energy_production",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1047",
+"grid_reliability",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 3062",
+"permitting_reform",
+"yea_supports",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 1366",
+"lands_energy",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4776",
+"permitting_reform",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4776",
+"judicial_check",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3616",
+"energy_production",
+"yea_supports",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 3616",
+"grid_reliability",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 3632",
+"energy_production",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3632",
+"grid_reliability",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 3668",
+"permitting_reform",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3898",
+"permitting_reform",
+"yea_supports",
+80,
+true
+],
+[
+119,
+"house",
+"H.R. 3898",
+"gov_regulation",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3898",
+"water",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3898",
+"rural_ag",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3898",
+"water_storage",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3898",
+"pesticide_rules",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3628",
+"energy_production",
+"yea_supports",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 3628",
+"grid_reliability",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 4090",
+"lands_energy",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4690",
+"climate_action",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4690",
+"building_appliance_efficiency",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 83",
+"restraint",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 83",
+"war_powers",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 83",
+"strong_defense",
+"yea_opposes",
+55,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 83",
+"cartel_strikes",
+"yea_opposes",
+70,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 90",
+"restraint",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 90",
+"war_powers",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 90",
+"strong_defense",
+"yea_opposes",
+55,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 90",
+"venezuela_policy",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 98",
+"restraint",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 98",
+"war_powers",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 98",
+"strong_defense",
+"yea_opposes",
+55,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 98",
+"venezuela_policy",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 104",
+"restraint",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 104",
+"war_powers",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 104",
+"strong_defense",
+"yea_opposes",
+55,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 104",
+"iran_policy",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 184",
+"restraint",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 184",
+"war_powers",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 184",
+"strong_defense",
+"yea_opposes",
+55,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 184",
+"iran_policy",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 163",
+"restraint",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 163",
+"war_powers",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 163",
+"strong_defense",
+"yea_opposes",
+55,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 163",
+"iran_policy",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 185",
+"restraint",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 185",
+"war_powers",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 185",
+"strong_defense",
+"yea_opposes",
+55,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 185",
+"iran_policy",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 2056",
+"border_security",
+"yea_supports",
+75,
+true
+],
+[
+119,
+"house",
+"H.R. 2056",
+"deportations",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.R. 2056",
+"sanctuary_cities",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 2056",
+"dc_home_rule",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 4922",
+"tough_on_crime",
+"yea_supports",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 4922",
+"dc_home_rule",
+"yea_opposes",
+90,
+false
+],
+[
+119,
+"house",
+"H.R. 5140",
+"tough_on_crime",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5140",
+"dc_home_rule",
+"yea_opposes",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 5214",
+"tough_on_crime",
+"yea_supports",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 5214",
+"bail_reform",
+"yea_opposes",
+90,
+false
+],
+[
+119,
+"house",
+"H.R. 5214",
+"dc_home_rule",
+"yea_opposes",
+90,
+false
+],
+[
+119,
+"house",
+"H.Amdt. 99",
+"war_powers",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 99",
+"restraint",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.Amdt. 86",
+"lgbtq_rights",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 88",
+"lgbtq_rights",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 89",
+"lgbtq_rights",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 79",
+"climate_action",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 81",
+"tough_on_crime",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 196",
+"states_federal_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.Amdt. 196",
+"pesticide_rules",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.Amdt. 207",
+"climate_action",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9694",
+"gov_transparency",
+"yea_supports",
+55,
+false
+],
+[
+119,
+"house",
+"H.R. 9694",
+"epstein_files_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 5005",
+"gov_transparency",
+"yea_supports",
+55,
+false
+],
+[
+119,
+"senate",
+"S. 5005",
+"epstein_files_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 1879",
+"stock_trading_ban",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4134",
+"stock_trading_ban",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7767",
+"wealth_inequality_tax_fairness",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3956",
+"wealth_inequality_tax_fairness",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5427",
+"wealth_inequality_tax_fairness",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5427",
+"lower_taxes",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 2845",
+"wealth_inequality_tax_fairness",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2845",
+"lower_taxes",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 1301",
+"estate_tax",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1301",
+"wealth_inequality_tax_fairness",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 587",
+"estate_tax",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 587",
+"wealth_inequality_tax_fairness",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 5298",
+"corporate_tax_rate",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5298",
+"lower_taxes",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 2818",
+"corporate_tax_rate",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2818",
+"lower_taxes",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 4746",
+"antitrust_big_tech",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5007",
+"antitrust_big_tech",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3209",
+"antitrust_big_tech",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3062",
+"ai_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9925",
+"ai_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1792",
+"ai_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2557",
+"epstein_files_transparency",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 88",
+"congress_pay",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1973",
+"congress_pay",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5891",
+"congress_pay",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 86",
+"congress_pay",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9941",
+"ivf_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5108",
+"ivf_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2035",
+"ivf_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2049",
+"ivf_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 569",
+"birthright_citizenship",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 304",
+"birthright_citizenship",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4954",
+"birthright_citizenship",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 206",
+"tariffs_china",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 694",
+"tariffs_china",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1504",
+"tariffs_china",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2168",
+"tariffs_china",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1229",
+"israel_military_aid",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1229",
+"israel_support",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 554",
+"israel_military_aid",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 554",
+"israel_support",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 3565",
+"israel_military_aid",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3565",
+"israel_support",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 2721",
+"government_shutdowns",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5870",
+"government_shutdowns",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5552",
+"government_shutdowns",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 499",
+"government_shutdowns",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6305",
+"h1b_visas",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6305",
+"immig_legal",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 7961",
+"h1b_visas",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7961",
+"immig_legal",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 8443",
+"h1b_visas",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8443",
+"immig_legal",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 5097",
+"h1b_visas",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5097",
+"immig_legal",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 6937",
+"h1b_visas",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6937",
+"immig_legal",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 1566",
+"right_to_repair",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1379",
+"right_to_repair",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3821",
+"right_to_repair",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7404",
+"right_to_repair",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2031",
+"noncompete_agreements",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10215",
+"noncompete_agreements",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10879",
+"noncompete_agreements",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3546",
+"section_230",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7045",
+"section_230",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3193",
+"section_230",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6266",
+"section_230",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5272",
+"ai_deepfakes_elections",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1213",
+"ai_deepfakes_elections",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9421",
+"mifepristone",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9421",
+"pro_choice",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 5646",
+"mifepristone",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5646",
+"pro_choice",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 5646",
+"pro_life",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 7902",
+"mifepristone",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7902",
+"pro_choice",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 4066",
+"mifepristone",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4066",
+"pro_choice",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 8734",
+"mifepristone",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 999",
+"contraception_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 422",
+"contraception_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10597",
+"contraception_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5539",
+"contraception_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4084",
+"contraception_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2302",
+"contraception_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 378",
+"death_penalty",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 378",
+"tough_on_crime",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 3764",
+"death_penalty",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3764",
+"immig_fentanyl",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 8940",
+"death_penalty",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8940",
+"justice_reform",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 4608",
+"death_penalty",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4608",
+"justice_reform",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 1438",
+"foreign_farmland_ownership",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4706",
+"foreign_farmland_ownership",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1920",
+"foreign_farmland_ownership",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 179",
+"foreign_farmland_ownership",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8707",
+"iran_hostilities",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8707",
+"restraint",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 2087",
+"iran_hostilities",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2087",
+"restraint",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 51",
+"dc_statehood",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 51",
+"dc_statehood",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9634",
+"ranked_choice_voting",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3040",
+"ranked_choice_voting",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2561",
+"ranked_choice_voting",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10455",
+"student_debt_college_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5403",
+"student_debt_college_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9414",
+"student_debt_college_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4859",
+"student_debt_college_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4444",
+"student_debt_college_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2696",
+"retirement_savings",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1526",
+"retirement_savings",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5507",
+"retirement_savings",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1151",
+"e_verify",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4620",
+"e_verify",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5283",
+"immig_legal",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2759",
+"immig_legal",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1312",
+"asylum_rules",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 871",
+"asylum_rules",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 200",
+"asylum_rules",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7691",
+"school_library_books",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4827",
+"medical_debt",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2519",
+"medical_debt",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7478",
+"medical_debt",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1108",
+"pandemic_preparedness",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8447",
+"pandemic_preparedness",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5671",
+"pandemic_preparedness",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1528",
+"safety_net_work_requirements",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1528",
+"snap_benefits",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 1059",
+"safety_net_work_requirements",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1059",
+"medicaid",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 447",
+"safety_net_work_requirements",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 447",
+"medicaid",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 1279",
+"safety_net_work_requirements",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1279",
+"medicaid",
+"yea_opposes",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 7522",
+"safety_net_work_requirements",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7522",
+"snap_benefits",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 11194",
+"safety_net_work_requirements",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 11194",
+"medicaid",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"senate",
+"S. 4267",
+"nuclear_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3667",
+"nuclear_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3814",
+"nuclear_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 788",
+"institutional_homebuyers",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3745",
+"institutional_homebuyers",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3612",
+"private_prisons",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1772",
+"english_official_language",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1862",
+"english_official_language",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 542",
+"english_official_language",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4537",
+"military_draft",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2622",
+"north_korea_policy",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9963",
+"north_korea_policy",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1575",
+"china_policy",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 809",
+"china_policy",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2960",
+"china_policy",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5664",
+"ai_jobs_automation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5055",
+"ai_jobs_automation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5055",
+"datacenter_growth",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 10044",
+"ai_jobs_automation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9874",
+"foreign_election_interference",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5075",
+"foreign_election_interference",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6738",
+"foreign_election_interference",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3535",
+"foreign_election_interference",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3129",
+"foreign_election_interference",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8721",
+"foreign_election_interference",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10380",
+"redistricting_gerrymandering",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9860",
+"pardon_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 11003",
+"pardon_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5256",
+"pardon_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10032",
+"pardon_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4975",
+"fed_independence",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1846",
+"end_fed",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 869",
+"end_fed",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 295",
+"federal_workforce_cuts",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1511",
+"federal_workforce_cuts",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7256",
+"federal_workforce_cuts",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2880",
+"federal_workforce_cuts",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1637",
+"federal_workforce_cuts",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 10",
+"cut_spending",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 10",
+"gov_balance",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 10",
+"balanced_budget_amendment",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 17",
+"cut_spending",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 17",
+"gov_balance",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 17",
+"balanced_budget_amendment",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 139",
+"cut_spending",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 139",
+"gov_balance",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 139",
+"balanced_budget_amendment",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S.J.Res. 97",
+"cut_spending",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 97",
+"balanced_budget_amendment",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S. 45",
+"cut_spending",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 45",
+"gov_balance",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 45",
+"congress_pay",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 121",
+"campaign_finance",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 122",
+"campaign_finance",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 43",
+"campaign_finance",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 5",
+"term_limits",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 12",
+"term_limits",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 1",
+"term_limits",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2743",
+"minimum_wage",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2743",
+"econ_workers",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 1332",
+"minimum_wage",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1332",
+"econ_workers",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 3554",
+"lobbying_revolving_door",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1850",
+"lobbying_revolving_door",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3513",
+"scotus_ethics",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3513",
+"scotus_reform",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 3513",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 7692",
+"scotus_ethics",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7692",
+"scotus_reform",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 7692",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 5121",
+"scotus_ethics",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5121",
+"scotus_reform",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 5121",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 2352",
+"campaign_finance",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4602",
+"campaign_finance",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5238",
+"campaign_finance",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 128",
+"voting_access",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 128",
+"proof_of_citizenship",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 128",
+"election_security",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 3752",
+"voting_access",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3752",
+"proof_of_citizenship",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 3752",
+"voter_id",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 3752",
+"mail_voting",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 3752",
+"election_security",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 11143",
+"voting_access",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 11143",
+"voter_id",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 5022",
+"cannabis_reform",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5068",
+"cannabis_reform",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5068",
+"justice_reform",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 8",
+"power_of_purse",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 8",
+"line_item_veto",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 1180",
+"power_of_purse",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5449",
+"redistricting_gerrymandering",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 158",
+"redistricting_gerrymandering",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2069",
+"gov_transparency",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7974",
+"gov_transparency",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1589",
+"immigration_reform",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1589",
+"daca_dreamers",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 7221",
+"institutional_homebuyers",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 154",
+"voting_access",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1908",
+"stock_trading_ban",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1908",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 4890",
+"stock_trading_ban",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4890",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 1498",
+"stock_trading_ban",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1498",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 24",
+"audit_spending",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 24",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 2327",
+"audit_spending",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2327",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 7555",
+"audit_spending",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5185",
+"audit_spending",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5185",
+"cut_spending",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 485",
+"gov_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3375",
+"health_drug_prices",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3546",
+"health_drug_prices",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 267",
+"healthcare_market",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 267",
+"health_price_transparency",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 5582",
+"healthcare_market",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5582",
+"health_price_transparency",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S. 2355",
+"healthcare_market",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2355",
+"health_price_transparency",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 9393",
+"healthcare_market",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9393",
+"health_price_transparency",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 9519",
+"social_security",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9519",
+"gov_services",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 833",
+"school_choice",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3519",
+"school_choice",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6860",
+"edu_parental",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1416",
+"edu_parental",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1416",
+"privacy_rights",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 3089",
+"paid_leave",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7802",
+"campaign_finance",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7802",
+"foreign_election_interference",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 7802",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 3991",
+"campaign_finance",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3991",
+"foreign_election_interference",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 3991",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 154",
+"water",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3125",
+"broadband",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3125",
+"rural_ag",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 8147",
+"broadband",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8147",
+"rural_ag",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 2809",
+"gov_transparency",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S.Res. 526",
+"congress_pay",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 12",
+"pro_choice",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 12",
+"pro_life",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 2150",
+"pro_choice",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2150",
+"pro_life",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 4611",
+"pro_choice",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4611",
+"pro_life",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 2377",
+"pro_choice",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2377",
+"pro_life",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 1232",
+"union_rights",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 533",
+"union_rights",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6508",
+"nato_commitment",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2174",
+"nato_commitment",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 218",
+"electoral_college",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S.J.Res. 218",
+"electoral_college",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 564",
+"tiktok_ban",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 153",
+"tiktok_ban",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 391",
+"tiktok_ban",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 103",
+"tiktok_ban",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 503",
+"police_reform",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 122",
+"police_reform",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 196",
+"irs_funding",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 175",
+"irs_funding",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 374",
+"irs_funding",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 25",
+"irs_funding",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2881",
+"lands_energy",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2881",
+"offshore_drilling",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 1486",
+"lands_energy",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1486",
+"offshore_drilling",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 2848",
+"lands_energy",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2848",
+"offshore_drilling",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 1445",
+"lands_energy",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1445",
+"offshore_drilling",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 6068",
+"lands_energy",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6068",
+"offshore_drilling",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 718",
+"lands_keep_public",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 718",
+"lands_local",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 7608",
+"deportations",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8605",
+"deportations",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2304",
+"minimum_wage",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3499",
+"minimum_wage",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4838",
+"minimum_wage",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2010",
+"nato_commitment",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10586",
+"nato_commitment",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3602",
+"police_reform",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1913",
+"police_reform",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7046",
+"police_reform",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3625",
+"police_reform",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9528",
+"public_health_vs_chemical_liability",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9528",
+"pesticide_rules",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 10144",
+"public_health_vs_chemical_liability",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10144",
+"pesticide_rules",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 9807",
+"public_health_vs_chemical_liability",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9807",
+"pesticide_rules",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S. 2324",
+"public_health_vs_chemical_liability",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2324",
+"pesticide_rules",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"senate",
+"S. 1745",
+"end_dei",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 81",
+"cartel_strikes",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9854",
+"birthright_citizenship",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 333",
+"climate_action",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 333",
+"cut_spending",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 914",
+"federal_workforce_cuts",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 515",
+"power_of_purse",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10332",
+"section_230",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1628",
+"safety_net_work_requirements",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1628",
+"snap_benefits",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.J.Res. 33",
+"broadband",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 83",
+"death_penalty",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 83",
+"tough_on_crime",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 3104",
+"death_penalty",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8766",
+"death_penalty",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8766",
+"immig_fentanyl",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 7702",
+"death_penalty",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 256",
+"pardon_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5212",
+"pardon_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 13",
+"pardon_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 135",
+"pardon_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4622",
+"medical_debt",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5017",
+"paid_leave",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.J.Res. 94",
+"term_limits",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3028",
+"foreign_election_interference",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5747",
+"pandemic_preparedness",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1745",
+"institutional_homebuyers",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3930",
+"institutional_homebuyers",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8623",
+"ai_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3460",
+"ai_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3388",
+"stock_trading_ban",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3388",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 1814",
+"scotus_ethics",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1814",
+"scotus_reform",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 1814",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 3914",
+"scotus_ethics",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3914",
+"scotus_reform",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 3914",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 2111",
+"tobacco_nicotine",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3922",
+"tobacco_nicotine",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1980",
+"pandemic_preparedness",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1631",
+"mifepristone",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1631",
+"pro_choice",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 1631",
+"pro_life",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 7909",
+"medicare",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7909",
+"healthcare",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 5700",
+"medicare",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5700",
+"healthcare",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 213",
+"transit",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4297",
+"school_choice",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9289",
+"school_choice",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10261",
+"permitting_reform",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1240",
+"proof_of_citizenship",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 1240",
+"election_security",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 4369",
+"election_security",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3850",
+"religious_liberty",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 894",
+"religious_liberty",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1954",
+"religious_liberty",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3877",
+"dc_statehood",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9309",
+"end_dei",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1654",
+"infrastructure",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1654",
+"cut_spending",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 7252",
+"sanctuary_cities",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 114",
+"aca_subsidies",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2601",
+"doge",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1535",
+"doge",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1847",
+"doge",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 3072",
+"doge",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 2006",
+"doge",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4216",
+"ai_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8031",
+"ai_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3557",
+"ai_regulation",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10974",
+"border_wall",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10974",
+"deportations",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 10974",
+"border_security",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 440",
+"dc_statehood",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 440",
+"dc_home_rule",
+"yea_opposes",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 1089",
+"dc_statehood",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 1089",
+"dc_home_rule",
+"yea_opposes",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"farm_programs",
+"yea_supports",
+100,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"snap_benefits",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"broadband",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"child_care",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"health_rural",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"infrastructure",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"permitting_reform",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"disaster_resilience",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"gov_regulation",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"states_federal_power",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"foreign_farmland_ownership",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"climate_action",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"climate_action",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"cannabis_reform",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"pesticide_rules",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"pesticide_rules",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 7567",
+"gmo_rules",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"military_pay_families",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"child_care",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"end_dei",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"lgbtq_rights",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"trans_athletes",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"medical_freedom",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"union_rights",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"ev_mandates",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"nuclear_power",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"border_security",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"tough_on_crime",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"gun_rights",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"israel_support",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"taiwan_support",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"ukraine_aid",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"china_policy",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"cybersecurity",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"military_cyber_ai",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 3838",
+"nuclear_weapons",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 191",
+"climate_action",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 191",
+"health_drug_prices",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 191",
+"healthcare_costs",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 191",
+"aca_subsidies",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 191",
+"insulin_costs",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 191",
+"econ_corp_account",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 191",
+"lower_taxes",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 191",
+"energy_production",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 191",
+"national_debt",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 191",
+"irs_funding",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 191",
+"ev_mandates",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 6665",
+"nuclear_waste_storage",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10143",
+"nuclear_waste_storage",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10225",
+"immigrant_benefits",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10225",
+"housing_support",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 3633",
+"states_federal_power",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 1968",
+"medicaid",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 1968",
+"healthcare",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 471",
+"judicial_check",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 471",
+"lands_local",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 1979",
+"line_item_veto",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 4324",
+"one_subject_rule",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8402",
+"civics_education",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 2841",
+"civics_education",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10786",
+"civics_education",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 6571",
+"ai_content_labels",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9578",
+"ai_content_labels",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 139",
+"daylight_saving_time",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8897",
+"travel_tourism",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 195",
+"travel_tourism",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 11235",
+"stock_trading_ban",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 11235",
+"gov_transparency",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 4541",
+"cancer_screening",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 240",
+"tribal_water_rights",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 4890",
+"tribal_water_rights",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 283",
+"illegal_fishing",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 5371",
+"gmo_rules",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 5371",
+"cannabis_reform",
+"yea_opposes",
+70,
+false
+],
+[
+118,
+"house",
+"H.R. 4366",
+"gmo_rules",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 9825",
+"datacenter_water",
+"yea_supports",
+80,
+true
+],
+[
+119,
+"house",
+"H.R. 9825",
+"datacenter_power",
+"yea_supports",
+50,
+false
+],
+[
+119,
+"senate",
+"S. 4213",
+"datacenter_water",
+"yea_supports",
+80,
+true
+],
+[
+119,
+"senate",
+"S. 4213",
+"datacenter_power",
+"yea_supports",
+50,
+false
+],
+[
+119,
+"house",
+"H.R. 10139",
+"datacenter_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10139",
+"datacenter_water",
+"yea_supports",
+90,
+false
+],
+[
+119,
+"house",
+"H.R. 10322",
+"datacenter_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5028",
+"datacenter_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 5640",
+"datacenter_water",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"senate",
+"S. 5640",
+"datacenter_power",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 9019",
+"datacenter_water",
+"yea_supports",
+40,
+true
+],
+[
+119,
+"house",
+"H.R. 9019",
+"datacenter_power",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"house",
+"H.R. 10809",
+"datacenter_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 10467",
+"datacenter_power",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"house",
+"H.R. 10467",
+"datacenter_water",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"house",
+"H.R. 6983",
+"datacenter_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3852",
+"datacenter_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3852",
+"datacenter_water",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"senate",
+"S. 3852",
+"gov_transparency",
+"yea_supports",
+50,
+false
+],
+[
+119,
+"senate",
+"S. 3682",
+"datacenter_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 3682",
+"datacenter_growth",
+"yea_opposes",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 6529",
+"datacenter_power",
+"yea_supports",
+30,
+true
+],
+[
+119,
+"house",
+"H.R. 9372",
+"datacenter_power",
+"yea_supports",
+30,
+true
+],
+[
+119,
+"house",
+"H.R. 9372",
+"datacenter_water",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"senate",
+"S. 4727",
+"datacenter_water",
+"yea_supports",
+60,
+true
+],
+[
+119,
+"senate",
+"S. 4727",
+"datacenter_power",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"senate",
+"S. 4806",
+"datacenter_power",
+"yea_supports",
+40,
+true
+],
+[
+119,
+"senate",
+"S. 5199",
+"datacenter_power",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"senate",
+"S. 4559",
+"datacenter_power",
+"yea_supports",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 10579",
+"datacenter_power",
+"yea_supports",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 11175",
+"datacenter_power",
+"yea_supports",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 11175",
+"datacenter_water",
+"yea_supports",
+70,
+false
+],
+[
+119,
+"house",
+"H.R. 11175",
+"datacenter_growth",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 11175",
+"gov_transparency",
+"yea_supports",
+50,
+false
+],
+[
+119,
+"house",
+"H.R. 9939",
+"datacenter_growth",
+"yea_opposes",
+70,
+true
+],
+[
+119,
+"house",
+"H.R. 11002",
+"datacenter_growth",
+"yea_opposes",
+60,
+true
+],
+[
+119,
+"senate",
+"S. 5658",
+"datacenter_growth",
+"yea_opposes",
+60,
+true
+],
+[
+119,
+"house",
+"H.R. 9442",
+"datacenter_growth",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9442",
+"datacenter_water",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"senate",
+"S. 4214",
+"datacenter_growth",
+"yea_opposes",
+100,
+true
+],
+[
+119,
+"senate",
+"S. 4214",
+"datacenter_water",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"house",
+"H.R. 10448",
+"datacenter_growth",
+"yea_opposes",
+70,
+true
+],
+[
+119,
+"senate",
+"S. 5418",
+"datacenter_growth",
+"yea_opposes",
+50,
+true
+],
+[
+119,
+"senate",
+"S. 5054",
+"datacenter_water",
+"yea_supports",
+80,
+true
+],
+[
+119,
+"senate",
+"S. 5054",
+"datacenter_growth",
+"yea_opposes",
+60,
+false
+],
+[
+119,
+"senate",
+"S. 5054",
+"datacenter_power",
+"yea_supports",
+50,
+false
+],
+[
+119,
+"senate",
+"S. 5054",
+"gov_transparency",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"senate",
+"S. 5689",
+"datacenter_growth",
+"yea_opposes",
+90,
+true
+],
+[
+119,
+"house",
+"H.R. 5927",
+"datacenter_growth",
+"yea_supports",
+80,
+true
+],
+[
+119,
+"house",
+"H.R. 5927",
+"datacenter_power",
+"yea_opposes",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 9262",
+"datacenter_growth",
+"yea_opposes",
+50,
+true
+],
+[
+119,
+"house",
+"H.Con.Res. 126",
+"war_powers",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"house",
+"H.R. 11270",
+"farm_programs",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 11270",
+"rural_ag",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 11270",
+"snap_benefits",
+"yea_supports",
+45,
+false
+],
+[
+119,
+"house",
+"H.R. 11270",
+"pesticide_rules",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 11270",
+"foreign_farmland_ownership",
+"yea_supports",
+20,
+false
+],
+[
+119,
+"house",
+"H.R. 11270",
+"cannabis_reform",
+"yea_opposes",
+20,
+false
+],
+[
+119,
+"senate",
+"S. 4013",
+"gun_rights",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 645",
+"gun_rights",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 38",
+"gun_rights",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9340",
+"datacenter_power",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"house",
+"H.R. 8033",
+"datacenter_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8241",
+"datacenter_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 8241",
+"datacenter_growth",
+"yea_opposes",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 8488",
+"gov_transparency",
+"yea_supports",
+60,
+true
+],
+[
+119,
+"house",
+"H.R. 10004",
+"datacenter_water",
+"yea_supports",
+60,
+true
+],
+[
+119,
+"senate",
+"S. 4506",
+"datacenter_water",
+"yea_supports",
+40,
+true
+],
+[
+119,
+"house",
+"H.R. 10321",
+"datacenter_water",
+"yea_supports",
+30,
+true
+],
+[
+119,
+"house",
+"H.R. 10321",
+"datacenter_power",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"house",
+"H.R. 7858",
+"datacenter_water",
+"yea_supports",
+30,
+true
+],
+[
+119,
+"house",
+"H.R. 7858",
+"datacenter_power",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"house",
+"H.R. 5227",
+"datacenter_power",
+"yea_supports",
+30,
+true
+],
+[
+119,
+"house",
+"H.R. 10950",
+"datacenter_water",
+"yea_supports",
+80,
+true
+],
+[
+119,
+"house",
+"H.R. 10950",
+"datacenter_power",
+"yea_supports",
+60,
+false
+],
+[
+119,
+"house",
+"H.R. 10950",
+"gov_transparency",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 9777",
+"datacenter_power",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 9777",
+"datacenter_water",
+"yea_supports",
+80,
+false
+],
+[
+119,
+"house",
+"H.R. 6984",
+"datacenter_water",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"house",
+"H.R. 6984",
+"datacenter_power",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 7066",
+"datacenter_power",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"house",
+"H.R. 9419",
+"datacenter_power",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"house",
+"H.R. 9419",
+"datacenter_water",
+"yea_supports",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 10570",
+"gov_transparency",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"house",
+"H.R. 10465",
+"datacenter_water",
+"yea_supports",
+40,
+true
+],
+[
+119,
+"house",
+"H.R. 10465",
+"datacenter_growth",
+"yea_opposes",
+40,
+false
+],
+[
+119,
+"house",
+"H.R. 10169",
+"datacenter_growth",
+"yea_opposes",
+40,
+true
+],
+[
+119,
+"house",
+"H.R. 10005",
+"datacenter_water",
+"yea_supports",
+30,
+true
+],
+[
+119,
+"house",
+"H.R. 10005",
+"datacenter_power",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"house",
+"H.R. 9629",
+"datacenter_water",
+"yea_supports",
+30,
+true
+],
+[
+119,
+"house",
+"H.R. 11064",
+"datacenter_water",
+"yea_supports",
+30,
+true
+],
+[
+119,
+"house",
+"H.R. 11064",
+"datacenter_power",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"senate",
+"S. 5645",
+"datacenter_water",
+"yea_supports",
+30,
+true
+],
+[
+119,
+"senate",
+"S. 5645",
+"datacenter_power",
+"yea_supports",
+30,
+false
+],
+[
+119,
+"house",
+"H.R. 10119",
+"datacenter_growth",
+"yea_opposes",
+30,
+true
+],
+[
+119,
+"house",
+"H.R. 10976",
+"datacenter_growth",
+"yea_opposes",
+30,
+true
+],
+[
+119,
+"house",
+"H.R. 915",
+"econ_smallbiz",
+"yea_supports",
+100,
+true
+],
+[
+119,
+"house",
+"H.R. 7401",
+"gov_transparency",
+"yea_supports",
+70,
+true
+],
+[
+119,
+"house",
+"H.R. 8823",
+"gov_waste",
+"yea_supports",
+70,
+true
+]
+]
+}

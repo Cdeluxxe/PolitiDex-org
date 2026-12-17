@@ -104,7 +104,11 @@ const HOOKUP = {
   farm_programs: [45, "yea_supports"],
 };
 const KEYS = [...Object.keys(WAS), ...Object.keys(NEW)];
+// health_rural, filed both ways by 20270101001041 (Sec. 71401 supports, Secs. 71115-16 opposes).
+const BOTH_SIDES_KEYS = ["health_rural"];
 const ALL_KEYS = [...KEYS, ...Object.keys(HOOKUP)];
+// What the migrations map H.R. 1 to, and what the corpus holds: ALL_KEYS plus health_rural.
+const MIGRATED_KEYS = [...ALL_KEYS, ...BOTH_SIDES_KEYS];
 // Three of the fourteen print a vote row's line from their stored did, which the
 // fiscal pass recorded and pins. _dosMechFor gives a sponsorship row no mechanism
 // (it describes a ballot), so on the sponsor's file these three print no line.
@@ -130,7 +134,7 @@ ok(/WHERE measure_id = m_id AND is_primary;\s*IF n <> 1/.test(BODY), "the migrat
 {
   const seedNow = SEED.find((m) => m.number === NUM && m.congress === 119);
   eq(seedNow.issues.map((i) => i.issueKey).join(","), "lower_taxes,cut_spending,healthcare,border_security,lands_energy,medicaid,no_tax_on_tips,snap_benefits,border_wall,ev_mandates,farm_programs", "the seed still carries H.R. 1's original five rows, plus the five hookup keys");
-  eq(seedNow.issues.filter((i) => i.isPrimary).map((i) => i.issueKey).join(","), "lower_taxes", "lower_taxes is the seed's one primary label");
+  ok(SEED.every((m) => (m.issues || []).every((i) => !("isPrimary" in i))), "the seed carries no primary labels (no weights, ever)");
   const head = gitShow("db/vr-issue-seed.json"), headCons = gitShow("consistency.js");
   if (head === null) console.log("      (no git baseline)");
   else {
@@ -147,7 +151,7 @@ ok(/WHERE measure_id = m_id AND is_primary;\s*IF n <> 1/.test(BODY), "the migrat
     ok(withoutAccountabilityRegisterBlock(withoutKeySweepBatch1RegisterBlock(gitShow("issue-map.js"))) === withoutAccountabilityRegisterBlock(withoutKeySweepBatch1RegisterBlock(R("issue-map.js"))) /* both sides: HEAD may carry a declared pass */ /* the accountability pass's declared keys aside */, "issue-map.js is unchanged: no new issue key");
   }
   const addr = measureAddresses(ROOT).published.find((a) => a.sitting === "119" && a.number === NUM);
-  eq(JSON.stringify([...addr.issues].sort()), JSON.stringify([...ALL_KEYS].sort()), "the migrations map H.R. 1 to its fourteen keys, the eleven lens keys, and the five hookup keys");
+  eq(JSON.stringify([...addr.issues].sort()), JSON.stringify([...MIGRATED_KEYS].sort()), "the migrations map H.R. 1 to its fourteen keys, the eleven lens keys, and the five hookup keys");
   const VALID = new Set(JSON.parse(R("db/issue-keys.json")).keys);
   for (const k of Object.keys(NEW)) ok(VALID.has(k), `${k} is an existing issue key`);
 }
@@ -168,7 +172,7 @@ section("2 · the new rows");
     ok(!(k in WAS), `${k} is not already on file`);
   }
   const C = hr1CorpusCitations();
-  eq(C.mappings.size, ALL_KEYS.length, "the corpus holds thirty H.R. 1 mappings");
+  eq(C.mappings.size, MIGRATED_KEYS.length, "the corpus holds H.R. 1's mappings (thirty-one, plus health_rural)");
   for (const k of Object.keys(NEW)) {
     ok(C.owned.has(k), `${k}: a provision row names its section`);
     const prov = [...C.provisions.values()].find((p) => p.issue_key === k && p.firstSeenIn === MIG.split("/").pop());
