@@ -138,9 +138,11 @@ function mappingFault(issues, rows) {
   const out = [];
   const shape = (k, w, p, s) => `${k} ${w} ${p} ${s}`;
   const want = Object.entries(MAPPED).map(([k, [w, p, s]]) => shape(k, w, p, s)).sort().join(" | ");
-  const fromSeed = issues.map((i) => shape(i.issueKey, i.weight, i.isPrimary, i.supportMeaning)).sort().join(" | ");
+  const wantSeed = Object.entries(MAPPED).map(([k, [w, p, s]]) => `${k} no-weight ${s}`).sort().join(" | ");
+  // No weights: the seed carries no weight or isPrimary; the migrations keep their applied values.
+  const fromSeed = issues.map((i) => `${i.issueKey} ${!("weight" in i) && !("isPrimary" in i) ? "no-weight" : "HAS-WEIGHT"} ${i.supportMeaning}`).sort().join(" | ");
   const fromSql = rows.map((r) => shape(r.k, r.w, r.p, r.s)).sort().join(" | ");
-  if (fromSeed !== want) out.push(`seed reads ${fromSeed}`);
+  if (fromSeed !== wantSeed) out.push(`seed reads ${fromSeed}`);
   if (fromSql !== want) out.push(`migrations read ${fromSql}`);
   for (const k of DECLINED) if (issues.some((i) => i.issueKey === k) || rows.some((r) => r.k === k)) out.push(`${k} is mapped`);
   return out;

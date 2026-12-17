@@ -75,7 +75,7 @@ for (const [num, cg, key, w, meaning] of ROWS) {
   if (m) {
     const r = (m.issues || []).find((i) => i.issueKey === key);
     ok(!!r, `seed: ${num} (${cg}) has a ${key} row`);
-    if (r) { eq(r.weight, w, `seed: ${num} ${key} weight`); eq(r.supportMeaning, meaning, `seed: ${num} ${key} meaning`); eq(r.isPrimary, false, `seed: ${num} ${key} not primary`); ok(/^https:\/\//.test(r.sourceUrl || ""), `seed: ${num} ${key} has a source`); }
+    if (r) { ok(!("weight" in r) && !("isPrimary" in r), `seed: ${num} ${key} carries no weight or isPrimary`); eq(r.supportMeaning, meaning, `seed: ${num} ${key} meaning`); ok(/^https:\/\//.test(r.sourceUrl || ""), `seed: ${num} ${key} has a source`); }
   }
 }
 ok(!/\bUPDATE\b|\bDELETE\b|is_primary = true|SET weight/.test(MIG), "migration: inserts only");

@@ -316,7 +316,7 @@ for (const m of issueSeed.measures) {
   }
 }
 const hr1 = issueSeed.measures.find((m) => m.number === "H.R. 1");
-ok(hr1 && hr1.issues.some((i) => i.isPrimary), "issue seed: flagship H.R. 1 present with a primary issue");
+ok(hr1 && hr1.issues.length > 0 && hr1.issues.every((i) => !("isPrimary" in i) && !("weight" in i)), "issue seed: flagship H.R. 1 present, with no weight or primary label");
 
 // ── Report ────────────────────────────────────────────────────────────────────
 if (failures.length) {

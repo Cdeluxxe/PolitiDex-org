@@ -34,7 +34,7 @@ for (const [k, side, w, prim] of rows) {
   assert.ok(w === 20 && prim === false, k + ": weight 20, not primary");
   assert.ok(provs.some((p) => p.k === k + "|" + side), k + " has a provision row on the same side");
   assert.equal(s[0].issues.filter((i) => i.issueKey === k).length, 1, k + " has one seed row");
-  assert.ok(s[0].issues.some((i) => i.issueKey === k && i.supportMeaning === side && i.weight === 20), k + "/" + side + " mirrored in the seed");
+  assert.ok(s[0].issues.some((i) => i.issueKey === k && i.supportMeaning === side && !("weight" in i) && !("isPrimary" in i)), k + "/" + side + " mirrored in the seed");
   assert.ok(cons.includes("'S. 1071|119|" + k + "'"), k + " has an effect line");
   assert.ok(!(tags["119|S. 1071"] || []).some((t) => t.k === k), k + " is scored, not tag-only");
 }

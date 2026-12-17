@@ -28,10 +28,10 @@ ok(!/\b(Democrat|Republican|bipartisan)/i.test(SQL), "no party labels in the mig
 const seed = JSON.parse(R("db/vr-issue-seed.json")).measures;
 const m = seed.find((x) => x.number === "S.J.Res. 83" && x.congress === 119);
 const rows = Object.fromEntries(m.issues.map((i) => [i.issueKey, i]));
-ok(rows.cartel_strikes && rows.cartel_strikes.weight === 70 && !rows.cartel_strikes.isPrimary && rows.cartel_strikes.supportMeaning === "yea_opposes" && /^https:\/\/www\.govinfo\.gov\//.test(rows.cartel_strikes.sourceUrl), "seed mirror row is sourced to GovInfo");
-ok(rows.restraint.weight === 100 && rows.restraint.isPrimary && rows.restraint.supportMeaning === "yea_supports", "restraint unchanged (w100 primary yea_supports)");
-ok(rows.war_powers.weight === 70 && !rows.war_powers.isPrimary && rows.war_powers.supportMeaning === "yea_supports", "war_powers unchanged");
-ok(rows.strong_defense.weight === 55 && !rows.strong_defense.isPrimary && rows.strong_defense.supportMeaning === "yea_opposes", "strong_defense unchanged");
+ok(rows.cartel_strikes && !("weight" in rows.cartel_strikes) && !("isPrimary" in rows.cartel_strikes) && rows.cartel_strikes.supportMeaning === "yea_opposes" && /^https:\/\/www\.govinfo\.gov\//.test(rows.cartel_strikes.sourceUrl), "seed mirror row is sourced to GovInfo");
+ok(!("weight" in rows.restraint) && !("isPrimary" in rows.restraint) && rows.restraint.supportMeaning === "yea_supports", "restraint unchanged (w100 primary yea_supports)");
+ok(!("weight" in rows.war_powers) && !("isPrimary" in rows.war_powers) && rows.war_powers.supportMeaning === "yea_supports", "war_powers unchanged");
+ok(!("weight" in rows.strong_defense) && !("isPrimary" in rows.strong_defense) && rows.strong_defense.supportMeaning === "yea_opposes", "strong_defense unchanged");
 const doc = JSON.parse(R("db/bill-docs.json")).docs["119|S.J.Res. 83"];
 const x = doc.m.find((y) => y.k === "cartel_strikes");
 ok(x && x.d === "o" && x.l && x.l.length <= 140 && /48-51/.test(x.l), "bill page: cartel_strikes Opposes with a line");

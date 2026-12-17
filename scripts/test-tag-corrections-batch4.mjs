@@ -39,7 +39,7 @@ for (const [s, n, k, d] of SIDES) {
   const a = pub.get(`${s}|${n}`); ok(a && a.dirs.get(k) === (d === "s" ? "yea_supports" : "yea_opposes"), `${s} ${n} ${k}: migration projection carries it`);
   ok(new RegExp(`number = '${n.replace(/\./g, "\\.")}'[\\s\\S]*?issue_key = '${k}'`).test(SQL), `${n} ${k}: block in the migration`);
   const m = SEED.find((y) => String(y.congress) === s && y.number === n); const i = m && m.issues.find((y) => y.issueKey === k);
-  ok(i && i.weight === 45 && i.isPrimary === false && i.supportMeaning === (d === "s" ? "yea_supports" : "yea_opposes") && /^https:\/\/www\.govinfo\.gov\//.test(i.sourceUrl), `${n} ${k}: seed mirror row is a weight-45 secondary sourced to GovInfo`);
+  ok(i && !("weight" in i) && !("isPrimary" in i) && i.supportMeaning === (d === "s" ? "yea_supports" : "yea_opposes") && /^https:\/\/www\.govinfo\.gov\//.test(i.sourceUrl), `${n} ${k}: seed mirror row is a weight-45 secondary sourced to GovInfo`);
   ok(i && /^(CRS summary|Official title):/.test(i.rationale), `${n} ${k}: reason rests on the official title or CRS summary`);
   ok(!VOTES.includes(`"${n}"`), `${n}: no roll call on file, so no member score moves`);
 }

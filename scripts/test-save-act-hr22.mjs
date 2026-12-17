@@ -90,9 +90,9 @@ for (const [k, [w, p, s]] of Object.entries(WAS)) {
   const re = new RegExp(`issue_key = '${k}'\\s+AND weight = ${w} AND ${p ? "" : "NOT "}is_primary AND support_meaning = '${s}'`);
   ok(re.test(BODY), `the migration verifies ${k} still reads ${w}, ${p ? "primary" : "secondary"}, ${s}`);
   const i = seedOf().issues.find((x) => x.issueKey === k);
-  ok(i && i.weight === w && i.isPrimary === p && i.supportMeaning === s, `seed: ${k} is still ${w}, ${p ? "primary" : "secondary"}, ${s}`);
+  ok(i && !("weight" in i) && !("isPrimary" in i) && i.supportMeaning === s, `seed: ${k} is still ${s}, with no weight or isPrimary`);
 }
-eq(seedOf().issues.filter((i) => i.isPrimary).map((i) => i.issueKey).join(","), "election_integrity", "election_integrity is still the one primary label");
+ok(seedOf().issues.every((i) => !("isPrimary" in i) && !("weight" in i)), "the seed carries no primary labels, weights or isPrimary");
 {
   const head = gitShow("db/vr-issue-seed.json"), headCons = gitShow("consistency.js");
   if (head === null) console.log("      (no git baseline)");
@@ -120,7 +120,7 @@ section("2 · the new row");
   eq(ins[0] && ins[0].slice(1).join(" "), "states_federal_power 45 false yea_opposes", "it is states_federal_power, 45, secondary, yea_opposes");
   ok(/"Under any method of voter registration in a State/.test(SQL) && /BILLS-119hr22eh/.test(SQL), "its rationale quotes new NVRA section 4(b) from the engrossed text");
   const s = seedOf().issues.find((i) => i.issueKey === "states_federal_power");
-  ok(s && s.weight === 45 && s.isPrimary === false && s.supportMeaning === "yea_opposes" && /BILLS-119hr22eh/.test(s.sourceUrl || ""), "the seed carries the same row");
+  ok(s && !("weight" in s) && !("isPrimary" in s) && s.supportMeaning === "yea_opposes" && /BILLS-119hr22eh/.test(s.sourceUrl || ""), "the seed carries the same row (side; no weight or isPrimary)");
   const twin = SEED.find((m) => m.number === "H.R. 8281" && m.congress === 118).issues.find((i) => i.issueKey === "states_federal_power");
   ok(twin && twin.weight === s.weight && twin.supportMeaning === s.supportMeaning, "…matching H.R. 8281's row on the same text");
   for (const k of KEYS) {

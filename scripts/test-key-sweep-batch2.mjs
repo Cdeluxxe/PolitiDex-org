@@ -52,7 +52,7 @@ const EXPECT = [
 for (const [c, n, k, s] of EXPECT) assert.equal(side(c, n, k), s, `${c} ${n} ${k}`);
 // Batch 3's and earlier rows are untouched: H.R. 7888 keeps privacy_rights Opposes as primary.
 assert.equal(get(118, "H.R. 7888").issues.find((i) => i.issueKey === "privacy_rights").supportMeaning, "yea_opposes");
-assert.equal(get(118, "H.R. 7888").issues.find((i) => i.issueKey === "privacy_rights").isPrimary, true);
+assert.ok(!("isPrimary" in get(118, "H.R. 7888").issues.find((i) => i.issueKey === "privacy_rights")) && !("weight" in get(118, "H.R. 7888").issues.find((i) => i.issueKey === "privacy_rights")), "seed row carries no weight or isPrimary");
 // One row per (bill, key) for the new keys: no bill is both sides of a key.
 for (const m of seed) { const seen = new Set(); for (const i of m.issues) { if (!(i.issueKey in KEYS)) continue; assert.ok(!seen.has(i.issueKey), `${m.number}: ${i.issueKey} twice`); seen.add(i.issueKey); } }
 // Tag-only: H.R. 7128 and H.R. 2478 carry the topic with no side and no row.

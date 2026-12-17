@@ -16,7 +16,7 @@ for (const M of D.measures) {
   for (const i of M.issues) {
     assert.ok(keys.has(i.issueKey), "unknown key " + i.issueKey);
     assert.ok([0, 1, 2, 4].includes(i.level), M.number + " " + i.label + ": level must be 0, 1, 2 or 4");
-    assert.ok(s && s.issues.some((x) => x.issueKey === i.issueKey && x.supportMeaning === i.supportMeaning && x.weight === i.weight), M.number + " " + i.issueKey + " missing from the seed");
+    assert.ok(s && s.issues.some((x) => x.issueKey === i.issueKey && x.supportMeaning === i.supportMeaning && !("weight" in x) && !("isPrimary" in x)), M.number + " " + i.issueKey + " missing from the seed");
     assert.ok(cons.includes("'" + M.number + "|119|" + i.issueKey + "'"), M.number + " " + i.issueKey + " has no effect line");
     assert.ok(!/^datacenter_/.test(i.issueKey), "data center keys belong to batch 2");
     n++;

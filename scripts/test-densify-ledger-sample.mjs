@@ -98,6 +98,11 @@ const issuesOf = (m) => (m.issues || m.mappings || []).map((i) => ({
   isPrimary: !!(i.isPrimary ?? i.is_primary),
   supportMeaning: i.supportMeaning || i.support_meaning,
 }));
+// No weights: the curated seed carries no weight or isPrimary on any row.
+const noWeights = (m, key, label) => {
+  const raw = ((m && m.issues) || []).find((i) => i.issueKey === key);
+  ok(!!raw && !("weight" in raw) && !("isPrimary" in raw), `${label} carries no weight or isPrimary in the seed`);
+};
 const I6955 = issuesOf(HR6955), I2670 = issuesOf(HR2670);
 const row = (list, key) => list.find((i) => i.issueKey === key);
 
@@ -105,28 +110,27 @@ section("0 · the mappings this pass added are in the curated seed, as curated")
 {
   const gr = row(I6955, "gov_regulation");
   must(gr, "H.R. 6955 lost its gov_regulation mapping");
-  eq(gr.weight, 85, "gov_regulation on H.R. 6955 is weighted 85");
-  eq(gr.isPrimary, false, "…as a secondary slice, not the bill's headline");
+  noWeights(HR6955, "gov_regulation", "gov_regulation on H.R. 6955");
   eq(gr.supportMeaning, "yea_supports", "…and a yea enacts the regulatory relief");
 
   const ca = row(I6955, "econ_corp_account");
   must(ca, "H.R. 6955 lost its econ_corp_account mapping");
-  eq(ca.weight, 60, "econ_corp_account on H.R. 6955 is weighted 60");
-  eq(ca.isPrimary, false, "…as a secondary slice");
+  noWeights(HR6955, "econ_corp_account", "econ_corp_account on H.R. 6955");
   eq(ca.supportMeaning, "yea_opposes",
     "…and a yea removes a competition check, so it cuts AGAINST corporate accountability");
 
   const pr = row(I2670, "privacy_rights");
   must(pr, "H.R. 2670 lost its privacy_rights mapping");
-  eq(pr.weight, 45, "privacy_rights on H.R. 2670 is weighted 45 — a provision slice, not the bill");
-  eq(pr.isPrimary, false, "…and never the primary key of a defense authorization");
+  noWeights(HR2670, "privacy_rights", "privacy_rights on H.R. 2670");
   eq(pr.supportMeaning, "yea_opposes",
     "…a yea extends FISA Title VII, so it cuts against privacy");
 
   // The headline keys are untouched: densification adds provisions, it does not
   // re-file the bill.
-  eq((row(I6955, "econ_smallbiz") || {}).isPrimary, true, "H.R. 6955 is still primarily a small-business bill");
-  eq((row(I2670, "strong_defense") || {}).isPrimary, true, "H.R. 2670 is still primarily a defense authorization");
+  ok(!!row(I6955, "econ_smallbiz"), "H.R. 6955 still carries its econ_smallbiz mapping");
+  noWeights(HR6955, "econ_smallbiz", "econ_smallbiz on H.R. 6955");
+  ok(!!row(I2670, "strong_defense"), "H.R. 2670 still carries its strong_defense mapping");
+  noWeights(HR2670, "strong_defense", "strong_defense on H.R. 2670");
 }
 
 // ── The record set, as the API would leave it ────────────────────────────────

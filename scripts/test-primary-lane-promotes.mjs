@@ -85,8 +85,8 @@ for (const [number, congress, chamber, key, weight, meaning] of PROMOTES) {
   const row = rowOf(m, key);
   ok(!!row, `${number} no longer maps ${key}`);
   if (!row) continue;
-  eq(row.isPrimary, true, `${number}'s ${key} mapping is not primary in the seed`);
-  eq(row.weight, weight, `${number}/${key} weight moved — only the primary flag should have`);
+  // No weights: the seed carries no weight or isPrimary.
+  ok(!("isPrimary" in row) && !("weight" in row), `${number}/${key} carries no weight or isPrimary in the seed`);
   eq(row.supportMeaning, meaning, `${number}/${key} support meaning moved`);
   // The appended clause states the SUBJECT claim (what is_primary means) and keeps the
   // ranking claim as a statement about weight, which is the S. 2 wording discipline.
@@ -115,11 +115,12 @@ has(rowOf(measureOf("H.Amdt. 235", 119, "house"), "israel_support").rationale,
 // weights — not the flag — are what rank the two axes. The migration promoted it
 // in the database; this seed is the mirror a re-ingest reads, so the two say the
 // same thing or the next ingest reverts the wave.
+// No weights: no seed row carries isPrimary (or weight) any more.
 const multi = (SEED.measures || [])
-  .filter((m) => (m.issues || []).filter((i) => i.isPrimary).length > 1)
+  .filter((m) => (m.issues || []).some((i) => "isPrimary" in i || "weight" in i))
   .map((m) => `${m.number} (${m.congress})`)
   .sort();
-eq(multi.join(", "), "H.Amdt. 235 (119), H.R. 6644 (119), S. 1383 (119), S. 2 (119), S.J.Res. 18 (119)",
+eq(multi.join(", "), "",
   "the set of measures with two primaries changed — the flag is drifting back into a ranking");
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -190,7 +191,7 @@ for (const [number, congress, chamber, key, why] of REFUSED) {
   if (!m) { ok(false, `${number} (${congress} ${chamber}) left the seed — a refusal cannot be checked`); continue; }
   const row = rowOf(m, key);
   if (!row) { ok(false, `${number} no longer maps ${key} — a refusal cannot be checked`); continue; }
-  eq(row.isPrimary, false, `${number}/${key} was promoted — the audit refused it: ${why}`);
+  ok(!("isPrimary" in row) && !("weight" in row), `${number}/${key} carries no weight or isPrimary in the seed (refused: ${why})`);
 }
 // Refuses that live only in the ingested corpus, not in the curated seed. The migration
 // is the only thing in this pack that touches the database, so pinning it by measure
