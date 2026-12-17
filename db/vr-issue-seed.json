@@ -14261,6 +14261,159 @@
         }
       ],
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8646"
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2913",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2913",
+      "issues": [
+        {
+          "issueKey": "ukraine_aid",
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill's own subject is more U.S. support for Ukraine. Title II authorizes lend-lease authority (Sec. 201), direct loans and foreign military financing (Sec. 202), and extends the Ukraine Security Assistance Initiative (Sec. 204). A yea votes to send that support. Same side as H.R. 8035. The House passed it 226 to 195 (Roll no. 207).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2913eh/html/BILLS-119hr2913eh.htm"
+        },
+        {
+          "issueKey": "ukraine_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ukraine is the bill's own subject: the Ukraine Support Act authorizes support for Ukraine and sanctions on Russia. Filed here alongside its ukraine_aid row, not in place of it, as existing ukraine_policy rows do; no side is read on this key.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2913eh/html/BILLS-119hr2913eh.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 199",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/199",
+      "issues": [
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Congressional Review Act resolution that cancels the HHS final rule \"Restoring Flexibility in the Child Care and Development Fund (CCDF)\" (91 Fed. Reg. 25796, May 12, 2026). That rule rescinded the requirement that family co-payments be capped at 7 percent of family income. A yea cancels the rule, which puts the co-payment cap back, so it supports help with child care costs.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres199is/html/BILLS-119sjres199is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 209",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/209",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Congressional Review Act resolution that cancels the EPA notice authorizing California's amended Ocean-Going Vessels At-Berth rule. Uses the Congressional Review Act to cancel the rule; a yea strikes it from the books. Same rule and side as H.J.Res. 210.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres209is/html/BILLS-119sjres209is.htm"
+        },
+        {
+          "issueKey": "states_federal_power",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Same one idea read on state authority: the EPA notice let California enforce its own stricter at-berth emission rule for ships. A yea takes that authorization away, so it cuts against the state's choice standing. Same side as H.J.Res. 210.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres209is/html/BILLS-119sjres209is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 210",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/210",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Congressional Review Act resolution that cancels the EPA notice partly authorizing California's amended Commercial Harbor Craft rule. Uses the Congressional Review Act to cancel the rule; a yea strikes it from the books. Same rule and side as H.J.Res. 213.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres210is/html/BILLS-119sjres210is.htm"
+        },
+        {
+          "issueKey": "states_federal_power",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Same one idea read on state authority: the EPA notice let California enforce its own harbor craft emission standards. A yea takes that authorization away, so it cuts against the state's choice standing. Same side as H.J.Res. 213.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres210is/html/BILLS-119sjres210is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4784",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4784",
+      "issues": [
+        {
+          "issueKey": "strong_defense",
+          "supportMeaning": "yea_supports",
+          "rationale": "The Senate's FY2027 defense authorization. Its text authorizes appropriations for fiscal year 2027 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, and sets military personnel strengths (Secs. 1-2, Division A). Authorizing what the armed forces may buy and field is this topic's core question, so a yea authorizes them. Same side as the House FY2027 NDAA, H.R. 8800. Only strong_defense is mapped in this pass.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/html/BILLS-119s4784rs.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 198",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/198",
+      "issues": [
+        {
+          "issueKey": "medicare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Congressional Review Act resolution that cancels the CMS notice \"Medicare Program; Implementation of Prior Authorization for Select Services for the Wasteful and Inappropriate Services Reduction (WISeR) Model\". A yea removes a prior authorization requirement on selected Medicare services, which keeps those services easier for Medicare patients to get. Follow-up: once PD-339 adds prior_auth_reform, file that key on this resolution too.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres198pcs/html/BILLS-119sjres198pcs.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 197",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/197",
+      "issues": [
+        {
+          "issueKey": "aca_subsidies",
+          "supportMeaning": "yea_supports",
+          "rationale": "Congressional Review Act resolution that cancels the CMS \"Patient Protection and Affordable Care Act, HHS Notice of Benefit and Payment Parameters for 2027\" (91 Fed. Reg. 29526, May 20, 2026). That rule carries out limits on premium tax credit eligibility, including the limits in P.L. 119-21. A yea cancels the rule, so it supports keeping the subsidies.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres197is/html/BILLS-119sjres197is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "nomination",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "Blanche — AG",
+      "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00230.htm",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Leadership of the U.S. Department of Justice. Same side as the Bondi Attorney General confirmation. The Senate confirmed him 50 to 49 (Record Vote 230).",
+          "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00230.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "nomination",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "Clayton — DNI",
+      "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00211.htm",
+      "issues": [
+        {
+          "issueKey": "foreign_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Leadership of the U.S. intelligence community. Same side as the Gabbard Director of National Intelligence confirmation. The Senate confirmed him 51 to 47 (Record Vote 211).",
+          "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00211.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {

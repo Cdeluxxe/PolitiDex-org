@@ -5143,6 +5143,20 @@
    ],
    "rs": "https://www.congress.gov/bill/118th-congress/senate-joint-resolution/115"
   },
+  "119|Blanche — AG": {
+   "s": "119",
+   "n": "Blanche — AG",
+   "c": "senate",
+   "t": "Nomination of Todd Blanche to be Attorney General",
+   "m": [
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Confirmed Blanche as Attorney General, to lead the U.S. Department of Justice; confirmed 50 to 49.",
+     "d": "s"
+    }
+   ]
+  },
   "119|Bondi — AG": {
    "s": "119",
    "n": "Bondi — AG",
@@ -5180,6 +5194,19 @@
     }
    ],
    "rs": "https://www.congress.gov/nomination/119th-congress/11/2"
+  },
+  "119|Clayton — DNI": {
+   "s": "119",
+   "n": "Clayton — DNI",
+   "c": "senate",
+   "t": "Nomination of Walter Clayton to be Director of National Intelligence",
+   "m": [
+    {
+     "i": "Strategic Engagement",
+     "k": "foreign_balance",
+     "l": "Confirmed Clayton as Director of National Intelligence, to lead the intelligence community; confirmed 51 to 47."
+    }
+   ]
   },
   "119|Gabbard — DNI": {
    "s": "119",
