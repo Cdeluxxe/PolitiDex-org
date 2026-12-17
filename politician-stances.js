@@ -1120,6 +1120,15 @@
         text:'Told constituents "I support Israel. America has no better ally than Israel," and pledged America would "continue to do whatever we need to support Israel" after Iran\'s missile assault.',
         evidence:'Also says Israel has every right to root out Hamas while the U.S., working with Israel, should do everything possible to get food to children in Gaza.',
         source:{label:'flood.house.gov', url:'https://flood.house.gov/media/press-releases/congressman-flood-america-supports-israel-0'} },
+      // ── PD-375 (Dec 17, 2026): the member's own post of his House floor remarks; no flood.house.gov release or Congressional Record entry for Dec 16 is posted yet ──
+      { topic:"FISA Section 702 Surveillance", icon:"🕵️", pos:"support", issueKey:"fisa_surveillance", issueStance:"support", claim:'campaign',
+        text:"Ahead of the House vote on reauthorizing FISA, he said on the House floor: “I want my name recorded as a yes on extending FISA.” He added, “I truly believe that if this lapses, that someone is going to get hurt,” and posted, “This is the right move.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video of his House floor remarks, 2026-12-16.",
+        source:{label:"x.com — social media post with video of his House floor remarks, 2026-12-16", url:"https://x.com/USRepMikeFlood/status/2133326315684278418"},
+        sources:[
+          { type:"social media post (own X account, @USRepMikeFlood) with video of his House floor remarks", label:"x.com — social media post with video of his House floor remarks, 2026-12-16", date:"2026-12-16", link:"https://x.com/USRepMikeFlood/status/2133326315684278418", excerpt:"Tonight, the House is set to vote on reauthorizing FISA. This is the right move. Our government has a responsibility to keep America safe. Letting this critical program lapse puts us all at risk. I will always stand up for our national security. [Video captions of his House floor remarks: “I want my name recorded as a yes on extending FISA. I truly believe that if this lapses, that someone is going to get hurt” … “But I want a chance to register my support for it.”]" },
+          { type:"social media post (own X account, @USRepMikeFlood)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/USRepMikeFlood/status/2132926571681837082", excerpt:"Reminder: the House sent the Senate a renewal of FISA Section 702 back in April. Enough of playing political games with our national security. It’s time for the Senate to get this done. Letting Section 702 lapse puts every American at risk and makes it harder to stop foreign cartels, terrorist groups, or adversaries like Iran." },
+        ] },
     ],
     chris_backemeyer: [ // Chris Backemeyer — U.S. House — 2026 Democratic Nominee (Nebraska 1st District)
       { topic:'Cost of Living', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', text:'Centers his campaign on affordability and reducing the national debt.', source:{label:'Campaign', url:'https://backnebraska.com/chris-backemeyer-for-nebraska/'} },
