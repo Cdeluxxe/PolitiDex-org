@@ -375,7 +375,7 @@ section("7 · nothing else moved; declared; one shell version; no migration");
       eq(edNow.sort().join(","), (BASE_LS("netlify/edge-functions") || []).sort().join(","), "an edge function (gate) was added or removed");
     }
     let migs = []; try { migs = readdirSync(join(ROOT, "netlify/database/migrations")); } catch { /* none */ }
-    for (const f of migs) ok(BASE(`netlify/database/migrations/${f}`) != null || f === "20261205000000_seed_exec_actions_wave14.sql" /* the later Trump–Massie pass, gated by test-exec-seed.mjs */, `${f}: a migration this pass added`);
+    for (const f of migs) ok(BASE(`netlify/database/migrations/${f}`) != null || f === "20261205000000_seed_exec_actions_wave14.sql" || f === "20270101001038_vr_hr8800_sec861_right_to_repair.sql" /* the approved Dec 15 right-to-repair move */ /* the later Trump–Massie pass, gated by test-exec-seed.mjs */, `${f}: a migration this pass added`);
   }
   // The core chunk is precached and changed, so the shell moves one version;
   // the precache list and every line of worker code are unchanged.

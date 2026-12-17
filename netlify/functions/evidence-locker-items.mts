@@ -111,7 +111,7 @@ export async function listLockerEntries(store: any, flagsDoc: any = reviewFile, 
   }
   return {
     items, count, hidden, ...(partial ? { partial: true } : {}), ...(restated ? { restated } : {}), ...(unreadable ? { unreadable } : {}), ...(contradicted ? { contradicts_ground_truth: contradicted } : {}),
-    ...(dropped.foreign ? { not_own_page: dropped.foreign } : {}), ...(dropped.menu ? { site_menu: dropped.menu } : {}), ...(dropped.repeated ? { repeated: dropped.repeated } : {}),
+    ...(dropped.foreign ? { not_own_page: dropped.foreign } : {}), ...(dropped.bill_list ? { bill_list: dropped.bill_list } : {}), ...(dropped.menu ? { site_menu: dropped.menu } : {}), ...(dropped.repeated ? { repeated: dropped.repeated } : {}),
   };
 }
 

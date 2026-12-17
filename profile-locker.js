@@ -229,9 +229,11 @@
   // always had; a weaker one is keyed by its link and issue, because a
   // mention's generated headline names a direction it does not have and could
   // collide with a real stance's.
+  // (One entry per Locker item: generated headlines repeat across different
+  // pages, so keying strong items by headline folded many items into one and
+  // the profile counted fewer items than the stance label and the issue drawer.)
   function ik(it) {
-    return isStrong(it) ? hk(it)
-      : 'u:' + String((it.source && it.source.url) || '') + '|' + String(it.issueKey || '');
+    return 'u:' + String((it.source && it.source.url) || '') + '|' + String(it.issueKey || '');
   }
   function reviewOf(it) {
     var r = it && (it.review || (it.pipeline && it.pipeline.review));
@@ -303,7 +305,7 @@
         if (!isStrong(it)) return;
         keys.forEach(function (k) {
           var list = Array.isArray(SD[k]) ? SD[k] : (SD[k] = []);
-          pushUnique(list, it);
+          pushUnique(list, it, ik);
         });
       });
       if (gained) out.pids.push(id);
