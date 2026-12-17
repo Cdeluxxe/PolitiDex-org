@@ -5143,6 +5143,20 @@
    ],
    "rs": "https://www.congress.gov/bill/118th-congress/senate-joint-resolution/115"
   },
+  "119|Blanche — AG": {
+   "s": "119",
+   "n": "Blanche — AG",
+   "c": "senate",
+   "t": "Nomination of Todd Blanche to be Attorney General",
+   "m": [
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Confirmed Blanche as Attorney General, to lead the U.S. Department of Justice; confirmed 50 to 49.",
+     "d": "s"
+    }
+   ]
+  },
   "119|Bondi — AG": {
    "s": "119",
    "n": "Bondi — AG",
@@ -5180,6 +5194,19 @@
     }
    ],
    "rs": "https://www.congress.gov/nomination/119th-congress/11/2"
+  },
+  "119|Clayton — DNI": {
+   "s": "119",
+   "n": "Clayton — DNI",
+   "c": "senate",
+   "t": "Nomination of Walter Clayton to be Director of National Intelligence",
+   "m": [
+    {
+     "i": "Strategic Engagement",
+     "k": "foreign_balance",
+     "l": "Confirmed Clayton as Director of National Intelligence, to lead the intelligence community; confirmed 51 to 47."
+    }
+   ]
   },
   "119|Gabbard — DNI": {
    "s": "119",
@@ -17285,6 +17312,25 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2881"
   },
+  "119|H.R. 2913": {
+   "s": "119",
+   "n": "H.R. 2913",
+   "c": "house",
+   "t": "Ukraine Support Act",
+   "m": [
+    {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "l": "Would authorize lend-lease, loans and military financing for Ukraine and extend its security assistance; the House passed it 226 to 195.",
+     "d": "s"
+    },
+    {
+     "i": "Ukraine",
+     "k": "ukraine_policy",
+     "l": "Would authorize support for Ukraine and sanctions on Russia; the House passed it 226 to 195."
+    }
+   ]
+  },
   "119|H.R. 3026": {
    "s": "119",
    "n": "H.R. 3026",
@@ -25489,6 +25535,11 @@
      "i": "Religious Liberty Focus",
      "k": "religious_liberty",
      "l": "Would write protections for military chaplains into law.",
+     "d": "s"
+    },
+    {
+     "i": "Right to Repair",
+     "k": "right_to_repair",
      "d": "s"
     },
     {
@@ -35995,6 +36046,20 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4746"
   },
+  "119|S. 4784": {
+   "s": "119",
+   "n": "S. 4784",
+   "c": "senate",
+   "t": "National Defense Authorization Act for Fiscal Year 2027",
+   "m": [
+    {
+     "i": "Peace Through Strength",
+     "k": "strong_defense",
+     "l": "Would authorize FY2027 military activities, military construction, defense energy programs and troop strength levels.",
+     "d": "s"
+    }
+   ]
+  },
   "119|S. 4806": {
    "s": "119",
    "n": "S. 4806",
@@ -40441,6 +40506,86 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/185"
+  },
+  "119|S.J.Res. 197": {
+   "s": "119",
+   "n": "S.J.Res. 197",
+   "c": "senate",
+   "t": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services of the Department of Health and Human Services relating to \"Patient Protection and Affordable Care Act, HHS Notice of Benefit and Payment Parameters for 2027; and Basic Health Program\".",
+   "m": [
+    {
+     "i": "ACA Premium Tax Credits",
+     "k": "aca_subsidies",
+     "l": "Would cancel the 2027 ACA marketplace rule that carries out limits on premium tax credits; the Senate rejected taking it up 48 to 51.",
+     "d": "s"
+    }
+   ]
+  },
+  "119|S.J.Res. 198": {
+   "s": "119",
+   "n": "S.J.Res. 198",
+   "c": "senate",
+   "t": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services of the Department of Health and Human Services relating to \"Medicare Program; Implementation of Prior Authorization for Select Services for the Wasteful and Inappropriate Services Reduction (WISeR) Model\".",
+   "m": [
+    {
+     "i": "Protect Medicare",
+     "k": "medicare",
+     "l": "Would cancel the Medicare WISeR model, which requires prior authorization for selected services; the Senate rejected taking it up 46 to 50.",
+     "d": "s"
+    }
+   ]
+  },
+  "119|S.J.Res. 199": {
+   "s": "119",
+   "n": "S.J.Res. 199",
+   "c": "senate",
+   "t": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Health and Human Services relating to \"Restoring Flexibility in the Child Care and Development Fund (CCDF)\".",
+   "m": [
+    {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Would cancel the HHS rule that removed the 7 percent cap on family child care co-payments; the Senate rejected taking it up 47 to 52.",
+     "d": "s"
+    }
+   ]
+  },
+  "119|S.J.Res. 209": {
+   "s": "119",
+   "n": "S.J.Res. 209",
+   "c": "senate",
+   "t": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision\".",
+   "m": [
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Would cancel EPA's approval of California's wider at-berth ship emissions rule, the same rule the House resolution cancels.",
+     "d": "s"
+    },
+    {
+     "i": "Whose Rule Governs: State or Federal",
+     "k": "states_federal_power",
+     "l": "Would take away California's approval to enforce its own at-berth ship emissions rule, as the House resolution does."
+    }
+   ]
+  },
+  "119|S.J.Res. 210": {
+   "s": "119",
+   "n": "S.J.Res. 210",
+   "c": "senate",
+   "t": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision\".",
+   "m": [
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Would cancel EPA's approval of California's harbor craft emissions rule, the same rule the House resolution cancels.",
+     "d": "s"
+    },
+    {
+     "i": "Whose Rule Governs: State or Federal",
+     "k": "states_federal_power",
+     "l": "Would take away California's approval to enforce its own harbor craft emissions rule, as the House resolution does."
+    }
+   ]
   },
   "119|S.J.Res. 218": {
    "s": "119",
