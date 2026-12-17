@@ -227,11 +227,20 @@ section("3 · a Didit decision opens the seats its session bound: its own and th
 const SECRET = "test-webhook-secret-not-a-secret";
 const NOW = new Date("2026-10-11T12:00:00Z");
 const NOW_S = Math.floor(NOW.getTime() / 1000);
+// The verified address is a made-up test point; the fake lookup below places
+// it in the seat the test names (the Census answer for that point).
+const POA = [{ status: "Approved", poa_parsed_address: { country: "US", document_location: { latitude: 40.5, longitude: -111.9 } } }];
+function geoAt(seat) {
+  const g = { States: [{ STUSAB: seat.slice(0, 2).toUpperCase() }] };
+  const m = /^[a-z]{2}-statehouse-([0-9]+)$/.exec(seat);
+  if (m) g["2026 State Legislative Districts - Lower"] = [{ SLDL: m[1].padStart(3, "0"), BASENAME: m[1] }];
+  return g;
+}
 function decisionWith(vd) {
   const body = {
     webhook_type: "status.updated", session_id: "s", status: "Approved", vendor_data: vd,
     decision: { status: "Approved", vendor_data: vd,
-      id_verifications: [{ status: "Approved" }], poa_verifications: [{ status: "Approved" }] },
+      id_verifications: [{ status: "Approved" }], poa_verifications: POA },
   };
   return new Request("https://politidex.fyi/api/residency-webhook", {
     method: "POST",
@@ -257,9 +266,11 @@ async function checkOn(alias) {
   });
   eq(res.status, 200, `${alias}: the start is 200`);
   const vd = calls.length ? JSON.parse(calls[0]).vendor_data : "";
+  const own = vd ? JSON.parse(vd).seat : "";
   await handleWebhook(decisionWith(vd), {
     config: () => ({ webhookSecret: SECRET }),
     now: () => NOW,
+    lookupDistricts: async () => geoAt(own),
     async findResidency(s, h) { return rows.find((r) => r.seatKey === s && r.authorHash === h) || null; },
     async writeVerified(s, h) { rows.push({ seatKey: s, authorHash: h, status: "verified", method: "vendor" }); },
   });
@@ -280,15 +291,16 @@ eq(await checkOn("ut-gov"), "ut-gov,ut-us-senate-curtis,ut-us-senate-lee",
 eq(await checkOn("ut-us-senate-lee"), "ut-gov,ut-us-senate-curtis,ut-us-senate-lee",
    "a check started on a statewide board opens that board");
 {
-  // A hand-built session that binds one seat still writes that seat alone:
-  // the webhook writes only what the session names.
+  // A seat list inside vendor_data is ignored: the webhook writes the seats
+  // the verified address is in (here HD-29 and Utah's statewide seats), and a
+  // listed seat the address is not in (HD-16) gets nothing.
   const rows = [];
-  await handleWebhook(decisionWith(JSON.stringify({ uid: UID, seat: "ut-statehouse-29", seats: ["ut-statehouse-29"] })), {
-    config: () => ({ webhookSecret: SECRET }), now: () => NOW,
+  await handleWebhook(decisionWith(JSON.stringify({ uid: UID, seat: "ut-statehouse-29", seats: ["ut-statehouse-29", "ut-statehouse-16"] })), {
+    config: () => ({ webhookSecret: SECRET }), now: () => NOW, lookupDistricts: async () => geoAt("ut-statehouse-29"),
     async findResidency(s, h) { return rows.find((r) => r.seatKey === s && r.authorHash === h) || null; },
     async writeVerified(s, h) { rows.push({ seatKey: s, authorHash: h }); },
   });
-  eq(rows.map((r) => r.seatKey).join(","), "ut-statehouse-29", "the webhook writes only the seats the session bound");
+  eq(rows.map((r) => r.seatKey).join(","), "ut-statehouse-29,ut-gov,ut-us-senate-curtis,ut-us-senate-lee", "the webhook writes only the seats the verified address is in");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

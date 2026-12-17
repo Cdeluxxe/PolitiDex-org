@@ -36,6 +36,7 @@ import { autoApproveEnabled, autoApproveMinConfidence } from "../lib/vr-auto-app
 import { drainPacks, mergePending } from "../lib/vr-derive.js";
 import { resetMappingVersionMemo, writeMemberPack } from "../lib/vr-pack.js";
 import { switchedEnv } from "../lib/runtime-switches.mjs";
+import { ingestCongress } from "../lib/vr-ingest-run.js";
 
 const STATE_KEY = "catchup-state";
 const SUMMARY_KEY = "catchup-runs/latest";
@@ -71,7 +72,7 @@ export default async (): Promise<Response> => {
 
   const autoApprove = autoApproveEnabled();
   const { report, state: next } = await runCatchup(catchupRepo, {
-    congress: Number(process.env.VR_INGEST_CONGRESS || 119),
+    congress: ingestCongress(process.env.VR_INGEST_CONGRESS),
     limit: Number(process.env.VR_CATCHUP_LIMIT || CATCHUP_LIMIT),
     state: { ledger: state.ledger },
     autoApprove,

@@ -10415,7 +10415,7 @@
       // A sourced statement on the technical-data rights language or the bill it came
       // from; see db/ndaa-fy27-right-to-repair-stated-2026-11.json. Filed first on
       // strong_defense so the drawer's stated line reads it; no other card is edited.
-      { topic:'Military Right to Repair · FY2027 NDAA', icon:'🔧', pos:'support', issueKey:'strong_defense', issueStance:'support', position:'support', status:'active',
+      { topic:'Military Right to Repair · FY2027 NDAA', icon:'🔧', pos:'support', issueKey:'right_to_repair', issueStance:'support', position:'support', status:'active',
         text:'Led the amendment that became Section 861 of the FY2027 NDAA (H.R. 8800), making government purpose rights the default for the technical data and software the Pentagon buys, saying "servicemembers should have the tools and the ability to fix and maintain the equipment they rely on."',
         evidence:'The House Armed Services Committee adopted the Goodlander–Harrigan amendment by voice vote on June 4, 2026, with no recorded vote. She voted no on final passage of H.R. 8800, Roll Call 278, July 22, 2026; it passed 216–212 with Section 861 in the bill.',
         source:{label:'goodlander.house.gov, June 5, 2026', url:'https://goodlander.house.gov/media/press-releases/house-armed-services-committee-adopts-goodlander-led-bipartisan-amendment-to-strengthen-militarys-right-to-repair-its-own-equipment/'},
@@ -10429,7 +10429,7 @@
       // A sourced statement on the technical-data rights language or the bill it came
       // from; see db/ndaa-fy27-right-to-repair-stated-2026-11.json. Filed first on
       // strong_defense so the drawer's stated line reads it; no other card is edited.
-      { topic:'Military Right to Repair · FY2027 NDAA', icon:'🔧', pos:'support', issueKey:'strong_defense', issueStance:'support', position:'support', status:'active',
+      { topic:'Military Right to Repair · FY2027 NDAA', icon:'🔧', pos:'support', issueKey:'right_to_repair', issueStance:'support', position:'support', status:'active',
         text:'Co-led the amendment that became Section 861 of the FY2027 NDAA (H.R. 8800), the military right-to-repair and technical-data rights language, calling it "a readiness requirement, not a nice to have."',
         evidence:'The House Armed Services Committee adopted the amendment by voice vote on June 4, 2026. He voted yes on final passage of H.R. 8800 with Section 861 in the bill, Roll Call 278, July 22, 2026; it passed 216–212.',
         source:{label:'harrigan.house.gov, June 4, 2026', url:'https://harrigan.house.gov/media/press-releases/congressman-pat-harrigan-secures-military-right-repair-final-fy27-ndaa'},

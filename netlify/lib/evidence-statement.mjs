@@ -123,7 +123,7 @@ function thirdPersonAbout(text, raw) {
  * `ownPage` = the source is the politician's own page (isOwnPage); passed in so
  * this module does not re-derive the Locker's own-page rules.
  */
-export function ownWordsCheck(candidate, raw, { ownPage = true, attributedLine = null } = {}) {
+export function ownWordsCheck(candidate, raw, { ownPage = true, attributedLine = null, guest = "" } = {}) {
   if (!candidate || !CLEAR(candidate.position)) return { ok: true, reason: "not a clear position (mention) — not filtered" };
   const src = candidate.sources?.[0] || {};
   // The scorer records each statement's text and side; a list without any text
@@ -151,6 +151,7 @@ export function ownWordsCheck(candidate, raw, { ownPage = true, attributedLine =
   // quote attributed to them by name, or a line naming them on a vote or bill.
   if (typeof attributedLine === "function") {
     const tied = voiced.filter((s) => attributedLine(s.text));
+    if (!tied.length && guest) return { ok: false, code: "guest_piece", reason: "a guest piece on their site written by someone else (" + guest + "): no supporting line is a quote attributed to them by name" };
     if (!tied.length) return { ok: false, code: "not_attributed", reason: "no supporting line is a quote attributed to them by name, or a vote or bill naming them" };
     const solid = tied.filter((s) => !s.headline && words(s.text) >= 4 && !isChrome(s.text));
     if (!solid.length) return { ok: false, code: "no_own_words", reason: "no clear own words — the attributed line is only a heading or boilerplate" };
