@@ -117,7 +117,7 @@ const ok = (cond, msg) => { cond ? passed++ : failures.push(msg); };
 // chain, so the tag count is higher than spotlight.html's — but the DOCUMENT is
 // chrome, and a document budget going red is the split being undone.
 const MAX_DOC_GZ = 40 * 1024;
-const MAX_SCRIPT_TAGS = 48;
+const MAX_SCRIPT_TAGS = 49; // +1 for /word-action.js (Word vs Action + Limited record chips)
 const MAX_BLOCKING_CSS = 2;
 
 const TAGS = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]

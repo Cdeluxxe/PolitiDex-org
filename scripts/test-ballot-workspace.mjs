@@ -436,7 +436,8 @@ const researchPids = (html) => [...html.matchAll(/<li class="bw-person" data-bw-
   for (const bad of ["bw-score", "bw-dm", "bw-ruler", "bw-diverge", "bw-tag", "Direction Match", "your match", "Ordered by", "best match"]) {
     lacks(desk, bad, `the desk prints a score or method read (${bad})`);
   }
-  ok(!/\d+\s*(?:<i>)?%/.test(desk), "the desk prints a percentage");
+  const deskNoWa = desk.replace(/<div class="bw-person-wa"[\s\S]*?<\/div>/g, "");
+  ok(!/\d+\s*(?:<i>)?%/.test(deskNoWa), "the desk prints a non-Word-vs-Action percentage");
   // Research: every person is a link to /p/<pid> with one office line.
   const pids = researchPids(desk);
   ok(pids.length >= 1, "Research names nobody on the fixture seat");

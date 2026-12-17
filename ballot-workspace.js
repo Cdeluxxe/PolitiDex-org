@@ -875,6 +875,71 @@
   // it — so the sitting member and the challengers are told apart by where they
   // sit rather than by a badge on each name. data-bw-role carries the same fact
   // for the harness and prints nothing.
+  function personHref(pid) {
+    var PL = window.PDXPersonLink;
+    if (PL && typeof PL.href === 'function') {
+      try { var h = PL.href(pid); if (h) return h; } catch (e) {}
+    }
+    return '/p/' + encodeURIComponent(canonPid(pid));
+  }
+
+  // Word vs Action chip for a candidate row on /ballot:
+  //   - Publishable (>= 2 tested items): percentage, tested fraction, verdict label
+  //     (plus "Based on only N tested items" when 2-3 tested items).
+  //   - Limited record (1 tested item below the full-read floor): percentage and
+  //     "Limited record: based on 1 item" in neutral #9fb4d4, with no verdict word.
+  //   - Below 1 tested item (or warming / empty formal lane): omitted (fail-closed).
+  // Never orders the field and never blends with voter alignment.
+  function wordActionBadge(pid) {
+    var WA = window.PDXWordAction;
+    if (!WA || typeof WA.read !== 'function') return '';
+    var rec = recordOf(pid);
+    if (!rec) return '';
+    var r = null;
+    try { r = WA.read(pid, rec); } catch (e) { r = null; }
+    if (!r) return '';
+    var href = personHref(pid) + '#pdxsec-wordaction';
+    var who = nameOf(pid);
+    if (r.publishable && typeof r.pct === 'number') {
+      var cov = r.coverage || {};
+      var tested = (typeof cov.tested === 'number') ? cov.tested : 0;
+      var scorable = (typeof cov.scorable === 'number') ? cov.scorable : 0;
+      var den = (tested > 0 && scorable > 0) ? (tested + ' of ' + scorable + ' tested') : '';
+      var v = r.verdict || {};
+      var label = v.label || 'Word vs Action';
+      var col = v.color || '#9fb4d4';
+      var few = (r.few && r.few.label) ? '<span class="bw-wa-few">' + esc(r.few.label) + '</span>' : '';
+      var aria = r.pct + '% Word vs Action' + (den ? ', ' + den : '') + ' — ' + label +
+        '. Open full Word vs Action record for ' + who + '.';
+      return '<div class="bw-person-wa" data-bw-wa="full">' +
+        '<a class="pdxwa-cbadge bw-wa-badge" href="' + esc(href) + '"' +
+          ' data-pdxwa-cbadge="' + esc(canonPid(pid)) + '"' +
+          ' aria-label="' + esc(aria) + '">' +
+          '<span class="pdxwa-cbadge-pct" style="color:' + esc(col) + ';">' + r.pct + '%</span>' +
+          (den ? '<span class="pdxwa-cbadge-sep" aria-hidden="true">·</span><span class="pdxwa-cbadge-den">' + esc(den) + '</span>' : '') +
+          '<span class="pdxwa-cbadge-sep" aria-hidden="true">·</span>' +
+          '<span class="pdxwa-cbadge-lbl">' + esc(label) + '</span>' +
+        '</a>' +
+        few +
+      '</div>';
+    }
+    if (r.limited && r.limited.label) {
+      var lim = r.limited;
+      var lAria = lim.pct + '% Word vs Action. ' + lim.label + '. Open full Word vs Action record for ' + who + '.';
+      return '<div class="bw-person-wa" data-bw-wa="limited" data-pdxwa-limited="1">' +
+        '<a class="pdxwa-cbadge pdxwa-cbadge-lim bw-wa-badge" href="' + esc(href) + '"' +
+          ' data-pdxwa-cbadge="' + esc(canonPid(pid)) + '"' +
+          ' data-pdxwa-limited="1"' +
+          ' aria-label="' + esc(lAria) + '">' +
+          '<span class="pdxwa-cbadge-pct" style="color:#9fb4d4;">' + lim.pct + '%</span>' +
+          '<span class="pdxwa-cbadge-sep" aria-hidden="true">·</span>' +
+          '<span class="pdxwa-cbadge-den">' + esc(lim.label) + '</span>' +
+        '</a>' +
+      '</div>';
+    }
+    return '';
+  }
+
   function personRow(pid, seat, role) {
     return '<li class="bw-person" data-bw-roster="' + esc(canonPid(pid)) + '" data-bw-role="' + role + '">' +
       candOpen(pid, ' aria-label="Open ' + esc(nameOf(pid)) + '’s full record"') +
@@ -882,6 +947,7 @@
         '<span class="bw-cand-label">' + esc(nameOf(pid)) + '</span>' +
       candClose(pid) +
       '<span class="bw-person-office">' + esc(officeLine(pid, seat)) + '</span>' +
+      wordActionBadge(pid) +
     '</li>';
   }
   // What a "no one else" sentence is about: the district when the seat has one,
@@ -1064,6 +1130,10 @@
       if (!people.length && !all.length) {
         body = researchHtml(seat, holders, running, filed) + honest('empty', seat, r);
       } else {
+        var Rw = rs();
+        if (Rw && typeof Rw._warm === 'function') {
+          try { Rw._warm(people.map(function (p) { return { pid: p, name: nameOf(p) }; })); } catch (e) {}
+        }
         var mine = myStances();
         var rows = alignRows(people, mine);
         body = researchHtml(seat, holders, running, filed) + alignHtml(mine, rows) + compareHtml(seat, people, mine, rows) +
