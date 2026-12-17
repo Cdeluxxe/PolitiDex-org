@@ -717,7 +717,7 @@
         {
           "issueKey": "strong_defense",
           "weight": 80,
-          "isPrimary": true,
+          "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "FY2027 National Defense Authorization Act — authorizes DoD military activities, military construction, DOE defense activities, and personnel strengths; a yea funds and authorizes the armed forces. Weighted 80 rather than 100 because this NDAA also carries unrelated social-policy riders (see H.Amdt. 254-256), so passage is not a pure defense-posture signal.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8800"

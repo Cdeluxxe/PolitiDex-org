@@ -12,9 +12,11 @@
 // check covers. This file only supplies the secrets and the write.
 //
 // THE WRITE, ONCE PER COVERED SEAT: voice_residency (seat_key, author_hash,
-// 'verified', 'vendor', reviewed_at = now()) for the session's seat and every
-// other composer seat the hallway's resolver named for the reader's saved
-// location at start. author_hash is authorHash(uid, seat), the value every
+// 'verified', 'vendor', reviewed_at = now()) for every composer seat the
+// verified proof-of-address sits in, found with one Census Geocoder lookup
+// (lookupDistricts below — the same public service the hallway's resolver
+// uses). The point or address goes only to that lookup; it is not stored or
+// logged. author_hash is authorHash(uid, seat), the value every
 // gate already looks the row up by; no uid, name, address, document or session
 // id is stored, and the payload is never logged. A 'revoked' row is never
 // touched, and a 'location_match' row for the same seat is upgraded in place
@@ -26,7 +28,36 @@ import { db } from "../../db/index.js";
 import { voiceResidency } from "../../db/schema.js";
 import { handleWebhook } from "../lib/residency-vendor-core.mjs";
 
+// The public Census Geocoder, current boundaries (the same benchmark and
+// vintage voter-hub-location.js asks for). Six seconds, then the webhook
+// answers 503 and Didit retries.
+const CENSUS = "https://geocoding.geo.census.gov/geocoder/geographies/";
+async function lookupDistricts(addr: { lat?: number; lon?: number; address?: string }) {
+  const q = new URLSearchParams({ benchmark: "Public_AR_Current", vintage: "Current_Current", format: "json", layers: "all" });
+  let url: string;
+  if (typeof addr.lat === "number" && typeof addr.lon === "number") {
+    q.set("x", String(addr.lon));
+    q.set("y", String(addr.lat));
+    url = CENSUS + "coordinates?" + q.toString();
+  } else if (addr.address) {
+    q.set("address", addr.address);
+    url = CENSUS + "onelineaddress?" + q.toString();
+  } else {
+    return null;
+  }
+  const res = await fetch(url, { signal: AbortSignal.timeout(6000), headers: { accept: "application/json" } });
+  if (!res.ok) throw new Error("census " + res.status);
+  const data: any = await res.json();
+  const r = data && data.result;
+  if (!r) return null;
+  if (r.geographies) return r.geographies;
+  const m = Array.isArray(r.addressMatches) ? r.addressMatches[0] : null;
+  return m && m.geographies ? m.geographies : null;
+}
+
 const deps = {
+  lookupDistricts,
+
   config() {
     return {
       webhookSecret: process.env.DIDIT_WEBHOOK_SECRET || "",

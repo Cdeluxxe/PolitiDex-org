@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   handle, checkFacts, codeRules, checkStory, publicTally, pickFacts, buildPacket, modelName, modelParams, textOf,
-  FREE_DAILY_DRAFTS, MEMBER_DAILY_DRAFTS, TALLY_MIN, mtDay, mtMonth, seatsForPid, greetingFor, COPY, SYSTEM_PROMPT,
+  FREE_DAILY_DRAFTS, MEMBER_DAILY_DRAFTS, MEMBER_MONTHLY_DRAFTS, rollingStartDay, TALLY_MIN, mtDay, mtMonth, seatsForPid, greetingFor, COPY, SYSTEM_PROMPT,
   PARTY_RE, parseDraft, parseCheck, officeLevelOf, OFFICE_LEVELS,
 } from "../netlify/lib/district-letter-core.mjs";
 import { seatHash } from "../netlify/lib/district-board-voice-core.mjs";
@@ -45,7 +45,12 @@ function fake(over = {}) {
     findMembership: async (h) => s.members.get(h) || null,
     issueExists: async (k) => s.issues.has(k),
     budgetUsed: async (h, day) => s.budget.get(`${h}|${day}`) || 0,
-    spendDraft: async (h, day, cap) => { const k = `${h}|${day}`; const n = s.budget.get(k) || 0; if (n >= cap) return false; s.budget.set(k, n + 1); return true; },
+    budgetWindowUsed: async (h, from, to) => { let n = 0; for (const [k, v] of s.budget) { const [ah, day] = k.split("|"); if (ah === h && day >= from && day <= to) n += v; } return n; },
+    spendDraft: async (h, day, cap, monthly = null) => {
+      const k = `${h}|${day}`; const n = s.budget.get(k) || 0; if (n >= cap) return false;
+      if (monthly) { let w = 0; for (const [kk, v] of s.budget) { const [ah, dy] = kk.split("|"); if (ah === h && dy >= monthly.fromDay && dy <= day) w += v; } if (!(w < monthly.cap)) return false; }
+      s.budget.set(k, n + 1); return true;
+    },
     refundDraft: async (h, day) => { const k = `${h}|${day}`; s.budget.set(k, Math.max(0, (s.budget.get(k) || 0) - 1)); },
     factsFor: async () => FACT_ROWS,
     askModel: async (params) => {
@@ -124,6 +129,7 @@ const draft = (extra = {}) => ({ action: "draft", pid: PID, issueKey: "water", a
   r = await J(await handle(post(draft()), d));
   ok(r.status === 429 && r.code === "daily_cap" && r.fallback === true && /midnight, Mountain time/.test(r.error), "free: second draft is refused with the calm line");
   ok(FREE_DAILY_DRAFTS === 1, "free cap is 1");
+  ok(MEMBER_DAILY_DRAFTS === 15, "member cap is 15");
   r = await J(await handle(get(`?pid=${PID}`, "u1"), d));
   ok(r.ai === false && r.reason === "daily_cap", "status read shows the cap");
   // 11:59 pm Mountain (UTC-7 in December) = 06:59 UTC next day: still the same day
@@ -138,13 +144,13 @@ const draft = (extra = {}) => ({ action: "draft", pid: PID, issueKey: "water", a
   ok(mtMonth(new Date("2026-12-01T06:59:00Z")) === "2026-11", "month turns on Mountain time too");
   // summer: UTC-6
   ok(mtDay(new Date("2026-07-01T05:59:00Z")) === "2026-06-30", "DST day boundary is right (MDT)");
-  // member: hidden cap of 30
+  // member: hidden cap of 15
   const { s: s2, d: d2 } = fake();
   s2.members.set(accountHash("u1"), { status: "active", currentPeriodEnd: null });
   let okCount = 0, last;
   for (let i = 0; i < 31; i++) { last = await J(await handle(post(draft()), d2)); if (last.ai) okCount++; }
-  ok(okCount === MEMBER_DAILY_DRAFTS && last.status === 429 && last.code === "daily_cap", "member: 30 drafts then refused");
-  ok(!/\b30\b/.test(last.error), "the refusal never shows the number");
+  ok(okCount === MEMBER_DAILY_DRAFTS && last.status === 429 && last.code === "daily_cap", "member: 15 drafts then refused");
+  ok(!/\b(30|15)\b/.test(last.error), "the refusal never shows the number");
   // member still needs residency
   s2.residency.clear();
   last = await J(await handle(post(draft()), d2));
@@ -336,6 +342,75 @@ const draft = (extra = {}) => ({ action: "draft", pid: PID, issueKey: "water", a
   ok(fs.existsSync(path.join(ROOT, "rep-contacts.js")) && /window\.PDX_REP_CONTACTS/.test(fs.readFileSync(path.join(ROOT, "rep-contacts.js"), "utf8")), "rep-contacts.js defines PDX_REP_CONTACTS");
   const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
   ok(!/rep-contacts|district-letter/.test(sw), "sw.js is untouched by this feature");
+}
+
+// ── ROLLING 30-DAY MEMBER CAP (150) ─────────────────────────────────────────
+{
+  const MONEY = /\$|member|upgrade|pay|unlock|premium|subscribe|price/i;
+  const H = accountHash("u1");
+  const seed = (s, day, n) => s.budget.set(`${H}|${day}`, n);
+  const beMember = (s) => s.members.set(H, { status: "active", currentPeriodEnd: null });
+  ok(MEMBER_MONTHLY_DRAFTS === 150, "member rolling cap is 150");
+  ok(rollingStartDay("2026-12-06") === "2026-11-07", "the window is today plus the 29 days before it");
+  ok(rollingStartDay("2026-03-01") === "2026-01-31", "the window crosses month and year ends correctly");
+
+  // blocks at 150 across earlier days, even when today is under 15
+  {
+    const { s, d } = fake(); beMember(s);
+    seed(s, "2026-11-07", 150); // the oldest day inside the window ending Dec 6
+    ok(await d.budgetWindowUsed(H, rollingStartDay("2026-12-06"), "2026-12-06") === 150, "seeded 150 drafts inside the window");
+    let r = await J(await handle(post(draft()), d));
+    ok(r.status === 429 && r.code === "monthly_cap" && r.fallback === true, "member: the 151st draft in 30 days is refused");
+    ok(r.error === COPY.memberMonthCap && /pass 30 days/.test(r.error), "…with the rolling-limit line");
+    ok(!MONEY.test(r.error) && !/\b150\b/.test(r.error), "…which mentions no money and no number");
+    ok(s.modelCalls.length === 0 && (s.budget.get(`${H}|2026-12-06`) || 0) === 0, "…and nothing is spent or sent to a model");
+    r = await J(await handle(get(`?pid=${PID}`, "u1"), d));
+    ok(r.ai === false && r.reason === "monthly_cap" && r.note === COPY.memberMonthCap, "status read shows the rolling cap");
+
+    // the spend itself also holds the cap (a race that slips past the pre-check)
+    const { s: sR, d: dR } = fake({ budgetWindowUsed: async () => 0 }); beMember(sR);
+    sR.budget.set(`${H}|2026-11-07`, 150);
+    r = await J(await handle(post(draft()), dR));
+    ok(r.status === 429 && r.code === "monthly_cap", "the spend refuses past 150 even if the pre-check was stale");
+
+    // rolling: drafts older than 30 days drop out
+    seed(s, "2026-11-06", 15); // 30 days before Dec 6: already outside, never counted
+    r = await J(await handle(get(`?pid=${PID}`, "u1"), d));
+    ok(r.ai === false && r.reason === "monthly_cap", "a day exactly 30 days back is outside the window and adds nothing");
+    s.now = new Date("2026-12-07T20:00:00Z"); // Nov 7 is now 30 days back, so its 150 drop out
+    r = await J(await handle(post(draft()), d));
+    ok(r.ai === true, "the next day, the oldest day's drafts pass 30 days and a draft opens");
+  }
+
+
+  // daily 15 still applies under the rolling cap
+  {
+    const { s, d } = fake(); beMember(s);
+    let okCount = 0, last;
+    for (let i = 0; i < 16; i++) { last = await J(await handle(post(draft()), d)); if (last.ai) okCount++; }
+    ok(okCount === 15 && last.status === 429 && last.code === "daily_cap", "member: the daily 15 still applies");
+  }
+
+  // free users: 1 a day, no rolling cap
+  {
+    const { s, d } = fake();
+    for (let i = 1; i <= 20; i++) { const dt = new Date(Date.UTC(2026, 11, 6 - i)); seed(s, dt.toISOString().slice(0, 10), 1); }
+    let r = await J(await handle(post(draft()), d));
+    ok(r.ai === true, "free: 20 earlier drafts do not block today's free draft");
+    r = await J(await handle(post(draft()), d));
+    ok(r.status === 429 && r.code === "daily_cap", "free: still 1 a day");
+    const spent = [];
+    const { d: dF } = fake({ spendDraft: async (h, day, cap, monthly) => { spent.push(monthly); return true; } });
+    await handle(post(draft()), dF);
+    ok(spent.length === 1 && spent[0] == null, "free: the spend carries no rolling cap");
+  }
+
+  // a member with no rolling counter fails closed
+  {
+    const { s, d } = fake({ budgetWindowUsed: undefined }); beMember(s);
+    const r = await J(await handle(post(draft()), d));
+    ok(r.status === 429 && s.modelCalls.length === 0, "member: no rolling counter means no AI draft (fails closed)");
+  }
 }
 
 if (failures.length) {

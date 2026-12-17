@@ -289,7 +289,8 @@ const CORE = R("netlify/lib/district-board-voice-core.mjs");
 const FNV = R("netlify/functions/district-board-voice.mts");
 ok(!/process\.env|Netlify\.env/.test(CORE + FNV), "no environment switch can open the gate");
 ok(!/insert\(voiceResidency\)|update\(voiceResidency\)/.test(FNV), "the composer's Function never writes a residency row");
-ok(!/\.update\(|\.delete\(/.test(FNV), "…and never updates or deletes anything");
+// The one delete is deleteOwnPost, which removes only the caller's own post (approved Dec 15, 2026).
+ok(!/\.update\(/.test(FNV) && (FNV.match(/\.delete\(/g) || []).length === 1 && /async deleteOwnPost[\s\S]{0,300}\.delete\(voiceTakes\)/.test(FNV), "…and never updates anything, and its one delete is a person's own post");
 ok(/insert\(voiceTakes\)/.test(FNV), "posts land in voice_takes");
 
 // ═════════════════════════════════════════════════════════════════════════════
