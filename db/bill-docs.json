@@ -10865,6 +10865,75 @@
     "a": "2025-01-03"
    }
   },
+  "119|H.R. 185": {
+   "s": "119",
+   "n": "H.R. 185",
+   "c": "house",
+   "t": "Epstein Files Transparency Act II",
+   "m": [
+    {
+     "i": "Epstein Files Transparency",
+     "k": "epstein_files_transparency",
+     "l": "Lets state attorneys general, victims and members of Congress sue to enforce release of the Epstein files; became law over a veto.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Lets state attorneys general, victims and members of Congress sue over withheld Epstein records; became law over a veto.",
+     "d": "s"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "jim_mcgovern"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-01",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 419 - 4 (Roll no. 333). (text: CR H6451-6452)"
+    },
+    {
+     "d": "2026-12-02",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-04",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Vetoed by the President",
+     "x": "Vetoed by President."
+    },
+    {
+     "d": "2026-12-17",
+     "a": "Veto override passed the House",
+     "x": "Passed House over veto by the Yeas and Nays: (2/3 required): 415 - 5 (Roll no. 379)."
+    },
+    {
+     "d": "2026-12-17",
+     "a": "Veto override passed the Senate",
+     "x": "Passed Senate over veto by Yea-Nay Vote: (2/3 required): 98 - 1 (Record Vote Number 316)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/185"
+  },
   "119|H.R. 191": {
    "s": "119",
    "n": "H.R. 191",
@@ -22109,8 +22178,8 @@
      "d": "s"
     }
    ],
-   "st": "passed_house",
-   "sl": "Passed the House — not law",
+   "st": "passed_both",
+   "sl": "Passed the Senate with changes — back to the House",
    "o": {
     "c": "house",
     "d": "2025-12-15"
@@ -22129,7 +22198,12 @@
     {
      "d": "2025-12-17",
      "a": "Passed the House",
-     "x": "On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 349)."
+     "x": "On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 349). (text: CR H5956-5966)"
+    },
+    {
+     "d": "2026-12-15",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment by Unanimous Consent."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6703"
@@ -25904,7 +25978,7 @@
     }
    ],
    "st": "passed_both",
-   "sl": "Passed the Senate with changes — back to the House",
+   "sl": "Passed both chambers — not yet law",
    "o": {
     "c": "house",
     "d": "2026-06-10"
@@ -25962,6 +26036,11 @@
      "d": "2026-12-11",
      "a": "Passed the Senate",
      "x": "Passed Senate with an amendment by Voice Vote."
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Both chambers agreed to one text",
+     "x": "On motion that the House suspend the rules and agree to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 372 - 51 (Roll no. 378)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9237"
@@ -29407,6 +29486,45 @@
      "d": "s"
     }
    ]
+  },
+  "119|H.Res. 1704": {
+   "s": "119",
+   "n": "H.Res. 1704",
+   "c": "house",
+   "t": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments.",
+   "m": [
+    {
+     "i": "Energy & Resource Development",
+     "k": "lands_energy",
+     "l": "Agreed to let Interior lease minerals under the city of Carlsbad, New Mexico, with no surface drilling; 408-15.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Public Lands",
+     "k": "lands_preserve",
+     "l": "Agreed to the Senate's America the Beautiful Act, funding repairs at national parks and on public lands; 408-15.",
+     "d": "s"
+    }
+   ],
+   "st": "adopted",
+   "sl": "Adopted",
+   "o": {
+    "c": "house",
+    "d": "2026-12-16"
+   },
+   "sp": {
+    "s": [
+     "bruce_westerman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-12-16",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and agree to the resolution Agreed to by the Yeas and Nays: (2/3 required): 408 - 15 (Roll no. 376)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-resolution/1704"
   },
   "119|Kennedy — HHS": {
    "s": "119",

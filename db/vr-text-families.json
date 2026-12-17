@@ -20,6 +20,36 @@
         { "congress": 119, "chamber": "senate", "number": "S.J.Res. 181", "counted": false }
       ],
       "relatedRule": "Measures on file that share at least two of the family's topics and are not members of it, most shared topics first, then most recent."
+    },
+    {
+      "id": "epstein-files-act-ii-119",
+      "label": "Epstein Files Transparency Act II (119th Congress)",
+      "sameTextEvidence": "GovInfo enrolled text BILLS-119hr185enr and introduced texts BILLS-119hr9694ih and BILLS-119s5005is: H.R. 185, introduced in Jan 2025 under another title, was amended into the Epstein Files Transparency Act II, the same act H.R. 9694 and S. 5005 carry, amending Public Law 119-38 to let State attorneys general, victims and Members of Congress sue over withheld Epstein records. H.R. 185 is the vehicle that was voted and became law over the veto on Dec 17, 2026; H.R. 9694 and S. 5005 have no roll calls.",
+      "topics": [
+        "epstein_files_transparency",
+        "gov_transparency"
+      ],
+      "members": [
+        {
+          "congress": 119,
+          "chamber": "house",
+          "number": "H.R. 185",
+          "counted": true
+        },
+        {
+          "congress": 119,
+          "chamber": "house",
+          "number": "H.R. 9694",
+          "counted": false
+        },
+        {
+          "congress": 119,
+          "chamber": "senate",
+          "number": "S. 5005",
+          "counted": false
+        }
+      ],
+      "relatedRule": "Measures on file that share at least two of the family's topics and are not members of it, most shared topics first, then most recent."
     }
   ]
 }

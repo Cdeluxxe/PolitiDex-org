@@ -239,6 +239,8 @@ const ACTIVE = [
   "vr-utah-exec-ingest.mjs",
   // Close-vote mappings (Dec 2026, migration 20270101001040), modeled on Senate batch 1.
   "gen-close-vote-mappings-migration.mjs",
+  // December 2026 passed and overridden bills, batch 1 (migration 20270101001042), modeled on close-vote mappings.
+  "gen-dec-2026-bills-batch1-migration.mjs",
   // The skeleton every future wave starts from, whatever the jurisdiction.
   "vr-mapping-draft.mjs",
 ];

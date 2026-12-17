@@ -21687,6 +21687,15 @@
       "Confirmed Blanche as Attorney General, to lead the U.S. Department of Justice; confirmed 50 to 49.",
     'Clayton — DNI|119|foreign_balance':
       "Confirmed Clayton as Director of National Intelligence, to lead the intelligence community; confirmed 51 to 47.",
+    // December 2026 bills batch 1: scripts/dec-2026-bills-batch1.json, migration 20270101001042.
+    'H.R. 185|119|epstein_files_transparency':
+      "Lets state attorneys general, victims and members of Congress sue to enforce release of the Epstein files; became law over a veto.",
+    'H.R. 185|119|gov_transparency':
+      "Lets state attorneys general, victims and members of Congress sue over withheld Epstein records; became law over a veto.",
+    'H.Res. 1704|119|lands_preserve':
+      "Agreed to the Senate's America the Beautiful Act, funding repairs at national parks and on public lands; 408-15.",
+    'H.Res. 1704|119|lands_energy':
+      "Agreed to let Interior lease minerals under the city of Carlsbad, New Mexico, with no surface drilling; 408-15.",
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is
