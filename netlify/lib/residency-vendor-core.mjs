@@ -5,8 +5,8 @@
 //
 //   handleStart(req, deps)    POST /api/residency-verify { seat, seats? }
 //     Any signed-in reader on a composer board (every board) asks to prove
-//     they live in that seat AND in every other composer seat their saved
-//     location resolves. WHO PAYS DIDIT: a member's start is free (PolitiDex
+//     where they live; the seats that proof opens are decided later, by the
+//     webhook, from the verified address. WHO PAYS DIDIT: a member's start is free (PolitiDex
 //     pays), up to MEMBER_VERIFY_STARTS (10) in all per account, counted in
 //     voice_verify_member_starts with one atomic upsert once Didit hands back
 //     a session URL; past that it is 403 verify_tries_used with a line to
@@ -21,22 +21,17 @@
 //     holds a verified vendor row on any composer seat is 403 already_checked,
 //     read from voice_residency itself — there is no counter. The seat comes
 //     from the board they pressed the button on (COMPOSER_SEATS, named rows, no
-//     pattern) and the uid from the verified Firebase token. `seats` is what the
-//     hallway's resolver (district-voice.js seatsForMe() over pdxRepsForMe())
-//     named for the reader's saved location; it is filtered to the composer
-//     canonical keys IN THE BOARD'S OWN STATE and the board's own seat is
-//     always first, and the
-//     governor and both U.S. Senate seats of the board's state are always
-//     bound too (statewideSeatsFor()), so one check opens the statewide boards
-//     beside the districts. A Didit session
-//     is created on the configured workflow (ID document + proof of address)
-//     with vendor_data = {"uid","seat","seats"} and its URL returned. Writes
+//     pattern) and the uid from the verified Firebase token. A `seats` list the
+//     browser sends is IGNORED: a browser can name any seat, so it is never
+//     bound. A Didit session is created on the configured workflow (ID
+//     document + proof of address) with vendor_data = {"uid","seat"} and its
+//     URL returned. Writes
 //     NOTHING to Postgres: starting a check is not a claim.
 //
 //   handleWebhook(req, deps)  POST /api/residency-webhook   (Didit → us)
-//     Writes (s, authorHash(uid, s), 'verified', 'vendor') for EVERY seat s in
-//     the session's bound seat list — the board's own seat plus the other
-//     composer seats the resolver named at start — only when ALL of these hold:
+//     Writes (s, authorHash(uid, s), 'verified', 'vendor') for EVERY composer
+//     seat s the VERIFIED ADDRESS sits in (rule 5 below) — never a seat the
+//     browser named — only when ALL of these hold:
 //       1. X-Timestamp is within five minutes of now, AND X-Signature-V2 is the
 //          HMAC-SHA256 of the sorted, compact JSON of the body, or X-Signature
 //          the HMAC-SHA256 of the raw body, under the webhook secret
@@ -45,18 +40,27 @@
 //       3. The decision carries at least one ID verification AND at least one
 //          proof-of-address verification, and every one of them is 'Approved'
 //          (the document check and the address check both ran and passed).
-//       4. vendor_data parses to { uid, seat, seats? } and seat is EXACTLY one
-//          of the composer seats (COMPOSER_SEATS). `seats` entries outside them,
-//          or in another state than `seat`, are dropped, so a session can never
-//          verify a seat without a composer or a seat in a second state.
-//          vendor_data was written by handleStart and comes back inside the
-//          signed payload, so nothing the browser sends after start reaches it.
+//       4. vendor_data parses to { uid, seat } and seat is EXACTLY one of the
+//          composer seats (COMPOSER_SEATS). vendor_data was written by
+//          handleStart and comes back inside the signed payload.
+//       5. THE SEATS COME FROM THE VERIFIED ADDRESS, NEVER FROM THE BROWSER.
+//          The approved proof-of-address result's own parsed address (its
+//          geocoded point, else its formatted address) is looked up in the
+//          Census Geocoder, the same service the hallway's resolver uses, and
+//          the seats written are exactly the composer seats that address sits
+//          in: its U.S. House district, its state senate and state house
+//          districts, and its state's statewide seats. A seat list the browser
+//          sent at start is ignored (an older session's `seats` in vendor_data
+//          too). No usable U.S. address, or an address in no composer seat,
+//          writes nothing; a lookup that fails is a 503 so Didit retries.
 //     Anything else — unsigned, stale, In Review, Declined, Expired, Abandoned,
 //     Resubmitted, no address check, a seat with no composer, a malformed
 //     vendor_data — writes nothing. A revoked row is never overturned.
 //
 // NOTHING FROM THE VENDOR IS KEPT. No name, document number, image, address,
-// session id or raw payload is stored or logged. The only thing that survives a
+// session id or raw payload is stored or logged. The address (its point, or
+// its text when Didit sent no point) goes to the Census Geocoder for the one
+// lookup and nowhere else. The only thing that survives a
 // decision is the seat-scoped hashes the gates already look up.
 //
 // NO BACKDOOR. There is no env flag, query param or test hook that stamps
@@ -84,7 +88,7 @@ export const COPY = {
   unavailable: "The ID check is not available right now. Posting stays closed on this board.",
   revoked: "Residency for this seat was revoked by a reviewer.",
   already: "You are already verified for this seat.",
-  alreadyChecked: "Your ID and address check is already done. It covered the seats your saved location named when you ran it, and this seat was not one of them.",
+  alreadyChecked: "Your ID and address check is already done. It covered the seats for the address you proved, and this seat was not one of them.",
   // The one-time check. Neither line says "member": the composer drops any
   // refusal that does.
   payRequired: `The ID and address check costs ${VERIFY_PRICE_LABEL}, paid once, and that includes ${VERIFY_STARTS} tries. ` +
@@ -183,8 +187,85 @@ export function coveredSeats(seatKey, resolved) {
   return out;
 }
 
-export function vendorData(uid, seatKey, resolved) {
-  return JSON.stringify({ uid: String(uid), seat: String(seatKey), seats: coveredSeats(seatKey, resolved) });
+// THE SESSION BINDS ONLY { uid, seat }. Which other seats one check opens is
+// decided by the webhook from the verified address (seatsFromGeographies()),
+// so a seat list the browser sends at start never reaches the session. The
+// third argument is accepted and ignored so older callers keep working.
+export function vendorData(uid, seatKey, _resolvedIgnored) {
+  return JSON.stringify({ uid: String(uid), seat: String(seatKey) });
+}
+
+// ── THE VERIFIED ADDRESS → SEATS ────────────────────────────────────────────
+// The address Didit verified: the first Approved proof-of-address result with
+// a parsed address. Its geocoded point (document_location) is preferred, its
+// formatted address is the fallback. A result whose parsed country is set and
+// is not the United States is no address here. null when there is none.
+const US_COUNTRIES = new Set(["US", "USA", "UNITED STATES", "UNITED STATES OF AMERICA"]);
+export function verifiedAddress(payload) {
+  const d = payload && payload.decision;
+  if (!d || typeof d !== "object") return null;
+  for (const f of features(d, "poa_verifications", "poa")) {
+    if (!f || typeof f !== "object" || f.status !== "Approved") continue;
+    const p = f.poa_parsed_address && typeof f.poa_parsed_address === "object" ? f.poa_parsed_address : {};
+    const country = typeof p.country === "string" ? p.country.trim().toUpperCase() : "";
+    if (country && !US_COUNTRIES.has(country)) continue;
+    const loc = p.document_location && typeof p.document_location === "object" ? p.document_location : {};
+    const lat = Number(loc.latitude);
+    const lon = Number(loc.longitude);
+    const point = Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 &&
+      !(lat === 0 && lon === 0);
+    const text = typeof f.poa_formatted_address === "string" && f.poa_formatted_address.trim()
+      ? f.poa_formatted_address.trim().slice(0, 300) : "";
+    if (point) return { lat, lon };
+    if (text) return { address: text };
+  }
+  return null;
+}
+
+// The composer seats a Census Geocoder answer places an address in. The input
+// is the `geographies` object of a /geocoder/geographies/* response. Only
+// exact COMPOSER_SEATS keys come out; nothing is guessed:
+//   • the state from States[0].STUSAB;
+//   • the U.S. House seat from the congressional-district layer (an at-large
+//     state's "00" is its one seat, <st>-house-1);
+//   • the state senate / state house seat from the upper / lower legislative
+//     layers, only when the district's BASENAME is a plain number (a named
+//     district such as a New Hampshire or Vermont one binds nothing here),
+//     plus every seat elected by position in that district (-p1, -p2 …);
+//   • the state's statewide composer seats (governor, both U.S. Senate seats).
+// [] when the answer names no state.
+export function seatsFromGeographies(geos) {
+  if (!geos || typeof geos !== "object") return [];
+  const first = (re) => {
+    for (const k of Object.keys(geos)) {
+      if (re.test(k) && Array.isArray(geos[k]) && geos[k][0] && typeof geos[k][0] === "object") return geos[k][0];
+    }
+    return null;
+  };
+  const stRow = first(/^states$/i);
+  const st = stRow && typeof stRow.STUSAB === "string" && /^[A-Za-z]{2}$/.test(stRow.STUSAB) ? stRow.STUSAB.toLowerCase() : "";
+  if (!st) return [];
+  const has = (k) => Object.prototype.hasOwnProperty.call(COMPOSER_SEATS, k);
+  const out = [];
+  const add = (k) => { if (has(k) && out.indexOf(k) < 0) out.push(k); };
+  const num = (row) => {
+    const b = row && row.BASENAME != null ? String(row.BASENAME).trim() : "";
+    return /^[0-9]+$/.test(b) ? String(parseInt(b, 10)) : "";
+  };
+  const cd = first(/congressional district/i);
+  if (cd) {
+    const code = Object.keys(cd).filter((k) => /^CD[0-9]+$/.test(k)).map((k) => String(cd[k]))[0];
+    const n = code === "00" || code === "0" ? "1" : num(cd);
+    if (n && n !== "0") add(`${st}-house-${n}`);
+  }
+  for (const [re, chamber] of [[/legislative districts? - upper/i, "statesenate"], [/legislative districts? - lower/i, "statehouse"]]) {
+    const n = num(first(re));
+    if (!n || n === "0") continue;
+    add(`${st}-${chamber}-${n}`);
+    for (let p = 1; p <= 9; p++) add(`${st}-${chamber}-${n}-p${p}`);
+  }
+  for (const k of Object.keys(COMPOSER_SEATS)) if (k.slice(0, 3) === `${st}-` && STATEWIDE_KEY_RE.test(k)) add(k);
+  return out;
 }
 
 // { uid, seat, seats } only when seat is EXACTLY a canonical composer seat. An
@@ -231,13 +312,10 @@ export function parseVendorData(raw) {
   if (!uid || uid.length > 128 || /\s/.test(uid)) return null;
   if (seat === NATIONAL_SEAT) return { uid, seat, seats: [NATIONAL_SEAT] };
   if (!seat || !Object.prototype.hasOwnProperty.call(COMPOSER_SEATS, seat)) return null;
-  const seats = [seat];
-  for (const k of Array.isArray(v.seats) ? v.seats : []) {
-    if (typeof k !== "string" || !Object.prototype.hasOwnProperty.call(COMPOSER_SEATS, k)) continue;
-    if (k.slice(0, 3) !== seat.slice(0, 3)) continue;
-    if (seats.indexOf(k) < 0) seats.push(k);
-  }
-  return { uid, seat, seats };
+  // A `seats` list in vendor_data (sessions started before the address
+  // decided the seats) is ignored: the webhook reads the seats from the
+  // verified address.
+  return { uid, seat, seats: [seat] };
 }
 
 // ── THE DECISION ────────────────────────────────────────────────────────────
@@ -363,7 +441,7 @@ export async function handleStart(req, deps) {
 
   const body = JSON.stringify({
     workflow_id: String(workflowFor(seatKey, cfg)),
-    vendor_data: sealVendorData(vendorData(user.uid, seatKey, payload.seats), cfg.vendorSecret),
+    vendor_data: sealVendorData(vendorData(user.uid, seatKey), cfg.vendorSecret),
     callback: deps.callbackUrl(req, seatAlias(seatKey)),
   });
   let res;
@@ -442,6 +520,9 @@ function payRefusal(cfg) {
 //   findResidency(seatKey, hash)    → { status, method } | null
 //   writeVerified(seatKey, hash)    → void   (the only write, once per covered
 //                                             seat; never over 'revoked')
+//   lookupDistricts(addr)           → Census `geographies` object | null
+//                                     addr is { lat, lon } or { address };
+//                                     throws when the lookup itself fails
 //   now()                           → Date   (optional)
 export async function handleWebhook(req, deps) {
   if (String(req.method || "").toUpperCase() !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -485,8 +566,25 @@ export async function handleWebhook(req, deps) {
   const row = await deps.findResidency(who.seat, hash);
   if (row && row.status === "revoked") return json({ ok: true, written: false, reason: "revoked" });
 
+  // THE SEATS: the national session's one seat, else exactly the composer
+  // seats the verified address sits in. Fail closed on every gap.
+  let seats = [];
+  if (who.seat === NATIONAL_SEAT) {
+    seats = [NATIONAL_SEAT];
+  } else {
+    const addr = verifiedAddress(payload);
+    if (!addr) return json({ ok: true, written: false, reason: "no_address" });
+    if (typeof deps.lookupDistricts !== "function") return json({ error: "lookup_unavailable" }, 503);
+    let geos;
+    try { geos = await deps.lookupDistricts(addr); } catch { return json({ error: "lookup_unavailable" }, 503); }
+    const found = seatsFromGeographies(geos);
+    // The session's own seat leads when the address is in it.
+    seats = found.indexOf(who.seat) >= 0 ? [who.seat].concat(found.filter((k) => k !== who.seat)) : found;
+    if (!seats.length) return json({ ok: true, written: false, reason: "address_no_seat" });
+  }
+
   let written = 0;
-  for (const k of who.seats) {
+  for (const k of seats) {
     const h = seatHash(who.uid, k);
     if (!h) continue;
     if (k !== who.seat) {

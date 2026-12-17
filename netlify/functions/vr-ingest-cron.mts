@@ -11,7 +11,9 @@
 // returns), exactly like pdx-digest-cron when no mail provider is configured — so
 // the deploy is green and no secret is ever hard-coded. Configure these to enable:
 //   CONGRESS_GOV_API_KEY   — a Congress.gov API key (https://api.congress.gov)
-//   VR_INGEST_CONGRESS     — optional; which Congress to pull (default 119)
+//   VR_INGEST_CONGRESS     — optional; which Congress to pull (default: the one
+//                            in session, so Jan. 3, 2027 moves it to the 120th
+//                            by itself; see ingestCongress in vr-ingest-run.ts)
 //   VR_RECONCILE_LIMIT     — optional; roll calls reconciled per run (default 200)
 //   VR_RECONCILE_DISABLED=1 — skip the reconcile step
 //
@@ -53,7 +55,7 @@ import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { repairNumberlessHouseVotes, runIncrementalIngest } from "../lib/vr-ingest.js";
 import { reconcileAndRefresh } from "../lib/vr-reconcile.js";
-import { runCron, type CronDeps } from "../lib/vr-ingest-run.js";
+import { ingestCongress, runCron, type CronDeps } from "../lib/vr-ingest-run.js";
 import { checkHealth, recordRun } from "../lib/vr-health-run.js";
 import { switchedEnv } from "../lib/runtime-switches.mjs";
 
@@ -78,7 +80,7 @@ const REPAIR_STATE_KEY = "numberless-repair-state";
 function repairer(store: CronDeps["store"]) {
   return async (deadline: number) => {
     if (process.env.VR_REPAIR_DISABLED === "1") return { skipped: "VR_REPAIR_DISABLED=1" };
-    const congress = Number(process.env.VR_INGEST_CONGRESS || 119);
+    const congress = ingestCongress(process.env.VR_INGEST_CONGRESS);
     let checked: string[] = [];
     if (store) {
       try {
@@ -108,7 +110,7 @@ export default async (): Promise<Response> => {
       reconcile,
       repair: repairer(store),
       hasKey: !!process.env.CONGRESS_GOV_API_KEY,
-      congress: Number(process.env.VR_INGEST_CONGRESS || 119),
+      congress: ingestCongress(process.env.VR_INGEST_CONGRESS),
       limit: Number(process.env.VR_INGEST_LIMIT || 40),
       budgetMs: Number(process.env.VR_INGEST_BUDGET_MS || 20000),
     });

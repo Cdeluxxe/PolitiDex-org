@@ -199,7 +199,8 @@ function startDeps(s, user = USER) {
   eq(r.data.url, "https://verify.didit.me/session/abc", "the vendor URL comes back");
   eq(s.sessions.length, 1, "one session created");
   eq(s.sessions[0].body.workflow_id, "w", "on the same configured workflow");
-  eq(JSON.parse(openVendorData(s.sessions[0].body.vendor_data, SECRET)).seats.join(","), "usa", "bound to usa only");
+  eq(JSON.parse(openVendorData(s.sessions[0].body.vendor_data, SECRET)).seat, "usa", "bound to usa only");
+  eq(JSON.parse(openVendorData(s.sessions[0].body.vendor_data, SECRET)).seats, undefined, "…and the browser's seat list is never bound");
   eq(s.sessions[0].body.callback, "https://politidex.fyi/usa?residency=returned", "and returns to /usa");
   eq(s.credit, 0, "…spending the one paid start");
 }
@@ -245,11 +246,11 @@ section("4b · two workflows: /usa may run an ID-only one; districts always ID +
   const s1 = store();
   eq((await read(await handleStart(post({ seat: "usa" }), withUsa(s1)))).status, 200, "a /usa start with both set: 200");
   eq(s1.sessions[0].body.workflow_id, "w-usa", "…on the ID-only workflow");
-  eq(JSON.parse(openVendorData(s1.sessions[0].body.vendor_data, SECRET)).seats.join(","), "usa", "…bound to usa only");
+  eq(JSON.parse(openVendorData(s1.sessions[0].body.vendor_data, SECRET)).seat, "usa", "…bound to usa only");
   const s2 = store();
   eq((await read(await handleStart(post({ seat: "ut-sd-3", seats: ["ut-statesenate-3"] }), withUsa(s2)))).status, 200, "a district start with both set: 200");
   eq(s2.sessions[0].body.workflow_id, "w-district", "…on the ID + address workflow");
-  ok(!JSON.parse(openVendorData(s2.sessions[0].body.vendor_data, SECRET)).seats.includes("usa"), "…and never bound to usa");
+  ok(JSON.parse(openVendorData(s2.sessions[0].body.vendor_data, SECRET)).seat !== "usa" && JSON.parse(openVendorData(s2.sessions[0].body.vendor_data, SECRET)).seats === undefined, "…and never bound to usa");
   // Only DIDIT_WORKFLOW_ID_USA set (no main workflow): still 503, nothing created.
   const s3 = store();
   const off = { ...startDeps(s3), config: () => ({ apiKey: "k", workflowId: "", workflowIdUsa: "w-usa", verifyCheckout: true }) };
@@ -279,7 +280,10 @@ section("4b · two workflows: /usa may run an ID-only one; districts always ID +
   eq(rdd.data.written, false, "a district session with a declined address check writes nothing");
   // And a district session with ID + address still writes its district seat, not usa.
   const ok3 = store();
-  await handleWebhook(hook(decision({ seat: "ut-statesenate-3", poa: [{ status: "Approved" }] })), hookDeps(ok3));
+  // (A made-up test point; the fake lookup places it in Utah SD-3.)
+  const at = [{ status: "Approved", poa_parsed_address: { country: "US", document_location: { latitude: 41.06, longitude: -111.97 } } }];
+  await handleWebhook(hook(decision({ seat: "ut-statesenate-3", poa: at })), { ...hookDeps(ok3),
+    lookupDistricts: async () => ({ States: [{ STUSAB: "UT" }], "2026 State Legislative Districts - Upper": [{ SLDU: "003", BASENAME: "3" }] }) });
   ok(ok3.writes.some((w) => w.seatKey === "ut-statesenate-3") && !ok3.writes.some((w) => w.seatKey === "usa"),
     "an ID + address district pass writes the district seat and not usa");
 }

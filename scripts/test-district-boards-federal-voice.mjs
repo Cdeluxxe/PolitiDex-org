@@ -213,14 +213,18 @@ section("3 · one check binds only the board's own state");
   const body = JSON.stringify({
     webhook_type: "status.updated", status: "Approved",
     vendor_data: vendorData("u-web", "mo-house-5", ["tx-house-2", "ut-statehouse-16"]),
-    decision: { status: "Approved", id_verifications: [{ status: "Approved" }], poa_verifications: [{ status: "Approved" }] },
+    decision: { status: "Approved", id_verifications: [{ status: "Approved" }],
+      poa_verifications: [{ status: "Approved", poa_parsed_address: { country: "US", document_location: { latitude: 39.1, longitude: -94.5 } } }] },
   });
+  // The verified address (a made-up test point) sits in MO-5. The browser's
+  // Texas and Utah seats are ignored: the address decides.
+  const lookupDistricts = async () => ({ States: [{ STUSAB: "MO" }], "120th Congressional Districts": [{ CD120: "05", BASENAME: "5" }] });
   const now = new Date("2026-10-21T12:00:00Z");
   const ts = String(Math.floor(now.getTime() / 1000));
   const req = new Request("https://politidex.fyi/api/residency-webhook", {
     method: "POST", headers: { "content-type": "application/json", "x-timestamp": ts, "x-signature": sign(SECRET, body) }, body,
   });
-  const res = await handleWebhook(req, { ...s.deps, config: async () => ({ webhookSecret: SECRET }), now: () => now });
+  const res = await handleWebhook(req, { ...s.deps, config: async () => ({ webhookSecret: SECRET }), now: () => now, lookupDistricts });
   eq(res.status, 200, "the signed webhook is accepted");
   eq(s.written.slice().sort().join(","), ["mo-house-5"].concat(mo).sort().join(","),
     "the webhook writes MO-5 and both Missouri Senate seats, and nothing in Texas or Utah");
