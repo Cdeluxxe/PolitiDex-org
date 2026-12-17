@@ -537,7 +537,7 @@ eight are standalone. No key was refused.
 - **Standalone, no parent:** congress_accountability. Added at the owner's request (Dec 16, 2026, PD-339). No existing key covers how Congress polices its own staff and offices: congress_pay is member pay only, gov_transparency is disclosure and ethics law aimed at officials generally, and congress_oversight is Congress checking the executive.
 - **Direction note:** 'support' = add, keep or tighten checks, disclosure or rules that apply to Congress, its members or its staff. 'oppose' = drop, loosen or block them.
 - **Family:** Checks, Balances & Government Reform.
-- **Bills:** H.Res. 1696 (House staff background checks and foreign-ties disclosure; failed under suspension 220-202, Dec 15, 2026, roll 362), in migration 20270101001038.
+- **Bills:** H.Res. 1696 (House staff background checks and foreign-ties disclosure; failed under suspension 220-202, Dec 15, 2026, roll 362), in migration 20270101001039.
 - **Database:** the key goes into dd_issue_keys in the same migration, so district threads, polls, voice posts and letters on this topic are accepted.
 
 ## Prior Authorization Reform key (1 key)
@@ -545,5 +545,5 @@ eight are standalone. No key was refused.
 - **Standalone, no parent:** prior_auth_reform. Added at the owner's request (Dec 16, 2026, PD-339). No existing key covers prior authorization: medicare is the program itself, healthcare_costs and healthcare_market are prices and coverage, and ai_regulation is AI rules in general.
 - **Direction note:** 'support' = add, keep or tighten rules on how plans use prior authorization (faster decisions, public reporting, clinician review of denials). 'oppose' = repeal, loosen or block those rules.
 - **Family:** Healthcare Costs & Access.
-- **Bills:** H.R. 2290 Division A, Sec. 222 (prior authorization requirements for Medicare Advantage plans), carried by H.Res. 1697 (agreed 358-6, Dec 14, 2026, roll 356), in migration 20270101001038.
+- **Bills:** H.R. 2290 Division A, Sec. 222 (prior authorization requirements for Medicare Advantage plans), carried by H.Res. 1697 (agreed 358-6, Dec 14, 2026, roll 356), in migration 20270101001039.
 - **Database:** the key goes into dd_issue_keys in the same migration, so district threads, polls, voice posts and letters on this topic are accepted.

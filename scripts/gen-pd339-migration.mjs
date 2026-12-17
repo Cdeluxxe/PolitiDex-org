@@ -3,7 +3,7 @@
 // gen-pd339-migration.mjs — PD-339 rep stance batch: new keys congress_accountability and prior_auth_reform,
 // and H.R. 2290 (roll 356), H.R. 11373 (roll 357), H.Res. 1696 (roll 362) and H.R. 7934 (no roll call)
 // ────────────────────────────────────────────────────────────────────────
-// Writes netlify/database/migrations/20270101001038_vr_pd339_stance_batch.sql
+// Writes netlify/database/migrations/20270101001039_vr_pd339_stance_batch.sql
 // from scripts/pd339-bills.json and the official roll-call XML:
 //   House:  clerk.house.gov/evs/2026/roll356.xml, roll357.xml, roll362.xml
 // Member votes are linked to the roster through db/vr-member-map.json (House,
@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { lisMap } from "./gen-bill-standard.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const MIGRATION = "netlify/database/migrations/20270101001038_vr_pd339_stance_batch.sql";
+export const MIGRATION = "netlify/database/migrations/20270101001039_vr_pd339_stance_batch.sql";
 const q = (s) => (s == null ? "NULL" : "'" + String(s).replace(/'/g, "''") + "'");
 const gi = (pkg) => `https://www.govinfo.gov/content/pkg/${pkg}/html/${pkg}.htm`;
 

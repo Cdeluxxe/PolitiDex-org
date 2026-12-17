@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// test-pd339-stance-batch.mjs — PD-339 rep stance batch (migration 20270101001038 or later): the new topic keys,
+// test-pd339-stance-batch.mjs — PD-339 rep stance batch (migration 20270101001039 or later): the new topic keys,
 // the four mapped measures, and the stance cards stay in step across the migration, db/vr-issue-seed.json,
 // consistency.js and politician-stances.js, carry no weights, and use no party labels in our own copy.
 //
@@ -13,7 +13,7 @@ const D = JSON.parse(fs.readFileSync("scripts/pd339-bills.json", "utf8"));
 const migDir = "netlify/database/migrations";
 const migFile = fs.readdirSync(migDir).find((f) => /_vr_pd339_stance_batch\.sql$/.test(f));
 assert.ok(migFile, "the PD-339 migration exists");
-assert.ok(migFile >= "20270101001038", "the PD-339 migration sorts after 001037: " + migFile);
+assert.ok(migFile >= "20270101001039", "the PD-339 migration sorts after 001037: " + migFile);
 const sameNum = fs.readdirSync(migDir).filter((f) => f.slice(0, 14) === migFile.slice(0, 14));
 assert.equal(sameNum.length, 1, "no other migration shares its number: " + sameNum.join(", "));
 const sql = fs.readFileSync(migDir + "/" + migFile, "utf8");
