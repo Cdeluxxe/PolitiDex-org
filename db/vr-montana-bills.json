@@ -1,0 +1,549 @@
+{
+  "_comment": "MONTANA LEGISLATURE: hand-reviewed bills from the 2025 regular session (69th Montana Legislature) and the issue mapping for each. Read by netlify/lib/mt-legislature-votes.ts (mtStateRecordFrom) to build the separate 'State record (Montana Legislature)' on a Montana legislator's profile. Never read by the federal Direction Match headline, the Evidence Locker, ground truth, publish or promotion. Each bill was checked against its official bill text from the Montana Legislature (api.legmt.gov documents). NO WEIGHTS: each row is one separate idea and counts 1 on its topic; a bill may count more than once on the same topic. Bills that do not point one way on an existing key, or that had no floor vote on passage, are listed in _refused.",
+  "session": "2025 Regular Session (69th Montana Legislature)",
+  "jurisdiction": "MT",
+  "sourceHome": "https://bills.legmt.gov/",
+  "basis": "Official bill pages on bills.legmt.gov (sourceUrl) and official bill text. Floor votes come from the Montana Legislature's official vote records (api.legmt.gov/bills/v1/votes), built into db/mt-legislature-votes.json by scripts/mt-legislature-votes-build.mjs.",
+  "_admission": "Applied in code (mtCountingRolls), not here: recorded floor votes on passage only (3rd Reading, 3rd Reading on amendments from the other chamber, 3rd Reading on a conference or free conference committee report); one counting vote per bill per chamber (that chamber's last one); skipped when the losing side is under 10% of yes + no.",
+  "bills": [
+    {
+      "bill": "HB 809",
+      "year": 2025,
+      "title": "Local bans on red flag gun orders",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2325?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars local governments from passing or enforcing extreme risk protection orders, often called red flag gun laws, and from taking money tied to them. A yes vote protects gun owners from local red flag orders."
+        }
+      ]
+    },
+    {
+      "bill": "HB 801",
+      "year": 2025,
+      "title": "Montana Firearms Liability Clarification Act",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2939?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits lawsuits that try to hold gun makers and sellers liable for crimes committed with their products, and narrows when negligent marketing claims can be brought. A yes vote shields gun makers and sellers from these lawsuits."
+        }
+      ]
+    },
+    {
+      "bill": "HB 388",
+      "year": 2025,
+      "title": "Pregnancy center protections",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2052?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars the state and local governments from singling out pregnancy centers for regulation because they do not perform, refer for, or counsel in favor of abortion. A yes vote protects pregnancy centers that do not offer abortion."
+        }
+      ]
+    },
+    {
+      "bill": "HB 682",
+      "year": 2025,
+      "title": "Gender transition treatment lawsuits and detransition coverage",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0898?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Gives people until age 25, and no later than age 30, to sue over gender transition treatment they got as minors, and requires some health plans and Medicaid to cover detransition treatment. A yes vote limits this care for transgender minors and adds coverage for detransition."
+        }
+      ]
+    },
+    {
+      "bill": "SB 437",
+      "year": 2025,
+      "title": "Definition of sex in state law",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4192?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Defines sex, male, female, man, woman, father and mother in state law by biological sex, not gender identity, and limits sex to male and female. A yes vote writes biological sex into state law instead of gender identity."
+        }
+      ]
+    },
+    {
+      "bill": "HB 121",
+      "year": 2025,
+      "title": "Restrooms, changing rooms and sleeping quarters by sex",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2129?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Requires public schools, public buildings, jails and some other places to set aside shared restrooms, changing rooms and sleeping quarters for males or for females, and requires people to use the one for their sex. A yes vote limits facility access by gender identity."
+        }
+      ]
+    },
+    {
+      "bill": "HB 471",
+      "year": 2025,
+      "title": "Parent permission for identity instruction",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1273?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires a parent or guardian's permission before a child gets identity instruction at school, and sets notice rules before human sexuality instruction. A yes vote gives parents more control over this instruction."
+        }
+      ]
+    },
+    {
+      "bill": "SB 276",
+      "year": 2025,
+      "title": "Voter identification rules",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0181?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "voter_id",
+          "supportMeaning": "yea_supports",
+          "rationale": "Changes the ID rules for voting and provisional voting, and removes the option to sign a declaration of reasonable impediment instead of showing ID for a provisional ballot. A yes vote tightens voter ID rules."
+        }
+      ]
+    },
+    {
+      "bill": "HB 719",
+      "year": 2025,
+      "title": "Date of birth checks for voters",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2654?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires people to give their date of birth when registering to vote and on the envelope when returning an absentee ballot, and requires election officials to check it before counting the absentee ballot. A yes vote adds a check on who is voting."
+        }
+      ]
+    },
+    {
+      "bill": "HB 413",
+      "year": 2025,
+      "title": "Residency for temporary residents",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1459?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Says a person who moves to Montana or a county only for a temporary reason, such as temporary work, training or school, without planning to stay, does not gain residency there for voting. A yes vote tightens who counts as a resident voter."
+        }
+      ]
+    },
+    {
+      "bill": "HB 818",
+      "year": 2025,
+      "title": "Foreign funding of ballot issues",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3896?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "foreign_election_interference",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans foreign nationals from spending money to influence statewide ballot issues, and bans contributions or spending that use money from a foreign national. A yes vote blocks foreign money in state ballot campaigns."
+        }
+      ]
+    },
+    {
+      "bill": "HB 337",
+      "year": 2025,
+      "title": "Income tax cuts",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1716?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Changes income tax brackets, raises the income level where the higher rate starts, lowers the top income tax rate, and raises the earned income tax credit. A yes vote lowers income taxes."
+        }
+      ]
+    },
+    {
+      "bill": "HB 220",
+      "year": 2025,
+      "title": "State child tax credit",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2036?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "child_tax_credit",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a refundable Montana child tax credit of up to $1,200 for each qualifying child, with the credit phasing out at higher incomes. A yes vote supports a child tax credit."
+        }
+      ]
+    },
+    {
+      "bill": "HB 687",
+      "year": 2025,
+      "title": "Age for Medicaid community engagement",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3436?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises the top age of Medicaid expansion adults who must do 80 hours a month of community engagement, such as work, training, school or volunteering, from 55 to 62. A yes vote applies work requirements to more adults."
+        }
+      ]
+    },
+    {
+      "bill": "HB 807",
+      "year": 2025,
+      "title": "Emergency use vaccines",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2455?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars requiring a vaccine that is only allowed under an emergency use authorization or is still in safety trials. A yes vote supports personal choice over vaccine requirements."
+        }
+      ]
+    },
+    {
+      "bill": "HB 888",
+      "year": 2025,
+      "title": "Vaccines and isolation or quarantine orders",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2683?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars a local board of health from requiring a vaccination or other medication as a condition of release from an isolation or quarantine order. A yes vote supports personal choice over vaccine requirements."
+        }
+      ]
+    },
+    {
+      "bill": "SB 535",
+      "year": 2025,
+      "title": "Experimental treatment centers and right to try",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0780?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets up licensing for experimental treatment centers, amends the Right to Try Act, and sets a health freedom and access rule for those centers. A yes vote widens access to experimental treatments."
+        }
+      ]
+    },
+    {
+      "bill": "SB 329",
+      "year": 2025,
+      "title": "E-Verify for new employees",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1337?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "e_verify",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires employers to use E-Verify to check new employees, lets the attorney general enforce it, and bars local governments from passing laws against it. A yes vote supports required E-Verify checks."
+        }
+      ]
+    },
+    {
+      "bill": "HB 278",
+      "year": 2025,
+      "title": "Immigration status checks during stops",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3071?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets a peace officer check a person's immigration status during a lawful stop and requires the officer to report it. A yes vote supports local police cooperation with immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "SB 532",
+      "year": 2025,
+      "title": "Accessory dwelling units in county zoning",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0705?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires counties to allow accessory dwelling units, such as backyard homes, and bars certain county rules that would restrict them. A yes vote makes it easier to build more housing."
+        }
+      ]
+    },
+    {
+      "bill": "SB 243",
+      "year": 2025,
+      "title": "Taller buildings in some cities",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0808?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Changes zoning rules to allow taller buildings in certain cities. A yes vote makes it easier to build more housing."
+        }
+      ]
+    },
+    {
+      "bill": "HB 492",
+      "year": 2025,
+      "title": "Limits on parking requirements",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0886?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits how many parking spaces city zoning can require, and lets owners, developers and builders provide more than the minimum if they choose. A yes vote lowers a building cost that can hold back new housing."
+        }
+      ]
+    },
+    {
+      "bill": "SB 266",
+      "year": 2025,
+      "title": "Triplex and fourplex housing",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1655?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires certain cities to allow triplex and fourplex housing, and bars zoning rules for duplexes, triplexes and fourplexes that are stricter than those for single-family homes. A yes vote makes it easier to build more housing."
+        }
+      ]
+    },
+    {
+      "bill": "HB 696",
+      "year": 2025,
+      "title": "Uranium conversion and enrichment facilities",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1496?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives the Legislature's approval for siting uranium conversion and enrichment facilities in Montana, if the state environmental agency recommends it and the federal Nuclear Regulatory Commission licenses it. A yes vote supports building parts of the nuclear fuel supply in the state."
+        }
+      ]
+    },
+    {
+      "bill": "HB 623",
+      "year": 2025,
+      "title": "Spent nuclear fuel storage at nuclear plants",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1495?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives the Legislature's approval for temporary storage of spent nuclear fuel at the site of a nuclear power plant in Montana, if the state environmental agency recommends it and the federal Nuclear Regulatory Commission licenses it. A yes vote supports storage tied to nuclear power in the state."
+        }
+      ]
+    },
+    {
+      "bill": "HB 466",
+      "year": 2025,
+      "title": "Exemptions from environmental review",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1423?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds categorical exclusions to the Montana Environmental Policy Act, including for state land construction and maintenance by the Department of Administration and for historic preservation grants. A yes vote speeds up projects by narrowing environmental review."
+        }
+      ]
+    },
+    {
+      "bill": "HB 270",
+      "year": 2025,
+      "title": "Court orders in environmental review cases",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2338?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits when a court can block or undo a license or permit in a case over the Montana Environmental Policy Act review process, requiring the challenger to show it is more likely than not to win. A yes vote makes it harder to stop permitted projects in court."
+        }
+      ]
+    },
+    {
+      "bill": "HB 703",
+      "year": 2025,
+      "title": "Greenhouse gas analysis exemption",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2339?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Exempts certain state agencies from analyzing greenhouse gas emissions from appliances, vehicles and engines. A yes vote cuts back a climate review."
+        }
+      ]
+    },
+    {
+      "bill": "HB 752",
+      "year": 2025,
+      "title": "Child sexual abuse material online",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1729?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars content providers, including websites and social media platforms, from allowing access to child sexual abuse material in Montana, and lets victims sue. A yes vote requires online services to keep this material away from children."
+        }
+      ]
+    },
+    {
+      "bill": "HB 925",
+      "year": 2025,
+      "title": "Social Media Youth Protection Act",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3686?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires social media companies to check the age of users, give parent tools for minor accounts, and get parental consent for minors' data privacy settings. A yes vote adds age checks and parent controls for kids online."
+        }
+      ]
+    },
+    {
+      "bill": "HB 635",
+      "year": 2025,
+      "title": "Ban on government DEI programs",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4370?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars state and local government agencies from funding, setting up or supporting DEI (diversity, inclusion) programs, and lets the attorney general investigate. A yes vote ends government DEI programs."
+        }
+      ]
+    },
+    {
+      "bill": "HB 663",
+      "year": 2025,
+      "title": "Race in college admissions and hiring",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1320?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars public colleges and universities from considering race, color, ethnicity or national origin in hiring, admissions, scholarships and financial aid. A yes vote ends race-based preferences in higher education."
+        }
+      ]
+    },
+    {
+      "bill": "SB 265",
+      "year": 2025,
+      "title": "Financial Freedom and Innovation Act",
+      "sourceUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0324?open_tab=sum",
+      "issues": [
+        {
+          "issueKey": "crypto_cbdc",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars state and local governments from accepting or requiring payment in a central bank digital currency or joining a federal test of one, and protects people's use of digital assets and self-hosted wallets. A yes vote sets rules that favor digital assets over a government digital dollar."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "HB 231",
+      "why": "Changes property tax rates in several ways and adds a one-time rebate on a home; the mix of rate changes does not point one way on one key."
+    },
+    {
+      "bill": "SB 490",
+      "why": "Changes the days and hours for late voter registration in federal elections; it does not clearly widen or narrow access."
+    },
+    {
+      "bill": "HB 201",
+      "why": "Requires paid signature gatherers to disclose that they are paid and where they live; no existing key covers this disclosure."
+    },
+    {
+      "bill": "HB 740",
+      "why": "Changes pharmacy benefit manager rules on cost lists and fees; the changes do not clearly lower drug prices for patients."
+    },
+    {
+      "bill": "SB 212",
+      "why": "Creates a right to compute and requires risk plans for AI-controlled critical infrastructure; it does not set AI safety rules in one direction."
+    },
+    {
+      "bill": "HB 688",
+      "why": "Changes ballot wording for local votes on banning marijuana businesses; a wording change with no direction on cannabis policy."
+    },
+    {
+      "bill": "HB 676",
+      "why": "Mixes state land sales, water rights and ending Water Court duties; no existing key covers these ideas in one direction."
+    },
+    {
+      "bill": "SB 105",
+      "why": "Bans electioneering at polling places; a conduct rule with no clear direction on a voting key."
+    },
+    {
+      "bill": "HB 343",
+      "why": "Requires schools to offer released time for religious instruction; no existing key covers this."
+    },
+    {
+      "bill": "HB 329",
+      "why": "Gives tax breaks to ammunition component makers; a business tax break, not a change to gun rules."
+    },
+    {
+      "bill": "HB 179",
+      "why": "Says signing a ballot issue petition does not move a voter off the inactive list; no clear direction on a voting key."
+    },
+    {
+      "bill": "HB 318",
+      "why": "Adds an appeal process for sewage system requirements; no existing key covers it."
+    },
+    {
+      "bill": "SB 188",
+      "why": "Sets up shared solar programs; the Governor's veto was overridden, but the bill neither clearly speeds nor slows climate action on its own."
+    },
+    {
+      "bill": "SB 91",
+      "why": "Adds a citizenship symbol to driver's licenses and ID cards; it does not change voter registration or proof of citizenship to vote."
+    },
+    {
+      "bill": "HB 396",
+      "why": "Changes who hears bail for people returned from other states and restates bail factors; it does not clearly limit or expand cash bail."
+    },
+    {
+      "bill": "HB 364",
+      "why": "Requires schools to report immunization and exemption numbers; a reporting rule with no change to vaccine choice."
+    },
+    {
+      "bill": "HB 39",
+      "why": "Lets political parties give money to judicial candidates; it does not clearly tighten or loosen campaign finance rules."
+    },
+    {
+      "bill": "SB 479",
+      "why": "Sets conditions on chemical abortion but died with no floor vote on passage."
+    },
+    {
+      "bill": "SB 334",
+      "why": "Ties Medicaid expansion for able-bodied adults to community engagement but died with no floor vote on passage."
+    },
+    {
+      "bill": "SB 62",
+      "why": "Ends Medicaid expansion for able-bodied adults but died with no floor vote on passage."
+    },
+    {
+      "bill": "SB 199",
+      "why": "Changes Medicaid expansion fees and community engagement rules but died with no floor vote on passage."
+    },
+    {
+      "bill": "HB 536",
+      "why": "Bars hiring workers not authorized to work but died with no floor vote on passage."
+    },
+    {
+      "bill": "HB 709",
+      "why": "Creates a human smuggling crime but died with no floor vote on passage."
+    },
+    {
+      "bill": "HB 896",
+      "why": "Changes obstructing justice law for people in the country illegally but died with no floor vote on passage."
+    },
+    {
+      "bill": "SB 94",
+      "why": "Limits public resources for union activities but died with no floor vote on passage."
+    },
+    {
+      "bill": "HB 205",
+      "why": "Changes the method of execution but died with no floor vote on passage."
+    },
+    {
+      "bill": "HB 371",
+      "why": "Bans mRNA vaccines but died with no floor vote on passage."
+    }
+  ]
+}
