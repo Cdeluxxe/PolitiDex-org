@@ -87,7 +87,7 @@ export function build() {
     P("    VALUES (" + [q(M.measureType), "119", q(M.chamber), q(M.number), q(M.title)].join(", ") + ",");
     P("      " + [q(M.shortTitle), q(M.summary), M.introduced ? "DATE " + q(M.introduced) : "NULL", q(M.status), q(M.congressGovUrl), q(M.sourceLabel || "Congress.gov")].join(", ") + ",");
     if (nom) P("      " + q(JSON.stringify({ rollCall: "119-2-" + M.rolls[0].roll, nomination: M.pn })) + "::jsonb)");
-    else P("      jsonb_build_object('congressGovUrl', " + q(M.congressGovUrl) + ", 'mappingTextUrl', " + q(M.textUrl) + ")");
+    else P("      jsonb_build_object('congressGovUrl', " + q(M.congressGovUrl) + ", 'mappingTextUrl', " + q(M.textUrl) + "))");
     P("    RETURNING id INTO m_id;");
     P("  END IF;");
     for (const s of M.issues) {

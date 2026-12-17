@@ -30,7 +30,7 @@ BEGIN
       short_title, summary, introduced_at, status, source_url, source_label, external_ids)
     VALUES ('bill', 119, 'house', 'H.R. 2913', 'Ukraine Support Act',
       'Ukraine Support Act (H.R. 2913)', 'Authorizes support for Ukraine, including lend-lease authority, direct loans and foreign military financing, an extension of the Ukraine Security Assistance Initiative, and sanctions on Russia.', DATE '2025-04-14', 'passed_house', 'https://www.congress.gov/bill/119th-congress/house-bill/2913', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/house-bill/2913', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119hr2913eh/html/BILLS-119hr2913eh.htm')
+      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/house-bill/2913', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119hr2913eh/html/BILLS-119hr2913eh.htm'))
     RETURNING id INTO m_id;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'ukraine_aid' AND support_meaning = 'yea_supports') THEN
@@ -493,7 +493,7 @@ BEGIN
       short_title, summary, introduced_at, status, source_url, source_label, external_ids)
     VALUES ('resolution', 119, 'senate', 'S.J.Res. 199', 'Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Health and Human Services relating to "Restoring Flexibility in the Child Care and Development Fund (CCDF)".',
       'Child care co-pay cap: cancel HHS rule (S.J.Res. 199)', 'Cancels the HHS rule that removed the requirement that family child care co-payments stay at or below 7 percent of family income.', DATE '2026-06-24', 'introduced', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/199', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/199', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres199is/html/BILLS-119sjres199is.htm')
+      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/199', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres199is/html/BILLS-119sjres199is.htm'))
     RETURNING id INTO m_id;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'child_care' AND support_meaning = 'yea_supports') THEN
@@ -514,7 +514,7 @@ BEGIN
       short_title, summary, introduced_at, status, source_url, source_label, external_ids)
     VALUES ('resolution', 119, 'senate', 'S.J.Res. 209', 'Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to "California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision".',
       'California at-berth ship rule: cancel EPA approval (S.J.Res. 209)', 'Cancels the EPA approval that let California widen its rule cutting engine emissions from ocean-going ships while docked.', DATE '2026-08-06', 'introduced', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/209', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/209', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres209is/html/BILLS-119sjres209is.htm')
+      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/209', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres209is/html/BILLS-119sjres209is.htm'))
     RETURNING id INTO m_id;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'gov_regulation' AND support_meaning = 'yea_supports') THEN
@@ -539,7 +539,7 @@ BEGIN
       short_title, summary, introduced_at, status, source_url, source_label, external_ids)
     VALUES ('resolution', 119, 'senate', 'S.J.Res. 210', 'Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to "California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision".',
       'California harbor craft rule: cancel EPA approval (S.J.Res. 210)', 'Cancels the EPA approval that let California set new emission standards for commercial harbor boats, including fishing boats.', DATE '2026-08-06', 'introduced', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/210', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/210', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres210is/html/BILLS-119sjres210is.htm')
+      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/210', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres210is/html/BILLS-119sjres210is.htm'))
     RETURNING id INTO m_id;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'gov_regulation' AND support_meaning = 'yea_supports') THEN
@@ -564,7 +564,7 @@ BEGIN
       short_title, summary, introduced_at, status, source_url, source_label, external_ids)
     VALUES ('bill', 119, 'senate', 'S. 4784', 'National Defense Authorization Act for Fiscal Year 2027',
       'National Defense Authorization Act for Fiscal Year 2027 (S. 4784)', 'Authorizes appropriations for fiscal year 2027 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, and sets military personnel strengths.', DATE '2026-06-15', 'introduced', 'https://www.congress.gov/bill/119th-congress/senate-bill/4784', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-bill/4784', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/html/BILLS-119s4784rs.htm')
+      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-bill/4784', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/html/BILLS-119s4784rs.htm'))
     RETURNING id INTO m_id;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'strong_defense' AND support_meaning = 'yea_supports') THEN
@@ -585,7 +585,7 @@ BEGIN
       short_title, summary, introduced_at, status, source_url, source_label, external_ids)
     VALUES ('resolution', 119, 'senate', 'S.J.Res. 198', 'Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services of the Department of Health and Human Services relating to "Medicare Program; Implementation of Prior Authorization for Select Services for the Wasteful and Inappropriate Services Reduction (WISeR) Model".',
       'Medicare WISeR prior authorization: cancel CMS model (S.J.Res. 198)', 'Cancels the CMS notice that set up prior authorization for selected services in Medicare under the WISeR model.', DATE '2026-06-24', 'introduced', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/198', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/198', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres198pcs/html/BILLS-119sjres198pcs.htm')
+      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/198', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres198pcs/html/BILLS-119sjres198pcs.htm'))
     RETURNING id INTO m_id;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'medicare' AND support_meaning = 'yea_supports') THEN
@@ -606,7 +606,7 @@ BEGIN
       short_title, summary, introduced_at, status, source_url, source_label, external_ids)
     VALUES ('resolution', 119, 'senate', 'S.J.Res. 197', 'Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services of the Department of Health and Human Services relating to "Patient Protection and Affordable Care Act, HHS Notice of Benefit and Payment Parameters for 2027; and Basic Health Program".',
       '2027 ACA marketplace rule: cancel CMS rule (S.J.Res. 197)', 'Cancels the CMS 2027 payment rule for Affordable Care Act marketplaces, which carries out limits on who can get premium tax credits.', DATE '2026-06-17', 'introduced', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/197', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/197', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres197is/html/BILLS-119sjres197is.htm')
+      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-joint-resolution/197', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres197is/html/BILLS-119sjres197is.htm'))
     RETURNING id INTO m_id;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'aca_subsidies' AND support_meaning = 'yea_supports') THEN
