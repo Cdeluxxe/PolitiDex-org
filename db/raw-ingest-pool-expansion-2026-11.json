@@ -212,7 +212,7 @@
    "politician_id": "brent_reinke",
    "name": "Brent D. Reinke",
    "tier": 2,
-   "has_board": false,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "id-statesenate-24",
@@ -236,8 +236,8 @@
   {
    "politician_id": "casey_swensen",
    "name": "Casey Swensen",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "id-statesenate-25",
@@ -824,8 +824,8 @@
   {
    "politician_id": "nancy_gregory",
    "name": "Nancy Gregory",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "id-statesenate-15",
@@ -12277,7 +12277,7 @@
    "sources": [
     {
      "politician_id": "maggie_goodlander",
-     "topic": "strong_defense",
+     "topic": "right_to_repair",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
@@ -14894,7 +14894,7 @@
    "sources": [
     {
      "politician_id": "pat_harrigan",
-     "topic": "strong_defense",
+     "topic": "right_to_repair",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,

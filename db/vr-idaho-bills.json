@@ -1,0 +1,692 @@
+{
+  "_comment": "IDAHO LEGISLATURE: hand-reviewed bills from the 2025 and 2026 regular sessions and the issue mapping for each. Read by netlify/lib/id-legislature-votes.ts (idStateRecordFrom) to build the separate 'State record (Idaho Legislature)' on an Idaho legislator's profile. Never read by the federal Direction Match headline, the Evidence Locker, ground truth, publish or promotion. Each bill was checked against its official text (the engrossed version where amended) and its statement of purpose on legislature.idaho.gov. NO WEIGHTS: each row is one separate idea and counts 1 on its topic; a bill may count more than once on the same topic. Bills that do not point one way on an existing key are listed in _refused.",
+  "session": "2025 and 2026 Regular Sessions (68th Idaho Legislature)",
+  "jurisdiction": "ID",
+  "sourceHome": "https://legislature.idaho.gov/",
+  "basis": "Official bill text and statement of purpose PDFs on legislature.idaho.gov (textUrl, sopUrl). Floor votes come from each bill's official page (sourceUrl), built into db/id-legislature-votes.json by scripts/id-legislature-votes-build.mjs.",
+  "_admission": "Applied in code (idCountingRolls), not here: recorded floor roll calls only; one counting vote per bill per chamber (that chamber's last recorded passage, adoption or concurrence vote); skipped when the losing side is under 10% of yes + no; a substitute's vote is never credited to the member.",
+  "bills": [
+    {
+      "bill": "2026/H0516",
+      "year": 2026,
+      "title": "Taxpayer funding of teachers unions",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0516/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0516.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0516SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bans school districts from using taxpayer money or payroll deduction to support teachers unions. A yes vote limits union support from public employers."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0098",
+      "year": 2025,
+      "title": "Taxpayer funds for teachers unions",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0098/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0098.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0098SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars public officials from using taxpayer funds to promote teachers unions, including collecting union dues by payroll deduction. A yes vote limits union support."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0659",
+      "year": 2026,
+      "title": "Agreements with Immigration and Customs Enforcement",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0659/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0659.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0659SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires local and county law enforcement to apply for a 287(g) agreement to work with federal immigration agents (ICE). A yes vote requires local cooperation with ICE."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0704",
+      "year": 2026,
+      "title": "E-Verify for employers",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0704/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0704.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0704SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "e_verify",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires every employer to enroll in E-Verify and use it to check new hires. A yes vote supports required E-Verify checks."
+        },
+        {
+          "issueKey": "e_verify",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes E-Verify enrollment a condition for getting state contracts, grants and incentives. This is a separate idea in the bill and counts on its own."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0083",
+      "year": 2025,
+      "title": "Immigration Cooperation and Enforcement Act",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0083/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0083.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0083SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates state crimes for illegal entry and illegal reentry from a foreign nation and requires cooperation with federal immigration authorities. A yes vote supports stronger immigration enforcement."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides for orders to return to a foreign nation and sets rules for holding and moving people in custody who are in the country illegally. This is a separate idea in the bill."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0895",
+      "year": 2026,
+      "title": "Data center cooling water",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0895/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0895.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0895SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits how much water future data centers can use up for cooling, to protect Idaho water rights. A yes vote supports limits on data center water use."
+        }
+      ]
+    },
+    {
+      "bill": "2026/S1352",
+      "year": 2026,
+      "title": "Starter home subdivisions",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/S1352/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1352.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1352SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows small-lot starter home subdivisions and limits local zoning barriers to them. A yes vote supports building more homes."
+        },
+        {
+          "issueKey": "housing_first_time",
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill's stated purpose is to lower barriers to owning a first home. This is a separate idea in the bill."
+        }
+      ]
+    },
+    {
+      "bill": "2026/S1354",
+      "year": 2026,
+      "title": "Accessory dwelling units",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/S1354/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1354.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1354SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets homeowners build accessory dwelling units and bars cities and homeowner associations from banning them. A yes vote supports building more homes."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0093",
+      "year": 2025,
+      "title": "Parental Choice Tax Credit",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0093/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0093.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0093SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a refundable tax credit of up to $5,000 for private school and other education costs. A yes vote supports public help for families who choose schools outside the public system."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0731",
+      "year": 2026,
+      "title": "Federal tax credit scholarships",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0731/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0731.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0731SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Opts Idaho into the federal tax credit scholarship program for school choice. A yes vote supports more school choice options."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0109",
+      "year": 2025,
+      "title": "Candy and soda in SNAP",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0109/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0109.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0109SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "snap_benefits",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Requires the state to ask the federal government for a waiver to stop SNAP benefits from buying candy and soda. A yes vote narrows what SNAP benefits can buy."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0913",
+      "year": 2026,
+      "title": "Medicaid expansion work rules",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0913/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0913.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0913SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Medicaid expansion enrollees to meet federal community engagement (work) rules, checked for the prior three months. A yes vote supports work requirements."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0138",
+      "year": 2025,
+      "title": "Medicaid expansion waivers",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0138/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0138.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0138SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes continued Medicaid expansion depend on work requirements for able-bodied adults. A yes vote supports work requirements."
+        },
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Makes expansion depend on an enrollment cap and a 36-month lifetime limit, and ends expansion if those conditions are not met. A yes vote supports limits on Medicaid coverage."
+        },
+        {
+          "issueKey": "aca_subsidies",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets expansion adults at or above the poverty line use federal premium tax credits for private coverage instead of Medicaid. This is a separate idea in the bill."
+        }
+      ]
+    },
+    {
+      "bill": "2025/S1210",
+      "year": 2025,
+      "title": "Medical freedom",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/S1210/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/S1210.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/S1210SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans businesses, schools and governments from requiring a medical intervention, such as a vaccine, to work, attend or get service. A yes vote supports personal choice over medical mandates."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0290",
+      "year": 2025,
+      "title": "School and daycare immunizations",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0290/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0290.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0290SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Puts school and daycare immunization rules into state law, keeps religious and other exemptions, and requires daycares to tell parents about exemptions. A yes vote supports vaccine choice."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0376",
+      "year": 2025,
+      "title": "Concealed weapons on leased public property",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0376/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0376.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0376SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes limits on carrying concealed weapons on public property that is leased to private groups. A yes vote widens where people may carry."
+        }
+      ]
+    },
+    {
+      "bill": "2026/S1430",
+      "year": 2026,
+      "title": "Firearms preemption",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/S1430/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1430.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1430SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds civil penalties and lets people sue local governments that break the state law saying only the state can regulate firearms. A yes vote strengthens gun rights protections."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0542",
+      "year": 2026,
+      "title": "Social media and children",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0542/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0542.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0542SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires parental consent before children 16 and under can open social media accounts. A yes vote supports more online protections for kids."
+        },
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars addictive design features, such as endless scrolling and push notifications, for those children without parental consent. This is a separate idea in the bill and counts on its own."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0040",
+      "year": 2025,
+      "title": "Income tax cut and exemptions",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0040/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0040.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0040SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Cuts the flat income tax rate from 5.695% to 5.3%. A yes vote supports lower taxes."
+        },
+        {
+          "issueKey": "veterans",
+          "supportMeaning": "yea_supports",
+          "rationale": "Widens the income tax exemption for military retirement pay. This is a separate idea in the bill."
+        },
+        {
+          "issueKey": "sound_money",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes gains and losses on gold and silver bullion from state taxable income. This is a separate idea in the bill."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0007",
+      "year": 2025,
+      "title": "Marijuana possession fine",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0007/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0007.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0007SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Adds a required minimum fine for adults convicted of having three ounces of marijuana or less. A yes vote adds penalties instead of easing them."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HJR004",
+      "year": 2025,
+      "title": "Constitutional amendment on drug legalization",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/HJR004/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/HJR004.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/HJR004SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Proposes a state constitutional amendment saying only the Legislature may legalize marijuana and other psychoactive drugs, which would take that power away from voter ballot initiatives. A yes vote makes legalization harder."
+        }
+      ]
+    },
+    {
+      "bill": "2026/SCR127",
+      "year": 2026,
+      "title": "Resolution on the medical cannabis ballot initiative",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/SCR127/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/SCR127.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/SCR127SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Urges Idaho voters to reject efforts to put the Idaho Medical Cannabis Act on the ballot. A yes vote opposes legalizing medical marijuana."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0037",
+      "year": 2025,
+      "title": "Methods of execution",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0037/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0037.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0037SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes the firing squad Idaho's main method of execution, with lethal injection as the backup, so death sentences can be carried out. A yes vote supports using the death penalty."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0803",
+      "year": 2026,
+      "title": "Execution procedures",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0803/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0803.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0803SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends the privacy protections given to people who carry out lethal injections to people who carry out executions by firing squad. A yes vote supports carrying out the death penalty."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HJR006",
+      "year": 2025,
+      "title": "English as the official state language",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/HJR006/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/HJR006.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/HJR006SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "english_official_language",
+          "supportMeaning": "yea_supports",
+          "rationale": "Proposes a state constitutional amendment making English Idaho's official language for public business, except where federal law says otherwise. A yes vote supports an official English language."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HJM001",
+      "year": 2025,
+      "title": "Memorial on Obergefell v. Hodges",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/HJM001/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/HJM001.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/HJM001SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "same_sex_marriage",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Asks the U.S. Supreme Court to reverse Obergefell v. Hodges and to define marriage as between one man and one woman. A yes vote opposes the legal right of same-sex couples to marry."
+        }
+      ]
+    },
+    {
+      "bill": "2026/HJM017",
+      "year": 2026,
+      "title": "Memorial on Obergefell v. Hodges",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/HJM017/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/HJM017.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/HJM017SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "same_sex_marriage",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Asks the U.S. Supreme Court to reverse Obergefell v. Hodges and to define marriage as between one man and one woman. A yes vote opposes the legal right of same-sex couples to marry."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0752",
+      "year": 2026,
+      "title": "Restrooms and changing rooms",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0752/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0752.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0752SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Makes it a crime to knowingly enter a restroom, locker room or changing room in a public building that is set aside for the opposite biological sex, with some exceptions. A yes vote limits facility access by gender identity."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0239",
+      "year": 2025,
+      "title": "Parent permission for sex education",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0239/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0239.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0239SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires schools to get a parent's written permission before teaching about human sexuality, to tell parents two weeks ahead, and to let them review the material. A yes vote gives parents more say."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0240",
+      "year": 2025,
+      "title": "Free speech on college campuses",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0240/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0240.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0240SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects free speech on public college campuses and defines the outdoor areas where students may speak. A yes vote supports free speech protections."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0660",
+      "year": 2026,
+      "title": "Immigration status of arrested people",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0660/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0660.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0660SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires state and local police to check and record the immigration status and nationality of people they arrest, report it, and risk losing state money if they do not. A yes vote requires local cooperation on immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0637",
+      "year": 2026,
+      "title": "Gold and silver as legal tender",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0637/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0637.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0637SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "sound_money",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes gold and silver coins legal tender in Idaho, though no one may be forced to pay or accept them. A yes vote supports sound money."
+        }
+      ]
+    },
+    {
+      "bill": "2026/S1338",
+      "year": 2026,
+      "title": "State investment in gold and silver",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/S1338/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1338.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1338SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "sound_money",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets the State Treasurer hold part of the state's idle money in physical gold and silver stored in a secure vault. A yes vote supports state gold and silver reserves."
+        }
+      ]
+    },
+    {
+      "bill": "2026/S1326",
+      "year": 2026,
+      "title": "Property Rights Protection Act",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/S1326/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1326.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1326SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits when government workers may enter private land without the owner's permission or a warrant. A yes vote supports private property rights."
+        }
+      ]
+    },
+    {
+      "bill": "2026/S1353",
+      "year": 2026,
+      "title": "Twin homes and duplexes",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/S1353/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1353.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1353SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows twin homes and duplexes on lots where single-family homes are allowed and bars local rules that block them. A yes vote supports building more homes."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0339",
+      "year": 2025,
+      "title": "Accuracy of voter registration",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0339/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0339.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0339SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Secretary of State to get data from other agencies to keep voter rolls accurate and make sure only eligible citizens are registered. A yes vote supports voter roll checks."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0745",
+      "year": 2026,
+      "title": "Taxpayer funding of government unions",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0745/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0745.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0745SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars public employers from using taxpayer funds to promote government unions, with some exceptions. A yes vote limits union support from public employers."
+        }
+      ]
+    },
+    {
+      "bill": "2026/SCR120",
+      "year": 2026,
+      "title": "Resolution on nuclear fuel research",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/SCR120/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/SCR120.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/SCR120SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Supports more research and development of advanced nuclear technology and fuel recycling at the Idaho National Laboratory. A yes vote supports nuclear power."
+        }
+      ]
+    },
+    {
+      "bill": "2026/H0788",
+      "year": 2026,
+      "title": "Prior authorization exemption for preceptors",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0788/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0788.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0788SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "prior_auth_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Exempts some doctors who train medical students, mostly in rural areas, from prior authorization rules for Medicaid managed care and state-contracted plans for a year. A yes vote eases prior authorization."
+        }
+      ]
+    },
+    {
+      "bill": "2025/H0180",
+      "year": 2025,
+      "title": "Broadband permitting",
+      "sourceUrl": "https://legislature.idaho.gov/sessioninfo/2025/legislation/H0180/",
+      "textUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0180.pdf",
+      "sopUrl": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0180SOP.pdf",
+      "issues": [
+        {
+          "issueKey": "broadband",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets deadlines for local agencies to decide on broadband and telecommunications permits, to speed up building internet service. A yes vote supports faster broadband build-out."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "2026/H0700",
+      "why": "Makes knowingly employing unauthorized workers a crime. No existing issue key covers that idea on its own; E-Verify is only a defense in this bill."
+    },
+    {
+      "bill": "2026/S1260",
+      "why": "Only clarifies definitions in the illegal entry law; no clear direction on any key."
+    },
+    {
+      "bill": "2026/S1442",
+      "why": "Combines a refugee resettlement audit with rules on harboring; the ideas do not point one way on one key."
+    },
+    {
+      "bill": "2025/H0199",
+      "why": "Rewrites refugee medical assistance rules; direction on an existing key is not clear from the text."
+    },
+    {
+      "bill": "2026/S1448",
+      "why": "Amends the library and harmful-materials law in response to court rulings; direction is not clear."
+    },
+    {
+      "bill": "2026/H0916",
+      "why": "Sets up a fund and an oversight committee for federal rural health money; administrative, no clear direction."
+    },
+    {
+      "bill": "2026/S1264",
+      "why": "Same administrative rural health fund setup as H 916; no clear direction."
+    },
+    {
+      "bill": "2026/H0934",
+      "why": "Its statement of purpose says it only makes technical corrections to the Parental Choice Tax Credit."
+    },
+    {
+      "bill": "2026/H0610",
+      "why": "Only extends the homestead exemption to homeowners away on religious missions; narrow."
+    },
+    {
+      "bill": "2026/S1370",
+      "why": "Removes the word 'recruiting' from the abortion trafficking crime; direction on an existing key is unclear."
+    }
+  ]
+}

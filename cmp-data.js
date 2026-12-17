@@ -35711,9 +35711,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "cayler_id": {
-  "name": "Lucas Cayler", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 11", "position": 2, "candidate": false,
+  "name": "Lucas Cayler", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 11", "position": 2, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -35759,15 +35763,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "healey_id": {
-  "name": "Dori Healey", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 15", "position": 2, "candidate": false,
+  "name": "Dori Healey", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 15", "position": 2, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (chamber move: House LD 16 Seat A to Senate LD 16) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "galaviz_id": {
-  "name": "Soñia Galaviz", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 16", "position": 1, "candidate": false,
+  "name": "Soñia Galaviz", "office": "Idaho State Senator",
+  "state": "Idaho", "district": "LD 16", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -35849,9 +35861,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "vander_woude_id": {
-  "name": "John Vander Woude", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 22", "position": 1, "candidate": false,
+  "name": "John Vander Woude", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 22", "position": 1, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -35879,33 +35895,53 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "miller_id": {
-  "name": "Steve Miller", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 24", "position": 2, "candidate": false,
+  "name": "Steve Miller", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 24", "position": 2, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "hall_id": {
-  "name": "Don Hall", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 25", "position": 1, "candidate": false,
+  "name": "Don Hall", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 25", "position": 1, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "leavitt_id": {
-  "name": "David Leavitt", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 25", "position": 2, "candidate": false,
+  "name": "David Leavitt", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 25", "position": 2, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "pohanka_id": {
-  "name": "Mike Pohanka", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 26", "position": 1, "candidate": false,
+  "name": "Mike Pohanka", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 26", "position": 1, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "nelsen_id": {
-  "name": "Jack Nelsen", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 26", "position": 2, "candidate": false,
+  "name": "Jack Nelsen", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 26", "position": 2, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -35933,15 +35969,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "manwaring_id": {
-  "name": "Dustin Manwaring", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 29", "position": 1, "candidate": false,
+  "name": "Dustin Manwaring", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 29", "position": 1, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "burgoyne_id": {
-  "name": "Tanya Burgoyne", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 29", "position": 2, "candidate": false,
+  "name": "Tanya Burgoyne", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 29", "position": 2, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -36065,9 +36109,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "mccann_id": {
-  "name": "Lori McCann", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 6", "position": 1, "candidate": false,
+  "name": "Lori McCann", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 6", "position": 1, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -36095,15 +36143,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "thompson_id": {
-  "name": "Faye Thompson", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 8", "position": 2, "candidate": false,
+  "name": "Faye Thompson", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 8", "position": 2, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "shirts_id": {
-  "name": "John Shirts", "office": "Idaho State Representative",
-  "state": "Idaho", "district": "LD 9", "position": 1, "candidate": false,
+  "name": "John Shirts", "office": "Former Idaho State Representative",
+  "state": "Idaho", "district": "LD 9", "position": 1, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -36113,9 +36169,25 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (appointment) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
+ // Kimberly Royer was appointed to House LD 9 Seat A on Dec. 1, 2026, after John Shirts resigned
+ // (House Journal, Organizational Session, Dec. 3, 2026).
+ "royer_id": {
+  "name": "Kimberly Royer", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 9", "position": 1, "candidate": false, "termStart": "2026-12-01",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "woodward_id": {
-  "name": "Jim Woodward", "office": "Idaho State Senator",
-  "state": "Idaho", "district": "LD 1", "candidate": false,
+  "name": "Jim Woodward", "office": "Former Idaho State Senator",
+  "state": "Idaho", "district": "LD 1", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -36149,15 +36221,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "galloway_id": {
-  "name": "Codi Galloway", "office": "Idaho State Senator",
-  "state": "Idaho", "district": "LD 15", "candidate": false,
+  "name": "Codi Galloway", "office": "Former Idaho State Senator",
+  "state": "Idaho", "district": "LD 15", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "rabe_id": {
-  "name": "Ali Rabe", "office": "Idaho State Senator",
-  "state": "Idaho", "district": "LD 16", "candidate": false,
+  "name": "Ali Rabe", "office": "Former Idaho State Senator",
+  "state": "Idaho", "district": "LD 16", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -36209,15 +36289,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "zuiderveld_id": {
-  "name": "Glenneda Zuiderveld", "office": "Idaho State Senator",
-  "state": "Idaho", "district": "LD 24", "candidate": false,
+  "name": "Glenneda Zuiderveld", "office": "Former Idaho State Senator",
+  "state": "Idaho", "district": "LD 24", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "kohl_id": {
-  "name": "Josh Kohl", "office": "Idaho State Senator",
-  "state": "Idaho", "district": "LD 25", "candidate": false,
+  "name": "Josh Kohl", "office": "Former Idaho State Senator",
+  "state": "Idaho", "district": "LD 25", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39174,10 +39262,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "scott_herndon": {
-  "name": "Scott Herndon", "office": "Idaho State Senate Candidate (District 1)",
-  "state": "Idaho", "district": "1",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Scott Herndon", "office": "Idaho State Senator",
+  "state": "Idaho", "district": "LD 1",
+  "party": "R", "partyFiled": "Republican", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39279,10 +39371,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "nancy_gregory": {
-  "name": "Nancy Gregory", "office": "Idaho State Senate Candidate (District 15)",
-  "state": "Idaho", "district": "15",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Nancy Gregory", "office": "Idaho State Senator",
+  "state": "Idaho", "district": "LD 15",
+  "party": "D", "partyFiled": "Democratic", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39342,10 +39438,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "brent_reinke": {
-  "name": "Brent D Reinke", "office": "Idaho State Senate Candidate (District 24)",
-  "state": "Idaho", "district": "24",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Brent D Reinke", "office": "Idaho State Senator",
+  "state": "Idaho", "district": "LD 24",
+  "party": "R", "partyFiled": "Republican", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39356,10 +39456,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "casey_swensen": {
-  "name": "Casey Swensen", "office": "Idaho State Senate Candidate (District 25)",
-  "state": "Idaho", "district": "25",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Casey Swensen", "office": "Idaho State Senator",
+  "state": "Idaho", "district": "LD 25",
+  "party": "R", "partyFiled": "Republican", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39517,10 +39621,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "colton_bennett": {
-  "name": "Colton Bennett", "office": "Idaho State House Candidate (District 6, Position A)",
-  "state": "Idaho", "district": "6", "position": 1,
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Colton Bennett", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 6", "position": 1,
+  "party": "R", "partyFiled": "Republican", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39559,10 +39667,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "brian_beckley": {
-  "name": "Brian Beckley", "office": "Idaho State House Candidate (District 8, Position B)",
-  "state": "Idaho", "district": "8", "position": 2,
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Brian Beckley", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 8", "position": 2,
+  "party": "R", "partyFiled": "Republican", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39594,10 +39706,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "debbie_geyer": {
-  "name": "Debbie Geyer", "office": "Idaho State House Candidate (District 11, Position B)",
-  "state": "Idaho", "district": "11", "position": 2,
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Debbie Geyer", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 11", "position": 2,
+  "party": "R", "partyFiled": "Republican", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39650,17 +39766,25 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "jae_etchart": {
-  "name": "Jae Etchart", "office": "Idaho State House Candidate (District 15, Position B)",
-  "state": "Idaho", "district": "15", "position": 2,
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Jae Etchart", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 15", "position": 2,
+  "party": "D", "partyFiled": "Democratic", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "megan_woller": {
-  "name": "Megan Woller", "office": "Idaho State House Candidate (District 16, Position A)",
-  "state": "Idaho", "district": "16", "position": 1,
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Megan Woller", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 16", "position": 1,
+  "party": "D", "partyFiled": "Democratic", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39748,10 +39872,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "kelly_walton": {
-  "name": "Kelly Walton", "office": "Idaho State House Candidate (District 22, Position A)",
-  "state": "Idaho", "district": "22", "position": 1,
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Kelly Walton", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 22", "position": 1,
+  "party": "R", "partyFiled": "Republican", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39783,10 +39911,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "chance_requa": {
-  "name": "Chance Requa", "office": "Idaho State House Candidate (District 24, Position B)",
-  "state": "Idaho", "district": "24", "position": 2,
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Chance Requa", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 24", "position": 2,
+  "party": "R", "partyFiled": "Republican", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39797,10 +39929,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "grayson_stone": {
-  "name": "Grayson Stone", "office": "Idaho State House Candidate (District 25, Position A)",
-  "state": "Idaho", "district": "25", "position": 1,
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Grayson Stone", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 25", "position": 1,
+  "party": "R", "partyFiled": "Republican", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39811,17 +39947,25 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "cherie_vollmer": {
-  "name": "Cherie Vollmer", "office": "Idaho State House Candidate (District 25, Position B)",
-  "state": "Idaho", "district": "25", "position": 2,
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Cherie Vollmer", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 25", "position": 2,
+  "party": "R", "partyFiled": "Republican", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "anita_janis": {
-  "name": "Anita Janis", "office": "Idaho State House Candidate (District 26, Position A)",
-  "state": "Idaho", "district": "26", "position": 1,
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Anita Janis", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 26", "position": 1,
+  "party": "D", "partyFiled": "Democratic", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39832,10 +39976,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "kevin_marsh": {
-  "name": "Kevin Marsh", "office": "Idaho State House Candidate (District 26, Position B)",
-  "state": "Idaho", "district": "26", "position": 2,
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Kevin Marsh", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 26", "position": 2,
+  "party": "D", "partyFiled": "Democratic", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39860,17 +40008,25 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "mary_shea": {
-  "name": "Mary Shea", "office": "Idaho State House Candidate (District 29, Position A)",
-  "state": "Idaho", "district": "29", "position": 1,
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Mary Shea", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 29", "position": 1,
+  "party": "D", "partyFiled": "Democratic", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Idaho Legislature changeover, Dec 2026 (identity-only) ==
+ // Idaho legislators' terms began Dec. 1, 2026. Certified members are printed in the
+ // Organizational Session journals of Dec. 3, 2026 (House: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/horg1.pdf;
+ // Senate: https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2027/journals/sorg1.pdf). Score, stances and votes are untouched.
  "nate_roberts": {
-  "name": "Nate Roberts", "office": "Idaho State House Candidate (District 29, Position B)",
-  "state": "Idaho", "district": "29", "position": 2,
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Nate Roberts", "office": "Idaho State Representative",
+  "state": "Idaho", "district": "LD 29", "position": 2,
+  "party": "D", "partyFiled": "Democratic", "candidate": false, "termStart": "2026-12-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -68534,8 +68690,6 @@ window.CMP_CANDIDACIES = {
  "reimer_sd": { "office": "South Dakota State Senate Candidate (District 26)", "state": "South Dakota", "district": "26", "partyFiled": "REP", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // SD State Senate District 27 · IND
  "pourier_sd": { "office": "South Dakota State Senate Candidate (District 27)", "state": "South Dakota", "district": "27", "partyFiled": "IND", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ID State Senate District 16 · Democratic
- "galaviz_id": { "office": "Idaho State Senate Candidate (District 16)", "state": "Idaho", "district": "16", "partyFiled": "Democratic", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MT State Senate District 4 · REP
  "regier_mt": { "office": "Montana State Senate Candidate (District 4)", "state": "Montana", "district": "4", "partyFiled": "REP", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MT State Senate District 8 · DEM

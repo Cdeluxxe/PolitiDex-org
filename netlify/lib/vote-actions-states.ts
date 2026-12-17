@@ -19,7 +19,8 @@
 // ids to roster ids (one clean name + state + chamber match, built offline by
 // scripts/build-openstates-person-map-2026-12.mjs). A voter with no id, or an
 // id the map does not hold, is kept with politician_id NULL — never guessed
-// from the printed name.
+// from the printed name (the only exceptions are the hand-reviewed entries in
+// NAME_ONLY_ALIASES).
 //
 // WHAT IT NEVER DOES. No pdx_action_bills row is written for a state bill, so
 // the publish gate (vote-actions-publish.ts, rule bill_record) holds every state
@@ -180,6 +181,24 @@ export type ParseResult = { rolls: ParsedRoll[]; skipped: Record<string, number>
  * pdx_vote_actions rows. Pure. `rawRefFor(voteUuid)` gives the raw_ref the
  * caller will store the payload under (null when no raw store).
  */
+/**
+ * NAME-ONLY VOTERS, reviewed by hand. Open States prints a few members with no
+ * ocd-person id, only a surname with the district the journal adds. Each entry
+ * below was checked against the official roster (one member, one seat) and the
+ * Legislature's own vote pages. Keyed by state, then by the stored memberId
+ * ("<chamber>:<printed name, lower case>"). Nothing else is ever matched by name.
+ * A substitute is never listed here.
+ */
+export const NAME_ONLY_ALIASES: Record<string, Record<string, string>> = {
+  ID: {
+    "house:crane(12)": "crane_id",          // Jaron Crane, House LD 12
+    "house:crane(13)": "brent_crane_id",    // Brent Crane, House LD 13
+    "house:tanner(13)": "tanner_id",        // Steve Tanner, House LD 13
+    "house:tanner(14)": "josh_tanner_id",   // Josh Tanner, House LD 14
+    "house:haws": "henderson_haws_id",      // Annie Henderson Haws, House LD 16
+  },
+};
+
 export function rollsFromBill(bill: any, st: string, map: PersonMap, rawRefFor: (uuid: string) => string | null = () => null): ParseResult {
   const skipped: Record<string, number> = {};
   const skip = (why: string, n = 1) => { skipped[why] = (skipped[why] || 0) + n; };
@@ -221,7 +240,8 @@ export function rollsFromBill(bill: any, st: string, map: PersonMap, rawRefFor: 
       seen.add(`${scheme}|${memberId}`);
       const hit = scheme === "openstates" ? map[osId] : undefined;
       // A mapped id must also be in this state (a map row from another state is never used).
-      const pid = hit && (!hit.state || hit.state.toUpperCase() === ST) ? hit.pid : null;
+      const pid = hit && (!hit.state || hit.state.toUpperCase() === ST) ? hit.pid
+        : scheme === "openstates-name" ? (NAME_ONLY_ALIASES[ST]?.[memberId] ?? null) : null;
       if (pid) { mappedRows++; pids.add(pid); }
       rows.push({
         jurisdiction: st.toLowerCase(), chamber, congress: year, session: parts.session, rollNumber: parts.roll, voteDate,
