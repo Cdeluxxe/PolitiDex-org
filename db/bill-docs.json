@@ -16369,6 +16369,26 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2111"
   },
+  "119|H.R. 2290": {
+   "s": "119",
+   "n": "H.R. 2290",
+   "c": "house",
+   "t": "World War II Women's Memorial Location Act",
+   "m": [
+    {
+     "i": "Mental Health & Addiction",
+     "k": "health_mental",
+     "l": "Would let states keep covering community mobile crisis teams in Medicaid; the House agreed to it 358-6.",
+     "d": "s"
+    },
+    {
+     "i": "Prior Authorization Reform",
+     "k": "prior_auth_reform",
+     "l": "Would set electronic prior authorization and reporting rules for Medicare Advantage plans; the House agreed to it 358-6.",
+     "d": "s"
+    }
+   ]
+  },
   "119|H.R. 2304": {
    "s": "119",
    "n": "H.R. 2304",
@@ -24162,6 +24182,20 @@
     "a": "2026-03-12"
    }
   },
+  "119|H.R. 7934": {
+   "s": "119",
+   "n": "H.R. 7934",
+   "c": "house",
+   "t": "Settlement Agreement Information Database Act of 2026",
+   "m": [
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would make agencies post big settlement agreements in a public database; it passed both chambers without a roll call.",
+     "d": "s"
+    }
+   ]
+  },
   "119|H.R. 7961": {
    "s": "119",
    "n": "H.R. 7961",
@@ -29156,6 +29190,26 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
   },
+  "119|H.R. 11373": {
+   "s": "119",
+   "n": "H.R. 11373",
+   "c": "house",
+   "t": "To amend the Internal Revenue Code of 1986 to make corrections and clarifications relating to the SECURE 2.0 Act of 2022.",
+   "m": [
+    {
+     "i": "Cut Waste, Not Services",
+     "k": "gov_waste",
+     "l": "Would set up a task force to recover pandemic unemployment fraud money held in banks; the House passed it 355-9.",
+     "d": "s"
+    },
+    {
+     "i": "Retirement Savings",
+     "k": "retirement_savings",
+     "l": "Would make technical corrections to the SECURE 2.0 retirement savings law; the House passed it 355-9.",
+     "d": "s"
+    }
+   ]
+  },
   "119|H.Res. 1398": {
    "s": "119",
    "n": "H.Res. 1398",
@@ -29283,6 +29337,20 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-resolution/1438"
+  },
+  "119|H.Res. 1696": {
+   "s": "119",
+   "n": "H.Res. 1696",
+   "c": "house",
+   "t": "Amending the Rules of the House of Representatives to provide for criminal background checks of certain employees of the House, and for other purposes.",
+   "m": [
+    {
+     "i": "Congressional Accountability",
+     "k": "congress_accountability",
+     "l": "Would require background checks and foreign-ties reports for House staff; it failed 220-202, short of two-thirds.",
+     "d": "s"
+    }
+   ]
   },
   "119|Kennedy — HHS": {
    "s": "119",

@@ -77,8 +77,11 @@ try { base = execFileSync("git", ["show", "origin/main:politician-stances.js"], 
 if (base) {
   const B = load(base);
   const mine = new Set(Object.keys(SET));
+  // PD-339 rep stance batch (Dec 16, 2026) adds or extends cards for these people on purpose; every other person is still compared.
+  const PD339 = ["russ_fulcher", "troy_downing", "eli_crane", "rand_paul", "kennedy", "gary_palmer", "capito", "thune", "daines", "kat_cammack", "gregory_murphy", "susie_lee", "lujan", "ronny_jackson"];
+  for (const k of PD339) mine.add(k);
   const baseKeys = Object.keys(B);
-  ok(baseKeys.every((k) => JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
+  ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
   ok(Object.keys(S).filter((k) => !(k in B)).every((k) => mine.has(k)), "the only new people are the four named here");
 } else console.log("  (origin/main not available; skipped)");
 

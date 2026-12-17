@@ -983,6 +983,15 @@
       { topic:'Who Regulates Insurance', icon:'🏥', pos:'support', issueKey:'states_federal_power', issueStance:'support', text:'The former Montana State Auditor says "States are best equipped to deal with the unique factors impacting insurance regulation in their communities, and we need to reaffirm states\' sole authority to regulate the insurance industries within their borders," and made eliminating the Federal Insurance Office his first bill in Congress.', evidence:'Interview, March 2025; the Federal Insurance Office Elimination Act was his first bill in Congress, introduced January 23, 2025.', source:{label:'downing.house.gov', url:'https://downing.house.gov'} },
       { topic:'Peace Through Strength', icon:'🎖', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'An Air Force and Air National Guard veteran who flew two Afghanistan tours with a combat search-and-rescue squadron; says "now more than ever, America is being called upon to deliver peace through strength" and that he will "always put our men and women in uniform first."', evidence:'Statement on the FY2026 National Defense Authorization Act, which authorized about $3.85 billion for the Sentinel ground-based strategic deterrent program supporting Malmstrom Air Force Base.', source:{label:'downing.house.gov', url:'https://downing.house.gov/media/press-releases/downing-applauds-authorization-sentinel-project-funding-ndaa'} },
       { topic:'Federal Spending', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'Wants Congress to pass "single title appropriations bills" rather than "1,000 page omnibus spending bills," and says lawmakers must be careful "every time that we are spending one dollar."', evidence:'In the same interview he cites "uncontrolled debt" as a core concern; his official site frames his work as "delivering on our promise to reduce costs and inefficiencies."', source:{ label:'Explore Big Sky — Q&A with Troy Downing', url:'https://www.explorebigsky.com/qa-with-montanas-state-auditor-u-s-house-candidate-troy-downing/57155' } },
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"FISA Section 702 Surveillance", icon:"🕵️", pos:"oppose", issueKey:"fisa_surveillance", issueStance:"oppose", claim:'campaign',
+        text:"On his official X account: “I oppose reauthorizing FISA Section 702 without warrant requirements for U.S. citizens.” After the House vote he posted that he voted against the reauthorization.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-15.",
+        source:{label:"x.com — social media post, 2026-12-15", url:"https://x.com/RepTroyDowning/status/2132925609747886322"},
+        sources:[
+          { type:"social media post (own X account, @RepTroyDowning)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/RepTroyDowning/status/2132925609747886322", excerpt:"No fear mongering rises to the level of ignoring the constitution. I oppose reauthorizing FISA Section 702 without warrant requirements for U.S. citizens. Protecting Americans should never come at the expense of their constitutional rights—and it doesn’t have to. A warrant must be required before accessing Americans' private communications. The Fourth Amendment is not optional." },
+          { type:"social media post (own X account, @RepTroyDowning)", label:"x.com — social media post, 2026-12-16", date:"2026-12-16", link:"https://x.com/RepTroyDowning/status/2133410226975977736", excerpt:"Tonight, I voted against the reauthorization of FISA Section 702. While this program is critical to our national security, I am unwilling to trample the Fourth Amendment rights of American citizens in the name of security. I remain hopeful we can amend this legislation to require a warrant before accessing Americans’ private communications." },
+        ] },
     ],
     brian_miller_mt: [ // Brian Miller — U.S. House — 2026 Democratic Nominee (Montana 2nd District)
       { topic:'Tariffs on China & Unfair Trade', icon:'🇨🇳', pos:'oppose', issueKey:'tariffs_china', issueStance:'oppose', text:'Says the recent tariffs should be repealed, arguing the approach is not working for Montanans.', source:{label:'NBC Montana', url:'https://nbcmontana.com/news/local/miller-lays-out-healthcare-deficit-and-agriculture-plans-in-interview-on-us-house-race'} },
@@ -1004,6 +1013,14 @@
       { topic:'Public Lands & Local Control', icon:'🏔', pos:'support', issueKey:'lands_local', issueStance:'support', text:'Advocates greater local control over the management of Idaho public lands.', source:{label:'Idaho Capital Sun', url:'https://idahocapitalsun.com/voter-guides/2026-primary-election/'} },
       { topic:'Election Security', icon:'🗳', pos:'support', issueKey:'election_integrity', issueStance:'support', text:'Lists election-security policy among his top priorities for 2026.', source:{label:'Idaho Capital Sun', url:'https://idahocapitalsun.com/voter-guides/2026-primary-election/'} },
       { topic:'Technology & Commerce', icon:'📡', pos:'support', issueKey:'tech_innovation', issueStance:'support', text:'Sits on Energy and Commerce subcommittees overseeing communications, technology, and trade.', source:{label:'Congress.gov', url:'https://www.congress.gov'} },
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"FISA Section 702 Surveillance", icon:"🕵️", pos:"oppose", issueKey:"fisa_surveillance", issueStance:"oppose", claim:'campaign',
+        text:"On his official X account: “the government should obtain a search warrant before accessing an American citizen’s private data.” He joined a press conference on FISA to make that point.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-15.",
+        source:{label:"x.com — social media post, 2026-12-15", url:"https://x.com/RepRussFulcher/status/2133013918465286491"},
+        sources:[
+          { type:"social media post (own X account, @RepRussFulcher)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/RepRussFulcher/status/2133013918465286491", excerpt:"The message on FISA (Foreign Intelligence Surveillance Act) is simple: the government should obtain a search warrant before accessing an American citizen’s private data. I joined the House Freedom Caucus and Senators Rick Scott and Mike Lee today for a press conference on FISA to make that point clear. The Fourth Amendment protects this right, and it must be upheld." },
+        ] },
     ],
     kaylee_peterson: [ // Kaylee Peterson — U.S. House — 2026 Democratic Nominee (Idaho 1st District)
       { topic:'Housing Affordability', icon:'🏠', pos:'support', issueKey:'housing_build', issueStance:'support', text:'Would ban investment firms and hedge funds from buying single-family homes and probe artificial inflation of Idaho housing prices.', source:{label:'Campaign', url:'https://www.kayleeforcongress.com/'} },
@@ -1301,6 +1318,14 @@
       { topic:'Border Security', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', text:'Voted for the Laken Riley Act in 2025, one of the Democrats who crossed over, reflecting a centrist record.', evidence:'Recorded a yes vote on the Laken Riley Act (H.R. 29), Roll Call 6, January 7, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/20256'} },
       { topic:'Cost of Living', icon:'⚖️', pos:'oppose', issueKey:'tax_middle_class', issueStance:'oppose', text:'Opposed the 2025 GOP tax package, arguing it was temporary and bundled with safety-net cuts.', source:{label:'Cook Political Report', url:'https://www.cookpolitical.com/analysis/house/nevada-house/2026-nevada-house-analysis-could-no-tax-tips-tip-scales'} },
       { topic:'Gun Safety', icon:'🛑', pos:'support', issueKey:'gun_safety', issueStance:'support', text:'Backs background checks, an issue sharpened by the 2017 Las Vegas shooting.', source:{label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Susie_Lee'} },
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"ACA Premium Tax Credits", icon:"🧾", pos:"support", issueKey:"aca_subsidies", issueStance:"support", claim:'campaign',
+        text:"On her official X account: “I’m fighting to restore these tax credits so working people can afford the health care they need.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-12.",
+        source:{label:"x.com — social media post, 2026-12-12", url:"https://x.com/RepSusieLee/status/2131948690218889618"},
+        sources:[
+          { type:"social media post (own X account, @RepSusieLee)", label:"x.com — social media post, 2026-12-12", date:"2026-12-12", link:"https://x.com/RepSusieLee/status/2131948690218889618", excerpt:"I’m fighting to restore these tax credits so working people can afford the health care they need." },
+        ] },
     ],
     marty_odonnell: [ // Marty O'Donnell — U.S. House — 2026 Republican Nominee (Nevada 3rd District)
       { topic:'Working Families', icon:'👷', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'Centers an economic message that "one good job should be enough" to support a family.', source:{label:'Campaign', url:'https://martyforcongress.vote/'} },
@@ -2517,6 +2542,14 @@
       // ── Recent action · the 2025 government shutdown (Batch 14, July 2026, verified) ──
       { topic:'The 2025 Government Shutdown', icon:'🏛', pos:'mixed', issueKey:'national_debt', issueStance:'mixed', text:'As Majority Leader, steered the Senate through the record-long fall-2025 government shutdown, holding his conference together on the funding fight and negotiating the deal that reopened the government in November.', source:{label:'The Hill', url:'https://thehill.com/homenews/senate/5599623-schumer-shutdown-progressive-anger/'} },
       { topic:'Permanent Schedule I for Fentanyl Analogues', icon:'💊', pos:'support', issueKey:'immig_fentanyl', issueStance:'support', text:'Argues fentanyl analogues should be permanently classified as Schedule I so traffickers cannot dodge the law by tweaking the chemistry: the change, he says, gives law enforcement “the certainty they need” to keep prosecuting the copycat compounds cartels invent.', source:{label:'Thune Senate Office', url:'https://www.thune.senate.gov/public/index.cfm/2025/3/thune-the-halt-fentanyl-act-will-help-save-lives'} },
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"Farm Bill & Farm Programs", icon:"🌽", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
+        text:"On the Senate floor he backed the farm bill (H.R. 11270): “Congress should be passing a farm bill about every five years. It’s been eight,” and said the Senate would send it to the president before Christmas.",
+        detail:"Campaign claim, not a vote — thune.senate.gov — floor remarks, 2026-12-14.",
+        source:{label:"thune.senate.gov — floor remarks, 2026-12-14", url:"https://www.thune.senate.gov/news/press-releases/thune-farm-bill-delivers-for-americas-farmers-and-ranchers/"},
+        sources:[
+          { type:"floor remarks", label:"thune.senate.gov — floor remarks, 2026-12-14", date:"2026-12-14", link:"https://www.thune.senate.gov/news/press-releases/thune-farm-bill-delivers-for-americas-farmers-and-ranchers/", excerpt:"“Madam President, Congress should be passing a farm bill about every five years. “It’s been eight. “And before the Senate leaves for Christmas, we’re going to get this ... legislation to the president’s desk." },
+        ] },
     ],
     jeffries: [ // Hakeem Jeffries — 🏛 U.S. House Minority Leader (D-NY)
       { topic:'Citizenship Verification & Voter Data', icon:'🗳', pos:'oppose', issueKey:'election_security', issueStance:'oppose', text:'Says "Republicans have adopted voter suppression as an electoral strategy. That\'s what the so-called SAVE Act is all about," and objects to citizenship checks run against state voter rolls: "This version, as I understand it, will actually give [DHS] the power to get" those records "from states across the country," asking "Who\'d want DHS and ICE...to have more data about the American people? It\'s outrageous."', evidence:'Remarks, February 9, 2026.', source:{label:'Fox News', url:'https://www.foxnews.com/politics/jeffries-accuses-republicans-voter-suppression-over-bill-requiring-voter-id-proof-citizenship'} },
@@ -2849,17 +2882,37 @@
       { topic:'Government Waste', icon:'✂️', pos:'support', issueKey:'gov_waste', issueStance:'support', text:'As chairman of Homeland Security and Governmental Affairs, publishes an annual "Festivus" report of what he calls wasteful federal spending and presses to cut budgets.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
       { topic:'Cutting Spending', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'As chairman of Homeland Security and Governmental Affairs, publishes an annual "Festivus" report of what he calls wasteful federal spending and presses to cut budgets.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
       { topic:'Tariffs & Trade Authority', icon:'⚖️', pos:'oppose', issueKey:'tariffs_authority', issueStance:'oppose', text:'Opposed the 2025 tariffs, calling them a tax on American families, and forced Senate votes aimed at reclaiming tariff-setting authority for Congress.', source:{label:'Congress.gov', url:'https://www.congress.gov'} },
-      { topic:'Spending, Debt & H.R.1', icon:'📈', pos:'oppose', issueKey:'national_debt', issueStance:'support', text:'One of the Senate\'s most consistent votes against large spending bills; voted against the One Big Beautiful Bill Act over its debt-ceiling increase and deficit effect.', evidence:'Recorded a Nay vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.', source:{label:'U.S. Senate', url:'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm'} },
+      { topic:'Spending, Debt & H.R.1', icon:'📈', pos:'oppose', issueKey:'national_debt', issueStance:'support', text:'One of the Senate\'s most consistent votes against large spending bills; voted against the One Big Beautiful Bill Act over its debt-ceiling increase and deficit effect.', evidence:'Recorded a Nay vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.', source:{label:'U.S. Senate', url:'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm'},
+        sources:[ // PD-339 (Dec 16, 2026): the original source, then the new post
+          { type:"official roll call vote", label:"U.S. Senate — roll call vote 372, 2025-07-01", date:"2025-07-01", link:"https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm", excerpt:"Recorded a Nay vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025." },
+          { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/SenRandPaul/status/2132966661087216124", excerpt:"Nearly half the deficit exists because Congress won't follow its own rules!" },
+        ] },
       { topic:'Foreign-Policy Restraint', icon:'🕊', pos:'support', issueKey:'restraint', issueStance:'support', text:'A leading noninterventionist who opposes open-ended foreign aid and military commitments and pushes war-powers limits on the executive.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
-      { topic:'Privacy & Surveillance', icon:'🔒', pos:'support', issueKey:'privacy_rights', issueStance:'support', text:'A longtime opponent of warrantless surveillance who has fought reauthorizing federal spying powers without a warrant requirement.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
+      { topic:'Privacy & Surveillance', icon:'🔒', pos:'support', issueKey:'privacy_rights', issueStance:'support', text:'A longtime opponent of warrantless surveillance who has fought reauthorizing federal spying powers without a warrant requirement.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'},
+        sources:[ // PD-339 (Dec 16, 2026): the original source, then the new post
+          { type:"official website", label:"paul.senate.gov", link:"https://www.paul.senate.gov", excerpt:"A longtime opponent of warrantless surveillance who has fought reauthorizing federal spying powers without a warrant requirement." },
+          { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/SenRandPaul/status/2132869039135642046", excerpt:"Now it’s 2026, and Washington is once again demanding reauthorization of FISA Section 702 with no reforms. I will continue to fight a federal government that regards ordinary Americans as suspects rather than free citizens protected by the Constitution." },
+        ] },
       // ── Recent action (Batch 15, July 2026, verified) ──
       { topic:'Oversight of COVID Origins', icon:'🔬', pos:'support', issueKey:'gov_transparency', issueStance:'support', text:'As chairman of the Homeland Security and Governmental Affairs Committee, made investigating the origins of COVID-19 and pandemic-era decision-making a priority, pressing for records and referrals in what supporters call accountability and critics call politicized.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
       // ── State vs. Federal Power (July 2026, verified) ──
-      { topic:'State Rules on Hemp', icon:'🌿', pos:'support', issueKey:'states_federal_power', issueStance:'support', text:'Fought the hemp restriction written into the November 2025 funding bill on the ground that it "overrides the regulatory frameworks of several states," noting Kentucky had already built its own, and said he would introduce a bill letting state hemp laws stand.', evidence:'Senate floor remarks and amendment, November 10, 2025; the amendment was tabled.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
+      { topic:'State Rules on Hemp', icon:'🌿', pos:'support', issueKey:'states_federal_power', issueStance:'support', text:'Fought the hemp restriction written into the November 2025 funding bill on the ground that it "overrides the regulatory frameworks of several states," noting Kentucky had already built its own, and said he would introduce a bill letting state hemp laws stand.', evidence:'Senate floor remarks and amendment, November 10, 2025; the amendment was tabled.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'},
+        sources:[ // PD-339 (Dec 16, 2026): the original source, then the new post
+          { type:"official website", label:"paul.senate.gov", link:"https://www.paul.senate.gov", excerpt:"Senate floor remarks and amendment, November 10, 2025; the amendment was tabled." },
+          { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2026-12-16", date:"2026-12-16", link:"https://x.com/SenRandPaul/status/2133235098971451599", excerpt:"If we pass my Hemp Safety Enforcement Act, we can suspend the federal ban for states that already have rules to regulate hemp sales." },
+        ] },
       { topic:'Foreign Aid to Israel', icon:'🇮🇱', pos:'oppose', issueKey:'israel_support', issueStance:'oppose',
         text:'Argues the U.S. cannot keep funding foreign aid on borrowed money, saying he does not support "funding both sides of the arms race, particularly when we have to borrow the money from China," and told an Israeli audience it "will be harder to defend Israel if we destroy our country in the process."',
         evidence:'His 2011 budget proposed eliminating all international assistance, Israel\'s included; he later said he had no legislative proposal to end it and pointed to voting for Iron Dome funding, so the record is a fiscal objection rather than a security one.',
         source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"FISA Section 702 Surveillance", icon:"🕵️", pos:"oppose", issueKey:"fisa_surveillance", issueStance:"oppose", claim:'campaign',
+        text:"On his official X account he objected that Washington is “demanding reauthorization of FISA Section 702 with no reforms,” and said he will keep fighting surveillance that treats “ordinary Americans as suspects.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-15.",
+        source:{label:"x.com — social media post, 2026-12-15", url:"https://x.com/SenRandPaul/status/2132869039135642046"},
+        sources:[
+          { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/SenRandPaul/status/2132869039135642046", excerpt:"Fifteen years ago I opposed renewing the PATRIOT Act because it subjected Americans to the broadest surveillance powers this country has ever authorized. Now it’s 2026, and Washington is once again demanding reauthorization of FISA Section 702 with no reforms. I will continue to fight a federal government that regards ordinary Americans as suspects rather than free citizens protected by the Constitution." },
+        ] },
     ],
     graham: [ // Lindsey Graham — 🦅 Senate Budget Committee Chair (R-SC)
       { topic:'Defense Hawk', icon:'🦅', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'One of the Senate\'s most vocal defense hawks, pushing robust support for allies and hard lines on Russia, Iran and China.', source:{label:'lgraham.senate.gov', url:'https://www.lgraham.senate.gov'} },
@@ -3482,6 +3535,15 @@
         detail:'Sponsored and supported pro-life and conscience measures as a Utah state senator before his election to Congress.' },
       { topic:'Taxes & Spending', icon:'💰', pos:'support', issueKey:'lower_taxes', issueStance:'support',
         text:'Campaigns on limited government, lower taxes, and reining in federal spending.' },
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"Mental Health & Addiction", icon:"🧠", pos:"support", issueKey:"health_mental", issueStance:"support", claim:'campaign',
+        text:"Introduced the RESPOND Act (H.R. 11417) to keep Medicaid mobile crisis care available: “When someone experiences a mental health or substance abuse crisis, they and their families should know that help is available.”",
+        evidence:"Introduced Dec 14, 2026. Its text is Sec. 107 of the health package in the House amendment to H.R. 2290, which the House agreed to 358-6 that day (Roll no. 356); he voted Yea.",
+        detail:"Campaign claim, not a vote — mikekennedy.house.gov — official press release, 2026-12-14.",
+        source:{label:"mikekennedy.house.gov — official press release, 2026-12-14", url:"https://mikekennedy.house.gov/media/press-releases/utah-rep-mike-kennedy-introduces-bipartisan-bill-strengthen-mobile-crisis"},
+        sources:[
+          { type:"official press release", label:"mikekennedy.house.gov — official press release, 2026-12-14", date:"2026-12-14", link:"https://mikekennedy.house.gov/media/press-releases/utah-rep-mike-kennedy-introduces-bipartisan-bill-strengthen-mobile-crisis", excerpt:"\"When someone experiences a mental health or substance abuse crisis, they and their families should know that help is available,\" ... \"Utah leads the way on providing crisis care to those in need. This legislation will help ensure that these critical resources remain available, support rural communities’ ability to deliver care, and reduce unnecessary strain on our emergency rooms and law enforcement.\"" },
+        ] },
     ],
     bmoore: [
       { topic:'Utah\'s Mail-In Voting System', icon:'📬', pos:'mixed', issueKey:'voting_access', issueStance:'mixed', text:'Defends Utah\'s mail voting while pressing for an ID requirement: "Utah has an exemplary mail-in voting system that undergoes constant revision and auditing," which he says is "administered very well and is vital for our rural communities." He adds that "I believe implementing voter ID is critical to ensuring there are no loopholes allowing non-citizens to vote," and urged the Senate to add safeguards "without limiting the access Utah has worked to provide to our rural communities and other U.S. citizens."', evidence:'Remarks to the Deseret News, February 24, 2026.', source:{label:'Deseret News', url:'https://www.deseret.com/politics/2026/02/24/utah-lawmakers-balance-mail-in-voting-demands/'} },
@@ -9141,6 +9203,14 @@
       { topic:'Infrastructure', icon:'🛣', pos:'support', issueKey:'infrastructure', issueStance:'support', text:'A lead Republican negotiator of the 2021 infrastructure law, Capito focuses on roads, bridges, water systems, and rural broadband for West Virginia.', source:{label:'capito.senate.gov', url:'https://www.capito.senate.gov/news/press-releases'} },
       { topic:'Permitting Reform', icon:'📋', pos:'support', issueKey:'infrastructure', issueStance:'support', text:'Pushes bipartisan permitting reform to speed approvals for energy, transmission, and construction projects, arguing the current process blocks build-out.', source:{label:'Senate Environment & Public Works Committee', url:'https://www.epw.senate.gov/public/'} },
       { topic:'Federal Permitting Timelines', icon:'🏗️', pos:'support', issueKey:'permitting_reform', issueStance:'support', text:'Says critical energy and infrastructure projects have been “trapped in a cycle of redundant reviews, shifting goalposts, endless red tape, and regulatory uncertainty,” and wants enforceable deadlines and limits on serial litigation so a predictable review process replaces it.', source:{label:'Capito Senate Office', url:'https://www.capito.senate.gov/news/press-releases/chairman-capito-delivers-floor-speech-on-need-for-bipartisan-permitting-reform-legislation'} },
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"Farm Bill & Farm Programs", icon:"🌽", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
+        text:"On her official X account: “Passing Farm Bill 2.0 is critical to quality of life in rural America. Our farmers deserve a long-term bill that provides them with the certainty they need to plan and invest.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-15.",
+        source:{label:"x.com — social media post, 2026-12-15", url:"https://x.com/SenCapito/status/2132899988074328451"},
+        sources:[
+          { type:"social media post (own X account, @SenCapito)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/SenCapito/status/2132899988074328451", excerpt:"Passing Farm Bill 2.0 is critical to quality of life in rural America. Our farmers deserve a long-term bill that provides them with the certainty they need to plan and invest. Let’s get this bill passed!" },
+        ] },
     ],
     lankford: [ // James Lankford — 🛂 U.S. Senator (R-OK)
       { topic:'The 2024 Border Deal', icon:'🛂', pos:'mixed', issueKey:'border_security', issueStance:'mixed', text:'Lankford was the lead Republican author of the 2024 bipartisan border bill — tighter asylum limits and an emergency shutdown authority — that collapsed after opposition; he continues to back strict enforcement paired with legislative fixes.', evidence:'Lead GOP negotiator of the February 2024 Senate border/national-security package.', source:{label:'Congress.gov — 2024 border/national-security bill (S.4361)', url:'https://www.congress.gov/bill/118th-congress/senate-bill/4361'} },
@@ -9658,6 +9728,14 @@
       { topic:'Clean Energy', icon:'🌱', pos:'support', issueKey:'enviro_energy', issueStance:'support', text:'From New Mexico, backs clean-energy jobs and the grid alongside the state\'s oil-and-gas economy.', source:{label:'lujan.senate.gov', url:'https://www.lujan.senate.gov/newsroom/press-releases/'} },
       { topic:'Border & Immigration', icon:'🛂', pos:'mixed', issueKey:'immig_balance', issueStance:'mixed', text:'From a border state, supports border security paired with immigration reform and a path to citizenship.', source:{label:'lujan.senate.gov', url:'https://www.lujan.senate.gov/newsroom/press-releases/'} },
       { topic:'Clean Energy for New Mexico', icon:'🌎', pos:'support', issueKey:'climate_action', issueStance:'support', text:'Says that “as the climate crisis intensifies,” practical clean-energy options like community solar matter more than ever, pointing to the historic wildfire and drought New Mexico is already living with.', source:{label:'Sen. Ben Ray Luján — press release', url:'https://www.lujan.senate.gov/newsroom/press-releases/as-congressional-republicans-take-an-axe-to-clean-energy-lujan-reintroduces-commonsense-legislation-to-expand-access-to-solar-energy-for-families-and-businesses/'} },
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"SNAP Food Assistance", icon:"🛒", pos:"support", issueKey:"snap_benefits", issueStance:"support", claim:'campaign',
+        text:"Urged the Senate to pass the farm bill (H.R. 11270), which delays the SNAP state cost share by two years: “Fighting hunger should be one of the easiest votes we take in the United States Senate.”",
+        detail:"Campaign claim, not a vote — lujan.senate.gov — official press release, 2026-12-15.",
+        source:{label:"lujan.senate.gov — official press release, 2026-12-15", url:"https://www.lujan.senate.gov/newsroom/press-releases/as-senate-moves-farm-bill-forward-lujan-calls-for-passage-of-bipartisan-bill-and-repeal-of-republican-snap-cuts/"},
+        sources:[
+          { type:"official press release", label:"lujan.senate.gov — official press release, 2026-12-15", date:"2026-12-15", link:"https://www.lujan.senate.gov/newsroom/press-releases/as-senate-moves-farm-bill-forward-lujan-calls-for-passage-of-bipartisan-bill-and-repeal-of-republican-snap-cuts/", excerpt:"“People are hungry. Those that have served our country, veterans across the United States, they’re still waiting in line at food banks. Families that are working two to three jobs, they’re in lines at food banks,” ... “Fighting hunger should be one of the easiest votes we take in the United States Senate, and we’ll be given that opportunity.”" },
+        ] },
     ],
     torres: [ // Ritchie Torres — 🗽 U.S. Representative (D-NY)
       { topic:'Israel Aid', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'One of the most vocal pro-Israel Democrats, Torres strongly supports U.S. military aid and the alliance and has been an outspoken critic of efforts to condition or cut it.', evidence:'Member of the House Financial Services Committee.', source:{label:'ritchietorres.house.gov', url:'https://ritchietorres.house.gov/media/press-releases'} },
@@ -9769,6 +9847,15 @@
       { topic:'Trade & China', icon:'🇨🇳', pos:'mixed', issueKey:'tariffs_china', issueStance:'mixed', text:'Supports pressuring China on trade while warning that retaliation can hit Montana agriculture — he has personally cultivated market access in Beijing for Montana beef.', source:{label:'daines.senate.gov', url:'https://www.daines.senate.gov/news/press-releases'} },
       { topic:'Spending & Taxes', icon:'🧾', pos:'support', issueKey:'national_debt', issueStance:'support', text:'A fiscal conservative who backs spending restraint, reducing the debt, and making the 2017 tax cuts permanent.', source:{label:'daines.senate.gov', url:'https://www.daines.senate.gov/news/press-releases'} },
       { topic:'Public Lands', icon:'🏞', pos:'support', issueKey:'lands_energy', issueStance:'support', text:'Supports multiple-use of public lands — energy, grazing, timber, and recreation — and opposes large new federal restrictions.', source:{label:'daines.senate.gov', url:'https://www.daines.senate.gov/news/press-releases'} },
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"Protect Public Lands", icon:"🏔", pos:"support", issueKey:"lands_preserve", issueStance:"support", claim:'campaign',
+        text:"Co-led the America the Beautiful Act, which reauthorizes the Legacy Restoration Fund for national park and public land repairs: “It’s been my honor to have fought on behalf of our national parks and public lands throughout my tenure in the Senate.”",
+        evidence:"The Senate passed it Dec 15, 2026 as its amendment to H.R. 6703. His release says it closes out his time in the Senate.",
+        detail:"Campaign claim, not a vote — daines.senate.gov — official press release, 2026-12-15.",
+        source:{label:"daines.senate.gov — official press release, 2026-12-15", url:"https://www.daines.senate.gov/2026/12/15/daines-king-america-the-beautiful-act-passes-u-s-senate/"},
+        sources:[
+          { type:"official press release", label:"daines.senate.gov — official press release, 2026-12-15", date:"2026-12-15", link:"https://www.daines.senate.gov/2026/12/15/daines-king-america-the-beautiful-act-passes-u-s-senate/", excerpt:"“I can’t think of a better way to close out my time in the Senate than with the passage of the America the Beautiful Act. It’s been my honor to have fought on behalf of our national parks and public lands throughout my tenure in the Senate, first with the landmark passage of the 2020 Great American Outdoors Act and now with the reauthorization of the Legacy Restoration Fund.”" },
+        ] },
     ],
     walberg: [ // Tim Walberg — 🎓 House Education & Workforce Chair (R-MI)
       { topic:'Education & the Department', icon:'🏛', pos:'mixed', issueKey:'edu_balance', issueStance:'mixed', text:'Chair of the House Education & the Workforce Committee, Walberg backs returning education decisions to states and parents and supports downsizing the federal Education Department — a goal critics warn about for civil-rights and funding oversight.', evidence:'Chair of the House Committee on Education & the Workforce.', source:{label:'House Education & the Workforce Committee', url:'https://edworkforce.house.gov/'} },
@@ -10298,6 +10385,15 @@
         sources:[
           { type:'press release', label:'Rep. Jackson introduces the U.S.-Israel FUTURES Act, Feb. 12, 2026', date:'2026-02-12', link:'https://jackson.house.gov/news/documentsingle.aspx?DocumentID=2482', excerpt:'\u201cThis legislation secures America\u2019s competitive edge in defense technology and reinforces our alliance with Israel.\u201d', weight:'strong' },
           { type:'recorded vote', label:'House Clerk — Roll Call 278 (2026)', date:'2026-07-22', link:'https://clerk.house.gov/Votes/2026278', excerpt:'Voted yes on passage of H.R. 8800, which passed 216–212 with Section 219 in the bill.', weight:'strong' },
+        ] },
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"Peace Through Strength", icon:"🦅", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
+        text:"On his official X account he backed the FY27 NDAA (H.R. 11244): it “strengthens our warfighters, cuts bureaucratic red tape, and ensures our military remains the most lethal fighting force IN THE WORLD.”",
+        evidence:"He voted Yea on H.R. 11244 under suspension, Dec 16, 2026 (Roll no. 366); it failed 205-216.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-16.",
+        source:{label:"x.com — social media post, 2026-12-16", url:"https://x.com/RepRonnyJackson/status/2133286452498780552"},
+        sources:[
+          { type:"social media post (own X account, @RepRonnyJackson)", label:"x.com — social media post, 2026-12-16", date:"2026-12-16", link:"https://x.com/RepRonnyJackson/status/2133286452498780552", excerpt:"EVERY DAY our adversaries get more BOLD. America CANNOT afford to fall behind!! The FY27 NDAA strengthens our warfighters, cuts bureaucratic red tape, and ensures our military remains the most lethal fighting force IN THE WORLD. We MUST deliver for our servicemembers and protect our national security!" },
         ] },
     ],
     marlin_stutzman: [ // Marlin Stutzman — U.S. Representative (R-IN-03); Section 219 pass (Nov 2026)
@@ -11662,6 +11758,49 @@
     // ── Zero-card focus-list people, hand-built (Dec 2026): Ramaswamy, Jolly, Sununu, Broderick.
     // Each card quotes the person's own campaign page or a public-radio interview transcript, read on 2026-12-11,
     // and is marked claim:'campaign' (a stated position, not a vote). Nothing is inferred from party.
+    eli_crane: [ // Eli Crane — U.S. Representative (AZ-2); PD-339 (Dec 16, 2026), own release or post
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"FISA Section 702 Surveillance", icon:"🕵️", pos:"oppose", issueKey:"fisa_surveillance", issueStance:"oppose", claim:'campaign',
+        text:"On his official X account he opposed a “clean” extension of FISA 702: “Any reauthorization that lets the government search Americans' communications without a warrant violates the Fourth Amendment. Get a warrant.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-15.",
+        source:{label:"x.com — social media post, 2026-12-15", url:"https://x.com/RepEliCrane/status/2132922970985111591"},
+        sources:[
+          { type:"social media post (own X account, @RepEliCrane)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/RepEliCrane/status/2132922970985111591", excerpt:"Today, I joined my @freedomcaucus colleagues to sound the alarm on a \"clean\" extension of FISA 702. Any reauthorization that lets the government search Americans' communications without a warrant violates the Fourth Amendment. Get a warrant." },
+        ] },
+    ],
+    gary_palmer: [ // Gary Palmer — U.S. Representative (AL-6); PD-339 (Dec 16, 2026), own release or post
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"Transparency & Anti-Corruption", icon:"🔍", pos:"support", issueKey:"gov_transparency", issueStance:"support", claim:'campaign',
+        text:"Wrote the SAID Act (H.R. 7934), which makes federal agencies publish large settlement agreements: “we are one step closer to ensuring that legally binding agreements entered into by federal agencies are readily accessible to the public.”",
+        evidence:"H.R. 7934 passed the House by voice vote Nov 18, 2026 and the Senate by unanimous consent Dec 14, 2026; there was no roll call.",
+        detail:"Campaign claim, not a vote — palmer.house.gov — official press release, 2026-12-15.",
+        source:{label:"palmer.house.gov — official press release, 2026-12-15", url:"https://palmer.house.gov/media-center/press-releases/palmers-said-act-passes-senate"},
+        sources:[
+          { type:"official press release", label:"palmer.house.gov — official press release, 2026-12-15", date:"2026-12-15", link:"https://palmer.house.gov/media-center/press-releases/palmers-said-act-passes-senate", excerpt:"\"With the passage of the SAID Act in the Senate, we are one step closer to ensuring that legally binding agreements entered into by federal agencies are readily accessible to the public,\" ... \"This legislation will provide Congress and the American people with an important tool to conduct oversight and hold federal agencies accountable.\"" },
+        ] },
+    ],
+    kat_cammack: [ // Kat Cammack — U.S. Representative (FL-3); PD-339 (Dec 16, 2026), own release or post
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"Congressional Accountability", icon:"🏛️", pos:"support", issueKey:"congress_accountability", issueStance:"support", claim:'campaign',
+        text:"Sponsored H.Res. 1696, which would require criminal background checks and disclosure of foreign ties for House staff: “I am fed up with Congress demanding standards it refuses to apply to itself.”",
+        evidence:"H.Res. 1696 failed Dec 15, 2026, 220-202, short of the two-thirds a suspension vote needs (Roll no. 362); she voted Yea.",
+        detail:"Campaign claim, not a vote — cammack.house.gov — official press release, 2026-12-15.",
+        source:{label:"cammack.house.gov — official press release, 2026-12-15", url:"https://cammack.house.gov/media/press-releases/rep-cammack-calls-out-washingtons-double-standard-following-failed-0"},
+        sources:[
+          { type:"official press release", label:"cammack.house.gov — official press release, 2026-12-15", date:"2026-12-15", link:"https://cammack.house.gov/media/press-releases/rep-cammack-calls-out-washingtons-double-standard-following-failed-0", excerpt:"\"I am fed up with Congress demanding standards it refuses to apply to itself,\" ... \"This resolution asked for criminal background checks and disclosure of foreign ties. No new funding. No new bureaucracy. Just a consistent standard for congressional employees.\"" },
+        ] },
+    ],
+    gregory_murphy: [ // Greg Murphy — U.S. Representative (NC-3); PD-339 (Dec 16, 2026), own release or post
+      // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
+      { topic:"Prior Authorization Reform", icon:"📋", pos:"support", issueKey:"prior_auth_reform", issueStance:"support", claim:'campaign',
+        text:"Co-introduced the Protecting Patients from Automated Denials Act, which sets safeguards on AI in Medicare Advantage prior authorization: “we must protect the physician-in-the-loop … patients are not merely numbers on a spreadsheet.”",
+        evidence:"He voted Yea on the House amendment to H.R. 2290 (Roll no. 356, 358-6, Dec 14, 2026), whose Sec. 222 sets prior authorization rules for Medicare Advantage plans.",
+        detail:"Campaign claim, not a vote — murphy.house.gov — official press release, 2026-07-16.",
+        source:{label:"murphy.house.gov — official press release, 2026-07-16", url:"https://murphy.house.gov/media/press-releases/murphy-co-introduces-bipartisan-legislation-prevent-ai-increasing-prior"},
+        sources:[
+          { type:"official press release", label:"murphy.house.gov — official press release, 2026-07-16", date:"2026-07-16", link:"https://murphy.house.gov/media/press-releases/murphy-co-introduces-bipartisan-legislation-prevent-ai-increasing-prior", excerpt:"\"Artificial intelligence (AI) is revolutionizing healthcare at the speed of light, but we must protect the physician-in-the-loop,\" ... \"This is especially important for prior authorization decisions - patients are not merely numbers on a spreadsheet.\"" },
+        ] },
+    ],
     vivek_ramaswamy: [ // Vivek Ramaswamy — Ohio governor candidate (2026); campaign claims only
       { topic:'Most affordable state', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'His plan says he wants Ohio to be "the most affordable state in America where families get ahead, not fall behind."',
         detail:'Campaign claim, not a vote — Vivek for Ohio — The Plan.', source:{label:'Vivek for Ohio — The Plan', url:'https://vivekforohio.com/the-plan/'} },

@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-core-categories.mjs (from CORE_NATIONAL_ISSUES in issue-map.js)",
-  "count": 249,
+  "count": 251,
   "categoryOf": {
     "aca_subsidies": "healthcare",
     "ai_content_labels": "economy_cost_of_living",
@@ -34,6 +34,7 @@
     "civil_asset_forfeiture": "crime_safety",
     "civil_service_control": "checks_and_balances",
     "climate_action": "climate_energy",
+    "congress_accountability": "checks_and_balances",
     "congress_oversight": "checks_and_balances",
     "congress_pay": "checks_and_balances",
     "contraception_access": "abortion_repro",
@@ -181,6 +182,7 @@
     "police_reform": "crime_safety",
     "postal_service": "spending_debt_waste",
     "power_of_purse": "checks_and_balances",
+    "prior_auth_reform": "healthcare",
     "privacy_rights": "civil_rights_culture",
     "private_prisons": "crime_safety",
     "pro_choice": "abortion_repro",

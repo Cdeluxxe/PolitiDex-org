@@ -18749,6 +18749,19 @@
       "Would bar funds used to block the moving, processing or sale of lawfully grown hemp; the House passed it 213-210.",
     'H.R. 8646|119|religious_liberty':
       "Would bar federal penalties on people who act on a belief that marriage is one man and one woman; the House passed it 213-210.",
+    // PD-339 rep stance batch: scripts/pd339-bills.json, migration 20270101001039.
+    'H.R. 2290|119|health_mental':
+      "Would let states keep covering community mobile crisis teams in Medicaid; the House agreed to it 358-6.",
+    'H.R. 2290|119|prior_auth_reform':
+      "Would set electronic prior authorization and reporting rules for Medicare Advantage plans; the House agreed to it 358-6.",
+    'H.R. 11373|119|retirement_savings':
+      "Would make technical corrections to the SECURE 2.0 retirement savings law; the House passed it 355-9.",
+    'H.R. 11373|119|gov_waste':
+      "Would set up a task force to recover pandemic unemployment fraud money held in banks; the House passed it 355-9.",
+    'H.Res. 1696|119|congress_accountability':
+      "Would require background checks and foreign-ties reports for House staff; it failed 220-202, short of two-thirds.",
+    'H.R. 7934|119|gov_transparency':
+      "Would make agencies post big settlement agreements in a public database; it passed both chambers without a roll call.",
     'S. 4013|119|gun_rights':
       "Would bar states from penalizing or limiting public carry of guns by citizens who may legally own one; in committee, no vote yet.",
     'H.R. 645|119|gun_rights':
