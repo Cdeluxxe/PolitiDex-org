@@ -1874,6 +1874,13 @@
     if (a >= 1e4) return '$' + Math.round(x / 1e3) + 'K';
     return '$' + String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
+  // Cash on hand as shown: missing → "not reported" (never $0); a negative
+  // figure is flagged, not shown as a real balance.
+  function cashText(v) {
+    if (v === null || v === undefined || v === '' || !isFinite(Number(v))) return 'not reported';
+    if (Number(v) < 0) return money(v) + ' (negative in the FEC filing)';
+    return money(v);
+  }
   function fullMoney(v) { return '$' + String(Math.round(n(v))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   // "2026-10-14" or an ISO timestamp → "Oct 14, 2026"; else "".
   function day(v) {
@@ -1920,7 +1927,7 @@
     var out = [];
     var t = fec.totals;
     var totalsLine = { key: 'totals', label: 'Raised / spent / cash on hand', state: 'file', href: httpUrl(S.candidate), meta: filed,
-      text: 'Raised ' + money(t.raised) + ' · Spent ' + money(t.spent) + ' · Cash on hand ' + money(t.cashOnHand) };
+      text: 'Raised ' + money(t.raised) + ' · Spent ' + money(t.spent) + ' · Cash on hand ' + cashText(t.cashOnHand) };
     // Expander: the engine's stored top givers (Schedule A) and spending
     // categories (Schedule B), up to five each, as the record holds them.
     var moreT = [];
@@ -2299,7 +2306,7 @@
     var out = [];
     var t = h.totals;
     out.push(t ? { key: 'totals', label: 'Raised / spent / cash on hand', state: 'hand', href: t.href, meta: handMeta(t.meta),
-      text: 'Raised ' + money(t.raised) + (t.spent != null ? ' · Spent ' + money(t.spent) : '') + (t.cash != null ? ' · Cash on hand ' + money(t.cash) : '') }
+      text: 'Raised ' + money(t.raised) + (t.spent != null ? ' · Spent ' + money(t.spent) : '') + (t.cash != null ? ' · Cash on hand ' + cashText(t.cash) : '') }
       : none('totals', 'Raised / spent / cash on hand'));
     var fr = h.from;
     out.push(fr ? { key: 'from', label: 'From', state: 'hand', href: fr.href, meta: handMeta(fr.meta),
