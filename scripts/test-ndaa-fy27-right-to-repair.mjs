@@ -72,6 +72,10 @@ const section = (t) => console.log(`   ── ${t}`);
 
 const PASS = "ndaa_fy27_right_to_repair_stated_nov2026";
 const KEY = "strong_defense";
+// Dec 15, 2026 (owner-approved): the two House members' cards moved to the
+// existing right_to_repair key. The senators' cards stay on strong_defense.
+const MOVED = new Set(["maggie_goodlander", "pat_harrigan"]);
+const keyOf = (pid) => (MOVED.has(pid) ? "right_to_repair" : KEY);
 const TOPIC = "Military Right to Repair · FY2027 NDAA";
 const REC = JSON.parse(R("db/ndaa-fy27-right-to-repair-stated-2026-11.json"));
 const SET = ["maggie_goodlander", "pat_harrigan", "warren", "sheehy"];
@@ -179,7 +183,14 @@ section("2 · the description matches the House and Senate bills");
   const all = JSON.stringify(seed);
   ok(all.includes('"number":"H.R. 8800"'), "H.R. 8800 is not in the issue seed");
   const m = (function find(o) { if (!o || typeof o !== "object") return null; if (o.number === "H.R. 8800" && Array.isArray(o.issues)) return o; for (const v of Object.values(o)) { const r = find(v); if (r) return r; } return null; })(seed);
-  ok(m && m.issues.some((i) => i.issueKey === KEY && i.isPrimary === true && i.supportMeaning === "yea_supports"), "H.R. 8800 is not mapped to strong_defense as its primary");
+  ok(m && m.issues.some((i) => i.issueKey === KEY && i.isPrimary === false && i.supportMeaning === "yea_supports"), "H.R. 8800 is not mapped to strong_defense (primary flag cleared, Dec 15)");
+  {
+    const mig = R("netlify/database/migrations/20270101001038_vr_hr8800_sec861_right_to_repair.sql");
+    ok(/INSERT INTO vr_measure_issues \(measure_id, issue_key, support_meaning, rationale, source_url\)[\s\S]*?'right_to_repair', 'yea_supports'/.test(mig), "the migration does not map Sec. 861 to right_to_repair");
+    ok(/INSERT INTO vr_measure_provisions[\s\S]*?'right_to_repair', 'yea_supports'/.test(mig), "the migration has no Sec. 861 provision row on right_to_repair");
+    ok(/SET is_primary = false/.test(mig), "the migration does not clear the primary flag");
+    ok(!/\bweight\b\s*,|is_primary\s*,/.test(mig.replace(/^--.*$/gm, "")), "the migration writes a weight or primary column on insert");
+  }
   // The Senate.
   const Sn = REC.senate || {};
   eq(Sn.bill, "S. 4784", "Senate bill");
@@ -203,7 +214,7 @@ section("3 · one sourced right-to-repair card per member, first on the key");
   const core = stanceData(R("politician-stances-core.js")), ext = stanceData(R("politician-stances-ext.js"));
   const src = stanceData(R("politician-stances.js"));
   for (const m of REC.members || []) {
-    const pid = m.pid, list = S[pid] || [], cards = r2r(pid);
+    const pid = m.pid, K = keyOf(pid), list = S[pid] || [], cards = r2r(pid);
     ok(!!win.CMP_DATA[pid], `${pid} is not on the roster`);
     eq(m.side, "support", `${pid}: the record's side`);
     ok(/^https:\/\//.test(m.source || ""), `${pid}: the record has no source`);
@@ -211,12 +222,12 @@ section("3 · one sourced right-to-repair card per member, first on the key");
     eq(JSON.stringify(chunk[pid]), JSON.stringify(src[pid]), `${pid}: the chunk is not regenerated from politician-stances.js`);
     if (!eq(cards.length, 1, `${pid}: right-to-repair cards`)) continue;
     const c = cards[0];
-    eq(c.issueKey, KEY, `${pid}: the card's key`);
+    eq(c.issueKey, K, `${pid}: the card's key`);
     eq(c.issueStance, m.side, `${pid}: the card's issueStance`);
     eq(c.pos, m.side, `${pid}: the card's pos`);
     eq(c.position, m.side, `${pid}: the card's locked-schema position`);
     eq(c.status, "active", `${pid}: the card's status`);
-    eq(list.find((x) => x.issueKey === KEY), c, `${pid}: the card is not first on ${KEY}`);
+    eq(list.find((x) => x.issueKey === K), c, `${pid}: the card is not first on ${KEY}`);
     ok(m.chamber === "house" ? /Section 861/.test(c.text) : /Section 804/.test(c.text) && /Section 861/.test(c.text), `${pid}: the card does not name the section`);
     ok(/FY2027 NDAA/.test(c.text), `${pid}: the card does not name the FY2027 NDAA`);
     ok(/"[^"]{12,}"/.test(c.text), `${pid}: the card has no direct quote`);
@@ -232,8 +243,8 @@ section("3 · one sourced right-to-repair card per member, first on the key");
     ok(!BANNED.test(`${c.topic} ${c.text} ${c.evidence} ${(c.sources || []).map((x) => x.excerpt).join(" ")}`), `${pid}: banned wording`);
     ok(!/Section 219|Israel/.test(`${c.text} ${c.evidence}`), `${pid}: the card leans on Section 219`);
     const pm = win._polPositionMap(pid, win.CMP_DATA[pid]) || {};
-    eq(pm[KEY] && pm[KEY].stance, m.side, `${pid}: the stance map does not publish the stated side`);
-    eq(pm[KEY] && pm[KEY].text, c.text, `${pid}: the stance map does not read the right-to-repair card`);
+    eq(pm[K] && pm[K].stance, m.side, `${pid}: the stance map does not publish the stated side`);
+    eq(pm[K] && pm[K].text, c.text, `${pid}: the stance map does not read the right-to-repair card`);
   }
 }
 
@@ -246,11 +257,12 @@ section("4 · the drawer's stated line and Evidence read the card");
     for (const m of REC.members || []) {
       const c = (W.ISSUE_STANCE_DATA[m.pid] || []).find((x) => x.topic === TOPIC);
       if (!ok(!!c, `${v} · ${m.pid}: no card`)) continue;
-      const h = W.PDXConsistency.gapViewHtml(m.pid, KEY) || "";
+      const K = keyOf(m.pid);
+      const h = W.PDXConsistency.gapViewHtml(m.pid, K) || "";
       const hd = text(header(h));
       ok(hd.includes(SAYS[m.side]), `${v} · ${m.pid}: the drawer header does not print "${SAYS[m.side]}" — ${hd.slice(0, 160)}`);
       ok(hd.includes(`Source: ${c.source.label}`), `${v} · ${m.pid}: the stated line does not cite the card's source`);
-      ok(h.includes(`data-pdx-stance="${KEY}"`) && h.includes(`data-pdx-stance-side="${m.side}"`), `${v} · ${m.pid}: the stance marks are missing`);
+      ok(h.includes(`data-pdx-stance="${K}"`) && h.includes(`data-pdx-stance-side="${m.side}"`), `${v} · ${m.pid}: the stance marks are missing`);
       const ev = evidence(h);
       for (const x of c.sources) {
         // A roll-call page is the formal record's; the drawer's Evidence lists what they said.
@@ -299,22 +311,23 @@ section("6 · a reader against the stated side gets a conflicts line");
   let hits = 0;
   for (const m of REC.members || []) {
     const pid = m.pid;
-    const rel = (MAP[KEY] || []).filter((k) => (MAP[k] || []).includes(KEY));
+    const K = keyOf(pid);
+    const rel = (MAP[K] || []).filter((k) => (MAP[k] || []).includes(K));
     let hit = false;
     for (const A of rel) {
-      win.PDXStanceSides = { list: () => [{ key: KEY, position: OTHER[m.side], priority: "medium" }] };
-      const c = (RI.conflictsFor(pid, win.CMP_DATA[pid], A) || []).find((x) => x.bKey === KEY);
+      win.PDXStanceSides = { list: () => [{ key: K, position: OTHER[m.side], priority: "medium" }] };
+      const c = (RI.conflictsFor(pid, win.CMP_DATA[pid], A) || []).find((x) => x.bKey === K);
       if (!c) continue;
-      eq(RI.conflictText(c), `${lbl(A)} and ${lbl(KEY)}: on ${lbl(KEY)} they ${m.side}; you ${OTHER[m.side]}.`,
+      eq(RI.conflictText(c), `${lbl(A)} and ${lbl(K)}: on ${lbl(K)} they ${m.side}; you ${OTHER[m.side]}.`,
         `${pid} × ${A}: the line does not name both issues, the stated side and the reader's`);
       eq(c.sides[0].how, "stated", `${pid} × ${A}: the conflict is not read from the stated position`);
       const h = CS.gapViewHtml(pid, A) || "";
-      ok(h.includes(`data-pdxri-cf="${KEY}"`), `${pid} × ${A}: the drawer does not print the conflicts line`);
-      win.PDXStanceSides = { list: () => [{ key: KEY, position: m.side, priority: "medium" }] };
+      ok(h.includes(`data-pdxri-cf="${K}"`), `${pid} × ${A}: the drawer does not print the conflicts line`);
+      win.PDXStanceSides = { list: () => [{ key: K, position: m.side, priority: "medium" }] };
       // An agreeing reader gets no conflict from the stated side. A member whose
       // stored voting record on the key runs the other way (Warren) still gets
       // the existing record-based line; that is the record, not this card.
-      const agree = (RI.conflictsFor(pid, win.CMP_DATA[pid], A) || []).filter((x) => x.bKey === KEY);
+      const agree = (RI.conflictsFor(pid, win.CMP_DATA[pid], A) || []).filter((x) => x.bKey === K);
       eq(agree.filter((x) => (x.sides || []).some((s) => s.how === "stated")).length, 0, `${pid} × ${A}: an agreeing reader still gets a stated conflict`);
       ok(agree.every((x) => (x.sides || []).every((s) => s.how === "record")), `${pid} × ${A}: an agreeing reader gets a conflict not read from the voting record`);
       hit = true; hits++;
@@ -393,7 +406,7 @@ section("7 · nothing else moved; declared; one shell version; no migration");
       eq(edNow.sort().join(","), (BASE_LS("netlify/edge-functions") || []).sort().join(","), "an edge function (gate) was added or removed");
     }
     let migs = []; try { migs = readdirSync(join(ROOT, "netlify/database/migrations")); } catch { /* none */ }
-    for (const f of migs) ok(BASE(`netlify/database/migrations/${f}`) != null || f === "20261205000000_seed_exec_actions_wave14.sql" /* the later Trump–Massie pass, gated by test-exec-seed.mjs */, `${f}: a migration this pass added`);
+    for (const f of migs) ok(BASE(`netlify/database/migrations/${f}`) != null || f === "20261205000000_seed_exec_actions_wave14.sql" || f === "20270101001038_vr_hr8800_sec861_right_to_repair.sql" /* the approved Dec 15 right-to-repair move */ /* the later Trump–Massie pass, gated by test-exec-seed.mjs */, `${f}: a migration this pass added`);
   }
   // Warren's card is in the precached core chunk, so the shell moves one version;
   // the precache list and every line of worker code are unchanged.
