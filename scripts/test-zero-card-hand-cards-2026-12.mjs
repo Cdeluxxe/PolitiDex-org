@@ -86,6 +86,8 @@ if (base) {
   // Zero-stance backfill Batch 2 (Dec 17, 2026) adds first cards for these eight House members on purpose.
   const ZSB2 = ["nicholas_begich", "barry_moore", "shomari_figures", "mike_rogers_al", "robert_aderholt", "dale_strong", "terri_sewell", "david_schweikert"];
   for (const k of ZSB2) mine.add(k);
+  // PD-375 (Dec 17, 2026) adds a FISA Section 702 stance card for Rep. Mike Flood on purpose.
+  mine.add("mike_flood");
   const baseKeys = Object.keys(B);
   ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
   ok(Object.keys(S).filter((k) => !(k in B)).every((k) => mine.has(k)), "the only new people are the four named here");
