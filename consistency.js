@@ -16878,6 +16878,9 @@
     if (/^on motion to commit\b/i.test(act)) return { word: 'Commit', group: 'result', known: true };
     if (at === 'passage') return { word: 'Passage', group: 'result', known: true };
     if (at === 'concurrence') return { word: 'Concurrence', group: 'result', known: true };
+    // Cloture is procedural (Dec 17, 2026) and scores like any motion; the label
+    // still names it, since "Cloture" tells a reader more than "Procedural".
+    if (at === 'cloture') return { word: 'Cloture', group: 'result', known: true };
     if (it.isProcedural === true) return { word: 'Procedural', group: 'result', known: true };
     return { word: act, group: 'result', known: false };
   }

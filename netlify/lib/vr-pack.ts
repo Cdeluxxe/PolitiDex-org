@@ -65,7 +65,9 @@ function rollTally(t: unknown): { yea: number; nay: number } | null {
 export const PACK_STORE = "vr-packs";
 const PACK_ITEM_CAP = 80; // plenty for offline; keeps the blob small
 const FETCH_CAP = 2000;
-const PROCEDURAL_TYPES = ["procedural", "motion"];
+// Same list as netlify/functions/voting-record.mts — cloture included (Dec 17, 2026):
+// a vote to end debate is procedural, never a yes/no on the bill.
+const PROCEDURAL_TYPES = ["procedural", "motion", "cloture"];
 
 // A YEA normally advances the measure — that assumption is what every verdict is built
 // on. Three common House/Senate questions INVERT it: a yea on a motion to RECOMMIT or to
@@ -137,6 +139,9 @@ export async function mappingVersion(): Promise<string> {
                -- key and a side, Dec 14, 2026; pc1 skipped rows with no level and
                -- the retired level sum used pw), so every pack built under an old
                -- rule is retired the day this deploys.
+               -- vk-cl1 names the vote-kind rule (cloture is procedural, Dec 17,
+               -- 2026): packs cut while cloture still read as substantive retire.
+               || '#vk-cl1#'
                || '#pc2#' || coalesce((
                  select string_agg(
                           p.measure_id || ':' || coalesce(p.issue_key, '') || ':' ||
