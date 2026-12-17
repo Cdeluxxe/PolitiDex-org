@@ -246,7 +246,7 @@ async function checkOn(alias) {
   const calls = [];
   const res = await handleStart(req("/api/residency-verify", { seat: alias }, UID), {
     verifyUser: async () => ({ uid: UID, isAnonymous: false }),
-    config: () => ({ apiKey: "test-key", workflowId: "test-workflow" }),
+    config: () => ({ apiKey: "test-key", workflowId: "test-workflow", vendorSecret: SECRET }),
     // A member starts the check free, counted toward the 10 a member gets.
     findMembership: async () => ({ status: "active", currentPeriodEnd: null }),
     findMemberStarts: async () => 0,

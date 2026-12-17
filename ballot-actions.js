@@ -415,7 +415,7 @@
         '<label class="pdx-act-ai-lbl" for="pdx-act-story">Your own words (optional)</label>' +
         '<textarea class="pdx-act-textarea pdx-act-ai-story" id="pdx-act-story" maxlength="300" placeholder="One or two sentences on why this matters to you. Personal, local stories help most.">' + esc(c.story || '') + '</textarea>' +
         '<button type="button" class="pdx-act-btn pdx-act-btn--gold pdx-act-ai-go" data-act-ai="draft">✨ Write my draft</button>' +
-        '<p class="pdx-act-ai-note">' + esc(ai.note || '') + ' It uses only bills and votes on file, each with its source. You choose the position. Review and edit before you send.</p>' +
+        '<p class="pdx-act-ai-note">' + esc(ai.note || '') + ' It uses only bills and votes on file, each with its source. You choose the position. Review and edit before you send. The draft is written by an AI model (Claude Haiku 5.5, from Anthropic), so check every line before you use it.</p>' +
       '</div>';
   }
   function factsHtml() {
