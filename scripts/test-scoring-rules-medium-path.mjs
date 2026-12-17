@@ -98,6 +98,17 @@ section("1b. failed suspension attempt then passage: the later passage anchors")
   eq(s.excludedVotes.length, 1, "the suspension attempt is listed as excluded");
 }
 
+section("1b2. a motion to recommit filed as 'passage' is a motion, never the final vote");
+{
+  const mtr = vote(305, "yea", "passage", 9, { action: "On Motion to Recommit" });
+  const mtc = vote(306, "yea", "passage", 9, { action: "On Motion to Commit" });
+  ok(!win._pdxIsDispositionVote(mtr), "On Motion to Recommit is not a disposition vote");
+  ok(!win._pdxIsDispositionVote(mtc), "On Motion to Commit is not a disposition vote");
+  const l = L([vote(305, "nay", "passage", 9), mtr]);
+  near(l.shares[0], 0.5, "the real passage vote anchors with its half"); near(l.shares[1], 0.5, "the motion shares the other half");
+  eq(l.lines[1].part, "other_half", "…as an other-half vote, not 'replaced'");
+}
+
 section("1c. the final vote always owns at least half");
 {
   const s = S([vote(310, "nay", "passage", 10), vote(310, "yea", "motion", 4), vote(310, "yea", "motion", 5), vote(310, "yea", "amendment", 6)]);
@@ -156,11 +167,11 @@ section("2b. what counts as a substantive amendment");
   ok(!sub(Object.assign(vote(415, "yea", "amendment", 1, { subst: true }), { isProcedural: true })), "a procedural vote is never a substantive amendment");
 }
 
-section("1e. per chamber: each chamber gets its own point");
+section("1e. one member, one chamber: a duplicate cell under the other chamber never doubles a bill");
 {
-  const s = S([vote(420, "yea", "passage", 5, { chamber: "house" }), vote(420, "nay", "passage", 9, { chamber: "senate" })]);
-  eq(s.judgedBills, 2, "a House vote and a Senate vote on one bill are two points");
-  near(s.consistent, 1, "House yea 1"); near(s.contradicts, 1, "Senate nay 1 — the Senate vote does not replace the House vote");
+  const s = S([vote(420, "yea", "passage", 5, { chamber: "house" }), vote(420, "yea", "passage", 5, { chamber: "senate" })]);
+  eq(s.judgedBills, 1, "the same final vote filed under both chambers is still one bill for this member");
+  near(s.consistent + s.contradicts, 1, "…worth one point, not two");
 }
 
 section("cloture 0.25 procedural factor preserved (PR #1678)");

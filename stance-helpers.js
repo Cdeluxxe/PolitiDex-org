@@ -611,7 +611,12 @@
     // still count as ordinary (non-disposition) votes on the bill. The other phrases
     // are belt and braces for the same kind of mislabel.
     var _NOT_DISPOSITION_RE =
-      /decision of the chair|point of order|closing portions|motion to table|reconsider|motion to waive|motion to proceed/i;
+      /decision of the chair|point of order|closing portions|motion to table|reconsider|motion to waive|motion to proceed|recommit|motion to commit/i;
+    // recommit / motion to commit (Dec 17, 2026): some seeded roll calls file "On
+    // Motion to Recommit" / "On Motion to Commit" under actionType 'passage'. Under
+    // the medium path the last final vote anchors the bill, so a mislabeled motion
+    // would otherwise read as a final vote that "replaces" the real passage vote.
+    // It is a motion and shares the other half like any motion.
     function _isDispositionVote(item) {
       return !!item && item.kind === 'vote' && !!_DISPOSITION_TYPES[item.actionType] &&
         !item.isProcedural && !item.isAmendment &&
@@ -621,9 +626,12 @@
     // null for anything that must stand alone.
     function _billFoldKey(item) {
       if (!item || item.kind !== 'vote' || !item.measureId) return null;
-      // Per chamber (Dec 17, 2026): each chamber gets its own point on a bill.
-      return 'v|' + item.congress + '|' + (item.parentMeasureId || item.measureId) +
-        (item.chamber ? '|' + String(item.chamber).toLowerCase() : '');
+      // One member sits in one chamber, so a member's bill key is already that
+      // chamber's point (Dec 17, 2026). The chamber is deliberately NOT part of the
+      // key: the seeds carry some cells filed under both chambers for one member on
+      // the same day (a cross-attribution artifact), and splitting on it would
+      // count those bills twice.
+      return 'v|' + item.congress + '|' + (item.parentMeasureId || item.measureId);
     }
     // A president's acts on one bill (congress + bill number). Used only to let a
     // veto replace any other act the president has on file for the same bill.
