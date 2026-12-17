@@ -17,7 +17,7 @@
   "S. 5"
  ],
  "rollCallCount": 9,
- "memberVoteCount": 435,
+ "memberVoteCount": 429,
  "scanCoverage": "This is a targeted pass, not a sweep: the three measures were named, and for each one the FULL legislative history was read from the chamber records rather than the roll calls being searched for. For S. 5 that is Senate rolls 119/1/1 through 119/1/7 (the complete floor consideration: two cloture motions, a motion to proceed, three amendment rolls and passage) plus the House's roll 119/1/23, and H.R. 29's roll 119/1/6. For H.R. 4405 the BILLSTATUS action list was read end to end and confirms exactly one recorded vote in either chamber — house 119/1/289 — with the Senate disposing of it 'without amendment by Unanimous Consent' on 2025-11-19, so the absence of a Senate roll is a fact about the record and not a gap in this seed. For S. 1071 the enacted identity was established from the BILLSTATUS action list and the enrolled text before any roll was fetched, which is what ruled out S. 2296 and H.R. 3838; its House rolls 319 and 320 and Senate rolls 646, 647 and 648 are the complete set. Every roll in each of those histories is either in this seed, already in the record, or in declinedRollCalls with a reason.",
  "enactedLawFinding": "All three measures are enacted law, which is the point of the pass: P.L. 119-1 (S. 5, Laken Riley Act, 2025-01-29), P.L. 119-38 (H.R. 4405, Epstein Files Transparency Act, 2025-11-19) and P.L. 119-60 (S. 1071, National Defense Authorization Act for Fiscal Year 2026, 2025-12-18). Two of the three had to be identified rather than looked up. The Laken Riley Act is S. 5 and not the House's H.R. 29, which passed the House and died there — the record filed both S. 5 rolls under H.R. 29 until migration 20260804000000 corrected it. The FY2026 NDAA is S. 1071 and not S. 2296 or H.R. 3838; S. 1071 was a VA-disinterment bill whose text the House struck and replaced, and the Clerk's vote description still shows the original title. Both traps are recorded in declinedFacets and declinedRollCalls so neither can be re-entered by a later pass.",
  "marginCaveats": [
@@ -2143,13 +2143,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "M000312",
-     "politicianId": "jim_mcgovern",
-     "party": "D",
-     "position": "nay",
-     "isParty": "with_party"
-    },
-    {
      "bioguideId": "B001317",
      "politicianId": "josh_brecheen",
      "party": "R",
@@ -2304,13 +2297,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "G000598",
-     "politicianId": "robert_garcia",
-     "party": "D",
-     "position": "nay",
-     "isParty": "with_party"
-    },
-    {
      "bioguideId": "M001230",
      "politicianId": "ryan_mackenzie",
      "party": "R",
@@ -2329,13 +2315,6 @@
      "politicianId": "scott_perry",
      "party": "R",
      "position": "yea",
-     "isParty": "with_party"
-    },
-    {
-     "bioguideId": "M001196",
-     "politicianId": "seth_moulton",
-     "party": "D",
-     "position": "nay",
      "isParty": "with_party"
     },
     {
@@ -3085,13 +3064,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "M000312",
-     "politicianId": "jim_mcgovern",
-     "party": "D",
-     "position": "nay",
-     "isParty": "against_party"
-    },
-    {
      "bioguideId": "B001317",
      "politicianId": "josh_brecheen",
      "party": "R",
@@ -3246,13 +3218,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "G000598",
-     "politicianId": "robert_garcia",
-     "party": "D",
-     "position": "nay",
-     "isParty": "against_party"
-    },
-    {
      "bioguideId": "M001230",
      "politicianId": "ryan_mackenzie",
      "party": "R",
@@ -3270,13 +3235,6 @@
      "bioguideId": "P000605",
      "politicianId": "scott_perry",
      "party": "R",
-     "position": "yea",
-     "isParty": "with_party"
-    },
-    {
-     "bioguideId": "M001196",
-     "politicianId": "seth_moulton",
-     "party": "D",
      "position": "yea",
      "isParty": "with_party"
     },

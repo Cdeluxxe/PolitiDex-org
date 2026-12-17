@@ -7,7 +7,7 @@
   118
  ],
  "rollCallCount": 29,
- "memberVoteCount": 1279,
+ "memberVoteCount": 1258,
  "declinedRollCalls": [
   {
    "number": "H.R. 8034",
@@ -187,13 +187,6 @@
      "politicianId": "kaine",
      "party": "D",
      "position": "yea",
-     "isParty": "with_party"
-    },
-    {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
-     "position": "nay",
      "isParty": "with_party"
     },
     {
@@ -873,13 +866,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
-     "position": "nay",
-     "isParty": "with_party"
-    },
-    {
      "bioguideId": "L000575",
      "politicianId": "lankford",
      "party": "R",
@@ -1487,13 +1473,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "M001213",
-     "politicianId": "bmoore",
-     "party": "R",
-     "position": "yea",
-     "isParty": "with_party"
-    },
-    {
      "bioguideId": "B000825",
      "politicianId": "boebert",
      "party": "R",
@@ -1611,13 +1590,6 @@
      "party": "R",
      "position": "yea",
      "isParty": "with_party"
-    },
-    {
-     "bioguideId": "M000312",
-     "politicianId": "jim_mcgovern",
-     "party": "D",
-     "position": "nay",
-     "isParty": "against_party"
     },
     {
      "bioguideId": "G000583",
@@ -1742,13 +1714,6 @@
      "bioguideId": "P000605",
      "politicianId": "scott_perry",
      "party": "R",
-     "position": "yea",
-     "isParty": "with_party"
-    },
-    {
-     "bioguideId": "M001196",
-     "politicianId": "seth_moulton",
-     "party": "D",
      "position": "yea",
      "isParty": "with_party"
     },
@@ -2651,13 +2616,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
-     "position": "yea",
-     "isParty": "with_party"
-    },
-    {
      "bioguideId": "L000575",
      "politicianId": "lankford",
      "party": "R",
@@ -3124,13 +3082,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "M001213",
-     "politicianId": "bmoore",
-     "party": "R",
-     "position": "nay",
-     "isParty": "with_party"
-    },
-    {
      "bioguideId": "B000825",
      "politicianId": "boebert",
      "party": "R",
@@ -3247,13 +3198,6 @@
      "politicianId": "jim_jordan",
      "party": "R",
      "position": "nay",
-     "isParty": "with_party"
-    },
-    {
-     "bioguideId": "M000312",
-     "politicianId": "jim_mcgovern",
-     "party": "D",
-     "position": "yea",
      "isParty": "with_party"
     },
     {
@@ -3380,13 +3324,6 @@
      "politicianId": "scott_perry",
      "party": "R",
      "position": "nay",
-     "isParty": "with_party"
-    },
-    {
-     "bioguideId": "M001196",
-     "politicianId": "seth_moulton",
-     "party": "D",
-     "position": "yea",
      "isParty": "with_party"
     },
     {
@@ -3536,13 +3473,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "M001213",
-     "politicianId": "bmoore",
-     "party": "R",
-     "position": "nay",
-     "isParty": "against_party"
-    },
-    {
      "bioguideId": "B000825",
      "politicianId": "boebert",
      "party": "R",
@@ -3660,13 +3590,6 @@
      "party": "R",
      "position": "nay",
      "isParty": "against_party"
-    },
-    {
-     "bioguideId": "M000312",
-     "politicianId": "jim_mcgovern",
-     "party": "D",
-     "position": "yea",
-     "isParty": "with_party"
     },
     {
      "bioguideId": "G000583",
@@ -3800,13 +3723,6 @@
      "party": "R",
      "position": "nay",
      "isParty": "against_party"
-    },
-    {
-     "bioguideId": "M001196",
-     "politicianId": "seth_moulton",
-     "party": "D",
-     "position": "yea",
-     "isParty": "with_party"
     },
     {
      "bioguideId": "S001208",
@@ -4021,13 +3937,6 @@
      "politicianId": "kaine",
      "party": "D",
      "position": "yea",
-     "isParty": "with_party"
-    },
-    {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
-     "position": "nay",
      "isParty": "with_party"
     },
     {
@@ -4985,13 +4894,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
-     "position": "nay",
-     "isParty": "with_party"
-    },
-    {
      "bioguideId": "L000575",
      "politicianId": "lankford",
      "party": "R",
@@ -5675,13 +5577,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
-     "position": "nay",
-     "isParty": "with_party"
-    },
-    {
      "bioguideId": "L000575",
      "politicianId": "lankford",
      "party": "R",
@@ -6361,13 +6256,6 @@
      "bioguideId": "K000384",
      "politicianId": "kaine",
      "party": "D",
-     "position": "yea",
-     "isParty": "with_party"
-    },
-    {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
      "position": "yea",
      "isParty": "with_party"
     },
@@ -7125,13 +7013,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
-     "position": "nay",
-     "isParty": "with_party"
-    },
-    {
      "bioguideId": "L000575",
      "politicianId": "lankford",
      "party": "R",
@@ -7406,13 +7287,6 @@
      "bioguideId": "K000384",
      "politicianId": "kaine",
      "party": "D",
-     "position": "yea",
-     "isParty": "with_party"
-    },
-    {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
      "position": "yea",
      "isParty": "with_party"
     },
@@ -8638,13 +8512,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
-     "position": "yea",
-     "isParty": "with_party"
-    },
-    {
      "bioguideId": "L000575",
      "politicianId": "lankford",
      "party": "R",
@@ -9405,13 +9272,6 @@
      "isParty": "with_party"
     },
     {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
-     "position": "yea",
-     "isParty": "with_party"
-    },
-    {
      "bioguideId": "L000575",
      "politicianId": "lankford",
      "party": "R",
@@ -10147,13 +10007,6 @@
      "bioguideId": "K000384",
      "politicianId": "kaine",
      "party": "D",
-     "position": "yea",
-     "isParty": "with_party"
-    },
-    {
-     "bioguideId": "K000393",
-     "politicianId": "kennedy_john",
-     "party": "R",
      "position": "yea",
      "isParty": "with_party"
     },
