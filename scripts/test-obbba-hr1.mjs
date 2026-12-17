@@ -186,7 +186,7 @@ section("2 · the new rows");
   const sorts = [...BODY.matchAll(/VALUES \(m_id, '[^']+', '(?:[^']|'')*', '[a-z_]+', 'yea_\w+', '[^']+', (\d+)\);/g)].map((m) => +m[1]);
   eq(sorts.length, Object.keys(NEW).length, "eleven provision rows are inserted");
   ok(sorts.every((n) => n >= 120), "the new provisions take unused sort orders, so no existing row is renumbered");
-  eq(D.m.length, ALL_KEYS.length, "the bill page lists all thirty topics");
+  eq(D.m.length, MIGRATED_KEYS.length, "the bill page lists all of H.R. 1's topics (thirty-one, plus health_rural)");
   ok(D.rs === CG, "the bill page links its Congress.gov record");
 }
 
@@ -302,11 +302,11 @@ function bootEye(rows, inline) {
 const ROWS = (() => { const w = {}; vm.runInNewContext(R("bill-search-index.js"), { window: w }); return w.PDX_BILL_SEARCH; })();
 const ROW = ROWS.find((r) => r[0] === "119" && r[1] === NUM);
 ok(ROW && /One Big Beautiful Bill Act/.test(ROW[2]), "H.R. 1 is in the eye's bill index under its title");
-eq(ROW && JSON.stringify([...ROW[5]].sort()), JSON.stringify([...ALL_KEYS].sort()), "the index row carries all thirty topics");
+eq(ROW && JSON.stringify([...ROW[5]].sort()), JSON.stringify([...MIGRATED_KEYS].sort()), "the index row carries all thirty topics");
 const INLINE = (() => { const w = {}; vm.runInNewContext(R("bills-index.js"), { window: w }); return w.PDX_BILLS_INDEX; })();
 const CARD = INLINE.find((b) => b.number === NUM && b.congress === 119);
 ok(CARD && /\bobbb\b/.test(CARD.keywords) && /\bobbba\b/.test(CARD.keywords), "the curated index carries the OBBB and OBBBA shorthand");
-eq(CARD && JSON.stringify([...CARD.issueKeys].sort()), JSON.stringify([...ALL_KEYS].sort()), "the curated card carries all thirty topics");
+eq(CARD && JSON.stringify([...CARD.issueKeys].sort()), JSON.stringify([...MIGRATED_KEYS].sort()), "the curated card carries all thirty topics");
 eq(CARD && CARD.primaryIssue, "lower_taxes", "the curated card's label is unchanged");
 const hrefs = (html) => [...String(html).matchAll(/<a role="option" class="pdx-eye-item pdx-eye-item--bill"[^>]*href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
 const PAGE = `/b/119/${encodeURIComponent(NUM)}`;
@@ -331,7 +331,7 @@ for (const [label, search, qs] of QUERIES) {
     ok(got.includes(PAGE), `${label}: "${q}" finds ${NUM}`);
     console.log(`      ${label}: "${q}" → ${NUM} at row ${got.indexOf(PAGE) + 1} of ${got.length}`);
     const a = String(html).split('<a role="option"').find((x) => x.includes(`href="${PAGE}"`)) || "";
-    ok(/\+\d+ of 31 topics/.test(a), `${label}: "${q}" — the result counts the bill's thirty topics`);
+    ok(/\+\d+ of 32 topics/.test(a), `${label}: "${q}" — the result counts the bill's thirty topics`);
   }
 }
 

@@ -4874,6 +4874,29 @@
       if (!item || (limit && picks.length >= limit)) return;
       if (pushed.indexOf(item) >= 0) return;
       pushed.push(item);
+      // BOTH SIDES EACH COUNT: a bill filed both ways on this issue is judged on
+      // each side by the summary (stance-helpers.js), so the dossier lists it once
+      // per side, each row with that side's verdict. One row would leave the count
+      // on the face one ahead of the list under it.
+      var sides = null;
+      try {
+        if (typeof window._pdxBothSideReads === 'function' && typeof window._pdxIssueMapping === 'function') {
+          sides = window._pdxBothSideReads(item, window._pdxIssueMapping(item, issueKey));
+        }
+      } catch (e) { sides = null; }
+      if (sides && sides.length > 1) {
+        sides.forEach(function (sr) {
+          var v = 'limited';
+          try {
+            if (stance && typeof window._stanceVoteVerdict === 'function') {
+              var sv = window._stanceVoteVerdict(stance, sr.eff);
+              if (sv === 'consistent' || sv === 'contradicts' || sv === 'mixed') v = sv;
+            }
+          } catch (e) {}
+          picks.push({ item: item, verdict: v });
+        });
+        return;
+      }
       picks.push({ item: item, verdict: verdict || _orItemVerdict(item, issueKey, stance) });
     };
     push(rec.topContradiction, 'contradicts');
