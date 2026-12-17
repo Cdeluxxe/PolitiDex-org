@@ -197,6 +197,10 @@ export const NAME_ONLY_ALIASES: Record<string, Record<string, string>> = {
     "house:tanner(14)": "josh_tanner_id",   // Josh Tanner, House LD 14
     "house:haws": "henderson_haws_id",      // Annie Henderson Haws, House LD 16
   },
+  CO: {
+    "house:garcia": "garcia_co",            // Lorena García, House HD 35 (Lori Garcia Sander is printed "Garcia Sander")
+    "senate:president": "james_coleman",    // James Coleman, President of the Senate, SD 33
+  },
 };
 
 export function rollsFromBill(bill: any, st: string, map: PersonMap, rawRefFor: (uuid: string) => string | null = () => null): ParseResult {
