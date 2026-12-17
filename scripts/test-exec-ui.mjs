@@ -211,8 +211,9 @@ has(HTML, "In force", "the in-force standing did not surface in the rendering");
 // The accountability stances pass (Nov 2026) put the bucket back on the real
 // record: three stated positions on new keys with no action on file yet. So
 // decision 5 is asserted on the real render again.
-eq(SUM.issues.noActionFound, ACCOUNTABILITY_KEYS.length,
-  "the all-time no-action-found bucket is not exactly the accountability pass's three keys");
+// Wave 15 (H.R. 185 veto) covers epstein_files_transparency, leaving 2 of the 3 accountability keys uncovered.
+eq(SUM.issues.noActionFound, ACCOUNTABILITY_KEYS.length - 1,
+  "the all-time no-action-found bucket is not exactly the remaining two accountability pass keys");
 ok(/coverage, not a finding/.test(HTML),
   "the real render has a no-action-found bucket but does not say it is coverage");
 ok(!/declined to act/.test(HTML.split("not that the figure declined to act").join("")),

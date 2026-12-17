@@ -606,9 +606,11 @@ has(sec, "No stated position yet",
   // The accountability stances pass (Nov 2026) filed three stated positions on
   // new keys with no executive action behind them yet, so the discovered control
   // is live again — on exactly those keys, and asserted on below.
-  eq(controls.slice().sort().join(", "), ACCOUNTABILITY_KEYS.slice().sort().join(", "),
+  // Wave 15 (H.R. 185 veto) covers epstein_files_transparency, leaving the other two accountability keys uncovered.
+  const expectedControls = ACCOUNTABILITY_KEYS.filter((k) => k !== "epstein_files_transparency");
+  eq(controls.slice().sort().join(", "), expectedControls.slice().sort().join(", "),
     `a stated position has no executive action on file across any term (${controls.join(", ")}) —` +
-    `\n    only the accountability pass's three keys may be such a control`);
+    `\n    only the remaining two accountability pass keys may be such a control`);
   for (const k of controls) {
     eq(!!CS.officialRecord(PID, k).pending, false,
       `${k} is 'pending' on a president with no executive action on file: a wait on a roll call that will never arrive`);
