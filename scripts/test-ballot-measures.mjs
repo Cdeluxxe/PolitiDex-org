@@ -144,6 +144,60 @@ for (const [slug, P] of Object.entries(PAGES)) {
   ok(/Utahns Protecting Our Constitution/.test(against), "ut-amendment-b: against side names the opposing committee");
 }
 
+// ── Florida Amendment 3 (2026) ───────────────────────────────────────────────
+// Same record-page rules as the Utah pages, plus the official result.
+{
+  const slug = "fl-amendment-3", file = "ballot-fl-amendment-3.html";
+  ok(existsSync(join(ROOT, file)), `${file} exists`);
+  const html = existsSync(join(ROOT, file)) ? read(file) : "";
+  const body = html.slice(html.indexOf("<body"));
+  const txt = visible(body);
+  const q = visible(block(html, "question"));
+  for (const t of [
+    "INCREASED HOMESTEAD EXEMPTION; LOWER CAP ON INCREASES IN NON-HOMESTEAD PROPERTY ASSESSMENTS.",
+    "This amendment increases the homestead exemption, for all non-school taxes, to $150,000 in 2027 and $250,000 in 2028, and adjusts for inflation thereafter.",
+    "Persons who are not Florida residents on December 31, 2026, will receive the existing homestead exemption upon qualifying for a homestead exemption, with the increased homestead exemption beginning with the fifth year of exemption, to the extent permitted by the U.S. Constitution.",
+    "This amendment reduces the annual cap on assessment increases for non-homestead properties from 10% to 5%.",
+    "notwithstanding Article VII, Section 9(a) of the Florida Constitution, which allows counties and municipalities to levy property taxes for their respective purposes.",
+    "This amendment takes effect January 1, 2027.",
+  ]) ok(q.includes(t), `${slug}: the official ballot language includes "${t.slice(0, 50)}"`);
+  const yes = visible(block(html, "yes")), no = visible(block(html, "no"));
+  for (const re of [/A Yes vote/, /\$150,000/, /\$250,000/, /fifth year/, /10% to 5%/, /January 1, 2027/]) ok(re.test(yes), `${slug}: the Yes line says ${re}`);
+  for (const re of [/A No vote/, /existing homestead exemptions stay/, /stays at 10%/]) ok(re.test(no), `${slug}: the No line says ${re}`);
+  ok(/60%/.test(txt), `${slug}: states the 60% passage threshold`);
+  const res = visible(block(html, "result"));
+  for (const re of [/Approved/, /4,922,977/, /61\.98%/, /3,020,085/, /38\.02%/, /60%/, /January 1, 2027/]) ok(re.test(res), `${slug}: the result records ${re}`);
+  const tc = block(html, "text-change");
+  ok(/<del>ten percent \(10%\)<\/del>/.test(tc), `${slug}: the struck 10% cap is the enrolled text`);
+  ok(/Beginning January 1, 2027, five percent \(5%\)\./.test(visible(tc)), `${slug}: the inserted 5% cap is the enrolled text`);
+  const sp = visible(block(html, "sponsors"));
+  ok(/Overdorf/.test(sp) && /CS\/SJR 2-F/.test(sp), `${slug}: sponsors name Overdorf and the Senate companion`);
+  ok(/75–26/.test(visible(block(html, "house-vote"))), `${slug}: the House vote is recorded as 75–26`);
+  ok(/30–9/.test(visible(block(html, "senate-vote"))), `${slug}: the Senate vote is recorded as 30–9`);
+  ok(/CS\/HJR 1-F/.test(txt), `${slug}: names the originating joint resolution CS/HJR 1-F`);
+  ok(/<a href="\/i\/prop_tax">Property Tax Relief<\/a>/.test(html), `${slug}: links the Property Tax Relief topic`);
+  ok(!/\b(weight|weightLevel|isPrimary)\b|"primary"/.test(html), `${slug}: no weights`);
+  ok(/What each side says/.test(txt), `${slug}: has the "What each side says" block`);
+  ok(/<h3 class="pdxbm-h3">For<\/h3>/.test(block(html, "for")), `${slug}: has a side labelled For`);
+  ok(/<h3 class="pdxbm-h3">Against<\/h3>/.test(block(html, "against")), `${slug}: has a side labelled Against`);
+  ok(/Background/.test(txt), `${slug}: has a background section`);
+  ok(/flsenate\.gov\//.test(body) && /floridados\.gov\//.test(body) && /floridaelectionwatch\.gov\/Amendments/.test(body), `${slug}: links the Florida Legislature and the Division of Elections`);
+  ok(/<link rel="canonical" href="https:\/\/politidex\.fyi\/ballot\/fl-amendment-3"/.test(html), `${slug}: canonical is its own address`);
+  ok(!/<(form|textarea|input|select|button)\b/i.test(body), `${slug}: no form control of any kind`);
+  ok(!/<script\b/i.test(html), `${slug}: no script — no composer, no poll, no residency gate`);
+  for (const f of ["district-composer.js", "district-poll.js", "district-voice.js", "voice-room.js", "voter-hub-location.js"]) {
+    ok(!html.includes(f), `${slug}: does not load ${f}`);
+  }
+  for (const re of EQUITY) ok(!re.test(html), `${slug}: no equity/membership language (${re})`);
+  for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    const u = m[1];
+    ok(/^(https?:)?\/\//.test(u) || u.startsWith("/") || u.startsWith("#"), `${slug}: "${u}" is root-absolute`);
+  }
+  const hall = block(html, "hallway");
+  ok(/<a class="pdxhv-door" href="\/voice">Discuss in your district room\.<\/a>/.test(hall), `${slug}: the District Voice hallway line is present`);
+  ok((txt.match(/Discuss in your district room/g) || []).length === 1, `${slug}: the hallway line appears once`);
+}
+
 // ── 5. The addresses ─────────────────────────────────────────────────────────
 const toml = read("netlify.toml");
 const RULES = [...toml.matchAll(/^\[\[redirects\]\]\s*\n((?:^[ \t]{2}\S.*\n)+)/gm)].map((m) => {
@@ -158,7 +212,7 @@ const resolve = (path) => {
   }
   return null;
 };
-for (const [slug, P] of Object.entries(PAGES)) {
+for (const [slug, P] of [...Object.entries(PAGES), ["fl-amendment-3", { file: "ballot-fl-amendment-3.html" }]]) {
   for (const addr of [`/ballot/${slug}`, `/ballot/${slug}/`, `/ballot/${slug}.html`]) {
     const hit = resolve(addr);
     ok(hit && hit.to === `/${P.file}` && String(hit.status) === "200", `rewrite: ${addr} → /${P.file} at 200 (got ${hit ? hit.to + " " + hit.status : "none"})`);
@@ -169,7 +223,7 @@ for (const addr of ["/ballot", "/ballot/"]) ok(resolve(addr)?.to === "/ballot.ht
 for (const addr of ["/ballot/senate", "/ballot/ut-amendment-c"]) ok(!resolve(addr), `rewrite: ${addr} matches no rule`);
 
 const sw = read("sw.js");
-for (const f of ["/ballot-ut-amendment-a.html", "/ballot-ut-amendment-b.html", "/ballot-measure.css"]) {
+for (const f of ["/ballot-ut-amendment-a.html", "/ballot-ut-amendment-b.html", "/ballot-fl-amendment-3.html", "/ballot-measure.css"]) {
   ok(!sw.includes(`  '${f}',`), `sw: ${f} is runtime-cached, not on the v622 gateway-only precache`);
 }
 const ver = (sw.match(/const CACHE_VERSION = 'v(\d+)';/) || [])[1];
@@ -178,7 +232,7 @@ const reSrc = (sw.match(/const BALLOT_MEASURE_NAV_RE = (\/[^;]*\/);/) || [])[1];
 ok(!!reSrc, "sw: BALLOT_MEASURE_NAV_RE is declared");
 if (reSrc) {
   const rx = new RegExp(reSrc.slice(1, reSrc.lastIndexOf("/")));
-  for (const slug of Object.keys(PAGES)) {
+  for (const slug of [...Object.keys(PAGES), "fl-amendment-3"]) {
     for (const p of [`/ballot/${slug}`, `/ballot/${slug}/`, `/ballot/${slug}.html`]) ok(rx.test(p), `sw: nav regex matches ${p}`);
   }
   for (const p of ["/ballot", "/ballot/", "/ballot/senate", "/ballot/ut-amendment-a/x"]) ok(!rx.test(p), `sw: nav regex does not match ${p}`);
@@ -188,12 +242,15 @@ if (reSrc) {
     ok(!brx.test("/ballot/ut-amendment-a"), "sw: the desk's BALLOT_NAV_RE does not claim a ballot-question page");
   }
 }
+ok(/'fl-amendment-3': '\/ballot-fl-amendment-3\.html'/.test(sw), "sw: the Florida ballot-question path falls back offline to its own document");
 ok(/'ut-amendment-a': '\/ballot-ut-amendment-a\.html'/.test(sw) && /'ut-amendment-b': '\/ballot-ut-amendment-b\.html'/.test(sw),
   "sw: each ballot-question path falls back offline to its own document");
 
 ok(/<loc>https:\/\/politidex\.fyi\/ballot\/ut-amendment-a<\/loc>/.test(read("sitemap.xml")) &&
    /<loc>https:\/\/politidex\.fyi\/ballot\/ut-amendment-b<\/loc>/.test(read("sitemap.xml")),
   "sitemap: both ballot-question pages are listed");
+ok(/<loc>https:\/\/politidex\.fyi\/ballot\/fl-amendment-3<\/loc>/.test(read("sitemap.xml")),
+  "sitemap: the Florida ballot-question page is listed");
 
 // ── Report ──────────────────────────────────────────────────────────────────
 if (failures.length) {

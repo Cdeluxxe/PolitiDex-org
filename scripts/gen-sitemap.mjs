@@ -682,6 +682,8 @@ const urls = [
   // spelling each.
   "/ballot/ut-amendment-a",
   "/ballot/ut-amendment-b",
+  // The Florida 2026 statewide ballot question, on the same terms.
+  "/ballot/fl-amendment-3",
   // ── THE COMMITTEE PAGES ───────────────────────────────────────────────────
   // One /committee/<code> per committee and subcommittee in
   // db/person-committees.json that has at least one member with a PolitiDex

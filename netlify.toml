@@ -691,6 +691,7 @@
 
 # ─────────────────────────────────────────────────────────────────────────────
 # UTAH 2026 STATEWIDE BALLOT QUESTIONS: /ballot/ut-amendment-a, /ballot/ut-amendment-b
+# FLORIDA 2026 STATEWIDE BALLOT QUESTION: /ballot/fl-amendment-3
 # ─────────────────────────────────────────────────────────────────────────────
 # Two record pages, one per question on the November 3, 2026 Utah ballot. Each
 # states the official question, what a Yes and a No do, the text change, the
@@ -935,6 +936,18 @@
 [[redirects]]
   from = "/ballot/ut-amendment-b.html"
   to = "/ballot-ut-amendment-b.html"
+  status = 200
+[[redirects]]
+  from = "/ballot/fl-amendment-3"
+  to = "/ballot-fl-amendment-3.html"
+  status = 200
+[[redirects]]
+  from = "/ballot/fl-amendment-3/"
+  to = "/ballot-fl-amendment-3.html"
+  status = 200
+[[redirects]]
+  from = "/ballot/fl-amendment-3.html"
+  to = "/ballot-fl-amendment-3.html"
   status = 200
 
 # ─────────────────────────────────────────────────────────────────────────────

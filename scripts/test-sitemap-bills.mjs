@@ -265,7 +265,7 @@ for (const priv of ["/ballot", "/me"])
 // THE UTAH 2026 STATEWIDE BALLOT QUESTIONS. Two public record pages, one
 // document each, named here the way the rooms are named: adding one means
 // naming it. /ballot itself stays unadvertised above — these are not the desk.
-const BALLOT_QUESTIONS = [ORIGIN + "/ballot/ut-amendment-a", ORIGIN + "/ballot/ut-amendment-b"];
+const BALLOT_QUESTIONS = [ORIGIN + "/ballot/ut-amendment-a", ORIGIN + "/ballot/ut-amendment-b", ORIGIN + "/ballot/fl-amendment-3"];
 for (const q of BALLOT_QUESTIONS) eq(locs.filter((u) => u === q).length, 1, `${q} is advertised exactly once`);
 // THE COMMITTEE PAGES. One /committee/<code> per committee in
 // db/person-committees.json with a member on file — exactly the list
