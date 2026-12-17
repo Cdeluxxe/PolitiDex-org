@@ -30,7 +30,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 // vr-pack.ts's two rules, quoted rather than re-invented (see its header for why).
-const PROCEDURAL_TYPES = ["procedural", "motion"];
+// Cloture is procedural (Dec 17, 2026), as in vr-pack.ts and voting-record.mts.
+const PROCEDURAL_TYPES = ["procedural", "motion", "cloture"];
 const yeaBlocksMeasure = (q) => {
   const s = String(q || "").toLowerCase();
   return s.indexOf("recommit") !== -1 || s.indexOf("to commit") !== -1 || s.indexOf("to table") !== -1;

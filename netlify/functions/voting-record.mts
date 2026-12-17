@@ -133,8 +133,15 @@ const MAX_COMPARE_MEMBERS = 8;
 const MAX_RANK_ISSUES = 16;
 const RANK_FETCH_CAP = 8000;
 // Roll-call action types the UI treats as procedural noise, hidden when the caller
-// passes procedural=0.
-const PROCEDURAL_TYPES = ["procedural", "motion"];
+// passes procedural=0. This list also sets each item's isProcedural, which the
+// scorer reads (stance-helpers.js). CLOTURE IS PROCEDURAL (Colt, Dec 17, 2026): a
+// Senate vote to end debate is a vote on floor process, not a yes/no on the bill,
+// so it takes exactly the path a motion already takes — it never holds the final
+// vote's half of a bill's point, and a bill with only procedural or cloture votes
+// on file counts at the procedural factor. Keep in step with vr-pack.ts and
+// scripts/vr-record-corpus.mjs (and pdx_vote_actions' PROCEDURAL_KINDS, which
+// already lists it).
+const PROCEDURAL_TYPES = ["procedural", "motion", "cloture"];
 
 // A YEA normally advances the measure — the assumption every verdict rests on. Three
 // questions INVERT it: a yea on a motion to RECOMMIT or to COMMIT sends the bill back to
