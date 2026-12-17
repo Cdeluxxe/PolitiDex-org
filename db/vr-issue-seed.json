@@ -12226,6 +12226,50 @@
           "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00211.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 185",
+      "_comment": "Epstein Files Transparency Act II, the enacted vehicle (veto overridden Dec 17, 2026: House roll 379, 415-5; Senate vote 316, 98-1). Same text as H.R. 9694 and S. 5005. Mirrors netlify/database/migrations/20270101001042_vr_dec_2026_bills_batch1.sql.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/185",
+      "issues": [
+        {
+          "issueKey": "epstein_files_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "The enrolled text is the Epstein Files Transparency Act II: it amends the Epstein Files Transparency Act (Public Law 119-38) so a State attorney general, district attorney or other authorized State officer, a victim and a Member of Congress may sue the Attorney General over withheld or redacted Epstein records (Sec. 2). A yea votes to force out the Epstein records. Same text and same side as H.R. 9694 and S. 5005. The House overrode the veto 415-5 (Roll no. 379) and the Senate 98-1 (vote 316) on December 17, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr185enr/html/BILLS-119hr185enr.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 2 adds Sec. 4 to the Epstein Files Transparency Act, under which a State attorney general, district attorney or other authorized State officer, a victim, and a Member of Congress may bring an action against the Attorney General of the United States over withheld or redacted records, and bars common-law privileges as grounds to withhold. Forcing out records the executive branch holds back is this key's subject, so a yea supports it. Same side as H.R. 9694 and S. 5005.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr185enr/html/BILLS-119hr185enr.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.Res. 1704",
+      "_comment": "House concurrence, with amendments, in the Senate amendment to H.R. 6703 (Dec 16, 2026, roll 376, 408-15). The Senate amendment replaced H.R. 6703's 2025 health-premiums text with the America the Beautiful Act. Mirrors netlify/database/migrations/20270101001042_vr_dec_2026_bills_batch1.sql.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1704",
+      "issues": [
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "A yea on H.Res. 1704 agreed to the Senate amendment to H.R. 6703, which struck the bill's 2025 health-premiums text and inserted the America the Beautiful Act. Sec. 2 of that text extends the National Parks and Public Land Legacy Restoration Fund through fiscal years 2027 and 2028, funded by federal land revenue and capped at $1,800,000,000 a year, for deferred maintenance on land of the National Park Service, Fish and Wildlife Service, Forest Service and Bureau of Land Management, and bars using the Fund to buy land. Upkeep of national parks and public lands is this key's subject, so a yea supports it. The House amendments only changed how later-year spending is tied to appropriations. The House agreed 408-15 (Roll no. 376).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6703eas/html/BILLS-119hr6703eas.htm"
+        },
+        {
+          "issueKey": "lands_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 9 of the America the Beautiful Act lets the Secretary of the Interior, with the city of Carlsbad's written consent, lease mineral deposits on federal land inside the city of Carlsbad, New Mexico, which current mineral leasing law excludes, with a no-surface-occupancy stipulation. Widening where federal minerals may be leased is this key's subject, so a yea supports it. The House agreed 408-15 (Roll no. 376).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6703eas/html/BILLS-119hr6703eas.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {

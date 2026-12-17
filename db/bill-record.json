@@ -30714,6 +30714,63 @@
     }
    ]
   },
+  "119|H.R. 185": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/185",
+   "ch": "house",
+   "in": "2025-01-03",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M000312",
+     "n": "Rep. McGovern, James P. [D-MA-2]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-01-03",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-01",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 419 - 4 (Roll no. 333). (text: CR H6451-6452)"
+    },
+    {
+     "d": "2026-12-02",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-04",
+     "s": "presented",
+     "c": "",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-12-16",
+     "s": "vetoed",
+     "c": "",
+     "x": "Vetoed by President."
+    },
+    {
+     "d": "2026-12-17",
+     "s": "override_passed",
+     "c": "house",
+     "x": "Passed House over veto by the Yeas and Nays: (2/3 required): 415 - 5 (Roll no. 379)."
+    },
+    {
+     "d": "2026-12-17",
+     "s": "override_passed",
+     "c": "senate",
+     "x": "Passed Senate over veto by Yea-Nay Vote: (2/3 required): 98 - 1 (Record Vote Number 316)."
+    }
+   ]
+  },
   "119|H.R. 191": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/191",
    "ch": "house",
@@ -63365,7 +63422,13 @@
      "d": "2025-12-17",
      "s": "passed",
      "c": "house",
-     "x": "On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 349)."
+     "x": "On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 349). (text: CR H5956-5966)"
+    },
+    {
+     "d": "2026-12-15",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate with an amendment by Unanimous Consent."
     }
    ]
   },
@@ -71622,6 +71685,12 @@
      "s": "passed",
      "c": "senate",
      "x": "Passed Senate with an amendment by Voice Vote."
+    },
+    {
+     "d": "2026-12-16",
+     "s": "resolved",
+     "c": "house",
+     "x": "On motion that the House suspend the rules and agree to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 372 - 51 (Roll no. 378)."
     }
    ]
   },
@@ -78027,6 +78096,27 @@
      "s": "passed",
      "c": "house",
      "x": "On agreeing to the resolution Agreed to by recorded vote: 214 - 211 (Roll no. 254)."
+    }
+   ]
+  },
+  "119|H.Res. 1704": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-resolution/1704",
+   "ch": "house",
+   "in": "2026-12-16",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "W000821",
+     "n": "Rep. Westerman, Bruce [R-AR-4]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-12-16",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and agree to the resolution Agreed to by the Yeas and Nays: (2/3 required): 408 - 15 (Roll no. 376)."
     }
    ]
   },
