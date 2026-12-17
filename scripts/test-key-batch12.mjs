@@ -36,11 +36,11 @@ for (const [c, n, k] of EXPECT) {
   const rows = (get(c, n)?.issues || []).filter((x) => x.issueKey === k);
   assert.equal(rows.length, 1, n + " " + k + ": exactly one row");
   assert.equal(rows[0].supportMeaning, "yea_supports", n + " " + k);
-  assert.equal(rows[0].isPrimary, false, n + " " + k + " is not primary");
+  assert.ok(!("isPrimary" in rows[0]) && !("weight" in rows[0]), n + " " + k + " carries no weight or isPrimary");
 }
 // Earlier rows are untouched.
-for (const n of ["H.J.Res. 10", "H.J.Res. 17", "H.J.Res. 139", "S.J.Res. 97"]) assert.ok(get(119, n).issues.some((x) => x.issueKey === "cut_spending" && x.isPrimary), n);
-for (const n of ["H.R. 267", "H.R. 5582", "S. 2355", "H.R. 9393"]) assert.ok(get(119, n).issues.some((x) => x.issueKey === "healthcare_market" && x.isPrimary), n);
+for (const n of ["H.J.Res. 10", "H.J.Res. 17", "H.J.Res. 139", "S.J.Res. 97"]) assert.ok(get(119, n).issues.some((x) => x.issueKey === "cut_spending"), n);
+for (const n of ["H.R. 267", "H.R. 5582", "S. 2355", "H.R. 9393"]) assert.ok(get(119, n).issues.some((x) => x.issueKey === "healthcare_market"), n);
 const sql = R("netlify/database/migrations/20270101001026_vr_key_batch12.sql");
 for (const k of Object.keys(KEYS)) assert.ok(sql.includes("('" + k + "')"), k + " in dd_issue_keys");
 for (const [, n, k] of EXPECT) assert.ok(new RegExp("number = '" + n.replace(/\./g, "\\.") + "'[\\s\\S]*?'" + k + "', \\d+, false, 'yea_supports'").test(sql), n + " row in migration");

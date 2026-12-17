@@ -277,5 +277,8 @@ for (const s of skipped) console.log(`  = ${s} (no-op)`);
 console.log(`\nseed: ${measures.length} measures, ${measures.reduce((n, m) => n + m.issues.length, 0)} rows`);
 
 if (!WRITE) { console.log("\nDry run. Re-run with --write to apply."); process.exit(0); }
+// No weights, ever: the seed carries no weight or isPrimary, so strip them from
+// the rows this pass adds (and from anything else) before writing.
+for (const m of measures) for (const i of m.issues || []) { delete i.weight; delete i.isPrimary; }
 fs.writeFileSync(SEED, JSON.stringify(seed, null, 1) + "\n", "utf8");
 console.log("\nWrote db/vr-issue-seed.json");

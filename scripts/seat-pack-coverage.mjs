@@ -159,7 +159,7 @@ const yeaBlocks = (q) => {
 
 // Apply db/vr-issue-seed.json on top of the live rows, exactly the way
 // applyCuratedIssueSeed() does at ingest: match on (congress, chamber, canonical
-// number), then set weight / isPrimary / supportMeaning per issue key. Rows the
+// number), then set supportMeaning per issue key. Rows the
 // seed does not mention are left alone; seed entries whose measure is not in the
 // database are skipped, same as ingest. Returns nothing — it mutates byMeasure.
 async function applySeedOverlay(client, byMeasure) {
@@ -181,14 +181,13 @@ async function applySeedOverlay(client, byMeasure) {
       const list = byMeasure.get(id) || [];
       for (const si of (e.issues || [])) {
         const row = list.filter((x) => x.issueKey === si.issueKey)[0];
+        // No weights: the seed carries no weight or isPrimary, and neither is compared
+        // or set here. Only the side (supportMeaning) is overlaid.
         const want = {
-          weight: typeof si.weight === 'number' ? si.weight : 100,
-          isPrimary: !!si.isPrimary,
           supportMeaning: si.supportMeaning === 'yea_opposes' ? 'yea_opposes' : 'yea_supports'
         };
         if (!row) { list.push(Object.assign({ issueKey: si.issueKey }, want)); changed++; continue; }
-        if (row.weight !== want.weight || row.isPrimary !== want.isPrimary ||
-            row.supportMeaning !== want.supportMeaning) changed++;
+        if (row.supportMeaning !== want.supportMeaning) changed++;
         Object.assign(row, want);
       }
       byMeasure.set(id, list);
@@ -213,7 +212,7 @@ export async function loadRecords(client, pids, { seedOverlay = false } = {}) {
 
   if (seedOverlay) await applySeedOverlay(client, byMeasure);
   for (const list of byMeasure.values()) {
-    list.sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary) || b.weight - a.weight);
+    list.sort((a, b) => String(a.issueKey).localeCompare(String(b.issueKey)) || String(a.supportMeaning).localeCompare(String(b.supportMeaning)));
   }
 
   const votes = (await client.query(

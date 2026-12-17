@@ -23,7 +23,9 @@ assert.equal(new Set(rows.map((r) => r[0])).size, rows.length, "one side per top
 assert.ok(rows.every((r) => /Sec\. 2 \(new 5 U\.S\.C\. 13152\([ab]\)\)/.test(body)), "each side cites its section");
 const seed = JSON.parse(R("db/vr-issue-seed.json")).measures.filter((m) => m.congress === 119 && m.number === "H.R. 11235");
 assert.equal(seed.length, 1, "mirrored once in the seed");
-assert.deepEqual(seed[0].issues.map((i) => [i.issueKey, i.supportMeaning, i.weight, i.isPrimary]), rows);
+assert.deepEqual(seed[0].issues.map((i) => [i.issueKey, i.supportMeaning]), rows.map((r) => [r[0], r[1]]));
+// No weights: the seed carries no weight or isPrimary on any row.
+assert.ok(seed[0].issues.every((i) => !("weight" in i) && !("isPrimary" in i)), "seed rows carry no weight or isPrimary");
 const cons = R("consistency.js");
 for (const [k] of rows) assert.ok(cons.includes(`'H.R. 11235|119|${k}':`), `effect line for ${k}`);
 const tags = JSON.parse(R("db/bill-topic-tags.json"));

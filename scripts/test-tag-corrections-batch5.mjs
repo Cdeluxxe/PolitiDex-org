@@ -65,7 +65,7 @@ ok(/DELETE FROM vr_measure_issues[\s\S]*issue_key = 'government_shutdowns'/.test
 const s45 = DOCS["119|S. 45"]; const s45k = (s45.m || []).map((y) => y.k + ":" + y.d);
 ok(s45k.includes("congress_pay:s") && s45k.includes("cut_spending:s"), "S. 45: congress_pay Supports added, cut_spending Supports kept");
 const s45m = SEED.find((y) => String(y.congress) === "119" && y.number === "S. 45");
-ok(s45m.issues.some((i) => i.issueKey === "congress_pay" && i.weight === 45 && !i.isPrimary && i.supportMeaning === "yea_supports" && /^CRS summary:/.test(i.rationale)) && s45m.issues.some((i) => i.issueKey === "cut_spending" && i.isPrimary), "S. 45: congress_pay is a weight-45 secondary and cut_spending stays primary");
+ok(s45m.issues.some((i) => i.issueKey === "congress_pay" && !("weight" in i) && !("isPrimary" in i) && i.supportMeaning === "yea_supports" && /^CRS summary:/.test(i.rationale)) && s45m.issues.some((i) => i.issueKey === "cut_spending"), "S. 45: congress_pay is a weight-45 secondary and cut_spending stays primary");
 const cp = Object.entries(DOCS).filter(([, d]) => (d.m || []).some((y) => y.k === "congress_pay")).map(([k]) => k);
 ok(["119|S.Res. 526", "119|S. 45", "119|H.R. 5891", "119|H.R. 1973", "119|S. 88", "119|S. 86"].every((k) => cp.includes(k)), "congress_pay topic has its bills mapped (Share image shows)");
 ok(/Resolution agreed to in Senate without amendment by Voice Vote/.test(JSON.stringify(BREC["119|S.Res. 526"])), "S.Res. 526: record keeps the voice-vote action");

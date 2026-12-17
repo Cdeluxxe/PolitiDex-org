@@ -42,11 +42,12 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { assertSeedPidsMatchMap } from "./vr-seed-pid-guard.mjs";
+import { withFrozenIssueWeights } from "./vr-frozen-issue-weights.mjs"; // legacy values, historical output only
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SEED_PATH = process.argv[2] || "db/vr-house-seed-119-s2.json";
 const seed = JSON.parse(readFileSync(resolve(REPO, SEED_PATH), "utf8"));
-const issueSeed = JSON.parse(readFileSync(resolve(REPO, "db/vr-issue-seed.json"), "utf8"));
+const issueSeed = withFrozenIssueWeights(JSON.parse(readFileSync(resolve(REPO, "db/vr-issue-seed.json"), "utf8")));
 const memberMap = JSON.parse(readFileSync(resolve(REPO, "db/vr-member-map.json"), "utf8"));
 
 // The seed's politician_id is a cached map lookup, not a source. Refuse to generate

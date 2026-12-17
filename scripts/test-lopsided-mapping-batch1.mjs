@@ -44,7 +44,7 @@ for (const [i, [num, key, side, w, cite]] of want.entries()) {
     assert.equal(seedRow.length, 1, num + " is in the seed once");
     const si = seedRow[0].issues;
     assert.equal(si.length, 1);
-    assert.deepEqual([si[0].issueKey, si[0].weight, si[0].isPrimary, si[0].supportMeaning], [key, w, true, side], num + " seed mirrors the migration row");
+    assert.deepEqual([si[0].issueKey, "weight" in si[0], "isPrimary" in si[0], si[0].supportMeaning], [key, false, false, side], num + " seed mirrors the migration row (key and side; no weight or isPrimary)");
     const at = cons.indexOf("'" + num + "|119|" + key + "':");
     assert.ok(at >= 0, num + " has an effect line");
     const line = /:\s*\n\s*'((?:[^'\\]|\\.)*)',/.exec(cons.slice(at))[1];
@@ -52,7 +52,7 @@ for (const [i, [num, key, side, w, cite]] of want.entries()) {
     lines.push(line);
   } else {
     const si = seed.find((m) => m.congress === 119 && m.number === num).issues.find((x) => x.issueKey === key);
-    assert.deepEqual([si.weight, si.isPrimary, si.supportMeaning], [w, true, side], "H.Amdt. 85 seed row already matches");
+    assert.deepEqual(["weight" in si, "isPrimary" in si, si.supportMeaning], [false, false, side], "H.Amdt. 85 seed row already matches (side; no weight or isPrimary)");
     assert.ok(cons.includes("'H.Amdt. 85|119|lgbtq_rights':"), "H.Amdt. 85 already has an effect line");
   }
 }

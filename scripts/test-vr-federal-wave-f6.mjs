@@ -547,8 +547,8 @@ const roster = J("db/vr-roster-admitted.json");
     for (const i of m.issues) {
       const mi = (mir.issues || []).find((x) => x.issueKey === i.issueKey);
       if (!ok(!!mi, `${m.number}/${i.issueKey} is missing from the mirror`)) continue;
-      eq(mi.weight, i.weight, `${m.number}/${i.issueKey}: the mirror's weight disagrees`);
-      eq(mi.isPrimary, i.isPrimary, `${m.number}/${i.issueKey}: the mirror's lane disagrees`);
+      ok(!("weight" in mi), `${m.number}/${i.issueKey}: the mirror carries a weight`);
+      ok(!("isPrimary" in mi), `${m.number}/${i.issueKey}: the mirror carries isPrimary`);
       eq(mi.supportMeaning, i.supportMeaning, `${m.number}/${i.issueKey}: the mirror's polarity disagrees`);
       eq(mi.rationale, i.rationale, `${m.number}/${i.issueKey}: the mirror's rationale is not the shipped one`);
     }

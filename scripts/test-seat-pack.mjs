@@ -509,8 +509,8 @@ section("7 · The curated seed and the migration agree");
   const bs = s2 && (s2.issues || []).filter((i) => i.issueKey === "border_security")[0];
   ok(!!bs, "S. 2 no longer maps border_security");
   if (bs) {
-    eq(bs.isPrimary, true, "S. 2's border_security mapping is not primary in the seed");
-    eq(bs.weight, 90, "S. 2's border_security weight moved — only the primary flag should have");
+    // No weights: the seed no longer carries weight or isPrimary on any row.
+    ok(!("isPrimary" in bs) && !("weight" in bs), "S. 2's border_security mapping still carries weight or isPrimary in the seed");
     eq(bs.supportMeaning, "yea_supports", "S. 2's border_security support meaning moved");
   }
 
@@ -521,11 +521,12 @@ section("7 · The curated seed and the migration agree");
   // federal wave F4 added H.R. 6644, whose supply and affordability limbs are both
   // the Act's own subject at different weights. Assert the exception stays
   // deliberate and confined to this set.
-  const multi = (seed.measures || [])
-    .filter((m) => (m.issues || []).filter((i) => i.isPrimary).length > 1)
-    .map((m) => `${m.number} (${m.congress})`);
-  eq(multi.join(", "), "H.R. 6644 (119), H.Amdt. 235 (119), S.J.Res. 18 (119), S. 1383 (119), S. 2 (119)",
-    "the set of measures with two primaries changed — the flag is drifting back into a ranking");
+  // No weights: no seed row carries the primary flag (or a weight) any more.
+  const flagged = (seed.measures || [])
+    .filter((m) => (m.issues || []).some((i) => "isPrimary" in i || "weight" in i))
+    .map((m) => m.number + " (" + m.congress + ")");
+  eq(flagged.join(", "), "",
+    "a seed row still carries weight or isPrimary");
 
   const mig = R("netlify/database/migrations/20260920000000_vr_s2_border_security_primary_lane.sql");
   has(mig, "is_primary = TRUE", "the migration does not set the primary flag");

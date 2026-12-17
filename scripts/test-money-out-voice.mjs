@@ -129,12 +129,14 @@ eq([...mapped].sort().join(","), "H.R. 1|117,H.R. 5746|117", "the measures the s
 const ratOf = (num, cong) => ((seedRow(num, cong) || {}).issues || []).find((i) => i.issueKey === ISSUE) || {};
 for (const [num, cong] of [["H.R. 1", 117], ["H.R. 5746", 117]]) {
   const r = ratOf(num, cong);
-  eq(r.isPrimary, false, `${num} (${cong}th) is a secondary row on campaign_finance`);
+  ok(!("isPrimary" in r) && !("weight" in r), `${num} (${cong}th) campaign_finance seed row carries no weight or isPrimary`);
   ok(String(r.rationale || "").length > 80, `${num} (${cong}th) carries a rationale`);
 }
 const h5746 = seedRow("H.R. 5746", 117);
-eq((h5746.issues || []).filter((i) => i.isPrimary).map((i) => i.issueKey).join(","), "voting_access",
-  "H.R. 5746's primary row is still voting_access");
+ok((h5746.issues || []).some((i) => i.issueKey === "voting_access"),
+  "H.R. 5746 still carries voting_access");
+ok((h5746.issues || []).every((i) => !("isPrimary" in i) && !("weight" in i)),
+  "H.R. 5746's seed rows carry no weight or isPrimary");
 {
   const sql = R("netlify/database/migrations/20261114000000_vr_campaign_finance_hr5746_secondary.sql");
   const inserts = [...sql.matchAll(/\(m\.id, '([a-z_]+)', (\d+), (true|false),/g)];

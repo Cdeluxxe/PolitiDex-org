@@ -30,7 +30,7 @@ for (const b of blocks) {
     if (ck === "119") {
       const s = seed.filter((m) => m.congress === 119 && m.number === num);
       assert.equal(s.length, 1, num + " once in the seed");
-      assert.equal(s[0].issues.filter((i) => i.issueKey === k && i.supportMeaning === side && i.weight === w).length, 1, num + ": " + k + " mirrored in the seed");
+      assert.equal(s[0].issues.filter((i) => i.issueKey === k && i.supportMeaning === side && !("weight" in i) && !("isPrimary" in i)).length, 1, num + ": " + k + " mirrored in the seed");
     }
   }
 }

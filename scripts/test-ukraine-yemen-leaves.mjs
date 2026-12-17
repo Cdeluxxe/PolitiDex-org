@@ -123,7 +123,7 @@ const seed = JSON.parse(R("db/vr-issue-seed.json"));
   for (const m of onUk) {
     const i = m.issues.find((x) => x.issueKey === UK);
     ok(/\bUkrain/.test(i.rationale), `${m.number}: the rationale names Ukraine`);
-    ok(i.isPrimary === false, `${m.number}: filed alongside its existing rows`);
+    ok(!("isPrimary" in i) && !("weight" in i), `${m.number}: filed alongside its existing rows (seed carries no weight or isPrimary)`);
     ok(m.issues.length > 1, `${m.number}: keeps its other leaves`);
   }
   for (const n of ["H.R. 7217", "H.R. 8034"]) ok(!onUk.some((m) => m.number === n), `${n} (Israel) is not mapped to Ukraine`);

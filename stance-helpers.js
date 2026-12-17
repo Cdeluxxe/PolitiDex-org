@@ -536,8 +536,22 @@
         var dirRows = rows.filter(function (r) { return r.eff !== null && typeof r.eff !== 'undefined'; });
         var allProc = dirRows.length > 0 && dirRows.every(function (r) { return r.item && r.item.isProcedural; });
         var bx = _billFactor(rows);
+        var both = rows.some(function (r) { return r.mapping && r.mapping.bothSides; });
+        // For a bill filed both ways: did the member push the measure forward? The
+        // disposition vote decides, else the latest directional vote (same settler
+        // rule the one-point fold uses).
+        var advM = null;
+        if (both) {
+          var settler = null;
+          rows.forEach(function (r) {
+            if (_measureAdvanced(r.item) === null) return;
+            var d = _isDispositionVote(r.item), dt = String((r.item && r.item.date) || '');
+            if (!settler || (d && !settler.d) || (d === settler.d && dt >= settler.dt)) settler = { d: d, dt: dt, item: r.item };
+          });
+          if (settler) advM = _measureAdvanced(settler.item);
+        }
         rows.forEach(function (r, i) {
-          out.set(r.item, { g: gk, p: sh[i], f: allProc ? _RECORD_PROCEDURAL_FACTOR : 1, x: bx, first: i === 0 });
+          out.set(r.item, { g: gk, p: sh[i], f: allProc ? _RECORD_PROCEDURAL_FACTOR : 1, x: bx, first: i === 0, both: both, advM: advM });
         });
       });
       return out;
@@ -627,6 +641,20 @@
       for (var k in first) if (Object.prototype.hasOwnProperty.call(first, k)) both[k] = first[k];
       both.supportMeaning = _BOTH_SIDES;
       both.bothSides = true;
+      // BOTH SIDES EACH COUNT (approved audit fix, Dec 2026). sides holds one
+      // mapping per side, so a scorer can count each side on its own: each
+      // separate idea counts 1 on its side. A yea that advances the bill supports
+      // the yea_supports side and opposes the yea_opposes side; a nay flips both.
+      both.sides = [];
+      var seenSide = {};
+      for (var j = 0; j < item.issues.length; j++) {
+        var mj = item.issues[j];
+        if (!mj || mj.issueKey !== issueKey) continue;
+        var sk = mj.supportMeaning === 'yea_opposes' ? 'yea_opposes' : 'yea_supports';
+        if (seenSide[sk]) continue;
+        seenSide[sk] = true;
+        both.sides.push(mj);
+      }
       return both;
     }
     window._pdxIssueMapping = _findIssueMapping;
@@ -805,6 +833,43 @@
         if (pt && pt.first) bills++;
         var eff = _voteEffectiveSupport(item, mapping.supportMeaning);
         var verdict = _stanceVoteVerdict(stance, eff);
+        // BOTH SIDES EACH COUNT: a bill filed both ways on this key counts each side
+        // once, on the first row of the bill only. Each side adds its own provision
+        // count (separate ideas) to that side's verdict.
+        if (pt && pt.both) {
+          if (!pt.first) return;
+          var bm = mapping.bothSides ? mapping : null;
+          if (!bm) {
+            for (var bi = 0; bi < records.length; bi++) {
+              var bmm = _findIssueMapping(records[bi], issueKey), bpt = pts.get(records[bi]);
+              if (bmm && bmm.bothSides && bpt && bpt.g === pt.g) { bm = bmm; break; }
+            }
+          }
+          if (pt.advM === null || !bm) { counts.noPosition++; return; }
+          var judgedHere = false;
+          bm.sides.forEach(function (sm) {
+            var seff = sm.supportMeaning === 'yea_opposes' ? !pt.advM : pt.advM;
+            var sv = _stanceVoteVerdict(stance, seff);
+            var n = Number(sm.provisionPoints); n = (isFinite(n) && n > 0) ? n : 1;
+            var sw = _MAPPING_UNIT * n * pt.f;
+            if (sv === 'consistent') {
+              counts.consistent += n; consistentScore += sw;
+              if (!judgedHere && !billJudged[pt.g]) { billJudged[pt.g] = 1; judgedBills++; }
+              judgedHere = true;
+              if (sw > topConsW) { topConsW = sw; topConsistent = item; }
+            } else if (sv === 'contradicts') {
+              counts.contradicts += n; contradictScore += sw;
+              if (!judgedHere && !billJudged[pt.g]) { billJudged[pt.g] = 1; judgedBills++; }
+              judgedHere = true;
+              if (sw > topContraW) { topContraW = sw; topContradiction = item; }
+            } else if (sv === 'mixed') {
+              counts.mixed += n;
+            } else if (sv === 'no_position') {
+              counts.noPosition++;
+            }
+          });
+          return;
+        }
         // Every mapping is one unit; the curated `weight` is not read (see
         // EVERY CURATED MAPPING IS EQUAL). Only the vote's kind discounts it.
         // ONE PER SCORED PROVISION: the bill's share is sized by how many of its
@@ -918,6 +983,27 @@
     }
 
     window._voteEffectiveSupport = _voteEffectiveSupport;
+
+    // BOTH SIDES EACH COUNT. For a mapping from _findIssueMapping that is filed
+    // both ways, returns [{ mapping, eff, n }] - one entry per side, eff = whether
+    // this act supports THAT side, n = that side's provision count (separate ideas
+    // on that side, 1 when none are listed). Null for any other mapping.
+    function _bothSideReads(item, mapping) {
+      if (!mapping || !mapping.bothSides || !mapping.sides || mapping.sides.length < 2) return null;
+      var adv = _voteEffectiveSupport(item, 'yea_supports');
+      if (adv === null || typeof adv === 'undefined') return null; // present / not voting
+      return mapping.sides.map(function (sm) {
+        var n = Number(sm && sm.provisionPoints);
+        return { mapping: sm, eff: sm.supportMeaning === 'yea_opposes' ? !adv : adv, n: (isFinite(n) && n > 0) ? n : 1 };
+      });
+    }
+    window._pdxBothSideReads = _bothSideReads;
+
+    // Did this act push the MEASURE forward? (supportMeaning 'yea_supports' reads it straight.)
+    function _measureAdvanced(item) {
+      var a = _voteEffectiveSupport(item, 'yea_supports');
+      return (a === null || typeof a === 'undefined') ? null : a;
+    }
     window._stanceVoteVerdict = _stanceVoteVerdict;
     window._issueRecordSummary = _issueRecordSummary;
     window._polRecordMap = _polRecordMap;
@@ -1433,6 +1519,9 @@
         // The SAME direction function the say-vs-do engine uses, including its
         // procedural inversion — not a second copy of the recommit/table rule.
         var eff = _voteEffectiveSupport(item, mapping.supportMeaning);
+        // BOTH SIDES EACH COUNT: a bill filed both ways has a direction on each side.
+        var bothReads = _bothSideReads(item, mapping);
+        if (bothReads) eff = bothReads[0].eff;
         if (eff === null || typeof eff === 'undefined') {   // present / not voting
           out.noSide++;
           out.noSideKinds[_rdNoSideKind(item)]++;
@@ -1441,7 +1530,7 @@
         var cls = _rdActClass(item);
         if (!cls) { out.unclassified++; return; }   // statement, or an act we cannot name
         var mk = _rdMeasureKey(item);
-        var rec = { item: item, mapping: mapping, eff: eff, cls: cls, mk: mk };
+        var rec = { item: item, mapping: mapping, eff: eff, cls: cls, mk: mk, both: bothReads };
         admits.push(rec);
         if (!mk) return;                            // no instrument identity: cannot dedupe, so does not
         var b = byMeasure[mk] || (byMeasure[mk] = { floor: 0, best: 0 });
@@ -1498,6 +1587,13 @@
         // that refuses can say "and all of them were procedural", which is a
         // materially different fact about a record than "we hold too few".
         if (item && item.isProcedural) out.procedural++;
+        if (rec.both) {
+          rec.both.forEach(function (sr) {
+            if (sr.eff) { out.advances++; out.advancePoints += sr.n; out.advanceScore += w * sr.n; }
+            else { out.opposes++; out.opposePoints += sr.n; out.opposeScore += w * sr.n; }
+          });
+          return;
+        }
         var px = _provisionFactor(mapping);
         if (eff) { out.advances++; out.advancePoints += px; out.advanceScore += w * px; }
         else { out.opposes++; out.opposePoints += px; out.opposeScore += w * px; }
@@ -1531,6 +1627,30 @@
         out.actStrength += lead.cls.w;
         out.floorActs++; out.floorStrength += lead.cls.w;
         if (allProc) out.procedural++;
+        // BOTH SIDES EACH COUNT: a folded bill filed both ways on this key counts
+        // once on EACH side. Which way the member pushed the measure comes from the
+        // disposition vote, else the latest vote; each side adds its own provision
+        // count (separate ideas on that side, 1 when none are listed).
+        var bothRec = null;
+        for (k2 = 0; k2 < recs.length; k2++) if (recs[k2].both) { bothRec = recs[k2]; break; }
+        if (bothRec) {
+          var advB = null, settlerB = null;
+          for (k2 = 0; k2 < recs.length; k2++) {
+            var madv = _measureAdvanced(recs[k2].item);
+            if (madv === null) continue;
+            var db = _isDispositionVote(recs[k2].item), dtb = String(recs[k2].item.date || '');
+            if (!settlerB || (db && !settlerB.d) || (db === settlerB.d && dtb >= settlerB.dt)) settlerB = { d: db, dt: dtb, adv: madv };
+          }
+          if (settlerB) advB = settlerB.adv;
+          if (advB === null) { out.noSide++; return; }
+          bothRec.both.forEach(function (sr) {
+            var seff = sr.mapping.supportMeaning === 'yea_opposes' ? !advB : advB;
+            var sbw = _MAPPING_UNIT * (allProc ? _RECORD_PROCEDURAL_FACTOR : 1) * sr.n;
+            if (seff) { out.advances++; out.advancePoints += sr.n; out.advanceScore += sbw; }
+            else { out.opposes++; out.opposePoints += sr.n; out.opposeScore += sbw; }
+          });
+          return;
+        }
         if (advSide) { out.advances++; out.advancePoints += bx; out.advanceScore += bw; }
         else { out.opposes++; out.opposePoints += bx; out.opposeScore += bw; }
       });

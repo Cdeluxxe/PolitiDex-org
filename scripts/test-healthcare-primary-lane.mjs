@@ -143,9 +143,8 @@ section("2 · no seed mirror is needed, and that condition is pinned");
     const row = (m.issues || []).find((i) => i.issueKey === KEY);
     ok(!!row, "H.R. 6703 entered the curated seed without its healthcare mapping — the next ingest will not restore it");
     if (row) {
-      eq(row.isPrimary, true,
-        "H.R. 6703 entered the curated seed with isPrimary false — the next ingest silently reverts this migration");
-      eq(row.weight, WEIGHT, "the seed and the corpus disagree about H.R. 6703's healthcare weight");
+      // No weights: the seed carries no weight or isPrimary.
+      ok(!("isPrimary" in row) && !("weight" in row), "H.R. 6703's curated seed row carries no weight or isPrimary");
       eq(row.supportMeaning, MEANING, "the seed and the corpus disagree about H.R. 6703's healthcare polarity");
     }
   }
@@ -168,7 +167,7 @@ REFUSED.forEach(([num, why]) =>
   const m = (SEED.measures || []).find((x) => x.number === num && x.congress === congress);
   if (!m) { ok(false, `${num} left the curated seed — a refusal cannot be checked`); return; }
   const row = (m.issues || []).find((i) => i.issueKey === KEY);
-  if (row) eq(row.isPrimary, false, `${num}'s healthcare mapping was promoted in the seed — the audit refused it`);
+  if (row) ok(!("isPrimary" in row) && !("weight" in row), `${num}'s healthcare mapping carries no weight or isPrimary in the seed`);
   else ok(true, `${num} carries no healthcare row in the curated seed, so there is nothing to promote there`);
 });
 // And the promote must not have quietly become a second healthcare pass on other keys.

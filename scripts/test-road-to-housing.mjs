@@ -85,7 +85,7 @@ ok(/issue_key = 'housing_build'\s+AND weight = 100 AND is_primary/.test(BODY), "
       ok(j && JSON.stringify(j) === JSON.stringify(i), `seed: ${NUM} ${i.issueKey} is unchanged`);
     }
     const housing = now.issues.find((x) => x.issueKey === "housing");
-    ok(housing && housing.weight === 80 && housing.isPrimary === true, "seed: housing is still weight 80, primary");
+    ok(housing && !("weight" in housing) && !("isPrimary" in housing), "seed: housing row is still there, with no weight or isPrimary");
     const HE = effectMap(headCons);
     for (const [k, v] of Object.entries(HE)) if (k.startsWith(`${NUM}|119|`)) eq(E[k], v, `effect line ${k} is unchanged`);
     for (const m of JSON.parse(headDocs).docs[K].m) {

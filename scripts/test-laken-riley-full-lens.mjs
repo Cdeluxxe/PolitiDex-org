@@ -163,10 +163,11 @@ function mappingFault(sql) {
   return out;
 }
 // The two vehicles carry the same rows: same keys, weights, flags, polarities.
-const shape = (issues) => JSON.stringify(issues.map((i) => [i.issueKey, i.weight, i.isPrimary, i.supportMeaning]).sort());
+// No weights: the seed carries no weight or isPrimary, so the shape is key, side, and whether those fields are absent.
+const shape = (issues) => JSON.stringify(issues.map((i) => [i.issueKey, !("weight" in i) && !("isPrimary" in i), i.supportMeaning]).sort());
 function twinFault(seed) {
   const a = seed.find((m) => m.number === "H.R. 29" && m.congress === 119), b = seed.find((m) => m.number === "S. 5" && m.congress === 119);
-  const want = JSON.stringify(Object.entries(SHARED).map(([k, [w, p, s]]) => [k, w, p, s]).sort());
+  const want = JSON.stringify(Object.entries(SHARED).map(([k, [w, p, s]]) => [k, true, s]).sort());
   const out = [];
   if (shape(a.issues) !== want) out.push(`H.R. 29 reads ${shape(a.issues)}`);
   if (shape(b.issues) !== want) out.push(`S. 5 reads ${shape(b.issues)}`);

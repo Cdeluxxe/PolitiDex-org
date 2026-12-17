@@ -3345,7 +3345,7 @@
   //   Every curated mapping counts the same. This used to read only issues[0] —
   //   the first row in curated-weight order — which let a mapping's weight decide
   //   the vote's alignment. Now each mapped key is read through the engine's own
-  //   lookup (a key mapped to both sides of the bill gives no direction), and the
+  //   lookup (a key mapped to both sides of the bill counts on both sides), and the
   //   vote is 'kept' / 'broken' only when every key that has a direction agrees.
   function _alignmentOfRecord(it) {
     var keys = [], seen = {};
@@ -3358,6 +3358,13 @@
     keys.forEach(function (k) {
       var m = find ? find(it, k) : null;
       if (!m) { (it.issues || []).forEach(function (g) { if (!m && g && g.issueKey === k) m = g; }); }
+      // BOTH SIDES EACH COUNT: a key filed both ways on this bill supports one
+      // side and opposes the other, so it counts on both (same as stance-helpers.js).
+      if (m && m.bothSides && m.sides && m.sides.length > 1) {
+        var advB = window._voteEffectiveSupport(it, 'yea_supports');
+        if (advB === true || advB === false) { adv++; opp++; }
+        return;
+      }
       var eff = m ? window._voteEffectiveSupport(it, m.supportMeaning) : null;
       if (eff === true) adv++; else if (eff === false) opp++;
     });

@@ -27,9 +27,8 @@ for (const [n, tally] of Object.entries(BILLS)) {
   const rows = (get(n)?.issues || []).filter((x) => x.issueKey === K);
   assert.equal(rows.length, 1, n + ": exactly one row");
   assert.equal(rows[0].supportMeaning, "yea_supports", n);
-  assert.equal(rows[0].isPrimary, false, n + " is not primary");
-  assert.equal(rows[0].weight, 100, n);
-  assert.ok(get(n).issues.some((x) => x.issueKey === "energy_production" && x.isPrimary), n + " keeps its energy_production row");
+  assert.ok(!("isPrimary" in rows[0]) && !("weight" in rows[0]), n + " carries no weight or isPrimary");
+  assert.ok(get(n).issues.some((x) => x.issueKey === "energy_production"), n + " keeps its energy_production row");
   const esc = n.replace(/\./g, "\\.");
   const mine = cons.match(new RegExp("'" + esc + "\\|119\\|" + K + "':\\n\\s+'((?:[^'\\\\]|\\\\.)*)'"));
   const other = cons.match(new RegExp("'" + esc + "\\|119\\|energy_production':\\n\\s+'((?:[^'\\\\]|\\\\.)*)'"));

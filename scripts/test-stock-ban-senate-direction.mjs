@@ -131,8 +131,7 @@ for (const b of BILLS) {
   eq(seed.issues.length, 1, `${b.n} seed has one issue row`);
   eq(seed.issues[0].issueKey, KEY, `${b.n} seed key`);
   eq(seed.issues[0].supportMeaning, "yea_supports", `${b.n} seed meaning`);
-  eq(seed.issues[0].weight, 100, `${b.n} seed weight`);
-  eq(seed.issues[0].isPrimary, true, `${b.n} seed primary`);
+  ok(!("weight" in seed.issues[0]) && !("isPrimary" in seed.issues[0]), `${b.n} seed row carries no weight or isPrimary`);
   eq(seed.issues[0].sourceUrl, b.text, `${b.n} seed cites the introduced text`);
 }
 

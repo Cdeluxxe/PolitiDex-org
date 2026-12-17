@@ -23,10 +23,10 @@ assert.ok((Array.isArray(kj) ? kj : kj.keys).includes(K), "in db/issue-keys.json
 assert.ok(R("netlify/lib/stance-topic-vocab.mjs").includes("  " + K + ": { label:"), "has scorer words");
 assert.ok(R("issue-scope.js").includes("    " + K + ': "Whether'), "has a statement");
 const seed = JSON.parse(R("db/vr-issue-seed.json")).measures;
-const side = (c, n) => { const i = seed.find((m) => m.congress === c && m.number === n)?.issues.filter((x) => x.issueKey === K); assert.equal(i?.length, 1, n + ": exactly one row"); assert.equal(i[0].weight, 20); assert.equal(i[0].isPrimary, false); return i[0].supportMeaning; };
+const side = (c, n) => { const i = seed.find((m) => m.congress === c && m.number === n)?.issues.filter((x) => x.issueKey === K); assert.equal(i?.length, 1, n + ": exactly one row"); assert.ok(!("weight" in i[0]) && !("isPrimary" in i[0]), n + ": seed row carries no weight or isPrimary"); return i[0].supportMeaning; };
 const EXPECT = [[119, "H.R. 5371", "yea_supports"], [118, "H.R. 4366", "yea_supports"], [119, "H.R. 7567", "yea_opposes"]];
 for (const [c, n, s] of EXPECT) assert.equal(side(c, n), s, n);
-assert.ok(seed.find((m) => m.number === "H.R. 7567" && m.congress === 119).issues.some((x) => x.issueKey === "farm_programs" && x.weight === 100), "H.R. 7567 keeps its farm_programs row");
+assert.ok(seed.find((m) => m.number === "H.R. 7567" && m.congress === 119).issues.some((x) => x.issueKey === "farm_programs"), "H.R. 7567 keeps its farm_programs row");
 const sql = R("netlify/database/migrations/20270101001022_vr_gmo_key.sql");
 assert.ok(sql.includes("('" + K + "')"), "in dd_issue_keys");
 for (const [c, n, s] of EXPECT) assert.ok(new RegExp("number = '" + n.replace(/\./g, "\\.") + "'[\\s\\S]*?'" + K + "', 20, false, '" + s + "'").test(sql), n + " row in migration");

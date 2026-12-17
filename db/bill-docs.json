@@ -8741,6 +8741,11 @@
      "d": "o"
     },
     {
+     "i": "Protect Rural Hospitals",
+     "k": "health_rural",
+     "d": "s"
+    },
+    {
      "i": "School Choice & Education Freedom",
      "k": "school_choice",
      "l": "Created a federal tax credit for donations to K-12 private-school scholarship organizations; the House cleared it 218-214, the Senate 51-50.",

@@ -149,7 +149,7 @@ const exec = JSON.parse(R("db/exec-action-seed.json")).actions.trump;
   for (const m of onVe) {
     const i = m.issues.find((x) => x.issueKey === VE);
     ok(/\bVenezuela\b/.test(i.rationale) && /Venezuela/.test(m.title || JSON.stringify(m)), `${m.number}: the rationale and the measure name Venezuela`);
-    ok(i.isPrimary === false && m.issues.length >= 4, `${m.number}: secondary, beside its restraint, war-powers and defense rows`);
+    ok(!("isPrimary" in i) && !("weight" in i) && m.issues.length >= 4, `${m.number}: beside its restraint, war-powers and defense rows (seed carries no weight or isPrimary)`);
     ok(R(MIG).includes(`number = '${m.number}'`), `${m.number}: the migration carries the row`);
   }
   const s83 = seed.measures.find((m) => m.number === "S.J.Res. 83" && m.congress === 119);

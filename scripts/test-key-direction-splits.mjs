@@ -30,7 +30,7 @@ for (const [num, cg, meaning, w] of UA) {
   const re = new RegExp(`number = '${num.replace(/\./g, "\\.")}'[\\s\\S]*?\\(m_id, 'ukraine_aid', ${w}, false, '${meaning}'`);
   ok(re.test(MIG), `migration: ${num} → ukraine_aid ${meaning} w${w}`);
   const r = seedRow(num, cg, "ukraine_aid");
-  if (num !== "H.Amdt. 252") { ok(!!r, `seed: ${num} has a ukraine_aid row`); if (r) { eq(r.supportMeaning, meaning, `seed: ${num} meaning`); eq(r.weight, w, `seed: ${num} weight`); eq(r.isPrimary, false, `seed: ${num} is not primary`); } }
+  if (num !== "H.Amdt. 252") { ok(!!r, `seed: ${num} has a ukraine_aid row`); if (r) { eq(r.supportMeaning, meaning, `seed: ${num} meaning`); ok(!("weight" in r) && !("isPrimary" in r), `seed: ${num} carries no weight or isPrimary`); } }
 }
 ok(/NOT EXISTS \(SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'ukraine_aid'\)/.test(MIG), "migration: ukraine_aid inserts are guarded");
 eq((MIG.match(/'ukraine_policy'/g) || []).length, 0, "migration: ukraine_policy rows untouched");

@@ -183,7 +183,7 @@ section("2 · the description matches the House and Senate bills");
   const all = JSON.stringify(seed);
   ok(all.includes('"number":"H.R. 8800"'), "H.R. 8800 is not in the issue seed");
   const m = (function find(o) { if (!o || typeof o !== "object") return null; if (o.number === "H.R. 8800" && Array.isArray(o.issues)) return o; for (const v of Object.values(o)) { const r = find(v); if (r) return r; } return null; })(seed);
-  ok(m && m.issues.some((i) => i.issueKey === KEY && i.isPrimary === false && i.supportMeaning === "yea_supports"), "H.R. 8800 is not mapped to strong_defense (primary flag cleared, Dec 15)");
+  ok(m && m.issues.some((i) => i.issueKey === KEY && i.supportMeaning === "yea_supports") && m.issues.every((i) => !("isPrimary" in i) && !("weight" in i)), "H.R. 8800 is not mapped to strong_defense as yea_supports, or a seed row carries a weight or isPrimary");
   {
     const mig = R("netlify/database/migrations/20270101001038_vr_hr8800_sec861_right_to_repair.sql");
     ok(/INSERT INTO vr_measure_issues \(measure_id, issue_key, support_meaning, rationale, source_url\)[\s\S]*?'right_to_repair', 'yea_supports'/.test(mig), "the migration does not map Sec. 861 to right_to_repair");

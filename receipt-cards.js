@@ -2076,6 +2076,28 @@
   // index counts with — never a second reading of supportMeaning. null when the
   // item carries no direction (present / not voting), which is exactly what the
   // index skips.
+  // BOTH SIDES EACH COUNT: the sides one item counts on, as a list. A bill filed
+  // both ways on this key is on both lists ('advances' and 'opposes'); any other
+  // item is on one or none. Same read as the index (stance-helpers.js).
+  function rdSides(item, issueKey) {
+    var m = (typeof window._pdxIssueMapping === 'function')
+      ? window._pdxIssueMapping(item, issueKey) : mappingOn(item, issueKey);
+    if (!m || typeof window._voteEffectiveSupport !== 'function') return [];
+    if (m.bothSides && m.sides && m.sides.length > 1) {
+      var adv = window._voteEffectiveSupport(item, 'yea_supports');
+      if (adv === null || typeof adv === 'undefined') return [];
+      var out = [];
+      m.sides.forEach(function (sm) {
+        var e = sm.supportMeaning === 'yea_opposes' ? !adv : adv;
+        var w = e ? 'advances' : 'opposes';
+        if (out.indexOf(w) < 0) out.push(w);
+      });
+      return out;
+    }
+    var one = rdSide(item, issueKey);
+    return one === null ? [] : [one];
+  }
+
   function rdSide(item, issueKey) {
     // The engine's own lookup, so a bill mapped to both sides of this key reads
     // as no side here exactly as it does in the index (see _pdxIssueMapping).
@@ -2109,7 +2131,7 @@
   // of several already-eligible items is quoted; it hides no row.
   var RD_SIDE_WORD = { advances: 'advanced-it', opposes: 'cut-against-it' };
   function rdStrongest(pid, issueKey, items, records, want) {
-    var pool = items.filter(function (it) { return rdSide(it, issueKey) === want; });
+    var pool = items.filter(function (it) { return rdSides(it, issueKey).indexOf(want) >= 0; });
     pool.sort(function (a, b) {
       if (!!a.isProcedural !== !!b.isProcedural) return a.isProcedural ? 1 : -1;
       if (!!a.isAmendment !== !!b.isAmendment) return a.isAmendment ? 1 : -1;
@@ -2198,7 +2220,7 @@
       var acts = false, soft = false;
       items.forEach(function (it) {
         if (!mappingOn(it, issueKey)) return;
-        if (rdSide(it, issueKey) === null) return;
+        if (!rdSides(it, issueKey).length) return;
         var ins = instrumentOf(it);
         if (!ins) { acts = true; soft = true; return; }
         if (ins.key !== 'vote') acts = true;

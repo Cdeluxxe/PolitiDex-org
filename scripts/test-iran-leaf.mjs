@@ -115,7 +115,7 @@ const onIran = seed.measures.filter((m) => (m.issues || []).some((i) => i.issueK
   for (const m of onIran) {
     const i = m.issues.find((x) => x.issueKey === KEY);
     ok(/\bIran\b/.test(i.rationale), `${m.number}: the rationale names Iran as the subject`);
-    ok(i.isPrimary === false, `${m.number}: filed alongside its existing rows, not as their replacement`);
+    ok(!("isPrimary" in i) && !("weight" in i), `${m.number}: filed alongside its existing rows, not as their replacement (seed carries no weight or isPrimary)`);
     ok(m.issues.length > 1, `${m.number}: keeps its other leaves`);
   }
   for (const n of ["S.J.Res. 7", "S.J.Res. 83", "S.J.Res. 90", "S.J.Res. 98", "H.Con.Res. 108"]) {

@@ -411,7 +411,7 @@ function itemsFor(lane, issueRows) {
       supportMeaning: r.support_meaning, rationale: r.rationale || null });
     byMeasure.set(r.measure_id, l);
   }
-  for (const l of byMeasure.values()) l.sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary) || b.weight - a.weight);
+  for (const l of byMeasure.values()) l.sort((a, b) => String(a.issueKey).localeCompare(String(b.issueKey)) || String(a.supportMeaning).localeCompare(String(b.supportMeaning)));
   const byMember = new Map();
   const push = (pid, it) => { const l = byMember.get(pid) || []; l.push(it); byMember.set(pid, l); };
   const stats = { votes: 0, positions: 0 };

@@ -182,11 +182,11 @@ for (const b of BILLS) {
   const row = seed.issues.find((i) => i.issueKey === b.key);
   ok(row, `${b.n} seed has the ${b.key} row`);
   eq(row && row.supportMeaning, b.dir, `${b.n} seed meaning`);
-  eq(row && row.weight, b.w, `${b.n} seed weight`);
-  eq(row && row.isPrimary, b.p, `${b.n} seed primary`);
+  // No weights: the seed carries no weight or isPrimary.
+  ok(row && !("weight" in row) && !("isPrimary" in row), `${b.n} seed row carries no weight or isPrimary`);
   eq(row && row.sourceUrl, b.text, `${b.n} seed source`);
   // Later tagger-audit batches may add a second key as a weight-45 secondary; this batch's row stays the only one it wrote.
-  if (!b.existing) ok(seed.issues.every((i) => i.issueKey === b.key || (!i.isPrimary && i.weight === 45)), `${b.n} seed has one issue row from this batch (others are weight-45 tagger-audit secondaries)`);
+  if (!b.existing) ok(seed.issues.every((i) => i.issueKey === b.key || (!("isPrimary" in i) && !("weight" in i))), `${b.n} seed has one issue row from this batch (others are weight-45 tagger-audit secondaries)`);
 }
 const index = measureAddresses(ROOT);
 for (const b of BILLS) {

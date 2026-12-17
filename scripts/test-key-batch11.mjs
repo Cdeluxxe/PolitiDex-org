@@ -38,7 +38,9 @@ const EXPECT = [
 ];
 for (const [c, n, k, s] of EXPECT) assert.equal(side(c, n, k), s, c + " " + n + " " + k);
 // Earlier rows are untouched: H.R. 8884 keeps social_security as primary, H.R. 2304 keeps minimum_wage.
-assert.ok(get(119, "H.R. 8884").issues.some((x) => x.issueKey === "social_security" && x.isPrimary));
+assert.ok(get(119, "H.R. 8884").issues.some((x) => x.issueKey === "social_security"));
+// No weights: the seed carries no weight or isPrimary.
+assert.ok(get(119, "H.R. 8884").issues.every((x) => !("weight" in x) && !("isPrimary" in x)), "seed rows carry no weight or isPrimary");
 assert.ok(get(119, "H.R. 2304").issues.every((x) => x.issueKey !== "disability_services"), "H.R. 2304 is tag-only");
 // Migration: one row per seeded side, keys registered, no roll call or position writes.
 const sql = R("netlify/database/migrations/20270101001020_vr_key_batch11.sql");

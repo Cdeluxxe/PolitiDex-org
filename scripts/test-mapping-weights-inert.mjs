@@ -10,10 +10,10 @@
 //      direction indexes, receipt-card candidates/audits and Alignment Tool votes.
 //   2. THE PRIMARY FLAG IS A LABEL. Toggling `isPrimary` on every mapping moves no
 //      score, verdict, index or card.
-//   3. BOTH SIDES OF ONE KEY IS NO SIGNAL. A bill mapped yea_supports AND
-//      yea_opposes on the same key (the S. 5653 shape) contributes nothing to that
-//      key's scores, in either row order, and a record with it added scores
-//      exactly like the record without it.
+//   3. BOTH SIDES OF ONE KEY EACH COUNT. A bill mapped yea_supports AND
+//      yea_opposes on the same key (the S. 5653 shape) counts each side once on
+//      that key, in either row order and whatever weight a row carries, and a
+//      record with it added gains one on each side.
 //   4. NOTHING IN THE SCORING PATH READS `.weight`. Structural check over the
 //      engine functions that score or promote.
 //   5. THE CURATED DATA IS UNTOUCHED. The S. 5653 seed rows keep their weight,
@@ -126,7 +126,7 @@ for (const [wn, w] of Object.entries(WEIGHTINGS)) {
   eq(s.contradictScore, 200, "contradict score is a count of equal units (103 nay, 104 yea_opposes)");
 }
 
-// ── 3. Both sides of one key → no movement on that key ──────────────────────
+// ── 3. Both sides of one key → each side counts once ──────────────────────
 const both = (order, w) => vote(900, "yea", order === "sup-first"
   ? [map(K, "yea_supports", w ? 100 : undefined, false), map(K, "yea_opposes", w ? 10 : undefined, false), map(K2, "yea_supports", 100, false)]
   : [map(K, "yea_opposes", w ? 100 : undefined, false), map(K, "yea_supports", w ? 10 : undefined, false), map(K2, "yea_supports", 100, false)]);
@@ -136,24 +136,22 @@ for (const order of ["sup-first", "opp-first"]) {
       const item = { ...both(order, withW), position: pos };
       for (const st of ["support", "oppose"]) {
         const alone = win._issueRecordSummary(K, st, [item]);
-        eq(alone.consistentScore, 0, `both-sides ${order} ${pos} (${st}) gave a consistent score`);
-        eq(alone.contradictScore, 0, `both-sides ${order} ${pos} (${st}) gave a contradict score`);
-        eq(alone.consistent + alone.contradicts, 0, `both-sides ${order} ${pos} (${st}) was judged as a side`);
-        eq(alone.noPosition, 1, `both-sides ${order} ${pos} (${st}) should be listed as no position`);
+        eq(alone.consistentScore, 100, `both-sides ${order} ${pos} (${st}) counts one consistent unit`);
+        eq(alone.contradictScore, 100, `both-sides ${order} ${pos} (${st}) counts one contradict unit`);
+        eq(alone.consistent + alone.contradicts, 2, `both-sides ${order} ${pos} (${st}) is judged on both sides`);
+        eq(alone.noPosition, 0, `both-sides ${order} ${pos} (${st}) is not listed as no position`);
         const withIt = win._issueRecordSummary(K, st, refRecs.concat([item]));
         const without = win._issueRecordSummary(K, st, refRecs);
-        eq(withIt.consistentScore, without.consistentScore, `both-sides ${order} ${pos} moved the consistent score`);
-        eq(withIt.contradictScore, without.contradictScore, `both-sides ${order} ${pos} moved the contradict score`);
-        eq(withIt.netVerdict, without.netVerdict, `both-sides ${order} ${pos} moved the verdict`);
+        eq(withIt.consistentScore, without.consistentScore + 100, `both-sides ${order} ${pos} adds one consistent unit`);
+        eq(withIt.contradictScore, without.contradictScore + 100, `both-sides ${order} ${pos} adds one contradict unit`);
       }
       const xi = win._recordDirectionIndex(K, refRecs.concat([item]), { memberRecordCount: 50 });
       const xo = win._recordDirectionIndex(K, refRecs, { memberRecordCount: 50 });
-      eq(xi.advances, xo.advances, `both-sides ${order} ${pos} moved the index's advances`);
-      eq(xi.opposes, xo.opposes, `both-sides ${order} ${pos} moved the index's opposes`);
-      eq(xi.advanceScore, xo.advanceScore, `both-sides ${order} ${pos} moved advanceScore`);
-      eq(xi.opposeScore, xo.opposeScore, `both-sides ${order} ${pos} moved opposeScore`);
-      eq(xi.token, xo.token, `both-sides ${order} ${pos} moved the index token`);
-      // The bill's OTHER key is still recorded normally: only the split key is neutral.
+      eq(xi.advances, xo.advances + 1, `both-sides ${order} ${pos} adds one to the index's advances`);
+      eq(xi.opposes, xo.opposes + 1, `both-sides ${order} ${pos} adds one to the index's opposes`);
+      eq(xi.advanceScore, xo.advanceScore + 100, `both-sides ${order} ${pos} adds one advanceScore unit`);
+      eq(xi.opposeScore, xo.opposeScore + 100, `both-sides ${order} ${pos} adds one opposeScore unit`);
+      // The bill's OTHER key is still recorded normally.
       const other = win._issueRecordSummary(K2, "support", [item]);
       eq(other.consistent + other.contradicts, 1, `both-sides ${order} ${pos}: the bill's single-sided key should still record the vote`);
     }

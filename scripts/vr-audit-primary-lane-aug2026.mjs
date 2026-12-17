@@ -131,7 +131,7 @@ for (const r of mapRows) {
   issuesByMeasure.set(r.measure_id, list);
 }
 for (const l of issuesByMeasure.values()) {
-  l.sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary) || b.weight - a.weight);
+  l.sort((a, b) => String(a.issueKey).localeCompare(String(b.issueKey)) || String(a.supportMeaning).localeCompare(String(b.supportMeaning)));
 }
 
 // ── LANE: can a member hold this instrument at all? ──────────────────────────

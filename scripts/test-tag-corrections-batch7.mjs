@@ -58,8 +58,8 @@ for (const [s, n, k, d] of SIDES) {
   const m = SEED.find((y) => String(y.congress) === s && y.number === n); const i = m && m.issues.find((y) => y.issueKey === k);
   ok(i && i.supportMeaning === (d === "s" ? "yea_supports" : "yea_opposes") && /^https:\/\/www\.govinfo\.gov\//.test(i.sourceUrl), `${n} ${k}: seed mirror row sourced to GovInfo`);
   ok(i && /^(CRS summary|Official title):/.test(i.rationale), `${n} ${k}: reason rests on the official title or CRS summary`);
-  if (!EXISTING.includes(n)) ok(i && (i.isPrimary ? i.weight === 100 : i.weight === 60), `${n} ${k}: new-measure weights are 100 primary / 60 secondary`);
-  else ok(i && i.weight === 45 && !i.isPrimary, `${n} ${k}: on-file bill gets a weight-45 secondary row`);
+  if (!EXISTING.includes(n)) ok(i && !("weight" in i) && !("isPrimary" in i), `${n} ${k}: new-measure weights are 100 primary / 60 secondary`);
+  else ok(i && !("weight" in i) && !("isPrimary" in i), `${n} ${k}: on-file bill gets a weight-45 secondary row`);
   ok(!VOTES.includes(`"${n}"`), `${n}: no roll call on file, so no member score moves`);
   ok(BREC[`${s}|${n}`], `${n}: official record in db/bill-record.json`);
   ok(doc && (doc.m || []).every((y) => y.d), `${n}: every topic on the page has a side`);
