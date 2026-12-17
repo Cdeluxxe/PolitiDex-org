@@ -1,0 +1,677 @@
+{
+  "_comment": "SOUTH DAKOTA LEGISLATURE: hand-reviewed bills from the 2025 and 2026 regular sessions (100th and 101st Legislature) and the issue mapping for each. Read by netlify/lib/sd-legislature-votes.ts (sdStateRecordFrom) to build the separate 'State record (South Dakota Legislature)' on a South Dakota legislator's profile. Never read by the federal Direction Match headline, the Evidence Locker, ground truth, publish or promotion. Each bill was checked against its official bill text from the South Dakota Legislature (mylrc.sdlegislature.gov documents). NO WEIGHTS: each row is one separate idea and counts 1 on its topic; a bill may count more than once on the same topic. Bills that do not point one way on an existing key, or that had no floor vote on passage, are listed in _refused. The same bill number can be used in both sessions (SB 190, HB 1220), so every bill is identified by bill and year together.",
+  "session": "2025 and 2026 Regular Sessions (100th and 101st South Dakota Legislature)",
+  "jurisdiction": "SD",
+  "sourceHome": "https://sdlegislature.gov/",
+  "basis": "Official bill pages on sdlegislature.gov (sourceUrl) and official bill text. Floor votes come from the South Dakota Legislature's official roll call records (sdlegislature.gov/api/Votes), built into db/sd-legislature-votes.json by scripts/sd-legislature-votes-build.mjs.",
+  "_admission": "Applied in code (sdCountingRolls), not here: recorded floor votes on passage only (Do Pass, Do Pass as amended, Concur in amendments, Conference Committee report adopted, Veto override); one counting vote per bill per chamber (that chamber's last one); skipped when the losing side is under 10% of yes + no.",
+  "bills": [
+    {
+      "bill": "HB 1052",
+      "year": 2025,
+      "title": "Ban on eminent domain for carbon pipelines",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25581",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars anyone from using eminent domain to take right-of-way for, build, or run a pipeline whose main purpose is carrying carbon oxide. A yes vote protects landowners from having land taken for these pipelines."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1249",
+      "year": 2025,
+      "title": "Landowner protections in carbon pipeline easement deals",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26133",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars carbon oxide pipeline companies and their agents from using deception, fraud, harassment, intimidation, or threats to get a landowner to sign an easement, and lets a harmed landowner sue. A yes vote adds protections for landowners."
+        }
+      ]
+    },
+    {
+      "bill": "SB 198",
+      "year": 2025,
+      "title": "Conditions before condemnation proceedings",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26113",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets conditions a party with eminent domain power must meet before it can start condemnation proceedings to take private property. A yes vote adds limits before private land can be condemned."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1259",
+      "year": 2025,
+      "title": "School restrooms and changing rooms by sex",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25894",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Requires public school restrooms, locker rooms, and changing rooms for multiple people to be used only by students of the matching biological sex, with other accommodations available on request. A yes vote limits transgender students to facilities that match their sex at birth."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1260",
+      "year": 2025,
+      "title": "Birth certificates and IDs to reflect biological sex",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26071",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Requires birth certificates, driver licenses, and certain other official documents to list sex as defined by biology. A yes vote bars changing the sex listed on these documents to match gender identity."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1201",
+      "year": 2025,
+      "title": "School staff rules on gender identity",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25575",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars school staff from giving instruction or presentations to students about gender identity or gender expression. A yes vote removes gender identity lessons from schools."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires school staff to tell a parent when a student's gender confusion or gender dysphoria is discussed, and bars staff from keeping that information from parents. A yes vote gives parents a right to be told."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1223",
+      "year": 2025,
+      "title": "Conscience exemptions from vaccinations",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26060",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets people claim a conscience exemption from certain required vaccinations. A yes vote widens personal choice over vaccine requirements."
+        }
+      ]
+    },
+    {
+      "bill": "SB 190",
+      "year": 2025,
+      "title": "School choice education tax credit",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26123",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives property owners a credit against school district property taxes for education expenses they pay for a child enrolled in a nonpublic school or taught through alternative instruction such as home school. A yes vote creates public support for families choosing schools outside the public system."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1239",
+      "year": 2025,
+      "title": "Limits on obscene material in school and public libraries",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25730",
+      "issues": [
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires public schools and public libraries to adopt policies that restrict minors from obscene material, with a right to appeal to the school board and to court. A yes vote gives boards more say over what minors can access in libraries."
+        }
+      ]
+    },
+    {
+      "bill": "SB 164",
+      "year": 2025,
+      "title": "Election deepfakes",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26046",
+      "issues": [
+        {
+          "issueKey": "ai_deepfakes_elections",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars using an AI-made deepfake of a candidate to influence an election unless it carries a disclosure, and sets a penalty. A yes vote restricts deceptive AI content in elections."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1066",
+      "year": 2025,
+      "title": "30-day residency for voter registration",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25736",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Defines a resident for voting as someone who lives and usually sleeps at a fixed dwelling for at least thirty days in a row. A yes vote tightens the residency rules voters must meet to register."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1208",
+      "year": 2025,
+      "title": "Mail forwarding addresses and federal-only voters",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25806",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Treats someone who registers or votes absentee using only a mail forwarding service or post office box address as a federal voter, limited to federal races. A yes vote tightens residency checks for voters without a physical address in the state."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1220",
+      "year": 2025,
+      "title": "Removing deceased and inactive voters from the rolls",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26205",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets an immediate family member file an affidavit to remove a deceased voter from the rolls and changes when auditors must send address checks to inactive voters. A yes vote adds voter roll cleanup steps."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1132",
+      "year": 2025,
+      "title": "Child care assistance for child care workers",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25949",
+      "issues": [
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes employees of licensed child care programs eligible for the state child care assistance program by not counting their household income. A yes vote widens help with child care costs. The Governor vetoed the bill and the House did not override."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1058",
+      "year": 2025,
+      "title": "Medical debt off credit reports",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25526",
+      "issues": [
+        {
+          "issueKey": "medical_debt",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars medical creditors and debt collectors from reporting medical debt to credit reporting agencies, with a penalty. A yes vote keeps medical debt off credit reports."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1218",
+      "year": 2025,
+      "title": "Concealed carry for county and city employees",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26037",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars counties and cities from banning their employees, officers, and volunteers who may lawfully carry from having a concealed firearm in public buildings, vehicles, and property. A yes vote widens where these workers may carry."
+        }
+      ]
+    },
+    {
+      "bill": "SB 100",
+      "year": 2025,
+      "title": "Concealed carry on technical college campuses",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25721",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars the Board of Technical Education and its schools from restricting lawful concealed carry by people with an enhanced permit on campus, with set exceptions. A yes vote widens concealed carry on these campuses."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1235",
+      "year": 2025,
+      "title": "Tighter cap on property tax revenue growth",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26127",
+      "issues": [
+        {
+          "issueKey": "prop_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lowers the yearly limit on growth in property tax revenue for taxing districts from three percent to two and a half percent and puts school districts under a yearly limit. A yes vote holds down property tax increases."
+        }
+      ]
+    },
+    {
+      "bill": "SB 216",
+      "year": 2025,
+      "title": "Limits on assessed value growth for homes",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26256",
+      "issues": [
+        {
+          "issueKey": "prop_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Caps growth in the total assessed value of owner-occupied homes in each county at three percent a year for taxes payable 2027 to 2031, limits some property tax revenue increases, and revises who qualifies for the assessment freeze. A yes vote slows property tax growth for homeowners."
+        }
+      ]
+    },
+    {
+      "bill": "SB 177",
+      "year": 2025,
+      "title": "Sales tax refund for data centers",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25901",
+      "issues": [
+        {
+          "issueKey": "datacenter_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives qualified data centers a sales and use tax refund on equipment, software, and related services. A yes vote adds a tax incentive to attract data centers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1124",
+      "year": 2025,
+      "title": "Medical cannabis without a registry card",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26122",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals the rule that a person must hold a medical cannabis registry card to use the medical cannabis legal defense. A yes vote widens legal protection for medical cannabis use."
+        }
+      ]
+    },
+    {
+      "bill": "SB 188",
+      "year": 2025,
+      "title": "Excuse required to vote absentee",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25735",
+      "issues": [
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Limits absentee voting to voters with a listed reason, such as being away on election day, illness, disability, school, work hours, or care in a facility. A yes vote ends no-excuse absentee voting."
+        }
+      ]
+    },
+    {
+      "bill": "SB 103",
+      "year": 2025,
+      "title": "Ban on vote centers",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25796",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars counties from using vote centers, where any voter in the county can cast a ballot at any center, and keeps voting tied to the home precinct. A yes vote narrows where voters may vote."
+        }
+      ]
+    },
+    {
+      "bill": "SB 12",
+      "year": 2025,
+      "title": "Limits on loans to candidates and committees",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25790",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars candidates and political committees from taking a loan from a person larger than what that person could legally give as a contribution. A yes vote closes a way around contribution limits."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1152",
+      "year": 2025,
+      "title": "No enforcement of UN, WEF, or WHO directives",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25582",
+      "issues": [
+        {
+          "issueKey": "america_first",
+          "supportMeaning": "yea_supports",
+          "rationale": "Declares that intergovernmental bodies such as the United Nations, World Economic Forum, and World Health Organization have no power in the state and bars officials from enforcing their mandates. A yes vote puts state sovereignty over international bodies."
+        }
+      ]
+    },
+    {
+      "bill": "SB 83",
+      "year": 2025,
+      "title": "Treatment over felony for drug ingestion",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/25912",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes first and second drug ingestion offenses misdemeanors and requires drug evaluation and supervised probation with treatment, keeping a felony for a third offense within ten years. A yes vote shifts penalties toward treatment."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1209",
+      "year": 2026,
+      "title": "E-Verify for larger employers",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/27064",
+      "issues": [
+        {
+          "issueKey": "e_verify",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires employers with more than fifty employees to check each new hire's work eligibility through the federal E-Verify system, with a penalty. A yes vote requires E-Verify."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1210",
+      "year": 2026,
+      "title": "Ban on COVID-19 vaccine requirements",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26972",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars employers, schools, state agencies, local governments, and others from requiring a COVID-19 vaccine for a job, enrollment, or a service, with a penalty. A yes vote bans COVID-19 vaccine mandates."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1153",
+      "year": 2026,
+      "title": "Conscience rights for health care providers",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26812",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects health care providers who decline to take part in a service that violates their ethical, moral, or religious beliefs. A yes vote adds conscience protections."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1275",
+      "year": 2026,
+      "title": "Age checks and parent consent for app stores",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26793",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires app stores to verify users' ages and get parental consent before minors download apps or make purchases, with penalties. A yes vote adds age checks and parent controls online."
+        }
+      ]
+    },
+    {
+      "bill": "SB 218",
+      "year": 2026,
+      "title": "Charter schools",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26311",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows charter schools, public schools run under a contract, to be approved by a school board or the Department of Education. A yes vote creates charter schools."
+        }
+      ]
+    },
+    {
+      "bill": "SB 190",
+      "year": 2026,
+      "title": "Parental rights law",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/27012",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars state and local government from substantially burdening a parent's right to direct a child's upbringing, education, health care, and mental health care without a compelling reason. A yes vote writes parental rights into law."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1220",
+      "year": 2026,
+      "title": "Licensing for nicotine product sales",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26654",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets up state licensing and rules for retailers selling nicotine and vapor products, with penalties for violations. A yes vote tightens rules on selling nicotine products."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1113",
+      "year": 2026,
+      "title": "Down payment help for manufactured homes",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26971",
+      "issues": [
+        {
+          "issueKey": "housing_first_time",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a down payment assistance program through the state housing authority for buyers of manufactured homes. A yes vote helps buyers afford a home."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1048",
+      "year": 2026,
+      "title": "Broadband expansion funding",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26865",
+      "issues": [
+        {
+          "issueKey": "broadband",
+          "supportMeaning": "yea_supports",
+          "rationale": "Approves $87 million in federal spending authority for grants to expand broadband infrastructure under the federal BEAD program. A yes vote funds broadband expansion."
+        }
+      ]
+    },
+    {
+      "bill": "SB 42",
+      "year": 2026,
+      "title": "Higher penalties for drugs in prisons",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/26755",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises penalties for ingesting, possessing to deliver, or delivering a controlled substance in a state prison. A yes vote toughens penalties for drugs in prisons."
+        }
+      ]
+    },
+    {
+      "bill": "SB 113",
+      "year": 2026,
+      "title": "Felony for preventing religious practice",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/27079",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes it a Class 6 felony to use threats or violence to stop someone from practicing their religion. A yes vote raises protection for religious practice."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1217",
+      "year": 2026,
+      "title": "Limits on school employer support for unions",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/27126",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars public education employers from using public money to support a labor organization, including deducting union dues from paychecks, with a penalty. A yes vote restricts support for teacher unions."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1246",
+      "year": 2026,
+      "title": "No secret data center deals",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/27243",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars state agencies and local governments from signing confidentiality or nondisclosure agreements about building or locating a data center. A yes vote makes data center deals public."
+        }
+      ]
+    },
+    {
+      "bill": "SB 245",
+      "year": 2026,
+      "title": "Homeowner property tax reduction fund",
+      "sourceUrl": "https://sdlegislature.gov/Session/Bill/27158",
+      "issues": [
+        {
+          "issueKey": "prop_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a homeowner property tax reduction fund and moves money into it to lower property taxes on owner-occupied homes. A yes vote funds property tax relief for homeowners."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "HB 1062",
+      "year": 2025,
+      "why": "Changes what the voter registration file holds and how it is published, opening some data and keeping other parts private; it does not point one way on one key."
+    },
+    {
+      "bill": "SB 59",
+      "year": 2025,
+      "why": "Rewrites the felony schedule for contraband in state prisons; the text does not show penalties moving one way overall."
+    },
+    {
+      "bill": "SB 51",
+      "year": 2025,
+      "why": "Requires the Ten Commandments to be displayed in classrooms; no existing key covers religious displays in public schools."
+    },
+    {
+      "bill": "HB 1054",
+      "year": 2025,
+      "why": "Lets public schools hire or accept volunteer school chaplains; no existing key covers this."
+    },
+    {
+      "bill": "HB 1109",
+      "year": 2025,
+      "why": "Bans making or selling cell-cultured meat; no existing key covers lab-grown food."
+    },
+    {
+      "bill": "HB 1169",
+      "year": 2025,
+      "why": "Changes the signature requirement to put a constitutional amendment on the ballot; no existing key covers citizen initiatives."
+    },
+    {
+      "bill": "SB 201",
+      "year": 2025,
+      "why": "Bars state candidates from taking money from federal candidate committees; left out to avoid counting the same campaign-money dispute twice next to SB 12, which covers the broader loan limit."
+    },
+    {
+      "bill": "HB 1242",
+      "year": 2025,
+      "why": "Caps what a political action committee may take from a federal candidate's committee; same dispute as SB 201, left out for the same reason."
+    },
+    {
+      "bill": "HB 1085",
+      "year": 2025,
+      "why": "Pauses construction of carbon dioxide pipelines; a moratorium is not the same as limiting eminent domain, and no other key fits."
+    },
+    {
+      "bill": "HB 1228",
+      "year": 2025,
+      "why": "Requires an environmental impact statement for carbon dioxide pipeline permits; a permit study does not point one way on an existing key."
+    },
+    {
+      "bill": "SB 156",
+      "year": 2025,
+      "why": "Raises the minimum age to marry; no existing key covers marriage age."
+    },
+    {
+      "bill": "SB 172",
+      "year": 2025,
+      "why": "Creates a presumption of joint physical custody; no existing key covers custody rules."
+    },
+    {
+      "bill": "HB 1068",
+      "year": 2026,
+      "why": "Lets pharmacists dispense ivermectin and hydroxychloroquine under a protocol; it is about drug access, not vaccine or medical mandates."
+    },
+    {
+      "bill": "HB 1163",
+      "year": 2026,
+      "why": "Exempts people from required genetic-based vaccinations; left out to avoid counting the same vaccine-mandate question twice next to HB 1210 the same session."
+    },
+    {
+      "bill": "HB 1171",
+      "year": 2026,
+      "why": "Requires blood donors to disclose COVID-19 or mRNA vaccination status; it does not point one way on medical freedom."
+    },
+    {
+      "bill": "HB 1015",
+      "year": 2026,
+      "why": "Creates a pilot for supervised pretrial release; it does not change cash bail."
+    },
+    {
+      "bill": "SB 221",
+      "year": 2026,
+      "why": "Regulates retail sale of nicotine products; same licensing question as HB 1220 the same session, so only HB 1220 is counted."
+    },
+    {
+      "bill": "HB 1112",
+      "year": 2026,
+      "why": "Widens the definition of an electronic smoking device to devices without nicotine; a definition change alone does not clearly tighten sales rules."
+    },
+    {
+      "bill": "HB 1160",
+      "year": 2026,
+      "why": "Repeals the medical marijuana oversight committee; a change to a legislative committee does not point one way on cannabis policy."
+    },
+    {
+      "bill": "HB 1099",
+      "year": 2026,
+      "why": "Reschedules an FDA-approved psilocybin drug if approved; it follows federal approval and does not point one way on an existing key."
+    },
+    {
+      "bill": "HB 1077",
+      "year": 2026,
+      "why": "Treats cultivated-protein food as adulterated; no existing key covers lab-grown food."
+    },
+    {
+      "bill": "HB 1087",
+      "year": 2026,
+      "why": "Bans paid petition circulators; no existing key covers citizen initiatives."
+    },
+    {
+      "bill": "HB 1253",
+      "year": 2026,
+      "why": "Changes how homes and nonagricultural property are assessed; the shift between property classes does not point one way on relief."
+    },
+    {
+      "bill": "HB 1308",
+      "year": 2026,
+      "why": "Cuts homeowner property taxes and raises sales tax rates together; the mix does not point one way on one key."
+    },
+    {
+      "bill": "SB 214",
+      "year": 2026,
+      "why": "Changes how the statewide voter registration file is published; it does not point one way on one key."
+    },
+    {
+      "bill": "HB 1082",
+      "year": 2026,
+      "why": "Sets how the state reimburses schools that serve free or reduced-price meals; no existing key fits school meal reimbursement."
+    },
+    {
+      "bill": "SB 198",
+      "year": 2026,
+      "why": "Restricts student cell phone use during the school day; this is a school rule, not online platform safety."
+    },
+    {
+      "bill": "HB 1278",
+      "year": 2026,
+      "why": "Bars certain political committees from taking contributions from some state officers and employees; too narrow to point one way on money in politics."
+    }
+  ]
+}
