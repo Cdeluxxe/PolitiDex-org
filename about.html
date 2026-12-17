@@ -426,6 +426,7 @@
           <a href="#m-writing" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">✍️ Writing Standard</a>
           <a href="#m-issues" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🎯 How We Organize Issues</a>
           <a href="#m-sides" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">↕️ Bill Sides</a>
+          <a href="#m-votes" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🗳️ How Votes Count</a>
           <a href="#m-batches" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">📦 Topic Batches</a>
           <a href="#m-money" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">💰 Money Data</a>
           <a href="#m-lobbying" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🏢 Lobbying Data</a>
@@ -960,6 +961,31 @@
         </div>
       </div>
 
+      <!-- v1.4 · How One Bill's Votes Count — the medium path (Colt, Dec 17, 2026).
+           Facts mirror stance-helpers.js _billPointLines / _billShares and
+           scripts/test-scoring-rules-medium-path.mjs. Description only. -->
+      <div id="m-votes" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.3s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(30,53,96,0.5);">
+          <div class="w-9 h-9 rounded-xl bg-steel-300/10 border border-steel-300/20 flex items-center justify-center text-lg flex-shrink-0">🗳️</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">How One Bill&rsquo;s Votes Count</h3>
+        </div>
+        <div class="p-5 sm:p-6 space-y-3">
+          <p class="text-sm text-steel-300 leading-relaxed">A bill can get many roll-call votes on its way through Congress. These rules decide which of a lawmaker&rsquo;s votes speak for the bill, so one long fight never counts more than an ordinary bill and anyone can check the math by hand.</p>
+          <ul class="space-y-2 text-sm text-steel-300">
+            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">One point per bill, in each chamber.</strong> A House member&rsquo;s votes on a bill add up to one point. A senator&rsquo;s do too.</span></li>
+            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">The final vote leads.</strong> The point is tied to the last final vote the lawmaker cast on the bill: passage, agreeing to the other chamber&rsquo;s changes, or a vote to override a veto. A later final vote <strong class="text-white">replaces</strong> an earlier one. For example, a veto override vote takes the place of the first passage vote instead of sharing with it.</span></li>
+            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">The final vote always holds at least half.</strong> If the lawmaker cast no other vote on the bill, the final vote is the whole point.</span></li>
+            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">Other votes share the other half.</strong> Amendment votes and motions on the bill can fill the other half. Amendments that change the core of the bill come first.</span></li>
+            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">Big amendments get their own line.</strong> An amendment that changes the bill&rsquo;s core gets its own half point on a separate line. One bill never counts more than <strong class="text-white">1.5 points</strong> in one chamber.</span></li>
+            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">Left-out votes are listed, with the reason.</strong> A vote that was replaced by a later final vote, or that did not fit under the limit, earns nothing. It still shows on the record with one line saying why.</span></li>
+            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">Cloture and other process votes.</strong> A vote to end debate (cloture) or another vote about floor process is never the final vote. If those are the only votes a lawmaker has on a bill, the bill counts at one quarter until a final vote replaces them.</span></li>
+            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">A president&rsquo;s veto counts in full.</strong> A regular veto is the president&rsquo;s own full action against the bill. It is counted on the president&rsquo;s record, separate from Congress, and it replaces any other action the president has on file for that bill.</span></li>
+          </ul>
+          <p class="text-sm text-steel-300 leading-relaxed">None of this ranks one topic or one bill above another. Every idea in a bill still counts 1 on its topic.</p>
+          <div class="m-prov"><span class="m-prov-dot"></span><span>Last verified <strong>Dec 2026</strong> · Written from the vote-counting rules in the scoring code and their tests.</span></div>
+        </div>
+      </div>
+
       <!-- v1.4 · Topic Batches — How Bills Are Added to Topics -->
       <div id="m-batches" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.31s;">
         <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(30,53,96,0.5);">
@@ -1134,6 +1160,7 @@
                   <td class="py-3 pr-3 font-condensed text-xs tracking-wider uppercase text-steel-400 whitespace-nowrap">Dec 2026</td>
                   <td class="py-3 text-sm text-steel-300 leading-relaxed">
                     <ul class="space-y-1 list-disc list-inside marker:text-steel-500">
+                      <li>Added &ldquo;How One Bill&rsquo;s Votes Count&rdquo;: the last final vote leads and holds at least half of a bill&rsquo;s point, a veto override replaces the first passage vote, big amendments get their own half point up to 1.5 points per chamber, left-out votes are listed with a reason, and a president&rsquo;s veto counts in full.</li>
                       <li>Added sections on bill sides (Supports and Opposes), topic batches, money data, lobbying data, and the People&rsquo;s Mandate.</li>
                       <li>Added a &ldquo;What you can do here&rdquo; overview of the site&rsquo;s parts.</li>
                       <li>Now lists all thirteen Core National Issues. It said twelve before.</li>
@@ -1183,7 +1210,7 @@
             <summary class="cursor-pointer font-condensed text-xs tracking-widest uppercase text-steel-400 hover:text-steel-200 select-none" style="min-height:40px;display:flex;align-items:center;gap:.4rem;">📋 Markdown source (copy for docs)</summary>
             <pre class="mt-2 bg-black/40 border border-white/8 rounded-xl p-3 overflow-x-auto text-xs text-steel-300" style="white-space:pre;"><code>| Version | Date     | Changes |
 |---------|----------|---------|
-| v1.4    | Dec 2026 | Bill sides; topic batches; money data; lobbying data; Mandate; thirteen core issues; retired-formula example removed; receipt rules match today's site; party-neutral wording |
+| v1.4    | Dec 2026 | How one bill's votes count (final vote leads, 1.5-point cap, veto in full); bill sides; topic batches; money data; lobbying data; Mandate; thirteen core issues; retired-formula example removed; receipt rules match today's site; party-neutral wording |
 | v1.3    | Jul 2026 | Evidence Strength system; writing standard + issue vocabulary; data-center example; provenance + cross-links; a11y/mobile/perf pass |
 | v1.2    | May 2026 | Multi-AI cross-verification; partial-credit handling |
 | v1.0    | Launch   | Promise % formula; source tiers; verification pipeline; neutrality promise |</code></pre>

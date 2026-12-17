@@ -448,7 +448,161 @@
     //   · THRESHOLDS = a bill counts as 1 toward every "judged" count and floor. The
     //                 point's SPLIT (say 90% backs it / 10% contradicts) only feeds the
     //                 percentage. The 95/65 bands and the issue floors are unchanged.
-    var _DISPOSITION_TYPES = { passage: 1, concurrence: 1 };
+    // ── THE MEDIUM PATH (approved by Colt, Dec 17, 2026) ─────────────────────
+    // This replaces the old 50/50 split, which shared the 50% among every final
+    // vote and let a later vote dilute an earlier one. Now, for ONE bill, ONE
+    // chamber, ONE topic:
+    //   · ANCHOR    = the LAST final (disposition) vote the member cast on the
+    //                 bill: passage, concurrence, or a veto override. A veto
+    //                 override REPLACES the original passage vote, it does not
+    //                 share with it; an earlier final vote (a failed suspension
+    //                 attempt, the first passage before a veto) is listed as
+    //                 replaced, with a one-line reason, and carries no share.
+    //   · AT LEAST HALF = the anchor always owns at least 0.5 of the bill's
+    //                 point, and the whole point when nothing else qualifies.
+    //   · THE OTHER HALF = filled by the bill's other votes (amendments,
+    //                 motions, cloture). Amendments that substantively change the
+    //                 bill's core come first; when they need the room, the other
+    //                 votes are listed as excluded (beyond the cap) with a reason.
+    //   · SUBSTANTIVE AMENDMENT LINE = each substantive amendment also gets its
+    //                 own 0.5 on a separate line, but one bill never totals more
+    //                 than 1.5 points in one chamber. Lines past the cap are
+    //                 listed as excluded with a reason and earn nothing.
+    //   · CLOTURE   = unchanged (PR #1678): procedural, never the anchor, and a
+    //                 bill with only procedural / cloture votes counts at the 0.25
+    //                 procedural factor until a final vote replaces it.
+    // Nothing here is a weight on a bill or a topic: it decides which of one
+    // member's votes on one bill speak for that bill, and how many points the
+    // bill can hold at most.
+    var _DISPOSITION_TYPES = { passage: 1, concurrence: 1, veto_override: 1 };
+    var _BILL_BASE_POINT = 1;
+    var _BILL_ANCHOR_MIN = 0.5;
+    var _SUBSTANTIVE_AMENDMENT_LINE = 0.5;
+    var _BILL_CHAMBER_CAP = 1.5;
+    // An amendment that substantively changes the bill's core provisions. The
+    // curated flag (substantiveAmendment / isSubstantiveAmendment, on the item or on
+    // its issue mapping) decides; an amendment in the nature of a substitute
+    // rewrites the whole bill, so it qualifies on its face. Anything else is an
+    // ordinary amendment. Never a procedural vote.
+    var _SUBSTITUTE_RE = /in the nature of a substitute/i;
+    function _isSubstantiveAmendment(item, mapping) {
+      if (!item || item.kind !== 'vote' || !item.isAmendment || item.isProcedural) return false;
+      if (item.substantiveAmendment === true || item.isSubstantiveAmendment === true) return true;
+      if (mapping && (mapping.substantiveAmendment === true || mapping.isSubstantiveAmendment === true)) return true;
+      if (item.substantiveAmendment === false || item.isSubstantiveAmendment === false) return false;
+      return _SUBSTITUTE_RE.test(String(item.title || '')) || _SUBSTITUTE_RE.test(String(item.action || ''));
+    }
+    // A president's regular veto: the presidential lane's own record item
+    // (consistency.js execRecordsFor), never a floor vote.
+    function _isExecVeto(item) {
+      return !!item && item.execAction === true && item.actionClass === 'vetoed_law';
+    }
+    function _rowOrder(a, b) {
+      var da = String((a.item && a.item.date) || ''), db = String((b.item && b.item.date) || '');
+      if (da !== db) return da < db ? -1 : 1;
+      var ra = Number(a.item && a.item.rollcallId) || 0, rb = Number(b.item && b.item.rollcallId) || 0;
+      if (ra !== rb) return ra < rb ? -1 : 1;
+      return a.i - b.i;
+    }
+    // The bill's point, line by line. rows = [{ item, eff, mapping? }]. Returns
+    // { shares: [...] (same length as rows), lines: [{ index, share, part, reason }],
+    //   total, anchor (row index or -1) }. part is one of 'final', 'other_half',
+    // 'amendment_line', 'split', 'veto', 'excluded', 'no_direction'. Every row
+    // gets exactly one line, and every excluded row says why in one line.
+    function _billPointLines(rows) {
+      rows = rows || [];
+      var n = rows.length, shares = [], lines = [], i;
+      for (i = 0; i < n; i++) { shares.push(0); lines.push(null); }
+      var set = function (k, share, part, reason) { shares[k] = share; lines[k] = { index: k, share: share, part: part, reason: reason || '' }; };
+      var dir = [];
+      for (i = 0; i < n; i++) {
+        var e = rows[i] && rows[i].eff;
+        if (e === null || typeof e === 'undefined') set(i, 0, 'no_direction', 'No yea or nay on record (Present or Not Voting), so it carries no share.');
+        else dir.push({ i: i, item: rows[i].item, mapping: rows[i].mapping });
+      }
+      var finish = function (anchor) {
+        var t = 0; for (var q = 0; q < n; q++) t += shares[q];
+        return { shares: shares, lines: lines, total: t, anchor: anchor };
+      };
+      if (!dir.length) return finish(-1);
+      dir.sort(_rowOrder);
+      // THE PRESIDENT'S VETO: full weight, on the president's own axis, and it
+      // replaces (never stacks with) any other act on file for that bill.
+      var vetoes = dir.filter(function (r) { return _isExecVeto(r.item); });
+      if (vetoes.length) {
+        var v = vetoes[vetoes.length - 1];
+        dir.forEach(function (r) {
+          if (r === v) set(r.i, _BILL_BASE_POINT, 'veto', 'Veto: the president’s final action on this bill, counted at full weight.');
+          else set(r.i, 0, 'excluded', 'Replaced by the veto, which is the president’s final action on this bill.');
+        });
+        return finish(v.i);
+      }
+      var disp = dir.filter(function (r) { return _isDispositionVote(r.item); });
+      var anchor = disp.length ? disp[disp.length - 1] : null;
+      var subst = [], other = [];
+      dir.forEach(function (r) {
+        if (r === anchor) return;
+        if (_isDispositionVote(r.item)) {
+          set(r.i, 0, 'excluded', 'Replaced by a later final vote on this bill' +
+            (anchor.item && anchor.item.date ? ' (' + String(anchor.item.date).slice(0, 10) + ')' : '') + '.');
+          return;
+        }
+        if (_isSubstantiveAmendment(r.item, r.mapping)) subst.push(r); else other.push(r);
+      });
+      var budget = _BILL_CHAMBER_CAP;
+      if (!anchor) {
+        // No final vote on file: the bill's base point is shared evenly by its
+        // votes, exactly as before (and the 0.25 procedural factor still applies
+        // where they are all procedural). A substantive amendment still earns its
+        // own line, up to the cap.
+        var pool = other.concat(subst);
+        pool.forEach(function (r) { set(r.i, _BILL_BASE_POINT / pool.length, 'split', 'No final vote on file yet, so the bill’s point is shared by its votes.'); });
+        budget -= _BILL_BASE_POINT;
+        subst.forEach(function (r) {
+          if (budget >= _SUBSTANTIVE_AMENDMENT_LINE - 1e-9) {
+            budget -= _SUBSTANTIVE_AMENDMENT_LINE;
+            set(r.i, shares[r.i] + _SUBSTANTIVE_AMENDMENT_LINE, 'amendment_line', 'Substantive amendment: its share of the bill plus its own 0.5 line.');
+          } else {
+            lines[r.i].reason = 'Substantive amendment past the 1.5-point cap for one bill in one chamber: no extra line.';
+          }
+        });
+        return finish(-1);
+      }
+      // ANCHORED. Own lines for substantive amendments come out of the room above
+      // the base point (1.5 - 1 = one line); more of them take the other half
+      // before any motion or ordinary amendment does.
+      var ownLines = Math.min(subst.length, Math.round((_BILL_CHAMBER_CAP - _BILL_BASE_POINT) / _SUBSTANTIVE_AMENDMENT_LINE));
+      var fillBySubst = subst.length > ownLines;
+      var anchorShare = (fillBySubst || other.length) ? _BILL_ANCHOR_MIN : _BILL_BASE_POINT;
+      set(anchor.i, anchorShare, 'final', anchorShare === _BILL_BASE_POINT
+        ? 'Final vote on this bill: it carries the whole point.'
+        : 'Final vote on this bill: it always carries at least half the point.');
+      var used = anchorShare;
+      if (fillBySubst) {
+        // The first substantive amendment past the own-line room takes the other half.
+        var fillR = subst[ownLines];
+        set(fillR.i, _BILL_BASE_POINT - _BILL_ANCHOR_MIN, 'other_half', 'Substantive amendment: it fills the other half of the bill’s point (substantive amendments come first).');
+        used += _BILL_BASE_POINT - _BILL_ANCHOR_MIN;
+        other.forEach(function (r) {
+          set(r.i, 0, 'excluded', 'Beyond the cap: the other half of this bill’s point went to a substantive amendment.');
+        });
+      } else if (other.length) {
+        other.forEach(function (r) {
+          set(r.i, (_BILL_BASE_POINT - _BILL_ANCHOR_MIN) / other.length, 'other_half', 'Other vote on this bill: shares the other half of the point.');
+        });
+        used += _BILL_BASE_POINT - _BILL_ANCHOR_MIN;
+      }
+      subst.forEach(function (r, k) {
+        if (fillBySubst && k === ownLines) return;
+        if (k < ownLines && used + _SUBSTANTIVE_AMENDMENT_LINE <= _BILL_CHAMBER_CAP + 1e-9) {
+          set(r.i, _SUBSTANTIVE_AMENDMENT_LINE, 'amendment_line', 'Substantive amendment: its own 0.5 line on this bill.');
+          used += _SUBSTANTIVE_AMENDMENT_LINE;
+        } else {
+          set(r.i, 0, 'excluded', 'Beyond the cap: one bill counts at most 1.5 points in one chamber.');
+        }
+      });
+      return finish(anchor.i);
+    }
     // THE FEED FILES SOME FLOOR ROLL CALLS UNDER actionType 'passage' THAT ARE NOT
     // THE BILL'S DISPOSITION: 325 rows at the time of writing — chair rulings ("On the
     // Decision of the Chair"), points of order, and conference closings ("On Closing
@@ -467,25 +621,27 @@
     // null for anything that must stand alone.
     function _billFoldKey(item) {
       if (!item || item.kind !== 'vote' || !item.measureId) return null;
-      return 'v|' + item.congress + '|' + (item.parentMeasureId || item.measureId);
+      // Per chamber (Dec 17, 2026): each chamber gets its own point on a bill.
+      return 'v|' + item.congress + '|' + (item.parentMeasureId || item.measureId) +
+        (item.chamber ? '|' + String(item.chamber).toLowerCase() : '');
+    }
+    // A president's acts on one bill (congress + bill number). Used only to let a
+    // veto replace any other act the president has on file for the same bill.
+    function _execBillKey(item) {
+      if (!item || item.execAction !== true || item.kind === 'vote') return null;
+      var num = String(item.measureNumber || '').trim();
+      if (!num || typeof item.congress !== 'number') return null;
+      return 'x|' + item.congress + '|' + num.toUpperCase().replace(/\s+/g, ' ');
     }
     // Shares of ONE bill's point on ONE issue. `rows` = [{ item, eff }] for every vote
     // on the bill mapped to the issue; returns an array of the same length (0 for a vote
     // with no direction). The directional shares sum to exactly 1.
+    // Shares of ONE bill's point on ONE issue, from _billPointLines (the medium
+    // path above). Same length as rows; 0 for a vote with no direction or an
+    // excluded vote. The shares sum to the bill's points: 1, or up to 1.5 with
+    // substantive amendment lines.
     function _billShares(rows) {
-      var dirs = [], D = 0, i;
-      for (i = 0; i < rows.length; i++) if (rows[i].eff !== null && typeof rows[i].eff !== 'undefined') {
-        dirs.push(i);
-        if (_isDispositionVote(rows[i].item)) D++;
-      }
-      var out = rows.map(function () { return 0; });
-      if (!dirs.length) return out;
-      var O = dirs.length - D;
-      dirs.forEach(function (k) {
-        if (D && O) out[k] = (_isDispositionVote(rows[k].item) ? 0.5 / D : 0.5 / O);
-        else out[k] = 1 / dirs.length;
-      });
-      return out;
+      return _billPointLines(rows).shares;
     }
     // ── ONE PER IDEA, NO WEIGHTS (Dec 13 and Dec 14, 2026) ───────────────────
     // Bill weights are retired. Nothing here reads a mapping's `weight` or its
@@ -521,15 +677,23 @@
     // true on the first row of each bill }).
     function _billPoints(issueKey, records) {
       var groups = {}, order = [], out = new Map();
+      // A president's veto replaces their other acts on the same bill: those acts
+      // fold with it (and only when a veto is there, so nothing else moves).
+      var vetoBills = {};
+      records.forEach(function (item) {
+        var xk = _isExecVeto(item) ? _execBillKey(item) : null;
+        if (xk && _findIssueMapping(item, issueKey)) vetoBills[xk] = 1;
+      });
       records.forEach(function (item, idx) {
         var m = _findIssueMapping(item, issueKey);
         if (!m) return;
-        var gk = _billFoldKey(item) || ('s|' + idx);
+        var xk2 = _execBillKey(item);
+        var gk = _billFoldKey(item) || ((xk2 && vetoBills[xk2]) ? xk2 : null) || ('s|' + idx);
         if (!groups[gk]) { groups[gk] = []; order.push(gk); }
         groups[gk].push({ item: item, mapping: m, eff: _voteEffectiveSupport(item, m.supportMeaning) });
       });
       order.forEach(function (gk) {
-        var rows = groups[gk], sh = _billShares(rows);
+        var rows = groups[gk], pl = _billPointLines(rows), sh = pl.shares;
         // Today's procedural discount (a quarter weight) is kept on the SCORE WEIGHT
         // only where a bill's whole point rests on procedural votes. It feeds the
         // evidence units, never the percentage or a count.
@@ -551,7 +715,7 @@
           if (settler) advM = _measureAdvanced(settler.item);
         }
         rows.forEach(function (r, i) {
-          out.set(r.item, { g: gk, p: sh[i], f: allProc ? _RECORD_PROCEDURAL_FACTOR : 1, x: bx, first: i === 0, both: both, advM: advM });
+          out.set(r.item, { g: gk, p: sh[i], f: allProc ? _RECORD_PROCEDURAL_FACTOR : 1, x: bx, first: i === 0, both: both, advM: advM, line: pl.lines[i] });
         });
       });
       return out;
@@ -563,7 +727,7 @@
     // the vote that decided the bill. Null when the bill has no directional vote.
     // Exported so the drawer tally (consistency.js) can count the same bills the chip does.
     function _billPointAdvances(rows) {
-      var sh = _billShares(rows), share = 0, settler = null, k, any = false;
+      var pl = _billPointLines(rows), sh = pl.shares, half = pl.total / 2, share = 0, settler = null, k, any = false;
       for (k = 0; k < rows.length; k++) {
         if (rows[k].eff === null || typeof rows[k].eff === 'undefined') continue;
         any = true;
@@ -574,13 +738,19 @@
         }
       }
       if (!any) return null;
-      if (share > 0.5 + 1e-9) return true;
-      if (share < 0.5 - 1e-9) return false;
+      if (share > half + 1e-9) return true;
+      if (share < half - 1e-9) return false;
       return !!(settler && settler.eff);
     }
     window._pdxBillFoldKey = _billFoldKey;
     window._pdxIsDispositionVote = _isDispositionVote;
     window._pdxBillShares = _billShares;
+    window._pdxBillPointLines = _billPointLines;
+    window._pdxIsSubstantiveAmendment = _isSubstantiveAmendment;
+    window._pdxIsExecVeto = _isExecVeto;
+    window._PDX_BILL_RULES = { anchorMin: _BILL_ANCHOR_MIN, basePoint: _BILL_BASE_POINT,
+      substantiveAmendmentLine: _SUBSTANTIVE_AMENDMENT_LINE, chamberCap: _BILL_CHAMBER_CAP,
+      proceduralFactor: _RECORD_PROCEDURAL_FACTOR };
     window._pdxBillPointAdvances = _billPointAdvances;
 
     // Honest depth on a reading that now starts at one bill. 4+ bills carry no tag
@@ -822,6 +992,11 @@
       // Mixed gate's headcount and the thin-record floor.
       var pts = _billPoints(issueKey, records);
       var judgedBills = 0, billJudged = {}, bills = 0;
+      // Votes the medium path left out of a bill's point, each with its one-line
+      // reason (replaced by a later final vote, beyond the cap, replaced by a veto).
+      // A disclosure for the ledger; nothing below scores it.
+      var excludedVotes = [];
+      pts.forEach(function (v, it) { if (v && v.line && v.line.part === 'excluded') excludedVotes.push({ item: it, bill: v.g, reason: v.line.reason }); });
       records.forEach(function (item) {
         var mapping = _findIssueMapping(item, issueKey);
         if (!mapping) return; // record doesn't touch this issue
@@ -935,6 +1110,7 @@
         total: total,
         bills: bills,
         judgedBills: judgedBills,
+        excludedVotes: excludedVotes,
         // 1 bill = "Early signal", 2–3 = "Light record", 4+ = none. Display only; the
         // 95/65 bands and the profile headline floors do not read this.
         strengthTag: (judgedBills >= 1) ? _rdStrengthTag(judgedBills) : '',
@@ -1607,7 +1783,9 @@
       // `folded` is the number of roll calls absorbed into those bills (a disclosure
       // only; nothing below reads it).
       foldOrder.forEach(function (bk) {
-        var recs = foldedBills[bk], sh = _billShares(recs.map(function (r) { return { item: r.item, eff: r.eff }; }));
+        var recs = foldedBills[bk];
+        var bpl = _billPointLines(recs.map(function (r) { return { item: r.item, eff: r.eff, mapping: r.mapping }; }));
+        var sh = bpl.shares, half = bpl.total / 2;
         var share = 0, settler = null, k;
         for (k = 0; k < recs.length; k++) {
           if (recs[k].eff) share += sh[k];
@@ -1615,7 +1793,7 @@
           var d = _isDispositionVote(recs[k].item), dt = String(recs[k].item.date || '');
           if (!settler || (d && !settler.d) || (d === settler.d && dt >= settler.dt)) settler = { d: d, dt: dt, eff: recs[k].eff };
         }
-        var advSide = share > 0.5 + 1e-9 ? true : share < 0.5 - 1e-9 ? false : !!settler.eff;
+        var advSide = share > half + 1e-9 ? true : share < half - 1e-9 ? false : !!settler.eff;
         var lead = recs[0], k2;
         for (k2 = 0; k2 < recs.length; k2++) if (_isDispositionVote(recs[k2].item)) { lead = recs[k2]; break; }
         var allProc = recs.every(function (r) { return r.item && r.item.isProcedural; });

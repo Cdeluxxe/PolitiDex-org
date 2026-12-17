@@ -93,9 +93,12 @@ section("2. THE WEIGHTS — passage 50%, the rest split the other 50%");
   // No disposition vote: plain average. 2 yea + 1 nay → 2/3
   r = one([vote(12, "yea", "cloture"), vote(12, "yea", "proc"), vote(12, "nay", "proc")]);
   near(r.consistent, 2 / 3, "no passage vote → plain average, 2 of 3"); near(r.contradicts, 1 / 3, "1 of 3");
-  // Two disposition votes (passage + concur) share the 50%
-  r = one([vote(13, "yea", "pass"), vote(13, "nay", "pass", { actionType: "concurrence", action: "On the Motion to Concur in the House Amendment" }), vote(13, "yea", "proc")]);
-  near(r.consistent, 0.5 + 0.25, "two dispositions split 0.5 (0.25 each) and the lone procedural takes 0.5"); near(r.contradicts, 0.25, "the concur Nay carries 0.25");
+  // Two final votes (passage, then concur): the MEDIUM PATH (Dec 17, 2026) anchors the
+  // bill to the LAST final vote, which replaces the earlier one instead of sharing with it.
+  r = one([vote(13, "yea", "pass", { date: "2025-06-10T12:00:00.000Z" }), vote(13, "nay", "pass", { actionType: "concurrence", action: "On the Motion to Concur in the House Amendment", date: "2025-06-20T12:00:00.000Z" }), vote(13, "yea", "proc", { date: "2025-06-15T12:00:00.000Z" })]);
+  near(r.consistent, 0.5, "the later concur vote anchors the bill; the lone procedural takes the other half"); near(r.contradicts, 0.5, "the concur Nay (the last final vote) carries at least half");
+  eq(r.excludedVotes.length, 1, "the earlier passage vote is listed as replaced");
+  ok(/Replaced by a later final vote/.test((r.excludedVotes[0] || {}).reason || ""), "…with a one-line reason");
   // Present / Not Voting carry no share
   r = one([vote(14, "yea", "pass"), vote(14, "not_voting", "proc"), vote(14, "present", "proc")]);
   near(r.consistent, 1, "non-directional votes take no share — the passage vote is the whole point");
