@@ -107,16 +107,42 @@ const deps = {
   // THE CAPPED SPEND IS ONE STATEMENT: the first draft of the day inserts 1;
   // every later one adds 1 only while under the cap, so two racing requests
   // cannot both land past it. No row back means the cap refused it.
-  async spendDraft(accountHash: string, day: string, cap: number) {
-    const limit = Math.max(1, Math.min(MEMBER_DAILY_DRAFTS, Math.floor(Number(cap) || 1)));
+  // Drafts this account used on fromDay..toDay (Mountain-time days), read
+  // from the same daily rows the daily cap uses. No new table.
+  async budgetWindowUsed(accountHash: string, fromDay: string, toDay: string) {
     const res = await db.execute(sql`
+      select coalesce(sum(drafts), 0)::int as n from voice_letter_budget
+      where account_hash = ${accountHash} and day >= ${fromDay} and day <= ${toDay}
+    `);
+    return Number(rowsOf(res)[0]?.n) || 0;
+  },
+
+  async spendDraft(accountHash: string, day: string, cap: number, monthly: { fromDay: string; cap: number } | null = null) {
+    const limit = Math.max(1, Math.min(MEMBER_DAILY_DRAFTS, Math.floor(Number(cap) || 1)));
+    // ROLLING CAP (members): the row is written only while the account's
+    // drafts over the window are under it, and the account's budget rows are
+    // locked first so two racing requests are counted one after the other.
+    const monthCap = monthly ? Math.max(1, Math.floor(Number(monthly.cap) || 1)) : null;
+    const fromDay = monthly ? String(monthly.fromDay) : day;
+    const underMonth = monthCap == null ? sql`true` : sql`(
+          select coalesce(sum(drafts), 0) from voice_letter_budget
+          where account_hash = ${accountHash} and day >= ${fromDay} and day <= ${day}
+        ) < ${monthCap}::int`;
+    const upsert = sql`
       insert into voice_letter_budget (account_hash, day, drafts)
-      values (${accountHash}, ${day}, 1)
+      select ${accountHash}, ${day}, 1
+      where ${underMonth}
       on conflict (account_hash, day) do update
         set drafts = voice_letter_budget.drafts + 1, updated_at = now()
-        where voice_letter_budget.drafts < ${limit}::int
+        where voice_letter_budget.drafts < ${limit}::int and ${underMonth}
       returning drafts
-    `);
+    `;
+    const res = monthCap == null
+      ? await db.execute(upsert)
+      : await db.transaction(async (tx: any) => {
+          await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${"voice_letter_budget:" + accountHash}))`);
+          return tx.execute(upsert);
+        });
     return rowsOf(res).length > 0;
   },
 

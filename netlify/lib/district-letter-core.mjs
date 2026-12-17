@@ -29,7 +29,7 @@
 //
 // ── THE CAPS ────────────────────────────────────────────────────────────────
 // After the gate: 1 AI draft a Mountain-time day for a verified free user, a
-// hidden 30 for a member (membership-core.mjs memberFor(), unchanged), and
+// hidden 15 for a member (membership-core.mjs memberFor(), unchanged), and
 // 3 a minute for anyone (the Function's rate limiter). The day turns at
 // midnight America/Denver, the same clock membership-core.mjs uses. The daily
 // count lives in voice_letter_budget and is spent with ONE atomic upsert that
@@ -59,7 +59,11 @@ import { SEAT_HOLDERS } from "./seat-holders.mjs";
 
 // ── NUMBERS ─────────────────────────────────────────────────────────────────
 export const FREE_DAILY_DRAFTS = 1;
-export const MEMBER_DAILY_DRAFTS = 30;
+export const MEMBER_DAILY_DRAFTS = 15;
+// Members also have a rolling cap: 150 AI drafts across the last 30
+// Mountain-time days (today plus the 29 days before it). Free users have none.
+export const MEMBER_MONTHLY_DRAFTS = 150;
+export const MEMBER_ROLLING_DAYS = 30;
 export const PER_MINUTE_DRAFTS = 3;
 export const STORY_MAX = 300;
 export const TALLY_MIN = 5;
@@ -110,6 +114,7 @@ export const COPY = {
   noSeat: "We don't have a seat on file for this official, so AI help is off. The letter below works for everyone.",
   freeCap: "You've used today's AI draft. A new one opens at midnight, Mountain time. You can still edit and use the letter below.",
   memberCap: "AI drafts are resting for today. Try again tomorrow. You can still edit and use the letter below.",
+  memberMonthCap: "You've reached this month's draft limit. It frees up as older drafts pass 30 days. You can still edit and use the letter below.",
   ready: "AI help is on for this rep. It writes from the site's own record and leaves room for your own words.",
   badIssue: "Pick an issue to write about.",
   unknownIssue: "AI help and letter counts aren't set up for this issue yet. The letter below still works.",
@@ -249,6 +254,21 @@ export async function resolveSeat(deps, user, pid) {
 
 function holdersOf(deps) {
   return deps && deps.holders && typeof deps.holders === "object" ? deps.holders : SEAT_HOLDERS;
+}
+
+// The first Mountain-time day inside the rolling window that ends on `day`.
+export function rollingStartDay(day, days = MEMBER_ROLLING_DAYS) {
+  const [y, m, d] = String(day).split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d) - (days - 1) * 86400000).toISOString().slice(0, 10);
+}
+
+// Members only: has this account used its rolling 30-day drafts? A missing
+// counter fails closed, like the daily one.
+async function monthCapped(deps, member, acct, day) {
+  if (!member) return false;
+  if (typeof deps.budgetWindowUsed !== "function") return true;
+  const used = Number(await deps.budgetWindowUsed(acct, rollingStartDay(day), day));
+  return !(used < MEMBER_MONTHLY_DRAFTS);
 }
 
 export function capFor(member) {
@@ -595,7 +615,9 @@ export async function draftLetter(deps, packet) {
 //   findMembership(accountHash)        → voice_membership row | null
 //   issueExists(issueKey)              → boolean
 //   budgetUsed(accountHash, day)       → integer
-//   spendDraft(accountHash, day, cap)  → true when one draft was spent under the cap
+//   spendDraft(accountHash, day, cap, monthly) → true when one draft was spent under the cap
+//                                      (monthly = { fromDay, cap } for members: also under the rolling cap)
+//   budgetWindowUsed(accountHash, fromDay, toDay) → integer, drafts on fromDay..toDay inclusive
 //   refundDraft(accountHash, day)      → void (our failure only)
 //   factsFor(pid, issueKey, seatKey)   → rows for pickFacts()
 //   askModel(params)                   → reply text (thinking already skipped)
@@ -629,11 +651,16 @@ export async function handle(req, deps) {
     if (!v.ok) return json({ ai: false, reason: v.code, note: v.message });
     const member = await memberFor(deps, user);
     const used = typeof deps.budgetUsed === "function" ? Number(await deps.budgetUsed(accountHash(user.uid), mtDay(now))) : Infinity;
-    const left = used < capFor(member);
+    let left = used < capFor(member);
+    let monthOut = false;
+    if (left && member) {
+      try { monthOut = await monthCapped(deps, member, accountHash(user.uid), mtDay(now)); } catch { monthOut = true; }
+      if (monthOut) left = false;
+    }
     return json({
       ai: left,
-      reason: left ? "ok" : "daily_cap",
-      note: left ? COPY.ready : (member ? COPY.memberCap : COPY.freeCap),
+      reason: left ? "ok" : (monthOut ? "monthly_cap" : "daily_cap"),
+      note: left ? COPY.ready : (monthOut ? COPY.memberMonthCap : (member ? COPY.memberCap : COPY.freeCap)),
       counts: true,
     });
   }
@@ -682,8 +709,26 @@ export async function handle(req, deps) {
   const member = await memberFor(deps, user);
   const acct = accountHash(user.uid);
   const day = mtDay(now);
-  const spent = typeof deps.spendDraft === "function" ? !!(await deps.spendDraft(acct, day, capFor(member))) : false;
-  if (!spent) return json({ error: member ? COPY.memberCap : COPY.freeCap, code: "daily_cap", fallback: true }, 429);
+  // ROLLING 30-DAY CAP (members only), checked before the day's try is spent.
+  if (await monthCapped(deps, member, acct, day)) {
+    return json({ error: COPY.memberMonthCap, code: "monthly_cap", fallback: true }, 429);
+  }
+  const monthly = member ? { fromDay: rollingStartDay(day), cap: MEMBER_MONTHLY_DRAFTS } : null;
+  const spent = typeof deps.spendDraft === "function" ? !!(await deps.spendDraft(acct, day, capFor(member), monthly)) : false;
+  if (!spent) {
+    // The spend itself also holds the rolling cap, so two racing requests
+    // cannot both land past it. Say which cap refused.
+    let monthOut = false;
+    if (member) {
+      try { monthOut = await monthCapped(deps, member, acct, day); } catch { monthOut = false; }
+      // Today's count still under the daily 15 means the rolling cap is what refused.
+      if (!monthOut && typeof deps.budgetUsed === "function") {
+        try { monthOut = Number(await deps.budgetUsed(acct, day)) < MEMBER_DAILY_DRAFTS; } catch { monthOut = false; }
+      }
+    }
+    if (monthOut) return json({ error: COPY.memberMonthCap, code: "monthly_cap", fallback: true }, 429);
+    return json({ error: member ? COPY.memberCap : COPY.freeCap, code: "daily_cap", fallback: true }, 429);
+  }
 
   let result;
   try {

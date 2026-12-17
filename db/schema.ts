@@ -1993,7 +1993,7 @@ export const voiceVerifyMemberStarts = pgTable(
 //
 // voice_letter_budget: the daily AI-draft cap. One row per ACCOUNT per
 // Mountain-time day. Verified free users get 1 AI draft a day, members a hidden
-// 30. Raised by one atomic upsert that refuses past the cap. No seat, no issue.
+// 15. Raised by one atomic upsert that refuses past the cap. No seat, no issue.
 //
 //   account_hash  sha256('member:' + uid), truncated — the same account hash as
 //                 voice_membership; never the uid, never the seat-scoped hash.
