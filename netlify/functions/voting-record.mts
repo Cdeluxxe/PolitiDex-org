@@ -100,6 +100,7 @@ import { pageParams, readStateVotes } from "../lib/state-votes-read.js";
 import { stateVotesDeps } from "../lib/state-votes-db.js";
 import { wyStateVotesPage } from "../lib/wy-legislature-votes.js";
 import { idAttachStateRecord } from "../lib/id-legislature-votes.js";
+import { coAttachStateRecord } from "../lib/co-legislature-votes.js";
 import { measureAxis } from "../lib/vr-axis.js";
 // Offline-pack build/cache lives in the shared lib (shared with the ingest path).
 import {
@@ -775,7 +776,11 @@ async function getMemberStateVotes(politicianId: string, url: URL): Promise<Resp
   const body = wyStateVotesPage(politicianId, params) ??
     // An Idaho legislator with counting votes in db/id-legislature-votes.json also gets
     // the separate State record (netlify/lib/id-legislature-votes.ts); otherwise unchanged.
-    idAttachStateRecord(await readStateVotes(stateVotesDeps, politicianId, params), politicianId, params);
+    // A Colorado legislator with counting votes in db/co-legislature-votes.json also gets
+    // the separate State record (netlify/lib/co-legislature-votes.ts); otherwise unchanged.
+    coAttachStateRecord(
+      idAttachStateRecord(await readStateVotes(stateVotesDeps, politicianId, params), politicianId, params),
+      politicianId, params);
   return new Response(JSON.stringify(body), {
     status: 200,
     headers: { "content-type": "application/json", ...publicCdnHeaders({ status: 200, body, cacheControl: "public, max-age=120, stale-while-revalidate=600", varyQuery: true }) },

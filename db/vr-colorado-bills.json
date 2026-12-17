@@ -1,0 +1,519 @@
+{
+  "_comment": "COLORADO GENERAL ASSEMBLY: hand-reviewed bills from the 2025 and 2026 regular sessions (75th General Assembly) and the issue mapping for each. Read by netlify/lib/co-legislature-votes.ts (coStateRecordFrom) to build the separate 'State record (Colorado General Assembly)' on a Colorado legislator's profile. Never read by the federal Direction Match headline, the Evidence Locker, ground truth, publish or promotion. Each bill was checked against its official bill summary on leg.colorado.gov. NO WEIGHTS: each row is one separate idea and counts 1 on its topic; a bill may count more than once on the same topic. Bills that do not point one way on an existing key are listed in _refused.",
+  "session": "2025 and 2026 Regular Sessions (75th Colorado General Assembly)",
+  "jurisdiction": "CO",
+  "sourceHome": "https://leg.colorado.gov/",
+  "basis": "Official bill pages and bill summaries on leg.colorado.gov (sourceUrl). Floor votes come from each bill's official vote records, built into db/co-legislature-votes.json by scripts/co-legislature-votes-build.mjs.",
+  "_admission": "Applied in code (coCountingRolls), not here: recorded floor votes on passage only (Third Reading, repass, concurrence, conference report or resolution adoption); one counting vote per bill per chamber (that chamber's last one); skipped when the losing side is under 10% of yes + no.",
+  "bills": [
+    {
+      "bill": "SB25-003",
+      "year": 2025,
+      "title": "Semiautomatic Firearms & Rapid-Fire Devices",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb25-003",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans buying certain semiautomatic guns with detachable magazines unless the buyer has first completed a firearms safety course. A yes vote supports stricter gun rules."
+        }
+      ]
+    },
+    {
+      "bill": "HB25-1133",
+      "year": 2025,
+      "title": "Requirements for Sale of Firearms Ammunition",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb25-1133",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans retail ammunition sales to people under 21, with some exceptions, and keeps ammunition behind the counter. A yes vote supports stricter gun rules."
+        }
+      ]
+    },
+    {
+      "bill": "HB25-1238",
+      "year": 2025,
+      "title": "Gun Show Requirements",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb25-1238",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires gun show promoters to file a security plan with local police, carry liability insurance and add security at the show. A yes vote supports stricter gun rules."
+        }
+      ]
+    },
+    {
+      "bill": "SB25-034",
+      "year": 2025,
+      "title": "Voluntary Do-Not-Sell Firearms Waiver",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb25-034",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets a person sign up to block their own future gun purchases, which the state enters into background check systems. A yes vote supports a new gun safety tool."
+        }
+      ]
+    },
+    {
+      "bill": "HB26-1144",
+      "year": 2026,
+      "title": "Prohibit Three-Dimensional Printing Firearms & Components",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb26-1144",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans making working guns, frames, receivers, large-capacity magazines or rapid-fire devices with a 3-D printer, except by licensed makers. A yes vote supports stricter gun rules."
+        }
+      ]
+    },
+    {
+      "bill": "HB26-1126",
+      "year": 2026,
+      "title": "Requirements for Firearms Dealers",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb26-1126",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes clear that gun dealers need a state permit to transfer guns and tightens who can get that permit. A yes vote supports stricter rules for gun dealers."
+        }
+      ]
+    },
+    {
+      "bill": "SB26-043",
+      "year": 2026,
+      "title": "Record Keeping & Regulation of Sale of Firearm Barrel",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb26-043",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires gun barrels to be sold in person through a licensed gun dealer and makes selling them any other way a crime. A yes vote supports stricter gun rules."
+        }
+      ]
+    },
+    {
+      "bill": "SB25-276",
+      "year": 2025,
+      "title": "Protect Civil Rights Immigration Status",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb25-276",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars jails from holding a person past their release time so federal immigration agents can pick them up. A yes vote limits local help with immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "SB25-005",
+      "year": 2025,
+      "title": "Worker Protection Collective Bargaining",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb25-005",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ends the second worker election needed before a union contract can require all covered workers to pay the union. A yes vote makes union security deals easier to reach."
+        }
+      ]
+    },
+    {
+      "bill": "HB26-1005",
+      "year": 2026,
+      "title": "Worker Protection Collective Bargaining",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb26-1005",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ends the second worker election needed before a union contract can require all covered workers to pay the union, and widens what workers may bargain over. A yes vote supports union bargaining power."
+        }
+      ]
+    },
+    {
+      "bill": "HB26-1272",
+      "year": 2026,
+      "title": "Extreme Temperatures Worker Protections",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb26-1272",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Has the state labor department track heat and cold injuries at job sites and publish a model plan to prevent them. A yes vote supports more state action on worker safety."
+        }
+      ]
+    },
+    {
+      "bill": "SB25-144",
+      "year": 2025,
+      "title": "Change Paid Family Medical Leave Insurance Prog",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb25-144",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds up to 12 more weeks of paid family leave for a parent whose newborn is in a neonatal intensive care unit. A yes vote supports more paid leave."
+        }
+      ]
+    },
+    {
+      "bill": "HB25-1312",
+      "year": 2025,
+      "title": "Legal Protections for Transgender Individuals",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb25-1312",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds chosen name and gender expression to the state anti-discrimination law, lets people update names on marriage licenses, and lets people change the sex marker on a driver's license up to 3 times. A yes vote adds legal protections for transgender people."
+        }
+      ]
+    },
+    {
+      "bill": "HB25-1309",
+      "year": 2025,
+      "title": "Protect Access to Gender-Affirming Health Care",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb25-1309",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires state-regulated health insurance plans to cover gender-affirming health care. A yes vote widens coverage of this care for transgender people."
+        }
+      ]
+    },
+    {
+      "bill": "HB26-1335",
+      "year": 2026,
+      "title": "Abortion Medication Access on College Campuses",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb26-1335",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires public colleges with a student health center to provide abortion medication to enrolled students. A yes vote widens access to abortion medication."
+        }
+      ]
+    },
+    {
+      "bill": "SB25-001",
+      "year": 2025,
+      "title": "Colorado Voting Rights Act",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb25-001",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a state voting rights act that protects voters from rules that weaken their vote and widens voting access, including for tribal voters and voters with disabilities. A yes vote supports wider ballot access."
+        }
+      ]
+    },
+    {
+      "bill": "HB25-1225",
+      "year": 2025,
+      "title": "Freedom from Intimidation in Elections Act",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb25-1225",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans threatening or scaring people for voting, helping others vote or running elections, and lets voters, election officials and the state sue to stop it. A yes vote adds protections for voters and election workers."
+        }
+      ]
+    },
+    {
+      "bill": "HB25-1093",
+      "year": 2025,
+      "title": "Limitations on Local Anti-Growth Land Use Policies",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb25-1093",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars local governments in urban areas from land use rules that lower how many homes are allowed on land, unless they allow more homes somewhere else. A yes vote supports building more housing."
+        }
+      ]
+    },
+    {
+      "bill": "HB26-1001",
+      "year": 2026,
+      "title": "Housing Developments on Qualifying Properties",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb26-1001",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires many cities to allow homes to be built, through a quicker staff approval process, on qualifying land of up to 5 acres owned by school districts, colleges, housing authorities and similar groups. A yes vote supports building more housing."
+        }
+      ]
+    },
+    {
+      "bill": "HB25-1169",
+      "year": 2025,
+      "title": "Housing Developments on Faith and Educational Land",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb25-1169",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires many cities to allow affordable homes to be built, through a quicker staff approval process, on qualifying land such as faith group and school property. A yes vote supports building more housing."
+        }
+      ]
+    },
+    {
+      "bill": "HB26-1065",
+      "year": 2026,
+      "title": "Transit and Housing Investment Zones",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb26-1065",
+      "issues": [
+        {
+          "issueKey": "transit",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets local governments and transit agencies use future state sales tax growth near stations to pay for transit and rail station projects. A yes vote supports more transit funding."
+        }
+      ]
+    },
+    {
+      "bill": "SB25-030",
+      "year": 2025,
+      "title": "Increase Transportation Mode Choice Reduce Emissions",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb25-030",
+      "issues": [
+        {
+          "issueKey": "transit",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires the state transportation department to map gaps in transit, bike and walking routes on state highways and plan projects to fill them. A yes vote supports more transportation options."
+        }
+      ]
+    },
+    {
+      "bill": "HB25-1040",
+      "year": 2025,
+      "title": "Adding Nuclear Energy as a Clean Energy Resource",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb25-1040",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds nuclear energy to the state definitions of clean energy, so it can count toward clean energy goals and financing. A yes vote supports nuclear power."
+        }
+      ]
+    },
+    {
+      "bill": "HB26-1226",
+      "year": 2026,
+      "title": "Manage Emissions from Electric Generating Units",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb26-1226",
+      "issues": [
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires the state to set limits on nitrogen oxide and sulfur dioxide pollution from utility power plants. A yes vote supports cutting air pollution."
+        }
+      ]
+    },
+    {
+      "bill": "SB25-086",
+      "year": 2025,
+      "title": "Protections for Users of Social Media",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb25-086",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires large social media companies to publish user rules, report each year on how minors use their platforms, and respond faster to police and search warrants. A yes vote supports more online protections for kids and users."
+        }
+      ]
+    },
+    {
+      "bill": "HB26-1263",
+      "year": 2026,
+      "title": "Conversational Artificial Intelligence Service Operator Requirements",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb26-1263",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets rules for companies that offer AI chatbots, including age checks and added protections and disclosures for minors. A yes vote supports safety rules for AI."
+        }
+      ]
+    },
+    {
+      "bill": "HB26-1139",
+      "year": 2026,
+      "title": "Use of Artificial Intelligence in Health Care",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb26-1139",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets rules for health insurers and others that use AI to decide whether to cover care, including human review. A yes vote supports safety rules for AI."
+        }
+      ]
+    },
+    {
+      "bill": "HB26-1210",
+      "year": 2026,
+      "title": "Prohibit Surveillance Price & Wage Setting",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb26-1210",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans using personal data gathered by tracking people to set individual prices for shoppers or individual pay for workers. A yes vote supports limits on how companies use personal data."
+        }
+      ]
+    },
+    {
+      "bill": "SB26-167",
+      "year": 2026,
+      "title": "Prescription Drug Out-of-Pocket Expense Credit",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb26-167",
+      "issues": [
+        {
+          "issueKey": "health_drug_prices",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires health plans to count what patients pay when they buy prescription drugs directly toward their deductible and out-of-pocket limit. A yes vote supports lowering drug costs for patients."
+        }
+      ]
+    },
+    {
+      "bill": "SB26-140",
+      "year": 2026,
+      "title": "Exempt Drugs from Prescription Drug Affordability Board Reviews",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb26-140",
+      "issues": [
+        {
+          "issueKey": "health_drug_prices",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars the state drug affordability board from reviewing or setting payment limits for rare disease drugs and some drugs made from blood plasma. A yes vote limits state drug price limits."
+        }
+      ]
+    },
+    {
+      "bill": "SB25-063",
+      "year": 2025,
+      "title": "Library Resource Decision Standards for Public Schools",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb25-063",
+      "issues": [
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Requires schools to follow set standards before removing a library book, and lets a book be removed only after a formal review. A yes vote makes it harder to remove school library books."
+        }
+      ]
+    },
+    {
+      "bill": "HB25-1010",
+      "year": 2025,
+      "title": "Prohibiting Price Gouging in Sales of Necessities",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb25-1010",
+      "issues": [
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Defines price gouging as raising the price of a good or service 10% or more after the Governor declares a disaster emergency, which can be based on a market disruption. A yes vote supports limits on price spikes."
+        }
+      ]
+    },
+    {
+      "bill": "SB26-090",
+      "year": 2026,
+      "title": "Exempt Critical Infrastructure from Right to Repair",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb26-090",
+      "issues": [
+        {
+          "issueKey": "right_to_repair",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Removes information technology equipment used in critical infrastructure from the state's consumer right-to-repair law. A yes vote narrows the right to repair."
+        }
+      ]
+    },
+    {
+      "bill": "SB26-159",
+      "year": 2026,
+      "title": "Inmate Earned Time Formula for Sentence to Department of Corrections",
+      "sourceUrl": "https://leg.colorado.gov/bills/sb26-159",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets more prison inmates earn more days off their sentences for good conduct and for completing treatment programs. A yes vote supports shorter time in prison."
+        }
+      ]
+    },
+    {
+      "bill": "HB25-1240",
+      "year": 2025,
+      "title": "Protections for Tenants with Housing Subsidies",
+      "sourceUrl": "https://leg.colorado.gov/bills/hb25-1240",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds eviction notice rules and other protections for renters who use housing subsidies, and makes ignoring their aid paperwork an unfair housing practice. A yes vote supports renter protections."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "HB26-1113",
+      "why": "A broad update of the election code with many unrelated changes; the ideas do not point one way on one key."
+    },
+    {
+      "bill": "HB26-1276",
+      "why": "Expands state inspections of immigration detention facilities and changes court e-filing rules; no existing key covers these ideas in one direction."
+    },
+    {
+      "bill": "SB26-005",
+      "why": "Creates a right to sue over constitutional violations during civil immigration enforcement; no existing key covers that idea on its own."
+    },
+    {
+      "bill": "SB26-116",
+      "why": "Mixes ending a senior property tax break with a new business personal property exemption; the ideas point opposite ways on property taxes."
+    },
+    {
+      "bill": "HB25-1171",
+      "why": "Adds a crime that bars gun possession but also lets people ask a court to restore gun rights; the ideas point opposite ways."
+    },
+    {
+      "bill": "HB25-1161",
+      "why": "Requires a health warning label on gas stoves sold in stores; no existing key fits that idea clearly."
+    },
+    {
+      "bill": "HB26-1255",
+      "why": "Sets up a police contact process for social media platforms; no existing key covers that idea on its own."
+    },
+    {
+      "bill": "HB26-1137",
+      "why": "Sets conduct rules for paid campaign consultants; it is not about campaign money, so no existing key fits."
+    },
+    {
+      "bill": "SB26-147",
+      "why": "Lobbyist registration changes passed 62-2 and 30-4; the losing side is under 10% in both chambers, so no vote would count."
+    },
+    {
+      "bill": "HB25-1327",
+      "why": "Changes procedures for statewide ballot measures; no clear direction on an existing key."
+    },
+    {
+      "bill": "HB25-1250",
+      "why": "Posts gun violence prevention materials for schools to share; too thin to point one way on a gun key."
+    },
+    {
+      "bill": "HB26-1202",
+      "why": "Only asks a state department to propose a homelessness strategy; no clear direction on an existing key."
+    },
+    {
+      "bill": "SB25-004",
+      "why": "The official vote list shows duplicate Senate entries on the same dates; held back until they can be reviewed."
+    }
+  ]
+}
