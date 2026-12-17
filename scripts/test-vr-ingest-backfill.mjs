@@ -145,7 +145,26 @@ store.m.set("ingest-state", JSON.parse(JSON.stringify(DAILY)));
 // ═════════════════════════════════════════════════════════════════════════════
 section("targets parse into oldest-first order");
 eq(TARGETS.map(RUN.targetId), ["118:house", "118:senate", "119:house"], "sorted by Congress, House before Senate");
-eq(RUN.parseBackfillTargets("").map(RUN.targetId), ["118:house", "118:senate", "119:house", "119:senate"], "default targets");
+eq(RUN.parseBackfillTargets("", new Date("2026-12-16T12:00:00Z")).map(RUN.targetId), ["118:house", "118:senate", "119:house", "119:senate"], "default targets");
+// JANUARY HANDOFF: the Congress in session moves at noon Eastern on Jan. 3, 2027.
+eq(RUN.currentCongress(new Date("2026-12-16T12:00:00Z")), 119, "Dec. 2026 is the 119th");
+eq(RUN.currentCongress(new Date("2027-01-03T16:59:00Z")), 119, "Jan. 3, 2027 before noon Eastern is still the 119th");
+eq(RUN.currentCongress(new Date("2027-01-03T17:00:00Z")), 120, "Jan. 3, 2027 at noon Eastern is the 120th");
+eq(RUN.currentCongress(new Date("2028-06-01T00:00:00Z")), 120, "mid-2028 is the 120th");
+eq(RUN.currentCongress(new Date("2029-01-04T00:00:00Z")), 121, "Jan. 4, 2029 is the 121st");
+eq(RUN.ingestCongress("", new Date("2027-02-01T00:00:00Z")), 120, "no VR_INGEST_CONGRESS → the Congress in session");
+eq(RUN.ingestCongress(undefined, new Date("2026-12-16T00:00:00Z")), 119, "…which is 119 today");
+eq(RUN.ingestCongress("119", new Date("2027-02-01T00:00:00Z")), 119, "VR_INGEST_CONGRESS set → it wins");
+eq(RUN.ingestCongress("bogus", new Date("2027-02-01T00:00:00Z")), 120, "a junk VR_INGEST_CONGRESS is ignored");
+eq(RUN.parseBackfillTargets("", new Date("2027-01-04T00:00:00Z")).map(RUN.targetId), ["118:house", "118:senate", "119:house", "119:senate", "120:house", "120:senate"], "after Jan. 3, 2027 the default targets add the 120th");
+{
+  // No scheduled job pins the 119th any more.
+  const { readFileSync } = await import("node:fs");
+  for (const f of ["netlify/functions/vr-ingest-cron.mts", "netlify/functions/vr-mapping-catchup-cron.mts", "netlify/functions/vr-ingest.mts"]) {
+    const src = readFileSync(new URL("../" + f, import.meta.url), "utf8");
+    ok(!/VR_INGEST_CONGRESS \|\| 119/.test(src), `${f}: no fixed 119 default`);
+  }
+}
 eq(RUN.parseBackfillTargets("bogus, 119:house ,119:house").map(RUN.targetId), ["119:house"], "junk dropped, duplicates collapsed");
 
 // ═════════════════════════════════════════════════════════════════════════════

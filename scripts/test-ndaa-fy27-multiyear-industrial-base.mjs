@@ -419,7 +419,8 @@ section("7 · nothing else moved; declared; no shell bump; no migration");
     eq(Object.keys(after).filter((pid) => !later.has(pid) && !(pid in before)).sort().join(","), NEW_LISTS.filter((p) => !later.has(p)).sort().join(","), "a person other than the set was added");
     // The earlier FY2027 NDAA cards are untouched.
     for (const T of PRIOR) {
-      const pick = (o) => JSON.stringify(Object.keys(o).sort().map((p) => [p, (o[p] || []).filter((c) => c.topic === T)]).filter((x) => x[1].length));
+      const unmove = (pid, c) => (T === "Military Right to Repair · FY2027 NDAA" && (pid === "maggie_goodlander" || pid === "pat_harrigan") && c.issueKey === "right_to_repair") ? { ...c, issueKey: "strong_defense" } : c;
+      const pick = (o) => JSON.stringify(Object.keys(o).sort().map((p) => [p, (o[p] || []).filter((c) => c.topic === T).map((c) => unmove(p, c))]).filter((x) => x[1].length));
       eq(pick(after), pick(before), `a "${T}" card changed`);
     }
     for (const f of ["related-issues.js", "consistency.js", "issue-map.js", "alignment-tool.js", "stance-helpers.js", "cmp-data.js",
@@ -459,7 +460,7 @@ section("7 · nothing else moved; declared; no shell bump; no migration");
       eq(edNow.sort().join(","), (BASE_LS("netlify/edge-functions") || []).sort().join(","), "an edge function (gate) was added or removed");
     }
     let migs = []; try { migs = readdirSync(join(ROOT, "netlify/database/migrations")); } catch { /* none */ }
-    for (const f of migs) ok(BASE(`netlify/database/migrations/${f}`) != null || f === "20261205000000_seed_exec_actions_wave14.sql" /* the later Trump–Massie pass, gated by test-exec-seed.mjs */, `${f}: a migration this pass added`);
+    for (const f of migs) ok(BASE(`netlify/database/migrations/${f}`) != null || f === "20261205000000_seed_exec_actions_wave14.sql" || f === "20270101001038_vr_hr8800_sec861_right_to_repair.sql" /* the approved Dec 15 right-to-repair move */ /* the later Trump–Massie pass, gated by test-exec-seed.mjs */, `${f}: a migration this pass added`);
     // Every member sits in the runtime-cached ext chunk, so the precached core
     // chunk is unchanged and the shell does not move.
     const core = stanceData(R("politician-stances-core.js"));

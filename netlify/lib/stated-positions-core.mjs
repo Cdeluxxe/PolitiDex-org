@@ -58,7 +58,7 @@
 // database is reached only through the injected `db` adapter (dbAdapter below
 // builds the production one).
 
-import { toSpotlightEntry, reviewFor, regradeStatedPosition, collapseRestatedItems, ownEvidenceRows, lockerItemAccepted } from "./evidence-locker-core.mjs";
+import { toSpotlightEntry, reviewFor, regradeStatedPosition, collapseRestatedItems, ownEvidenceRows, lockerItemAccepted, isBillListPage } from "./evidence-locker-core.mjs";
 import { readLockerDocs, mapLimit, LOCKER_READ_CONCURRENCY } from "./locker-read.mjs";
 import { itemOwnership, isCspanSource } from "./page-ownership.mjs";
 import { SITE_POLICY } from "./evidence-statement.mjs";
@@ -455,6 +455,7 @@ const typeOfLabel = (l) => String(l || "").replace(/^Source:\s*/i, "").trim();
 export function rowAtRisk(row) {
   if (isCspanSource({ sourceLabel: row?.sourceLabel, sourceUrl: row?.sourceUrl })) return true;
   if (SITE_POLICY.test(String(row?.text || ""))) return true;
+  if (isBillListPage({ link: row?.sourceUrl, excerpt: row?.text })) return true;
   const o = itemOwnership({ politician_id: row?.politicianId, link: row?.sourceUrl, source_type: typeOfLabel(row?.sourceLabel), excerpt: row?.text });
   return !o.own;
 }

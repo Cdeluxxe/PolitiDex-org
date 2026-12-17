@@ -33,6 +33,7 @@ import {
   canonicalJson,
   parseVendorData,
   decisionPassed,
+  seatsFromGeographies,
 } from "../netlify/lib/residency-vendor-core.mjs";
 import { COMPOSER_SEATS, handle as handleVoice, seatHash } from "../netlify/lib/district-board-voice-core.mjs";
 import { handle as handlePoll } from "../netlify/lib/district-board-poll-core.mjs";
@@ -134,9 +135,41 @@ function residencyStore(rows = []) {
   };
   return s;
 }
-function hookDeps(store, cfg = { webhookSecret: SECRET }) {
-  return { config: () => cfg, findResidency: store.find, writeVerified: store.writeVerified, now: () => NOW };
+// THE ADDRESS LOOKUP, FAKED. Test-only: each test address is a made-up point
+// registered here with the Census-shaped answer the fake geocoder gives for it
+// (geoFor()), so no network is used. A real lookup lives in
+// netlify/functions/residency-webhook.mts.
+const FIPS_ST = { ut: "UT", mo: "MO", tx: "TX", wa: "WA", ca: "CA", az: "AZ", nv: "NV", vt: "VT", nh: "NH" };
+function geoFor(seats) {
+  const g = {};
+  for (const k of seats) {
+    const st = k.slice(0, 2);
+    g.States = [{ STUSAB: (FIPS_ST[st] || st).toUpperCase() }];
+    let m;
+    if ((m = /^[a-z]{2}-house-([0-9]+)$/.exec(k))) g["120th Congressional Districts"] = [{ CD120: m[1].padStart(2, "0"), BASENAME: m[1] }];
+    if ((m = /^[a-z]{2}-statesenate-([0-9]+)/.exec(k))) g["2026 State Legislative Districts - Upper"] = [{ SLDU: m[1].padStart(3, "0"), BASENAME: m[1] }];
+    if ((m = /^[a-z]{2}-statehouse-([0-9]+)/.exec(k))) g["2026 State Legislative Districts - Lower"] = [{ SLDL: m[1].padStart(3, "0"), BASENAME: m[1] }];
+  }
+  return g;
 }
+const PLACES = new Map();
+let nextPlace = 0;
+function placeFor(seats) {
+  const id = ++nextPlace;
+  const lat = 40 + id / 1000, lon = -111 - id / 1000;
+  PLACES.set(`${lat},${lon}`, geoFor(seats));
+  return { latitude: lat, longitude: lon };
+}
+async function fakeLookup(addr) {
+  if (addr && typeof addr.lat === "number") return PLACES.get(`${addr.lat},${addr.lon}`) || null;
+  return null;
+}
+function hookDeps(store, cfg = { webhookSecret: SECRET }, lookupDistricts = fakeLookup) {
+  return { config: () => cfg, findResidency: store.find, writeVerified: store.writeVerified, now: () => NOW, lookupDistricts };
+}
+// A proof-of-address result whose verified address sits in `seats`.
+const poaAt = (seats) => ({ node_id: "feature_poa", status: "Approved", address: "1 Main St – Layton", warnings: [],
+  poa_parsed_address: { country: "US", document_location: placeFor(seats) } });
 // A Didit session webhook (V3 decision shape). `over` patches the envelope,
 // `dec` patches the decision.
 function decision(over = {}, seat = "ut-statesenate-3", uid = UID, dec = {}) {
@@ -154,7 +187,7 @@ function decision(over = {}, seat = "ut-statesenate-3", uid = UID, dec = {}) {
       vendor_data: JSON.stringify({ uid, seat }),
       id_verifications: [{ node_id: "id_verification_1", status: "Approved", document_type: "Driving License",
         first_name: "Alice", warnings: [] }],
-      poa_verifications: [{ node_id: "feature_poa", status: "Approved", address: "1 Main St – Layton", warnings: [] }],
+      poa_verifications: [poaAt([seat])],
       ...dec,
     },
     ...over,
@@ -247,8 +280,8 @@ for (const [alias, seat] of Object.entries(CLUSTER)) {
   const s = residencyStore();
   const res = await handleWebhook(hook(decision({}, seat)), hookDeps(s));
   eq(res.status, 200, `${alias}: a signed pass is 200`);
-  eq(s.writes.length, 1, `${alias}: exactly one residency write`);
-  eq(s.writes[0].seatKey, seat, `${alias}: …for the seat the session named`);
+  eq(s.writes.map((w) => w.seatKey).join(","), bound(seat).join(","), `${alias}: writes for the seat the address is in, then the statewide seats`);
+  eq(s.writes[0].seatKey, seat, `${alias}: …the seat the session named first`);
   eq(s.writes[0].hash, authorHash(UID, seat), `${alias}: …keyed on the seat-scoped hash of the uid`);
   eq(Object.keys(s.writes[0]).sort().join(","), "hash,seatKey", `${alias}: nothing from the vendor reaches the write`);
 }
@@ -260,14 +293,14 @@ for (const [alias, seat] of Object.entries(CLUSTER)) {
      "a raw-body X-Signature pass writes");
   const s2 = residencyStore();
   await handleWebhook(hook(decision(), { ts: NOW_S - 240 }), hookDeps(s2));
-  eq(s2.writes.length, 1, "a timestamp four minutes old is inside the window");
+  eq(s2.writes.length, bound("ut-statesenate-3").length, "a timestamp four minutes old is inside the window (the seat and the statewide seats)");
   const v2 = decision();
   v2.decision.id_verification = v2.decision.id_verifications[0];
   v2.decision.poa = v2.decision.poa_verifications[0];
   delete v2.decision.id_verifications; delete v2.decision.poa_verifications;
   const s3 = residencyStore();
   await handleWebhook(hook(v2), hookDeps(s3));
-  eq(s3.writes.length, 1, "a webhook-v2 decision (id_verification + poa) writes");
+  eq(s3.writes.length, bound("ut-statesenate-3").length, "a webhook-v2 decision (id_verification + poa) writes");
   const v2noPoa = JSON.parse(JSON.stringify(v2)); delete v2noPoa.decision.poa;
   const s4 = residencyStore();
   await handleWebhook(hook(v2noPoa), hookDeps(s4));
@@ -276,7 +309,7 @@ for (const [alias, seat] of Object.entries(CLUSTER)) {
   const shuffled = JSON.stringify(Object.fromEntries(Object.entries(decision()).reverse()));
   const s5 = residencyStore();
   await handleWebhook(hook(shuffled), hookDeps(s5));
-  eq(s5.writes.length, 1, "V2 verifies a body whose keys arrive in another order");
+  eq(s5.writes.length, bound("ut-statesenate-3").length, "V2 verifies a body whose keys arrive in another order");
 }
 {
   // An upgrade from location_match keeps one row and flips it to vendor.
@@ -284,8 +317,8 @@ for (const [alias, seat] of Object.entries(CLUSTER)) {
   const h = authorHash(UID, seat);
   const s = residencyStore([{ seatKey: seat, authorHash: h, status: "verified", method: "location_match" }]);
   await handleWebhook(hook(decision({}, seat)), hookDeps(s));
-  eq(s.rows.length, 1, "location_match → vendor: still one row");
-  eq(s.rows[0].method, "vendor", "…now method vendor");
+  eq(s.rows.filter((x) => x.seatKey === seat).length, 1, "location_match → vendor: still one row");
+  eq(s.rows.find((x) => x.seatKey === seat).method, "vendor", "…now method vendor");
 }
 eq(parseVendorData(JSON.stringify({ uid: UID, seat: "ut-statesenate-3" }))?.seat, "ut-statesenate-3", "vendorData parses");
 eq(decisionPassed(decision()), true, "the fixture decision passes");
@@ -350,7 +383,7 @@ for (const [alias, seat] of [["ut-sd-6", "ut-statesenate-6"], ["ut-hd-29", "ut-s
   eq(res.status, 200, `${alias}: a signed-in start is 200`);
   eq(t.calls.length, 1, `${alias}: one session created`);
   const sent = t.calls.length ? JSON.parse(t.calls[0].body) : {};
-  eq(sent.vendor_data, JSON.stringify({ uid: UID, seat, seats: bound(seat) }), `${alias}: vendor_data names this seat and the statewide seats`);
+  eq(sent.vendor_data, JSON.stringify({ uid: UID, seat }), `${alias}: vendor_data names this seat and the statewide seats`);
   ok(String(sent.callback || "").endsWith(`/district/${alias}?residency=returned`), `${alias}: returns to its own board`);
 }
 for (const [alias, seat] of Object.entries(CLUSTER)) {
@@ -363,7 +396,7 @@ for (const [alias, seat] of Object.entries(CLUSTER)) {
   eq(t.calls[0].url, "https://verification.didit.me/v3/session/", `${alias}: …at Didit's session endpoint`);
   const sent = JSON.parse(t.calls[0].body);
   eq(sent.workflow_id, WORKFLOW, `${alias}: on the configured workflow`);
-  eq(sent.vendor_data, JSON.stringify({ uid: UID, seat, seats: bound(seat) }),
+  eq(sent.vendor_data, JSON.stringify({ uid: UID, seat }),
      `${alias}: vendor_data is { uid, seat, seats } for THIS board (no resolved seats sent → this seat and the statewide seats)`);
   ok(sent.callback.endsWith(`/district/${alias}?residency=returned`), `${alias}: returns to the board it started from`);
   eq(t.calls[0].headers["x-api-key"], KEY, `${alias}: authenticated server-side`);
@@ -583,7 +616,7 @@ const NON_MEMBERS = [
       eq(d.url, "https://verify.didit.me/session/abc", `${who} on ${alias}: …the Didit URL is returned`);
       eq(d.seat, alias, `${who} on ${alias}: …for this board`);
       eq(t.calls.length, 1, `${who} on ${alias}: one vendor session`);
-      eq(JSON.parse(t.calls[0].body).vendor_data, JSON.stringify({ uid: UID, seat, seats: bound(seat) }),
+      eq(JSON.parse(t.calls[0].body).vendor_data, JSON.stringify({ uid: UID, seat }),
          `${who} on ${alias}: the session is bound to ${seat}`);
       eq(t.pay.credit, 2, `${who} on ${alias}: one paid start spent`);
       eq(t.pay.memberStarts, 0, `${who} on ${alias}: …and no member start counted`);
@@ -725,7 +758,7 @@ const NON_MEMBERS = [
     const res = await handleStart(start(alias, UID), t.deps);
     eq(res.status, 200, `member on ${alias}: start is 200`);
     eq((await res.json()).seat, alias, `member on ${alias}: …for this board`);
-    eq(JSON.parse(t.calls[0].body).vendor_data, JSON.stringify({ uid: UID, seat, seats: bound(seat) }),
+    eq(JSON.parse(t.calls[0].body).vendor_data, JSON.stringify({ uid: UID, seat }),
        `member on ${alias}: the session is bound to ${seat}`);
     eq(t.store.writes.length, 0, `member on ${alias}: starting writes nothing`);
   }
@@ -876,7 +909,7 @@ const NON_MEMBERS = [
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("8 · one check covers every composer seat the saved location resolves");
+section("8 · one check covers every composer seat the VERIFIED ADDRESS is in — never the seats the browser sends");
 // ═════════════════════════════════════════════════════════════════════════════
 // TEST LOCATION: what the hallway's seatsForMe() hands district-composer.js —
 // the five Layton-cluster seats, a seat with no board, and a statewide row that
@@ -891,7 +924,9 @@ const startWith = (seat, token, seats) => new Request("https://politidex.fyi/api
 const boardGet = (alias, token, deps) => handleVoice(new Request(`https://politidex.fyi/api/district-board-voice?seat=${alias}`,
   { headers: token ? { authorization: "Bearer " + token } : {} }), deps).then((r) => r.json()).then((d) => d.voice);
 // Start for real, then hand the webhook the vendor_data the start bound.
-async function startThenDecide(alias, resolved, store) {
+// `resolved` is what the browser sends at start; `lives` is where the verified
+// address actually is (the seats the fake geocoder places it in).
+async function startThenDecide(alias, resolved, store, lives = resolved) {
   const t = startDeps({ rows: store.rows });
   const res = await handleStart(startWith(alias, UID, resolved), t.deps);
   eq(res.status, 200, `start on ${alias} with a resolved location is 200`);
@@ -899,43 +934,47 @@ async function startThenDecide(alias, resolved, store) {
   const d = decision();
   d.vendor_data = vd;
   d.decision.vendor_data = vd;
+  d.decision.poa_verifications = [poaAt(lives)];
   return { vd, res: await handleWebhook(hook(d), hookDeps(store)) };
 }
 {
   // AN APPROVED UT-2 DECISION WRITES A VERIFIED ROW FOR EVERY RESOLVED SEAT.
   const store = residencyStore();
-  const { vd, res } = await startThenDecide("ut-cd-2", RESOLVED_ALL, store);
-  const bound = JSON.parse(vd);
-  eq(bound.seat, "ut-house-2", "the session's own seat is UT-2");
-  eq(bound.seats[0], "ut-house-2", "…and it is first in the covered list");
-  eq(bound.seats.slice().sort().join(","), Object.values(CLUSTER).concat(STATEWIDE).sort().join(","),
-     "the session covers exactly the five composer seats the location resolved, and the statewide seats");
-  ok(!bound.seats.includes("ut-statehouse-57"), "…a resolved seat with no board is dropped");
+  // The verified address sits in UT-2, SD-7 and HD-15. (A real address is in
+  // one district per chamber; the browser's list names five seats.)
+  const LIVES = ["ut-house-2", "ut-statesenate-7", "ut-statehouse-15"];
+  const { vd, res } = await startThenDecide("ut-cd-2", RESOLVED_ALL, store, LIVES);
+  const sess = JSON.parse(vd);
+  eq(sess.seat, "ut-house-2", "the session's own seat is UT-2");
+  eq(Object.keys(sess).sort().join(","), "seat,uid", "…and the session binds no browser seat list");
   const out = await res.json();
   eq(out.written, true, "the webhook reports a write");
-  eq(out.seats, 8, "…for eight seats");
-  eq(store.writes.length, 8, "eight residency writes");
-  for (const seat of Object.values(CLUSTER)) {
+  eq(out.seats, 6, "…for six seats: the three the address is in and the three statewide seats");
+  eq(store.writes.map((w) => w.seatKey).join(","), LIVES.concat(STATEWIDE).join(","), "the address's seats, own seat first, then the statewide seats");
+  for (const seat of ["ut-statesenate-3", "ut-statehouse-16"]) {
+    ok(!store.rows.some((r) => r.seatKey === seat), `${seat}: the browser named it but the address is not in it → no row`);
+  }
+  for (const seat of LIVES) {
     const r = store.rows.find((x) => x.seatKey === seat && x.authorHash === authorHash(UID, seat));
     ok(!!r && r.status === "verified" && r.method === "vendor", `UT-2 decision → verified vendor row on ${seat}`);
   }
   ok(!store.rows.some((r) => r.seatKey === "ut-statehouse-57"), "no row on a seat without a board");
-  ok(!store.rows.some((r) => !Object.values(CLUSTER).concat(STATEWIDE).includes(r.seatKey)),
-     "…and no row on any seat the session did not bind");
+  ok(!store.rows.some((r) => !LIVES.concat(STATEWIDE).includes(r.seatKey)),
+     "…and no row on any seat the address is not in");
   ok(store.writes.every((w) => Object.keys(w).sort().join(",") === "hash,seatKey"), "nothing from the vendor reaches any write");
 
   // A SECOND START OPENS NO SESSION ONCE ANY VERIFIED ROW EXISTS — on every board.
-  for (const alias of Object.keys(CLUSTER)) {
+  for (const [alias, seat] of Object.entries(CLUSTER)) {
+    const covered = LIVES.includes(seat);
     const t = startDeps({ rows: store.rows });
     const r = await handleStart(startWith(alias, UID, RESOLVED_ALL), t.deps);
     const d = await r.json();
-    ok(r.status === 200 && d.verified === true, `${alias}: a second start answers already verified (${r.status})`);
+    if (covered) ok(r.status === 200 && d.verified === true, `${alias}: a second start answers already verified (${r.status})`);
+    else eq(d.code, "already_checked", `${alias}: not in the address → a second start is already_checked`);
     eq(t.calls.length, 0, `${alias}: no second Didit session`);
-  }
-  for (const alias of Object.keys(CLUSTER)) {
     const v = await boardGet(alias, UID, boardDeps(store.rows).deps);
     eq(v.canVerify, false, `${alias}: canVerify false after the one check`);
-    eq(v.canPost, true, `${alias}: the composer opens on a covered seat`);
+    eq(v.canPost, covered, `${alias}: the composer opens only on a seat the address is in`);
   }
 }
 {
@@ -972,11 +1011,12 @@ async function startThenDecide(alias, resolved, store) {
   eq((await boardGet("ut-hd-15", "uid-bob", bob.deps)).canVerify, true, "…and bob can still start his own");
 }
 {
-  // THE BOARD'S OWN SEAT IS ALWAYS COVERED, even if the location did not name it.
+  // THE BOARD'S OWN SEAT IS NOT A GIVEN. Starting on SD-3 with an address in
+  // HD-15 opens HD-15 and the statewide seats, never SD-3.
   const store = residencyStore();
-  await startThenDecide("ut-sd-3", ["ut-statehouse-15"], store);
-  eq(store.writes.map((w) => w.seatKey).join(","), bound("ut-statesenate-3", ["ut-statehouse-15"]).join(","),
-     "the session's seat first, then the resolved composer seats, then the statewide seats");
+  await startThenDecide("ut-sd-3", ["ut-statesenate-3", "ut-statehouse-15"], store, ["ut-statehouse-15"]);
+  eq(store.writes.map((w) => w.seatKey).join(","), ["ut-statehouse-15"].concat(STATEWIDE).join(","),
+     "the address's seat and the statewide seats; the board's own seat is not written");
 }
 {
   // A DIDIT DECISION OPENS THE SEATS ITS SESSION BOUND AND NO OTHER — its own
@@ -986,7 +1026,7 @@ async function startThenDecide(alias, resolved, store) {
   for (const [alias, seat] of [["ut-hd-29", "ut-statehouse-29"], ["ut-gov", "ut-gov"], ["ut-sd-6", "ut-statesenate-6"],
                                ["ut-us-senate-lee", "ut-us-senate-lee"]]) {
     const store = residencyStore();
-    await startThenDecide(alias, [], store);
+    await startThenDecide(alias, [], store, [seat]);
     const want = bound(seat);
     eq(store.writes.map((w) => w.seatKey).join(","), want.join(","), `${alias} decision: rows for ${want.join(", ")}`);
     eq(store.rows[0] && store.rows[0].authorHash, seatHash(UID, seat), `${alias} decision: …under each seat's own hash`);
@@ -1006,23 +1046,23 @@ async function startThenDecide(alias, resolved, store) {
 {
   // A REVOKED ROW IS NEVER OVERTURNED: on the session's seat it stops the whole
   // decision, on another covered seat only that seat is skipped.
-  const vd = JSON.stringify({ uid: UID, seat: "ut-house-2", seats: ["ut-house-2", "ut-statehouse-15"] });
-  const withVd = () => { const d = decision(); d.vendor_data = vd; d.decision.vendor_data = vd; return d; };
+  const vd = JSON.stringify({ uid: UID, seat: "ut-house-2" });
+  const withVd = () => { const d = decision(); d.vendor_data = vd; d.decision.vendor_data = vd;
+    d.decision.poa_verifications = [poaAt(["ut-house-2", "ut-statehouse-15"])]; return d; };
   const own = residencyStore([{ seatKey: "ut-house-2", authorHash: authorHash(UID, "ut-house-2"), status: "revoked", method: "vendor" }]);
   await handleWebhook(hook(withVd()), hookDeps(own));
   eq(own.writes.length, 0, "revoked on the session's seat → nothing written anywhere");
   const other = residencyStore([{ seatKey: "ut-statehouse-15", authorHash: authorHash(UID, "ut-statehouse-15"), status: "revoked", method: "vendor" }]);
   await handleWebhook(hook(withVd()), hookDeps(other));
-  eq(other.writes.map((w) => w.seatKey).join(","), "ut-house-2", "revoked on a covered seat → that seat skipped, the rest written");
+  eq(other.writes.map((w) => w.seatKey).join(","), ["ut-house-2"].concat(STATEWIDE).join(","), "revoked on a covered seat → that seat skipped, the rest written");
   eq(other.rows.find((r) => r.seatKey === "ut-statehouse-15").status, "revoked", "…and it stays revoked");
 }
 {
-  // A COVERED LIST CAN ONLY NAME COMPOSER SEATS. Aliases, padded keys and seats
-  // with no board inside a signed vendor_data are dropped; the session's seat
-  // is still required.
+  // A SEAT LIST INSIDE vendor_data IS IGNORED (an older session's); only the
+  // session's own seat survives, and it is still required.
   const vd = JSON.stringify({ uid: UID, seat: "ut-house-2",
     seats: ["ut-sd-3", " ut-statehouse-15", "ut-statehouse-57", "ut-us-senate-mlee", " ut-gov", 7, null, "ut-statesenate-7", "ut-gov"] });
-  eq(parseVendorData(vd).seats.join(","), "ut-house-2,ut-statesenate-7,ut-gov", "only exact canonical composer keys survive");
+  eq(parseVendorData(vd).seats.join(","), "ut-house-2", "an older session's seat list is ignored");
   eq(parseVendorData(JSON.stringify({ uid: UID, seats: ["ut-house-2"] })), null, "no session seat → no decision");
   eq(parseVendorData(JSON.stringify({ uid: UID, seat: "ut-statehouse-57", seats: ["ut-house-2"] })), null,
      "a session seat with no board → no decision, whatever the list says");
@@ -1057,6 +1097,72 @@ async function startThenDecide(alias, resolved, store) {
        `district-${alias}.html loads the hallway resolver (voter-hub-location.js, then district-voice.js)`);
     ok(at("/district-voice.js") < at("/district-composer.js"), `district-${alias}.html: …before the composer`);
   }
+}
+
+{
+  section("9 · the address decides: lookups, gaps and odd districts");
+  // A browser list in an OLDER session's vendor_data opens nothing extra.
+  const old = JSON.stringify({ uid: UID, seat: "ut-house-2", seats: Object.keys(COMPOSER_SEATS).filter((k) => k.startsWith("ut-")) });
+  const d1 = decision({}, "ut-house-2"); d1.vendor_data = old; d1.decision.vendor_data = old;
+  const s1 = residencyStore();
+  await handleWebhook(hook(d1), hookDeps(s1));
+  eq(s1.writes.map((w) => w.seatKey).join(","), bound("ut-house-2").join(","), "an older session's seat list is ignored: only the address's seats");
+  // No usable address → nothing written, acknowledged.
+  const d2 = decision(); d2.decision.poa_verifications = [{ node_id: "feature_poa", status: "Approved", warnings: [] }];
+  const s2 = residencyStore();
+  const r2 = await (await handleWebhook(hook(d2), hookDeps(s2))).json();
+  eq(r2.reason, "no_address", "an approved address check with no parsed address → no_address");
+  eq(s2.writes.length, 0, "…and nothing written");
+  // A non-U.S. address → nothing.
+  const d3 = decision(); d3.decision.poa_verifications[0].poa_parsed_address.country = "CA";
+  const s3 = residencyStore();
+  eq((await (await handleWebhook(hook(d3), hookDeps(s3))).json()).reason, "no_address", "a non-U.S. address → no_address");
+  eq(s3.writes.length, 0, "…and nothing written");
+  // The lookup fails → 503 so Didit retries; nothing written.
+  const s4 = residencyStore();
+  const r4 = await handleWebhook(hook(decision()), hookDeps(s4, undefined, async () => { throw new Error("down"); }));
+  eq(r4.status, 503, "the address lookup fails → 503 (Didit retries)");
+  eq(s4.writes.length, 0, "…and nothing written");
+  const s4b = residencyStore();
+  const r4b = await handleWebhook(hook(decision()), { ...hookDeps(s4b), lookupDistricts: undefined });
+  eq(r4b.status, 503, "no lookup wired → 503, fail closed");
+  eq(s4b.writes.length, 0, "…and nothing written");
+  // The address is in no composer seat at all → nothing.
+  const s5 = residencyStore();
+  const r5 = await (await handleWebhook(hook(decision()), hookDeps(s5, undefined, async () => ({})))).json();
+  eq(r5.reason, "address_no_seat", "an answer naming no state → address_no_seat");
+  eq(s5.writes.length, 0, "…and nothing written");
+  // A text-only address is looked up by its text.
+  let asked = null;
+  const d6 = decision(); d6.decision.poa_verifications[0].poa_parsed_address = { country: "US" };
+  d6.decision.poa_verifications[0].poa_formatted_address = "1 Main St, Layton, UT 84041";
+  const s6 = residencyStore();
+  await handleWebhook(hook(d6), hookDeps(s6, undefined, async (a) => { asked = a; return geoFor(["ut-statesenate-3"]); }));
+  eq(asked && asked.address, "1 Main St, Layton, UT 84041", "no point → the formatted address is looked up");
+  eq(s6.writes[0] && s6.writes[0].seatKey, "ut-statesenate-3", "…and its seat written");
+}
+{
+  // seatsFromGeographies: exact composer keys only.
+  const ut = seatsFromGeographies({ States: [{ STUSAB: "UT" }],
+    "120th Congressional Districts": [{ CD120: "02", BASENAME: "2" }],
+    "2026 State Legislative Districts - Upper": [{ SLDU: "007", BASENAME: "7" }],
+    "2026 State Legislative Districts - Lower": [{ SLDL: "015", BASENAME: "15" }] });
+  eq(ut.join(","), ["ut-house-2", "ut-statesenate-7", "ut-statehouse-15"].concat(STATEWIDE).join(","), "a Utah answer → its three districts and the statewide seats");
+  const atLarge = Object.keys(COMPOSER_SEATS).find((k) => /^wy-house-1$/.test(k));
+  if (atLarge) {
+    const wy = seatsFromGeographies({ States: [{ STUSAB: "WY" }], "120th Congressional Districts": [{ CD120: "00", BASENAME: "at Large" }] });
+    ok(wy.includes("wy-house-1"), "an at-large district (CD 00) → the state's one House seat");
+  }
+  const posKey = Object.keys(COMPOSER_SEATS).find((k) => /^wa-statehouse-[0-9]+-p1$/.test(k));
+  if (posKey) {
+    const n = posKey.split("-")[2];
+    const wa = seatsFromGeographies({ States: [{ STUSAB: "WA" }], "2026 State Legislative Districts - Lower": [{ BASENAME: n }] });
+    ok(wa.includes(posKey), "a district elected by position → every position seat in it");
+  }
+  const named = seatsFromGeographies({ States: [{ STUSAB: "VT" }], "2026 State Legislative Districts - Upper": [{ BASENAME: "Chittenden-Central" }] });
+  ok(named.every((k) => !/statesenate/.test(k)), "a named (not numbered) district binds no legislative seat");
+  eq(seatsFromGeographies(null).length, 0, "no answer → no seats");
+  eq(seatsFromGeographies({ "120th Congressional Districts": [{ BASENAME: "2" }] }).length, 0, "no state → no seats");
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

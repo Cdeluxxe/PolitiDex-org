@@ -81,7 +81,7 @@ import { createHash } from "node:crypto";
 import { ISSUE_TOPIC_LABELS } from "./stance-topic-vocab.mjs";
 import { statedSourceRuleFor, r8Label, namesBillOrOutcome, quotedSpeakerOf, KIND_LABELS, WEIGHTS as SCORE_WEIGHTS } from "./stance-score-core.mjs";
 import { readLockerDocs } from "./locker-read.mjs";
-import { pageOwnership, isCspanSource, itemOwnership, discoveryMatch, discoveryAttribution, attributedLine, bioSiteMatch, ATTRIBUTION_ONLY_KINDS } from "./page-ownership.mjs";
+import { pageOwnership, isCspanSource, itemOwnership, discoveryMatch, discoveryAttribution, attributedLine, bioSiteMatch, ATTRIBUTION_ONLY_KINDS, nameTokens } from "./page-ownership.mjs";
 import { lockedLabelFor } from "./locked-ground-truth.mjs";
 import { statementDateFor, statementDateLine, ownWordsCheck, SITE_POLICY, questionDowngrade } from "./evidence-statement.mjs";
 
@@ -435,11 +435,66 @@ export function restsOnAttribution(owner, candidate, raw) {
 /** Own-words options for a candidate: an attributed item rests only on its attributed lines. */
 export function ownWordsOptions(candidate, raw) {
   const owner = candidateOwnership(candidate, raw);
-  if (!restsOnAttribution(owner, candidate, raw)) return { ownPage: isOwnPage(candidate, raw) };
   const link = raw?.final_url || raw?.url || candidate?.sources?.[0]?.link;
   let host = ""; try { host = new URL(String(link)).hostname.toLowerCase().replace(/^www\d?\./, ""); } catch {}
   const sourceType = raw?.source_type ?? candidate?.sources?.[0]?.type;
-  return { ownPage: false, attributedLine: (text) => attributedLine(text, candidate?.politician_id, { host, sourceType }).ok };
+  const attributed = (text) => attributedLine(text, candidate?.politician_id, { host, sourceType }).ok;
+  if (!restsOnAttribution(owner, candidate, raw)) {
+    const ownPage = isOwnPage(candidate, raw);
+    // locker-guest-v1: an op-ed / article page on their own site that someone
+    // else wrote (a "By <other person>" byline) is not their words: only a quote
+    // attributed to them by name counts, as on a page that is not theirs. With
+    // no byline to go on, a line about them in the third person is a
+    // description, not a statement (the not-their-page rule); first-person and
+    // quoted lines still pass.
+    const g = ownPage ? guestPiece(link, raw?.body, candidate?.politician_id) : null;
+    if (g && g.kind === "byline") return { ownPage: false, guest: g.byline, attributedLine: attributed };
+    if (g && g.kind === "no_byline") return { ownPage: false };
+    return { ownPage };
+  }
+  return { ownPage: false, attributedLine: attributed };
+}
+
+// ── GUEST PIECES ON THEIR OWN SITE (locker-guest-v1) ────────────────────────
+// Member sites repost other people's writing under op-ed / article paths: a
+// newspaper story by a reporter, a column by a local business owner praising
+// them, a letter by a governor. The page is theirs; the words are not.
+export const GUEST_VERSION = "locker-guest-v1";
+export const GUEST_PATH = /\/(?:op-?eds?|articles?|columns?|guest-?columns?)(?:\/|$)/i;
+const BYLINE_LINE = /^By:?\s+(.{2,120})$/;
+const pageLines = (html) => String(html || "").slice(0, 400000)
+  .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ")
+  .replace(/<[^>]+>/g, "\n").replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, "&").replace(/&#8217;|&rsquo;/g, "’")
+  .split(/\n|\s{3,}/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+const squashName = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[^a-z]/g, "");
+/** The page's first byline ("By Duff Mitchell"), or "" when it has none. */
+export function bylineOf(html) {
+  for (const l of pageLines(html)) {
+    if (l.length > 140) continue;
+    const m = BYLINE_LINE.exec(l);
+    if (m) return m[1].replace(/[;,.\s]+$/, "").trim();
+  }
+  return "";
+}
+/** Does a byline name this politician (surname, or first name with an office title)? */
+export function bylineNamesThem(byline, pid) {
+  const t = nameTokens(pid);
+  if (!t) return false;
+  const b = squashName(byline);
+  if (t.surnames.some((s) => s.length >= 3 && b.includes(s))) return true;
+  return /\b(?:sen|senator|rep|representative|congress(?:man|woman)|gov|governor)\b/i.test(byline) && t.first.some((f) => f.length >= 3 && b.includes(f));
+}
+/**
+ * Is this their-own-site page a guest piece? → null (not an op-ed / article
+ * path, or their own byline), { kind: "byline", byline } (someone else's
+ * byline), or { kind: "no_byline" } (an op-ed / article path with no byline).
+ */
+export function guestPiece(link, html, pid) {
+  let p = ""; try { p = new URL(String(link)).pathname; } catch { return null; }
+  if (!GUEST_PATH.test(p)) return null;
+  const byline = bylineOf(html);
+  if (!byline) return { kind: "no_byline" };
+  return bylineNamesThem(byline, pid) ? null : { kind: "byline", byline };
 }
 
 /** Evidence tier of a raw record / item: 2 when tagged so, else 1 (older items carry no field). */
@@ -1107,10 +1162,30 @@ export const OWN_EVIDENCE_VERSION = "locker-own-v1";
 // A listing page (newsroom, homepage, press-release index, page 2 …) repeats the
 // lead sentence of every release it lists. Those copies are not "the same text
 // on many pages": only article pages count toward the site-menu test.
+// ── BILL-LIST PAGES (locker-billlist-v1) ────────────────────────────────────
+// A member's "Sponsored & Co-Sponsored Legislation" list (every page of it:
+// ?PageNum_rs=N, ?leg_page=N) prints one bill title per row. A bill title is not
+// a statement of position, so an item read from such a page is not evidence:
+// it is kept in the Locker (never deleted) and left out wherever items are
+// served or promoted (lockerItemAccepted). Bill-list pages ONLY: voting-record
+// lists, signed / enacted-legislation lists and legislature member pages are
+// not matched and are read exactly as before.
+export const BILL_LIST_VERSION = "locker-billlist-v1";
+export const BILL_LIST_PATH = /\/(?:sponsored-(?:and-)?co-?sponsored-legislation|(?:co-?)?sponsored-legislation|introduced-legislation|issues\/legislation|issues\/[\w-]+-legislation)\/?$/i;
+export const BILL_LIST_EXCERPT = /^[\s“"']*(?:co-?sponsored|sponsored)\s*[—–:-]/i;
+/** Is a stored item (doc or spotlight entry) read from a bill-list page or a list row? */
+export function isBillListPage(doc) {
+  const link = doc?.link || doc?.source?.url || "";
+  const ex = doc?.excerpt ?? doc?.pipeline?.excerpt ?? "";
+  if (BILL_LIST_EXCERPT.test(String(ex))) return true;
+  try { return BILL_LIST_PATH.test(new URL(String(link)).pathname); } catch { return false; }
+}
+
 const INDEX_TYPE = /\b(?:newsroom|homepage|home page|index|in the news|press releases page|existing page)\b/i;
 const INDEX_PATH = /^\/?(?:index\.\w+)?$|\/(?:press-releases?|news|media|newsroom|statements|press|blog|updates|releases|in-the-news|media-center)\/?$/i;
 export function isIndexPage(doc) {
   if (INDEX_TYPE.test(String(doc?.source_type || ""))) return true;
+  if (isBillListPage(doc)) return true;
   try { const u = new URL(String(doc?.link || "")); return INDEX_PATH.test(u.pathname) || /[?&](?:page|p|pg)=\d/.test(u.search); } catch { return false; }
 }
 const siteOf = (link) => { try { return new URL(String(link)).hostname.toLowerCase().replace(/^www\d?\./, ""); } catch { return ""; } };
@@ -1130,6 +1205,7 @@ export function lockerItemAccepted(doc, review = null) {
   // C-SPAN is not a source: not even an editor-reviewed item stands on it.
   if (isCspanSource({ sourceType: doc?.source_type, attribution: doc?.attribution, link: doc?.link })) return { ok: false, reason: "C-SPAN video is not used as a source" };
   if (review?.status === "reviewed") return { ok: true, reason: "editor-reviewed" };
+  if (isBillListPage(doc)) return { ok: false, bill_list: true, reason: "a sponsored / cosponsored bill-list page: a bill title, not a statement of position" };
   const o = itemOwnership(doc);
   if (!o.own) return { ok: false, reason: `not their own page (${o.kind}): ${o.reason}` };
   if (SITE_POLICY.test(String(doc?.excerpt || ""))) return { ok: false, reason: "privacy-policy or site-terms text, not a statement" };
@@ -1137,7 +1213,7 @@ export function lockerItemAccepted(doc, review = null) {
 }
 
 export function ownEvidenceRows(rows, { menuMinPages = MENU_MIN_PAGES, sentenceMenuMinPages = SENTENCE_MENU_MIN_PAGES } = {}) {
-  const dropped = { foreign: 0, menu: 0, repeated: 0 };
+  const dropped = { foreign: 0, bill_list: 0, menu: 0, repeated: 0 };
   const reasons = {};
   const reviewed = (r) => r.review?.status === "reviewed";
   // 1. Foreign pages.
@@ -1145,7 +1221,7 @@ export function ownEvidenceRows(rows, { menuMinPages = MENU_MIN_PAGES, sentenceM
   for (const r of rows || []) {
     const o = lockerItemAccepted(r.doc, r.review);
     if (o.ok) own.push(r);
-    else { dropped.foreign++; reasons[r.key] = o.reason; }
+    else { if (o.bill_list) dropped.bill_list++; else dropped.foreign++; reasons[r.key] = o.reason; }
   }
   // 2. Site menus: the same sentence on many pages of one site, per politician.
   const pages = new Map();

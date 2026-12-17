@@ -54,6 +54,7 @@ export const RUN_BUDGET_MS = 20000;
 export const RATE_FLOOR = 10;
 
 const round = (n) => Math.round((Number(n) || 0) * 100) / 100;
+const cashOrNull = (v) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? null : round(v));
 const num = (v) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? 0 : round(v));
 
 /** The two-year FEC cycle a date falls in (2025 and 2026 → 2026). */
@@ -97,7 +98,9 @@ export function totalsFrom(row) {
   return {
     raised: num(row.receipts),
     spent: num(row.disbursements),
-    cashOnHand: num(row.last_cash_on_hand_end_period ?? row.cash_on_hand_end_period),
+    // Missing cash is kept as null ("not reported"), never turned into 0. A
+    // negative figure is kept as filed; the display flags it.
+    cashOnHand: cashOrNull(row.last_cash_on_hand_end_period ?? row.cash_on_hand_end_period),
     debts: num(row.last_debts_owed_by_committee ?? row.debts_owed_by_committee),
     from: {
       individuals: num(row.individual_contributions),

@@ -210,13 +210,42 @@ export async function runCron(deps: CronDeps) {
 
 export type BackfillTarget = { congress: number; chamber: "house" | "senate" };
 export const DEFAULT_BACKFILL_TARGETS = "118:house,118:senate,119:house,119:senate";
+
+// ── WHICH CONGRESS IS IN SESSION ────────────────────────────────────────────
+// A new Congress starts at noon Eastern on Jan. 3 of an odd year (Jan. 3,
+// 2027 → the 120th). Noon EST is 17:00 UTC, so a moment before 17:00 UTC on
+// Jan. 3 still belongs to the outgoing Congress. Same rule as
+// vote-actions-core.ts congressForDate(), to the hour.
+export function currentCongress(now: Date = new Date()): number {
+  const y = now.getUTCFullYear();
+  const beforeStart = now.getUTCMonth() === 0 &&
+    (now.getUTCDate() < 3 || (now.getUTCDate() === 3 && now.getUTCHours() < 17));
+  const yy = beforeStart ? y - 1 : y;
+  return Math.floor((yy - 1789) / 2) + 1;
+}
+// The Congress the scheduled jobs pull: VR_INGEST_CONGRESS when it is set to a
+// Congress number, else the one in session. This used to default to a fixed
+// 119, which would have kept the daily ingest on the 119th after Jan. 3, 2027.
+export function ingestCongress(envValue: string | null | undefined, now: Date = new Date()): number {
+  const n = Number(String(envValue ?? "").trim());
+  return Number.isInteger(n) && n >= 80 && n <= 200 ? n : currentCongress(now);
+}
+// The default backfill targets: both chambers from the 118th through the
+// Congress in session. Until Jan. 3, 2027 that is exactly
+// DEFAULT_BACKFILL_TARGETS; after it the 120th is added (insert-only, like
+// every target), so the tail of a finished Congress is never left behind.
+export function defaultBackfillTargets(now: Date = new Date()): string {
+  const out: string[] = [];
+  for (let c = 118; c <= Math.max(119, currentCongress(now)); c++) out.push(`${c}:house`, `${c}:senate`);
+  return out.join(",");
+}
 export const targetId = (t: BackfillTarget) => `${t.congress}:${t.chamber}`;
 
 // "118:house,118:senate,119:house" → targets, de-duplicated, ordered oldest
 // Congress first (House before Senate within a Congress).
-export function parseBackfillTargets(spec: string | null | undefined): BackfillTarget[] {
+export function parseBackfillTargets(spec: string | null | undefined, now: Date = new Date()): BackfillTarget[] {
   const out = new Map<string, BackfillTarget>();
-  for (const part of String(spec || DEFAULT_BACKFILL_TARGETS).split(",")) {
+  for (const part of String(spec || defaultBackfillTargets(now)).split(",")) {
     const m = part.trim().toLowerCase().match(/^(\d{2,3})\s*:\s*(house|senate)$/);
     if (!m) continue;
     const t: BackfillTarget = { congress: Number(m[1]), chamber: m[2] as "house" | "senate" };

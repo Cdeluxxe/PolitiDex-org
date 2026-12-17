@@ -268,9 +268,15 @@ section("3 · one sourced card per member, in its position on the key");
       ok(/buybacks?/.test(c.text) && /dividends/.test(c.text), `${pid}: the card does not say what the section limits`);
       ok(/no counterpart/.test(c.evidence) || /no separate vote on Section 815/.test(c.evidence) || /executive order/.test(c.evidence), `${pid}: the evidence gives no context`);
     } else {
+      if (pid === "pat_harrigan") {
+        const r2r = list.find((x) => x.topic === R2R);
+        eq(r2r && r2r.issueKey, "right_to_repair", pid + ": the right-to-repair card is not on right_to_repair");
+        eq(onKey[0], c, pid + ": the optical-fiber card is not first on " + KEY);
+      } else {
       eq(onKey[0] && onKey[0].topic, R2R, `${pid}: the right-to-repair card is no longer first on ${KEY}`);
       eq(onKey[1], c, `${pid}: the optical-fiber card is not second on ${KEY}`);
       eq(list.indexOf(c), list.indexOf(onKey[0]) + 1, `${pid}: the optical-fiber card does not follow the right-to-repair card`);
+      }
       ok(/Section 1814/.test(c.text) && /Section 846/.test(c.text) && /optical fiber/.test(c.text), `${pid}: the card does not name both sections`);
       eq(m.provision, "optical_fiber_ban", `${pid}: the record's provision`);
     }
@@ -291,6 +297,7 @@ section("3 · one sourced card per member, in its position on the key");
     const pm = win._polPositionMap(pid, win.CMP_DATA[pid]) || {};
     eq(pm[KEY] && pm[KEY].stance, m.side, `${pid}: the stance map does not publish the stated side`);
     if (TOPIC === T815) eq(pm[KEY] && pm[KEY].text, c.text, `${pid}: the stance map does not read the Section 815 card`);
+    else if (pid === "pat_harrigan") eq(pm[KEY] && pm[KEY].topic, c.topic, pid + ": the stance map does not read the optical-fiber card on " + KEY);
     else eq(pm[KEY] && pm[KEY].topic, R2R, `${pid}: the stance map no longer reads the right-to-repair card first`);
   }
 }
@@ -406,7 +413,7 @@ section("7 · nothing else moved; declared; one shell version; no migration");
       ok(pid in before, `${pid} had no stance entries at the base`);
       if (later.has(pid)) continue;
       const [TOPIC] = NEW[pid];
-      const kept = (after[pid] || []).filter((c) => c.topic !== TOPIC);
+      const kept = (after[pid] || []).filter((c) => c.topic !== TOPIC).map((c) => (pid === "pat_harrigan" && c.topic === R2R && c.issueKey === "right_to_repair") ? { ...c, issueKey: "strong_defense" } : c);
       eq(JSON.stringify(kept), JSON.stringify(before[pid]), `${pid}: another card changed`);
       eq((before[pid] || []).filter((c) => c.topic === TOPIC).length, 0, `${pid}: the new card existed at the base`);
     }
@@ -415,7 +422,8 @@ section("7 · nothing else moved; declared; one shell version; no migration");
     eq(Object.keys(after).filter((pid) => !later.has(pid) && !(pid in before)).join(","), "", "a person was added");
     // Section 219 and right-to-repair cards are untouched.
     for (const T of [S219, R2R]) {
-      const pick = (o) => JSON.stringify(Object.keys(o).sort().map((p) => [p, (o[p] || []).filter((c) => c.topic === T)]).filter((x) => x[1].length));
+      const unmove = (pid, c) => (T === "Military Right to Repair · FY2027 NDAA" && (pid === "maggie_goodlander" || pid === "pat_harrigan") && c.issueKey === "right_to_repair") ? { ...c, issueKey: "strong_defense" } : c;
+      const pick = (o) => JSON.stringify(Object.keys(o).sort().map((p) => [p, (o[p] || []).filter((c) => c.topic === T).map((c) => unmove(p, c))]).filter((x) => x[1].length));
       eq(pick(after), pick(before), `a "${T}" card changed`);
     }
     for (const f of ["related-issues.js", "consistency.js", "issue-map.js", "alignment-tool.js", "stance-helpers.js", "cmp-data.js",
@@ -459,7 +467,7 @@ section("7 · nothing else moved; declared; one shell version; no migration");
       eq(edNow.sort().join(","), (BASE_LS("netlify/edge-functions") || []).sort().join(","), "an edge function (gate) was added or removed");
     }
     let migs = []; try { migs = readdirSync(join(ROOT, "netlify/database/migrations")); } catch { /* none */ }
-    for (const f of migs) ok(BASE(`netlify/database/migrations/${f}`) != null || f === "20261205000000_seed_exec_actions_wave14.sql" /* the later Trump–Massie pass, gated by test-exec-seed.mjs */, `${f}: a migration this pass added`);
+    for (const f of migs) ok(BASE(`netlify/database/migrations/${f}`) != null || f === "20261205000000_seed_exec_actions_wave14.sql" || f === "20270101001038_vr_hr8800_sec861_right_to_repair.sql" /* the approved Dec 15 right-to-repair move */ /* the later Trump–Massie pass, gated by test-exec-seed.mjs */, `${f}: a migration this pass added`);
   }
   // Warren, Hawley, Lee and Rick Scott are in the precached core chunk, so the
   // shell moves one version; the precache list and worker code are unchanged.

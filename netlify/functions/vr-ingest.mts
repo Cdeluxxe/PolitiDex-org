@@ -56,7 +56,7 @@
 
 import type { Config } from "@netlify/functions";
 import { applyCuratedIssueSeed, runIncrementalIngest, runIngest, verify } from "../lib/vr-ingest.js";
-import { parseBackfillTargets, runBackfill } from "../lib/vr-ingest-run.js";
+import { ingestCongress, parseBackfillTargets, runBackfill } from "../lib/vr-ingest-run.js";
 import {
   listProposalQueue,
   proposeIssuesForMeasures,
@@ -141,7 +141,7 @@ export default async (req: Request): Promise<Response> => {
         }
         return json({ ran: true, insertOnly: true, ...(await reingestRollcall(ref, { deadline })) });
       }
-      const congress = Number(body.congress || process.env.VR_INGEST_CONGRESS || 119);
+      const congress = (Number(body.congress) || ingestCongress(process.env.VR_INGEST_CONGRESS));
       if (!Number.isInteger(congress) || congress < 80 || congress > 200) return json({ error: "congress must be a Congress number, e.g. 119" }, 400);
       const result = await reingestBill({ bill: String(body.bill), congress }, { deadline });
       if (result.ok === false) return json({ error: result.error }, result.status);
@@ -218,7 +218,7 @@ export default async (req: Request): Promise<Response> => {
     if (method === "POST" && (path === "" || path === "/run")) {
       let body: any = {};
       try { body = await req.json(); } catch { body = {}; }
-      const congress = Number(body.congress || process.env.VR_INGEST_CONGRESS || 119);
+      const congress = (Number(body.congress) || ingestCongress(process.env.VR_INGEST_CONGRESS));
       const chamber = String(body.chamber || "house").toLowerCase();
       if (chamber !== "house" && chamber !== "senate") return json({ error: "chamber must be house or senate" }, 400);
       const limit = Math.min(Math.max(Number(body.limit) || 40, 1), 250);
