@@ -112,6 +112,9 @@ if (base) {
   // Bookmark stance cards (Dec 17, 2026) add or extend cards for these people from Colt's X bookmarks on purpose.
   const BOOKMARK = ["deborah_ross", "tim_burchett", "yassamin_ansari", "melanie_stansbury", "raskin", "nancy_mace", "khanna", "tgabbard", "trump", "massie", "lee"];
   for (const k of BOOKMARK) mine.add(k);
+  // Bookmark stance cards from X Bookmark Batches 6-7 (Dec 18, 2026) add or extend cards for these lawmakers on purpose.
+  const BOOKMARK67 = ["lee", "slotkin", "van_hollen", "rand_paul", "ron_johnson", "jason_crow", "schumer"];
+  for (const k of BOOKMARK67) mine.add(k);
   const baseKeys = Object.keys(B);
   ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
   ok(Object.keys(S).filter((k) => !(k in B)).every((k) => mine.has(k)), "the only new people are the four named here");
