@@ -6,6 +6,7 @@
 // These tests cover the planner lanes that existed before the focus list (db/priority-people.json),
 // so they run with the focus lane off; scripts/test-priority-people.mjs covers the lane itself.
 process.env.PDX_RAW_INGEST_NO_FOCUS_LIST = "1";
+process.env.PDX_RAW_INGEST_NO_TIER0 = "1";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";

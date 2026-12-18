@@ -70,6 +70,8 @@ export const GENERATORS = [
   // Logs what the committee, co-sponsorship and bill-status files changed
   // (the /changes feed's committee, co-sponsorship and bill-status lanes).
   { script: "gen-congress-changes.mjs" },
+  // Shared zero-stance queue manifest (Tier 0 raw-ingest + daily PR routine).
+  { script: "gen-zero-stance-queue.mjs" },
   // Raw-ingest rotation inputs (read seat-holders and the roster).
   { script: "build-raw-ingest-pool-expansion-2026-11.mjs" },
   { script: "build-raw-ingest-official-cited-2026-11.mjs" },

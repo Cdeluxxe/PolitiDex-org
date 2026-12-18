@@ -289,11 +289,14 @@ await t("off: an empty list, or a list that matches nobody on the roster, plans 
     s1 = a.state; s2 = b.state; s3 = c.state;
   }
 });
-await t("the real roster: the committed list plans (265+ plannable people) and the first run starts with list members", () => {
-  const p = core.planRun({}, { counts: {} });
+await t("the real roster: the committed list plans (265+ plannable people) and starts first when Tier 0 is off (while Tier 0 leads by default)", () => {
+  const p = core.planRun({}, { counts: {}, tier0First: false });
   assert.ok(p.focus.list === 330 && p.focus.plannable >= 200, JSON.stringify(p.focus));
   assert.ok(p.focus.planned.length >= 7);
   assert.ok(p.politicians.length <= 12 && p.size <= 36);
+  const p0 = core.planRun({}, { counts: {} });
+  assert.equal(p0.tier0.enabled, true);
+  assert.equal(p0.tier0.planned.length, p0.politicians.length, "fresh cycle leads with Tier 0 zero-card lawmakers");
 });
 
 console.log(`\n${passed} passed, ${failures} failed`);
