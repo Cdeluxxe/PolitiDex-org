@@ -3992,6 +3992,19 @@
    "n": "H.R. 4665",
    "c": "house",
    "t": "Department of State, Foreign Operations, and Related Programs Appropriations Act, 2024",
+   "m": [
+    {
+     "i": "U.S. Military Support for Israel",
+     "k": "israel_military_aid",
+     "d": "s"
+    },
+    {
+     "i": "USAID & Foreign Aid Cuts",
+     "k": "usaid_foreign_aid",
+     "l": "Would have appropriated FY2024 funding for the State Department, USAID, and foreign assistance accounts; passed the House.",
+     "d": "o"
+    }
+   ],
    "st": "failed",
    "sl": "Failed — passed the House, never passed the Senate",
    "o": {
@@ -6896,6 +6909,29 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/89"
   },
+  "119|H.Con.Res. 93": {
+   "s": "119",
+   "n": "H.Con.Res. 93",
+   "c": "house",
+   "t": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+   "m": [
+    {
+     "i": "Congress and War Powers",
+     "k": "war_powers"
+    },
+    {
+     "i": "Congress Must Authorize Hostilities with Iran",
+     "k": "iran_hostilities",
+     "l": "Would have directed the removal of U.S. forces from unauthorized hostilities against Iran; rejected in the Senate 48-51.",
+     "d": "s"
+    },
+    {
+     "i": "Iran",
+     "k": "iran_policy",
+     "l": "Would have restricted unauthorized U.S. military hostilities against Iran; rejected in the Senate 48-51."
+    }
+   ]
+  },
   "119|H.Con.Res. 108": {
    "s": "119",
    "n": "H.Con.Res. 108",
@@ -8446,6 +8482,26 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/140"
+  },
+  "119|H.J.Res. 142": {
+   "s": "119",
+   "n": "H.J.Res. 142",
+   "c": "house",
+   "t": "Disapproving the action of the District of Columbia Council in approving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025.",
+   "m": [
+    {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Nullifies tax legislation enacted by the District of Columbia Council; passed the Senate 49-47.",
+     "d": "o"
+    },
+    {
+     "i": "No Tax on Tips",
+     "k": "no_tax_on_tips",
+     "l": "Reinstates D.C. tax conformity to federal provisions including tipped-wage tax relief and the standard deduction; passed the Senate 49-47.",
+     "d": "s"
+    }
+   ]
   },
   "119|H.J.Res. 210": {
    "s": "119",
@@ -12980,6 +13036,13 @@
    "n": "H.R. 1118",
    "c": "house",
    "t": "Value Over Cost Act of 2026",
+   "m": [
+    {
+     "i": "Cut Waste, Not Services",
+     "k": "gov_waste",
+     "d": "s"
+    }
+   ],
    "st": "passed_house",
    "sl": "Passed the House — not law",
    "o": {
@@ -17623,6 +17686,19 @@
    "n": "H.R. 3106",
    "c": "house",
    "t": "Weatherizing Infrastructure in the North and Terrorism Emergency Readiness Act of 2025",
+   "m": [
+    {
+     "i": "Rebuild Roads & Bridges",
+     "k": "infrastructure",
+     "l": "Would test federal readiness to protect critical infrastructure from cascading failures in extreme winter weather; passed the House.",
+     "d": "s"
+    },
+    {
+     "i": "Wildfire & Disaster Resilience",
+     "k": "disaster_resilience",
+     "d": "s"
+    }
+   ],
    "st": "passed_house",
    "sl": "Passed the House — not law",
    "o": {
@@ -17921,6 +17997,48 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3486"
+  },
+  "119|H.R. 3493": {
+   "s": "119",
+   "n": "H.R. 3493",
+   "c": "house",
+   "t": "Global Fairness in Drug Pricing Act",
+   "m": [
+    {
+     "i": "Lower Prescription Drug Prices",
+     "k": "health_drug_prices",
+     "l": "Would tie U.S. prescription drug prices to international benchmarks to lower drug costs; introduced in the House.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-19"
+   },
+   "sp": {
+    "s": [
+     "khanna"
+    ],
+    "c": [
+     "luna",
+     "marcy_kaptur",
+     "andy_biggs",
+     "eli_crane",
+     "mtg",
+     "suhas_subramanyam",
+     "tom_barrett"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-19",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3493"
   },
   "119|H.R. 3499": {
    "s": "119",
@@ -19271,6 +19389,20 @@
    "n": "H.R. 3944",
    "c": "house",
    "t": "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2026",
+   "m": [
+    {
+     "i": "Peace Through Strength",
+     "k": "strong_defense",
+     "l": "Funded FY2026 Defense Department military construction across the armed services, National Guard, and Reserves; became law.",
+     "d": "s"
+    },
+    {
+     "i": "Take Care of Veterans",
+     "k": "veterans",
+     "l": "Funded FY2026 Department of Veterans Affairs medical care, benefits, and veterans programs; became law.",
+     "d": "s"
+    }
+   ],
    "st": "passed_both",
    "sl": "Passed the Senate with changes — back to the House",
    "o": {
@@ -20876,6 +21008,25 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5298"
   },
+  "119|H.R. 5334": {
+   "s": "119",
+   "n": "H.R. 5334",
+   "c": "house",
+   "t": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026",
+   "m": [
+    {
+     "i": "Iran",
+     "k": "iran_policy",
+     "l": "Imposes new sanctions and related measures targeting Iran alongside Russia; passed the Senate 86-11."
+    },
+    {
+     "i": "Sanctions on Russia",
+     "k": "russia_sanctions",
+     "l": "Imposes new sanctions and economic penalties on the Russian Federation; passed the Senate 86-11.",
+     "d": "s"
+    }
+   ]
+  },
   "119|H.R. 5345": {
    "s": "119",
    "n": "H.R. 5345",
@@ -21008,6 +21159,250 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5362"
+  },
+  "119|H.R. 5390": {
+   "s": "119",
+   "n": "H.R. 5390",
+   "c": "house",
+   "t": "FAMILY Act",
+   "m": [
+    {
+     "i": "Help Families with Kids",
+     "k": "family_support",
+     "l": "Would provide paid family leave benefits to help working families care for children and relatives; introduced in the House.",
+     "d": "s"
+    },
+    {
+     "i": "Paid Family & Medical Leave",
+     "k": "paid_leave",
+     "l": "Would create a federal paid family and medical leave benefit for eligible workers; introduced in the House.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-16"
+   },
+   "sp": {
+    "s": [
+     "delauro"
+    ],
+    "c": [
+     "shomari_figures",
+     "terri_sewell",
+     "yassamin_ansari",
+     "jared_huffman",
+     "mike_thompson",
+     "ami_bera",
+     "doris_matsui",
+     "john_garamendi",
+     "mark_desaulnier",
+     "nancy_pelosi",
+     "lateefah_simon",
+     "kevin_mullin",
+     "khanna",
+     "zoe_lofgren",
+     "jimmy_panetta",
+     "jim_costa",
+     "salud_carbajal",
+     "raul_ruiz",
+     "julia_brownley",
+     "george_whitesides",
+     "judy_chu",
+     "luz_rivas",
+     "laura_friedman",
+     "gilbert_cisneros",
+     "brad_sherman",
+     "aguilar",
+     "jimmy_gomez",
+     "norma_torres",
+     "ted_lieu",
+     "sydney_kamlager_dove",
+     "linda_sanchez",
+     "takano",
+     "robert_garcia",
+     "maxine_waters",
+     "nanette_barragan",
+     "derek_tran",
+     "dave_min",
+     "mike_levin",
+     "sara_jacobs",
+     "juan_vargas",
+     "diana_degette",
+     "neguse",
+     "jason_crow",
+     "brittany_pettersen",
+     "john_larson",
+     "joe_courtney",
+     "jim_himes",
+     "jahana_hayes",
+     "sarah_mcbride",
+     "darren_soto",
+     "maxwell_frost",
+     "kathy_castor",
+     "lois_frankel",
+     "jared_moskowitz",
+     "frederica_wilson",
+     "debbie_wasserman_schultz",
+     "sanford_bishop",
+     "hank_johnson",
+     "nikema_williams",
+     "lucy_mcbath",
+     "ed_case",
+     "jill_tokuda",
+     "jonathan_jackson",
+     "robin_kelly",
+     "delia_ramirez",
+     "chuy_garcia",
+     "mike_quigley",
+     "sean_casten",
+     "danny_davis",
+     "raja_krishnamoorthi",
+     "jan_schakowsky",
+     "brad_schneider",
+     "bill_foster",
+     "nicole_nikki_budzinski",
+     "lauren_underwood",
+     "eric_sorensen",
+     "frank_mrvan",
+     "andre_carson",
+     "morgan_mcgarvey",
+     "troy_carter",
+     "cleo_fields",
+     "jim_mcgovern",
+     "lori_trahan",
+     "seth_moulton",
+     "ayanna_pressley",
+     "stephen_lynch",
+     "william_keating",
+     "johnny_olszewski",
+     "sarah_elfreth",
+     "glenn_ivey",
+     "steny_hoyer",
+     "april_mcclain_delaney",
+     "kweisi_mfume",
+     "raskin",
+     "chellie_pingree",
+     "hillary_scholten",
+     "debbie_dingell",
+     "kristen_mcdonald_rivet",
+     "haley_stevens",
+     "tlaib",
+     "shri_thanedar",
+     "angie_craig",
+     "kelly_morrison",
+     "betty_mccollum",
+     "omar",
+     "wesley_bell",
+     "emanuel_cleaver",
+     "bennie_thompson",
+     "deborah_ross",
+     "valerie_foushee",
+     "alma_adams",
+     "maggie_goodlander",
+     "donald_norcross",
+     "herbert_conaway",
+     "josh_gottheimer",
+     "pallone",
+     "robert_menendez",
+     "lamonica_mciver",
+     "bonnie_watson_coleman",
+     "melanie_stansbury",
+     "teresa_leger_fernandez",
+     "dina_titus",
+     "steven_horsford",
+     "grace_meng",
+     "nydia_velazquez",
+     "yvette_clarke",
+     "dan_goldman",
+     "nadler",
+     "adriano_espaillat",
+     "aoc",
+     "torres",
+     "george_latimer",
+     "josh_riley",
+     "paul_tonko",
+     "john_mannion",
+     "joseph_morelle",
+     "timothy_kennedy",
+     "greg_landsman",
+     "joyce_beatty",
+     "marcy_kaptur",
+     "shontel_brown",
+     "emilia_sykes",
+     "suzanne_bonamici",
+     "maxine_dexter",
+     "valerie_hoyle",
+     "janelle_bynum",
+     "andrea_salinas",
+     "brendan_boyle",
+     "dwight_evans",
+     "madeleine_dean",
+     "mary_scanlon",
+     "chrissy_houlahan",
+     "summer_lee",
+     "chris_deluzio",
+     "gabe_amo",
+     "seth_magaziner",
+     "clyburn",
+     "steve_cohen",
+     "lizzie_fletcher",
+     "al_green",
+     "veronica_escobar",
+     "joaquin_castro",
+     "sylvia_garcia",
+     "crockett",
+     "julie_johnson",
+     "marc_veasey",
+     "vicente_gonzalez",
+     "casar",
+     "lloyd_doggett",
+     "jennifer_mcclellan",
+     "donald_beyer",
+     "suhas_subramanyam",
+     "james_walkinshaw",
+     "becca_balint",
+     "delbene",
+     "rick_larsen",
+     "emily_randall",
+     "jayapal",
+     "adam_smith",
+     "marilyn_strickland",
+     "mark_pocan",
+     "gwen_moore",
+     "sam_liccardo",
+     "eugene_vindman",
+     "tom_suozzi",
+     "gabe_vasquez",
+     "adelita_grijalva",
+     "henry_cuellar",
+     "josh_harder",
+     "nellie_pou",
+     "meeks",
+     "kim_schrier",
+     "greg_stanton",
+     "susie_lee",
+     "patrick_ryan",
+     "chris_pappas",
+     "bobby_scott",
+     "christian_menefee",
+     "analilia_mejia",
+     "adam_gray"
+    ]
+   },
+   "su": {
+    "c": 8
+   },
+   "h": [
+    {
+     "d": "2025-09-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5390"
   },
   "119|H.R. 5408": {
    "s": "119",
@@ -22228,6 +22623,146 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6703"
   },
+  "119|H.R. 6731": {
+   "s": "119",
+   "n": "H.R. 6731",
+   "c": "house",
+   "t": "Restore Trust in Government Act",
+   "m": [
+    {
+     "i": "Ban Congressional Stock Trading",
+     "k": "stock_trading_ban",
+     "d": "s"
+    },
+    {
+     "i": "Congressional Accountability",
+     "k": "congress_accountability",
+     "l": "Would tighten conflict-of-interest asset rules for Members of Congress and top federal officials; introduced in the House.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-16"
+   },
+   "sp": {
+    "s": [
+     "seth_magaziner"
+    ],
+    "c": [
+     "jayapal",
+     "joseph_morelle",
+     "jeffries",
+     "kclark",
+     "aguilar",
+     "yassamin_ansari",
+     "emily_randall",
+     "julie_johnson",
+     "george_whitesides",
+     "john_mannion",
+     "norma_torres",
+     "deborah_ross",
+     "stephen_lynch",
+     "jason_crow",
+     "johnny_olszewski",
+     "james_walkinshaw",
+     "joe_courtney",
+     "terri_sewell",
+     "neguse",
+     "sarah_elfreth",
+     "valerie_hoyle",
+     "john_larson",
+     "john_garamendi",
+     "diana_degette",
+     "emanuel_cleaver",
+     "nicole_nikki_budzinski",
+     "chris_deluzio",
+     "tlaib",
+     "timothy_kennedy",
+     "bill_foster",
+     "delia_ramirez",
+     "valerie_foushee",
+     "raskin",
+     "suhas_subramanyam",
+     "mary_scanlon",
+     "shri_thanedar",
+     "donald_norcross",
+     "dina_titus",
+     "robert_menendez",
+     "delauro",
+     "sarah_mcbride",
+     "george_latimer",
+     "angie_craig",
+     "andrea_salinas",
+     "nanette_barragan",
+     "maxine_dexter",
+     "robin_kelly",
+     "jim_mcgovern",
+     "raja_krishnamoorthi",
+     "darren_soto",
+     "ted_lieu",
+     "betty_mccollum",
+     "steve_cohen",
+     "laura_friedman",
+     "william_keating",
+     "paul_tonko",
+     "mike_levin",
+     "morgan_mcgarvey",
+     "kathy_castor",
+     "wesley_bell",
+     "casar",
+     "april_mcclain_delaney",
+     "seth_moulton",
+     "salud_carbajal",
+     "josh_riley",
+     "joaquin_castro",
+     "brittany_pettersen",
+     "adelita_grijalva",
+     "judy_chu",
+     "shontel_brown",
+     "raul_ruiz",
+     "juan_vargas",
+     "chellie_pingree",
+     "grace_meng",
+     "dan_goldman",
+     "greg_landsman",
+     "marcy_kaptur",
+     "jimmy_gomez",
+     "lori_trahan",
+     "christian_menefee",
+     "kim_schrier",
+     "delbene",
+     "nellie_pou",
+     "brad_sherman",
+     "luz_rivas",
+     "mark_pocan",
+     "lois_frankel",
+     "hillary_scholten",
+     "becca_balint",
+     "jennifer_mcclellan",
+     "teresa_leger_fernandez",
+     "eric_sorensen",
+     "jill_tokuda",
+     "melanie_stansbury",
+     "fitzpatrick",
+     "mike_lawler",
+     "kelly_morrison"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-12-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6731"
+  },
   "119|H.R. 6738": {
    "s": "119",
    "n": "H.R. 6738",
@@ -22882,6 +23417,66 @@
     }
    ]
   },
+  "119|H.R. 7138": {
+   "s": "119",
+   "n": "H.R. 7138",
+   "c": "house",
+   "t": "Stop Wall Street Landlords Act of 2026",
+   "m": [
+    {
+     "i": "Big Investors Buying Homes",
+     "k": "institutional_homebuyers",
+     "d": "s"
+    },
+    {
+     "i": "Housing Affordability",
+     "k": "housing",
+     "l": "Would curb federal tax and mortgage breaks for large investors buying single-family homes; introduced in the House.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-16"
+   },
+   "sp": {
+    "s": [
+     "khanna"
+    ],
+    "c": [
+     "bonnie_watson_coleman",
+     "chris_deluzio",
+     "chuy_garcia",
+     "jonathan_jackson",
+     "lateefah_simon",
+     "takano",
+     "maxwell_frost",
+     "tlaib",
+     "jill_tokuda",
+     "summer_lee",
+     "robin_kelly",
+     "shri_thanedar",
+     "gabe_vasquez",
+     "adelita_grijalva",
+     "yassamin_ansari",
+     "casar",
+     "nikema_williams"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-01-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7138"
+  },
   "119|H.R. 7148": {
    "s": "119",
    "n": "H.R. 7148",
@@ -23135,6 +23730,46 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7221"
+  },
+  "119|H.R. 7231": {
+   "s": "119",
+   "n": "H.R. 7231",
+   "c": "house",
+   "t": "Lobbyist Loophole Closure Act",
+   "m": [
+    {
+     "i": "Lobbying Revolving Door",
+     "k": "lobbying_revolving_door",
+     "l": "Would widen the Lobbying Disclosure Act to cover more individuals and lobbying activities; introduced in the House.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-22"
+   },
+   "sp": {
+    "s": [
+     "delia_ramirez"
+    ],
+    "c": [
+     "nikema_williams",
+     "kevin_mullin",
+     "lateefah_simon",
+     "paul_tonko",
+     "valerie_hoyle"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7231"
   },
   "119|H.R. 7252": {
    "s": "119",
@@ -24178,6 +24813,55 @@
     "d": "Introduced in House",
     "a": "2026-03-04"
    }
+  },
+  "119|H.R. 7852": {
+   "s": "119",
+   "n": "H.R. 7852",
+   "c": "house",
+   "t": "No Getting Rich in Congress Act",
+   "m": [
+    {
+     "i": "Ban Congressional Stock Trading",
+     "k": "stock_trading_ban",
+     "d": "s"
+    },
+    {
+     "i": "Congressional Accountability",
+     "k": "congress_accountability",
+     "d": "s"
+    },
+    {
+     "i": "Lobbying Revolving Door",
+     "k": "lobbying_revolving_door",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-05"
+   },
+   "sp": {
+    "s": [
+     "haley_stevens"
+    ],
+    "c": [
+     "derek_tran",
+     "andrea_salinas",
+     "eric_sorensen",
+     "marcy_kaptur",
+     "chris_pappas"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-05",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7852"
   },
   "119|H.R. 7858": {
    "s": "119",
@@ -25460,6 +26144,25 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8721"
+  },
+  "119|H.R. 8730": {
+   "s": "119",
+   "n": "H.R. 8730",
+   "c": "house",
+   "t": "Connected Vehicle Security Act of 2026",
+   "m": [
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "d": "s"
+    },
+    {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Blocks connected-vehicle software and hardware tied to foreign adversaries from U.S. roads to reduce cyber risk; cleared Congress 405-7.",
+     "d": "s"
+    }
+   ]
   },
   "119|H.R. 8734": {
    "s": "119",
@@ -26953,6 +27656,50 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9634"
+  },
+  "119|H.R. 9657": {
+   "s": "119",
+   "n": "H.R. 9657",
+   "c": "house",
+   "t": "Protecting American Homes from Hedge Funds Act",
+   "m": [
+    {
+     "i": "Big Investors Buying Homes",
+     "k": "institutional_homebuyers",
+     "l": "Would impose an excise tax on hedge funds that do not sell off excess single-family homes; introduced in the House.",
+     "d": "s"
+    },
+    {
+     "i": "Housing Affordability",
+     "k": "housing",
+     "l": "Would tax hedge funds holding excess single-family residences to free up homes for buyers; introduced in the House.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-13"
+   },
+   "sp": {
+    "s": [
+     "adam_smith"
+    ],
+    "c": [
+     "khanna",
+     "nikema_williams",
+     "linda_sanchez"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9657"
   },
   "119|H.R. 9694": {
    "s": "119",
@@ -29069,6 +29816,32 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11064"
   },
+  "119|H.R. 11115": {
+   "s": "119",
+   "n": "H.R. 11115",
+   "c": "house",
+   "t": "Fuel Freedom Act of 2026",
+   "m": [
+    {
+     "i": "Climate Action & Clean Energy",
+     "k": "climate_action",
+     "l": "Would have phased out and ended the Clean Air Act Renewable Fuel Standard for transportation fuel; failed in the House 117-301.",
+     "d": "o"
+    },
+    {
+     "i": "Expand Domestic Energy Production",
+     "k": "energy_production",
+     "l": "Would have repealed federal renewable-fuel blending mandates on U.S. transportation fuel; failed in the House 117-301.",
+     "d": "s"
+    },
+    {
+     "i": "Farm Bill & Farm Programs",
+     "k": "farm_programs",
+     "l": "Would have ended the federal Renewable Fuel Standard mandate for corn ethanol and other biofuels; failed in the House 117-301.",
+     "d": "o"
+    }
+   ]
+  },
   "119|H.R. 11143": {
    "s": "119",
    "n": "H.R. 11143",
@@ -29107,6 +29880,26 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11143"
+  },
+  "119|H.R. 11158": {
+   "s": "119",
+   "n": "H.R. 11158",
+   "c": "house",
+   "t": "Unaccompanied Children Protection and Accountability Act",
+   "m": [
+    {
+     "i": "Mass Deportations & Border Security",
+     "k": "deportations",
+     "l": "Would have expanded expedited repatriation of unaccompanied noncitizen children; failed in the House 204-213.",
+     "d": "s"
+    },
+    {
+     "i": "Strong Border & Enforcement",
+     "k": "border_security",
+     "l": "Would have revised immigration detention rules for children and tightened special immigrant juvenile standards; failed in the House 204-213.",
+     "d": "s"
+    }
+   ]
   },
   "119|H.R. 11175": {
    "s": "119",
@@ -29349,6 +30142,25 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
+  },
+  "119|H.R. 11346": {
+   "s": "119",
+   "n": "H.R. 11346",
+   "c": "house",
+   "t": "D.C. Violent Crime Accountability Act",
+   "m": [
+    {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would have amended the District of Columbia's local youth-offender law by act of Congress; failed in the House 217-206 under suspension.",
+     "d": "o"
+    },
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "d": "s"
+    }
+   ]
   },
   "119|H.R. 11373": {
    "s": "119",
@@ -34021,6 +34833,13 @@
    "n": "S. 2403",
    "c": "senate",
    "t": "Retire through Ownership Act",
+   "m": [
+    {
+     "i": "Retirement Savings",
+     "k": "retirement_savings",
+     "d": "s"
+    }
+   ],
    "st": "enacted",
    "sl": "Enacted — became law",
    "o": {
@@ -39213,6 +40032,42 @@
     "d": "Introduced in Senate",
     "a": "2025-03-27"
    }
+  },
+  "119|S.J.Res. 48": {
+   "s": "119",
+   "n": "S.J.Res. 48",
+   "c": "senate",
+   "t": "A joint resolution proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
+   "m": [
+    {
+     "i": "Term Limits for Congress",
+     "k": "term_limits",
+     "l": "Would propose a constitutional amendment limiting how many terms a person may serve in Congress; introduced in the Senate.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-10"
+   },
+   "sp": {
+    "s": [
+     "mccormick"
+    ],
+    "c": [
+     "ernst"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-10",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/48"
   },
   "119|S.J.Res. 49": {
    "s": "119",
@@ -65239,44 +66094,6 @@
     "d": "2026-12-03"
    }
   },
-  "119|H.R. 3493": {
-   "s": "119",
-   "n": "H.R. 3493",
-   "c": "house",
-   "t": "Global Fairness in Drug Pricing Act",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-05-19"
-   },
-   "sp": {
-    "s": [
-     "khanna"
-    ],
-    "c": [
-     "luna",
-     "marcy_kaptur",
-     "andy_biggs",
-     "eli_crane",
-     "mtg",
-     "suhas_subramanyam",
-     "tom_barrett"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-05-19",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3493",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-05-19"
-   }
-  },
   "119|H.R. 4418": {
    "s": "119",
    "n": "H.R. 4418",
@@ -66116,458 +66933,6 @@
     "a": "2025-11-12"
    }
   },
-  "119|H.R. 5390": {
-   "s": "119",
-   "n": "H.R. 5390",
-   "c": "house",
-   "t": "FAMILY Act",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-09-16"
-   },
-   "sp": {
-    "s": [
-     "delauro"
-    ],
-    "c": [
-     "shomari_figures",
-     "terri_sewell",
-     "yassamin_ansari",
-     "jared_huffman",
-     "mike_thompson",
-     "ami_bera",
-     "doris_matsui",
-     "john_garamendi",
-     "mark_desaulnier",
-     "nancy_pelosi",
-     "lateefah_simon",
-     "kevin_mullin",
-     "khanna",
-     "zoe_lofgren",
-     "jimmy_panetta",
-     "jim_costa",
-     "salud_carbajal",
-     "raul_ruiz",
-     "julia_brownley",
-     "george_whitesides",
-     "judy_chu",
-     "luz_rivas",
-     "laura_friedman",
-     "gilbert_cisneros",
-     "brad_sherman",
-     "aguilar",
-     "jimmy_gomez",
-     "norma_torres",
-     "ted_lieu",
-     "sydney_kamlager_dove",
-     "linda_sanchez",
-     "takano",
-     "robert_garcia",
-     "maxine_waters",
-     "nanette_barragan",
-     "derek_tran",
-     "dave_min",
-     "mike_levin",
-     "sara_jacobs",
-     "juan_vargas",
-     "diana_degette",
-     "neguse",
-     "jason_crow",
-     "brittany_pettersen",
-     "john_larson",
-     "joe_courtney",
-     "jim_himes",
-     "jahana_hayes",
-     "sarah_mcbride",
-     "darren_soto",
-     "maxwell_frost",
-     "kathy_castor",
-     "lois_frankel",
-     "jared_moskowitz",
-     "frederica_wilson",
-     "debbie_wasserman_schultz",
-     "sanford_bishop",
-     "hank_johnson",
-     "nikema_williams",
-     "lucy_mcbath",
-     "ed_case",
-     "jill_tokuda",
-     "jonathan_jackson",
-     "robin_kelly",
-     "delia_ramirez",
-     "chuy_garcia",
-     "mike_quigley",
-     "sean_casten",
-     "danny_davis",
-     "raja_krishnamoorthi",
-     "jan_schakowsky",
-     "brad_schneider",
-     "bill_foster",
-     "nicole_nikki_budzinski",
-     "lauren_underwood",
-     "eric_sorensen",
-     "frank_mrvan",
-     "andre_carson",
-     "morgan_mcgarvey",
-     "troy_carter",
-     "cleo_fields",
-     "jim_mcgovern",
-     "lori_trahan",
-     "seth_moulton",
-     "ayanna_pressley",
-     "stephen_lynch",
-     "william_keating",
-     "johnny_olszewski",
-     "sarah_elfreth",
-     "glenn_ivey",
-     "steny_hoyer",
-     "april_mcclain_delaney",
-     "kweisi_mfume",
-     "raskin",
-     "chellie_pingree",
-     "hillary_scholten",
-     "debbie_dingell",
-     "kristen_mcdonald_rivet",
-     "haley_stevens",
-     "tlaib",
-     "shri_thanedar",
-     "angie_craig",
-     "kelly_morrison",
-     "betty_mccollum",
-     "omar",
-     "wesley_bell",
-     "emanuel_cleaver",
-     "bennie_thompson",
-     "deborah_ross",
-     "valerie_foushee",
-     "alma_adams",
-     "maggie_goodlander",
-     "donald_norcross",
-     "herbert_conaway",
-     "josh_gottheimer",
-     "pallone",
-     "robert_menendez",
-     "lamonica_mciver",
-     "bonnie_watson_coleman",
-     "melanie_stansbury",
-     "teresa_leger_fernandez",
-     "dina_titus",
-     "steven_horsford",
-     "grace_meng",
-     "nydia_velazquez",
-     "yvette_clarke",
-     "dan_goldman",
-     "nadler",
-     "adriano_espaillat",
-     "aoc",
-     "torres",
-     "george_latimer",
-     "josh_riley",
-     "paul_tonko",
-     "john_mannion",
-     "joseph_morelle",
-     "timothy_kennedy",
-     "greg_landsman",
-     "joyce_beatty",
-     "marcy_kaptur",
-     "shontel_brown",
-     "emilia_sykes",
-     "suzanne_bonamici",
-     "maxine_dexter",
-     "valerie_hoyle",
-     "janelle_bynum",
-     "andrea_salinas",
-     "brendan_boyle",
-     "dwight_evans",
-     "madeleine_dean",
-     "mary_scanlon",
-     "chrissy_houlahan",
-     "summer_lee",
-     "chris_deluzio",
-     "gabe_amo",
-     "seth_magaziner",
-     "clyburn",
-     "steve_cohen",
-     "lizzie_fletcher",
-     "al_green",
-     "veronica_escobar",
-     "joaquin_castro",
-     "sylvia_garcia",
-     "crockett",
-     "julie_johnson",
-     "marc_veasey",
-     "vicente_gonzalez",
-     "casar",
-     "lloyd_doggett",
-     "jennifer_mcclellan",
-     "donald_beyer",
-     "suhas_subramanyam",
-     "james_walkinshaw",
-     "becca_balint",
-     "delbene",
-     "rick_larsen",
-     "emily_randall",
-     "jayapal",
-     "adam_smith",
-     "marilyn_strickland",
-     "mark_pocan",
-     "gwen_moore",
-     "sam_liccardo",
-     "eugene_vindman",
-     "tom_suozzi",
-     "gabe_vasquez",
-     "adelita_grijalva",
-     "henry_cuellar",
-     "josh_harder",
-     "nellie_pou",
-     "meeks",
-     "kim_schrier",
-     "greg_stanton",
-     "susie_lee",
-     "patrick_ryan",
-     "chris_pappas",
-     "bobby_scott",
-     "christian_menefee",
-     "analilia_mejia",
-     "adam_gray"
-    ]
-   },
-   "su": {
-    "c": 8
-   },
-   "h": [
-    {
-     "d": "2025-09-16",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5390",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-09-16"
-   }
-  },
-  "119|H.R. 6731": {
-   "s": "119",
-   "n": "H.R. 6731",
-   "c": "house",
-   "t": "Restore Trust in Government Act",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-12-16"
-   },
-   "sp": {
-    "s": [
-     "seth_magaziner"
-    ],
-    "c": [
-     "jayapal",
-     "joseph_morelle",
-     "jeffries",
-     "kclark",
-     "aguilar",
-     "yassamin_ansari",
-     "emily_randall",
-     "julie_johnson",
-     "george_whitesides",
-     "john_mannion",
-     "norma_torres",
-     "deborah_ross",
-     "stephen_lynch",
-     "jason_crow",
-     "johnny_olszewski",
-     "james_walkinshaw",
-     "joe_courtney",
-     "terri_sewell",
-     "neguse",
-     "sarah_elfreth",
-     "valerie_hoyle",
-     "john_larson",
-     "john_garamendi",
-     "diana_degette",
-     "emanuel_cleaver",
-     "nicole_nikki_budzinski",
-     "chris_deluzio",
-     "tlaib",
-     "timothy_kennedy",
-     "bill_foster",
-     "delia_ramirez",
-     "valerie_foushee",
-     "raskin",
-     "suhas_subramanyam",
-     "mary_scanlon",
-     "shri_thanedar",
-     "donald_norcross",
-     "dina_titus",
-     "robert_menendez",
-     "delauro",
-     "sarah_mcbride",
-     "george_latimer",
-     "angie_craig",
-     "andrea_salinas",
-     "nanette_barragan",
-     "maxine_dexter",
-     "robin_kelly",
-     "jim_mcgovern",
-     "raja_krishnamoorthi",
-     "darren_soto",
-     "ted_lieu",
-     "betty_mccollum",
-     "steve_cohen",
-     "laura_friedman",
-     "william_keating",
-     "paul_tonko",
-     "mike_levin",
-     "morgan_mcgarvey",
-     "kathy_castor",
-     "wesley_bell",
-     "casar",
-     "april_mcclain_delaney",
-     "seth_moulton",
-     "salud_carbajal",
-     "josh_riley",
-     "joaquin_castro",
-     "brittany_pettersen",
-     "adelita_grijalva",
-     "judy_chu",
-     "shontel_brown",
-     "raul_ruiz",
-     "juan_vargas",
-     "chellie_pingree",
-     "grace_meng",
-     "dan_goldman",
-     "greg_landsman",
-     "marcy_kaptur",
-     "jimmy_gomez",
-     "lori_trahan",
-     "christian_menefee",
-     "kim_schrier",
-     "delbene",
-     "nellie_pou",
-     "brad_sherman",
-     "luz_rivas",
-     "mark_pocan",
-     "lois_frankel",
-     "hillary_scholten",
-     "becca_balint",
-     "jennifer_mcclellan",
-     "teresa_leger_fernandez",
-     "eric_sorensen",
-     "jill_tokuda",
-     "melanie_stansbury",
-     "fitzpatrick",
-     "mike_lawler",
-     "kelly_morrison"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2025-12-16",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6731",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-12-16"
-   }
-  },
-  "119|H.R. 7138": {
-   "s": "119",
-   "n": "H.R. 7138",
-   "c": "house",
-   "t": "Stop Wall Street Landlords Act of 2026",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-01-16"
-   },
-   "sp": {
-    "s": [
-     "khanna"
-    ],
-    "c": [
-     "bonnie_watson_coleman",
-     "chris_deluzio",
-     "chuy_garcia",
-     "jonathan_jackson",
-     "lateefah_simon",
-     "takano",
-     "maxwell_frost",
-     "tlaib",
-     "jill_tokuda",
-     "summer_lee",
-     "robin_kelly",
-     "shri_thanedar",
-     "gabe_vasquez",
-     "adelita_grijalva",
-     "yassamin_ansari",
-     "casar",
-     "nikema_williams"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2026-01-16",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7138",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-01-16"
-   }
-  },
-  "119|H.R. 7231": {
-   "s": "119",
-   "n": "H.R. 7231",
-   "c": "house",
-   "t": "Lobbyist Loophole Closure Act",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-01-22"
-   },
-   "sp": {
-    "s": [
-     "delia_ramirez"
-    ],
-    "c": [
-     "nikema_williams",
-     "kevin_mullin",
-     "lateefah_simon",
-     "paul_tonko",
-     "valerie_hoyle"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-01-22",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7231",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-01-22"
-   }
-  },
   "119|H.R. 7300": {
    "s": "119",
    "n": "H.R. 7300",
@@ -66714,42 +67079,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2026-02-23"
-   }
-  },
-  "119|H.R. 7852": {
-   "s": "119",
-   "n": "H.R. 7852",
-   "c": "house",
-   "t": "No Getting Rich in Congress Act",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-03-05"
-   },
-   "sp": {
-    "s": [
-     "haley_stevens"
-    ],
-    "c": [
-     "derek_tran",
-     "andrea_salinas",
-     "eric_sorensen",
-     "marcy_kaptur",
-     "chris_pappas"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-03-05",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7852",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-03-05"
    }
   },
   "119|H.R. 8469": {
@@ -66921,40 +67250,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2026-05-20"
-   }
-  },
-  "119|H.R. 9657": {
-   "s": "119",
-   "n": "H.R. 9657",
-   "c": "house",
-   "t": "Protecting American Homes from Hedge Funds Act",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-07-13"
-   },
-   "sp": {
-    "s": [
-     "adam_smith"
-    ],
-    "c": [
-     "khanna",
-     "nikema_williams",
-     "linda_sanchez"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-07-13",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9657",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-07-13"
    }
   },
   "119|H.R. 10962": {
@@ -67447,38 +67742,6 @@
    "tx": {
     "v": "Introduced in Senate",
     "d": "2025-09-18"
-   }
-  },
-  "119|S.J.Res. 48": {
-   "s": "119",
-   "n": "S.J.Res. 48",
-   "c": "senate",
-   "t": "A joint resolution proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-04-10"
-   },
-   "sp": {
-    "s": [
-     "mccormick"
-    ],
-    "c": [
-     "ernst"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-04-10",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/48",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-04-10"
    }
   }
  }
