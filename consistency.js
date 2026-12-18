@@ -21696,6 +21696,83 @@
       "Agreed to the Senate's America the Beautiful Act, funding repairs at national parks and on public lands; 408-15.",
     'H.Res. 1704|119|lands_energy':
       "Agreed to let Interior lease minerals under the city of Carlsbad, New Mexico, with no surface drilling; 408-15.",
+    // Unmapped bills + Senate / December 2026 batch: scripts/bill-mapping-unmapped-dec2026.json, migration 20270101001045.
+    'H.R. 3493|119|health_drug_prices':
+      "Would tie U.S. prescription drug prices to international benchmarks to lower drug costs; introduced in the House.",
+    'H.R. 5390|119|paid_leave':
+      "Would create a federal paid family and medical leave benefit for eligible workers; introduced in the House.",
+    'H.R. 5390|119|family_support':
+      "Would provide paid family leave benefits to help working families care for children and relatives; introduced in the House.",
+    'H.R. 6731|119|stock_trading_ban':
+      "Would ban Members of Congress, the President, the Vice President, and their spouses and dependents from owning or trading stocks; introduced in the House.",
+    'H.R. 6731|119|congress_accountability':
+      "Would tighten conflict-of-interest asset rules for Members of Congress and top federal officials; introduced in the House.",
+    'H.R. 7138|119|institutional_homebuyers':
+      "Would end tax deductions and federal mortgage backing for large corporate buyers of single-family homes and tax their sales; introduced in the House.",
+    'H.R. 7138|119|housing':
+      "Would curb federal tax and mortgage breaks for large investors buying single-family homes; introduced in the House.",
+    'H.R. 7231|119|lobbying_revolving_door':
+      "Would widen the Lobbying Disclosure Act to cover more individuals and lobbying activities; introduced in the House.",
+    'H.R. 7852|119|stock_trading_ban':
+      "Would bar Members of Congress, the President, the Vice President, federal candidates, and their spouses and dependents from trading covered investments; introduced in the House.",
+    'H.R. 7852|119|lobbying_revolving_door':
+      "Would impose a lifetime ban on former lawmakers and senior appointees lobbying for foreign countries of concern and require spouse lobbying disclosures; introduced in the House.",
+    'H.R. 7852|119|congress_accountability':
+      "Would bar Members of Congress and their spouses from sitting on corporate boards and require disclosure of gifts to spouses; introduced in the House.",
+    'H.R. 9657|119|institutional_homebuyers':
+      "Would impose an excise tax on hedge funds that do not sell off excess single-family homes; introduced in the House.",
+    'H.R. 9657|119|housing':
+      "Would tax hedge funds holding excess single-family residences to free up homes for buyers; introduced in the House.",
+    'S.J.Res. 48|119|term_limits':
+      "Would propose a constitutional amendment limiting how many terms a person may serve in Congress; introduced in the Senate.",
+    'S. 2403|119|retirement_savings':
+      "Clarified ERISA valuation rules so employee stock ownership retirement plans can rely on independent appraisals for closely held shares; became law.",
+    'H.R. 1118|119|gov_waste':
+      "Would let the General Services Administration award multiple-award contracts on best value rather than lowest upfront price; passed the House.",
+    'H.R. 3106|119|disaster_resilience':
+      "Would require Homeland Security to run a national preparedness exercise for cascading failures during extreme cold emergencies; passed the House.",
+    'H.R. 3106|119|infrastructure':
+      "Would test federal readiness to protect critical infrastructure from cascading failures in extreme winter weather; passed the House.",
+    'H.R. 3944|119|veterans':
+      "Funded FY2026 Department of Veterans Affairs medical care, benefits, and veterans programs; became law.",
+    'H.R. 3944|119|strong_defense':
+      "Funded FY2026 Defense Department military construction across the armed services, National Guard, and Reserves; became law.",
+    'H.R. 4665|118|usaid_foreign_aid':
+      "Would have appropriated FY2024 funding for the State Department, USAID, and foreign assistance accounts; passed the House.",
+    'H.R. 4665|118|israel_military_aid':
+      "Would have funded Foreign Military Financing security aid for Israel in FY2024 State and Foreign Operations appropriations; passed the House.",
+    'H.R. 8730|119|china_policy':
+      "Bars connected vehicles and vehicle software or hardware tied to China, Russia, Iran, or North Korea from U.S. commerce; cleared Congress 405-7.",
+    'H.R. 8730|119|cybersecurity':
+      "Blocks connected-vehicle software and hardware tied to foreign adversaries from U.S. roads to reduce cyber risk; cleared Congress 405-7.",
+    'H.R. 11158|119|border_security':
+      "Would have revised immigration detention rules for children and tightened special immigrant juvenile standards; failed in the House 204-213.",
+    'H.R. 11158|119|deportations':
+      "Would have expanded expedited repatriation of unaccompanied noncitizen children; failed in the House 204-213.",
+    'H.R. 11115|119|climate_action':
+      "Would have phased out and ended the Clean Air Act Renewable Fuel Standard for transportation fuel; failed in the House 117-301.",
+    'H.R. 11115|119|energy_production':
+      "Would have repealed federal renewable-fuel blending mandates on U.S. transportation fuel; failed in the House 117-301.",
+    'H.R. 11115|119|farm_programs':
+      "Would have ended the federal Renewable Fuel Standard mandate for corn ethanol and other biofuels; failed in the House 117-301.",
+    'H.R. 11346|119|tough_on_crime':
+      "Would have narrowed the District of Columbia youth-offender definition for violent crime sentencing; failed in the House 217-206 under suspension.",
+    'H.R. 11346|119|dc_home_rule':
+      "Would have amended the District of Columbia's local youth-offender law by act of Congress; failed in the House 217-206 under suspension.",
+    'H.Con.Res. 93|119|war_powers':
+      "Would have invoked the War Powers Resolution to require congressional authorization for U.S. hostilities with Iran; rejected in the Senate 48-51.",
+    'H.Con.Res. 93|119|iran_hostilities':
+      "Would have directed the removal of U.S. forces from unauthorized hostilities against Iran; rejected in the Senate 48-51.",
+    'H.Con.Res. 93|119|iran_policy':
+      "Would have restricted unauthorized U.S. military hostilities against Iran; rejected in the Senate 48-51.",
+    'H.R. 5334|119|russia_sanctions':
+      "Imposes new sanctions and economic penalties on the Russian Federation; passed the Senate 86-11.",
+    'H.R. 5334|119|iran_policy':
+      "Imposes new sanctions and related measures targeting Iran alongside Russia; passed the Senate 86-11.",
+    'H.J.Res. 142|119|dc_home_rule':
+      "Nullifies tax legislation enacted by the District of Columbia Council; passed the Senate 49-47.",
+    'H.J.Res. 142|119|no_tax_on_tips':
+      "Reinstates D.C. tax conformity to federal provisions including tipped-wage tax relief and the standard deduction; passed the Senate 49-47.",
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is

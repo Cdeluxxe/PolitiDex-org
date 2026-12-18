@@ -12300,6 +12300,394 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6703eas/html/BILLS-119hr6703eas.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3493",
+      "issues": [
+        {
+          "issueKey": "health_drug_prices",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: reduces prescription drug prices by aligning U.S. prices with international benchmarks.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3493.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5390",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: provides federal paid family and medical leave benefits to eligible workers.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5390.xml"
+        },
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: provides paid family and medical leave benefits to help working families care for loved ones.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5390.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 6731",
+      "issues": [
+        {
+          "issueKey": "stock_trading_ban",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: amends chapter 131 of title 5 to prohibit Members of Congress, the President, Vice President, and their spouses and dependents from owning or trading stocks.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6731.xml"
+        },
+        {
+          "issueKey": "congress_accountability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: imposes conflict-of-interest asset restrictions on Members of Congress and top executive officials under chapter 131 of title 5.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6731.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7138",
+      "issues": [
+        {
+          "issueKey": "institutional_homebuyers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: disallows tax deductions, imposes an excise tax on sales, and prohibits federal mortgage assistance for specified large investors owning single-family homes.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7138.xml"
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: removes federal tax and mortgage subsidies for large institutional investors purchasing single-family homes.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7138.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7231",
+      "issues": [
+        {
+          "issueKey": "lobbying_revolving_door",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: amends the Lobbying Disclosure Act of 1995 to expand the individuals and activities required to register and disclose lobbying.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7231.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7852",
+      "issues": [
+        {
+          "issueKey": "stock_trading_ban",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 2 (Restrictions on Trade of Covered Investments) amends chapter 131 of title 5 to restrict Members of Congress, the President, Vice President, federal candidates, and their spouses and dependents from trading covered investments.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7852ih/html/BILLS-119hr7852ih.htm"
+        },
+        {
+          "issueKey": "lobbying_revolving_door",
+          "supportMeaning": "yea_supports",
+          "rationale": "Secs. 3-4 impose a lifetime ban on former Members of Congress and Senate-confirmed officials lobbying for foreign countries of concern and require lobbying disclosures by spouses of senior federal officials.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7852ih/html/BILLS-119hr7852ih.htm"
+        },
+        {
+          "issueKey": "congress_accountability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Secs. 5-6 prohibit Members of Congress and their spouses from serving on corporate boards and require disclosure of gifts received by spouses of Members.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7852ih/html/BILLS-119hr7852ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9657",
+      "issues": [
+        {
+          "issueKey": "institutional_homebuyers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: imposes an excise tax on hedge funds that fail to divest excess single-family residences.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9657.xml"
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: taxes hedge funds holding excess single-family residences to reduce institutional concentration in single-family housing.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9657.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 48",
+      "issues": [
+        {
+          "issueKey": "term_limits",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: proposes a constitutional amendment limiting the number of terms an individual may serve as a Member of Congress.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/sjres/BILLSTATUS-119sjres48.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2403",
+      "issues": [
+        {
+          "issueKey": "retirement_savings",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enrolled text (Public Law 119-124): amends ERISA section 3(18) so Employee Stock Ownership Plan fiduciaries may rely in good faith on independent appraiser valuations following IRS Revenue Ruling 59-60 for closely held shares.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2403enr/html/BILLS-119s2403enr.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1118",
+      "issues": [
+        {
+          "issueKey": "gov_waste",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: allows General Services Administration multiple-award schedule contracts to be evaluated on best value rather than lowest overall cost when in the federal government's best interest.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1118.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3106",
+      "issues": [
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires DHS to conduct a collective response exercise for a terrorist attack causing cascading effects on critical infrastructure during extreme cold weather.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3106.xml"
+        },
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: directs federal emergency preparedness exercises focused on protecting critical infrastructure from cascading failures during extreme winter events.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3106.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3944",
+      "issues": [
+        {
+          "issueKey": "veterans",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary (Public Law 119-37): provides FY2026 appropriations for the Department of Veterans Affairs, including veterans medical care, benefits, and related agencies.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3944.xml"
+        },
+        {
+          "issueKey": "strong_defense",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary (Public Law 119-37): provides FY2026 appropriations to the Department of Defense for military construction across the Army, Navy, Marine Corps, Air Force, National Guard, and Reserves.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3944.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 118,
+      "chamber": "house",
+      "number": "H.R. 4665",
+      "issues": [
+        {
+          "issueKey": "usaid_foreign_aid",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Engrossed House text: appropriates FY2024 funding for the Department of State, USAID, and foreign assistance accounts.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr4665eh/html/BILLS-118hr4665eh.htm"
+        },
+        {
+          "issueKey": "israel_military_aid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Engrossed House text: appropriates Foreign Military Financing assistance including security aid for Israel under FY2024 State and Foreign Operations appropriations.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr4665eh/html/BILLS-118hr4665eh.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8730",
+      "issues": [
+        {
+          "issueKey": "china_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: prohibits importation, manufacture, sale, or introduction into U.S. interstate commerce of connected vehicles and connectivity software or hardware associated with China, Russia, Iran, or North Korea.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8730.xml"
+        },
+        {
+          "issueKey": "cybersecurity",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: blocks foreign-adversary vehicle connectivity software and hardware components from entering U.S. interstate commerce to address connected-vehicle security risks.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8730.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11158",
+      "issues": [
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: removes the presumption against detaining accompanied noncitizen children and tightens immigration detention and special immigrant juvenile standards.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11158.xml"
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: expands expedited repatriation of unaccompanied noncitizen children.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11158.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11115",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title and CRS summary: amends the Clean Air Act to phase out and terminate the federal Renewable Fuel Standard requiring minimum renewable fuel volumes in U.S. transportation fuel.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11115.xml"
+        },
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: eliminates federal Renewable Fuel Standard blending mandates on transportation fuel sold or introduced into U.S. commerce.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11115.xml"
+        },
+        {
+          "issueKey": "farm_programs",
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: terminates the Renewable Fuel Standard program requiring minimum volumes of renewable fuel such as corn ethanol in U.S. transportation fuel.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11115.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11346",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: amends the definition of youth offender in the District of Columbia to tighten sentencing accountability for violent crime.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11346.xml"
+        },
+        {
+          "issueKey": "dc_home_rule",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: uses federal legislation to amend the District of Columbia's local youth-offender criminal statute.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11346.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.Con.Res. 93",
+      "issues": [
+        {
+          "issueKey": "war_powers",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: invokes section 5(c) of the War Powers Resolution to direct removal of U.S. Armed Forces from hostilities with Iran unless Congress explicitly authorizes force.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hconres/BILLSTATUS-119hconres93.xml"
+        },
+        {
+          "issueKey": "iran_hostilities",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: directs the President to remove U.S. Armed Forces from hostilities against Iran unless authorized by a declaration of war or AUMF.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hconres/BILLSTATUS-119hconres93.xml"
+        },
+        {
+          "issueKey": "iran_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: sets congressional limits on U.S. military hostilities with Iran under the War Powers Resolution.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hconres/BILLSTATUS-119hconres93.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5334",
+      "issues": [
+        {
+          "issueKey": "russia_sanctions",
+          "supportMeaning": "yea_supports",
+          "rationale": "Senate-passed short title and roll-call document text: imposes sanctions and other economic measures with respect to the Russian Federation.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5334.xml"
+        },
+        {
+          "issueKey": "iran_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Senate-passed short title (Lindsey O. Graham Sanctioning Russia and Iran Act of 2026): imposes sanctions and related measures targeting Iran.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5334.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 142",
+      "issues": [
+        {
+          "issueKey": "dc_home_rule",
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: disapproves and nullifies legislation enacted by the Council of the District of Columbia under the Home Rule Act.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres142.xml"
+        },
+        {
+          "issueKey": "no_tax_on_tips",
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: nullifies D.C.'s decoupling act, reinstating D.C. tax conformity to federal provisions including the tax treatment of tipped wages and the standard deduction.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres142.xml"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {
