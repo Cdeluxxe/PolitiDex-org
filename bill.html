@@ -171,7 +171,50 @@
       font-size: clamp(1.05rem, 4.3vw, 1.35rem); font-weight: 600; line-height: 1.35; color: #f3ecd8;
       overflow-wrap: anywhere;
     }
-    .pdx-bill-head .pdx-bill-title { padding-top: 0.6rem; border-top: 1px solid rgba(245, 200, 66, 0.28); }
+    .pdx-bill-docket {
+      margin: 0 0 0.45rem; padding-bottom: 0.4rem;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.72rem;
+      letter-spacing: 0.16em; text-transform: uppercase; color: #f5c842;
+      border-bottom: 1px solid rgba(245, 200, 66, 0.28);
+    }
+    .pdx-bill-head .pdx-bill-title {
+      padding-top: 0.6rem; padding-bottom: 0.65rem;
+      border-top: 1px solid rgba(245, 200, 66, 0.28);
+      border-bottom: 3px double rgba(245, 200, 66, 0.36);
+    }
+    .pdx-bill-glance {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+      margin: 0.75rem 0 0; padding-top: 0.1rem;
+    }
+    .pdx-bill-glance-item {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.6rem;
+      border-radius: 999px; border: 1px solid rgba(245, 200, 66, 0.3); background: rgba(7, 11, 22, 0.45);
+      font-size: 0.84rem; color: #eef4ff;
+    }
+    .pdx-bill-glance-k {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #9fb4d4;
+    }
+    .pdx-bill-glance-v { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; color: #f5c842; }
+    .pdx-bill-glance-bar {
+      display: inline-flex; width: 2.6rem; height: 5px; border-radius: 999px; overflow: hidden;
+      background: rgba(159, 180, 212, 0.18);
+    }
+    .pdx-bill-glance-bar .is-y { background: #4ade80; }
+    .pdx-bill-glance-bar .is-n { background: #f87171; }
+    .pdx-bill-meta {
+      display: grid; grid-template-columns: 1fr; gap: 0.45rem 1.25rem;
+      margin: -0.65rem 0 1.2rem; padding: 0.7rem 0.95rem;
+      border: 1px solid rgba(245, 200, 66, 0.24); border-radius: 8px;
+      background: rgba(19, 28, 52, 0.55);
+    }
+    @media (min-width: 36rem) {
+      .pdx-bill-meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+    }
+    .pdx-bill-meta .pdx-bill-origin { margin: 0; font-size: 0.9rem; }
+    .pdx-bill-meta .pdx-bill-sponsors h2 { margin: 0 0 0.25rem; }
+    .pdx-bill-meta .pdx-bill-sponsors p { margin: 0 0 0.25rem; font-size: 0.9rem; }
+    .pdx-bill-meta .pdx-bill-sponsors p:last-child { margin-bottom: 0; }
     .pdx-bill-head .pdx-bill-aka { margin: 0; font-size: 0.9rem; }
     .pdx-bill-head > :last-child { margin-bottom: 0; }
     /* Official CRS summary under the title, on a People's Mandate bill. */
@@ -375,8 +418,8 @@
     .pdx-bill-sponsors a, .pdx-bill-src a { color: #9fdbff; }
     .pdx-bill-sponsors details summary { cursor: pointer; color: #c9d8f2; }
     .pdx-bill-more { color: #7596c0; font-size: 0.88rem; }
-    .pdx-bill-history ol { margin: 0; padding: 0; list-style: none; border-left: 2px solid rgba(159, 180, 212, 0.2); }
-    .pdx-bill-history li { margin: 0 0 0.6rem; padding: 0 0 0 0.85rem; color: #dbe6f7; line-height: 1.5; }
+    .pdx-bill-history ol { margin: 0 0 0 0.35rem; padding: 0; list-style: none; border-left: 2px solid rgba(159, 180, 212, 0.28); }
+    .pdx-bill-history li { margin: 0 0 0.85rem; padding: 0.08rem 0 0.08rem 1.05rem; color: #dbe6f7; line-height: 1.58; }
     .pdx-bill-history time {
       display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem;
       letter-spacing: 0.06em; text-transform: uppercase; color: #9fb4d4;
@@ -384,7 +427,19 @@
     .pdx-bill-norec { margin: 0 0 0.9rem; padding: 0.6rem 0.85rem; border: 1px solid rgba(159, 180, 212, 0.22); border-radius: 8px; background: rgba(159, 180, 212, 0.06); }
     .pdx-bill-norec p { margin: 0 0 0.3rem; color: #dbe6f7; font-size: 0.92rem; line-height: 1.5; }
     .pdx-bill-norec .pdx-bill-norec-why { margin: 0.2rem 0 0; color: #9fb4d4; font-size: 0.84rem; }
-    .pdx-bill-step-x { display: block; color: #9fb4d4; font-size: 0.88rem; }
+    .pdx-bill-step-x { display: block; margin-top: 0.14rem; color: #9fb4d4; font-size: 0.88rem; line-height: 1.5; }
+    .pdx-bill-vote-pill {
+      display: inline-block; margin-left: 0.4rem; padding: 0.08rem 0.5rem; vertical-align: baseline;
+      border-radius: 999px; border: 1px solid rgba(159, 180, 212, 0.32); background: rgba(127, 180, 255, 0.09);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.78rem;
+      letter-spacing: 0.05em; color: #dbe6f7;
+    }
+    .pdx-bill-history li[data-pdx-stance="support"] > .pdx-bill-vote-pill {
+      border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.12); color: #bbf7d0;
+    }
+    .pdx-bill-history li[data-pdx-stance="oppose"] > .pdx-bill-vote-pill {
+      border-color: rgba(248, 113, 113, 0.48); background: rgba(248, 113, 113, 0.13); color: #fecaca;
+    }
     .pdx-bill-src { font-size: 0.85rem; }
     /* History: the three most recent milestones up front. Earlier milestones and
        the actions in between sit behind "Show full timeline" (a <details>, so it
@@ -408,8 +463,10 @@
     /* Compact default: hide earlier milestones and every "N more actions" fold
        until the full-timeline <details> is open. The child combinator keeps an
        open per-milestone fold from revealing the rest. */
-    .pdx-bill-history:not(:has(> [data-pdx-bill-hx-full][open])) [data-pdx-bill-hx-early],
-    .pdx-bill-history:not(:has(> [data-pdx-bill-hx-full][open])) .pdx-bill-hx-li { display: none; }
+    .pdx-bill-history[data-pdx-bill-hx-open="0"] [data-pdx-bill-hx-early],
+    .pdx-bill-history[data-pdx-bill-hx-open="0"] .pdx-bill-hx-li,
+    .pdx-bill-history:not([data-pdx-bill-hx-open]):not(:has(> [data-pdx-bill-hx-full][open])) [data-pdx-bill-hx-early],
+    .pdx-bill-history:not([data-pdx-bill-hx-open]):not(:has(> [data-pdx-bill-hx-full][open])) .pdx-bill-hx-li { display: none; }
     .pdx-bill-history [data-pdx-bill-hx-early] + ol.pdx-bill-hx-main { margin-top: 0; }
     .pdx-bill-hx-all { margin: 0.2rem 0 0.5rem; }
     .pdx-bill-hx-all > summary {
@@ -989,19 +1046,30 @@
     // This script, when it can run, also opens or closes every per-milestone
     // fold at once, and retitles the summary. The toggle event does not bubble,
     // so the listener is on capture.
+    function syncTimelineToggle(sec, d) {
+      var open = !!(d && d.open);
+      sec.setAttribute('data-pdx-bill-hx-open', open ? '1' : '0');
+      var folds = sec.querySelectorAll('[data-pdx-bill-hx]');
+      for (var i = 0; i < folds.length; i++) { if (open) folds[i].setAttribute('open', ''); else folds[i].removeAttribute('open'); }
+      var sum = d && d.querySelector('summary');
+      var votes = sec.querySelectorAll('[data-pdx-bill-roll]').length;
+      if (sum) sum.textContent = open ? 'Show milestones only' : 'Show full timeline (' + sec.querySelectorAll('[data-pdx-bill-step]').length + ' actions' +
+        (votes ? ' \u00b7 ' + votes + (votes === 1 ? ' roll call' : ' roll calls') : '') + ')';
+    }
     document.addEventListener('toggle', function (e) {
       var d = e.target;
       if (!d || !d.hasAttribute || !d.hasAttribute('data-pdx-bill-hx-full')) return;
       var sec = d.closest ? d.closest('[data-pdx-bill-history]') : null;
       if (!sec) return;
-      var open = !!d.open;
-      var folds = sec.querySelectorAll('[data-pdx-bill-hx]');
-      for (var i = 0; i < folds.length; i++) { if (open) folds[i].setAttribute('open', ''); else folds[i].removeAttribute('open'); }
-      var sum = d.querySelector('summary');
-      var votes = sec.querySelectorAll('[data-pdx-bill-roll]').length;
-      if (sum) sum.textContent = open ? 'Show milestones only' : 'Show full timeline (' + sec.querySelectorAll('[data-pdx-bill-step]').length + ' actions' +
-        (votes ? ' \u00b7 ' + votes + (votes === 1 ? ' roll call' : ' roll calls') : '') + ')';
+      syncTimelineToggle(sec, d);
     }, true);
+    document.addEventListener('DOMContentLoaded', function () {
+      var fulls = document.querySelectorAll('[data-pdx-bill-history] [data-pdx-bill-hx-full]');
+      for (var i = 0; i < fulls.length; i++) {
+        var sec = fulls[i].closest('[data-pdx-bill-history]');
+        if (sec) syncTimelineToggle(sec, fulls[i]);
+      }
+    });
 
     // THE DOCUMENT'S ONE CONTROL. The panel does not open on load here (see
     // onOwnDocument in bill-detail.js); this is the only way it opens over the

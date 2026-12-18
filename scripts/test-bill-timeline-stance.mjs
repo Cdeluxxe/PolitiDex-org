@@ -271,6 +271,117 @@ section("6 · one layout for mapped and unmapped bills");
   eq(uo.filter((c) => mo.includes(c)).join(">"), mo.filter((c) => uo.includes(c)).join(">"), "mapped and unmapped bills share the same section order");
 }
 
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("7 · masthead, At-a-Glance roll-call strip, meta strip & vote pills");
+// ═════════════════════════════════════════════════════════════════════════════
+{
+  const p = await page("/b/119/H.R.%20185");
+  ok(/<p class="pdx-bill-docket" data-pdx-bill-docket>119th Congress · U\.S\. House of Representatives · H\.R\. 185<\/p>/.test(p.body),
+    "H.R. 185 masthead carries the official legislative docket bar");
+  ok(/data-pdx-bill-glance/.test(p.body), "H.R. 185 masthead includes the At-a-Glance vote strip");
+  ok(/data-chamber="house"[^>]*>.*?<strong class="pdx-bill-glance-v">415\u20135<\/strong>/.test(p.body), "H.R. 185 glance strip shows House 415–5");
+  ok(/data-chamber="senate"[^>]*>.*?<strong class="pdx-bill-glance-v">98\u20131<\/strong>/.test(p.body), "H.R. 185 glance strip shows Senate 98–1");
+  ok(/<div class="pdx-bill-meta" data-pdx-bill-meta>/.test(p.body), "H.R. 185 groups Origin and Sponsors into the compact meta strip");
+  const pills = [...p.body.matchAll(/<span class="pdx-bill-vote-pill" data-pdx-vote-pill>([^<]+)<\/span>/g)].map((m) => m[1]);
+  eq(pills.join(","), "419\u20134,415\u20135,98\u20131", "H.R. 185 timeline pulls 419–4, 415–5, and 98–1 out into vote pills");
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("8 · Show full timeline toggle actually expands & collapses (headless Chrome)");
+// ═════════════════════════════════════════════════════════════════════════════
+{
+  const chrome = ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((c) => { try { readFileSync(c); return true; } catch { return false; } });
+  if (chrome) {
+    const p = await page("/b/119/H.R.%20185");
+    const html = p.html.replace(/<script\b[^>]*\bsrc=[^>]*><\/script>/g, "");
+    const probe = `<script>window.addEventListener('load', function () { setTimeout(function () {
+      var sec = document.querySelector('[data-pdx-bill-history]');
+      var early = sec.querySelector('[data-pdx-bill-hx-early]');
+      var full = sec.querySelector('[data-pdx-bill-hx-full]');
+      var sum = full.querySelector('summary');
+      var snap = function () {
+        return {
+          display: getComputedStyle(early).display,
+          openAttr: sec.getAttribute('data-pdx-bill-hx-open'),
+          detailsOpen: !!full.open,
+          label: sum.textContent.trim()
+        };
+      };
+      var before = snap();
+      sum.click();
+      setTimeout(function () {
+        var expanded = snap();
+        sum.click();
+        setTimeout(function () {
+          var collapsed = snap();
+          document.title = 'TOGGLE' + JSON.stringify({ before: before, expanded: expanded, collapsed: collapsed });
+        }, 40);
+      }, 40);
+    }, 50); });</script>`;
+    const f = join(outDir, "hr185-toggle.html");
+    writeFileSync(f, html.replace("</body>", probe + "</body>"));
+    let dom = "";
+    try {
+      dom = execFileSync(chrome, ["--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--virtual-time-budget=3000", "--dump-dom", pathToFileURL(f).href],
+        { encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] });
+    } catch (e) { dom = String(e.stdout || ""); }
+    const m = /<title>TOGGLE([\s\S]*?)<\/title>/.exec(dom);
+    ok(!!m, "the timeline toggle probe ran on H.R. 185");
+    if (m) {
+      const r = JSON.parse(unesc(m[1]));
+      eq(r.before.display, "none", "before click: earlier milestones are hidden");
+      ok(r.expanded.display !== "none", "after click: earlier milestones actually expand (" + r.expanded.display + ")");
+      eq(r.expanded.openAttr, "1", "after click: data-pdx-bill-hx-open is 1");
+      eq(r.expanded.label, "Show milestones only", "after click: button label flips to Show milestones only");
+      eq(r.collapsed.display, "none", "second click: earlier milestones collapse back to hidden");
+      eq(r.collapsed.openAttr, "0", "second click: data-pdx-bill-hx-open returns to 0");
+      ok(/^Show full timeline/.test(r.collapsed.label), "second click: button label flips back to Show full timeline");
+    }
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("9 · Bill Share image fallback (share-record-image.js)");
+// ═════════════════════════════════════════════════════════════════════════════
+{
+  const sriSrc = R("share-record-image.js");
+  const ctx = { window: {}, document: { addEventListener() {}, querySelectorAll: () => [], getElementById: () => null }, navigator: {}, console, URL };
+  ctx.window = ctx;
+  vm.runInNewContext(sriSrc, ctx);
+  const RIMG = ctx.PDXShareRecordImage;
+  ok(!!(RIMG && typeof RIMG.billPayloadFromDetail === "function"), "share-record-image.js exports billPayloadFromDetail");
+  const hr185Detail = {
+    measure: {
+      congress: 119,
+      number: "H.R. 185",
+      title: "Epstein Files Transparency Act II",
+      status: "enacted",
+      source: { url: "https://www.congress.gov/bill/119th-congress/house-bill/185", label: "Congress.gov" }
+    },
+    provisions: [],
+    issues: [
+      { issueKey: "epstein_files_transparency", supportMeaning: "yea_supports", rationale: "Lets state attorneys general, victims and members of Congress sue to enforce release of the Epstein files; became law over a veto." },
+      { issueKey: "gov_transparency", supportMeaning: "yea_supports", rationale: "Lets state attorneys general, victims and members of Congress sue over withheld Epstein records; became law over a veto." }
+    ],
+    rollcalls: [
+      { chamber: "senate", yeaCount: 98, nayCount: 1, procedural: false },
+      { chamber: "house", yeaCount: 415, nayCount: 5, procedural: false }
+    ]
+  };
+  const payload = RIMG.billPayloadFromDetail(hr185Detail);
+  ok(!!payload, "H.R. 185 with 0 provisions still produces a valid Share image payload from sourced topic explanations");
+  if (payload) {
+    eq(payload.rows.length, 2, "H.R. 185 Share image payload has 2 topic rows");
+    eq(payload.rows[0].key, "epstein_files_transparency", "first row keeps epstein_files_transparency key");
+    ok(payload.rows.every((r) => r.src && r.src[0] === "https://www.congress.gov/bill/119th-congress/house-bill/185"), "every fallback row is cited to Congress.gov");
+    ok(payload.outcomes.some((o) => o.label === "STATUS" && /Became law/.test(o.text)), "payload carries Enacted status");
+    ok(payload.outcomes.some((o) => o.label === "VOTE" && /House 415\u20135/.test(o.text) && /Senate 98\u20131/.test(o.text)), "payload carries House 415–5 · Senate 98–1 roll-call summary");
+  }
+  const empty = RIMG.billPayloadFromDetail({ measure: hr185Detail.measure, provisions: [], issues: [] });
+  eq(empty, null, "a bill with neither provisions nor sourced topic text still falls back to link-only (null)");
+}
+
 console.log("");
 if (failures.length) {
   console.log(`✗ bill timeline stance: ${failures.length} failure(s), ${passed} passed`);

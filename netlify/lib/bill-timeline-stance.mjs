@@ -125,3 +125,37 @@ export const STANCE_WORD = {
   oppose: "Runs against the mapped topic",
   neutral: "",
 };
+
+// Extract a recorded floor vote tally (e.g. "415 - 5", "98 - 1", "217 - 209")
+// from an official action line. Display only: pulls the numbers Congress.gov
+// already prints into a crisp pill badge.
+export function extractVoteTally(text) {
+  const t = txt(text);
+  if (!t) return null;
+  if (!/\b(?:yeas? and nays?|yea-nay|recorded vote|roll no\.|record vote|passed|failed|agreed to|rejected)\b/i.test(t)) return null;
+  const m = /(?:[:.]\s*|\b)(\d{1,3})\s*[-\u2013]\s*(\d{1,3})(?=\s*(?:[.,;()]|\(|$))/i.exec(t);
+  if (!m) return null;
+  const yea = parseInt(m[1], 10), nay = parseInt(m[2], 10);
+  if (!(yea + nay > 0) || yea > 540 || nay > 540) return null;
+  return { yea, nay, label: yea + "\u2013" + nay };
+}
+
+// Latest recorded House and Senate floor vote tallies from a bill's history,
+// for the masthead's At-a-Glance strip. Returns [{ chamber, label, yea, nay }].
+export function headlineTallies(history) {
+  const list = Array.isArray(history) ? history : [];
+  let house = null, senate = null;
+  for (const row of list) {
+    if (!row) continue;
+    const st = txt(row.stage);
+    if (!/\b(?:passed|failed|veto override|confirmed)\b/i.test(st)) continue;
+    const tally = extractVoteTally(row.text);
+    if (!tally) continue;
+    if (/\bhouse\b/i.test(st)) house = { chamber: "House", ...tally };
+    else if (/\bsenate\b/i.test(st) || /^confirmed\b/i.test(st)) senate = { chamber: "Senate", ...tally };
+  }
+  const out = [];
+  if (house) out.push(house);
+  if (senate) out.push(senate);
+  return out;
+}

@@ -48,7 +48,7 @@ import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones.ts";
 import { NO_RECORDED_VOTE_LINE, NO_RECORDED_VOTE_WHY, noRecordedVoteNotes } from "../lib/bill-no-recorded-vote.ts";
 import { topicLinesFrom, uniqueTopicItems } from "../lib/bill-topic-line.ts";
-import { consensusDirection, statusMotion, stepMotion, stanceOf, STANCE_WORD } from "../lib/bill-timeline-stance.mjs";
+import { consensusDirection, statusMotion, stepMotion, stanceOf, STANCE_WORD, extractVoteTally, headlineTallies } from "../lib/bill-timeline-stance.mjs";
 
 // /b/ addresses the snapshot does not hold are also looked up among the bill
 // pages the scheduled bill job generates (Blobs "bill-pages").
@@ -637,9 +637,11 @@ function stanceWord(motion: number, dir: string): string {
 }
 function billStepLi(x: { date: string; stage: string; text: string }, dir = ""): string {
   const motion = stepMotion(x.stage, x.text);
+  const tally = extractVoteTally(x.text);
   return `<li data-pdx-bill-step${stanceAttrs(motion, dir)}>` +
     (isoOk(x.date) ? `<time datetime="${attr(x.date)}">${text(dayText(x.date))}</time> ` : "") +
     `<b>${text(x.stage)}</b>` +
+    (tally ? ` <span class="pdx-bill-vote-pill" data-pdx-vote-pill>${text(tally.label)}</span>` : "") +
     (x.text ? ` <span class="pdx-bill-step-x">${text(x.text)}</span>` : "") +
     stanceWord(motion, dir) +
     `</li>`;
@@ -909,6 +911,45 @@ function billTopicLines(d: BillDoc, key: string): string {
   );
 }
 
+// Official legislative docket line for the masthead (e.g. "119th Congress · U.S. House of Representatives · H.R. 185").
+function billDocketLine(d: BillDoc): string {
+  const isState = /GS$/i.test(d.sitting);
+  const ch = d.origin && d.origin.chamber === "house"
+    ? (isState ? "Utah House of Representatives" : "U.S. House of Representatives")
+    : d.origin && d.origin.chamber === "senate"
+    ? (isState ? "Utah Senate" : "U.S. Senate")
+    : "";
+  const parts = [d.sittingText, ch, d.number].filter(Boolean);
+  return parts.length ? `<p class="pdx-bill-docket" data-pdx-bill-docket>${parts.map(text).join(" · ")}</p>` : "";
+}
+
+// At-a-Glance headline roll-call tallies inside the masthead (e.g. House 415–5 · Senate 98–1).
+// Uses flex proportions for the split bar so no percentage sign is printed in text.
+function billGlanceStrip(d: BillDoc): string {
+  const tallies = headlineTallies(d.history);
+  if (!tallies.length) return "";
+  return `<div class="pdx-bill-glance" data-pdx-bill-glance>` +
+    tallies.map((t) =>
+      `<span class="pdx-bill-glance-item" data-chamber="${attr(t.chamber.toLowerCase())}">` +
+        `<span class="pdx-bill-glance-k">${text(t.chamber)}</span>` +
+        `<strong class="pdx-bill-glance-v">${text(t.label)}</strong>` +
+        `<span class="pdx-bill-glance-bar" aria-hidden="true">` +
+          `<span class="is-y" style="flex:${t.yea}"></span>` +
+          `<span class="is-n" style="flex:${t.nay}"></span>` +
+        `</span>` +
+      `</span>`
+    ).join("") +
+    `</div>`;
+}
+
+// Compact Origin + Sponsor metadata strip right under the masthead.
+function billMetaStrip(d: BillDoc): string {
+  const origin = billOriginLine(d);
+  const sponsors = billSponsorBlock(d);
+  if (!origin && !sponsors) return "";
+  return `<div class="pdx-bill-meta" data-pdx-bill-meta>${origin}${sponsors}</div>`;
+}
+
 function billDocBlock(d: BillDoc, forPath: string): string {
   // The docket line: bill file · the sitting · the chamber it started in.
   const chamber = d.origin && d.origin.chamber === "house" ? (/GS$/i.test(d.sitting) ? "Utah House" : "House")
@@ -960,15 +1001,16 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     // read it first); the card below tucks up under it like the tab of a file.
     billStatusLine(d) +
     `<header class="pdx-bill-head" data-pdx-bill-head>` +
+    billDocketLine(d) +
     `<p class="pdx-bill-kicker">${kicker}</p>` +
     billHeadlineName(d) +
     `<h1 class="pdx-bill-num">${text(d.number)}</h1>` +
     (d.title ? `<p class="pdx-bill-title">${text(d.title)}</p>` : "") +
     billShortNames(d) +
+    billGlanceStrip(d) +
     `</header>` +
+    billMetaStrip(d) +
     billCrsBlock(d) +
-    billOriginLine(d) +
-    billSponsorBlock(d) +
     billHistoryBlock(d) +
     billAlsoLine(d) +
     billPackedBlock(d) +

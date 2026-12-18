@@ -371,10 +371,12 @@
       groupNodes(g).forEach(function (n) { (i < from ? early : main).appendChild(n); });
     });
     for (var i = 0; i < olds.length; i++) if (olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
-    var ref = h2 ? h2.nextSibling : sec.firstChild;
+    var afterTop = sec.querySelector('.pdx-bill-norec') || sec.querySelector('[data-pdx-bill-stance-legend]') || h2;
+    var ref = afterTop ? afterTop.nextSibling : sec.firstChild;
     if (early) sec.insertBefore(early, ref || null);
     sec.insertBefore(main, ref || null);
     var more = from > 0 || groups.some(function (g) { return g.rest.length > 0; });
+    if (!more && full && full.parentNode) { full.parentNode.removeChild(full); full = null; }
     if (more && !full) {
       full = document.createElement('details');
       full.className = 'pdx-bill-hx-all';
@@ -384,8 +386,11 @@
       sec.insertBefore(full, main.nextSibling);
     }
     if (full) {
+      sec.setAttribute('data-pdx-bill-hx-open', wasOpen ? '1' : '0');
       var sum = full.querySelector('summary');
       if (sum) sum.textContent = wasOpen ? 'Show milestones only' : fullLabel(sec);
+    } else {
+      sec.removeAttribute('data-pdx-bill-hx-open');
     }
     sec.setAttribute('data-pdx-bill-rolls-in', String((rolls || []).length));
     if (typeof window.PDXBillStanceRecolor === 'function') { try { window.PDXBillStanceRecolor(); } catch (e) {} }
