@@ -20,14 +20,16 @@
     "version": "is",
     "label": "Introduced in Senate (2026-09-30)",
     "textUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm",
-    "why": "The only published version of S. 5653 itself."
+    "why": "The only published version of S. 5653 itself.",
+    "current": false
    },
    {
     "version": "S.Amdt. 6883 (submitted 2026-11-10)",
-    "label": "Capito substitute amendment to H.R. 2347, as printed in the Congressional Record at S5471-S5520",
-    "textUrl": "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm",
+    "label": "Senate substitute (S.Amdt. 6883, Capito), as passed by the Senate on H.R. 2347 — H.R. 2347 Engrossed Amendment Senate",
+    "textUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347eas/html/BILLS-119hr2347eas.htm",
     "amendmentUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/6883",
-    "why": "The Senate moved BAAJA as this full-text substitute on the vehicle H.R. 2347. It was agreed to 69-27 on 2026-11-18 (record vote 267). H.R. 2347 passed the Senate with this text on 2026-11-19 and became Public Law 119-155 on 2026-12-03."
+    "why": "The Senate moved BAAJA as this full-text substitute on the vehicle H.R. 2347. It was agreed to 69-27 on 2026-11-18 (record vote 267). H.R. 2347 passed the Senate with this text on 2026-11-19 and became Public Law 119-155 on 2026-12-03. GovInfo publishes no later version of S. 5653 itself, so the Senate-passed text of H.R. 2347 (EAS) is the current official text. The Congressional Record page earlier cited for SA 6883 (CREC-2026-11-10-pt1-PgS5471-2) prints SA 6884, not SA 6883.",
+    "current": true
    }
   ],
   "companions": {
@@ -54,7 +56,22 @@
    "bioguideId": "C001047",
    "recordName": "Sen. Capito, Shelley Moore [R-WV]"
   },
-  "nameNote": "The request named the bill the \"Brownfield American Autonomy and Jobs Act\". The official record has no such title: every title on file for S. 5653 is \"Bipartisan American Affordability and Jobs Act of 2026\" (Congress.gov titles, read 2026-11-19). The acronym BAAJA matches. Brownfields appear only in the floor substitute, as Sec. 1602."
+  "nameNote": "The request named the bill the \"Brownfield American Autonomy and Jobs Act\". The official record has no such title: every title on file for S. 5653 is \"Bipartisan American Affordability and Jobs Act of 2026\" (Congress.gov titles, read 2026-11-19). The acronym BAAJA matches. Brownfields appear only in the floor substitute, as Sec. 1602.",
+  "currentText": {
+   "version": "eas",
+   "label": "Senate substitute (S.Amdt. 6883), as passed by the Senate on H.R. 2347",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347eas/html/BILLS-119hr2347eas.htm",
+   "supersededUrls": [
+    {
+     "url": "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm",
+     "why": "Cited earlier for S.Amdt. 6883, but this Congressional Record page prints SA 6884, not SA 6883."
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+     "why": "The enrolled text of H.R. 2347 carries the same substitute sections; the Senate-passed text (EAS) is the current official text stored for S. 5653."
+    }
+   ]
+  }
  },
  "status": {
   "statusWords": "introduced · in_committee · reported · passed_house · passed_senate · passed_both · resolving_differences · to_president · enacted · vetoed · veto_overridden · failed",
@@ -104,7 +121,9 @@
     "measure": "S. 5653",
     "stage": "introduced",
     "text": "Introduced in Senate",
-    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5653/all-actions"
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5653/all-actions",
+    "textUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm",
+    "textLabel": "Introduced text (S. 5653 as introduced in the Senate)"
    },
    {
     "date": "2026-09-30",

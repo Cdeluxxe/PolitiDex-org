@@ -13,6 +13,7 @@ import DISCOVERED from "../../db/raw-ingest-discovered-2026-11.json" with { type
 import OPENSTATES_MEMBER_PAGES from "../../db/raw-ingest-openstates-member-pages-2026-12.json" with { type: "json" };
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import PRIORITY_PEOPLE from "../../db/priority-people.json" with { type: "json" };
+import ZERO_STANCE_QUEUE from "../../db/zero-stance-queue.json" with { type: "json" };
 import MEMBER_MAP from "../../db/vr-member-map.json" with { type: "json" };
 import { RETIRED_SOURCES } from "./raw-ingest-retired.mjs";
 import { resolveRoster } from "./raw-ingest-resolve.mjs";
@@ -825,6 +826,26 @@ export const RETIRED_READDED_DROPPED = [];
   }
 }
 
+// Tier 0 ("zero-card priority", db/zero-stance-queue.json): sitting U.S. House
+// members and sitting state legislators across the 11 live states (MT, ND, NM,
+// SD, AZ, WY prioritized first) who have 0 curated stance cards go at the front
+// of every ingest rotation, ahead of Tiers 1-3 and ahead of lawmakers who
+// already have stated positions. Disable with PDX_RAW_INGEST_NO_TIER0=1.
+export const ZERO_STANCE_TIER = 0;
+export function zeroStanceQueuePids(doc = ZERO_STANCE_QUEUE) {
+  const out = [];
+  const seen = new Set();
+  for (const p of doc?.queue || []) {
+    const id = typeof p === "string" ? p : p?.politician_id;
+    if (typeof id === "string" && id && !seen.has(id)) { seen.add(id); out.push(id); }
+  }
+  return out;
+}
+export const ZERO_STANCE_QUEUE_PIDS = zeroStanceQueuePids();
+export const tier0FromEnv = (env) => !(env && env.PDX_RAW_INGEST_NO_TIER0);
+export const TIER0_APPLIED = POOL_EXPANSION_APPLIED && tier0FromEnv(typeof process !== "undefined" ? process.env : undefined);
+export const TIER0_RANK = new Map(ZERO_STANCE_QUEUE_PIDS.map((pid, idx) => [pid, idx]));
+
 // The 13 politicians the rotation covered before the roster-priority pass.
 export const PREVIOUS_ROSTER = [
   "greg_abbott", "john_cornyn", "chip_roy", "crockett", "aoc", "maloy", "cox",
@@ -833,9 +854,20 @@ export const PREVIOUS_ROSTER = [
 
 export const ORIGINAL_FIVE = ["james_talarico", "gina_hinojosa", "greg_abbott", "ken_paxton", "john_cornyn"];
 
-/** Roster in tier order: tier first, then roster order (stable). */
+/** Roster in tier order: tier first (Tier 0 in manifest queue order), then roster order (stable). */
 export function rotationOrder(roster = ROSTER) {
-  return roster.map((r, i) => ({ r, i })).sort((a, b) => (a.r.tier - b.r.tier) || (a.i - b.i)).map((x) => x.r);
+  return roster
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => {
+      if (a.r.tier !== b.r.tier) return a.r.tier - b.r.tier;
+      if (a.r.tier === ZERO_STANCE_TIER) {
+        const ra = Number.isFinite(a.r.zero_stance_rank) ? a.r.zero_stance_rank : Infinity;
+        const rb = Number.isFinite(b.r.zero_stance_rank) ? b.r.zero_stance_rank : Infinity;
+        if (ra !== rb) return ra - rb;
+      }
+      return a.i - b.i;
+    })
+    .map((x) => x.r);
 }
 
 // ── Per-issue baseline ──────────────────────────────────────────────────────
@@ -1035,7 +1067,7 @@ export function orderPagesForRun(pages, cap, cycle = 0) {
  * remaining_in_cycle, state, size }; `state` is what to persist for next run.
  * Never returns more than `max` sources even after every pattern is added.
  */
-export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN, counts = {}, every = DEPRIORITISED_EVERY_CYCLES, maxPoliticians = MAX_POLITICIANS_PER_RUN, perPolitician = MAX_SOURCES_PER_POLITICIAN, wordGaps = null, priorityPerRun = PRIORITY_NEWSROOMS_PER_RUN, zeroEvidencePerRun = ZERO_EVIDENCE_FIRST_APPLIED ? ZERO_EVIDENCE_PER_RUN : 0, focusList = FOCUS_LIST_APPLIED ? FOCUS_LIST : [], focusPerRun = focusPerRunFor(maxPoliticians) } = {}) {
+export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN, counts = {}, every = DEPRIORITISED_EVERY_CYCLES, maxPoliticians = MAX_POLITICIANS_PER_RUN, perPolitician = MAX_SOURCES_PER_POLITICIAN, wordGaps = null, priorityPerRun = PRIORITY_NEWSROOMS_PER_RUN, zeroEvidencePerRun = ZERO_EVIDENCE_FIRST_APPLIED ? ZERO_EVIDENCE_PER_RUN : 0, focusList = FOCUS_LIST_APPLIED ? FOCUS_LIST : [], focusPerRun = focusPerRunFor(maxPoliticians), tier0List = TIER0_APPLIED ? ZERO_STANCE_QUEUE_PIDS : [], tier0First = TIER0_APPLIED } = {}) {
   const st = normaliseRotationState(state);
   const ids = new Set(roster.map((r) => r.politician_id));
   const order = priorityOrder(roster, counts).filter((x) => x.open.length || x.filled.length);
@@ -1103,6 +1135,23 @@ export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN
     }
   }
   const zeroSet = new Set(zeroPicks.map((x) => x.r.politician_id));
+  // Tier 0 ("zero-card priority"): pending zero-stance House members and
+  // 11-live-state legislators (from db/zero-stance-queue.json or explicit
+  // tier === 0 rows, band === 0) go at the very front of every ingest rotation,
+  // ahead of lawmakers who already have stated positions.
+  let tier0Picks = [];
+  if (tier0First) {
+    const rankOf = new Map((tier0List || []).map((pid, idx) => [pid, idx]));
+    tier0Picks = pending
+      .filter((x) => x.band === 0 && (x.r.tier === ZERO_STANCE_TIER || rankOf.has(x.r.politician_id)))
+      .map((x, i) => ({ x, i, rank: rankOf.has(x.r.politician_id) ? rankOf.get(x.r.politician_id) : (Number.isFinite(x.r.zero_stance_rank) ? x.r.zero_stance_rank : 1e9 + i) }))
+      .sort((a, b) => (a.rank - b.rank) || (a.i - b.i))
+      .map((o) => o.x);
+  }
+  const tier0Set = new Set(tier0Picks.map((x) => x.r.politician_id));
+  if (tier0Picks.length) {
+    pending = [...tier0Picks, ...pending.filter((x) => !tier0Set.has(x.r.politician_id))];
+  }
   const sources = [], patterns = [], politicians = [], deprioritised = [], skipped = [];
   const seen = new Set();
   const planned = [];
@@ -1165,15 +1214,20 @@ export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN
     priority: { pids: prioIds, planned: politicians.filter((p) => prioSet.has(p)), remaining_in_lap: prioIds.filter((p) => !prioDone.has(p)) },
     zero_evidence: { per_run: zeroEvidencePerRun, picked: zeroPicks.map((x) => x.r.politician_id), planned: politicians.filter((p) => zeroSet.has(p)) },
     focus: { per_run: focusEntries.length ? focusPerRun : 0, list: focusList.length, plannable: focusEntries.length, picked: focusPicks.map((x) => x.r.politician_id), planned: politicians.filter((p) => focusIds.has(p)), remaining_in_lap: focusEntries.filter((x) => !focusDone.has(x.r.politician_id)).length },
+    tier0: { enabled: Boolean(tier0First), pending_before: tier0Picks.length, planned: politicians.filter((p) => tier0Set.has(p)), remaining_in_cycle: tier0Picks.filter((x) => !done.has(x.r.politician_id)).length },
     state: { cycle, done: [...done], ...(prioIds.length || st.priority_done ? { priority_done: [...prioDone] } : {}), ...(focusEntries.length || st.focus_done ? { focus_done: [...focusDone] } : {}) },
     size: sources.length + patterns.length,
   };
 }
 
 /** Roster summary for the run log: size, tiers, and the filled politician + issue pairs. */
-export function rosterSummary(roster = ROSTER, counts = {}) {
+export function rosterSummary(roster = ROSTER, counts = {}, { tier0List = TIER0_APPLIED ? ZERO_STANCE_QUEUE_PIDS : [] } = {}) {
+  const tier0Set = new Set(tier0List || []);
   const tiers = {};
-  for (const r of roster) tiers[r.tier] = (tiers[r.tier] || 0) + 1;
+  for (const r of roster) {
+    const t = (r.tier === ZERO_STANCE_TIER || tier0Set.has(r.politician_id)) ? ZERO_STANCE_TIER : r.tier;
+    tiers[t] = (tiers[t] || 0) + 1;
+  }
   const ids = new Set(roster.map((r) => r.politician_id));
   const reached = Object.entries(counts || {})
     .map(([k, c]) => { const [politician_id, topic] = k.split("|"); return { politician_id, topic, strong: Number(c?.strong) || 0, weak: Number(c?.weak) || 0 }; })
