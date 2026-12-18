@@ -25722,6 +25722,272 @@
  "status": [
   {
    "date": "2026-12-15",
+   "key": "119|Blanche — AG",
+   "sitting": "119",
+   "number": "Blanche — AG",
+   "title": "Nomination of Todd Blanche to be Attorney General",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "confirmed",
+    "sl": "Confirmed by the Senate"
+   },
+   "src": "https://www.congress.gov/nomination/119th-congress/1078"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|Clayton — DNI",
+   "sitting": "119",
+   "number": "Clayton — DNI",
+   "title": "Nomination of Walter Clayton to be Director of National Intelligence",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "confirmed",
+    "sl": "Confirmed by the Senate"
+   },
+   "src": "https://www.congress.gov/nomination/119th-congress/1092"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.Con.Res. 93",
+   "sitting": "119",
+   "number": "H.Con.Res. 93",
+   "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "failed",
+    "sl": "Failed — passed the House, failed in the Senate"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/93"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.J.Res. 142",
+   "sitting": "119",
+   "number": "H.J.Res. 142",
+   "title": "Disapproving the action of the District of Columbia Council in approving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/142"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 11115",
+   "sitting": "119",
+   "number": "H.R. 11115",
+   "title": "Fuel Freedom Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "failed",
+    "sl": "Failed — failed on the floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11115"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 11158",
+   "sitting": "119",
+   "number": "H.R. 11158",
+   "title": "Unaccompanied Children Protection and Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "failed",
+    "sl": "Failed — failed on the floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11158"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 11346",
+   "sitting": "119",
+   "number": "H.R. 11346",
+   "title": "D.C. Violent Crime Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "failed",
+    "sl": "Failed — failed on the floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11346"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 2290",
+   "sitting": "119",
+   "number": "H.R. 2290",
+   "title": "World War II Women's Memorial Location Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed the Senate with changes — back to the House"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2290"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 2913",
+   "sitting": "119",
+   "number": "H.R. 2913",
+   "title": "Ukraine Support Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2913"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 5334",
+   "sitting": "119",
+   "number": "H.R. 5334",
+   "title": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5334"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 8646",
+   "sitting": "119",
+   "number": "H.R. 8646",
+   "title": "Agriculture, Rural Development, Food and Drug Administration, and Related Agency Appropriations Act, 2027",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8646"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 8730",
+   "sitting": "119",
+   "number": "H.R. 8730",
+   "title": "Connected Vehicle Security Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8730"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.Res. 1696",
+   "sitting": "119",
+   "number": "H.Res. 1696",
+   "title": "Amending the Rules of the House of Representatives to provide for criminal background checks of certain employees of the House, and for other purposes.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "failed",
+    "sl": "Failed — failed on the floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-resolution/1696"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|S. 4784",
+   "sitting": "119",
+   "number": "S. 4784",
+   "title": "National Defense Authorization Act for Fiscal Year 2027",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4784"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|S.J.Res. 197",
+   "sitting": "119",
+   "number": "S.J.Res. 197",
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services of the Department of Health and Human Services relating to \"Patient Protection and Affordable Care Act, HHS Notice of Benefit and Payment Parameters for 2027; and Basic Health Program\".",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "failed",
+    "sl": "Failed — stopped on the Senate floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/197"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|S.J.Res. 198",
+   "sitting": "119",
+   "number": "S.J.Res. 198",
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services of the Department of Health and Human Services relating to \"Medicare Program; Implementation of Prior Authorization for Select Services for the Wasteful and Inappropriate Services Reduction (WISeR) Model\".",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "failed",
+    "sl": "Failed — stopped on the Senate floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/198"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|S.J.Res. 199",
+   "sitting": "119",
+   "number": "S.J.Res. 199",
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Health and Human Services relating to \"Restoring Flexibility in the Child Care and Development Fund (CCDF)\".",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "failed",
+    "sl": "Failed — stopped on the Senate floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/199"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|S.J.Res. 209",
+   "sitting": "119",
+   "number": "S.J.Res. 209",
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision\".",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/209"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|S.J.Res. 210",
+   "sitting": "119",
+   "number": "S.J.Res. 210",
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision\".",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/210"
+  },
+  {
+   "date": "2026-12-15",
    "key": "119|H.R. 11270",
    "sitting": "119",
    "number": "H.R. 11270",
