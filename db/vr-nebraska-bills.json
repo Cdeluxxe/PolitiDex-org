@@ -1,0 +1,711 @@
+{
+  "_comment": "NEBRASKA LEGISLATURE: hand-reviewed bills from the 109th Legislature (2025 First Session and 2026 Second Session) and the issue mapping for each. Read by netlify/lib/ne-legislature-votes.ts (neStateRecordFrom) to build the separate 'State record (Nebraska Legislature)' on a Nebraska State Senator's profile. Never read by the federal Direction Match headline, the Evidence Locker, ground truth, publish or promotion. Each bill was checked against its official Slip Law or Final Reading text from the Nebraska Legislature (nebraskalegislature.gov/FloorDocs/109/PDF/). NO WEIGHTS: each row is one separate idea and counts 1 on its topic; a bill may count more than once on the same topic. Bills that do not point one way on an existing key, or that are budget/omnibus bills, are listed in _refused.",
+  "session": "2025 and 2026 Regular Sessions (109th Nebraska Legislature)",
+  "jurisdiction": "NE",
+  "sourceHome": "https://nebraskalegislature.gov/",
+  "basis": "Official bill pages on nebraskalegislature.gov (sourceUrl) and official Slip Law / Final Reading PDF text. Floor votes come from the Nebraska Legislature's official roll call records (nebraskalegislature.gov/bills/view_votes.php), built into db/ne-legislature-votes.json by scripts/ne-legislature-votes-build.mjs.",
+  "_admission": "Applied in code (neCountingRolls), not here: recorded Final Reading floor votes on passage and veto override votes only (unicameral senate); one counting vote per bill (the last recorded passage or override vote); skipped when the losing side is under 10% of yes + no.",
+  "bills": [
+    {
+      "bill": "LB 9",
+      "year": 2025,
+      "title": "Cigarette taxes, nicotine analogues, and alternative nicotine regulation",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59013",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "supportMeaning": "yea_supports",
+          "rationale": "Regulates alternative nicotine products and e-cigarettes containing nicotine analogues, taxes alternative nicotine products under the Tobacco Products Tax Act, and authorizes seizure of contraband tobacco products. A yes vote expands tobacco and nicotine regulation."
+        }
+      ]
+    },
+    {
+      "bill": "LB 48",
+      "year": 2025,
+      "title": "Family Resource and Juvenile Assessment Center Pilot Program",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59016",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a 24/7 Family Resource and Juvenile Assessment Center Pilot Program developed with community organizations to divert and support youth and families impacted by the juvenile justice system. A yes vote funds community-based juvenile justice diversion."
+        }
+      ]
+    },
+    {
+      "bill": "LB 89",
+      "year": 2025,
+      "title": "Stand With Women Act (sex-designated school sports)",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=58025",
+      "issues": [
+        {
+          "issueKey": "trans_athletes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Designates interscholastic school athletic teams by biological sex and bars biological males from competing on teams designated for females, women, or girls. A yes vote restricts transgender girls and women from competing on girls' and women's school sports teams."
+        }
+      ]
+    },
+    {
+      "bill": "LB 103",
+      "year": 2025,
+      "title": "Admissibility of past sexual assault evidence and witness depositions",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59081",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands admissibility of evidence of past sexual assaults in criminal cases and sets additional protections around witness depositions. A yes vote strengthens prosecutorial tools in sexual assault cases."
+        }
+      ]
+    },
+    {
+      "bill": "LB 168",
+      "year": 2025,
+      "title": "340B Contract Pharmacy Protection Act",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59194",
+      "issues": [
+        {
+          "issueKey": "health_drug_prices",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars drug manufacturers and third-party logistics providers from denying, restricting, or prohibiting 340B covered entities from acquiring and delivering discounted 340B prescription drugs through contract pharmacies. A yes vote protects discounted drug access."
+        }
+      ]
+    },
+    {
+      "bill": "LB 192",
+      "year": 2025,
+      "title": "Ban on SNAP work-requirement waivers and employment training mandate",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=58764",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars the Department of Health and Human Services from seeking, applying for, accepting, or renewing federal waivers of SNAP work requirements and authorizes mandatory participation in employment and training programs. A yes vote enforces SNAP work requirements."
+        }
+      ]
+    },
+    {
+      "bill": "LB 203",
+      "year": 2025,
+      "title": "Limits on local public health directors' directed health measures",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=58780",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires local approval for community-wide directed health measures issued by local public health departments and sets those measures to expire after seven days unless reauthorized. A yes vote limits unilateral public health mandates."
+        }
+      ]
+    },
+    {
+      "bill": "LB 229",
+      "year": 2025,
+      "title": "Exclude marketplace network gig contractors from unemployment coverage",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59488",
+      "issues": [
+        {
+          "issueKey": "gig_worker_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Excludes marketplace network contractors working for marketplace network platforms from the definition of employment under Nebraska's Employment Security Law. A yes vote removes unemployment insurance coverage for gig platform workers."
+        }
+      ]
+    },
+    {
+      "bill": "LB 241",
+      "year": 2025,
+      "title": "Civil liability immunity for private companies after cybersecurity breaches",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59155",
+      "issues": [
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Shields private entities from civil class-action liability for cybersecurity data breaches unless the breach resulted from willful, wanton, or gross negligence. A yes vote limits corporate civil liability after data breaches."
+        }
+      ]
+    },
+    {
+      "bill": "LB 246",
+      "year": 2025,
+      "title": "Ban on lab-grown cultivated-protein food products",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59262",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits the sale, distribution, and manufacture of lab-grown cultivated-protein food products under the Nebraska Pure Food Act and makes violations a deceptive trade practice. A yes vote backs traditional livestock producers against lab-grown meat."
+        }
+      ]
+    },
+    {
+      "bill": "LB 258",
+      "year": 2025,
+      "title": "Youth minimum wage and 1.75% cap on annual minimum wage increases",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59447",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Enacts a lower youth minimum wage and replaces full Midwest consumer price index inflation adjustments with a fixed 1.75 percent annual cap starting in 2027. A yes vote slows future minimum wage growth and lowers pay floors for young workers."
+        }
+      ]
+    },
+    {
+      "bill": "LB 266",
+      "year": 2025,
+      "title": "Statewide preemption barring local rent control ordinances",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=58918",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars cities, villages, and counties from enacting or enforcing any local ordinance that imposes rent controls on private property. A yes vote prohibits local rent-stabilization protections for tenants."
+        }
+      ]
+    },
+    {
+      "bill": "LB 275",
+      "year": 2025,
+      "title": "Screen state wards for Social Security benefit eligibility",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59203",
+      "issues": [
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires the Department of Health and Human Services to screen children in state custody for Social Security benefit eligibility and safeguard their benefits. A yes vote expands financial protections for foster children."
+        }
+      ]
+    },
+    {
+      "bill": "LB 304",
+      "year": 2025,
+      "title": "Eliminate sunset date for expanded federal Child Care Subsidy program",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=58962",
+      "issues": [
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Eliminates the sunset date on Nebraska's expanded federal Child Care Subsidy eligibility program and states legislative intent to maintain funding. A yes vote keeps child care subsidy eligibility open for working families."
+        }
+      ]
+    },
+    {
+      "bill": "LB 319",
+      "year": 2025,
+      "title": "Expand SNAP eligibility after felony drug-possession convictions",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59057",
+      "issues": [
+        {
+          "issueKey": "snap_benefits",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands SNAP food-assistance eligibility for people with one or two felony drug-possession convictions who participate in or complete substance-abuse treatment. A yes vote widens SNAP eligibility."
+        }
+      ]
+    },
+    {
+      "bill": "LB 365",
+      "year": 2025,
+      "title": "Medicaid coverage for self-measured blood pressure monitoring",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59301",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Nebraska Medicaid to cover and reimburse self-measured blood pressure monitoring devices and clinical support services for enrollees. A yes vote expands Medicaid covered preventive benefits."
+        }
+      ]
+    },
+    {
+      "bill": "LB 390",
+      "year": 2025,
+      "title": "School library book catalogs and parent checkout notification policies",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59626",
+      "issues": [
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires every public school board to publish a searchable catalog of all school library books by building and offer parents notifications when their student checks out materials. A yes vote increases parental oversight of school library books."
+        }
+      ]
+    },
+    {
+      "bill": "LB 397",
+      "year": 2025,
+      "title": "Eliminate mandatory employer workplace safety committees",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59114",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Eliminates Nebraska's statutory mandate for employer workplace safety committees and terminates the Workplace Safety Consultation Program and its fund. A yes vote rolls back a state workplace-safety requirement."
+        }
+      ]
+    },
+    {
+      "bill": "LB 415",
+      "year": 2025,
+      "title": "Exemptions and rollbacks to voter-approved paid sick leave law",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59605",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Amends Initiative Law 2024 No. 436 (the Nebraska Healthy Families and Workplaces Act) to exempt small employers, seasonal agricultural workers, and workers under 16 and narrow enforcement remedies. A yes vote scales back statewide paid sick leave."
+        }
+      ]
+    },
+    {
+      "bill": "LB 428",
+      "year": 2025,
+      "title": "Parent access to school curriculum, digital materials, and staff training",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=58845",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands mandatory school district parental-involvement policies to guarantee parent access to textbooks, tests, digital learning applications, staff training materials, and curriculum approval procedures. A yes vote strengthens parental rights in public schools."
+        }
+      ]
+    },
+    {
+      "bill": "LB 504",
+      "year": 2025,
+      "title": "Age-Appropriate Online Design Code Act for minors",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59284",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adopts the Age-Appropriate Online Design Code Act requiring covered online services to apply default safety, privacy, and data-minimization protections for minor users. A yes vote adds online safety rules for kids."
+        }
+      ]
+    },
+    {
+      "bill": "LB 559",
+      "year": 2025,
+      "title": "Criminal penalties and forfeiture for card skimmers and financial enterprises",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59635",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates new felony offenses, enhanced penalties, and asset forfeiture provisions for payment-card skimmer devices and continuing criminal enterprises involving financial crimes. A yes vote toughens criminal penalties."
+        }
+      ]
+    },
+    {
+      "bill": "LB 608",
+      "year": 2025,
+      "title": "First Responder Recruitment and Retention Act expansion and firefighter insurance",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59364",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands tuition-waiver benefits under the First Responder Recruitment and Retention Act to correctional officers, youth detention officers, and their families and strengthens firefighter insurance protections. A yes vote expands benefits for law enforcement and first responders."
+        }
+      ]
+    },
+    {
+      "bill": "LB 644",
+      "year": 2025,
+      "title": "Foreign Adversary and Terrorist Agent Registration Act and anti-repression rules",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=58765",
+      "issues": [
+        {
+          "issueKey": "china_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adopts the Foreign Adversary and Terrorist Agent Registration Act and Crush Transnational Repression Act, requires disclosure of lobbying for Chinese military companies, tightens foreign-adversary contracting bans, and restricts genetic-data storage and remote access. A yes vote counters Chinese and foreign-adversary influence."
+        }
+      ]
+    },
+    {
+      "bill": "LB 764",
+      "year": 2026,
+      "title": "Designate Department of Correctional Services investigators as law enforcement",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=62841",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Redefines law enforcement officer under state statute to include designated Department of Correctional Services investigative personnel. A yes vote expands law enforcement status and authority for corrections investigators."
+        }
+      ]
+    },
+    {
+      "bill": "LB 795",
+      "year": 2026,
+      "title": "Schedule bromazolam and enhance penalties for fentanyl offenses",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=62625",
+      "issues": [
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Designates bromazolam as a controlled substance under the Uniform Controlled Substances Act and enhances criminal penalties for controlled substance offenses involving fentanyl. A yes vote strengthens enforcement against fentanyl and illicit synthetic drugs."
+        }
+      ]
+    },
+    {
+      "bill": "LB 877",
+      "year": 2026,
+      "title": "Schedule additional illicit synthetic drugs under Controlled Substances Act",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=63292",
+      "issues": [
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds newly identified illicit synthetic opioids and controlled substances to Nebraska's Uniform Controlled Substances Act schedules. A yes vote expands controlled-substance restrictions on synthetic drugs."
+        }
+      ]
+    },
+    {
+      "bill": "LB 878",
+      "year": 2026,
+      "title": "Paid parental leave for Nebraska state employees",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=63092",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Nebraska state agencies to provide paid parental leave to eligible state employees following the birth or adoption of a child. A yes vote expands paid family leave."
+        }
+      ]
+    },
+    {
+      "bill": "LB 921",
+      "year": 2026,
+      "title": "Nebraska Worker Adjustment and Retraining Notification (WARN) Act",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=63332",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adopts the Nebraska Worker Adjustment and Retraining Notification Act requiring advance notice of mass layoffs and plant closings, and adds Health Care Staffing Agency registration rules. A yes vote expands advance-notice protections for workers."
+        }
+      ]
+    },
+    {
+      "bill": "LB 929",
+      "year": 2026,
+      "title": "Allow Medicaid managed care plans to cover enrollee deductibles and cost sharing",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=63088",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes Medicaid managed care organizations to pay deductibles, copayments, and other cost-sharing charges on behalf of Medicaid enrollees. A yes vote lowers out-of-pocket costs for Medicaid beneficiaries."
+        }
+      ]
+    },
+    {
+      "bill": "LB 965",
+      "year": 2026,
+      "title": "Prohibit sexual abuse of probationers and wards and tighten sex offender registry",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=62618",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits sexual abuse of probationers, problem-solving court participants, and protected wards by supervising staff and strengthens Sex Offender Registration Act and victim notification rules. A yes vote expands criminal protections for vulnerable people."
+        }
+      ]
+    },
+    {
+      "bill": "LB 966",
+      "year": 2026,
+      "title": "Hunger-Free Schools Act",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=63160",
+      "issues": [
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adopts the Hunger-Free Schools Act, creates a dedicated fund, and appropriates state dollars to expand school meal access for Nebraska students. A yes vote expands state-backed school nutrition support for families."
+        }
+      ]
+    },
+    {
+      "bill": "LB 1022",
+      "year": 2026,
+      "title": "Eliminate human relations training requirement for substitute teachers",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=62806",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Eliminates the mandatory human relations training coursework requirement for applicants seeking a Nebraska substitute teacher certificate. A yes vote removes a state diversity and human-relations training mandate."
+        }
+      ]
+    },
+    {
+      "bill": "LB 1067",
+      "year": 2026,
+      "title": "Affordable Housing Trust Fund and Workforce Housing documentary stamp funding",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=63083",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates documentary stamp tax rates and allocations to direct ongoing funding to the Affordable Housing Trust Fund, Rural Workforce Housing Investment Fund, and Middle Income Workforce Housing Investment Fund. A yes vote backs public affordable-housing funds."
+        }
+      ]
+    },
+    {
+      "bill": "LB 1096",
+      "year": 2026,
+      "title": "Preventing Lethal Agricultural and National Threats Act and foreign principal bans",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=63291",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adopts the Preventing Lethal Agricultural and National Threats Act barring importation of high-risk agricultural pathogens and pests that threaten crops and livestock. A yes vote strengthens agricultural biosecurity."
+        },
+        {
+          "issueKey": "china_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates state contracting restrictions and civil penalties targeting foreign principals from designated foreign-adversary countries. A yes vote restricts state business with foreign adversaries."
+        }
+      ]
+    },
+    {
+      "bill": "LB 1126",
+      "year": 2026,
+      "title": "Infrastructure Development Investment Program Act and rural road updates",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=62994",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adopts the Infrastructure Development Investment Program Act and updates the Rural Road Improvement District Act and Transportation Innovation Act to finance roads and public infrastructure. A yes vote backs state infrastructure investment."
+        }
+      ]
+    },
+    {
+      "bill": "LB 1165",
+      "year": 2026,
+      "title": "Grow the Good Life Act and state income tax credit",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=63187",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adopts the Grow the Good Life Act, creates a new state income tax credit, and expands business tax incentives under the ImagiNE Nebraska Act and related programs. A yes vote cuts taxes through new credits and incentives."
+        }
+      ]
+    },
+    {
+      "bill": "LB 1261",
+      "year": 2026,
+      "title": "Ban eminent domain to acquire privately owned electric generation facilities",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=62918",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits public power districts from using eminent domain to acquire certain privately owned electric generation facilities. A yes vote limits government condemnation of private property."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "LB 36",
+      "year": 2025,
+      "why": "Multi-topic omnibus combining battery recycling, home weatherization, endangered species habitat mitigation, groundwater allocation, and park permits."
+    },
+    {
+      "bill": "LB 60",
+      "year": 2025,
+      "why": "State lottery vending-machine rule; does not point one way on an existing PolitiDex topic key."
+    },
+    {
+      "bill": "LB 113",
+      "year": 2025,
+      "why": "Nebraska Liquor Control Act licensee rules; no matching PolitiDex topic key."
+    },
+    {
+      "bill": "LB 133",
+      "year": 2025,
+      "why": "Local animal control officer enforcement and immunity; no matching PolitiDex topic key."
+    },
+    {
+      "bill": "LB 150",
+      "year": 2025,
+      "why": "Large judiciary/health omnibus combining mental health pilot, veteran protections, handgun purchase rules, habitual sentencing, and parole."
+    },
+    {
+      "bill": "LB 245",
+      "year": 2025,
+      "why": "Technical updates to the Nebraska Pure Food Act and Weights and Measures Act; no single topic direction."
+    },
+    {
+      "bill": "LB 260",
+      "year": 2025,
+      "why": "Biennial budget appropriations adjustment bill; broad spending package rather than one topic."
+    },
+    {
+      "bill": "LB 261",
+      "year": 2025,
+      "why": "Main state biennial budget appropriations bill; broad spending package."
+    },
+    {
+      "bill": "LB 262",
+      "year": 2025,
+      "why": "Legislator salary appropriations bill; routine state constitutional funding."
+    },
+    {
+      "bill": "LB 263",
+      "year": 2025,
+      "why": "Constitutional officer salary appropriations bill; routine state funding."
+    },
+    {
+      "bill": "LB 264",
+      "year": 2025,
+      "why": "Cash Reserve Fund transfers and omnibus fund-sweep bill; mixed program changes."
+    },
+    {
+      "bill": "LB 265",
+      "year": 2025,
+      "why": "Mixed package combining manufacturing grants, unemployment tax rate changes, and eliminating the Worker Training Board."
+    },
+    {
+      "bill": "LB 287",
+      "year": 2025,
+      "why": "Mixed local housing authority ordinance, SID, and bed-bug notice bill (vetoed)."
+    },
+    {
+      "bill": "LB 288",
+      "year": 2025,
+      "why": "Mixed package spanning PACE clean energy, Community Development Law, and affordable housing funds."
+    },
+    {
+      "bill": "LB 290",
+      "year": 2025,
+      "why": "Single-site business park grant adjustment under the Economic Recovery Act; too narrow."
+    },
+    {
+      "bill": "LB 306",
+      "year": 2025,
+      "why": "Education omnibus combining K-12 admission, state college trustees, scholarships, school financial database, and foreign funding reporting."
+    },
+    {
+      "bill": "LB 317",
+      "year": 2025,
+      "why": "Agency reorganization merging Natural Resources with Environment and Energy; administrative structure."
+    },
+    {
+      "bill": "LB 377",
+      "year": 2025,
+      "why": "Game and Parks Commission term limits; narrow board governance."
+    },
+    {
+      "bill": "LB 455",
+      "year": 2025,
+      "why": "Technical workers' compensation injury-report and deductible rules."
+    },
+    {
+      "bill": "LB 513",
+      "year": 2025,
+      "why": "State judicial salary adjustment; no matching PolitiDex topic key."
+    },
+    {
+      "bill": "LB 530",
+      "year": 2025,
+      "why": "Omnibus combining motor vehicle homicide, electronic monitoring, juvenile probation, and highway speed limits."
+    },
+    {
+      "bill": "LB 647",
+      "year": 2025,
+      "why": "Large revenue omnibus combining trail property tax exemptions, adoption tax credit, local budget caps, and business taxation."
+    },
+    {
+      "bill": "LB 650",
+      "year": 2025,
+      "why": "Revenue omnibus combining land banks, property tax exemptions, delinquent tax sales, and sales tax changes."
+    },
+    {
+      "bill": "LB 653",
+      "year": 2025,
+      "why": "Mixed education bill combining option-enrollment capacity rules and Student Discipline Act changes."
+    },
+    {
+      "bill": "LB 663",
+      "year": 2025,
+      "why": "County official training and local conditional-use zoning appeals; narrow local governance."
+    },
+    {
+      "bill": "LB 759",
+      "year": 2026,
+      "why": "Environmental fees and agency omnibus covering solid waste, water wells, carbon storage, Perkins County Canal, and local pool rules."
+    },
+    {
+      "bill": "LB 807",
+      "year": 2026,
+      "why": "Riparian Vegetation Management Task Force and weed-management grants; narrow natural resources administration."
+    },
+    {
+      "bill": "LB 815",
+      "year": 2026,
+      "why": "Mixed fuel tax and ethanol bill adding a diesel tax while eliminating the Ethanol Production Incentive Cash Fund."
+    },
+    {
+      "bill": "LB 839",
+      "year": 2026,
+      "why": "Reporting and project tweaks under Municipal Density and Affordable Housing Acts (vetoed); mixed administrative provisions."
+    },
+    {
+      "bill": "LB 889",
+      "year": 2026,
+      "why": "State Electrical Act licensure and penalty rules; narrow occupational licensing."
+    },
+    {
+      "bill": "LB 900",
+      "year": 2026,
+      "why": "County sheriff distress-warrant fees and mileage for tax collection; narrow local administration."
+    },
+    {
+      "bill": "LB 901",
+      "year": 2026,
+      "why": "Revenue omnibus combining domestic violence tax credit, kratom excise tax, collection contracts, and eliminating tax exemptions."
+    },
+    {
+      "bill": "LB 935",
+      "year": 2026,
+      "why": "Large judiciary omnibus combining court fees, rural legal incentives, stalking, swatting, drones, and child exploitation civil actions."
+    },
+    {
+      "bill": "LB 948",
+      "year": 2026,
+      "why": "Agriculture department fees omnibus covering plant pests, pesticides, fertilizer, and poultry/egg boards."
+    },
+    {
+      "bill": "LB 979",
+      "year": 2026,
+      "why": "Game Law and State Boat Act updates; outdoor recreation administration."
+    },
+    {
+      "bill": "LB 986",
+      "year": 2026,
+      "why": "Allows campaign funds to pay for candidate security services; does not point clearly one way on campaign finance reform."
+    },
+    {
+      "bill": "LB 1029",
+      "year": 2026,
+      "why": "Redefines reportable foreign-adversary college contracts (vetoed); narrow statutory definition tweak."
+    },
+    {
+      "bill": "LB 1071",
+      "year": 2026,
+      "why": "Mid-biennium state budget appropriations adjustment bill; broad spending package."
+    },
+    {
+      "bill": "LB 1072",
+      "year": 2026,
+      "why": "Cash Reserve Fund transfers and fund-sweep bill; mixed budget package."
+    },
+    {
+      "bill": "LB 1187",
+      "year": 2026,
+      "why": "Livestock Brand Act updates; narrow agricultural administration."
+    }
+  ]
+}

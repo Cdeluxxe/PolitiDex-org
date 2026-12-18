@@ -1,0 +1,505 @@
+{
+  "jurisdiction": "NE",
+  "legislature": "109th Nebraska Legislature (Unicameral, 49 seats, 2025-2026)",
+  "source": "https://nebraskalegislature.gov/bills/view_votes.php",
+  "auditedAt": "2026-12-18",
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "finalPassageOnly": true,
+    "tallyExactMatches": "30/30",
+    "rosterMatchRatePct": 98.98,
+    "rosterThresholdPct": 90,
+    "passed": true
+  },
+  "summary": {
+    "totalVoterRows": 1470,
+    "matchedVoterRows": 1455,
+    "departedVoterRows": 15,
+    "unrecognizedRows": 0,
+    "departedNote": {
+      "McKeon": "Dan McKeon (LD 41, resigned Jan 2026; succeeded by Fred Meyer)"
+    }
+  },
+  "sample": [
+    {
+      "keyId": 11770,
+      "bill": "LB 229",
+      "date": "2025-03-10",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=11770",
+      "tally": [
+        33,
+        15,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 11816,
+      "bill": "LB 377",
+      "date": "2025-03-13",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=11816",
+      "tally": [
+        40,
+        6,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12048,
+      "bill": "LB 113",
+      "date": "2025-04-10",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12048",
+      "tally": [
+        33,
+        13,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12235,
+      "bill": "LB 428",
+      "date": "2025-04-25",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12235",
+      "tally": [
+        41,
+        5,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12340,
+      "bill": "LB 317",
+      "date": "2025-05-01",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12340",
+      "tally": [
+        34,
+        12,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12603,
+      "bill": "LB 287",
+      "date": "2025-05-14",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12603",
+      "tally": [
+        34,
+        15,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12626,
+      "bill": "LB 319",
+      "date": "2025-05-14",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12626",
+      "tally": [
+        32,
+        17,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12678,
+      "bill": "LB 264",
+      "date": "2025-05-15",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12678",
+      "tally": [
+        35,
+        13,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12681,
+      "bill": "LB 262",
+      "date": "2025-05-15",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12681",
+      "tally": [
+        40,
+        9,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12895,
+      "bill": "LB 192",
+      "date": "2025-05-28",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12895",
+      "tally": [
+        41,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12911,
+      "bill": "LB 504",
+      "date": "2025-05-28",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12911",
+      "tally": [
+        42,
+        7,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12928,
+      "bill": "LB 89",
+      "date": "2025-05-28",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12928",
+      "tally": [
+        33,
+        16,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12957,
+      "bill": "LB 48",
+      "date": "2025-05-30",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12957",
+      "tally": [
+        27,
+        21,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 12987,
+      "bill": "LB 608",
+      "date": "2025-05-30",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=12987",
+      "tally": [
+        36,
+        12,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 13004,
+      "bill": "LB 649",
+      "date": "2025-05-30",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=13004",
+      "tally": [
+        44,
+        4,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 13206,
+      "bill": "LB 258",
+      "date": "2026-02-05",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=13206",
+      "tally": [
+        33,
+        16,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 13282,
+      "bill": "LB 203",
+      "date": "2026-02-12",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=13282",
+      "tally": [
+        35,
+        12,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 13352,
+      "bill": "LB 663",
+      "date": "2026-02-20",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=13352",
+      "tally": [
+        43,
+        5,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 13430,
+      "bill": "LB 877",
+      "date": "2026-02-27",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=13430",
+      "tally": [
+        42,
+        6,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 13928,
+      "bill": "LB 1071",
+      "date": "2026-04-01",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=13928",
+      "tally": [
+        35,
+        13,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 13935,
+      "bill": "LB 847",
+      "date": "2026-04-01",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=13935",
+      "tally": [
+        44,
+        4,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 14165,
+      "bill": "LB 365",
+      "date": "2026-04-09",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=14165",
+      "tally": [
+        44,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 14188,
+      "bill": "LB 1067",
+      "date": "2026-04-09",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=14188",
+      "tally": [
+        36,
+        13,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 14212,
+      "bill": "LB 815",
+      "date": "2026-04-10",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=14212",
+      "tally": [
+        35,
+        14,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 14238,
+      "bill": "LB 986",
+      "date": "2026-04-10",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=14238",
+      "tally": [
+        41,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 14259,
+      "bill": "LB 1237",
+      "date": "2026-04-10",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=14259",
+      "tally": [
+        45,
+        4,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 14265,
+      "bill": "LB 304",
+      "date": "2026-04-10",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=14265",
+      "tally": [
+        43,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 14272,
+      "bill": "LB 889",
+      "date": "2026-04-10",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=14272",
+      "tally": [
+        41,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 14283,
+      "bill": "LB 965",
+      "date": "2026-04-10",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=14283",
+      "tally": [
+        39,
+        10,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "keyId": 14292,
+      "bill": "LB 1096",
+      "date": "2026-04-10",
+      "stage": "Final Reading",
+      "sourceUrl": "https://nebraskalegislature.gov/bills/view_votes.php?KeyID=14292",
+      "tally": [
+        34,
+        15,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 0,
+      "unrecognized": 0
+    }
+  ]
+}
