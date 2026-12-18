@@ -469,7 +469,7 @@
     letterCall('GET', '?pid=' + encodeURIComponent(c.rep.pid)).then(function (r) {
       if (_composer !== c) return;
       var d = r.data || {};
-      c.ai = d.ai === true ? { state: 'ready', note: d.note || '' } : { state: 'off', note: d.note || '', reason: d.reason || '' };
+      c.ai = d.ai === true ? { state: 'ready', note: d.note || '' } : { state: 'off', note: d.note || '', reason: d.reason || '', capHit: d.reason === 'daily_cap' || d.reason === 'monthly_cap' };
       paintAi();
     });
   }
@@ -480,7 +480,8 @@
     }
     if (ai.state === 'checking') return '<p class="pdx-act-ai-note">Checking AI help…</p>';
     if (ai.state === 'working') return '<p class="pdx-act-ai-note" role="status">✨ Writing from the official record and checking every fact…</p>';
-    if (ai.state !== 'ready') return ai.note ? '<p class="pdx-act-ai-note">' + esc(ai.note) + '</p>' : '';
+    if (ai.state !== 'ready') return ai.note ? '<p class="pdx-act-ai-note">' + esc(ai.note) +
+      (ai.capHit ? ' <a class="pdx-act-see-membership" data-pdx-see-membership="1" href="/me#membership" style="text-decoration:underline;text-underline-offset:2px;">See Membership</a>' : '') + '</p>' : '';
     var ask = c.ask || 'stand';
     function opt(v, l) { return '<option value="' + v + '"' + (ask === v ? ' selected' : '') + '>' + l + '</option>'; }
     return '<div class="pdx-act-ai-card">' +
@@ -536,7 +537,8 @@
       } else if (r.status === 400 && d.error && d.code !== 'unknown_issue') {
         c.ai = { state: 'ready', note: d.error };
       } else {
-        c.ai = { state: 'off', note: d.note || d.error || 'AI help isn\'t available right now. The letter below still works.' };
+        c.ai = { state: 'off', note: d.note || d.error || 'AI help isn\'t available right now. The letter below still works.',
+          capHit: r.status === 429 || d.code === 'daily_cap' || d.code === 'monthly_cap' };
       }
       paintAi();
     });

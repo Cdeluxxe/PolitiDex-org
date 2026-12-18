@@ -2451,18 +2451,41 @@
        a card here, nothing else on the page). -->
   <section id="pdx-impact" class="pdx-impact" aria-label="Your personal impact" style="max-width:62rem;margin:1rem auto;padding:0 1rem;"></section>
 
-  <!-- pdx:me-membership:begin — the two notes are fixed copy; me-membership.js
-       paints the lines for the reader's state and the one control. Membership lifts the daily cap. One ID and
-       address check covers every board seat the saved location names; membership
-       is not residency and it opens no seat. -->
+  <!-- pdx:me-membership:begin — Dec 17 Membership presentation, approved by Colt
+       Dec 18, 2026. Everything on PolitiDex is free; Membership ($20 a year)
+       removes the daily limits on District Voice tools. Joining the people is
+       free and separate from Membership: Membership never buys a voice and
+       opens no seat. The headline, intro, Free vs Membership table and
+       footnote are fixed copy; me-membership.js paints the lines for the
+       reader's state and the one control (#pdx-me-membership-act), and the
+       one-time $3 ID and address check under "Just need to verify where you
+       live?" (#pdx-me-verify-act). -->
   <section class="pdx-me-membership" id="pdx-me-membership" aria-labelledby="pdx-me-membership-h">
     <span class="pdxmm-anchor" id="membership" aria-hidden="true"></span>
     <p class="pdxmm-kick">Membership</p>
-    <h2 class="pdxmm-title" id="pdx-me-membership-h">Reading is free. Membership lifts the daily cap.</h2>
-    <p class="pdxmm-note">This room is only the people who live in the seat. Neighbors read the same record and speak to that seat, not the internet. Anyone can read. Only a verified resident of that seat gets a voice that counts.</p>
-    <p class="pdxmm-note">Membership does not verify residency and does not open a seat: posting and voting still need the ID and address check for that seat. A location on file is not proof of residency. Paying does not put you in a district you do not live in.</p>
+    <h2 class="pdxmm-title" id="pdx-me-membership-h">Everything on PolitiDex is free. Membership removes the daily limits.</h2>
+    <p class="pdxmm-note pdxmm-intro">Reading records, comparing reps, bills, scores, Word vs Action, and the Education hub are free for everyone, always. Membership is $20 a year and lifts the daily caps on District Voice tools.</p>
+    <div class="pdxmm-tablewrap">
+      <table class="pdxmm-table">
+        <caption class="pdxmm-sr">Free compared with Membership ($20/year)</caption>
+        <thead>
+          <tr><td class="pdxmm-table-corner"></td><th scope="col">Free</th><th scope="col">Membership ($20/year)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Read every record, bill, and score</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Comments on your district board</th><td>3 a day per seat</td><td>No daily limit</td></tr>
+          <tr><th scope="row">Poll votes</th><td>5 a day per seat</td><td>No daily limit</td></tr>
+          <tr><th scope="row">AI help writing to your rep</th><td>1 draft a day</td><td>Up to 15 a day, 150 per 30 days</td></tr>
+          <tr><th scope="row">ID and address check (needed to post)</th><td>$3 once, 3 tries</td><td>Included</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div id="pdx-me-membership-act"><p class="pdxmm-note" role="status">Checking membership…</p></div>
-    <div id="pdx-me-verify-act"></div>
+    <p class="pdxmm-note pdxmm-footnote">Membership doesn't buy a voice: posting and voting still need the ID and address check for your seat. Payment goes through Stripe.</p>
+    <div class="pdxmm-verify" id="pdx-me-verify">
+      <h3 class="pdxmm-subh" id="pdx-me-verify-h">Just need to verify where you live?</h3>
+      <div id="pdx-me-verify-act"></div>
+    </div>
   </section>
   <!-- pdx:me-membership:end -->
 

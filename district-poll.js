@@ -2663,6 +2663,7 @@
   var _mine = {};        // issueKey → the caller's own choice
   var _busy = {};
   var _status = {};
+  var _capHit = {};   // daily cap hit: the status line also offers "See Membership"
 
   function canVote() {
     return !!(_read && _read.voice && _read.voice.canVote === true);
@@ -2706,7 +2707,7 @@
       var note = _read === false ? COPY.unreadNote : (v.note || '');
       if (note) h += '<p class="pdxdp-note">' + esc(note) + '</p>';
     }
-    if (_status[key]) h += '<p class="pdxdp-status" role="status">' + esc(_status[key]) + '</p>';
+    if (_status[key]) h += '<p class="pdxdp-status" role="status">' + esc(_status[key]) + (_capHit[key] ? ' <a class="pdxmm-caplink" data-pdx-see-membership="1" href="/me#membership">See Membership</a>' : '') + '</p>';
     h += '<p class="pdxdp-note">' + esc(COPY.foot) + '</p>';
     return h + '</fieldset></div>';
   }
@@ -2761,6 +2762,7 @@
     if (!key || _busy[key] || !canVote()) return;
     _busy[key] = true;
     _status[key] = '';
+    _capHit[key] = false;
     decorate();
     call('POST', '', { seat: _seat, issueKey: key, choice: choice }).then(function (res) {
       _busy[key] = false;
@@ -2778,6 +2780,7 @@
         _status[key] = '';
       } else if (res.status === 429 || (res.data && res.data.code === 'daily_cap')) {
         _status[key] = COPY.notTaken;
+        _capHit[key] = true;
       } else {
         _status[key] = (res.data && res.data.error) || COPY.failed;
       }
