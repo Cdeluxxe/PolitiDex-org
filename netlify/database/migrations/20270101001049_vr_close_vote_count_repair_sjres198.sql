@@ -45,7 +45,7 @@ BEGIN
   IF m_id IS NULL THEN RAISE EXCEPTION 'S.J.Res. 198 is not on file; migration 001040 adds it.'; END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'prior_auth_reform') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, support_meaning, rationale, source_url)
-    VALUES (m_id, 'prior_auth_reform', 'yea_supports', 'Congressional Review Act resolution that cancels the CMS notice "Medicare Program; Implementation of Prior Authorization for Select Services for the Wasteful and Inappropriate Services Reduction (WISeR) Model". A yea removes a prior authorization requirement on selected Medicare services. Filed here alongside its medicare row, not in place of it.', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres198pcs/html/BILLS-119sjres198pcs.htm');
+    VALUES (m_id, 'prior_auth_reform', 'yea_supports', 'Congressional Review Act resolution that cancels the CMS notice "Medicare Program; Implementation of Prior Authorization for Select Services for the Wasteful and Inappropriate Services Reduction (WISeR) Model". A yea removes a prior authorization requirement on selected Medicare services. Filed here alongside its medicare row, not in place of it. Sec. 1.', 'https://www.govinfo.gov/content/pkg/BILLS-119sjres198pcs/html/BILLS-119sjres198pcs.htm');
   END IF;
 END $$;
 
