@@ -23,8 +23,8 @@
     "UT"
   ],
   "summary": {
-    "total": 1067,
-    "house": 100,
+    "total": 1053,
+    "house": 86,
     "state_legislators": 967,
     "priority_state_legislators": 668,
     "remaining_state_legislators": 299,
@@ -92,29 +92,15 @@
     "suzanne_bonamici",
     "valerie_hoyle",
     "madeleine_dean",
-    "andrew_ogles",
-    "david_kustoff",
-    "john_rose",
-    "matt_van_epps",
-    "scott_desjarlais",
-    "steve_cohen",
-    "al_green",
     "beth_van_duyne",
     "brandon_gill",
     "christian_menefee",
-    "craig_goldman",
     "henry_cuellar",
-    "jake_ellzey",
     "john_carter",
     "lloyd_doggett",
     "marc_veasey",
     "michael_cloud",
-    "michael_mccaul",
-    "monica_de_la_cruz",
-    "morgan_luttrell",
-    "nathaniel_moran",
     "pete_sessions",
-    "randy_weber",
     "sylvia_garcia",
     "troy_nehls",
     "veronica_escobar",
@@ -1407,48 +1393,6 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "andrew_ogles",
-      "name": "Andrew Ogles",
-      "state": "TN",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "david_kustoff",
-      "name": "David Kustoff",
-      "state": "TN",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "john_rose",
-      "name": "John W. Rose",
-      "state": "TN",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "matt_van_epps",
-      "name": "Matt Van Epps",
-      "state": "TN",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "scott_desjarlais",
-      "name": "Scott DesJarlais",
-      "state": "TN",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "steve_cohen",
-      "name": "Steve Cohen",
-      "state": "TN",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "al_green",
-      "name": "Al Green",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "beth_van_duyne",
       "name": "Beth Van Duyne",
       "state": "TX",
@@ -1467,20 +1411,8 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "craig_goldman",
-      "name": "Craig A. Goldman",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "henry_cuellar",
       "name": "Henry Cuellar",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "jake_ellzey",
-      "name": "Jake Ellzey",
       "state": "TX",
       "office": "U.S. Representative"
     },
@@ -1509,38 +1441,8 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "michael_mccaul",
-      "name": "Michael T. McCaul",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "monica_de_la_cruz",
-      "name": "Monica De La Cruz",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "morgan_luttrell",
-      "name": "Morgan Luttrell",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "nathaniel_moran",
-      "name": "Nathaniel Moran",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "pete_sessions",
       "name": "Pete Sessions",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "randy_weber",
-      "name": "Randy K. Weber, Sr.",
       "state": "TX",
       "office": "U.S. Representative"
     },

@@ -2749,6 +2749,7 @@
   var _read = null;      // null = in flight, false = failed, else the payload
   var _posts = [];
   var _status = '';
+  var _capHit = false;   // daily cap hit: the status line also offers "See Membership"
   var _draft = '';
   var _bmSeed = '';   // the bill-page line this box started with, if any
 
@@ -2855,7 +2856,7 @@
 
   // ── THE GENERAL ROOM'S STATE ──────────────────────────────────────────────
   var GENERAL_ID = 'pdx-general-room';
-  var _g = { read: null, posts: [], holder: '', draft: '', busy: false, status: '' };
+  var _g = { read: null, posts: [], holder: '', draft: '', busy: false, status: '', capHit: false };
   function generalFrom(search) {
     var m = /[?&]general=([^&#?]*)/.exec(String(search || ''));
     var k = '';
@@ -2971,7 +2972,7 @@
             '<span class="pdxdc-len" data-pdxdc-g-len="1" aria-live="polite">' + len + ' / ' + POST_MAX + '</span>' +
             '<button class="pdxdc-btn" type="submit"' + dis + '>' + esc(_g.busy ? COPY.sending : COPY.send) + '</button>' +
           '</div>' +
-          (_g.status ? '<p class="pdxdc-status" role="status">' + esc(_g.status) + '</p>' : '') +
+          (_g.status ? '<p class="pdxdc-status" role="status">' + esc(_g.status) + (_g.capHit ? ' <a class="pdxmm-caplink" data-pdx-see-membership="1" href="/me#membership">See Membership</a>' : '') + '</p>' : '') +
         '</form>';
     }
     var list = _g.posts || [];
@@ -3051,6 +3052,7 @@
     if (_g.busy || !gCanPost() || !(_g.read && _g.read.general && _g.read.general.current)) return;
     _g.busy = true;
     _g.status = '';
+    _g.capHit = false;
     renderGeneral();
     // No pid is sent: the server files the comment under the sitting member.
     call('POST', '', { seat: _seat, room: 'general', body: _g.draft }).then(function (res) {
@@ -3070,6 +3072,7 @@
         _g.read.voice = { canPost: false, reason: res.data.code || '', line: res.data.error || LOCKED_LINE, note: res.data.note || '' };
       } else if (res.status === 429 || (res.data && res.data.code === 'daily_cap')) {
         _g.status = COPY.notTaken;
+        _g.capHit = true;
       } else {
         _g.status = (res.data && res.data.error) || COPY.failed;
       }
@@ -3368,7 +3371,7 @@
             '<span class="pdxdc-len" aria-live="polite">' + len + ' / ' + POST_MAX + '</span>' +
             '<button class="pdxdc-btn" type="submit"' + dis + '>' + esc(_busy ? COPY.sending : COPY.send) + '</button>' +
           '</div>' +
-          (_status ? '<p class="pdxdc-status" role="status">' + esc(_status) + '</p>' : '') +
+          (_status ? '<p class="pdxdc-status" role="status">' + esc(_status) + (_capHit ? ' <a class="pdxmm-caplink" data-pdx-see-membership="1" href="/me#membership">See Membership</a>' : '') + '</p>' : '') +
         '</form>' +
         noteHtml(note, _read === false ? '' : v.reason) +
       '</section>' +
@@ -3503,6 +3506,7 @@
     if (_busy || !canPost()) return;
     _busy = true;
     _status = '';
+    _capHit = false;
     render();
     call('POST', '', { seat: _seat, issueKey: _issue, body: _draft }).then(function (res) {
       _busy = false;
@@ -3525,6 +3529,7 @@
         _status = '';
       } else if (res.status === 429 || (res.data && res.data.code === 'daily_cap')) {
         _status = COPY.notTaken;
+        _capHit = true;
       } else {
         _status = (res.data && res.data.error) || COPY.failed;
       }

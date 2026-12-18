@@ -471,10 +471,25 @@ ok(/reading stays free for everyone/i.test(text), "/me: reading is free");
 ok(/a verified resident gets 3 comments and 5 poll votes a day on that seat/i.test(text), "/me: 3 comments and 5 poll votes a day on that seat");
 ok(!/\ba month\b|\bmonthly\b/i.test(text), "/me: the block says day, not month");
 ok(/\$20 a year removes the cap/i.test(text), "/me: $20 a year removes the cap");
-ok(/does not verify residency and does not open a seat/i.test(text), "/me: membership is not residency");
-ok(/only a verified resident of that seat gets a voice that counts/i.test(text), "/me: only a verified resident of that seat has a voice that counts");
-ok(/this room is only the people who live in the seat/i.test(text), "/me: the room is only the people who live in the seat");
-ok(/a location on file is not proof of residency/i.test(text), "/me: a location is not proof");
+// Dec 17 Membership presentation (approved Dec 18, 2026): the two dense notes
+// became the Free vs Membership table and one footnote, which still says
+// membership buys no voice and posting still needs the ID and address check.
+ok(/Membership doesn't buy a voice: posting and voting still need the ID and address check for your seat/i.test(text), "/me: membership buys no voice and posting still needs the ID and address check");
+ok(/Everything on PolitiDex is free\. Membership removes the daily limits\./.test(text), "/me: the approved headline");
+ok(/Reading records, comparing reps, bills, scores, Word vs Action, and the Education hub are free for everyone, always\./.test(text), "/me: the approved intro");
+for (const [row, free, mem] of [
+  ["Read every record, bill, and score", "Yes", "Yes"],
+  ["Comments on your district board", "3 a day per seat", "No daily limit"],
+  ["Poll votes", "5 a day per seat", "No daily limit"],
+  ["AI help writing to your rep", "1 draft a day", "Up to 15 a day, 150 per 30 days"],
+  ["ID and address check \\(needed to post\\)", "\\$3 once, 3 tries", "Included"],
+]) {
+  ok(new RegExp('<th scope="row">' + row + '</th><td>' + free + '</td><td>' + mem + '</td>').test(block), '/me: table row "' + row + '"');
+}
+ok(/<th scope="col">Free<\/th><th scope="col">Membership \(\$20\/year\)<\/th>/.test(block), "/me: table columns Free | Membership ($20/year)");
+ok(/Just need to verify where you live\?/.test(block) && block.indexOf('id="pdx-me-verify-act"') > block.indexOf("Just need to verify where you live?"), "/me: the $3 check sits under its own subsection");
+ok(/Payment goes through Stripe\./.test(block), "/me: the footnote names Stripe");
+ok(!/premium/i.test(text + R("about.html") + R("voice.html")), "no \"premium\" on /me, About or /voice");
 eq((block.match(/<button\b/gi) || []).length, 0, "/me: the static block carries no second button");
 ok(ME.includes('<script defer src="/me-membership.js"></script>'), "/me loads its one control");
 const CLIENT = R("me-membership.js");
