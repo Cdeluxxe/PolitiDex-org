@@ -777,6 +777,7 @@
       outcomesLabel: clean(b.outcomesLabel) || 'HOW IT PASSED',
       // WHERE IT STANDS, upgraded: real status headline, chamber vote chips and a milestone trail.
       stands: b.snapshot === true ? null : standsOf(b.stands),
+      masthead: b.mastStatus || b.leadSponsor || b.docket ? { status: b.mastStatus || null, votes: Array.isArray(b.mastVotes) ? b.mastVotes : [], sponsor: clean(b.leadSponsor), overview: clean(b.mastOverview), docket: clean(b.docket) } : null,
       sponsors: sponsors, rows: rows, lanes: lanes, tags: [],
       lens: lens ? { id: lens.id, label: lens.label, index: lens.index, total: lens.total, prefix: clean(b.acronym) || ident } : null,
       citation: cites.length ? cites[0] : 'Source on the PolitiDex bill page',
@@ -908,62 +909,143 @@
     // A bill card has no person: the bill number is the hero.
     var PW = 240, PH = 288, hy = 178, heroBottom = hy + PH;
     if (rec.kind === 'bill') {
-      var hx = PAD, hw = W - PAD * 2, hey = hy + 14;
-      ops.push({ op: 'glow', x: PAD + 330, y: hy + 120, r: 560, rgb: rgbOf(fam.color), a: 0.30 });
-      ops.push({ op: 'glow', x: W - 80, y: hy + 40, r: 300, rgb: '96,165,250', a: 0.16 });
-      if (rec.eyebrow) hey = lines(rec.eyebrow.toUpperCase(), hx, hey, '700 27px ' + COND, EYEBROW, 34, hw, 2, 4.6);
-      var idf = '400 128px ' + DISPLAY;
-      if (mls(3)(rec.ident, idf) > hw) idf = '400 90px ' + DISPLAY;
-      var idBase = hey + 8 + (idf.indexOf('128px') > 0 ? 96 : 68);
-      text(rec.ident, hx, idBase, idf, INK, 'left', 3);
-      var hy2 = idBase + 14;
-      if (rec.title) hy2 = lines(rec.title, hx, hy2 + 42, '700 48px ' + SANS, '#e8eefc', 56, hw, 2) - 56 + 14;
-      // Bill Snapshot: the bill page's own status words, as a badge under the title.
-      if (rec.snapshot && rec.statusLabel) {
-        var sbTone = STATUS_TONE[rec.statusGroup] || STATUS_TONE.pending;
-        var sbf = '700 30px ' + COND, sbls = 2.2, sbl = rec.statusLabel.toUpperCase();
-        var sbLines = wrap(mls(sbls), sbl, sbf, hw - 44, 2).lines;
-        var sbw = Math.min(hw, Math.max.apply(null, sbLines.map(function (ln) { return mls(sbls)(ln, sbf); })) + 44);
-        var sbh = 54 + (sbLines.length - 1) * 34;
-        ops.push({ op: 'pill', x: hx, y: hy2 + 6, w: sbw, h: sbh, fill: sbTone.bg, line: sbTone.line, lw: 2, r: 27 });
-        sbLines.forEach(function (ln, k) { text(ln, hx + 22, hy2 + 43 + k * 34, sbf, sbTone.ink, 'left', sbls); });
-        hy2 += 6 + sbh + 8;
+      // ── Bill masthead: the bill page's engraved banknote frame around the whole header ──
+      // Status pill sits above the frame; inside: seal + docket line, double gold divider, bill
+      // number, title, compact sponsor line, and the centered At-a-Glance chamber chips.
+      var MH = rec.masthead || {};
+      var fx = PAD - 16, fw = W - 2 * (PAD - 16), cx0 = W / 2, innerW = fw - 2 * 58;
+      var SERIF = 'Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif';
+      var top = 176;
+      var mStatus = MH.status || (rec.snapshot && rec.statusLabel ? { headline: rec.statusLabel, group: rec.statusGroup } : null) || (rec.stands ? { headline: rec.stands.headline, group: rec.stands.group } : null);
+      if (mStatus && clean(mStatus.headline)) {
+        var mt = STATUS_TONE[mStatus.group] || STATUS_TONE.pending;
+        var mkf = '700 22px ' + COND, mkls = 3, mkw = measure('STATUS', mkf) + mkls * 6;
+        var mhf = '600 30px ' + SANS;
+        var mhw = measure(mStatus.headline, mhf);
+        // Long status words (e.g. S. 5653) shrink to stay inside the pill instead of running past it.
+        for (var mfs = 29; mhw > fw - (mkw + 16 + 56) && mfs >= 19; mfs--) { mhf = '600 ' + mfs + 'px ' + SANS; mhw = measure(mStatus.headline, mhf); }
+        var mpw = Math.min(fw, mkw + 16 + mhw + 56), mph = 56;
+        var mpx = cx0 - mpw / 2;
+        ops.push({ op: 'pill', x: mpx, y: top, w: mpw, h: mph, fill: '#0b1224', line: mt.line, lw: 2, r: 28 });
+        ops.push({ op: 'pill', x: mpx, y: top, w: mpw, h: mph, fill: mt.bg, r: 28 });
+        text('STATUS', mpx + 28, top + 36, mkf, mt.ink, 'left', mkls);
+        text(mStatus.headline, mpx + 28 + mkw + 16, top + 38, mhf, mt.ink);
+        top += mph + 14;
       }
-      // Sponsor and co-sponsors sit right under the title, from the official record only.
+      var frameTop = top;
+      var yy = frameTop + 36;
+      // Seal + docket line
+      yy += 54;                       // seal
+      var docket = (MH.docket || [rec.eyebrow, rec.ident].filter(Boolean).join(' · ')).toUpperCase();
+      yy += 34;
+      var divY = yy;
+      yy += 22;
+      var idf2 = '700 104px ' + SERIF;
+      if (measure(rec.ident, idf2) > innerW) idf2 = '700 80px ' + SERIF;
+      yy += idf2.indexOf('104px') > 0 ? 110 : 86;
+      var idBase2 = yy;
+      var titleLines = rec.title ? wrap(measure, rec.title, '700 46px ' + SANS, innerW, 3) : { lines: [] };
+      if (titleLines.clipped) overflow = true;
+      yy += titleLines.lines.length * 54 + (titleLines.lines.length ? 20 : 0);
+      var sponsor = clean(MH.sponsor);
+      // Payloads drawn without the masthead lookup (fixtures, lens cards) still carry the
+      // official sponsor record, so the compact line is built from it.
+      if (!sponsor && rec.sponsors && rec.sponsors.sponsor && rec.sponsors.sponsor.line) {
+        var chS = /^H\./i.test(rec.ident) ? 'House' : /^S\./i.test(rec.ident) ? 'Senate' : '';
+        sponsor = 'Sponsor · ' + rec.sponsors.sponsor.line + (chS ? ' · ' + chS : '');
+      }
+      var cospon = '';
       if (rec.sponsors) {
-        var sp = rec.sponsors, spY = hy2 + 16;
-        if (sp.sponsor && sp.sponsor.line) {
-          text('SPONSOR', hx, spY + 22, '700 22px ' + COND, META_K, 'left', 2.4);
-          var sLines = wrap(measure, sp.sponsor.line, '600 30px ' + SANS, hw - 170, 2);
-          sLines.lines.forEach(function (ln, k) { text(ln, hx + 170, spY + 24 + k * 34, '600 30px ' + SANS, '#e2ebf8'); });
-          spY += Math.max(36, sLines.lines.length * 34) + 6;
+        var spR = rec.sponsors;
+        if (spR.noneConfirmed) cospon = 'No cosponsors';
+        else if (spR.count > 0 || (spR.cosponsors && spR.cosponsors.length)) {
+          var cn = (spR.cosponsors || []).map(function (c) { return c.line; }), shownC = cn.slice(), moreC = 0;
+          if (cn.length > 4 || (spR.count > cn.length && cn.length)) { shownC = cn.slice(0, 3); moreC = Math.max(0, (spR.count || cn.length) - shownC.length); }
+          cospon = 'Cosponsors' + (spR.count ? ' · ' + spR.count : '');
+          var cT = joinNames(shownC);
+          if (moreC) cT += ' and ' + moreC + ' more';
+          if (spR.parties) cT += (cT ? ' · ' : '') + spR.parties;
+          if (!cT && spR.count) cT = String(spR.count) + ' cosponsor' + (spR.count === 1 ? '' : 's');
+          cospon += cT ? ' · ' + cT : '';
         }
-        if (sp.noneConfirmed) {
-          text('No cosponsors', hx, spY + 24, '600 28px ' + SANS, INK2);
-          spY += 36;
-        } else if (sp.count > 0 || (sp.cosponsors && sp.cosponsors.length)) {
-          var names = (sp.cosponsors || []).map(function (c) { return c.line; });
-          var shownN = names.slice(), moreN = 0;
-          // Keep the first few names when the list is long; the count and a sourced
-          // party breakdown carry the rest. Nothing is invented to fill a gap.
-          if (names.length > 4 || (sp.count > names.length && names.length)) {
-            shownN = names.slice(0, 3);
-            moreN = Math.max(0, (sp.count || names.length) - shownN.length);
-          }
-          var cLab = 'COSPONSORS' + (sp.count ? ' · ' + sp.count : '');
-          text(cLab, hx, spY + 22, '700 22px ' + COND, META_K, 'left', 2.4);
-          var cText = joinNames(shownN);
-          if (moreN) cText += ' and ' + moreN + ' more';
-          if (sp.parties) cText += (cText ? ' · ' : '') + sp.parties;
-          if (!cText && sp.count) cText = String(sp.count) + ' cosponsor' + (sp.count === 1 ? '' : 's');
-          var cLines = wrap(measure, cText, '600 28px ' + SANS, hw - 8, 3);
-          if (cLines.clipped) overflow = true;
-          cLines.lines.forEach(function (ln, k) { text(ln, hx, spY + 22 + 32 + k * 34, '600 28px ' + SANS, '#e2ebf8'); });
-          spY += 22 + 32 + cLines.lines.length * 34;
-        }
-        hy2 = spY + 4;
       }
-      heroBottom = hy2;
+      var coLines = cospon ? wrap(measure, cospon, '500 25px ' + SANS, innerW - 20, 2) : { lines: [] };
+      if (coLines.lines.length) yy += 4 + coLines.lines.length * 32;
+      if (sponsor) yy += 50;
+      var overview = clean(MH.overview);
+      var ovFont = 'italic 500 29px ' + SANS;
+      var ovLines = overview ? wrap(measure, overview, ovFont, innerW - 20, 0) : { lines: [] };
+      // Fit two lines without an ellipsis: drop trailing clauses (then trailing words) until it fits.
+      while (overview && ovLines.lines.length > 2) {
+        var trimmed = overview.replace(/[.]$/, '');
+        var ci = Math.max(trimmed.lastIndexOf(', and '), trimmed.lastIndexOf(', '));
+        if (ci > 40) overview = trimmed.slice(0, ci).replace(/[,;\s]+$/, '') + '.';
+        else { var wi = trimmed.lastIndexOf(' '); if (wi < 20) break; overview = trimmed.slice(0, wi).replace(/[,;\s]+$/, '') + '.'; }
+        ovLines = wrap(measure, overview, ovFont, innerW - 20, 0);
+      }
+      if (ovLines.lines.length) yy += 10 + ovLines.lines.length * 38;
+      var mVotes = (MH.votes && MH.votes.length) ? MH.votes : (rec.stands ? rec.stands.votes : []);
+      if (mVotes.length) yy += 64;
+      var frameBottom = yy + 26;
+      ops.push({ op: 'masthead', x: fx, y: frameTop, w: fw, h: frameBottom - frameTop, bw: 40 });
+      // content
+      var cy = frameTop + 36;
+      ops.push({ op: 'seal', x: cx0, y: cy + 26, r: 26 });
+      cy += 54;
+      text(docket, cx0, cy + 24, '600 24px ' + COND, '#f6d36b', 'center', 4.2);
+      cy += 34;
+      ops.push({ op: 'rect', x: cx0 - innerW / 2, y: divY, w: innerW, h: 2, fill: 'rgba(214,178,94,0.55)' });
+      ops.push({ op: 'rect', x: cx0 - innerW / 2, y: divY + 5, w: innerW, h: 1.5, fill: 'rgba(214,178,94,0.45)' });
+      cy += 22;
+      text(rec.ident, cx0, idBase2, idf2, '#fbf6e6', 'center', 2);
+      cy = idBase2;
+      titleLines.lines.forEach(function (ln, k) { text(ln, cx0, cy + 64 + k * 54, '700 46px ' + SANS, '#f7f0dc', 'center'); });
+      cy += titleLines.lines.length * 54 + (titleLines.lines.length ? 6 : 0);
+      if (sponsor) {
+        text(sponsor, cx0, cy + 40, '600 28px ' + SANS, '#dbe6f7', 'center');
+        cy += 50;
+      }
+      if (coLines.lines.length) {
+        cy += 4;
+        coLines.lines.forEach(function (ln, k) { text(ln, cx0, cy + 24 + k * 32, '500 25px ' + SANS, '#b9c8e2', 'center'); });
+        cy += coLines.lines.length * 32;
+      }
+      if (ovLines.lines.length) {
+        cy += 10;
+        ovLines.lines.forEach(function (ln, k) { text(ln, cx0, cy + 28 + k * 38, ovFont, '#c9d6ec', 'center'); });
+        cy += ovLines.lines.length * 38;
+      }
+      if (mVotes.length) {
+        // centered At-a-Glance chips, same styling as the page: HOUSE 376–43 [yea/nay bar]
+        var chipsG = mVotes.map(function (v) {
+          var kf2 = '700 22px ' + COND, vf = '700 30px ' + COND;
+          var cham = clean(v.chamber).toUpperCase();
+          var val = clean(v.tally) || clean(v.result);
+          var m = /^(\d+)\D+(\d+)$/.exec(clean(v.tally));
+          var w = 22 + measure(cham, kf2) + 2.2 * cham.length + 12 + measure(val, vf) + 1.2 * val.length + (m ? 14 + 60 : 0) + 22;
+          return { v: v, cham: cham, val: val, m: m, w: w };
+        });
+        var total = chipsG.reduce(function (a, c) { return a + c.w; }, 0) + 14 * (chipsG.length - 1);
+        var gx = cx0 - total / 2, gh = 52, gy = cy + 8;
+        chipsG.forEach(function (c) {
+          var failed = c.v.result === 'Failed';
+          ops.push({ op: 'pill', x: gx, y: gy, w: c.w, h: gh, fill: 'rgba(7,11,22,0.45)', line: failed ? 'rgba(248,113,113,0.4)' : 'rgba(245,200,66,0.3)', lw: 2, r: gh / 2 });
+          var x = gx + 22;
+          text(c.cham, x, gy + 35, '700 22px ' + COND, '#9fb4d4', 'left', 2.2); x += measure(c.cham, '700 22px ' + COND) + 2.2 * c.cham.length + 12;
+          text(c.val, x, gy + 37, '700 30px ' + COND, failed ? '#fecaca' : '#f5c842', 'left', 1.2); x += measure(c.val, '700 30px ' + COND) + 1.2 * c.val.length;
+          if (c.m) {
+            var yv = parseInt(c.m[1], 10), nv = parseInt(c.m[2], 10), barW = 60;
+            var yw = Math.max(3, Math.min(barW - 3, Math.round(barW * yv / (yv + nv))));
+            var bx = x + 14, by = gy + gh / 2 - 4;
+            ops.push({ op: 'rect', x: bx, y: by, w: yw, h: 8, fill: '#4ade80' });
+            ops.push({ op: 'rect', x: bx + yw, y: by, w: barW - yw, h: 8, fill: '#f87171' });
+            ops.push({ op: 'dot', x: bx + 4, y: by + 4, r: 4, fill: '#4ade80' });
+            ops.push({ op: 'dot', x: bx + barW - 4, y: by + 4, r: 4, fill: '#f87171' });
+          }
+          gx += c.w + 14;
+        });
+      }
+      heroBottom = frameBottom;
     } else {
       if (rec.kind === 'stance') {
         ops.push({ op: 'glow', x: PAD + PW / 2, y: hy + PH / 2, r: 470, rgb: rgbOf(fam.color), a: 0.34 });
@@ -993,7 +1075,10 @@
     var citeLines = [];
     cites.forEach(function (c) { var r = wrap(measure, c, '500 30px ' + SANS, W - PAD * 2, 2); if (r.clipped) overflow = true; r.lines.forEach(function (l) { citeLines.push(l); }); });
     citeLines = citeLines.slice(0, rec.kind === 'bill' ? 6 : 5);
-    var FOOT_H = 90, SRC_HEAD = 54, CITE_LH = 38, CARD_PAD = 24, CARD_GAP = 20;
+    // Bill cards print a QR code in the bottom-right pocket, so their footer band is taller.
+    var QR_ON = rec.kind === 'bill';
+    var FOOT_H = QR_ON ? 150 : 90, SRC_HEAD = 54, CITE_LH = 38, CARD_PAD = 24, CARD_GAP = 20;
+    var QR_BOX = 124, QR_RESERVE = QR_ON ? QR_BOX + 28 : 0;
     var sourceBlock = SRC_HEAD + citeLines.length * CITE_LH + 10;
     // Room is always measured against the tallest canvas so a later shrink does not re-wrap.
     var tall = limitFrom || Hh;
@@ -1329,59 +1414,85 @@
       if (rec.kind === 'bill' && rec.stands && !rec.snapshot) {
         var SD = rec.stands, tone = STATUS_TONE[SD.group] || STATUS_TONE.pending;
         var toneRgb = SD.group === 'enacted' ? '74,222,128' : SD.group === 'failed' ? '248,113,113' : SD.group === 'passed' ? '245,200,66' : '159,180,212';
-        y = panel(y, { rgb: toneRgb, accent: tone.ink, ink: '#f7d97a', icon: 'gavel', label: rec.outcomesLabel || 'WHERE IT STANDS' }, function (yy) {
-          // Status headline badge, in the status colour group the bill page uses.
-          var hf = '700 32px ' + COND, hls = 1.8;
-          var hl = wrap(mls(hls), SD.headline.toUpperCase(), hf, iw - 44, 2);
-          var bh = 50 + (hl.lines.length - 1) * 36;
-          var bw = Math.min(iw, Math.max.apply(null, hl.lines.map(function (ln) { return measure(ln, hf) + hls * ln.length; })) + 44);
-          ops.push({ op: 'pill', x: ix, y: yy, w: bw, h: bh, fill: tone.bg, line: tone.line, lw: 2, r: 14 });
-          hl.lines.forEach(function (ln, k) { text(ln, ix + 22, yy + 35 + k * 36, hf, tone.ink, 'left', hls); });
-          yy += bh + 14;
-          // Chamber vote chips: House / Senate result, tally and date.
+        // Mirrors the bill page (/b/...): its status pill, its At-a-Glance chamber chips with the
+        // yea/nay split bars, and its "History · from the official record" timeline with coloured
+        // step dots on a rail. Same colours as bill.html.
+        var PAGE_TONE = { support: '#4ade80', oppose: '#f87171', neutral: '#7f93b3' };
+        y = panel(y, { rgb: toneRgb, accent: tone.ink, ink: '#f7d97a', icon: 'gavel', label: 'WHERE IT STANDS' }, function (yy) {
+          // 1. Status pill: "STATUS  Passed both chambers — not yet law", in the page's status colours.
+          var kf = '700 22px ' + COND, kls = 3, kw = measure('STATUS', kf) + kls * 6;
+          var hf = '600 32px ' + SANS;
+          var hl = wrap(measure, SD.headline, hf, iw - kw - 70, 2);
+          var bh = 58 + (hl.lines.length - 1) * 38;
+          var hwid = Math.max.apply(null, hl.lines.map(function (ln) { return measure(ln, hf); }));
+          var bw = Math.min(iw, kw + 16 + hwid + 52);
+          ops.push({ op: 'pill', x: ix, y: yy, w: bw, h: bh, fill: tone.bg, line: tone.line, lw: 2, r: 29 });
+          text('STATUS', ix + 26, yy + 37 + (hl.lines.length - 1) * 19, kf, tone.ink, 'left', kls);
+          hl.lines.forEach(function (ln, k) { text(ln, ix + 26 + kw + 16, yy + 39 + k * 38, hf, tone.ink); });
+          yy += bh + 16;
+          // 2. At-a-Glance chamber chips: HOUSE 376–43 [yea/nay bar], SENATE 88–9 [yea/nay bar].
           if (SD.votes.length) {
-            var gap = 14, cw = SD.votes.length === 2 ? (iw - gap) / 2 : Math.min(iw, 440), chh = 62;
-            SD.votes.forEach(function (v, vi) {
-              var cx = ix + vi * (cw + gap);
-              var vt = STATUS_TONE[v.result === 'Failed' ? 'failed' : (SD.group === 'enacted' ? 'enacted' : 'passed')];
-              ops.push({ op: 'pill', x: cx, y: yy, w: cw, h: chh, fill: 'rgba(255,255,255,0.035)', line: vt.line, lw: 2, r: 14 });
-              ops.push({ op: 'dot', x: cx + 22, y: yy + chh / 2, r: 6, fill: vt.ink });
-              var main = v.chamber.toUpperCase() + '  ' + v.result.toUpperCase() + (v.tally ? '  ' + v.tally.toUpperCase() : '');
-              var mf = '700 28px ' + COND;
-              var dw = v.date ? measure(v.date.replace(/,\s*\d{4}$/, ''), '600 23px ' + COND) + 18 : 0;
-              var ml = wrap(mls(1.2), main, mf, cw - 44 - dw, 1);
-              text(ml.lines[0] || main, cx + 38, yy + 40, mf, vt.ink, 'left', 1.2);
-              if (v.date) text(v.date.replace(/,\s*\d{4}$/, ''), cx + cw - 16, yy + 39, '600 23px ' + COND, INK3, 'right', 0.4);
+            var gx = ix, gh = 56;
+            SD.votes.forEach(function (v) {
+              var kf2 = '700 22px ' + COND, kls2 = 2.2, vf = '700 30px ' + COND, vls = 1.2;
+              var cham = v.chamber.toUpperCase();
+              var val = v.tally ? v.tally : v.result;
+              var failed = v.result === 'Failed';
+              var kw2 = measure(cham, kf2) + kls2 * cham.length;
+              var vw = measure(val, vf) + vls * val.length;
+              var m = /^(\d+)\D+(\d+)$/.exec(v.tally || '');
+              var barW = m ? 64 : 0;
+              var rw = v.result && v.result !== 'Passed' && m ? measure(v.result.toUpperCase(), kf2) + 12 : 0;
+              var gw = 22 + kw2 + 12 + rw + vw + (barW ? 14 + barW : 0) + 22;
+              if (gx > ix && gx + gw > ix + iw) { gx = ix; yy += gh + 10; }
+              ops.push({ op: 'pill', x: gx, y: yy, w: gw, h: gh, fill: 'rgba(7,11,22,0.45)', line: failed ? 'rgba(248,113,113,0.4)' : 'rgba(245,200,66,0.3)', lw: 2, r: gh / 2 });
+              var cx = gx + 22;
+              text(cham, cx, yy + 36, kf2, '#9fb4d4', 'left', kls2); cx += kw2 + 12;
+              if (rw) { text(v.result.toUpperCase(), cx, yy + 36, kf2, '#fecaca', 'left', 1.4); cx += rw; }
+              text(val, cx, yy + 38, vf, failed ? '#fecaca' : '#f5c842', 'left', vls); cx += vw;
+              if (m) {
+                var yv = parseInt(m[1], 10), nv = parseInt(m[2], 10), tot = yv + nv;
+                var bx = cx + 14, by = yy + gh / 2 - 4, barH = 8;
+                var yw = Math.max(3, Math.min(barW - 3, Math.round(barW * yv / tot)));
+                ops.push({ op: 'rect', x: bx, y: by, w: yw, h: barH, fill: '#4ade80' });
+                ops.push({ op: 'rect', x: bx + yw, y: by, w: barW - yw, h: barH, fill: '#f87171' });
+                ops.push({ op: 'dot', x: bx + 4, y: by + 4, r: 4, fill: '#4ade80' });
+                ops.push({ op: 'dot', x: bx + barW - 4, y: by + 4, r: 4, fill: '#f87171' });
+              }
+              gx += gw + 14;
             });
-            yy += chh + 14;
+            yy += gh + 20;
           }
-          // Milestone trail: Introduced → Passed House 376–43 → Passed Senate 88–9 → …
+          // 3. History timeline: rail, coloured step dots, date, step, vote pill.
           if (SD.steps.length) {
-            var pf = '600 24px ' + COND, df = '500 20px ' + COND, pgap = 26;
-            var pills = SD.steps.map(function (mstep) {
-              var lab = mstep.label, dt = mstep.date;
-              var w = measure(lab, pf) + (dt ? measure(' · ' + dt, df) : 0) + 30;
-              return { lab: lab, dt: dt, w: Math.min(w, iw) };
-            });
-            var px = ix, py = yy, rowh = 44;
-            pills.forEach(function (pp, pi) {
-              var need = pp.w + (pi < pills.length - 1 ? pgap : 0);
-              if (px > ix && px + pp.w > ix + iw) { px = ix; py += rowh + 8; }
-              ops.push({ op: 'pill', x: px, y: py, w: pp.w, h: rowh, fill: 'rgba(245,200,66,0.07)', line: 'rgba(245,200,66,0.32)', lw: 1.5, r: 12 });
-              var lw2 = measure(pp.lab, pf);
-              text(pp.lab, px + 15, py + 30, pf, '#e8eefc');
-              if (pp.dt) text(' · ' + pp.dt, px + 15 + lw2, py + 29, df, INK3);
-              px += pp.w;
-              if (pi < pills.length - 1) {
-                if (px + pgap + pills[pi + 1].w <= ix + iw) {
-                  text('\u2192', px + 5, py + 30, '600 24px ' + SANS, '#f7d97a');
-                  px += pgap;
-                } else {
-                  px += pgap; // wraps on the next pill
+            text('HISTORY · FROM THE OFFICIAL RECORD', ix, yy + 20, '700 22px ' + COND, '#7596c0', 'left', 2.6);
+            yy += 38;
+            var railX = ix + 10, tx = ix + 40, stepH = 68;
+            var n = SD.steps.length;
+            if (n > 1) ops.push({ op: 'rect', x: railX - 1.5, y: yy + 8, w: 3, h: (n - 1) * stepH, fill: 'rgba(159,180,212,0.28)' });
+            SD.steps.forEach(function (stp, si) {
+              var top = yy + si * stepH;
+              var col = PAGE_TONE[stp.tone] || PAGE_TONE.support;
+              if (si < n - 1 && stp.tone !== 'neutral') ops.push({ op: 'rect', x: railX - 1.5, y: top + 8, w: 3, h: stepH, fill: stp.tone === 'oppose' ? 'rgba(248,113,113,0.55)' : 'rgba(74,222,128,0.55)' });
+              ops.push({ op: 'dot', x: railX, y: top + 8, r: 11, fill: '#0b1224' });
+              ops.push({ op: 'dot', x: railX, y: top + 8, r: 8, fill: col });
+              var dt = (stp.fullDate || stp.date || '').toUpperCase().replace(/^(JAN|FEB|MAR|APR|JUN|JUL|AUG|SEP|OCT|NOV|DEC) /, '$1. ');
+              if (dt) text(dt, tx, top + 8, '600 21px ' + COND, '#9fb4d4', 'left', 1.3);
+              var lf = '700 30px ' + SANS;
+              var lab = stp.label;
+              var lw3 = measure(lab, lf);
+              text(lab, tx, top + 46, lf, stp.tone === 'support' ? '#bbf7d0' : stp.tone === 'oppose' ? '#fecaca' : '#e8eefc');
+              if (stp.tally) {
+                var pf = '700 24px ' + COND, pw = measure(stp.tally, pf) + 1.2 * stp.tally.length + 28;
+                var pxx = tx + lw3 + 16;
+                if (pxx + pw <= ix + iw) {
+                  var pt = stp.tone === 'oppose' ? { bg: 'rgba(248,113,113,0.13)', line: 'rgba(248,113,113,0.48)', ink: '#fecaca' } : { bg: 'rgba(74,222,128,0.12)', line: 'rgba(74,222,128,0.45)', ink: '#bbf7d0' };
+                  ops.push({ op: 'pill', x: pxx, y: top + 20, w: pw, h: 36, fill: pt.bg, line: pt.line, lw: 2 });
+                  text(stp.tally, pxx + 14, top + 46, pf, pt.ink, 'left', 1.2);
                 }
               }
             });
-            yy = py + rowh;
+            yy += (n - 1) * stepH + 58;
           }
           return yy + 2;
         });
@@ -1588,8 +1699,16 @@
     var footY = srcY + sourceBlock;
     ops.push({ op: 'rect', x: 0, y: footY, w: W, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
     ops.push({ op: 'rect', x: 0, y: footY + 1.5, w: W, h: (Hh > footY ? Hh - footY : FOOT_H), fill: 'rgba(0,0,0,0.25)' });
-    text(rec.kind === 'bill' ? (rec.footLabel || rec.footUrl) : slugUrl(rec.pid), PAD, footY + 56, '700 44px ' + COND, GOLD, 'left', 1.2);
-    text('Check the record yourself', W - PAD, footY + 54, '600 24px ' + COND, META_K, 'right', 2.6);
+    if (QR_ON) {
+      text(rec.footLabel || rec.footUrl, PAD, footY + 66, '700 44px ' + COND, GOLD, 'left', 1.2);
+      text('Check the record yourself', PAD, footY + 106, '600 24px ' + COND, META_K, 'left', 2.6);
+      var qrUrl = 'https://' + (rec.footUrl || rec.footLabel || '');
+      var qr = qrEncode(qrUrl);
+      if (qr) ops.push({ op: 'qr', x: W - PAD - QR_BOX, y: footY + (FOOT_H - QR_BOX) / 2, w: QR_BOX, modules: qr.modules, size: qr.size, url: qrUrl });
+    } else {
+      text(slugUrl(rec.pid), PAD, footY + 56, '700 44px ' + COND, GOLD, 'left', 1.2);
+      text('Check the record yourself', W - PAD, footY + 54, '600 24px ' + COND, META_K, 'right', 2.6);
+    }
     return { ops: ops, texts: texts, family: fam, person: who, H: Hh, overflow: overflow, neededH: neededH };
   }
 
@@ -1842,11 +1961,13 @@
   // A lens card holds up to nine rows of one theme, so it may grow to 3000. It is still only as tall
   // as its content, and the other cards keep their 2400 cap.
   var LENS_MAX_H = 3000;
+  var BILL_MAX_H = 2700;
   function plan(rec, measure) {
     if (rec.kind === 'topic') return planTopic(rec, measure);
     // Lay out against the tallest canvas (so shrinking does not re-wrap), then
     // cut the canvas to the stacked height of card + SOURCE + footer.
-    var CAP = rec.lens ? LENS_MAX_H : MAX_H;
+    // Bill cards carry the engraved masthead, so they may grow a little past the 2400 cap to keep every topic row.
+    var CAP = rec.lens ? LENS_MAX_H : (rec.kind === 'bill' ? BILL_MAX_H : MAX_H);
     var p = planAt(rec, measure, CAP, CAP);
     // A bill card with many topics drops its last rows (counted in "+K more") before it would overflow.
     if (rec.kind === 'bill' && rec.rows && p.overflow) {
@@ -2003,6 +2124,60 @@
             ctx.fillRect(gx, gy, 2, 2);
           }
         }
+      } else if (o.op === 'masthead') {
+        // Interior: navy vertical gradient with a warm gold glow at the top centre, then the engraved frame.
+        var mg = ctx.createLinearGradient(0, o.y, 0, o.y + o.h);
+        mg.addColorStop(0, '#16203a'); mg.addColorStop(1, '#0c1326');
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+        ctx.fillStyle = mg; ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.restore();
+        ctx.save();
+        ctx.beginPath(); ctx.rect(o.x, o.y, o.w, o.h); ctx.clip();
+        var rg2 = ctx.createRadialGradient(o.x + o.w / 2, o.y, 0, o.x + o.w / 2, o.y, o.w * 0.6);
+        rg2.addColorStop(0, 'rgba(245,200,66,0.09)'); rg2.addColorStop(1, 'rgba(245,200,66,0)');
+        ctx.fillStyle = rg2; ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.restore();
+        drawMastheadFrame(ctx, imgs.frame, o.x, o.y, o.w, o.h, o.bw || 40);
+      } else if (o.op === 'qr') {
+        // White quiet-zone pad (4 modules) around crisp square modules.
+        var quiet = 4, cell = o.w / (o.size + quiet * 2);
+        ctx.save();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(o.x, o.y, o.w, o.w);
+        ctx.fillStyle = '#000000';
+        for (var qy = 0; qy < o.size; qy++) for (var qx = 0; qx < o.size; qx++) {
+          if (o.modules[qy][qx]) {
+            var px0 = Math.round(o.x + (qx + quiet) * cell), px1 = Math.round(o.x + (qx + quiet + 1) * cell);
+            var py0 = Math.round(o.y + (qy + quiet) * cell), py1 = Math.round(o.y + (qy + quiet + 1) * cell);
+            ctx.fillRect(px0, py0, px1 - px0, py1 - py0);
+          }
+        }
+        ctx.restore();
+      } else if (o.op === 'seal') {
+        // Official U.S. legislation seal: antique-gold engraved roundel with a Capitol dome motif.
+        var sx = o.x, sy = o.y, sr = o.r, G1 = '#f1d68a', G2 = '#e8c878';
+        ctx.save();
+        ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fillStyle = 'rgba(11,18,36,0.85)'; ctx.fill();
+        ctx.lineWidth = 2.4; ctx.strokeStyle = G1; ctx.stroke();
+        ctx.beginPath(); ctx.arc(sx, sy, sr - 5, 0, Math.PI * 2); ctx.lineWidth = 1; ctx.strokeStyle = G2; ctx.stroke();
+        // beaded ring
+        for (var bi = 0; bi < 28; bi++) {
+          var an = bi * Math.PI * 2 / 28;
+          ctx.beginPath(); ctx.arc(sx + Math.cos(an) * (sr - 2.6), sy + Math.sin(an) * (sr - 2.6), 0.9, 0, Math.PI * 2);
+          ctx.fillStyle = G2; ctx.fill();
+        }
+        // Capitol: dome, drum, columns, base, flag pole
+        ctx.strokeStyle = G1; ctx.fillStyle = G1; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+        var bw2 = sr * 1.25, base = sy + sr * 0.52;
+        ctx.beginPath(); ctx.arc(sx, sy - sr * 0.05, sr * 0.36, Math.PI, 0); ctx.stroke();
+        ctx.fillRect(sx - sr * 0.40, sy - sr * 0.07, sr * 0.80, sr * 0.10);
+        for (var ci = -2; ci <= 2; ci++) ctx.fillRect(sx + ci * sr * 0.17 - sr * 0.035, sy + sr * 0.06, sr * 0.07, sr * 0.34);
+        ctx.fillRect(sx - bw2 / 2, base - sr * 0.10, bw2, sr * 0.07);
+        ctx.fillRect(sx - bw2 / 2 - sr * 0.08, base - sr * 0.02, bw2 + sr * 0.16, sr * 0.06);
+        ctx.beginPath(); ctx.moveTo(sx, sy - sr * 0.41); ctx.lineTo(sx, sy - sr * 0.66); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(sx, sy - sr * 0.66); ctx.lineTo(sx + sr * 0.16, sy - sr * 0.60); ctx.lineTo(sx, sy - sr * 0.54); ctx.closePath(); ctx.fill();
+        ctx.restore();
       } else if (o.op === 'glow') {
         var rg = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
         rg.addColorStop(0, 'rgba(' + o.rgb + ',' + o.a + ')'); rg.addColorStop(1, 'rgba(' + o.rgb + ',0)');
@@ -2075,16 +2250,52 @@
     ctx.textAlign = 'left';
   }
 
+
+  // ── BILL MASTHEAD: the bill page's engraved banknote frame, drawn on canvas ─────────────────
+  // Same inline SVG the bill page uses as its .pdx-bill-head border-image (bill.html): antique-gold
+  // outer rule, guilloché wave band, inner double rule, filigree corners. Drawn as a 9-slice so the
+  // corners keep their shape and the edges repeat the wave band, like border-image repeat: round.
+  var MASTHEAD_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><defs><pattern id="w" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 C4 0.5 12 11.5 16 6" fill="none" stroke="#e8c878" stroke-width="1.6" opacity="1"/><path d="M0 6 C4 11.5 12 0.5 16 6" fill="none" stroke="#e8c878" stroke-width="1.1" opacity=".8"/></pattern><pattern id="wv" width="12" height="16" patternUnits="userSpaceOnUse"><path d="M6 0 C0.5 4 11.5 12 6 16" fill="none" stroke="#e8c878" stroke-width="1.6" opacity="1"/><path d="M6 0 C11.5 4 0.5 12 6 16" fill="none" stroke="#e8c878" stroke-width="1.1" opacity=".8"/></pattern></defs><rect x="2.5" y="2.5" width="315" height="315" fill="none" stroke="#f1d68a" stroke-width="4"/><rect x="5.5" y="5.5" width="309" height="12" fill="url(#w)"/><rect x="5.5" y="302.5" width="309" height="12" fill="url(#w)"/><rect x="5.5" y="5.5" width="12" height="309" fill="url(#wv)"/><rect x="302.5" y="5.5" width="12" height="309" fill="url(#wv)"/><rect x="19" y="19" width="282" height="282" fill="none" stroke="#f1d68a" stroke-width="2.8"/><rect x="24" y="24" width="272" height="272" fill="none" stroke="#e8c878" stroke-width="1.2" opacity=".85"/><g fill="none" stroke="#f1d68a" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#f1d68a" stroke="none"/></g><g transform="translate(320 0) scale(-1 1)"><g fill="none" stroke="#f1d68a" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#f1d68a" stroke="none"/></g></g><g transform="translate(0 320) scale(1 -1)"><g fill="none" stroke="#f1d68a" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#f1d68a" stroke="none"/></g></g><g transform="translate(320 320) scale(-1 -1)"><g fill="none" stroke="#f1d68a" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#f1d68a" stroke="none"/></g></g></svg>';
+  var _mastImg = null;
+  function loadMastheadFrame() {
+    if (_mastImg) return _mastImg;
+    _mastImg = loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(MASTHEAD_SVG));
+    return _mastImg;
+  }
+  function drawMastheadFrame(ctx, img, x, y, w, h, bw) {
+    if (!img) return;
+    var S = 320, C = 104, D = bw;   // source corner slice 104 → bw px on the card
+    var scale = bw / 40;
+    function tile(sx, sy, sw, sh, dx, dy, dw, dh, horizontal) {
+      // repeat: round — fit a whole number of tiles, scaled slightly.
+      var n = Math.max(1, Math.round((horizontal ? dw : dh) / ((horizontal ? sw : sh) * scale)));
+      for (var i = 0; i < n; i++) {
+        if (horizontal) ctx.drawImage(img, sx, sy, sw, sh, dx + dw * i / n, dy, dw / n + 0.5, dh);
+        else ctx.drawImage(img, sx, sy, sw, sh, dx, dy + dh * i / n, dw, dh / n + 0.5);
+      }
+    }
+    var midS = S - 2 * C;
+    // corners
+    ctx.drawImage(img, 0, 0, C, C, x, y, D, D);
+    ctx.drawImage(img, S - C, 0, C, C, x + w - D, y, D, D);
+    ctx.drawImage(img, 0, S - C, C, C, x, y + h - D, D, D);
+    ctx.drawImage(img, S - C, S - C, C, C, x + w - D, y + h - D, D, D);
+    // edges
+    tile(C, 0, midS, C, x + D, y, w - 2 * D, bw, true);
+    tile(C, S - C, midS, C, x + D, y + h - bw, w - 2 * D, bw, true);
+    tile(0, C, C, midS, x, y + D, bw, h - 2 * D, false);
+    tile(S - C, C, C, midS, x + w - bw, y + D, bw, h - 2 * D, false);
+  }
   function render(rec) {
     var canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext('2d');
     if (!ctx) return Promise.reject(new Error('no canvas'));
-    return Promise.all([fontsReady(), (rec.kind === 'bill' || rec.kind === 'topic') ? Promise.resolve(null) : loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png')]).then(function (r) {
+    return Promise.all([fontsReady(), (rec.kind === 'bill' || rec.kind === 'topic') ? Promise.resolve(null) : loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png'), rec.kind === 'bill' ? loadMastheadFrame() : Promise.resolve(null)]).then(function (r) {
       var measure = function (t, f) { ctx.font = f; return ctx.measureText(t).width; };
       var p = plan(rec, measure);
       canvas.height = p.H;   // resets the context; every draw sets its own font
-      paint(canvas, p, { photo: r[1], logo: r[2] });
+      paint(canvas, p, { photo: r[1], logo: r[2], frame: r[3] });
       return canvas;
     });
   }
@@ -2429,6 +2640,16 @@
     if (/^passed|^adopted|^confirmed/i.test(h)) return 'passed';
     return 'pending';
   }
+  // The bill page's timeline colours (bill.html data-pdx-stance): green = moved forward,
+  // red = blocked or failed, gray = introduced or procedural.
+  function stepTone(kind, label) {
+    if (kind === 'failed' || kind === 'vetoed' || kind === 'died') return 'oppose';
+    if (kind === 'introduced') return 'neutral';
+    if (kind) return 'support';
+    if (/fail|vetoed|died|struck|blocked/i.test(label) && !/override/i.test(label)) return 'oppose';
+    if (/^introduced/i.test(label)) return 'neutral';
+    return 'support';
+  }
   function standsOf(x) {
     if (!x || typeof x !== 'object') return null;
     var headline = clean(x.headline);
@@ -2436,7 +2657,7 @@
     var votes = (Array.isArray(x.votes) ? x.votes : []).filter(function (v) { return v && clean(v.chamber) && clean(v.result); })
       .map(function (v) { return { chamber: clean(v.chamber), result: clean(v.result), tally: clean(v.tally), date: clean(v.date) }; }).slice(0, 2);
     var steps = (Array.isArray(x.steps) ? x.steps : []).filter(function (m) { return m && clean(m.label); })
-      .map(function (m) { return { label: clean(m.label), date: clean(m.date) }; }).slice(0, 6);
+      .map(function (m) { return { label: clean(m.label), date: clean(m.date), fullDate: clean(m.fullDate), kind: str(m.kind), tone: str(m.tone) || stepTone(str(m.kind), clean(m.label)), tally: clean(m.tally) }; }).slice(0, 6);
     return { st: str(x.st), group: str(x.group) || standsGroupOf(x.st, headline), headline: headline, votes: votes, steps: steps };
   }
   function shortDay(d) {
@@ -2469,12 +2690,12 @@
     var t = histTally(row.x);
     var voice = !t && /voice vote/i.test(str(row.x));
     var uc = !t && /unanimous consent/i.test(str(row.x));
-    var label = a.replace(/^Introduced in the (House|Senate)$/i, 'Introduced')
+    var label = a
       .replace(/^Presented to the President$/i, 'Sent to the President')
       .replace(/^Signed by the President$/i, 'Signed into law')
       .replace(/^Became law$/i, 'Became law');
     if (k.confirm) label = 'Confirmed by the Senate';
-    if (t && (k.kind === 'passed' || k.kind === 'failed' || k.kind === 'override' || k.kind === 'agreed')) label += ' ' + t;
+    // The tally is drawn as the page's vote pill beside the step, not inside the label.
     else if (voice && (k.kind === 'passed' || k.kind === 'agreed')) label += ' (voice vote)';
     else if (uc && k.kind === 'passed') label += ' (unanimous consent)';
     return label;
@@ -2532,7 +2753,8 @@
     rows.forEach(function (row, i) {
       var k = histKind(row.a);
       if (!k.kind) return;
-      var item = { i: i, label: stepLabel(row, k), date: shortDay(row.d), kind: k.kind, ch: k.ch };
+      var item = { i: i, label: stepLabel(row, k), date: shortDay(row.d), fullDate: dayText(row.d), kind: k.kind, ch: k.ch,
+        tally: (k.kind === 'passed' || k.kind === 'failed' || k.kind === 'override' || k.kind === 'agreed') ? histTally(row.x) : '' };
       if (k.kind === 'introduced') { if (!intro) intro = item; return; }
       if ((k.kind === 'passed' || k.kind === 'failed') && k.ch) { chambers[k.ch] = item; return; }
       tail.push(item);
@@ -2550,7 +2772,7 @@
     // keep the introduction plus the latest steps.
     if (keep.length > 6) keep = keep.filter(function (x, i) { return !(x.kind === 'presented' && keep.length > 6); });
     if (keep.length > 6) keep = [keep[0]].concat(keep.slice(keep.length - 5));
-    return keep.map(function (x) { return { label: x.label, date: x.date }; });
+    return keep.map(function (x) { return { label: x.label, date: x.date, fullDate: x.fullDate, kind: x.kind, tone: stepTone(x.kind, x.label), tally: x.tally }; });
   }
   // Status from the record alone, used when the bill page document is missing.
   function standsFromDetail(detail) {
@@ -2571,7 +2793,8 @@
     if (!headline && !votes.length) return null;
     var steps = [];
     votes.slice().sort(function (a, b) { return 0; }).forEach(function (v) {
-      steps.push({ label: v.result + ' the ' + v.chamber + (v.tally ? ' ' + v.tally : ''), date: shortDay(v.date) });
+      var vk = v.result === 'Failed' ? 'failed' : (v.result === 'Override passed' ? 'override' : 'passed');
+      steps.push({ label: v.result + ' the ' + v.chamber, date: shortDay(v.date), fullDate: v.date, kind: vk, tone: stepTone(vk, ''), tally: /^\d/.test(v.tally) ? v.tally : '' });
     });
     return standsOf({ st: st, group: standsGroupOf(st, headline), headline: headline || 'Pending — no final action yet', votes: votes, steps: steps });
   }
@@ -2828,6 +3051,409 @@
       return Object.assign({}, hit, { stands: st, outcomes: [] });
     }, function () { return hit; });
   }
+  // Sponsor line for the masthead: the official record's lead sponsor with party, state and district.
+  function sponsorFromRecordName(n) {
+    n = clean(n);
+    if (!n) return null;
+    var m = /^(Rep\.|Sen\.|Del\.|Resident Commissioner)?\s*(.+?)(?:,\s*(.+?))?\s*(?:\[([^\]]+)\])?$/.exec(n);
+    if (!m) return null;
+    var prefix = m[1] || '';
+    var name = m[3] ? clean(m[3]) + ' ' + clean(m[2]) : clean(m[2]);
+    var tag = clean(m[4]);
+    return { prefix: prefix, name: name, tag: tag };
+  }
+  function chamberWord(number, chamber) {
+    var n = clean(number);
+    if (/^H\./i.test(n)) return 'House';
+    if (/^S\./i.test(n)) return 'Senate';
+    if (/senate/i.test(str(chamber))) return 'Senate';
+    if (/house/i.test(str(chamber))) return 'House';
+    return '';
+  }
+  // ── Masthead overview: one scannable sentence, built at draw time (nothing stored) ──
+  // A CRS summary on the bill page document wins (its first sentence); otherwise the bill's
+  // plain-English topic lines are joined into one overview sentence.
+  function stripVoteTail(t) {
+    return clean(t).replace(/[;,]\s*(?:the\s+)?(?:House|Senate)\s+(?:passed|approved|rejected|failed|voted)[^.]*\.?$/i, '')
+      .replace(/[;,]\s*(?:it\s+)?(?:passed|failed)\s+(?:the\s+)?(?:House|Senate)[^.]*\.?$/i, '');
+  }
+  function clauseOf(line) {
+    var t = stripVoteTail(line).replace(/[.]+\s*$/, '');
+    // "Reviews: an environmental ..." → keep the statement after the short label.
+    var lab = /^([A-Z][^:;]{0,28}):\s+(.+)$/.exec(t);
+    if (lab && !/\bSecs?\.?$/.test(lab[1]) && /^[a-z]/.test(lab[2])) t = lab[2];
+    var cut = t.search(/;\s/);
+    if (cut > 24) t = t.slice(0, cut);
+    t = t.replace(/^Would\s+(?:have\s+)?/i, '');
+    return clean(t);
+  }
+  function lowerLead(t) {
+    if (/^[A-Z][a-z]/.test(t) && !/^(U\.S\.|Congress|House|Senate|President|Federal|American|Affordable)/.test(t)) return t.charAt(0).toLowerCase() + t.slice(1);
+    return t;
+  }
+  function joinClauses(cs) {
+    if (cs.length === 1) return cs[0];
+    if (cs.length === 2) return cs[0] + ' and ' + cs[1];
+    return cs.slice(0, -1).join(', ') + ', and ' + cs[cs.length - 1];
+  }
+  var DANGLING = /\b(?:a|an|the|of|to|for|and|or|in|on|by|with|from|at|as|its|their|full|than|that|which|into|over|under|before|after|through)$/i;
+  // Shorten only at a comma or semicolon, and never leave a dangling word; otherwise keep it whole.
+  function shortenClause(t, max) {
+    if (t.length <= max) return t;
+    var best = -1, re = /[,;]\s/g, m;
+    while ((m = re.exec(t))) { if (m.index > 18 && m.index <= max) best = m.index; }
+    if (best > 0) {
+      var c = t.slice(0, best).replace(/[,;]$/, '');
+      if (!DANGLING.test(c)) return c;
+    }
+    return t;
+  }
+  function crsOverview(crs) {
+    var b = clean(crs && crs.b);
+    if (!b) return '';
+    // CRS sometimes opens with the short title ("... Act or the SAVE Act This bill ...").
+    var m = /^.{0,220}?\bAct\s+(This (?:bill|act|resolution|joint resolution)\b.*)$/.exec(b);
+    if (m && !/^This\b/.test(b)) b = m[1];
+    var f = firstSentence(b);
+    f = clean(f);
+    if (f.length > 230) f = shortenClause(f.replace(/\.$/, ''), 226) + '.';
+    return f;
+  }
+  function overviewFromLines(lines_) {
+    var raw = (lines_ || []).map(clean).filter(Boolean);
+    if (!raw.length) return '';
+    var would = raw.filter(function (l) { return /^Would\b/i.test(stripVoteTail(l)); }).length >= Math.ceil(raw.length / 2);
+    var cs = [];
+    raw.forEach(function (l) {
+      var c = clauseOf(l);
+      if (!c) return;
+      if (cs.some(function (x) { return x.toLowerCase() === c.toLowerCase(); })) return;
+      cs.push(c);
+    });
+    if (!cs.length) return '';
+    var LIMIT = 200;
+    function build(list) {
+      var use = list.map(function (c, i) { return i ? lowerLead(c) : c; });
+      var body = joinClauses(use);
+      if (would) body = 'Would ' + lowerLead(body);
+      else body = body.charAt(0).toUpperCase() + body.slice(1);
+      return body;
+    }
+    // Take topic lines in order, shortening each at a comma when needed, and stop before the
+    // overview would run past two lines. Always keep at least the first line.
+    var picked = [];
+    for (var i = 0; i < cs.length && picked.length < 6; i++) {
+      var cand = shortenClause(cs[i], picked.length ? 70 : 120);
+      if (picked.length && build(picked.concat([cand])).length > LIMIT) {
+        var shorter = shortenClause(cs[i], 44);
+        if (shorter !== cand && build(picked.concat([shorter])).length <= LIMIT) cand = shorter;
+        else continue;
+      }
+      picked.push(cand);
+    }
+    var body = build(picked);
+    if (body.length > 240 && picked.length === 1) {
+      var w = body.slice(0, 236), sp = w.lastIndexOf(' ');
+      body = w.slice(0, sp > 40 ? sp : 236).replace(/[,;:]$/, '') + '…';
+      return body;
+    }
+    return body.replace(/[.;,\s]+$/, '') + '.';
+  }
+  function mastheadOverview(p, doc) {
+    var crs = crsOverview(doc && doc.crs);
+    if (crs) return crs;
+    var lines_ = [];
+    if (doc && Array.isArray(doc.m)) doc.m.forEach(function (x) { if (x && clean(x.l)) lines_.push(clean(x.l)); });
+    if (!lines_.length && p && Array.isArray(p.rows)) p.rows.forEach(function (r) { if (r && clean(r.text)) lines_.push(firstSentence(clean(r.text))); });
+    if (!lines_.length && p && clean(p.summary)) lines_.push(clean(p.summary));
+    return overviewFromLines(lines_);
+  }
+  // ── Minimal QR encoder (byte mode, versions 1–10, error correction M) ──────────
+  // Pure JS, no network or library: builds the module matrix for a short URL so the
+  // bill card can print a scannable code in its footer.
+  function qrEncode(text) {
+    var bytes = [];
+    var s = unescape(encodeURIComponent(String(text)));
+    for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i) & 255);
+    // Per version (1..10), EC level M: [ec codewords per block, group1 blocks, group1 data cw, group2 blocks, group2 data cw]
+    var SPEC = [null, [10, 1, 16, 0, 0], [16, 1, 28, 0, 0], [26, 1, 44, 0, 0], [18, 2, 32, 0, 0], [24, 2, 43, 0, 0],
+      [16, 4, 27, 0, 0], [18, 4, 31, 0, 0], [22, 2, 38, 2, 39], [22, 3, 36, 2, 37], [26, 4, 43, 1, 44]];
+    var ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+    var ver = 0, dataCw = 0;
+    for (var v = 1; v <= 10; v++) {
+      var sp = SPEC[v];
+      var dc = sp[1] * sp[2] + sp[3] * sp[4];
+      var need = 4 + (v < 10 ? 8 : 16) + bytes.length * 8;
+      if (need <= dc * 8) { ver = v; dataCw = dc; break; }
+    }
+    if (!ver) return null;
+    var bits = [];
+    function put(val, len) { for (var b = len - 1; b >= 0; b--) bits.push((val >>> b) & 1); }
+    put(4, 4); put(bytes.length, ver < 10 ? 8 : 16);
+    bytes.forEach(function (by) { put(by, 8); });
+    var cap = dataCw * 8;
+    put(0, Math.min(4, cap - bits.length));
+    while (bits.length % 8) bits.push(0);
+    var data = [];
+    for (var k = 0; k < bits.length; k += 8) { var by2 = 0; for (var q = 0; q < 8; q++) by2 = (by2 << 1) | bits[k + q]; data.push(by2); }
+    for (var pad = 0xEC; data.length < dataCw; pad ^= 0xEC ^ 0x11) data.push(pad);
+    // GF(256)
+    var EXP = new Array(512), LOG = new Array(256), x = 1;
+    for (var e = 0; e < 255; e++) { EXP[e] = x; LOG[x] = e; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+    for (var e2 = 255; e2 < 512; e2++) EXP[e2] = EXP[e2 - 255];
+    function mul(a, b) { return (a && b) ? EXP[LOG[a] + LOG[b]] : 0; }
+    var spec = SPEC[ver], ecLen = spec[0];
+    var gen = [1];
+    for (var g = 0; g < ecLen; g++) {
+      var ng = new Array(gen.length + 1).fill(0);
+      for (var gi = 0; gi < gen.length; gi++) { ng[gi] ^= gen[gi]; ng[gi + 1] ^= mul(gen[gi], EXP[g]); }
+      gen = ng;
+    }
+    var blocks = [], ecBlocks = [], pos = 0;
+    for (var grp = 0; grp < 2; grp++) {
+      var nb = grp ? spec[3] : spec[1], len = grp ? spec[4] : spec[2];
+      for (var bi = 0; bi < nb; bi++) {
+        var blk = data.slice(pos, pos + len); pos += len;
+        var rem = blk.concat(new Array(ecLen).fill(0));
+        for (var di = 0; di < blk.length; di++) {
+          var f = rem[di];
+          if (f) for (var gj = 0; gj < gen.length; gj++) rem[di + gj] ^= mul(gen[gj], f);
+        }
+        blocks.push(blk); ecBlocks.push(rem.slice(blk.length));
+      }
+    }
+    var all = [], maxLen = Math.max.apply(null, blocks.map(function (b) { return b.length; }));
+    for (var c = 0; c < maxLen; c++) blocks.forEach(function (b) { if (c < b.length) all.push(b[c]); });
+    for (var c2 = 0; c2 < ecLen; c2++) ecBlocks.forEach(function (b) { all.push(b[c2]); });
+    var size = ver * 4 + 17;
+    var mod = [], fn = [];
+    for (var r = 0; r < size; r++) { mod.push(new Array(size).fill(0)); fn.push(new Array(size).fill(false)); }
+    function setF(xx, yy, dark) { if (xx >= 0 && yy >= 0 && xx < size && yy < size) { mod[yy][xx] = dark ? 1 : 0; fn[yy][xx] = true; } }
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var dist = Math.max(Math.abs(dx), Math.abs(dy));
+        setF(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+      }
+    }
+    for (var t = 0; t < size; t++) { setF(6, t, t % 2 === 0); setF(t, 6, t % 2 === 0); }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    var al = ALIGN[ver], n = al.length;
+    for (var ai = 0; ai < n; ai++) for (var aj = 0; aj < n; aj++) {
+      if ((ai === 0 && aj === 0) || (ai === 0 && aj === n - 1) || (ai === n - 1 && aj === 0)) continue;
+      for (var dy2 = -2; dy2 <= 2; dy2++) for (var dx2 = -2; dx2 <= 2; dx2++) setF(al[aj] + dx2, al[ai] + dy2, Math.max(Math.abs(dx2), Math.abs(dy2)) !== 1);
+    }
+    function format(mask) {
+      var d = (0 << 3) | mask; // EC level M = 00
+      var rem = d;
+      for (var i2 = 0; i2 < 10; i2++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      var fbits = ((d << 10) | rem) ^ 0x5412;
+      function bit(i3) { return ((fbits >>> i3) & 1) === 1; }
+      for (var i4 = 0; i4 <= 5; i4++) setF(8, i4, bit(i4));
+      setF(8, 7, bit(6)); setF(8, 8, bit(7)); setF(7, 8, bit(8));
+      for (var i5 = 9; i5 < 15; i5++) setF(14 - i5, 8, bit(i5));
+      for (var i6 = 0; i6 < 8; i6++) setF(size - 1 - i6, 8, bit(i6));
+      for (var i7 = 8; i7 < 15; i7++) setF(8, size - 15 + i7, bit(i7));
+      setF(8, size - 8, true);
+    }
+    format(0);
+    if (ver >= 7) {
+      var vr = ver;
+      for (var i8 = 0; i8 < 12; i8++) vr = (vr << 1) ^ ((vr >>> 11) * 0x1F25);
+      var vbits = (ver << 12) | vr;
+      for (var i9 = 0; i9 < 18; i9++) {
+        var vb = ((vbits >>> i9) & 1) === 1;
+        var a1 = size - 11 + i9 % 3, b1 = Math.floor(i9 / 3);
+        setF(a1, b1, vb); setF(b1, a1, vb);
+      }
+    }
+    // data placement
+    var idx = 0, totalBits = all.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var jj = 0; jj < 2; jj++) {
+          var xx2 = right - jj;
+          var upward = ((right + 1) & 2) === 0;
+          var yy2 = upward ? size - 1 - vert : vert;
+          if (!fn[yy2][xx2] && idx < totalBits) { mod[yy2][xx2] = (all[idx >>> 3] >>> (7 - (idx & 7))) & 1; idx++; }
+        }
+      }
+    }
+    function maskBit(m, xx, yy) {
+      switch (m) {
+        case 0: return (xx + yy) % 2 === 0;
+        case 1: return yy % 2 === 0;
+        case 2: return xx % 3 === 0;
+        case 3: return (xx + yy) % 3 === 0;
+        case 4: return (Math.floor(xx / 3) + Math.floor(yy / 2)) % 2 === 0;
+        case 5: return (xx * yy) % 2 + (xx * yy) % 3 === 0;
+        case 6: return ((xx * yy) % 2 + (xx * yy) % 3) % 2 === 0;
+        default: return ((xx + yy) % 2 + (xx * yy) % 3) % 2 === 0;
+      }
+    }
+    function applyMask(m) {
+      for (var yy = 0; yy < size; yy++) for (var xx = 0; xx < size; xx++) if (!fn[yy][xx] && maskBit(m, xx, yy)) mod[yy][xx] ^= 1;
+    }
+    function penalty() {
+      var p = 0, yy, xx, run;
+      for (yy = 0; yy < size; yy++) {
+        run = 1;
+        for (xx = 1; xx < size; xx++) { if (mod[yy][xx] === mod[yy][xx - 1]) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; }
+      }
+      for (xx = 0; xx < size; xx++) {
+        run = 1;
+        for (yy = 1; yy < size; yy++) { if (mod[yy][xx] === mod[yy - 1][xx]) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; }
+      }
+      for (yy = 0; yy < size - 1; yy++) for (xx = 0; xx < size - 1; xx++) {
+        var c = mod[yy][xx];
+        if (c === mod[yy][xx + 1] && c === mod[yy + 1][xx] && c === mod[yy + 1][xx + 1]) p += 3;
+      }
+      var pat = [1, 0, 1, 1, 1, 0, 1];
+      function hasPat(get, start) {
+        for (var q2 = 0; q2 < 7; q2++) if (get(start + q2) !== pat[q2]) return false;
+        var before = true, after = true;
+        for (var b2 = 1; b2 <= 4; b2++) { if (start - b2 >= 0 && get(start - b2) !== 0) before = false; if (start + 6 + b2 < size && get(start + 6 + b2) !== 0) after = false; }
+        return before || after;
+      }
+      for (yy = 0; yy < size; yy++) for (xx = 0; xx <= size - 7; xx++) if (hasPat(function (z) { return mod[yy][z]; }, xx)) p += 40;
+      for (xx = 0; xx < size; xx++) for (yy = 0; yy <= size - 7; yy++) if (hasPat(function (z) { return mod[z][xx]; }, yy)) p += 40;
+      var dark = 0;
+      for (yy = 0; yy < size; yy++) for (xx = 0; xx < size; xx++) dark += mod[yy][xx];
+      var pct = dark * 100 / (size * size);
+      p += Math.floor(Math.abs(pct - 50) / 5) * 10;
+      return p;
+    }
+    var best = 0, bestP = Infinity;
+    for (var m = 0; m < 8; m++) {
+      applyMask(m); format(m);
+      var pen = penalty();
+      if (pen < bestP) { bestP = pen; best = m; }
+      applyMask(m);
+    }
+    applyMask(best); format(best);
+    return { size: size, version: ver, modules: mod };
+  }
+
+  var STATE_ABBR = { 'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA', 'Colorado': 'CO', 'Connecticut': 'CT', 'Delaware': 'DE', 'Florida': 'FL', 'Georgia': 'GA', 'Hawaii': 'HI', 'Idaho': 'ID', 'Illinois': 'IL', 'Indiana': 'IN', 'Iowa': 'IA', 'Kansas': 'KS', 'Kentucky': 'KY', 'Louisiana': 'LA', 'Maine': 'ME', 'Maryland': 'MD', 'Massachusetts': 'MA', 'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS', 'Missouri': 'MO', 'Montana': 'MT', 'Nebraska': 'NE', 'Nevada': 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH', 'Oklahoma': 'OK', 'Oregon': 'OR', 'Pennsylvania': 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD', 'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT', 'Vermont': 'VT', 'Virginia': 'VA', 'Washington': 'WA', 'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY', 'District of Columbia': 'DC', 'Puerto Rico': 'PR', 'Guam': 'GU', 'American Samoa': 'AS', 'U.S. Virgin Islands': 'VI', 'Northern Mariana Islands': 'MP' };
+  function rosterPerson(people, id) {
+    if (!people || !id) return null;
+    if (people[id]) return people[id];
+    var al = people.__aliases;
+    if (al && al[id] && people[al[id]]) return people[al[id]];
+    return null;
+  }
+  // "R-WV" from the roster entry (party + state), or '' when the roster does not say.
+  function rosterTag(people, id) {
+    var p = rosterPerson(people, id);
+    if (!p) return '';
+    var party = clean(p.p).toUpperCase(), st = clean(p.s).split('·')[0].trim();
+    var ab = STATE_ABBR[st] || (/^[A-Z]{2}$/.test(st) ? st : '');
+    if (!party || !ab) return '';
+    return party + '-' + ab;
+  }
+  var _people = null;
+  function loadSharePeople() {
+    if (_people) return _people;
+    _people = (typeof fetch === 'function' ? fetch('/db/share-index.json', { credentials: 'same-origin' }) : Promise.reject(new Error('no fetch')))
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.people) return null;
+        var ppl = Object.assign({}, j.people);
+        ppl.__aliases = j.personAliases || {};
+        return ppl;
+      })
+      .catch(function () { _people = null; return null; });
+    return _people;
+  }
+  function leadSponsorLine(p, record, official, doc, number, people) {
+    // Curated payloads carry the sponsor already formatted.
+    if (p && p.sponsors && p.sponsors.sponsor && (p.sponsors.sponsor.line || p.sponsors.sponsor.name)) {
+      var cs = p.sponsors.sponsor;
+      var ch0 = chamberWord(number, '');
+      var nm0 = clean(cs.line || cs.name);
+      var tag0 = clean(cs.party) && clean(cs.state) ? ' (' + clean(cs.party) + '-' + clean(cs.state) + (clean(cs.district) ? '-' + clean(cs.district) : '') + ')' : '';
+      return 'Sponsor · ' + nm0 + (tag0 && nm0.indexOf('(') < 0 ? tag0 : '') + (ch0 ? ' · ' + ch0 : '');
+    }
+    var sp = null;
+    if (record && Array.isArray(record.sp)) sp = record.sp.filter(function (s) { return s && s.r === 'sponsor'; })[0] || null;
+    var pid = doc && doc.sp && Array.isArray(doc.sp.s) && doc.sp.s.length ? str(doc.sp.s[0]) : '';
+    var rp = rosterTag(people, pid);
+    if (sp) {
+      var f = sponsorFromRecordName(sp.n);
+      if (f) {
+        var ch = sp.h === 'S' ? 'Senate' : sp.h === 'H' ? 'House' : chamberWord(number, '');
+        var title = f.prefix ? f.prefix + ' ' : (ch === 'Senate' ? 'Sen. ' : ch === 'House' ? 'Rep. ' : '');
+        var tag = f.tag || (rp ? rp : '');
+        return 'Sponsor · ' + title + f.name + (tag ? ' (' + tag + ')' : '') + (ch ? ' · ' + ch : '');
+      }
+    }
+    var oid = '', oname = '';
+    if (official && Array.isArray(official.sp)) {
+      var o = official.sp.filter(function (s) { return s && s[0] === 's'; })[0];
+      if (o) { oid = str(o[1]); oname = clean(o[2]); }
+    }
+    if (oname || pid) {
+      var ch2 = chamberWord(number, (official && official.o && official.o[0]) || (doc && doc.c));
+      var pre = ch2 === 'Senate' ? 'Sen. ' : ch2 === 'House' ? 'Rep. ' : '';
+      var person = rosterPerson(people, pid || oid);
+      var nm = oname || (person && clean(person.n)) || '';
+      if (nm) {
+        var tag2 = rp || rosterTag(people, oid);
+        return 'Sponsor · ' + pre + nm + (tag2 ? ' (' + tag2 + ')' : '') + (ch2 ? ' · ' + ch2 : '');
+      }
+    }
+    return '';
+  }
+  var _records = null;
+  function loadBillRecords() {
+    if (_records) return _records;
+    _records = (typeof fetch === 'function' ? fetch('/db/bill-record.json', { credentials: 'same-origin' }) : Promise.reject(new Error('no fetch')))
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return (j && j.records) || null; })
+      .catch(function () { _records = null; return null; });
+    return _records;
+  }
+  var _official = null;
+  function loadBillOfficial() {
+    if (_official) return _official;
+    _official = (typeof fetch === 'function' ? fetch('/bill-official.json', { credentials: 'same-origin' }) : Promise.reject(new Error('no fetch')))
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return (j && j.docs) || null; })
+      .catch(function () { _official = null; return null; });
+    return _official;
+  }
+  function recordFor(map, ref, p) {
+    if (!map) return null;
+    var num = clean((ref && ref.number) || (p && p.number));
+    var sit = str(ref && ref.sitting) || str(p && p.congress);
+    if (sit && map[sit + '|' + num]) return map[sit + '|' + num];
+    if (!sit) {
+      var ks = Object.keys(map).filter(function (k) { return k.slice(k.indexOf('|') + 1) === num; });
+      if (ks.length === 1) return map[ks[0]];
+    }
+    return null;
+  }
+  // Attach the masthead facts every bill card draws: status pill, lead sponsor line, glance votes.
+  function attachMasthead(p, ref) {
+    if (!p) return Promise.resolve(p);
+    return Promise.all([loadBillDocs(), loadBillRecords(), loadBillOfficial(), loadSharePeople()]).then(function (r) {
+      var doc = recordFor(r[0], ref, p);
+      var out = Object.assign({}, p);
+      var num = clean(p.number);
+      out.mastOverview = mastheadOverview(p, doc);
+      out.leadSponsor = leadSponsorLine(p, recordFor(r[1], ref, p), recordFor(r[2], ref, p), doc, num, r[3]);
+      var st = p.stands ? standsOf(p.stands) : null;
+      if (!st && doc) st = standsFromDoc(doc, null);
+      if (st) {
+        out.mastStatus = { headline: st.headline, group: st.group };
+        out.mastVotes = st.votes;
+      } else if (p.snapshot && clean(p.statusLabel)) {
+        out.mastStatus = { headline: clean(p.statusLabel), group: str(p.statusGroup) || 'pending' };
+        out.mastVotes = (p.tallies || []).map(function (t) { return { chamber: t.chamber, result: 'Passed', tally: t.tally }; });
+      }
+      var sit = str(p.congress) || str(ref && ref.sitting);
+      var ch = chamberWord(num, doc && doc.c);
+      out.docket = [sit && /^\d+$/.test(sit) ? ordinal(sit) + ' Congress' : '', ch ? 'U.S. ' + ch + ' of ' + (ch === 'House' ? 'Representatives' : '') : '', num].filter(Boolean).join(' · ').replace(' of  ·', ' ·');
+      return out;
+    }, function () { return p; });
+  }
   // Which payload a bill gets: the hand-checked one for its key (a card is only ever drawn from what
   // the ground-truth ledger or the bill's own record says), else the builder above. null = link only.
   function cardKeyOf(ref) { return str(ref && ref.sitting) + '/' + clean(ref && ref.number); }
@@ -2840,6 +3466,9 @@
     return _curated;
   }
   function payloadFor(ref, detail) {
+    return payloadForBase(ref, detail).then(function (p) { return p ? attachMasthead(p, ref) : p; });
+  }
+  function payloadForBase(ref, detail) {
     return loadCurated().then(function (cards) {
       var hit = cards[cardKeyOf(ref)];
       if (!hit && !str(ref && ref.sitting)) {
@@ -3031,7 +3660,9 @@
   }
 
   window.PDXShareRecordImage = {
-    W: W, H: H, MAX_H: MAX_H, LENS_MAX_H: LENS_MAX_H,
+    W: W, H: H, MAX_H: MAX_H, LENS_MAX_H: LENS_MAX_H, BILL_MAX_H: BILL_MAX_H,
+    qrEncode: qrEncode,
+    mastheadOverview: mastheadOverview,
     findLinkedVote: findLinkedVote,
     topicVotes: topicVotes,
     lensesOf: lensesOf,
