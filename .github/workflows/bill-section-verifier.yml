@@ -1,0 +1,53 @@
+name: Bill section verifier
+
+on:
+  pull_request:
+    paths:
+      - "db/bill-docs.json"
+      - "db/bill-record.json"
+      - "db/bill-topic-lines.json"
+      - "db/bill-topic-tags.json"
+      - "bill-official.json"
+      - "bill.html"
+      - "bill-detail.js"
+      - "netlify/lib/bill-section-link.mjs"
+      - "netlify/edge-functions/share-preview.ts"
+      - "scripts/gen-bill-docs.mjs"
+      - "scripts/verify-bill-sections.mjs"
+      - "scripts/test-bill-sections.mjs"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  verify-bill-sections:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run bill-section verifier unit & baseline tests
+        run: node scripts/test-bill-sections.mjs
+
+      - name: Audit full bill catalog (informational summary)
+        run: |
+          node scripts/verify-bill-sections.mjs | tee "$RUNNER_TEMP/bill-sections-audit.txt"
+          {
+            echo "### PolitiDex Bill-Section Verifier"
+            echo '```'
+            cat "$RUNNER_TEMP/bill-sections-audit.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Enforce strict section coverage on PR-changed bills
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin "${{ github.base_ref }}" --depth=1
+          node scripts/verify-bill-sections.mjs --changed "origin/${{ github.base_ref }}"
