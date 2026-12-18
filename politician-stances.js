@@ -1182,6 +1182,15 @@
       { topic:'Health Care', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Has supported expanding health-care access, including a 2021 endorsement of Medicare for All.', source:{label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Melanie_Stansbury'} },
       { topic:'Gun Safety', icon:'🦺', pos:'support', issueKey:'gun_safety', issueStance:'support', text:'Supports a federal assault-weapons ban.', source:{label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Melanie_Stansbury'} },
       { topic:'Climate & Clean Energy', icon:'🌱', pos:'support', issueKey:'climate_action', issueStance:'support', text:'Voted to pass the Inflation Reduction Act of 2022, which funds clean-energy and climate programs.', source:{label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Melanie_Stansbury'} },
+      // ── Bookmark stance cards (Dec 17, 2026): the member's own X post and video; no stansbury.house.gov release on the H.R. 185 veto is posted ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"After President Trump vetoed the Epstein Files Transparency Act II, she posted: “We are putting the Administration on notice: We will vote to override the President’s veto on the Epstein Bill tomorrow.” In the video she said the administration “has engaged not only in an active cover-up of this case” and “we will vote to override that veto.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-12-16.",
+        source:{label:"x.com — social media post with video, 2026-12-16", url:"https://x.com/Rep_Stansbury/status/2133438631662469517"},
+        sources:[
+          { type:"social media post (own X account, @Rep_Stansbury) with video", label:"x.com — social media post with video, 2026-12-16", date:"2026-12-16", link:"https://x.com/Rep_Stansbury/status/2133438631662469517", excerpt:"“We are putting the Administration on notice: We will vote to override the President’s veto on the Epstein Bill tomorrow.” [Video: “we are putting them on notice. We will vote to override that veto and we will do so tomorrow.”]" },
+          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." }
+        ] },
     ],
     didi_okpareke: [ // Didi Okpareke — U.S. House — 2026 Republican Nominee (New Mexico 1st District)
       { topic:'Health-Care Workforce', icon:'💊', pos:'support', issueKey:'healthcare_market', issueStance:'support', text:'A pharmacist who would prioritize recruiting and retaining providers, including malpractice-liability reform to lower the cost of practicing medicine.', evidence:'Founded a compounding pharmacy in 2017 and graduated from the University of New Mexico College of Pharmacy.', source:{label:'Albuquerque Journal', url:'https://www.abqjournal.com/news/rio-rancho-pharmacist-running-for-congress/371792'} },
@@ -2337,6 +2346,8 @@
           { type:'stated', label:'USA Today: Trump says America should move on from the Epstein files, Feb. 3, 2026', date:'2026-02-03', link:'https://www.gannettfeeds.co.uk/usa-today/25827042.trump-says-america-move-epstein-files/', excerpt:'“I think it’s really time for the country to maybe get onto something else… Now that nothing came out about me.”' },
           { type:'stated', label:'CNN, July 28, 2025', date:'2025-07', link:'https://www.cnn.com/2025/07/28/politics/trump-epstein-relationship-scandal-scotland', excerpt:'“Are you still talking about Jeffrey Epstein? This guy’s been talked about for years… That is unbelievable.”' },
           { type:'official', label:'Britannica: did Trump sign a bill to release the Epstein files?', date:'2025-11', link:'https://www.britannica.com/question/Did-Donald-Trump-sign-a-bill-to-release-the-Epstein-files', excerpt:'Signed the Epstein Files Transparency Act; DOJ later released more than 3 million pages with heavy redactions and missed statutory deadlines.' },
+          { type:'official veto message (The White House)', label:'whitehouse.gov — H.R. 185 veto message, 2026-12-16', date:'2026-12-16', link:'https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-185-vetoed/', excerpt:'“I am returning herewith without my approval H.R. 185, the Epstein Files Transparency Act II.” … “this legislation, H.R. 185, is patently UNCONSTITUTIONAL.”' },
+          { type:'video of his remarks after the override (posted by @nicksortor and @EricLDaugh)', label:'x.com — video of his remarks after Congress overrode the H.R. 185 veto, 2026-12-17', date:'2026-12-17', link:'https://x.com/nicksortor/status/2133652001225678935', excerpt:'[Video] “But I have an obligation to protect the Constitution, and it\'s an unconstitutional bill.” “Millions and millions of pages have been put forward.”' }
         ] },
       { topic:'No New Wars', icon:'🏳', pos:'support', issueKey:'no_new_wars', issueStance:'support', claim:'campaign',
         text:'Pledged in November 2024, "I’m not going to start a war. I’m going to stop wars." In June 2026 he said, "I didn’t guarantee no war… I didn’t promise anything."',
@@ -2420,7 +2431,10 @@
       { topic:'Privacy & Surveillance', icon:'🔒', pos:'support', issueKey:'privacy_rights', issueStance:'support',
         text:'A leading Senate opponent of warrantless surveillance and broad federal data collection.',
         detail:'Repeatedly fought to attach a warrant requirement to FISA Section 702 rather than reauthorize it cleanly.',
-        source:{label:'Congress.gov', url:'https://www.congress.gov'} },
+        source:{label:'Congress.gov', url:'https://www.congress.gov'},
+        sources:[
+          { type:"social media post (own X account, @BasedMikeLee) with video", label:"x.com — social media post with video, 2026-12-16", date:"2026-12-16", link:"https://x.com/BasedMikeLee/status/2133396688866103603", excerpt:"“They do bad things in the dead of night. This is evil.” [Video: “When they've got something that's wildly unpopular, like, say, reauthorizing FISA 702, without a warrant requirement to protect the private, stored, incidentally collected communications of American citizens … they do it in the dead of night. … we've got to stop it. … if they pass this thing tonight and it gets to the Senate, I will use every procedural tool at my disposal to stop this thing.”]" },
+        ] },
       { topic:'Spending & Balanced Budget', icon:'💰', pos:'mixed', issueKey:'gov_balance', issueStance:'mixed',
         text:'Champions a balanced-budget amendment and deep spending cuts, routinely voting against bipartisan budget deals.',
         detail:'Often one of a handful of senators opposing omnibus and debt-ceiling packages he says lack real cuts.',
@@ -3076,6 +3090,15 @@
         text:'Opposes U.S. aid to Israel, including funding for offensive and defensive weapons such as the Iron Dome, having earlier objected to "a blank check for Netanyahu and offensive weapons unconditionally."',
         evidence:'His 2024 position affirmed Israel\'s right to self-defense and support for strengthening Iron Dome; by 2026 he argued Israel can buy the system with its own money.',
         source:{label:'khanna.house.gov', url:'https://khanna.house.gov/media/press-releases/statement-khanna-castro-velazquez-doggett-jayapalocasio-cortez-balint-casar'} },
+      // ── Bookmark stance cards (Dec 17, 2026): the member's own X post and floor video; no khanna.house.gov release on the H.R. 185 override is posted ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"Ahead of the override vote on H.R. 185, which he co-wrote with Rep. Massie, he posted: “Overriding Trump's veto and passing @RepThomasMassie and my Epstein 2.0 is about our moral renewal as a nation.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-12-17.",
+        source:{label:"x.com — social media post with video, 2026-12-17", url:"https://x.com/RepRoKhanna/status/2133588816497897700"},
+        sources:[
+          { type:"social media post (own X account, @RepRoKhanna) with video of his House floor remarks", label:"x.com — social media post with video, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepRoKhanna/status/2133588816497897700", excerpt:"“Overriding Trump's veto and passing @RepThomasMassie and my Epstein 2.0 is about our moral renewal as a nation.” [Floor video: “today, when we pass Epstein 2.0 over Trump's veto…”]" },
+          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." }
+        ] },
     ],
     massie: [
       { topic:'Undetectable Firearms Act', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose',
@@ -3246,6 +3269,7 @@
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-07-15", date:"2025-07-15", link:"https://x.com/RepThomasMassie/status/1945237281096229095", excerpt:"\"We all deserve to know what’s in the Epstein files, who’s implicated, and how deep this corruption goes. Americans were promised justice and transparency. We’re introducing a discharge petition to force a vote in the US House of Representatives on releasing the COMPLETE files.\"", weight:"strong" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-11-20", date:"2026-11-20", link:"https://x.com/RepThomasMassie/status/2123770161891049848", excerpt:"\"I’m focused on getting the Epstein Files Transparency Act II across the finish line and giving Members one more opportunity to vote to end the war in Iran.\"", weight:"weak" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepThomasMassie/status/2133627693313016266", excerpt:"\"Watch the debate from today’s 415–5 vote, the most decisive veto override in American history. No billionaire, bureaucrat, or politician is above the law. Until the survivors have every answer and the perpetrators are behind bars, our fight isn’t finished.\"", weight:"strong" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepThomasMassie/status/2133646158732079603", excerpt:"“The Senate just overrode Trump's veto 98 to 1. Epstein Files Transparency Act II is now the law of the land.”", weight:"strong" },
         ] },
       { topic:"End the Federal Reserve", icon:"🏦", pos:"support", issueKey:"end_fed", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|end_fed|gt-089",
@@ -4923,6 +4947,14 @@
         text:'Launched an "ODNI 2.0" restructuring to shrink the Office of the Director of National Intelligence — cutting its workforce and budget — arguing the intelligence bureaucracy had grown bloated and duplicative since its post-9/11 creation.',
         evidence:'Announced the ODNI 2.0 downsizing (2025).',
         source:{label:'dni.gov', url:'https://www.dni.gov'} },
+      // ── Bookmark stance cards (Dec 17, 2026): her own X post ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"After Congress overrode the veto of the Epstein Files Transparency Act II, she posted: “His victims and the American people have a right to know the truth. Congress did the right thing by overriding the President’s veto.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-17.",
+        source:{label:"x.com — social media post, 2026-12-17", url:"https://x.com/TulsiGabbard/status/2133719722730324062"},
+        sources:[
+          { type:"social media post (own X account, @TulsiGabbard)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/TulsiGabbard/status/2133719722730324062", excerpt:"“Epstein was a prolific pedophile and criminal. His victims and the American people have a right to know the truth. Congress did the right thing by overriding the President’s veto.”" }
+        ] },
     ],
     sreyes: [
       { topic:'Big-Tech Antitrust', icon:'🔒', pos:'support', issueKey:'privacy_rights', issueStance:'support',
@@ -9303,6 +9335,15 @@
       // ── Recent action (Batch 18, July 2026, verified) ──
       { topic:'Opposing Limits on Court Injunctions', icon:'⚖️', pos:'oppose', issueKey:'democracy_balance', issueStance:'oppose', text:'As Judiciary ranking member, led Democratic opposition to the No Rogue Rulings Act — the Republican bill to curb federal district judges\' power to issue nationwide injunctions — arguing it would shield unlawful executive actions from meaningful judicial review; the House passed it in April 2025.', evidence:'Opposed H.R. 1526 in the Judiciary Committee and on the floor, April 2025.', source:{label:'House Judiciary Committee (Democrats)', url:'https://democrats-judiciary.house.gov/'} },
       { topic:'Agency Authority After Chevron', icon:'🛡', pos:'oppose', issueKey:'gov_regulation', issueStance:'oppose', text:'Condemned the Supreme Court\'s end of Chevron deference as a "right-wing power grab" aimed at dismantling rules protecting clean air and water, safe food and drugs, fair workplaces and "honest, transparent financial markets," arguing judges should not substitute their own policy preferences for agency expertise.', evidence:'Statement as Oversight Committee Ranking Member on Loper Bright v. Raimondo, June 28, 2024.', source:{label:'oversightdemocrats.house.gov', url:'https://oversightdemocrats.house.gov/news/press-releases/ranking-member-raskins-statement-supreme-court-overruling-chevron-deference'} },
+      // ── Bookmark stance cards (Dec 17, 2026): the member's own X post and floor video; no raskin.house.gov release on the H.R. 185 override is posted ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"After Congress overrode the veto of H.R. 185, he posted: “when we voted to override his veto—as we promptly did today in a vote of 415-5 in the House and 98-1 in the Senate—it became law.” In floor debate he said of the veto: “We will be the end of the conversation today when we override the president's veto of this legislation.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-12-17.",
+        source:{label:"x.com — social media post with video, 2026-12-17", url:"https://x.com/RepRaskin/status/2133754525961879873"},
+        sources:[
+          { type:"social media post (own X account, @RepRaskin) with video of his House floor remarks", label:"x.com — social media post with video, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepRaskin/status/2133754525961879873", excerpt:"“President Trump actually thought he could repeatedly veto our legislation to compel release of the Epstein Files! … when we voted to override his veto—as we promptly did today in a vote of 415-5 in the House and 98-1 in the Senate—it became law.” [Floor video: “That veto is not the end of the conversation. We will be the end of the conversation today when we override the president's veto of this legislation.”]" },
+          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." }
+        ] },
     ],
     neal: [ // Richard Neal — 💵 House Ways & Means Ranking Member (D-MA)
       { topic:'Trade & Tariffs', icon:'📦', pos:'mixed', issueKey:'econ_trade', issueStance:'mixed', text:'The top Democrat on Ways & Means, which holds trade jurisdiction, Neal supports enforceable trade agreements and worker protections but warns broad, across-the-board tariffs act as a tax that raises consumer prices.', evidence:'Ranking Member of the House Ways & Means Committee.', source:{label:'House Ways & Means Committee (Democrats)', url:'https://democrats-waysandmeans.house.gov/'} },
@@ -10486,6 +10527,16 @@
       { topic:'Government Oversight', icon:'🔎', pos:'support', issueKey:'gov_transparency', issueStance:'support', text:'On the Oversight Committee, presses government accountability, transparency, and spending investigations.', source:{label:'mace.house.gov', url:'https://mace.house.gov/media/press-releases'} },
       { topic:'Border Security', icon:'🛂', pos:'support', issueKey:'border_security', issueStance:'support', text:'Backs stronger border enforcement and stopping fentanyl trafficking.', source:{label:'mace.house.gov', url:'https://mace.house.gov/media/press-releases'} },
       { topic:'National Defense', icon:'🛡', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'An Armed Services member, backs a strong military and support for servicemembers.', source:{label:'mace.house.gov', url:'https://mace.house.gov/media/press-releases'} },
+      // ── Bookmark stance cards (Dec 17, 2026): the member's own X post and video, plus her on-camera remarks after the override; no mace.house.gov release on the H.R. 185 override is posted ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"After Congress forced the release of the Epstein files, she posted: “We faced consequences for forcing the release of the files. It’s time to punish the establishment for enforcing the cover-up.” Speaking to cameras after the House override, she said: “If you covered it up, you should be going to prison.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-12-17.",
+        source:{label:"x.com — social media post with video, 2026-12-17", url:"https://x.com/RepNancyMace/status/2133751605128507858"},
+        sources:[
+          { type:"social media post (own X account, @RepNancyMace) with video", label:"x.com — social media post with video, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepNancyMace/status/2133751605128507858", excerpt:"“We faced consequences for forcing the release of the files. It’s time to punish the establishment for enforcing the cover-up.” [Video: “We do not protect rapists. We're not going to protect pedophiles…”]" },
+          { type:"video of her remarks to reporters (posted by @atrupar)", label:"x.com — video of her remarks outside the Capitol after the House override, 2026-12-17", date:"2026-12-17", link:"https://x.com/atrupar/status/2133599545938326009", excerpt:"[Video] “If you raped a kid, you go to prison. You're investigated. You go to prison. People need to go to jail. If you covered it up, you should be going to prison. But what happened today, I was so proud of my colleagues.”" },
+          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." }
+        ] },
     ],
     tommy_tuberville: [ // Tommy Tuberville — 🏈 U.S. Senator (R-AL)
       { topic:'Military & Armed Services', icon:'🎖', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'On Armed Services, Tuberville backs a strong military; he drew national attention holding up hundreds of military promotions in a protest over a Pentagon abortion-travel policy.', evidence:'Member of the Senate Armed Services and Agriculture committees.', source:{label:'tuberville.senate.gov', url:'https://www.tuberville.senate.gov/newsroom/press-releases/'} },
@@ -12322,6 +12373,15 @@
         sources:[
           { type:"official press release", label:"ansari.house.gov — official press release, 2026-11-24", date:"2026-11-24", link:"https://ansari.house.gov/media/press-releases/ansari-calls-on-congressional-leadership-to-close-critical-ai-security-gaps-in-fy2027-defense-bill", excerpt:"\"The rapid pace of AI advancement carries profound implications for American national security and technological leadership — this simply cannot wait.\"" },
         ] },
+      // ── Bookmark stance cards (Dec 17, 2026): her own X post and video; no ansari.house.gov release on the H.R. 185 veto. ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"After President Trump vetoed the second Epstein Files Transparency Act, she posted: “Donald Trump just vetoed the second Epstein Files Transparency Act. Here’s what happens now.” In the video she said the House would return “to make sure to override Donald Trump's veto” and called it a “White House cover-up.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-12-16.",
+        source:{label:"x.com — social media post with video, 2026-12-16", url:"https://x.com/RepYassamin/status/2133434769899765990"},
+        sources:[
+          { type:"social media post (own X account, @RepYassamin) with video", label:"x.com — social media post with video, 2026-12-16", date:"2026-12-16", link:"https://x.com/RepYassamin/status/2133434769899765990", excerpt:"“Donald Trump just vetoed the second Epstein Files Transparency Act. Here’s what happens now.” [Video: “tomorrow Democrats and Republicans are returning to the House to make sure to override Donald Trump's veto. … this White House cover-up continues.”]" },
+          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." }
+        ] },
     ],
     andy_biggs: [ // Andy Biggs — U.S. Representative (AZ-05); zero-stance backfill Batch 3 (Dec 17, 2026), own official page
       { topic:"Domestic Energy Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
@@ -12652,6 +12712,39 @@
         source:{label:"liccardo.house.gov — official press release, read 2026-12-17", url:"https://liccardo.house.gov/media/press-releases/new-bill-will-hold-government-contractors-accountable-throttling-ukraines"},
         sources:[
           { type:"official press release", label:"liccardo.house.gov — official press release, read 2026-12-17", date:"2026-12-17", link:"https://liccardo.house.gov/media/press-releases/new-bill-will-hold-government-contractors-accountable-throttling-ukraines", excerpt:"\"Ukraine’s defense ministry has described Starshield as a pillar of its battlefield communications.\"" },
+        ] },
+    ],
+    // ── Bookmark stance cards (Dec 17, 2026): first stance cards for sitting House members who had none.
+// Each card quotes the member's own X post or video from Dec 16–17, 2026 (no matching .house.gov release is posted),
+// and is marked claim:'campaign' (a stated position, not a vote). Nothing is inferred from party.
+    deborah_ross: [ // Deborah K. Ross — U.S. Representative (NC-02); bookmark stance cards (Dec 17, 2026), own X post and video
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"On her way to vote to override the veto of H.R. 185, she posted: “We just voted Trump’s VETO to fully release the Epstein files. My vote was never in question.” In the video she said: “This veto is wrong, but we're going to put it right.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-12-17.",
+        source:{label:"x.com — social media post with video, 2026-12-17", url:"https://x.com/RepDeborahRoss/status/2133591328894157144"},
+        sources:[
+          { type:"social media post (own X account, @RepDeborahRoss) with video", label:"x.com — social media post with video, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepDeborahRoss/status/2133591328894157144", excerpt:"“We just voted Trump’s VETO to fully release the Epstein files. My vote was never in question. We won't let him protect pedophiles or the powerful over justice and transparency.” [Video: “This veto is wrong, but we're going to put it right.”]" },
+          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." }
+        ] },
+    ],
+    tim_burchett: [ // Tim Burchett — U.S. Representative (TN-02); bookmark stance cards (Dec 17, 2026), own X posts and floor video
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"After President Trump vetoed the Epstein files bill, he posted: “I will vote to overturn the Veto of the Epstein bill,” and said in the video: “I will definitely vote to overturn that as soon as possible.” After the House override he posted: “I voted YES!”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-12-16.",
+        source:{label:"x.com — social media post with video, 2026-12-16", url:"https://x.com/timburchett/status/2133426785186349534"},
+        sources:[
+          { type:"social media post (own X account, @timburchett) with video", label:"x.com — social media post with video, 2026-12-16", date:"2026-12-16", link:"https://x.com/timburchett/status/2133426785186349534", excerpt:"“I will vote to overturn the Veto of the Epstein bill.” [Video: “We got word that the President vetoed the Epstein release files bill. I will definitely vote to overturn that as soon as possible.”]" },
+          { type:"social media post (own X account, @timburchett)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/timburchett/status/2133583351273431206", excerpt:"“I just spoke on the House Floor to overturn the President’s veto on the Epstein Files Transparency Bill. … It is time we let the victims carrying a life sentence know we believe them.”" },
+          { type:"House floor remarks (video posted by @FoxNews)", label:"x.com — Fox News video of his House floor remarks, 2026-12-17", date:"2026-12-17", link:"https://x.com/FoxNews/status/2133605811054137615", excerpt:"[Video] “Somebody's got to believe these people, Mr. Speaker. We can't allow this to go on. … If we do not stop this demonic activity, I believe the Lord will take this country.”" },
+          { type:"social media post (own X account, @timburchett)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/timburchett/status/2133600404403564552", excerpt:"“I voted YES!”" },
+          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." }
+        ] },
+      { topic:"FISA Section 702 Surveillance", icon:"🕵️", pos:"oppose", issueKey:"fisa_surveillance", issueStance:"oppose", claim:'campaign',
+        text:"In his video recap of the evening's House votes, he said: “FISA, Fourth Amendment, going to get after us, get a search warrant, unfortunately it passed.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-12-16.",
+        source:{label:"x.com — social media post with video, 2026-12-16", url:"https://x.com/timburchett/status/2133428427055063087"},
+        sources:[
+          { type:"social media post (own X account, @timburchett) with video", label:"x.com — social media post with video, 2026-12-16", date:"2026-12-16", link:"https://x.com/timburchett/status/2133428427055063087", excerpt:"“Bill recap for the evening.” [Video: “several bills tonight, FISA, Fourth Amendment, going to get after us, get a search warrant, unfortunately it passed…”]" }
         ] },
     ],
     };
