@@ -853,6 +853,32 @@
       font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.66rem;
       letter-spacing: 0.06em; text-transform: uppercase;
     }
+
+    /* ══ STATUS PILL TUCKED INTO THE BANKNOTE FRAME'S TOP BORDER (Dec 17, 2026) ══
+       Like the old design's tab on the card's top rule: the pill straddles the
+       engraved frame's top rail, with an opaque ground so the gold rails are
+       masked cleanly behind it. Shifted right past the top-left filigree corner. */
+    .pdx-bill-doc > .pdx-bill-status {
+      position: relative; z-index: 2;
+      margin: 0 0 -20px 3.6rem;
+      box-sizing: border-box;
+      max-width: 36rem;
+      padding: 0.4rem 0.95rem;
+      background-color: #0b1224;
+      background-image: none;
+      box-shadow: 0 0 0 3px #0b1224;
+    }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-bill-group="enacted"] { background-image: linear-gradient(rgba(74, 222, 128, 0.14), rgba(74, 222, 128, 0.14)); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-bill-group="passed"] { background-image: linear-gradient(rgba(245, 200, 66, 0.12), rgba(245, 200, 66, 0.12)); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-bill-group="failed"] { background-image: linear-gradient(rgba(248, 113, 113, 0.14), rgba(248, 113, 113, 0.14)); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="support"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(74, 222, 128, 0.45); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="oppose"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(248, 113, 113, 0.5); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="neutral"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(127, 147, 179, 0.3); }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.7rem; }
+    @media (max-width: 30rem) {
+      .pdx-bill-doc > .pdx-bill-status { margin: 0 0 -17px 3.1rem; box-sizing: border-box; max-width: 17rem; }
+      .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.55rem; }
+    }
 </style>
   <link rel="stylesheet" href="/pdx-loop.css">
 </head>
