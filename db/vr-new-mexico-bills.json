@@ -1,0 +1,897 @@
+{
+  "_meta": {
+    "jurisdiction": "NM",
+    "stateName": "New Mexico",
+    "legislature": "New Mexico Legislature",
+    "sessions": [
+      "57th Legislature — Second Regular Session (2026)"
+    ],
+    "source": "New Mexico Legislature official bill metadata, bill text, and floor roll call PDFs (nmlegis.gov)",
+    "policy": "Hand-reviewed 2026 New Mexico Legislature bills whose official Title and text point one clear way on a canonical db/issue-keys.json topic. Zero weights, levels, or primary labels; each mapped idea row counts 1 on its topic.",
+    "reviewedAt": "2026-12-18"
+  },
+  "bills": [
+    {
+      "bill": "HB 2",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "General Appropriation Act of 2026",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=2&year=26",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets the state's annual general fund budget for public schools, healthcare, courts, and state agencies for fiscal year 2027."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Authorizes broad state general fund spending increases across state agencies and public programs for fiscal year 2027."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Health Care Affordability Fund Distributions",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=4&year=26",
+      "issues": [
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adjusts revenue distributions into New Mexico's Health Care Affordability Fund to help lower health insurance premiums and out-of-pocket costs."
+        },
+        {
+          "issueKey": "aca_subsidies",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs state Health Care Affordability Fund money to help New Mexico families afford marketplace health insurance coverage."
+        }
+      ]
+    },
+    {
+      "bill": "HB 7",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Apprenticeship Assistance Act Transfers",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=7&year=26",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets annual transfers from the Workforce Development and Apprenticeship Trust Fund to expand public works apprenticeship and worker training programs."
+        }
+      ]
+    },
+    {
+      "bill": "HB 8",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Higher Education Major Projects Fund",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=8&year=26",
+      "issues": [
+        {
+          "issueKey": "edu_college_cost",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a dedicated state fund to pay for major construction and facility projects at public colleges and universities in New Mexico."
+        }
+      ]
+    },
+    {
+      "bill": "HB 9",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Immigrant Safety Act",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=9&year=26",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits New Mexico public bodies from entering into or keeping agreements to detain people for federal civil immigration violations."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Ends state and local government detention contracts used to hold individuals for federal civil immigration enforcement."
+        },
+        {
+          "issueKey": "private_prisons",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars public bodies from contracting with facilities to detain individuals for federal civil immigration cases."
+        }
+      ]
+    },
+    {
+      "bill": "HB 49",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Increase Felon Firearm Penalty",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=49&year=26",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases criminal penalties for a person with a felony conviction who receives, transports, or possesses a firearm or destructive device."
+        },
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises state criminal penalties for convicted felons who unlawfully possess or transport firearms."
+        }
+      ]
+    },
+    {
+      "bill": "HB 61",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Aggravated Battery on Police Officer",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=61&year=26",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases criminal penalties for aggravated battery committed against a peace officer."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises state sentencing penalties for aggravated battery against law enforcement officers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 103",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Cap Residential Property Tax Rates",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=103&year=26",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Allows a cap on residential property tax valuation increases when a home's zoning changes."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits how much residential property tax assessments can rise after a zoning change."
+        }
+      ]
+    },
+    {
+      "bill": "HB 120",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Limiting Student Restraint & Seclusion",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=120&year=26",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits when public schools may use physical restraint or seclusion on students and requires staff training and incident documentation."
+        },
+        {
+          "issueKey": "disability_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects students, including those with behavioral or disability needs, by restricting school restraint and seclusion practices."
+        }
+      ]
+    },
+    {
+      "bill": "HB 124",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "New Americans Division in Workforce Solutions Department",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=124&year=26",
+      "issues": [
+        {
+          "issueKey": "immig_legal",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a permanent New Americans Division in the Workforce Solutions Department to support immigrant workforce integration and study refugee resettlement."
+        }
+      ]
+    },
+    {
+      "bill": "HB 153",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Low-Carbon Construction Material Rebate Act",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=153&year=26",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a state rebate program and fund to encourage the use of lower-carbon construction materials on building projects."
+        },
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides state financial incentives for low-carbon building materials to reduce construction emissions."
+        }
+      ]
+    },
+    {
+      "bill": "HB 154",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Advanced Energy Product Definition",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=154&year=26",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates the definition of advanced energy products eligible for New Mexico personal and corporate income tax credits."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state tax credit eligibility for manufacturers producing advanced energy equipment in New Mexico."
+        }
+      ]
+    },
+    {
+      "bill": "HB 156",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Repeal Special Session Vaccination Laws",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=156&year=26",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals vaccination provisions enacted during the 2025 First Special Session before they take effect in July 2026."
+        }
+      ]
+    },
+    {
+      "bill": "HB 164",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Lobbying Activity Reports",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=164&year=26",
+      "issues": [
+        {
+          "issueKey": "lobbying_revolving_door",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires lobbyists and their employers to report which bills they lobbied on and what positions they took, keeping reports public for at least ten years."
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands public disclosure of legislative lobbying positions and mandates ten-year public recordkeeping."
+        }
+      ]
+    },
+    {
+      "bill": "HB 184",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Investment of Conservation & Legacy Funds",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=184&year=26",
+      "issues": [
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates investment rules and annual distributions from New Mexico's Conservation Legacy Permanent Fund to support ongoing land and wildlife conservation."
+        }
+      ]
+    },
+    {
+      "bill": "HB 200",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "New Homes for New Mexico Program",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=200&year=26",
+      "issues": [
+        {
+          "issueKey": "housing_first_time",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the New Homes for New Mexico Program to provide state-backed loans through the Mortgage Finance Authority to eligible home buyers."
+        },
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Supports new residential housing construction and purchase financing through a state Mortgage Finance Authority program."
+        }
+      ]
+    },
+    {
+      "bill": "HB 213",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Expand Optometry Act",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=213&year=26",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands the scope of practice for licensed optometrists in New Mexico to increase patient access to eye care procedures."
+        }
+      ]
+    },
+    {
+      "bill": "HB 253",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Public Education Changes",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=253&year=26",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates the Public School Finance Act to require distance-learning enrollment reporting and recordkeeping by school districts and charter schools."
+        }
+      ]
+    },
+    {
+      "bill": "HB 270",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Contributions to Apprentice & Training Programs",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=270&year=26",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires contractors on public works construction projects to contribute to approved apprenticeship and worker training programs or the state training fund."
+        },
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens mandatory contractor funding for registered construction apprenticeship and training programs on public works projects."
+        }
+      ]
+    },
+    {
+      "bill": "HB 291",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Tax Changes",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=291&year=26",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Stops tax interest from accruing during approved filing extensions and protects taxpayers on installment plans from losing licenses or permits."
+        }
+      ]
+    },
+    {
+      "bill": "HB 303",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Utility Certificate of Public Convenience",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=303&year=26",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires public utilities to obtain a state certificate of public convenience and necessity before serving New Mexico customers from any utility plant or system."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires state regulatory review of utility plants and systems before they serve New Mexico electric or utility customers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 309",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Valuation of Energy Storage Property",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=309&year=26",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds electric energy storage facilities to New Mexico's special property tax valuation method for utility and energy property."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a uniform state tax valuation method for grid-scale electric power storage facilities."
+        }
+      ]
+    },
+    {
+      "bill": "HJR 1",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Boards of Regents Nominating Committees, Constitutional Amendment",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=JR&legNo=1&year=26",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Proposes a constitutional amendment creating nominating committees to vet appointees to state university Boards of Regents and requiring student regents to be nominated by student government."
+        },
+        {
+          "issueKey": "checks_balances",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits unilateral gubernatorial appointment of university regents by requiring selection from nominating committee lists."
+        }
+      ]
+    },
+    {
+      "bill": "HJR 5",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Legislative Compensation, Constitutional Amendment",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=JR&legNo=5&year=26",
+      "issues": [
+        {
+          "issueKey": "congress_pay",
+          "supportMeaning": "yea_supports",
+          "rationale": "Proposes a constitutional amendment allowing New Mexico state legislators to receive salaries capped at the state's median household income."
+        }
+      ]
+    },
+    {
+      "bill": "HJR 6",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Session Length and Bill Consideration, Constitutional Amendment",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=JR&legNo=6&year=26",
+      "issues": [
+        {
+          "issueKey": "gov_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Proposes a constitutional amendment changing New Mexico's legislative schedule to two equal 45-day regular sessions per two-year cycle."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "State Highway Project Bonds",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=2&year=26",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Grants additional bonding authority to the State Transportation Commission to finance state highway construction and improvement projects."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Commitment Procedure Changes & Definitions",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=3&year=26",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates legal definitions of harm to self and harm to others in New Mexico's mental health commitment and assisted outpatient treatment laws."
+        }
+      ]
+    },
+    {
+      "bill": "SB 17",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Stop Illegal Gun Trade Act",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=17&year=26",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts the Stop Illegal Gun Trade and Extremely Dangerous Weapons Act, requiring firearm dealer security measures and setting a minimum age for firearm dealer employees."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes new state restrictions on firearm dealers and certain weapon categories under the Stop Illegal Gun Trade Act."
+        }
+      ]
+    },
+    {
+      "bill": "SB 18",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Clear Horizons & Emissions Codification",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=18&year=26",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets binding statewide greenhouse gas emissions limits, requires emissions reporting, and expands Environmental Improvement Board rulemaking powers."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state regulatory authority to enforce statewide greenhouse gas emissions caps and reporting rules."
+        }
+      ]
+    },
+    {
+      "bill": "SB 20",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Prior Authorization & Prescription Drugs",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=20&year=26",
+      "issues": [
+        {
+          "issueKey": "prior_auth_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Applies state prior authorization rules to pharmacy benefit managers and bans prior authorization for certain drugs treating serious mental illness."
+        },
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes insurance prior authorization hurdles for prescription medications used to treat serious mental health conditions."
+        }
+      ]
+    },
+    {
+      "bill": "SB 21",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Medicare Supplement Open Enrollment",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=21&year=26",
+      "issues": [
+        {
+          "issueKey": "medicare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires insurers selling Medicare supplement policies in New Mexico to offer annual open enrollment periods for seniors."
+        },
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes it easier for Medicare beneficiaries to switch supplement plans during open enrollment to lower their out-of-pocket costs."
+        }
+      ]
+    },
+    {
+      "bill": "SB 23",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Exceptions to Student Use of Phones",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=23&year=26",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates statewide rules and exceptions for school district and charter school policies governing student wireless communication devices in class."
+        }
+      ]
+    },
+    {
+      "bill": "SB 30",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Reporting of Induced Abortions",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=30&year=26",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals New Mexico's 1977 state requirement that induced abortions be reported under vital statistics law."
+        },
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes mandatory state vital-statistics reporting of induced abortions to protect patient privacy."
+        }
+      ]
+    },
+    {
+      "bill": "SB 40",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Driver Privacy and Safety Act",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=40&year=26",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits how automated license plate reader data can be shared and requires public reporting and enforcement safeguards."
+        }
+      ]
+    },
+    {
+      "bill": "SB 50",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Law Enforcement Training Requirements",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=50&year=26",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Removes certain state-mandated in-service training requirements for law enforcement officers and public safety telecommunicators."
+        },
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reduces state in-service training mandates on local law enforcement officers and emergency dispatchers."
+        }
+      ]
+    },
+    {
+      "bill": "SB 55",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Solar Market Income Tax Credit",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=55&year=26",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases the state income tax credit available to New Mexico taxpayers installing solar energy systems."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands personal income tax credits for households and businesses investing in solar energy."
+        }
+      ]
+    },
+    {
+      "bill": "SB 58",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Extend Property Tax Exemption Period",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=58&year=26",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Extends the property tax exemption period for redevelopment projects located in metropolitan redevelopment areas."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends property tax exemptions to encourage private redevelopment investment in designated metropolitan areas."
+        }
+      ]
+    },
+    {
+      "bill": "SB 96",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Regulated Child Care Zoning Requirements",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=96&year=26",
+      "issues": [
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires local zoning laws to treat registered and licensed home-based child care providers as residential uses, making it easier to open child care homes."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes local commercial zoning barriers for licensed family and group child care homes."
+        }
+      ]
+    },
+    {
+      "bill": "SB 100",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Burglary Definition of Dwelling",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=100&year=26",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Clarifies and defines dwelling in New Mexico's burglary and aggravated burglary criminal statutes."
+        }
+      ]
+    },
+    {
+      "bill": "SB 111",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Motor Vehicle Code Personal Information",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=111&year=26",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates the definition of protected personal information in the New Mexico Motor Vehicle Code to strengthen driver data privacy."
+        }
+      ]
+    },
+    {
+      "bill": "SB 151",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Corporate Income Tax Changes",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=151&year=26",
+      "issues": [
+        {
+          "issueKey": "corporate_tax_rate",
+          "supportMeaning": "yea_supports",
+          "rationale": "Decouples New Mexico's corporate income tax from federal bonus depreciation and interest deductions while conforming to federal controlled foreign corporation income inclusion, broadening the state corporate tax base."
+        }
+      ]
+    },
+    {
+      "bill": "SB 152",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Low-Income Telecommunications Assistance Program",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=152&year=26",
+      "issues": [
+        {
+          "issueKey": "broadband",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a low-income telecommunications assistance program and restructures New Mexico's rural broadband funding program."
+        }
+      ]
+    },
+    {
+      "bill": "SB 193",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Acequia & Ditch Infrastructure Fund Transfer",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=193&year=26",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases the annual transfer from the state Irrigation Works Construction Fund to support traditional acequia and community ditch water infrastructure."
+        },
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs more annual state water infrastructure funding to rural New Mexico acequias and agricultural irrigation ditches."
+        }
+      ]
+    },
+    {
+      "bill": "SB 235",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Microgrid Oversight Act",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=235&year=26",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs state utility regulators to set a renewable portfolio standard and annual reporting rules for microgrids."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates state regulatory oversight and cost-shifting protections for microgrids operating alongside public utilities."
+        }
+      ]
+    },
+    {
+      "bill": "SB 241",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Child Care Assistance Program Act",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=241&year=26",
+      "issues": [
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Codifies New Mexico's Child Care Assistance Program in law, setting family eligibility rules and state payments to participating child care providers."
+        },
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes permanent state financial assistance to help New Mexico working families pay for child care."
+        }
+      ]
+    },
+    {
+      "bill": "SB 261",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Firearms at Polling Places",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=261&year=26",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes certain exemptions from the state crime of unlawfully possessing a firearm at a polling place."
+        },
+        {
+          "issueKey": "election_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens restrictions against bringing firearms into polling places during elections."
+        }
+      ]
+    },
+    {
+      "bill": "SB 264",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Election Code & Polling Place Interference",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=264&year=26",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits interfering with a person's right to vote and bars ordering troops to polling places except to repel armed enemies."
+        },
+        {
+          "issueKey": "election_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes criminal penalties, remedies, and emergency election procedures to protect polling places from interference."
+        }
+      ]
+    },
+    {
+      "bill": "SB 273",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "Local Government Detention Revenue Hold-Harmless Appropriations",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=B&legNo=273&year=26",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates state funds to six New Mexico towns and counties to offset lost local revenue after the state ended private civil immigration detention contracts."
+        }
+      ]
+    },
+    {
+      "bill": "SJR 1",
+      "year": 2026,
+      "session": "26 Regular",
+      "title": "School Election Timing, Constitutional Amendment",
+      "sourceUrl": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legType=JR&legNo=1&year=26",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Proposes a constitutional amendment removing the requirement that school board elections be held separately from partisan general elections."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "HB 3",
+      "why": "Combined into HAFC/HB 2 & 3 on the same House roll call (RCS# 44); refused to avoid double-counting HB 2."
+    },
+    {
+      "bill": "HB 165",
+      "why": "Narrow technical clarification on local industrial revenue bond special assessment leases with no canonical topic."
+    },
+    {
+      "bill": "HB 166",
+      "why": "Narrow local preemption rule on commercial battery-charged alarm fences with no canonical topic."
+    },
+    {
+      "bill": "HB 247",
+      "why": "Omnibus capital outlay project changes and technical reversions across local projects with no single policy direction."
+    },
+    {
+      "bill": "HB 287",
+      "why": "Internal legislative housekeeping expanding membership and year-round staff of an interim committee."
+    },
+    {
+      "bill": "HB 332",
+      "why": "Omnibus capital outlay reauthorizations and expenditure period extensions across local projects."
+    },
+    {
+      "bill": "SB 38",
+      "why": "Removes delayed repeal on state pet food registration fees; no canonical topic fits."
+    },
+    {
+      "bill": "SB 48",
+      "why": "Single-venue bonding authorization for the State Fairgrounds District with no broad canonical topic."
+    },
+    {
+      "bill": "SB 73",
+      "why": "Narrow driver's education curriculum addition for vulnerable road users with no canonical topic."
+    },
+    {
+      "bill": "SB 240",
+      "why": "Omnibus capital outlay projects and severance tax bond package spanning hundreds of unrelated local items."
+    },
+    {
+      "bill": "SB 246",
+      "why": "Narrow occupational licensing update for massage therapy establishments with no canonical topic."
+    }
+  ]
+}

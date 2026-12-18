@@ -30417,8 +30417,8 @@
      "d": "s"
     }
    ],
-   "st": "passed_house",
-   "sl": "Passed the House — not law",
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
    "o": {
     "c": "house",
     "d": "2026-12-09"
@@ -30441,6 +30441,11 @@
      "d": "2026-12-11",
      "a": "Passed the House",
      "x": "On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355)."
+    },
+    {
+     "d": "2026-12-18",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11270"

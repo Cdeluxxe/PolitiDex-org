@@ -68850,6 +68850,30 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+
+// ── Sitting state legislators, New Mexico House of Representatives — missing roster shells (Dec 2026)
+// 3 sitting New Mexico House members from https://www.nmlegis.gov/Members/Legislator_List?T=R
+// (57th Legislature, 2nd Regular Session). Brings New Mexico coverage to 111 of 111 sitting
+// legislators (42 Senate + 69 House; House District 64 is officially vacant). Departed 2026
+// House members (Joanne J. Ferrary, Susan K. Herrera, Andrea Reeb) are isolated in NM_DEPARTED.
+ "lori_martinez_nm": {
+  "name": "Lori Martinez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "yolanda_jaramillo_nm": {
+  "name": "Yolanda Jaramillo", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "zamora_nm": {
+  "name": "Martin R. Zamora", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 63", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
 });
 /* Sitting officeholders who are 2026 nominees for a different office (Oct 2026)
    Each key is the person's existing roster id; the row above it is untouched.
