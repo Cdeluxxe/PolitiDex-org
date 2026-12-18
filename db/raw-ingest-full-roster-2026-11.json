@@ -3,12 +3,12 @@
  "source": "db/share-index.json people",
  "summary": {
   "site_roster": 8967,
-  "already_rotating": 986,
-  "added_tier3": 7981,
+  "already_rotating": 988,
+  "added_tier3": 7979,
   "added_board_holders": 0,
   "board_holders_skipped": 0,
-  "with_board": 2014,
-  "with_stances": 244
+  "with_board": 2013,
+  "with_stances": 242
  },
  "politicians": [
   {"politician_id":"a_dane_anderson","name":"A. Dane Anderson","tier":3,"has_board":false,"has_stances":true},
@@ -4551,7 +4551,6 @@
   {"politician_id":"liz_oates","name":"Liz Oates","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"liz_vazquez","name":"Liz Vazquez","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"lizzie_fletcher","name":"Lizzie Fletcher","tier":3,"has_board":true,"has_stances":true},
-  {"politician_id":"lloyd_smucker","name":"Lloyd Smucker","tier":3,"has_board":true,"has_stances":true},
   {"politician_id":"locke_va","name":"Mamie E. Locke","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"locke_wy","name":"Tony Locke","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"lockman_de","name":"Tizzy Lockman","tier":3,"has_board":false,"has_stances":false},
@@ -7151,7 +7150,6 @@
   {"politician_id":"susan_counsil","name":"Susan Counsil","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"susan_culp","name":"Susan Culp","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"susan_hall","name":"Susan Hall","tier":3,"has_board":false,"has_stances":false},
-  {"politician_id":"susan_lee","name":"Susan Lee","tier":3,"has_board":false,"has_stances":true},
   {"politician_id":"susan_longchamps","name":"Susan G. Longchamps","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"susan_pulsipher","name":"Susan Pulsipher","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"susan_rubio_ca","name":"Susan Rubio","tier":3,"has_board":false,"has_stances":false},

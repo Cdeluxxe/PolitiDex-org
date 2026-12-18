@@ -18778,6 +18778,19 @@
     // PD-339 rep stance batch: scripts/pd339-bills.json, migration 20270101001039.
     'H.R. 2290|119|health_mental':
       "Would let states keep covering community mobile crisis teams in Medicaid; the House agreed to it 358-6.",
+    // Drug & Vaccine Liability (119th Congress): scripts/pharma-liability-bills.json, migration 20270101001051.
+    'H.R. 4388|119|pharma_liability':
+      "Would repeal the PREP Act liability shield for pandemic products.",
+    'S. 3853|119|pharma_liability':
+      "Would let people sue vaccine makers in court and end PREP Act immunity for COVID-19 vaccines.",
+    'H.R. 4668|119|pharma_liability':
+      "Would let people sue vaccine makers in court and end PREP Act immunity for COVID-19 vaccines.",
+    'H.R. 1432|119|pharma_liability':
+      "Would bar any federal law, including the PREP Act, from shielding COVID-19 vaccine makers from lawsuits.",
+    'H.R. 9672|119|pharma_liability':
+      "Would raise vaccine injury payout caps while keeping PREP Act lawsuit protections in place.",
+    'H.R. 8840|119|pharma_liability':
+      "Would cap damages in health care lawsuits and shield prescribers of FDA-approved products from suits.",
     'H.R. 2290|119|prior_auth_reform':
       "Would set electronic prior authorization and reporting rules for Medicare Advantage plans; the House agreed to it 358-6.",
     'H.R. 11373|119|retirement_savings':

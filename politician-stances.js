@@ -892,7 +892,17 @@
       { topic:'Water & Long-Term Planning', icon:'🚰', pos:'support', issueKey:'water', issueStance:'support', text:'Lists water alongside budget and growth as the issues facing Davis County and calls for planning ahead so the county’s resources keep pace with its expansion.', source:{label:'Standard-Examiner', url:'https://www.standard.net/news/2026/may/28/south-davis-kendalyn-harris-wants-to-bring-collaboration-to-county-commission/'} },
       { topic:'Regional Collaboration & Representation', icon:'🏛', pos:'support', issueKey:'gov_services', issueStance:'support', text:'Pitches collaboration as her core approach — citing more than a decade in municipal government and work with regional boards — and argues the south end of the county has gone unrepresented on the commission for over eight years.', source:{label:'Davis Journal', url:'https://www.davisjournal.com/2025/11/26/555965/from-city-hall-to-county-seat-harris-begins-next-chapter'} },
     ],
-    susan_lee: [ // Susan Lee — 🏛 Davis County Commission, Seat B · 2026 Republican Nominee
+    susan_lee: [
+      // ── Drug & Vaccine Liability (Dec 18, 2026): official Senate bill cosponsorship ──
+      { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"support", issueKey:"pharma_liability", issueStance:"support", claim:'campaign',
+        text:"Original cosponsor of the End the Vaccine Carveout Act (S. 3853) to repeal the 1986 VICP civil-lawsuit bar against vaccine manufacturers and remove COVID-19 vaccines from PREP Act covered-countermeasure immunity.",
+        evidence:"Joined Sen. Rand Paul as original cosponsor of S. 3853 on Feb 11, 2026 (referred to Senate HELP; no floor vote yet).",
+        detail:"Official bill cosponsorship, not a floor vote — congress.gov — S. 3853, 2026-02-11.",
+        source:{label:"congress.gov — S. 3853 (119th), 2026-02-11", url:"https://www.congress.gov/bill/119th-congress/senate-bill/3853"},
+        sources:[
+          { type:"congress.gov", label:"S. 3853 (119th) — End the Vaccine Carveout Act", date:"2026-02-11", link:"https://www.congress.gov/bill/119th-congress/senate-bill/3853", excerpt:"Original cosponsor of S. 3853, to amend the Public Health Service Act to end the liability shield for vaccine manufacturers and exclude COVID-19 vaccines from PREP Act immunity." },
+          { type:"official press release", label:"paul.senate.gov — official press release, 2026-02-17", date:"2026-02-17", link:"https://www.paul.senate.gov/dr-rand-paul-introduces-the-end-the-vaccine-carveout-act/" }
+        ] }, // Susan Lee — 🏛 Davis County Commission, Seat B · 2026 Republican Nominee
       { topic:'Property Taxes & Fixed-Income Seniors', icon:'🏡', pos:'support', issueKey:'property_tax', issueStance:'support', text:'Entered the race over a proposed county property-tax increase she called a red flag and opposed the 14.9% increase the commission ultimately passed, arguing officials should look for cuts before raising taxes and stressing the burden on seniors on fixed incomes: “Government needs to make hard choices, too, sometimes, and they’re not.”', evidence:'Says she attended town halls and commission meetings and met with the county controller before deciding to run; cites her parents, who turned 90, as the fixed-income residents she has in mind.', source:{label:'Standard-Examiner', url:'https://www.standard.net/news/2026/jun/02/susan-lee-emphasizes-fiscal-responsibility-in-davis-county-commission-race/'} },
       { topic:'Cut Waste Before Raising Taxes', icon:'🧹', pos:'support', issueKey:'gov_waste', issueStance:'support', text:'Proposes a “service-level solvency test” to identify duplicated services and unneeded positions after finding that nearly 70% of county spending goes to employees, and points to a county animal-care facility three times the size of its predecessor and a plan for two dispatch centers she would consolidate into one.', source:{label:'Standard-Examiner', url:'https://www.standard.net/news/2026/jun/02/susan-lee-emphasizes-fiscal-responsibility-in-davis-county-commission-race/'} },
       { topic:'Bring Back Fiscal Responsibility', icon:'💰', pos:'support', issueKey:'lower_taxes', issueStance:'support', text:'Says county “spending has been out of control” and pledges to “bring back fiscal responsibility,” hoping to find room for a possible tax cut while maintaining quality county services.', source:{label:'Standard-Examiner', url:'https://www.standard.net/news/2026/jun/02/susan-lee-emphasizes-fiscal-responsibility-in-davis-county-commission-race/'} },
@@ -2916,7 +2926,17 @@
         text:'Calls conditioning U.S. military aid to Israel "a dangerous betrayal" and says the U.S. "must be unwavering in our resolve to stand with Israel"; joined the resolution condemning any restriction on supplying American ammunition and weapons.',
         source:{label:'grassley.senate.gov', url:'https://www.grassley.senate.gov/news/news-releases/grassley-graham-condemn-bidens-threat-to-withhold-military-aid-from-israel'} },
     ],
-    rand_paul: [ // Rand Paul — 🏛 Senate Homeland Security Chair (R-KY)
+    rand_paul: [
+      // ── Drug & Vaccine Liability (Dec 18, 2026): official Senate press release ──
+      { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"support", issueKey:"pharma_liability", issueStance:"support", claim:'campaign',
+        text:"Introduced the End the Vaccine Carveout Act (S. 3853) to end the 1986 VICP lawsuit bar and COVID-19 vaccine PREP Act shield: “If a drug hurts someone, you can sue the company in court... But when it comes to vaccines, and in many cases the COVID vaccine, the rules are rigged... That’s cronyism.”",
+        evidence:"Introduced S. 3853 on Feb 11, 2026 with Sen. Mike Lee (referred to Senate HELP; no floor vote yet).",
+        detail:"Campaign claim, not a vote — paul.senate.gov — official press release, 2026-02-17.",
+        source:{label:"paul.senate.gov — official press release, 2026-02-17", url:"https://www.paul.senate.gov/dr-rand-paul-introduces-the-end-the-vaccine-carveout-act/"},
+        sources:[
+          { type:"official press release", label:"paul.senate.gov — official press release, 2026-02-17", date:"2026-02-17", link:"https://www.paul.senate.gov/dr-rand-paul-introduces-the-end-the-vaccine-carveout-act/", excerpt:"\"If a drug hurts someone, you can sue the company in court. You can hold them responsible through the normal legal process. But when it comes to vaccines, and in many cases the COVID vaccine, the rules are rigged: you’re funneled into a federal no-fault program that limits damages, restricts your options, and — in many cases — leaves people without real justice. That’s cronyism,\"" },
+          { type:"congress.gov", label:"S. 3853 (119th) — End the Vaccine Carveout Act", date:"2026-02-11", link:"https://www.congress.gov/bill/119th-congress/senate-bill/3853" }
+        ] }, // Rand Paul — 🏛 Senate Homeland Security Chair (R-KY)
       { topic:'Government Waste', icon:'✂️', pos:'support', issueKey:'gov_waste', issueStance:'support', text:'As chairman of Homeland Security and Governmental Affairs, publishes an annual "Festivus" report of what he calls wasteful federal spending and presses to cut budgets.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
       { topic:'Cutting Spending', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'As chairman of Homeland Security and Governmental Affairs, publishes an annual "Festivus" report of what he calls wasteful federal spending and presses to cut budgets.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
       { topic:'Tariffs & Trade Authority', icon:'⚖️', pos:'oppose', issueKey:'tariffs_authority', issueStance:'oppose', text:'Opposed the 2025 tariffs, calling them a tax on American families, and forced Senate votes aimed at reclaiming tariff-setting authority for Congress.', source:{label:'Congress.gov', url:'https://www.congress.gov'} },
@@ -3138,6 +3158,16 @@
         ] },
     ],
     massie: [
+      // ── Drug & Vaccine Liability (Dec 18, 2026): official House press release ──
+      { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"support", issueKey:"pharma_liability", issueStance:"support", claim:'campaign',
+        text:"Introduced the PREP Repeal Act (H.R. 4388) to repeal federal PREP Act liability immunity for pandemic products: “The PREP Act is medical malpractice martial law... Americans deserve the right to seek justice when injured by government-mandated products. The PREP Repeal Act will restore that right.”",
+        evidence:"Introduced H.R. 4388 on July 15, 2025 (referred to House Energy and Commerce; no floor vote yet) and cosponsored H.R. 1432 (LIABLE Act).",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2025-07-15.",
+        source:{label:"massie.house.gov — official press release, 2025-07-15", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395737"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2025-07-15", date:"2025-07-15", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395737", excerpt:"\"The PREP Act is medical malpractice martial law,\" said Rep. Massie. \"The 2005 PREP Act prevents people from holding corporations accountable for the pain and suffering they cause during Presidentially declared emergencies. Americans deserve the right to seek justice when injured by government-mandated products. The PREP Repeal Act will restore that right.\"" },
+          { type:"congress.gov", label:"H.R. 4388 (119th) — PREP Repeal Act", date:"2025-07-15", link:"https://www.congress.gov/bill/119th-congress/house-bill/4388" }
+        ] },
       { topic:'Undetectable Firearms Act', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose',
         text:'Recalls that "in 2013, I was the only one on the floor of the House to object to reauthorizing the Undetectable Firearms Act," and says of blocking its renewal, "now, I think we have the momentum to stop it."',
         source:{label:'ogles.house.gov, Feb. 1, 2024', url:'https://ogles.house.gov/media/press-releases/rep-ogles-leads-republicans-defend-gun-rights'} },
@@ -9441,7 +9471,17 @@
       { topic:'Families & Child Care', icon:'👨‍👩‍👧', pos:'support', issueKey:'family_support', issueStance:'support', text:'Champions child-care access and pro-family tax policy, framing affordability for working parents as an economic priority.', source:{label:'britt.senate.gov', url:'https://www.britt.senate.gov/news/'} },
       { topic:'Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'A consistent supporter of Israel and its U.S. security aid and of a strong national defense.', source:{label:'britt.senate.gov', url:'https://www.britt.senate.gov/news/'} },
     ],
-    banks: [ // Jim Banks — 🦅 U.S. Senator (R-IN)
+    banks: [
+      // ── Drug & Vaccine Liability (Dec 18, 2026): official Senate press release ──
+      { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"oppose", issueKey:"pharma_liability", issueStance:"oppose", claim:'campaign',
+        text:"Introduced the Vaccine Injury Protection Act (S. 5905) with Sen. Tim Kaine to modernize the VICP and expand COVID-19 vaccine compensation while maintaining vaccine manufacturer liability protections: “People who have been seriously injured by a COVID vaccine should have a fair chance to make their case... Our bipartisan bill reforms this kangaroo court into a real remedy for the vaccine injured.”",
+        evidence:"Introduced S. 5905 on Dec 10, 2026 (referred to Senate Finance); release states the bill modernizes compensation while maintaining liability protections to facilitate vaccine supply.",
+        detail:"Campaign claim, not a vote — banks.senate.gov — official press release, 2026-12-10.",
+        source:{label:"banks.senate.gov — official press release, 2026-12-10", url:"https://www.banks.senate.gov/news/press-releases/senator-banks-introduces-bill-to-reform-vaccine-compensation/"},
+        sources:[
+          { type:"official press release", label:"banks.senate.gov — official press release, 2026-12-10", date:"2026-12-10", link:"https://www.banks.senate.gov/news/press-releases/senator-banks-introduces-bill-to-reform-vaccine-compensation/", excerpt:"Introduced the Vaccine Injury Protection Act to modernize the VICP and create a VICP route for COVID-19 vaccine injuries while maintaining liability protections to facilitate the supply of life-saving vaccines." },
+          { type:"congress.gov", label:"S. 5905 (119th) — Vaccine Injury Protection Act", date:"2026-12-10", link:"https://www.congress.gov/bill/119th-congress/senate-bill/5905" }
+        ] }, // Jim Banks — 🦅 U.S. Senator (R-IN)
       { topic:'China & Trade', icon:'🐉', pos:'support', issueKey:'tariffs_china', issueStance:'support', text:'A leading China hawk, Banks backs tariffs, investment limits, and decoupling from Beijing in critical sectors, framing economic pressure as national security.', source:{label:'banks.senate.gov', url:'https://www.banks.senate.gov/news/press-releases'} },
       { topic:'Defense & Israel', icon:'🛡', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'A Navy veteran, Banks supports higher defense spending and robust aid to Israel, and a hard line on Iran.', source:{label:'banks.senate.gov', url:'https://www.banks.senate.gov/news/press-releases'} },
       { topic:'Reshoring & Manufacturing', icon:'🏭', pos:'support', issueKey:'tariffs_growth', issueStance:'support', text:'Ties trade and tariff policy to rebuilding Indiana manufacturing and industrial jobs, favoring domestic production over cheaper imports.', source:{label:'banks.senate.gov', url:'https://www.banks.senate.gov/news/press-releases'} },
@@ -9569,7 +9609,17 @@
       { topic:'Cutting Spending', icon:'📉', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'Backs spending cuts and fiscal restraint, framing the debt as a threat to national strength.', source:{label:'sheehy.senate.gov', url:'https://www.sheehy.senate.gov/press-releases/'} },
       { topic:'The National Debt', icon:'📉', pos:'support', issueKey:'national_debt', issueStance:'support', text:'Backs spending cuts and fiscal restraint, framing the debt as a threat to national strength.', source:{label:'sheehy.senate.gov', url:'https://www.sheehy.senate.gov/press-releases/'} },
     ],
-    chip_roy: [ // Chip Roy — 🐍 U.S. Representative (R-TX)
+    chip_roy: [
+      // ── Drug & Vaccine Liability (Dec 18, 2026): official House press release ──
+      { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"support", issueKey:"pharma_liability", issueStance:"support", claim:'campaign',
+        text:"Reintroduced the LIABLE Act (H.R. 1432) to strip federal lawsuit immunity from COVID-19 vaccine manufacturers: “The COVID-19 vaccine is the most liability-protected vaccine on the market right now. To date, only 50 injury cases have been opened and paid out, despite hundreds of millions of doses administered.”",
+        evidence:"Introduced H.R. 1432 on Feb 18, 2025 with 11 cosponsors (referred to House Judiciary; no floor vote yet).",
+        detail:"Campaign claim, not a vote — roy.house.gov — official press release, 2025-02-19.",
+        source:{label:"roy.house.gov — official press release, 2025-02-19", url:"https://roy.house.gov/media/press-releases/rep-roy-re-introduces-legislation-remove-federal-liability-protections-covid"},
+        sources:[
+          { type:"official press release", label:"roy.house.gov — official press release, 2025-02-19", date:"2025-02-19", link:"https://roy.house.gov/media/press-releases/rep-roy-re-introduces-legislation-remove-federal-liability-protections-covid", excerpt:"\"The COVID-19 vaccine is the most liability-protected vaccine on the market right now. To date, only 50 injury cases have been opened and paid out, despite hundreds of millions of doses administered.\"" },
+          { type:"congress.gov", label:"H.R. 1432 (119th) — LIABLE Act", date:"2025-02-18", link:"https://www.congress.gov/bill/119th-congress/house-bill/1432" }
+        ] }, // Chip Roy — 🐍 U.S. Representative (R-TX)
       { topic:'Mail-In Ballots', icon:'📮', pos:'oppose', issueKey:'voting_access', issueStance:'oppose', text:'Signed a joint statement saying he and his colleagues were outraged at "significant abuses in our election system resulting from the reckless adoption of mail-in ballots" and at "the lack of safeguards maintained to guarantee that only legitimate votes are cast and counted."', evidence:'Joint statement, January 3, 2021.', source:{label:'roy.house.gov', url:'https://roy.house.gov/media/press-releases/roy-and-colleagues-joint-statement-effort-overturn-election-results'} },
       { topic:'Voter Eligibility & Proof of Citizenship', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'Says the aim is "to ensure only U.S. citizens vote in federal elections," backing documentary proof of citizenship before a state registers someone for a federal election and removal of noncitizens from existing rolls.', evidence:'Statement, April 2025.', source:{label:'roy.house.gov', url:'https://roy.house.gov/media/press-releases/rep-roy-issues-statement-passage-save-act-0'} },
       { topic:'Cutting Spending', icon:'📉', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'A House Freedom Caucus fiscal hardliner who demands deeper spending cuts and process reforms as the price of any funding deal he will back, and rejects packages he considers insufficiently austere.', source:{label:'roy.house.gov', url:'https://roy.house.gov/media/press-releases'} },
@@ -12560,7 +12610,17 @@
           { type:"official press release", label:"hamadeh.house.gov — official statement, 2026-05-14", date:"2026-05-14", link:"https://hamadeh.house.gov/news/documentsingle.aspx?DocumentID=875", excerpt:"\"When I speak on the House floor or in the media about border security, my message is strong and consistent: Arizona’s border security is national security.\"" },
         ] },
     ],
-    paul_gosar: [ // Paul A. Gosar — U.S. Representative (AZ-09); zero-stance backfill Batch 3 (Dec 17, 2026), own official page
+    paul_gosar: [
+      // ── Drug & Vaccine Liability (Dec 18, 2026): official House press release ──
+      { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"support", issueKey:"pharma_liability", issueStance:"support", claim:'campaign',
+        text:"Introduced the End the Vaccine Carveout Act (H.R. 4668) and co-led the PREP Repeal Act (H.R. 4388): “Current immunity provisions unfairly shielding Big Pharma from the harms caused by their products prevents those injured by vaccines to pursue a civil lawsuit in state or federal court... Accountability does not weaken science, it strengthens it.”",
+        evidence:"Introduced H.R. 4668 on July 23, 2025 (30 cosponsors) and original cosponsor of H.R. 4388 (PREP Repeal Act); no floor vote yet.",
+        detail:"Campaign claim, not a vote — gosar.house.gov — official press release, 2025-07-24.",
+        source:{label:"gosar.house.gov — official press release, 2025-07-24", url:"https://gosar.house.gov/news/documentsingle.aspx?DocumentID=9001"},
+        sources:[
+          { type:"official press release", label:"gosar.house.gov — official press release, 2025-07-24", date:"2025-07-24", link:"https://gosar.house.gov/news/documentsingle.aspx?DocumentID=9001", excerpt:"\"Current immunity provisions unfairly shielding Big Pharma from the harms caused by their products prevents those injured by vaccines to pursue a civil lawsuit in state or federal court... Accountability does not weaken science, it strengthens it.\"" },
+          { type:"congress.gov", label:"H.R. 4668 (119th) — End the Vaccine Carveout Act", date:"2025-07-23", link:"https://www.congress.gov/bill/119th-congress/house-bill/4668" }
+        ] }, // Paul A. Gosar — U.S. Representative (AZ-09); zero-stance backfill Batch 3 (Dec 17, 2026), own official page
       { topic:"Border Security", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
         text:"On his official Immigration and Border Security page, he writes: “There is an immigration crisis in the United States, and that crisis is a failure to secure our border and enforce our laws.”",
         detail:"Campaign claim, not a vote — gosar.house.gov — official issue page, read 2026-12-17.",
@@ -16366,7 +16426,17 @@
           { type:"official House press release", label:"meuser.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://meuser.house.gov/media/press-releases/chairman-meuser-releases-staff-report-public-housing-agency-failures", excerpt:"\"Federal law requires PHAs to provide housing that is decent, safe, and sanitary. However, the Subcommittee’s investigation found that many troubled PHAs failed to meet these requirements due to management issues and oversight problems, resulting in significant waste of taxpayer resources and poor living conditions.\"" },
         ] },
     ],
-    lloyd_smucker: [ // Lloyd Smucker; zero-stance backfill Batch 12 (Dec 18, 2026), official House press releases
+    lloyd_smucker: [
+      // ── Drug & Vaccine Liability (Dec 18, 2026): official House press release ──
+      { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"oppose", issueKey:"pharma_liability", issueStance:"oppose", claim:'campaign',
+        text:"Co-led the Vaccine Injury Compensation Modernization Act of 2026 (H.R. 9672), raising VICP caps and adding COVID-19 vaccines while explicitly preserving PREP Act lawsuit immunity in Sec. 3(d): “Our legislation strengthens the Vaccine Injury Compensation Program while bringing COVID-19 vaccine claims into the program, so they are handled under the same fair and efficient process as other vaccine injury claims.”",
+        evidence:"Original cosponsor of H.R. 9672 with Rep. Lloyd Doggett on July 14, 2026 (Sec. 3(d) preserves PREP Act section 319F-3 liability protections; no floor vote yet).",
+        detail:"Campaign claim, not a vote — doggett.house.gov — joint official press release, 2026-07-14.",
+        source:{label:"doggett.house.gov — official press release, 2026-07-14", url:"https://doggett.house.gov/media/press-releases/new-bipartisan-legislation-modernize-vaccine-injury-compensation-provide"},
+        sources:[
+          { type:"official press release", label:"doggett.house.gov — official press release, 2026-07-14", date:"2026-07-14", link:"https://doggett.house.gov/media/press-releases/new-bipartisan-legislation-modernize-vaccine-injury-compensation-provide", excerpt:"\"Our legislation strengthens the Vaccine Injury Compensation Program while bringing COVID-19 vaccine claims into the program, so they are handled under the same fair and efficient process as other vaccine injury claims.\"" },
+          { type:"congress.gov", label:"H.R. 9672 (119th) — Vaccine Injury Compensation Modernization Act of 2026", date:"2026-07-14", link:"https://www.congress.gov/bill/119th-congress/house-bill/9672" }
+        ] }, // Lloyd Smucker; zero-stance backfill Batch 12 (Dec 18, 2026), official House press releases
       { topic:"Permitting Reform for Energy & Infrastructure", icon:"⚡", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
         text:"In a press release on permitting reform (single primary source), he said: \"For far too long, our nation’s broken and outdated permitting processes have stood in the way of American energy production, critical infrastructure development, and good-paying jobs. Critically, it will also provide much needed relief for families’ budgets by reducing energy costs.\"",
         detail:"Official House press release, not a vote — smucker.house.gov (single source), read 2026-12-18.",
