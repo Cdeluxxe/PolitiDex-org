@@ -509,6 +509,19 @@ function whereKey(clause) {
 // measure by the row's number (and congress) and an INSERT INTO
 // vr_measure_issues against that lookup; a loop of any other shape (the
 // correction passes that UPDATE or DELETE from such a table) adds nothing.
+function recordIssueSource(r, ik, srcUrl, rat) {
+  if (!r || !ik) return;
+  if (!r.issueSources) r.issueSources = new Map();
+  const u = typeof srcUrl === "string" ? srcUrl.trim() : "";
+  const t = typeof rat === "string" ? rat.trim() : "";
+  if (!u && !t) return;
+  const cur = r.issueSources.get(ik) || { url: "", rationale: "" };
+  const isText = (s) => /\/html\/[^/]+\.html?$|\/text(?:\/|$)/i.test(s);
+  if (u && (!cur.url || (!isText(cur.url) && isText(u)))) cur.url = u;
+  if (t && !cur.rationale) cur.rationale = t;
+  r.issueSources.set(ik, cur);
+}
+
 function valuesLoop(raw, at, rowVar, rows, issueKeys, stats) {
   // Read with `--` comments blanked (same length, so every offset still holds):
   // these tables carry section comments between their rows, and the prose in a
@@ -588,6 +601,13 @@ function valuesLoop(raw, at, rowVar, rows, issueKeys, stats) {
     const si = smTok == null ? -1 : ref(smTok);
     const sm = smTok == null ? null : (si !== -1 ? literal(t[si]) : literal(smTok));
     if (sm && !r.dirs.has(ik)) r.dirs.set(ik, sm);
+    const suTok = at2("source_url");
+    const sui = suTok == null ? -1 : ref(suTok);
+    const su = suTok == null ? "" : (sui !== -1 ? literal(t[sui]) : literal(suTok)) || "";
+    const ratTok = at2("rationale");
+    const rati = ratTok == null ? -1 : ref(ratTok);
+    const rat = ratTok == null ? "" : (rati !== -1 ? literal(t[rati]) : literal(ratTok)) || "";
+    recordIssueSource(r, ik, su, rat);
   }
   return done;
 }
@@ -659,6 +679,7 @@ export function measureAddresses(ROOT, opts = {}) {
           if (op.kind === "delete") {
             if (op.from ? r.issues.delete(op.from) : (r.issues.size && (r.issues.clear(), true))) stats.corrections++;
             if (r.sideSets) { if (op.from) r.sideSets.delete(op.from); else r.sideSets.clear(); }
+            if (r.issueSources) { if (op.from) r.issueSources.delete(op.from); else r.issueSources.clear(); }
           } else if (r.issues.has(op.from) && !r.issues.has(op.to)) {
             // A move onto a key the measure already holds is what the NOT EXISTS
             // guards in these files refuse; the old row stays where it was.
@@ -670,6 +691,11 @@ export function measureAddresses(ROOT, opts = {}) {
               const wasSet = r.sideSets.get(op.from);
               r.sideSets.delete(op.from);
               if (wasSet && !op.resetsMeaning) r.sideSets.set(op.to, wasSet);
+            }
+            if (r.issueSources) {
+              const wasSrc = r.issueSources.get(op.from);
+              r.issueSources.delete(op.from);
+              if (wasSrc) r.issueSources.set(op.to, wasSrc);
             }
           }
         }
@@ -731,6 +757,7 @@ export function measureAddresses(ROOT, opts = {}) {
                 issues: new Set(),
                 dirs: new Map(), // issue key -> curated support_meaning, as inserted
                 sideSets: new Map(), // issue key -> Set of every curated support_meaning still on it (both sides = 2)
+                issueSources: new Map(), // issue key -> { url, rationale }
                 files: [file],
               });
             } else {
@@ -780,6 +807,9 @@ export function measureAddresses(ROOT, opts = {}) {
               const sm = literal(col(t, "support_meaning"));
               if (sm && !r.dirs.has(ik)) r.dirs.set(ik, sm);
               if (sm && r.sideSets) { if (!r.sideSets.has(ik)) r.sideSets.set(ik, new Set()); r.sideSets.get(ik).add(sm); }
+              const su = valueAt(col(t, "source_url"), decls, m.index) || "";
+              const rat = literal(col(t, "rationale")) || "";
+              recordIssueSource(r, ik, su, rat);
             }
           }
           else { r.acts++; stats.acts++; }

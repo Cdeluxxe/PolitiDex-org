@@ -449,6 +449,38 @@
   function billKeyOf(cur) {
     return cur && cur.number ? String(cur.sitting || cur.congress || '') + '|' + cur.number : '';
   }
+  function bdSectionDeepLink(sourceUrl, rationale) {
+    var raw = String(sourceUrl || '').trim();
+    if (!/^https:\/\//i.test(raw)) return null;
+    var base = raw.split('#')[0].split('?')[0];
+    var isText = /^https:\/\/www\.govinfo\.gov\/content\/pkg\/[^/]+\/html\/[^/]+\.html?$/i.test(base) ||
+      /^https:\/\/www\.congress\.gov\/bill\/[^#?]+\/text(?:\/[^#?]*)?$/i.test(base) ||
+      /^https:\/\/le\.utah\.gov\/~[^#?]+\/bills\/[^#?]+\.html?$/i.test(base);
+    var s = String(rationale || '').replace(/\s+/g, ' ').trim();
+    var pref = /\b(?:amends?|amendment\s+to|under|pursuant\s+to|of|in|see|as\s+with|same\s+text(?:\s+and\s+side)?\s+as|matching|H\.R\.|S\.|H\.J\.Res\.|S\.J\.Res\.|P\.L\.|Pub\.?\s*L\.?|U\.S\.C\.|C\.F\.R\.)\s*$/i;
+    var cite = null, m;
+    var secRe = /\b(Secs?\.?|Section)\s+(\d+[A-Za-z0-9]*(?:\([a-z0-9]+\))?)(?:\s*[-\u2013\u2014]\s*(\d+[A-Za-z0-9]*))?/gi;
+    while ((m = secRe.exec(s))) {
+      if (pref.test(s.slice(Math.max(0, m.index - 32), m.index))) continue;
+      var num = m[2], endNum = m[3] || '', baseNum = num.replace(/\([a-z0-9]+\)$/i, '');
+      cite = { label: endNum ? 'Secs. ' + num + '\u2013' + endNum : 'Sec. ' + num, frag: 'SEC. ' + baseNum + '.' };
+      break;
+    }
+    if (!cite) {
+      var titleRe = /\bTitle\s+([IVXLC]+|\d+)\b/gi;
+      while ((m = titleRe.exec(s))) {
+        if (pref.test(s.slice(Math.max(0, m.index - 28), m.index))) continue;
+        var tn = m[1].toUpperCase();
+        cite = { label: 'Title ' + tn, frag: 'TITLE ' + tn };
+        break;
+      }
+    }
+    var url = isText && cite && raw.indexOf('#') === -1 ? raw + '#:~:text=' + encodeURIComponent(cite.frag) : raw;
+    var label = isText ? (cite ? 'Read ' + cite.label + ' in bill text' : 'Read in bill text')
+      : (cite ? 'View official source (' + cite.label + ')' : 'View official source');
+    return { url: url, label: label };
+  }
+
   function effectLineFor(bill, issueKey) {
     var fx = _officialEffects;
     if (!fx || !bill || !issueKey) return '';
@@ -504,6 +536,7 @@
       // nothing, and the letterhead's tally counts it as unexplained.
       var why = scopeSentence(it);
       var line = effectLineFor(billKeyOf(_current), it.issueKey);
+      var secLink = bdSectionDeepLink(it.sourceUrl || (m && m.sourceUrl) || '', it.rationale || '');
       var sk = icSkin(it.issueKey);
       // THE ROW TAKES ITS CORE FAMILY'S COLOUR, from the same table the chips and
       // the issue tree read (icSkin → PDXIssueColors). A key the table does not hold
@@ -518,6 +551,7 @@
         (why && why !== line
           ? '<details class="bd-omni-more" data-bd-more><summary class="bd-omni-more-sum">More</summary><div class="bd-omni-why">' + esc(why) + '</div></details>'
           : '') +
+        (secLink ? '<div class="bd-omni-src"><a class="bd-omni-src-link" href="' + escAttr(secLink.url) + '" target="_blank" rel="noopener noreferrer">' + esc(secLink.label) + ' ↗</a></div>' : '') +
         // ONE door per topic. "Quick look" is the same delegate the issue name uses
         // (data-issue → openIssue). The issue page and the sheet are one surface.
         '<div class="bd-omni-acts">' +
@@ -1287,14 +1321,16 @@
     return s && !o ? 's' : o && !s ? 'o' : '';
   }
   function tlStance(motion, dir) {
-    if (!motion || (dir !== 's' && dir !== 'o')) return 'neutral';
+    if (!motion) return 'neutral';
+    if (dir === undefined || dir === 'bill') return motion > 0 ? 'support' : 'oppose';
+    if (dir !== 's' && dir !== 'o') return 'neutral';
     return (dir === 's' ? motion > 0 : motion < 0) ? 'support' : 'oppose';
   }
-  var TL_STANCE_WORD = { support: 'In line with the mapped topic', oppose: 'Runs against the mapped topic' };
-  function tlStanceAttrs(motion, issues) {
-    var st = tlStance(motion, tlConsensus(issues));
+  var TL_MOTION_WORD = { support: 'Bill moved forward', oppose: 'Bill blocked or failed' };
+  function tlStanceAttrs(motion) {
+    var st = tlStance(motion, 'bill');
     return { attr: ' data-bd-motion="' + motion + '" data-bd-stance="' + st + '"',
-      word: TL_STANCE_WORD[st] ? '<span class="bd-sr">' + TL_STANCE_WORD[st] + '</span>' : '' };
+      word: TL_MOTION_WORD[st] ? '<span class="bd-sr">' + TL_MOTION_WORD[st] + '</span>' : '' };
   }
   function tlRollMotion(rc) {
     if (!rc || rc.procedural === true) return 0;
@@ -2958,7 +2994,7 @@
       // family carries [data-ic]. Same custom properties as the chips (issue-colors.js).
       '.bd-omni-row[data-ic="on"],.bd-omni-row[data-ic="on"].bd-omni-opp{border-color:var(--pdx-ic-soft,rgba(159,180,212,.12));border-left:3px solid var(--pdx-ic);background:linear-gradient(90deg,var(--pdx-ic-wash,rgba(255,255,255,.02)) 0%,rgba(255,255,255,.02) 70%);}' +
       '.bd-omni-row[data-ic="on"] .bd-omni-issue.pdxc-ic{border-left:0;padding-left:0;}' +
-      '.bd-omni-acts{display:flex;gap:.5rem;margin-top:.45rem;}' +
+      '.bd-omni-src{margin-top:6px}.bd-omni-src-link{font-size:.82rem;font-weight:600;color:#9fdbff;text-decoration:none}.bd-omni-src-link:hover,.bd-omni-src-link:focus-visible{text-decoration:underline}.bd-omni-acts{border-top:1px solid rgba(159,180,212,.22);padding-top:8px;margin-top:8px;display:flex;gap:.5rem;margin-top:.45rem;}' +
       '.bd-omni-act{flex:1 1 0;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 .6rem;border-radius:.6rem;border:1px solid var(--pdx-ic,rgba(159,180,212,.4));background:var(--pdx-ic-soft,transparent);color:var(--pdx-ic-ink,#dbe6f7);font:700 .72rem/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;}' +
       '.bd-omni-act:focus-visible{outline:2px solid #7fb4ff;outline-offset:2px;}' +
       '.bd-omni-opp{border-left-color:rgba(251,146,60,.55);}' +

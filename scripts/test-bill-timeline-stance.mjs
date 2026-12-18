@@ -70,6 +70,13 @@ eq(S.stanceOf(1, "o"), "oppose", "advance on yea_opposes → oppose");
 eq(S.stanceOf(-1, "o"), "support", "block (veto) on yea_opposes → support");
 eq(S.stanceOf(0, "s"), "neutral", "non-directional step → neutral");
 eq(S.stanceOf(1, ""), "neutral", "no direction → neutral");
+eq(S.billMotionStance(1), "support", "whole-bill motion +1 → support (green)");
+eq(S.billMotionStance(-1), "oppose", "whole-bill motion -1 → oppose (red)");
+eq(S.billMotionStance(0), "neutral", "whole-bill motion 0 → neutral");
+eq(S.stanceOf(1, "bill"), "support", "stanceOf(+1, 'bill') → support (green)");
+eq(S.stanceOf(-1, "bill"), "oppose", "stanceOf(-1, 'bill') → oppose (red)");
+eq(S.stanceOf(0, "bill"), "neutral", "stanceOf(0, 'bill') → neutral");
+eq(S.stanceOf(1), "support", "stanceOf(+1) defaults to whole-bill motion → support");
 eq(S.consensusDirection([{ key: "a", d: "s" }, { key: "b", d: "s" }, { key: "c" }]), "s", "all s → s");
 eq(S.consensusDirection([{ key: "a", d: "o" }, { key: "b", d: "o" }]), "o", "all o → o");
 eq(S.consensusDirection([{ key: "a", d: "s" }, { key: "b", d: "o" }]), "", "mixed → neutral");
@@ -113,40 +120,45 @@ section("2 · H.R. 185");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("3 · yea_opposes inversion, mixed, both sides, unmapped");
+section("3 · whole-bill motion on mixed (H.R. 11270), yea_opposes, both-sides & unmapped");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  // No stored bill is both yea_opposes-only and vetoed, so the inversion is
-  // checked on the rules, including a veto.
+  // Topic-context inversion rule still works when a specific topic dir is passed.
   const o = S.consensusDirection([{ key: "x", d: "o" }]);
-  eq(S.stanceOf(S.stepMotion("Vetoed by the President"), o), "support", "yea_opposes: veto → green");
-  eq(S.stanceOf(S.stepMotion("Passed the House"), o), "oppose", "yea_opposes: passage → red");
-  eq(S.stanceOf(S.statusMotion("enacted", "Enacted — became law"), o), "oppose", "yea_opposes: enacted → red");
-  eq(S.stanceOf(S.stepMotion("Introduced in the House"), o), "neutral", "yea_opposes: introduced → gray");
+  eq(S.stanceOf(S.stepMotion("Vetoed by the President"), o), "support", "topic yea_opposes: veto → green");
+  eq(S.stanceOf(S.stepMotion("Passed the House"), o), "oppose", "topic yea_opposes: passage → red");
+  eq(S.stanceOf(S.statusMotion("enacted", "Enacted — became law"), o), "oppose", "topic yea_opposes: enacted → red");
+  eq(S.stanceOf(S.stepMotion("Introduced in the House"), o), "neutral", "topic yea_opposes: introduced → gray");
 
-  const p = await page("/b/119/H.R.%208352");
-  const m = DOCS["119|H.R. 8352"].m || [];
-  ok(m.some((x) => x.d === "o") && !m.some((x) => x.d === "s") && !m.some((x) => x.b), "H.R. 8352 is mapped only to yea_opposes topics");
-  const st = steps(p.body);
-  for (const s of st.filter((x) => /^Passed/.test(x.stage))) eq(s.stance, "oppose", `H.R. 8352 (yea_opposes) "${s.stage}" → red`);
-  ok(st.some((x) => /^Passed/.test(x.stage)), "H.R. 8352 has passage steps");
-  eq((statusOf(p.body) || {}).stance, "oppose", "H.R. 8352 (yea_opposes) enacted status → red");
-  for (const s of st.filter((x) => x.motion === 0)) eq(s.stance, "neutral", `H.R. 8352 "${s.stage}" → gray`);
+  // Whole-bill view on H.R. 11270 (mixed directions: yea_supports + yea_opposes):
+  // History timeline signals the bill's own progress (Passed House → green, Introduced → neutral).
+  const hr11270 = await page("/b/119/H.R.%2011270");
+  eq(hr11270.status, 200, "H.R. 11270 answers 200");
+  const st11270 = steps(hr11270.body);
+  const intro11270 = st11270.find((x) => /Introduced/i.test(x.stage));
+  const pass11270 = st11270.find((x) => /Passed the House/i.test(x.stage));
+  ok(!!intro11270 && intro11270.stance === "neutral", "H.R. 11270 Introduced → neutral");
+  ok(!!pass11270 && pass11270.stance === "support", "H.R. 11270 Passed the House → green (motion-based)");
+  eq((statusOf(hr11270.body) || {}).stance, "support", "H.R. 11270 status pill → green (motion-based)");
+  ok(/data-pdx-bill-stance-legend data-pdx-legend-mode="bill"/.test(hr11270.body), "H.R. 11270 shows whole-bill motion legend");
 
-  const mixedKey = Object.keys(DOCS).find((k) => {
-    const mm = DOCS[k].m || [];
-    return mm.some((x) => x.d === "s") && mm.some((x) => x.d === "o") && !mm.some((x) => x.b) && (DOCS[k].h || []).length;
-  });
-  ok(!!mixedKey, "a mixed-direction bill exists");
-  for (const k of ["119|S. 5653", mixedKey].filter(Boolean)) {
+  // Whole-bill view on yea_opposes-only bill (H.R. 8352), both-sides bill (S. 5653),
+  // and unmapped bills: all follow whole-bill motion (motion > 0 green, < 0 red, 0 neutral).
+  for (const k of ["119|H.R. 8352", "119|S. 5653"]) {
     const d = DOCS[k];
     const q = await page(`/b/${encodeURIComponent(d.s)}/${encodeURIComponent(d.n)}`);
     const rows = steps(q.body);
     ok(rows.length > 0, `${k}: history rows printed`);
-    ok(rows.every((x) => x.stance === "neutral"), `${k}: every timeline step is neutral gray (${rows.map((x) => x.stance).join(",")})`);
+    for (const r of rows) {
+      const want = r.motion > 0 ? "support" : r.motion < 0 ? "oppose" : "neutral";
+      eq(r.stance, want, `${k} "${r.stage}" (motion ${r.motion}) → ${want}`);
+    }
     const s2 = statusOf(q.body);
-    if (s2) eq(s2.stance, "neutral", `${k}: status is neutral gray`);
-    ok(!/data-pdx-bill-stance-legend/.test(q.body), `${k}: no colour legend when there is no direction`);
+    if (s2) {
+      const wantSt = s2.motion > 0 ? "support" : s2.motion < 0 ? "oppose" : "neutral";
+      eq(s2.stance, wantSt, `${k}: status pill follows whole-bill motion (${wantSt})`);
+    }
+    ok(/data-pdx-bill-stance-legend/.test(q.body), `${k}: shows whole-bill motion legend`);
   }
   ok((DOCS["119|S. 5653"].m || []).some((x) => x.b), "S. 5653 carries both-sides topics");
   const sb = await page("/b/119/S.%205653");
@@ -158,7 +170,8 @@ section("3 · yea_opposes inversion, mixed, both sides, unmapped");
     const d = DOCS[un];
     const q = await page(`/b/${encodeURIComponent(d.s)}/${encodeURIComponent(d.n)}`);
     const rows = steps(q.body);
-    ok(rows.length > 0 && rows.every((x) => x.stance === "neutral"), `${un}: unmapped bill timeline is neutral gray`);
+    ok(rows.length > 0 && rows.every((r) => r.stance === (r.motion > 0 ? "support" : r.motion < 0 ? "oppose" : "neutral")),
+      `${un}: unmapped bill timeline follows whole-bill motion`);
   }
 }
 
@@ -196,14 +209,14 @@ section("4 · #pdx-topic-<key> recolouring (headless Chrome)");
     if (m) {
       const out = JSON.parse(unesc(m[1]));
       const passedRows = (s) => s.split(" | ").filter((x) => /Passed the (House|Senate)|Became law/.test(x.split("=")[0]));
-      ok(passedRows(out["0"]).every((x) => /=neutral$/.test(x)), `no hash: S. 5653 passage rows gray (${passedRows(out["0"]).join(", ")})`);
+      ok(passedRows(out["0"]).length > 0 && passedRows(out["0"]).every((x) => /=support$/.test(x)), `no hash: S. 5653 passage rows green by whole-bill motion (${passedRows(out["0"]).join(", ")})`);
       ok(passedRows(out["1#pdx-topic-lands_energy"]).length > 0 && passedRows(out["1#pdx-topic-lands_energy"]).every((x) => /=support$/.test(x)),
         `#pdx-topic-lands_energy (s): passage rows green (${passedRows(out["1#pdx-topic-lands_energy"]).join(", ")})`);
       ok(passedRows(out["2#pdx-topic-judicial_check"]).every((x) => /=oppose$/.test(x)),
         `#pdx-topic-judicial_check (o): passage rows red (${passedRows(out["2#pdx-topic-judicial_check"]).join(", ")})`);
       ok(passedRows(out["3#pdx-topic-tribal_consultation"]).every((x) => /=neutral$/.test(x)),
         `#pdx-topic-tribal_consultation (both sides): passage rows gray (${passedRows(out["3#pdx-topic-tribal_consultation"]).join(", ")})`);
-      ok(passedRows(out["4"]).every((x) => /=neutral$/.test(x)), "clearing the hash restores the overall gray");
+      ok(passedRows(out["4"]).length > 0 && passedRows(out["4"]).every((x) => /=support$/.test(x)), "clearing the hash restores whole-bill green");
       const intro = (s) => s.split(" | ").filter((x) => /Introduced/.test(x.split("=")[0]));
       ok(intro(out["1#pdx-topic-lands_energy"]).every((x) => /=neutral$/.test(x)), "topic context leaves Introduced gray");
     }
@@ -221,21 +234,18 @@ section("5 · the bill panel timeline (bill-detail.js)");
   const ctx = { window: {} };
   vm.runInNewContext(src.slice(a, b) + "\nthis.tlStepMotion = tlStepMotion; this.tlConsensus = tlConsensus; this.tlStance = tlStance; this.tlStanceAttrs = tlStanceAttrs;", ctx);
   const hr185 = [{ issueKey: "epstein_files_transparency", supportMeaning: "yea_supports" }, { issueKey: "gov_transparency", supportMeaning: "yea_supports" }];
-  const colour = (label, stage, issues) => ctx.tlStance(ctx.tlStepMotion(label, stage), ctx.tlConsensus(issues));
-  eq(colour("Introduced", "introduced", hr185), "neutral", "panel H.R. 185 Introduced gray");
-  eq(colour("Passed House", "passed_house", hr185), "support", "panel H.R. 185 Passed House green");
-  eq(colour("Passed Senate", "passed_senate", hr185), "support", "panel H.R. 185 Passed Senate green");
-  eq(colour("To the President", "to_president", hr185), "neutral", "panel H.R. 185 to the President gray");
-  eq(colour("Vetoed", "vetoed", hr185), "oppose", "panel H.R. 185 Vetoed red");
-  eq(colour("Veto overridden", "veto_overridden", hr185), "support", "panel H.R. 185 Veto overridden green");
-  eq(colour("Enacted", "enacted", hr185), "support", "panel H.R. 185 Enacted green");
-  const opp = [{ issueKey: "x", supportMeaning: "yea_opposes" }];
-  eq(colour("Vetoed", "vetoed", opp), "support", "panel yea_opposes Vetoed green");
-  eq(colour("Passed House", "passed_house", opp), "oppose", "panel yea_opposes Passed House red");
-  eq(colour("Passed House", "passed_house", hr185.concat(opp)), "neutral", "panel mixed topics gray");
-  eq(colour("Passed House", "passed_house", [{ issueKey: "tribal_consultation", supportMeaning: "yea_supports" }, { issueKey: "tribal_consultation", supportMeaning: "yea_opposes" }]), "neutral", "panel both-sides topic gray");
-  eq(colour("Passed House", "passed_house", []), "neutral", "panel unmapped gray");
-  eq(colour("Passed House", "passed_house", [{ issueKey: "war_powers", supportMeaning: "yea_supports" }]), "neutral", "panel no-pole topic has no side");
+  const colour = (label, stage) => ctx.tlStance(ctx.tlStepMotion(label, stage), "bill");
+  eq(colour("Introduced", "introduced"), "neutral", "panel Introduced gray");
+  eq(colour("Passed House", "passed_house"), "support", "panel Passed House green");
+  eq(colour("Passed Senate", "passed_senate"), "support", "panel Passed Senate green");
+  eq(colour("To the President", "to_president"), "neutral", "panel to the President gray");
+  eq(colour("Vetoed", "vetoed"), "oppose", "panel Vetoed red");
+  eq(colour("Veto overridden", "veto_overridden"), "support", "panel Veto overridden green");
+  eq(colour("Enacted", "enacted"), "support", "panel Enacted green");
+  const attrOf = (label, stage) => ctx.tlStanceAttrs(ctx.tlStepMotion(label, stage)).attr;
+  ok(attrOf("Passed House", "passed_house").includes('data-bd-stance="support"'), "panel tlStanceAttrs Passed House → green");
+  ok(attrOf("Vetoed", "vetoed").includes('data-bd-stance="oppose"'), "panel tlStanceAttrs Vetoed → red");
+  ok(attrOf("Introduced", "introduced").includes('data-bd-stance="neutral"'), "panel tlStanceAttrs Introduced → neutral");
   ok(/data-bd-tl-step' \+ ss\.attr/.test(src) && /bd-tl-roll"' \+ rs\.attr/.test(src), "panel timeline rows and roll-call rows carry the stance attributes");
   {
     const np = /var _RD_NO_POLE = \{([\s\S]*?)\};/.exec(R("stance-helpers.js"));
@@ -392,10 +402,72 @@ section("9 · Bill Share image fallback (share-record-image.js)");
   ok(empty && empty.snapshot === true && !empty.summary && !empty.tallies.length && !empty.topics.length, "a bill with no provisions, summary, vote or topic yields an empty snapshot, which payloadFor turns into the link-only fallback");
 }
 
+// ═════════════════════════════════════════════════════════════════════════════
+section("10 · topic card section deep-links & visual divider");
+// ═════════════════════════════════════════════════════════════════════════════
+{
+  const SL = await import(pathToFileURL(join(ROOT, "netlify/lib/bill-section-link.mjs")).href);
+  const govUrl = "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm";
+  eq(SL.isBillTextUrl(govUrl), true, "GovInfo HTML bill text URL detected");
+  eq(SL.isBillTextUrl("https://www.congress.gov/bill/119th-congress/house-bill/11270/text"), true, "Congress.gov /text URL detected");
+  eq(SL.isBillTextUrl("https://www.congress.gov/bill/119th-congress/house-bill/11270"), false, "Congress.gov overview URL is not text HTML");
+  eq(SL.buildSectionDeepLink("", "Sec. 4102"), null, "never fabricates a URL when sourceUrl is missing");
+
+  const cSec = SL.buildSectionDeepLink(govUrl, "Title IV, Sec. 4102. Sec. 4102 changes 7 U.S.C. 2013.");
+  eq(cSec.ref, "Sec. 4102", "prefers Section over Title when both cited");
+  eq(cSec.url, govUrl + "#:~:text=SEC.%204102.", "appends W3C text fragment for Sec. 4102");
+  eq(SL.sourceLinkLabel(cSec.ref, cSec.isText), "Read Sec. 4102 in bill text", "text-URL label names cited section");
+
+  const cTitle = SL.buildSectionDeepLink(govUrl, "Title VI (Rural Development). Title VI renews USDA loans.");
+  eq(cTitle.ref, "Title VI", "extracts Title VI when no section is cited");
+  eq(cTitle.url, govUrl + "#:~:text=TITLE%20VI", "appends W3C text fragment for Title VI");
+
+  const cRange = SL.buildSectionDeepLink(govUrl, "Title XII, Secs. 12401-12404. Sec. 12401 has USDA share reports.");
+  eq(cRange.ref, "Secs. 12401\u201312404", "formats section range with en-dash");
+  eq(cRange.url, govUrl + "#:~:text=SEC.%2012401.", "deep-links to start of section range");
+
+  const cSub = SL.buildSectionDeepLink(govUrl, "Title X, Sec. 10005(a). Changes hemp testing.");
+  eq(cSub.ref, "Sec. 10005(a)", "keeps subsection in display label");
+  eq(cSub.url, govUrl + "#:~:text=SEC.%2010005.", "anchors text fragment on base section number");
+
+  const cGuard = SL.buildSectionDeepLink(govUrl, "Amends section 711 of the Pesticide Registration Improvement Act of 2022 and Title IX of the Education Amendments.");
+  eq(cGuard.ref, "", "does not mistake amended statute sections/titles for bill sections");
+  eq(cGuard.url, govUrl, "falls back cleanly to base text URL when no bill section is cited");
+
+  const cOverview = SL.buildSectionDeepLink("https://www.congress.gov/bill/119th-congress/house-bill/29", "Section 2 establishes requirements.");
+  eq(cOverview.url, "https://www.congress.gov/bill/119th-congress/house-bill/29", "does not append text fragment to non-text overview URL");
+  eq(SL.sourceLinkLabel(cOverview.ref, cOverview.isText), "View official source (Sec. 2)", "non-text label says View official source");
+
+  // Rendered H.R. 11270 page: all 6 topic cards have section deep-links + divider above All bills on ...
+  const p = await page("/b/119/H.R.%2011270");
+  const expectedFrags = [
+    ["cannabis_reform", "SEC.%2010005.", "Read Sec. 10005(a) in bill text"],
+    ["farm_programs", "TITLE%20I", "Read Title I in bill text"],
+    ["rural_ag", "TITLE%20VI", "Read Title VI in bill text"],
+    ["foreign_farmland_ownership", "SEC.%2012401.", "Read Secs. 12401\u201312404 in bill text"],
+    ["pesticide_rules", "SEC.%2010204.", "Read Sec. 10204 in bill text"],
+    ["snap_benefits", "SEC.%204102.", "Read Sec. 4102 in bill text"],
+  ];
+  for (const [key, frag, label] of expectedFrags) {
+    ok(p.body.includes(`BILLS-119hr11270eh.htm#:~:text=${frag}`), `H.R. 11270 ${key}: deep-link fragment ${frag} present`);
+    ok(p.body.includes(label), `H.R. 11270 ${key}: link label "${label}" present`);
+  }
+  const srcCount = (p.body.match(/data-pdx-bill-issue-src/g) || []).length;
+  eq(srcCount, 6, "H.R. 11270 renders a source link on all 6 topic cards");
+  const divCount = (p.body.match(/data-pdx-topic-divider/g) || []).length;
+  eq(divCount, 6, "H.R. 11270 renders the topic-card divider on all 6 topic cards");
+  ok(/\.pdx-bill-topic-counts\s*\{[^}]*border-top:\s*1px solid/.test(BILL_HTML), "bill.html styles the horizontal divider above All bills on [Topic]");
+
+  // Rendered H.R. 185 page: both topic cards deep-link to Sec. 2 + have divider
+  const p185 = await page("/b/119/H.R.%20185");
+  ok(p185.body.includes("BILLS-119hr185enr.htm#:~:text=SEC.%202."), "H.R. 185 topic cards deep-link to SEC. 2.");
+  eq((p185.body.match(/data-pdx-topic-divider/g) || []).length, 2, "H.R. 185 renders divider on both topic cards");
+}
+
+
 console.log("");
 if (failures.length) {
   console.log(`✗ bill timeline stance: ${failures.length} failure(s), ${passed} passed`);
   for (const f of failures) console.log(`  · ${f}`);
   process.exit(1);
 }
-console.log(`✓ bill timeline stance: ${passed} assertions passed`);

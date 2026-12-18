@@ -304,7 +304,10 @@
   function paintRoll(li, motion, dir) {
     if (!li || !li.setAttribute) return;
     li.setAttribute('data-pdx-motion', String(motion));
-    li.setAttribute('data-pdx-stance', motion && (dir === 's' || dir === 'o') ? ((dir === 's' ? motion > 0 : motion < 0) ? 'support' : 'oppose') : 'neutral');
+    var st = !motion ? 'neutral'
+      : (dir === 's' || dir === 'o') ? ((dir === 's' ? motion > 0 : motion < 0) ? 'support' : 'oppose')
+      : (motion > 0 ? 'support' : 'oppose');
+    li.setAttribute('data-pdx-stance', st);
   }
   var rollDir = '';
   function itemNode(it) {

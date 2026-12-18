@@ -48,7 +48,8 @@ import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones.ts";
 import { NO_RECORDED_VOTE_LINE, NO_RECORDED_VOTE_WHY, noRecordedVoteNotes } from "../lib/bill-no-recorded-vote.ts";
 import { topicLinesFrom, uniqueTopicItems } from "../lib/bill-topic-line.ts";
-import { consensusDirection, statusMotion, stepMotion, stanceOf, STANCE_WORD, extractVoteTally, headlineTallies } from "../lib/bill-timeline-stance.mjs";
+import { statusMotion, stepMotion, stanceOf, MOTION_WORD, STANCE_WORD, extractVoteTally, headlineTallies } from "../lib/bill-timeline-stance.mjs";
+import { isBillTextUrl, sourceLinkLabel } from "../lib/bill-section-link.mjs";
 
 // /b/ addresses the snapshot does not hold are also looked up among the bill
 // pages the scheduled bill job generates (Blobs "bill-pages").
@@ -552,8 +553,14 @@ function stanceDirsAttr(d: BillDoc): string {
   return rows.length ? ` data-pdx-stance-dirs="${attr(rows.join(" "))}"` : "";
 }
 function stanceLegend(dir: string): string {
+  if (dir === "bill") {
+    return `<p class="pdx-bill-stance-legend" data-pdx-bill-stance-legend data-pdx-legend-mode="bill">` +
+      `<span class="pdx-bill-stance-sw is-support" aria-hidden="true"></span> Moved forward ` +
+      `<span class="pdx-bill-stance-sw is-oppose" aria-hidden="true"></span> Blocked or failed ` +
+      `<span class="pdx-bill-stance-sw is-neutral" aria-hidden="true"></span> Introduced or procedural</p>`;
+  }
   if (dir !== "s" && dir !== "o") return "";
-  return `<p class="pdx-bill-stance-legend" data-pdx-bill-stance-legend>` +
+  return `<p class="pdx-bill-stance-legend" data-pdx-bill-stance-legend data-pdx-legend-mode="topic">` +
     `<span class="pdx-bill-stance-sw is-support" aria-hidden="true"></span> In line with the mapped topic ` +
     `<span class="pdx-bill-stance-sw is-oppose" aria-hidden="true"></span> Runs against the mapped topic ` +
     `<span class="pdx-bill-stance-sw is-neutral" aria-hidden="true"></span> No stance either way</p>`;
@@ -561,7 +568,7 @@ function stanceLegend(dir: string): string {
 
 function billStatusLine(d: BillDoc): string {
   if (!d.status) return "";
-  const dir = consensusDirection(d.issues || []);
+  const dir = "bill";
   const motion = statusMotion(d.status.key, d.status.label);
   return `<p class="pdx-bill-status" data-pdx-bill-status="${attr(d.status.key)}" data-pdx-bill-group="${attr(GROUP[d.status.key] || "pending")}"${stanceAttrs(motion, dir)}${stanceDirsAttr(d)}>` +
     `<span class="pdx-bill-status-k">Status</span> ${text(d.status.label)}${stanceWord(motion, dir)}</p>`;
@@ -632,7 +639,8 @@ function stanceAttrs(motion: number, dir: string): string {
   return ` data-pdx-motion="${motion}" data-pdx-stance="${stanceOf(motion, dir)}"`;
 }
 function stanceWord(motion: number, dir: string): string {
-  const w = STANCE_WORD[stanceOf(motion, dir)];
+  const words = dir === "bill" ? MOTION_WORD : STANCE_WORD;
+  const w = words[stanceOf(motion, dir)];
   return w ? ` <span class="pdx-sr pdx-bill-stance-w">${text(w)}</span>` : "";
 }
 function billStepLi(x: { date: string; stage: string; text: string }, dir = ""): string {
@@ -671,7 +679,7 @@ function billHistoryBlock(d: BillDoc): string {
   if (!d.history.length) return "";
   const host = d.recordUrl ? new URL(d.recordUrl).hostname.replace(/^www\./, "") : "";
   const groups = groupHistory(d.history);
-  const dir = consensusDirection(d.issues || []);
+  const dir = "bill";
   const from = compactVisibleFrom(groups.length);
   const earlier = groups.slice(0, from);
   const visible = groups.slice(from);
@@ -985,8 +993,13 @@ function billDocBlock(d: BillDoc, forPath: string): string {
             ? `<a class="pdx-bill-iss-i pdx-bill-iss-link" href="${href}">${text(x.issue)}</a>`
             : `<span class="pdx-bill-iss-i">${text(x.issue)}</span>`;
           const r = k ? topicRows.get(k) : undefined;
+          const srcLink = x.url
+            ? `<p class="pdx-bill-iss-src" data-pdx-bill-issue-src>` +
+              `<a class="pdx-bill-iss-src-link" href="${attr(x.url)}" target="_blank" rel="noopener noreferrer">${text(sourceLinkLabel(x.ref || "", isBillTextUrl(x.url)))} ↗</a>` +
+              `</p>`
+            : "";
           const counts = r
-            ? `<p class="pdx-bill-topic-counts" data-pdx-bill-topic="${attr(k)}">` +
+            ? `<p class="pdx-bill-topic-counts" data-pdx-bill-topic="${attr(k)}" data-pdx-topic-divider>` +
               `<a class="pdx-bill-topics-all" href="/i/${attr(encodeURIComponent(k))}#pdx-issue-bills">All bills on ${text(r.issue)} (${r.count}) →</a>` +
               (r.sup + r.opp > 0
                 ? ` <span class="pdx-bill-topics-split" data-pdx-topic-split="${r.sup}-${r.opp}"><span class="pdx-bill-topics-sup">Supports ${r.sup}</span> · <span class="pdx-bill-topics-opp">Opposes ${r.opp}</span></span>`
@@ -996,6 +1009,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
           return `<li data-pdx-bill-issue${idAttr}>${name}` +
             (x.line ? ` <span class="pdx-bill-iss-l">${text(x.line)}</span>` : "") +
             billTopicLines(d, x.key) +
+            srcLink +
             counts +
             `</li>`;
         }).join("");

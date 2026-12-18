@@ -177,6 +177,7 @@ no(body, "data-pdx-bill-empty", "a held bill is not the empty");
 // the count of the Voting Record's curated readings (scripts/test-topic-bill-sides.mjs).
 const BODY_SAID = body
   .replace(/<section class="pdx-bill-history"[^>]*>[\s\S]*?<\/section>/, "")
+  .replace(/<p class="pdx-bill-iss-src"[^>]*>[\s\S]*?<\/p>/g, "")
   .replace(/<span class="pdx-bill-topics-split"[^>]*>[\s\S]*?<\/span><\/span>/g, "");
 ok(!SCORE.test(BODY_SAID.replace(/<[^>]+>/g, " ")), `the body prints a score, a direction or a tally: ${BODY_SAID.replace(/<[^>]+>/g, " ").match(SCORE)}`);
 no(BODY_SAID.toLowerCase(), "congress.gov", "the body carries no scraped Congress.gov text or citation-as-content");
