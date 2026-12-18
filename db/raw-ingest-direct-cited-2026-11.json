@@ -25,8 +25,8 @@
   "db/own-campaign-hosts.json"
  ],
  "summary": {
-  "politicians": 197,
-  "pages": 257,
+  "politicians": 198,
+  "pages": 258,
   "shared_hosts": 0,
   "shared_urls": 2,
   "own_hosts": 2
@@ -91,6 +91,16 @@
     "label": "Hooslyn 4 House — Core Policies (campaign site)",
     "keys": [
      "healthcare"
+    ]
+   }
+  ],
+  "aisha_wahab": [
+   {
+    "url": "https://www.aishawahab.com/",
+    "label": "aishawahab.com — campaign homepage, read 2026-12-18",
+    "keys": [
+     "housing_support",
+     "econ_smallbiz"
     ]
    }
   ],

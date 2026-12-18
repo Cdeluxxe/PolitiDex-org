@@ -23,8 +23,8 @@
     "UT"
   ],
   "summary": {
-    "total": 1131,
-    "house": 163,
+    "total": 1114,
+    "house": 146,
     "state_legislators": 968,
     "priority_state_legislators": 668,
     "remaining_state_legislators": 300,
@@ -43,48 +43,31 @@
     }
   },
   "queue": [
-    "aisha_wahab",
-    "cleo_fields",
-    "lori_trahan",
     "stephen_lynch",
     "william_keating",
-    "april_mcclain_delaney",
-    "glenn_ivey",
     "johnny_olszewski",
     "kweisi_mfume",
-    "sarah_elfreth",
-    "bill_huizenga",
     "hillary_scholten",
-    "jack_bergman",
     "john_james",
-    "kristen_mcdonald_rivet",
     "shri_thanedar",
     "tom_barrett",
     "betty_mccollum",
     "brad_finstad",
     "kelly_morrison",
     "michelle_fischbach",
-    "pete_stauber",
     "ann_wagner",
     "emanuel_cleaver",
     "eric_burlison",
     "mark_alford",
-    "robert_onder",
     "wesley_bell",
     "ryan_zinke",
-    "addison_mcdowell",
     "alma_adams",
-    "brad_knott",
     "charles_chuck_edwards",
-    "david_rouzer",
-    "mark_harris",
     "tim_moore",
-    "valerie_foushee",
     "chris_pappas",
     "analilia_mejia",
     "bonnie_watson_coleman",
     "chris_smith",
-    "donald_norcross",
     "herbert_conaway",
     "jefferson_van_drew",
     "lamonica_mciver",
@@ -1177,24 +1160,6 @@
   ],
   "house": [
     {
-      "politician_id": "aisha_wahab",
-      "name": "Aisha Wahab",
-      "state": "CA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "cleo_fields",
-      "name": "Cleo Fields",
-      "state": "LA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "lori_trahan",
-      "name": "Lori Trahan",
-      "state": "MA",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "stephen_lynch",
       "name": "Stephen F. Lynch",
       "state": "MA",
@@ -1204,18 +1169,6 @@
       "politician_id": "william_keating",
       "name": "William R. Keating",
       "state": "MA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "april_mcclain_delaney",
-      "name": "April McClain Delaney",
-      "state": "MD",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "glenn_ivey",
-      "name": "Glenn Ivey",
-      "state": "MD",
       "office": "U.S. Representative"
     },
     {
@@ -1231,38 +1184,14 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "sarah_elfreth",
-      "name": "Sarah Elfreth",
-      "state": "MD",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "bill_huizenga",
-      "name": "Bill Huizenga",
-      "state": "MI",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "hillary_scholten",
       "name": "Hillary J. Scholten",
       "state": "MI",
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "jack_bergman",
-      "name": "Jack Bergman",
-      "state": "MI",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "john_james",
       "name": "John James",
-      "state": "MI",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "kristen_mcdonald_rivet",
-      "name": "Kristen McDonald Rivet",
       "state": "MI",
       "office": "U.S. Representative"
     },
@@ -1303,12 +1232,6 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "pete_stauber",
-      "name": "Pete Stauber",
-      "state": "MN",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "ann_wagner",
       "name": "Ann Wagner",
       "state": "MO",
@@ -1333,12 +1256,6 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "robert_onder",
-      "name": "Robert F. Onder, Jr.",
-      "state": "MO",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "wesley_bell",
       "name": "Wesley Bell",
       "state": "MO",
@@ -1351,20 +1268,8 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "addison_mcdowell",
-      "name": "Addison P. McDowell",
-      "state": "NC",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "alma_adams",
       "name": "Alma S. Adams",
-      "state": "NC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "brad_knott",
-      "name": "Brad Knott",
       "state": "NC",
       "office": "U.S. Representative"
     },
@@ -1375,26 +1280,8 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "david_rouzer",
-      "name": "David Rouzer",
-      "state": "NC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "mark_harris",
-      "name": "Mark Harris",
-      "state": "NC",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "tim_moore",
       "name": "Tim Moore",
-      "state": "NC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "valerie_foushee",
-      "name": "Valerie P. Foushee",
       "state": "NC",
       "office": "U.S. Representative"
     },
@@ -1419,12 +1306,6 @@
     {
       "politician_id": "chris_smith",
       "name": "Christopher H. Smith",
-      "state": "NJ",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "donald_norcross",
-      "name": "Donald Norcross",
       "state": "NJ",
       "office": "U.S. Representative"
     },
