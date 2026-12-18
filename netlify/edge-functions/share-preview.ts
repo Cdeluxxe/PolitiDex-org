@@ -442,6 +442,9 @@ function genericCrawlBlock(forPath: string): string {
 // A MEASURE WE DO NOT HOLD IS NEVER PRINTED. An address the archive cannot match
 // gets billEmptyBlock instead — the same seam, the same id, no number in the
 // <h1>, no title, no lines. Not a plausible bill; the plain answer.
+// Coverage disclosure, printed right under the bill header on every bill file.
+const BILL_COVERAGE_NOTE =
+  `<p class="pdx-bill-coverage" data-pdx-bill-coverage>PolitiDex does not yet have every issue or provision in this bill captured. We're actively working to complete the record, and nothing is left out on purpose.</p>`;
 function billSeam(html: string, block: string): string {
   if (!block) return html;
   const seam = /<!--pdx:bill-doc-->[\s\S]*?<!--\/pdx:bill-doc-->/;
@@ -1051,6 +1054,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     billGlanceStrip(d) +
     `</header>` +
     billMetaStrip(d) +
+    BILL_COVERAGE_NOTE +
     billCrsBlock(d) +
     billHistoryBlock(d) +
     billPackedBlock(d) +
