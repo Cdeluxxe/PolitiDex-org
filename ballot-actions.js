@@ -227,6 +227,81 @@
     return refs.slice(0, 7);
   }
 
+
+  /* ── BILL PAGE MANDATES, ATTACHED TO THE LETTER ───────────────────────────
+     A bill page's "What's next" strip (pdx-loop.js) lets the reader toggle the
+     People's Mandate reforms tied to that bill, on by default, and writes the
+     ones left on to sessionStorage under pdx_bill_mandates. When the letter
+     composer opens in the same tab, those reforms are attached to the draft
+     without a manual topic click:
+       · the manual template letter names the bill and the reforms;
+       · the topic matching the first attached reform is picked for the reader,
+         so AI help is offered straight away instead of "Pick an issue above";
+       · an AI draft gets the same bill-and-reforms paragraph added after it
+         comes back.
+     A reform the reader turned off is not attached. With none on, or no bill
+     page visited in this tab, the composer behaves exactly as before. The
+     reader can still switch topics, and can edit or delete the added lines. */
+  var BILL_MANDATES_KEY = 'pdx_bill_mandates';
+  var BILL_MANDATES_MAX_AGE = 6 * 60 * 60 * 1000;
+  function billMandates() {
+    var d = null;
+    try { d = JSON.parse(window.sessionStorage.getItem(BILL_MANDATES_KEY) || 'null'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || !d.number || !Array.isArray(d.mandates)) return null;
+    if (d.at && Date.now() - d.at > BILL_MANDATES_MAX_AGE) return null;
+    var list = [];
+    d.mandates.forEach(function (m) {
+      if (m && m.name && !list.some(function (x) { return x.id === m.id; })) {
+        list.push({ id: String(m.id || ''), name: String(m.name), issueKey: String(m.issueKey || '') });
+      }
+    });
+    if (!list.length) return null;
+    return { number: String(d.number), congress: d.congress, mandates: list };
+  }
+  function nameList(names) {
+    if (names.length <= 1) return names[0] || '';
+    if (names.length === 2) return names[0] + ' and ' + names[1];
+    return names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
+  }
+  function billMandateLine(bm) {
+    if (!bm) return '';
+    var names = bm.mandates.map(function (m) { return m.name; });
+    return 'I\'m writing about ' + bm.number + '. The People\u2019s Mandate reform' + (names.length === 1 ? '' : 's') +
+      ' I\u2019m including from that bill: ' + nameList(names) + '.';
+  }
+  // Put the line into a letter, before the thank-you close when there is one.
+  function withBillMandates(text, bm) {
+    var line = billMandateLine(bm);
+    text = String(text == null ? '' : text);
+    if (!line || text.indexOf(line) >= 0) return text;
+    var close = '\n\nThank you for your time';
+    var i = text.indexOf(close);
+    if (i >= 0) return text.slice(0, i) + '\n\n' + line + text.slice(i);
+    return text.replace(/\s+$/, '') + '\n\n' + line;
+  }
+  // A readable topic name: the site's label when this page has it, else the
+  // reform's own name (never the raw key with underscores).
+  function billTopicName(k, fallback) {
+    var lb = '';
+    try { lb = issueLabel(k) || ''; } catch (e) { lb = ''; }
+    if (!lb || lb === k) { try { var e2 = (window.ISSUE_MAP || {})[k]; lb = (e2 && e2.label) || ''; } catch (e3) { lb = ''; } }
+    lb = String(lb || '').replace(/^[^A-Za-z0-9]+/, '').trim();
+    if (lb && lb !== k) return lb;
+    return fallback || String(k || '').replace(/_/g, ' ');
+  }
+  // The topic to start on: the first attached reform's topic the rep has a
+  // reference point on, else a plain topic reference for it.
+  function billMandateRef(bm, refs) {
+    if (!bm) return null;
+    for (var i = 0; i < bm.mandates.length; i++) {
+      var k = bm.mandates[i].issueKey;
+      if (!k) continue;
+      for (var j = 0; j < refs.length; j++) if (refs[j].issueKey === k) return { ref: refs[j], add: false };
+      return { ref: { id: 'bill:' + k, kind: 'bill-topic', rank: 4, topic: billTopicName(k, bm.mandates[i].name), issueKey: k, label: bm.mandates[i].name, detail: '' }, add: true };
+    }
+    return null;
+  }
+
   // Build a respectful, nonpartisan draft that references the chosen point.
   function draftFor(rep, ref) {
     var name = rep.name;
@@ -252,6 +327,8 @@
     } else if (ref.kind === 'stance') {
       mid = '\n\nI\'m writing about your position on ' + ref.topic + '. As I understand it:\n  • ' + ref.detail + '\n\n' +
         'I\'d value hearing more about your current thinking and the specific actions you\'re taking on this issue.';
+    } else if (ref.kind === 'bill-topic') {
+      mid = '\n\nI\'m writing to ask where you stand on ' + ref.topic + '. I\'d value hearing your current thinking and the specific actions you\'re taking on this issue.';
     } else {
       mid = '\n\nAs one of the people you represent, I care about how decisions get made and followed through on. I\'d appreciate knowing your current priorities and how I can stay informed about your work.';
     }
@@ -450,7 +527,9 @@
       if (d.ai === true && d.body && c.ref === refAtAsk) {
         var subEl = document.getElementById('pdx-act-subject'), msgEl = document.getElementById('pdx-act-message');
         if (subEl) subEl.value = d.subject || subEl.value;
-        if (msgEl) msgEl.value = d.body;
+        if (msgEl) msgEl.value = withBillMandates(d.body, c.billMandates || null);
+        c.aiDraftBody = d.body;   // kept so a repaint keeps the AI draft, with the bill's mandates
+        c.aiDraftSubject = d.subject || '';
         c.aiFacts = Array.isArray(d.facts) ? d.facts : [];
         c.ai = { state: 'off', done: true, note: 'Here is your AI draft. Fill in your name and address, read it over, and change anything you like.' };
         toast('Your draft is ready — read it over before you send.');
@@ -475,12 +554,14 @@
         : r.kind === 'promise-pending' ? '⏳ ' + r.topic
         : r.kind === 'promise-kept' ? '✅ ' + r.topic
         : r.kind === 'stance' ? '🎯 ' + r.topic
+        : r.kind === 'bill-topic' ? '📜 ' + r.topic
         : '✉️ General';
       return '<button type="button" class="pdx-act-ref-chip' + (r.id === ref.id ? ' is-on' : '') + '" data-act-ref="' + esc(r.id) + '">' + esc(lbl) + '</button>';
     }).join('');
 
-    var draft = draftFor(rep, ref);
-    var subject = subjectFor(rep, ref);
+    var bm = _composer.billMandates || null;
+    var draft = bm && _composer.aiDraftBody ? withBillMandates(_composer.aiDraftBody, bm) : withBillMandates(draftFor(rep, ref), bm);
+    var subject = bm && _composer.aiDraftSubject ? _composer.aiDraftSubject : subjectFor(rep, ref);
     var contact = resolveContact(rep);
 
     var sendRow = '';
@@ -518,7 +599,19 @@
     if (!rec) { toast('No record on file for this official yet.'); return; }
     var rep = { pid: pid, name: rec.name || String(pid).replace(/_/g, ' '), office: rec.office || '', rec: rec };
     var refs = refsFor(pid, rec);
-    _composer = { rep: rep, refs: refs, ref: refs[0], ai: { state: 'checking', note: '' }, ask: 'stand', story: '', aiFacts: [] };
+    var bm = billMandates();
+    var startRef = refs[0];
+    var pick = billMandateRef(bm, refs);
+    if (pick) {
+      if (pick.add) {
+        // Keep the list short, as refsFor does: the new topic goes ahead of the general option.
+        var gi = refs.length - 1;
+        refs.splice(gi, 0, pick.ref);
+        if (refs.length > 8) refs.splice(refs.length - 2, 1);
+      }
+      startRef = pick.ref;
+    }
+    _composer = { rep: rep, refs: refs, ref: startRef, billMandates: bm, aiDraftBody: '', aiDraftSubject: '', ai: { state: 'checking', note: '' }, ask: 'stand', story: '', aiFacts: [] };
     ensureContacts();
     var o = ensureOverlay();
     _lastFocus = document.activeElement;
@@ -849,6 +942,7 @@
         var st = document.getElementById('pdx-act-story');
         if (st) _composer.story = String(st.value || '').slice(0, 300);
         _composer.ref = found; _composer.aiFacts = [];
+        _composer.aiDraftBody = ''; _composer.aiDraftSubject = '';
         var after = !!(_composer.ai && _composer.ai.done);
         renderComposer();
         if (after) loadAiStatus(); // a draft was just used; ask again whether one is left
@@ -891,6 +985,8 @@
     KEY: KEY, COLLECTION: COLLECTION,
     render: render,
     contact: openComposer,           // window.PDXActions.contact(pid) from anywhere
+    billMandates: billMandates,
+    withBillMandates: withBillMandates,
     closeContact: closeComposer,
     contactedCount: contactedCount,
     addDeadlineToCalendar: function (id) { var ev = null; upcomingDeadlines().forEach(function (x) { if (x.e.id === id) ev = x.e; }); if (ev) downloadICS(ev); }

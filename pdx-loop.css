@@ -126,3 +126,22 @@
 }
 .pdx-loop-chip[data-ic="on"]:hover, .pdx-loop-chip[data-ic="on"]:focus-visible { border-color: var(--pdx-ic); color: #fff; }
 .pdx-loop-chip[data-ic="on"]:focus-visible { outline: 2px solid var(--pdx-ic); outline-offset: 2px; }
+
+/* Bill page: each reform in step 2 is a toggle (on by default). The ones left
+   on are added to a letter or post written about this bill. */
+.pdx-loop-mtog { display: inline-flex; align-items: stretch; }
+.pdx-loop-mtog-btn { border-radius: 0.6rem 0 0 0.6rem; }
+/* On: the chip keeps its topic-tree family colour; the ✓ mark shows it is on.
+   A reform with no colour gets a plain light edge. */
+.pdx-loop-mtog-btn[aria-pressed="true"] { color: #fff; }
+.pdx-loop-mtog-btn[aria-pressed="true"]:not([data-ic="on"]) { border-color: rgba(231, 238, 251, 0.55); }
+.pdx-loop-mtog-btn[aria-pressed="false"] { opacity: 0.6; text-decoration: line-through; }
+.pdx-loop-mtog-mark { font-weight: 700; color: #f5c842; min-width: 0.8em; text-align: center; }
+.pdx-loop-mtog-btn[aria-pressed="false"] .pdx-loop-mtog-mark { color: #9fb4d4; }
+.pdx-loop-mtog-link {
+  display: inline-flex; align-items: center; padding: 0.35rem 0.5rem; text-decoration: none;
+  color: #9fb4d4; border: 1px solid rgba(148, 163, 184, 0.35); border-left: 0; border-radius: 0 0.6rem 0.6rem 0;
+  background: rgba(255, 255, 255, 0.04); font-size: 0.84rem;
+}
+.pdx-loop-mtog-link:hover, .pdx-loop-mtog-link:focus-visible { color: #fff; border-color: #f5c842; }
+.pdx-loop-mtog-note { flex-basis: 100%; margin: 0.15rem 0 0; font-size: 0.78rem; line-height: 1.4; color: #9fb4d4; }
