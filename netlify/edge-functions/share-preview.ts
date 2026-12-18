@@ -959,33 +959,54 @@ function billDocBlock(d: BillDoc, forPath: string): string {
   // same "Every topic this act touches" section, with a plain note in place of
   // the list, so a bill without topics reads like every other bill page. A
   // "live" document (identity only) stays as it was.
+  // ONE TOPICS SECTION. The chips ("Every topic this bill touches"), the
+  // other-bills counts ("Other bills on each topic") and the topic rows ("Every
+  // topic this act touches") used to be three stacked blocks listing the same
+  // topics. They are now one section: bigger chips at the top, then one card per
+  // topic with its name linked to /i/<key>, its sentence, and its bill counts.
+  // No "Quick look" door. Each card keeps id="pdx-topic-<key>" so arriving on
+  // /b/…#pdx-topic-<key> still lands on that topic and recolours the timeline.
+  const topicRows = new Map(topicBillsForDoc(d, 3).map((r) => [r.key, r]));
   const issues = d.issues.length
-    ? `<section class="pdx-bill-issues" data-pdx-bill-issues>` +
-      `<h2>Every topic this act touches</h2><ul>` +
-      uniqueTopicItems(d.issues).map((x) => {
-        // A row with an issue key is an anchor target (#pdx-topic-<key>, which the
-        // "Also touches" chips scroll to), takes its core family's colour from
-        // bill.html's tint script (data-pdx-bill-issue-key), and carries two doors
-        // with distinct labels: "Quick look" opens the in-page issue drawer where
-        // one is loaded; "Open the issue page" goes to /i/<key>.
-        const k = x.key && /^[A-Za-z0-9_]+$/.test(x.key) ? x.key : "";
-        const idAttr = k ? ` id="pdx-topic-${attr(k)}" data-pdx-bill-issue-key="${attr(k)}"` : "";
-        const href = k ? `/i/${attr(encodeURIComponent(k))}` : "";
-        const acts = k
-          ? `<span class="pdx-bill-acts" data-pdx-bill-acts>` +
-            `<a class="pdx-bill-act" href="${href}" data-pdx-open-drawer="${attr(k)}" aria-label="${attr("Quick look at " + x.issue + " on this page")}">Quick look</a>` +
-            `</span>`
-          : "";
-        return `<li data-pdx-bill-issue${idAttr}><span class="pdx-bill-iss-i">${text(x.issue)}</span>` +
-          (x.line ? ` <span class="pdx-bill-iss-l">${text(x.line)}</span>` : "") +
-          billTopicLines(d, x.key) +
-          acts +
-          `</li>`;
-      }).join("") +
-      `</ul></section>`
+    ? (() => {
+        const items = uniqueTopicItems(d.issues);
+        const seenChip = new Set<string>();
+        const chipHtml = d.issues
+          .filter((x) => x.key && /^[A-Za-z0-9_]+$/.test(x.key))
+          .filter((x) => (seenChip.has(x.key) ? false : (seenChip.add(x.key), true)))
+          .map((x) =>
+          `<a class="pdx-bill-tag" href="/i/${attr(encodeURIComponent(x.key))}" data-pdx-bill-tag="${attr(x.key)}">${text(x.issue)}</a>`
+        ).join(" ");
+        const cards = items.map((x) => {
+          const k = x.key && /^[A-Za-z0-9_]+$/.test(x.key) ? x.key : "";
+          const idAttr = k ? ` id="pdx-topic-${attr(k)}" data-pdx-bill-issue-key="${attr(k)}"` : "";
+          const href = k ? `/i/${attr(encodeURIComponent(k))}` : "";
+          const name = k
+            ? `<a class="pdx-bill-iss-i pdx-bill-iss-link" href="${href}">${text(x.issue)}</a>`
+            : `<span class="pdx-bill-iss-i">${text(x.issue)}</span>`;
+          const r = k ? topicRows.get(k) : undefined;
+          const counts = r
+            ? `<p class="pdx-bill-topic-counts" data-pdx-bill-topic="${attr(k)}">` +
+              `<a class="pdx-bill-topics-all" href="/i/${attr(encodeURIComponent(k))}#pdx-issue-bills">All bills on ${text(r.issue)} (${r.count}) →</a>` +
+              (r.sup + r.opp > 0
+                ? ` <span class="pdx-bill-topics-split" data-pdx-topic-split="${r.sup}-${r.opp}"><span class="pdx-bill-topics-sup">Supports ${r.sup}</span> · <span class="pdx-bill-topics-opp">Opposes ${r.opp}</span></span>`
+                : "") +
+              `</p>`
+            : "";
+          return `<li data-pdx-bill-issue${idAttr}>${name}` +
+            (x.line ? ` <span class="pdx-bill-iss-l">${text(x.line)}</span>` : "") +
+            billTopicLines(d, x.key) +
+            counts +
+            `</li>`;
+        }).join("");
+        return `<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues data-pdx-bill-topics-one>` +
+          `<h2>Every topic this bill touches</h2>` +
+          (chipHtml ? `<p class="pdx-bill-also" data-pdx-bill-also>${chipHtml}</p>` : "") +
+          `<ul>${cards}</ul></section>`;
+      })()
     : d.held === "doc"
-    ? `<section class="pdx-bill-issues" data-pdx-bill-issues data-pdx-bill-issues-none>` +
-      `<h2>Every topic this act touches</h2>` +
+    ? `<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues data-pdx-bill-issues-none data-pdx-bill-topics-one>` +
+      `<h2>Every topic this bill touches</h2>` +
       `<p class="pdx-bill-issues-none">No topics are mapped to this bill yet.</p></section>`
     : "";
   return (
@@ -1012,9 +1033,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     billMetaStrip(d) +
     billCrsBlock(d) +
     billHistoryBlock(d) +
-    billAlsoLine(d) +
     billPackedBlock(d) +
-    billTopicBillsBlock(d) +
     issues +
     billProvisionsBlock(d) +
     billLedgerBlock(d) +

@@ -258,13 +258,13 @@ section("6 · one layout for mapped and unmapped bills");
   for (const k of unmapped) {
     const d = DOCS[k];
     const q = await page(`/b/${encodeURIComponent(d.s)}/${encodeURIComponent(d.n)}`);
-    ok(/<section class="pdx-bill-issues" data-pdx-bill-issues data-pdx-bill-issues-none><h2>Every topic this act touches<\/h2><p class="pdx-bill-issues-none">No topics are mapped to this bill yet\.<\/p><\/section>/.test(q.body),
+    ok(/<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues data-pdx-bill-issues-none data-pdx-bill-topics-one><h2>Every topic this bill touches<\/h2><p class="pdx-bill-issues-none">No topics are mapped to this bill yet\.<\/p><\/section>/.test(q.body),
       `${k}: unmapped bill keeps the topics section with the empty-state note`);
     const o = order(q.body);
     ok(o.indexOf("pdx-bill-issues") > o.indexOf("pdx-bill-history"), `${k}: the topics section sits after History, as on mapped bills (${o.join(" > ")})`);
   }
   const mapped = await page("/b/119/H.R.%20185");
-  ok(/<section class="pdx-bill-issues" data-pdx-bill-issues><h2>Every topic this act touches<\/h2><ul>/.test(mapped.body), "H.R. 185 (mapped) still lists its topics");
+  ok(/<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues data-pdx-bill-topics-one><h2>Every topic this bill touches<\/h2>/.test(mapped.body), "H.R. 185 (mapped) still lists its topics");
   ok(!/data-pdx-bill-issues-none/.test(mapped.body), "H.R. 185 shows no empty-state note");
   ok(/\.pdx-bill-issues-none \{/.test(BILL_HTML), "bill.html styles the empty-state note");
   const mo = order(mapped.body), uo = order((await page(`/b/${encodeURIComponent(DOCS[unmapped[0]].s)}/${encodeURIComponent(DOCS[unmapped[0]].n)}`)).body);
