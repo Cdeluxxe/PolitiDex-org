@@ -1,0 +1,72 @@
+# PR closing prompt — posts one "Next-Action Closing Prompt" comment on every
+# non-draft pull request (not just batch PRs), so each PR ends by nudging the
+# next concrete move: a companion/follow-up PR, or additions to this PR or the
+# next one.
+#
+# - Fires on opened / ready_for_review / reopened. Draft PRs are skipped until
+#   they are marked ready for review.
+# - Idempotent: the comment carries the hidden marker
+#   <!-- pdx-pr-closing-prompt -->. Re-runs find that comment and update it in
+#   place (only if the text changed) instead of posting a duplicate.
+# - Posts a fixed comment only. It never checks out or runs PR code, never
+#   merges anything, and touches no site files or data.
+# - The same prompt is pre-filled in .github/PULL_REQUEST_TEMPLATE.md for PRs
+#   opened from the GitHub web UI; this comment also covers PRs opened with the
+#   gh CLI or by automation, which skip the template.
+name: PR closing prompt
+
+on:
+  pull_request:
+    types: [opened, ready_for_review, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-closing-prompt-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  closing-prompt:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post or update the next-action closing prompt
+        uses: actions/github-script@v7
+        env:
+          PROMPT_BODY: "<!-- pdx-pr-closing-prompt -->\n> [!NOTE]\n> **Next-Action Closing Prompt**\n>\n> 1. **Follow-up PR:** Is there a companion or follow-up PR that would strengthen, complete, or pair with this one? (Name the next slice so we can roll straight into it once this merges.)\n> 2. **After-the-fact additions:** Is there anything that should be added to **this PR** before merging, or queued onto the **next PR** after the fact?\n>\n> Reply with the next move, or merge to roll straight into the next item."
+        with:
+          script: |
+            const marker = '<!-- pdx-pr-closing-prompt -->';
+            const body = process.env.PROMPT_BODY;
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+              per_page: 100,
+            });
+            const existing = comments.filter(
+              (c) => c.user && c.user.type === 'Bot' && c.body && c.body.includes(marker)
+            );
+
+            if (existing.length === 0) {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              core.info(`Posted closing prompt on #${issue_number}.`);
+            } else {
+              const [keep, ...dupes] = existing;
+              if (keep.body !== body) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: keep.id, body });
+                core.info(`Updated existing closing prompt on #${issue_number}.`);
+              } else {
+                core.info(`Closing prompt on #${issue_number} is already current.`);
+              }
+              for (const d of dupes) {
+                await github.rest.issues.deleteComment({ owner, repo, comment_id: d.id });
+                core.info(`Removed duplicate closing prompt comment ${d.id}.`);
+              }
+            }
