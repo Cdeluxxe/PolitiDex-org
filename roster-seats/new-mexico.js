@@ -67,6 +67,7 @@
     "little_nm": {"name":"Charlotte Little","office":"New Mexico State Representative","state":"New Mexico","district":"District 68"},
     "lopez_nm": {"name":"Linda López","office":"New Mexico State Senator","state":"New Mexico","district":"District 11"},
     "lord_nm": {"name":"Stefani Lord","office":"New Mexico State Representative","state":"New Mexico","district":"District 22"},
+    "lori_martinez_nm": {"name":"Lori Martinez","office":"New Mexico State Representative","state":"New Mexico","district":"District 37"},
     "lujan": {"name":"Ben Ray Luján","office":"Assistant Senate Democratic Leader","state":"New Mexico","party":"D"},
     "lujan_nm": {"name":"Tara Luján","office":"New Mexico State Representative","state":"New Mexico","district":"District 48"},
     "lundstrom_nm": {"name":"Patty Lundstrom","office":"New Mexico State Representative","state":"New Mexico","district":"District 9"},
@@ -120,7 +121,9 @@
     "trujillo_nm": {"name":"Linda Trujillo","office":"New Mexico State Senator","state":"New Mexico","district":"District 24"},
     "vincent_nm": {"name":"Harlan Vincent","office":"New Mexico State Representative","state":"New Mexico","district":"District 56"},
     "wilson_nm": {"name":"Rex Wilson","office":"New Mexico State Senator","state":"New Mexico","district":"District 33"},
-    "woods_nm": {"name":"Pat Woods","office":"New Mexico State Senator","state":"New Mexico","district":"District 7"}
+    "woods_nm": {"name":"Pat Woods","office":"New Mexico State Senator","state":"New Mexico","district":"District 7"},
+    "yolanda_jaramillo_nm": {"name":"Yolanda Jaramillo","office":"New Mexico State Representative","state":"New Mexico","district":"District 41"},
+    "zamora_nm": {"name":"Martin R. Zamora","office":"New Mexico State Representative","state":"New Mexico","district":"District 63"}
   };
   for (var k in rows) { if (Object.prototype.hasOwnProperty.call(rows, k) && !T[k]) T[k] = rows[k]; }
   var L = window.PDX_SEAT_ROSTER_STATES = window.PDX_SEAT_ROSTER_STATES || {};
