@@ -127,6 +127,9 @@ if (base) {
   // Bookmark stance cards from X Bookmark Batches 6-7 (Dec 18, 2026) add or extend cards for these lawmakers on purpose.
   const BOOKMARK67 = ["lee", "slotkin", "van_hollen", "rand_paul", "ron_johnson", "jason_crow", "schumer"];
   for (const k of BOOKMARK67) mine.add(k);
+  // Ukraine X stance cards (Dec 18, 2026) add Ukraine / Further U.S. Aid to Ukraine cards, or extra evidence, for these lawmakers on purpose.
+  const UKRAINE_X = ["donald_norcross", "sarah_elfreth", "valerie_foushee", "grace_meng", "laura_gillen", "mary_scanlon", "joaquin_castro", "lizzie_fletcher", "kim_schrier", "chuck_fleischmann", "bill_huizenga", "brad_knott", "keith_self", "pat_fallon", "betty_mccollum", "robert_menendez", "john_larson", "ami_bera", "mark_pocan", "rand_paul", "don_bacon", "wicker", "april_mcclain_delaney", "paul_tonko", "julie_johnson", "michael_baumgartner", "lance_gooden", "massie", "tillis", "fitzpatrick", "coons"];
+  for (const k of UKRAINE_X) mine.add(k);
   const baseKeys = Object.keys(B);
   ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
   ok(Object.keys(S).filter((k) => !(k in B)).every((k) => mine.has(k)), "the only new people are the four named here");

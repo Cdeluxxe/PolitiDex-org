@@ -4,8 +4,8 @@
  "summary": {
   "new_politicians": 802,
   "newly_elected": 88,
-  "new_pages": 1736,
-  "new_issue_pairs": 3190,
+  "new_pages": 1737,
+  "new_issue_pairs": 3191,
   "existing_pages_with_extra_pairs": 142,
   "existing_extra_pairs": 510,
   "newly_elected_federal_with_pairs": 13,
@@ -21092,6 +21092,15 @@
      "source_tier": 1,
      "source_id": "pool-issues-gun-violence-prevention",
      "url": "https://elfreth.house.gov/issues/gun-violence-prevention"
+    },
+    {
+     "politician_id": "sarah_elfreth",
+     "topic": "ukraine_aid",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-elfreth-questions-hegseth-sexual-assaul",
+     "url": "https://elfreth.house.gov/media/press-releases/elfreth-questions-hegseth-sexual-assault-prevention-support-ukraine-global"
     }
    ]
   },
