@@ -7,7 +7,7 @@
   'use strict';
   var T = window.PDX_SEAT_ROSTER = window.PDX_SEAT_ROSTER || {};
   var rows = {
-
+    "eleanor_holmes_norton": {"name":"Eleanor Holmes Norton","office":"U.S. Delegate","state":"District of Columbia","district":"DC-AL","party":"D"}
   };
   for (var k in rows) { if (Object.prototype.hasOwnProperty.call(rows, k) && !T[k]) T[k] = rows[k]; }
   var L = window.PDX_SEAT_ROSTER_STATES = window.PDX_SEAT_ROSTER_STATES || {};

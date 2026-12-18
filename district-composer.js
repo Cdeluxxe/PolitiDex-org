@@ -312,6 +312,7 @@
     'ga-cd-10': 1,
     'ga-cd-11': 1,
     'ga-cd-12': 1,
+    'ga-cd-13': 1,
     'ga-cd-14': 1,
     'ga-us-senate-jon_ossoff': 1,
     'ga-us-senate-warnock': 1,

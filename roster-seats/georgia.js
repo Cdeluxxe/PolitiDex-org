@@ -83,6 +83,7 @@
     "emanuel_jones_ga": {"name":"Emanuel Jones","office":"Georgia State Senator","state":"Georgia","district":"SD 10"},
     "erwin_ga": {"name":"Chris Erwin","office":"Georgia State Representative","state":"Georgia","district":"HD 32"},
     "evans_ga": {"name":"Stacey Evans","office":"Georgia State Representative","state":"Georgia","district":"HD 57"},
+    "everton_blair_jr": {"name":"Everton Blair Jr.","office":"U.S. Representative","state":"Georgia · GA-13","district":"GA-13","party":"D"},
     "fincher_ga": {"name":"Bill Fincher","office":"Georgia State Representative","state":"Georgia","district":"HD 23"},
     "flournoy_ga": {"name":"Robert Flournoy","office":"Georgia State Representative","state":"Georgia","district":"HD 74"},
     "ford_ga": {"name":"Jaclyn Ford","office":"Georgia State Representative","state":"Georgia","district":"HD 170"},

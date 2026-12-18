@@ -45,7 +45,7 @@ function mirrorFeeds(l) {
     const [kind, a] = seat.split("|");
     for (const pid of pids) {
       const row = Object.values(l.states).find((r) => r[pid])[pid];
-      if (kind.startsWith("us-") && bio[pid]) federal.push({ seat, bioguide: bio[pid], name: row.name, party: row.party || null, office: kind === "us-senate" ? "U.S. Senator" : "U.S. Representative", district: kind === "us-house" ? a : null });
+      if (kind.startsWith("us-")) federal.push({ seat, bioguide: bio[pid] || null, name: row.name, party: row.party || null, office: kind === "us-senate" ? "U.S. Senator" : "U.S. Representative", district: kind === "us-house" ? a : null });
       if (kind.startsWith("state-") && (a === "UT" || a === "VT")) state.push({ seat, name: row.name, party: row.party || null, office: row.office, district: row.district || null });
     }
   }

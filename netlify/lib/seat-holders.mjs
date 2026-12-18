@@ -328,6 +328,7 @@ export const SEAT_HOLDERS = {
   "ga-house-10": {"pid":"mike_collins","name":"Mike Collins","previous":[]},
   "ga-house-11": {"pid":"barry_loudermilk","name":"Barry Loudermilk","previous":[]},
   "ga-house-12": {"pid":"rick_allen","name":"Rick W. Allen","previous":[]},
+  "ga-house-13": {"pid":"everton_blair_jr","name":"Everton Blair Jr.","previous":[]},
   "ga-house-14": {"pid":"clay_fuller","name":"Clay Fuller","previous":[]},
   "ga-house-2": {"pid":"sanford_bishop","name":"Sanford D. Bishop, Jr.","previous":[]},
   "ga-house-3": {"pid":"brian_jack","name":"Brian Jack","previous":[]},
