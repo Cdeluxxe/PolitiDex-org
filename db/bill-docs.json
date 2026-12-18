@@ -8503,6 +8503,40 @@
     }
    ]
   },
+  "119|H.J.Res. 152": {
+   "s": "119",
+   "n": "H.J.Res. 152",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections.",
+   "m": [
+    {
+     "i": "Election Integrity",
+     "k": "election_integrity",
+     "l": "Would amend the Constitution so only U.S. citizens may vote in federal elections; failed House suspension vote 250-173.",
+     "d": "s"
+    },
+    {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship",
+     "l": "Would write a citizens-only voting requirement for federal elections into the Constitution; failed House suspension vote 250-173.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-19"
+   },
+   "h": [
+    {
+     "d": "2026-03-19",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/152"
+  },
   "119|H.J.Res. 210": {
    "s": "119",
    "n": "H.J.Res. 210",
@@ -13071,6 +13105,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1118"
+  },
+  "119|H.R. 1144": {
+   "s": "119",
+   "n": "H.R. 1144",
+   "c": "house",
+   "t": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act of 2025",
+   "m": [
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Reauthorizes federal anti-human-trafficking enforcement and victim-protection programs through FY2030; passed the House 376-44.",
+     "d": "s"
+    }
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2025-02-07"
+   },
+   "h": [
+    {
+     "d": "2025-02-07",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 376 - 44 (Roll no. 369)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1144"
   },
   "119|H.R. 1145": {
    "s": "119",
@@ -18041,6 +18108,51 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3493"
   },
+  "119|H.R. 3495": {
+   "s": "119",
+   "n": "H.R. 3495",
+   "c": "house",
+   "t": "Direct Seller and Real Estate Agent Harmonization Act",
+   "m": [
+    {
+     "i": "Gig Worker Rights",
+     "k": "gig_worker_rights",
+     "l": "Keeps direct sellers and real estate agents outside FLSA employee classification; passed the House 237-180.",
+     "d": "o"
+    },
+    {
+     "i": "Help Small Businesses",
+     "k": "econ_smallbiz",
+     "l": "Preserves independent-contractor status under federal wage law for real estate agents and direct sellers; passed the House 237-180.",
+     "d": "s"
+    },
+    {
+     "i": "Raise Wages & Protect Workers",
+     "k": "econ_workers",
+     "l": "Excludes real estate agents and direct sellers from federal minimum-wage and overtime rules; passed the House 237-180.",
+     "d": "o"
+    }
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2025-05-19"
+   },
+   "h": [
+    {
+     "d": "2025-05-19",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-03",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 237 - 180 (Roll no. 339)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3495"
+  },
   "119|H.R. 3499": {
    "s": "119",
    "n": "H.R. 3499",
@@ -20473,6 +20585,44 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4922"
   },
+  "119|H.R. 4931": {
+   "s": "119",
+   "n": "H.R. 4931",
+   "c": "house",
+   "t": "National Park System Long-Term Lease Investment Act",
+   "m": [
+    {
+     "i": "Balanced Land Use",
+     "k": "lands_balance",
+     "l": "Would let the National Park Service extend long-term park leases without competitive bidding; failed House suspension vote 216-208."
+    },
+    {
+     "i": "Protect Public Lands",
+     "k": "lands_preserve",
+     "l": "Would waive competitive bidding when extending long-term private leases inside national parks; failed House suspension vote 216-208.",
+     "d": "o"
+    }
+   ],
+   "st": "passed_senate",
+   "sl": "Passed the Senate — not law",
+   "o": {
+    "c": "house",
+    "d": "2025-08-08"
+   },
+   "h": [
+    {
+     "d": "2025-08-08",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-07",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment by Unanimous Consent."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4931"
+  },
   "119|H.R. 4975": {
    "s": "119",
    "n": "H.R. 4975",
@@ -20835,6 +20985,50 @@
     "d": "Introduced in House",
     "a": "2025-09-09"
    }
+  },
+  "119|H.R. 5267": {
+   "s": "119",
+   "n": "H.R. 5267",
+   "c": "house",
+   "t": "American Franchise Act",
+   "m": [
+    {
+     "i": "Help Small Businesses",
+     "k": "econ_smallbiz",
+     "l": "Limits joint-employer liability between franchise brands and local franchise owners under federal labor law; passed the House 231-187.",
+     "d": "s"
+    },
+    {
+     "i": "Raise Wages & Protect Workers",
+     "k": "econ_workers",
+     "l": "Narrows when franchise workers can hold parent brands jointly liable for wage and overtime claims; passed the House 231-187.",
+     "d": "o"
+    },
+    {
+     "i": "Union & Bargaining Rights",
+     "k": "union_rights",
+     "d": "o"
+    }
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2025-09-10"
+   },
+   "h": [
+    {
+     "d": "2025-09-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-02",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 231 - 187 (Roll no. 337)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5267"
   },
   "119|H.R. 5272": {
    "s": "119",
@@ -23851,6 +24045,39 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7256"
   },
+  "119|H.R. 7273": {
+   "s": "119",
+   "n": "H.R. 7273",
+   "c": "house",
+   "t": "NASA Reauthorization Act of 2026",
+   "m": [
+    {
+     "i": "Innovation & Light Rules",
+     "k": "tech_innovation",
+     "l": "Reauthorizes NASA space exploration, aeronautics and commercial space technology programs through FY2027; passed the House 413-10.",
+     "d": "s"
+    }
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2026-01-30"
+   },
+   "h": [
+    {
+     "d": "2026-01-30",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 413 - 10 (Roll no. 377)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7273"
+  },
   "119|H.R. 7401": {
    "s": "119",
    "n": "H.R. 7401",
@@ -25031,7 +25258,26 @@
      "l": "Would make agencies post big settlement agreements in a public database; it passed both chambers without a roll call.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "house",
+    "d": "2026-03-17"
+   },
+   "h": [
+    {
+     "d": "2026-11-18",
+     "a": "Passed the House",
+     "x": "Passed House by voice vote."
+    },
+    {
+     "d": "2026-12-14",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7934"
   },
   "119|H.R. 7961": {
    "s": "119",
@@ -30077,6 +30323,67 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11235"
   },
+  "119|H.R. 11236": {
+   "s": "119",
+   "n": "H.R. 11236",
+   "c": "house",
+   "t": "Banning Congressional, Presidential and Judicial Stock Trading Act",
+   "m": [
+    {
+     "i": "Ban Congressional Stock Trading",
+     "k": "stock_trading_ban",
+     "l": "Would ban members of Congress, federal judges, the President and senior officials from buying stocks; failed House suspension vote 242-177.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-12-04"
+   },
+   "h": [
+    {
+     "d": "2026-12-04",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11236"
+  },
+  "119|H.R. 11244": {
+   "s": "119",
+   "n": "H.R. 11244",
+   "c": "house",
+   "t": "Michael D. Rogers National Defense Authorization Act for Fiscal Year 2027",
+   "m": [
+    {
+     "i": "Peace Through Strength",
+     "k": "strong_defense",
+     "l": "Would authorize FY2027 defense programs, military construction and force levels; failed House suspension vote 205-216.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-12-08"
+   },
+   "h": [
+    {
+     "d": "2026-12-08",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+  },
   "119|H.R. 11270": {
    "s": "119",
    "n": "H.R. 11270",
@@ -30185,7 +30492,71 @@
      "l": "Would make technical corrections to the SECURE 2.0 retirement savings law; the House passed it 355-9.",
      "d": "s"
     }
-   ]
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "house",
+    "d": "2026-12-10"
+   },
+   "h": [
+    {
+     "d": "2026-12-14",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 355 - 9 (Roll no. 357)."
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11373"
+  },
+  "119|H.R. 11424": {
+   "s": "119",
+   "n": "H.R. 11424",
+   "c": "house",
+   "t": "Sam Graves Water Resources Development Act of 2026",
+   "m": [
+    {
+     "i": "Rebuild Roads & Bridges",
+     "k": "infrastructure",
+     "l": "Authorizes Army Corps port, levee, flood-control and water infrastructure projects nationwide; passed the House 416-4.",
+     "d": "s"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Authorizes Army Corps watershed restoration and EPA water programs; passed the House 416-4.",
+     "d": "s"
+    },
+    {
+     "i": "Water Storage & Infrastructure",
+     "k": "water_storage",
+     "l": "Authorizes Army Corps dam, water-supply and storage infrastructure projects and studies; passed the House 416-4.",
+     "d": "s"
+    }
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2026-12-15"
+   },
+   "h": [
+    {
+     "d": "2026-12-15",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 416 - 4 (Roll no. 368)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11424"
   },
   "119|H.Res. 1398": {
    "s": "119",
@@ -31473,6 +31844,44 @@
     "d": "Introduced in Senate",
     "a": "2025-01-21"
    }
+  },
+  "119|S. 162": {
+   "s": "119",
+   "n": "S. 162",
+   "c": "senate",
+   "t": "Recruiting Families Using Data Act of 2025",
+   "m": [
+    {
+     "i": "Help Families with Kids",
+     "k": "family_support",
+     "l": "Requires states to use data-driven plans to recruit foster and adoptive families and boost kinship placements; cleared Congress 382-42.",
+     "d": "s"
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-21"
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-06-11",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-02",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 382 - 42 (Roll no. 334)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/162"
   },
   "119|S. 175": {
    "s": "119",
@@ -35948,6 +36357,43 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3852"
   },
+  "119|S. 3897": {
+   "s": "119",
+   "n": "S. 3897",
+   "c": "senate",
+   "t": "Officer John Barnes and Chief Michael Ansbro Public Safety Officers' Benefit Program Expansion Act of 2026",
+   "m": [
+    {
+     "i": "Back Law Enforcement",
+     "k": "back_police",
+     "d": "s"
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "senate",
+    "d": "2026-02-24"
+   },
+   "h": [
+    {
+     "d": "2026-02-24",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-08-07",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-08",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 392 - 8 (Roll no. 340)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3897"
+  },
   "119|S. 3914": {
    "s": "119",
    "n": "S. 3914",
@@ -36652,6 +37098,44 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4369"
+  },
+  "119|S. 4395": {
+   "s": "119",
+   "n": "S. 4395",
+   "c": "senate",
+   "t": "Terrorism Risk Insurance Program Reauthorization Act of 2026",
+   "m": [
+    {
+     "i": "Bank & Financial Rules",
+     "k": "financial_regulation",
+     "l": "Reauthorizes the federal Terrorism Risk Insurance Program backstop for insurers through 2034; cleared Congress 379-23.",
+     "d": "s"
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "senate",
+    "d": "2026-04-27"
+   },
+   "h": [
+    {
+     "d": "2026-04-27",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-09-29",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-08",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 379 - 23 (Roll no. 341)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4395"
   },
   "119|S. 4506": {
    "s": "119",
@@ -38976,6 +39460,44 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5747"
+  },
+  "119|S. 6019": {
+   "s": "119",
+   "n": "S. 6019",
+   "c": "senate",
+   "t": "James T. Woods Act",
+   "m": [
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Makes threats directed at a minor a federal crime; cleared Congress 423-0.",
+     "d": "s"
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "senate",
+    "d": "2026-12-16"
+   },
+   "h": [
+    {
+     "d": "2026-12-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 423 - 0 (Roll no. 375)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/6019"
   },
   "119|S.Amdt. 8": {
    "s": "119",
