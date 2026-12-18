@@ -1,0 +1,604 @@
+{
+  "_meta": {
+    "jurisdiction": "ND",
+    "stateName": "North Dakota",
+    "legislature": "North Dakota Legislative Assembly",
+    "sessions": [
+      "69th Legislative Assembly — Regular Session (2025)",
+      "69th Legislative Assembly — Special Session (Jan 2026)"
+    ],
+    "source": "North Dakota Legislative Branch official bill overview, text, and roll call records (ndlegis.gov)",
+    "policy": "Hand-reviewed 2025–2026 North Dakota bills whose official Title and text point one clear way on a canonical db/issue-keys.json topic. Zero weights, levels, or primary labels; each mapped idea row counts 1 on its topic.",
+    "reviewedAt": "2026-12-18"
+  },
+  "bills": [
+    {
+      "bill": "HB 1095",
+      "year": 2025,
+      "session": "regular",
+      "title": "Child protective services and school district child safety liaison work group",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1095.html",
+      "issues": [
+        {
+          "issueKey": "school_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a child protective services and school district child safety liaison work group to coordinate student safety responses."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1114",
+      "year": 2025,
+      "session": "regular",
+      "title": "Individual and group health insurance coverage of insulin drugs and supplies",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1114.html",
+      "issues": [
+        {
+          "issueKey": "insulin_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory out-of-pocket cost limitations for insulin drugs and supplies under individual and group health benefit plans."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1139",
+      "year": 2025,
+      "session": "regular",
+      "title": "Sales tax exemption for fire departments",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1139.html",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a state sales tax exemption for qualifying purchases made by fire departments."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1144",
+      "year": 2025,
+      "session": "regular",
+      "title": "Transgender student accommodations and restroom use in public schools",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1144.html",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts public school restroom and accommodation policies for transgender students to biological sex and establishes penalties."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1145",
+      "year": 2025,
+      "session": "regular",
+      "title": "Displays of the Ten Commandments in state educational institutions and public schools",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1145.html",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates prominent displays of the Ten Commandments in state higher-education institutions and public schools."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1181",
+      "year": 2025,
+      "session": "regular",
+      "title": "Gender usage in the North Dakota Century Code",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1181.html",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Amends statutory construction in the North Dakota Century Code to define gender terms strictly by biological sex."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1213",
+      "year": 2025,
+      "session": "regular",
+      "title": "Transfer to the infrastructure revolving loan fund",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1213.html",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Transfers state funds into the Infrastructure Revolving Loan Fund to finance public infrastructure projects."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1258",
+      "year": 2025,
+      "session": "regular",
+      "title": "Energy conversion and transmission facility siting and local zoning",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1258.html",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits state electric energy conversion facility siting certificates from superseding or preempting local land-use and zoning ordinances."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1275",
+      "year": 2025,
+      "session": "regular",
+      "title": "Natural gas distribution infrastructure grant program",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1275.html",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates funding to the Industrial Commission for a grant program expanding natural gas distribution infrastructure."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1279",
+      "year": 2025,
+      "session": "regular",
+      "title": "Coal conversion facilities tax and coal severance tax exemptions",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1279.html",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides a partial exemption from the coal conversion facilities tax and an exemption from the coal severance tax to support lignite energy production."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1297",
+      "year": 2025,
+      "session": "regular",
+      "title": "Prohibiting approval voting and ranked-choice voting in elections",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1297.html",
+      "issues": [
+        {
+          "issueKey": "ranked_choice_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits approval voting and ranked-choice voting in state and local elections and preempts city and county home-rule authority to adopt them."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1300",
+      "year": 2025,
+      "session": "regular",
+      "title": "Legislative term limits calculation of years of service",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1300.html",
+      "issues": [
+        {
+          "issueKey": "term_limits",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Delays the calculation of constitutional legislative term limits so years of service do not begin running until first elected or appointed after January 1, 2023."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1332",
+      "year": 2025,
+      "session": "regular",
+      "title": "Value-added agriculture facility incentive program",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1332.html",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Amends and transfers state funding to support the value-added agriculture facility incentive program."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1352",
+      "year": 2025,
+      "session": "regular",
+      "title": "Possession of firearms or dangerous weapons at a church or place of worship",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1352.html",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes churches and other places of worship from the statutory prohibition on carrying firearms or dangerous weapons at public gatherings."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1365",
+      "year": 2025,
+      "session": "regular",
+      "title": "Possession of firearms or dangerous weapons at publicly owned or operated buildings",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1365.html",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Narrows the ban on carrying firearms in publicly owned or operated buildings to nonpublic areas or public areas with weapons-detection screening and armed security."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1373",
+      "year": 2025,
+      "session": "regular",
+      "title": "Definition of human being and person for murder, assault, and wrongful death",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1373.html",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Defines human being and person to include an unborn child from fertilization under North Dakota murder, assault, and wrongful death statutes."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1456",
+      "year": 2025,
+      "session": "regular",
+      "title": "School chaplains in public school districts",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1456.html",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes public school districts to employ or accept volunteer school chaplains to provide support services."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1475",
+      "year": 2025,
+      "session": "regular",
+      "title": "Universal free school breakfast and lunch program",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1475.html",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a state program providing breakfast and lunch at no cost to all students at participating public, nonpublic, and tribal schools."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1493",
+      "year": 2025,
+      "session": "regular",
+      "title": "Repeal of the Office of Legal Immigration",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1493.html",
+      "issues": [
+        {
+          "issueKey": "immig_legal",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Repeals the statutory section establishing North Dakota's Office of Legal Immigration."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1496",
+      "year": 2025,
+      "session": "regular",
+      "title": "Landlord obligations owed to a tenant — minimum winter heat standard",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1496.html",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Defines reasonable heat required of residential landlords between October 1 and April 30 as a minimum temperature of 68 degrees Fahrenheit."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1511",
+      "year": 2025,
+      "session": "regular",
+      "title": "Limitations on the performance of an abortion and physician instructional course",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1511.html",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits physicians from performing abortions outside medical emergencies without completing a state-approved abortion-law instructional course within two years, with criminal penalties."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1540",
+      "year": 2025,
+      "session": "regular",
+      "title": "Education savings account program for nonpublic students",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1540.html",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates and funds a state Education Savings Account program for eligible students not enrolled in public school or homeschooling."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1581",
+      "year": 2025,
+      "session": "regular",
+      "title": "Appropriation for tribal tourism grants",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo1581.html",
+      "issues": [
+        {
+          "issueKey": "travel_tourism",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates Department of Commerce funding to award grants supporting tribal tourism initiatives."
+        }
+      ]
+    },
+    {
+      "bill": "HCR 3013",
+      "year": 2025,
+      "session": "regular",
+      "title": "Concurrent resolution urging the U.S. Supreme Court to restore the definition of marriage",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo3013.html",
+      "issues": [
+        {
+          "issueKey": "same_sex_marriage",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Urges the U.S. Supreme Court to overturn same-sex marriage precedent and restore the definition of marriage to one man and one woman."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2097",
+      "year": 2025,
+      "session": "regular",
+      "title": "Rural community endowment fund and committee",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo2097.html",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates and funds a Rural Community Endowment Fund and oversight committee to support rural North Dakota communities."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2131",
+      "year": 2025,
+      "session": "regular",
+      "title": "Workforce training center funding distribution",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo2131.html",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a statutory funding distribution framework for regional workforce training centers."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2213",
+      "year": 2025,
+      "session": "regular",
+      "title": "Public school mathematics curriculum, screening, intervention, and instructor competency",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo2213.html",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes and funds statewide K-12 mathematics curriculum, screening, intervention, and teacher professional development programs."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2225",
+      "year": 2025,
+      "session": "regular",
+      "title": "Housing for Opportunity, Mobility, and Empowerment (HOME) program appropriation",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo2225.html",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates funding to the Department of Commerce for the Housing for Opportunity, Mobility, and Empowerment housing assistance program."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2231",
+      "year": 2025,
+      "session": "regular",
+      "title": "Medicaid covered dental services and Medicaid expansion coverage",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo2231.html",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands North Dakota Medicaid and Medicaid expansion benefits to cover medically necessary dental services, dental screening, case management, and teledentistry."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2244",
+      "year": 2025,
+      "session": "regular",
+      "title": "Parental involvement in a child's education and upbringing",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo2244.html",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens statutory parental involvement and rights regarding public school curriculum and a child's upbringing."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2307",
+      "year": 2025,
+      "session": "regular",
+      "title": "Public library and school explicit sexual material safety policies and compliance review",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo2307.html",
+      "issues": [
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires public libraries and school districts to adopt explicit-material protection policies and authorizes State's Attorney compliance reviews and penalties."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2339",
+      "year": 2025,
+      "session": "regular",
+      "title": "Electric utility wildfire mitigation plans and strict liability limitation",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo2339.html",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a wildfire mitigation plan framework for electric utilities and bars courts from applying strict liability to utilities for wildfire-related damages."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2352",
+      "year": 2025,
+      "session": "regular",
+      "title": "Authorization for children of inmates to reside at Heart River Correctional Center",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo2352.html",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes eligible infants and young children of incarcerated mothers to reside with them at the Heart River Correctional Center."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2390",
+      "year": 2025,
+      "session": "regular",
+      "title": "Rural catalyst committee, grant program, and fund",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo2390.html",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates and funds a Rural Catalyst Committee and grant program to invest in rural community development."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2400",
+      "year": 2025,
+      "session": "regular",
+      "title": "Education savings account program and compulsory attendance exceptions",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-overview/bo2400.html",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a state Education Savings Account program with continuing appropriations and criminal penalties for misuse of account funds."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1624 (Jan 2026 Sp.)",
+      "year": 2026,
+      "session": "special",
+      "title": "Offering school breakfast and lunch at no cost and school meals fund",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/special/bill-overview/bo1624.html",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a school meals fund and appropriates state funding to offer breakfast and lunch at no cost to students."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1626 (Jan 2026 Sp.)",
+      "year": 2026,
+      "session": "special",
+      "title": "Application of primary residence property tax credit and early-payment discount",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/special/bill-overview/bo1626.html",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Clarifies that the primary residence property tax credit is applied after other exemptions, credits, or early-payment discounts so homeowners retain full relief."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1627 (Jan 2026 Sp.)",
+      "year": 2026,
+      "session": "special",
+      "title": "Appropriation for school meals at no cost to eligible students",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/special/bill-overview/bo1627.html",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates funding to the Department of Public Instruction to provide school meals at no cost to eligible students."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2403 (Jan 2026 Sp.)",
+      "year": 2026,
+      "session": "special",
+      "title": "Medical facility emergency operating loan program",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/special/bill-overview/bo2403.html",
+      "issues": [
+        {
+          "issueKey": "health_rural",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates and funds a Bank of North Dakota medical facility emergency operating loan program to stabilize healthcare facilities."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "HB 1001",
+      "why": "Omnibus executive-branch agency budget appropriation (Governor's office salaries and operations); multi-purpose budget bill."
+    },
+    {
+      "bill": "HB 1003",
+      "why": "Omnibus Attorney General appropriation combining agency budget, witness fees, sobriety program fees, and tobacco trust fund transfers."
+    },
+    {
+      "bill": "HB 1168",
+      "why": "Omnibus multi-fund Legacy Fund and property tax conference package defeated in the House (13-77) in favor of HB 1176."
+    },
+    {
+      "bill": "HB 1176",
+      "why": "Uncontested / lopsided Final Passage in both chambers (House 86-4, Senate 46-0; below 10% losing-side threshold)."
+    },
+    {
+      "bill": "HB 1205",
+      "why": "Uncontested / lopsided Final Passage in both chambers (House 91-0, Senate 44-2)."
+    },
+    {
+      "bill": "HB 1485",
+      "why": "Uncontested / lopsided Final Passage in both chambers (House 91-2, Senate 46-1)."
+    },
+    {
+      "bill": "HB 1488",
+      "why": "Lopsided defeat in the House (6-87; below 10% losing-side threshold)."
+    },
+    {
+      "bill": "SB 2039",
+      "why": "Technical Taxation Committee update to platted agricultural property assessment definitions without a single clear directional tax-rate signal."
+    },
+    {
+      "bill": "SB 2160",
+      "why": "Public-employee uniform group insurance technical coverage and appropriation package without a clean single-direction consumer healthcare cost signal."
+    },
+    {
+      "bill": "HCR 3038 (Jan 2026 Sp.)",
+      "why": "Ceremonial resolution congratulating the YMCA on its 175th anniversary (unanimous 93-0)."
+    }
+  ]
+}

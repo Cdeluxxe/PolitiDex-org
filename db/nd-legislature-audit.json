@@ -1,0 +1,573 @@
+{
+  "jurisdiction": "ND",
+  "legislature": "North Dakota Legislative Assembly (Bicameral: 94 House + 47 Senate = 141 seats; 69th Regular Session 2025 & Jan 2026 Special Session)",
+  "source": "https://ndlegis.gov/assembly/69-2025/",
+  "auditedAt": "2026-12-18",
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "houseSampleSize": 15,
+    "senateSampleSize": 15,
+    "finalPassageOnly": true,
+    "tallyExactMatches": "30/30",
+    "rosterMatchRatePct": 95.41,
+    "rosterThresholdPct": 90,
+    "passed": true
+  },
+  "summary": {
+    "totalVoterRows": 2113,
+    "matchedVoterRows": 2016,
+    "departedVoterRows": 97,
+    "unrecognizedRows": 0,
+    "departedNote": {
+      "liz-conmy": "Liz Conmy (HD 11, departed after Jan 2026 Special Session; succeeded by Adam Goldwyn)",
+      "jared-c-hagert": "Jared C. Hagert (HD 20, departed after Jan 2026 Special Session; succeeded by Dave Rustebakke)",
+      "cynthia-schreiber-beck": "Cynthia Schreiber-Beck (HD 25, departed after 2025 Regular Session; succeeded by Kathy Skroch)",
+      "jeremy-l-olson": "Jeremy L. Olson (HD 26, departed after 2025 Regular Session; succeeded by Kelby Timmons)",
+      "josh-christy": "Josh Christy (HD 27, departed mid-2025 Regular Session; succeeded by T.J. Brown in March 2025)",
+      "emily-obrien": "Emily O'Brien (HD 42, departed after 2025 Regular Session; succeeded by Dustin McNally)",
+      "josh-boschee": "Josh Boschee (SD 44, departed after Jan 2026 Special Session; succeeded by Jamie Selzler)"
+    }
+  },
+  "sample": [
+    {
+      "voteKey": "202501H01178",
+      "session": "regular",
+      "bill": "HB 1300",
+      "chamber": "House",
+      "date": "2025-04-28",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1300.html",
+      "tally": [
+        28,
+        61,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 89,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H01215",
+      "session": "regular",
+      "bill": "HB 1279",
+      "chamber": "House",
+      "date": "2025-05-02",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1279.html",
+      "tally": [
+        68,
+        21,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 89,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H01177",
+      "session": "regular",
+      "bill": "HB 1144",
+      "chamber": "House",
+      "date": "2025-04-28",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1144.html",
+      "tally": [
+        75,
+        14,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 89,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H00337",
+      "session": "regular",
+      "bill": "HB 1496",
+      "chamber": "House",
+      "date": "2025-02-11",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1496.html",
+      "tally": [
+        70,
+        19,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 88,
+      "departed": 6,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H00635",
+      "session": "regular",
+      "bill": "HB 1213",
+      "chamber": "House",
+      "date": "2025-02-25",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1213.html",
+      "tally": [
+        64,
+        28,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 88,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H00367",
+      "session": "regular",
+      "bill": "HB 1373",
+      "chamber": "House",
+      "date": "2025-02-12",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1373.html",
+      "tally": [
+        16,
+        77,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 88,
+      "departed": 6,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H00372",
+      "session": "regular",
+      "bill": "HB 1145",
+      "chamber": "House",
+      "date": "2025-02-12",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1145.html",
+      "tally": [
+        38,
+        53,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 88,
+      "departed": 6,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H00381",
+      "session": "regular",
+      "bill": "HB 1139",
+      "chamber": "House",
+      "date": "2025-02-13",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1139.html",
+      "tally": [
+        49,
+        38,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 88,
+      "departed": 6,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H01115",
+      "session": "regular",
+      "bill": "HB 1540",
+      "chamber": "House",
+      "date": "2025-04-21",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1540.html",
+      "tally": [
+        49,
+        43,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 89,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H00419",
+      "session": "regular",
+      "bill": "HB 1456",
+      "chamber": "House",
+      "date": "2025-02-14",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1456.html",
+      "tally": [
+        35,
+        46,
+        13
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 88,
+      "departed": 6,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H00473",
+      "session": "regular",
+      "bill": "HB 1297",
+      "chamber": "House",
+      "date": "2025-02-18",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1297.html",
+      "tally": [
+        75,
+        16,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 88,
+      "departed": 6,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H00477",
+      "session": "regular",
+      "bill": "HB 1493",
+      "chamber": "House",
+      "date": "2025-02-18",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1493.html",
+      "tally": [
+        22,
+        67,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 88,
+      "departed": 6,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H01078",
+      "session": "regular",
+      "bill": "HB 1181",
+      "chamber": "House",
+      "date": "2025-04-17",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1181.html",
+      "tally": [
+        79,
+        11,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 89,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H00545",
+      "session": "regular",
+      "bill": "HB 1114",
+      "chamber": "House",
+      "date": "2025-02-20",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1114.html",
+      "tally": [
+        59,
+        27,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 88,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501H00981",
+      "session": "regular",
+      "bill": "HB 1095",
+      "chamber": "House",
+      "date": "2025-04-09",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1095.html",
+      "tally": [
+        73,
+        18,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 89,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S01064",
+      "session": "regular",
+      "bill": "SB 2225",
+      "chamber": "Senate",
+      "date": "2025-05-01",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba2225.html",
+      "tally": [
+        35,
+        11,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00211",
+      "session": "regular",
+      "bill": "SB 2244",
+      "chamber": "Senate",
+      "date": "2025-02-05",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba2244.html",
+      "tally": [
+        36,
+        9,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S01016",
+      "session": "regular",
+      "bill": "SB 2213",
+      "chamber": "Senate",
+      "date": "2025-04-23",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba2213.html",
+      "tally": [
+        31,
+        16,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00330",
+      "session": "regular",
+      "bill": "SB 2131",
+      "chamber": "Senate",
+      "date": "2025-02-17",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba2131.html",
+      "tally": [
+        16,
+        29,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00357",
+      "session": "regular",
+      "bill": "SB 2097",
+      "chamber": "Senate",
+      "date": "2025-02-19",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba2097.html",
+      "tally": [
+        31,
+        16,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00368",
+      "session": "regular",
+      "bill": "SB 2307",
+      "chamber": "Senate",
+      "date": "2025-02-20",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba2307.html",
+      "tally": [
+        27,
+        20,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00372",
+      "session": "regular",
+      "bill": "SB 2352",
+      "chamber": "Senate",
+      "date": "2025-02-20",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba2352.html",
+      "tally": [
+        28,
+        18,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00396",
+      "session": "regular",
+      "bill": "SB 2400",
+      "chamber": "Senate",
+      "date": "2025-02-21",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba2400.html",
+      "tally": [
+        25,
+        22,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S01056",
+      "session": "regular",
+      "bill": "SB 2390",
+      "chamber": "Senate",
+      "date": "2025-04-29",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba2390.html",
+      "tally": [
+        42,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00682",
+      "session": "regular",
+      "bill": "HB 1114",
+      "chamber": "Senate",
+      "date": "2025-03-25",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1114.html",
+      "tally": [
+        39,
+        7,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00693",
+      "session": "regular",
+      "bill": "HB 1496",
+      "chamber": "Senate",
+      "date": "2025-03-25",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1496.html",
+      "tally": [
+        11,
+        35,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00945",
+      "session": "regular",
+      "bill": "HB 1332",
+      "chamber": "Senate",
+      "date": "2025-04-16",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1332.html",
+      "tally": [
+        42,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00725",
+      "session": "regular",
+      "bill": "HB 1213",
+      "chamber": "Senate",
+      "date": "2025-03-27",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1213.html",
+      "tally": [
+        20,
+        27,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00732",
+      "session": "regular",
+      "bill": "HB 1300",
+      "chamber": "Senate",
+      "date": "2025-03-28",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1300.html",
+      "tally": [
+        40,
+        6,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": "202501S00768",
+      "session": "regular",
+      "bill": "HB 1511",
+      "chamber": "Senate",
+      "date": "2025-04-01",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://ndlegis.gov/assembly/69-2025/regular/bill-actions/ba1511.html",
+      "tally": [
+        41,
+        5,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    }
+  ]
+}

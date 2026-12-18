@@ -105,6 +105,7 @@ import { mtAttachStateRecord } from "../lib/mt-legislature-votes.js";
 import { sdAttachStateRecord } from "../lib/sd-legislature-votes.js";
 import { neAttachStateRecord } from "../lib/ne-legislature-votes.js";
 import { nvAttachStateRecord } from "../lib/nv-legislature-votes.js";
+import { ndAttachStateRecord } from "../lib/nd-legislature-votes.js";
 import { measureAxis } from "../lib/vr-axis.js";
 // Offline-pack build/cache lives in the shared lib (shared with the ingest path).
 import {
@@ -790,13 +791,17 @@ async function getMemberStateVotes(politicianId: string, url: URL): Promise<Resp
     // the separate State record (netlify/lib/ne-legislature-votes.ts); otherwise unchanged.
     // A Nevada legislator with counting votes in db/nv-legislature-votes.json also gets
     // the separate State record (netlify/lib/nv-legislature-votes.ts); otherwise unchanged.
-    nvAttachStateRecord(
-      neAttachStateRecord(
-        sdAttachStateRecord(
-          mtAttachStateRecord(
-            coAttachStateRecord(
-            idAttachStateRecord(await readStateVotes(stateVotesDeps, politicianId, params), politicianId, params),
-            politicianId, params),
+    // A North Dakota legislator with counting votes in db/nd-legislature-votes.json also gets
+    // the separate State record (netlify/lib/nd-legislature-votes.ts); otherwise unchanged.
+    ndAttachStateRecord(
+      nvAttachStateRecord(
+        neAttachStateRecord(
+          sdAttachStateRecord(
+            mtAttachStateRecord(
+              coAttachStateRecord(
+              idAttachStateRecord(await readStateVotes(stateVotesDeps, politicianId, params), politicianId, params),
+              politicianId, params),
+              politicianId, params),
             politicianId, params),
           politicianId, params),
         politicianId, params),
