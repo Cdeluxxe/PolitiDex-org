@@ -1404,6 +1404,10 @@
           text('+' + bMore + ' more topic' + (bMore > 1 ? 's' : '') + ' at ' + (rec.footLabel || rec.footUrl), PAD + 4, y + 26, '600 25px ' + COND, INK3, 'left', 0.6);
           y += 44;
         }
+        // Coverage note: one card cannot hold every provision, and the full record is on the bill page.
+        var covLines = wrap(measure, BILL_COVERAGE_NOTE, 'italic 500 22px ' + SANS, W - PAD * 2 - 8, 2).lines;
+        covLines.forEach(function (ln, k) { text(ln, PAD + 4, y + 22 + k * 30, 'italic 500 22px ' + SANS, INK3, 'left'); });
+        y += covLines.length * 30 + 8;
         y += 6;
       }
       if (rec.lanes && rec.lanes.length) {
@@ -1962,6 +1966,7 @@
   // as its content, and the other cards keep their 2400 cap.
   var LENS_MAX_H = 3000;
   var BILL_MAX_H = 2700;
+  var BILL_COVERAGE_NOTE = 'Not every provision fits on one card — nothing is left out on purpose. Full record: politidex.fyi';
   function plan(rec, measure) {
     if (rec.kind === 'topic') return planTopic(rec, measure);
     // Lay out against the tallest canvas (so shrinking does not re-wrap), then
