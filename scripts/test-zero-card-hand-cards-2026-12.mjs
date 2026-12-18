@@ -107,6 +107,9 @@ if (base) {
   // Zero-stance backfill Batch 9 (Dec 18, 2026) adds first cards for these seventeen House members on purpose.
   const ZSB9 = ["rudy_yakym","james_baird","victoria_spartz","jefferson_shreve","andre_carson","mark_messmer","erin_houchin","tracey_mann","derek_schmidt","sharice_davids","ron_estes","morgan_mcgarvey","hal_rogers","andy_barr","troy_carter","clay_higgins","julia_letlow"];
   for (const k of ZSB9) mine.add(k);
+  // Zero-stance backfill Batch 10 (Dec 18, 2026) adds first cards for these seventeen House members on purpose.
+  const ZSB10 = ["aisha_wahab","cleo_fields","lori_trahan","sarah_elfreth","glenn_ivey","april_mcclain_delaney","jack_bergman","bill_huizenga","kristen_mcdonald_rivet","pete_stauber","robert_onder","valerie_foushee","addison_mcdowell","david_rouzer","mark_harris","brad_knott","donald_norcross"];
+  for (const k of ZSB10) mine.add(k);
   // Thin federal officials backfill (Dec 18, 2026) adds first curated cards for these three officials on purpose.
   const THIN_FED = ["darline_graham", "jonathan_tomkins", "todd_blanche"];
   for (const k of THIN_FED) mine.add(k);
