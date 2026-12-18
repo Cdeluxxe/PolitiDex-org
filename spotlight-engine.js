@@ -605,13 +605,17 @@
       }
       if (ik) {
         linkable = true;
-        return '<button type="button" class="pdxis-rel-chip is-link' + rec + '" data-rel-ik="' + esc(ik) + '" ' +
-          'aria-label="See where politicians stand on ' + esc(label) + ' in the Stance Library">' + esc(label) +
-          ' <span class="pdxis-rel-go" aria-hidden="true">→</span></button>';
+        // Related-issue chips that name a topic key open that topic's own page,
+        // /i/<key> (the Issue File), the same address every other topic door on
+        // the site uses. A real <a href> so the address shows on hover, opens in
+        // a new tab on a modified click, and works for crawlers.
+        return '<a class="pdxis-rel-chip is-link' + rec + '" data-rel-ik="' + esc(ik) + '" href="/i/' + encodeURIComponent(ik) + '" ' +
+          'aria-label="Open the ' + esc(label) + ' topic page">' + esc(label) +
+          ' <span class="pdxis-rel-go" aria-hidden="true">→</span></a>';
       }
       return '<span class="pdxis-rel-chip' + rec + '">' + esc(label) + '</span>';
     }).join('');
-    return section('Related Issues', linkable ? 'Tap to jump to a connected spotlight or the Stance Library' : '',
+    return section('Related Issues', linkable ? 'Tap to jump to a connected spotlight or topic page' : '',
       '<div class="pdxis-rel">' + chips + '</div>');
   }
 
@@ -892,9 +896,12 @@
         if (slug && SPOTLIGHTS[slug]) { try { document.getElementById('issue-spotlight').scrollTop = 0; } catch (e) {} open(slug); }
       });
     });
-    // … or into the Stance Library, filtered to that issue (issue→library).
-    wrap.querySelectorAll('[data-rel-ik]').forEach(function (el) {
-      el.addEventListener('click', function () {
+    // … or onto the topic's own page, /i/<key> (issue→topic page).
+    wrap.querySelectorAll('a[data-rel-ik]').forEach(function (el) {
+      el.addEventListener('click', function (ev) {
+        // Let the browser handle new-tab / new-window clicks on the real href.
+        if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button)) return;
+        if (ev && ev.preventDefault) ev.preventDefault();
         // SHELL SEAM 4 — the Stance Library is not a module on this document,
         // so this is a hop rather than a hand-off. It is now a hop to a real
         // address (/stances, its own document, not a fragment of the front
@@ -903,7 +910,7 @@
         // to PDXStanceLibrary.open(). Before the split there was nowhere to put
         // it and the reader landed on the unfiltered shelf.
         var ik = el.getAttribute('data-rel-ik');
-        close({ to: '/stances' + (ik ? '?issue=' + encodeURIComponent(ik) : '') });
+        close({ to: ik ? '/i/' + encodeURIComponent(ik) : '/stances' });
       });
     });
     // Layer live recorded votes over the static story (no-op unless the spotlight

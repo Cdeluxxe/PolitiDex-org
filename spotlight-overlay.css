@@ -398,7 +398,7 @@
   letter-spacing:.08em;text-transform:uppercase;opacity:.75;}
 /* Clickable related chip — the "connecting the dots" jump to a sibling Spotlight
    (🔦) or to this issue in the Stance Library. */
-.pdxis-rel-chip.is-link{cursor:pointer;color:#ffe9a6;background:rgba(245,200,66,.08);
+.pdxis-rel-chip.is-link{cursor:pointer;color:#ffe9a6;background:rgba(245,200,66,.08);text-decoration:none;
   border-color:rgba(245,200,66,.28);transition:.16s;}
 .pdxis-rel-chip.is-link:hover{background:rgba(245,200,66,.16);border-color:rgba(245,200,66,.5);
   transform:translateY(-1px);}

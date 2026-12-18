@@ -164,10 +164,10 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         },
         timeline: [
           { date: '1960s', text: 'Trust in the federal government peaks near three in four Americans; civic membership and associational life are near their high-water mark.', src: { label: 'Pew Research Center — public trust in government', url: 'https://www.pewresearch.org/politics/2024/06/24/public-trust-in-government-1958-2024/' } },
-          { date: '2000', text: 'Robert Putnam’s “Bowling Alone” documents a decades-long decline in civic participation, clubs, and community ties.', src: { label: 'Joint Economic Committee — Social Capital Project', url: 'https://www.jec.senate.gov/public/index.cfm/republicans/socialcapitalproject' } },
+          { date: '2000', text: 'Robert Putnam’s “Bowling Alone” documents a decades-long decline in civic participation, clubs, and community ties.', src: { label: 'Joint Economic Committee — Social Capital Project', url: 'https://www.jec.senate.gov/posts_rep/the-geography-of-social-capital-in-america-41769799/' } },
           { date: '2010s–2020s', text: 'Confidence in institutions falls broadly on Gallup’s measures; polarization deepens and faith in media and government slides further.', src: { label: 'Gallup — confidence in institutions', url: 'https://news.gallup.com/poll/1597/confidence-institutions.aspx' } },
           { date: '2023', text: 'The U.S. Surgeon General issues an advisory declaring loneliness and social isolation an epidemic with serious health consequences.', src: { label: 'U.S. Surgeon General — loneliness advisory', url: 'https://www.hhs.gov/surgeongeneral/priorities/connection/index.html' } },
-          { date: '2024–2026', text: 'Trust in government stays near record lows; debate grows over whether institutional reform or civil-society renewal is the path back.', src: { label: 'Pew Research Center — trust & institutions', url: 'https://www.pewresearch.org/topic/politics-policy/trust-government/' } }
+          { date: '2024–2026', text: 'Trust in government stays near record lows; debate grows over whether institutional reform or civil-society renewal is the path back.', src: { label: 'Pew Research Center — trust & institutions', url: 'https://www.pewresearch.org/politics/2025/12/04/public-trust-in-government-1958-2025/' } }
         ],
         whatChanged: [
           { title: 'Trust near record lows', tag: 'verified', text: 'Public trust in the federal government has sat near one in five for years, far below mid-20th-century levels.' },
@@ -214,10 +214,10 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Pew Research Center — public trust in government (1958–present)', url: 'https://www.pewresearch.org/politics/2024/06/24/public-trust-in-government-1958-2024/', lean: 'neutral' },
           { label: 'Gallup — confidence in institutions', url: 'https://news.gallup.com/poll/1597/confidence-institutions.aspx', lean: 'neutral' },
           { label: 'U.S. Surgeon General — advisory on loneliness & isolation (2023)', url: 'https://www.hhs.gov/surgeongeneral/priorities/connection/index.html', lean: 'neutral' },
-          { label: 'Joint Economic Committee — Social Capital Project', url: 'https://www.jec.senate.gov/public/index.cfm/republicans/socialcapitalproject', lean: 'neutral' },
+          { label: 'Joint Economic Committee — Social Capital Project', url: 'https://www.jec.senate.gov/posts_rep/the-geography-of-social-capital-in-america-41769799/', lean: 'neutral' },
           { label: 'American Enterprise Institute — social capital & community', url: 'https://www.aei.org/', lean: 'support' },
           { label: 'Manhattan Institute — civil society & institutions', url: 'https://manhattan.institute/', lean: 'support' },
-          { label: 'Brookings Institution — trust, democracy & governance', url: 'https://www.brookings.edu/topic/trust-in-government/', lean: 'opposition' },
+          { label: 'Brookings Institution — trust, democracy & governance', url: 'https://www.brookings.edu/articles/americans-trust-the-fire-department-and-not-much-else/', lean: 'opposition' },
           { label: 'More in Common — polarization & social trust', url: 'https://www.moreincommon.com/', lean: 'opposition' }
         ],
         relatedIssues: [
@@ -247,7 +247,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'booker', name: 'Cory Booker', office: 'U.S. Senator · New Jersey', icon: '🏛', topic: 'Record 25-Hour Speech', stance: 'mixed' },
             // Committee leaders added from the federal top-down waves (July 2026)
             { id: 'comer', name: 'James Comer', office: 'House Oversight Chair · Kentucky', icon: '🔍', topic: 'Transparency & Accountability', stance: 'supported' },
-            { id: 'collins', name: 'Susan Collins', office: 'Senate Appropriations Chair · Maine', icon: '🏛', topic: 'Bipartisan Dealmaking', stance: 'mixed' },
+            { id: 'collins', name: 'Susan Collins', office: 'Senate Appropriations Chair · Maine', icon: '🏛', topic: 'Cross-Party Dealmaking', stance: 'mixed' },
             { id: 'raskin', name: 'Jamie Raskin', office: 'House Judiciary Ranking Member · Maryland', icon: '⚖️', topic: 'Oversight & Democracy', stance: 'supported' },
             { id: 'whitehouse', name: 'Sheldon Whitehouse', office: 'Senate EPW Ranking Member · Rhode Island', icon: '🌊', topic: 'Judicial Ethics', stance: 'supported' },
             { id: 'schiff', name: 'Adam Schiff', office: 'U.S. Senator · California', icon: '🔎', topic: 'Oversight & Democracy', stance: 'supported' },
@@ -390,7 +390,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         standsOnIssue: {
           libraryKey: 'infrastructure',
           matchIssueKeys: ['infrastructure', 'water_storage', 'gov_services', 'energy_production'],
-          note: 'Stance chips read on the how-to-pay axis (support for infrastructure is broad and bipartisan): “Supports” = robust public investment and a modernized, solvent funding source; “Opposes” = a fiscal-discipline emphasis (cut costs and waste, user fees, states and private capital over new federal spending); “Mixed” = both. Positions come from each official’s record; the Stance Library has the full spread.',
+          note: 'Stance chips read on the how-to-pay axis (support for infrastructure is broad and crosses party lines): “Supports” = robust public investment and a modernized, solvent funding source; “Opposes” = a fiscal-discipline emphasis (cut costs and waste, user fees, states and private capital over new federal spending); “Mixed” = both. Positions come from each official’s record; the Stance Library has the full spread.',
           people: [
             { id: 'curtis', name: 'John Curtis', office: 'U.S. Senator · Utah', icon: '🏛', topic: 'Infrastructure', stance: 'supported' },
             { id: 'stephanie_bice', name: 'Stephanie Bice', office: 'U.S. Representative · Oklahoma', icon: '🏛', topic: 'Infrastructure & Transportation', stance: 'supported' },
@@ -437,7 +437,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           cols: ['Measure', 'Then', 'Now', 'Note'],
           rows: [
             { label: 'Average U.S. tariff rate', before: 'Near historic lows (2010s)', after: 'Highest since the 1930s', share: 'A sharp protectionist turn' },
-            { label: 'Trade doctrine', before: 'Free-trade consensus', after: 'Bipartisan protectionism', share: 'NAFTA/WTO era to “economic security”' },
+            { label: 'Trade doctrine', before: 'Free-trade consensus', after: 'Cross-party protectionism', share: 'NAFTA/WTO era to “economic security”' },
             { label: 'Goods trade deficit', before: 'Large & persistent', after: 'Central to the debate', share: 'Economists disagree on its meaning' },
             { label: 'Export controls', before: 'Limited', after: 'Advanced chips to China', share: 'Trade as national-security tool', total: true }
           ],
@@ -660,7 +660,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'USDA — foreign holdings of U.S. agricultural land (AFIDA)', url: 'https://www.fsa.usda.gov/programs-and-services/economic-and-policy-analysis/afida/index', lean: 'neutral' },
           { label: 'American Farm Bureau Federation — farm policy', url: 'https://www.fb.org/', lean: 'support' },
           { label: 'American Enterprise Institute — farm-subsidy analysis', url: 'https://www.aei.org/', lean: 'support' },
-          { label: 'Union of Concerned Scientists — food & farm reform', url: 'https://www.ucsusa.org/food-and-agriculture', lean: 'opposition' },
+          { label: 'Union of Concerned Scientists — food & farm reform', url: 'https://www.ucs.org/food', lean: 'opposition' },
           { label: 'National Sustainable Agriculture Coalition', url: 'https://sustainableagriculture.net/', lean: 'opposition' }
         ],
         relatedIssues: [
@@ -724,7 +724,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { label: 'PACT Act (2022)', before: 'Toxic-exposure care', after: 'Millions of new claims', share: 'A major VA expansion' },
             { label: 'Veteran suicide', before: '~17–22 per day', after: 'A persistent crisis', share: 'A top VA priority', total: true }
           ],
-          foot: 'The “22 a day” figure is a widely cited estimate; VA’s own reports put the number somewhat lower in recent years but still far above the national rate. Preventing veteran suicide is a bipartisan priority regardless of the exact count.'
+          foot: 'The “22 a day” figure is a widely cited estimate; VA’s own reports put the number somewhat lower in recent years but still far above the national rate. Preventing veteran suicide is a priority across party lines regardless of the exact count.'
         },
         notDo: {
           intro: 'Common misreadings, corrected:',
@@ -733,7 +733,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             'The “22 a day” suicide figure is an estimate — VA’s recent reports put it somewhat lower, but the crisis is real and remains a top priority.',
             'VA reform is not the same as privatizing the VA — most proposals expand veterans’ ability to use private care while keeping the VA, not abolishing it.',
             'The PACT Act did not just add benefits — it added millions of claims, straining VA capacity even as it delivered on a long-sought promise.',
-            'Supporting veterans is not a partisan issue — it draws broad bipartisan agreement; the disagreement is over how, not whether.'
+            'Supporting veterans is not a partisan issue — it draws broad agreement across party lines; the disagreement is over how, not whether.'
           ],
           outro: 'What is genuinely at issue is how to keep the promise to veterans and the force ready — VA expansion versus reform and choice, and what truly drives the recruiting slide.'
         },
@@ -747,7 +747,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         whatChanged: [
           { title: 'Recruiting under strain', tag: 'verified', marker: '2022–23 lows', text: 'The all-volunteer force missed goals by wide margins in some services before a partial rebound, raising readiness concerns.' },
           { title: 'PACT Act expansion', tag: 'verified', text: 'The 2022 law extended care to millions exposed to toxins — a major promise kept that also added millions of claims to process.' },
-          { title: 'Suicide remains a crisis', tag: 'verified', text: 'Veteran suicide persists well above the national rate and remains a top, bipartisan VA priority.' },
+          { title: 'Suicide remains a crisis', tag: 'verified', text: 'Veteran suicide persists well above the national rate and remains a top VA priority across party lines.' },
           { title: 'Capacity vs. choice', tag: 'developing', text: 'The central VA fight is whether to build in-house capacity or route more veterans to private community care.' },
           { title: 'Eligibility shrinks the pool', tag: 'developing', text: 'A declining share of young Americans qualify to serve on fitness and medical grounds, compounding the recruiting challenge.' }
         ],
@@ -983,7 +983,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             'A hospital “closure” is not always total — many convert to emergency-only or outpatient models, keeping some services while dropping inpatient or maternity care.',
             'The crisis is not only about money — recruiting doctors, nurses, and specialists to remote areas is a distinct, stubborn challenge.',
             'Telehealth is not a full substitute — it extends reach but cannot deliver babies, set bones, or run an ER, and it depends on broadband.',
-            'This is not only a red-state or blue-state issue — rural hospital strain spans the country and draws bipartisan concern.',
+            'This is not only a red-state or blue-state issue — rural hospital strain spans the country and draws concern across party lines.',
             'Closing a rural hospital is not just a health event — it often removes a county’s largest employer, deepening economic decline.'
           ],
           outro: 'What is genuinely at issue is how to keep care within reach — sustaining local hospitals with public support, or delivering care through new models like telehealth, regional centers, and reformed rules.'
@@ -1385,7 +1385,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { date: '2008 / 2013', text: 'Section 702 is added (2008); Edward Snowden’s 2013 disclosures spark a national debate over the scale of NSA surveillance.', src: { label: 'ODNI — Section 702 resources', url: 'https://www.dni.gov/index.php/ic-legal-reference-book/the-fisa-amendments-act' } },
           { date: '2018', text: 'In Carpenter v. United States, the Supreme Court rules that accessing historical cell-phone location data generally requires a warrant — a landmark digital-privacy decision.', src: { label: 'Supreme Court — Carpenter v. United States', url: 'https://www.supremecourt.gov/opinions/17pdf/16-402_h315.pdf' } },
           { date: 'Apr. 2024', text: 'Congress reauthorizes Section 702 for about two years (the RISAA law) after a fight over adding a warrant requirement for U.S.-person queries, which failed.', src: { label: 'Congress — FISA reauthorization (RISAA)', url: 'https://www.congress.gov/' } },
-          { date: '2025–2026', text: 'Section 702’s renewal returns to Congress; scrutiny of data brokers, facial recognition, and digital-ID proposals intensifies as states pass their own privacy laws.', src: { label: 'Electronic Frontier Foundation — surveillance', url: 'https://www.eff.org/issues/national-security' } },
+          { date: '2025–2026', text: 'Section 702’s renewal returns to Congress; scrutiny of data brokers, facial recognition, and digital-ID proposals intensifies as states pass their own privacy laws.', src: { label: 'Electronic Frontier Foundation — surveillance', url: 'https://www.eff.org/nsa-spying' } },
           { date: 'Apr. 30, 2026', text: 'After an earlier short extension, Congress passes a second one that keeps Section 702 in force until June 12, 2026.', src: { label: 'Public Law 119-87 (S. 4465)', url: 'https://www.congress.gov/119/plaws/publ87/PLAW-119publ87.htm' } },
           { date: 'Jun. 12, 2026', text: 'Section 702 lapses after Congress does not pass another extension.', src: { label: 'Congressional Research Service — the impact of Section 702’s repeal', url: 'https://www.congress.gov/crs-product/LSB11444' } },
           { date: 'Dec. 8–10, 2026', text: 'H.R. 11245 would renew Section 702 through 2029 and require monthly reviews of searches about Americans. On Dec 10 the House votes 197 to 224 against the rule to debate it, so the bill stalls for now.', src: { label: 'Congress.gov — H.R. 11245 actions', url: 'https://www.congress.gov/bill/119th-congress/house-bill/11245/all-actions' } }
@@ -1436,7 +1436,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Supreme Court — Carpenter v. United States (2018)', url: 'https://www.supremecourt.gov/opinions/17pdf/16-402_h315.pdf', lean: 'neutral' },
           { label: 'Brennan Center for Justice — liberty & national security', url: 'https://www.brennancenter.org/issues/protect-liberty-security', lean: 'neutral' },
           { label: 'Congressional Research Service — FISA & surveillance', url: 'https://crsreports.congress.gov/', lean: 'neutral' },
-          { label: 'Electronic Frontier Foundation — surveillance & privacy', url: 'https://www.eff.org/issues/national-security', lean: 'support' },
+          { label: 'Electronic Frontier Foundation — surveillance & privacy', url: 'https://www.eff.org/nsa-spying', lean: 'support' },
           { label: 'American Civil Liberties Union — privacy & surveillance', url: 'https://www.aclu.org/issues/national-security/privacy-and-surveillance', lean: 'support' },
           { label: 'Heritage Foundation — Section 702 & national security', url: 'https://www.heritage.org/', lean: 'opposition' },
           { label: 'Lawfare — surveillance law & national security analysis', url: 'https://www.lawfaremedia.org/', lean: 'opposition' }
@@ -1479,18 +1479,18 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         communityIssueKeys: ['gov_transparency', 'term_limits', 'stock_trading_ban', 'campaign_finance'],
         searchKeywords: 'government corruption term limits congressional stock trading ban restoring trust transparency ethics revolving door lobbying campaign finance stock act pelosi insider trading approval rating pew gallup twenty second amendment us term limits thornton accountability self-dealing conflict of interest reform mandate',
         metaDescription: 'A neutral, sourced guide to restoring trust in government — term limits, banning congressional stock trading, transparency and ethics reform — the reforms voters overwhelmingly support across the political spectrum, and why they stall.',
-        blurb: 'Trust in Congress sits near record lows, yet reforms with overwhelming bipartisan public support — term limits, a ban on congressional stock trading, tighter ethics and transparency — remain stuck. Restoring faith in self-government is foundational to a stable republic. Here is what is verified and the case on each side.',
-        summary: 'A free republic runs on trust — the belief that those in power serve the public rather than themselves — and by that measure American self-government is under strain. Public trust in the federal government sits near historic lows (Pew has measured it around one in five Americans for years), and Congress’s approval is chronically worse. At the same time, a cluster of specific reforms enjoys rare, overwhelming bipartisan support among voters: term limits for Congress (polls routinely near 80%), a ban on members of Congress trading individual stocks (typically supported by large majorities across both parties), and stronger transparency, ethics, and “revolving door” rules limiting how officials cash in on public service. The paradox is that the people who would be bound by these reforms are the ones who must pass them, so most stall. Some are also genuinely hard: the Supreme Court ruled in U.S. Term Limits v. Thornton (1995) that states cannot impose term limits on their members of Congress, meaning congressional term limits would require a constitutional amendment. Others, like a stock-trading ban, could pass as ordinary legislation and have drawn bipartisan bills — but not final action. The debate is less about whether corruption and distrust are problems and more about which reforms actually help, which have unintended consequences, and whether the political will exists to bind those in power.',
+        blurb: 'Trust in Congress sits near record lows, yet reforms with overwhelming public support across party lines — term limits, a ban on congressional stock trading, tighter ethics and transparency — remain stuck. Restoring faith in self-government is foundational to a stable republic. Here is what is verified and the case on each side.',
+        summary: 'A free republic runs on trust — the belief that those in power serve the public rather than themselves — and by that measure American self-government is under strain. Public trust in the federal government sits near historic lows (Pew has measured it around one in five Americans for years), and Congress’s approval is chronically worse. At the same time, a cluster of specific reforms enjoys rare, overwhelming support across party lines among voters: term limits for Congress (polls routinely near 80%), a ban on members of Congress trading individual stocks (typically supported by large majorities across both parties), and stronger transparency, ethics, and “revolving door” rules limiting how officials cash in on public service. The paradox is that the people who would be bound by these reforms are the ones who must pass them, so most stall. Some are also genuinely hard: the Supreme Court ruled in U.S. Term Limits v. Thornton (1995) that states cannot impose term limits on their members of Congress, meaning congressional term limits would require a constitutional amendment. Others, like a stock-trading ban, could pass as ordinary legislation and have drawn bills from both parties — but not final action. The debate is less about whether corruption and distrust are problems and more about which reforms actually help, which have unintended consequences, and whether the political will exists to bind those in power.',
         controversyLabel: 'Why it’s contested:',
-        controversy: 'Supporters of structural reform argue that term limits, a stock-trading ban, and tighter ethics rules would curb self-dealing, break the grip of career incumbency and lobbying, and rebuild public trust — and that huge bipartisan majorities already want them. Skeptics argue some reforms have real downsides: term limits can drain institutional expertise and hand power to unelected staff and lobbyists; blanket rules can be blunt; and the deeper drivers of distrust (polarization, money, media) would remain. Almost everyone agrees trust is dangerously low; the disagreement is over which fixes genuinely help versus which are popular but counterproductive — and how to overcome the conflict of interest in asking officials to reform themselves.',
-        status: { text: 'Trust in government near record lows (~1 in 5) · term limits & a congressional stock-trading ban draw ~70–80% bipartisan public support · bipartisan bills introduced but not enacted · congressional term limits would require a constitutional amendment (per Thornton, 1995)', tag: 'developing' },
+        controversy: 'Supporters of structural reform argue that term limits, a stock-trading ban, and tighter ethics rules would curb self-dealing, break the grip of career incumbency and lobbying, and rebuild public trust — and that huge majorities across party lines already want them. Skeptics argue some reforms have real downsides: term limits can drain institutional expertise and hand power to unelected staff and lobbyists; blanket rules can be blunt; and the deeper drivers of distrust (polarization, money, media) would remain. Almost everyone agrees trust is dangerously low; the disagreement is over which fixes genuinely help versus which are popular but counterproductive — and how to overcome the conflict of interest in asking officials to reform themselves.',
+        status: { text: 'Trust in government near record lows (~1 in 5) · term limits & a congressional stock-trading ban draw ~70–80% public support across party lines · bills from both parties introduced but not enacted · congressional term limits would require a constitutional amendment (per Thornton, 1995)', tag: 'developing' },
         factBox: {
           note: 'Figures from Pew Research Center and Gallup (trust and approval), public polling on specific reforms, and the Supreme Court’s Thornton decision. Poll numbers vary by wording and year.',
           cols: ['Measure', 'Figure', 'Detail', 'Note'],
           rows: [
             { label: 'Trust in federal government', before: '~1 in 5', after: 'Near historic lows', share: 'Down from ~3 in 4 in the 1960s' },
             { label: 'Support for term limits', before: '~80%', after: 'Across both parties', share: 'Needs a constitutional amendment' },
-            { label: 'Ban on congressional stock trading', before: '~70%+', after: 'Bipartisan majorities', share: 'Could pass as ordinary law' },
+            { label: 'Ban on congressional stock trading', before: '~70%+', after: 'Majorities across party lines', share: 'Could pass as ordinary law' },
             { label: 'The paradox', before: 'Reforms popular', after: 'Bind the reformers', share: 'So most stall in Congress', total: true }
           ],
           foot: 'The STOCK Act (2012) requires members of Congress to disclose trades but does not ban them; enforcement is weak. Congressional term limits differ from the presidency’s (set by the 22nd Amendment) and, per the Supreme Court, would require amending the Constitution.'
@@ -1507,16 +1507,16 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           outro: 'What is genuinely at issue is which reforms actually rebuild trust without unintended harm — and whether officials will bind themselves at all.'
         },
         timeline: [
-          { date: '1951', text: 'The 22nd Amendment limits presidents to two terms — but no equivalent limit is ever placed on members of Congress.', src: { label: 'National Archives — 22nd Amendment', url: 'https://www.archives.gov/milestone-documents/22nd-amendment' } },
+          { date: '1951', text: 'The 22nd Amendment limits presidents to two terms — but no equivalent limit is ever placed on members of Congress.', src: { label: 'National Archives — 22nd Amendment', url: 'https://www.archives.gov/founding-docs/amendments-11-27' } },
           { date: '1995', text: 'In U.S. Term Limits v. Thornton, the Supreme Court rules states cannot impose term limits on their members of Congress — so congressional term limits would need a constitutional amendment.', src: { label: 'Supreme Court — U.S. Term Limits v. Thornton', url: 'https://www.oyez.org/cases/1994/93-1456' } },
           { date: '2012', text: 'Congress passes the STOCK Act, requiring members to disclose stock trades — but not banning them; enforcement proves weak.', src: { label: 'Congress — STOCK Act', url: 'https://www.congress.gov/bill/112th-congress/senate-bill/2038' } },
-          { date: '2020s', text: 'High-profile trading controversies and near-record-low trust fuel bipartisan bills to ban congressional stock trading and tighten ethics rules.', src: { label: 'Campaign Legal Center — ethics & accountability', url: 'https://campaignlegal.org/' } },
+          { date: '2020s', text: 'High-profile trading controversies and near-record-low trust fuel bills from both parties to ban congressional stock trading and tighten ethics rules.', src: { label: 'Campaign Legal Center — ethics & accountability', url: 'https://campaignlegal.org/' } },
           { date: '2025–2026', text: 'Term limits and a stock-trading ban remain broadly popular across the political spectrum, but comprehensive reform stalls in the institution it would bind.', src: { label: 'Pew Research Center — trust in government', url: 'https://www.pewresearch.org/politics/2024/06/24/public-trust-in-government-1958-2024/' } }
         ],
         whatChanged: [
           { title: 'Trust near record lows', tag: 'verified', text: 'Public trust in the federal government has hovered near historic lows — roughly one in five Americans — for years, far below mid-20th-century levels.' },
-          { title: 'Reforms are broadly popular', tag: 'verified', marker: '~70–80%', text: 'Term limits and a ban on congressional stock trading draw large bipartisan majorities in polling.' },
-          { title: 'Bills without action', tag: 'developing', text: 'Bipartisan stock-trading-ban and ethics bills have been introduced repeatedly but have not become law.' },
+          { title: 'Reforms are broadly popular', tag: 'verified', marker: '~70–80%', text: 'Term limits and a ban on congressional stock trading draw large majorities across party lines in polling.' },
+          { title: 'Bills without action', tag: 'developing', text: 'Stock-trading-ban and ethics bills from both parties have been introduced repeatedly but have not become law.' },
           { title: 'Term limits need an amendment', tag: 'verified', text: 'Because of the Thornton ruling, congressional term limits cannot be enacted by ordinary law — only by amending the Constitution.' },
           { title: 'The self-reform paradox', tag: 'developing', text: 'The officials who would be constrained are the ones who must vote for these changes, which is central to why they stall.' }
         ],
@@ -1527,7 +1527,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'term-limits', text: '<b>Term limits:</b> rotating members can curb entrenched incumbency, careerism, and the fundraising machine that favors long-serving insiders.' },
             { id: 'transparency', text: '<b>Transparency & ethics:</b> stronger disclosure, revolving-door limits, and enforcement make self-dealing harder and easier to catch.' },
             { id: 'trust', text: '<b>Rebuild trust:</b> visible reforms that bind the powerful can begin to restore faith that government serves the public.' },
-            { id: 'mandate', text: '<b>Follow the public:</b> huge bipartisan majorities already want these changes — enacting them honors a clear popular mandate.' }
+            { id: 'mandate', text: '<b>Follow the public:</b> huge majorities across party lines already want these changes — enacting them honors a clear popular mandate.' }
           ]
         },
         caseAgainst: {
@@ -1541,7 +1541,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           ]
         },
         dataContext: [
-          { label: 'The trust collapse', text: 'Trust in government fell from roughly three in four Americans in the early 1960s to around one in five today — a long, bipartisan decline.' },
+          { label: 'The trust collapse', text: 'Trust in government fell from roughly three in four Americans in the early 1960s to around one in five today — a long decline shared across party lines.' },
           { label: 'Why stock trading is a flashpoint', text: 'Members can access non-public information and regulate the industries they invest in; the STOCK Act requires disclosure but not divestment or a ban.' },
           { label: 'The amendment hurdle', tag: 'developing', text: 'Because Thornton bars statutory congressional term limits, a constitutional amendment — needing two-thirds of Congress and three-quarters of states — is the only path.' },
           { label: 'The trade-offs are real', text: 'Reformers and skeptics both cite evidence: term limits bring turnover but can empower staff and lobbyists; the honest debate weighs those effects.' },
@@ -1643,7 +1643,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { title: 'Reliability warnings', tag: 'verified', text: 'NERC’s assessments flag elevated or high risk of shortfalls across much of the country this decade as firm capacity retires faster than it is replaced.' },
           { title: 'The interconnection backlog', tag: 'verified', text: 'More than 2,000 gigawatts of proposed projects — mostly solar, wind, and storage — wait years in queues; transmission to move that power takes a decade-plus to build.' },
           { title: 'Prices under pressure', tag: 'developing', text: 'Capacity-market prices have spiked in some regions (notably PJM), a signal of tightening supply that can flow through to household bills.' },
-          { title: 'Permitting reform stalled', tag: 'developing', text: 'Bipartisan interest in speeding permits for pipelines, transmission, and clean projects alike has not yet produced a comprehensive federal law.' }
+          { title: 'Permitting reform stalled', tag: 'developing', text: 'Cross-party interest in speeding permits for pipelines, transmission, and clean projects alike has not yet produced a comprehensive federal law.' }
         ],
         caseFor: {
           sub: 'The case for reliability-first energy abundance. Vote or discuss each below.',
@@ -1684,7 +1684,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'North American Electric Reliability Corporation — Long-Term Reliability Assessment', url: 'https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx', lean: 'neutral' },
           { label: 'Lawrence Berkeley National Laboratory — data-center energy use report', url: 'https://eta.lbl.gov/publications/2024-united-states-data-center-energy', lean: 'neutral' },
           { label: 'Lawrence Berkeley National Laboratory — interconnection queue data', url: 'https://emp.lbl.gov/queues', lean: 'neutral' },
-          { label: 'U.S. Department of Energy — grid & transmission', url: 'https://www.energy.gov/gdo/grid-deployment-office', lean: 'neutral' },
+          { label: 'U.S. Department of Energy — grid & transmission', url: 'https://www.energy.gov/oe/office-electricity', lean: 'neutral' },
           { label: 'Breakthrough Institute — energy abundance', url: 'https://thebreakthrough.org/', lean: 'support' },
           { label: 'Institute for Energy Research — reliability & dispatchable power', url: 'https://www.instituteforenergyresearch.org/', lean: 'support' },
           { label: 'RMI — clean energy and the grid', url: 'https://rmi.org/', lean: 'opposition' },
@@ -2011,7 +2011,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         timeline: [
           { date: '1980s–2000s', text: 'Globalization and China’s 2001 WTO entry accelerate offshoring; U.S. manufacturing employment falls sharply even as output stays high.', src: { label: 'BLS — manufacturing employment', url: 'https://www.bls.gov/iag/tgs/iag31-33.htm' } },
           { date: '2010s', text: 'Analysts and defense officials warn of dependence on China for rare earths, electronics, and pharmaceutical ingredients.', src: { label: 'Congressional Research Service — critical minerals', url: 'https://crsreports.congress.gov/product/pdf/IF/IF12608' } },
-          { date: '2020–2021', text: 'Pandemic shortages of masks, chips, and medicines expose supply-chain fragility, spurring bipartisan calls to reshore critical goods.', src: { label: 'The White House — supply-chain review (archived)', url: 'https://www.whitehouse.gov/briefing-room/' } },
+          { date: '2020–2021', text: 'Pandemic shortages of masks, chips, and medicines expose supply-chain fragility, spurring calls across party lines to reshore critical goods.', src: { label: 'The White House — supply-chain review (archived)', url: 'https://www.whitehouse.gov/briefing-room/' } },
           { date: '2022', text: 'Congress passes the CHIPS and Science Act (~$52B for semiconductors); major new fabs are announced in Arizona and Ohio.', src: { label: 'Semiconductor Industry Association — CHIPS Act', url: 'https://www.semiconductors.org/' } },
           { date: '2024–2026', text: 'Tariffs, export controls, and “friend-shoring” efforts continue; debate sharpens over tariffs versus subsidies versus free trade, and over permitting for mines and plants.', src: { label: 'International Energy Agency — critical minerals', url: 'https://www.iea.org/topics/critical-minerals' } }
         ],
@@ -2118,7 +2118,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         summary: 'Many of America’s biggest problems — a housing shortage, a strained electric grid, aging infrastructure, and slow reshoring — share a hidden common cause: the country has made it slow and expensive to build almost anything. Major federal projects that require a full environmental review under the National Environmental Policy Act (NEPA) have historically taken about four and a half years on average to complete that review alone, and often longer once litigation is added; the paperwork for a single large project can run to thousands of pages. The U.S. also builds public works at some of the highest costs in the developed world — studies of transit find American subway and rail lines cost several times more per mile than comparable projects in Europe or Asia. Clean-energy and transmission projects stall for years in interconnection and permitting queues, and housing is throttled by local zoning and approval delays. This has produced a rare cross-ideological movement — sometimes called the “abundance” agenda — uniting reformers on the left (who want to build housing and clean energy) and the right (who want deregulation and energy dominance) around the idea that process itself has become the obstacle. The disagreement is over how far to go: how much to streamline environmental review and litigation versus how much to preserve the community, environmental, and legal safeguards those rules were built to protect.',
         controversyLabel: 'Why it’s contested:',
         controversy: 'Supporters of permitting reform argue that decades of layered review, litigation, and local vetoes have made it nearly impossible to build the housing, energy, and infrastructure the country needs — and that the delays now cause real harm (high rents, an unreliable grid, lost competitiveness). Supporters of strong review argue those laws exist for good reasons — to protect communities, the environment, and public health from projects rushed through without scrutiny — and that the answer is to fund and speed agencies, not gut the safeguards or silence affected residents. Almost everyone agrees the status quo is too slow and costly; the fight is over which protections are essential and which have become pure delay.',
-        status: { text: 'NEPA full reviews historically ~4.5 yrs on average (plus litigation) · U.S. infrastructure among the costliest per mile in the developed world · housing & transmission stalled by approvals · modest 2023 reforms passed; broader bipartisan permitting bill still unfinished', tag: 'developing' },
+        status: { text: 'NEPA full reviews historically ~4.5 yrs on average (plus litigation) · U.S. infrastructure among the costliest per mile in the developed world · housing & transmission stalled by approvals · modest 2023 reforms passed; broader cross-party permitting bill still unfinished', tag: 'developing' },
         factBox: {
           note: 'Figures from the Council on Environmental Quality (CEQ), the NYU Marron Institute’s Transit Costs Project, Lawrence Berkeley National Laboratory, and academic reviews. Averages hide wide variation by project and agency.',
           cols: ['Measure', 'Figure', 'Detail', 'Note'],
@@ -2145,7 +2145,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { date: '1970', text: 'Congress passes the National Environmental Policy Act (NEPA), requiring environmental review of major federal actions — a landmark safeguard.', src: { label: 'Council on Environmental Quality — NEPA', url: 'https://ceq.doe.gov/' } },
           { date: '2000s–2010s', text: 'Reviews and litigation lengthen; average environmental impact statements stretch to several years, and U.S. infrastructure costs rise well above peers.', src: { label: 'NYU Marron — Transit Costs Project', url: 'https://transitcosts.com/' } },
           { date: '2021–2022', text: 'Big infrastructure and clean-energy laws pass — but observers warn permitting delays could blunt them, as projects stall in review and interconnection queues.', src: { label: 'Lawrence Berkeley National Laboratory — interconnection queues', url: 'https://emp.lbl.gov/queues' } },
-          { date: '2023', text: 'The Fiscal Responsibility Act includes modest NEPA reforms (page limits and deadlines); a broader bipartisan permitting deal (Manchin–Barrasso) advances but does not become comprehensive law.', src: { label: 'Bipartisan Policy Center — permitting reform', url: 'https://bipartisanpolicy.org/' } },
+          { date: '2023', text: 'The Fiscal Responsibility Act includes modest NEPA reforms (page limits and deadlines); a broader cross-party permitting deal (Manchin–Barrasso) advances but does not become comprehensive law.', src: { label: 'Bipartisan Policy Center — permitting reform', url: 'https://bipartisanpolicy.org/' } },
           { date: '2024–2026', text: 'The cross-partisan “abundance” debate gains prominence; permitting reform remains a live, unfinished agenda in Congress.', src: { label: 'Niskanen Center — permitting reform', url: 'https://www.niskanencenter.org/' } }
         ],
         whatChanged: [
@@ -2153,7 +2153,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { title: 'Reviews run years', tag: 'verified', marker: '~4.5 yrs', text: 'Full NEPA environmental impact statements have historically averaged about four and a half years, before any litigation.' },
           { title: 'America builds expensively', tag: 'verified', text: 'Comparative studies find U.S. transit and infrastructure cost several times more per mile than in peer countries.' },
           { title: 'A cross-partisan movement', tag: 'developing', text: 'The “abundance” agenda unites some on the left (housing, clean energy) and right (deregulation, energy) around building faster.' },
-          { title: 'Reform is partly done', tag: 'developing', text: 'Modest 2023 reforms passed, but a comprehensive bipartisan permitting law has not yet cleared Congress.' }
+          { title: 'Reform is partly done', tag: 'developing', text: 'Modest 2023 reforms passed, but a comprehensive cross-party permitting law has not yet cleared Congress.' }
         ],
         caseFor: {
           sub: 'The case for permitting reform / building faster. Vote or discuss each below.',
@@ -2180,10 +2180,10 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Cost, not just wages', text: 'Comparative research finds U.S. projects cost more per mile even accounting for labor — pointing to process, consultants, design, and litigation.' },
           { label: 'What reform usually means', tag: 'developing', text: 'Most proposals set deadlines and page limits, narrow or speed litigation, and coordinate agencies — not repeal of core environmental protections.' },
           { label: 'The genuine trade-off', text: 'Faster review can mean less scrutiny; the honest debate is which safeguards are essential and which have become pure delay.' },
-          { label: 'Why it is bipartisan', text: 'Because the same delays stall clean energy and fossil energy, housing and highways, the reform coalition genuinely spans left and right.' }
+          { label: 'Why it crosses party lines', text: 'Because the same delays stall clean energy and fossil energy, housing and highways, the reform coalition genuinely spans left and right.' }
         ],
         whatToWatch: [
-          'Whether Congress passes a comprehensive bipartisan permitting-reform law.',
+          'Whether Congress passes a comprehensive cross-party permitting-reform law.',
           'How courts treat the 2023 NEPA changes and any new limits on litigation.',
           'Whether transmission and clean-energy projects actually move faster through the queue.',
           'State and local zoning reforms aimed at unlocking housing supply.',
@@ -2222,7 +2222,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'daniel_mccay', name: 'Daniel McCay', office: 'Utah State Senator', icon: '🏛', topic: 'Government Operations & Oversight', stance: 'supported' },
             { id: 'curtis', name: 'John Curtis', office: 'U.S. Senator · Utah', icon: '🏛', topic: 'Clean Energy & Climate', stance: 'mixed' },
             { id: 'cox', name: 'Spencer Cox', office: 'Governor of Utah', icon: '🏛', topic: 'Energy & "Operation Gigawatt"', stance: 'mixed' },
-            { id: 'collins', name: 'Susan Collins', office: 'Senate Appropriations Chair · Maine', icon: '🏛', topic: 'Bipartisan Dealmaking', stance: 'mixed' },
+            { id: 'collins', name: 'Susan Collins', office: 'Senate Appropriations Chair · Maine', icon: '🏛', topic: 'Cross-Party Dealmaking', stance: 'mixed' },
             { id: 'chellie_pingree', name: 'Chellie Pingree', office: 'U.S. Representative · Maine', icon: '🏛', topic: 'Climate', stance: 'opposed' },
             { id: 'melanie_stansbury', name: 'Melanie Stansbury', office: 'U.S. Representative · New Mexico', icon: '🏛', topic: 'Climate & Clean Energy', stance: 'opposed' },
             // Committee leaders added from the federal top-down waves (July 2026)
@@ -2345,12 +2345,12 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         ],
         relatedIssues: [
           { label: 'Water Security & the Western Water Crisis', slug: 'water-security-western-scarcity-2026' },
-          { label: 'Antiquities Act & Presidential Authority Over Monuments' },
-          { label: 'Federal Land Management (BLM Multiple-Use)' },
-          { label: 'Energy & Mineral Development on Public Lands' },
-          { label: 'Tribal Co-Stewardship & Consultation' },
-          { label: 'Water & the Great Salt Lake' },
-          { label: 'Utah Mule Deer & Wildlife Management', rec: true }
+          { label: 'Antiquities Act & Presidential Authority Over Monuments', issueKey: 'lands_preserve' },
+          { label: 'Federal Land Management (BLM Multiple-Use)', issueKey: 'lands_balance' },
+          { label: 'Energy & Mineral Development on Public Lands', issueKey: 'lands_energy' },
+          { label: 'Tribal Co-Stewardship & Consultation', issueKey: 'tribal_consultation' },
+          { label: 'Water & the Great Salt Lake', issueKey: 'great_salt_lake' },
+          { label: 'Utah Mule Deer & Wildlife Management', issueKey: 'enviro_balance', rec: true }
         ]
       },
 
@@ -2444,7 +2444,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'InciWeb — Babylon Fire incident information', url: 'https://inciweb.wildfire.gov/incident-information/utmlf-babylon-fire', lean: 'neutral' },
           { label: 'Gov. Spencer Cox — statewide fireworks restrictions amid historic conditions (Jun 25, 2026)', url: 'https://governor.utah.gov/press/gov-cox-announces-temporary-statewide-fireworks-restrictions-amid-historic-wildfire-conditions/', lean: 'neutral' },
           { label: 'National Interagency Fire Center — wildfire statistics', url: 'https://www.nifc.gov/fire-information/statistics/wildfires', lean: 'neutral' },
-          { label: 'Utah Forestry, Fire & State Lands — Catastrophic Wildfire Risk Reduction', url: 'https://ffsl.utah.gov/fire/catastrophic-wildfire-risk-reduction/', lean: 'neutral' },
+          { label: 'Utah Forestry, Fire & State Lands — Catastrophic Wildfire Risk Reduction', url: 'https://ffsl.utah.gov/fire/', lean: 'neutral' },
           { label: 'USDA — Utah signs Shared Stewardship agreement with the Forest Service (2019)', url: 'https://www.usda.gov/media/press-releases/2019/05/22/usda-forest-service-and-state-utah-sign-shared-stewardship', lean: 'neutral' },
           { label: 'U.S. Forest Service — review: thinning plus prescribed fire lowers wildfire severity (Tamm Review)', url: 'https://research.fs.usda.gov/treesearch/67659', lean: 'neutral' },
           { label: 'USGS — What is cheatgrass and why is it harmful?', url: 'https://www.usgs.gov/faqs/what-cheatgrass-and-how-it-harmful', lean: 'neutral' },
@@ -2459,12 +2459,12 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         ],
         relatedIssues: [
           { label: 'Water Security & the Western Water Crisis', slug: 'water-security-western-scarcity-2026' },
-          { label: 'Federal vs. State Management of Public Lands' },
-          { label: 'Forest Thinning & Prescribed Fire' },
-          { label: 'Cheatgrass & Invasive Species on Rangelands' },
-          { label: 'Wildland Firefighter Staffing & Pay' },
-          { label: 'Drought & the Great Salt Lake', rec: true },
-          { label: 'Bears Ears & Grand Staircase Monument Reductions' }
+          { label: 'Federal vs. State Management of Public Lands', issueKey: 'states_federal_power' },
+          { label: 'Forest Thinning & Prescribed Fire', issueKey: 'disaster_resilience' },
+          { label: 'Cheatgrass & Invasive Species on Rangelands', issueKey: 'enviro_balance' },
+          { label: 'Wildland Firefighter Staffing & Pay', issueKey: 'disaster_resilience' },
+          { label: 'Drought & the Great Salt Lake', issueKey: 'great_salt_lake', rec: true },
+          { label: 'Bears Ears & Grand Staircase Monument Reductions', slug: 'utah-bears-ears-grand-staircase-monument-reductions' }
         ]
       },
 
@@ -2578,11 +2578,11 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Trade Policy, Reshoring & Supply-Chain Security', slug: 'trade-policy-reshoring-supply-chain-2026' },
           { label: 'Food Security & the Future of American Farming', slug: 'food-security-farming-future-2026' },
           { label: 'Rebuilding American Industry & Supply Chains', slug: 'reindustrialization-supply-chains-critical-minerals-2026' },
-          { label: 'Cost of Living & Inflation' },
-          { label: 'Presidential vs. Congressional Trade Authority' },
-          { label: 'Reshoring & American Manufacturing' },
-          { label: 'The Federal Reserve & Interest Rates' },
-          { label: 'Farm Exports & Retaliatory Tariffs', rec: true },
+          { label: 'Cost of Living & Inflation', issueKey: 'cost_living' },
+          { label: 'Presidential vs. Congressional Trade Authority', issueKey: 'tariffs_authority' },
+          { label: 'Reshoring & American Manufacturing', issueKey: 'tariffs_growth' },
+          { label: 'The Federal Reserve & Interest Rates', slug: 'federal-reserve-inflation-control-2026' },
+          { label: 'Farm Exports & Retaliatory Tariffs', issueKey: 'rural_ag', rec: true },
           { label: 'Government Spending, Debt & the Deficit', slug: 'government-spending-debt-entitlement-reform' }
         ],
         standsOnIssue: {
@@ -2731,10 +2731,10 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         sources: [
           { label: 'Council on Foreign Relations — How enforcement is being reshaped', url: 'https://www.cfr.org/articles/ice-and-deportations-how-trump-reshaping-immigration-enforcement', lean: 'neutral' },
           { label: 'Congress.gov — Laken Riley Act (S. 5 / Public Law 119-1)', url: 'https://www.congress.gov/bill/119th-congress/senate-bill/5', lean: 'neutral' },
-          { label: 'Migration Policy Institute — U.S. immigration policy research', url: 'https://www.migrationpolicy.org/topics/immigration-policy', lean: 'neutral' },
+          { label: 'Migration Policy Institute — U.S. immigration policy research', url: 'https://www.migrationpolicy.org/', lean: 'neutral' },
           { label: 'TRAC (Syracuse University) — immigration detention data', url: 'https://tracreports.org/immigration/', lean: 'neutral' },
           { label: 'National Immigration Forum — Policy Bulletin (Jul 10, 2026)', url: 'https://forumtogether.org/article/policy-bulletin-friday-july-10-2026/', lean: 'neutral' },
-          { label: 'Center for Immigration Studies — immigration enforcement', url: 'https://cis.org/Immigration-Enforcement', lean: 'support' },
+          { label: 'Center for Immigration Studies — immigration enforcement', url: 'https://cis.org/', lean: 'support' },
           { label: 'The Heritage Foundation — immigration', url: 'https://www.heritage.org/immigration', lean: 'support' },
           { label: 'Brennan Center for Justice — the enforcement build-out', url: 'https://www.brennancenter.org/our-work/analysis-opinion/big-budget-act-creates-deportation-industrial-complex', lean: 'opposition' },
           { label: 'American Immigration Council — 2026 state enforcement laws', url: 'https://www.americanimmigrationcouncil.org/blog/state-immigration-laws-2026-ice-masks/', lean: 'opposition' },
@@ -2743,12 +2743,12 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         relatedIssues: [
           { label: 'The Fentanyl & Addiction Crisis', slug: 'fentanyl-addiction-overdose-crisis-2026' },
           { label: 'High-Skilled Immigration, H-1B Visas & the Talent Debate', slug: 'high-skilled-immigration-h1b-visas-2026' },
-          { label: 'Border Security & the Southern Border' },
-          { label: 'Due Process & the Immigration Courts' },
-          { label: 'Detention Capacity, Cost & Oversight' },
-          { label: 'Legal Immigration & Work Visas' },
-          { label: 'Immigrant Labor & the Cost of Living', rec: true },
-          { label: 'Federal vs. State & Local Authority (Sanctuary Policies)' }
+          { label: 'Border Security & the Southern Border', issueKey: 'border_security' },
+          { label: 'Due Process & the Immigration Courts', issueKey: 'deportations' },
+          { label: 'Detention Capacity, Cost & Oversight', issueKey: 'deportations' },
+          { label: 'Legal Immigration & Work Visas', issueKey: 'immig_legal' },
+          { label: 'Immigrant Labor & the Cost of Living', issueKey: 'cost_living', rec: true },
+          { label: 'Federal vs. State & Local Authority (Sanctuary Policies)', issueKey: 'sanctuary_cities' }
         ],
         // Politician layer — reader's own reps first, then a balanced set of key
         // national and Utah figures. Issue-relative `stance` is pinned so the chip
@@ -2805,8 +2805,8 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         communityIssueKeys: ['housing_build', 'housing_support', 'housing_first_time', 'cost_living', 'property_tax'],
         searchKeywords: 'housing affordability crisis 2026 home prices mortgage rates 6 percent lock-in effect zoning reform yimby abundance single-family zoning adu accessory dwelling unit parking minimums 21st century road to housing act supply shortage 1.2 million 4.7 million units redfin harvard joint center nahb freddie mac rent renters first-time buyers property tax cost of living federal reserve city of yes filtering',
         metaDescription: 'A neutral, sourced guide to the U.S. housing affordability crisis in 2026 — why homes cost so much, the new federal housing law, the supply-first debate, what is verified, what is developing, and what to watch.',
-        blurb: 'Buying a home costs far more than five years ago — the payment on a median home nearly doubled since 2020 while mortgage rates sit stuck above 6%. In July 2026 a bipartisan supply-focused housing law became law. Here is what is verified, what is developing, and the case on each side.',
-        summary: 'Housing affordability has become one of the country’s defining pocketbook issues. With 30-year mortgage rates stuck above 6% and prices near record highs, the monthly payment on a median-priced home is roughly $3,100 — up from about $1,700 in early 2020 — and it now takes an income above $120,000 to afford it, nearly double the 2020 figure (Harvard Joint Center for Housing Studies). Economists broadly agree the core problem is a housing shortage — estimates run from about 1.2 million to 4.7 million units — rooted largely in local zoning and permitting limits, though high rates, a “lock-in” effect freezing inventory, construction costs, and investor demand all play a part. On July 11, 2026, the bipartisan 21st Century ROAD to Housing Act became law, aimed mostly at boosting supply. Prices are forecast to be roughly flat in 2026, and analysts describe a slow, years-long normalization rather than a quick fix.',
+        blurb: 'Buying a home costs far more than five years ago — the payment on a median home nearly doubled since 2020 while mortgage rates sit stuck above 6%. In July 2026 a supply-focused housing law passed with broad cross-party support and became law. Here is what is verified, what is developing, and the case on each side.',
+        summary: 'Housing affordability has become one of the country’s defining pocketbook issues. With 30-year mortgage rates stuck above 6% and prices near record highs, the monthly payment on a median-priced home is roughly $3,100 — up from about $1,700 in early 2020 — and it now takes an income above $120,000 to afford it, nearly double the 2020 figure (Harvard Joint Center for Housing Studies). Economists broadly agree the core problem is a housing shortage — estimates run from about 1.2 million to 4.7 million units — rooted largely in local zoning and permitting limits, though high rates, a “lock-in” effect freezing inventory, construction costs, and investor demand all play a part. On July 11, 2026, the 21st Century ROAD to Housing Act became law with broad cross-party support, aimed mostly at boosting supply. Prices are forecast to be roughly flat in 2026, and analysts describe a slow, years-long normalization rather than a quick fix.',
         controversyLabel: 'Why it’s contested:',
         controversy: 'Almost everyone agrees housing is too expensive; the fight is over why and what to do. Supply-first advocates (the “YIMBY” and “abundance” movements) argue restrictive local zoning is the root cause and push to legalize more building — smaller lots, accessory dwelling units, apartments, and fewer parking mandates. Others argue deregulation alone will not reach the lowest-income families, that “affordable” benchmarks tied to area median income are still too high, and that renters need direct protections and subsidies now; some local officials resist state or federal conditions on zoning as overreach. And with rates and the lock-in effect freezing the market, many argue the binding constraint in the short run is monetary, not zoning.',
         status: { text: '21st Century ROAD to Housing Act signed Jul 11, 2026 · mortgage rates ~6.3–6.5% · prices forecast roughly flat in 2026 · effects will take years', tag: 'developing' },
@@ -2835,11 +2835,11 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         timeline: [
           { date: '2020–2023', text: 'Home prices surge during the pandemic, then mortgage rates jump from about 3% to over 7% in 2023 as the Fed fights inflation. Existing-home sales fall to a 30-year low and a “lock-in” effect freezes inventory.', src: { label: 'Harvard JCHS — State of the Nation’s Housing', url: 'https://www.jchs.harvard.edu/blog/ten-takeaways-2026-state-nations-housing' } },
           { date: '2024–2025', text: 'The “YIMBY” and “abundance” movements gain momentum; states and cities pass zoning reforms — legalizing ADUs, cutting parking minimums, and allowing housing in commercial zones (e.g., New York City’s “City of Yes”).', src: { label: 'Urban Institute — how zoning fits the strategy', url: 'https://www.urban.org/urban-wire/how-zoning-fits-national-housing-affordability-strategy' } },
-          { date: 'Jun. 2026', text: 'The 21st Century ROAD to Housing Act clears Congress with wide bipartisan margins — the Senate 85–5 (Jun 22) and the House 358–32 (Jun 23).', src: { label: 'Bipartisan Policy Center — inside the deal', url: 'https://bipartisanpolicy.org/issue-brief/inside-the-deal-whats-in-the-final-21st-century-road-to-housing-act/' } },
+          { date: 'Jun. 2026', text: 'The 21st Century ROAD to Housing Act clears Congress with wide cross-party margins — the Senate 85–5 (Jun 22) and the House 358–32 (Jun 23).', src: { label: 'Bipartisan Policy Center — inside the deal', url: 'https://bipartisanpolicy.org/issue-brief/inside-the-deal-whats-in-the-final-21st-century-road-to-housing-act/' } },
           { date: 'Jul. 11, 2026', text: 'The ROAD to Housing Act becomes law, creating supply-focused grants and incentives for local zoning and permitting reform. Rates remain near 6.5% and prices are forecast roughly flat for the year.', src: { label: 'CNN Business — rates and the new law', url: 'https://www.cnn.com/2026/07/09/economy/mortgage-rates-housing-affordability' } }
         ],
         whatChanged: [
-          { title: 'New federal housing law', tag: 'verified', marker: 'signed Jul 11, 2026', text: 'The bipartisan 21st Century ROAD to Housing Act became law, with grants and incentives (including a competitive program on the order of $200M/yr) rewarding localities that measurably increase housing supply, plus easier financing for factory-built and rehabbed homes.' },
+          { title: 'New federal housing law', tag: 'verified', marker: 'signed Jul 11, 2026', text: 'The 21st Century ROAD to Housing Act became law with broad cross-party support, with grants and incentives (including a competitive program on the order of $200M/yr) rewarding localities that measurably increase housing supply, plus easier financing for factory-built and rehabbed homes.' },
           { title: 'Payments roughly doubled', tag: 'verified', text: 'The monthly payment on a median-priced home rose from about $1,700 in early 2020 to about $3,100, and the income needed to afford it climbed past $120,000.' },
           { title: 'Rates stuck above 6%', tag: 'verified', text: '30-year fixed mortgage rates hovered around 6.3–6.5% in 2026, with forecasters expecting only modest relief and a sustained sub-6% rate unlikely before 2027.' },
           { title: 'Prices forecast roughly flat', tag: 'developing', text: 'Redfin projects about 1% price growth and J.P. Morgan roughly 0% for 2026, with wages expected to outpace prices for the first time since the financial-crisis recovery — a slow turn, not a correction.' },
@@ -2852,7 +2852,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'zoning-limits-building', text: '<b>Local zoning limits building:</b> about three-quarters of residential land in metro areas is zoned only for single-family homes; legalizing ADUs, small lots, and apartments lets supply respond to demand.' },
             { id: 'new-supply-filters-down', text: '<b>New market-rate housing helps down the ladder:</b> research finds building at the top of the market frees up older, cheaper units below it over time (a “filtering” effect).', note: 'The effect is real but gradual, not immediate.' },
             { id: 'permitting-costs', text: '<b>Permitting and construction costs:</b> streamlining approvals, cutting parking minimums, and allowing factory-built homes lowers the cost and time to build.' },
-            { id: 'bipartisan-momentum', text: '<b>Bipartisan momentum:</b> the ROAD to Housing Act passed 85–5 in the Senate and 358–32 in the House — a rare cross-party consensus that supply matters.' }
+            { id: 'bipartisan-momentum', text: '<b>Cross-party momentum:</b> the ROAD to Housing Act passed 85–5 in the Senate and 358–32 in the House — a rare cross-party consensus that supply matters.' }
           ]
         },
         caseAgainst: {
@@ -2895,12 +2895,12 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'The Cost of Raising a Family: Child Care & the Child Tax Credit', slug: 'raising-a-family-child-care-cost-2026' },
           { label: 'Can America Still Build? Permitting & Infrastructure', slug: 'permitting-reform-infrastructure-abundance-2026' },
           { label: 'Declining Birth Rates & the Family Formation Crisis', slug: 'declining-birth-rates-family-formation-2026' },
-          { label: 'Zoning & Land-Use Reform (YIMBY)' },
-          { label: 'Mortgage Rates & the Federal Reserve' },
-          { label: 'Renter Protections & Affordable-Housing Subsidies' },
+          { label: 'Zoning & Land-Use Reform (YIMBY)', issueKey: 'housing_build' },
+          { label: 'Mortgage Rates & the Federal Reserve', issueKey: 'housing' },
+          { label: 'Renter Protections & Affordable-Housing Subsidies', issueKey: 'housing_support' },
           { label: 'Property Taxes & Rising Assessments', issueKey: 'property_tax' },
           { label: 'Tariffs & the Cost of Living', slug: 'tariffs-cost-of-living-inflation', rec: true },
-          { label: 'Homelessness & Housing-First Services' }
+          { label: 'Homelessness & Housing-First Services', issueKey: 'homeless' }
         ],
         standsOnIssue: {
           libraryKey: 'housing_build',
@@ -3038,7 +3038,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           'Whether Congress acts before the ~2032–2033 trust-fund deadlines — and whether the fix leans on benefit changes, tax changes, or a mix.',
           'The path of interest rates and whether net interest keeps outpacing defense and Medicaid.',
           'Whether further DOGE cuts and rescissions are upheld by the courts and Congress — and how much they actually save.',
-          'Any bipartisan fiscal commission or Social Security deal, and whether the payroll-tax cap is on the table.',
+          'Any cross-party fiscal commission or Social Security deal, and whether the payroll-tax cap is on the table.',
           'How the 2025 tax law’s costs and any tariff revenue actually land in future CBO scores.'
         ],
         sources: [
@@ -3136,11 +3136,11 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             // Health-agency heads, AI/energy senators & Democratic ranking members — federal wave 17 (July 2026)
             { id: 'brendan_boyle', name: 'Brendan Boyle', office: 'U.S. Representative · Pennsylvania', icon: '🧾', topic: 'Defend Appropriations', stance: 'opposed' },
             // Administration power players & influential members — federal wave 18 (July 2026)
-            { id: 'josh_gottheimer', name: 'Josh Gottheimer', office: 'U.S. Representative · New Jersey', icon: '🤝', topic: 'Bipartisan Deals', stance: 'mixed' },
+            { id: 'josh_gottheimer', name: 'Josh Gottheimer', office: 'U.S. Representative · New Jersey', icon: '🤝', topic: 'Cross-Party Deals', stance: 'mixed' },
             { id: 'marie_gluesenkamp_perez', name: 'Marie Gluesenkamp Perez', office: 'U.S. Representative · Washington', icon: '🔧', topic: 'Fiscal Responsibility', stance: 'mixed' },
             // High-profile senators & influential members — federal wave 19 (July 2026)
             { id: 'kevin_hern', name: 'Kevin Hern', office: 'U.S. Senator · Oklahoma', icon: '🧾', topic: 'RSC Budget & Cuts', stance: 'supported' },
-            { id: 'greg_landsman', name: 'Greg Landsman', office: 'U.S. Representative · Ohio', icon: '🤝', topic: 'Bipartisan Deals', stance: 'mixed' },
+            { id: 'greg_landsman', name: 'Greg Landsman', office: 'U.S. Representative · Ohio', icon: '🤝', topic: 'Cross-Party Deals', stance: 'mixed' },
             // Federal admin leaders & top governors — federal wave 20 (July 2026)
             { id: 'kelly_loeffler', name: 'Kelly Loeffler', office: 'SBA Administrator', icon: '🏢', topic: 'Spending Restraint', stance: 'supported' },
             // More high-leverage governors — federal wave 22 (July 2026)
@@ -3254,9 +3254,9 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Protect Reproductive Rights (Pro-Choice)', issueKey: 'pro_choice' },
           { label: 'Pro-Life Protections', issueKey: 'pro_life' },
           { label: 'Limits With Exceptions', issueKey: 'repro_balance' },
-          { label: 'The Supreme Court & Judicial Power' },
+          { label: 'The Supreme Court & Judicial Power', issueKey: 'scotus_reform' },
           { label: 'Religious Liberty & Conscience', issueKey: 'religious_liberty', rec: true },
-          { label: 'State vs. Federal Power (Federalism)' }
+          { label: 'State vs. Federal Power (Federalism)', issueKey: 'states_federal_power' }
         ],
         standsOnIssue: {
           libraryKey: 'pro_life',
@@ -3478,7 +3478,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Peace Through Strength (Defense)', issueKey: 'strong_defense' },
           { label: 'Diplomacy & Restraint', issueKey: 'restraint' },
           { label: 'America First Foreign Policy', issueKey: 'america_first_fp' },
-          { label: 'War Powers & Congressional Authorization' },
+          { label: 'War Powers & Congressional Authorization', issueKey: 'war_powers' },
           { label: 'Government Spending, Debt & the War’s Cost', slug: 'government-spending-debt-entitlement-reform', rec: true }
         ],
         standsOnIssue: {
@@ -3545,9 +3545,9 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           outro: 'What is genuinely at issue is how much aid, on what terms, and to what end — a debate over cost, conditions, strategy, and the balance of benefits and risks, not over whether the relationship exists.'
         },
         timeline: [
-          { date: '1948', text: 'President Truman recognizes the State of Israel minutes after its founding; a limited relationship begins, with France and others initially Israel’s main arms suppliers.', src: { label: 'CFR — U.S.-Israel relations backgrounder', url: 'https://www.cfr.org/backgrounder/what-us-israel-relationship' } },
+          { date: '1948', text: 'President Truman recognizes the State of Israel minutes after its founding; a limited relationship begins, with France and others initially Israel’s main arms suppliers.', src: { label: 'CFR — U.S.-Israel relations backgrounder', url: 'https://www.cfr.org/articles/us-aid-israel-four-charts' } },
           { date: '1967–1973', text: 'After the Six-Day War and the 1973 war, the U.S. becomes Israel’s principal arms supplier and aid grows sharply, setting the modern pattern of large annual assistance.', src: { label: 'CRS — U.S. foreign aid to Israel (RL33222)', url: 'https://crsreports.congress.gov/product/pdf/RL/RL33222' } },
-          { date: '1979', text: 'The Egypt-Israel peace treaty (following the Camp David Accords) cements large, sustained U.S. aid to both countries as a pillar of regional policy.', src: { label: 'U.S. State Department — U.S. relations with Israel', url: 'https://www.state.gov/u-s-relations-with-israel/' } },
+          { date: '1979', text: 'The Egypt-Israel peace treaty (following the Camp David Accords) cements large, sustained U.S. aid to both countries as a pillar of regional policy.', src: { label: 'U.S. State Department — U.S. relations with Israel', url: 'https://www.state.gov/countries-areas/israel/' } },
           { date: '2008 / 2016', text: 'Congress codifies a commitment to preserve Israel’s “qualitative military edge” (2008); in September 2016 the U.S. and Israel sign the current 10-year, $38 billion MOU covering FY2019–2028.', src: { label: 'U.S. State Department — 2016 U.S.-Israel MOU', url: 'https://2009-2017.state.gov/r/pa/prs/ps/2016/09/261961.htm' } },
           { date: 'Oct. 2023 – Apr. 2024', text: 'After the October 7, 2023 Hamas attack, the U.S. surges support; in April 2024 Congress enacts a national-security supplemental with roughly $26 billion in Israel-related funding, including missile-defense replenishment and humanitarian aid.', src: { label: 'Congress.gov — National Security Supplemental (P.L. 118-50)', url: 'https://www.congress.gov/bill/118th-congress/house-bill/815' } },
           { date: '2025–2026', text: 'With the MOU set to expire at the end of FY2028, the two governments begin discussing a successor arrangement — including proposals to phase out or restructure traditional grant aid toward more co-production or self-financing. Details remain unsettled.', src: { label: 'CRS — U.S. foreign aid to Israel (RL33222)', url: 'https://crsreports.congress.gov/product/pdf/RL/RL33222' } }
@@ -3566,7 +3566,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'mutual-military-benefit', text: '<b>The U.S. gets a lot back:</b> intelligence sharing, jointly developed missile defense the U.S. now fields, counter-drone, cyber, and electronic-warfare technology, and real-world testing of American systems.' },
             { id: 'jobs-recycle', text: '<b>Aid recycles home:</b> most FMF must be spent on U.S. defense manufacturers, so much of the money supports American jobs and the defense industrial base.' },
             { id: 'deterrence-qme', text: '<b>Deterrence and the “qualitative edge”:</b> keeping a key ally strong is framed as deterring wider war and preserving stability that benefits the U.S. and its partners.' },
-            { id: 'values-and-support', text: '<b>Shared ties and public support:</b> supporters cite shared democratic institutions, deep historical and cultural ties, and long-standing bipartisan and public backing.' }
+            { id: 'values-and-support', text: '<b>Shared ties and public support:</b> supporters cite shared democratic institutions, deep historical and cultural ties, and long-standing cross-party and public backing.' }
           ]
         },
         caseAgainst: {
@@ -3600,8 +3600,8 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         ],
         sources: [
           { label: 'Congressional Research Service — U.S. Foreign Aid to Israel (RL33222)', url: 'https://crsreports.congress.gov/product/pdf/RL/RL33222', lean: 'neutral' },
-          { label: 'U.S. State Department — U.S. security cooperation with Israel', url: 'https://www.state.gov/u-s-relations-with-israel/', lean: 'neutral' },
-          { label: 'Council on Foreign Relations — the U.S.-Israel relationship', url: 'https://www.cfr.org/backgrounder/what-us-israel-relationship', lean: 'neutral' },
+          { label: 'U.S. State Department — U.S. security cooperation with Israel', url: 'https://www.state.gov/countries-areas/israel/', lean: 'neutral' },
+          { label: 'Council on Foreign Relations — the U.S.-Israel relationship', url: 'https://www.cfr.org/articles/us-aid-israel-four-charts', lean: 'neutral' },
           { label: 'Congress.gov — National Security Supplemental (P.L. 118-50)', url: 'https://www.congress.gov/bill/118th-congress/house-bill/815', lean: 'neutral' },
           { label: 'U.S. State Department — 2016 U.S.-Israel Memorandum of Understanding', url: 'https://2009-2017.state.gov/r/pa/prs/ps/2016/09/261961.htm', lean: 'neutral' },
           { label: 'Peter G. Peterson Foundation — the national debt and the federal budget', url: 'https://www.pgpf.org/', lean: 'neutral' },
@@ -3820,7 +3820,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'America First Foreign Policy', issueKey: 'america_first_fp' },
           { label: 'Peace Through Strength (Defense)', issueKey: 'strong_defense' },
           { label: 'Diplomacy & Restraint', issueKey: 'restraint' },
-          { label: 'NATO, Alliances & Security Guarantees' },
+          { label: 'NATO, Alliances & Security Guarantees', issueKey: 'nato_commitment' },
           { label: 'Government Spending, Debt & the Cost of Aid', slug: 'government-spending-debt-entitlement-reform', rec: true }
         ],
         standsOnIssue: {
@@ -3924,7 +3924,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           points: [
             { id: 'public-confidence', text: '<b>Public confidence:</b> supporters argue clear ID rules bolster trust that only eligible citizens are voting, which they see as essential to accepting results.' },
             { id: 'deter-ineligible', text: '<b>Deter and detect ineligible votes:</b> even if rare, supporters argue verifying identity and citizenship deters impersonation and noncitizen registration and makes it easier to catch.' },
-            { id: 'common-sense-popular', text: '<b>A common-sense standard:</b> ID is required for many everyday activities, and polling consistently shows broad, bipartisan support for voter-ID requirements.' },
+            { id: 'common-sense-popular', text: '<b>A common-sense standard:</b> ID is required for many everyday activities, and polling consistently shows broad support across party lines for voter-ID requirements.' },
             { id: 'accurate-rolls', text: '<b>Accurate voter rolls:</b> proof-of-citizenship checks and list maintenance are framed as keeping registration rolls clean and up to date.' },
             { id: 'uniform-standard', text: '<b>A national standard:</b> supporters argue a single federal rule would reduce today’s confusing state-by-state patchwork and treat all voters the same.' }
           ]
@@ -3962,7 +3962,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'FactCheck.org — Q&A on the SAVE America Act', url: 'https://www.factcheck.org/2026/03/qa-on-the-save-america-act/', lean: 'neutral' },
           { label: 'The White House — the SAVE America Act', url: 'https://www.whitehouse.gov/saveamerica/', lean: 'support' },
           { label: 'The Heritage Foundation — election integrity', url: 'https://www.heritage.org/election-integrity', lean: 'support' },
-          { label: 'Brennan Center for Justice — voter ID and proof of citizenship', url: 'https://www.brennancenter.org/issues/ensure-every-american-can-vote/voting-reform/voter-id', lean: 'opposition' },
+          { label: 'Brennan Center for Justice — voter ID and proof of citizenship', url: 'https://www.brennancenter.org/topics/voting-elections/voting-reform/voter-id', lean: 'opposition' },
           { label: 'NAACP Legal Defense Fund — the SAVE Act explained', url: 'https://www.naacpldf.org/case-issue/save-act-saves-no-one-voter-suppression-bill-explained/', lean: 'opposition' }
         ],
         relatedIssues: [
@@ -3972,9 +3972,9 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Election Security & Ballot Safeguards', issueKey: 'election_security' },
           { label: 'Voter ID & Proof of Citizenship', issueKey: 'voter_id' },
           { label: 'Ballot Access & Voting Rights', issueKey: 'voting_access' },
-          { label: 'The SAVE Act & Congressional Power' },
-          { label: 'Federal vs. State Election Authority' },
-          { label: 'The Courts & Executive Power', rec: true }
+          { label: 'The SAVE Act & Congressional Power', issueKey: 'proof_of_citizenship' },
+          { label: 'Federal vs. State Election Authority', issueKey: 'states_federal_power' },
+          { label: 'The Courts & Executive Power', issueKey: 'judicial_check', rec: true }
         ],
         standsOnIssue: {
           libraryKey: 'election_integrity',
@@ -4050,7 +4050,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         },
         timeline: [
           { date: '1979', text: 'The U.S. shifts diplomatic recognition to Beijing under the “One China” policy but passes the Taiwan Relations Act, committing to help Taiwan defend itself while keeping ties unofficial.', src: { label: 'Congressional Research Service — Taiwan issues', url: 'https://www.congress.gov/crs-product/IF10275' } },
-          { date: '2022–2024', text: 'China escalates military pressure — large drills after the 2022 Pelosi visit and around President Lai’s 2024 inauguration — normalizing 300+ monthly incursions into Taiwan’s air-defense identification zone.', src: { label: 'CFR — Global Conflict Tracker: Taiwan Strait', url: 'https://www.cfr.org/global-conflict-tracker/conflict/tension-across-taiwan-strait' } },
+          { date: '2022–2024', text: 'China escalates military pressure — large drills after the 2022 Pelosi visit and around President Lai’s 2024 inauguration — normalizing 300+ monthly incursions into Taiwan’s air-defense identification zone.', src: { label: 'CFR — Global Conflict Tracker: Taiwan Strait', url: 'https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan' } },
           { date: 'Mar. 2025', text: 'Interim U.S. defense guidance reportedly names denial of a Chinese seizure of Taiwan the “sole pacing scenario,” signaling an Indo-Pacific priority.', src: { label: 'The Diplomat — the 2026 NDS on Taiwan', url: 'https://thediplomat.com/2026/01/how-trumps-2026-national-defense-strategy-approaches-taiwan-and-china/' } },
           { date: 'Jan. 23, 2026', text: 'The Trump administration’s National Defense Strategy centers “deterrence by denial” along the First Island Chain and elevates PLA hotlines, but omits Taiwan by name and presses allies toward ~5% of GDP on defense.', src: { label: 'Human Security Centre — the 2026 NDS', url: 'https://www.hscentre.org/latest-articles/2026-u-s-national-defense-strategy-still-china-taiwan/' } },
           { date: 'Feb.–Mar. 2026', text: 'A U.S.–Taiwan trade deal ties semiconductor tariffs to Taiwanese investment in the U.S.; ODNI’s Annual Threat Assessment (Mar 18) judges a 2027 invasion unlikely while coercion continues.', src: { label: 'Stimson Center — the U.S.–Taiwan trust deficit', url: 'https://www.stimson.org/2026/the-trust-deficit-will-us-taiwan-frictions-weaken-deterrence/' } }
@@ -4087,7 +4087,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'The chip factor', text: 'Taiwan’s TSMC makes the large majority of the world’s most advanced chips. That mutual dependence — Beijing relies on them too — is itself a deterrent, sometimes called a “silicon shield.”' },
           { label: 'Burden-sharing', text: 'The U.S. is pressing Taiwan toward much higher defense spending and allies toward ~5% of GDP; Taiwan’s divided legislature has slowed its own special defense budget.' },
           { label: 'The 2027 question', text: 'A 2021 warning about possible Chinese capability by 2027 drove U.S. planning; the 2026 ODNI assessment judged an invasion that year unlikely, though coercion continues.' },
-          { label: 'It’s bipartisan-complex', text: 'Hawks in both parties favor deterrence; a growing restraint wing (also bipartisan) warns against overcommitment. The split is not simply left vs. right.' }
+          { label: 'It’s complex and crosses party lines', text: 'Hawks in both parties favor deterrence; a growing restraint wing (also drawn from both parties) warns against overcommitment. The split is not simply left vs. right.' }
         ],
         whatToWatch: [
           'Whether the U.S. clarifies or keeps ambiguous its commitment to defend Taiwan.',
@@ -4100,7 +4100,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'The Diplomat — how the 2026 National Defense Strategy approaches Taiwan and China', url: 'https://thediplomat.com/2026/01/how-trumps-2026-national-defense-strategy-approaches-taiwan-and-china/', lean: 'neutral' },
           { label: 'Human Security Centre — the 2026 U.S. National Defense Strategy: still about China (and Taiwan)', url: 'https://www.hscentre.org/latest-articles/2026-u-s-national-defense-strategy-still-china-taiwan/', lean: 'neutral' },
           { label: 'Stimson Center — the trust deficit: will U.S.–Taiwan frictions weaken deterrence?', url: 'https://www.stimson.org/2026/the-trust-deficit-will-us-taiwan-frictions-weaken-deterrence/', lean: 'neutral' },
-          { label: 'Council on Foreign Relations — Global Conflict Tracker: tension across the Taiwan Strait', url: 'https://www.cfr.org/global-conflict-tracker/conflict/tension-across-taiwan-strait', lean: 'neutral' },
+          { label: 'Council on Foreign Relations — Global Conflict Tracker: tension across the Taiwan Strait', url: 'https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan', lean: 'neutral' },
           { label: 'Congressional Research Service — Taiwan: political and security issues', url: 'https://www.congress.gov/crs-product/IF10275', lean: 'neutral' },
           { label: 'Office of the Director of National Intelligence — Annual Threat Assessment', url: 'https://www.dni.gov/index.php/newsroom/reports-publications', lean: 'neutral' },
           { label: 'American Enterprise Institute — China & Taiwan update', url: 'https://www.aei.org/articles/china-taiwan-update-may-1-2026/', lean: 'support' },
@@ -4173,7 +4173,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         blurb: 'Do social-media platforms “censor” lawful speech, or do they have their own First Amendment right to moderate? Recent Supreme Court cases left the biggest questions unresolved. Here is what is verified, what is developing, and the case on each side.',
         summary: 'Whether large online platforms unfairly “censor” speech — and what, if anything, government should do about it — is one of the sharpest culture-and-tech fights of 2026. The First Amendment restrains government, not private companies, so much of the dispute turns on two questions: can states force platforms to carry content, and when does government pressure on platforms (“jawboning”) become unconstitutional coercion. In 2024 the Supreme Court took up both. In the NetChoice cases (challenging Texas and Florida laws that restricted platforms from removing content), the Court signaled that platforms exercise their own First Amendment editorial rights when they curate feeds, and sent the cases back to lower courts. In Murthy v. Missouri, it dismissed the “jawboning” challenge on standing without resolving the core question. Section 230 — the 1996 law that shields platforms from liability for user content and lets them moderate — remains intact, as the Court has repeatedly declined to narrow it. Meanwhile a separate regulatory front has advanced: states (including Utah) have passed age-verification and youth online-safety laws, some of which courts have upheld. A January 2025 executive order reframed federal policy around “ending censorship.”',
         controversyLabel: 'Why it’s contested:',
-        controversy: 'One side argues that a few dominant platforms — sometimes pushed by government — have suppressed lawful, often conservative, speech, and that users deserve transparency, due process, and reform of Section 230. The other side argues that moderation is both lawful (the Court has signaled platforms have their own First Amendment right to decide what to carry) and necessary to curb harassment, fraud, foreign disinformation, and child sexual abuse material — and that a private company removing a post is not “censorship” in the constitutional sense. Cutting across both is a bipartisan push to rein in Big Tech’s power through antitrust and child-safety rules. The facts about how much “bias” exists are themselves disputed.',
+        controversy: 'One side argues that a few dominant platforms — sometimes pushed by government — have suppressed lawful, often conservative, speech, and that users deserve transparency, due process, and reform of Section 230. The other side argues that moderation is both lawful (the Court has signaled platforms have their own First Amendment right to decide what to carry) and necessary to curb harassment, fraud, foreign disinformation, and child sexual abuse material — and that a private company removing a post is not “censorship” in the constitutional sense. Cutting across both is a cross-party push to rein in Big Tech’s power through antitrust and child-safety rules. The facts about how much “bias” exists are themselves disputed.',
         status: { text: 'NetChoice cases sent back to lower courts (2024, moderation signaled as protected speech) · Murthy dismissed on standing · Section 230 intact · Jan 2025 executive order on “ending censorship” · state age-verification laws spreading', tag: 'developing' },
         factBox: {
           note: 'A snapshot of where the law stands in 2026, drawn from Supreme Court opinions and legal analysts (EFF, CRS, MTSU Free Speech Center). These questions are actively litigated; treat the status as current-but-changing.',
@@ -4266,7 +4266,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Privacy & Surveillance', issueKey: 'privacy_rights' },
           { label: 'Regulating Big Tech (Antitrust)', issueKey: 'gov_regulation' },
           { label: 'AI & Tech Innovation', issueKey: 'tech_innovation', rec: true },
-          { label: 'The Courts & the First Amendment' }
+          { label: 'The Courts & the First Amendment', issueKey: 'free_speech' }
         ],
         standsOnIssue: {
           libraryKey: 'tech_balance',
@@ -4519,7 +4519,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Parental Rights in Education', issueKey: 'edu_parental' },
           { label: 'Medical Freedom & Informed Consent', issueKey: 'medical_freedom' },
           { label: 'Civil Rights & Equal Protection', issueKey: 'rights_balance' },
-          { label: 'The Courts & the Constitution', rec: true }
+          { label: 'The Courts & the Constitution', issueKey: 'lgbtq_rights', rec: true }
         ],
         standsOnIssue: {
           libraryKey: 'lgbtq_rights',
@@ -4557,16 +4557,16 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         eyebrow: 'Issue Spotlight',
         title: 'Electric Vehicles, Mandates & Energy Independence',
         place: 'National',
-        updated: 'Updated July 16, 2026',
+        updated: 'Updated December 17, 2026',
         primaryIssueKey: 'enviro_energy',
-        communityIssueKeys: ['enviro_energy', 'energy_production', 'climate_action', 'enviro_balance', 'lands_energy'],
-        searchKeywords: 'electric vehicles ev mandate 2026 energy independence epa tailpipe clean car standards endangerment finding 2009 tax credit 7500 30d 25e 45w charger 30c one big beautiful bill unleashing american energy executive order california waiver drilling lng oil gas coal transportation freedom act batteries critical minerals china grid climate',
+        communityIssueKeys: ['enviro_energy', 'energy_production', 'climate_action', 'enviro_balance', 'lands_energy', 'air_quality'],
+        searchKeywords: 'h.j.res. 210 h.j.res. 213 congressional review act california ocean-going vessels at-berth commercial harbor craft ship emissions air quality electric vehicles ev mandate 2026 energy independence epa tailpipe clean car standards endangerment finding 2009 tax credit 7500 30d 25e 45w charger 30c one big beautiful bill unleashing american energy executive order california waiver drilling lng oil gas coal transportation freedom act batteries critical minerals china grid climate',
         metaDescription: 'A neutral, sourced guide to electric-vehicle policy, the “EV mandate” fight, and energy independence in 2026 — the ended tax credits, the tailpipe-rule rollback, what is verified, the strongest case on each side, and what to watch.',
         blurb: 'Federal EV tax credits ended in late 2025, and the administration is rolling back the Biden-era tailpipe standards critics call an “EV mandate” while pushing to expand oil and gas. Here is what is verified, what is developing, and the case on each side.',
         summary: 'How fast the U.S. should shift from gasoline to electric vehicles — and how much Washington should steer that shift — is at the center of a broad 2026 energy fight. The Biden EPA’s “Clean Car” tailpipe standards for model years 2027 and later would have pushed electric vehicles toward roughly 56% of new sales by 2032; supporters note these are emissions standards automakers can meet with a mix of efficient gas cars and about 30–56% EVs, not a law requiring anyone to buy one — while critics call them an effective “EV mandate.” The One Big Beautiful Bill Act (July 2025) ended the federal EV purchase tax credits (up to $7,500) after September 30, 2025, and the charging-equipment credit after mid-2026. President Trump’s “Unleashing American Energy” executive order targets the tailpipe rules, California-style state emissions waivers, and EV subsidies, and the EPA has proposed rescinding the 2009 “Endangerment Finding” that underpins federal greenhouse-gas vehicle rules. All of it sits inside a wider push for “energy independence” — a declared national energy emergency, expanded federal oil, gas, and coal leasing, and faster liquefied-natural-gas exports.',
         controversyLabel: 'Why it’s contested:',
         controversy: 'Supporters of the rollback argue that buyers — not regulators — should choose their vehicles, that expanding domestic fossil-fuel production lowers prices and strengthens energy security, and that EV subsidies distort the market and lean on a China-dominated battery supply chain. Supporters of the transition argue that cleaner vehicles are essential to cutting greenhouse gases and air pollution, that EVs save drivers money over time, and that retreating cedes a fast-growing global industry to China and Europe — and they stress the Biden rules never actually required anyone to buy an EV. The facts about cost, the grid, and supply chains are read differently by each side.',
-        status: { text: 'Federal EV purchase tax credits ended after Sep 30, 2025 · charger credit ended mid-2026 · EPA moving to rescind the 2009 Endangerment Finding and roll back tailpipe rules · state emissions waivers challenged · litigation expected', tag: 'developing' },
+        status: { text: 'Federal EV purchase tax credits ended after Sep 30, 2025 · charger credit ended mid-2026 · EPA moving to rescind the 2009 Endangerment Finding and roll back tailpipe rules · state emissions waivers challenged · H.J.Res. 210 and H.J.Res. 213, which cancel EPA approvals for California ship and harbor-craft emission rules, passed both chambers and await the President · litigation expected', tag: 'developing' },
         factBox: {
           note: 'Figures from the EPA, the Department of Energy, and news reporting. Rules and rollbacks are in flux and will be litigated; treat these as dated snapshots.',
           cols: ['Measure', 'Status', 'Detail', 'Note'],
@@ -4594,12 +4594,16 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { date: '2022–2024', text: 'The Inflation Reduction Act expands EV tax credits, and the Biden EPA finalizes “Clean Car” tailpipe standards for model years 2027 and later that would push EV sales sharply higher.', src: { label: 'Plug In America — federal EV policy timeline', url: 'https://pluginamerica.org/policy/federal-ev-policy-timeline/' } },
           { date: 'Jan. 2025', text: 'President Trump’s “Unleashing American Energy” executive order targets the “EV mandate,” state emissions waivers, and EV subsidies, and declares a national energy emergency to expand fossil-fuel production.', src: { label: 'PBS NewsHour — what’s next for EVs', url: 'https://www.pbs.org/newshour/politics/whats-next-for-evs-as-trump-aims-to-eliminate-biden-era-incentives' } },
           { date: 'Jul. 4, 2025', text: 'The One Big Beautiful Bill Act ends the federal EV purchase tax credits after September 30, 2025 (and the charging credit after mid-2026).', src: { label: 'NPR — EV tax credits ending', url: 'https://www.npr.org/2025/06/30/nx-s1-5451701/ev-tax-credit-megabill-senate' } },
-          { date: '2026', text: 'The EPA proposes rescinding the 2009 Endangerment Finding; Congress weighs bills to repeal the tailpipe standards, and automakers adjust their EV plans as the credits lapse.', src: { label: 'Edmunds — EV tax credits explained', url: 'https://www.edmunds.com/fuel-economy/the-ins-and-outs-of-electric-vehicle-tax-credits.html' } }
+          { date: '2026', text: 'The EPA proposes rescinding the 2009 Endangerment Finding; Congress weighs bills to repeal the tailpipe standards, and automakers adjust their EV plans as the credits lapse.', src: { label: 'Edmunds — EV tax credits explained', url: 'https://www.edmunds.com/fuel-economy/the-ins-and-outs-of-electric-vehicle-tax-credits.html' } },
+          { date: 'Sep. 15, 2026', text: 'The House passes H.J.Res. 210, a Congressional Review Act resolution that cancels the EPA approval letting California enforce its wider rule on emissions from ocean-going ships while docked, by a vote of 216 to 211.', src: { label: 'Clerk of the House — Roll Call 306', url: 'https://clerk.house.gov/evs/2026/roll306' } },
+          { date: 'Sep. 16, 2026', text: 'The House passes H.J.Res. 213, a Congressional Review Act resolution that cancels the EPA approval letting California enforce its commercial harbor craft emissions rule, by a vote of 214 to 208.', src: { label: 'Clerk of the House — Roll Call 311', url: 'https://clerk.house.gov/evs/2026/roll311' } },
+          { date: 'Dec. 3, 2026', text: 'The Senate passes both resolutions without amendment: H.J.Res. 210 by 51 to 46 and H.J.Res. 213 by 50 to 39. As of December 17, 2026, neither had been signed into law.', src: { label: 'U.S. Senate — Roll Call Vote 288 (H.J.Res. 210)', url: 'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00288.htm' } }
         ],
         whatChanged: [
           { title: 'EV tax credits ended', tag: 'verified', marker: 'after Sep 30, 2025', text: 'The One Big Beautiful Bill Act ended the $7,500 new, used, and commercial EV credits, and the charging-equipment credit after mid-2026.' },
           { title: 'Tailpipe standards targeted', tag: 'developing', text: 'The administration is moving to roll back the Biden EPA “Clean Car” standards and to rescind the 2009 Endangerment Finding that underpins them.' },
           { title: 'State waivers challenged', tag: 'developing', text: 'The executive order seeks to end California-style state emissions waivers that effectively limit gasoline-car sales.' },
+          { title: 'Congress votes to cancel California ship and harbor-craft rules', tag: 'verified', marker: 'passed both chambers', text: 'H.J.Res. 210 (ships at berth) and H.J.Res. 213 (commercial harbor craft) use the Congressional Review Act to cancel the EPA approvals that let California enforce its own emissions rules for those vessels. Both passed the House in September 2026 and the Senate on Dec. 3, 2026, and had not been signed into law as of December 17, 2026.' },
           { title: 'Energy-production push', tag: 'verified', text: 'A declared national energy emergency, expanded federal oil, gas, and coal leasing, and faster LNG-export permitting aim at “energy independence.”' },
           { title: 'The “mandate” framing disputed', tag: 'developing', text: 'The rules were emissions standards (meetable with efficient gas cars plus a share of EVs), not a requirement to buy an EV — a central point of contention.' }
         ],
@@ -4633,6 +4637,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         whatToWatch: [
           'Whether the EPA finalizes rescinding the Endangerment Finding and the tailpipe standards — and the court challenges that follow.',
           'The fate of California-style state emissions waivers.',
+          'Whether the President signs or vetoes H.J.Res. 210 and H.J.Res. 213, and any court challenges to canceling California’s ship and harbor-craft rules.',
           'How automakers adjust EV investment now that the credits have ended.',
           'Gasoline and electricity prices and their effect on EV demand.',
           'Any congressional action (such as the Transportation Freedom Act) to set new standards.'
@@ -4645,8 +4650,14 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Edmunds — the ins and outs of EV tax credits', url: 'https://www.edmunds.com/fuel-economy/the-ins-and-outs-of-electric-vehicle-tax-credits.html', lean: 'neutral' },
           { label: 'The White House — Unleashing American Energy', url: 'https://www.whitehouse.gov/presidential-actions/2025/01/unleashing-american-energy/', lean: 'support' },
           { label: 'National Automobile Dealers Association — overturn the EPA “EV mandate”', url: 'https://www.nada.org/legislative/save-consumer-choice-new-vehicles-overturn-epas-ev-mandate', lean: 'support' },
-          { label: 'Environmental Defense Fund — clean vehicles', url: 'https://www.edf.org/issue/clean-vehicles', lean: 'opposition' },
-          { label: 'International Energy Agency — Global EV Outlook', url: 'https://www.iea.org/reports/global-ev-outlook-2026', lean: 'neutral' }
+          { label: 'Environmental Defense Fund — clean vehicles', url: 'https://www.edf.org/media/gm-and-edf-announce-recommended-principles-epa-emissions-standards-model-year-2027-and-beyond', lean: 'opposition' },
+          { label: 'International Energy Agency — Global EV Outlook', url: 'https://www.iea.org/reports/global-ev-outlook-2026', lean: 'neutral' },
+          { label: 'Clerk of the House — Roll Call 306 (H.J.Res. 210 passage, 216–211)', url: 'https://clerk.house.gov/evs/2026/roll306', lean: 'neutral' },
+          { label: 'Clerk of the House — Roll Call 311 (H.J.Res. 213 passage, 214–208)', url: 'https://clerk.house.gov/evs/2026/roll311', lean: 'neutral' },
+          { label: 'U.S. Senate — Roll Call Vote 288 (H.J.Res. 210 passage, 51–46)', url: 'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00288.htm', lean: 'neutral' },
+          { label: 'U.S. Senate — Roll Call Vote 291 (H.J.Res. 213 passage, 50–39)', url: 'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00291.htm', lean: 'neutral' },
+          { label: 'GovInfo — H.J.Res. 210 text (California ocean-going vessels at-berth rule)', url: 'https://www.govinfo.gov/content/pkg/BILLS-119hjres210ih/html/BILLS-119hjres210ih.htm', lean: 'neutral' },
+          { label: 'GovInfo — H.J.Res. 213 text (California commercial harbor craft rule)', url: 'https://www.govinfo.gov/content/pkg/BILLS-119hjres213ih/html/BILLS-119hjres213ih.htm', lean: 'neutral' }
         ],
         relatedIssues: [
           { label: 'Energy Abundance & Grid Reliability', slug: 'energy-abundance-grid-reliability-2026' },
@@ -4656,7 +4667,8 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Domestic Energy Production', issueKey: 'energy_production' },
           { label: 'Climate Action & Clean Energy', issueKey: 'climate_action' },
           { label: 'Energy Independence & the Grid', issueKey: 'enviro_energy' },
-          { label: 'Public Lands & Energy Leasing', issueKey: 'lands_energy', rec: true }
+          { label: 'Public Lands & Energy Leasing', issueKey: 'lands_energy', rec: true },
+          { label: 'Air Quality', issueKey: 'air_quality' }
         ],
         standsOnIssue: {
           libraryKey: 'enviro_energy',
@@ -4724,14 +4736,14 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { date: 'Jul. 2025', text: 'The Senate strips a proposed 10-year moratorium on state AI laws from the One Big Beautiful Bill Act by a 99–1 vote, keeping state authority intact.', src: { label: 'White & Case — state AI laws under federal scrutiny', url: 'https://www.whitecase.com/insight-alert/state-ai-laws-under-federal-scrutiny-key-takeaways-executive-order-establishing' } },
           { date: 'Dec. 2025', text: 'Executive Order 14365 sets a “minimally burdensome” national AI framework and a DOJ litigation task force to challenge state AI laws, with funding leverage over states.', src: { label: 'Paul Hastings — EO challenging state AI laws', url: 'https://www.paulhastings.com/insights/client-alerts/president-trump-signs-executive-order-challenging-state-ai-laws' } },
           { date: 'Jan. 1, 2026', text: 'New state AI laws take effect, including California’s frontier-model transparency law (SB 53) and Texas’s narrowed Responsible AI Governance Act.', src: { label: 'TechPolicy.Press — state AI legislation tracker', url: 'https://www.techpolicy.press/where-state-ai-legislation-stands-half-way-into-2026/' } },
-          { date: '2026', text: 'Bipartisan workforce bills (the Warner-Rounds “Economy of the Future” commission and AI-layoff disclosure measures) advance slowly, as roughly 55,000 of 2025’s layoffs are tied to AI.', src: { label: 'Sen. Warner — bipartisan AI-workforce plan', url: 'https://www.warner.senate.gov/newsroom/press-releases/warner-rounds-unveil-bipartisan-plan-to-prepare-american-workers-for-ai-driven-workforce-changes/' } }
+          { date: '2026', text: 'Cross-party workforce bills (the Warner-Rounds “Economy of the Future” commission and AI-layoff disclosure measures) advance slowly, as roughly 55,000 of 2025’s layoffs are tied to AI.', src: { label: 'Sen. Warner — cross-party AI-workforce plan', url: 'https://www.warner.senate.gov/newsroom/press-releases/warner-rounds-unveil-bipartisan-plan-to-prepare-american-workers-for-ai-driven-workforce-changes/' } }
         ],
         whatChanged: [
           { title: 'A federal framework by executive order', tag: 'developing', marker: 'EO 14365', text: 'The December 2025 order sets a “minimally burdensome” national policy and a DOJ task force to challenge state AI laws in federal court.' },
           { title: 'Funding used as leverage', tag: 'developing', text: 'The order seeks to condition $42 billion in BEAD broadband funds on states repealing “onerous” AI rules, with carve-outs for child safety, data centers, and procurement.' },
           { title: 'Congress declined preemption', tag: 'verified', text: 'The Senate stripped a 10-year moratorium on state AI laws from the reconciliation bill, 99–1; a later defense-bill attempt also failed.' },
           { title: 'States are leading', tag: 'verified', text: 'More than 100 state AI laws are in force by mid-2026, including California’s frontier-model transparency law and Texas’s narrowed governance act.' },
-          { title: 'Job-displacement debate emerging', tag: 'developing', text: 'About 55,000 of 2025’s layoffs were tied to AI; bipartisan bills focus mostly on data-gathering and retraining, with bigger ideas (UBI, an automation tax) still far off.' }
+          { title: 'Job-displacement debate emerging', tag: 'developing', text: 'About 55,000 of 2025’s layoffs were tied to AI; cross-party bills focus mostly on data-gathering and retraining, with bigger ideas (UBI, an automation tax) still far off.' }
         ],
         caseFor: {
           sub: 'The case for a light-touch, innovation-first approach. Vote or discuss each below.',
@@ -4772,7 +4784,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Paul Hastings — President signs executive order challenging state AI laws', url: 'https://www.paulhastings.com/insights/client-alerts/president-trump-signs-executive-order-challenging-state-ai-laws', lean: 'neutral' },
           { label: 'TechPolicy.Press — where state AI legislation stands halfway into 2026', url: 'https://www.techpolicy.press/where-state-ai-legislation-stands-half-way-into-2026/', lean: 'neutral' },
           { label: 'The Hill — lawmakers propose taxes on AI to offset job losses', url: 'https://thehill.com/policy/technology/5908251-ai-job-displacement-solutions/', lean: 'neutral' },
-          { label: 'Senator Mark Warner — bipartisan plan for AI-driven workforce changes', url: 'https://www.warner.senate.gov/newsroom/press-releases/warner-rounds-unveil-bipartisan-plan-to-prepare-american-workers-for-ai-driven-workforce-changes/', lean: 'neutral' },
+          { label: 'Senator Mark Warner — cross-party plan for AI-driven workforce changes', url: 'https://www.warner.senate.gov/newsroom/press-releases/warner-rounds-unveil-bipartisan-plan-to-prepare-american-workers-for-ai-driven-workforce-changes/', lean: 'neutral' },
           { label: 'Boston Consulting Group — AI will reshape more jobs than it replaces', url: 'https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces', lean: 'neutral' },
           { label: 'R Street Institute — light-touch AI governance', url: 'https://www.rstreet.org/', lean: 'support' },
           { label: 'The White House — national AI policy framework', url: 'https://www.whitehouse.gov/', lean: 'support' },
@@ -4911,7 +4923,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         },
         timeline: [
           { date: '1935 / 1965', text: 'Congress creates Social Security (1935) and Medicare (1965), funded mainly by payroll taxes flowing into dedicated trust funds.', src: { label: 'SSA — Trustees Report summary', url: 'https://www.ssa.gov/oact/trsum/' } },
-          { date: '1983', text: 'The last major bipartisan Social Security overhaul (following the Greenspan Commission) gradually raises the retirement age and payroll taxes to shore up the system.', src: { label: 'Bipartisan Policy Center — Trustees report explained', url: 'https://bipartisanpolicy.org/explainer/2026-social-security-trustees-report-explained/' } },
+          { date: '1983', text: 'The last major cross-party Social Security overhaul (following the Greenspan Commission) gradually raises the retirement age and payroll taxes to shore up the system.', src: { label: 'Bipartisan Policy Center — Trustees report explained', url: 'https://bipartisanpolicy.org/explainer/2026-social-security-trustees-report-explained/' } },
           { date: '2010s–2024', text: 'Trustees repeatedly warn of approaching insolvency as the baby boomers retire and the ratio of workers to beneficiaries falls.', src: { label: 'CRFB — Trustees approaching insolvency', url: 'https://www.crfb.org/press-releases/trustees-warn-social-security-and-medicare-are-approaching-insolvency' } },
           { date: 'Jul. 2025', text: 'The One Big Beautiful Bill Act’s senior tax provisions reduce trust-fund revenue — later cited as a reason the insolvency dates moved up.', src: { label: 'CRFB — 2026 Trustees reports', url: 'https://www.crfb.org/blogs/social-security-and-medicare-trustees-release-2026-reports' } },
           { date: 'Jun. 9, 2026', text: 'The Trustees project Social Security’s retirement fund pays full benefits only through about 2032 and Medicare’s Part A fund through about 2033 — the worst outlook in decades.', src: { label: 'AARP — 2026 trust-fund report', url: 'https://www.aarp.org/social-security/trust-fund-report-2026/' } }
@@ -4955,7 +4967,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           'Which levers are on the table — the payroll-tax cap, the retirement age, benefit formulas, or Medicare payment reforms.',
           'The next Trustees Reports and any further movement in the insolvency dates.',
           'How the 2025 tax law’s provisions continue to affect trust-fund revenue.',
-          'Whether a bipartisan commission (like 1983’s) forms to negotiate a fix.'
+          'Whether a cross-party commission (like 1983’s) forms to negotiate a fix.'
         ],
         sources: [
           { label: 'Social Security Administration — 2026 Trustees Report summary', url: 'https://www.ssa.gov/oact/trsum/', lean: 'neutral' },
@@ -5158,7 +5170,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'casar', name: 'Greg Casar', office: 'Progressive Caucus Chair · Texas', icon: '✊', topic: 'Reform over Deportation', stance: 'opposed' },
             { id: 'robert_garcia', name: 'Robert Garcia', office: 'House Oversight Ranking Member · California', icon: '🔎', topic: 'Path to Citizenship', stance: 'opposed' },
             // diplomacy/economic principals & influential members — top-down federal wave 9 (July 2026)
-            { id: 'fitzpatrick', name: 'Brian Fitzpatrick', office: 'U.S. Representative · Pennsylvania', icon: '🤝', topic: 'Bipartisan Fix', stance: 'mixed' },
+            { id: 'fitzpatrick', name: 'Brian Fitzpatrick', office: 'U.S. Representative · Pennsylvania', icon: '🤝', topic: 'Cross-Party Fix', stance: 'mixed' },
             { id: 'tillis', name: 'Thom Tillis', office: 'U.S. Senator · North Carolina', icon: '🏛', topic: 'Enforcement + Pathways', stance: 'mixed' },
             { id: 'lujan', name: 'Ben Ray Luján', office: 'Assistant Senate Democratic Leader · New Mexico', icon: '📶', topic: 'Security + Reform', stance: 'mixed' },
             { id: 'omar', name: 'Ilhan Omar', office: 'U.S. Representative · Minnesota', icon: '🌍', topic: 'Immigrant & Refugee Rights', stance: 'opposed' },
@@ -5235,7 +5247,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'dustin_burrows', name: 'Dustin Burrows', office: 'House Speaker · Texas', icon: '🤠', topic: 'State Enforcement', stance: 'supported' },
             { id: 'ben_albritton', name: 'Ben Albritton', office: 'Senate President · Florida', icon: '🍊', topic: '2025 Enforcement Law', stance: 'supported' },
             { id: 'daniel_perez_fl', name: 'Daniel Perez', office: 'House Speaker · Florida', icon: '🐊', topic: '2025 Enforcement Law', stance: 'supported' },
-            { id: 'don_bacon', name: 'Don Bacon', office: 'U.S. Representative · Nebraska', icon: '🎖', topic: 'Enforcement + Bipartisan Deal', stance: 'mixed' },
+            { id: 'don_bacon', name: 'Don Bacon', office: 'U.S. Representative · Nebraska', icon: '🎖', topic: 'Enforcement + Cross-Party Deal', stance: 'mixed' },
             { id: 'tom_suozzi', name: 'Tom Suozzi', office: 'U.S. Representative · New York', icon: '🏛', topic: 'Enforcement + Pathways', stance: 'mixed' },
             { id: 'robert_rivas', name: 'Robert Rivas', office: 'Assembly Speaker · California', icon: '🌾', topic: 'Immigrant Protections', stance: 'opposed' },
             // Big-city mayors — municipal-executive tier, wave 28 (July 2026)
@@ -5437,7 +5449,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         timeline: [
           { date: '1990s–2010s', text: 'Charter schools, voucher programs, tax-credit scholarships, and open-enrollment policies spread state by state, creating several distinct models under the school-choice label.', src: { label: 'U.S. Department of Education — school choice', url: 'https://www.ed.gov/parents-and-families/school-choice' } },
           { date: '2021–2025', text: 'A wave of states adopts or expands ESAs and universal-eligibility programs, moving the debate from targeted aid toward broad family eligibility.', src: { label: 'Education Commission of the States — vouchers and ESAs', url: 'https://www.ecs.org/50-state-comparison-private-school-choice/' } },
-          { date: 'May 22, 2025', text: 'The Supreme Court divides 4–4 in the Oklahoma religious charter-school case, leaving the state-court ruling against the school in place without a national precedent.', src: { label: 'Supreme Court — Oklahoma Statewide Charter School Board v. Drummond', url: 'https://www.supremecourt.gov/opinions/24pdf/24-394_5h25.pdf' } },
+          { date: 'May 22, 2025', text: 'The Supreme Court divides 4–4 in the Oklahoma religious charter-school case, leaving the state-court ruling against the school in place without a national precedent.', src: { label: 'Supreme Court — Oklahoma Statewide Charter School Board v. Drummond', url: 'https://www.supremecourt.gov/opinions/24pdf/605us1r33_gnbf.pdf' } },
           { date: 'Jul. 4, 2025', text: 'The federal reconciliation law creates the Education Freedom Tax Credit, available starting in 2027 for donations to certified scholarship-granting organizations in participating states.', src: { label: 'Congress.gov — Public Law 119-21', url: 'https://www.congress.gov/bill/119th-congress/house-bill/1' } },
           { date: 'As of Jul. 2026', text: 'States continue opting into the federal program while Treasury develops rules; state fights continue over funding, eligibility, disability access, testing, and private-school accountability.', src: { label: 'U.S. Department of Education — Education Freedom Tax Credit', url: 'https://www.ed.gov/laws-and-policy/education-freedom-tax-credit' } }
         ],
@@ -5487,7 +5499,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Congress.gov — 2025 reconciliation law', url: 'https://www.congress.gov/bill/119th-congress/house-bill/1', lean: 'neutral' },
           { label: 'U.S. Department of Education — school choice resources', url: 'https://www.ed.gov/parents-and-families/school-choice', lean: 'support' },
           { label: 'Education Commission of the States — private-school choice comparison', url: 'https://www.ecs.org/50-state-comparison-private-school-choice/', lean: 'neutral' },
-          { label: 'U.S. Supreme Court — Oklahoma charter-school order', url: 'https://www.supremecourt.gov/opinions/24pdf/24-394_5h25.pdf', lean: 'neutral' },
+          { label: 'U.S. Supreme Court — Oklahoma charter-school order', url: 'https://www.supremecourt.gov/opinions/24pdf/605us1r33_gnbf.pdf', lean: 'neutral' },
           { label: 'GAO — private-school choice and student participation', url: 'https://www.gao.gov/products/gao-16-712', lean: 'neutral' },
           { label: 'EdChoice — school-choice research and state programs', url: 'https://www.edchoice.org/school-choice/', lean: 'support' },
           { label: 'National Education Association — vouchers and public schools', url: 'https://www.nea.org/advocating-for-change/action-center/our-issues/vouchers', lean: 'opposition' }
@@ -5625,7 +5637,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { title: 'Negotiated prices are now real prices', tag: 'verified', marker: '10 drugs', text: 'The first round moved from announcement to pharmacy-benefit implementation for Medicare in 2026.' },
           { title: 'Catastrophic drug bills are capped in Part D', tag: 'verified', text: 'Beneficiaries no longer face unlimited annual out-of-pocket spending on covered Part D drugs.' },
           { title: 'More drugs enter negotiation', tag: 'developing', text: 'The 2027 group expands the program, and later rounds include additional medicines and eventually certain Part B drugs.' },
-          { title: 'PBM scrutiny is intensifying', tag: 'developing', text: 'FTC findings and bipartisan proposals focus on spread pricing, rebate pass-through, pharmacy steering, and vertically integrated ownership.' },
+          { title: 'PBM scrutiny is intensifying', tag: 'developing', text: 'FTC findings and cross-party proposals focus on spread pricing, rebate pass-through, pharmacy steering, and vertically integrated ownership.' },
           { title: 'International reference pricing returned', tag: 'developing', text: 'The administration is using executive authority and manufacturer negotiations to push U.S. prices toward levels paid in comparable countries; scope and durability remain contested.' }
         ],
         caseFor: {
@@ -5659,7 +5671,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           'Patient-level savings and formulary changes as the first negotiated Medicare prices operate through a full year.',
           'The 2027 negotiated-price rollout and court challenges to the program.',
           'Whether most-favored-nation agreements become durable rules and which drugs or payers they cover.',
-          'Bipartisan PBM legislation, FTC enforcement, state rebate-pass-through laws, and effects on independent pharmacies.',
+          'Cross-party PBM legislation, FTC enforcement, state rebate-pass-through laws, and effects on independent pharmacies.',
           'Launch prices, patent settlements, biosimilar uptake, shortages, and measurable changes in pharmaceutical research pipelines.'
         ],
         sources: [
@@ -5669,8 +5681,8 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'FTC — second interim report on prescription-drug middlemen', url: 'https://www.ftc.gov/reports/second-interim-staff-report-prescription-drug-middlemen', lean: 'support' },
           { label: 'CBO — estimated budgetary effects of Medicare drug negotiation', url: 'https://www.cbo.gov/publication/57126', lean: 'neutral' },
           { label: 'Congressional Research Service — Medicare prescription-drug pricing', url: 'https://crsreports.congress.gov/product/pdf/R/R47396', lean: 'neutral' },
-          { label: 'PhRMA — concerns about government price setting and innovation', url: 'https://phrma.org/policy-issues/medicare-price-setting', lean: 'opposition' },
-          { label: 'KFF — Medicare drug-price negotiation explained', url: 'https://www.kff.org/medicare/medicare-drug-price-negotiation-program-explained/', lean: 'neutral' }
+          { label: 'PhRMA — concerns about government price setting and innovation', url: 'https://phrma.org/policy-issues/government-price-setting', lean: 'opposition' },
+          { label: 'KFF — Medicare drug-price negotiation explained', url: 'https://www.kff.org/medicare/key-facts-about-medicare-drug-price-negotiation/', lean: 'neutral' }
         ],
         relatedIssues: [
           { label: 'Rural Healthcare & the Hospital-Closure Crisis', slug: 'rural-healthcare-hospital-closures-2026' },
@@ -5726,7 +5738,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         blurb: 'Firearm injury is now the leading cause of death for U.S. children and teens, most gun deaths are suicides, and the mental-health system is strained. Here is what the data show, what the law does, and where the two debates meet — and diverge.',
         summary: 'Two connected but distinct debates run through this issue. On gun violence: the U.S. records roughly 48,000 firearm deaths a year, and since 2020 firearm injury has been the leading cause of death for children and teens. More than half of gun deaths are suicides, and access to a firearm sharply raises the risk that a suicide attempt is fatal. On mental health: demand for care outstrips supply, the 988 Suicide & Crisis Lifeline (launched July 2022) has fielded tens of millions of contacts, and most people living with mental illness are never violent. The 2022 Bipartisan Safer Communities Act — the first major federal gun law in nearly 30 years — combined enhanced background checks for buyers under 21, funding for state red-flag (extreme-risk) laws, a narrowing of the "boyfriend loophole," and billions for community mental-health and school-safety programs. The Supreme Court reshaped the legal landscape in Bruen (2022) and clarified it in Rahimi (2024). The unresolved fight is how much of the problem is a firearms-access question, how much is a mental-health and crisis-response question, and which policies actually reduce deaths.',
         controversyLabel: 'Why it’s contested:',
-        controversy: 'Supporters of stronger gun-safety laws argue that universal background checks, red-flag orders, secure-storage requirements, and limits on certain weapons are proven ways to cut homicides, suicides, and mass shootings, and that treating the issue purely as "mental health" misdirects the response. Second Amendment advocates argue the right to keep and bear arms is constitutionally protected, that most proposed restrictions burden law-abiding owners without stopping criminals, and that the real levers are enforcement, mental-health care, and school and community security. A large middle backs targeted, bipartisan steps — crisis lines, safe storage, keeping guns from people in acute crisis — while disagreeing on where to draw the line. Nearly everyone wants fewer deaths; the dispute is over means, evidence, and rights.',
+        controversy: 'Supporters of stronger gun-safety laws argue that universal background checks, red-flag orders, secure-storage requirements, and limits on certain weapons are proven ways to cut homicides, suicides, and mass shootings, and that treating the issue purely as "mental health" misdirects the response. Second Amendment advocates argue the right to keep and bear arms is constitutionally protected, that most proposed restrictions burden law-abiding owners without stopping criminals, and that the real levers are enforcement, mental-health care, and school and community security. A large middle backs targeted, cross-party steps — crisis lines, safe storage, keeping guns from people in acute crisis — while disagreeing on where to draw the line. Nearly everyone wants fewer deaths; the dispute is over means, evidence, and rights.',
         status: { text: 'Bipartisan Safer Communities Act (2022) in implementation · 988 Lifeline operating nationwide · ~21 states have red-flag laws · Rahimi (2024) upheld disarming domestic abusers under active orders · federal expansion stalled', tag: 'developing' },
         factBox: {
           note: 'Figures are drawn from the CDC, the 988/SAMHSA program, and nonpartisan research syntheses. Gun-death totals combine suicides, homicides, and unintentional and undetermined deaths.',
@@ -5754,7 +5766,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { date: '1994 / 2004', text: 'A federal assault-weapons ban is enacted in 1994 and expires in 2004; studies since disagree on how much it changed mass-shooting deaths.', src: { label: 'RAND — the effects of gun policy', url: 'https://www.rand.org/research/gun-policy.html' } },
           { date: 'Jun. 2022', text: 'In N.Y. State Rifle & Pistol Assn. v. Bruen, the Supreme Court sets a "text, history, and tradition" test for gun laws, reshaping how lower courts judge firearm regulations.', src: { label: 'SCOTUS — Bruen opinion', url: 'https://www.supremecourt.gov/opinions/21pdf/20-843_7j80.pdf' } },
           { date: 'Jun.–Jul. 2022', text: 'Congress passes the Bipartisan Safer Communities Act and the 988 Suicide & Crisis Lifeline goes live nationwide — the first major federal gun law in nearly 30 years, paired with a new crisis-care number.', src: { label: 'SAMHSA — 988 Lifeline', url: 'https://www.samhsa.gov/find-help/988' } },
-          { date: 'Jun. 2024', text: 'In United States v. Rahimi, the Court holds 8–1 that people under domestic-violence restraining orders can be temporarily disarmed, clarifying that Bruen does not bar all modern gun laws.', src: { label: 'SCOTUS — Rahimi opinion', url: 'https://www.supremecourt.gov/opinions/23pdf/22-915_8n59.pdf' } },
+          { date: 'Jun. 2024', text: 'In United States v. Rahimi, the Court holds 8–1 that people under domestic-violence restraining orders can be temporarily disarmed, clarifying that Bruen does not bar all modern gun laws.', src: { label: 'SCOTUS — Rahimi opinion', url: 'https://www.supremecourt.gov/opinions/23pdf/602us1r43_p860.pdf' } },
           { date: '2025–2026', text: 'BSCA grants, red-flag programs, and 988 crisis services continue scaling up; broader federal proposals (universal background checks, an assault-weapons ban, national red-flag standards) remain stalled, and the fight shifts to the states and the courts.', src: { label: 'Everytown — state gun-law tracker', url: 'https://everytownresearch.org/rankings/' } }
         ],
         whatChanged: [
@@ -5822,7 +5834,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         standsOnIssue: {
           libraryKey: 'gun_safety',
           matchIssueKeys: ['gun_safety', 'gun_balance', 'health_mental', 'gun_rights'],
-          note: 'Stance chips read on prevention and safety: “Supports” = backs stronger gun-safety or violence-prevention laws and expanded mental-health and crisis care; “Opposes” = prioritizes Second Amendment rights and opposes new firearm restrictions (some still back mental-health or safe-storage steps); “Mixed” = backs targeted, bipartisan measures. Positions come from each official’s record; the Stance Library has the full spread.',
+          note: 'Stance chips read on prevention and safety: “Supports” = backs stronger gun-safety or violence-prevention laws and expanded mental-health and crisis care; “Opposes” = prioritizes Second Amendment rights and opposes new firearm restrictions (some still back mental-health or safe-storage steps); “Mixed” = backs targeted, cross-party measures. Positions come from each official’s record; the Stance Library has the full spread.',
           people: [
             { id: 'durbin', name: 'Dick Durbin', office: 'U.S. Senator · Illinois', icon: '🏛', topic: 'Gun Safety', stance: 'supported' },
             { id: 'kclark', name: 'Katherine Clark', office: 'House Minority Whip', icon: '🏛', topic: 'Gun Safety', stance: 'supported' },
@@ -6017,7 +6029,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         searchKeywords: 'crime criminal justice reform urban safety 2026 violent crime murder rate decline fbi ucr nibrs council on criminal justice first step act bail reform retail theft recidivism reentry fentanyl halt fentanyl act policing defund refund police perception gap national guard dc federalization brennan center marshall project',
         metaDescription: 'A neutral, sourced guide to crime, criminal-justice reform, and urban safety in 2026 — what the data show about the recent decline, the perception gap, the enforcement-versus-reform debate, and what to watch.',
         blurb: 'Violent crime and murder have fallen sharply from their 2020–2021 peak, yet many Americans believe crime is rising. Here is what the data show, why enforcement and reform advocates read them differently, and where the fight goes next.',
-        summary: 'After a sharp rise in 2020–2021, U.S. violent crime — and murder in particular — fell substantially through 2023, 2024, and 2025, with many cities reporting murder rates near multi-decade lows. Yet surveys consistently show most Americans believe crime is rising nationally, a gap between measured crime and public perception that shapes the politics. The federal picture in 2025–2026 combined a tougher enforcement posture — high-profile federal surges, National Guard deployments in some cities, and the HALT Fentanyl Act permanently scheduling fentanyl-related substances — with the continued influence of the 2018 First Step Act, a bipartisan sentencing and reentry reform. States and cities continue to fight over bail, retail theft, sentencing, policing levels, and reentry. Fentanyl overdose deaths, after a record peak, began falling in 2024–2025. The core debate is why crime rose and fell, what actually keeps people safe, and how to balance strong enforcement with fairness, due process, and second chances.',
+        summary: 'After a sharp rise in 2020–2021, U.S. violent crime — and murder in particular — fell substantially through 2023, 2024, and 2025, with many cities reporting murder rates near multi-decade lows. Yet surveys consistently show most Americans believe crime is rising nationally, a gap between measured crime and public perception that shapes the politics. The federal picture in 2025–2026 combined a tougher enforcement posture — high-profile federal surges, National Guard deployments in some cities, and the HALT Fentanyl Act permanently scheduling fentanyl-related substances — with the continued influence of the 2018 First Step Act, a sentencing and reentry reform passed with support from both parties. States and cities continue to fight over bail, retail theft, sentencing, policing levels, and reentry. Fentanyl overdose deaths, after a record peak, began falling in 2024–2025. The core debate is why crime rose and fell, what actually keeps people safe, and how to balance strong enforcement with fairness, due process, and second chances.',
         controversyLabel: 'Why it’s contested:',
         controversy: 'Supporters of an enforcement-first approach argue that visible policing, prosecution, and tougher penalties drove crime back down and that reforms like bail changes or reduced sentencing can raise risk. Supporters of reform argue mass incarceration is costly and unjust, that much crime fell without harsher sentencing, and that investments in prevention, reentry, mental-health and addiction treatment, and community programs produce safer neighborhoods. Many officials — including sheriffs and prosecutors — sit in the middle, pairing strong enforcement against violent crime with drug courts, diversion, and rehabilitation. Almost everyone wants lower crime and fair justice; the fight is over which policies deliver both and how to read the same statistics.',
         status: { text: 'Violent crime and murder down sharply from the 2020–2021 peak · public still perceives crime rising · HALT Fentanyl Act enacted (2025) · First Step Act reforms continue · bail, sentencing and policing fights ongoing in the states', tag: 'developing' },
@@ -6044,7 +6056,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           outro: 'What is genuinely at issue is which mix of enforcement, prevention, and reform actually reduces crime and treats people fairly — and how to read data that lag and vary by place.'
         },
         timeline: [
-          { date: '2018', text: 'Congress passes the First Step Act, a bipartisan federal law easing certain sentences and expanding earned-time credits and reentry programming.', src: { label: 'DOJ — First Step Act', url: 'https://www.bop.gov/inmates/fsa/' } },
+          { date: '2018', text: 'Congress passes the First Step Act, a federal law, passed with support from both parties, easing certain sentences and expanding earned-time credits and reentry programming.', src: { label: 'DOJ — First Step Act', url: 'https://www.bop.gov/inmates/fsa/' } },
           { date: '2020–2021', text: 'Murder and some violent crime spike nationally amid the pandemic and unrest, fueling a national debate over policing and public safety.', src: { label: 'Council on Criminal Justice — crime trends', url: 'https://counciloncj.org/crime-trends/' } },
           { date: '2023–2024', text: 'Violent crime and murder fall sharply; the FBI reports one of the largest one-year murder declines on record, even as public perception lags the data.', src: { label: 'FBI — Uniform Crime Reporting', url: 'https://www.fbi.gov/how-we-can-help-you/more-fbi-services-and-information/ucr' } },
           { date: '2025', text: 'Congress enacts the HALT Fentanyl Act, permanently scheduling fentanyl-related substances; the administration pursues a tougher federal enforcement posture in some cities.', src: { label: 'Congress.gov — HALT Fentanyl Act', url: 'https://www.congress.gov/bill/119th-congress/house-bill/27' } },
@@ -6308,7 +6320,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         blurb: 'How should the U.S. prepare for the next pandemic — and how tightly should it control the risky research meant to study one? Here is what the rules say, what is known versus unproven, and the honest debate.',
         summary: 'Two linked debates run through U.S. biosecurity policy. The first is pandemic preparedness: how much to invest in the Strategic National Stockpile, disease surveillance, vaccine and treatment development, and public-health agencies, and how much authority those agencies should have. The second is gain-of-function research — laboratory work that can make pathogens more transmissible or dangerous, which proponents say is essential to anticipate threats and critics say risks causing the very pandemics it studies. After a 2014 federal pause and a 2017 review framework (P3CO), the government issued a broader oversight policy for "dual use research of concern" and pathogens with enhanced pandemic potential that took effect in 2025, and in May 2025 an executive order moved to restrict or defund the most dangerous gain-of-function work, especially in countries of concern. The COVID-19 origin question — a natural spillover versus a laboratory leak — remains unresolved, with U.S. intelligence agencies split and mostly at low or moderate confidence. Overlapping these is a politically charged fight over vaccine policy, mandates, and a 2025 restructuring of federal health agencies. The core disputes: how to prepare without overreach, and how to pursue research safely without inviting catastrophe.',
         controversyLabel: 'Why it’s contested:',
-        controversy: 'Supporters of robust preparedness argue that pandemics are a top national-security and economic threat, that stockpiles, surveillance, and vaccine platforms save lives, and that public-health agencies need authority and funding to act fast. Critics answer that pandemic-era agencies overreached, that mandates and shifting guidance eroded trust, and that reform, transparency, and limits on government power are overdue. On research, most agree the riskiest gain-of-function work needs tight oversight — that part is unusually bipartisan — but they disagree on how strict to be, whether some work should be banned outright, and how to weigh scientific benefit against catastrophic risk. The COVID-origins question sharpens all of it, even though it remains genuinely unresolved.',
+        controversy: 'Supporters of robust preparedness argue that pandemics are a top national-security and economic threat, that stockpiles, surveillance, and vaccine platforms save lives, and that public-health agencies need authority and funding to act fast. Critics answer that pandemic-era agencies overreached, that mandates and shifting guidance eroded trust, and that reform, transparency, and limits on government power are overdue. On research, most agree the riskiest gain-of-function work needs tight oversight — that part has unusually broad support across party lines — but they disagree on how strict to be, whether some work should be banned outright, and how to weigh scientific benefit against catastrophic risk. The COVID-origins question sharpens all of it, even though it remains genuinely unresolved.',
         status: { text: '2025 dual-use/PEPP oversight policy in effect · May 2025 executive order restricting dangerous gain-of-function research · COVID origin unresolved (agencies split) · PAHPA reauthorization pending · HHS restructuring and vaccine-policy changes ongoing', tag: 'developing' },
         factBox: {
           note: 'Policy items reflect published federal frameworks and the 2025 executive order; the COVID-origins status reflects the U.S. intelligence community’s own stated (and divided) confidence levels.',
@@ -6327,7 +6339,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             '<b>“Gain-of-function” is not one dangerous thing.</b> It covers a broad spectrum, most of it routine and low-risk; oversight and the 2025 order target the small, high-risk subset involving potential pandemic pathogens.',
             '<b>The lab-leak hypothesis is not proven — and neither is natural spillover.</b> U.S. intelligence agencies are divided and mostly at low or moderate confidence; the origin of COVID-19 remains genuinely unresolved.',
             '<b>Preparedness is not the same as mandates.</b> Stockpiles, surveillance, and vaccine development are distinct from mask or vaccine requirements, which are a separate policy debate.',
-            '<b>Tightening oversight of risky research is broadly bipartisan.</b> Unlike mandate fights, restricting the most dangerous gain-of-function work has support across the spectrum, even where the details differ.',
+            '<b>Tightening oversight of risky research has broad support across party lines.</b> Unlike mandate fights, restricting the most dangerous gain-of-function work has support across the spectrum, even where the details differ.',
             '<b>Reforming an agency is not abolishing public health.</b> Changing the CDC, NIH, or advisory committees is different from ending disease surveillance, stockpiles, or preparedness.'
           ],
           outro: 'What is genuinely at issue is how to prepare for pandemics without government overreach, and how to pursue legitimate research without risking the catastrophe it aims to prevent.'
@@ -6369,7 +6381,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         dataContext: [
           { label: 'A spectrum, not a switch', text: 'Gain-of-function ranges from common, low-risk lab techniques to rare experiments that could create pandemic pathogens. Policy debate centers almost entirely on that dangerous high end.' },
           { label: 'Origins are genuinely unknown', text: 'U.S. intelligence agencies disagree on whether COVID-19 arose from a natural spillover or a lab incident, and most hold their view with low or moderate confidence.' },
-          { label: 'Oversight is bipartisan', text: 'Restricting the riskiest research draws support across parties; the disagreements are over how strict to be and what to ban, not whether to regulate at all.' },
+          { label: 'Oversight has cross-party support', text: 'Restricting the riskiest research draws support across parties; the disagreements are over how strict to be and what to ban, not whether to regulate at all.' },
           { label: 'Preparedness ≠ mandates', text: 'Stockpiles, surveillance, and countermeasure development are separate from mask or vaccine requirements. Conflating them muddies both debates.' },
           { label: 'Trust is the swing variable', text: 'Surveys show public trust in health agencies fell after COVID; rebuilding it — through transparency and consistency — shapes what future preparedness can achieve.' }
         ],
@@ -6403,7 +6415,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         standsOnIssue: {
           libraryKey: 'medical_freedom',
           matchIssueKeys: ['medical_freedom', 'healthcare', 'health_balance', 'reform_balance', 'gov_regulation'],
-          note: 'Stance chips read on the central dividing question — the size and power of the public-health apparatus and mandates: “Supports” = backs strong federal preparedness, public-health authority, and vaccination programs; “Opposes” = prioritizes limiting agency power and mandates and maximizing medical freedom; “Mixed” = backs preparedness while demanding major reform, oversight, and transparency. Note that tighter oversight of dangerous gain-of-function research is broadly bipartisan and cuts across these labels. Positions come from each official’s record; the Stance Library has the full spread.',
+          note: 'Stance chips read on the central dividing question — the size and power of the public-health apparatus and mandates: “Supports” = backs strong federal preparedness, public-health authority, and vaccination programs; “Opposes” = prioritizes limiting agency power and mandates and maximizing medical freedom; “Mixed” = backs preparedness while demanding major reform, oversight, and transparency. Note that tighter oversight of dangerous gain-of-function research has broad support across party lines and cuts across these labels. Positions come from each official’s record; the Stance Library has the full spread.',
           people: [
             { id: 'ray_ward', name: 'Ray Ward', office: 'Utah State Representative · Physician', icon: '🏛', topic: 'Public Health', stance: 'supported' },
             { id: 'matt_macpherson', name: 'Matt MacPherson', office: 'Utah State Representative', icon: '🏛', topic: 'Public Health & Local Authority', stance: 'supported' },
@@ -6431,7 +6443,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         searchKeywords: 'nuclear energy revival renewable mandates 2026 small modular reactor smr advance act 2024 nrc licensing trump executive order 400 gw 2050 three mile island crane palisades restart vogtle terrapower natrium x-energy uranium enrichment data center ai power demand grid reliability renewable portfolio standard clean energy standard inflation reduction act credits solar wind storage baseload firm clean power union of concerned scientists nuclear energy institute',
         metaDescription: 'A neutral, sourced guide to the nuclear-energy revival and the renewable-mandate debate in 2026 — the real numbers, what is proven versus promised, and the strongest case for each path to clean, reliable power.',
         blurb: 'Soaring electricity demand from data centers and electrification has revived nuclear power and reignited the fight over renewable mandates. Here are the real numbers, what is proven versus promised, and the honest case for each path.',
-        summary: 'The United States is trying to add large amounts of clean, reliable electricity fast — and disagrees on how. Nuclear power supplies roughly a fifth of U.S. electricity and about half of its carbon-free electricity, and it is enjoying a revival: the bipartisan 2024 ADVANCE Act streamlined licensing for advanced reactors and small modular reactors (SMRs), companies are moving to restart shuttered plants (including the Three Mile Island Unit 1 site and Palisades) to power data centers, and a set of May 2025 executive orders set a goal of quadrupling U.S. nuclear capacity to about 400 gigawatts by 2050 while overhauling the Nuclear Regulatory Commission and boosting domestic uranium and enrichment. At the same time, wind and solar remain the fastest-growing and often cheapest new generation, backed by federal tax credits and clean-energy or renewable-portfolio standards in about 30 states — though the 2025 reconciliation law rolled back many of those federal credits. Nuclear offers dense, firm, always-on power but has a history of cost overruns (Vogtle), long timelines, waste, and fuel-supply questions; renewables are cheap and quick to build but intermittent, requiring storage, transmission, and land. The debate is which mix — and how much mandate versus market — best delivers reliable, affordable, low-carbon power.',
+        summary: 'The United States is trying to add large amounts of clean, reliable electricity fast — and disagrees on how. Nuclear power supplies roughly a fifth of U.S. electricity and about half of its carbon-free electricity, and it is enjoying a revival: the 2024 ADVANCE Act, passed with support from both parties, streamlined licensing for advanced reactors and small modular reactors (SMRs), companies are moving to restart shuttered plants (including the Three Mile Island Unit 1 site and Palisades) to power data centers, and a set of May 2025 executive orders set a goal of quadrupling U.S. nuclear capacity to about 400 gigawatts by 2050 while overhauling the Nuclear Regulatory Commission and boosting domestic uranium and enrichment. At the same time, wind and solar remain the fastest-growing and often cheapest new generation, backed by federal tax credits and clean-energy or renewable-portfolio standards in about 30 states — though the 2025 reconciliation law rolled back many of those federal credits. Nuclear offers dense, firm, always-on power but has a history of cost overruns (Vogtle), long timelines, waste, and fuel-supply questions; renewables are cheap and quick to build but intermittent, requiring storage, transmission, and land. The debate is which mix — and how much mandate versus market — best delivers reliable, affordable, low-carbon power.',
         controversyLabel: 'Why it’s contested:',
         controversy: 'Nuclear supporters argue only firm, high-density clean power can meet round-the-clock demand from data centers and electrification without blowing past climate goals, and that streamlined licensing and new reactor designs can finally make it affordable. Renewable-mandate supporters argue wind, solar, and storage are already the cheapest and fastest to deploy, that mandates and tax credits drive the buildout, and that betting on nuclear risks repeating costly, delayed projects. Skeptics of mandates argue government should set goals technology-neutrally and let markets pick winners, and warn that mandates can raise costs or strand assets. Skeptics of nuclear cite cost, waste, and unproven SMR economics. Nearly everyone wants reliable, affordable, low-carbon power; the fight is over the path, the price, and how much government should steer it.',
         status: { text: 'ADVANCE Act (2024) streamlining reactor licensing · May 2025 EOs target ~400 GW nuclear by 2050 and NRC reform · plant restarts underway for data-center demand · 2025 law rolled back many renewable tax credits · ~30 states keep clean-energy standards', tag: 'developing' },
@@ -6459,13 +6471,13 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         },
         timeline: [
           { date: '1979 / 2011', text: 'The Three Mile Island accident and, later, Fukushima chill U.S. nuclear expansion for decades, even as existing plants keep running safely.', src: { label: 'U.S. NRC — history and safety', url: 'https://www.nrc.gov/' } },
-          { date: '2023–2024', text: 'Georgia’s Vogtle Units 3 and 4 come online — the first newly built U.S. reactors in decades, years late and far over budget — and Congress passes the bipartisan ADVANCE Act to speed future licensing.', src: { label: 'DOE — Office of Nuclear Energy', url: 'https://www.energy.gov/ne/office-nuclear-energy' } },
+          { date: '2023–2024', text: 'Georgia’s Vogtle Units 3 and 4 come online — the first newly built U.S. reactors in decades, years late and far over budget — and Congress passes the ADVANCE Act, with support from both parties, to speed future licensing.', src: { label: 'DOE — Office of Nuclear Energy', url: 'https://www.energy.gov/ne/office-nuclear-energy' } },
           { date: '2024–2025', text: 'Surging electricity demand from AI data centers spurs deals to restart shuttered plants (the Three Mile Island Unit 1 site and Palisades) and to build small modular and advanced reactors.', src: { label: 'EIA — electricity and nuclear data', url: 'https://www.eia.gov/nuclear/' } },
           { date: 'May 2025', text: 'A set of executive orders targets quadrupling nuclear capacity to about 400 GW by 2050, overhauls the NRC, and boosts domestic uranium and enrichment.', src: { label: 'White House — nuclear energy executive orders', url: 'https://www.whitehouse.gov/' } },
           { date: '2025–2026', text: 'The 2025 reconciliation law phases down many renewable tax credits while supporting nuclear; states debate their clean-energy standards, and SMR licensing and fuel-supply build-out continue.', src: { label: 'CRS — federal energy tax credits and the 2025 law', url: 'https://crsreports.congress.gov/' } }
         ],
         whatChanged: [
-          { title: 'Nuclear came back into favor', tag: 'verified', marker: 'ADVANCE Act', text: 'A bipartisan 2024 law streamlined reactor licensing, and 2025 executive orders set an aggressive expansion goal and NRC reforms.' },
+          { title: 'Nuclear came back into favor', tag: 'verified', marker: 'ADVANCE Act', text: 'A 2024 law, passed with support from both parties, streamlined reactor licensing, and 2025 executive orders set an aggressive expansion goal and NRC reforms.' },
           { title: 'Data centers changed the math', tag: 'verified', text: 'Soaring AI and data-center demand drove utilities and tech firms to restart nuclear plants and sign long-term clean-power deals.' },
           { title: 'Federal renewable support shrank', tag: 'verified', text: 'The 2025 reconciliation law rolled back many of the clean-energy tax credits that had accelerated wind, solar, and storage.' },
           { title: 'SMR economics remain unproven', tag: 'developing', text: 'Advanced and small modular reactors are advancing through licensing and first builds, but their promised costs and timelines are not yet demonstrated.' },
@@ -6585,7 +6597,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         },
         timeline: [
           { date: '1971', text: 'U.S. fertility falls below the 2.1 replacement rate for the first time in the modern era, though population keeps growing through momentum and immigration.', src: { label: 'CDC/NCHS — fertility data', url: 'https://www.cdc.gov/nchs/fastats/births.htm' } },
-          { date: '2007–2020', text: 'Birth rates decline steadily after the 2008 recession and do not recover, even in a strong economy — a break from past patterns that puzzles demographers.', src: { label: 'Census Bureau — fertility and population', url: 'https://www.census.gov/topics/population/fertility.html' } },
+          { date: '2007–2020', text: 'Birth rates decline steadily after the 2008 recession and do not recover, even in a strong economy — a break from past patterns that puzzles demographers.', src: { label: 'Census Bureau — fertility and population', url: 'https://www.census.gov/topics/health/fertility.html' } },
           { date: '2021–2024', text: 'The expanded 2021 child tax credit briefly cut child poverty before expiring; states experiment with child tax credits, paid leave, and childcare aid as fertility stays low.', src: { label: 'CRS — the child tax credit', url: 'https://crsreports.congress.gov/product/pdf/R/R41873' } },
           { date: '2025', text: 'The 2025 tax law creates "Trump accounts" — federally seeded savings accounts for newborns — and raises the child tax credit, while a "baby bonus" and paid-leave ideas are floated.', src: { label: 'Congress.gov — the 2025 reconciliation law (H.R. 1)', url: 'https://www.congress.gov/bill/119th-congress/house-bill/1' } },
           { date: '2026', text: 'With fertility near 1.6, family policy becomes a bigger political theme; proposals range from cash and tax measures to housing and cultural approaches, with results abroad cited by all sides.', src: { label: 'CDC/NCHS — provisional birth data', url: 'https://www.cdc.gov/nchs/products/databriefs.htm' } }
@@ -6634,7 +6646,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         ],
         sources: [
           { label: 'CDC / National Center for Health Statistics — birth and fertility data', url: 'https://www.cdc.gov/nchs/fastats/births.htm', lean: 'neutral' },
-          { label: 'U.S. Census Bureau — fertility and population projections', url: 'https://www.census.gov/topics/population/fertility.html', lean: 'neutral' },
+          { label: 'U.S. Census Bureau — fertility and population projections', url: 'https://www.census.gov/topics/health/fertility.html', lean: 'neutral' },
           { label: 'Congressional Research Service — the child tax credit', url: 'https://crsreports.congress.gov/product/pdf/R/R41873', lean: 'neutral' },
           { label: 'Congress.gov — the 2025 reconciliation law (H.R. 1)', url: 'https://www.congress.gov/bill/119th-congress/house-bill/1', lean: 'neutral' },
           { label: 'Institute for Family Studies — marriage, fertility, and family policy', url: 'https://ifstudies.org/', lean: 'support' },
@@ -6714,7 +6726,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { date: '2021–2023', text: 'GLP-1 drugs (Ozempic, Wegovy) prove highly effective for diabetes and weight loss, sparking a demand surge and a fight over their high price and coverage.', src: { label: 'KFF — GLP-1 drugs and coverage', url: 'https://www.kff.org/' } },
           { date: '2025', text: 'The "Make America Healthy Again" agenda takes hold under HHS, targeting ultra-processed foods, food dyes, school meals, and SNAP, and issuing a report on childhood chronic disease.', src: { label: 'HHS — Make America Healthy Again', url: 'https://www.hhs.gov/' } },
           { date: '2025–2026', text: 'Several states seek SNAP waivers to bar soda and candy purchases and move to phase out certain food dyes; the debate over covering GLP-1 drugs in public programs intensifies.', src: { label: 'USDA — SNAP waivers and nutrition', url: 'https://www.fns.usda.gov/snap' } },
-          { date: '2026', text: 'With health spending near $4.9 trillion, chronic disease and food policy stay high on the agenda, and mandates-versus-markets becomes a defining fault line.', src: { label: 'CMS — national health expenditure data', url: 'https://www.cms.gov/data-research/statistics-trends-reports/national-health-expenditure-data' } }
+          { date: '2026', text: 'With health spending near $4.9 trillion, chronic disease and food policy stay high on the agenda, and mandates-versus-markets becomes a defining fault line.', src: { label: 'CMS — national health expenditure data', url: 'https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data' } }
         ],
         whatChanged: [
           { title: 'Chronic disease became a headline issue', tag: 'verified', marker: 'MAHA', text: 'Obesity and chronic disease moved from a background concern to a central federal health priority under the MAHA agenda.' },
@@ -6759,7 +6771,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           'How much the MAHA agenda relies on mandates versus persuasion — and whether outcomes improve.'
         ],
         sources: [
-          { label: 'CMS — national health expenditure data', url: 'https://www.cms.gov/data-research/statistics-trends-reports/national-health-expenditure-data', lean: 'neutral' },
+          { label: 'CMS — national health expenditure data', url: 'https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data', lean: 'neutral' },
           { label: 'CDC — chronic disease and obesity', url: 'https://www.cdc.gov/chronic-disease/', lean: 'neutral' },
           { label: 'KFF — GLP-1 drugs, obesity, and coverage', url: 'https://www.kff.org/', lean: 'neutral' },
           { label: 'USDA Food and Nutrition Service — SNAP', url: 'https://www.fns.usda.gov/snap', lean: 'neutral' },
@@ -7048,7 +7060,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'stephanie_gricius', name: 'Stephanie Gricius', office: 'Utah State Representative', icon: '🏛', topic: 'Government Oversight', stance: 'supported' },
             { id: 'hawley', name: 'Josh Hawley', office: 'U.S. Senator · Missouri', icon: '🏛', topic: 'Big Tech & Antitrust', stance: 'mixed' },
             { id: 'rfkjr', name: 'Robert F. Kennedy Jr.', office: 'U.S. Secretary of Health & Human Services', icon: '🇺🇸', topic: 'Federal Health Agencies', stance: 'mixed' },
-            { id: 'collins', name: 'Susan Collins', office: 'Senate Appropriations Chair · Maine', icon: '🏛', topic: 'Bipartisan Dealmaking', stance: 'mixed' },
+            { id: 'collins', name: 'Susan Collins', office: 'Senate Appropriations Chair · Maine', icon: '🏛', topic: 'Cross-Party Dealmaking', stance: 'mixed' },
             { id: 'warren', name: 'Elizabeth Warren', office: 'U.S. Senator · Massachusetts', icon: '🏛', stance: 'opposed', posText: 'The architect of the Consumer Financial Protection Bureau, she defends independent expert agencies and warns that gutting them and politicizing the civil service leaves consumers and the public unprotected.', source: { label: 'warren.senate.gov', url: 'https://www.warren.senate.gov/' }, verdict: { cls: 'consistent', label: 'On record' } },
             { id: 'aoc', name: 'Alexandria Ocasio-Cortez', office: 'U.S. Representative · New York', icon: '🏛', stance: 'opposed', posText: 'Defends federal regulatory agencies and worker, environmental, and consumer protections, and criticizes deregulation and Schedule F as handing power to corporations and politicizing expert staff.', source: { label: 'ocasio-cortez.house.gov', url: 'https://ocasio-cortez.house.gov/' }, verdict: { cls: 'consistent', label: 'On record' } },
             // Connect-the-dots deepening (Batch 17, July 2026) — shrinking the intelligence bureaucracy
@@ -7321,7 +7333,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         searchKeywords: 'jeffrey epstein case 2026 ghislaine maxwell conviction files documents released doj fbi memo client list suicide 2019 2008 plea deal non-prosecution agreement giuffre v maxwell unsealed epstein files transparency act khanna massie discharge petition house oversight redactions special master accountability',
         metaDescription: 'A neutral, strictly documented guide to the Jeffrey Epstein case — what is established in the public record, what has been released, what remains unclear, and the accountability and transparency questions. No speculation.',
         blurb: 'A calm, documented look at the Epstein case: the established facts, what has been released, what remains sealed or unknown, and the accountability questions — sticking to the public record and flagging the gaps.',
-        summary: 'Jeffrey Epstein was a financier who cultivated ties to many powerful people across politics, business, academia, and royalty, and who was investigated for sex crimes involving minors. In 2008 he pleaded guilty to state prostitution charges in Florida under a non-prosecution agreement that was later widely criticized as too lenient. In July 2019 federal prosecutors in New York charged him with sex trafficking of minors; weeks later he was found dead in his jail cell, a death the New York City medical examiner and a later Justice Department Inspector General review ruled a suicide amid serious jail failures. His longtime associate Ghislaine Maxwell was convicted in December 2021 of sex trafficking and conspiracy and sentenced to 20 years. Since 2024, court documents — notably from the Giuffre v. Maxwell civil case — have named many associates, and courts and news outlets have stressed that being named is not evidence of wrongdoing. Early in 2025 the administration raised expectations it did not meet: the White House handed “Phase 1” binders to online influencers that proved largely already public, and Attorney General Pam Bondi said a client list was “sitting on my desk” — but a July 2025 DOJ/FBI memo concluded there was no such list and no evidence of blackmail, and reaffirmed the suicide ruling (Bondi later said she had meant the case file broadly). In 2025–2026 the bipartisan Epstein Files Transparency Act — introduced by Rep. Ro Khanna, passed 427–1 in the House and by unanimous consent in the Senate, and signed November 19, 2025 — required the Justice Department to release its Epstein investigative files within 30 days. The DOJ ultimately published about 3.5 million pages, plus more than 2,000 videos and roughly 180,000 images, in a series of releases from the December 19, 2025 deadline through a final tranche on January 30, 2026. It withheld roughly half of what it had gathered: co-author Khanna said the department identified over 6 million potentially responsive pages, and the DOJ attributes the withholding to duplicate, privileged or deliberative, victim-protective, and unrelated material. The first release drew bipartisan criticism because hundreds of pages (at least ~550, including a 119-page grand-jury file) arrived entirely blacked out. A court denied the authors’ request for a special master to police compliance, and the DOJ opened a reading room where members of Congress — but not the public — could view unredacted files. This card sticks to that documented record and is explicit about what is not known.',
+        summary: 'Jeffrey Epstein was a financier who cultivated ties to many powerful people across politics, business, academia, and royalty, and who was investigated for sex crimes involving minors. In 2008 he pleaded guilty to state prostitution charges in Florida under a non-prosecution agreement that was later widely criticized as too lenient. In July 2019 federal prosecutors in New York charged him with sex trafficking of minors; weeks later he was found dead in his jail cell, a death the New York City medical examiner and a later Justice Department Inspector General review ruled a suicide amid serious jail failures. His longtime associate Ghislaine Maxwell was convicted in December 2021 of sex trafficking and conspiracy and sentenced to 20 years. Since 2024, court documents — notably from the Giuffre v. Maxwell civil case — have named many associates, and courts and news outlets have stressed that being named is not evidence of wrongdoing. Early in 2025 the administration raised expectations it did not meet: the White House handed “Phase 1” binders to online influencers that proved largely already public, and Attorney General Pam Bondi said a client list was “sitting on my desk” — but a July 2025 DOJ/FBI memo concluded there was no such list and no evidence of blackmail, and reaffirmed the suicide ruling (Bondi later said she had meant the case file broadly). In 2025–2026 the Epstein Files Transparency Act — introduced by Rep. Ro Khanna, passed 427–1 in the House and by unanimous consent in the Senate, and signed November 19, 2025 — required the Justice Department to release its Epstein investigative files within 30 days. The DOJ ultimately published about 3.5 million pages, plus more than 2,000 videos and roughly 180,000 images, in a series of releases from the December 19, 2025 deadline through a final tranche on January 30, 2026. It withheld roughly half of what it had gathered: co-author Khanna said the department identified over 6 million potentially responsive pages, and the DOJ attributes the withholding to duplicate, privileged or deliberative, victim-protective, and unrelated material. The first release drew criticism from both parties because hundreds of pages (at least ~550, including a 119-page grand-jury file) arrived entirely blacked out. A court denied the authors’ request for a special master to police compliance, and the DOJ opened a reading room where members of Congress — but not the public — could view unredacted files. This card sticks to that documented record and is explicit about what is not known.',
         controversyLabel: 'Why it’s contested:',
         controversy: 'The case sits at the intersection of documented crimes and unanswered questions. What is established: Epstein’s crimes, Maxwell’s conviction, and a long list of people who knew or associated with him. What is disputed or unknown: how far any network of enablers extended, why the 2008 deal was so lenient, whether every relevant document has been released, and how to read a raw investigative file. That gap between the proven and the unknown is why the case draws both legitimate accountability demands and unfounded speculation — and why this card reports only the public record and is transparent about its limits.',
         status: { text: 'Maxwell convicted (2021) · Epstein Files Transparency Act passed 427–1, signed Nov 19, 2025 · DOJ published ~3.5M pages, 2,000+ videos and ~180k images by Jan 30, 2026 — about half of the ~6M pages it says it identified · first (Dec 19) release had 550+ fully blacked-out pages · July 2025 DOJ/FBI memo found no “client list” and reaffirmed suicide · authors’ special-master request denied', tag: 'developing' },
@@ -7371,14 +7383,14 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { date: 'Jan. 2024', text: 'Over early January 2024 a court unseals 4,553 pages from the Giuffre v. Maxwell civil suit, naming more than 150 associates — with the explicit caveat that being named is not evidence of a crime.', src: { label: 'CBS News — 2024 unsealed Epstein documents', url: 'https://www.cbsnews.com/news/jeffrey-epstein-list-names-released-unsealed-documents/' } },
           { date: 'Feb. 2025', text: 'The White House gives “Epstein Files: Phase 1” binders to a group of online influencers, and AG Pam Bondi says a client list is “sitting on my desk” to review; the binders prove to be largely already-public material, drawing criticism from across the spectrum.', src: { label: 'NPR — timeline of the administration’s shifting stance', url: 'https://www.npr.org/2025/08/22/nx-s1-5508871/trump-bondi-epstein-files-release-history' } },
           { date: 'Jul. 2025', text: 'A DOJ/FBI memo concludes there is “no incriminating ‘client list’” and no evidence of blackmail, and reaffirms the suicide ruling; it is released with about 10 hours of jail footage. Bondi says her earlier remark referred to the whole case file, not a list.', src: { label: 'NPR — DOJ memo: no “client list” or blackmail', url: 'https://www.npr.org/2025/07/07/g-s1-76367/doj-jeffrey-epstein-memo' } },
-          { date: 'Nov. 2025', text: 'The bipartisan Epstein Files Transparency Act passes the House 427–1 and clears the Senate by unanimous consent; President Trump signs it November 19, 2025, starting a 30-day clock for the DOJ to release its files.', src: { label: 'Wikipedia — Epstein Files Transparency Act', url: 'https://en.wikipedia.org/wiki/Epstein_Files_Transparency_Act' } },
-          { date: 'Dec. 2025 – Jan. 2026', text: 'The DOJ releases files in waves from the Dec. 19 deadline (a first tranche with 550+ fully blacked-out pages, drawing bipartisan criticism) through a final ~3.5-million-page release on Jan. 30, 2026 — about half of the ~6M pages it says it identified. A court denies the authors’ Jan. 8 request for a special master; from Feb. 9 members of Congress may view unredacted files in a DOJ reading room. Maxwell invokes the Fifth at an Oversight deposition.', src: { label: 'DOJ — 3.5 million responsive pages published', url: 'https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files' } }
+          { date: 'Nov. 2025', text: 'The Epstein Files Transparency Act passes the House 427–1 and clears the Senate by unanimous consent; President Trump signs it November 19, 2025, starting a 30-day clock for the DOJ to release its files.', src: { label: 'Wikipedia — Epstein Files Transparency Act', url: 'https://en.wikipedia.org/wiki/Epstein_Files_Transparency_Act' } },
+          { date: 'Dec. 2025 – Jan. 2026', text: 'The DOJ releases files in waves from the Dec. 19 deadline (a first tranche with 550+ fully blacked-out pages, drawing criticism from both parties) through a final ~3.5-million-page release on Jan. 30, 2026 — about half of the ~6M pages it says it identified. A court denies the authors’ Jan. 8 request for a special master; from Feb. 9 members of Congress may view unredacted files in a DOJ reading room. Maxwell invokes the Fifth at an Oversight deposition.', src: { label: 'DOJ — 3.5 million responsive pages published', url: 'https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files' } }
         ],
         whatChanged: [
-          { title: 'The Transparency Act', tag: 'verified', marker: '427–1', text: 'A bipartisan law introduced by Rep. Ro Khanna directed the DOJ to release its Epstein files within 30 days. It cleared the House 427–1 (the lone “no” was Rep. Clay Higgins) and the Senate by unanimous consent, and was signed November 19, 2025 — after a discharge petition reaching 218 signatures forced the House vote.' },
+          { title: 'The Transparency Act', tag: 'verified', marker: '427–1', text: 'A law backed by members of both parties and introduced by Rep. Ro Khanna directed the DOJ to release its Epstein files within 30 days. It cleared the House 427–1 (the lone “no” was Rep. Clay Higgins) and the Senate by unanimous consent, and was signed November 19, 2025 — after a discharge petition reaching 218 signatures forced the House vote.' },
           { title: 'A ~3.5-million-page release', tag: 'verified', marker: '~3.5M pages', text: 'The DOJ published about 3.5 million pages, plus more than 2,000 videos and roughly 180,000 images, in waves from the December 19, 2025 deadline through a final tranche on January 30, 2026. It says no secret tranche is being withheld.' },
           { title: 'About half went unreleased', tag: 'developing', marker: '~6M identified', text: 'Co-author Rep. Khanna said the department identified over 6 million potentially responsive pages — so roughly half were not released. The DOJ attributes the withholding to duplicate, privileged or deliberative, victim-protective, and unrelated material; critics want an itemized basis for what was held back.' },
-          { title: 'Hundreds of blacked-out pages', tag: 'developing', marker: '550+ pages', text: 'The first (December 19) release drew bipartisan criticism because at least ~550 pages were entirely blacked out — including a 119-page grand-jury file released fully redacted — and roughly 1,200 victim and family names were redacted. A redaction can lawfully protect victims or uncharged people; the dispute is over the scope and explanation.' },
+          { title: 'Hundreds of blacked-out pages', tag: 'developing', marker: '550+ pages', text: 'The first (December 19) release drew criticism from both parties because at least ~550 pages were entirely blacked out — including a 119-page grand-jury file released fully redacted — and roughly 1,200 victim and family names were redacted. A redaction can lawfully protect victims or uncharged people; the dispute is over the scope and explanation.' },
           { title: 'Special master denied', tag: 'verified', text: 'Reps. Khanna and Massie asked a court on January 8, 2026 to appoint a special master and independent monitor over the release; the judge denied the request on January 21, 2026.' },
           { title: 'Members’ unredacted access', tag: 'verified', text: 'After notifying all 535 members, the DOJ opened a reading room on February 9, 2026 where members of Congress could view unredacted files (notes only, no devices) — access the public does not have.' },
           { title: 'The DOJ/FBI memo', tag: 'verified', text: 'A July 2025 memo stated investigators found no “client list” and reaffirmed the 2019 suicide ruling — a finding some lawmakers and members of the public dispute.' },
@@ -7390,7 +7402,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'public-accountability', text: '<b>Public accountability:</b> supporters argue the public has a right to know what the government holds about a major trafficking case, especially given the criticized 2008 deal.' },
             { id: 'protect-future-victims', text: '<b>Protect future victims:</b> full disclosure can surface enablers and help prevent future abuse.' },
             { id: 'restore-trust', text: '<b>Restore trust:</b> releasing everything (with victim protections) is framed as the way to end speculation and rebuild trust in institutions.' },
-            { id: 'bipartisan-mandate', text: '<b>A bipartisan mandate:</b> a bipartisan majority voted for release, so the DOJ should comply fully and promptly.' },
+            { id: 'bipartisan-mandate', text: '<b>A cross-party mandate:</b> a majority from both parties voted for release, so the DOJ should comply fully and promptly.' },
             { id: 'survivors-voice', text: '<b>Survivors’ voices:</b> survivors have pressed for the truth and for accountability for anyone who facilitated crimes.' }
           ]
         },
@@ -7439,8 +7451,8 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           { label: 'Government Transparency & Accountability', issueKey: 'gov_transparency' },
           { label: 'The Justice System & Prosecutions', issueKey: 'justice_balance' },
           { label: 'Criminal-Justice Reform', issueKey: 'justice_reform' },
-          { label: 'Congressional Oversight Powers' },
-          { label: 'The Courts & Sealed Records' },
+          { label: 'Congressional Oversight Powers', issueKey: 'congress_oversight' },
+          { label: 'The Courts & Sealed Records', issueKey: 'epstein_files_transparency' },
           { label: 'Big Tech, Data & Public Records', slug: 'big-tech-censorship-free-speech-2026', rec: true }
         ],
         standsOnIssue: {
@@ -7448,7 +7460,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
           matchIssueKeys: [],
           note: 'This is a criminal case, not a tracked policy issue, so the positions below are documented, sourced public statements about releasing the Epstein files. “Supports” = pushed to force full release; “Mixed” = backed transparency but controlled timing or shifted position. Tap a name to open their profile; the button opens the Stance Library’s transparency-and-accountability view.',
           people: [
-            { id: 'massie', name: 'Thomas Massie', office: 'U.S. Representative · Kentucky', icon: '🏛', topic: 'Releasing the Epstein Files', stance: 'supported', posText: 'Co-led the bipartisan Epstein Files Transparency Act and the discharge petition that forced a House vote to compel release; later pressed for a court-appointed special master over what he called the DOJ’s incomplete release.', source: { label: 'The Hill — Massie on the DOJ release', url: 'https://thehill.com/homenews/house/5657942-massie-epstein-files-doj/' } },
+            { id: 'massie', name: 'Thomas Massie', office: 'U.S. Representative · Kentucky', icon: '🏛', topic: 'Releasing the Epstein Files', stance: 'supported', posText: 'Co-led the Epstein Files Transparency Act and the discharge petition that forced a House vote to compel release; later pressed for a court-appointed special master over what he called the DOJ’s incomplete release.', source: { label: 'The Hill — Massie on the DOJ release', url: 'https://thehill.com/homenews/house/5657942-massie-epstein-files-doj/' } },
             { id: 'khanna', name: 'Ro Khanna', office: 'U.S. Representative · California', icon: '🏛', topic: 'Releasing the Epstein Files', stance: 'supported', posText: 'Co-led the Epstein Files Transparency Act with Rep. Massie and the push to force full release; pressed the DOJ over incomplete compliance and requested a special master to compel the remaining records.', source: { label: 'Rep. Khanna — special-master request', url: 'https://khanna.house.gov/media/press-releases/reps-khanna-and-massie-call-appointment-special-master-compel-department' } },
             { id: 'mtg', name: 'Marjorie Taylor Greene', office: 'U.S. Representative · Georgia', icon: '🏛', topic: 'Releasing the Epstein Files', stance: 'supported', posText: 'Publicly called for the full release of the Epstein files and criticized delays, pressing the issue over leadership objections.', source: { label: 'Britannica — the Epstein files timeline', url: 'https://www.britannica.com/topic/The-Epstein-Files-A-Timeline/2026-Contempt-delays-and-more-documents' } },
             { id: 'crockett', name: 'Jasmine Crockett', office: 'U.S. Representative · Texas', icon: '🏛', topic: 'Oversight of the Epstein Files', stance: 'supported', posText: 'As a House Oversight Committee member, pushed for document production and questioned the DOJ’s handling of the files, and sharply criticized Ghislaine Maxwell’s refusal to answer at her deposition.', source: { label: 'NBC News — Congress and the Epstein files', url: 'https://www.nbcnews.com/politics/trump-administration/live-blog/trump-congress-dhs-ice-immigration-epstein-files-doj-live-updates-rcna257949' } },
@@ -8153,7 +8165,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         timeline: [
           { date: '1958', text: 'The Food Additives Amendment and its Delaney Clause bar FDA approval of additives shown to cause cancer in people or animals; the same law creates the "Generally Recognized as Safe" (GRAS) pathway.', src: { label: 'FDA — food additives & GRAS', url: 'https://www.fda.gov/food/food-ingredients-packaging' } },
           { date: '2023–2024', text: 'California bans several additives (including Red Dye No. 3) in food sold in-state, and the FDA revokes authorization for brominated vegetable oil (BVO), signaling renewed additive scrutiny.', src: { label: 'FDA — BVO revocation', url: 'https://www.fda.gov/food' } },
-          { date: 'Jan 2025', text: 'The FDA revokes authorization for Red Dye No. 3 in food nationwide, citing a cancer finding in male rats and the Delaney Clause.', src: { label: 'FDA — Red No. 3', url: 'https://www.fda.gov/food/food-additives-petitions/fda-revoke-authorization-use-red-no-3' } },
+          { date: 'Jan 2025', text: 'The FDA revokes authorization for Red Dye No. 3 in food nationwide, citing a cancer finding in male rats and the Delaney Clause.', src: { label: 'FDA — Red No. 3', url: 'https://www.fda.gov/food/hfp-constituent-updates/fda-revoke-authorization-use-red-no-3-food-and-ingested-drugs' } },
           { date: '2025', text: 'The "Make America Healthy Again" agenda takes hold under HHS; a federal report on childhood chronic disease flags ultra-processed foods, additives, and pesticides, and the administration presses industry to drop petroleum-based dyes. The report is later found to contain citation errors.', src: { label: 'HHS — MAHA', url: 'https://www.hhs.gov/' } },
           { date: '2025–2026', text: 'Major food brands pledge to remove synthetic dyes; states pass additive and dye restrictions and seek SNAP waivers to bar soda and candy; the FDA weighs tightening the GRAS pathway.', src: { label: 'USDA FNS — SNAP', url: 'https://www.fns.usda.gov/snap' } }
         ],
@@ -8201,7 +8213,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         ],
         sources: [
           { label: 'FDA — food ingredients, additives & GRAS', url: 'https://www.fda.gov/food/food-ingredients-packaging', lean: 'neutral' },
-          { label: 'FDA — revoking Red Dye No. 3 in food', url: 'https://www.fda.gov/food/food-additives-petitions/fda-revoke-authorization-use-red-no-3', lean: 'neutral' },
+          { label: 'FDA — revoking Red Dye No. 3 in food', url: 'https://www.fda.gov/food/hfp-constituent-updates/fda-revoke-authorization-use-red-no-3-food-and-ingested-drugs', lean: 'neutral' },
           { label: 'USDA Food and Nutrition Service — SNAP & school meals', url: 'https://www.fns.usda.gov/snap', lean: 'neutral' },
           { label: 'HHS — Make America Healthy Again', url: 'https://www.hhs.gov/', lean: 'support' },
           { label: 'Center for Science in the Public Interest — additives & dyes', url: 'https://www.cspinet.org/', lean: 'support' },
