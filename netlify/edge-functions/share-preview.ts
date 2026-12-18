@@ -643,7 +643,7 @@ function stanceWord(motion: number, dir: string): string {
   const w = words[stanceOf(motion, dir)];
   return w ? ` <span class="pdx-sr pdx-bill-stance-w">${text(w)}</span>` : "";
 }
-function billStepLi(x: { date: string; stage: string; text: string }, dir = ""): string {
+function billStepLi(x: { date: string; stage: string; text: string; textUrl?: string; textLabel?: string }, dir = ""): string {
   const motion = stepMotion(x.stage, x.text);
   const tally = extractVoteTally(x.text);
   return `<li data-pdx-bill-step${stanceAttrs(motion, dir)}>` +
@@ -652,6 +652,9 @@ function billStepLi(x: { date: string; stage: string; text: string }, dir = ""):
     (tally ? ` <span class="pdx-bill-vote-pill" data-pdx-vote-pill>${text(tally.label)}</span>` : "") +
     (x.text ? ` <span class="pdx-bill-step-x">${text(x.text)}</span>` : "") +
     stanceWord(motion, dir) +
+    // Versioned bill text: a history row tied to one official text version
+    // (e.g. the introduced text) links that version here.
+    (x.textUrl ? ` <a class="pdx-bill-step-text" href="${attr(x.textUrl)}" rel="noopener" target="_blank" data-pdx-bill-step-text>${text(x.textLabel || "Read this version’s text")} ↗</a>` : "") +
     `</li>`;
 }
 function groupLis(g: { head: { date: string; stage: string; text: string }; rest: { date: string; stage: string; text: string }[] }, dir = ""): string {
@@ -700,6 +703,9 @@ function billHistoryBlock(d: BillDoc): string {
     (d.recordUrl ? `<p class="pdx-bill-src">Record: <a href="${attr(d.recordUrl)}" rel="noopener" target="_blank" data-pdx-bill-record>${text(host)}</a></p>` : "") +
     // The bill text: a link to Congress.gov's text page, labelled with the newest
     // version the record lists. Only where the snapshot stores one. Never the words.
+    // Versioned bill text: the current official text from the static bill data
+    // (doc.ct), e.g. a Senate substitute that later replaced the introduced text.
+    (d.currentText ? `<p class="pdx-bill-src" data-pdx-bill-current-text>Current official text: <a href="${attr(d.currentText.url)}" rel="noopener" target="_blank">${text(d.currentText.label || "Official text")} ↗</a></p>` : "") +
     (d.text ? `<p class="pdx-bill-src">Bill text: <a href="${attr(d.text.url)}" rel="noopener" target="_blank" data-pdx-bill-text>${text(host)}</a> · ${text(d.text.label)}${isoOk(d.text.date) ? ` (${text(dayText(d.text.date))})` : ""}</p>` : "") +
     `</section>`;
 }

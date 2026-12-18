@@ -877,10 +877,18 @@
           return '<li data-bd-official-step>' +
             (d ? '<time datetime="' + escAttr(x[0]) + '">' + esc(d) + '</time> ' : '') +
             '<b>' + esc(x[1]) + '</b>' +
-            (x[2] ? ' <span class="bd-off-x">' + esc(x[2]) + '</span>' : '') + '</li>';
+            (x[2] ? ' <span class="bd-off-x">' + esc(x[2]) + '</span>' : '') +
+            // Versioned bill text: a history row tied to one official text version
+            // (e.g. the introduced text) links that version here. x[3] url, x[4] label.
+            (x[3] && /^https:\/\//.test(x[3]) ? ' <a class="bd-src bd-off-text" href="' + escAttr(x[3]) + '" target="_blank" rel="noopener" data-bd-official-step-text>' + esc(x[4] || 'Read this version’s text') + ' ↗</a>' : '') +
+            '</li>';
         }).join('') + '</ol>' +
         (e.rs && /^https:\/\/(www\.congress\.gov|le\.utah\.gov)\//.test(e.rs)
           ? '<p class="bd-off-src">Record: <a class="bd-src" href="' + escAttr(e.rs) + '" target="_blank" rel="noopener" data-bd-official-record>' + esc(host) + '</a></p>' : '') +
+        // Versioned bill text: the current official text from the static bill data
+        // (bill-official.json ct [version, label, url]), no database field needed.
+        (e.ct && e.ct[2] && /^https:\/\//.test(e.ct[2])
+          ? '<p class="bd-off-src" data-bd-official-current-text>Current official text: <a class="bd-src" href="' + escAttr(e.ct[2]) + '" target="_blank" rel="noopener">' + esc(e.ct[1] || 'Official text') + ' ↗</a></p>' : '') +
         '</section>';
     }
     out += sameTextHtml(String(sitting) + '|' + number);
