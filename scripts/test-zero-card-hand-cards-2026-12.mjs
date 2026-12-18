@@ -116,6 +116,9 @@ if (base) {
   // Zero-stance backfill Batch 12 (Dec 18, 2026) adds first cards for these eighteen House members on purpose.
   const ZSB12 = ["mary_scanlon","chrissy_houlahan","daniel_meuser","lloyd_smucker","john_joyce","guy_reschenthaler","mike_kelly","chris_deluzio","gabe_amo","seth_magaziner","joe_wilson","sheri_biggs","william_timmons","ralph_norman","russell_fry","dusty_johnson","diana_harshbarger","chuck_fleischmann"];
   for (const k of ZSB12) mine.add(k);
+  // Zero-stance backfill Batch 13 (Dec 18, 2026) adds first cards for these eighteen House members on purpose.
+  const ZSB13 = ["scott_desjarlais","andrew_ogles","john_rose","matt_van_epps","david_kustoff","steve_cohen","nathaniel_moran","keith_self","pat_fallon","lance_gooden","jake_ellzey","lizzie_fletcher","morgan_luttrell","al_green","michael_mccaul","craig_goldman","randy_weber","monica_de_la_cruz"];
+  for (const k of ZSB13) mine.add(k);
   // PD-375 (Dec 17, 2026) adds a FISA Section 702 stance card for Rep. Mike Flood on purpose.
   mine.add("mike_flood");
   // Bookmark stance cards (Dec 17, 2026) add or extend cards for these people from Colt's X bookmarks on purpose.
