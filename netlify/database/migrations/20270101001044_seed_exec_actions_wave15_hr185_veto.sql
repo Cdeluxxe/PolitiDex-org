@@ -47,21 +47,23 @@ BEGIN
 
   IF m_185 IS NOT NULL THEN
     -- Ensure both issue mappings exist (no weights, no primary labels).
-    INSERT INTO vr_measure_issues
-      (measure_id, issue_key, support_meaning, rationale, source_url)
-    VALUES
-      (m_185, 'epstein_files_transparency', 'yea_supports',
-       'H.R. 185 amends the Epstein Files Transparency Act (Public Law 119-38) so a State attorney general, district attorney or other authorized State officer, a victim, and a Member of Congress may sue the Attorney General over withheld or redacted Epstein records. Because the measure expands mandatory disclosure of the Epstein files, it advances this issue; the record engine inverts a blocking action so the veto itself reads against it.',
-       u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_185 AND issue_key = 'epstein_files_transparency' AND support_meaning = 'yea_supports') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, support_meaning, rationale, source_url)
+      VALUES
+        (m_185, 'epstein_files_transparency', 'yea_supports',
+         'H.R. 185 amends the Epstein Files Transparency Act (Public Law 119-38) so a State attorney general, district attorney or other authorized State officer, a victim, and a Member of Congress may sue the Attorney General over withheld or redacted Epstein records. Because the measure expands mandatory disclosure of the Epstein files, it advances this issue; the record engine inverts a blocking action so the veto itself reads against it.',
+         u);
+    END IF;
 
-    INSERT INTO vr_measure_issues
-      (measure_id, issue_key, support_meaning, rationale, source_url)
-    VALUES
-      (m_185, 'gov_transparency', 'yea_supports',
-       'Section 2 of H.R. 185 creates a judicial enforcement mechanism allowing State attorneys general, victims, and Members of Congress to challenge withheld or redacted Department of Justice records and bars common-law privileges as grounds to withhold them. Because the measure compels executive-branch disclosure, it advances government transparency; the record engine inverts a blocking action so the veto itself reads against it.',
-       u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_185 AND issue_key = 'gov_transparency' AND support_meaning = 'yea_supports') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, support_meaning, rationale, source_url)
+      VALUES
+        (m_185, 'gov_transparency', 'yea_supports',
+         'Section 2 of H.R. 185 creates a judicial enforcement mechanism allowing State attorneys general, victims, and Members of Congress to challenge withheld or redacted Department of Justice records and bars common-law privileges as grounds to withhold them. Because the measure compels executive-branch disclosure, it advances government transparency; the record engine inverts a blocking action so the veto itself reads against it.',
+         u);
+    END IF;
 
     -- 2. President Trump's December 16, 2026 veto (House Document 119-216).
     INSERT INTO vr_positions
