@@ -458,7 +458,22 @@ const detail = { measure: { number: "H.R. 9999", congress: 119, title: "A Test A
 const dp = R.billPayloadFromDetail(detail);
 ok(dp && dp.rows.length === 2 && dp.rows.every((r) => r.src[0].startsWith("https://") && r.text.length <= 171), "payload from a bill record: only described provisions with their own source link, long text cut (no invented rows)");
 ok(dp.rows[0].text === "Hydropower: License conditions must relate to a project's effects." || /^Hydropower: /.test(dp.rows[0].text), "payload row text is the provision's own words");
-ok(dp.outcomes.length === 1 && /Introduced/.test(dp.outcomes[0].text) && R.billPayloadFromDetail({ measure: detail.measure, provisions: [] }) === null, "status line from the record; a bill with no described provisions has no card");
+const noProv = R.billPayloadFromDetail({ measure: detail.measure, provisions: [] });
+ok(dp.outcomes.length === 1 && /Introduced/.test(dp.outcomes[0].text) && !dp.snapshot, "status line from the record; a bill with sourced provisions keeps the provision-breakdown card");
+ok(noProv && noProv.snapshot === true && noProv.rows.length === 0, "a bill with no described provisions gets the Bill Snapshot fallback instead of no card");
+{
+  const docs = JSON.parse(read("db/bill-docs.json")).docs;
+  const hr185 = R.billPayloadFromDetail({ measure: { congress: 119, number: "H.R. 185", title: "Epstein Files Transparency Act II", status: "enacted", source: { url: "https://www.congress.gov/bill/119th-congress/house-bill/185", label: "Congress.gov" } }, provisions: [],
+    issues: [{ issueKey: "epstein_files_transparency" }, { issueKey: "gov_transparency" }], rollcalls: [] });
+  const snap = R.applyBillDoc(hr185, docs["119|H.R. 185"], "119");
+  ok(snap.snapshot && snap.statusLabel === docs["119|H.R. 185"].sl && snap.tallies.some((t) => t.chamber === "House" && t.tally === "415\u20135") && snap.tallies.some((t) => t.chamber === "Senate" && t.tally === "98\u20131"), "Bill Snapshot for H.R. 185: page status words and House 415-5, Senate 98-1");
+  ok(snap.summary === docs["119|H.R. 185"].m.find((x) => x.l).l, "Bill Snapshot summary is the bill page's plain-English line");
+  const st = R.plan(R.billRecord(snap, ""), measure);
+  ok(!st.overflow && st.texts.includes("IN PLAIN ENGLISH") && st.texts.includes("RECORDED VOTES") && !st.texts.includes("WHAT'S IN IT"), "Bill Snapshot renders without overflow and without a What's in it list");
+  const bare = R.applyBillDoc(R.billPayloadFromDetail({ measure: { congress: 119, number: "H.R. 0", title: "A Test Act", status: "introduced" }, provisions: [], issues: [], rollcalls: [] }), null, "119");
+  ok(!(bare.summary || bare.tallies.length || bare.topics.length), "a bill with no summary, vote or topic has no usable snapshot (link-only fallback)");
+  ok(/db\/bill-docs\.json/.test(rsrc) && /finishSnapshot/.test(rsrc), "snapshot is finished from the bill page document db/bill-docs.json");
+}
 const gp = R.plan(R.normalize("bill", Object.assign({}, genBill, { lens: "energy_env" })), measure);
 ok(!gp.overflow && gp.texts.some((t) => /LENS 1 OF 2/.test(t)) && gp.texts.some((t) => /Energy & Environment/i.test(t)), "generic lens card renders with its banner");
 const shipped = JSON.parse(read("share-bill-cards.json")).cards;
