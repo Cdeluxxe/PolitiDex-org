@@ -1,0 +1,612 @@
+{
+  "_comment": "NEVADA LEGISLATURE: hand-reviewed bills from the 83rd Regular Session (2025) and 36th Special Session (November 2025) and the issue mapping for each. Read by netlify/lib/nv-legislature-votes.ts (nvStateRecordFrom) to build the separate 'State record (Nevada Legislature)' on a Nevada State Legislator's profile. Never read by the federal Direction Match headline, the Evidence Locker, ground truth, publish or promotion. Each bill was checked against its official Title and Digest on the Nevada Electronic Legislative Information System (leg.state.nv.us/App/NELIS/REL/). NO WEIGHTS: each row is one separate idea and counts 1 on its topic; a bill may count more than once on the same topic. Bills that do not point one way on an existing key, or that are budget/omnibus/ceremonial bills, are listed in _refused.",
+  "session": "83rd Regular Session (2025) and 36th Special Session (November 2025)",
+  "jurisdiction": "NV",
+  "sourceHome": "https://www.leg.state.nv.us/",
+  "basis": "Official bill pages on leg.state.nv.us/App/NELIS/REL/ (sourceUrl) and official NELIS Title and Digest text. Floor votes come from the Nevada Legislature's official Final Passage roll call records (leg.state.nv.us/App/NELIS/REL/*/Bill/GetBillVotes and GetBillVoteMembers), built into db/nv-legislature-votes.json by scripts/nv-legislature-votes-build.mjs.",
+  "_admission": "Applied in code (nvCountingRolls), not here: recorded Final Passage floor votes only (Assembly and Senate); at most one counting vote per bill per chamber (that chamber's last recorded Final Passage vote); skipped when the losing side is under 10% of yes + no.",
+  "bills": [
+    {
+      "bill": "AB 15",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 11770,
+      "title": "Medicaid Fraud Control Unit subpoena and enforcement authority",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11770/Overview",
+      "issues": [
+        {
+          "issueKey": "audit_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands the authority of the Attorney General's Medicaid Fraud Control Unit to issue and enforce subpoenas for documents and records in Medicaid fraud investigations. A yes vote strengthens state oversight and auditing of Medicaid spending."
+        }
+      ]
+    },
+    {
+      "bill": "AB 123",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12035,
+      "title": "Prohibition on threatening or intimidating election candidates",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12035/Overview",
+      "issues": [
+        {
+          "issueKey": "election_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits making statements that threaten or intimidate a candidate for public office and authorizes candidates to notify the Secretary of State of violations for enforcement. A yes vote adds protections against threats and intimidation in elections."
+        }
+      ]
+    },
+    {
+      "bill": "AB 241",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12262,
+      "title": "By-right multifamily and mixed-use housing on commercial land",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12262/Overview",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires each county and city governing body to adopt an ordinance authorizing by-right multifamily housing or mixed-use residential development on commercially zoned property. A yes vote reduces zoning barriers to building new housing."
+        }
+      ]
+    },
+    {
+      "bill": "AB 451",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12673,
+      "title": "Civil immunity for voluntary firearm hold agreements",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12673/Overview",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends civil liability immunity to licensed firearm dealers and local law enforcement agencies that temporarily store and return firearms under voluntary firearm hold agreements. A yes vote encourages temporary safe firearm storage during crises."
+        }
+      ]
+    },
+    {
+      "bill": "AB 555",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12878,
+      "title": "Cost-sharing cap on prescription insulin under health insurance",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12878/Overview",
+      "issues": [
+        {
+          "issueKey": "insulin_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a maximum out-of-pocket cost-sharing cap that covered private health insurers may impose for a 30-day supply of prescription insulin drugs. A yes vote caps patient insulin costs."
+        }
+      ]
+    },
+    {
+      "bill": "AJR 11",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12592,
+      "title": "Resolution urging Congress to enact the Protecting the Right to Organize Act",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12592/Overview",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Urges Congress to enact the federal Protecting the Right to Organize Act to expand collective bargaining and labor organizing protections. A yes vote backs expanded union organizing rights."
+        }
+      ]
+    },
+    {
+      "bill": "SB 132",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12077,
+      "title": "Appropriation to the Nevada Clean Energy Fund",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12077/Overview",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates state funds to the Nevada Clean Energy Fund to secure and implement grants for qualified clean energy projects. A yes vote funds clean energy deployment."
+        }
+      ]
+    },
+    {
+      "bill": "SB 166",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12184,
+      "title": "Supportive housing grants and homeowner insurance breed protections",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12184/Overview",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises Nevada's supportive housing grant program and expands protections barring insurers from refusing or raising property insurance rates solely based on a dog's breed. A yes vote strengthens supportive housing and renter/homeowner access."
+        }
+      ]
+    },
+    {
+      "bill": "SJR 7",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12209,
+      "title": "Resolution opposing Yucca Mountain as a nuclear waste repository",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12209/Overview",
+      "issues": [
+        {
+          "issueKey": "nuclear_waste_storage",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Urges the federal government to recognize the unsuitability of Yucca Mountain as a repository to store and dispose of spent nuclear fuel and high-level radioactive waste. A yes vote opposes siting nuclear waste storage at Yucca Mountain."
+        }
+      ]
+    },
+    {
+      "bill": "AB 44",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 11833,
+      "title": "Prohibition on price manipulation of essential goods and services",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11833/Overview",
+      "issues": [
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds manipulating the price of an essential good or service needed for daily livelihood to the list of unlawful restraints of trade under Nevada unfair trade practice law. A yes vote expands consumer protections against price gouging on essentials."
+        }
+      ]
+    },
+    {
+      "bill": "AB 88",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 11952,
+      "title": "Juvenile court authority for informal supervision diversion",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11952/Overview",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands juvenile court authority to dismiss a delinquency petition without prejudice and refer a youth to a probation officer for informal supervision when diversion serves the child and public. A yes vote expands juvenile justice diversion."
+        }
+      ]
+    },
+    {
+      "bill": "AB 105",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12000,
+      "title": "Prohibition on firearms within 100 feet of election sites",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12000/Overview",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits possessing or bringing a firearm within 100 feet of the entrance to an election site, with exceptions for law enforcement officers. A yes vote restricts firearms at polling and election sites."
+        }
+      ]
+    },
+    {
+      "bill": "AB 185",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12155,
+      "title": "Protection for licensed home-based child care in HOAs",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12155/Overview",
+      "issues": [
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits homeowners associations from barring unit owners or tenants from operating licensed home-based child care facilities serving 5 to 12 children. A yes vote expands access to licensed child care."
+        }
+      ]
+    },
+    {
+      "bill": "AB 204",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12174,
+      "title": "Restrictions on extraordinary medical debt collection actions",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12174/Overview",
+      "issues": [
+        {
+          "issueKey": "medical_debt",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits health care entities and collection agencies from causing arrest, placing liens or foreclosing on a primary residence, or garnishing certain refunds to collect medical debt. A yes vote strengthens consumer protections against medical debt collection."
+        }
+      ]
+    },
+    {
+      "bill": "AB 217",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12219,
+      "title": "Limits on federal immigration enforcement access to public schools",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12219/Overview",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits school districts, public schools, and their employees from granting federal immigration enforcement officials access to school grounds or facilities without a lawful court order or warrant. A yes vote restricts local school cooperation with federal immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "AB 223",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12225,
+      "title": "Expedited tenant relief for uninhabitable rental properties",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12225/Overview",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes tenants to file a verified complaint for expedited relief when a landlord fails to maintain a rental dwelling in habitable condition. A yes vote expands legal protections for renters."
+        }
+      ]
+    },
+    {
+      "bill": "AB 245",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12275,
+      "title": "Minimum age of 21 to possess semiautomatic shotguns and rifles",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12275/Overview",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes it a gross misdemeanor for a person under age 21 to handle, possess, or control a semiautomatic shotgun or semiautomatic centerfire rifle, with specified exceptions. A yes vote raises the minimum age for possessing certain semiautomatic firearms."
+        }
+      ]
+    },
+    {
+      "bill": "AB 259",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12296,
+      "title": "Maximum Fair Price limits on prescription drug purchases and reimbursement",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12296/Overview",
+      "issues": [
+        {
+          "issueKey": "health_drug_prices",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits covered purchasers and entities in Nevada from paying or seeking reimbursement above the federal Maximum Fair Price for prescription drugs subject to that price cap. A yes vote caps prescription drug prices in line with federal negotiated rates."
+        }
+      ]
+    },
+    {
+      "bill": "AB 280",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12333,
+      "title": "Rental fee transparency and application fee return requirements",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12333/Overview",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires residential rental agreements to include a clear appendix listing every fee that may be charged and requires landlords to return rental application fees under specified circumstances. A yes vote expands renter fee transparency and protections."
+        }
+      ]
+    },
+    {
+      "bill": "AB 282",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12336,
+      "title": "Mandatory review and response to patient notices of medical bill overcharges",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12336/Overview",
+      "issues": [
+        {
+          "issueKey": "health_price_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires medical facilities and billing entities notified by a patient of a potential overcharge on a medical bill to review the billing and respond with consumer assistance information. A yes vote strengthens medical billing transparency."
+        }
+      ]
+    },
+    {
+      "bill": "AB 306",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12386,
+      "title": "Expanded mail ballot drop box availability before Election Day",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12386/Overview",
+      "issues": [
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires county clerks in covered counties to operate mail ballot drop box locations during the period between the end of early voting and the day before the general election. A yes vote expands mail ballot drop-off access."
+        }
+      ]
+    },
+    {
+      "bill": "AB 414",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12593,
+      "title": "Workplace air quality mitigation programs at large hybrid facilities",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12593/Overview",
+      "issues": [
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires written workplace safety programs at large hybrid facilities (10,000+ square feet with open loading docks or bay doors) to include mitigation measures for poor outdoor air quality. A yes vote expands air quality hazard protections."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets enforceable occupational safety and health standards for warehouse and hybrid-facility employees exposed to outdoor elements during shifts. A yes vote strengthens workplace safety protections for workers."
+        }
+      ]
+    },
+    {
+      "bill": "AB 416",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12595,
+      "title": "Prohibition on restricting access to school and public library materials",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12595/Overview",
+      "issues": [
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits school boards, charter school governing bodies, school personnel, and public library officials from restricting student or patron access to library materials except for narrow content-neutral reasons. A yes vote limits local board authority to remove or restrict library books."
+        }
+      ]
+    },
+    {
+      "bill": "AB 434",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12640,
+      "title": "Ban on adverse employer action over mandatory captive-audience meetings",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12640/Overview",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes it unlawful for an employer to discipline or threaten an employee who declines to attend employer-sponsored meetings or communications primarily concerning religious, political, or labor-organizing matters. A yes vote bans mandatory captive-audience meetings."
+        }
+      ]
+    },
+    {
+      "bill": "AB 589",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12949,
+      "title": "Privacy protections for autism-related data held by government entities",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12949/Overview",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits state agencies, local governments, and their contractors or grantees from collecting or disclosing autism-related personal data under specified circumstances. A yes vote strengthens personal medical and data privacy."
+        }
+      ]
+    },
+    {
+      "bill": "SB 89",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 11966,
+      "title": "Ten-year firearm prohibition following hate-crime misdemeanor convictions",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11966/Overview",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits a person convicted of a hate-motivated gross misdemeanor from purchasing, owning, or possessing a firearm for 10 years. A yes vote expands firearm possession disqualifications."
+        }
+      ]
+    },
+    {
+      "bill": "SB 93",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 11972,
+      "title": "Workforce and labor standards for federal broadband infrastructure grants",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11972/Overview",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires state agencies awarding federal broadband infrastructure grants to apply workforce training and labor standards for project workers. A yes vote attaches labor standards to publicly funded broadband projects."
+        }
+      ]
+    },
+    {
+      "bill": "SB 156",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12137,
+      "title": "Creation of a Special Counsel for the Prevention of Gun Violence",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12137/Overview",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires the Attorney General to appoint a Special Counsel for the Prevention of Gun Violence and authorizes state agencies to assist in gun violence prevention efforts. A yes vote establishes a dedicated state office for gun violence prevention."
+        }
+      ]
+    },
+    {
+      "bill": "SB 171",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12189,
+      "title": "Shield law protecting providers of gender-affirming health care",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12189/Overview",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits Nevada health care licensing boards from disqualifying or disciplining providers for delivering or assisting in lawful, medically necessary gender-affirming health care services. A yes vote enacts legal shield protections for transgender health care providers."
+        }
+      ]
+    },
+    {
+      "bill": "SB 198",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12245,
+      "title": "Wage payment deadlines and employer penalties after separation",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12245/Overview",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises requirements for paying earned wages to employees who resign, quit, or are discharged and strengthens penalties against employers who fail to pay on time. A yes vote strengthens wage-payment protections for workers."
+        }
+      ]
+    },
+    {
+      "bill": "SB 217",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12292,
+      "title": "Statutory protections for assisted reproduction and IVF access",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12292/Overview",
+      "issues": [
+        {
+          "issueKey": "ivf_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits state and local government entities from substantially burdening assisted reproduction services and establishes a cause of action for individuals whose access is burdened. A yes vote protects access to IVF and fertility care."
+        }
+      ]
+    },
+    {
+      "bill": "SB 422",
+      "year": 2025,
+      "session": "83rd2025",
+      "billKey": 12767,
+      "title": "Automatic voter registration deadlines and DMV transmission rules",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12767/Overview",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises automatic voter registration deadlines and requires timely electronic transmission of voter registration records from the DMV and designated agencies to election officials. A yes vote expands automatic voter registration access."
+        }
+      ]
+    },
+    {
+      "bill": "AB 4 (36th Sp.)",
+      "year": 2025,
+      "session": "36th2025Special",
+      "billKey": 12994,
+      "title": "Public safety and enhanced criminal penalties for violent and DUI offenses",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/12994/Overview",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands enhanced penalties for assault and battery against public-facing state and local employees and strengthens criminal provisions governing stalking, child sexual abuse material, domestic violence, and DUI. A yes vote increases criminal penalties."
+        }
+      ]
+    },
+    {
+      "bill": "AB 5 (36th Sp.)",
+      "year": 2025,
+      "session": "36th2025Special",
+      "billKey": 12997,
+      "title": "Nevada Studio Infrastructure Jobs and Workforce Training Act (film tax credits)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/12997/Overview",
+      "issues": [
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes transferable film infrastructure tax credits and a state development agreement to finance the Summerlin Production Studios Project and related workforce training. A yes vote backs targeted economic development tax incentives."
+        }
+      ]
+    },
+    {
+      "bill": "SB 7 (36th Sp.)",
+      "year": 2025,
+      "session": "36th2025Special",
+      "billKey": 13004,
+      "title": "Occupational lung disease disability presumption for police and firefighters",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/13004/Overview",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises occupational disease compensation rules governing when lung diseases caused by smoke, fumes, or noxious gases are presumed job-related for police officers, firefighters, and arson investigators. A yes vote expands disability benefits for law enforcement and first responders."
+        }
+      ]
+    },
+    {
+      "bill": "SB 10 (36th Sp.)",
+      "year": 2025,
+      "session": "36th2025Special",
+      "billKey": 13008,
+      "title": "Annual cap on corporate investor purchases of residential housing",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/13008/Overview",
+      "issues": [
+        {
+          "issueKey": "institutional_homebuyers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits the total aggregate number of residential real property units in Nevada that covered corporate investors may purchase in a calendar year to curb speculative investment. A yes vote restricts institutional investors from buying residential homes."
+        }
+      ]
+    },
+    {
+      "bill": "SJR 1 (36th Sp.)",
+      "year": 2025,
+      "session": "36th2025Special",
+      "billKey": 13009,
+      "title": "Constitutional amendment requiring mail ballots for all active registered voters",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/13009/Overview",
+      "issues": [
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_supports",
+          "rationale": "Proposes amending the Nevada Constitution to require county clerks to send a mail ballot to every active registered voter eligible to vote in an election within a prescribed timeframe. A yes vote enshrines universal mail ballot distribution in the state constitution."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "SB 500",
+      "why": "K-12 biennial public education funding omnibus bill (2025-2027 biennium); omnibus budget appropriations bundle dozens of unrelated spending formulas and do not point cleanly one way on a single issue key."
+    },
+    {
+      "bill": "AB 594",
+      "why": "Omnibus state taxation and revenue administration package revising multiple unrelated tax provisions across NRS Title 32."
+    },
+    {
+      "bill": "AB 82",
+      "why": "Ceremonial bill requiring the Governor to proclaim designated days of observance; no substantive policy effect on an existing issue key."
+    },
+    {
+      "bill": "AB 83",
+      "why": "Ceremonial designation of Larry Itliong Day; does not map to a substantive policy key."
+    },
+    {
+      "bill": "AB 98",
+      "why": "Ceremonial designation of a day of observance for Dolores Huerta; does not map to a substantive policy key."
+    },
+    {
+      "bill": "AB 278",
+      "why": "Ceremonial designation of Muslim American Heritage Month; no substantive policy effect on an existing key."
+    },
+    {
+      "bill": "AB 342",
+      "why": "Ceremonial designation of Women Veterans History Month; no substantive policy effect on an existing key."
+    },
+    {
+      "bill": "AB 1 (36th Sp.)",
+      "why": "Unanimous (42-0 Assembly, 19-0 Senate) governmental administration bill; fails the 10% losing-side contestedness threshold in both chambers."
+    },
+    {
+      "bill": "AB 6 (36th Sp.)",
+      "why": "Unanimous (42-0 Assembly, 18-0 Senate) public safety bill; fails the 10% losing-side contestedness threshold in both chambers."
+    },
+    {
+      "bill": "SB 4 (36th Sp.)",
+      "why": "Multi-subject state financial and governmental administration package bundled for the special session; too omnibus to map cleanly to one key."
+    }
+  ]
+}

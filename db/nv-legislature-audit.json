@@ -1,0 +1,566 @@
+{
+  "jurisdiction": "NV",
+  "legislature": "Nevada Legislature (Bicameral: 42 Assembly + 21 Senate = 63 seats; 83rd Regular Session 2025 & 36th Special Session Nov 2025)",
+  "source": "https://www.leg.state.nv.us/App/NELIS/REL/",
+  "auditedAt": "2026-12-18",
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "finalPassageOnly": true,
+    "tallyExactMatches": "30/30",
+    "rosterMatchRatePct": 97.67,
+    "rosterThresholdPct": 90,
+    "passed": true
+  },
+  "summary": {
+    "totalVoterRows": 945,
+    "matchedVoterRows": 923,
+    "departedVoterRows": 22,
+    "unrecognizedRows": 0,
+    "departedNote": {
+      "Gray, Ken": "Ken Gray (HD 39, departed after 83rd Regular Session; succeeded by Blayne Osborn)",
+      "Yurek, Toby": "Toby Yurek (HD 19, departed after 83rd Regular Session; succeeded by Jason Patchett)"
+    }
+  },
+  "sample": [
+    {
+      "voteKey": 12275,
+      "session": "83rd2025",
+      "bill": "AB 15",
+      "chamber": "Assembly",
+      "date": "2025-04-15",
+      "stage": "Final Passage — Assembly (As Introduced)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11770/Votes",
+      "tally": [
+        31,
+        11,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12394,
+      "session": "83rd2025",
+      "bill": "AB 185",
+      "chamber": "Assembly",
+      "date": "2025-04-17",
+      "stage": "Final Passage — Assembly (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12155/Votes",
+      "tally": [
+        32,
+        10,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12397,
+      "session": "83rd2025",
+      "bill": "AB 217",
+      "chamber": "Assembly",
+      "date": "2025-04-17",
+      "stage": "Final Passage — Assembly (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12219/Votes",
+      "tally": [
+        31,
+        11,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12399,
+      "session": "83rd2025",
+      "bill": "AB 241",
+      "chamber": "Assembly",
+      "date": "2025-04-17",
+      "stage": "Final Passage — Assembly (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12262/Votes",
+      "tally": [
+        28,
+        14,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12421,
+      "session": "83rd2025",
+      "bill": "AB 306",
+      "chamber": "Assembly",
+      "date": "2025-04-17",
+      "stage": "Final Passage — Assembly (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12386/Votes",
+      "tally": [
+        28,
+        14,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12501,
+      "session": "83rd2025",
+      "bill": "SB 166",
+      "chamber": "Senate",
+      "date": "2025-04-22",
+      "stage": "Final Passage — Senate (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12184/Votes",
+      "tally": [
+        14,
+        7,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12529,
+      "session": "83rd2025",
+      "bill": "AB 88",
+      "chamber": "Assembly",
+      "date": "2025-04-22",
+      "stage": "Final Passage — Assembly (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11952/Votes",
+      "tally": [
+        27,
+        15,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12557,
+      "session": "83rd2025",
+      "bill": "AB 245",
+      "chamber": "Assembly",
+      "date": "2025-04-22",
+      "stage": "Final Passage — Assembly (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12275/Votes",
+      "tally": [
+        27,
+        15,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12562,
+      "session": "83rd2025",
+      "bill": "AB 280",
+      "chamber": "Assembly",
+      "date": "2025-04-22",
+      "stage": "Final Passage — Assembly (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12333/Votes",
+      "tally": [
+        27,
+        15,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12815,
+      "session": "83rd2025",
+      "bill": "AB 223",
+      "chamber": "Senate",
+      "date": "2025-05-21",
+      "stage": "Final Passage — Senate (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12225/Votes",
+      "tally": [
+        13,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12827,
+      "session": "83rd2025",
+      "bill": "AB 280",
+      "chamber": "Senate",
+      "date": "2025-05-21",
+      "stage": "Final Passage — Senate (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12333/Votes",
+      "tally": [
+        13,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12865,
+      "session": "83rd2025",
+      "bill": "SJR 7",
+      "chamber": "Assembly",
+      "date": "2025-05-22",
+      "stage": "Final Passage — Assembly (As Introduced)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12209/Votes",
+      "tally": [
+        35,
+        7,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12964,
+      "session": "83rd2025",
+      "bill": "AB 44",
+      "chamber": "Senate",
+      "date": "2025-05-22",
+      "stage": "Final Passage — Senate (2nd Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11833/Votes",
+      "tally": [
+        13,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 12987,
+      "session": "83rd2025",
+      "bill": "AB 241",
+      "chamber": "Senate",
+      "date": "2025-05-22",
+      "stage": "Final Passage — Senate (2nd Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12262/Votes",
+      "tally": [
+        15,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13016,
+      "session": "83rd2025",
+      "bill": "AB 15",
+      "chamber": "Senate",
+      "date": "2025-05-23",
+      "stage": "Final Passage — Senate (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11770/Votes",
+      "tally": [
+        15,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13065,
+      "session": "83rd2025",
+      "bill": "AB 555",
+      "chamber": "Assembly",
+      "date": "2025-05-23",
+      "stage": "Final Passage — Assembly (As Introduced)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12878/Votes",
+      "tally": [
+        42,
+        0,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13105,
+      "session": "83rd2025",
+      "bill": "AB 185",
+      "chamber": "Senate",
+      "date": "2025-05-23",
+      "stage": "Final Passage — Senate (2nd Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12155/Votes",
+      "tally": [
+        16,
+        4,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13255,
+      "session": "83rd2025",
+      "bill": "SB 156",
+      "chamber": "Senate",
+      "date": "2025-05-28",
+      "stage": "Final Passage — Senate (2nd Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12137/Votes",
+      "tally": [
+        11,
+        8,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13290,
+      "session": "83rd2025",
+      "bill": "AB 555",
+      "chamber": "Senate",
+      "date": "2025-05-29",
+      "stage": "Final Passage — Senate (As Introduced)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12878/Votes",
+      "tally": [
+        18,
+        2,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13303,
+      "session": "83rd2025",
+      "bill": "AB 589",
+      "chamber": "Senate",
+      "date": "2025-05-29",
+      "stage": "Final Passage — Senate (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12949/Votes",
+      "tally": [
+        13,
+        7,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13524,
+      "session": "83rd2025",
+      "bill": "AB 414",
+      "chamber": "Senate",
+      "date": "2025-06-02",
+      "stage": "Final Passage — Senate (2nd Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12593/Votes",
+      "tally": [
+        13,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13543,
+      "session": "83rd2025",
+      "bill": "SB 132",
+      "chamber": "Assembly",
+      "date": "2025-06-02",
+      "stage": "Final Passage — Assembly (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12077/Votes",
+      "tally": [
+        36,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13578,
+      "session": "36th2025Special",
+      "bill": "SB 7 (36th Sp.)",
+      "chamber": "Senate",
+      "date": "2025-11-15",
+      "stage": "Final Passage — Senate (As Introduced)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/13004/Votes",
+      "tally": [
+        15,
+        5,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13583,
+      "session": "36th2025Special",
+      "bill": "AB 4 (36th Sp.)",
+      "chamber": "Assembly",
+      "date": "2025-11-16",
+      "stage": "Final Passage — Assembly (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/12994/Votes",
+      "tally": [
+        31,
+        11,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13584,
+      "session": "36th2025Special",
+      "bill": "AB 5 (36th Sp.)",
+      "chamber": "Assembly",
+      "date": "2025-11-16",
+      "stage": "Final Passage — Assembly (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/12997/Votes",
+      "tally": [
+        22,
+        20,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13589,
+      "session": "36th2025Special",
+      "bill": "SB 7 (36th Sp.)",
+      "chamber": "Assembly",
+      "date": "2025-11-17",
+      "stage": "Final Passage — Assembly (As Introduced)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/13004/Votes",
+      "tally": [
+        33,
+        6,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13594,
+      "session": "36th2025Special",
+      "bill": "AB 4 (36th Sp.)",
+      "chamber": "Senate",
+      "date": "2025-11-18",
+      "stage": "Final Passage — Senate (3rd Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/12994/Votes",
+      "tally": [
+        16,
+        2,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13596,
+      "session": "36th2025Special",
+      "bill": "AB 4 (36th Sp.)",
+      "chamber": "Senate",
+      "date": "2025-11-19",
+      "stage": "Final Passage — Senate (4th Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/12994/Votes",
+      "tally": [
+        16,
+        2,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13599,
+      "session": "36th2025Special",
+      "bill": "AB 5 (36th Sp.)",
+      "chamber": "Senate",
+      "date": "2025-11-19",
+      "stage": "Final Passage — Senate (2nd Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/12997/Votes",
+      "tally": [
+        10,
+        8,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "voteKey": 13600,
+      "session": "36th2025Special",
+      "bill": "SB 10 (36th Sp.)",
+      "chamber": "Assembly",
+      "date": "2025-11-19",
+      "stage": "Final Passage — Assembly (1st Reprint)",
+      "sourceUrl": "https://www.leg.state.nv.us/App/NELIS/REL/36th2025Special/Bill/13008/Votes",
+      "tally": [
+        27,
+        10,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    }
+  ]
+}
