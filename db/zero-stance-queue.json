@@ -23,8 +23,8 @@
     "UT"
   ],
   "summary": {
-    "total": 1096,
-    "house": 128,
+    "total": 1078,
+    "house": 110,
     "state_legislators": 968,
     "priority_state_legislators": 668,
     "remaining_state_legislators": 300,
@@ -92,27 +92,9 @@
     "maxine_dexter",
     "suzanne_bonamici",
     "valerie_hoyle",
-    "chris_deluzio",
-    "chrissy_houlahan",
-    "daniel_meuser",
-    "guy_reschenthaler",
-    "john_joyce",
-    "lloyd_smucker",
     "madeleine_dean",
-    "mary_scanlon",
-    "mike_kelly",
-    "gabe_amo",
-    "seth_magaziner",
-    "joe_wilson",
-    "ralph_norman",
-    "russell_fry",
-    "sheri_biggs",
-    "william_timmons",
-    "dusty_johnson",
     "andrew_ogles",
-    "chuck_fleischmann",
     "david_kustoff",
-    "diana_harshbarger",
     "john_rose",
     "matt_van_epps",
     "scott_desjarlais",
@@ -1436,105 +1418,9 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "chris_deluzio",
-      "name": "Christopher R. Deluzio",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "chrissy_houlahan",
-      "name": "Chrissy Houlahan",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "daniel_meuser",
-      "name": "Daniel Meuser",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "guy_reschenthaler",
-      "name": "Guy Reschenthaler",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "john_joyce",
-      "name": "John Joyce",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "lloyd_smucker",
-      "name": "Lloyd Smucker",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "madeleine_dean",
       "name": "Madeleine Dean",
       "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "mary_scanlon",
-      "name": "Mary Gay Scanlon",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "mike_kelly",
-      "name": "Mike Kelly",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "gabe_amo",
-      "name": "Gabe Amo",
-      "state": "RI",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "seth_magaziner",
-      "name": "Seth Magaziner",
-      "state": "RI",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "joe_wilson",
-      "name": "Joe Wilson",
-      "state": "SC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "ralph_norman",
-      "name": "Ralph Norman",
-      "state": "SC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "russell_fry",
-      "name": "Russell Fry",
-      "state": "SC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "sheri_biggs",
-      "name": "Sheri Biggs",
-      "state": "SC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "william_timmons",
-      "name": "William R. Timmons IV",
-      "state": "SC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "dusty_johnson",
-      "name": "Dusty Johnson",
-      "state": "SD",
       "office": "U.S. Representative"
     },
     {
@@ -1544,20 +1430,8 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "chuck_fleischmann",
-      "name": "Charles J. \"Chuck\" Fleischmann",
-      "state": "TN",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "david_kustoff",
       "name": "David Kustoff",
-      "state": "TN",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "diana_harshbarger",
-      "name": "Diana Harshbarger",
       "state": "TN",
       "office": "U.S. Representative"
     },
