@@ -57,6 +57,11 @@ const failures = [];
 const ok = (c, m) => { if (c) passed++; else failures.push(m); };
 const eq = (a, b, m) => ok(a === b, `${m} — expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`);
 const must = (c, m) => { if (!c) { console.error(`\n  ✗ effect-line identity is STALE: ${m}\n`); process.exit(2); } };
+const HJ89_CORRECTIONS = {
+  'H.J.Res. 89|119|climate_action': ['Struck the EPA waiver for California’s Advanced Clean Trucks regulations and barred a substantially similar rule.', 'Struck the EPA waiver for California’s Omnibus Low NOx emission standards and barred a substantially similar rule.'],
+  'H.J.Res. 89|119|states_federal_power': ['Repealed the federal waiver that let California set stricter heavy-truck standards than the national floor, narrowing that state authority.', 'Repealed the federal waiver that let California enforce its Omnibus Low NOx Regulation, narrowing that state authority.'],
+  'H.J.Res. 89|119|cost_living': ['Ended the zero-emission share required of new trucks sold in the adopting states, leaving fleet purchasers free to buy conventional trucks.', 'Ended California’s Omnibus Low NOx standards, so buyers are no longer required to purchase engines built to those standards.'],
+};
 const section = (t) => console.log(`\n   ── ${t}`);
 const norm = (x) => String(x || "").replace(/\s+/g, " ").trim();
 
@@ -194,7 +199,11 @@ for (const [, d] of Object.entries(docs)) {
     // The bill pages are generated from the live table, so an audited pair's page
     // carries the audit's rewrite while this suite reads the pre-audit table.
     const aud = AUDITED.find((r) => r.key === id);
-    ok(key && (want === norm(x.l) || (aud && want === norm(aud.was) && norm(x.l) === norm(aud.line))),
+    // H.J.Res. 89 title fix (Dec 2026): its lines named Advanced Clean Trucks, which is
+    // H.J.Res. 87. preAudit restores the shipped wording, so the page may carry only the
+    // exact Omnibus Low NOx correction of the line the table held.
+    const corrected89 = HJ89_CORRECTIONS[id] && want === norm(HJ89_CORRECTIONS[id][0]) && norm(x.l) === norm(HJ89_CORRECTIONS[id][1]);
+    ok(key && (want === norm(x.l) || (aud && want === norm(aud.was) && norm(x.l) === norm(aud.line)) || corrected89),
       `${d.s}/${d.n} × ${x.i}: the bill page prints a line the table does not hold under that identity`);
     ok(/^\d+$/.test(d.s) || (id in E.map), `${d.s}/${d.n}: a bill page prints a line for a non-federal sitting, and none is stored`);
   }
@@ -294,7 +303,11 @@ if (HEAD) {
   eq(moved, 0, "drawers whose shipped effect lines or pointers moved");
   console.log(`      ${was.out.size} drawers with effect lines or pointers at HEAD, every one still printing as it did`);
   const HE = mapOf(HEAD, "_DOS_EFFECT").map;
-  for (const [k, v] of Object.entries(HE)) ok(E.map[k] === v, `${k}: a shipped line was rewritten or removed`);
+  for (const [k, v] of Object.entries(HE)) {
+    // H.J.Res. 89 title fix (Dec 2026): only the exact Omnibus Low NOx correction of a shipped line is allowed.
+    const c89 = HJ89_CORRECTIONS[k] && v === HJ89_CORRECTIONS[k][0] && E.map[k] === HJ89_CORRECTIONS[k][1];
+    ok(E.map[k] === v || c89, `${k}: a shipped line was rewritten or removed`);
+  }
   for (const k of Object.keys(E.map)) ok(k in HE || later.has(k), `${k}: a new line outside a later wave's block`);
   for (const name of ["_DOS_MECH", "_DOS_EXEC_EFFECT", "_DOS_POINTER"]) {
     ok(name === "_DOS_EXEC_EFFECT" ? execHeld(CONS, HEAD) : mapOf(CONS, name).text === mapOf(HEAD, name).text, `${name} is not byte-identical to HEAD`);

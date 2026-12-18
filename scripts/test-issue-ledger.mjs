@@ -1317,6 +1317,9 @@ section("14 · the harvest — every stored did, read against the effect rule");
   const FAILED = /^Would have struck the [^;]+; it failed (?:the House|the Senate) \d+-\d+\.$/;
   const TITLE = {
     "H.J.Res. 88|119": R("netlify/database/migrations/20260725040000_vr_seed_waiver_cra_rollcalls.sql").match(/'H\.J\.Res\. 88', '([^']+)'/)[1],
+    // H.J.Res. 89 title fix (Dec 2026): preAudit restores the lines this suite shipped
+    // with, which name Advanced Clean Trucks, so the title they are traced to stays the
+    // one stored before 20270101001043.
     "H.J.Res. 89|119": R("netlify/database/migrations/20260725040000_vr_seed_waiver_cra_rollcalls.sql").match(/'H\.J\.Res\. 89', '([^']+)'/)[1],
   };
   // Outcome as filed: status 'enacted' (or its public law) on the struck ones, the

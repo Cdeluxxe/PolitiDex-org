@@ -34,12 +34,12 @@
    "number": "H.J.Res. 89",
    "congress": 119,
    "issue": "states_federal_power",
-   "line": "Repealed the federal waiver that let California set stricter heavy-truck standards than the national floor, narrowing that state authority.",
-   "term": "stricter heavy-truck standards than the national floor",
+   "line": "Repealed the federal waiver that let California enforce its Omnibus Low NOx Regulation, narrowing that state authority.",
+   "term": "let California enforce",
    "termIn": "rationale",
    "source": {
-    "rationale": "Repeals the federal waiver that let California set stricter heavy-truck standards than the national floor; a yea narrows that state authority, so it is recorded as cutting against state power.",
-    "rationaleAt": "netlify/database/migrations/20260725010000_vr_offlabel_issue_key_correction.sql"
+    "rationale": "Disapproves the EPA waiver that let California enforce its Omnibus Low NOx Regulation, its own nitrogen oxide exhaust standards for medium- and heavy-duty engines. A yea strips that state authority, so it is recorded as cutting against state power.",
+    "rationaleAt": "netlify/database/migrations/20270101001043_vr_post_reset_bills_mappings.sql"
    }
   },
   {
@@ -47,12 +47,12 @@
    "number": "H.J.Res. 89",
    "congress": 119,
    "issue": "cost_living",
-   "line": "Ended the zero-emission share required of new trucks sold in the adopting states, leaving fleet purchasers free to buy conventional trucks.",
-   "term": "free to buy conventional trucks",
+   "line": "Ended California’s Omnibus Low NOx standards, so buyers are no longer required to purchase engines built to those standards.",
+   "term": "purchase engines built to those standards",
    "termIn": "rationale",
    "source": {
-    "rationale": "Ends the requirement that a rising share of new medium- and heavy-duty trucks sold in the adopting states be zero-emission, leaving fleet purchasers free to buy conventional trucks. A yea removes that purchase requirement from the freight chain.",
-    "rationaleAt": "netlify/database/migrations/20260906000000_vr_rewrite_framed_mapping_rationales.sql"
+    "rationale": "Ends California's Omnibus Low NOx Regulation, which sets stricter nitrogen oxide exhaust emission standards for new medium- and heavy-duty engines and vehicles, so buyers are no longer required to purchase engines built to those standards.",
+    "rationaleAt": "netlify/database/migrations/20270101001043_vr_post_reset_bills_mappings.sql"
    }
   }
  ],
@@ -116,9 +116,9 @@
   },
   "H.J.Res. 89|119": {
    "status": "enacted",
-   "title": "Providing for congressional disapproval of the Environmental Protection Agency waiver for the California Advanced Clean Trucks regulations",
-   "summary": "A Congressional Review Act resolution revoking the EPA waiver behind California's Advanced Clean Trucks rule, which required rising zero-emission sales of medium- and heavy-duty trucks. Enacted 2025-06-12.",
-   "summaryAt": "netlify/database/migrations/20260721020000_seed_landmark_measures_wave9.sql",
+   "title": "Providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle and Engine and Nonroad Engine Pollution Control Standards; The 'Omnibus' Low NOX Regulation; Waiver of Preemption; Notice of Decision\".",
+   "summary": "A Congressional Review Act resolution disapproving the EPA decision (90 Fed. Reg. 643, January 6, 2025) that granted California a Clean Air Act waiver for its Heavy-Duty Vehicle and Engine \"Omnibus\" Low NOx Regulation, which sets nitrogen oxide exhaust emission standards for new medium- and heavy-duty engines and vehicles, and an authorization for the parts of that program covering off-road diesel engines. Enacted 2025-06-12 as Public Law 119-17.",
+   "summaryAt": "netlify/database/migrations/20270101001043_vr_post_reset_bills_mappings.sql",
    "rolls": [
     {
      "chamber": "house",
@@ -139,14 +139,14 @@
      "weight": 100,
      "isPrimary": true,
      "supportMeaning": "yea_opposes",
-     "rationale": "Repeals the waiver behind California's zero-emission truck mandate; a yea rolls back a major state climate rule."
+     "rationale": "Disapproves the EPA waiver for California's Omnibus Low NOx Regulation, which sets nitrogen oxide exhaust emission standards for new medium- and heavy-duty engines and vehicles. A yea strikes that state emission rule."
     },
     {
      "issueKey": "energy_production",
      "weight": 70,
      "isPrimary": false,
      "supportMeaning": "yea_supports",
-     "rationale": "Revokes the Clean Air Act waiver behind California's Advanced Clean Trucks rule, ending the requirement that a rising share of new medium- and heavy-duty truck sales be zero-emission. A yea removes that limit on conventional truck sales."
+     "rationale": "Revokes the Clean Air Act waiver behind California's Omnibus Low NOx Regulation, which sets nitrogen oxide exhaust emission standards for new medium- and heavy-duty engines and vehicles. A yea removes those engine emission standards."
     },
     {
      "issueKey": "gov_regulation",
@@ -160,14 +160,14 @@
      "weight": 45,
      "isPrimary": false,
      "supportMeaning": "yea_supports",
-     "rationale": "Ends the requirement that a rising share of new medium- and heavy-duty trucks sold in the adopting states be zero-emission, leaving fleet purchasers free to buy conventional trucks. A yea removes that purchase requirement from the freight chain."
+     "rationale": "Ends California's Omnibus Low NOx Regulation, which sets stricter nitrogen oxide exhaust emission standards for new medium- and heavy-duty engines and vehicles, so buyers are no longer required to purchase engines built to those standards."
     },
     {
      "issueKey": "states_federal_power",
      "weight": 40,
      "isPrimary": false,
      "supportMeaning": "yea_opposes",
-     "rationale": "Repeals the federal waiver that let California set stricter heavy-truck standards than the national floor; a yea narrows that state authority, so it is recorded as cutting against state power."
+     "rationale": "Disapproves the EPA waiver that let California enforce its Omnibus Low NOx Regulation, its own nitrogen oxide exhaust standards for medium- and heavy-duty engines. A yea strips that state authority, so it is recorded as cutting against state power."
     }
    ]
   }

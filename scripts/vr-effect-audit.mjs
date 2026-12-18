@@ -37,5 +37,9 @@ export function preAudit(src) {
   let s = String(src == null ? "" : src);
   if (!s) return s;
   for (const r of AUDITED) s = s.split(`    '${r.key}':\n      '${r.line}',`).join(`    '${r.key}':\n      '${r.was}',`);
+  // H.J.Res. 89 title fix (Dec 2026): its climate_action line named Advanced Clean Trucks,
+  // which is H.J.Res. 87. Earlier pinned suites keep judging the line they shipped with.
+  s = s.split(`    'H.J.Res. 89|119|climate_action':\n      'Struck the EPA waiver for California’s Omnibus Low NOx emission standards and barred a substantially similar rule.',`)
+    .join(`    'H.J.Res. 89|119|climate_action':\n      'Struck the EPA waiver for California’s Advanced Clean Trucks regulations and barred a substantially similar rule.',`);
   return s.replace(NOTE, "").replace(S16_NOW, S16_WAS);
 }

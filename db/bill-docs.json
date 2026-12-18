@@ -5647,6 +5647,11 @@
    "t": "An amendment numbered 49 printed in Part B of House Report 119-628 to remove costly, overreaching emissions mandates on farm equipment that drives up expenses for farmers and consumers.",
    "m": [
     {
+     "i": "Air Quality",
+     "k": "air_quality",
+     "d": "o"
+    },
+    {
      "i": "Climate Action & Clean Energy",
      "k": "climate_action",
      "l": "Wrote a farm-equipment exemption from Clean Air Act engine emission standards into the farm bill; the House agreed to it 215-213.",
@@ -7782,12 +7787,17 @@
    "s": "119",
    "n": "H.J.Res. 89",
    "c": "house",
-   "t": "Providing for congressional disapproval of the Environmental Protection Agency waiver for the California Advanced Clean Trucks regulations",
+   "t": "Providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle and Engine and Nonroad Engine Pollution Control Standards; The 'Omnibus' Low NOX Regulation; Waiver of Preemption; Notice of Decision\".",
    "m": [
+    {
+     "i": "Air Quality",
+     "k": "air_quality",
+     "d": "o"
+    },
     {
      "i": "Climate Action & Clean Energy",
      "k": "climate_action",
-     "l": "Struck the EPA waiver for California’s Advanced Clean Trucks regulations and barred a substantially similar rule.",
+     "l": "Struck the EPA waiver for California’s Omnibus Low NOx emission standards and barred a substantially similar rule.",
      "d": "o"
     },
     {
@@ -7805,13 +7815,13 @@
     {
      "i": "Tackle the Cost of Living",
      "k": "cost_living",
-     "l": "Ended the zero-emission share required of new trucks sold in the adopting states, leaving fleet purchasers free to buy conventional trucks.",
+     "l": "Ended California’s Omnibus Low NOx standards, so buyers are no longer required to purchase engines built to those standards.",
      "d": "s"
     },
     {
      "i": "Whose Rule Governs: State or Federal",
      "k": "states_federal_power",
-     "l": "Repealed the federal waiver that let California set stricter heavy-truck standards than the national floor, narrowing that state authority."
+     "l": "Repealed the federal waiver that let California enforce its Omnibus Low NOx Regulation, narrowing that state authority."
     }
    ],
    "st": "enacted",
@@ -8444,6 +8454,11 @@
    "t": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision\".",
    "m": [
     {
+     "i": "Air Quality",
+     "k": "air_quality",
+     "d": "o"
+    },
+    {
      "i": "Cut Federal Red Tape",
      "k": "gov_regulation",
      "l": "Cancels EPA's approval of California's wider at-berth ship emissions rule; passed the House 216 to 211 and the Senate 51 to 46.",
@@ -8500,6 +8515,11 @@
    "c": "house",
    "t": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule issued by the Environmental Protection Agency relating to the \"California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision\".",
    "m": [
+    {
+     "i": "Air Quality",
+     "k": "air_quality",
+     "d": "o"
+    },
     {
      "i": "Cut Federal Red Tape",
      "k": "gov_regulation",
@@ -23461,6 +23481,11 @@
      "k": "child_care",
      "l": "Would set up an initiative to expand child care in rural areas.",
      "d": "s"
+    },
+    {
+     "i": "Air Quality",
+     "k": "air_quality",
+     "d": "o"
     },
     {
      "i": "Cannabis Reform",
@@ -59888,6 +59913,11 @@
    "c": "utah house",
    "t": "Halogen Emissions Amendments",
    "m": [
+    {
+     "i": "Air Quality",
+     "k": "air_quality",
+     "d": "s"
+    },
     {
      "i": "Practical Stewardship",
      "k": "enviro_balance",
