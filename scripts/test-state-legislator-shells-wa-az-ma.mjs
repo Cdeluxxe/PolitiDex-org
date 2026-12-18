@@ -122,6 +122,9 @@ section("3 · every seat in all six chambers names the record's pid or nobody");
   const W = boot(at("Massachusetts", "Boston", "Suffolk County", "8", "25", "130"));
   const want = {};
   for (const r of [...REC.rows, ...REC.alreadyHeld, ...REC.districtSet]) want[`${r.state}|${CH[r.chamber]}|${r.district}`] = r.pid;
+  // Dec 2026: 58 sitting Arizona House shells added; 28 two-member districts still return null, while LD 3 (Kolodin on candidate row) and LD 21 (Stahl Hamilton resigned) have one non-candidate shell.
+  want["Arizona|statehouse|3"] = "reim_az";
+  want["Arizona|statehouse|21"] = "consuelo_hernandez_az";
   const vacant = new Set(REC.vacant.Massachusetts.statehouse.map((n) => n + " District"));
   const SIZE = { Washington: [49, 49], Arizona: [30, 30], Massachusetts: [40, 160] };
   let named = 0, empty = 0;
@@ -132,13 +135,13 @@ section("3 · every seat in all six chambers names the record's pid or nobody");
         const got = W._pdxStateLegSeat(st, ch, d) || null;
         eq(got, want[key] || null, `seat: ${key}`);
         if (got) named++; else empty++;
-        if (st !== "Massachusetts" && ch === "statehouse") eq(got, null, `seat: ${st} House ${d} named somebody`);
+        if (st !== "Massachusetts" && ch === "statehouse" && !want[key]) eq(got, null, `seat: ${st} House ${d} named somebody`);
         if (st === "Massachusetts" && vacant.has(W.pdxLegDistrictName(st, ch, d)) && ch === "statehouse") eq(got, null, `seat: ${key} is vacant and was filled`);
       }
     }
   }
   eq(named + empty, 358, "seat: the six chambers do not add up to 358 seats");
-  eq(named, REC.rows.length + REC.alreadyHeld.length + REC.districtSet.length, "seat: named seats do not match the record");
+  eq(named, REC.rows.length + REC.alreadyHeld.length + REC.districtSet.length + 2, "seat: named seats do not match the record");
   const KEYS = JSON.stringify(["name", "office", "state", "district", "candidate", "score", "kept", "broken", "pending", "icon", "issues"]);
   for (const r of REC.rows) {
     const rec = W.CMP_DATA[r.pid];
