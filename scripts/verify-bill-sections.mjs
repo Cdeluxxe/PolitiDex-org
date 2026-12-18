@@ -462,7 +462,268 @@ export async function resolveOfficialTextUrl(key, doc, fetchFn = globalThis.fetc
   return null;
 }
 
+// ── Versioned bill text ──────────────────────────────────────────────────────
+// STANDARD PATTERN for a bill whose cards cite a later version than the text it
+// was introduced with (first used for 119|S. 5653, BAAJA):
+//   · doc.ct.u            the CURRENT official text (S. 5653: the Senate
+//                         substitute S.Amdt. 6883, as H.R. 2347 Engrossed
+//                         Amendment Senate, BILLS-119hr2347eas.htm).
+//   · doc.h[].u           an EARLIER version kept on the history row for the
+//                         action that produced it (S. 5653: the introduced text
+//                         BILLS-119s5653is.htm on the "Introduced" row).
+//   · card u / ledger u   each topic card and ledger row links the version its
+//                         citation was read from.
+// A bill is multi-version when it stores ct or any history text URL. For such a
+// bill the live check fetches every distinct official text URL once and checks
+// each citation and #:~:text= fragment against the version it belongs to:
+//   · a card/row on an official text URL  → that URL's version;
+//   · a ledger ref marked "substitute"   → the current official text (doc.ct);
+//   · anything else                      → the current official text, else the
+//                                          single resolved source.
+// A card whose URL points to a version that lacks the section or fragment it
+// cites is still flagged (version mismatch), and the report names the stored
+// version that does contain it.
+
+export function officialTextBase(url) {
+  const u = String(url || "").split("#")[0].trim();
+  if (/^https:\/\/www\.govinfo\.gov\/content\/pkg\/[^/]+\/html\/[^/]+\.html?$/i.test(u)) return u;
+  if (/^https:\/\/le\.utah\.gov\/~[^#?]+\/bills\/[^#?]+\.html?$/i.test(u)) return u;
+  return null;
+}
+
+function textFormat(url) {
+  return /^https:\/\/le\.utah\.gov\//i.test(url) ? "utah" : "federal";
+}
+
+export function billTextVersions(doc) {
+  const out = [];
+  const seen = new Set();
+  const add = (url, role, label) => {
+    const base = officialTextBase(url);
+    if (!base || seen.has(base)) return;
+    seen.add(base);
+    out.push({ url: base, role, label: label || "" });
+  };
+  if (doc && doc.ct && doc.ct.u) add(doc.ct.u, "current", doc.ct.l || "");
+  for (const h of (doc && doc.h) || []) {
+    if (h && h.u) add(h.u, "history", h.vl || [h.d, h.a].filter(Boolean).join(" "));
+  }
+  return out;
+}
+
+export function isMultiVersionBill(doc) {
+  return billTextVersions(doc).length > 0;
+}
+
+// Like extractTrackedSections, but every citation and fragment keeps the URL of
+// the card / ledger row it came from and the raw ref text.
+export function extractVersionedCitations(doc) {
+  const citations = [];
+  const fragments = [];
+  const versions = billTextVersions(doc);
+  const current = (doc.ct && officialTextBase(doc.ct.u)) || (versions[0] && versions[0].url) || null;
+  const known = new Set(versions.map((v) => v.url));
+
+  const versionFor = (ownerUrl, refText) => {
+    const base = officialTextBase(ownerUrl);
+    if (base && /\bsubstitute\b/i.test(String(refText || "")) && current && base !== current) return current;
+    if (base) return base;
+    return current;
+  };
+
+  for (const item of doc.m || []) {
+    const owner = String(item.u || "");
+    if (item.r) {
+      for (const c of parseCitationString(item.r)) {
+        citations.push({ ...c, topicKey: item.k, topicLabel: item.i, ownerUrl: owner, owner: "card", versionUrl: versionFor(owner, item.r) });
+      }
+    }
+    const frag = extractTextFragment(item.u);
+    if (frag) {
+      const base = officialTextBase(owner);
+      fragments.push({ fragment: frag, url: item.u, topicKey: item.k, topicLabel: item.i, ref: item.r || "", versionUrl: base || current });
+    }
+  }
+
+  if (doc.ld && Array.isArray(doc.ld.rows)) {
+    for (const row of doc.ld.rows) {
+      for (const ref of row.r || []) {
+        for (const c of parseCitationString(ref)) {
+          citations.push({ ...c, topicKey: row.k, topicLabel: row.i, ownerUrl: String(row.u || ""), owner: "ledger", refText: ref, versionUrl: versionFor(row.u, ref) });
+        }
+      }
+    }
+  }
+  // A citation URL that is an official text page but not yet a stored version
+  // (e.g. a card citing the enrolled text) is still fetched and checked as its own version.
+  for (const c of [...citations, ...fragments]) if (c.versionUrl) known.add(c.versionUrl);
+  return { citations, fragments, current, referenced: [...known] };
+}
+
+// "(FPA Sec. 229, substitute)" cites a section of the amended statute (the
+// Federal Power Act), printed inside the bill as a quoted ``SEC. 229. heading,
+// not a section of the bill itself. Such a citation is verified when that
+// quoted heading is in the version it belongs to.
+const STATUTE_SECTION_REF = /\b(?:FPA|U\.S\.C\.|C\.F\.R\.|Act)\s+(?:Secs?\.?|Section)\s+\d/i;
+
+function versionHas(official, c) {
+  if (!official) return false;
+  if (c.kind === "sec" && STATUTE_SECTION_REF.test(String(c.refText || ""))) {
+    const re = new RegExp("SEC(?:TION)?\\.\\s+" + c.id.replace(/[^A-Z0-9]/gi, "") + "\\.", "i");
+    return official.sections.some((s) => s.id === c.id) || re.test(official.plainText || "");
+  }
+  if (c.kind === "sec") return official.sections.some((s) => s.id === c.id);
+  if (c.kind === "title") return official.titles.some((t) => t.id === c.id);
+  if (c.kind === "division") return official.divisions.some((d) => d.id === c.id);
+  return false;
+}
+
+function versionHasFragment(official, fragment) {
+  if (!official) return false;
+  const plain = (official.plainText || "").replace(/\s+/g, " ").toLowerCase();
+  const needle = String(fragment || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const alt = needle === "sec. 1." ? "section 1." : null;
+  return Boolean(needle) && (plain.includes(needle) || (alt && plain.includes(alt)));
+}
+
+export function compareVersionedBill(key, doc, fetched, versionMeta = []) {
+  const ex = extractVersionedCitations(doc);
+  const meta = new Map(versionMeta.map((v) => [v.url, v]));
+  const labels = (url) => {
+    const m = meta.get(url);
+    return m ? m.role + (m.label ? ": " + m.label : "") : "linked by a card or ledger row";
+  };
+
+  // One entry per distinct citation (kind:id), checked against every version it is tied to.
+  const byCite = new Map();
+  for (const c of ex.citations) {
+    const k = c.kind + ":" + c.id;
+    if (!byCite.has(k)) byCite.set(k, { ...c, versionUrls: new Set() });
+    if (c.versionUrl) byCite.get(k).versionUrls.add(c.versionUrl);
+  }
+
+  const verifiedCitations = [];
+  const unmatchedCitations = [];
+  const perVersion = new Map();
+  const pv = (url) => {
+    if (!perVersion.has(url)) perVersion.set(url, { url, role: labels(url), citationsChecked: 0, citationsVerified: 0, fragmentsChecked: 0, fragmentsVerified: 0 });
+    return perVersion.get(url);
+  };
+  const citedSec = new Map(), citedTitle = new Map();
+
+  for (const c of byCite.values()) {
+    const urls = [...c.versionUrls];
+    let allOk = urls.length > 0;
+    const failedIn = [];
+    for (const url of urls) {
+      const off = fetched.get(url);
+      const p = pv(url);
+      p.citationsChecked++;
+      if (versionHas(off, c)) {
+        p.citationsVerified++;
+        if (c.kind === "sec") citedSec.set(url + "|" + c.id, true);
+        if (c.kind === "title") citedTitle.set(url + "|" + c.id, true);
+      } else {
+        allOk = false;
+        failedIn.push(url);
+      }
+    }
+    if (allOk) verifiedCitations.push(c);
+    else {
+      const foundIn = [...fetched.keys()].filter((u) => !failedIn.includes(u) && versionHas(fetched.get(u), c));
+      unmatchedCitations.push({ citation: c.kind + ":" + c.id, raw: c.raw, topicKey: c.topicKey, checkedAgainst: failedIn, foundInOtherVersion: foundIn });
+    }
+  }
+
+  let verifiedFragments = 0;
+  const brokenFragments = [];
+  for (const f of ex.fragments) {
+    const url = f.versionUrl;
+    const p = pv(url);
+    p.fragmentsChecked++;
+    if (versionHasFragment(fetched.get(url), f.fragment)) {
+      verifiedFragments++;
+      p.fragmentsVerified++;
+    } else {
+      const foundIn = [...fetched.keys()].filter((u) => u !== url && versionHasFragment(fetched.get(u), f.fragment));
+      brokenFragments.push({ fragment: f.fragment, topicKey: f.topicKey, url: f.url, checkedAgainst: url, foundInOtherVersion: foundIn });
+    }
+  }
+
+  const versionsReport = [...fetched.entries()].map(([url, off]) => ({
+    url,
+    role: labels(url),
+    fetched: Boolean(off),
+    structure: off ? { divisions: off.divisions.length, titles: off.titles.length, sections: off.sections.length } : null,
+    ...perVersion.get(url) || { citationsChecked: 0, citationsVerified: 0, fragmentsChecked: 0, fragmentsVerified: 0 },
+  }));
+
+  const currentUrl = ex.current || [...fetched.keys()][0] || null;
+  const currentOff = fetched.get(currentUrl) || null;
+  const citedSecIds = new Set();
+  const citedTitleIds = new Set();
+  for (const c of byCite.values()) {
+    if (c.kind === "sec") citedSecIds.add(c.id);
+    if (c.kind === "title") citedTitleIds.add(c.id);
+  }
+  if (currentOff) {
+    for (const s of currentOff.sections) if (citedSecIds.has(s.id) && s.titleId) citedTitleIds.add(s.titleId);
+  }
+  const absentTitles = currentOff ? currentOff.titles.filter((t) => !citedTitleIds.has(t.id)) : [];
+  const coveredTitles = currentOff ? currentOff.titles.filter((t) => citedTitleIds.has(t.id)) : [];
+  const absentSections = currentOff ? currentOff.sections.filter((s) => !citedSecIds.has(s.id)) : [];
+  const coveredSections = currentOff ? currentOff.sections.filter((s) => citedSecIds.has(s.id)) : [];
+
+  const issues = [];
+  if (unmatchedCitations.length) issues.push("unmatched_citations:" + unmatchedCitations.length);
+  if (brokenFragments.length) issues.push("broken_text_fragments:" + brokenFragments.length);
+  for (const [url, off] of fetched) if (!off) issues.push("fetch_failed:" + url);
+
+  return {
+    key,
+    title: doc.t,
+    multiVersion: true,
+    sourceUrl: currentUrl,
+    currentTextUrl: currentUrl,
+    versions: versionsReport,
+    officialCounts: currentOff ? { divisions: currentOff.divisions.length, titles: currentOff.titles.length, sections: currentOff.sections.length } : { divisions: 0, titles: 0, sections: 0 },
+    trackedCounts: { topicCards: (doc.m || []).length, citations: byCite.size, fragments: ex.fragments.length },
+    verifiedCitations: verifiedCitations.map((c) => c.kind + ":" + c.id),
+    unmatchedCitations,
+    verifiedFragments,
+    brokenFragments,
+    coveredTitles: coveredTitles.map((t) => t.label + (t.title ? ": " + t.title : "")),
+    absentTitles: absentTitles.map((t) => t.label + (t.title ? ": " + t.title : "")),
+    coveredSections: coveredSections.map((s) => s.label),
+    absentSectionsCount: absentSections.length,
+    citationsValid: unmatchedCitations.length === 0 && brokenFragments.length === 0 && byCite.size > 0 && [...fetched.values()].every(Boolean),
+    issues,
+  };
+}
+
+async function fetchOfficial(url, fetchFn) {
+  try {
+    const resp = await fetchFn(url, { headers: { "User-Agent": "PolitiDex-BillSectionVerifier/1.0" } });
+    if (!resp.ok) return null;
+    const html = await resp.text();
+    return parseOfficialBillSections(html, { format: textFormat(url) });
+  } catch {
+    return null;
+  }
+}
+
 export async function verifyBillLive(key, doc, fetchFn = globalThis.fetch) {
+  if (!doc) {
+    return { key, title: "", sourceUrl: null, error: "Bill not found in db/bill-docs.json", citationsValid: false, issues: ["bill_not_found"] };
+  }
+  if (isMultiVersionBill(doc)) {
+    const meta = billTextVersions(doc);
+    const ex = extractVersionedCitations(doc);
+    const urls = [...new Set([...meta.map((v) => v.url), ...ex.referenced])];
+    const fetched = new Map();
+    for (const url of urls) fetched.set(url, await fetchOfficial(url, fetchFn));
+    return compareVersionedBill(key, doc, fetched, meta);
+  }
   const resolved = await resolveOfficialTextUrl(key, doc, fetchFn);
   if (!resolved) {
     return {
@@ -512,6 +773,17 @@ export const BLOCKING_FLAG_KINDS = new Set([
   "missing_section_anchor",
   "official_panel_mismatch",
 ]);
+
+// Executive nominations (e.g. "119|Blanche — AG", "119|PN11-7") are Senate
+// confirmations, not bills: they have no statutory sections (Sec. 101), so a
+// missing section citation is not a gap for them. Other checks still apply.
+export function isNominationDoc(key, doc = {}) {
+  const num = String((doc && doc.n) || String(key || "").split("|").slice(1).join("|")).trim();
+  if (/^PN\s*\d+/i.test(num)) return true;
+  if (/\s[\u2014\u2013-]\s/.test(num) && !/^(?:H\.|S\.)/i.test(num)) return true;
+  if (/^Nomination of\b/i.test(String((doc && doc.t) || ""))) return true;
+  return false;
+}
 
 export function auditBillDoc(key, doc, ctx = {}) {
   const flags = [];
@@ -616,7 +888,7 @@ export function auditBillDoc(key, doc, ctx = {}) {
         topics: nonTextTopics,
       });
     }
-    if (absentCitationTopics.length > 0) {
+    if (absentCitationTopics.length > 0 && !isNominationDoc(key, doc)) {
       flags.push({
         kind: "missing_section_citation",
         count: absentCitationTopics.length,
@@ -720,30 +992,93 @@ export function auditAllBills(root = ROOT, billKeys = null) {
   };
 }
 
-export function getChangedBillKeys(root = ROOT, baseRef = "origin/main") {
-  const currentDocs = JSON.parse(fs.readFileSync(path.join(root, "db", "bill-docs.json"), "utf8")).docs || {};
-  let baseDocs = {};
+function gitShowJson(root, ref, file) {
   try {
-    const raw = execFileSync("git", ["show", baseRef + ":db/bill-docs.json"], {
+    const raw = execFileSync("git", ["show", ref + ":" + file], {
       cwd: root,
       encoding: "utf8",
       maxBuffer: 64 * 1024 * 1024,
       stdio: ["ignore", "pipe", "pipe"],
     });
-    baseDocs = JSON.parse(raw).docs || {};
+    return JSON.parse(raw);
   } catch {
-    return Object.keys(currentDocs);
+    return null;
   }
+}
 
-  const changed = [];
-  for (const [k, doc] of Object.entries(currentDocs)) {
+// Every bill added or modified vs baseRef, tagged { key, status: "added" | "modified" }.
+// A bill counts as modified when its db/bill-docs.json entry changed, or when its
+// db/bill-record.json or bill-official.json entry changed (record, status, history).
+export function getChangedBills(root = ROOT, baseRef = "origin/main") {
+  const cur = loadRepoBillData(root);
+  const baseDocsFile = gitShowJson(root, baseRef, "db/bill-docs.json");
+  if (!baseDocsFile) return Object.keys(cur.docs).map((key) => ({ key, status: "added" }));
+  const baseDocs = baseDocsFile.docs || {};
+  const baseRec = (gitShowJson(root, baseRef, "db/bill-record.json") || {}).records || {};
+  const baseOff = (gitShowJson(root, baseRef, "bill-official.json") || {}).docs || {};
+  const out = [];
+  for (const [k, doc] of Object.entries(cur.docs)) {
     if (!Object.prototype.hasOwnProperty.call(baseDocs, k)) {
-      changed.push(k);
-    } else if (JSON.stringify(baseDocs[k]) !== JSON.stringify(doc)) {
-      changed.push(k);
+      out.push({ key: k, status: "added" });
+      continue;
     }
+    const diff =
+      JSON.stringify(baseDocs[k]) !== JSON.stringify(doc) ||
+      JSON.stringify(baseRec[k] ?? null) !== JSON.stringify(cur.records[k] ?? null) ||
+      JSON.stringify(baseOff[k] ?? null) !== JSON.stringify(cur.officialDocs[k] ?? null);
+    if (diff) out.push({ key: k, status: "modified" });
   }
-  return changed;
+  return out;
+}
+
+export function getChangedBillKeys(root = ROOT, baseRef = "origin/main") {
+  return getChangedBills(root, baseRef).map((c) => c.key);
+}
+
+function loadBaseAuditContext(root, baseRef) {
+  const baseDocsFile = gitShowJson(root, baseRef, "db/bill-docs.json");
+  if (!baseDocsFile) return null;
+  return {
+    docs: baseDocsFile.docs || {},
+    records: (gitShowJson(root, baseRef, "db/bill-record.json") || {}).records || {},
+    officialDocs: (gitShowJson(root, baseRef, "bill-official.json") || {}).docs || {},
+  };
+}
+
+// ── No-regression ratchet for --changed ─────────────────────────────────────
+// A cleanup PR that fixes some baseline gaps on a pre-existing bill (adds its
+// record, status or history) must not fail because that bill still carries
+// OTHER gaps it already had on the base branch. So for --changed:
+//   · ADDED bill     → fails if it has 1+ gate flags.
+//   · MODIFIED bill  → fails only if it introduces a NEW gate flag kind, or
+//                      WORSENS one (more affected topic cards than on base).
+//                      Gate flags it already had on base, no worse, are
+//                      reported as baseline warnings, not failures.
+function gateCount(flag) {
+  return typeof flag.count === "number" ? flag.count : 1;
+}
+
+export function ratchetChangedBills(root, baseRef, changed) {
+  const cur = loadRepoBillData(root);
+  const base = loadBaseAuditContext(root, baseRef);
+  const rows = [];
+  for (const { key, status } of changed) {
+    const now = auditBillDoc(key, cur.docs[key], { records: cur.records, officialDocs: cur.officialDocs });
+    const was = status === "modified" && base && base.docs[key]
+      ? auditBillDoc(key, base.docs[key], { records: base.records, officialDocs: base.officialDocs })
+      : null;
+    const baseMap = new Map((was ? was.blockingFlags : []).map((f) => [f.kind, gateCount(f)]));
+    const regressions = [];
+    const baseline = [];
+    for (const f of now.blockingFlags) {
+      const before = baseMap.has(f.kind) ? baseMap.get(f.kind) : 0;
+      if (status === "modified" && was && before > 0 && gateCount(f) <= before) baseline.push({ ...f, before });
+      else regressions.push({ ...f, before });
+    }
+    const fixed = was ? was.blockingFlags.filter((f) => !now.blockingFlags.some((g) => g.kind === f.kind)).map((f) => f.kind) : [];
+    rows.push({ key, status, result: now, regressions, baseline, fixed, ratchetPass: regressions.length === 0 });
+  }
+  return rows;
 }
 
 // ── CLI ──────────────────────────────────────────────────────────────────────
@@ -822,15 +1157,47 @@ async function main() {
         }
         console.log("    Sections directly cited: " + r.coveredSections.length + "/" + r.officialCounts.sections + " | Uncovered sections: " + r.absentSectionsCount);
         if (r.unmatchedCitations.length > 0) {
-          console.log("    UNMATCHED CITATIONS: " + r.unmatchedCitations.map((u) => u.raw + " (" + u.topicKey + ")").join(", "));
+          console.log("    UNMATCHED CITATIONS: " + r.unmatchedCitations.map((u) => u.raw + " (" + u.topicKey + ")" + (u.checkedAgainst ? " checked against " + u.checkedAgainst.join(", ") : "") + (u.foundInOtherVersion && u.foundInOtherVersion.length ? "; found in " + u.foundInOtherVersion.join(", ") : "")).join(", "));
         }
         if (r.brokenFragments.length > 0) {
-          console.log("    BROKEN FRAGMENTS: " + r.brokenFragments.map((b) => b.fragment + " (" + b.topicKey + ")").join(", "));
+          console.log("    BROKEN FRAGMENTS: " + r.brokenFragments.map((b) => b.fragment + " (" + b.topicKey + ")" + (b.checkedAgainst ? " checked against " + b.checkedAgainst : "") + (b.foundInOtherVersion && b.foundInOtherVersion.length ? "; found in " + b.foundInOtherVersion.join(", ") : "")).join(", "));
+        }
+        if (r.multiVersion && Array.isArray(r.versions)) {
+          console.log("    Versions checked (" + r.versions.length + "), each citation/fragment against the version it belongs to:");
+          for (const v of r.versions) {
+            console.log("      - [" + v.role + "] " + v.url + (v.fetched ? "" : " (FETCH FAILED)"));
+            if (v.structure) console.log("          structure: " + v.structure.divisions + " division(s), " + v.structure.titles + " title(s), " + v.structure.sections + " section(s) | citations " + v.citationsVerified + "/" + v.citationsChecked + " | fragments " + v.fragmentsVerified + "/" + v.fragmentsChecked);
+          }
         }
       }
     }
     if (opts.strict && validCount < liveReports.length) process.exit(1);
     process.exit(0);
+  }
+
+  if (opts.changed && !opts.live) {
+    const changed = getChangedBills(ROOT, opts.changed);
+    const rows = ratchetChangedBills(ROOT, opts.changed, changed);
+    const failed = rows.filter((r) => !r.ratchetPass);
+    if (opts.json) {
+      console.log(JSON.stringify({ mode: "changed", baseRef: opts.changed, changedBills: rows.length, failed: failed.length, passed: failed.length === 0, rows: rows.map((r) => ({ key: r.key, status: r.status, ratchetPass: r.ratchetPass, regressions: r.regressions, baseline: r.baseline, fixed: r.fixed, flags: r.result.flags })) }, null, 2));
+    } else {
+      console.log("PolitiDex Bill-Section Verifier — PR gate vs " + opts.changed + " (" + rows.length + " bill(s) added or modified; no-regression ratchet)");
+      console.log("  Added: " + rows.filter((r) => r.status === "added").length + " | Modified: " + rows.filter((r) => r.status === "modified").length);
+      console.log("  Gate failures (new bills with gate flags, or modified bills with new/worsened gate flags): " + failed.length);
+      console.log("  Modified bills still carrying baseline gate flags from " + opts.changed + " (warnings only): " + rows.filter((r) => r.baseline.length > 0).length);
+      console.log("\n  Per-bill details:");
+      for (const r of rows) {
+        const icon = r.ratchetPass ? "✓" : "✗";
+        console.log("    " + icon + " " + r.key + " [" + r.status + "] (" + r.result.citedCount + "/" + r.result.topicCount + " cited, " + r.result.anchoredCount + " anchored, " + r.result.effectLineCount + "/" + r.result.topicCount + " effect lines)");
+        for (const f of r.regressions) console.log("        - [FAIL " + f.kind + "] " + f.detail + (r.status === "modified" && f.before ? " (was " + f.before + " on " + opts.changed + ")" : ""));
+        for (const f of r.baseline) console.log("        - [baseline warning " + f.kind + "] " + f.detail + " (already on " + opts.changed + ", not worsened)");
+        if (r.fixed.length) console.log("        - [fixed] " + r.fixed.join(", "));
+        for (const f of r.result.flags) if (!BLOCKING_FLAG_KINDS.has(f.kind)) console.log("        - [info " + f.kind + "] " + f.detail);
+      }
+      console.log(failed.length ? "\n✗ PR gate failed: " + failed.map((r) => r.key).join(", ") : "\n✓ PR gate passed: no new or worsened gate flags.");
+    }
+    process.exit(failed.length ? 1 : 0);
   }
 
   const report = auditAllBills(ROOT, targetKeys);
@@ -839,9 +1206,7 @@ async function main() {
   if (opts.json) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    const scopeLabel = opts.changed
-      ? "PR changed bills vs " + opts.changed + " (" + summary.totalBills + " bill(s))"
-      : targetKeys
+    const scopeLabel = targetKeys
         ? "Selected bills (" + summary.totalBills + " bill(s))"
         : "Full repo audit (" + summary.totalBills + " bills: " + summary.federal + " federal, " + summary.utah + " Utah)";
     console.log("PolitiDex Bill-Section Verifier — " + scopeLabel);
@@ -856,7 +1221,7 @@ async function main() {
       console.log("    " + tag + " " + kind.padEnd(26) + " " + count);
     }
 
-    if (opts.verbose || opts.changed || targetKeys) {
+    if (opts.verbose || targetKeys) {
       console.log("\n  Per-bill details:");
       for (const r of results) {
         const icon = r.strictPass ? "✓" : "✗";

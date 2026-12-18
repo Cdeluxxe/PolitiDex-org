@@ -23,8 +23,8 @@
     "UT"
   ],
   "summary": {
-    "total": 1098,
-    "house": 130,
+    "total": 1067,
+    "house": 99,
     "state_legislators": 968,
     "priority_state_legislators": 668,
     "remaining_state_legislators": 300,
@@ -65,65 +65,34 @@
     "tim_moore",
     "chris_pappas",
     "analilia_mejia",
-    "bonnie_watson_coleman",
     "chris_smith",
     "herbert_conaway",
     "jefferson_van_drew",
     "lamonica_mciver",
     "nellie_pou",
     "thomas_kean",
-    "adriano_espaillat",
-    "claudia_tenney",
     "george_latimer",
-    "john_mannion",
     "joseph_morelle",
-    "josh_riley",
-    "nicholas_langworthy",
-    "nicolas_lalota",
     "nicole_malliotakis",
     "nydia_velazquez",
     "patrick_ryan",
     "timothy_kennedy",
-    "david_joyce",
     "david_taylor",
-    "emilia_sykes",
     "joyce_beatty",
     "marcy_kaptur",
     "max_miller",
-    "michael_rulli",
     "michael_turner",
-    "mike_carey",
     "robert_latta",
     "shontel_brown",
     "troy_balderson",
     "warren_davidson",
     "mark_tedford",
-    "andrea_salinas",
-    "cliff_bentz",
-    "janelle_bynum",
     "maxine_dexter",
     "suzanne_bonamici",
     "valerie_hoyle",
-    "chris_deluzio",
-    "chrissy_houlahan",
-    "daniel_meuser",
-    "dwight_evans",
-    "guy_reschenthaler",
-    "john_joyce",
-    "lloyd_smucker",
     "madeleine_dean",
-    "mike_kelly",
-    "gabe_amo",
-    "seth_magaziner",
-    "joe_wilson",
-    "ralph_norman",
-    "russell_fry",
-    "sheri_biggs",
-    "william_timmons",
-    "dusty_johnson",
     "andrew_ogles",
     "david_kustoff",
-    "diana_harshbarger",
     "john_rose",
     "matt_van_epps",
     "scott_desjarlais",
@@ -1276,12 +1245,6 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "bonnie_watson_coleman",
-      "name": "Bonnie Watson Coleman",
-      "state": "NJ",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "chris_smith",
       "name": "Christopher H. Smith",
       "state": "NJ",
@@ -1318,50 +1281,14 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "adriano_espaillat",
-      "name": "Adriano Espaillat",
-      "state": "NY",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "claudia_tenney",
-      "name": "Claudia Tenney",
-      "state": "NY",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "george_latimer",
       "name": "George Latimer",
       "state": "NY",
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "john_mannion",
-      "name": "John W. Mannion",
-      "state": "NY",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "joseph_morelle",
       "name": "Joseph D. Morelle",
-      "state": "NY",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "josh_riley",
-      "name": "Josh Riley",
-      "state": "NY",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "nicholas_langworthy",
-      "name": "Nicholas A. Langworthy",
-      "state": "NY",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "nicolas_lalota",
-      "name": "Nick LaLota",
       "state": "NY",
       "office": "U.S. Representative"
     },
@@ -1390,20 +1317,8 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "david_joyce",
-      "name": "David P. Joyce",
-      "state": "OH",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "david_taylor",
       "name": "David J. Taylor",
-      "state": "OH",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "emilia_sykes",
-      "name": "Emilia Strong Sykes",
       "state": "OH",
       "office": "U.S. Representative"
     },
@@ -1426,20 +1341,8 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "michael_rulli",
-      "name": "Michael A. Rulli",
-      "state": "OH",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "michael_turner",
       "name": "Michael R. Turner",
-      "state": "OH",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "mike_carey",
-      "name": "Mike Carey",
       "state": "OH",
       "office": "U.S. Representative"
     },
@@ -1474,24 +1377,6 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "andrea_salinas",
-      "name": "Andrea Salinas",
-      "state": "OR",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "cliff_bentz",
-      "name": "Cliff Bentz",
-      "state": "OR",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "janelle_bynum",
-      "name": "Janelle S. Bynum",
-      "state": "OR",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "maxine_dexter",
       "name": "Maxine Dexter",
       "state": "OR",
@@ -1510,105 +1395,9 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "chris_deluzio",
-      "name": "Christopher R. Deluzio",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "chrissy_houlahan",
-      "name": "Chrissy Houlahan",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "daniel_meuser",
-      "name": "Daniel Meuser",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "dwight_evans",
-      "name": "Dwight Evans",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "guy_reschenthaler",
-      "name": "Guy Reschenthaler",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "john_joyce",
-      "name": "John Joyce",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "lloyd_smucker",
-      "name": "Lloyd Smucker",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "madeleine_dean",
       "name": "Madeleine Dean",
       "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "mike_kelly",
-      "name": "Mike Kelly",
-      "state": "PA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "gabe_amo",
-      "name": "Gabe Amo",
-      "state": "RI",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "seth_magaziner",
-      "name": "Seth Magaziner",
-      "state": "RI",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "joe_wilson",
-      "name": "Joe Wilson",
-      "state": "SC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "ralph_norman",
-      "name": "Ralph Norman",
-      "state": "SC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "russell_fry",
-      "name": "Russell Fry",
-      "state": "SC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "sheri_biggs",
-      "name": "Sheri Biggs",
-      "state": "SC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "william_timmons",
-      "name": "William R. Timmons IV",
-      "state": "SC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "dusty_johnson",
-      "name": "Dusty Johnson",
-      "state": "SD",
       "office": "U.S. Representative"
     },
     {
@@ -1620,12 +1409,6 @@
     {
       "politician_id": "david_kustoff",
       "name": "David Kustoff",
-      "state": "TN",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "diana_harshbarger",
-      "name": "Diana Harshbarger",
       "state": "TN",
       "office": "U.S. Representative"
     },
