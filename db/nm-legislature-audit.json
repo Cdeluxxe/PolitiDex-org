@@ -1,0 +1,509 @@
+{
+  "jurisdiction": "NM",
+  "legislature": "New Mexico Legislature (Bicameral: 70 House seats [69 sitting, 1 vacant HD 64] + 42 Senate = 111 sitting; 57th Legislature, 2nd Regular Session 2026)",
+  "source": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/",
+  "auditedAt": "2026-12-18",
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "houseSampleSize": 15,
+    "senateSampleSize": 15,
+    "finalPassageOnly": true,
+    "tallyExactMatches": "30/30",
+    "rosterMatchRatePct": 97.32,
+    "rosterThresholdPct": 90,
+    "passed": true
+  },
+  "summary": {
+    "totalVoterRows": 1680,
+    "matchedVoterRows": 1635,
+    "departedVoterRows": 45,
+    "unrecognizedRows": 0,
+    "departedNote": {
+      "Ferrary": "Joanne J. Ferrary (House District 37, resigned after 2026 Regular Session; succeeded by Lori Martinez)",
+      "Herrera": "Susan K. Herrera (House District 41, resigned after 2026 Regular Session; succeeded by Yolanda Jaramillo)",
+      "Reeb": "Andrea Reeb (House District 64, resigned after 2026 Regular Session; seat currently vacant)"
+    }
+  },
+  "sample": [
+    {
+      "bill": "HB 2",
+      "chamber": "House",
+      "date": "2026-02-04",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0002HVOTE.PDF",
+      "tally": [
+        55,
+        15,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4",
+      "chamber": "House",
+      "date": "2026-02-12",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0004HVOTE.PDF",
+      "tally": [
+        48,
+        19,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 8",
+      "chamber": "House",
+      "date": "2026-02-06",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0008HVOTE.PDF",
+      "tally": [
+        45,
+        23,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 9",
+      "chamber": "House",
+      "date": "2026-01-30",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0009HVOTE.PDF",
+      "tally": [
+        40,
+        29,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 49",
+      "chamber": "House",
+      "date": "2026-02-10",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0049HVOTE.PDF",
+      "tally": [
+        54,
+        9,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 61",
+      "chamber": "House",
+      "date": "2026-02-09",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0061HVOTE.PDF",
+      "tally": [
+        55,
+        11,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 103",
+      "chamber": "House",
+      "date": "2026-02-11",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0103HVOTE.PDF",
+      "tally": [
+        54,
+        10,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 120",
+      "chamber": "House",
+      "date": "2026-02-11",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0120HVOTE.PDF",
+      "tally": [
+        40,
+        23,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 124",
+      "chamber": "House",
+      "date": "2026-02-10",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0124HVOTE.PDF",
+      "tally": [
+        40,
+        21,
+        9
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 153",
+      "chamber": "House",
+      "date": "2026-02-15",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0153HVOTE.PDF",
+      "tally": [
+        48,
+        15,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 156",
+      "chamber": "House",
+      "date": "2026-02-09",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0156HVOTE.PDF",
+      "tally": [
+        51,
+        14,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 164",
+      "chamber": "House",
+      "date": "2026-02-14",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0164HVOTE.PDF",
+      "tally": [
+        32,
+        32,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 200",
+      "chamber": "House",
+      "date": "2026-02-12",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0200HVOTE.PDF",
+      "tally": [
+        52,
+        15,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 213",
+      "chamber": "House",
+      "date": "2026-02-14",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0213HVOTE.PDF",
+      "tally": [
+        56,
+        10,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 270",
+      "chamber": "House",
+      "date": "2026-02-14",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0270HVOTE.PDF",
+      "tally": [
+        41,
+        25,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 67,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2",
+      "chamber": "Senate",
+      "date": "2026-02-16",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0002SVOTE.PDF",
+      "tally": [
+        23,
+        16,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4",
+      "chamber": "Senate",
+      "date": "2026-02-18",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0004SVOTE.PDF",
+      "tally": [
+        24,
+        12,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 7",
+      "chamber": "Senate",
+      "date": "2026-02-18",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0007SVOTE.PDF",
+      "tally": [
+        29,
+        8,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 9",
+      "chamber": "Senate",
+      "date": "2026-02-03",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0009SVOTE.PDF",
+      "tally": [
+        24,
+        15,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 103",
+      "chamber": "Senate",
+      "date": "2026-02-17",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0103SVOTE.PDF",
+      "tally": [
+        16,
+        26,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 124",
+      "chamber": "Senate",
+      "date": "2026-02-18",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0124SVOTE.PDF",
+      "tally": [
+        22,
+        12,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 153",
+      "chamber": "Senate",
+      "date": "2026-02-18",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0153SVOTE.PDF",
+      "tally": [
+        30,
+        6,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 154",
+      "chamber": "Senate",
+      "date": "2026-02-17",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0154SVOTE.PDF",
+      "tally": [
+        36,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 184",
+      "chamber": "Senate",
+      "date": "2026-02-18",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0184SVOTE.PDF",
+      "tally": [
+        25,
+        11,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 200",
+      "chamber": "Senate",
+      "date": "2026-02-19",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0200SVOTE.PDF",
+      "tally": [
+        22,
+        13,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 253",
+      "chamber": "Senate",
+      "date": "2026-02-18",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0253SVOTE.PDF",
+      "tally": [
+        26,
+        15,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 270",
+      "chamber": "Senate",
+      "date": "2026-02-18",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HB0270SVOTE.PDF",
+      "tally": [
+        25,
+        13,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HJR 1",
+      "chamber": "Senate",
+      "date": "2026-02-17",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HJR01SVOTE.PDF",
+      "tally": [
+        34,
+        7,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HJR 5",
+      "chamber": "Senate",
+      "date": "2026-02-17",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/HJR05SVOTE.PDF",
+      "tally": [
+        23,
+        19,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2",
+      "chamber": "Senate",
+      "date": "2026-01-23",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.nmlegis.gov/Sessions/26%20Regular/votes/SB0002SVOTE.PDF",
+      "tally": [
+        31,
+        9,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 42,
+      "departed": 0,
+      "unrecognized": 0
+    }
+  ]
+}
