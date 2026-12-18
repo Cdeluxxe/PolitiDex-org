@@ -246,6 +246,8 @@ const ACTIVE = [
   // Post-reset bill mappings (Dec 2026, migration 20270101001043): air quality mappings, H.J.Res. 89 title fix, House roll 199.
   "gen-post-reset-bills-mappings-migration.mjs",
   // The skeleton every future wave starts from, whatever the jurisdiction.
+  // December 2026 audit pile (migration 20270101001046), modeled on dec-2026-bills-batch1.
+  "gen-dec-audit-pile-migration.mjs",
   "vr-mapping-draft.mjs",
 ];
 

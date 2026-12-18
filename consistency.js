@@ -21773,6 +21773,51 @@
       "Nullifies tax legislation enacted by the District of Columbia Council; passed the Senate 49-47.",
     'H.J.Res. 142|119|no_tax_on_tips':
       "Reinstates D.C. tax conformity to federal provisions including tipped-wage tax relief and the standard deduction; passed the Senate 49-47.",
+    // December 2026 audit pile: scripts/dec-audit-pile.json, migration 20270101001046.
+    'H.R. 4931|119|lands_balance':
+      "Would let the National Park Service extend long-term park leases without competitive bidding; failed House suspension vote 216-208.",
+    'H.R. 4931|119|lands_preserve':
+      "Would waive competitive bidding when extending long-term private leases inside national parks; failed House suspension vote 216-208.",
+    'H.J.Res. 152|119|election_integrity':
+      "Would amend the Constitution so only U.S. citizens may vote in federal elections; failed House suspension vote 250-173.",
+    'H.J.Res. 152|119|proof_of_citizenship':
+      "Would write a citizens-only voting requirement for federal elections into the Constitution; failed House suspension vote 250-173.",
+    'H.R. 11236|119|stock_trading_ban':
+      "Would ban members of Congress, federal judges, the President and senior officials from buying stocks; failed House suspension vote 242-177.",
+    'H.R. 11236|119|gov_transparency':
+      "Would tighten federal conflict-of-interest rules on stock and crypto purchases across all three branches; failed House suspension vote 242-177.",
+    'H.R. 11244|119|strong_defense':
+      "Would authorize FY2027 defense programs, military construction and force levels; failed House suspension vote 205-216.",
+    'H.R. 5267|119|econ_smallbiz':
+      "Limits joint-employer liability between franchise brands and local franchise owners under federal labor law; passed the House 231-187.",
+    'H.R. 5267|119|econ_workers':
+      "Narrows when franchise workers can hold parent brands jointly liable for wage and overtime claims; passed the House 231-187.",
+    'H.R. 5267|119|union_rights':
+      "Narrows NLRA joint-employer rules so franchise unions cannot bring parent brands to the table without direct control; passed the House 231-187.",
+    'H.R. 3495|119|econ_smallbiz':
+      "Preserves independent-contractor status under federal wage law for real estate agents and direct sellers; passed the House 237-180.",
+    'H.R. 3495|119|econ_workers':
+      "Excludes real estate agents and direct sellers from federal minimum-wage and overtime rules; passed the House 237-180.",
+    'H.R. 3495|119|gig_worker_rights':
+      "Keeps direct sellers and real estate agents outside FLSA employee classification; passed the House 237-180.",
+    'S. 4395|119|financial_regulation':
+      "Reauthorizes the federal Terrorism Risk Insurance Program backstop for insurers through 2034; cleared Congress 379-23.",
+    'S. 3897|119|back_police':
+      "Speeds up claims and expands assistance for federal death, disability and education benefits for fallen and injured officers; cleared Congress 392-8.",
+    'H.R. 11424|119|infrastructure':
+      "Authorizes Army Corps port, levee, flood-control and water infrastructure projects nationwide; passed the House 416-4.",
+    'H.R. 11424|119|water_storage':
+      "Authorizes Army Corps dam, water-supply and storage infrastructure projects and studies; passed the House 416-4.",
+    'H.R. 11424|119|water':
+      "Authorizes Army Corps watershed restoration and EPA water programs; passed the House 416-4.",
+    'H.R. 7273|119|tech_innovation':
+      "Reauthorizes NASA space exploration, aeronautics and commercial space technology programs through FY2027; passed the House 413-10.",
+    'H.R. 1144|119|tough_on_crime':
+      "Reauthorizes federal anti-human-trafficking enforcement and victim-protection programs through FY2030; passed the House 376-44.",
+    'S. 162|119|family_support':
+      "Requires states to use data-driven plans to recruit foster and adoptive families and boost kinship placements; cleared Congress 382-42.",
+    'S. 6019|119|tough_on_crime':
+      "Makes threats directed at a minor a federal crime; cleared Congress 423-0.",
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is

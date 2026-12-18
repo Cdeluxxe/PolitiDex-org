@@ -12688,6 +12688,242 @@
           "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres142.xml"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4931",
+      "issues": [
+        {
+          "issueKey": "lands_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows the National Park Service to renew long-term leases for compliant existing operators inside National Park System units without rebidding, supporting continued multiple-use commercial stewardship on public lands. Failed House concurrence under suspension 216-208 (Roll no. 373) on Dec 16, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr4931.xml"
+        },
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Waives competitive bidding requirements to extend long-term private commercial leases on National Park System property, which conservation advocates oppose as weakening public-land oversight. Failed House concurrence under suspension 216-208 (Roll no. 373) on Dec 16, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr4931.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "joint_resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 152",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Proposes a U.S. Constitutional amendment establishing that only U.S. citizens are eligible to vote in any federal primary or general election. Failed House suspension vote 250-173 (Roll no. 372, 2/3 required) on Dec 16, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres152.xml"
+        },
+        {
+          "issueKey": "proof_of_citizenship",
+          "supportMeaning": "yea_supports",
+          "rationale": "Codifies a federal constitutional citizenship eligibility rule for voting in elections for President, Vice President, electors, Senators, and Representatives. Failed House suspension vote 250-173 (Roll no. 372, 2/3 required) on Dec 16, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres152.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11236",
+      "issues": [
+        {
+          "issueKey": "stock_trading_ban",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars Members of Congress, federal judges, the President, Vice President, senior officials, and their spouses and dependent children from buying individual stocks and covered investments. Failed House suspension vote 242-177, 1 Present (Roll no. 345, 2/3 required) on Dec 9, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11236.xml"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens federal conflict-of-interest and financial ethics restrictions across all three branches of government by prohibiting purchases of covered investments. Failed House suspension vote 242-177, 1 Present (Roll no. 345) on Dec 9, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11236.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11244",
+      "issues": [
+        {
+          "issueKey": "strong_defense",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes FY2027 Department of Defense military activities, military construction, Department of Energy defense programs, and armed forces end-strengths. Failed House suspension vote 205-216 (Roll no. 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11244.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5267",
+      "issues": [
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Narrows federal joint-employer liability under the NLRA and FLSA so franchise brands and independent franchisee owners face clearer, lighter compliance standards unless direct and immediate control is exercised. Passed the House 231-187 (Roll no. 337) on Dec 2, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5267.xml"
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts when workers at franchised businesses can hold parent franchisors jointly liable for Fair Labor Standards Act wage and overtime violations. Passed the House 231-187 (Roll no. 337) on Dec 2, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5267.xml"
+        },
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Narrows the National Labor Relations Act joint-employer standard for franchisors, limiting union bargaining claims against parent franchise corporations unless they exercise direct and immediate control. Passed the House 231-187 (Roll no. 337) on Dec 2, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5267.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3495",
+      "issues": [
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Harmonizes Fair Labor Standards Act worker classification with the Internal Revenue Code to preserve independent-contractor status for self-employed real estate agents and direct sellers. Passed the House 237-180 (Roll no. 339) on Dec 3, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3495.xml"
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Excludes real estate agents and direct sellers of consumer products from the FLSA definition of employee, removing federal minimum-wage and overtime coverage. Passed the House 237-180 (Roll no. 339) on Dec 3, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3495.xml"
+        },
+        {
+          "issueKey": "gig_worker_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Statutorily classifies direct sellers and real estate agents outside FLSA employee protections rather than extending employee benefits to independent workers. Passed the House 237-180 (Roll no. 339) on Dec 3, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3495.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4395",
+      "issues": [
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reauthorizes the Terrorism Risk Insurance Program through 2034, continuing the federal insurance backstop that stabilizes commercial property and casualty markets against terrorism losses. Passed the House 379-23 (Roll no. 341) on Dec 8, 2026, clearing Congress.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4395.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3897",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets claims-processing timelines and expands assistance and outreach for death, disability, and education benefits under the Public Safety Officers' Benefits program for fallen and injured law enforcement and first responders. Passed the House 392-8 (Roll no. 340) on Dec 8, 2026, clearing Congress.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3897.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11424",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes U.S. Army Corps of Engineers navigation, port, levee, flood-control, and water-resource infrastructure projects across the country. Passed the House 416-4 (Roll no. 368) on Dec 16, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11424.xml"
+        },
+        {
+          "issueKey": "water_storage",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes and modifies Army Corps of Engineers dam, reservoir, and water-supply infrastructure studies and projects. Passed the House 416-4 (Roll no. 368) on Dec 16, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11424.xml"
+        },
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes Army Corps of Engineers river, watershed, and aquatic ecosystem restoration projects alongside EPA water programs. Passed the House 416-4 (Roll no. 368) on Dec 16, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11424.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7273",
+      "issues": [
+        {
+          "issueKey": "tech_innovation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reauthorizes NASA space exploration, aeronautics research, and commercial spaceflight technology programs through FY2027. Passed the House 413-10 (Roll no. 377) on Dec 16, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7273.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1144",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reauthorizes federal anti-human-trafficking enforcement, prosecution support, prevention, and victim-protection programs through FY2030. Passed the House 376-44 (Roll no. 369) on Dec 16, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1144.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 162",
+      "issues": [
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires state child welfare agencies to implement data-driven family partnership plans to strengthen kinship care, foster placement stability, and adoptive family recruitment for children in foster care. Passed the House 382-42 (Roll no. 334) on Dec 2, 2026, clearing Congress.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s162.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 6019",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a federal criminal prohibition against making threats to a minor. Passed the Senate by unanimous consent and the House 423-0 (Roll no. 375) on Dec 16, 2026, clearing Congress.",
+          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6019.xml"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {
