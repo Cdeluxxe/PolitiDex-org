@@ -42,7 +42,7 @@ const eq = (a, b, m) => ok(a === b, `${m} — expected ${JSON.stringify(b)}, got
 const section = (t) => console.log(`\n   ── ${t}`);
 const flush = async (n = 12) => { for (let i = 0; i < n; i++) await new Promise((r) => setImmediate(r)); };
 
-const LINE = "Membership lifts the daily cap for verified residents.";
+const LINE = "Everything here is free. Membership removes the daily limits. See what it includes →";
 const HREF = "/me#membership";
 const LINK = `<a href="${HREF}">${LINE}</a>`;
 const EQUITY = /\bequity\b|\bstocks?\b|\bshares?\b|\bshareholders?\b|\bearn(?:s|ed|ing|ings)?\b|\binvest/i;
@@ -59,7 +59,7 @@ section("1 · /voice names membership, the homepage card is gone, and /me answer
   ok(!/<div class="pdxhv-card">/.test(idx), "the deleted homepage District Voice card is back");
   eq(idx.split(LINE).length - 1, 0, "the homepage carries the membership line with no card to hang it on");
 
-  const voice = live(R("voice.html"));
+  const voice = live(R("voice.html")).replace(/&rarr;/g, "→");
   const sub = voice.indexOf('class="pdxvr-sub"'), vline = voice.indexOf(LINK), standing = voice.indexOf('id="pdx-voice-standing"');
   ok(sub >= 0 && vline > sub && standing > vline, "/voice carries the line under the intro, above the seat list");
   ok(/class="pdxvm-member"/.test(voice) && /\.pdxvm-member a \{ color: #f5c842;/.test(voice), "…in the same gold");
@@ -69,7 +69,19 @@ section("1 · /voice names membership, the homepage card is gone, and /me answer
   const block = (/<section class="pdx-me-membership"[\s\S]*?<\/section>/.exec(me) || [""])[0];
   ok(/id="membership"/.test(block), "/me has the #membership anchor inside its membership block");
   eq((me.match(/id="membership"/g) || []).length, 1, "…exactly one");
-  ok(/Membership does not verify residency and does not open a seat/.test(block), "/me still says membership does not verify residency or open a seat");
+  ok(/Membership doesn't buy a voice: posting and voting still need the ID and address check for your seat/.test(block), "/me still says membership buys no voice and posting still needs the ID and address check");
+  ok(/Everything on PolitiDex is free\. Membership removes the daily limits\./.test(block), "/me carries the approved Membership headline");
+  ok((block.match(/<tr><th scope="row">/g) || []).length === 5, "/me carries the five-row Free vs Membership table");
+
+  // About page: a concise Membership section beside #support-politidex, linking to /me#membership.
+  const about = live(R("about.html"));
+  const msec = (/<div id="membership" class="pdx-about-membership"[\s\S]*?<\/div>/.exec(about) || [""])[0];
+  ok(msec.length > 0, "About carries the Membership section");
+  ok(about.indexOf('id="support-politidex"') >= 0 && about.indexOf('id="membership"') > about.indexOf('id="support-politidex"'), "…beside #support-politidex");
+  ok(msec.includes("Everything on PolitiDex is free. Membership removes the daily limits."), "…with the approved headline");
+  ok(/Joining the people is free/.test(msec) && /Membership is separate from joining/.test(msec), "…saying joining the people is free and separate from Membership");
+  ok(msec.includes('<a href="' + HREF + '"'), "…with a See Membership link to /me#membership");
+  ok(!/premium/i.test(msec + block + voice), "no \"premium\" wording on About, /me or /voice");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -193,6 +205,25 @@ async function meBlock({ signedIn, member }) {
   ok(/\.pdxmm-join--primary \{[\s\S]*?background: linear-gradient\(135deg, #fad96a, #e6b800\);/.test(R("me-desk.css")), "…styled as the block's primary control, in the District Voice gold");
   ok(!/pdxmm-join--primary/.test(await meBlock({ signedIn: true, member: true })), "a member gets no join button");
   ok(!/pdxmm-join--primary/.test(await meBlock({ signedIn: false })), "a signed-out reader gets no join button");
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("4b · a daily-cap hit offers “See Membership”, with no price or money");
+{
+  const CAPLINK = '<a class="pdxmm-caplink" data-pdx-see-membership="1" href="/me#membership">See Membership</a>';
+  const comp = R("district-composer.js"), poll = R("district-poll.js"), letter = R("ballot-actions.js");
+  eq(comp.split(CAPLINK).length - 1, 2, "the board composer offers the link in the issue room and the general room");
+  ok(/_capHit \? ' <a class="pdxmm-caplink"/.test(comp) && /_g\.capHit \? ' <a class="pdxmm-caplink"/.test(comp), "…only when the daily cap was hit");
+  eq((comp.match(/_capHit = true;|_g\.capHit = true;/g) || []).length, 2, "…set on the 429 daily-cap refusal in both rooms");
+  ok(/_capHit\[key\] \? ' <a class="pdxmm-caplink"/.test(poll) && /_capHit\[key\] = true;/.test(poll), "the board poll offers the link only on its daily-cap refusal");
+  ok(/data-pdx-see-membership="1" href="\/me#membership"[^>]*>See Membership<\/a>/.test(letter) && /ai\.capHit \?/.test(letter), "the AI draft tool offers the link on a draft cap");
+  ok(/d\.reason === 'daily_cap' \|\| d\.reason === 'monthly_cap'/.test(letter), "…when the status read says the draft cap is used");
+  for (const [f, src] of [["district-composer.js", comp], ["district-poll.js", poll], ["ballot-actions.js", letter]]) {
+    const links = src.match(/<a class="[^"]*" data-pdx-see-membership="1"[\s\S]*?<\/a>/g) || [];
+    ok(links.length > 0 && links.every((l) => !/\$|price|pay|upgrade|premium/i.test(l)), f + ": the cap-hit link names no price or money");
+    const notTaken = (/notTaken: '([^']+)'/.exec(src) || [])[1];
+    if (notTaken) ok(!/\$|member|pay/i.test(notTaken), f + ": the neutral cap line itself still names no money or membership");
+  }
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
