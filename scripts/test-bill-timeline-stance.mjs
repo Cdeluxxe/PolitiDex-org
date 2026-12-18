@@ -370,16 +370,26 @@ section("9 · Bill Share image fallback (share-record-image.js)");
     ]
   };
   const payload = RIMG.billPayloadFromDetail(hr185Detail);
-  ok(!!payload, "H.R. 185 with 0 provisions still produces a valid Share image payload from sourced topic explanations");
-  if (payload) {
-    eq(payload.rows.length, 2, "H.R. 185 Share image payload has 2 topic rows");
-    eq(payload.rows[0].key, "epstein_files_transparency", "first row keeps epstein_files_transparency key");
-    ok(payload.rows.every((r) => r.src && r.src[0] === "https://www.congress.gov/bill/119th-congress/house-bill/185"), "every fallback row is cited to Congress.gov");
-    ok(payload.outcomes.some((o) => o.label === "STATUS" && /Became law/.test(o.text)), "payload carries Enacted status");
-    ok(payload.outcomes.some((o) => o.label === "VOTE" && /House 415\u20135/.test(o.text) && /Senate 98\u20131/.test(o.text)), "payload carries House 415–5 · Senate 98–1 roll-call summary");
+  ok(!!payload && payload.snapshot === true, "H.R. 185 with 0 provisions gets the Bill Snapshot card (no topic-record 'What's in it' rows)");
+  if (payload && payload.snapshot) {
+    eq(payload.rows.length, 0, "Bill Snapshot carries no What's in it rows");
+    eq(payload.topics.map((t) => t.key).join("|"), "epstein_files_transparency|gov_transparency", "Bill Snapshot lists the mapped topics");
+    eq(payload.tallies.map((t) => t.chamber + " " + t.tally).join(" | "), "House 415\u20135 | Senate 98\u20131", "Bill Snapshot carries House 415-5 and Senate 98-1");
+    const doc = JSON.parse(R("db/bill-docs.json")).docs["119|H.R. 185"];
+    const full = RIMG.applyBillDoc(payload, doc, "119");
+    eq(full.statusLabel, "Enacted — became law", "Bill Snapshot status badge uses the bill page's own status words");
+    eq(full.statusGroup, "enacted", "Bill Snapshot status badge uses the page's enacted colour group");
+    eq(full.summary, doc.m[0].l, "Bill Snapshot plain-English summary is the page's own topic line");
+    eq(full.tallies.map((t) => t.chamber + " " + t.tally).join(" | "), "House 415\u20135 | Senate 98\u20131", "Bill Snapshot tallies match the page's At-a-Glance strip");
+    const rec = RIMG.billRecord(full, "");
+    ok(rec.snapshot === true, "normalized bill record keeps the snapshot flag");
+    const texts = RIMG.plan(rec, (t, f) => t.length * (parseInt(/(\d+)px/.exec(f)[1], 10) * 0.42)).texts.join("\n");
+    ok(/IN PLAIN ENGLISH/.test(texts) && /RECORDED VOTES/.test(texts) && /TOPICS THIS BILL TOUCHES/.test(texts) && /ENACTED — BECAME LAW/.test(texts), "Bill Snapshot draws status, summary, votes and topics");
+    ok(!/WHAT'S IN IT/.test(texts), "Bill Snapshot does not draw a What's in it list");
+    ok(texts.includes("politidex.fyi/b/119/H.R. 185"), "Bill Snapshot footer is the bill page address");
   }
   const empty = RIMG.billPayloadFromDetail({ measure: hr185Detail.measure, provisions: [], issues: [] });
-  eq(empty, null, "a bill with neither provisions nor sourced topic text still falls back to link-only (null)");
+  ok(empty && empty.snapshot === true && !empty.summary && !empty.tallies.length && !empty.topics.length, "a bill with no provisions, summary, vote or topic yields an empty snapshot, which payloadFor turns into the link-only fallback");
 }
 
 console.log("");

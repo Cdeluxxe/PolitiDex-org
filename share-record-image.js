@@ -108,6 +108,14 @@
     var m = /^https?:\/\/([^\/?#:]+)/i.exec(str(u));
     return m ? m[1].toLowerCase().replace(/^www\./, '') : '';
   }
+  // A state session code spelled the way the legislature spells it ("2023GS" → "2023 General
+  // Session"), the same words the bill page's docket prints. An unknown code is printed as is.
+  var SESSION_KIND = { GS: 'General Session', VS: 'Veto Override Session', S1: '1st Special Session', S2: '2nd Special Session',
+    S3: '3rd Special Session', S4: '4th Special Session', S5: '5th Special Session' };
+  function sittingLabel(sit) {
+    var m = /^(\d{4})([A-Z]\d?|GS|VS)$/.exec(str(sit).trim());
+    return m && SESSION_KIND[m[2]] ? m[1] + ' ' + SESSION_KIND[m[2]] : str(sit).trim();
+  }
   function ordinal(n) {
     n = +n;
     var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
@@ -735,7 +743,7 @@
       outcomes.push({ label: clean(o.label), text: clean(o.text), date: d, cite: clean(o.cite) });
       if (clean(o.cite)) cites.push(clean(o.cite));
     });
-    var congress = b.congress ? ordinal(b.congress) + ' Congress' : '';
+    var congress = b.congress ? (/^\d{2,3}$/.test(str(b.congress)) ? ordinal(b.congress) + ' Congress' : sittingLabel(b.congress)) : '';
     // Topic rows: one per major topic in the law, each with the topic key (its family colour), one
     // plain line and, only where an official source states it, one key number. Nothing is derived here.
     var rows = [];
@@ -754,6 +762,13 @@
     });
     return {
       kind: 'bill', pid: '', evType: '',
+      // Bill Snapshot: the basic card for a bill with no sourced "What's in it" list.
+      snapshot: b.snapshot === true,
+      statusLabel: b.snapshot === true ? clean(b.statusLabel) : '',
+      statusGroup: b.snapshot === true ? str(b.statusGroup) : '',
+      summary: b.snapshot === true ? clean(b.summary) : '',
+      tallies: b.snapshot === true && Array.isArray(b.tallies) ? b.tallies.filter(function (t) { return t && clean(t.chamber) && clean(t.tally); }).map(function (t) { return { chamber: clean(t.chamber), tally: clean(t.tally) }; }) : [],
+      pills: b.snapshot === true && Array.isArray(b.topics) ? b.topics.filter(function (t) { return t && clean(t.label); }).map(function (t) { return { key: str(t.key), label: clean(t.label) }; }) : [],
       eyebrow: [congress, clean(b.publicLaw) || clean(b.acronym)].filter(Boolean).join(' · '),
       ident: ident, title: title,
       topics: familyLabel ? [{ key: key, label: familyLabel }] : (topicLabel ? [{ key: key, label: topicLabel }] : []),
@@ -901,6 +916,17 @@
       text(rec.ident, hx, idBase, idf, INK, 'left', 3);
       var hy2 = idBase + 14;
       if (rec.title) hy2 = lines(rec.title, hx, hy2 + 42, '700 48px ' + SANS, '#e8eefc', 56, hw, 2) - 56 + 14;
+      // Bill Snapshot: the bill page's own status words, as a badge under the title.
+      if (rec.snapshot && rec.statusLabel) {
+        var sbTone = STATUS_TONE[rec.statusGroup] || STATUS_TONE.pending;
+        var sbf = '700 30px ' + COND, sbls = 2.2, sbl = rec.statusLabel.toUpperCase();
+        var sbLines = wrap(mls(sbls), sbl, sbf, hw - 44, 2).lines;
+        var sbw = Math.min(hw, Math.max.apply(null, sbLines.map(function (ln) { return mls(sbls)(ln, sbf); })) + 44);
+        var sbh = 54 + (sbLines.length - 1) * 34;
+        ops.push({ op: 'pill', x: hx, y: hy2 + 6, w: sbw, h: sbh, fill: sbTone.bg, line: sbTone.line, lw: 2, r: 27 });
+        sbLines.forEach(function (ln, k) { text(ln, hx + 22, hy2 + 43 + k * 34, sbf, sbTone.ink, 'left', sbls); });
+        hy2 += 6 + sbh + 8;
+      }
       // Sponsor and co-sponsors sit right under the title, from the official record only.
       if (rec.sponsors) {
         var sp = rec.sponsors, spY = hy2 + 16;
@@ -1202,6 +1228,45 @@
         y = lines(m[1], ix + 150, y + 32, '500 30px ' + SANS, INK2, 38, iw - 150, 2) - 8;
       });
       if (rec.note) { if (y + 40 <= limit) y = lines(rec.note, ix, y + 30, 'italic 500 27px ' + SANS, INK3, 34, iw, 1) + 4; else overflow = true; }
+    } else if (rec.kind === 'bill' && rec.snapshot) {
+      // Bill Snapshot: plain-English summary, the chamber vote tallies, and the mapped topics as
+      // pills in their topic-tree family colours, in topic-tree order. Neutral: no stance, no score.
+      y = cardY;
+      if (rec.summary) {
+        y = panel(y, { rgb: '129,140,248', accent: '#818cf8', ink: '#a5b4fc', icon: 'document', label: 'IN PLAIN ENGLISH' }, function (yy) {
+          var sl = wrap(measure, rec.summary, '500 34px ' + SANS, iw, 6);
+          if (sl.clipped) overflow = true;
+          sl.lines.forEach(function (ln, k) { text(ln, ix, yy + 32 + k * 44, '500 34px ' + SANS, '#e8eefc'); });
+          return yy + 4 + sl.lines.length * 44;
+        });
+      }
+      if (rec.tallies && rec.tallies.length) {
+        y = panel(y, { rgb: '245,200,66', accent: GOLD, ink: '#f7d97a', icon: 'gavel', label: 'RECORDED VOTES' }, function (yy) {
+          var tx = ix, ty = yy;
+          rec.tallies.forEach(function (t) {
+            var cf = '700 28px ' + COND, vf = '400 60px ' + DISPLAY;
+            var cw = measure(t.chamber.toUpperCase(), cf) + 2 * t.chamber.length;
+            var vw = measure(t.tally, vf) + 2 * t.tally.length;
+            var tw = Math.max(cw, vw) + 56;
+            if (tx > ix && tx + tw > ix + iw) { tx = ix; ty += 124 + 16; }
+            ops.push({ op: 'pill', x: tx, y: ty, w: tw, h: 124, fill: 'rgba(245,200,66,0.07)', line: 'rgba(245,200,66,0.38)', lw: 2, r: 20 });
+            text(t.chamber.toUpperCase(), tx + tw / 2, ty + 40, cf, '#f7d97a', 'center', 2);
+            text(t.tally, tx + tw / 2, ty + 104, vf, INK, 'center', 2);
+            tx += tw + 18;
+          });
+          return ty + 124 + 4;
+        });
+      }
+      if (rec.pills && rec.pills.length) {
+        y = panel(y, { rgb: '96,165,250', accent: '#60a5fa', ink: '#bfdbfe', icon: 'list', label: 'TOPICS THIS BILL TOUCHES' }, function (yy) {
+          var list = rec.pills.map(function (t) {
+            var tc = familyColor(t.key);
+            return { label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true };
+          });
+          return chips(list, ix, yy, iw) + 6;
+        });
+      }
+      y -= PANEL_GAP;
     } else if (rec.kind === 'bill') {
       // Bill-first, person-neutral, many topics at once: one panel per topic, each tinted in its
       // topic family's colour, then a compact timeline and how it passed. No stance, no score,
@@ -2052,6 +2117,7 @@
   function caption(rec) {
     if (rec.kind === 'topic') return 'Topic: ' + rec.label + ' — ' + rec.rows.length + ' bill' + (rec.rows.length === 1 ? '' : 's') + ' on file, split by whether a Yea vote advances or works against it. ' + rec.footUrl;
     if (rec.kind === 'bill' && rec.lens) return rec.ident + (rec.title ? ' — ' + rec.title : '') + ' · ' + rec.lens.label + ' (lens ' + rec.lens.index + ' of ' + rec.lens.total + '). Source: ' + rec.citation + '. ' + rec.footUrl;
+    if (rec.kind === 'bill' && rec.snapshot) return rec.ident + (rec.title ? ' — ' + rec.title : '') + ': status, plain-English summary, recorded votes and topics. Source: ' + rec.citation + '. ' + rec.footUrl;
     if (rec.kind === 'bill') return rec.ident + (rec.title ? ' — ' + rec.title : '') + ': what it does and how it passed. Source: ' + rec.citation + '. ' + rec.footUrl;
     var who = personFor(rec).name;
     if (rec.kind === 'stance') return who + ' — stated position' + (rec.eyebrow ? ' (' + rec.eyebrow.replace(/^Stated position · /, '') + ')' : '') + '. Source: ' + rec.citation + '. ' + slugUrl(rec.pid);
@@ -2237,8 +2303,8 @@
   // provisions) into a bill payload: one WHAT'S IN IT row per provision that has a plain description,
   // each keeping its own topic key and source link, plus the bill's status when it has one. It adds no
   // number and no sentence of its own; a long description is cut at a sentence or word boundary with
-  // an ellipsis, and the full text stays on the bill page. A bill with no described provisions has no
-  // card (null), and the caller offers the link only. Bills the ground-truth ledger covers (H.R. 1,
+  // an ellipsis, and the full text stays on the bill page. A bill with no described provisions gets
+  // the Bill Snapshot instead (see below). Bills the ground-truth ledger covers (H.R. 1,
   // S. 5653) ship a hand-checked payload in /share-bill-cards.json, which wins over this builder.
   var ROW_TEXT_MAX = 170;
   function clipSentence(s, n) {
@@ -2249,6 +2315,13 @@
     var cut = s.slice(0, n), sp = cut.lastIndexOf(' ');
     return cut.slice(0, sp > n * 0.6 ? sp : n).replace(/[\s,;:(\-–—]+$/, '') + '…';
   }
+  // Badge tones follow the bill page's status pill groups (bill.html data-pdx-bill-group).
+  var STATUS_TONE = {
+    enacted: { bg: 'rgba(74,222,128,0.12)', line: 'rgba(74,222,128,0.45)', ink: '#bbf7d0' },
+    passed: { bg: 'rgba(245,200,66,0.08)', line: 'rgba(245,200,66,0.45)', ink: '#fde68a' },
+    failed: { bg: 'rgba(248,113,113,0.12)', line: 'rgba(248,113,113,0.5)', ink: '#fecaca' },
+    pending: { bg: 'rgba(159,180,212,0.10)', line: 'rgba(159,180,212,0.30)', ink: '#c7d5ea' }
+  };
   var STATUS_LINE = { introduced: 'Introduced.', in_committee: 'In committee.', pending: 'Pending.', passed_house: 'Passed the House.', passed_senate: 'Passed the Senate.',
     passed: 'Passed.', enacted: 'Became law.', became_law: 'Became law.', signed: 'Signed into law.', failed: 'Failed.', vetoed: 'Vetoed.' };
   function billPayloadFromDetail(detail) {
@@ -2265,30 +2338,7 @@
       if (!srcUrl) srcUrl = url;
       rows.push({ key: str(pv.issueKey), text: clipSentence(l ? l + ': ' + d : d, ROW_TEXT_MAX), src: [url] });
     });
-    // Fallback when a bill has no provisions yet: build rows from its sourced
-    // topic explanations (issues[].rationale), cited to the official bill record.
-    if (!rows.length && Array.isArray(detail.issues) && detail.issues.length) {
-      var seenKey = {};
-      detail.issues.forEach(function (it) {
-        if (!it) return;
-        var raw = clean(it.rationale);
-        if (!raw) return;
-        try {
-          var RR = window.PDXReaderRationale;
-          if (RR && typeof RR.scrub === 'function') raw = clean(RR.scrub(raw));
-        } catch (e) {}
-        if (!raw) return;
-        var url = (it.source && it.source.url ? str(it.source.url) : str(it.sourceUrl)) || mu;
-        if (!/^https?:\/\//i.test(url)) return;
-        var k = str(it.issueKey);
-        if (k && seenKey[k]) return;
-        if (k) seenKey[k] = 1;
-        if (!srcUrl) srcUrl = url;
-        rows.push({ key: k, text: clipSentence(raw, ROW_TEXT_MAX), src: [url] });
-      });
-      if (rows.length) fromIssues = true;
-    }
-    if (!rows.length) return null;
+    if (!rows.length) return snapshotFromDetail(detail);
     var cong = /^\d{2,3}$/.test(str(m.congress)) ? str(m.congress) : '';
     var outcomes = [];
     var line = STATUS_LINE[str(m.status)] || (m.status ? clean(str(m.status).replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); }) + '.' : '');
@@ -2305,16 +2355,169 @@
       var tallyBits = [latest.House, latest.Senate].filter(Boolean);
       if (tallyBits.length) outcomes.push({ label: 'VOTE', text: tallyBits.join(' \u00b7 ') + '.', cite: clean((m.source && m.source.label) || hostOf(mu)) });
     }
-    var srcs = [{ label: "What's in it: " + clean(m.number) + (fromIssues ? ' topic record' : ' provisions'), url: srcUrl }];
-    return { congress: cong, number: clean(m.number), title: (function () {
-      var raw = clean(m.title || m.shortTitle);
-      try {
-        var T = window.PDXBillTitle;
-        if (T && typeof T.title === 'function') return clean(T.title(clean(m.number), raw)) || raw;
-      } catch (e) {}
-      return raw;
-    }()), outcomesLabel: 'WHERE IT STANDS',
+    var srcs = [{ label: "What's in it: " + clean(m.number) + ' provisions', url: srcUrl }];
+    return { congress: cong, number: clean(m.number), title: billTitleOf(m), outcomesLabel: 'WHERE IT STANDS',
       rows: rows, lanes: [], sources: srcs, outcomes: outcomes };
+  }
+  function billTitleOf(m) {
+    var raw = clean(m.title || m.shortTitle);
+    try {
+      var T = window.PDXBillTitle;
+      if (T && typeof T.title === 'function') return clean(T.title(clean(m.number), raw)) || raw;
+    } catch (e) {}
+    return raw;
+  }
+
+  // ── BILL SNAPSHOT: the basic card for a bill with no sourced provision list ─────────────────
+  // Built only from what the bill's own record and its /b/ page document (db/bill-docs.json, the
+  // words the page prints) already say: the page's status words, a plain-English line, the latest
+  // recorded House and Senate floor tallies the page's At-a-Glance strip shows, and the mapped
+  // topics. Nothing is written that the record does not hold. A bill with none of a summary, a
+  // tally or a topic has no snapshot (null), and the picker offers the link.
+  var STATUS_GROUP = { enacted: 'enacted', vetoed: 'failed', failed: 'failed', passed_both: 'passed', passed_house: 'passed',
+    passed_senate: 'passed', adopted: 'passed', confirmed: 'passed', pending: 'pending' };
+  var STATUS_BADGE = { introduced: 'Introduced', in_committee: 'In committee', pending: 'Pending', passed_house: 'Passed House',
+    passed_senate: 'Passed Senate', passed: 'Passed', enacted: 'Enacted', became_law: 'Became law', signed: 'Signed into law',
+    failed: 'Failed', vetoed: 'Vetoed' };
+  function snapshotFromDetail(detail) {
+    var m = (detail && detail.measure) || {};
+    if (!clean(m.number)) return null;
+    var topics = [], seen = {};
+    (Array.isArray(detail.issues) ? detail.issues : []).forEach(function (it) {
+      var k = it && str(it.issueKey);
+      if (!k || seen[k]) return;
+      seen[k] = 1;
+      topics.push({ key: k, label: issueLabelOf(k) });
+    });
+    var tallies = talliesFromRolls(detail.rollcalls);
+    var summary = clean(m.summary);
+    var st = str(m.status);
+    var mu = m.source && m.source.url ? str(m.source.url) : '';
+    return { snapshot: true, congress: m.congress != null && m.congress !== '' ? str(m.congress) : '', number: clean(m.number),
+      title: billTitleOf(m), statusLabel: st ? (STATUS_BADGE[st] || clean(st.replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); })) : '',
+      statusGroup: STATUS_GROUP[st] || (st === 'vetoed' ? 'failed' : 'pending'),
+      summary: summary, tallies: tallies, topics: topics,
+      sources: /^https?:\/\//i.test(mu) ? [{ label: 'Bill record: ' + clean(m.number), url: mu }] : [], rows: [], lanes: [] };
+  }
+  // Latest recorded roll call per chamber, newest first by date then roll number.
+  function talliesFromRolls(rolls) {
+    var list = (Array.isArray(rolls) ? rolls : []).filter(function (rc) { return rc && !rc.procedural; });
+    list = list.map(function (rc, i) { return { rc: rc, i: i }; }).sort(function (a, b) {
+      var d = str(b.rc.voteDate).localeCompare(str(a.rc.voteDate));
+      if (d) return d;
+      var r = (Number(b.rc.rollNumber) || 0) - (Number(a.rc.rollNumber) || 0);
+      return r || (a.i - b.i);
+    }).map(function (x) { return x.rc; });
+    var latest = {};
+    list.forEach(function (rc) {
+      var ch = /senate/i.test(str(rc.chamber)) ? 'Senate' : /house/i.test(str(rc.chamber)) ? 'House' : '';
+      if (!ch || latest[ch]) return;
+      var t = rc.totals || {};
+      var y = rc.yeaCount != null ? rc.yeaCount : (rc.yea != null ? rc.yea : t.yea);
+      var n = rc.nayCount != null ? rc.nayCount : (rc.nay != null ? rc.nay : t.nay);
+      if (typeof y === 'number' && typeof n === 'number' && y + n > 0) latest[ch] = { chamber: ch, tally: y + '\u2013' + n };
+    });
+    return [latest.House, latest.Senate].filter(Boolean);
+  }
+  // The page's At-a-Glance rule (bill-timeline-stance.mjs headlineTallies), on the document's history:
+  // the latest passed / failed / veto override / confirmed step per chamber that prints a tally.
+  function docTally(x) {
+    x = clean(x);
+    if (!x || !/\b(?:yeas? and nays?|yea-nay|recorded vote|roll no\.|record vote|passed|failed|agreed to|rejected)\b/i.test(x)) return '';
+    var m = /(?:[:.]\s*|\b)(\d{1,3})\s*[-\u2013]\s*(\d{1,3})(?=\s*(?:[.,;()]|\(|$))/i.exec(x);
+    if (!m) return '';
+    var y = parseInt(m[1], 10), n = parseInt(m[2], 10);
+    if (!(y + n > 0) || y > 540 || n > 540) return '';
+    return y + '\u2013' + n;
+  }
+  function talliesFromDocHistory(history) {
+    var house = '', senate = '';
+    (Array.isArray(history) ? history : []).forEach(function (row) {
+      if (!row) return;
+      var st = clean(row.a);
+      if (!/\b(?:passed|failed|veto override|confirmed)\b/i.test(st)) return;
+      var t = docTally(row.x);
+      if (!t) return;
+      if (/\bhouse\b/i.test(st)) house = t;
+      else if (/\bsenate\b/i.test(st) || /^confirmed\b/i.test(st)) senate = t;
+    });
+    var out = [];
+    if (house) out.push({ chamber: 'House', tally: house });
+    if (senate) out.push({ chamber: 'Senate', tally: senate });
+    return out;
+  }
+  function orderTopics(topics) {
+    try {
+      var C = window.PDXIssueColors;
+      if (C && typeof C.sortByFamily === 'function') {
+        var byKey = {};
+        topics.forEach(function (t) { if (t.key && !byKey[t.key]) byKey[t.key] = t; });
+        var sorted = C.sortByFamily(topics.map(function (t) { return t.key; }).filter(Boolean)).map(function (k) { return byKey[k]; }).filter(Boolean);
+        var rest = topics.filter(function (t) { return sorted.indexOf(t) < 0; });
+        return sorted.concat(rest);
+      }
+    } catch (e) {}
+    return topics;
+  }
+  function snapshotUsable(p) { return !!(p && p.snapshot && (clean(p.summary) || (p.tallies && p.tallies.length) || (p.topics && p.topics.length))); }
+  // Lay the bill page document over the snapshot: its status words and colour group, its
+  // plain-English topic lines (or the CRS summary it holds), its At-a-Glance tallies and its
+  // topic labels, each in topic-tree order.
+  function applyBillDoc(p, doc, sitting) {
+    if (!p || !p.snapshot) return p;
+    p = Object.assign({}, p);
+    if (sitting && !p.congress) p.congress = str(sitting);
+    if (doc) {
+      if (!p.congress && doc.s) p.congress = str(doc.s);
+      if (clean(doc.sl)) { p.statusLabel = clean(doc.sl); p.statusGroup = STATUS_GROUP[str(doc.st)] || 'pending'; }
+      var lines_ = (Array.isArray(doc.m) ? doc.m : []).filter(function (x) { return x && (str(x.k) || clean(x.i)); });
+      if (lines_.length) p.topics = lines_.map(function (x) { return { key: str(x.k), label: clean(x.i) || issueLabelOf(str(x.k)) }; });
+      // The page's own plain-English topic line wins over the record's stored summary, which can
+      // describe a different version of a state bill (Utah H.B. 27, 2023).
+      var eff = lines_.filter(function (x) { return clean(x.l); })[0];
+      if (eff) p.summary = clean(eff.l);
+      else if (!clean(p.summary) && doc.crs && clean(doc.crs.b)) p.summary = clipSentence(doc.crs.b, 320);
+      var dt = talliesFromDocHistory(doc.h);
+      if (dt.length) p.tallies = dt;
+      if (!clean(p.title) && clean(doc.t)) p.title = clean(doc.t);
+      if (!(p.sources && p.sources.length) && /^https?:\/\//i.test(str(doc.rs))) p.sources = [{ label: 'Bill record: ' + clean(p.number), url: str(doc.rs) }];
+    }
+    // No plain line on file: a title that is itself a plain description (an amendment's "strike
+    // section …", a resolution's "Directing …") is the bill's own words, so it can stand in.
+    if (!clean(p.summary)) {
+      var t = clean(p.title), cut = t.indexOf(' — ');
+      if (cut > 0 && t.length - cut > 30) p.summary = clean(t.slice(cut + 3));
+      else if (/^(directing|providing|expressing|recognizing|condemning|supporting|designating|honoring|commending)\b/i.test(t)) p.summary = t;
+    }
+    p.topics = orderTopics(p.topics || []);
+    return p;
+  }
+  var _docs = null;
+  function loadBillDocs() {
+    if (_docs) return _docs;
+    _docs = (typeof fetch === 'function' ? fetch('/db/bill-docs.json', { credentials: 'same-origin' }) : Promise.reject(new Error('no fetch')))
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return (j && j.docs) || null; })
+      .catch(function () { _docs = null; return null; });
+    return _docs;
+  }
+  function docFor(docs, ref, p) {
+    if (!docs) return null;
+    var num = clean((ref && ref.number) || (p && p.number));
+    var sit = str(ref && ref.sitting) || str(p && p.congress);
+    if (sit && docs[sit + '|' + num]) return docs[sit + '|' + num];
+    if (!sit) {
+      var ks = Object.keys(docs).filter(function (k) { return k.slice(k.indexOf('|') + 1) === num; });
+      if (ks.length === 1) return docs[ks[0]];
+    }
+    return null;
+  }
+  // A snapshot is finished with its page document; without usable content it becomes null (link only).
+  function finishSnapshot(p, ref) {
+    if (!p || !p.snapshot) return Promise.resolve(p);
+    return loadBillDocs().then(function (docs) {
+      var out = applyBillDoc(p, docFor(docs, ref, p), ref && ref.sitting);
+      return snapshotUsable(out) ? out : null;
+    });
   }
   // Which payload a bill gets: the hand-checked one for its key (a card is only ever drawn from what
   // the ground-truth ledger or the bill's own record says), else the builder above. null = link only.
@@ -2335,10 +2538,21 @@
         if (ks.length === 1) hit = cards[ks[0]];
       }
       if (hit) return hit;
-      if (detail) return billPayloadFromDetail(detail);
+      // No sourced provision list: the Bill Snapshot, finished with the bill page's own document.
+      // When the record itself cannot be loaded, the page document alone can still make the snapshot.
+      var fromDocOnly = function () {
+        if (!clean(ref && ref.number)) return null;
+        return finishSnapshot({ snapshot: true, congress: str(ref.sitting), number: clean(ref.number), title: clean(ref.title),
+          statusLabel: '', statusGroup: '', summary: '', tallies: [], topics: [], sources: [], rows: [], lanes: [] }, ref);
+      };
+      if (detail) return finishSnapshot(billPayloadFromDetail(detail), ref);
       var BD = window.PDXBillDetail;
-      if (BD && typeof BD.detailFor === 'function') return BD.detailFor(ref.number, ref.sitting).then(billPayloadFromDetail, function () { return null; });
-      return null;
+      if (BD && typeof BD.detailFor === 'function') return BD.detailFor(ref.number, ref.sitting).then(function (d) {
+        var p = billPayloadFromDetail(d);
+        return p ? finishSnapshot(p, ref) : fromDocOnly();
+      }, fromDocOnly);
+      return fromDocOnly();
+
     });
   }
   // The options a picker offers for a payload: the whole bill first, then one per lens.
@@ -2395,7 +2609,7 @@
     pickerMsg(el, 'Getting the bill…');
     return payloadFor(ref, detail).then(function (payload) {
       if (!el.parentNode) return null;
-      if (!payload) { pickerMsg(el, 'There is no picture card for this bill yet, because it has no sourced list of what is in it. You can share its link.', ref); return el; }
+      if (!payload) { pickerMsg(el, 'There is no picture card for this bill yet, because it has no sourced list of what is in it and no summary, vote or topic on file. You can share its link.', ref); return el; }
       var choices = billChoices(payload);
       if (choices.length === 1) { closePicker(); return share(billRecord(payload, ''), btn).then(function () { return 'direct'; }); }
       var body = el.querySelector('[data-bc="body"]');
@@ -2512,6 +2726,7 @@
     lensesOf: lensesOf,
     withLenses: withLenses,
     billPayloadFromDetail: billPayloadFromDetail,
+    applyBillDoc: applyBillDoc,
     billChoices: billChoices,
     billRecord: billRecord,
     payloadFor: payloadFor,
