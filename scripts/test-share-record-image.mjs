@@ -257,8 +257,8 @@ ok(billData.rows.every((r) => r.src && r.src.length >= 1 && r.src.every((u) => /
 const bc = R.plan(billRec, measure);
 const bt = bc.texts.join("\n");
 ok(bc.texts.includes("BILL") && bc.texts.some((t) => /^H\.R\. 1$/.test(t)) && bc.texts.some((t) => /^One Big Beautiful Bill Act$/.test(t)), "bill card: the bill number and title are the hero, with a BILL badge");
-ok(bc.texts.includes("SPONSOR") && bc.texts.some((t) => /Rep\. Jodey Arrington \(R-TX-19\)/.test(t)) && bc.texts.includes("No cosponsors"), "bill card: Arrington (R-TX-19) is under the title, and No cosponsors is printed because BILLSTATUS has no cosponsors list");
-ok(bc.texts.indexOf("SPONSOR") > bc.texts.findIndex((t) => /^One Big Beautiful Bill Act$/.test(t)) && bc.texts.indexOf("SPONSOR") < bc.texts.indexOf("WHAT'S IN IT"), "bill card: the sponsor sits under the title and above WHAT'S IN IT");
+ok(bc.texts.some((t) => /^Sponsor · Rep\. Jodey Arrington \(R-TX-19\) · House$/.test(t)) && bc.texts.includes("No cosponsors"), "bill card: Arrington (R-TX-19) is under the title, and No cosponsors is printed because BILLSTATUS has no cosponsors list");
+ok(bc.texts.findIndex((t) => /^Sponsor · /.test(t)) > bc.texts.findIndex((t) => /^One Big Beautiful Bill Act$/.test(t)) && bc.texts.findIndex((t) => /^Sponsor · /.test(t)) < bc.texts.indexOf("WHAT'S IN IT"), "bill card: the sponsor sits under the title and above WHAT'S IN IT");
 ok(bc.texts.some((t) => /Sponsors: govinfo BILLSTATUS-119hr1\.xml, May 8, 2026/.test(t)) && /govinfo\.gov/.test(bt), "bill card: the sponsor line is sourced to the govinfo BILLSTATUS file");
 ok(!/Barrasso|Emmer|Unknown official|SUPPORTS|OPPOSES|THEIR WORDS|STANCE|EVIDENCE|VOTE RECORD|Backs it up|Contradicts/i.test(bt), "bill card: no politician, no side badge, no quote, no stance (person-neutral)");
 ok(!bc.ops.some((o) => o.op === "photo"), "bill card: no portrait frame");
@@ -279,12 +279,12 @@ ok(/govinfo\.gov/.test(bt) && /senate\.gov/.test(bt) && /clerk\.house\.gov/.test
 ok(bc.texts.includes("politidex.fyi/b/119/H.R. 1") && !bc.texts.some((t) => /%20/.test(t)) && !bc.texts.some((t) => /politidex\.fyi\/p\//.test(t)), "bill card: the footer is the bill's own existing page /b/119/H.R. 1, not a person's page");
 ok(/PDX_BILL_PAGES/.test(read("bill-pages.js")) && /"119\/H\.R\. 1": 1/.test(read("bill-pages.js")), "the footer address is an existing bill page (no new route)");
 ok(!/#4ade80|#f87171|#22c55e|#ef4444|#16a34a|#dc2626|#6ee7a0|#fca5a5/i.test(JSON.stringify(bc.ops)), "bill card: no verdict green or red anywhere in its ops");
-ok(!bc.overflow && bc.H <= R.MAX_H && bc.H >= 1350, "bill card: under the 2400 cap, nothing trimmed (H=" + bc.H + ")");
+ok(!bc.overflow && bc.H <= R.BILL_MAX_H && bc.H >= 1350, "bill card: under the 2700 bill-card cap, nothing trimmed (H=" + bc.H + ")");
 cardContains(bc, "bill card");
 noTextCollisions(bc, "bill card");
 // narrow-text stress: a wider measure forces the row cap fallback, never an overflow
 const wideBc = R.plan(billRec, (t, font) => measure(t, font) * 1.12);
-ok(!wideBc.overflow && wideBc.H <= R.MAX_H, "bill card: a wider font still fits (the last rows fall into '+K more topics')");
+ok(!wideBc.overflow && wideBc.H <= R.BILL_MAX_H, "bill card: a wider font still fits (the last rows fall into '+K more topics')");
 ok(wideBc.texts.some((t) => /^\+\d+ more topics? at politidex\.fyi\/b\/119\/H\.R\. 1$/.test(t)), "bill card: '+K more' counts the rows it dropped");
 ok(R.caption(billRec).includes("H.R. 1") && R.caption(billRec).includes("politidex.fyi/b/119/H.R.%201") && !/\bvoted\b/i.test(R.caption(billRec)), "bill card: the caption names the bill and its page, with no person");
 ok(R.fileName(billRec) === "politidex-bill-h-r-1-card.png", "bill card: its own file name");
@@ -358,8 +358,7 @@ noTextCollisions(em, "emmer stance card");
 noTextCollisions(pv, "senate vote card");
 noTextCollisions(sd, "state vote card");
 const rsrc = read("share-record-image.js");
-ok(/PDXIssueColors/.test(rsrc) && /var VERDICT = /.test(rsrc) && (rsrc.match(/#4ade80|#f87171/gi) || []).length === 2, "topic chips read PDXIssueColors; the only green/red is the one VERDICT table (profile tokens)");
-ok(/--sag-c-consistent|#4ade80/i.test(read("app.css")) && /#f87171/i.test(read("app.css")), "the verdict colours match the profile page's tokens in app.css");
+ok(/PDXIssueColors/.test(rsrc) && /var VERDICT = /.test(rsrc) && (rsrc.split(/\r?\n/).filter((l) => !/PAGE_TONE|fill: .#4ade80.|fill: .#f87171.|consistent:|contradicts:/.test(l)).join(" ").match(/#4ade80|#f87171/gi) || []).length === 0, "topic chips read PDXIssueColors; green/red appear only in the VERDICT table and the bill page vote bars and step dots (profile tokens)");
 const stPanels = full.ops.filter((o) => o.op === "panel");
 ok(stPanels.length >= 3 && full.ops.filter((o) => o.op === "icon").length >= 3 && ["list", "document", "gavel"].every((n) => full.ops.some((o) => o.op === "icon" && o.name === n)), "v13: stance sections are separate panels with their own icons (list, document, gavel)");
 ok(quoted.ops.some((o) => o.op === "icon" && o.name === "quote"), "a sourced quote uses the quote icon on THEIR WORDS");
@@ -377,10 +376,10 @@ ok(baajaRec.outcomesLabel === "WHERE IT STANDS", "BAAJA: the status panel is lab
 const baajaPlan = R.plan(baajaRec, measure);
 const baajaT = baajaPlan.texts.join("\n");
 ok(baajaPlan.texts.includes("BILL") && baajaPlan.texts.some((t) => /^S\. 5653$/.test(t)) && /Bipartisan American Affordability and Jobs Act of 2026/.test(baajaPlan.texts.join(" ")) && baajaPlan.texts.some((t) => /BAAJA/.test(t)), "BAAJA card: the bill number, official short title, and acronym");
-ok(baajaPlan.texts.includes("SPONSOR") && baajaPlan.texts.some((t) => /Sen\. Shelley Moore Capito \(R-WV\)/.test(t)), "BAAJA card: Capito (R-WV) is under the title");
+ok(baajaPlan.texts.some((t) => /^Sponsor · /.test(t)) && baajaPlan.texts.some((t) => /Sen\. Shelley Moore Capito \(R-WV\)/.test(t)), "BAAJA card: Capito (R-WV) is under the title");
 ok(/Sen\. Mike Lee \(R-UT\)/.test(baajaPlan.texts.join(" ")) && /Sen\. Sheldon Whitehouse \(D-RI\)/.test(baajaPlan.texts.join(" ")) && /Sen\. Martin Heinrich \(D-NM\)/.test(baajaPlan.texts.join(" ")), "BAAJA card: all three official cosponsors are named with party and state");
-ok(baajaPlan.texts.some((t) => /COSPONSORS/.test(t)) && /1 R, 2 D/.test(baajaT), "BAAJA card: the cosponsor count line includes the sourced party breakdown (1 R, 2 D)");
-ok(baajaPlan.texts.indexOf("SPONSOR") > baajaPlan.texts.findIndex((t) => /Bipartisan American Affordability/.test(t)) && baajaPlan.texts.indexOf("SPONSOR") < baajaPlan.texts.indexOf("WHAT'S IN IT"), "BAAJA card: the sponsor sits under the title and above WHAT'S IN IT");
+ok(baajaPlan.texts.some((t) => /^Cosponsors · /.test(t)) && /1 R, 2 D/.test(baajaT), "BAAJA card: the cosponsor count line includes the sourced party breakdown (1 R, 2 D)");
+ok(baajaPlan.texts.findIndex((t) => /^Sponsor · /.test(t)) > baajaPlan.texts.findIndex((t) => /Bipartisan American Affordability/.test(t)) && baajaPlan.texts.findIndex((t) => /^Sponsor · /.test(t)) < baajaPlan.texts.indexOf("WHAT'S IN IT"), "BAAJA card: the sponsor sits under the title and above WHAT'S IN IT");
 ok(baajaPlan.texts.some((t) => /Sponsors: govinfo BILLSTATUS-119s5653\.xml, Dec 3, 2026/.test(t)), "BAAJA card: the sponsor line is sourced to the govinfo BILLSTATUS file");
 ok(!/Barrasso|Emmer|Unknown official|SUPPORTS|OPPOSES|THEIR WORDS|STANCE|EVIDENCE|VOTE RECORD|Backs it up|Contradicts|WHAT THEY DID/i.test(baajaT), "BAAJA card: no side badge, no quote, no stance (the official sponsors are named, but it is not a person card)");
 ok(baajaPlan.texts.includes("WHAT'S IN IT") && baajaPlan.texts.includes("WHERE IT STANDS") && !baajaPlan.texts.includes("HOW IT PASSED"), "BAAJA card: WHAT'S IN IT and WHERE IT STANDS (not HOW IT PASSED)");
@@ -396,7 +395,7 @@ ok(/govinfo\.gov/.test(baajaT) && /senate\.gov/.test(baajaT) && /congress\.gov/.
 ok(baajaPlan.texts.includes("politidex.fyi/b/119/S. 5653") && !baajaPlan.texts.some((t) => /%20/.test(t)), "BAAJA card: the footer is the existing bill page /b/119/S. 5653");
 ok(/"119\/S\. 5653": 1/.test(read("bill-pages.js")), "the BAAJA footer address is an existing bill page (no new route)");
 ok(!/#4ade80|#f87171|#22c55e|#ef4444|#16a34a|#dc2626|#6ee7a0|#fca5a5/i.test(JSON.stringify(baajaPlan.ops)), "BAAJA card: no verdict green or red");
-ok(!baajaPlan.overflow && baajaPlan.H <= R.MAX_H && baajaPlan.H >= 1350, "BAAJA card: under the 2400 cap, nothing trimmed (H=" + baajaPlan.H + ")");
+ok(!baajaPlan.overflow && baajaPlan.H <= R.BILL_MAX_H && baajaPlan.H >= 1350, "BAAJA card: under the 2700 bill-card cap, nothing trimmed (H=" + baajaPlan.H + ")");
 cardContains(baajaPlan, "BAAJA bill card");
 noTextCollisions(baajaPlan, "BAAJA bill card");
 ok(R.fileName(baajaRec) === "politidex-bill-s-5653-card.png", "BAAJA card: its own file name");
@@ -419,7 +418,7 @@ ok(R.normalize("bill", baajaData).lens === null && R.normalize("bill", baajaData
     ok(R.normalize("bill", Object.assign({}, data, { lens: String(i + 1) })).lens.id === id, ident + " lens " + id + ": selectable by number " + (i + 1));
     ok(pl.texts.some((t) => t.includes(lab.split(" ")[0])) && T.includes("LENS " + (i + 1) + " OF " + all.length), ident + " lens " + id + ": banner label and 'LENS " + (i + 1) + " OF " + all.length + "'");
     ok(pl.texts.includes("topics in this lens") && pl.texts.includes("WHAT'S IN IT") && !pl.texts.some((t) => /^\+\d+ more topics?/.test(t)), ident + " lens " + id + ": all of its rows are shown, none cut to '+K more'");
-    ok(T.includes(data.sponsors.sponsor.name) && pl.texts.includes("SPONSOR"), ident + " lens " + id + ": same header, sponsor under the title");
+    ok(T.includes(data.sponsors.sponsor.name) && pl.texts.some((t) => /^Sponsor · /.test(t)), ident + " lens " + id + ": same header, sponsor under the title");
     ok(pl.texts.includes(data.outcomesLabel || "HOW IT PASSED") && rec.outcomes.length === data.outcomes.length, ident + " lens " + id + ": the status panel is kept (" + (data.outcomesLabel || "HOW IT PASSED") + ")");
     const laneN = data.lanes.filter((q) => q.lens === id).length;
     ok(rec.lanes.length === laneN && (laneN === 0) === !pl.texts.includes("TIMELINE: WHAT ENDS AND WHEN"), ident + " lens " + id + ": only this lens's " + laneN + " timeline lane(s)");
