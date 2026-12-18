@@ -48,6 +48,7 @@ import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones.ts";
 import { NO_RECORDED_VOTE_LINE, NO_RECORDED_VOTE_WHY, noRecordedVoteNotes } from "../lib/bill-no-recorded-vote.ts";
 import { topicLinesFrom, uniqueTopicItems } from "../lib/bill-topic-line.ts";
+import { consensusDirection, statusMotion, stepMotion, stanceOf, STANCE_WORD, extractVoteTally, headlineTallies } from "../lib/bill-timeline-stance.mjs";
 
 // /b/ addresses the snapshot does not hold are also looked up among the bill
 // pages the scheduled bill job generates (Blobs "bill-pages").
@@ -544,10 +545,26 @@ const GROUP: Record<string, string> = {
   passed_senate: "passed", adopted: "passed", confirmed: "passed", pending: "pending",
 };
 
+// Each mapped topic's side, for the browser's recolour when the page was opened
+// on one topic (#pdx-topic-<key>): "key:s", "key:o", "key:b" (both sides), "key:-".
+function stanceDirsAttr(d: BillDoc): string {
+  const rows = (d.issues || []).filter((x) => x.key).map((x) => `${x.key}:${x.b ? "b" : x.d === "s" || x.d === "o" ? x.d : "-"}`);
+  return rows.length ? ` data-pdx-stance-dirs="${attr(rows.join(" "))}"` : "";
+}
+function stanceLegend(dir: string): string {
+  if (dir !== "s" && dir !== "o") return "";
+  return `<p class="pdx-bill-stance-legend" data-pdx-bill-stance-legend>` +
+    `<span class="pdx-bill-stance-sw is-support" aria-hidden="true"></span> In line with the mapped topic ` +
+    `<span class="pdx-bill-stance-sw is-oppose" aria-hidden="true"></span> Runs against the mapped topic ` +
+    `<span class="pdx-bill-stance-sw is-neutral" aria-hidden="true"></span> No stance either way</p>`;
+}
+
 function billStatusLine(d: BillDoc): string {
   if (!d.status) return "";
-  return `<p class="pdx-bill-status" data-pdx-bill-status="${attr(d.status.key)}" data-pdx-bill-group="${attr(GROUP[d.status.key] || "pending")}">` +
-    `<span class="pdx-bill-status-k">Status</span> ${text(d.status.label)}</p>`;
+  const dir = consensusDirection(d.issues || []);
+  const motion = statusMotion(d.status.key, d.status.label);
+  return `<p class="pdx-bill-status" data-pdx-bill-status="${attr(d.status.key)}" data-pdx-bill-group="${attr(GROUP[d.status.key] || "pending")}"${stanceAttrs(motion, dir)}${stanceDirsAttr(d)}>` +
+    `<span class="pdx-bill-status-k">Status</span> ${text(d.status.label)}${stanceWord(motion, dir)}</p>`;
 }
 
 function billOriginLine(d: BillDoc): string {
@@ -606,22 +623,38 @@ function billSponsorBlock(d: BillDoc): string {
 // JavaScript the same <details> still opens, and the per-milestone folds
 // work too. Every row is the same <li data-pdx-bill-step> as before and none
 // is dropped or re-worded (bill-history-milestones.ts); this is display only.
-function billStepLi(x: { date: string; stage: string; text: string }): string {
-  return `<li data-pdx-bill-step>` +
+// Stance-direction colour on a timeline row or the status pill: data-pdx-stance
+// is "support" (green), "oppose" (red) or "neutral" (gray), and data-pdx-motion
+// says whether the step moved the measure forward (1), blocked it (-1) or
+// neither (0), so the browser can recolour for a topic in #pdx-topic-<key>.
+// A visually hidden phrase repeats the colour in words (never colour alone).
+function stanceAttrs(motion: number, dir: string): string {
+  return ` data-pdx-motion="${motion}" data-pdx-stance="${stanceOf(motion, dir)}"`;
+}
+function stanceWord(motion: number, dir: string): string {
+  const w = STANCE_WORD[stanceOf(motion, dir)];
+  return w ? ` <span class="pdx-sr pdx-bill-stance-w">${text(w)}</span>` : "";
+}
+function billStepLi(x: { date: string; stage: string; text: string }, dir = ""): string {
+  const motion = stepMotion(x.stage, x.text);
+  const tally = extractVoteTally(x.text);
+  return `<li data-pdx-bill-step${stanceAttrs(motion, dir)}>` +
     (isoOk(x.date) ? `<time datetime="${attr(x.date)}">${text(dayText(x.date))}</time> ` : "") +
     `<b>${text(x.stage)}</b>` +
+    (tally ? ` <span class="pdx-bill-vote-pill" data-pdx-vote-pill>${text(tally.label)}</span>` : "") +
     (x.text ? ` <span class="pdx-bill-step-x">${text(x.text)}</span>` : "") +
+    stanceWord(motion, dir) +
     `</li>`;
 }
-function groupLis(g: { head: { date: string; stage: string; text: string }; rest: { date: string; stage: string; text: string }[] }): string {
-  const li = billStepLi(g.head);
+function groupLis(g: { head: { date: string; stage: string; text: string }; rest: { date: string; stage: string; text: string }[] }, dir = ""): string {
+  const li = billStepLi(g.head, dir);
   if (!g.rest.length) return li;
   const more = g.rest.length === 1 ? "1 more action" : `${g.rest.length} more actions`;
   // The fold is its own <li> right after the milestone's, so the milestone's row
   // keeps the exact markup the record tests read, and the folded rows keep it too.
   return li +
     `<li class="pdx-bill-hx-li"><details class="pdx-bill-hx" data-pdx-bill-hx><summary>${more}</summary>` +
-    `<ol class="pdx-bill-hx-list">${g.rest.map(billStepLi).join("")}</ol></details></li>`;
+    `<ol class="pdx-bill-hx-list">${g.rest.map((x) => billStepLi(x, dir)).join("")}</ol></details></li>`;
 }
 // A neutral note when the record shows a chamber passed the measure by unanimous
 // consent or voice vote: no names are recorded, so nothing is credited to any member.
@@ -638,6 +671,7 @@ function billHistoryBlock(d: BillDoc): string {
   if (!d.history.length) return "";
   const host = d.recordUrl ? new URL(d.recordUrl).hostname.replace(/^www\./, "") : "";
   const groups = groupHistory(d.history);
+  const dir = consensusDirection(d.issues || []);
   const from = compactVisibleFrom(groups.length);
   const earlier = groups.slice(0, from);
   const visible = groups.slice(from);
@@ -648,12 +682,12 @@ function billHistoryBlock(d: BillDoc): string {
   // Two lists so the compact default can hide the earlier one with CSS, while
   // every step stays a bare <li data-pdx-bill-step> in record order.
   const earlyOl = earlier.length
-    ? `<ol class="pdx-bill-hx-main" data-pdx-bill-hx-early>${earlier.map(groupLis).join("")}</ol>`
+    ? `<ol class="pdx-bill-hx-main" data-pdx-bill-hx-early>${earlier.map((g) => groupLis(g, dir)).join("")}</ol>`
     : "";
-  return `<section class="pdx-bill-history" data-pdx-bill-history><h2>History · from the official record</h2>` +
-    billNoRecordedVoteBlock(d) +
+  return `<section class="pdx-bill-history" data-pdx-bill-history${stanceDirsAttr(d)}><h2>History · from the official record</h2>` +
+    stanceLegend(dir) +    billNoRecordedVoteBlock(d) +
     earlyOl +
-    `<ol class="pdx-bill-hx-main">${visible.map(groupLis).join("")}</ol>` +
+    `<ol class="pdx-bill-hx-main">${visible.map((g) => groupLis(g, dir)).join("")}</ol>` +
     (more ? `<details class="pdx-bill-hx-all" data-pdx-bill-hx-full data-pdx-bill-hx-all><summary>Show full timeline (${d.history.length} actions)</summary></details>` : "") +
     (d.recordUrl ? `<p class="pdx-bill-src">Record: <a href="${attr(d.recordUrl)}" rel="noopener" target="_blank" data-pdx-bill-record>${text(host)}</a></p>` : "") +
     // The bill text: a link to Congress.gov's text page, labelled with the newest
@@ -877,35 +911,103 @@ function billTopicLines(d: BillDoc, key: string): string {
   );
 }
 
+// Official legislative docket line for the masthead (e.g. "119th Congress · U.S. House of Representatives · H.R. 185").
+function billDocketLine(d: BillDoc): string {
+  const isState = /GS$/i.test(d.sitting);
+  const ch = d.origin && d.origin.chamber === "house"
+    ? (isState ? "Utah House of Representatives" : "U.S. House of Representatives")
+    : d.origin && d.origin.chamber === "senate"
+    ? (isState ? "Utah Senate" : "U.S. Senate")
+    : "";
+  const parts = [d.sittingText, ch, d.number].filter(Boolean);
+  return parts.length ? `<p class="pdx-bill-docket" data-pdx-bill-docket>${parts.map(text).join(" · ")}</p>` : "";
+}
+
+// At-a-Glance headline roll-call tallies inside the masthead (e.g. House 415–5 · Senate 98–1).
+// Uses flex proportions for the split bar so no percentage sign is printed in text.
+function billGlanceStrip(d: BillDoc): string {
+  const tallies = headlineTallies(d.history);
+  if (!tallies.length) return "";
+  return `<div class="pdx-bill-glance" data-pdx-bill-glance>` +
+    tallies.map((t) =>
+      `<span class="pdx-bill-glance-item" data-chamber="${attr(t.chamber.toLowerCase())}">` +
+        `<span class="pdx-bill-glance-k">${text(t.chamber)}</span>` +
+        `<strong class="pdx-bill-glance-v">${text(t.label)}</strong>` +
+        `<span class="pdx-bill-glance-bar" aria-hidden="true">` +
+          `<span class="is-y" style="flex:${t.yea}"></span>` +
+          `<span class="is-n" style="flex:${t.nay}"></span>` +
+        `</span>` +
+      `</span>`
+    ).join("") +
+    `</div>`;
+}
+
+// Compact Origin + Sponsor metadata strip right under the masthead.
+function billMetaStrip(d: BillDoc): string {
+  const origin = billOriginLine(d);
+  const sponsors = billSponsorBlock(d);
+  if (!origin && !sponsors) return "";
+  return `<div class="pdx-bill-meta" data-pdx-bill-meta>${origin}${sponsors}</div>`;
+}
+
 function billDocBlock(d: BillDoc, forPath: string): string {
   // The docket line: bill file · the sitting · the chamber it started in.
   const chamber = d.origin && d.origin.chamber === "house" ? (/GS$/i.test(d.sitting) ? "Utah House" : "House")
     : d.origin && d.origin.chamber === "senate" ? (/GS$/i.test(d.sitting) ? "Utah Senate" : "Senate") : "";
   const kicker = ["Bill file", d.sittingText, chamber].filter(Boolean).map(text).join(" · ");
+  // ONE LAYOUT FOR EVERY BILL. A held bill with no topic mapped yet keeps the
+  // same "Every topic this act touches" section, with a plain note in place of
+  // the list, so a bill without topics reads like every other bill page. A
+  // "live" document (identity only) stays as it was.
+  // ONE TOPICS SECTION. The chips ("Every topic this bill touches"), the
+  // other-bills counts ("Other bills on each topic") and the topic rows ("Every
+  // topic this act touches") used to be three stacked blocks listing the same
+  // topics. They are now one section: bigger chips at the top, then one card per
+  // topic with its name linked to /i/<key>, its sentence, and its bill counts.
+  // No "Quick look" door. Each card keeps id="pdx-topic-<key>" so arriving on
+  // /b/…#pdx-topic-<key> still lands on that topic and recolours the timeline.
+  const topicRows = new Map(topicBillsForDoc(d, 3).map((r) => [r.key, r]));
   const issues = d.issues.length
-    ? `<section class="pdx-bill-issues" data-pdx-bill-issues>` +
-      `<h2>Every topic this act touches</h2><ul>` +
-      uniqueTopicItems(d.issues).map((x) => {
-        // A row with an issue key is an anchor target (#pdx-topic-<key>, which the
-        // "Also touches" chips scroll to), takes its core family's colour from
-        // bill.html's tint script (data-pdx-bill-issue-key), and carries two doors
-        // with distinct labels: "Quick look" opens the in-page issue drawer where
-        // one is loaded; "Open the issue page" goes to /i/<key>.
-        const k = x.key && /^[A-Za-z0-9_]+$/.test(x.key) ? x.key : "";
-        const idAttr = k ? ` id="pdx-topic-${attr(k)}" data-pdx-bill-issue-key="${attr(k)}"` : "";
-        const href = k ? `/i/${attr(encodeURIComponent(k))}` : "";
-        const acts = k
-          ? `<span class="pdx-bill-acts" data-pdx-bill-acts>` +
-            `<a class="pdx-bill-act" href="${href}" data-pdx-open-drawer="${attr(k)}" aria-label="${attr("Quick look at " + x.issue + " on this page")}">Quick look</a>` +
-            `</span>`
-          : "";
-        return `<li data-pdx-bill-issue${idAttr}><span class="pdx-bill-iss-i">${text(x.issue)}</span>` +
-          (x.line ? ` <span class="pdx-bill-iss-l">${text(x.line)}</span>` : "") +
-          billTopicLines(d, x.key) +
-          acts +
-          `</li>`;
-      }).join("") +
-      `</ul></section>`
+    ? (() => {
+        const items = uniqueTopicItems(d.issues);
+        const seenChip = new Set<string>();
+        const chipHtml = d.issues
+          .filter((x) => x.key && /^[A-Za-z0-9_]+$/.test(x.key))
+          .filter((x) => (seenChip.has(x.key) ? false : (seenChip.add(x.key), true)))
+          .map((x) =>
+          `<a class="pdx-bill-tag" href="/i/${attr(encodeURIComponent(x.key))}" data-pdx-bill-tag="${attr(x.key)}">${text(x.issue)}</a>`
+        ).join(" ");
+        const cards = items.map((x) => {
+          const k = x.key && /^[A-Za-z0-9_]+$/.test(x.key) ? x.key : "";
+          const idAttr = k ? ` id="pdx-topic-${attr(k)}" data-pdx-bill-issue-key="${attr(k)}"` : "";
+          const href = k ? `/i/${attr(encodeURIComponent(k))}` : "";
+          const name = k
+            ? `<a class="pdx-bill-iss-i pdx-bill-iss-link" href="${href}">${text(x.issue)}</a>`
+            : `<span class="pdx-bill-iss-i">${text(x.issue)}</span>`;
+          const r = k ? topicRows.get(k) : undefined;
+          const counts = r
+            ? `<p class="pdx-bill-topic-counts" data-pdx-bill-topic="${attr(k)}">` +
+              `<a class="pdx-bill-topics-all" href="/i/${attr(encodeURIComponent(k))}#pdx-issue-bills">All bills on ${text(r.issue)} (${r.count}) →</a>` +
+              (r.sup + r.opp > 0
+                ? ` <span class="pdx-bill-topics-split" data-pdx-topic-split="${r.sup}-${r.opp}"><span class="pdx-bill-topics-sup">Supports ${r.sup}</span> · <span class="pdx-bill-topics-opp">Opposes ${r.opp}</span></span>`
+                : "") +
+              `</p>`
+            : "";
+          return `<li data-pdx-bill-issue${idAttr}>${name}` +
+            (x.line ? ` <span class="pdx-bill-iss-l">${text(x.line)}</span>` : "") +
+            billTopicLines(d, x.key) +
+            counts +
+            `</li>`;
+        }).join("");
+        return `<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues data-pdx-bill-topics-one>` +
+          `<h2>Every topic this bill touches</h2>` +
+          (chipHtml ? `<p class="pdx-bill-also" data-pdx-bill-also>${chipHtml}</p>` : "") +
+          `<ul>${cards}</ul></section>`;
+      })()
+    : d.held === "doc"
+    ? `<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues data-pdx-bill-issues-none data-pdx-bill-topics-one>` +
+      `<h2>Every topic this bill touches</h2>` +
+      `<p class="pdx-bill-issues-none">No topics are mapped to this bill yet.</p></section>`
     : "";
   return (
     `<main id="pdx-bill-doc" class="pdx-bill-doc" data-pdx-bill-doc data-pdx-bill-held="${attr(d.held)}"` +
@@ -920,19 +1022,18 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     // read it first); the card below tucks up under it like the tab of a file.
     billStatusLine(d) +
     `<header class="pdx-bill-head" data-pdx-bill-head>` +
+    billDocketLine(d) +
     `<p class="pdx-bill-kicker">${kicker}</p>` +
     billHeadlineName(d) +
     `<h1 class="pdx-bill-num">${text(d.number)}</h1>` +
     (d.title ? `<p class="pdx-bill-title">${text(d.title)}</p>` : "") +
     billShortNames(d) +
+    billGlanceStrip(d) +
     `</header>` +
+    billMetaStrip(d) +
     billCrsBlock(d) +
-    billOriginLine(d) +
-    billSponsorBlock(d) +
     billHistoryBlock(d) +
-    billAlsoLine(d) +
     billPackedBlock(d) +
-    billTopicBillsBlock(d) +
     issues +
     billProvisionsBlock(d) +
     billLedgerBlock(d) +

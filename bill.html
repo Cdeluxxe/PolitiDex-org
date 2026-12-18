@@ -171,7 +171,50 @@
       font-size: clamp(1.05rem, 4.3vw, 1.35rem); font-weight: 600; line-height: 1.35; color: #f3ecd8;
       overflow-wrap: anywhere;
     }
-    .pdx-bill-head .pdx-bill-title { padding-top: 0.6rem; border-top: 1px solid rgba(245, 200, 66, 0.28); }
+    .pdx-bill-docket {
+      margin: 0 0 0.45rem; padding-bottom: 0.4rem;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.72rem;
+      letter-spacing: 0.16em; text-transform: uppercase; color: #f5c842;
+      border-bottom: 1px solid rgba(245, 200, 66, 0.28);
+    }
+    .pdx-bill-head .pdx-bill-title {
+      padding-top: 0.6rem; padding-bottom: 0.65rem;
+      border-top: 1px solid rgba(245, 200, 66, 0.28);
+      border-bottom: 3px double rgba(245, 200, 66, 0.36);
+    }
+    .pdx-bill-glance {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+      margin: 0.75rem 0 0; padding-top: 0.1rem;
+    }
+    .pdx-bill-glance-item {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.6rem;
+      border-radius: 999px; border: 1px solid rgba(245, 200, 66, 0.3); background: rgba(7, 11, 22, 0.45);
+      font-size: 0.84rem; color: #eef4ff;
+    }
+    .pdx-bill-glance-k {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #9fb4d4;
+    }
+    .pdx-bill-glance-v { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; color: #f5c842; }
+    .pdx-bill-glance-bar {
+      display: inline-flex; width: 2.6rem; height: 5px; border-radius: 999px; overflow: hidden;
+      background: rgba(159, 180, 212, 0.18);
+    }
+    .pdx-bill-glance-bar .is-y { background: #4ade80; }
+    .pdx-bill-glance-bar .is-n { background: #f87171; }
+    .pdx-bill-meta {
+      display: grid; grid-template-columns: 1fr; gap: 0.45rem 1.25rem;
+      margin: -0.65rem 0 1.2rem; padding: 0.7rem 0.95rem;
+      border: 1px solid rgba(245, 200, 66, 0.24); border-radius: 8px;
+      background: rgba(19, 28, 52, 0.55);
+    }
+    @media (min-width: 36rem) {
+      .pdx-bill-meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+    }
+    .pdx-bill-meta .pdx-bill-origin { margin: 0; font-size: 0.9rem; }
+    .pdx-bill-meta .pdx-bill-sponsors h2 { margin: 0 0 0.25rem; }
+    .pdx-bill-meta .pdx-bill-sponsors p { margin: 0 0 0.25rem; font-size: 0.9rem; }
+    .pdx-bill-meta .pdx-bill-sponsors p:last-child { margin-bottom: 0; }
     .pdx-bill-head .pdx-bill-aka { margin: 0; font-size: 0.9rem; }
     .pdx-bill-head > :last-child { margin-bottom: 0; }
     /* Official CRS summary under the title, on a People's Mandate bill. */
@@ -375,8 +418,8 @@
     .pdx-bill-sponsors a, .pdx-bill-src a { color: #9fdbff; }
     .pdx-bill-sponsors details summary { cursor: pointer; color: #c9d8f2; }
     .pdx-bill-more { color: #7596c0; font-size: 0.88rem; }
-    .pdx-bill-history ol { margin: 0; padding: 0; list-style: none; border-left: 2px solid rgba(159, 180, 212, 0.2); }
-    .pdx-bill-history li { margin: 0 0 0.6rem; padding: 0 0 0 0.85rem; color: #dbe6f7; line-height: 1.5; }
+    .pdx-bill-history ol { margin: 0 0 0 0.35rem; padding: 0; list-style: none; border-left: 2px solid rgba(159, 180, 212, 0.28); }
+    .pdx-bill-history li { margin: 0 0 0.85rem; padding: 0.08rem 0 0.08rem 1.05rem; color: #dbe6f7; line-height: 1.58; }
     .pdx-bill-history time {
       display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem;
       letter-spacing: 0.06em; text-transform: uppercase; color: #9fb4d4;
@@ -384,7 +427,19 @@
     .pdx-bill-norec { margin: 0 0 0.9rem; padding: 0.6rem 0.85rem; border: 1px solid rgba(159, 180, 212, 0.22); border-radius: 8px; background: rgba(159, 180, 212, 0.06); }
     .pdx-bill-norec p { margin: 0 0 0.3rem; color: #dbe6f7; font-size: 0.92rem; line-height: 1.5; }
     .pdx-bill-norec .pdx-bill-norec-why { margin: 0.2rem 0 0; color: #9fb4d4; font-size: 0.84rem; }
-    .pdx-bill-step-x { display: block; color: #9fb4d4; font-size: 0.88rem; }
+    .pdx-bill-step-x { display: block; margin-top: 0.14rem; color: #9fb4d4; font-size: 0.88rem; line-height: 1.5; }
+    .pdx-bill-vote-pill {
+      display: inline-block; margin-left: 0.4rem; padding: 0.08rem 0.5rem; vertical-align: baseline;
+      border-radius: 999px; border: 1px solid rgba(159, 180, 212, 0.32); background: rgba(127, 180, 255, 0.09);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.78rem;
+      letter-spacing: 0.05em; color: #dbe6f7;
+    }
+    .pdx-bill-history li[data-pdx-stance="support"] > .pdx-bill-vote-pill {
+      border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.12); color: #bbf7d0;
+    }
+    .pdx-bill-history li[data-pdx-stance="oppose"] > .pdx-bill-vote-pill {
+      border-color: rgba(248, 113, 113, 0.48); background: rgba(248, 113, 113, 0.13); color: #fecaca;
+    }
     .pdx-bill-src { font-size: 0.85rem; }
     /* History: the three most recent milestones up front. Earlier milestones and
        the actions in between sit behind "Show full timeline" (a <details>, so it
@@ -408,8 +463,10 @@
     /* Compact default: hide earlier milestones and every "N more actions" fold
        until the full-timeline <details> is open. The child combinator keeps an
        open per-milestone fold from revealing the rest. */
-    .pdx-bill-history:not(:has(> [data-pdx-bill-hx-full][open])) [data-pdx-bill-hx-early],
-    .pdx-bill-history:not(:has(> [data-pdx-bill-hx-full][open])) .pdx-bill-hx-li { display: none; }
+    .pdx-bill-history[data-pdx-bill-hx-open="0"] [data-pdx-bill-hx-early],
+    .pdx-bill-history[data-pdx-bill-hx-open="0"] .pdx-bill-hx-li,
+    .pdx-bill-history:not([data-pdx-bill-hx-open]):not(:has(> [data-pdx-bill-hx-full][open])) [data-pdx-bill-hx-early],
+    .pdx-bill-history:not([data-pdx-bill-hx-open]):not(:has(> [data-pdx-bill-hx-full][open])) .pdx-bill-hx-li { display: none; }
     .pdx-bill-history [data-pdx-bill-hx-early] + ol.pdx-bill-hx-main { margin-top: 0; }
     .pdx-bill-hx-all { margin: 0.2rem 0 0.5rem; }
     .pdx-bill-hx-all > summary {
@@ -419,6 +476,52 @@
     }
     .pdx-bill-hx-all > summary::-webkit-details-marker { display: none; }
     .pdx-bill-hx-all > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+
+    /* STANCE-DIRECTION COLOURS on the history timeline and the status pill
+       (netlify/lib/bill-timeline-stance.mjs). Green: the step is in line with the
+       mapped topic; red: it runs against it; gray: no stance either way (a step
+       that neither advances nor blocks the bill, a bill with no sided topic, or
+       topics that point different ways). Layout is unchanged: a coloured dot on
+       the timeline rail and a coloured rail segment, plus a matching outline on
+       the status pill. The words are repeated in a visually hidden phrase. */
+    .pdx-bill-doc {
+      --pdx-stance-support: #4ade80; --pdx-stance-oppose: #f87171; --pdx-stance-neutral: #7f93b3;
+    }
+    .pdx-sr {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance] { position: relative; }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance]::before {
+      content: ""; position: absolute; left: -6px; top: 0.45rem; width: 10px; height: 10px;
+      border-radius: 50%; background: var(--pdx-stance-neutral); box-shadow: 0 0 0 2px #0a0f1e;
+    }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="support"]::before { background: var(--pdx-stance-support); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="oppose"]::before { background: var(--pdx-stance-oppose); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="support"] { box-shadow: inset 2px 0 0 rgba(74, 222, 128, 0.55); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="oppose"] { box-shadow: inset 2px 0 0 rgba(248, 113, 113, 0.55); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="support"] > b { color: #bbf7d0; }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="oppose"] > b { color: #fecaca; }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance] { border-left-width: 3px; }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance="support"] { border-left-color: rgba(74, 222, 128, 0.7); }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance="oppose"] { border-left-color: rgba(248, 113, 113, 0.7); }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance="neutral"] { border-left-color: rgba(127, 147, 179, 0.5); }
+    .pdx-bill-status[data-pdx-stance="support"] { box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.45); }
+    .pdx-bill-status[data-pdx-stance="oppose"] { box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.5); }
+    .pdx-bill-status[data-pdx-stance="neutral"] { box-shadow: 0 0 0 2px rgba(127, 147, 179, 0.3); }
+    .pdx-bill-stance-legend {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.45rem; margin: 0 0 0.6rem;
+      font-size: 0.78rem; color: #9fb4d4;
+    }
+    .pdx-bill-stance-sw { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; margin-left: 0.35rem; }
+    .pdx-bill-stance-legend .pdx-bill-stance-sw:first-child { margin-left: 0; }
+    .pdx-bill-stance-sw.is-support { background: var(--pdx-stance-support, #4ade80); }
+    .pdx-bill-stance-sw.is-oppose { background: var(--pdx-stance-oppose, #f87171); }
+    .pdx-bill-stance-sw.is-neutral { background: var(--pdx-stance-neutral, #7f93b3); }
+    .pdx-bill-issues-none { margin: 0; padding: 0.6rem 0.75rem; border: 1px dashed rgba(159, 180, 212, 0.25); border-radius: 10px; }
+    @media (forced-colors: active) {
+      .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance]::before { border: 1px solid CanvasText; }
+    }
 
     /* "What this bill does": plain-language points, each with the source
        wording it came from one tap away. Generated pages only. */
@@ -518,7 +621,265 @@
 
     /* The panel opens below this document's one-row bar rather than over it. */
     .bd-overlay { top: var(--pdx-chrome); }
-  </style>
+  
+    /* ══ BILL PAGE VISUAL UPGRADES (Dec 17, 2026) ══════════════════════════════
+       1 · engraved banknote masthead frame, 2 · bigger section headers, 3 · brighter
+       topic chips, 4 · lobbying spotlight, 5 · button contrast fixes. Display only. */
+
+    /* 1 · OFFICIAL MASTHEAD: a U.S. banknote-style engraved frame. One inline SVG
+       (no external asset) drawn as a border-image: crisp antique-gold outer rule,
+       a fine guilloché wave band, an inner double rule, and symmetrical filigree
+       scrollwork in all four corners. The text inside stays clear of the frame. */
+    .pdx-bill-head {
+      padding: 0.9rem 0.8rem 0.9rem;
+      border: 40px solid transparent;
+      border-radius: 0;
+      border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22w%22%20width%3D%2216%22%20height%3D%2212%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M0%206%20C4%200.5%2012%2011.5%2016%206%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%221.6%22%20opacity%3D%221%22%2F%3E%3Cpath%20d%3D%22M0%206%20C4%2011.5%2012%200.5%2016%206%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%221.1%22%20opacity%3D%22.8%22%2F%3E%3C%2Fpattern%3E%3Cpattern%20id%3D%22wv%22%20width%3D%2212%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M6%200%20C0.5%204%2011.5%2012%206%2016%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%221.6%22%20opacity%3D%221%22%2F%3E%3Cpath%20d%3D%22M6%200%20C11.5%204%200.5%2012%206%2016%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%221.1%22%20opacity%3D%22.8%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20x%3D%222.5%22%20y%3D%222.5%22%20width%3D%22315%22%20height%3D%22315%22%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%225.5%22%20y%3D%225.5%22%20width%3D%22309%22%20height%3D%2212%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Crect%20x%3D%225.5%22%20y%3D%22302.5%22%20width%3D%22309%22%20height%3D%2212%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Crect%20x%3D%225.5%22%20y%3D%225.5%22%20width%3D%2212%22%20height%3D%22309%22%20fill%3D%22url%28%23wv%29%22%2F%3E%3Crect%20x%3D%22302.5%22%20y%3D%225.5%22%20width%3D%2212%22%20height%3D%22309%22%20fill%3D%22url%28%23wv%29%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2219%22%20width%3D%22282%22%20height%3D%22282%22%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-width%3D%222.8%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22272%22%20height%3D%22272%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%221.2%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2070%20L5%2016%20Q5%205%2016%205%20L70%205%22%20stroke-width%3D%223.2%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C32%2010%2050%2013%2058%2026%20C64%2036%2056%2048%2046%2043%20C38%2039%2042%2029%2050%2032%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C10%2032%2013%2050%2026%2058%20C36%2064%2048%2056%2043%2046%20C39%2038%2029%2042%2032%2050%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2040%2034%2048%2032%20C54%2030%2054%2024%2049%2023%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2034%2040%2032%2048%20C30%2054%2024%2054%2023%2049%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M58%2026%20C68%2020%2078%2023%2084%2032%20C89%2039%2084%2047%2078%2043%20C74%2040%2077%2035%2081%2037%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M26%2058%20C20%2068%2023%2078%2032%2084%20C39%2089%2047%2084%2043%2078%20C40%2074%2035%2077%2037%2081%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M84%2032%20C90%2030%2094%2033%2095%2038%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%2084%20C30%2090%2033%2094%2038%2095%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M64%209%20C71%204%2082%206%2088%2011%20C80%2015%2070%2015%2064%209%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M9%2064%20C4%2071%206%2082%2011%2088%20C15%2080%2015%2070%209%2064%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%224.6%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%228%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2234%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28320%200%29%20scale%28-1%201%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2070%20L5%2016%20Q5%205%2016%205%20L70%205%22%20stroke-width%3D%223.2%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C32%2010%2050%2013%2058%2026%20C64%2036%2056%2048%2046%2043%20C38%2039%2042%2029%2050%2032%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C10%2032%2013%2050%2026%2058%20C36%2064%2048%2056%2043%2046%20C39%2038%2029%2042%2032%2050%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2040%2034%2048%2032%20C54%2030%2054%2024%2049%2023%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2034%2040%2032%2048%20C30%2054%2024%2054%2023%2049%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M58%2026%20C68%2020%2078%2023%2084%2032%20C89%2039%2084%2047%2078%2043%20C74%2040%2077%2035%2081%2037%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M26%2058%20C20%2068%2023%2078%2032%2084%20C39%2089%2047%2084%2043%2078%20C40%2074%2035%2077%2037%2081%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M84%2032%20C90%2030%2094%2033%2095%2038%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%2084%20C30%2090%2033%2094%2038%2095%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M64%209%20C71%204%2082%206%2088%2011%20C80%2015%2070%2015%2064%209%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M9%2064%20C4%2071%206%2082%2011%2088%20C15%2080%2015%2070%209%2064%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%224.6%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%228%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2234%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%280%20320%29%20scale%281%20-1%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2070%20L5%2016%20Q5%205%2016%205%20L70%205%22%20stroke-width%3D%223.2%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C32%2010%2050%2013%2058%2026%20C64%2036%2056%2048%2046%2043%20C38%2039%2042%2029%2050%2032%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C10%2032%2013%2050%2026%2058%20C36%2064%2048%2056%2043%2046%20C39%2038%2029%2042%2032%2050%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2040%2034%2048%2032%20C54%2030%2054%2024%2049%2023%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2034%2040%2032%2048%20C30%2054%2024%2054%2023%2049%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M58%2026%20C68%2020%2078%2023%2084%2032%20C89%2039%2084%2047%2078%2043%20C74%2040%2077%2035%2081%2037%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M26%2058%20C20%2068%2023%2078%2032%2084%20C39%2089%2047%2084%2043%2078%20C40%2074%2035%2077%2037%2081%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M84%2032%20C90%2030%2094%2033%2095%2038%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%2084%20C30%2090%2033%2094%2038%2095%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M64%209%20C71%204%2082%206%2088%2011%20C80%2015%2070%2015%2064%209%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M9%2064%20C4%2071%206%2082%2011%2088%20C15%2080%2015%2070%209%2064%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%224.6%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%228%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2234%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28320%20320%29%20scale%28-1%20-1%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2070%20L5%2016%20Q5%205%2016%205%20L70%205%22%20stroke-width%3D%223.2%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C32%2010%2050%2013%2058%2026%20C64%2036%2056%2048%2046%2043%20C38%2039%2042%2029%2050%2032%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C10%2032%2013%2050%2026%2058%20C36%2064%2048%2056%2043%2046%20C39%2038%2029%2042%2032%2050%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2040%2034%2048%2032%20C54%2030%2054%2024%2049%2023%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2034%2040%2032%2048%20C30%2054%2024%2054%2023%2049%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M58%2026%20C68%2020%2078%2023%2084%2032%20C89%2039%2084%2047%2078%2043%20C74%2040%2077%2035%2081%2037%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M26%2058%20C20%2068%2023%2078%2032%2084%20C39%2089%2047%2084%2043%2078%20C40%2074%2035%2077%2037%2081%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M84%2032%20C90%2030%2094%2033%2095%2038%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%2084%20C30%2090%2033%2094%2038%2095%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M64%209%20C71%204%2082%206%2088%2011%20C80%2015%2070%2015%2064%209%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M9%2064%20C4%2071%206%2082%2011%2088%20C15%2080%2015%2070%209%2064%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%224.6%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%228%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2234%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+      border-image-slice: 104;
+      border-image-width: 40px;
+      border-image-repeat: round;
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(245, 200, 66, 0.07) 0%, transparent 60%),
+        linear-gradient(180deg, #16203a 0%, #0c1326 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.35rem; }
+    .pdx-bill-docket {
+      margin: 0 0 0.55rem; padding: 0.1rem 0 0.5rem;
+      font-size: 0.78rem; letter-spacing: 0.18em; color: #f6d36b;
+      border-bottom: 3px double rgba(214, 178, 94, 0.5);
+      text-align: center; justify-content: center;
+    }
+    .pdx-bill-head .pdx-bill-kicker { justify-content: center; border-bottom: 0; padding-bottom: 0.2rem; }
+    .pdx-bill-head .pdx-bill-num {
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-weight: 700; text-align: center;
+      font-size: clamp(2.5rem, 12vw, 3.6rem); letter-spacing: 0.02em; color: #fbf6e6;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+    }
+    .pdx-bill-head .pdx-bill-short + .pdx-bill-num { text-align: left; font-family: 'Barlow Condensed', 'Barlow', sans-serif; }
+    .pdx-bill-head .pdx-bill-short { text-align: center; }
+    .pdx-bill-head .pdx-bill-title {
+      text-align: center; font-weight: 700;
+      font-size: clamp(1.15rem, 4.8vw, 1.5rem); line-height: 1.35; color: #f7f0dc;
+    }
+    .pdx-bill-head .pdx-bill-glance { justify-content: center; }
+    @media (max-width: 30rem) {
+      .pdx-bill-head {
+        padding-left: 0.35rem; padding-right: 0.35rem;
+        border-width: 34px; border-image-width: 34px;
+      }
+      /* Keep the split House / Senate vote bars side by side inside the thicker frame. */
+      .pdx-bill-head .pdx-bill-glance { flex-wrap: nowrap; gap: 0.4rem 0.45rem; }
+      .pdx-bill-head .pdx-bill-glance-item { gap: 0.3rem; padding: 0.26rem 0.45rem; }
+      .pdx-bill-head .pdx-bill-glance-bar { width: 2rem; }
+    }
+
+    /* 2 · SECTION HEADERS: larger, bright, with a gold accent bar. */
+    .pdx-bill-doc h2,
+    .pdx-bill-doc summary h2 {
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-weight: 700; font-size: clamp(1.25rem, 5vw, 1.45rem); line-height: 1.25;
+      letter-spacing: 0.005em; text-transform: none; color: #f4f7fb;
+    }
+    .pdx-bill-doc section > h2,
+    .pdx-bill-history > h2 {
+      display: block; margin: 1.8rem 0 0.8rem; padding: 0 0 0.45rem 0.7rem;
+      border-left: 4px solid #f5c842;
+      border-bottom: 1px solid rgba(245, 200, 66, 0.32);
+    }
+    .pdx-bill-doc section > details > summary { padding: 0.2rem 0; }
+    .pdx-bill-doc section > details > summary > h2 {
+      display: inline; padding: 0.1rem 0 0.3rem 0.7rem;
+      border-left: 4px solid #f5c842;
+    }
+    .pdx-bill-doc h2 .pdx-bill-topics-n, .pdx-bill-doc h2 .pdx-bill-packed-n {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    /* Sponsors inside the compact meta strip stay a small label. */
+    .pdx-bill-meta .pdx-bill-sponsors > h2 {
+      margin: 0 0 0.25rem; padding: 0; border: 0;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #9fb4d4;
+    }
+    .pdx-bill-doc .pdx-loop-title {
+      margin: 0 0 0.8rem; padding: 0 0 0.45rem 0.7rem;
+      border-left: 4px solid #f5c842; border-bottom: 1px solid rgba(245, 200, 66, 0.32);
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-weight: 700; font-size: clamp(1.25rem, 5vw, 1.45rem); letter-spacing: 0.005em; color: #f4f7fb;
+    }
+
+    /* 3 · TOPIC CHIPS: brighter surface, clear border, bright text. */
+    .pdx-bill-tag {
+      min-height: 36px; padding: 0 0.75rem;
+      border: 1px solid rgba(214, 178, 94, 0.5);
+      background: rgba(159, 180, 212, 0.14);
+      color: #eef3fb; font-weight: 600;
+    }
+    .pdx-bill-tag[data-ic="on"] {
+      border-color: var(--pdx-ic, rgba(214, 178, 94, 0.5));
+      background: linear-gradient(0deg, rgba(159, 180, 212, 0.12), rgba(159, 180, 212, 0.12)), var(--pdx-ic-wash, transparent);
+      color: #f4f7fb;
+      box-shadow: inset 3px 0 0 var(--pdx-ic, transparent);
+      padding-left: 0.9rem;
+    }
+    .pdx-bill-also-k { color: #c9d8f2; font-size: 0.8rem; }
+
+    /* 4 · LOBBYING SPOTLIGHT */
+    .pdx-bill-doc .pdx-bill-lobby {
+      margin: 1.6rem 0 1rem; padding: 0.2rem 1rem 1rem;
+      border: 1px solid rgba(245, 200, 66, 0.5); border-radius: 12px;
+      background: linear-gradient(180deg, rgba(245, 200, 66, 0.1) 0%, rgba(245, 200, 66, 0.03) 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .pdx-bill-doc .pdx-bill-lobby > h2 { margin-top: 0.9rem; }
+    .pdx-bill-doc .pdx-bill-lobby-sum {
+      margin: 0 0 0.8rem; padding: 0.7rem 0.85rem; border-radius: 10px;
+      border: 1px solid rgba(245, 200, 66, 0.3); background: rgba(7, 11, 22, 0.45);
+      color: #f7f0dc; font-size: 1.05rem; font-weight: 600; line-height: 1.5;
+    }
+    .pdx-bill-lobby-all > summary {
+      display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px;
+      padding: 0.55rem 1rem; border-radius: 10px; list-style: none;
+      border: 1px solid rgba(245, 200, 66, 0.7); background: rgba(245, 200, 66, 0.16);
+      color: #fde68a; font-size: 0.85rem; letter-spacing: 0.06em;
+    }
+    .pdx-bill-lobby-all > summary::-webkit-details-marker { display: none; }
+    .pdx-bill-lobby-all > summary::after { content: "\25BE"; font-size: 0.9rem; }
+    .pdx-bill-lobby-all[open] > summary::after { content: "\25B4"; }
+    .pdx-bill-lobby-all > summary:hover { background: rgba(245, 200, 66, 0.24); }
+
+    /* 5a · QUICK LOOK: high-contrast light text on a bordered, elevated pill. */
+    .pdx-bill-act {
+      border: 1px solid rgba(214, 178, 94, 0.6) !important;
+      background: #1a2542 !important;
+      color: #f4f7fb !important;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+    .pdx-bill-act:hover, .pdx-bill-act:focus-visible { border-color: #f5c842 !important; background: #22305a !important; }
+
+    /* 5b · ROLL CALLS BUTTON: comfortable padding, no cramped wrap. */
+    .pdx-bill-panel button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0.7rem 1.15rem; line-height: 1.35; text-align: center;
+      max-width: 100%;
+    }
+
+    /* 5c · SHARE IMAGE: a real secondary button. */
+    .pdx-bill-share { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pdx-bill-share .pdx-shr-btn {
+      min-height: 44px; padding: 0.6rem 1.05rem; gap: 0.45rem;
+      border-radius: 10px; border: 1px solid rgba(214, 178, 94, 0.6);
+      background: rgba(245, 200, 66, 0.1); color: #fde68a;
+      font-size: 0.85rem; letter-spacing: 0.06em;
+    }
+    .pdx-bill-share .pdx-shr-btn:hover { background: rgba(245, 200, 66, 0.18); color: #fff3c4; }
+  
+    /* Status pill sits fully above the engraved masthead, clear of the filigree corner. */
+    .pdx-bill-doc > .pdx-bill-status {
+      margin: 0 0 0.85rem; max-width: 100%;
+    }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.1rem; }
+    /* Breathing room inside the lobbying list button. */
+    .pdx-bill-doc .pdx-bill-lobby-all > summary {
+      padding: 0.7rem 1.15rem !important; gap: 0.55rem; justify-content: center;
+    }
+
+    /* ══ ONE TOPICS SECTION + TOPIC-CHIP TREE (Dec 17, 2026) ══ */
+    .pdx-bill-topics-one .pdx-bill-also { margin: 0.2rem 0 1rem; }
+    .pdx-bill-topics-one .pdx-bill-also,
+    .pdx-bill-topics-one .pdx-bill-also-keys {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem;
+    }
+    .pdx-bill-topics-one .pdx-bill-also-keys {
+      position: relative; flex: 1 1 100%; width: auto; max-width: 100%; box-sizing: border-box;
+      padding: 0.15rem 0 0.15rem 1rem; margin-left: 0.2rem;
+      border-left: 2px solid rgba(214, 178, 94, 0.5);
+      border-radius: 2px;
+    }
+    .pdx-bill-topics-one .pdx-bill-also > .pdx-bill-tag { margin-left: 1.2rem; }
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag {
+      position: relative;
+      font-size: 0.95rem; font-weight: 700; line-height: 1.3;
+      padding: 0.5rem 0.95rem 0.5rem 1.05rem; min-height: 42px;
+      border-left: 5px solid var(--pdx-stem, #f5c842) !important;
+      box-shadow: none;
+    }
+    /* Branch tick from the trunk to each chip's stem. */
+    .pdx-bill-topics-one .pdx-bill-also-keys .pdx-bill-tag::before {
+      content: ""; position: absolute; left: -1.05rem; top: 50%; width: 0.85rem; height: 2px;
+      background: var(--pdx-stem, #f5c842); opacity: 0.75;
+    }
+    /* Gradient label: the topic's own hue into warm ivory, like leaves along a branch. */
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag { color: #f4f7fb; }
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+      .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag {
+        background-image:
+          linear-gradient(90deg, var(--pdx-stem, #f5c842) 0%, var(--pdx-leaf, #fdf3d0) 100%),
+          linear-gradient(0deg, rgba(159, 180, 212, 0.14), rgba(159, 180, 212, 0.14)) !important;
+        -webkit-background-clip: text, padding-box !important;
+        background-clip: text, padding-box !important;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+    }
+    /* One distinct hue per topic (stem + gradient start), cycled by position. */
+    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+1) { --pdx-stem: #7dd3fc; --pdx-leaf: #e0f2fe; }
+    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+2) { --pdx-stem: #f9a8d4; --pdx-leaf: #fce7f3; }
+    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+3) { --pdx-stem: #86efac; --pdx-leaf: #dcfce7; }
+    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+4) { --pdx-stem: #fcd34d; --pdx-leaf: #fef3c7; }
+    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+5) { --pdx-stem: #c4b5fd; --pdx-leaf: #ede9fe; }
+    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+6) { --pdx-stem: #fdba74; --pdx-leaf: #ffedd5; }
+    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+7) { --pdx-stem: #5eead4; --pdx-leaf: #ccfbf1; }
+    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+8) { --pdx-stem: #fda4af; --pdx-leaf: #ffe4e6; }
+    /* Topic cards inside the one section. */
+    .pdx-bill-iss-link { text-decoration: none; }
+    .pdx-bill-iss-link:hover, .pdx-bill-iss-link:focus-visible { color: #9fdbff; text-decoration: underline; outline: none; }
+    .pdx-bill-topic-counts { margin: 0.55rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem; }
+    .pdx-bill-topic-counts .pdx-bill-topics-split { display: inline; margin: 0; }
+  
+    /* What's next: "See how your reps voted on this bill" shortcut, and the
+       members from the reader's saved state marked inside the roll-call panel. */
+    .pdx-bill-reps-voted { cursor: pointer; font: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+    .bd-vote-row.pdx-bill-my-rep,
+    li.pdx-bill-my-rep {
+      background: rgba(245, 200, 66, 0.14); border-radius: 6px;
+      box-shadow: inset 3px 0 0 #f5c842; padding: 0.15rem 0.4rem 0.15rem 0.55rem !important;
+    }
+    li.pdx-bill-my-rep > a, .bd-vote-row.pdx-bill-my-rep .bd-vote-name { color: #fde68a !important; font-weight: 700; }
+    .pdx-bill-my-rep-k {
+      margin-left: 0.4rem; padding: 0.05rem 0.4rem; border-radius: 999px;
+      border: 1px solid rgba(245, 200, 66, 0.55); color: #fde68a;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.66rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    /* ══ STATUS PILL TUCKED INTO THE BANKNOTE FRAME'S TOP BORDER (Dec 17, 2026) ══
+       Like the old design's tab on the card's top rule: the pill straddles the
+       engraved frame's top rail, with an opaque ground so the gold rails are
+       masked cleanly behind it. Shifted right past the top-left filigree corner. */
+    .pdx-bill-doc > .pdx-bill-status {
+      position: relative; z-index: 2;
+      margin: 0 0 -20px 3.6rem;
+      box-sizing: border-box;
+      max-width: 36rem;
+      padding: 0.4rem 0.95rem;
+      background-color: #0b1224;
+      background-image: none;
+      box-shadow: 0 0 0 3px #0b1224;
+    }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-bill-group="enacted"] { background-image: linear-gradient(rgba(74, 222, 128, 0.14), rgba(74, 222, 128, 0.14)); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-bill-group="passed"] { background-image: linear-gradient(rgba(245, 200, 66, 0.12), rgba(245, 200, 66, 0.12)); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-bill-group="failed"] { background-image: linear-gradient(rgba(248, 113, 113, 0.14), rgba(248, 113, 113, 0.14)); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="support"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(74, 222, 128, 0.45); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="oppose"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(248, 113, 113, 0.5); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="neutral"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(127, 147, 179, 0.3); }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.7rem; }
+    @media (max-width: 30rem) {
+      .pdx-bill-doc > .pdx-bill-status { margin: 0 0 -17px 3.1rem; box-sizing: border-box; max-width: 17rem; }
+      .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.55rem; }
+    }
+</style>
   <link rel="stylesheet" href="/pdx-loop.css">
 </head>
 <body>
@@ -943,19 +1304,30 @@
     // This script, when it can run, also opens or closes every per-milestone
     // fold at once, and retitles the summary. The toggle event does not bubble,
     // so the listener is on capture.
+    function syncTimelineToggle(sec, d) {
+      var open = !!(d && d.open);
+      sec.setAttribute('data-pdx-bill-hx-open', open ? '1' : '0');
+      var folds = sec.querySelectorAll('[data-pdx-bill-hx]');
+      for (var i = 0; i < folds.length; i++) { if (open) folds[i].setAttribute('open', ''); else folds[i].removeAttribute('open'); }
+      var sum = d && d.querySelector('summary');
+      var votes = sec.querySelectorAll('[data-pdx-bill-roll]').length;
+      if (sum) sum.textContent = open ? 'Show milestones only' : 'Show full timeline (' + sec.querySelectorAll('[data-pdx-bill-step]').length + ' actions' +
+        (votes ? ' \u00b7 ' + votes + (votes === 1 ? ' roll call' : ' roll calls') : '') + ')';
+    }
     document.addEventListener('toggle', function (e) {
       var d = e.target;
       if (!d || !d.hasAttribute || !d.hasAttribute('data-pdx-bill-hx-full')) return;
       var sec = d.closest ? d.closest('[data-pdx-bill-history]') : null;
       if (!sec) return;
-      var open = !!d.open;
-      var folds = sec.querySelectorAll('[data-pdx-bill-hx]');
-      for (var i = 0; i < folds.length; i++) { if (open) folds[i].setAttribute('open', ''); else folds[i].removeAttribute('open'); }
-      var sum = d.querySelector('summary');
-      var votes = sec.querySelectorAll('[data-pdx-bill-roll]').length;
-      if (sum) sum.textContent = open ? 'Show milestones only' : 'Show full timeline (' + sec.querySelectorAll('[data-pdx-bill-step]').length + ' actions' +
-        (votes ? ' \u00b7 ' + votes + (votes === 1 ? ' roll call' : ' roll calls') : '') + ')';
+      syncTimelineToggle(sec, d);
     }, true);
+    document.addEventListener('DOMContentLoaded', function () {
+      var fulls = document.querySelectorAll('[data-pdx-bill-history] [data-pdx-bill-hx-full]');
+      for (var i = 0; i < fulls.length; i++) {
+        var sec = fulls[i].closest('[data-pdx-bill-history]');
+        if (sec) syncTimelineToggle(sec, fulls[i]);
+      }
+    });
 
     // THE DOCUMENT'S ONE CONTROL. The panel does not open on load here (see
     // onOwnDocument in bill-detail.js); this is the only way it opens over the
@@ -1171,17 +1543,9 @@
     document.addEventListener('click', function (ev) {
       var t = ev.target && ev.target.closest ? ev.target : null;
       if (!t || !plainClick(ev)) return;
-      // The top "Also touches" chips scroll to their row; with no row they stay links.
-      var chip = t.closest('[data-pdx-bill-also] a[data-pdx-bill-tag]');
-      if (chip) {
-        var key = chip.getAttribute('data-pdx-bill-tag') || '';
-        if (rowFor(key)) {
-          ev.preventDefault();
-          goTo(key, true);
-          try { history.replaceState(history.state, '', '#pdx-topic-' + key); } catch (e) {}
-        }
-        return;
-      }
+      // The top "Also touches" chips ("Every topic this bill touches") are plain
+      // links to the topic's own page, /i/<key>: no scroll detour down the bill.
+      // Arriving on /b/…#pdx-topic-<key> still lands on that topic's row (arrive()).
       // "Quick look": the in-page issue drawer where this document has one, else the
       // issue address, which opens the same drawer on arrival.
       var door = t.closest('[data-pdx-open-drawer]');
@@ -1203,6 +1567,193 @@
     window.addEventListener('load', function () { arrive(); setTimeout(arrive, 700); });
     window.addEventListener('hashchange', arrive);
   })();
+  </script>
+  <script>
+  // TOPIC CONTEXT. A bill page opened on one topic (/b/…#pdx-topic-<key>) colours
+  // its history and status for THAT topic instead of the bill's overall reading.
+  // The sides ride on data-pdx-stance-dirs ("key:s", "key:o", "key:b" both sides,
+  // "key:-"); each row carries data-pdx-motion (1 forward, -1 blocked, 0 neither).
+  // Same rule as netlify/lib/bill-timeline-stance.mjs. Display only.
+  (function () {
+    function topicFromHash() {
+      var m = /^#pdx-topic-([A-Za-z0-9_]+)$/.exec(location.hash || '');
+      return m ? m[1] : '';
+    }
+    function dirFor(dirs, key) {
+      var parts = String(dirs || '').split(/\s+/);
+      for (var i = 0; i < parts.length; i++) {
+        var at = parts[i].lastIndexOf(':');
+        if (at > 0 && parts[i].slice(0, at) === key) {
+          var d = parts[i].slice(at + 1);
+          return d === 's' || d === 'o' ? d : '';
+        }
+      }
+      return '';
+    }
+    function stance(motion, dir) {
+      if (!motion || (dir !== 's' && dir !== 'o')) return 'neutral';
+      return (dir === 's' ? motion > 0 : motion < 0) ? 'support' : 'oppose';
+    }
+    var WORD = { support: 'In line with the mapped topic', oppose: 'Runs against the mapped topic' };
+    function paint(el, st) {
+      el.setAttribute('data-pdx-stance', st);
+      var w = el.querySelector(':scope > .pdx-bill-stance-w');
+      if (st === 'neutral') { if (w) w.parentNode.removeChild(w); return; }
+      if (!w) {
+        w = document.createElement('span');
+        w.className = 'pdx-sr pdx-bill-stance-w';
+        el.insertBefore(w, el.firstChild);
+      }
+      w.textContent = WORD[st];
+    }
+    function apply() {
+      var key = topicFromHash();
+      var rows = document.querySelectorAll('[data-pdx-motion]');
+      for (var i = 0; i < rows.length; i++) {
+        var el = rows[i];
+        if (!el.hasAttribute('data-pdx-stance-base')) el.setAttribute('data-pdx-stance-base', el.getAttribute('data-pdx-stance') || 'neutral');
+        if (!key) { paint(el, el.getAttribute('data-pdx-stance-base')); continue; }
+        var host = el.hasAttribute('data-pdx-stance-dirs') ? el : (el.closest ? el.closest('[data-pdx-stance-dirs]') : null);
+        var dir = host ? dirFor(host.getAttribute('data-pdx-stance-dirs'), key) : '';
+        paint(el, stance(parseInt(el.getAttribute('data-pdx-motion'), 10) || 0, dir));
+      }
+      var legends = document.querySelectorAll('[data-pdx-bill-stance-legend]');
+      for (var j = 0; j < legends.length; j++) {
+        var lg = legends[j];
+        if (!lg.hasAttribute('data-pdx-legend-base')) lg.setAttribute('data-pdx-legend-base', lg.hidden ? '0' : '1');
+        if (!key) { lg.hidden = lg.getAttribute('data-pdx-legend-base') !== '1'; continue; }
+        var sec = lg.closest ? lg.closest('[data-pdx-stance-dirs]') : null;
+        lg.hidden = !(sec && dirFor(sec.getAttribute('data-pdx-stance-dirs'), key));
+      }
+    }
+    window.PDXBillStanceRecolor = apply;
+    window.addEventListener('hashchange', apply);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+  })();
+  </script>
+  <script>
+
+// "See how your reps voted on this bill" — a What's next shortcut on /b/ pages.
+// Opens this bill's roll-call panel (the same control as "Roll calls, members
+// and the bundle"). If the reader has a saved location (politidex_voter_location),
+// it opens "How members voted" and marks the members from their state, scrolling
+// to the first one. With no saved location it just opens the roll calls.
+(function () {
+  'use strict';
+  var ST = {alabama:'AL',alaska:'AK',arizona:'AZ',arkansas:'AR',california:'CA',colorado:'CO',connecticut:'CT',delaware:'DE','district of columbia':'DC',florida:'FL',georgia:'GA',hawaii:'HI',idaho:'ID',illinois:'IL',indiana:'IN',iowa:'IA',kansas:'KS',kentucky:'KY',louisiana:'LA',maine:'ME',maryland:'MD',massachusetts:'MA',michigan:'MI',minnesota:'MN',mississippi:'MS',missouri:'MO',montana:'MT',nebraska:'NE',nevada:'NV','new hampshire':'NH','new jersey':'NJ','new mexico':'NM','new york':'NY','north carolina':'NC','north dakota':'ND',ohio:'OH',oklahoma:'OK',oregon:'OR',pennsylvania:'PA','puerto rico':'PR','rhode island':'RI','south carolina':'SC','south dakota':'SD',tennessee:'TN',texas:'TX',utah:'UT',vermont:'VT',virginia:'VA',washington:'WA','west virginia':'WV',wisconsin:'WI',wyoming:'WY'};
+  function savedState() {
+    try {
+      var p = JSON.parse(localStorage.getItem('politidex_voter_location') || 'null');
+      var s = p && typeof p.state === 'string' ? p.state.trim() : '';
+      if (!s) return '';
+      if (/^[A-Za-z]{2}$/.test(s)) return s.toUpperCase();
+      return ST[s.toLowerCase()] || '';
+    } catch (e) { return ''; }
+  }
+  function addButton() {
+    var sec = document.getElementById('pdx-loop');
+    if (!sec || sec.getAttribute('data-pdx-loop-kind') !== 'bill') return;
+    if (sec.querySelector('[data-pdx-bill-reps-voted]')) return;
+    var acts = sec.querySelector('[data-pdx-loop-step="1"] .pdx-loop-acts');
+    if (!acts) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pdx-loop-a pdx-loop-btn pdx-bill-reps-voted';
+    b.setAttribute('data-pdx-bill-reps-voted', '');
+    b.textContent = 'See how your reps voted on this bill';
+    acts.appendChild(b);
+  }
+  // pid -> state code, read from the document's own roll-call member lists.
+  function stateByPid() {
+    var map = {};
+    var links = document.querySelectorAll('#pdx-bill-doc [data-pdx-bill-roll-member]');
+    for (var i = 0; i < links.length; i++) {
+      var li = links[i].closest('li');
+      var pm = li && li.querySelector('.pdx-bill-rolls-pm');
+      var m = pm && (/-([A-Z]{2})\s*$/.exec(pm.textContent || '') || /^([A-Z]{2})\s*$/.exec(pm.textContent || ''));
+      if (m) map[links[i].getAttribute('data-pdx-bill-roll-member')] = m[1];
+    }
+    return map;
+  }
+  function openUp(el) {
+    var d = el.closest('details');
+    while (d) { d.open = true; d = d.parentNode && d.parentNode.closest ? d.parentNode.closest('details') : null; }
+  }
+  function tag(row) {
+    row.classList.add('pdx-bill-my-rep');
+    if (!row.querySelector('.pdx-bill-my-rep-k')) {
+      var k = document.createElement('span');
+      k.className = 'pdx-bill-my-rep-k';
+      k.textContent = 'Your state';
+      row.appendChild(k);
+    }
+  }
+  // Marks members from the reader's state in the roll-call panel ("See who
+  // voted" lists) and in the document's own roll-call lists. Returns true once
+  // the panel's member rows exist.
+  function markReps(st) {
+    var map = stateByPid();
+    var panel = document.querySelector('.bd-overlay');
+    if (!panel) return false;
+    var sums = panel.querySelectorAll('summary');
+    for (var s = 0; s < sums.length; s++) {
+      if (/See who voted/.test(sums[s].textContent || '') && sums[s].parentElement && !sums[s].parentElement.open) sums[s].parentElement.open = true;
+    }
+    var rows = panel.querySelectorAll('.bd-vote-row');
+    if (!rows.length) return false;
+    var first = null;
+    for (var i = 0; i < rows.length; i++) {
+      var btn = rows[i].querySelector('[data-pid]');
+      var pid = btn && btn.getAttribute('data-pid');
+      if (pid && map[pid] === st) {
+        openUp(rows[i]);
+        tag(rows[i]);
+        if (!first) first = rows[i];
+      }
+    }
+    var docRows = document.querySelectorAll('#pdx-bill-doc [data-pdx-bill-roll-member]');
+    for (var j = 0; j < docRows.length; j++) {
+      if (map[docRows[j].getAttribute('data-pdx-bill-roll-member')] === st) {
+        var li = docRows[j].closest('li');
+        if (li) { openUp(li); tag(li); }
+      }
+    }
+    if (first) { try { first.scrollIntoView({ block: 'center' }); } catch (e) { first.scrollIntoView(); } }
+    return true;
+  }
+  function openRolls() {
+    var seam = document.getElementById('pdx-bill-doc');
+    var n = seam && seam.getAttribute('data-number');
+    if (!n || seam.hasAttribute('data-pdx-bill-empty')) return;
+    if (window.PDXBillDetail && typeof window.PDXBillDetail.open === 'function') {
+      window.PDXBillDetail.open(n, seam.getAttribute('data-sitting') || '', { arrival: true });
+    } else {
+      var pb = document.querySelector('[data-pdx-bill-panel]');
+      if (pb) pb.click();
+    }
+    var st = savedState();
+    if (!st) return;
+    var tries = 0;
+    (function wait() {
+      tries++;
+      if (markReps(st) || tries > 40) return;
+      setTimeout(wait, 250);
+    })();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-pdx-bill-reps-voted]') : null;
+    if (!b) return;
+    e.preventDefault();
+    openRolls();
+  });
+  function boot() {
+    addButton();
+    var doc = document.getElementById('pdx-bill-doc') || document.body;
+    if (window.MutationObserver && doc) new MutationObserver(addButton).observe(doc, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.addEventListener('load', addButton);
+})();
   </script>
 </body>
 </html>

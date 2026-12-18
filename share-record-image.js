@@ -2254,7 +2254,8 @@
   function billPayloadFromDetail(detail) {
     var m = detail && detail.measure;
     if (!m || !clean(m.number)) return null;
-    var rows = [], srcUrl = '';
+    var mu = m.source && m.source.url ? str(m.source.url) : '';
+    var rows = [], srcUrl = '', fromIssues = false;
     (Array.isArray(detail.provisions) ? detail.provisions : []).forEach(function (pv) {
       if (!pv) return;
       var d = clean(pv.description), l = clean(pv.label);
@@ -2264,12 +2265,47 @@
       if (!srcUrl) srcUrl = url;
       rows.push({ key: str(pv.issueKey), text: clipSentence(l ? l + ': ' + d : d, ROW_TEXT_MAX), src: [url] });
     });
+    // Fallback when a bill has no provisions yet: build rows from its sourced
+    // topic explanations (issues[].rationale), cited to the official bill record.
+    if (!rows.length && Array.isArray(detail.issues) && detail.issues.length) {
+      var seenKey = {};
+      detail.issues.forEach(function (it) {
+        if (!it) return;
+        var raw = clean(it.rationale);
+        if (!raw) return;
+        try {
+          var RR = window.PDXReaderRationale;
+          if (RR && typeof RR.scrub === 'function') raw = clean(RR.scrub(raw));
+        } catch (e) {}
+        if (!raw) return;
+        var url = (it.source && it.source.url ? str(it.source.url) : str(it.sourceUrl)) || mu;
+        if (!/^https?:\/\//i.test(url)) return;
+        var k = str(it.issueKey);
+        if (k && seenKey[k]) return;
+        if (k) seenKey[k] = 1;
+        if (!srcUrl) srcUrl = url;
+        rows.push({ key: k, text: clipSentence(raw, ROW_TEXT_MAX), src: [url] });
+      });
+      if (rows.length) fromIssues = true;
+    }
     if (!rows.length) return null;
     var cong = /^\d{2,3}$/.test(str(m.congress)) ? str(m.congress) : '';
-    var outcomes = [], mu = m.source && m.source.url ? str(m.source.url) : '';
+    var outcomes = [];
     var line = STATUS_LINE[str(m.status)] || (m.status ? clean(str(m.status).replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); }) + '.' : '');
     if (line && /^https?:\/\//i.test(mu)) outcomes.push({ label: 'STATUS', text: line, cite: clean((m.source && m.source.label) || hostOf(mu)) });
-    var srcs = [{ label: "What's in it: " + clean(m.number) + ' provisions', url: srcUrl }];
+    if (Array.isArray(detail.rollcalls) && detail.rollcalls.length && /^https?:\/\//i.test(mu)) {
+      var latest = {};
+      detail.rollcalls.forEach(function (rc) {
+        if (!rc || rc.procedural) return;
+        var ch = /senate/i.test(str(rc.chamber)) ? 'Senate' : /house/i.test(str(rc.chamber)) ? 'House' : '';
+        if (!ch || latest[ch]) return;
+        var y = rc.yeaCount != null ? rc.yeaCount : rc.yea, n = rc.nayCount != null ? rc.nayCount : rc.nay;
+        if (typeof y === 'number' && typeof n === 'number' && y + n > 0) latest[ch] = ch + ' ' + y + '\u2013' + n;
+      });
+      var tallyBits = [latest.House, latest.Senate].filter(Boolean);
+      if (tallyBits.length) outcomes.push({ label: 'VOTE', text: tallyBits.join(' \u00b7 ') + '.', cite: clean((m.source && m.source.label) || hostOf(mu)) });
+    }
+    var srcs = [{ label: "What's in it: " + clean(m.number) + (fromIssues ? ' topic record' : ' provisions'), url: srcUrl }];
     return { congress: cong, number: clean(m.number), title: (function () {
       var raw = clean(m.title || m.shortTitle);
       try {

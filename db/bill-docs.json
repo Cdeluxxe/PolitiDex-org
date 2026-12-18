@@ -8819,7 +8819,8 @@
     {
      "i": "Protect Rural Hospitals",
      "k": "health_rural",
-     "d": "s"
+     "d": "s",
+     "b": 1
     },
     {
      "i": "School Choice & Education Freedom",
@@ -24132,7 +24133,8 @@
      "i": "Climate Action & Clean Energy",
      "k": "climate_action",
      "l": "Would continue farm renewable energy aid but limit USDA farm solar funding and exempt farm equipment from engine rules.",
-     "d": "s"
+     "d": "s",
+     "b": 1
     },
     {
      "i": "Cut Federal Red Tape",
@@ -24180,7 +24182,8 @@
      "i": "Pesticide Review & Safety Rules",
      "k": "pesticide_rules",
      "l": "Would add endangered species steps to pesticide reviews but push the review deadline to 2031.",
-     "d": "s"
+     "d": "s",
+     "b": 1
     },
     {
      "i": "Practical Stewardship",
@@ -25741,7 +25744,8 @@
      "i": "Pandemic Preparedness",
      "k": "pandemic_preparedness",
      "l": "Would fund global outbreak response but bar funds for the WHO pandemic accord.",
-     "d": "s"
+     "d": "s",
+     "b": 1
     },
     {
      "i": "Peace Through Strength",
@@ -25948,7 +25952,8 @@
      "i": "Food Safety & FDA Oversight",
      "k": "food_drug_safety",
      "l": "Would fund FDA and meat inspection but delay the food traceability rule to July 2028; the House passed it 213-210.",
-     "d": "s"
+     "d": "s",
+     "b": 1
     },
     {
      "i": "Foreign Farmland Ownership",
@@ -38243,7 +38248,8 @@
     {
      "i": "Mine Cleanup & Mining Waste",
      "k": "mine_cleanup",
-     "d": "s"
+     "d": "s",
+     "b": 1
     },
     {
      "i": "Nuclear Power",
@@ -38257,7 +38263,8 @@
     {
      "i": "Private Property Rights",
      "k": "property_rights",
-     "d": "o"
+     "d": "o",
+     "b": 1
     },
     {
      "i": "Protect Public Lands",
@@ -38282,7 +38289,8 @@
     {
      "i": "Tribal Consultation & Rights",
      "k": "tribal_consultation",
-     "d": "s"
+     "d": "s",
+     "b": 1
     },
     {
      "i": "Whose Rule Governs: State or Federal",

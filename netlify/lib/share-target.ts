@@ -101,7 +101,7 @@ export function canonicalPersonId(id: string): string {
 // the effect line stored for that pair, where one is. The same set
 // the sitemap lists bills from, so an advertised address is always one of these.
 type BillDocRec = {
-  s: string; n: string; c?: string; t?: string; m?: { i: string; k?: string; l?: string; d?: string }[];
+  s: string; n: string; c?: string; t?: string; m?: { i: string; k?: string; l?: string; d?: string; b?: number }[];
   // From the official record (db/bill-record.json via gen-bill-docs.mjs).
   st?: string; sl?: string; o?: { c?: string; d?: string };
   sp?: { s?: string[]; f?: string[]; c?: string[] }; su?: { s?: number; f?: number; c?: number };
@@ -140,7 +140,10 @@ export type BillDoc = {
   sittingText: string;
   // `key` is the issue's own key, carried so the page can link each issue to
   // /i/<key>; "" where the snapshot holds none.
-  issues: { issue: string; key: string; line: string }[];
+  //   d            the curated side, "s" (a Yea supports the topic) or "o" (a Yea
+  //                opposes it), only where the snapshot stores one; b: both sides
+  //                of that topic on this bill. Read only by the timeline colours.
+  issues: { issue: string; key: string; line: string; d?: "s" | "o"; b?: boolean }[];
   // THE OFFICIAL RECORD. Empty on a "live" document (a measure newer than the
   // snapshot): the page then prints identity only, and no status, sponsor or
   // history is guessed for it.
@@ -307,6 +310,8 @@ function billDocOf(r: BillDocRec): BillDoc {
       issue: x.i,
       key: typeof x.k === "string" && /^[A-Za-z0-9_]+$/.test(x.k) ? x.k : "",
       line: x.l || "",
+      ...(x.d === "s" || x.d === "o" ? { d: x.d as "s" | "o" } : {}),
+      ...(x.b ? { b: true } : {}),
     })),
     status: r.st && r.sl ? { key: r.st, label: r.sl } : null,
     origin: r.o && (r.o.c || r.o.d) ? { chamber: r.o.c || "", date: r.o.d || "" } : null,

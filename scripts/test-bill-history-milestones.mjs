@@ -99,7 +99,7 @@ async function seamFor(d) {
   const res = await EDGE(new Request("https://politidex.fyi" + p), ctx);
   return ((await res.text()).match(seamRe) || [, ""])[1];
 }
-const STEP = /<li data-pdx-bill-step>(?:<time datetime="([^"]+)">[^<]*<\/time> )?<b>([^<]*)<\/b>(?: <span class="pdx-bill-step-x">([^<]*)<\/span>)?<\/li>/g;
+const STEP = /<li data-pdx-bill-step(?: [^>]*)?>(?:<span class="pdx-sr pdx-bill-stance-w">[^<]*<\/span> )?(?:<time datetime="([^"]+)">[^<]*<\/time> )?<b>([^<]*)<\/b>(?: <span class="pdx-bill-vote-pill" data-pdx-vote-pill>[^<]*<\/span>)?(?: <span class="pdx-bill-step-x">([^<]*)<\/span>)?(?: <span class="pdx-sr pdx-bill-stance-w">[^<]*<\/span>)?<\/li>/g;
 let pages = 0, folded = 0, withFold = 0;
 const pageOf = {};
 for (const [k, d] of Object.entries(DOCS)) {

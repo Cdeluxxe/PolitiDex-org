@@ -649,10 +649,16 @@ export function measureAddresses(ROOT, opts = {}) {
             // Only the side changes, and only when the row still holds the one the
             // statement's guard names.
             if (r.issues.has(op.key) && (!op.guard || r.dirs.get(op.key) === op.guard)) { r.dirs.set(op.key, op.to); stats.corrections++; }
+            if (r.issues.has(op.key) && r.sideSets && r.sideSets.has(op.key)) {
+              const set = r.sideSets.get(op.key);
+              if (!op.guard) r.sideSets.set(op.key, new Set([op.to]));
+              else if (set.has(op.guard)) { set.delete(op.guard); set.add(op.to); }
+            }
             continue;
           }
           if (op.kind === "delete") {
             if (op.from ? r.issues.delete(op.from) : (r.issues.size && (r.issues.clear(), true))) stats.corrections++;
+            if (r.sideSets) { if (op.from) r.sideSets.delete(op.from); else r.sideSets.clear(); }
           } else if (r.issues.has(op.from) && !r.issues.has(op.to)) {
             // A move onto a key the measure already holds is what the NOT EXISTS
             // guards in these files refuse; the old row stays where it was.
@@ -660,6 +666,11 @@ export function measureAddresses(ROOT, opts = {}) {
             const was = r.dirs.get(op.from);
             r.dirs.delete(op.from);
             if (was && !op.resetsMeaning) r.dirs.set(op.to, was);
+            if (r.sideSets) {
+              const wasSet = r.sideSets.get(op.from);
+              r.sideSets.delete(op.from);
+              if (wasSet && !op.resetsMeaning) r.sideSets.set(op.to, wasSet);
+            }
           }
         }
       }
@@ -719,6 +730,7 @@ export function measureAddresses(ROOT, opts = {}) {
                 issueKeys: [],
                 issues: new Set(),
                 dirs: new Map(), // issue key -> curated support_meaning, as inserted
+                sideSets: new Map(), // issue key -> Set of every curated support_meaning still on it (both sides = 2)
                 files: [file],
               });
             } else {
@@ -767,6 +779,7 @@ export function measureAddresses(ROOT, opts = {}) {
               // The curated reading of a Yea on this measure, for the same pair.
               const sm = literal(col(t, "support_meaning"));
               if (sm && !r.dirs.has(ik)) r.dirs.set(ik, sm);
+              if (sm && r.sideSets) { if (!r.sideSets.has(ik)) r.sideSets.set(ik, new Set()); r.sideSets.get(ik).add(sm); }
             }
           }
           else { r.acts++; stats.acts++; }
