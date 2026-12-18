@@ -621,6 +621,155 @@
 
     /* The panel opens below this document's one-row bar rather than over it. */
     .bd-overlay { top: var(--pdx-chrome); }
+  
+    /* ══ BILL PAGE VISUAL UPGRADES (Dec 17, 2026) ══════════════════════════════
+       1 · engraved banknote masthead frame, 2 · bigger section headers, 3 · brighter
+       topic chips, 4 · lobbying spotlight, 5 · button contrast fixes. Display only. */
+
+    /* 1 · OFFICIAL MASTHEAD: a U.S. banknote-style engraved frame. One inline SVG
+       (no external asset) drawn as a border-image: crisp antique-gold outer rule,
+       a fine guilloché wave band, an inner double rule, and symmetrical filigree
+       scrollwork in all four corners. The text inside stays clear of the frame. */
+    .pdx-bill-head {
+      padding: 1.1rem 0.9rem 1.1rem;
+      border: 26px solid transparent;
+      border-radius: 0;
+      border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%20viewBox%3D%220%200%20240%20240%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22w%22%20width%3D%2214%22%20height%3D%229%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M0%204.5%20C3.5%200.5%2010.5%208.5%2014%204.5%22%20fill%3D%22none%22%20stroke%3D%22%23d6b25e%22%20stroke-width%3D%220.9%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M0%204.5%20C3.5%208.5%2010.5%200.5%2014%204.5%22%20fill%3D%22none%22%20stroke%3D%22%23d6b25e%22%20stroke-width%3D%220.6%22%20opacity%3D%22.6%22%2F%3E%3C%2Fpattern%3E%3Cpattern%20id%3D%22wv%22%20width%3D%229%22%20height%3D%2214%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M4.5%200%20C0.5%203.5%208.5%2010.5%204.5%2014%22%20fill%3D%22none%22%20stroke%3D%22%23d6b25e%22%20stroke-width%3D%220.9%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%200%20C8.5%203.5%200.5%2010.5%204.5%2014%22%20fill%3D%22none%22%20stroke%3D%22%23d6b25e%22%20stroke-width%3D%220.6%22%20opacity%3D%22.6%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%22237%22%20height%3D%22237%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%22232%22%20height%3D%229%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%22227%22%20width%3D%22232%22%20height%3D%229%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%229%22%20height%3D%22232%22%20fill%3D%22url%28%23wv%29%22%2F%3E%3Crect%20x%3D%22227%22%20y%3D%224%22%20width%3D%229%22%20height%3D%22232%22%20fill%3D%22url%28%23wv%29%22%2F%3E%3Crect%20x%3D%2213.5%22%20y%3D%2213.5%22%20width%3D%22213%22%20height%3D%22213%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%221.6%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2217%22%20width%3D%22206%22%20height%3D%22206%22%20fill%3D%22none%22%20stroke%3D%22%23d6b25e%22%20stroke-width%3D%220.7%22%20opacity%3D%22.75%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2046%20L4%2012%20Q4%204%2012%204%20L46%204%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M12%2012%20C22%208%2034%2010%2040%2018%20C45%2025%2040%2033%2033%2030%20C27%2027%2030%2020%2036%2022%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M12%2012%20C8%2022%2010%2034%2018%2040%20C25%2045%2033%2040%2030%2033%20C27%2027%2020%2030%2022%2036%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M40%2018%20C48%2014%2054%2016%2058%2022%20C61%2027%2058%2032%2054%2030%20C51%2028%2053%2024%2056%2025%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M18%2040%20C14%2048%2016%2054%2022%2058%20C27%2061%2032%2058%2030%2054%20C28%2051%2024%2053%2025%2056%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M16%2016%20C24%2024%2030%2026%2036%2024%22%20stroke-width%3D%220.9%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M16%2016%20C24%2024%2026%2030%2024%2036%22%20stroke-width%3D%220.9%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M44%207%20C49%204%2056%205%2060%208%20C55%2011%2048%2011%2044%207%20Z%22%20stroke-width%3D%221%22%20fill%3D%22%23e8c878%22%20fill-opacity%3D%22.25%22%2F%3E%3Cpath%20d%3D%22M7%2044%20C4%2049%205%2056%208%2060%20C11%2055%2011%2048%207%2044%20Z%22%20stroke-width%3D%221%22%20fill%3D%22%23e8c878%22%20fill-opacity%3D%22.25%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221%22%20fill%3D%22%23e8c878%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28240%200%29%20scale%28-1%201%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2046%20L4%2012%20Q4%204%2012%204%20L46%204%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M12%2012%20C22%208%2034%2010%2040%2018%20C45%2025%2040%2033%2033%2030%20C27%2027%2030%2020%2036%2022%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M12%2012%20C8%2022%2010%2034%2018%2040%20C25%2045%2033%2040%2030%2033%20C27%2027%2020%2030%2022%2036%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M40%2018%20C48%2014%2054%2016%2058%2022%20C61%2027%2058%2032%2054%2030%20C51%2028%2053%2024%2056%2025%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M18%2040%20C14%2048%2016%2054%2022%2058%20C27%2061%2032%2058%2030%2054%20C28%2051%2024%2053%2025%2056%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M16%2016%20C24%2024%2030%2026%2036%2024%22%20stroke-width%3D%220.9%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M16%2016%20C24%2024%2026%2030%2024%2036%22%20stroke-width%3D%220.9%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M44%207%20C49%204%2056%205%2060%208%20C55%2011%2048%2011%2044%207%20Z%22%20stroke-width%3D%221%22%20fill%3D%22%23e8c878%22%20fill-opacity%3D%22.25%22%2F%3E%3Cpath%20d%3D%22M7%2044%20C4%2049%205%2056%208%2060%20C11%2055%2011%2048%207%2044%20Z%22%20stroke-width%3D%221%22%20fill%3D%22%23e8c878%22%20fill-opacity%3D%22.25%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221%22%20fill%3D%22%23e8c878%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%280%20240%29%20scale%281%20-1%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2046%20L4%2012%20Q4%204%2012%204%20L46%204%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M12%2012%20C22%208%2034%2010%2040%2018%20C45%2025%2040%2033%2033%2030%20C27%2027%2030%2020%2036%2022%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M12%2012%20C8%2022%2010%2034%2018%2040%20C25%2045%2033%2040%2030%2033%20C27%2027%2020%2030%2022%2036%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M40%2018%20C48%2014%2054%2016%2058%2022%20C61%2027%2058%2032%2054%2030%20C51%2028%2053%2024%2056%2025%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M18%2040%20C14%2048%2016%2054%2022%2058%20C27%2061%2032%2058%2030%2054%20C28%2051%2024%2053%2025%2056%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M16%2016%20C24%2024%2030%2026%2036%2024%22%20stroke-width%3D%220.9%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M16%2016%20C24%2024%2026%2030%2024%2036%22%20stroke-width%3D%220.9%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M44%207%20C49%204%2056%205%2060%208%20C55%2011%2048%2011%2044%207%20Z%22%20stroke-width%3D%221%22%20fill%3D%22%23e8c878%22%20fill-opacity%3D%22.25%22%2F%3E%3Cpath%20d%3D%22M7%2044%20C4%2049%205%2056%208%2060%20C11%2055%2011%2048%207%2044%20Z%22%20stroke-width%3D%221%22%20fill%3D%22%23e8c878%22%20fill-opacity%3D%22.25%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221%22%20fill%3D%22%23e8c878%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28240%20240%29%20scale%28-1%20-1%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2046%20L4%2012%20Q4%204%2012%204%20L46%204%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M12%2012%20C22%208%2034%2010%2040%2018%20C45%2025%2040%2033%2033%2030%20C27%2027%2030%2020%2036%2022%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M12%2012%20C8%2022%2010%2034%2018%2040%20C25%2045%2033%2040%2030%2033%20C27%2027%2020%2030%2022%2036%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M40%2018%20C48%2014%2054%2016%2058%2022%20C61%2027%2058%2032%2054%2030%20C51%2028%2053%2024%2056%2025%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M18%2040%20C14%2048%2016%2054%2022%2058%20C27%2061%2032%2058%2030%2054%20C28%2051%2024%2053%2025%2056%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M16%2016%20C24%2024%2030%2026%2036%2024%22%20stroke-width%3D%220.9%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M16%2016%20C24%2024%2026%2030%2024%2036%22%20stroke-width%3D%220.9%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M44%207%20C49%204%2056%205%2060%208%20C55%2011%2048%2011%2044%207%20Z%22%20stroke-width%3D%221%22%20fill%3D%22%23e8c878%22%20fill-opacity%3D%22.25%22%2F%3E%3Cpath%20d%3D%22M7%2044%20C4%2049%205%2056%208%2060%20C11%2055%2011%2048%207%2044%20Z%22%20stroke-width%3D%221%22%20fill%3D%22%23e8c878%22%20fill-opacity%3D%22.25%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221%22%20fill%3D%22%23e8c878%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+      border-image-slice: 72;
+      border-image-width: 26px;
+      border-image-repeat: round;
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(245, 200, 66, 0.07) 0%, transparent 60%),
+        linear-gradient(180deg, #16203a 0%, #0c1326 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.35rem; }
+    .pdx-bill-docket {
+      margin: 0 0 0.55rem; padding: 0.1rem 0 0.5rem;
+      font-size: 0.78rem; letter-spacing: 0.18em; color: #f6d36b;
+      border-bottom: 3px double rgba(214, 178, 94, 0.5);
+      text-align: center; justify-content: center;
+    }
+    .pdx-bill-head .pdx-bill-kicker { justify-content: center; border-bottom: 0; padding-bottom: 0.2rem; }
+    .pdx-bill-head .pdx-bill-num {
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-weight: 700; text-align: center;
+      font-size: clamp(2.5rem, 12vw, 3.6rem); letter-spacing: 0.02em; color: #fbf6e6;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+    }
+    .pdx-bill-head .pdx-bill-short + .pdx-bill-num { text-align: left; font-family: 'Barlow Condensed', 'Barlow', sans-serif; }
+    .pdx-bill-head .pdx-bill-short { text-align: center; }
+    .pdx-bill-head .pdx-bill-title {
+      text-align: center; font-weight: 700;
+      font-size: clamp(1.15rem, 4.8vw, 1.5rem); line-height: 1.35; color: #f7f0dc;
+    }
+    .pdx-bill-head .pdx-bill-glance { justify-content: center; }
+    @media (max-width: 30rem) {
+      .pdx-bill-head {
+        padding-left: 0.55rem; padding-right: 0.55rem;
+        border-width: 22px; border-image-width: 22px;
+      }
+    }
+
+    /* 2 · SECTION HEADERS: larger, bright, with a gold accent bar. */
+    .pdx-bill-doc h2,
+    .pdx-bill-doc summary h2 {
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-weight: 700; font-size: clamp(1.25rem, 5vw, 1.45rem); line-height: 1.25;
+      letter-spacing: 0.005em; text-transform: none; color: #f4f7fb;
+    }
+    .pdx-bill-doc section > h2,
+    .pdx-bill-history > h2 {
+      display: block; margin: 1.8rem 0 0.8rem; padding: 0 0 0.45rem 0.7rem;
+      border-left: 4px solid #f5c842;
+      border-bottom: 1px solid rgba(245, 200, 66, 0.32);
+    }
+    .pdx-bill-doc section > details > summary { padding: 0.2rem 0; }
+    .pdx-bill-doc section > details > summary > h2 {
+      display: inline; padding: 0.1rem 0 0.3rem 0.7rem;
+      border-left: 4px solid #f5c842;
+    }
+    .pdx-bill-doc h2 .pdx-bill-topics-n, .pdx-bill-doc h2 .pdx-bill-packed-n {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    /* Sponsors inside the compact meta strip stay a small label. */
+    .pdx-bill-meta .pdx-bill-sponsors > h2 {
+      margin: 0 0 0.25rem; padding: 0; border: 0;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #9fb4d4;
+    }
+    .pdx-bill-doc .pdx-loop-title {
+      margin: 0 0 0.8rem; padding: 0 0 0.45rem 0.7rem;
+      border-left: 4px solid #f5c842; border-bottom: 1px solid rgba(245, 200, 66, 0.32);
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-weight: 700; font-size: clamp(1.25rem, 5vw, 1.45rem); letter-spacing: 0.005em; color: #f4f7fb;
+    }
+
+    /* 3 · TOPIC CHIPS: brighter surface, clear border, bright text. */
+    .pdx-bill-tag {
+      min-height: 36px; padding: 0 0.75rem;
+      border: 1px solid rgba(214, 178, 94, 0.5);
+      background: rgba(159, 180, 212, 0.14);
+      color: #eef3fb; font-weight: 600;
+    }
+    .pdx-bill-tag[data-ic="on"] {
+      border-color: var(--pdx-ic, rgba(214, 178, 94, 0.5));
+      background: linear-gradient(0deg, rgba(159, 180, 212, 0.12), rgba(159, 180, 212, 0.12)), var(--pdx-ic-wash, transparent);
+      color: #f4f7fb;
+      box-shadow: inset 3px 0 0 var(--pdx-ic, transparent);
+      padding-left: 0.9rem;
+    }
+    .pdx-bill-also-k { color: #c9d8f2; font-size: 0.8rem; }
+
+    /* 4 · LOBBYING SPOTLIGHT */
+    .pdx-bill-doc .pdx-bill-lobby {
+      margin: 1.6rem 0 1rem; padding: 0.2rem 1rem 1rem;
+      border: 1px solid rgba(245, 200, 66, 0.5); border-radius: 12px;
+      background: linear-gradient(180deg, rgba(245, 200, 66, 0.1) 0%, rgba(245, 200, 66, 0.03) 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .pdx-bill-doc .pdx-bill-lobby > h2 { margin-top: 0.9rem; }
+    .pdx-bill-doc .pdx-bill-lobby-sum {
+      margin: 0 0 0.8rem; padding: 0.7rem 0.85rem; border-radius: 10px;
+      border: 1px solid rgba(245, 200, 66, 0.3); background: rgba(7, 11, 22, 0.45);
+      color: #f7f0dc; font-size: 1.05rem; font-weight: 600; line-height: 1.5;
+    }
+    .pdx-bill-lobby-all > summary {
+      display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px;
+      padding: 0.55rem 1rem; border-radius: 10px; list-style: none;
+      border: 1px solid rgba(245, 200, 66, 0.7); background: rgba(245, 200, 66, 0.16);
+      color: #fde68a; font-size: 0.85rem; letter-spacing: 0.06em;
+    }
+    .pdx-bill-lobby-all > summary::-webkit-details-marker { display: none; }
+    .pdx-bill-lobby-all > summary::after { content: "\25BE"; font-size: 0.9rem; }
+    .pdx-bill-lobby-all[open] > summary::after { content: "\25B4"; }
+    .pdx-bill-lobby-all > summary:hover { background: rgba(245, 200, 66, 0.24); }
+
+    /* 5a · QUICK LOOK: high-contrast light text on a bordered, elevated pill. */
+    .pdx-bill-act {
+      border: 1px solid rgba(214, 178, 94, 0.6) !important;
+      background: #1a2542 !important;
+      color: #f4f7fb !important;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+    .pdx-bill-act:hover, .pdx-bill-act:focus-visible { border-color: #f5c842 !important; background: #22305a !important; }
+
+    /* 5b · ROLL CALLS BUTTON: comfortable padding, no cramped wrap. */
+    .pdx-bill-panel button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0.7rem 1.15rem; line-height: 1.35; text-align: center;
+      max-width: 100%;
+    }
+
+    /* 5c · SHARE IMAGE: a real secondary button. */
+    .pdx-bill-share { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pdx-bill-share .pdx-shr-btn {
+      min-height: 44px; padding: 0.6rem 1.05rem; gap: 0.45rem;
+      border-radius: 10px; border: 1px solid rgba(214, 178, 94, 0.6);
+      background: rgba(245, 200, 66, 0.1); color: #fde68a;
+      font-size: 0.85rem; letter-spacing: 0.06em;
+    }
+    .pdx-bill-share .pdx-shr-btn:hover { background: rgba(245, 200, 66, 0.18); color: #fff3c4; }
   </style>
   <link rel="stylesheet" href="/pdx-loop.css">
 </head>
@@ -1285,17 +1434,9 @@
     document.addEventListener('click', function (ev) {
       var t = ev.target && ev.target.closest ? ev.target : null;
       if (!t || !plainClick(ev)) return;
-      // The top "Also touches" chips scroll to their row; with no row they stay links.
-      var chip = t.closest('[data-pdx-bill-also] a[data-pdx-bill-tag]');
-      if (chip) {
-        var key = chip.getAttribute('data-pdx-bill-tag') || '';
-        if (rowFor(key)) {
-          ev.preventDefault();
-          goTo(key, true);
-          try { history.replaceState(history.state, '', '#pdx-topic-' + key); } catch (e) {}
-        }
-        return;
-      }
+      // The top "Also touches" chips ("Every topic this bill touches") are plain
+      // links to the topic's own page, /i/<key>: no scroll detour down the bill.
+      // Arriving on /b/…#pdx-topic-<key> still lands on that topic's row (arrive()).
       // "Quick look": the in-page issue drawer where this document has one, else the
       // issue address, which opens the same drawer on arrival.
       var door = t.closest('[data-pdx-open-drawer]');
