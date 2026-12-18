@@ -16,7 +16,9 @@ import { clean, day, chamberOf, billStage, amendmentStage, pickActions } from ".
 // under their PN citation. Each label → the citation Congress.gov files it under,
 // checked against the nomination's own description on Congress.gov.
 export const NOMINATION_PN = {
+  "Blanche — AG": "1078",
   "Bondi — AG": "11-2",
+  "Clayton — DNI": "1092",
   "Gabbard — DNI": "11-16",
   "Kennedy — HHS": "11-8",
   "McMahon — ED": "11-10",
