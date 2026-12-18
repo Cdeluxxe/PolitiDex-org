@@ -721,6 +721,7 @@ const urls = [
   "/sunlight-concrete",
   "/sunlight/rocky-mountain-power",
   "/sunlight-healthcare",
+  "/sunlight-pharma",
   // ── /align ────────────────────────────────────────────────────────────────
   // The Alignment page: set your stances, see who lines up with you. A public
   // document with its own canonical; what it shows is built on the reader's

@@ -49,13 +49,14 @@ const STUBS = [
   { key: "sunlight_banking", label: "Sunlight Banking", file: "sunlight-banking.html", href: "/sunlight-banking" },
   { key: "sunlight_concrete", label: "Sunlight Concrete", file: "sunlight-concrete.html", href: "/sunlight-concrete" },
   { key: "sunlight_healthcare", label: "Sunlight Healthcare", file: "sunlight-healthcare.html", href: "/sunlight-healthcare" },
+  { key: "sunlight_pharma", label: "Sunlight Pharma & Drug Pricing", file: "sunlight-pharma.html", href: "/sunlight-pharma" },
 ];
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("two sub-tags sit under Sunlight Governance");
 {
   eq(S.TAG.key, "sunlight_governance", "the parent tag key moved");
-  eq(S.SUB_TAGS.length, 3, "sub-tag count");
+  eq(S.SUB_TAGS.length, 4, "sub-tag count");
   for (const st of STUBS) {
     const t = S.subTagOf(st.key);
     ok(t, `sub-tag ${st.key} is missing`);
@@ -103,10 +104,10 @@ for (const st of STUBS) {
   const main = (new RegExp(`<main[^>]*data-sunlight-subtag="${st.key}"[^>]*>([\\s\\S]*?)</main>`).exec(html) || [])[1] || "";
   ok(main, `${st.file} has no sub-tag main`);
   ok(html.includes(`<link rel="canonical" href="https://politidex.fyi${st.href}" />`), `${st.file} canonical`);
-  ok(new RegExp(`<h1[^>]*>${st.label}</h1>`).test(main), `${st.file} heading`);
+  ok(new RegExp(`<h1[^>]*>${st.label.replace(/&/g, "&amp;")}</h1>`).test(main), `${st.file} heading`);
   ok(main.includes('data-sunlight-tag="sunlight_governance"') && main.includes(`data-sunlight-tag="${st.key}"`), `${st.file} does not carry both tags`);
   // Concrete now carries a first filled-in ledger (data-sg-ledger); Banking is still a stub.
-  ok(/data-sg-stub/.test(main) || (["sunlight_concrete", "sunlight_healthcare"].includes(st.key) && /data-sg-ledger/.test(main) && /data-sg-notyet/.test(main)), `${st.file} is not marked as a stub or a ledger with a "not yet" note`);
+  ok(/data-sg-stub/.test(main) || (["sunlight_concrete", "sunlight_healthcare", "sunlight_pharma"].includes(st.key) && /data-sg-ledger/.test(main) && /data-sg-notyet/.test(main)), `${st.file} is not marked as a stub or a ledger with a "not yet" note`);
 
   const goal = /<p class="sg-summary" id="sg-goal" data-sg-goal>([\s\S]*?)<\/p>/.exec(main);
   ok(goal && strip(goal[1]).split(/(?<=[.!?])\s+/).filter(Boolean).length === 1, `${st.file} goal is not one sentence`);
@@ -154,12 +155,12 @@ section("the home lists both sub-tags; nothing else moved");
   const home = R("sunlight.html");
   for (const st of STUBS) ok(new RegExp(`data-sh-subtag="${st.key}"[\\s\\S]*?href="${st.href}"`).test(home), `/sunlight does not link ${st.href}`);
   const rmp = R("sunlight-rocky-mountain-power.html");
-  ok(!/sunlight-banking|sunlight-concrete|sunlight-healthcare|data-sunlight-mpt/.test(rmp), "the RMP page changed");
+  ok(!/sunlight-banking|sunlight-concrete|sunlight-healthcare|sunlight-pharma|data-sunlight-mpt/.test(rmp), "the RMP page changed");
   const sw = R("sw.js");
   const shell = (/const SHELL_ASSETS = \[([\s\S]*?)\];/.exec(sw) || [])[1] || "";
-  ok(!/sunlight-banking|sunlight-concrete|sunlight-healthcare/.test(shell), "the stubs were added to the precache");
+  ok(!/sunlight-banking|sunlight-concrete|sunlight-healthcare|sunlight-pharma/.test(shell), "the stubs were added to the precache");
   const migs = readdirSync(join(ROOT, "netlify/database/migrations"));
-  ok(!migs.some((m) => /banking|concrete|sunlight_healthcare|market_power/i.test(m)), "a migration was added for the sub-tags");
+  ok(!migs.some((m) => /banking|concrete|sunlight_healthcare|sunlight_pharma|market_power/i.test(m)), "a migration was added for the sub-tags");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
