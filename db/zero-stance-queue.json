@@ -23,8 +23,8 @@
     "UT"
   ],
   "summary": {
-    "total": 1078,
-    "house": 110,
+    "total": 1067,
+    "house": 99,
     "state_legislators": 968,
     "priority_state_legislators": 668,
     "remaining_state_legislators": 300,
@@ -51,7 +51,6 @@
     "john_james",
     "shri_thanedar",
     "tom_barrett",
-    "betty_mccollum",
     "brad_finstad",
     "kelly_morrison",
     "michelle_fischbach",
@@ -71,7 +70,6 @@
     "jefferson_van_drew",
     "lamonica_mciver",
     "nellie_pou",
-    "robert_menendez",
     "thomas_kean",
     "george_latimer",
     "joseph_morelle",
@@ -106,12 +104,7 @@
     "craig_goldman",
     "henry_cuellar",
     "jake_ellzey",
-    "joaquin_castro",
     "john_carter",
-    "julie_johnson",
-    "keith_self",
-    "lance_gooden",
-    "lizzie_fletcher",
     "lloyd_doggett",
     "marc_veasey",
     "michael_cloud",
@@ -119,7 +112,6 @@
     "monica_de_la_cruz",
     "morgan_luttrell",
     "nathaniel_moran",
-    "pat_fallon",
     "pete_sessions",
     "randy_weber",
     "sylvia_garcia",
@@ -140,13 +132,10 @@
     "becca_balint",
     "dan_newhouse",
     "emily_randall",
-    "kim_schrier",
     "marilyn_strickland",
-    "michael_baumgartner",
     "derrick_van_orden",
     "glenn_grothman",
     "gwen_moore",
-    "mark_pocan",
     "scott_fitzgerald",
     "thomas_tiffany",
     "tony_wied",
@@ -1172,12 +1161,6 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "betty_mccollum",
-      "name": "Betty McCollum",
-      "state": "MN",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "brad_finstad",
       "name": "Brad Finstad",
       "state": "MN",
@@ -1288,12 +1271,6 @@
     {
       "politician_id": "nellie_pou",
       "name": "Nellie Pou",
-      "state": "NJ",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "robert_menendez",
-      "name": "Robert Menendez",
       "state": "NJ",
       "office": "U.S. Representative"
     },
@@ -1502,38 +1479,8 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "joaquin_castro",
-      "name": "Joaquin Castro",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "john_carter",
       "name": "John R. Carter",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "julie_johnson",
-      "name": "Julie Johnson",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "keith_self",
-      "name": "Keith Self",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "lance_gooden",
-      "name": "Lance Gooden",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "lizzie_fletcher",
-      "name": "Lizzie Fletcher",
       "state": "TX",
       "office": "U.S. Representative"
     },
@@ -1576,12 +1523,6 @@
     {
       "politician_id": "nathaniel_moran",
       "name": "Nathaniel Moran",
-      "state": "TX",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "pat_fallon",
-      "name": "Pat Fallon",
       "state": "TX",
       "office": "U.S. Representative"
     },
@@ -1706,20 +1647,8 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "kim_schrier",
-      "name": "Kim Schrier",
-      "state": "WA",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "marilyn_strickland",
       "name": "Marilyn Strickland",
-      "state": "WA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "michael_baumgartner",
-      "name": "Michael Baumgartner",
       "state": "WA",
       "office": "U.S. Representative"
     },
@@ -1738,12 +1667,6 @@
     {
       "politician_id": "gwen_moore",
       "name": "Gwen Moore",
-      "state": "WI",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "mark_pocan",
-      "name": "Mark Pocan",
       "state": "WI",
       "office": "U.S. Representative"
     },

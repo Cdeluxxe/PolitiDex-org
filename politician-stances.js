@@ -2957,6 +2957,22 @@
         sources:[
           { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/SenRandPaul/status/2132869039135642046", excerpt:"Fifteen years ago I opposed renewing the PATRIOT Act because it subjected Americans to the broadest surveillance powers this country has ever authorized. Now it’s 2026, and Washington is once again demanding reauthorization of FISA Section 702 with no reforms. I will continue to fight a federal government that regards ordinary Americans as suspects rather than free citizens protected by the Constitution." },
         ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"oppose", issueKey:"ukraine_policy", issueStance:"oppose", claim:'campaign',
+        text:"Opposing long-term U.S. security guarantees to Ukraine, he posted: “America First means restraint—and keeping our word. After promising no long-term commitments, we’re now locking in 15 years of security guarantees to Ukraine. That isn’t peace. #NotOurWar”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-12-29.",
+        source:{label:"x.com — social media post, 2025-12-29", url:"https://x.com/SenRandPaul/status/2005667563335037179"},
+        sources:[
+          { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2025-12-29", date:"2025-12-29", link:"https://x.com/SenRandPaul/status/2005667563335037179", excerpt:"\"America First means restraint—and keeping our word. After promising no long-term commitments, we’re now locking in 15 years of security guarantees to Ukraine. That isn’t peace. #NotOurWar\"" }
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"oppose", issueKey:"ukraine_aid", issueStance:"oppose", claim:'campaign',
+        text:"He posted: “I’ve been one of the loudest voices in the Senate fighting to stop blank-check U.S. taxpayer dollars from flowing to Ukraine,” and said he “publicly vowed to block any government funding bill that included more Ukraine aid.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-03-27.",
+        source:{label:"x.com — social media post, 2026-03-27", url:"https://x.com/SenRandPaul/status/2037558229924729324"},
+        sources:[
+          { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2026-03-27", date:"2026-03-27", link:"https://x.com/SenRandPaul/status/2037558229924729324", excerpt:"\"I've been one of the loudest voices in the Senate fighting to stop blank-check U.S. taxpayer dollars from flowing to Ukraine. I single-handedly blocked quick passage of the $40 billion Ukraine aid package by denying unanimous consent and demanding an independent Inspector General for real oversight. I then voted NO on final passage. I introduced the Ukraine Aid Oversight Act to force proper auditing of every dollar sent so Americans know exactly where their money is going. I publicly vowed to block any government funding bill that included more Ukraine aid. I led a filibuster and used procedural delays to slow and oppose the $95 billion foreign aid package (which contained roughly $60 billion more for Ukraine), calling it “Ukraine First, America Last.”\"" }
+        ] },
     ],
     graham: [ // Lindsey Graham — 🦅 Senate Budget Committee Chair (R-SC)
       { topic:'Defense Hawk', icon:'🦅', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'One of the Senate\'s most vocal defense hawks, pushing robust support for allies and hard lines on Russia, Iran and China.', source:{label:'lgraham.senate.gov', url:'https://www.lgraham.senate.gov'} },
@@ -3430,6 +3446,9 @@
           { type:"roll-call vote (House Clerk)", label:"clerk.house.gov — roll-call vote, 2024-04-20", date:"2024-04-20", link:"https://clerk.house.gov/evs/2024/roll151.xml", excerpt:"H R 8035 · On Passage · Ukraine Security Supplemental Appropriations Act, 2024 · Massie (R-KY): Nay", weight:"strong" },
           { type:"roll-call vote (House Clerk)", label:"clerk.house.gov — roll-call vote, 2022-05-10", date:"2022-05-10", link:"https://clerk.house.gov/evs/2022/roll145.xml", excerpt:"H R 7691 · On Passage · Additional Ukraine Supplemental Appropriations Act, 2022 · Massie (R-KY): Nay", weight:"strong" },
           { type:"interview (verbatim Q&A in news report)", label:"responsiblestatecraft.org — interview, 2024-09-24", date:"2024-09-24", link:"https://responsiblestatecraft.org/massie-ukraine-casualty-numbers/", excerpt:"\"Well, it's certainly the case that I don't want to send more aid to Ukraine.\"", weight:"strong" },
+          // ── Extra evidence added Dec 18, 2026 from the Ukraine X stance cards pass: his own post on voting against the Ukraine Support Act, with the Clerk roll call ──
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-06-05", date:"2026-06-05", link:"https://x.com/RepThomasMassie/status/2062690053701185662", excerpt:"\"I just voted against the Ukraine Support Act tonight. It sends over $9 billion of your dollars overseas, and includes $250 million for Radio Free Europe, a Cold War relic that benefits no American.\"" },
+          { type:"official roll call (Clerk of the House)", label:"clerk.house.gov — House Roll Call 207, H.R. 2913 Ukraine Support Act, On Passage, 2026-06-04", date:"2026-06-04", link:"https://clerk.house.gov/evs/2026/roll207.xml", excerpt:"H R 2913 · On Passage · Ukraine Support Act · Massie (R-KY): Nay · Passed 226–195" },
         ] },
       { topic:"Congress Must Authorize Hostilities with Iran", icon:"⚔️", pos:"support", issueKey:"iran_hostilities", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|iran_hostilities|gt-005",
@@ -9207,6 +9226,15 @@
       { topic:'Defense Spending vs. the Debt', icon:'🧾', pos:'mixed', issueKey:'national_debt', issueStance:'mixed', text:'Supports broad spending restraint but would grow the defense budget, arguing security is the government\'s first duty even as the roughly $37 trillion debt constrains other priorities.', source:{label:'Congressional Budget Office', url:'https://www.cbo.gov/'} },
       { topic:'Obligation to Veterans', icon:'🎖️', pos:'support', issueKey:'veterans', issueStance:'support', text:'A retired Air Force reservist, he says “we have a responsibility to take care of those who have sacrificed,” and presses for better VA medical care and benefits for veterans exposed to toxic hazards.', source:{label:'Wicker Senate Office', url:'https://www.wicker.senate.gov/veterans'} },
       { topic:'Israel’s Right of Self-Defense', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'Argues Israel is held to benchmarks no other ally faces, and says the United States should give “our ally what it needs to win its war with Hamas” rather than ration the help.', source:{label:'Wicker Senate Office', url:'https://www.wicker.senate.gov/2024/4/wicker-reaffirms-israel-s-right-to-self-defense'} },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"In a Senate floor speech, he said: “Together, we can increase the pressure on Putin and bring a faster, more just end to this war,” and “The world will be safer—and Americans will be safer—if we help Ukraine win their victory.”",
+        detail:"Campaign claim, not a vote — wicker.senate.gov — official press release with floor speech as delivered, 2026-11-16.",
+        source:{label:"wicker.senate.gov — official press release with floor speech as delivered, 2026-11-16", url:"https://www.wicker.senate.gov/2026/11/16/chairman-wicker-delivers-speech-on-putins-military-failures/"},
+        sources:[
+          { type:"official Senate press release (wicker.senate.gov)", label:"wicker.senate.gov — official press release with floor speech as delivered, 2026-11-16", date:"2026-11-16", link:"https://www.wicker.senate.gov/2026/11/16/chairman-wicker-delivers-speech-on-putins-military-failures/", excerpt:"\"Yes, our European allies are doing more, as they should. Together, we can increase the pressure on Putin and bring a faster, more just end to this war.\" ... \"The world will be safer—and Americans will be safer—if we help Ukraine do just that—win their victory.\"" },
+          { type:"social media post (own X account, @SenatorWicker) with video", label:"x.com — social media post with video, 2026-11-16", date:"2026-11-16", link:"https://x.com/SenatorWicker/status/2122466402892132530", excerpt:"\"Our European allies are doing more to help Ukraine. Together, we can increase the pressure on Putin and bring a faster, more just end to this war. The President wants peace. I want peace. And no one wants peace more than the Ukrainian people. Putin, the war criminal, wants territory. He wants conquest. The world will be safer—and Americans will be safer—if we help Ukraine win their victory.\"" }
+        ] },
     ],
     tim_scott: [ // Tim Scott — 🏦 Senate Banking Chair (R-SC)
       { topic:'Digital Assets', icon:'🪙', pos:'support', issueKey:'crypto_cbdc', issueStance:'support', text:'As Banking chair, Scott shepherded the GENIUS Act stablecoin framework into law and is advancing broader crypto market-structure rules, while opposing a government retail digital dollar (CBDC) on privacy grounds.', evidence:'Chairs the committee with jurisdiction over banking and securities; the GENIUS Act was enacted in 2025.', source:{label:'Congress.gov — GENIUS Act (S.1582, 119th)', url:'https://www.congress.gov/bill/119th-congress/senate-bill/1582'} },
@@ -9428,6 +9456,14 @@
       { topic:'Bipartisan Dealmaking', icon:'🤝', pos:'mixed', issueKey:'gov_balance', issueStance:'mixed', text:'Known for cross-party negotiation on spending and foreign policy, Coons often brokers compromises, which supporters call pragmatism and critics call caution.', source:{label:'coons.senate.gov', url:'https://www.coons.senate.gov/news/press-releases'} },
       { topic:'Healthcare', icon:'⚕️', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Backs protecting ACA coverage and lowering prescription and premium costs.', source:{label:'coons.senate.gov', url:'https://www.coons.senate.gov/news/press-releases'} },
       { topic:'U.S.–Israel Security Memorandum', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'Calls sustained military financing for Israel “the continuation of America’s unshakable, seven-decade commitment to Israel’s security,” while arguing civilian-protection obligations come with it.', source:{label:'Coons Senate Office', url:'https://www.coons.senate.gov/news/press-releases/senate-passes-coons-rubio-bill-to-enhance-us-security-assistance-to-israel/'} },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"He posted: “Russia is the aggressor, and we should force the administration to send security assistance and critical air defense interceptors using funds Congress has appropriated to defend against Russian assault.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-12-03.",
+        source:{label:"x.com — social media post with video, 2026-12-03", url:"https://x.com/ChrisCoons/status/2128608176517865730"},
+        sources:[
+          { type:"social media post (own X account, @ChrisCoons) with video", label:"x.com — social media post with video, 2026-12-03", date:"2026-12-03", link:"https://x.com/ChrisCoons/status/2128608176517865730", excerpt:"\"I met with Jared Kushner and Steve Witkoff this week about ending the war in Ukraine. I wasn’t encouraged – even in private, they don’t have a plan. Russia is the aggressor, and we should force the administration to send security assistance and critical air defense interceptors using funds Congress has appropriated to defend against Russian assault.\"" }
+        ] },
     ],
     // ── National Senate ranking members & members · top-down federal wave 5 (Jul 2026) ─
     reed: [ // Jack Reed — 🛡 Senate Armed Services Ranking Member (D-RI)
@@ -9804,6 +9840,14 @@
       { topic:'Spending & Medicaid', icon:'🧾', pos:'mixed', issueKey:'gov_balance', issueStance:'mixed', text:'A fiscal conservative who nonetheless opposed deep Medicaid cuts he said would hurt North Carolina hospitals and patients.', source:{label:'tillis.senate.gov', url:'https://www.tillis.senate.gov/press-releases'} },
       { topic:'Cartel Fentanyl Supply Chains', icon:'💊', pos:'support', issueKey:'immig_fentanyl', issueStance:'support', text:'Says “we must do everything we can to end this epidemic,” and wants the financial networks behind Chinese and Mexican fentanyl suppliers targeted rather than treated as an ordinary drug case.', source:{label:'Tillis Senate Office', url:'https://www.tillis.senate.gov/2024/4/tillis-legislation-to-crack-down-on-fentanyl-trade-expose-iranian-assets-signed-into-law'} },
       { topic:'School-Based Mental Health Access', icon:'🧠', pos:'support', issueKey:'health_mental', issueStance:'support', text:'As founder of the Senate Mental Health Caucus he says he is “committed to ending the stigma surrounding mental health and ensuring students have access to necessary resources,” and wants counselors placed where shortages are worst.', source:{label:'Tillis Senate Office', url:'https://www.tillis.senate.gov/2024/3/tillis-colleagues-introduce-bill-to-improve-schools-access-to-mental-health-grants'} },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"Responding to a threat to cut aid to Ukraine, he posted: “Threatening to withdraw U.S. troops worldwide, cut aid to Ukraine, and destabilize NATO, the most successful alliance of democratic nations in history, is disgusting, dangerous, and deadly.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-08.",
+        source:{label:"x.com — social media post, 2026-12-08", url:"https://x.com/SenThomTillis/status/2130339715769307206"},
+        sources:[
+          { type:"social media post (own X account, @SenThomTillis)", label:"x.com — social media post, 2026-12-08", date:"2026-12-08", link:"https://x.com/SenThomTillis/status/2130339715769307206", excerpt:"\"The President’s post is beyond the pale. Threatening to withdraw U.S. troops worldwide, cut aid to Ukraine, and destabilize NATO, the most successful alliance of democratic nations in history, is disgusting, dangerous, and deadly.What a Christmas gift to the President’s friend and “humanitarian,” Vladimir Putin. This is a green light for a war criminal responsible for kidnapping and brainwashing Ukrainian children, raping and murdering innocent civilians, and sending countless Russians to their deaths. Putin is deliberately cutting off heat to Ukrainian women and children in the dead of winter. He now has every reason to root for a government shutdown. This is not a reality show where pampered contestants vie for the President’s favor. This is the real world, where the President of the United States is expected to lead the free world and stand firmly against Russian aggression. Republican presidents have understood this for generations. President Reagan stood up to Moscow, he didn’t help it achieve its objectives. He didn’t usher in a global retreat of American troops and influence. President Trump should look to Reagan’s example instead of fulfilling the Christmas wishlist of Putin, Xi, and our enemies around the world who wish to do us harm.\"" }
+        ] },
     ],
     fitzpatrick: [ // Brian Fitzpatrick — 🤝 U.S. Representative (R-PA)
       { topic:'Bipartisanship', icon:'🤝', pos:'support', issueKey:'reform_balance', issueStance:'support', text:'Co-chair of the bipartisan Problem Solvers Caucus and a former FBI agent, Fitzpatrick has one of the House\'s most cross-partisan records, backing bipartisan infrastructure and gun-safety deals.', evidence:'Co-chair of the bipartisan Problem Solvers Caucus.', source:{label:'fitzpatrick.house.gov', url:'https://fitzpatrick.house.gov/media/press-releases'} },
@@ -9811,6 +9855,14 @@
       { topic:'Border Security', icon:'🛂', pos:'mixed', issueKey:'immig_balance', issueStance:'mixed', text:'Backs border security paired with legal pathways and a bipartisan immigration fix.', source:{label:'fitzpatrick.house.gov', url:'https://fitzpatrick.house.gov/media/press-releases'} },
       { topic:'Energy & Environment', icon:'🌱', pos:'mixed', issueKey:'enviro_balance', issueStance:'mixed', text:'Supports an all-of-the-above energy mix and conservation, and co-chairs the bipartisan Climate Solutions Caucus.', source:{label:'fitzpatrick.house.gov', url:'https://fitzpatrick.house.gov/media/press-releases'} },
       { topic:'Universal Background Checks', icon:'🔫', pos:'support', issueKey:'gun_safety', issueStance:'support', text:'A former FBI agent and gun-crimes prosecutor, he says “all options must be on the table, including comprehensive background checks,” and wants the check system extended to gun-show and online sales with exceptions for family transfers.', source:{label:'Fitzpatrick House Office', url:'https://fitzpatrick.house.gov/media-center/press-releases/fitzpatrick-takes-leadership-role-addressing-gun-violence-community'} },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"He posted: “Supporting Ukraine is not an act of charity—it is an imperative of American national security and global stability. Threatening to withdraw that support amid domestic funding negotiations is irresponsible and runs directly counter to our own strategic interests.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-12-09.",
+        source:{label:"x.com — social media post with video, 2026-12-09", url:"https://x.com/RepBrianFitz/status/2130670632245371217"},
+        sources:[
+          { type:"social media post (own X account, @RepBrianFitz) with video", label:"x.com — social media post with video, 2026-12-09", date:"2026-12-09", link:"https://x.com/RepBrianFitz/status/2130670632245371217", excerpt:"\"Supporting Ukraine is not an act of charity—it is an imperative of American national security and global stability. Threatening to withdraw that support amid domestic funding negotiations is irresponsible and runs directly counter to our own strategic interests. I joined Kaitlan Collins on CNN to underscore that imperative, outline the legislative path to averting a government shutdown, and discuss my bipartisan legislation to ban stock trading across all three branches of government. Watch our full conversation below.\"" }
+        ] },
     ],
     lujan: [ // Ben Ray Luján — 📶 Assistant Senate Democratic Leader (D-NM)
       { topic:'Broadband & Connectivity', icon:'📶', pos:'support', issueKey:'broadband', issueStance:'support', text:'The Assistant Senate Democratic Leader, Luján champions rural broadband and closing the digital divide from his Commerce Committee seat.', evidence:'Assistant Senate Democratic Leader; member of the Commerce Committee.', source:{label:'lujan.senate.gov', url:'https://www.lujan.senate.gov/newsroom/press-releases/'} },
@@ -11136,6 +11188,14 @@
       { topic:'Israel', icon:'🤝', pos:'support', issueKey:'israel_support', issueStance:'support', text:'A strong supporter of Israel and of robust U.S. alliances abroad.', source:{label:'bacon.house.gov', url:'https://bacon.house.gov/news/'} },
       { topic:'Border', icon:'⚖️', pos:'mixed', issueKey:'immig_balance', issueStance:'mixed', text:'Backs stronger border enforcement paired with legal-immigration fixes, and supported the 2024 bipartisan border-security deal that many in his party rejected.', source:{label:'bacon.house.gov', url:'https://bacon.house.gov/news/'} },
       { topic:'Abortion', icon:'⚖️', pos:'mixed', issueKey:'repro_balance', issueStance:'mixed', text:'Describes himself as pro-life with exceptions for rape, incest, and the life of the mother — a more moderate stance for his swing district.', source:{label:'bacon.house.gov', url:'https://bacon.house.gov/news/'} },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"He posted: “Asking Ukraine to give up more land for a peace deal is wrong. Don’t reward the invader and the war crimes.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-11-29.",
+        source:{label:"x.com — social media post, 2026-11-29", url:"https://x.com/RepDonBacon/status/2127070337766707637"},
+        sources:[
+          { type:"social media post (own X account, @RepDonBacon)", label:"x.com — social media post, 2026-11-29", date:"2026-11-29", link:"https://x.com/RepDonBacon/status/2127070337766707637", excerpt:"\"Asking Ukraine to give up more land for a peace deal is wrong. Don’t reward the invader and the war crimes.\"" }
+        ] },
     ],
     tom_suozzi: [ // Tom Suozzi — 🏛 U.S. Representative (NY-03, D)
       { topic:'Border', icon:'⚖️', pos:'mixed', issueKey:'immig_balance', issueStance:'mixed', text:'Won a nationally watched 2024 special election running as a Democrat on border security, calling for more enforcement alongside legal pathways.', evidence:'Won the February 2024 NY-03 special election after George Santos’s expulsion.', source:{label:'suozzi.house.gov', url:'https://suozzi.house.gov/media'} },
@@ -12584,6 +12644,14 @@
         sources:[
           { type:"official issue page", label:"bera.house.gov — official issue page, read 2026-12-17", date:"2026-12-17", link:"https://bera.house.gov/issues/housing-and-homelessness", excerpt:"\"I believe every family deserves a safe, stable, and affordable place to live.\"" },
         ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"He posted: “Trump’s diesel deal gives Vladimir Putin millions of dollars to finance his war against the Ukrainian people while doing next to nothing to lower prices at the pump. This dangerous and irresponsible decision must be reversed. That’s why I joined 17 of my colleagues in introducing bipartisan legislation to block it.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-10-16.",
+        source:{label:"x.com — social media post, 2026-10-16", url:"https://x.com/RepBera/status/2111197442272031214"},
+        sources:[
+          { type:"social media post (own X account, @RepBera)", label:"x.com — social media post, 2026-10-16", date:"2026-10-16", link:"https://x.com/RepBera/status/2111197442272031214", excerpt:"\"Trump’s diesel deal gives Vladimir Putin millions of dollars to finance his war against the Ukrainian people while doing next to nothing to lower prices at the pump. This dangerous and irresponsible decision must be reversed. That’s why I joined 17 of my colleagues in introducing bipartisan legislation to block it.\"" }
+        ] },
     ],
     doris_matsui: [ // Doris O. Matsui — U.S. Representative (CA-07); zero-stance backfill Batch 3 (Dec 17, 2026), own official page
       { topic:"Health Care & ACA", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
@@ -13602,6 +13670,14 @@
         source:{label:"larson.house.gov — official issue page, read 2026-12-18", url:"https://larson.house.gov/issues/reproductive-rights"},
         sources:[
           { type:"official House issues page", label:"larson.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://larson.house.gov/issues/reproductive-rights", excerpt:"\"Rep. Larson has championed first-of-its-kind legislation to protect the right to abortion access\" ... \"ensure that every woman has the right to an abortion.\"" },
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"He posted: “The United States Congress cannot allow him to abandon the Ukrainian people. Every Republican should join with Democrats to demand the President enforce the sanctions he signed into law.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-10-20.",
+        source:{label:"x.com — social media post, 2026-10-20", url:"https://x.com/RepJohnLarson/status/2112571037284204810"},
+        sources:[
+          { type:"social media post (own X account, @RepJohnLarson)", label:"x.com — social media post, 2026-10-20", date:"2026-10-20", link:"https://x.com/RepJohnLarson/status/2112571037284204810", excerpt:"\"President Trump has repeatedly shown us that he is unwilling to stand up to Vladimir Putin. The United States Congress cannot allow him to abandon the Ukrainian people. Every Republican should join with Democrats to demand the President enforce the sanctions he signed into law.\"" }
         ] },
     ],
     jahana_hayes: [ // Jahana Hayes — U.S. Representative (CT-05); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
@@ -15249,6 +15325,23 @@
         sources:[
           { type:"official House issues page", label:"elfreth.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://elfreth.house.gov/issues/gun-violence-prevention", excerpt:"\"She is committed to expanding background checks, banning assault weapons, cracking down on ghost guns, and removing illegal firearms in our communities.\"" },
         ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"Opposing a deal to import Russian diesel, she posted: “President Trump’s illegal deal to import diesel from Russia gives Putin a lifeline to fund his aggression against Ukraine,” and “I will continue to work with colleagues to rein in the President’s illegal actions and stand with our democratic ally, Ukraine.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-10-13.",
+        source:{label:"x.com — social media post, 2026-10-13", url:"https://x.com/RepSarahElfreth/status/2110004776335241455"},
+        sources:[
+          { type:"social media post (own X account, @RepSarahElfreth)", label:"x.com — social media post, 2026-10-13", date:"2026-10-13", link:"https://x.com/RepSarahElfreth/status/2110004776335241455", excerpt:"\"President Trump’s illegal deal to import diesel from Russia gives Putin a lifeline to fund his aggression against Ukraine. That is why my colleagues on both sides of the aisle have condemned this deal that goes directly against the 2022 law. Even experts agree that this deal will do little to lower gas prices for the American people (a crisis that the President created by engaging in war with Iran) and will only strengthen our adversaries. I will continue to work with colleagues to rein in the President’s illegal actions and stand with our democratic ally, Ukraine.\"" }
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"She posted: “At the House Armed Services Committee hearing, I used my time to ensure Secretary Hegseth committed to finally releasing the $400 million for Ukraine that Congress bipartisanly authorized. This is a critical step forward in our nation’s support for our democratic ally and the security of Europe.” Her office’s release says the Secretary announced the release of that funding in response to her questioning.",
+        detail:"Campaign claim, not a vote — elfreth.house.gov — official press release, 2026-04-30.",
+        source:{label:"elfreth.house.gov — official press release, 2026-04-30", url:"https://elfreth.house.gov/media/press-releases/elfreth-questions-hegseth-sexual-assault-prevention-support-ukraine-global"},
+        sources:[
+          { type:"official House press release (elfreth.house.gov)", label:"elfreth.house.gov — official press release, 2026-04-30", date:"2026-04-30", link:"https://elfreth.house.gov/media/press-releases/elfreth-questions-hegseth-sexual-assault-prevention-support-ukraine-global", excerpt:"\"Elfreth was also the first member to press the Secretary on the $400 million for the Ukraine Security Assistance Initiative, which Republican majorities on both Senate and House Armed Services Committees had authorized. Hegseth announced the release of that funding in response to the Congresswoman's line of questioning.\"" },
+          { type:"social media post (own X account, @RepSarahElfreth) with video", label:"x.com — social media post with video, 2026-04-30", date:"2026-04-30", link:"https://x.com/RepSarahElfreth/status/2049844818075934799", excerpt:"\"Big News: At the House Armed Services Committee hearing, I used my time to ensure Secretary Hegseth committed to finally releasing the $400 million for Ukraine that Congress bipartisanly authorized. This is a critical step forward in our nation’s support for our democratic ally and the security of Europe.\"" }
+        ] },
     ],
     glenn_ivey: [ // Glenn Ivey; zero-stance backfill Batch 10 (Dec 18, 2026), own official issue pages
       { topic:"Criminal Justice Reform & Community Public Safety", icon:"⚖️", pos:"support", issueKey:"justice_reform", issueStance:"support", claim:'campaign',
@@ -15295,6 +15388,15 @@
         sources:[
           { type:"official House press release", label:"mcclaindelaney.house.gov — official press release, 2026-12-03", date:"2026-12-03", link:"https://mcclaindelaney.house.gov/media/press-releases/mcclain-delaney-votes-no-baaja-calls-responsible-permitting-reform-next", excerpt:"\"However, modernizing our federal permitting system cannot come at the expense of our environment, particularly key protections for Maryland’s Chesapeake Bay and other national treasures.\"" },
         ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"After the House passed the Ukraine Support Act, she posted: “This is why, I voted to provide the security assistance Ukraine needs to continue defending its people, its democracy, and its independence. Democracy must stand stronger than authoritarianism. We stand with Ukraine.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-06-05.",
+        source:{label:"x.com — social media post, 2026-06-05", url:"https://x.com/RepAprilDelaney/status/2062898807176618457"},
+        sources:[
+          { type:"social media post (own X account, @RepAprilDelaney)", label:"x.com — social media post, 2026-06-05", date:"2026-06-05", link:"https://x.com/RepAprilDelaney/status/2062898807176618457", excerpt:"\"Ukraine has spent years fighting back against Putin’s illegal and unprovoked invasion. This is why, I voted to provide the security assistance Ukraine needs to continue defending its people, its democracy, and its independence. Democracy must stand stronger than authoritarianism. We stand with Ukraine.\"" },
+          { type:"official roll call (Clerk of the House)", label:"clerk.house.gov — House Roll Call 207, H.R. 2913 Ukraine Support Act, On Passage, 2026-06-04", date:"2026-06-04", link:"https://clerk.house.gov/evs/2026/roll207.xml", excerpt:"H R 2913 · On Passage · Ukraine Support Act · McClain Delaney (D-MD): Yea · Passed 226–195" }
+        ] },
     ],
     jack_bergman: [ // Jack Bergman; zero-stance backfill Batch 10 (Dec 18, 2026), own official press releases
       { topic:"Expanding Veterans Benefits & Care", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
@@ -15340,6 +15442,14 @@
         source:{label:"huizenga.house.gov — official issue page, read 2026-12-18", url:"https://huizenga.house.gov/issues/issue/?IssueID=24024"},
         sources:[
           { type:"official House issues page", label:"huizenga.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://huizenga.house.gov/issues/issue/?IssueID=24024", excerpt:"\"Congressman Huizenga supports an approach to education that re-establishes local control. Our teachers, school administrators, parents and neighbors are the best qualified to make decisions regarding the education of our children.\"" },
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"On the signing of the U.S.–Ukraine minerals agreement, he posted: “Signing this agreement takes the US-Ukraine economic partnership to the next level while also making significant progress towards peace in the region. This is very positive news.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-04-30.",
+        source:{label:"x.com — social media post, 2025-04-30", url:"https://x.com/RepHuizenga/status/1917725674279952659"},
+        sources:[
+          { type:"social media post (own X account, @RepHuizenga)", label:"x.com — social media post, 2025-04-30", date:"2025-04-30", link:"https://x.com/RepHuizenga/status/1917725674279952659", excerpt:"\"Signing this agreement takes the US-Ukraine economic partnership to the next level while also making significant progress towards peace in the region. This is very positive news. Congratulations to President Trump, President Zelensky, and all those involved on closing this deal.\"" }
         ] },
     ],
     kristen_mcdonald_rivet: [ // Kristen McDonald Rivet; zero-stance backfill Batch 10 (Dec 18, 2026), own official press releases
@@ -15433,6 +15543,23 @@
         sources:[
           { type:"official House press release", label:"foushee.house.gov — official press release, read 2026-12-18", date:"2026-12-18", link:"https://foushee.house.gov/media/press-releases/reps-foushee-ross-adams-demand-answers-from-dhs-secretary-mullin-regarding-the-imminent-reopening-of-the-rivers-correctional-institution-in-winton-north-carolina", excerpt:"\"The facility would open during the deadliest period for people in ICE custody in more than two decades, at a site with a documented history of violence and medical neglect, run by a contractor whose facilities are currently under state investigation\"" },
         ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"After Russian strikes on Ukrainian power facilities, she posted: “Russia continuing to target Ukrainian power facilities just hours after Trump announced a so-called energy infrastructure ceasefire further shows that this Administration is not holding Putin accountable. Innocent lives are at risk—this cannot be tolerated.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-10-14.",
+        source:{label:"x.com — social media post, 2026-10-14", url:"https://x.com/ValerieFoushee/status/2110347443804283332"},
+        sources:[
+          { type:"social media post (own X account, @ValerieFoushee)", label:"x.com — social media post, 2026-10-14", date:"2026-10-14", link:"https://x.com/ValerieFoushee/status/2110347443804283332", excerpt:"\"Russia continuing to target Ukrainian power facilities just hours after Trump announced a so-called energy infrastructure ceasefire further shows that this Administration is not holding Putin accountable. Innocent lives are at risk—this cannot be tolerated.\"" }
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"After the House advanced the Ukraine Support Act, she posted that House members were able to “discharge and advance legislation to place sanctions on Russia and provide further assistance to Ukraine,” and added: “Our country should always stand with the innocent people being affected by wars, not the power-hungry dictators who instigate them.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-06-05.",
+        source:{label:"x.com — social media post, 2026-06-05", url:"https://x.com/ValerieFoushee/status/2062963338070405392"},
+        sources:[
+          { type:"social media post (own X account, @ValerieFoushee)", label:"x.com — social media post, 2026-06-05", date:"2026-06-05", link:"https://x.com/ValerieFoushee/status/2062963338070405392", excerpt:"\"Despite the best attempts by Republican leadership to block the bill, House Democrats were able to discharge and advance legislation to place sanctions on Russia and provide further assistance to Ukraine. Lost in the devastation caused across the country and around the globe due to the Trump Administration, our government has not properly supported the Ukrainian people against Putin’s regime. Our country should always stand with the innocent people being affected by wars, not the power-hungry dictators who instigate them.\"" },
+          { type:"official roll call (Clerk of the House)", label:"clerk.house.gov — House Roll Call 207, H.R. 2913 Ukraine Support Act, On Passage, 2026-06-04", date:"2026-06-04", link:"https://clerk.house.gov/evs/2026/roll207.xml", excerpt:"H R 2913 · On Passage · Ukraine Support Act · Foushee (D-NC): Yea · Passed 226–195" }
+        ] },
     ],
     addison_mcdowell: [ // Addison P. McDowell; zero-stance backfill Batch 10 (Dec 18, 2026), own official press releases
       { topic:"Cracking Down on Foreign Robocall Scammers", icon:"📞", pos:"support", issueKey:"cybersecurity", issueStance:"support", claim:'campaign',
@@ -15525,6 +15652,14 @@
         sources:[
           { type:"official House press release", label:"knott.house.gov — official press release, 2026-08-07", date:"2026-08-07", link:"https://knott.house.gov/media/press-releases/knott-suozzi-introduce-right-worship-act-stop-harassment-houses-worship", excerpt:"\"The right to worship freely is foundational to our nation and was one of the motivations for its founding. No American should ever feel that their choice is between worshiping in fear and not worshiping at all.\"" },
         ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"He posted: “President Trump has consistently pursued peace. From a position of strength, he has placed immense pressure on Russia and has positioned us well to hopefully secure durable peace in Ukraine.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2025-08-18.",
+        source:{label:"x.com — social media post with video, 2025-08-18", url:"https://x.com/RepKnott/status/1957432603079827885"},
+        sources:[
+          { type:"social media post (own X account, @RepKnott) with video", label:"x.com — social media post with video, 2025-08-18", date:"2025-08-18", link:"https://x.com/RepKnott/status/1957432603079827885", excerpt:"\"President Trump has consistently pursued peace. From a position of strength, he has placed immense pressure on Russia and has positioned us well to hopefully secure durable peace in Ukraine.\"" }
+        ] },
     ],
     donald_norcross: [ // Donald Norcross; zero-stance backfill Batch 10 (Dec 18, 2026), own official issue pages
       { topic:"Supporting American Workers & Financial Security", icon:"🛠️", pos:"support", issueKey:"econ_workers", issueStance:"support", claim:'campaign',
@@ -15547,6 +15682,16 @@
         source:{label:"norcross.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://norcross.house.gov/issues/civil-rights"},
         sources:[
           { type:"official House issues page", label:"norcross.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://norcross.house.gov/issues/civil-rights", excerpt:"\"We must protect freedom of speech and religion and guarantee freedom from persecution. We must ensure no one faces discrimination in the classroom or workplace.\"" },
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"On the fourth anniversary of Russia’s invasion, he posted: “Ukraine is defending its people, its democracy, and its right to exist. I will continue to stand with Ukraine and our allies, because our security at home is strengthened when we defend freedom abroad.” In November 2026 he opposed letting Russian fuel into New Jersey ports: “Putin relies on Russian fuel sales to fund his war of aggression against Ukraine, and we will not allow New Jersey ports to become a cog in his war machine.” He cosigned the New Jersey delegation’s November 2026 letters warning that importing Russian diesel violates federal law and betrays Ukraine.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-02-24.",
+        source:{label:"x.com — social media post, 2026-02-24", url:"https://x.com/DonaldNorcross/status/2026324999900991583"},
+        sources:[
+          { type:"social media post (own X account, @DonaldNorcross)", label:"x.com — social media post, 2026-02-24", date:"2026-02-24", link:"https://x.com/DonaldNorcross/status/2026324999900991583", excerpt:"\"Four years into Russia’s war against Ukraine, the stakes remain clear. Ukraine is defending its people, its democracy, and its right to exist. I will continue to stand with Ukraine and our allies, because our security at home is strengthened when we defend freedom abroad.\"" },
+          { type:"social media post (own X account, @DonaldNorcross)", label:"x.com — social media post, 2026-11-18", date:"2026-11-18", link:"https://x.com/DonaldNorcross/status/2123157233622270304", excerpt:"\"Putin relies on Russian fuel sales to fund his war of aggression against Ukraine, and we will not allow New Jersey ports to become a cog in his war machine. I’m proud to join my fellow New Jersey Democrats in standing up to Trump’s deal with the devil:\"" },
+          { type:"official House press release (menendez.house.gov)", label:"menendez.house.gov — official press release, 2026-11-16", date:"2026-11-16", link:"https://menendez.house.gov/media/press-releases/menendez-mejia-lead-nj-democrats-to-block-russian-diesel-imports-warn-port-operators-of-legal-liability", excerpt:"Rep. Menendez and Rep. Mejia led the New Jersey delegation letters on Russian diesel imports; \"In the letter to New Jersey refineries and terminals, the lawmakers continued: \\\"We also know that any revenue from energy exports will bolster Russia's capacity to continue waging war against Ukraine and endanger U.S. security interests abroad. Importing Russian fuel betrays our ally ...\\\"\" \"The letters were cosigned by Representatives Frank Pallone (NJ-06), Bonnie Watson Coleman (NJ-12), Josh Gottheimer (NJ-05), LaMonica McIver (NJ-10), Herbert Conaway (NJ-03), Donald Norcross (NJ-01), and Nellie Pou (NJ-09).\"" }
         ] },
     ],
     // ── Zero-stance backfill, Batch 11 (Dec 18, 2026): sitting House members with no stance cards.
@@ -15621,6 +15766,22 @@
         sources:[
           { type:"official House press release", label:"gillen.house.gov — official House press release, Oct 22, 2026", date:"2026-10-22", link:"https://gillen.house.gov/media/press-releases/rep-gillen-introduces-bipartisan-bill-local-mayors-and-advocates-fund-pfas", excerpt:"\"For too long, Long Islanders have faced toxic cancer-causing PFAS contamination in our water while shouldering the high cost to make it safe.\"" },
         ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"She posted: “The Ukrainian people have fought bravely and deserve lasting peace. The United States must continue to stand firmly with our allies and support their fight for freedom and democracy.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-02-26.",
+        source:{label:"x.com — social media post, 2026-02-26", url:"https://x.com/RepLauraGillen/status/2027046186998284393"},
+        sources:[
+          { type:"social media post (own X account, @RepLauraGillen)", label:"x.com — social media post, 2026-02-26", date:"2026-02-26", link:"https://x.com/RepLauraGillen/status/2027046186998284393", excerpt:"\"Four years ago this week, Putin launched his brutal, unprovoked invasion of Ukraine. The Ukrainian people have fought bravely and deserve lasting peace. The United States must continue to stand firmly with our allies and support their fight for freedom and democracy.\"" }
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"She posted: “This month, I signed a bipartisan a letter urging the Administration to continue to equip Ukraine in its fight against relentless Russian aggression. The United States should fully support our ally and ensure that any negotiations uphold Ukraine’s sovereignty and security.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-07-15.",
+        source:{label:"x.com — social media post, 2025-07-15", url:"https://x.com/RepLauraGillen/status/1945136589035774418"},
+        sources:[
+          { type:"social media post (own X account, @RepLauraGillen)", label:"x.com — social media post, 2025-07-15", date:"2025-07-15", link:"https://x.com/RepLauraGillen/status/1945136589035774418", excerpt:"\"This month, I signed a bipartisan a letter urging the Administration to continue to equip Ukraine in its fight against relentless Russian aggression. The United States should fully support our ally and ensure that any negotiations uphold Ukraine’s sovereignty and security.\"" }
+        ] },
     ],
     grace_meng: [ // Grace Meng; zero-stance backfill Batch 11 (Dec 18, 2026), official House press releases
       { topic:"Protecting SNAP Food Assistance", icon:"🍎", pos:"support", issueKey:"snap_benefits", issueStance:"support", claim:'campaign',
@@ -15643,6 +15804,22 @@
         source:{label:"meng.house.gov — official House press release, Jun 16, 2026", date:"2026-06-16", link:"https://meng.house.gov/media-center/press-releases/meng-and-ung-call-out-nycha-failing-fix-major-roof-leaks-have-caused"},
         sources:[
           { type:"official House press release", label:"meng.house.gov — official House press release, Jun 16, 2026", date:"2026-06-16", link:"https://meng.house.gov/media-center/press-releases/meng-and-ung-call-out-nycha-failing-fix-major-roof-leaks-have-caused", excerpt:"\"Allowing conditions at the Latimer Gardens Older Adult Center to get so bad that it had to be shut down is unacceptable.\"" },
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"She posted: “We should be holding Putin and his cronies accountable—not rewarding them. The American people stand with Ukraine and for a just, lasting peace.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-09-30.",
+        source:{label:"x.com — social media post, 2026-09-30", url:"https://x.com/RepGraceMeng/status/2105390624778199245"},
+        sources:[
+          { type:"social media post (own X account, @RepGraceMeng)", label:"x.com — social media post, 2026-09-30", date:"2026-09-30", link:"https://x.com/RepGraceMeng/status/2105390624778199245", excerpt:"\"Last week, the Trump Administration rolled out the red carpet for Putin by inviting him back to the G20 for the first time since 2017. This week, he escalated his brutal, illegal war against Ukraine. We should be holding Putin and his cronies accountable—not rewarding them. The American people stand with Ukraine and for a just, lasting peace.\"" }
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"She posted: “I’m proud to cosponsor the Ukraine Support Act to send a strong message and hold Russia accountable for its aggression. I will always stand with Ukraine and our NATO allies.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-09-13.",
+        source:{label:"x.com — social media post, 2025-09-13", url:"https://x.com/RepGraceMeng/status/1966950554531492282"},
+        sources:[
+          { type:"social media post (own X account, @RepGraceMeng)", label:"x.com — social media post, 2025-09-13", date:"2025-09-13", link:"https://x.com/RepGraceMeng/status/1966950554531492282", excerpt:"\"19 Russian drones entering Polish airspace isn’t an accident. It’s a direct challenge to NATO and our security. I’m proud to cosponsor the Ukraine Support Act to send a strong message and hold Russia accountable for its aggression. I will always stand with Ukraine and our NATO allies.\"" }
         ] },
     ],
     adriano_espaillat: [ // Adriano Espaillat; zero-stance backfill Batch 11 (Dec 18, 2026), official House press releases
@@ -15712,6 +15889,15 @@
         source:{label:"tonko.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://tonko.house.gov/Issues/Issue/?IssueID=15252"},
         sources:[
           { type:"official House issues page", label:"tonko.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://tonko.house.gov/Issues/Issue/?IssueID=15252", excerpt:"\"Reduction of greenhouse gas emissions is an economic, public health, environmental, and national security necessity. Americans are already experiencing the costs and consequences of climate change.\"" },
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"He posted: “Proud to join my Democratic colleagues last night to pass the Ukraine Support Act to provide essential resources for Ukraine as they continue to fight back against Russian aggression. Slava Ukraini!”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-06-05.",
+        source:{label:"x.com — social media post with video, 2026-06-05", url:"https://x.com/RepPaulTonko/status/2062912989200539784"},
+        sources:[
+          { type:"social media post (own X account, @RepPaulTonko) with video", label:"x.com — social media post with video, 2026-06-05", date:"2026-06-05", link:"https://x.com/RepPaulTonko/status/2062912989200539784", excerpt:"\"Proud to join my Democratic colleagues last night to pass the Ukraine Support Act to provide essential resources for Ukraine as they continue to fight back against Russian aggression. Slava Ukraini! 🇺🇦\"" },
+          { type:"official roll call (Clerk of the House)", label:"clerk.house.gov — House Roll Call 207, H.R. 2913 Ukraine Support Act, On Passage, 2026-06-04", date:"2026-06-04", link:"https://clerk.house.gov/evs/2026/roll207.xml", excerpt:"H R 2913 · On Passage · Ukraine Support Act · Tonko (D-NY): Yea · Passed 226–195" }
         ] },
     ],
     john_mannion: [ // John W. Mannion; zero-stance backfill Batch 11 (Dec 18, 2026), official House issues pages
@@ -15992,6 +16178,23 @@
         source:{label:"scanlon.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://scanlon.house.gov/issues/issue/?IssueID=14983"},
         sources:[
           { type:"official House issues page", label:"scanlon.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://scanlon.house.gov/issues/issue/?IssueID=14983", excerpt:"\"She is a member of the Select Committee on the Modernization of Congress, where she is tasked with helping reform the office and making government more transparent.\"" },
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"After meeting Ukraine’s sanctions commissioner, she posted: “The U.S. stands with Ukraine in its pursuit of peace,” and described discussing “urgent and prospective steps to further tighten sanctions pressure on Russia.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-09-04.",
+        source:{label:"x.com — social media post, 2026-09-04", url:"https://x.com/RepMGS/status/2095876365685846044"},
+        sources:[
+          { type:"social media post (own X account, @RepMGS)", label:"x.com — social media post, 2026-09-04", date:"2026-09-04", link:"https://x.com/RepMGS/status/2095876365685846044", excerpt:"\"The U.S. stands with Ukraine in its pursuit of peace🇺🇦 Grateful to have met with Ukraine's Sanctions Commissioner, Vladyslav Vlasiuk, to discuss urgent and prospective steps to further tighten sanctions pressure on Russia.\"" }
+        ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"She posted: “Tonight, I join my Ukrainian American constituents in celebrating the passage of the Ukraine Support Act🇺🇦, which provides military aid to Ukraine and sanctions Putin and Russia for their unlawful aggression.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-06-05.",
+        source:{label:"x.com — social media post, 2026-06-05", url:"https://x.com/RepMGS/status/2062725333405589725"},
+        sources:[
+          { type:"social media post (own X account, @RepMGS)", label:"x.com — social media post, 2026-06-05", date:"2026-06-05", link:"https://x.com/RepMGS/status/2062725333405589725", excerpt:"\"Tonight, I join my Ukrainian American constituents in celebrating the passage of the Ukraine Support Act🇺🇦, which provides military aid to Ukraine and sanctions Putin and Russia for their unlawful aggression.\"" },
+          { type:"official roll call (Clerk of the House)", label:"clerk.house.gov — House Roll Call 207, H.R. 2913 Ukraine Support Act, On Passage, 2026-06-04", date:"2026-06-04", link:"https://clerk.house.gov/evs/2026/roll207.xml", excerpt:"H R 2913 · On Passage · Ukraine Support Act · Scanlon (D-PA): Yea · Passed 226–195" }
         ] },
     ],
     chrissy_houlahan: [ // Chrissy Houlahan; zero-stance backfill Batch 12 (Dec 18, 2026), official House issues pages
@@ -16384,7 +16587,130 @@
         sources:[
           { type:"official House press release", label:"fleischmann.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fleischmann.house.gov/media/press-releases/house-passes-congressman-fleischmann-s-benton-mackaye-act", excerpt:"\"The BMT is long overdue for recognition, and this critical distinction will bring better resources and maintenance to a wonderful and heavily used alternative to the Appalachian\"" },
         ] },
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"On the U.S.–Ukraine minerals agreement, he posted: “The US-Ukraine mineral deal is good for America and Ukraine. This agreement shows the United States’ steadfast commitment to a free, sovereign, and prosperous Ukraine and the peace process to end Russia’s evil aggression.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-05-05.",
+        source:{label:"x.com — social media post, 2025-05-05", url:"https://x.com/RepChuck/status/1919414180114727032"},
+        sources:[
+          { type:"social media post (own X account, @RepChuck)", label:"x.com — social media post, 2025-05-05", date:"2025-05-05", link:"https://x.com/RepChuck/status/1919414180114727032", excerpt:"\"The US-Ukraine mineral deal is good for America and Ukraine. This agreement shows the United States' steadfast commitment to a free, sovereign, and prosperous Ukraine and the peace process to end Russia's evil aggression.\"" }
+        ] },
     ],
+    // ── Ukraine X stance cards (Dec 18, 2026): first stance cards for sitting members of Congress, from their own verified X posts.
+    // Cards quote the lawmaker's own post and are marked claim:'campaign' (a stated position, not a vote). Single-source entries are disclosed in the PR. No weights.
+    joaquin_castro: [ // Joaquin Castro — U.S. Representative (TX-20); Ukraine X stance cards (Dec 18, 2026)
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"Before the August 2025 U.S.–Russia summit, he posted: “If he cuts a bad deal, it could incentivize future invasions. Ukraine needs to be at the table.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2025-08-15.",
+        source:{label:"x.com — social media post with video, 2025-08-15", url:"https://x.com/JoaquinCastrotx/status/1956420329393234277"},
+        sources:[
+          { type:"social media post (own X account, @JoaquinCastrotx) with video", label:"x.com — social media post with video, 2025-08-15", date:"2025-08-15", link:"https://x.com/JoaquinCastrotx/status/1956420329393234277", excerpt:"\"Today, Trump will engage in a high stakes summit with Putin. If he cuts a bad deal, it could incentivize future invasions. Ukraine needs to be at the table.\"" }
+        ] },
+    ],
+    lizzie_fletcher: [ // Lizzie Fletcher — U.S. Representative (TX-07); Ukraine X stance cards (Dec 18, 2026)
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"She posted: “Today, Ukraine still stands. We must continue to support them as they fight for their sovereignty and for our shared democratic values.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-02-24.",
+        source:{label:"x.com — social media post, 2026-02-24", url:"https://x.com/RepFletcher/status/2026367036784255453"},
+        sources:[
+          { type:"social media post (own X account, @RepFletcher)", label:"x.com — social media post, 2026-02-24", date:"2026-02-24", link:"https://x.com/RepFletcher/status/2026367036784255453", excerpt:"\"Four years ago, Russia launched its unprovoked, unjustified, and unconscionable invasion of Ukraine. Today, Ukraine still stands. We must continue to support them as they fight for their sovereignty and for our shared democratic values.\"" }
+        ] },
+    ],
+    kim_schrier: [ // Kim Schrier — U.S. Representative (WA-08); Ukraine X stance cards (Dec 18, 2026)
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"She posted: “I had a heartfelt meeting with Ukrainian constituents today and reaffirmed my steadfast support for Ukraine amid dangerous Russian aggression. Make no mistake, my stance has not changed on this important issue.” She said she voted against the Lindsey O. Graham Sanctioning Russia and Iran Act because it is “riddled with loopholes” and because “Ceding tariff authority to the executive branch also sets a dangerous precedent.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-09-16.",
+        source:{label:"x.com — social media post, 2026-09-16", url:"https://x.com/RepKimSchrier/status/2100358835005468962"},
+        sources:[
+          { type:"social media post (own X account, @RepKimSchrier)", label:"x.com — social media post, 2026-09-16", date:"2026-09-16", link:"https://x.com/RepKimSchrier/status/2100358835005468962", excerpt:"\"I had a heartfelt meeting with Ukrainian constituents today and reaffirmed my steadfast support for Ukraine amid dangerous Russian aggression. Make no mistake, my stance has not changed on this important issue. The Lindsey O. Graham Sanctioning Russia and Iran Act we voted on today is riddled with loopholes, and we have seen time and time again that Trump is unwilling to take a stand against Russia. He has a long track record of siding with Putin in this conflict, and I have no reason to believe he will change that now. He will use loopholes to both avoid sanctions and to abuse the tariff powers granted to him in this bill. Ceding tariff authority to the executive branch also sets a dangerous precedent, particularly with a president with a track record of usurping Congress’ authority. That is exactly why I voted against this legislation.\"" }
+        ] },
+    ],
+    keith_self: [ // Keith Self — U.S. Representative (TX-03); Ukraine X stance cards (Dec 18, 2026)
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"After a Russian missile and drone attack during peace talks, he posted: “A blockade of Russian energy to countries like India and China should be enforced immediately in order to apply maximum pressure and strengthen the Trump administration’s negotiating position on an agreement that will stop the bloodshed.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-11-26.",
+        source:{label:"x.com — social media post, 2025-11-26", url:"https://x.com/RepKeithSelf/status/1993718169282744442"},
+        sources:[
+          { type:"social media post (own X account, @RepKeithSelf)", label:"x.com — social media post, 2025-11-26", date:"2025-11-26", link:"https://x.com/RepKeithSelf/status/1993718169282744442", excerpt:"\"As Ukraine was finalizing terms of a negotiated peace deal, brokered by Americans and Europeans, Russia was launching another deadly missile and drone attack against innocent Ukrainian civilians and critical infrastructure. Russia has no reason to accept any ceasefire terms that are contrary to its own self-serving objectives. A blockade of Russian energy to countries like India and China should be enforced immediately in order to apply maximum pressure and strengthen the Trump administration's negotiating position on an agreement that will stop the bloodshed.\"" }
+        ] },
+    ],
+    pat_fallon: [ // Pat Fallon — U.S. Representative (TX-04); Ukraine X stance cards (Dec 18, 2026)
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"He posted: “Russia remains the number one obstacle to lasting peace and an end to the war in Ukraine. NATO must continue to show a united front against continued Russian aggression.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-10-02.",
+        source:{label:"x.com — social media post, 2025-10-02", url:"https://x.com/RepPatFallon/status/1973787487538651574"},
+        sources:[
+          { type:"social media post (own X account, @RepPatFallon)", label:"x.com — social media post, 2025-10-02", date:"2025-10-02", link:"https://x.com/RepPatFallon/status/1973787487538651574", excerpt:"\"Russia remains the number one obstacle to lasting peace and an end to the war in Ukraine. NATO must continue to show a united front against continued Russian aggression.\"" }
+        ] },
+    ],
+    betty_mccollum: [ // Betty McCollum — U.S. Representative (MN-04); Ukraine X stance cards (Dec 18, 2026)
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"She posted: “The facts are clear – Russia attacked Ukraine and has spent nearly 5 years killing civilians. We cannot trust Trump’s efforts to end Russia’s aggression.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-16.",
+        source:{label:"x.com — social media post, 2026-12-16", url:"https://x.com/BettyMcCollum04/status/2133262252820058403"},
+        sources:[
+          { type:"social media post (own X account, @BettyMcCollum04)", label:"x.com — social media post, 2026-12-16", date:"2026-12-16", link:"https://x.com/BettyMcCollum04/status/2133262252820058403", excerpt:"\"Pres. Trump’s Russia-Ukraine negotiators, Steve Witkoff and Jared Kushner won’t even admit that Russia invaded Ukraine. The facts are clear – Russia attacked Ukraine and has spent nearly 5 years killing civilians. We cannot trust Trump’s efforts to end Russia’s aggression.\"" }
+        ] },
+    ],
+    robert_menendez: [ // Robert Menendez — U.S. Representative (NJ-08); Ukraine X stance cards (Dec 18, 2026)
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"After Russian fuel tankers turned away from New Jersey ports, he posted: “Working with @GovSherrillNJ, @RepAnalilia and I led the New Jersey congressional delegation in warning the Trump Administration and port officials that unloading this Russian fuel would violate federal law and betray Ukraine. We’ll keep standing with Ukraine and pressing this Administration to enforce sanctions on Russian oil.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-04.",
+        source:{label:"x.com — social media post, 2026-12-04", url:"https://x.com/RepMenendez/status/2128953971951673389"},
+        sources:[
+          { type:"social media post (own X account, @RepMenendez)", label:"x.com — social media post, 2026-12-04", date:"2026-12-04", link:"https://x.com/RepMenendez/status/2128953971951673389", excerpt:"\"Russian oil tankers have turned away from New Jersey’s ports. Working with @GovSherrillNJ, @RepAnalilia and I led the New Jersey congressional delegation in warning the Trump Administration and port officials that unloading this Russian fuel would violate federal law and betray Ukraine. We’ll keep standing with Ukraine and pressing this Administration to enforce sanctions on Russian oil. 🇺🇦\"" },
+          { type:"official House press release (menendez.house.gov)", label:"menendez.house.gov — official press release, 2026-11-16", date:"2026-11-16", link:"https://menendez.house.gov/media/press-releases/menendez-mejia-lead-nj-democrats-to-block-russian-diesel-imports-warn-port-operators-of-legal-liability", excerpt:"\"In the letter to New Jersey refineries and terminals, the lawmakers continued: \\\"We also know that any revenue from energy exports will bolster Russia's capacity to continue waging war against Ukraine and endanger U.S. security interests abroad. Importing Russian fuel betrays our ally ...\\\"\" \"The letters were cosigned by Representatives Frank Pallone (NJ-06), Bonnie Watson Coleman (NJ-12), Josh Gottheimer (NJ-05), LaMonica McIver (NJ-10), Herbert Conaway (NJ-03), Donald Norcross (NJ-01), and Nellie Pou (NJ-09).\"" }
+        ] },
+    ],
+    mark_pocan: [ // Mark Pocan — U.S. Representative (WI-02); Ukraine X stance cards (Dec 18, 2026)
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"He posted: “Regardless of what Donald Trump thinks, it’s up to Vladimir Putin to end his illegal and brutal war against Ukraine - not Zelenskyy.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-15.",
+        source:{label:"x.com — social media post, 2026-12-15", url:"https://x.com/RepMarkPocan/status/2132855749722222888"},
+        sources:[
+          { type:"social media post (own X account, @RepMarkPocan)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/RepMarkPocan/status/2132855749722222888", excerpt:"\"Regardless of what Donald Trump thinks, it’s up to Vladimir Putin to end his illegal and brutal war against Ukraine - not Zelenskyy.\"" }
+        ] },
+    ],
+    julie_johnson: [ // Julie Johnson — U.S. Representative (TX-32); Ukraine X stance cards (Dec 18, 2026)
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"She posted: “Donald Trump has illegally paused aid to Ukraine. The only thing this does is help Putin and hurt Ukraine’s fight for democracy and freedom.”",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2025-03-04.",
+        source:{label:"x.com — social media post with video, 2025-03-04", url:"https://x.com/RepJulieJohnson/status/1896724888909730076"},
+        sources:[
+          { type:"social media post (own X account, @RepJulieJohnson) with video", label:"x.com — social media post with video, 2025-03-04", date:"2025-03-04", link:"https://x.com/RepJulieJohnson/status/1896724888909730076", excerpt:"\"Donald Trump has illegally paused aid to Ukraine. The only thing this does is help Putin and hurt Ukraine's fight for democracy and freedom. I spoke with @AaronParnas about why Trump cowers at the feet of Putin.\"" }
+        ] },
+    ],
+    michael_baumgartner: [ // Michael Baumgartner — U.S. Representative (WA-05); Ukraine X stance cards (Dec 18, 2026)
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"mixed", issueKey:"ukraine_aid", issueStance:"mixed", claim:'campaign',
+        text:"On his no vote on the Ukraine Support Act, he posted: “Tonight I voted NO on a Democrat led bill on Ukraine that circumvented the normal committee process and would have made NATO weaker by stating a 2% GDP threshold for defense spending rather than the target 5%.” He objected to the bill’s process and its NATO spending threshold rather than to aid for Ukraine itself.",
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-06-05.",
+        source:{label:"x.com — social media post with video, 2026-06-05", url:"https://x.com/RepBaumgartner/status/2062686163786240491"},
+        sources:[
+          { type:"social media post (own X account, @RepBaumgartner) with video", label:"x.com — social media post with video, 2026-06-05", date:"2026-06-05", link:"https://x.com/RepBaumgartner/status/2062686163786240491", excerpt:"\"Tonight I voted NO on a Democrat led bill on Ukraine that circumvented the normal committee process and would have made NATO weaker by stating a 2% GDP threshold for defense spending rather than the target 5%. 🇺🇸\"" },
+          { type:"official roll call (Clerk of the House)", label:"clerk.house.gov — House Roll Call 207, H.R. 2913 Ukraine Support Act, On Passage, 2026-06-04", date:"2026-06-04", link:"https://clerk.house.gov/evs/2026/roll207.xml", excerpt:"H R 2913 · On Passage · Ukraine Support Act · Baumgartner (R-WA): Nay · Passed 226–195" }
+        ] },
+    ],
+    lance_gooden: [ // Lance Gooden — U.S. Representative (TX-05); Ukraine X stance cards (Dec 18, 2026)
+      // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"oppose", issueKey:"ukraine_aid", issueStance:"oppose", claim:'campaign',
+        text:"Criticizing past U.S. spending on Ukraine, he posted: “The party that sent nearly $200 billion to Ukraine with nothing to show for it is now worried about the cost of preventing the Iranian regime from obtaining a nuclear weapon. Make it make sense.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-05-06.",
+        source:{label:"x.com — social media post, 2026-05-06", url:"https://x.com/Lancegooden/status/2052087874288226587"},
+        sources:[
+          { type:"social media post (own X account, @Lancegooden)", label:"x.com — social media post, 2026-05-06", date:"2026-05-06", link:"https://x.com/Lancegooden/status/2052087874288226587", excerpt:"\"The party that sent nearly $200 billion to Ukraine with nothing to show for it is now worried about the cost of preventing the Iranian regime from obtaining a nuclear weapon. Make it make sense.\"" },
+          { type:"official roll call (Clerk of the House)", label:"clerk.house.gov — House Roll Call 207, H.R. 2913 Ukraine Support Act, On Passage, 2026-06-04", date:"2026-06-04", link:"https://clerk.house.gov/evs/2026/roll207.xml", excerpt:"H R 2913 · On Passage · Ukraine Support Act · Gooden (R-TX): Nay · Passed 226–195" }
+        ] },
+    ]
     };
 
 })();
