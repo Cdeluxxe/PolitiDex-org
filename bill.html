@@ -802,36 +802,37 @@
       position: relative;
       font-size: 0.95rem; font-weight: 700; line-height: 1.3;
       padding: 0.5rem 0.95rem 0.5rem 1.05rem; min-height: 42px;
-      border-left: 5px solid var(--pdx-stem, #f5c842) !important;
+      border-left: 5px solid var(--pdx-ic, #94A3B8) !important;
       box-shadow: none;
     }
-    /* Branch tick from the trunk to each chip's stem. */
+    /* Branch tick from the trunk to each chip's stem, in the chip's family colour. */
     .pdx-bill-topics-one .pdx-bill-also-keys .pdx-bill-tag::before {
       content: ""; position: absolute; left: -1.05rem; top: 50%; width: 0.85rem; height: 2px;
-      background: var(--pdx-stem, #f5c842); opacity: 0.75;
+      background: var(--pdx-ic, #94A3B8); opacity: 0.75;
     }
-    /* Gradient label: the topic's own hue into warm ivory, like leaves along a branch. */
-    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag { color: #f4f7fb; }
-    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-      .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag {
-        background-image:
-          linear-gradient(90deg, var(--pdx-stem, #f5c842) 0%, var(--pdx-leaf, #fdf3d0) 100%),
-          linear-gradient(0deg, rgba(159, 180, 212, 0.14), rgba(159, 180, 212, 0.14)) !important;
-        -webkit-background-clip: text, padding-box !important;
-        background-clip: text, padding-box !important;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-      }
+    /* Each chip wears its topic-tree family colour: the --pdx-ic* tokens that
+       issue-colors.js skin() writes on the chip from its data-pdx-bill-tag key,
+       the same ones the topic cards below, the topic tree and the issue drawer
+       use. No hue by position and no gradient label. The label stays bright for
+       contrast; the family colour is carried by the border, stem, tick and wash. */
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag {
+      color: #f4f7fb; -webkit-text-fill-color: currentColor;
+      background-image: none;
     }
-    /* One distinct hue per topic (stem + gradient start), cycled by position. */
-    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+1) { --pdx-stem: #7dd3fc; --pdx-leaf: #e0f2fe; }
-    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+2) { --pdx-stem: #f9a8d4; --pdx-leaf: #fce7f3; }
-    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+3) { --pdx-stem: #86efac; --pdx-leaf: #dcfce7; }
-    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+4) { --pdx-stem: #fcd34d; --pdx-leaf: #fef3c7; }
-    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+5) { --pdx-stem: #c4b5fd; --pdx-leaf: #ede9fe; }
-    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+6) { --pdx-stem: #fdba74; --pdx-leaf: #ffedd5; }
-    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+7) { --pdx-stem: #5eead4; --pdx-leaf: #ccfbf1; }
-    .pdx-bill-topics-one .pdx-bill-tag:nth-of-type(8n+8) { --pdx-stem: #fda4af; --pdx-leaf: #ffe4e6; }
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag[data-ic="on"] {
+      border-color: var(--pdx-ic);
+      background-color: transparent;
+      background-image: linear-gradient(90deg, var(--pdx-ic-wash, rgba(127, 180, 255, 0.04)) 0%, rgba(127, 180, 255, 0.04) 85%);
+    }
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag:hover,
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag:focus-visible {
+      border-color: var(--pdx-ic, #9fdbff);
+      outline: 2px solid var(--pdx-ic, #9fdbff); outline-offset: 2px;
+    }
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag[data-ic="on"]:hover,
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag[data-ic="on"]:focus-visible {
+      background-image: linear-gradient(90deg, var(--pdx-ic-wash, rgba(127, 180, 255, 0.04)) 0%, var(--pdx-ic-soft, rgba(127, 180, 255, 0.08)) 100%);
+    }
     /* Topic cards inside the one section. */
     .pdx-bill-iss-link { text-decoration: none; }
     .pdx-bill-iss-link:hover, .pdx-bill-iss-link:focus-visible { color: #9fdbff; text-decoration: underline; outline: none; }

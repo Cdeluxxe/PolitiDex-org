@@ -82,11 +82,21 @@
         if (seen[m.agendaId]) return;
         if (itemKeys(m).indexOf(k) >= 0) {
           seen[m.agendaId] = 1;
-          out.push({ id: m.agendaId, name: m.name || m.title || m.agendaId, icon: m.icon || '✊' });
+          out.push({ id: m.agendaId, name: m.name || m.title || m.agendaId, icon: m.icon || '✊', topic: itemKeys(m)[0] || '' });
         }
       });
     });
     return out;
+  }
+
+  // A reform chip wears the topic-tree family colour of its reform's primary
+  // topic (mandate-items.js issueKey), from the one colour table the topic tree,
+  // topic cards and bill topic chips read (issue-colors.js skin). A topic the
+  // table does not place, or a page without issue-colors.js, stays plain.
+  function tintAttr(topic) {
+    var IC = window.PDXIssueColors;
+    if (!topic || !IC || typeof IC.skin !== 'function') return '';
+    try { var sk = IC.skin(topic); return (sk && sk.on && sk.attr) || ''; } catch (e) { return ''; }
   }
 
   // ── Markup ────────────────────────────────────────────────────────────────
@@ -111,7 +121,8 @@
     ctx = ctx || {};
     var reforms = (ctx.reforms || []).slice(0, 3);
     var r2 = reforms.map(function (r) {
-      return '<a class="pdx-loop-a pdx-loop-chip" href="' + esc(reformHref(r.id)) + '" data-pdx-loop-reform="' + esc(r.id) + '">' +
+      return '<a class="pdx-loop-a pdx-loop-chip" href="' + esc(reformHref(r.id)) + '" data-pdx-loop-reform="' + esc(r.id) + '"' +
+        (r.topic ? ' data-pdx-loop-topic="' + esc(r.topic) + '"' : '') + tintAttr(r.topic) + '>' +
         '<span aria-hidden="true">' + esc(r.icon) + '</span> ' + esc(r.name) + '</a>';
     }).join('') + link('/mandate', reforms.length ? 'All reforms' : 'Browse the reforms', 'pdx-loop-more');
 
@@ -225,7 +236,7 @@
     (window.PDX_MANDATE_ITEMS || []).forEach(function (m) { names[m.agendaId] = m; });
     return BM.reformsFor(_billData, ref).map(function (r) {
       var m = names[r.key] || {};
-      return { id: r.key, name: m.name || r.title, icon: m.icon || '✊' };
+      return { id: r.key, name: m.name || r.title, icon: m.icon || '✊', topic: itemKeys(m)[0] || '' };
     });
   }
   function mountBill() {

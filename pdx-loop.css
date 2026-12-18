@@ -114,3 +114,15 @@
   flex: 0 0 auto;
   overflow: visible;
 }
+
+/* "See proposed reforms" chips wear their reform's topic-tree family colour
+   (pdx-loop.js writes data-ic and the --pdx-ic* tokens from the reform's primary
+   topic). The dashed "All reforms" link is not a chip and stays neutral. */
+.pdx-loop-chip[data-ic="on"] {
+  border-color: var(--pdx-ic);
+  border-left: 4px solid var(--pdx-ic);
+  background: linear-gradient(90deg, var(--pdx-ic-wash, rgba(255, 255, 255, 0.04)) 0%, rgba(255, 255, 255, 0.03) 90%);
+  color: #f4f7fb;
+}
+.pdx-loop-chip[data-ic="on"]:hover, .pdx-loop-chip[data-ic="on"]:focus-visible { border-color: var(--pdx-ic); color: #fff; }
+.pdx-loop-chip[data-ic="on"]:focus-visible { outline: 2px solid var(--pdx-ic); outline-offset: 2px; }
