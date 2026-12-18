@@ -3681,10 +3681,97 @@
 
   function mountEl() { return _mountId ? el(_mountId) : null; }
 
+
+  // ── BILL PAGE MANDATES, ATTACHED TO A POST ────────────────────────────────
+  // A bill page's "What's next" strip (pdx-loop.js) lets the reader toggle the
+  // People's Mandate reforms tied to that bill, on by default, and saves the
+  // ones left on to sessionStorage under pdx_bill_mandates. When this post box
+  // is drawn empty in the same tab, within 6 hours, it starts with a short
+  // line naming the bill and those reforms (kept under the post limit), and
+  // the matching topic is picked when this box offers it, so no manual topic
+  // click is needed. A reform turned off is left out. With none on, nothing
+  // saved, or something already written, the box is exactly as before. The
+  // reader can edit or clear the line.
+  var BILL_MANDATES_KEY = 'pdx_bill_mandates';
+  var BILL_MANDATES_MAX_AGE = 21600000;   // 6 hours
+  function billMandates() {
+    var d = null;
+    try { d = JSON.parse(window.sessionStorage.getItem(BILL_MANDATES_KEY) || 'null'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || !d.number || !Array.isArray(d.mandates)) return null;
+    if (d.at && Date.now() - d.at > BILL_MANDATES_MAX_AGE) return null;
+    var list = [];
+    d.mandates.forEach(function (m) {
+      if (m && m.name && !list.some(function (x) { return x.id === m.id; })) {
+        list.push({ id: String(m.id || ''), name: String(m.name), issueKey: String(m.issueKey || '') });
+      }
+    });
+    return list.length ? { number: String(d.number), mandates: list } : null;
+  }
+  function bmNameList(names) {
+    if (names.length <= 1) return names[0] || '';
+    if (names.length === 2) return names[0] + ' and ' + names[1];
+    return names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
+  }
+  // "About H.J.Res. 12: Term Limits for Congress and Balanced Budget Amendment."
+  // Drops trailing reforms until it fits the post limit.
+  function billMandatePost(bm, max) {
+    if (!bm) return '';
+    var names = bm.mandates.map(function (m) { return m.name; });
+    var text = function (ns, more) {
+      return 'About ' + bm.number + ': ' + bmNameList(ns) + (more ? ', and ' + more + ' more' : '') + '.';
+    };
+    var s = text(names, 0);
+    while ([...s].length > max && names.length > 1) { names = names.slice(0, -1); s = text(names, bm.mandates.length - names.length); }
+    return [...s].length > max ? '' : s;
+  }
+  function billMandateIssue(bm, keys) {
+    if (!bm) return '';
+    for (var i = 0; i < bm.mandates.length; i++) {
+      var k = String(bm.mandates[i].issueKey || '').toLowerCase();
+      if (k && keys.indexOf(k) >= 0) return k;
+    }
+    return '';
+  }
+  var _bmDone = false;     // the bill-page reforms were offered once
+  var _bmIssue = '';       // the topic picked from them, kept across repaints
+  var _bmSeed = null;      // the line this box started with
+  var _bmText = null;      // what the reader has in the box (null: untouched)
+  function applyBillMandates() {
+    var ta = el('pdxv-body');
+    if (!ta) return;
+    var sel = el('pdxv-issue');
+    if (!_bmDone) {
+      _bmDone = true;
+      var bm = billMandates();
+      if (bm) {
+        if (!String(ta.value || '')) {
+          var t = billMandatePost(bm, TAKE_MAX);
+          if (t) { _bmSeed = t; _bmText = t; }
+        }
+        if (sel && sel.options) {
+          var keys = [];
+          for (var i = 0; i < sel.options.length; i++) keys.push(String(sel.options[i].value || '').toLowerCase());
+          _bmIssue = billMandateIssue(bm, keys);
+        }
+      }
+    }
+    if (_bmText !== null) {
+      try { ta.value = _bmText; } catch (e) {}
+      var n = el('pdxv-count');
+      if (n) { try { n.textContent = String([...String(_bmText)].length) + ' / ' + TAKE_MAX; } catch (e) {} }
+    }
+    if (_bmIssue && sel && (_bmText === null || _bmText === _bmSeed)) {
+      try { sel.value = _bmIssue; } catch (e) {}
+    }
+  }
+
   function repaint() {
     var host = mountEl();
     if (!host || !_seat || !_payload) return;
+    var ta0 = el('pdxv-body');
+    if (ta0 && _bmDone) _bmText = String(ta0.value || '');
     try { host.innerHTML = render(_seat, _payload); } catch (e) {}
+    try { applyBillMandates(); } catch (e) {}
   }
 
   function say(msg) {
@@ -3892,6 +3979,7 @@
       if (_seat !== k) return;
       if (!res.ok) { say((res.data && res.data.error) || COPY.gone); return; }
       if (bodyNode) { try { bodyNode.value = ''; } catch (e) {} }
+      _bmText = '';   // posted: do not put the bill-page line back
       // Re-read rather than splicing the new take in locally, so the feed a
       // neighbour sees after posting is the feed the server actually holds.
       return load().then(function () { say(COPY.sent); });
@@ -3915,6 +4003,7 @@
       document.addEventListener('input', function (ev) {
         var t = ev.target;
         if (!t || t.id !== 'pdxv-body') return;
+        if (_bmDone) _bmText = String(t.value || '');
         var n = el('pdxv-count');
         if (n) {
           try { n.textContent = String(String(t.value || '').length) + ' / ' + TAKE_MAX; } catch (e) {}

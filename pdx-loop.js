@@ -82,7 +82,7 @@
         if (seen[m.agendaId]) return;
         if (itemKeys(m).indexOf(k) >= 0) {
           seen[m.agendaId] = 1;
-          out.push({ id: m.agendaId, name: m.name || m.title || m.agendaId, icon: m.icon || '✊', topic: itemKeys(m)[0] || '' });
+          out.push({ id: m.agendaId, name: m.name || m.title || m.agendaId, icon: m.icon || '✊', topic: itemKeys(m)[0] || '', issueKey: m.issueKey || '' });
         }
       });
     });
@@ -97,6 +97,71 @@
     var IC = window.PDXIssueColors;
     if (!topic || !IC || typeof IC.skin !== 'function') return '';
     try { var sk = IC.skin(topic); return (sk && sk.on && sk.attr) || ''; } catch (e) { return ''; }
+  }
+
+  // ── BILL PAGE: MANDATE TOGGLES, AND THE HANDOFF TO A LETTER OR POST ───────
+  // On a bill page each reform in step 2 is a toggle, on by default. The ones
+  // left on are written to sessionStorage for this bill; the letter composer
+  // (ballot-actions.js, manual and AI drafts) and the district board post box
+  // (district-composer.js) read that and attach them to a draft about this
+  // bill, so nobody has to pick the topic again by hand. sessionStorage only:
+  // it lasts for this tab and is never sent anywhere. A toggle a reader turns
+  // off stays off; with every one off, nothing is attached.
+  var ATTACH_KEY = 'pdx_bill_mandates';
+  var _billRef = null;
+  var _off = {};   // bill id -> { reform id: true } for the ones turned off
+  function billIdOf(ref) { return ref ? ref.congress + '/' + ref.number : ''; }
+  function billRefNow() {
+    var BM = window.PDXBillMandates;
+    if (BM && typeof BM.fromPath === 'function') return BM.fromPath(location.pathname);
+    var m = /^\/b\/(\d{1,3})\/(.+?)\/?$/.exec(String(location.pathname || ''));
+    if (!m) return null;
+    var n; try { n = decodeURIComponent(m[2]); } catch (e) { return null; }
+    n = n.replace(/\s+/g, ' ').trim();
+    return /^[A-Za-z.]{1,12} \d{1,6}$/.test(n) ? { congress: +m[1], number: n } : null;
+  }
+  function isOn(bill, id) { return !(_off[bill] && _off[bill][id]); }
+  function toggledFor(bill, reforms) {
+    return (reforms || []).filter(function (r) { return isOn(bill, r.id); }).map(function (r) {
+      return { id: r.id, name: r.name, issueKey: r.issueKey || '' };
+    });
+  }
+  // A reload of the same bill in this tab keeps the reader's choices: any
+  // reform saved as off stays off. Another bill starts with every one on.
+  var _restored = {};
+  function restoreOff(ref, reforms) {
+    var bill = billIdOf(ref);
+    if (!ref || _restored[bill] || !(reforms || []).length) return;
+    _restored[bill] = 1;
+    var d = null;
+    try { d = JSON.parse(window.sessionStorage.getItem(ATTACH_KEY) || 'null'); } catch (e) { d = null; }
+    if (!d || d.bill !== bill || !Array.isArray(d.mandates)) return;
+    if (d.at && Date.now() - d.at > 6 * 60 * 60 * 1000) return;
+    var on = {};
+    d.mandates.forEach(function (m) { if (m && m.id) on[m.id] = 1; });
+    (reforms || []).forEach(function (r) {
+      if (!on[r.id]) { _off[bill] = _off[bill] || {}; _off[bill][r.id] = true; }
+    });
+  }
+  function saveAttach(ref, reforms) {
+    if (!ref) return;
+    try {
+      window.sessionStorage.setItem(ATTACH_KEY, JSON.stringify({
+        bill: billIdOf(ref), congress: ref.congress, number: ref.number,
+        mandates: toggledFor(billIdOf(ref), reforms), at: Date.now()
+      }));
+    } catch (e) {}
+  }
+  function mandateToggle(r, bill) {
+    var on = isOn(bill, r.id);
+    return '<span class="pdx-loop-mtog">' +
+      '<button type="button" class="pdx-loop-a pdx-loop-chip pdx-loop-mtog-btn" data-pdx-loop-mandate-toggle="' + esc(r.id) + '"' +
+        (r.topic ? ' data-pdx-loop-topic="' + esc(r.topic) + '"' : '') + tintAttr(r.topic) +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '" title="' + (on ? 'On: added to a letter or post about this bill' : 'Off: not added to a letter or post') + '">' +
+        '<span class="pdx-loop-mtog-mark" aria-hidden="true">' + (on ? '\u2713' : '\u25CB') + '</span>' +
+        '<span aria-hidden="true">' + esc(r.icon) + '</span> ' + esc(r.name) + '</button>' +
+      '<a class="pdx-loop-mtog-link" href="' + esc(reformHref(r.id)) + '" aria-label="Open ' + esc(r.name) + ' on the People\u2019s Mandate">\u2197</a>' +
+    '</span>';
   }
 
   // ── Markup ────────────────────────────────────────────────────────────────
@@ -120,11 +185,16 @@
   function stripHtml(ctx) {
     ctx = ctx || {};
     var reforms = (ctx.reforms || []).slice(0, 3);
+    var billToggles = ctx.kind === 'bill' && !!ctx.bill && reforms.length > 0;
     var r2 = reforms.map(function (r) {
+      if (billToggles) return mandateToggle(r, ctx.bill);
       return '<a class="pdx-loop-a pdx-loop-chip" href="' + esc(reformHref(r.id)) + '" data-pdx-loop-reform="' + esc(r.id) + '"' +
         (r.topic ? ' data-pdx-loop-topic="' + esc(r.topic) + '"' : '') + tintAttr(r.topic) + '>' +
         '<span aria-hidden="true">' + esc(r.icon) + '</span> ' + esc(r.name) + '</a>';
     }).join('') + link('/mandate', reforms.length ? 'All reforms' : 'Browse the reforms', 'pdx-loop-more');
+    if (billToggles) {
+      r2 += '<p class="pdx-loop-mtog-note">The reforms left on are added to a letter or post you write about this bill. Tap one to turn it off.</p>';
+    }
 
     var r3 = '';
     if (ctx.contact && ctx.contact.pid) {
@@ -132,9 +202,14 @@
         '✉️ Write to ' + esc(ctx.contact.name) + '</button>';
     }
     r3 += link('/reps', ctx.contact ? 'Find your own reps' : '✉️ Find and contact your reps', ctx.contact ? 'pdx-loop-more' : 'pdx-loop-btn');
+    if (ctx.kind === 'bill' && billToggles) {
+      r3 += link('/voice', '📣 Write a post', 'pdx-loop-more');
+    }
 
     var sub2 = reforms.length
-      ? 'Changes people are asking for that touch this. Each one lists the bills tied to it.'
+      ? (ctx.kind === 'bill' && ctx.bill
+        ? 'Changes people are asking for that touch this bill. Each one lists the bills tied to it.'
+        : 'Changes people are asking for that touch this. Each one lists the bills tied to it.')
       : 'See the changes people are asking for, and the bills tied to each one.';
 
     var rooms = '';
@@ -227,6 +302,8 @@
 
   // ── Bill page (/b/<congress>/<number>) ────────────────────────────────────
   var _billData = null, _billAsked = false;
+  var _billSettled = false;
+  var _billReforms = [];
   function billReforms() {
     var BM = window.PDXBillMandates;
     if (!_billData || !BM || typeof BM.fromPath !== 'function' || typeof BM.reformsFor !== 'function') return [];
@@ -236,7 +313,7 @@
     (window.PDX_MANDATE_ITEMS || []).forEach(function (m) { names[m.agendaId] = m; });
     return BM.reformsFor(_billData, ref).map(function (r) {
       var m = names[r.key] || {};
-      return { id: r.key, name: m.name || r.title, icon: m.icon || '✊', topic: itemKeys(m)[0] || '' };
+      return { id: r.key, name: m.name || r.title, icon: m.icon || '✊', topic: itemKeys(m)[0] || '', issueKey: m.issueKey || '' };
     });
   }
   function mountBill() {
@@ -252,8 +329,9 @@
       _billAsked = true;
       fetch('/mandate-bills.json', { credentials: 'omit' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (j) { _billData = j; mountBill(); } })
-        .catch(function () {});
+        .then(function (j) { if (j) { _billData = j; } })
+        .catch(function () {})
+        .then(function () { _billSettled = true; mountBill(); });
     }
     // The bill's own reforms first (hand-reviewed ties), then reforms on its topics.
     var reforms = billReforms(), seen = {};
@@ -262,7 +340,11 @@
     var rec = keys.length
       ? link('/i/' + encodeURIComponent(keys[0]), 'All bills on ' + issueLabel(keys[0]), 'pdx-loop-btn')
       : link('/library?mode=legislation', 'Browse all bills', 'pdx-loop-btn');
-    paint(doc, { kind: 'bill', reforms: reforms, recordHtml: rec, rooms: false });
+    _billRef = billRefNow();
+    _billReforms = reforms.slice(0, 3);   // the ones step 2 shows as toggles
+    if (_billRef && _billSettled) restoreOff(_billRef, _billReforms);
+    if (_billRef && _billSettled) saveAttach(_billRef, _billReforms);
+    paint(doc, { kind: 'bill', bill: _billRef ? billIdOf(_billRef) : '', reforms: reforms, recordHtml: rec, rooms: false });
     return true;
   }
 
@@ -281,8 +363,25 @@
     var run = function () { _queued = false; var f = MOUNT[kind()]; if (f) { try { f(); } catch (e) {} } };
     if (window.requestAnimationFrame) window.requestAnimationFrame(run); else setTimeout(run, 16);
   }
+  function onMandateToggle(e) {
+    var btn = e.target && e.target.closest && e.target.closest('[data-pdx-loop-mandate-toggle]');
+    if (!btn || !_billRef) return;
+    var bill = billIdOf(_billRef), id = btn.getAttribute('data-pdx-loop-mandate-toggle');
+    _off[bill] = _off[bill] || {};
+    if (_off[bill][id]) delete _off[bill][id]; else _off[bill][id] = true;
+    saveAttach(_billRef, _billReforms);
+    var doc = document.getElementById('pdx-bill-doc');
+    var sec = document.getElementById(STRIP_ID);
+    if (sec) sec.removeAttribute('data-pdx-loop-html');
+    mountBill();
+    // Keep keyboard focus on the toggle that was pressed.
+    var again = document.querySelector('[data-pdx-loop-mandate-toggle="' + String(id).replace(/"/g, '') + '"]');
+    if (again && again.focus) { try { again.focus(); } catch (e2) {} }
+  }
+
   function boot() {
     if (!kind()) return;
+    document.addEventListener('click', onMandateToggle);
     refresh();
     // The panels are built after first paint and repainted on navigation inside
     // the page; watch the body's direct children and the content hosts only.
@@ -317,6 +416,8 @@
     stripHtml: stripHtml,
     reformsForKeys: reformsForKeys,
     reformHref: reformHref,
+    ATTACH_KEY: ATTACH_KEY,
+    toggledFor: toggledFor,
     refresh: refresh,
     ROOMS: ROOMS
   };

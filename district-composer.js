@@ -2749,6 +2749,75 @@
   var _posts = [];
   var _status = '';
   var _draft = '';
+  var _bmSeed = '';   // the bill-page line this box started with, if any
+
+  // ── BILL PAGE MANDATES, ATTACHED TO A POST ────────────────────────────────
+  // A bill page's "What's next" strip (pdx-loop.js) lets the reader toggle the
+  // People's Mandate reforms tied to that bill, on by default, and saves the
+  // ones left on to sessionStorage under pdx_bill_mandates. When this post box
+  // is drawn empty in the same tab, within 6 hours, it starts with a short
+  // line naming the bill and those reforms (kept under the post limit), and
+  // the matching topic is picked when this box offers it, so no manual topic
+  // click is needed. A reform turned off is left out. With none on, nothing
+  // saved, or something already written, the box is exactly as before. The
+  // reader can edit or clear the line.
+  var BILL_MANDATES_KEY = 'pdx_bill_mandates';
+  var BILL_MANDATES_MAX_AGE = 6 * 60 * 60 * 1000;
+  function billMandates() {
+    var d = null;
+    try { d = JSON.parse(window.sessionStorage.getItem(BILL_MANDATES_KEY) || 'null'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || !d.number || !Array.isArray(d.mandates)) return null;
+    if (d.at && Date.now() - d.at > BILL_MANDATES_MAX_AGE) return null;
+    var list = [];
+    d.mandates.forEach(function (m) {
+      if (m && m.name && !list.some(function (x) { return x.id === m.id; })) {
+        list.push({ id: String(m.id || ''), name: String(m.name), issueKey: String(m.issueKey || '') });
+      }
+    });
+    return list.length ? { number: String(d.number), mandates: list } : null;
+  }
+  function bmNameList(names) {
+    if (names.length <= 1) return names[0] || '';
+    if (names.length === 2) return names[0] + ' and ' + names[1];
+    return names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
+  }
+  // "About H.J.Res. 12: Term Limits for Congress and Balanced Budget Amendment."
+  // Drops trailing reforms until it fits the post limit.
+  function billMandatePost(bm, max) {
+    if (!bm) return '';
+    var names = bm.mandates.map(function (m) { return m.name; });
+    var text = function (ns, more) {
+      return 'About ' + bm.number + ': ' + bmNameList(ns) + (more ? ', and ' + more + ' more' : '') + '.';
+    };
+    var s = text(names, 0);
+    while ([...s].length > max && names.length > 1) { names = names.slice(0, -1); s = text(names, bm.mandates.length - names.length); }
+    return [...s].length > max ? '' : s;
+  }
+  function billMandateIssue(bm, keys) {
+    if (!bm) return '';
+    for (var i = 0; i < bm.mandates.length; i++) {
+      var k = String(bm.mandates[i].issueKey || '').toLowerCase();
+      if (k && keys.indexOf(k) >= 0) return k;
+    }
+    return '';
+  }
+  function applyBillMandates() {
+    var bm = billMandates();
+    if (!bm) return;
+    if (!_draft) {
+      var t = billMandatePost(bm, POST_MAX);
+      if (t) { _draft = t; _bmSeed = t; }
+    }
+    if (!_issue && !_topic) {
+      var keys = [];
+      try { keys = issueKeys().map(function (k) { return String(k).toLowerCase(); }); } catch (e) { keys = []; }
+      var pick = billMandateIssue(bm, keys);
+      if (pick) {
+        var orig = issueKeys();
+        for (var i = 0; i < orig.length; i++) if (String(orig[i]).toLowerCase() === pick) _issue = orig[i];
+      }
+    }
+  }
   var _issue = '';
   var _busy = false;
   var _proving = false;
@@ -3439,6 +3508,7 @@
       if (res.status === 201 && res.data && res.data.post) {
         _posts = [res.data.post].concat(_posts);
         _draft = '';
+        _bmSeed = '';
         _status = COPY.sent;
         try {
           var B = window.PDXDistrictBoard;
@@ -3496,6 +3566,7 @@
     } catch (e) { _payBack = ''; }
     try { _wantProve = /^#prove(?:$|[&?])/.test(String(window.location.hash || '')); } catch (e) { _wantProve = false; }
     try { _topic = topicFrom(window.location.search); } catch (e) { _topic = ''; }
+    try { applyBillMandates(); } catch (e) {}
     try { _g.holder = generalFrom(window.location.search); } catch (e) { _g.holder = ''; }
     if (_topic && !_issue) _issue = _topic;
     delegate();
@@ -3537,6 +3608,8 @@
     TOPIC_ID: TOPIC_ID,
     topicFrom: topicFrom,
     topic: function () { return _topic; },
+    billMandates: billMandates,
+    billMandatePost: billMandatePost,
     GENERAL_ID: GENERAL_ID,
     generalFrom: generalFrom,
     general: function () { return _g.read ? { holder: _g.holder, posts: _g.posts.slice(), read: _g.read } : null; },
