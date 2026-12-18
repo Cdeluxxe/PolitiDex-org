@@ -139,7 +139,7 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'foreign_balance' AND support_meaning = 'yea_supports') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, support_meaning, rationale, source_url)
-    VALUES (m_id, 'foreign_balance', 'yea_supports', 'Div. E (Jeanne Shaheen Department of State Authorization Act for FY2027, Titles LI–LVII) authorizes FY2027 State Department diplomacy, Foreign Service reforms, arms-control programs, and targeted sanctions. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.', 'https://www.congress.gov/bill/119th-congress/house-bill/11244');
+    VALUES (m_id, 'foreign_balance', 'yea_supports', 'Div. E, Sec. 5001 (Jeanne Shaheen Department of State Authorization Act for FY2027, Titles LI–LVII) authorizes FY2027 State Department diplomacy, Foreign Service reforms, arms-control programs, and targeted sanctions. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.', 'https://www.congress.gov/bill/119th-congress/house-bill/11244');
   END IF;
 
   -- end_dei (yea_supports)
@@ -189,7 +189,7 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'water' AND support_meaning = 'yea_supports') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, support_meaning, rationale, source_url)
-    VALUES (m_id, 'water', 'yea_supports', 'Div. G (Sam Graves Water Resources Development Act of 2026, Titles LXXI–LXXII) authorizes Army Corps water-resources, levee, dam-safety, and Clean Water / Safe Drinking Water infrastructure programs. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.', 'https://www.congress.gov/bill/119th-congress/house-bill/11244');
+    VALUES (m_id, 'water', 'yea_supports', 'Div. G, Sec. 7001 (Sam Graves Water Resources Development Act of 2026, Titles LXXI–LXXII) authorizes Army Corps water-resources, levee, dam-safety, and Clean Water / Safe Drinking Water infrastructure programs. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.', 'https://www.congress.gov/bill/119th-congress/house-bill/11244');
   END IF;
 
   -- disaster_resilience (yea_supports)
@@ -209,6 +209,6 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'lands_balance' AND support_meaning = 'yea_supports') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, support_meaning, rationale, source_url)
-    VALUES (m_id, 'lands_balance', 'yea_supports', 'Div. H, Titles XCI–XCII expand shared stewardship, good-neighbor agreements, stewardship contracting, locally led forest restoration, and reforestation across public and adjacent lands. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.', 'https://www.congress.gov/bill/119th-congress/house-bill/11244');
+    VALUES (m_id, 'lands_balance', 'yea_supports', 'Div. H, Secs. 9104 and 9111–9115 (Titles XCI–XCII) expand shared stewardship, good-neighbor agreements, stewardship contracting, locally led forest restoration, and reforestation across public and adjacent lands. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.', 'https://www.congress.gov/bill/119th-congress/house-bill/11244');
   END IF;
 END $$;

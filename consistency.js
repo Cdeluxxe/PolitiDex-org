@@ -21789,7 +21789,7 @@
     'H.R. 11244|119|strong_defense':
       "Would authorize FY2027 defense programs, military construction and force levels; failed House suspension vote 205-216.",
     'H.R. 11244|119|israel_support':
-      "Would extend Israel's war reserve stockpile, counter-drone and Iron Dome cooperation (Sec. 219 dropped); failed House suspension 205-216.",
+      "Would extend Israel war reserve stockpile, counter-drone and Iron Dome cooperation (drops Section 219); failed House suspension 205-216.",
     'H.R. 11244|119|ukraine_aid':
       "Would extend Ukraine intelligence support, third-party defense transfers, USAI and energy resilience aid; failed House suspension 205-216.",
     'H.R. 11244|119|ukraine_policy':
@@ -21811,7 +21811,7 @@
     'H.R. 11244|119|end_dei':
       "Would repeal statutory diversity requirements for military warrant officer and officer selection boards; failed House suspension 205-216.",
     'H.R. 11244|119|privacy_rights':
-      "Would limit NCTC domestic intelligence work and update U.S. watchlist reporting (FISA is H.R. 11245); failed House suspension 205-216.",
+      "Would limit NCTC domestic intelligence work and update US watchlist reporting (FISA is separate); failed House suspension 205-216.",
     'H.R. 11244|119|foreign_election_interference':
       "Would tie ODNI funds to foreign election-threat reports and shield election-interference analysts; failed House suspension 205-216.",
     'H.R. 11244|119|nuclear_power':

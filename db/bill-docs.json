@@ -32560,7 +32560,8 @@
      "i": "Balanced Land Use",
      "k": "lands_balance",
      "l": "Would expand shared stewardship, good-neighbor agreements and landscape-scale forest restoration; failed House suspension 205-216.",
-     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 9104"
     },
     {
      "i": "Countering China",
@@ -32644,6 +32645,7 @@
     {
      "i": "Privacy & Big-Tech Accountability",
      "k": "privacy_rights",
+     "l": "Would limit NCTC domestic intelligence work and update US watchlist reporting (FISA is separate); failed House suspension 205-216.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
      "r": "Sec. 6301"
@@ -32652,11 +32654,13 @@
      "i": "Strategic Engagement",
      "k": "foreign_balance",
      "l": "Would authorize FY2027 State Department diplomacy, Foreign Service reforms and targeted sanctions; failed House suspension 205-216.",
-     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 5001"
     },
     {
      "i": "Support for Israel",
      "k": "israel_support",
+     "l": "Would extend Israel war reserve stockpile, counter-drone and Iron Dome cooperation (drops Section 219); failed House suspension 205-216.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
      "r": "Secs. 1216–1219"
@@ -32681,7 +32685,8 @@
      "k": "water",
      "l": "Would authorize WRDA 2026 Army Corps water, levee, dam-safety and drinking/wastewater projects; failed House suspension 205-216.",
      "d": "s",
-     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 7001"
     },
     {
      "i": "Wildfire & Disaster Resilience",
