@@ -1603,20 +1603,83 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.textContent = open ? 'Show fewer' : 'Show all ' + box.querySelectorAll('.mbill-item').length + ' bills';
     }
+    // ── #reform-<card> DEEP LINKS LAND ON THAT CARD ─────────────────────────
+    // Off-screen .card-holo cards use content-visibility:auto with a 360px
+    // guessed height, so a scroll aimed at a card far down the page is computed
+    // from placeholder heights. As the cards above it render at their real
+    // heights (and their bill lists paint), the target is pushed away and the
+    // page stops on some other reform. So on a #reform- arrival: lay out the
+    // target and every .card-holo above it at full size first, jump straight to
+    // it (no smooth animation to be cut short), then keep checking for a short
+    // settle window and correct the position if the layout still shifts.
+    var REFORM_HASH = /^#reform-[a-z0-9]+$/;
+    var _landGen = 0;
+    function reformTarget() {
+      if (!REFORM_HASH.test(String(location.hash || ''))) return null;
+      var t = document.getElementById(location.hash.slice(1));
+      return t && t.classList && t.classList.contains('agenda-card') ? t : null;
+    }
+    function revealThrough(t) {
+      var cards = document.querySelectorAll('.card-holo');
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.add('pdx-reform-reveal');
+        if (cards[i] === t || cards[i].contains(t)) break;
+      }
+      t.classList.add('pdx-reform-reveal');
+      // Force the new layout now rather than on the next frame.
+      void t.getBoundingClientRect().top;
+    }
+    function landingPad() {
+      var n = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      return isFinite(n) ? n : 0;
+    }
+    function jumpTo(t) {
+      var y = window.scrollY + t.getBoundingClientRect().top - landingPad();
+      if (y < 0) y = 0;
+      try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+      catch (e) { window.scrollTo(0, y); }
+    }
+    function landOnReform() {
+      var t = reformTarget();
+      if (!t) return false;
+      var gen = ++_landGen;
+      var stopped = false;
+      var stop = function () { stopped = true; };
+      // A reader who starts scrolling during the settle window takes over.
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+        window.addEventListener(ev, stop, { passive: true, once: true });
+      });
+      var correct = function () {
+        if (gen !== _landGen || stopped || reformTarget() !== t) return;
+        revealThrough(t);
+        if (Math.abs(t.getBoundingClientRect().top - landingPad()) > 2) jumpTo(t);
+      };
+      revealThrough(t);
+      jumpTo(t);
+      load().then(function () {
+        correct();
+        var startAt = Date.now();
+        var frame = function () {
+          correct();
+          if (Date.now() - startAt < 2500 && gen === _landGen && !stopped) {
+            if (window.requestAnimationFrame) window.requestAnimationFrame(frame);
+            else setTimeout(frame, 50);
+          }
+        };
+        frame();
+        // Late shifts: fonts, images and lazily painted sections.
+        [150, 400, 800, 1400, 2200, 3000].forEach(function (ms) { setTimeout(correct, ms); });
+        if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(correct, function () {});
+      });
+      return true;
+    }
     function start() {
       var grid = document.getElementById('agenda-grid');
       if (!grid) return;
       grid.addEventListener('click', onToggle);
-      // A link from a bill page (/mandate#reform-<card>) lands on one card. Load
-      // the bills now so the lists above it do not push the card out of view
-      // after the browser has scrolled to it, then put it back in view.
-      if (/^#reform-[a-z0-9]+$/.test(String(location.hash || ''))) {
-        load().then(function () {
-          var t = document.getElementById(location.hash.slice(1));
-          if (t && t.scrollIntoView) t.scrollIntoView({ block: 'start' });
-        });
-        return;
-      }
+      window.addEventListener('hashchange', function () { landOnReform(); });
+      // A link from a bill page (/mandate#reform-<card>) lands on one card.
+      if (landOnReform()) return;
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); load(); }
