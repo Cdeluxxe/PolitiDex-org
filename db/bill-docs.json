@@ -5538,7 +5538,31 @@
      "d": "s",
      "u": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00230.htm"
     }
-   ]
+   ],
+   "st": "confirmed",
+   "sl": "Confirmed by the Senate",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-08"
+   },
+   "h": [
+    {
+     "d": "2026-06-08",
+     "a": "Received in the Senate",
+     "x": "Received in the Senate and referred to the Committee on the Judiciary."
+    },
+    {
+     "d": "2026-08-04",
+     "a": "Reported from Senate committee",
+     "x": "Reported by Senator Grassley, Committee on the Judiciary, without printed report."
+    },
+    {
+     "d": "2026-08-08",
+     "a": "Confirmed",
+     "x": "Confirmed by the Senate by Yea-Nay Vote. 50 - 49. Record Vote Number: 230."
+    }
+   ],
+   "rs": "https://www.congress.gov/nomination/119th-congress/1078"
   },
   "119|Bondi — AG": {
    "s": "119",
@@ -5591,7 +5615,31 @@
      "l": "Confirmed Clayton as Director of National Intelligence, to lead the intelligence community; confirmed 51 to 47.",
      "u": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00211.htm"
     }
-   ]
+   ],
+   "st": "confirmed",
+   "sl": "Confirmed by the Senate",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-11"
+   },
+   "h": [
+    {
+     "d": "2026-06-11",
+     "a": "Received in the Senate",
+     "x": "Received in the Senate and referred to the Select Committee on Intelligence."
+    },
+    {
+     "d": "2026-07-21",
+     "a": "Reported from Senate committee",
+     "x": "Reported by Senator Cotton, Select Committee on Intelligence, without printed report."
+    },
+    {
+     "d": "2026-07-28",
+     "a": "Confirmed",
+     "x": "Confirmed by the Senate by Yea-Nay Vote. 51 - 47. Record Vote Number: 211."
+    }
+   ],
+   "rs": "https://www.congress.gov/nomination/119th-congress/1092"
   },
   "119|Gabbard — DNI": {
    "s": "119",
@@ -7389,7 +7437,57 @@
      "l": "Would have restricted unauthorized U.S. military hostilities against Iran; rejected in the Senate 48-51.",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hconres/BILLSTATUS-119hconres93.xml"
     }
-   ]
+   ],
+   "st": "failed",
+   "sl": "Failed — passed the House, failed in the Senate",
+   "o": {
+    "c": "house",
+    "d": "2026-04-28"
+   },
+   "sp": {
+    "s": [
+     "seth_moulton"
+    ],
+    "c": [
+     "jason_crow",
+     "patrick_ryan",
+     "chrissy_houlahan",
+     "jimmy_panetta",
+     "jake_auchincloss",
+     "maggie_goodlander",
+     "eugene_vindman",
+     "bobby_scott",
+     "ted_lieu",
+     "mike_thompson",
+     "salud_carbajal",
+     "derek_tran",
+     "jared_golden",
+     "mike_quigley"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-04-28",
+     "a": "Introduced in the House",
+     "x": "Submitted in House"
+    },
+    {
+     "d": "2026-09-15",
+     "a": "Passed the House",
+     "x": "On agreeing to the resolution Agreed to by the Yeas and Nays: 220 - 204 (Roll no. 307). (text: CR H5609)"
+    },
+    {
+     "d": "2026-11-19",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Foreign Relations discharged, under the order of 11/9/26."
+    },
+    {
+     "d": "2026-11-19",
+     "a": "Failed on the Senate floor",
+     "x": "Failed of passage in Senate by Yea-Nay Vote. 48 - 51. Record Vote Number: 269."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/93"
   },
   "119|H.Con.Res. 108": {
    "s": "119",
@@ -9014,7 +9112,54 @@
      "d": "s",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres142.xml"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "house",
+    "d": "2026-01-22"
+   },
+   "sp": {
+    "s": [
+     "brandon_gill"
+    ],
+    "c": [
+     "w_steube"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-02-04",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 215 - 210 (Roll no. 56). (text: CR H2002)"
+    },
+    {
+     "d": "2026-02-12",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 49 - 47. Record Vote Number: 37."
+    },
+    {
+     "d": "2026-02-12",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-02-18",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-02-18",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-78."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/142"
   },
   "119|H.J.Res. 152": {
    "s": "119",
@@ -17431,7 +17576,91 @@
      "u": "https://www.govinfo.gov/content/pkg/CREC-2026-12-14/html/CREC-2026-12-14-pt1-PgH7072.htm#:~:text=SEC.%20222.",
      "r": "Sec. 222"
     }
-   ]
+   ],
+   "st": "passed_both",
+   "sl": "Passed the Senate with changes — back to the House",
+   "o": {
+    "c": "house",
+    "d": "2025-03-24"
+   },
+   "sp": {
+    "s": [
+     "debbie_dingell"
+    ],
+    "c": [
+     "russ_fulcher",
+     "lois_frankel",
+     "delbene",
+     "melanie_stansbury",
+     "dan_newhouse",
+     "brittany_pettersen",
+     "dina_titus",
+     "julia_brownley",
+     "susie_lee",
+     "fitzpatrick",
+     "april_mcclain_delaney",
+     "sean_casten",
+     "chrissy_houlahan",
+     "nicole_malliotakis",
+     "alma_adams",
+     "troy_carter",
+     "raja_krishnamoorthi",
+     "marc_veasey",
+     "michael_turner",
+     "josh_harder",
+     "nicolas_lalota",
+     "deborah_ross",
+     "john_garamendi",
+     "don_davis",
+     "nicole_nikki_budzinski",
+     "ken_calvert",
+     "josh_gottheimer",
+     "angie_craig",
+     "jahana_hayes",
+     "cleo_fields",
+     "khanna",
+     "laura_friedman",
+     "tom_suozzi",
+     "andrea_salinas",
+     "ted_lieu",
+     "jared_huffman",
+     "nikema_williams",
+     "mark_desaulnier",
+     "barry_loudermilk",
+     "mike_lawler"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-03-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2025-09-15",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Natural Resources. H. Rept. 119-284."
+    },
+    {
+     "d": "2025-12-09",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H5082)"
+    },
+    {
+     "d": "2026-12-10",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Energy and Natural Resources discharged by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-10",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with amendments by Unanimous Consent."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2290"
   },
   "119|H.R. 2304": {
    "s": "119",
@@ -18374,7 +18603,80 @@
      "l": "Would authorize support for Ukraine and sanctions on Russia; the House passed it 226 to 195.",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2913eh/html/BILLS-119hr2913eh.htm"
     }
-   ]
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2025-04-14"
+   },
+   "sp": {
+    "s": [
+     "meeks"
+    ],
+    "c": [
+     "steny_hoyer",
+     "lloyd_doggett",
+     "william_keating",
+     "madeleine_dean",
+     "greg_landsman",
+     "troy_carter",
+     "julie_johnson",
+     "timothy_kennedy",
+     "dina_titus",
+     "cleo_fields",
+     "nikema_williams",
+     "dan_goldman",
+     "pallone",
+     "raul_ruiz",
+     "joseph_morelle",
+     "tom_suozzi",
+     "gabe_amo",
+     "johnny_olszewski",
+     "april_mcclain_delaney",
+     "robert_menendez",
+     "nadler",
+     "wesley_bell",
+     "sarah_elfreth",
+     "deborah_ross",
+     "stephen_lynch",
+     "john_mannion",
+     "seth_magaziner",
+     "grace_meng",
+     "chris_pappas",
+     "james_walkinshaw",
+     "brad_sherman",
+     "steve_cohen",
+     "sarah_mcbride",
+     "raskin",
+     "george_latimer",
+     "marcy_kaptur",
+     "jim_costa",
+     "maggie_goodlander",
+     "don_bacon"
+    ]
+   },
+   "su": {
+    "c": 4
+   },
+   "h": [
+    {
+     "d": "2025-04-14",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-06-04",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 226 - 195 (Roll no. 207)."
+    },
+    {
+     "d": "2026-12-09",
+     "a": "Senate procedural vote against the measure",
+     "x": "Cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 45 - 50. Record Vote Number: 300. (CR S6089)"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2913"
   },
   "119|H.R. 3026": {
    "s": "119",
@@ -22215,7 +22517,86 @@
      "d": "s",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5334.xml"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "house",
+    "d": "2025-09-11"
+   },
+   "sp": {
+    "s": [
+     "jimmy_panetta"
+    ],
+    "c": [
+     "fitzpatrick",
+     "maggie_goodlander",
+     "david_valadao",
+     "danny_davis",
+     "kevin_mullin",
+     "chellie_pingree",
+     "troy_carter",
+     "angie_craig",
+     "chris_pappas",
+     "neguse",
+     "mike_lawler",
+     "eric_sorensen",
+     "janelle_bynum",
+     "laura_friedman",
+     "josh_gottheimer",
+     "johnny_olszewski",
+     "jill_tokuda",
+     "rob_bresnahan",
+     "suhas_subramanyam",
+     "tom_suozzi",
+     "shri_thanedar",
+     "thomas_kean",
+     "tlaib"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-04-09",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-600."
+    },
+    {
+     "d": "2026-04-27",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H3111-3112)"
+    },
+    {
+     "d": "2026-08-07",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment and an amendment to the Title by Yea-Nay Vote. 86 - 11. Record Vote Number: 224."
+    },
+    {
+     "d": "2026-09-16",
+     "a": "Both chambers agreed to one text",
+     "x": "On motion that the House agree to the Senate amendments Agreed to by the Yeas and Nays: 262 - 159 (Roll no. 308)."
+    },
+    {
+     "d": "2026-09-17",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-09-18",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-09-18",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-111."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5334"
   },
   "119|H.R. 5345": {
    "s": "119",
@@ -27552,7 +27933,31 @@
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8646eh/html/BILLS-119hr8646eh.htm#:~:text=TITLE%20III",
      "r": "Title III"
     }
-   ]
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2026-05-01"
+   },
+   "sp": {
+    "s": [
+     "andy_harris"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-01",
+     "a": "Introduced in the House",
+     "x": "The House Committee on Appropriations reported an original measure, H. Rept. 119-632, by Mr. Harris (MD)."
+    },
+    {
+     "d": "2026-06-04",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 213 - 210 (Roll no. 205)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8646"
   },
   "119|H.R. 8707": {
    "s": "119",
@@ -27722,7 +28127,221 @@
      "d": "s",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8730.xml"
     }
-   ]
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "house",
+    "d": "2026-05-11"
+   },
+   "sp": {
+    "s": [
+     "john_moolenaar"
+    ],
+    "c": [
+     "debbie_dingell",
+     "robert_latta",
+     "boebert",
+     "khanna",
+     "tom_barrett",
+     "josh_riley",
+     "john_james",
+     "jack_bergman",
+     "nicole_nikki_budzinski",
+     "brendan_boyle",
+     "tom_suozzi",
+     "andy_barr",
+     "riley_moore",
+     "walberg",
+     "hillary_scholten",
+     "troy_balderson",
+     "timothy_kennedy",
+     "lloyd_doggett",
+     "shontel_brown",
+     "steve_cohen",
+     "don_davis",
+     "shri_thanedar",
+     "carol_miller",
+     "crockett",
+     "frank_mrvan",
+     "darren_soto",
+     "keith_self",
+     "pat_harrigan",
+     "lance_gooden",
+     "ryan_mackenzie",
+     "joseph_morelle",
+     "w_steube",
+     "trent_kelly",
+     "eugene_vindman",
+     "john_mannion",
+     "john_larson",
+     "bennie_thompson",
+     "salud_carbajal",
+     "george_latimer",
+     "kristen_mcdonald_rivet",
+     "julie_johnson",
+     "john_garamendi",
+     "beth_van_duyne",
+     "raul_ruiz",
+     "buddy_carter",
+     "michael_rulli",
+     "marcy_kaptur",
+     "brad_sherman",
+     "veronica_escobar",
+     "sylvia_garcia",
+     "maxine_waters",
+     "andrea_salinas",
+     "greg_landsman",
+     "marilyn_strickland",
+     "randy_weber",
+     "carlos_gimenez",
+     "nicolas_lalota",
+     "diana_harshbarger",
+     "aaron_bean",
+     "janelle_bynum",
+     "robert_wittman",
+     "zach_nunn",
+     "bill_huizenga",
+     "raja_krishnamoorthi",
+     "mariannette_miller_meeks",
+     "wesley_bell",
+     "neal_dunn",
+     "emilia_sykes",
+     "donald_norcross",
+     "john_mcguire",
+     "robin_kelly",
+     "troy_carter",
+     "arrington",
+     "pfluger",
+     "brittany_pettersen",
+     "michael_turner",
+     "emanuel_cleaver",
+     "david_kustoff",
+     "mike_carey",
+     "bill_foster",
+     "mark_amodei",
+     "torres",
+     "c_franklin",
+     "rudy_yakym",
+     "nicole_malliotakis",
+     "thomas_kean",
+     "scott_desjarlais",
+     "craig_goldman",
+     "stefanik",
+     "sarah_elfreth",
+     "chris_pappas",
+     "jefferson_van_drew",
+     "joyce_beatty",
+     "ann_wagner",
+     "rfine",
+     "dan_newhouse",
+     "robert_aderholt",
+     "warren_davidson",
+     "kat_cammack",
+     "chrissy_houlahan",
+     "steven_horsford",
+     "randy_feenstra",
+     "ashley_hinson",
+     "donalds",
+     "michael_cloud",
+     "mary_miller",
+     "chris_deluzio",
+     "susie_lee",
+     "erin_houchin",
+     "jimmy_patronis",
+     "laura_gillen",
+     "david_joyce",
+     "steve_womack",
+     "david_taylor",
+     "bryan_steil",
+     "claudia_tenney",
+     "john_rutherford",
+     "glenn_thompson",
+     "kennedy",
+     "lateefah_simon",
+     "jake_ellzey",
+     "french_hill",
+     "bruce_westerman",
+     "tracey_mann",
+     "darin_lahood",
+     "mark_pocan",
+     "derek_schmidt",
+     "sarah_mcbride",
+     "morgan_mcgarvey",
+     "mike_kelly",
+     "mario_diaz_balart",
+     "pat_fallon",
+     "david_rouzer",
+     "michael_guest",
+     "bmoore",
+     "gabe_vasquez",
+     "rick_larsen",
+     "ted_lieu",
+     "maggie_goodlander",
+     "gregory_murphy",
+     "josh_gottheimer",
+     "scott_peters",
+     "juan_ciscomani",
+     "mike_flood",
+     "chris_smith",
+     "harriet_hageman",
+     "jim_jordan",
+     "mcclain",
+     "nicholas_langworthy",
+     "frederica_wilson",
+     "josh_brecheen",
+     "jennifer_mcclellan",
+     "max_miller",
+     "stephanie_bice",
+     "marc_veasey",
+     "mike_bost",
+     "frank_lucas",
+     "chuck_fleischmann",
+     "pete_stauber",
+     "ryan_zinke",
+     "mark_alford",
+     "eric_sorensen",
+     "brian_jack",
+     "delauro",
+     "roger_williams",
+     "jahana_hayes",
+     "john_joyce",
+     "guthrie",
+     "comer",
+     "jennifer_kiggans",
+     "hal_rogers",
+     "dale_strong",
+     "vern_buchanan",
+     "robert_menendez",
+     "ralph_norman"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-05-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-09",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H6670-6676)"
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with amendments by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-17",
+     "a": "Both chambers agreed to one text",
+     "x": "On motion that the House suspend the rules and agree to the Senate amendments Agreed to by the Yeas and Nays: (2/3 required): 405 - 7, 1 Present (Roll no. 380)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8730"
   },
   "119|H.R. 8734": {
    "s": "119",
@@ -31594,7 +32213,35 @@
      "d": "o",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11115.xml"
     }
-   ]
+   ],
+   "st": "failed",
+   "sl": "Failed — failed on the floor",
+   "o": {
+    "c": "house",
+    "d": "2026-11-19"
+   },
+   "sp": {
+    "s": [
+     "chip_roy"
+    ],
+    "c": [
+     "josh_brecheen",
+     "scott_perry"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-19",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Failed on the House floor",
+     "x": "Failed of passage/not agreed to in House On motion to suspend the rules and pass the bill, as amended Failed by the Yeas and Nays: (2/3 required): 117 - 301 (Roll no. 371)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11115"
   },
   "119|H.R. 11143": {
    "s": "119",
@@ -31657,7 +32304,31 @@
      "d": "s",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11158.xml"
     }
-   ]
+   ],
+   "st": "failed",
+   "sl": "Failed — failed on the floor",
+   "o": {
+    "c": "house",
+    "d": "2026-11-24"
+   },
+   "sp": {
+    "s": [
+     "clay_higgins"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Failed on the House floor",
+     "x": "Failed of passage/not agreed to in House On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 204 - 213 (Roll no. 370)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11158"
   },
   "119|H.R. 11175": {
    "s": "119",
@@ -32015,7 +32686,31 @@
      "d": "s",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11346.xml"
     }
-   ]
+   ],
+   "st": "failed",
+   "sl": "Failed — failed on the floor",
+   "o": {
+    "c": "house",
+    "d": "2026-12-10"
+   },
+   "sp": {
+    "s": [
+     "brandon_gill"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-12-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Failed on the House floor",
+     "x": "Failed of passage/not agreed to in House On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 217 - 206 (Roll no. 374)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11346"
   },
   "119|H.R. 11373": {
    "s": "119",
@@ -32251,7 +32946,31 @@
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hres1696ih/html/BILLS-119hres1696ih.htm#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "failed",
+   "sl": "Failed — failed on the floor",
+   "o": {
+    "c": "house",
+    "d": "2026-12-11"
+   },
+   "sp": {
+    "s": [
+     "kat_cammack"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-12-11",
+     "a": "Introduced in the House",
+     "x": "Submitted in House"
+    },
+    {
+     "d": "2026-12-15",
+     "a": "Failed on the House floor",
+     "x": "Failed of passage/not agreed to in House On motion to suspend the rules and agree to the resolution, as amended Failed by the Yeas and Nays: (2/3 required): 220 - 202 (Roll no. 362)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-resolution/1696"
   },
   "119|H.Res. 1704": {
    "s": "119",
@@ -39372,7 +40091,26 @@
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/html/BILLS-119s4784rs.htm#:~:text=SEC.%201.",
      "r": "Secs. 1–2"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-15"
+   },
+   "sp": {
+    "s": [
+     "wicker"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-15",
+     "a": "Introduced in the Senate",
+     "x": "Committee on Armed Services. Original measure reported to Senate by Senator Wicker. With written report No. 119-127."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4784"
   },
   "119|S. 4806": {
    "s": "119",
@@ -44128,7 +44866,53 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119sjres197is/html/BILLS-119sjres197is.htm"
     }
-   ]
+   ],
+   "st": "failed",
+   "sl": "Failed — stopped on the Senate floor",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-17"
+   },
+   "sp": {
+    "s": [
+     "tammy_baldwin"
+    ],
+    "c": [
+     "schumer",
+     "wyden",
+     "markey",
+     "murray",
+     "alsobrooks",
+     "angus_king",
+     "lujan",
+     "bennet",
+     "shaheen",
+     "merkley",
+     "hickenlooper",
+     "warner",
+     "klobuchar",
+     "blumenthal",
+     "duckworth"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-07-14",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Health, Education, Labor, and Pensions discharged, by petition, pursuant to 5 U.S.C. 802(c)."
+    },
+    {
+     "d": "2026-09-29",
+     "a": "Senate procedural vote against the measure",
+     "x": "Motion to proceed to consideration of measure rejected in Senate by Yea-Nay Vote. 48 - 51. Record Vote Number: 251. (consideration: CR S5139-5140)"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/197"
   },
   "119|S.J.Res. 198": {
    "s": "119",
@@ -44143,7 +44927,59 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119sjres198pcs/html/BILLS-119sjres198pcs.htm"
     }
-   ]
+   ],
+   "st": "failed",
+   "sl": "Failed — stopped on the Senate floor",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-24"
+   },
+   "sp": {
+    "s": [
+     "wyden"
+    ],
+    "c": [
+     "murray",
+     "cantwell",
+     "blumenthal",
+     "gillibrand",
+     "gallego",
+     "mark_kelly",
+     "booker",
+     "markey",
+     "duckworth",
+     "tammy_baldwin",
+     "andy_kim",
+     "sanders",
+     "warren",
+     "warner",
+     "tina_smith",
+     "lujan",
+     "merkley",
+     "durbin",
+     "shaheen",
+     "van_hollen",
+     "jon_ossoff"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-24",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-06-24",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Finance discharged, by petition, pursuant to 5 U.S.C. 802(c)."
+    },
+    {
+     "d": "2026-07-16",
+     "a": "Senate procedural vote against the measure",
+     "x": "Motion to proceed to consideration of measure rejected in Senate by Yea-Nay Vote. 46 - 50. Record Vote Number: 199."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/198"
   },
   "119|S.J.Res. 199": {
    "s": "119",
@@ -44158,7 +44994,55 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119sjres199is/html/BILLS-119sjres199is.htm"
     }
-   ]
+   ],
+   "st": "failed",
+   "sl": "Failed — stopped on the Senate floor",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-24"
+   },
+   "sp": {
+    "s": [
+     "murray"
+    ],
+    "c": [
+     "blumenthal",
+     "booker",
+     "gallego",
+     "gillibrand",
+     "hirono",
+     "angus_king",
+     "lujan",
+     "markey",
+     "merkley",
+     "padilla",
+     "sanders",
+     "shaheen",
+     "van_hollen",
+     "warren",
+     "wyden",
+     "schumer",
+     "andy_kim"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-24",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-07-28",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Health, Education, Labor, and Pensions discharged, by petition, pursuant to 5 U.S.C. 802(c)."
+    },
+    {
+     "d": "2026-07-30",
+     "a": "Senate procedural vote against the measure",
+     "x": "Motion to proceed to consideration of measure rejected in Senate by Yea-Nay Vote. 47 - 52. Record Vote Number: 215."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/199"
   },
   "119|S.J.Res. 209": {
    "s": "119",
@@ -44179,7 +45063,39 @@
      "l": "Would take away California's approval to enforce its own at-berth ship emissions rule, as the House resolution does.",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119sjres209is/html/BILLS-119sjres209is.htm"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-08-06"
+   },
+   "sp": {
+    "s": [
+     "dan_sullivan"
+    ],
+    "c": [
+     "roger_marshall",
+     "barrasso",
+     "ricketts",
+     "lummis",
+     "britt",
+     "cruz"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-12-02",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Environment and Public Works discharged, by petition, pursuant to 5 U.S.C. 802(c)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/209"
   },
   "119|S.J.Res. 210": {
    "s": "119",
@@ -44200,7 +45116,34 @@
      "l": "Would take away California's approval to enforce its own harbor craft emissions rule, as the House resolution does.",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119sjres210is/html/BILLS-119sjres210is.htm"
     }
-   ]
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-08-06"
+   },
+   "sp": {
+    "s": [
+     "moreno"
+    ],
+    "c": [
+     "cruz"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-12-03",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Environment and Public Works discharged, by petition, pursuant to 5 U.S.C. 802(c)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/210"
   },
   "119|S.J.Res. 218": {
    "s": "119",
