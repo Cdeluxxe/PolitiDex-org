@@ -841,11 +841,12 @@
     /* What's next: "See how your reps voted on this bill" shortcut, and the
        members from the reader's saved state marked inside the roll-call panel. */
     .pdx-bill-reps-voted { cursor: pointer; font: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+    .bd-vote-row.pdx-bill-my-rep,
     li.pdx-bill-my-rep {
       background: rgba(245, 200, 66, 0.14); border-radius: 6px;
       box-shadow: inset 3px 0 0 #f5c842; padding: 0.15rem 0.4rem 0.15rem 0.55rem !important;
     }
-    li.pdx-bill-my-rep > a { color: #fde68a !important; font-weight: 700; }
+    li.pdx-bill-my-rep > a, .bd-vote-row.pdx-bill-my-rep .bd-vote-name { color: #fde68a !important; font-weight: 700; }
     .pdx-bill-my-rep-k {
       margin-left: 0.4rem; padding: 0.05rem 0.4rem; border-radius: 999px;
       border: 1px solid rgba(245, 200, 66, 0.55); color: #fde68a;
@@ -1636,31 +1637,63 @@
     b.textContent = 'See how your reps voted on this bill';
     acts.appendChild(b);
   }
+  // pid -> state code, read from the document's own roll-call member lists.
+  function stateByPid() {
+    var map = {};
+    var links = document.querySelectorAll('#pdx-bill-doc [data-pdx-bill-roll-member]');
+    for (var i = 0; i < links.length; i++) {
+      var li = links[i].closest('li');
+      var pm = li && li.querySelector('.pdx-bill-rolls-pm');
+      var m = pm && (/-([A-Z]{2})\s*$/.exec(pm.textContent || '') || /^([A-Z]{2})\s*$/.exec(pm.textContent || ''));
+      if (m) map[links[i].getAttribute('data-pdx-bill-roll-member')] = m[1];
+    }
+    return map;
+  }
+  function openUp(el) {
+    var d = el.closest('details');
+    while (d) { d.open = true; d = d.parentNode && d.parentNode.closest ? d.parentNode.closest('details') : null; }
+  }
+  function tag(row) {
+    row.classList.add('pdx-bill-my-rep');
+    if (!row.querySelector('.pdx-bill-my-rep-k')) {
+      var k = document.createElement('span');
+      k.className = 'pdx-bill-my-rep-k';
+      k.textContent = 'Your state';
+      row.appendChild(k);
+    }
+  }
+  // Marks members from the reader's state in the roll-call panel ("See who
+  // voted" lists) and in the document's own roll-call lists. Returns true once
+  // the panel's member rows exist.
   function markReps(st) {
-    var panel = document.querySelector('.bd-overlay') || document;
-    var rows = panel.querySelectorAll('.pdx-bill-rolls-pm');
+    var map = stateByPid();
+    var panel = document.querySelector('.bd-overlay');
+    if (!panel) return false;
+    var sums = panel.querySelectorAll('summary');
+    for (var s = 0; s < sums.length; s++) {
+      if (/See who voted/.test(sums[s].textContent || '') && sums[s].parentElement && !sums[s].parentElement.open) sums[s].parentElement.open = true;
+    }
+    var rows = panel.querySelectorAll('.bd-vote-row');
     if (!rows.length) return false;
-    var first = null, n = 0;
+    var first = null;
     for (var i = 0; i < rows.length; i++) {
-      var m = /-([A-Z]{2})\s*$/.exec(rows[i].textContent || '') || /^([A-Z]{2})\s*$/.exec(rows[i].textContent || '');
-      var li = rows[i].closest('li');
-      if (!li) continue;
-      if (m && m[1] === st) {
-        var d = li.closest('details');
-        while (d) { d.open = true; d = d.parentNode && d.parentNode.closest ? d.parentNode.closest('details') : null; }
-        li.classList.add('pdx-bill-my-rep');
-        if (!li.querySelector('.pdx-bill-my-rep-k')) {
-          var k = document.createElement('span');
-          k.className = 'pdx-bill-my-rep-k';
-          k.textContent = 'Your state';
-          li.appendChild(k);
-        }
-        n++;
-        if (!first) first = li;
+      var btn = rows[i].querySelector('[data-pid]');
+      var pid = btn && btn.getAttribute('data-pid');
+      if (pid && map[pid] === st) {
+        openUp(rows[i]);
+        tag(rows[i]);
+        if (!first) first = rows[i];
+      }
+    }
+    var docRows = document.querySelectorAll('#pdx-bill-doc [data-pdx-bill-roll-member]');
+    for (var j = 0; j < docRows.length; j++) {
+      if (map[docRows[j].getAttribute('data-pdx-bill-roll-member')] === st) {
+        var li = docRows[j].closest('li');
+        if (li) { openUp(li); tag(li); }
       }
     }
     if (first) { try { first.scrollIntoView({ block: 'center' }); } catch (e) { first.scrollIntoView(); } }
-    return n > 0 || rows.length > 0;
+    return true;
   }
   function openRolls() {
     var seam = document.getElementById('pdx-bill-doc');
