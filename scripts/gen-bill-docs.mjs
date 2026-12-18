@@ -143,6 +143,25 @@ import vm from "node:vm";
 import { measureAddresses } from "./vr-measure-addresses.mjs";
 import { buildSectionDeepLink, isBillTextUrl } from "../netlify/lib/bill-section-link.mjs";
 
+// ── Versioned bill text ──────────────────────────────────────────────────────
+// Some bills are read in more than one official text: the text as introduced,
+// and a later substitute that the cards cite (S. 5653 / BAAJA: introduced text
+// vs. the Senate substitute S.Amdt. 6883, published as H.R. 2347 EAS). The
+// standard pattern, kept in the ledger (db/bill-standard/<bill>.json):
+//   · identity.currentText { version, label, url } — the current official text.
+//     Published as doc.ct { v, l, u } and bill-official.json ct [v, l, u].
+//   · status.timeline[].textUrl (+ textLabel) — the text of an earlier version,
+//     stored on the history row for the action that produced it (e.g. the
+//     "Introduced" row). Published as h[].u (+ h[].vl) and, in
+//     bill-official.json, as optional 4th (url) and 5th (label) items.
+//   · each mapping row / provision keeps the sourceUrl of the version it was
+//     read from, so cards link the version their citation belongs to.
+// scripts/verify-bill-sections.mjs --live checks each citation and deep link
+// against the version it belongs to. Only official full-text HTML is accepted.
+export function isOfficialTextUrl(u) {
+  return typeof u === "string" && isBillTextUrl(u.trim()) && !u.includes("#");
+}
+
 // The issues the stance engine will not give a side to: _RD_NO_POLE in
 // stance-helpers.js plus every *_balance key (its _rdSuppressedKey). Read from
 // that file, never copied, so the two cannot drift.
@@ -333,6 +352,7 @@ export function billDocs(root, opts = {}) {
   if (!opts.noTopicTags) applyTopicTags(docs, root || ROOT, labels);
   if (!opts.noCrs) attachCrsSummaries(docs, root || ROOT);
   attachIssueSources(docs, index, root || ROOT);
+  applyVersionedTextLinks(docs);
   return docs;
 }
 
@@ -349,6 +369,38 @@ export function billDocs(root, opts = {}) {
 // Attach each bill-topic pair's verified official source URL (with a W3C text
 // fragment deep-link when a full-text HTML URL and section/title citation exist)
 // and short citation label (`u` and `r` on doc.m entries). Never fabricates a URL.
+// Versioned bill text: on a bill with a current official text (doc.ct), every
+// ledger row and topic card whose source is one of ct.s (superseded stand-in
+// links) is pointed at the current official text, with its section deep link
+// rebuilt. Rows and cards on an earlier stored version (e.g. the introduced
+// text kept on the history row) are left alone.
+export function applyVersionedTextLinks(docs) {
+  let changed = 0;
+  for (const doc of Object.values(docs)) {
+    if (!doc || !doc.ct || !doc.ct.u || !Array.isArray(doc.ct.s) || !doc.ct.s.length) continue;
+    const sup = new Set(doc.ct.s);
+    const rows = doc.ld && Array.isArray(doc.ld.rows) ? doc.ld.rows : [];
+    for (const row of rows) {
+      if (row && sup.has(String(row.u || "").split("#")[0])) { row.u = doc.ct.u; changed++; }
+    }
+    for (const x of doc.m || []) {
+      if (!x) continue;
+      const base = String(x.u || "").split("#")[0];
+      const lr = rows.find((r) => r && r.k === x.k && r.u === doc.ct.u);
+      if (!sup.has(base) && !(lr && base !== doc.ct.u && !officialTextBaseIsEarlier(doc, base))) continue;
+      const built = buildSectionDeepLink(doc.ct.u, (lr && lr.r) || x.r || "", undefined);
+      x.u = built && built.url ? built.url : doc.ct.u;
+      if (built && built.ref && !x.r) x.r = built.ref;
+      changed++;
+    }
+  }
+  return changed;
+}
+
+function officialTextBaseIsEarlier(doc, base) {
+  return (doc.h || []).some((h) => h && h.u === base);
+}
+
 export function attachIssueSources(docs, index, root) {
   const seedFile = path.join(root || ROOT, "db", "vr-issue-seed.json");
   const seedMap = new Map();
@@ -620,8 +672,22 @@ export function ledgerDocs(root) {
     if (Object.keys(sp).length) doc.sp = sp;
     doc.h = (L.status.timeline || []).map((x) => ({
       d: x.date, a: x.measure === number ? STAGE_WORD[x.stage] || "Action" : `${x.measure} — ${STAGE_WORD[x.stage] || "Action"}`, x: x.text,
+      // VERSIONED BILL TEXT (see "Versioned bill text" in the header): a history
+      // row may carry the official text of the version tied to that action.
+      ...(isOfficialTextUrl(x.textUrl) ? { u: x.textUrl.trim(), ...(x.textLabel ? { vl: String(x.textLabel) } : {}) } : {}),
     }));
     doc.rs = id.congressGovUrl;
+    // The current official text, when the ledger names one (a later version than
+    // the text the bill was introduced with). Static data: no database field.
+    if (id.currentText && isOfficialTextUrl(id.currentText.url)) {
+      doc.ct = { v: String(id.currentText.version || ""), l: String(id.currentText.label || ""), u: id.currentText.url.trim() };
+      // Older links that stood in for the current text (a wrong Record page, the
+      // enrolled text of the vehicle). The seeded ledger keeps them because its
+      // migration is frozen; the published page links the current text instead.
+      const sup = (Array.isArray(id.currentText.supersededUrls) ? id.currentText.supersededUrls : [])
+        .map((x) => (typeof x === "string" ? x : x && x.url)).filter((u) => typeof u === "string" && /^https:\/\//.test(u));
+      if (sup.length) doc.ct.s = sup;
+    }
     doc.ld = {
       rows,
       cn: L.completeness.E_issue_mapping.note,
@@ -712,7 +778,8 @@ export function billOfficial(docs, people) {
     }
     if (sp.length) e.sp = sp;
     if (d.su) e.su = d.su;
-    if (d.h && d.h.length) e.h = d.h.filter((x) => x && x.a).map((x) => [x.d || "", x.a, x.x || ""]);
+    if (d.h && d.h.length) e.h = d.h.filter((x) => x && x.a).map((x) => (x.u ? [x.d || "", x.a, x.x || "", x.u, x.vl || ""] : [x.d || "", x.a, x.x || ""]));
+    if (d.ct && d.ct.u) e.ct = [d.ct.v || "", d.ct.l || "", d.ct.u];
     if (d.rs) e.rs = d.rs;
     // The short name a ledger-published file is known by (BAAJA): the first stored
     // name that reads as an acronym, else the first one. The page's own headline rule.

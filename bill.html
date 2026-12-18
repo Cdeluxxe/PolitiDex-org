@@ -887,6 +887,12 @@
     .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="support"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(74, 222, 128, 0.45); }
     .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="oppose"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(248, 113, 113, 0.5); }
     .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="neutral"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(127, 147, 179, 0.3); }
+    /* PASSED, NOT YET LAW: the pill stays one clean gold. The stance-direction
+       ring (green for "moved forward") clashed with the gold border and text on
+       a passed_both pill, so a passed-group pill keeps only the opaque mask
+       that covers the frame's gold rail. Timeline and roll-call stance colours
+       are unchanged. */
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-bill-group="passed"][data-pdx-stance] { box-shadow: 0 0 0 3px #0b1224; }
     .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.7rem; }
     @media (max-width: 30rem) {
       .pdx-bill-doc > .pdx-bill-status { margin: 0 0 -17px 3.1rem; box-sizing: border-box; max-width: 17rem; }
