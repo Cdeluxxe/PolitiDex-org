@@ -868,6 +868,45 @@ export function measureAddresses(ROOT, opts = {}) {
     }
   }
 
+  // ── later title corrections ─────────────────────────────────────────────
+  // A later migration may retitle a measure it already holds, with
+  //   UPDATE vr_measures SET title = '…' … WHERE congress = N AND … number = '…';
+  // The statement scan above ends a statement at the first ";", and an official
+  // title can carry one (H.J.Res. 89's enrolled title does), so these are read
+  // here with a quote-aware scan instead. Only the plain literal form is read:
+  // a CASE backfill (placeholder titles only), a FROM (VALUES …) table and a
+  // rename that also moves `number` are left as they were.
+  for (const file of files) {
+    const src = readFileSync(join(dir, file), "utf8");
+    if (!/UPDATE\s+vr_measures\b/i.test(src)) continue;
+    for (const u of src.matchAll(/\bUPDATE\s+vr_measures\b/gi)) {
+      let i = u.index + u[0].length;
+      let inStr = false;
+      for (; i < src.length; i++) {
+        const c = src[i];
+        if (c === "'") {
+          if (inStr && src[i + 1] === "'") { i++; continue; }
+          inStr = !inStr;
+        } else if (c === ";" && !inStr) break;
+      }
+      const stmt = src.slice(u.index + u[0].length, i);
+      const setPart = stmt.split(/\bWHERE\b/i)[0];
+      if (/\bCASE\b/i.test(setPart) || /\bFROM\b/i.test(stmt) || /\bSET\s+number\s*=/i.test(setPart) || /,\s*number\s*=/i.test(setPart)) continue;
+      const t = /^\s*SET\s+title\s*=\s*'((?:[^']|'')*)'/i.exec(stmt);
+      if (!t) continue;
+      const where = /\bWHERE\b([\s\S]*)$/i.exec(stmt);
+      if (!where) continue;
+      const w = whereKey(where[1]);
+      if (!w || !w.sitting) continue;
+      const k = key(w.sitting, w.number);
+      if (!rows.has(k)) continue;
+      const r = rows.get(k);
+      r.title = t[1].replace(/''/g, "'");
+      if (r.files.indexOf(file) === -1) r.files.push(file);
+      stats.retitles = (stats.retitles || 0) + 1;
+    }
+  }
+
   // ── the floor ───────────────────────────────────────────────────────────
   const published = [];
   const refused = [];

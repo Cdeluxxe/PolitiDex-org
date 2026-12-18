@@ -27306,6 +27306,51 @@
  "status": [
   {
    "date": "2026-12-15",
+   "key": "119|H.R. 185",
+   "sitting": "119",
+   "number": "H.R. 185",
+   "title": "Epstein Files Transparency Act II",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/185"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 6703",
+   "sitting": "119",
+   "number": "H.R. 6703",
+   "title": "Lower Health Care Premiums for All Americans Act",
+   "change": "updated",
+   "before": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed the Senate with changes — back to the House"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6703"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.Res. 1704",
+   "sitting": "119",
+   "number": "H.Res. 1704",
+   "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "adopted",
+    "sl": "Adopted"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-resolution/1704"
+  },
+  {
+   "date": "2026-12-15",
    "key": "119|H.R. 10004",
    "sitting": "119",
    "number": "H.R. 10004",

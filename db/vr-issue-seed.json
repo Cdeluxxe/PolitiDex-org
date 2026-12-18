@@ -335,17 +335,23 @@
         {
           "issueKey": "climate_action",
           "supportMeaning": "yea_opposes",
-          "rationale": "Repeals the waiver behind California's zero-emission truck mandate; a yea rolls back a major state climate rule."
+          "rationale": "Disapproves the EPA waiver for California's Omnibus Low NOx Regulation, which sets nitrogen oxide exhaust emission standards for new medium- and heavy-duty engines and vehicles. A yea strikes that state emission rule."
         },
         {
           "issueKey": "energy_production",
           "supportMeaning": "yea_supports",
-          "rationale": "Revokes the Clean Air Act waiver behind California's Advanced Clean Trucks rule, ending the requirement that a rising share of new medium- and heavy-duty truck sales be zero-emission. A yea removes that limit on conventional truck sales."
+          "rationale": "Revokes the Clean Air Act waiver behind California's Omnibus Low NOx Regulation, which sets nitrogen oxide exhaust emission standards for new medium- and heavy-duty engines and vehicles. A yea removes those engine emission standards."
         },
         {
           "issueKey": "gov_regulation",
           "supportMeaning": "yea_supports",
           "rationale": "Uses the Congressional Review Act to strike a federal waiver/rule."
+        },
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Congressional Review Act resolution disapproving the EPA waiver for California's Omnibus Low NOx Regulation, which sets nitrogen oxide exhaust emission standards for new medium- and heavy-duty engines and vehicles. A yea strikes those emission limits, so it cuts against limiting air pollution.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres89enr/html/BILLS-119hjres89enr.htm"
         }
       ]
     },
@@ -4404,6 +4410,12 @@
           "issueKey": "climate_action",
           "supportMeaning": "yea_opposes",
           "rationale": "SEC. 12422 of the engrossed bill amends section 213 of the Clean Air Act (42 U.S.C. 7547) to exempt agricultural tractors and self-propelled agricultural equipment used to spray, fertilize or harvest covered commodities from the emission standards that section sets, new and in use. climate_action's written scope opens with programmes, subsidies and RULES that cut emissions, and their repeal. A Clean Air Act emission standard is such a rule and this text switches it off for a class of equipment, so the weight is 100 and the row is primary. A yea narrowed an emissions-reducing rule, which the key's own polarity line calls AGAINST. The commodity the equipment is used on is not the subject: the operative words amend the Clean Air Act, not the farm programme.",
+          "sourceUrl": "https://www.congress.gov/amendment/119th-congress/house-amendment/207"
+        },
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Spartz amendment to H.R. 7567 exempting agricultural tractors and self-propelled agricultural equipment from the Clean Air Act section 213 emission standards. A yea agrees to the exemption, so it cuts against limiting air pollution. Agreed to 215 to 213 (Roll no. 152).",
           "sourceUrl": "https://www.congress.gov/amendment/119th-congress/house-amendment/207"
         }
       ]
@@ -9885,6 +9897,12 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Sec. 10201(b) of the passed bill amends FIFRA section 25(b) so plant-incorporated protectants (pest-killing traits made inside a plant) that come from the plant's own gene pool, which includes gene-edited plants, are exempt from EPA pesticide registration, and their residues from the tolerance requirement, once EPA issues guidance. EPA can still pull a specific one back in. A yea enacts less federal review of those traits, so it is scored Opposes. Weight 20, like this bill's other section-level rows. Close call for Colt's OK: the exemption is narrow and EPA keeps a backstop.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title XII, Sec. 12422. Sec. 12422 exempts farm tractors and self-propelled farm equipment from Clean Air Act engine emission standards. A yea enacts that exemption, so it cuts against limiting air pollution.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
         }
       ]
     },
@@ -11631,6 +11649,12 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Same one idea read on state authority: the EPA notice let California enforce its own stricter at-berth emission rule for ships. A yea takes that authorization away, so it cuts against the state's choice standing. Same side as H.J.Res. 89.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210/text"
+        },
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Congressional Review Act resolution that cancels the EPA notice authorizing California's Ocean-Going Vessels At-Berth rule, an air-pollution rule limiting emissions from ships while docked. A yea cancels that emission limit, so it cuts against limiting air pollution. The House passed it 216 to 211 (Roll no. 306) and the Senate 51 to 46 (Record Vote 288).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres210ih/html/BILLS-119hjres210ih.htm"
         }
       ]
     },
@@ -11652,6 +11676,12 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Same one idea read on state authority: the EPA notice let California enforce its own harbor craft emission standards. A yea takes that authorization away, so it cuts against the state's choice standing. Same side as H.J.Res. 89.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/213/text"
+        },
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Congressional Review Act resolution that cancels the EPA notice authorizing California's Commercial Harbor Craft rule, an air-pollution rule limiting emissions from harbor craft engines. A yea cancels that emission limit, so it cuts against limiting air pollution. The House passed it 214 to 208 (Roll no. 311) and the Senate 50 to 39 (Record Vote 291).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres213ih/html/BILLS-119hjres213ih.htm"
         }
       ]
     },

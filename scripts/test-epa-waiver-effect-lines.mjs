@@ -4,7 +4,7 @@
 // and H.J.Res. 89 speak on the two issues where their rows were blank
 // ─────────────────────────────────────────────────────────────────────────────
 // The two Congressional Review Act resolutions that revoked California's
-// Advanced Clean Cars II and Advanced Clean Trucks waivers carry lines on three
+// Advanced Clean Cars II waiver and H.J.Res. 89 (the Omnibus Low NOx waiver) carry lines on three
 // issues each, and printed nothing on States vs. Federal Power and Cost of
 // Living — the two highest-volume blank pairs in the corpus. Neither pair stores
 // a `did`. db/vr-epa-waiver-effect-lines.json records the one line each now
@@ -330,7 +330,7 @@ MUTANTS.push({ name: "a CRA line rewritten",
   edit: swap("H.J.Res. 88|119|gov_regulation", "Struck the EPA waiver letting California enforce Advanced Clean Cars II."),
   expect: /shipped _DOS_EFFECT line/ });
 MUTANTS.push({ name: "an edited rationale",
-  edit: (s) => s, ledger: { ...LEDGER, rows: LEDGER.rows.map((r) => (r.key === S89 ? { ...r, source: { ...r.source, rationale: r.source.rationale.replace("heavy-truck", "truck") } } : r)) },
+  edit: (s) => s, ledger: { ...LEDGER, rows: LEDGER.rows.map((r) => (r.key === S89 ? { ...r, source: { ...r.source, rationale: r.source.rationale.replace("nitrogen oxide", "nitrous oxide") } } : r)) },
   expect: /does not hold the quoted rationale|is not the mapping's/ });
 MUTANTS.push({ name: "a chip for the issue being read",
   edit: (s) => s.replace("if (!k || k === issueKey || seen[k] || !_DOS_REL_KEY.test(k)) continue;", "if (!k || seen[k] || !_DOS_REL_KEY.test(k)) continue;"),

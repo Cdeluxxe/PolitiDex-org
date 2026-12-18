@@ -204,11 +204,11 @@ window.PDX_BILLS_INDEX = [
     source: { url: 'https://www.congress.gov/bill/119th-congress/house-joint-resolution/88', label: 'Congress.gov' }
   },
   {
-    number: 'H.J.Res. 89', title: 'Congressional disapproval of the EPA waiver for California Advanced Clean Trucks', shortTitle: 'CRA — repeal California clean-trucks waiver',
+    number: 'H.J.Res. 89', title: 'Congressional disapproval of the EPA waiver for California Omnibus Low NOx Regulation', shortTitle: 'CRA — repeal California Omnibus Low NOx waiver',
     measureType: 'resolution', chamber: 'house', congress: 119, status: 'enacted',
     primaryIssue: 'climate_action',
-    issueKeys: ['climate_action', 'energy_production', 'gov_regulation'], isOmnibus: true,
-    keywords: 'clean trucks california epa waiver diesel emissions trucking cra congressional review',
+    issueKeys: ['climate_action', 'energy_production', 'gov_regulation', 'air_quality'], isOmnibus: true,
+    keywords: 'omnibus low nox nitrogen oxide trucks california epa waiver diesel emissions trucking cra congressional review air quality',
     source: { url: 'https://www.congress.gov/bill/119th-congress/house-joint-resolution/89', label: 'Congress.gov' }
   },
   {

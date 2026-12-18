@@ -24,5 +24,9 @@ assert.ok(R("netlify/lib/stance-topic-vocab.mjs").includes("  " + K + ": { label
 assert.ok(R("issue-scope.js").includes("    " + K + ': "Whether'), "has a statement");
 assert.ok(R("sitemap.xml").includes("https://politidex.fyi/i/" + K + "</loc>"), "topic page in sitemap");
 const seed = JSON.parse(R("db/vr-issue-seed.json")).measures;
-assert.equal(seed.filter((m) => (m.issues || []).some((x) => x.issueKey === K)).length, 0, "no bill mapped in this change");
+// The key shipped with no bills mapped; the post-reset mapping pass (migration 20270101001043)
+// maps exactly these five federal measures on air_quality, one side each, with no weights.
+const mapped = seed.filter((m) => (m.issues || []).some((x) => x.issueKey === K));
+assert.deepEqual(mapped.map((m) => m.congress + "|" + m.number).sort(), ["119|H.Amdt. 207", "119|H.J.Res. 210", "119|H.J.Res. 213", "119|H.J.Res. 89", "119|H.R. 7567"], "air_quality federal mappings");
+for (const m of mapped) for (const x of m.issues) if (x.issueKey === K) assert.ok(!("weight" in x) && !("isPrimary" in x) && !("weightLevel" in x) && !("primary" in x), m.number + " air_quality row carries a ranking field");
 console.log("test-air-quality-key: ok");
