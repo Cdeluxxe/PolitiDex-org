@@ -22176,6 +22176,26 @@
     }
    ]
   },
+  "119|H.J.Res. 152": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/152",
+   "ch": "house",
+   "in": "2026-03-19",
+   "sp": [],
+   "a": [
+    {
+     "d": "2026-03-19",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-16",
+     "s": "failed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass Failed by the Yeas and Nays: (2/3 required): 250 - 173 (Roll no. 372)."
+    }
+   ]
+  },
   "119|H.J.Res. 210": {
    "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210",
    "ch": "house",
@@ -37002,6 +37022,26 @@
     }
    ]
   },
+  "119|H.R. 1144": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1144",
+   "ch": "house",
+   "in": "2025-02-07",
+   "sp": [],
+   "a": [
+    {
+     "d": "2025-02-07",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-16",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 376 - 44 (Roll no. 369)."
+    }
+   ]
+  },
   "119|H.R. 1145": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/1145",
    "ch": "house",
@@ -51390,6 +51430,26 @@
     }
    ]
   },
+  "119|H.R. 3495": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3495",
+   "ch": "house",
+   "in": "2025-05-19",
+   "sp": [],
+   "a": [
+    {
+     "d": "2025-05-19",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-03",
+     "s": "passed",
+     "c": "house",
+     "x": "On passage Passed by the Yeas and Nays: 237 - 180 (Roll no. 339)."
+    }
+   ]
+  },
   "119|H.R. 3499": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/3499",
    "ch": "house",
@@ -57291,6 +57351,32 @@
     }
    ]
   },
+  "119|H.R. 4931": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4931",
+   "ch": "house",
+   "in": "2025-08-08",
+   "sp": [],
+   "a": [
+    {
+     "d": "2025-08-08",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-07",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate with an amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-16",
+     "s": "failed",
+     "c": "house",
+     "x": "On motion to suspend the rules and concur in the Senate amendment Failed by the Yeas and Nays: (2/3 required): 216 - 208 (Roll no. 373)."
+    }
+   ]
+  },
   "119|H.R. 4963": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/4963",
    "ch": "house",
@@ -58098,6 +58184,26 @@
      "s": "introduced",
      "c": "house",
      "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 5267": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5267",
+   "ch": "house",
+   "in": "2025-09-10",
+   "sp": [],
+   "a": [
+    {
+     "d": "2025-09-10",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-02",
+     "s": "passed",
+     "c": "house",
+     "x": "On passage Passed by the Yeas and Nays: 231 - 187 (Roll no. 337)."
     }
    ]
   },
@@ -63422,13 +63528,7 @@
      "d": "2025-12-17",
      "s": "passed",
      "c": "house",
-     "x": "On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 349). (text: CR H5956-5966)"
-    },
-    {
-     "d": "2026-12-15",
-     "s": "passed",
-     "c": "senate",
-     "x": "Passed Senate with an amendment by Unanimous Consent."
+     "x": "On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 349)."
     }
    ]
   },
@@ -65841,6 +65941,26 @@
      "s": "introduced",
      "c": "house",
      "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 7273": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7273",
+   "ch": "house",
+   "in": "2026-01-30",
+   "sp": [],
+   "a": [
+    {
+     "d": "2026-01-30",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-16",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 413 - 10 (Roll no. 377)."
     }
    ]
   },
@@ -68748,6 +68868,26 @@
      "s": "introduced",
      "c": "house",
      "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 7934": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7934",
+   "ch": "house",
+   "in": "2026-03-17",
+   "sp": [],
+   "a": [
+    {
+     "d": "2026-11-18",
+     "s": "passed",
+     "c": "house",
+     "x": "Passed House by voice vote."
+    },
+    {
+     "d": "2026-12-14",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
     }
    ]
   },
@@ -71685,12 +71825,6 @@
      "s": "passed",
      "c": "senate",
      "x": "Passed Senate with an amendment by Voice Vote."
-    },
-    {
-     "d": "2026-12-16",
-     "s": "resolved",
-     "c": "house",
-     "x": "On motion that the House suspend the rules and agree to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 372 - 51 (Roll no. 378)."
     }
    ]
   },
@@ -77958,6 +78092,46 @@
     }
    ]
   },
+  "119|H.R. 11236": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11236",
+   "ch": "house",
+   "in": "2026-12-04",
+   "sp": [],
+   "a": [
+    {
+     "d": "2026-12-04",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-09",
+     "s": "failed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 242 - 177, 1 Present (Roll no. 345)."
+    }
+   ]
+  },
+  "119|H.R. 11244": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+   "ch": "house",
+   "in": "2026-12-08",
+   "sp": [],
+   "a": [
+    {
+     "d": "2026-12-08",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-16",
+     "s": "failed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 205 - 216 (Roll no. 366)."
+    }
+   ]
+  },
   "119|H.R. 11270": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
    "ch": "house",
@@ -77988,6 +78162,46 @@
      "s": "passed",
      "c": "house",
      "x": "On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355)."
+    }
+   ]
+  },
+  "119|H.R. 11373": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11373",
+   "ch": "house",
+   "in": "2026-12-10",
+   "sp": [],
+   "a": [
+    {
+     "d": "2026-12-14",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 355 - 9 (Roll no. 357)."
+    },
+    {
+     "d": "2026-12-16",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    }
+   ]
+  },
+  "119|H.R. 11424": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11424",
+   "ch": "house",
+   "in": "2026-12-15",
+   "sp": [],
+   "a": [
+    {
+     "d": "2026-12-15",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-12-16",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 416 - 4 (Roll no. 368)."
     }
    ]
   },
@@ -80089,6 +80303,32 @@
      "s": "passed",
      "c": "senate",
      "x": "Passed Senate without amendment by Voice Vote."
+    }
+   ]
+  },
+  "119|S. 162": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/162",
+   "ch": "senate",
+   "in": "2025-01-21",
+   "sp": [],
+   "a": [
+    {
+     "d": "2025-01-21",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-06-11",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate with an amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-02",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 382 - 42 (Roll no. 334)."
     }
    ]
   },
@@ -87910,6 +88150,32 @@
     }
    ]
   },
+  "119|S. 3897": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3897",
+   "ch": "senate",
+   "in": "2026-02-24",
+   "sp": [],
+   "a": [
+    {
+     "d": "2026-02-24",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-08-07",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate with an amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-08",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 392 - 8 (Roll no. 340)."
+    }
+   ]
+  },
   "119|S. 3914": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3914",
    "ch": "senate",
@@ -89203,6 +89469,32 @@
      "s": "introduced",
      "c": "senate",
      "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 4395": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4395",
+   "ch": "senate",
+   "in": "2026-04-27",
+   "sp": [],
+   "a": [
+    {
+     "d": "2026-04-27",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-09-29",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-08",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 379 - 23 (Roll no. 341)."
     }
    ]
   },
@@ -91702,6 +91994,32 @@
      "s": "introduced",
      "c": "senate",
      "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 6019": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/6019",
+   "ch": "senate",
+   "in": "2026-12-16",
+   "sp": [],
+   "a": [
+    {
+     "d": "2026-12-16",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-12-16",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-16",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 423 - 0 (Roll no. 375)."
     }
    ]
   },
@@ -117780,336 +118098,6 @@
      "s": "filed",
      "c": "senate",
      "x": "Senate/ filed — Senate file for bills not passed"
-    }
-   ]
-  },
-  "119|H.R. 4931": {
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4931",
-   "ch": "house",
-   "in": "2025-08-08",
-   "sp": [],
-   "a": [
-    {
-     "d": "2025-08-08",
-     "s": "introduced",
-     "c": "house",
-     "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-07",
-     "s": "passed",
-     "c": "senate",
-     "x": "Passed Senate with an amendment by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-16",
-     "s": "failed",
-     "c": "house",
-     "x": "On motion to suspend the rules and concur in the Senate amendment Failed by the Yeas and Nays: (2/3 required): 216 - 208 (Roll no. 373)."
-    }
-   ]
-  },
-  "119|H.J.Res. 152": {
-   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/152",
-   "ch": "house",
-   "in": "2026-03-19",
-   "sp": [],
-   "a": [
-    {
-     "d": "2026-03-19",
-     "s": "introduced",
-     "c": "house",
-     "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-16",
-     "s": "failed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass Failed by the Yeas and Nays: (2/3 required): 250 - 173 (Roll no. 372)."
-    }
-   ]
-  },
-  "119|H.R. 11236": {
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11236",
-   "ch": "house",
-   "in": "2026-12-04",
-   "sp": [],
-   "a": [
-    {
-     "d": "2026-12-04",
-     "s": "introduced",
-     "c": "house",
-     "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-09",
-     "s": "failed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 242 - 177, 1 Present (Roll no. 345)."
-    }
-   ]
-  },
-  "119|H.R. 11244": {
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
-   "ch": "house",
-   "in": "2026-12-08",
-   "sp": [],
-   "a": [
-    {
-     "d": "2026-12-08",
-     "s": "introduced",
-     "c": "house",
-     "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-16",
-     "s": "failed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 205 - 216 (Roll no. 366)."
-    }
-   ]
-  },
-  "119|H.R. 5267": {
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5267",
-   "ch": "house",
-   "in": "2025-09-10",
-   "sp": [],
-   "a": [
-    {
-     "d": "2025-09-10",
-     "s": "introduced",
-     "c": "house",
-     "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-02",
-     "s": "passed",
-     "c": "house",
-     "x": "On passage Passed by the Yeas and Nays: 231 - 187 (Roll no. 337)."
-    }
-   ]
-  },
-  "119|H.R. 3495": {
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3495",
-   "ch": "house",
-   "in": "2025-05-19",
-   "sp": [],
-   "a": [
-    {
-     "d": "2025-05-19",
-     "s": "introduced",
-     "c": "house",
-     "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-03",
-     "s": "passed",
-     "c": "house",
-     "x": "On passage Passed by the Yeas and Nays: 237 - 180 (Roll no. 339)."
-    }
-   ]
-  },
-  "119|S. 4395": {
-   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4395",
-   "ch": "senate",
-   "in": "2026-04-27",
-   "sp": [],
-   "a": [
-    {
-     "d": "2026-04-27",
-     "s": "introduced",
-     "c": "senate",
-     "x": "Introduced in Senate"
-    },
-    {
-     "d": "2026-09-29",
-     "s": "passed",
-     "c": "senate",
-     "x": "Passed Senate without amendment by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-08",
-     "s": "passed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 379 - 23 (Roll no. 341)."
-    }
-   ]
-  },
-  "119|S. 3897": {
-   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3897",
-   "ch": "senate",
-   "in": "2026-02-24",
-   "sp": [],
-   "a": [
-    {
-     "d": "2026-02-24",
-     "s": "introduced",
-     "c": "senate",
-     "x": "Introduced in Senate"
-    },
-    {
-     "d": "2026-08-07",
-     "s": "passed",
-     "c": "senate",
-     "x": "Passed Senate with an amendment by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-08",
-     "s": "passed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 392 - 8 (Roll no. 340)."
-    }
-   ]
-  },
-  "119|H.R. 11424": {
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11424",
-   "ch": "house",
-   "in": "2026-12-15",
-   "sp": [],
-   "a": [
-    {
-     "d": "2026-12-15",
-     "s": "introduced",
-     "c": "house",
-     "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-16",
-     "s": "passed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 416 - 4 (Roll no. 368)."
-    }
-   ]
-  },
-  "119|H.R. 7273": {
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7273",
-   "ch": "house",
-   "in": "2026-01-30",
-   "sp": [],
-   "a": [
-    {
-     "d": "2026-01-30",
-     "s": "introduced",
-     "c": "house",
-     "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-16",
-     "s": "passed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 413 - 10 (Roll no. 377)."
-    }
-   ]
-  },
-  "119|H.R. 1144": {
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1144",
-   "ch": "house",
-   "in": "2025-02-07",
-   "sp": [],
-   "a": [
-    {
-     "d": "2025-02-07",
-     "s": "introduced",
-     "c": "house",
-     "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-16",
-     "s": "passed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 376 - 44 (Roll no. 369)."
-    }
-   ]
-  },
-  "119|S. 162": {
-   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/162",
-   "ch": "senate",
-   "in": "2025-01-21",
-   "sp": [],
-   "a": [
-    {
-     "d": "2025-01-21",
-     "s": "introduced",
-     "c": "senate",
-     "x": "Introduced in Senate"
-    },
-    {
-     "d": "2026-06-11",
-     "s": "passed",
-     "c": "senate",
-     "x": "Passed Senate with an amendment by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-02",
-     "s": "passed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 382 - 42 (Roll no. 334)."
-    }
-   ]
-  },
-  "119|S. 6019": {
-   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/6019",
-   "ch": "senate",
-   "in": "2026-12-16",
-   "sp": [],
-   "a": [
-    {
-     "d": "2026-12-16",
-     "s": "introduced",
-     "c": "senate",
-     "x": "Introduced in Senate"
-    },
-    {
-     "d": "2026-12-16",
-     "s": "passed",
-     "c": "senate",
-     "x": "Passed Senate without amendment by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-16",
-     "s": "passed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 423 - 0 (Roll no. 375)."
-    }
-   ]
-  },
-  "119|H.R. 11373": {
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11373",
-   "ch": "house",
-   "in": "2026-12-10",
-   "sp": [],
-   "a": [
-    {
-     "d": "2026-12-14",
-     "s": "passed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 355 - 9 (Roll no. 357)."
-    },
-    {
-     "d": "2026-12-16",
-     "s": "passed",
-     "c": "senate",
-     "x": "Passed Senate without amendment by Unanimous Consent."
-    }
-   ]
-  },
-  "119|H.R. 7934": {
-   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7934",
-   "ch": "house",
-   "in": "2026-03-17",
-   "sp": [],
-   "a": [
-    {
-     "d": "2026-11-18",
-     "s": "passed",
-     "c": "house",
-     "x": "Passed House by voice vote."
-    },
-    {
-     "d": "2026-12-14",
-     "s": "passed",
-     "c": "senate",
-     "x": "Passed Senate without amendment by Unanimous Consent."
     }
    ]
   }

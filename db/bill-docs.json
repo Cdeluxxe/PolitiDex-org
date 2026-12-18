@@ -22788,8 +22788,8 @@
      "d": "s"
     }
    ],
-   "st": "passed_both",
-   "sl": "Passed the Senate with changes — back to the House",
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
    "o": {
     "c": "house",
     "d": "2025-12-15"
@@ -22808,12 +22808,7 @@
     {
      "d": "2025-12-17",
      "a": "Passed the House",
-     "x": "On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 349). (text: CR H5956-5966)"
-    },
-    {
-     "d": "2026-12-15",
-     "a": "Passed the Senate",
-     "x": "Passed Senate with an amendment by Unanimous Consent."
+     "x": "On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 349)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6703"
@@ -26957,7 +26952,7 @@
     }
    ],
    "st": "passed_both",
-   "sl": "Passed both chambers — not yet law",
+   "sl": "Passed the Senate with changes — back to the House",
    "o": {
     "c": "house",
     "d": "2026-06-10"
@@ -27015,11 +27010,6 @@
      "d": "2026-12-11",
      "a": "Passed the Senate",
      "x": "Passed Senate with an amendment by Voice Vote."
-    },
-    {
-     "d": "2026-12-16",
-     "a": "Both chambers agreed to one text",
-     "x": "On motion that the House suspend the rules and agree to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 372 - 51 (Roll no. 378)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9237"
