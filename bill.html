@@ -770,7 +770,17 @@
       font-size: 0.85rem; letter-spacing: 0.06em;
     }
     .pdx-bill-share .pdx-shr-btn:hover { background: rgba(245, 200, 66, 0.18); color: #fff3c4; }
-  </style>
+  
+    /* Status pill sits fully above the engraved masthead, clear of the filigree corner. */
+    .pdx-bill-doc > .pdx-bill-status {
+      margin: 0 0 0.85rem; max-width: 100%;
+    }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.1rem; }
+    /* Breathing room inside the lobbying list button. */
+    .pdx-bill-doc .pdx-bill-lobby-all > summary {
+      padding: 0.7rem 1.15rem !important; gap: 0.55rem; justify-content: center;
+    }
+</style>
   <link rel="stylesheet" href="/pdx-loop.css">
 </head>
 <body>
