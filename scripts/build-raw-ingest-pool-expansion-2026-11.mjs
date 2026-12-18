@@ -64,7 +64,7 @@ const OUT = path.join(root, "db/raw-ingest-pool-expansion-2026-11.json");
 // the next runs reach the new sources straight away.
 //   pool-2026-11-v1 — first-party pages (tier 1) only
 //   pool-2026-11-v2 — + tier 2: official government sources and own YouTube channels
-const POOL_VERSION = "pool-2026-11-v2";
+const POOL_VERSION = "pool-2026-12-v3";
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
 
 // The base roster, WITHOUT this expansion applied (so the build is stable).
