@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// bill-timeline-stance.mjs — stance-direction colours for a bill's timeline
+// bill-timeline-stance.mjs — motion & topic-context colours for bill timelines
 // ─────────────────────────────────────────────────────────────────────────────
 // Display only. Nothing here scores, weights or ranks anything.
 //
@@ -7,21 +7,18 @@
 // passed, signed, became law), BLOCKS IT (failed, vetoed, died), or does neither
 // (introduced, referred, reported, presented, received…).
 //
-// The bill's mapped topics say which way "forward" reads on an issue, the same
-// curated reading stance-helpers.js applies (_voteEffectiveSupport):
-//   · d "s" (yea_supports): advancing the bill supports the topic;
-//   · d "o" (yea_opposes):  advancing the bill opposes the topic, so blocking it
-//                            supports the topic;
-//   · b 1 (both sides of one topic on one bill): no direction on that topic.
+// Whole-bill view (no #pdx-topic-<key> context, dir === "bill" or omitted):
+//   · Colours signal the bill's own progress as a whole, even on mixed-direction
+//     bills like H.R. 11270:
+//       motion > 0  → "support" (green: bill moved forward)
+//       motion < 0  → "oppose"  (red: bill blocked or failed)
+//       motion === 0 → "neutral" (blue/gray: introduced, referred, procedural)
 //
-// Which topics count:
-//   · a topic context (the #pdx-topic-<key> a bill page was opened on) → that
-//     topic only;
-//   · otherwise every mapped topic that has a side: all "s" → s, all "o" → o,
-//     any mix, or any both-sides topic → neutral; no sided topic → neutral.
-//
-// Colour = forward × consensus:  +1 × s → support (green), −1 × s → oppose (red),
-// +1 × o → oppose (red), −1 × o → support (green); neutral otherwise.
+// Topic-context view (#pdx-topic-<key>, dir === "s" | "o" | ""):
+//   · Colours read the step through that single topic's curated direction:
+//       d "s" (yea_supports): advancing supports (green), blocking opposes (red);
+//       d "o" (yea_opposes):  advancing opposes (red), blocking supports (green);
+//       ""  (both-sides or no-pole topic): neutral.
 
 const txt = (v) => String(v == null ? "" : v);
 
@@ -113,12 +110,29 @@ export function consensusDirection(issues, topicKey) {
   return s ? "s" : o ? "o" : "";
 }
 
+// Whole-bill motion colour: green when the bill moved forward, red when blocked.
+export function billMotionStance(motion) {
+  if (!motion) return "neutral";
+  return motion > 0 ? "support" : "oppose";
+}
+
 // "support" | "oppose" | "neutral"
+// When dir is omitted or "bill", colours by the bill's own motion.
+// When dir is "s" or "o" (topic context), applies that topic's direction.
+// When dir is "" (explicit neutral in topic context), returns "neutral".
 export function stanceOf(motion, dir) {
-  if (!motion || (dir !== "s" && dir !== "o")) return "neutral";
+  if (!motion) return "neutral";
+  if (dir === undefined || dir === "bill") return motion > 0 ? "support" : "oppose";
+  if (dir !== "s" && dir !== "o") return "neutral";
   const supports = dir === "s" ? motion > 0 : motion < 0;
   return supports ? "support" : "oppose";
 }
+
+export const MOTION_WORD = {
+  support: "Bill moved forward",
+  oppose: "Bill blocked or failed",
+  neutral: "",
+};
 
 export const STANCE_WORD = {
   support: "In line with the mapped topic",

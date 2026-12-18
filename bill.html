@@ -836,7 +836,19 @@
     /* Topic cards inside the one section. */
     .pdx-bill-iss-link { text-decoration: none; }
     .pdx-bill-iss-link:hover, .pdx-bill-iss-link:focus-visible { color: #9fdbff; text-decoration: underline; outline: none; }
-    .pdx-bill-topic-counts { margin: 0.55rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem; }
+    .pdx-bill-iss-src { margin: 0.45rem 0 0; }
+    .pdx-bill-iss-src-link {
+      display: inline-flex; align-items: center; min-height: 1.75rem;
+      font-size: 0.84rem; font-weight: 600; color: #9fdbff; text-decoration: none;
+    }
+    .pdx-bill-iss-src-link:hover, .pdx-bill-iss-src-link:focus-visible {
+      color: #c8ecff; text-decoration: underline; outline: none;
+    }
+    .pdx-bill-topic-counts {
+      margin: 0.7rem 0 0; padding-top: 0.65rem;
+      border-top: 1px solid rgba(159, 180, 212, 0.22);
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem;
+    }
     .pdx-bill-topic-counts .pdx-bill-topics-split { display: inline; margin: 0; }
   
     /* What's next: "See how your reps voted on this bill" shortcut, and the
@@ -1595,8 +1607,12 @@
       if (!motion || (dir !== 's' && dir !== 'o')) return 'neutral';
       return (dir === 's' ? motion > 0 : motion < 0) ? 'support' : 'oppose';
     }
-    var WORD = { support: 'In line with the mapped topic', oppose: 'Runs against the mapped topic' };
-    function paint(el, st) {
+    var MOTION_WORD = { support: 'Bill moved forward', oppose: 'Bill blocked or failed' };
+    var TOPIC_WORD = { support: 'In line with the mapped topic', oppose: 'Runs against the mapped topic' };
+    var TOPIC_LEGEND_HTML = '<span class="pdx-bill-stance-sw is-support" aria-hidden="true"></span> In line with the mapped topic ' +
+      '<span class="pdx-bill-stance-sw is-oppose" aria-hidden="true"></span> Runs against the mapped topic ' +
+      '<span class="pdx-bill-stance-sw is-neutral" aria-hidden="true"></span> No stance either way';
+    function paint(el, st, isTopic) {
       el.setAttribute('data-pdx-stance', st);
       var w = el.querySelector(':scope > .pdx-bill-stance-w');
       if (st === 'neutral') { if (w) w.parentNode.removeChild(w); return; }
@@ -1605,7 +1621,7 @@
         w.className = 'pdx-sr pdx-bill-stance-w';
         el.insertBefore(w, el.firstChild);
       }
-      w.textContent = WORD[st];
+      w.textContent = (isTopic ? TOPIC_WORD : MOTION_WORD)[st] || '';
     }
     function apply() {
       var key = topicFromHash();
@@ -1613,18 +1629,27 @@
       for (var i = 0; i < rows.length; i++) {
         var el = rows[i];
         if (!el.hasAttribute('data-pdx-stance-base')) el.setAttribute('data-pdx-stance-base', el.getAttribute('data-pdx-stance') || 'neutral');
-        if (!key) { paint(el, el.getAttribute('data-pdx-stance-base')); continue; }
+        if (!key) { paint(el, el.getAttribute('data-pdx-stance-base'), false); continue; }
         var host = el.hasAttribute('data-pdx-stance-dirs') ? el : (el.closest ? el.closest('[data-pdx-stance-dirs]') : null);
         var dir = host ? dirFor(host.getAttribute('data-pdx-stance-dirs'), key) : '';
-        paint(el, stance(parseInt(el.getAttribute('data-pdx-motion'), 10) || 0, dir));
+        paint(el, stance(parseInt(el.getAttribute('data-pdx-motion'), 10) || 0, dir), true);
       }
       var legends = document.querySelectorAll('[data-pdx-bill-stance-legend]');
       for (var j = 0; j < legends.length; j++) {
         var lg = legends[j];
-        if (!lg.hasAttribute('data-pdx-legend-base')) lg.setAttribute('data-pdx-legend-base', lg.hidden ? '0' : '1');
-        if (!key) { lg.hidden = lg.getAttribute('data-pdx-legend-base') !== '1'; continue; }
+        if (!lg.hasAttribute('data-pdx-legend-base')) {
+          lg.setAttribute('data-pdx-legend-base', lg.hidden ? '0' : '1');
+          lg.setAttribute('data-pdx-legend-html', lg.innerHTML);
+        }
+        if (!key) {
+          lg.innerHTML = lg.getAttribute('data-pdx-legend-html') || lg.innerHTML;
+          lg.hidden = lg.getAttribute('data-pdx-legend-base') !== '1';
+          continue;
+        }
         var sec = lg.closest ? lg.closest('[data-pdx-stance-dirs]') : null;
-        lg.hidden = !(sec && dirFor(sec.getAttribute('data-pdx-stance-dirs'), key));
+        var hasTopicDir = !!(sec && dirFor(sec.getAttribute('data-pdx-stance-dirs'), key));
+        if (hasTopicDir) lg.innerHTML = TOPIC_LEGEND_HTML;
+        lg.hidden = !hasTopicDir;
       }
     }
     window.PDXBillStanceRecolor = apply;

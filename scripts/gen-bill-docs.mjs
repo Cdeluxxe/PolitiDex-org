@@ -141,6 +141,7 @@ import path from "node:path";
 import url from "node:url";
 import vm from "node:vm";
 import { measureAddresses } from "./vr-measure-addresses.mjs";
+import { buildSectionDeepLink, isBillTextUrl } from "../netlify/lib/bill-section-link.mjs";
 
 // The issues the stance engine will not give a side to: _RD_NO_POLE in
 // stance-helpers.js plus every *_balance key (its _rdSuppressedKey). Read from
@@ -331,6 +332,7 @@ export function billDocs(root, opts = {}) {
   // Tag-only topics, after direction so a tagged topic never picks up a side.
   if (!opts.noTopicTags) applyTopicTags(docs, root || ROOT, labels);
   if (!opts.noCrs) attachCrsSummaries(docs, root || ROOT);
+  attachIssueSources(docs, index, root || ROOT);
   return docs;
 }
 
@@ -343,6 +345,77 @@ export function billDocs(root, opts = {}) {
 // is written to vr_measure_issues, so scoring never sees it. A topic the bill
 // already lists is skipped. A bill with no document, or a key with no label in
 // issue-map.js, throws.
+
+// Attach each bill-topic pair's verified official source URL (with a W3C text
+// fragment deep-link when a full-text HTML URL and section/title citation exist)
+// and short citation label (`u` and `r` on doc.m entries). Never fabricates a URL.
+export function attachIssueSources(docs, index, root) {
+  const seedFile = path.join(root || ROOT, "db", "vr-issue-seed.json");
+  const seedMap = new Map();
+  if (fs.existsSync(seedFile)) {
+    const seed = JSON.parse(fs.readFileSync(seedFile, "utf8"));
+    for (const m of seed.measures || []) {
+      if (!m || !m.number) continue;
+      const sit = m.congress != null ? String(m.congress) : String(m.session || "").trim();
+      if (!sit) continue;
+      const mUrl = typeof m.sourceUrl === "string" ? m.sourceUrl.trim() : "";
+      for (const x of m.issues || []) {
+        if (!x || !x.issueKey) continue;
+        const k = `${sit}|${String(m.number).trim()}|${x.issueKey}`;
+        const u = (typeof x.sourceUrl === "string" && x.sourceUrl.trim()) || mUrl;
+        const rat = typeof x.rationale === "string" ? x.rationale.trim() : "";
+        const prev = seedMap.get(k);
+        if (!prev || (!isBillTextUrl(prev.url) && isBillTextUrl(u))) {
+          seedMap.set(k, { url: u || (prev ? prev.url : ""), rationale: rat || (prev ? prev.rationale : "") });
+        } else if (rat && !prev.rationale) {
+          prev.rationale = rat;
+        }
+      }
+    }
+  }
+
+  const pubByKey = new Map();
+  if (index && Array.isArray(index.published)) {
+    for (const a of index.published) pubByKey.set(`${a.sitting}|${a.number}`, a);
+  }
+
+  for (const [docKey, doc] of Object.entries(docs)) {
+    if (!doc || !Array.isArray(doc.m) || !doc.m.length) continue;
+    const pub = pubByKey.get(docKey);
+    const ledgerRows = (doc.ld && Array.isArray(doc.ld.rows)) ? doc.ld.rows : [];
+    const fallbackTextUrl = doc.tx && typeof doc.rs === "string" && /^https:\/\/www\.congress\.gov\/bill\//.test(doc.rs)
+      ? `${doc.rs.replace(/\/+$/, "")}/text`
+      : "";
+    const fallbackUrl = fallbackTextUrl || (pub && pub.source) || (typeof doc.rs === "string" ? doc.rs : "");
+
+    for (const x of doc.m) {
+      if (!x || !x.k) continue;
+      const lr = ledgerRows.find((r) => r && r.k === x.k);
+      const mig = pub && pub.issueSources ? pub.issueSources.get(x.k) : null;
+      const seed = seedMap.get(`${docKey}|${x.k}`) || null;
+
+      const urls = [
+        lr && lr.u,
+        mig && mig.url,
+        seed && seed.url,
+        fallbackUrl,
+      ].filter((u) => typeof u === "string" && /^https:\/\//i.test(u.trim())).map((u) => u.trim());
+
+      const bestUrl = urls.find((u) => isBillTextUrl(u)) || urls[0] || "";
+      if (!bestUrl) continue;
+
+      const bestRat = (lr && lr.r) || (mig && mig.rationale) || (seed && seed.rationale) || "";
+      const refs = lr && Array.isArray(lr.s) ? lr.s : undefined;
+      const built = buildSectionDeepLink(bestUrl, bestRat, refs);
+      if (built && built.url) {
+        x.u = built.url;
+        if (built.ref) x.r = built.ref;
+      }
+    }
+  }
+  return docs;
+}
+
 export function applyTopicTags(docs, root, labels) {
   const f = path.join(root || ROOT, "db", "bill-topic-tags.json");
   if (!fs.existsSync(f)) return 0;
