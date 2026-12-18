@@ -91,6 +91,9 @@ if (base) {
   for (const k of ZSB3) mine.add(k);
   // PD-375 (Dec 17, 2026) adds a FISA Section 702 stance card for Rep. Mike Flood on purpose.
   mine.add("mike_flood");
+  // Bookmark stance cards (Dec 17, 2026) add or extend cards for these people from Colt's X bookmarks on purpose.
+  const BOOKMARK = ["deborah_ross", "tim_burchett", "yassamin_ansari", "melanie_stansbury", "raskin", "nancy_mace", "khanna", "tgabbard", "trump", "massie", "lee"];
+  for (const k of BOOKMARK) mine.add(k);
   const baseKeys = Object.keys(B);
   ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
   ok(Object.keys(S).filter((k) => !(k in B)).every((k) => mine.has(k)), "the only new people are the four named here");
