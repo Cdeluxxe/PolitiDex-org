@@ -225,7 +225,7 @@ for (const [k, d] of Object.entries(DOCS)) {
   else failures.push(`${k}: the status is not the first thing on the page`);
   if (/<p class="pdx-bill-origin"[^>]*>[\s\S]*?(Introduced|Received|Submitted) [A-Z][a-z]+\.? \d{1,2}, \d{4}<\/p>/.test(html)) originOk++;
   else failures.push(`${k}: the page prints no origin with a date`);
-  const steps = [...html.matchAll(/<li data-pdx-bill-step>(?:<time datetime="([^"]+)">[^<]*<\/time> )?<b>([^<]*)<\/b>(?: <span class="pdx-bill-step-x">([^<]*)<\/span>)?<\/li>/g)];
+  const steps = [...html.matchAll(/<li data-pdx-bill-step(?: [^>]*)?>(?:<span class="pdx-sr pdx-bill-stance-w">[^<]*<\/span> )?(?:<time datetime="([^"]+)">[^<]*<\/time> )?<b>([^<]*)<\/b>(?: <span class="pdx-bill-step-x">([^<]*)<\/span>)?(?: <span class="pdx-sr pdx-bill-stance-w">[^<]*<\/span>)?<\/li>/g)];
   if (steps.length === d.h.length && steps.every((m, i) => m[1] === d.h[i].d && unesc(m[2]) === d.h[i].a && unesc(m[3] || "") === d.h[i].x)) histOk++;
   else failures.push(`${k}: the page's history is not the document's (${steps.length} vs ${d.h.length})`);
   const anchors = [...html.matchAll(/<a href="\/p\/([a-z0-9_]+)" data-pdx-bill-sponsor="([a-z0-9_]+)" data-role="(\w+)">([^<]*)<\/a>/g)];

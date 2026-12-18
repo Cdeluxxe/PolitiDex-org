@@ -1237,15 +1237,87 @@
       question: rc.question, result: rc.result, procedural: rc.actionType === 'procedural', rc: rc
     };
   }
+  // ── STANCE-DIRECTION COLOURS ON THE TIMELINE ────────────────────────────────
+  // Same rule as netlify/lib/bill-timeline-stance.mjs (the /b/ page): a step that
+  // moved the measure forward, one that blocked it, or neither; read through the
+  // mapped topics' curated sides (supportMeaning). Green = in line with the
+  // mapped topic, red = runs against it, gray = no stance either way (including
+  // topics that point different ways, a topic mapped to both sides, and bills
+  // with no sided topic). Display only: nothing here scores.
+  var TL_BLOCKS = [/^vetoed\b/i, /\bfailed\b/i, /\bdied\b/i, /^not passed out of\b/i, /^enacting clause struck\b/i,
+    /\breturned by (?:house|senate) committee without\b/i, /^filed without passage\b/i, /\bprocedural vote against\b/i];
+  var TL_ADVANCES = [/^veto override passed\b/i, /^veto overridden\b/i, /^passed\b/i, /^both chambers agreed\b/i, /^signed by\b/i,
+    /^became law\b/i, /^became public law\b/i, /^confirmed\b/i, /^adopted\b/i, /^agreed to\b/i, /^amendment agreed to\b/i];
+  var TL_STAGE_MOTION = { passed_house: 1, passed_senate: 1, passed_both: 1, enacted: 1, signed: 1, confirmed: 1, adopted: 1,
+    veto_overridden: 1, failed: -1, vetoed: -1 };
+  function tlStepMotion(label, stage) {
+    var s = String(label || '').replace(/^.+? — (?=[A-Z])/, '').trim();
+    var i;
+    if (/^veto override\b/i.test(s) && /\bfailed\b/i.test(s)) return -1;
+    for (i = 0; i < TL_BLOCKS.length; i++) if (TL_BLOCKS[i].test(s)) return -1;
+    for (i = 0; i < TL_ADVANCES.length; i++) if (TL_ADVANCES[i].test(s)) return 1;
+    if (!s && stage && TL_STAGE_MOTION[stage] != null) return TL_STAGE_MOTION[stage];
+    if (stage && TL_STAGE_MOTION[stage] != null && !/^(?:introduced|referred|reported)/i.test(s)) return TL_STAGE_MOTION[stage];
+    return 0;
+  }
+  var TL_NO_POLE = { guard_authority: 1, states_federal_power: 1, war_powers: 1, tariffs_authority: 1, civil_service_control: 1,
+    state_standing: 1, homeless: 1, medical_freedom: 1, crypto_cbdc: 1, datacenter_water: 1, datacenter_power: 1,
+    tariffs_prices: 1, tariffs_growth: 1, iran_policy: 1, ukraine_policy: 1, yemen_policy: 1, venezuela_policy: 1 };
+  function tlNoSide(k) {
+    k = String(k || '');
+    // The no-pole list stance-helpers.js publishes; bill.html does not load that
+    // file, so the same keys are listed here (kept equal by the stance test).
+    var NP = window._PDX_RD_NO_POLE || TL_NO_POLE;
+    return /_balance$/.test(k) || !!NP[k];
+  }
+  // issues: the panel's mapping rows ({ issueKey, supportMeaning }).
+  function tlConsensus(issues) {
+    var byKey = {}, s = false, o = false;
+    (issues || []).forEach(function (m) {
+      if (!m || !m.issueKey || tlNoSide(m.issueKey)) return;
+      var d = m.supportMeaning === 'yea_opposes' ? 'o' : m.supportMeaning === 'yea_supports' ? 's' : '';
+      if (!d) return;
+      (byKey[m.issueKey] || (byKey[m.issueKey] = {}))[d] = true;
+    });
+    for (var k in byKey) {
+      if (byKey[k].s && byKey[k].o) return '';
+      if (byKey[k].s) s = true;
+      if (byKey[k].o) o = true;
+    }
+    return s && !o ? 's' : o && !s ? 'o' : '';
+  }
+  function tlStance(motion, dir) {
+    if (!motion || (dir !== 's' && dir !== 'o')) return 'neutral';
+    return (dir === 's' ? motion > 0 : motion < 0) ? 'support' : 'oppose';
+  }
+  var TL_STANCE_WORD = { support: 'In line with the mapped topic', oppose: 'Runs against the mapped topic' };
+  function tlStanceAttrs(motion, issues) {
+    var st = tlStance(motion, tlConsensus(issues));
+    return { attr: ' data-bd-motion="' + motion + '" data-bd-stance="' + st + '"',
+      word: TL_STANCE_WORD[st] ? '<span class="bd-sr">' + TL_STANCE_WORD[st] + '</span>' : '' };
+  }
+  function tlRollMotion(rc) {
+    if (!rc || rc.procedural === true) return 0;
+    var q = String(rc.question || ''), res = String(rc.result || '');
+    var passed = /\b(?:agreed to|passed|adopted|confirmed|overrid\w*|sustained)\b/i.test(res) && !/\bnot\b/i.test(res);
+    var failed = /\b(?:failed|rejected|not agreed to|not passed)\b/i.test(res);
+    if (!passed && !failed) return 0;
+    if (/\b(?:recommit|table|postpone indefinitely)\b/i.test(q)) return passed ? -1 : 1;
+    if (!(/\bveto\b/i.test(q) || /\boverrid/i.test(q) || /\b(?:on passage|pass(?:age)?\b|suspend the rules and pass|agreeing to the (?:resolution|conference report)|concurr?\w* in the (?:senate|house) amendment)\b/i.test(q))) return 0;
+    return passed ? 1 : -1;
+  }
+
   function tlRowHtml(it, issues) {
     var rolls = (it.votes || []).map(function (r) { return rollBlockHtml(r.rc, issues); }).join('');
     if (it.isRoll) {
-      return '<li class="bd-tl-item bd-tl-roll"><span class="bd-tl-dot" aria-hidden="true"></span>' +
+      var rs = tlStanceAttrs(tlRollMotion(it.roll.rc), issues);
+      return '<li class="bd-tl-item bd-tl-roll"' + rs.attr + '><span class="bd-tl-dot" aria-hidden="true"></span>' + rs.word +
         '<div class="bd-tl-body"><span class="bd-tl-date">' + esc(fmtDate(it.roll.rc.voteDate)) + '</span>' +
         rollBlockHtml(it.roll.rc, issues) + '</div></li>';
     }
     var e = it.ref;
-    return '<li class="bd-tl-item" data-bd-tl-step><span class="bd-tl-dot" aria-hidden="true"></span>' +
+    var ss = tlStanceAttrs(tlStepMotion(e.label, e.stage), issues);
+    return '<li class="bd-tl-item" data-bd-tl-step' + ss.attr + '><span class="bd-tl-dot" aria-hidden="true"></span>' + ss.word +
       '<div class="bd-tl-body"><span class="bd-tl-date">' + (e.date ? esc(fmtDate(e.date)) : '') + '</span>' +
       '<span class="bd-tl-label">' + (e.url ? '<a href="' + escAttr(e.url) + '" target="_blank" rel="noopener">' + esc(e.label) + '</a>' : esc(e.label)) + '</span>' +
       (e.sub ? '<span class="bd-tl-sub">' + esc(e.sub) + '</span>' : '') + rolls + '</div></li>';
@@ -3016,6 +3088,15 @@
       '.bd-tl{list-style:none;margin:0;padding:0 0 0 .3rem;}' +
       '.bd-tl-item{display:flex;gap:.6rem;padding:.1rem 0 .6rem;border-left:2px solid rgba(159,180,212,.18);margin-left:.3rem;padding-left:.8rem;position:relative;}' +
       '.bd-tl-dot{position:absolute;left:-5px;top:.3rem;width:8px;height:8px;border-radius:50%;background:#7fb4ff;}' +
+      // Stance-direction colours: green in line with the mapped topic, red against it, gray neither.
+      '.bd-tl-item[data-bd-stance="support"] .bd-tl-dot{background:#4ade80;box-shadow:0 0 0 2px rgba(74,222,128,.25);}' +
+      '.bd-tl-item[data-bd-stance="oppose"] .bd-tl-dot{background:#f87171;box-shadow:0 0 0 2px rgba(248,113,113,.25);}' +
+      '.bd-tl-item[data-bd-stance="neutral"] .bd-tl-dot{background:#7f93b3;}' +
+      '.bd-tl-item[data-bd-stance="support"]{border-left-color:rgba(74,222,128,.45);}' +
+      '.bd-tl-item[data-bd-stance="oppose"]{border-left-color:rgba(248,113,113,.45);}' +
+      '.bd-tl-item[data-bd-stance="support"] .bd-tl-label{color:#bbf7d0;}' +
+      '.bd-tl-item[data-bd-stance="oppose"] .bd-tl-label{color:#fecaca;}' +
+      '.bd-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}' +
       '.bd-tl-body{display:flex;flex-direction:column;gap:.05rem;}' +
       '.bd-tl-date{font:700 .6rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#8aa0c4;}' +
       '.bd-tl-label{font:600 .86rem/1.3 "Barlow",sans-serif;color:#e6eefc;}' +

@@ -270,18 +270,56 @@
     tmp.innerHTML = rollHtml(r);
     return tmp.firstChild;
   }
+  // Stance-direction colours on roll-call rows (same rule as
+  // netlify/lib/bill-timeline-stance.mjs rollMotion): a passage, override or
+  // amendment-free final vote that passed moved the measure forward, one that
+  // failed blocked it; a motion to recommit, table or postpone flips that;
+  // procedural votes are neither. The direction is the history section's own
+  // reading (data-pdx-stance-dirs), recoloured for a #pdx-topic-<key> by
+  // bill.html's topic script.
+  function rollMotion(r) {
+    if (!r || r.procedural === true) return 0;
+    var q = String(r.question || ''), res = String(r.result || '');
+    var passed = /\b(?:agreed to|passed|adopted|confirmed|overrid\w*|sustained)\b/i.test(res) && !/\bnot\b/i.test(res);
+    var failed = /\b(?:failed|rejected|not agreed to|not passed)\b/i.test(res);
+    if (!passed && !failed) return 0;
+    var overriding = /\bveto\b/i.test(q) || /\boverrid/i.test(q);
+    var passage = /\b(?:on passage|pass(?:age)?\b|suspend the rules and pass|agreeing to the (?:resolution|conference report)|concurr?\w* in the (?:senate|house) amendment)\b/i.test(q);
+    var blocks = /\b(?:recommit|table|postpone indefinitely)\b/i.test(q);
+    if (blocks) return passed ? -1 : 1;
+    if (!(overriding || passage)) return 0;
+    return passed ? 1 : -1;
+  }
+  function sectionDir(sec) {
+    var dirs = sec && sec.getAttribute('data-pdx-stance-dirs');
+    if (!dirs) return '';
+    var s = false, o = false;
+    String(dirs).split(/\s+/).forEach(function (p) {
+      var d = p.slice(p.lastIndexOf(':') + 1);
+      if (d === 'b') { s = true; o = true; }
+      else if (d === 's') s = true; else if (d === 'o') o = true;
+    });
+    return s && !o ? 's' : o && !s ? 'o' : '';
+  }
+  function paintRoll(li, motion, dir) {
+    if (!li || !li.setAttribute) return;
+    li.setAttribute('data-pdx-motion', String(motion));
+    li.setAttribute('data-pdx-stance', motion && (dir === 's' || dir === 'o') ? ((dir === 's' ? motion > 0 : motion < 0) ? 'support' : 'oppose') : 'neutral');
+  }
+  var rollDir = '';
   function itemNode(it) {
     var li;
     if (it.isRoll) {
       li = rollLi(it.roll);
       li.classList.add('pdx-bill-hx-roll');
+      paintRoll(li, rollMotion(it.roll), rollDir);
       return li;
     }
     li = it.ref;
     if (it.votes && it.votes.length && !li.querySelector('.pdx-bill-rolls-in')) {
       var ul = document.createElement('ul');
       ul.className = 'pdx-bill-rolls-in';
-      it.votes.forEach(function (r) { ul.appendChild(rollLi(r)); });
+      it.votes.forEach(function (r) { var rl = rollLi(r); paintRoll(rl, rollMotion(r), rollDir); ul.appendChild(rl); });
       li.appendChild(ul);
     }
     return li;
@@ -297,6 +335,7 @@
     var base = readGroups(sec);
     if (!base.length) return false;
     var groups = mergeHistory(base, rolls);
+    rollDir = sectionDir(sec);
     var from = compactFrom(groups.length);
     var olds = sec.querySelectorAll('ol.pdx-bill-hx-main');
     var h2 = sec.querySelector('h2');
@@ -349,6 +388,7 @@
       if (sum) sum.textContent = wasOpen ? 'Show milestones only' : fullLabel(sec);
     }
     sec.setAttribute('data-pdx-bill-rolls-in', String((rolls || []).length));
+    if (typeof window.PDXBillStanceRecolor === 'function') { try { window.PDXBillStanceRecolor(); } catch (e) {} }
     return true;
   }
 

@@ -112,12 +112,12 @@ for (const t of THREE) {
   const { status, html } = seams[t.k];
   const d = DOCS[t.k];
   eq(status, 200, `${t.k} answers 200`);
-  ok(html.replace(/^<main[^>]*>/, "").startsWith('<p class="pdx-bill-status" data-pdx-bill-status="failed" data-pdx-bill-group="failed">'), `${t.k} leads with Failed`);
+  ok(html.replace(/^<main[^>]*>/, "").startsWith('<p class="pdx-bill-status" data-pdx-bill-status="failed" data-pdx-bill-group="failed"'), `${t.k} leads with Failed`);
   ok(/^Failed — /.test(d.sl) && html.includes(d.sl), `${t.k} prints its Failed label`);
   ok(html.includes(`<span class="pdx-bill-k">Origin</span> ${t.ch} · 2026 General Session · Introduced ${dayText(RECORDS[t.k].in)}</p>`),
     `${t.k}'s origin line is ${t.ch}, 2026 General Session, introduced ${RECORDS[t.k].in}`);
   ok(html.includes("data-pdx-bill-sponsors>"), `${t.k} has a sponsor block`);
-  ok(html.includes("data-pdx-bill-history>"), `${t.k} has a history block`);
+  ok(/data-pdx-bill-history[ >]/.test(html), `${t.k} has a history block`);
   ok(html.includes(`href="${RECORDS[t.k].src}"`) && /^https:\/\/le\.utah\.gov\/~2026\/bills\/static\//.test(RECORDS[t.k].src), `${t.k} links its le.utah.gov record`);
 }
 
@@ -162,7 +162,7 @@ for (const t of THREE) {
   const d = DOCS[t.k], rec = RECORDS[t.k], html = seams[t.k].html;
   const bad = historyBad(d, rec);
   eq(bad.length, 0, `${t.k}: every history row is a record action${bad.length ? ": " + bad.join("; ") : ""}`);
-  const steps = [...html.matchAll(/<li data-pdx-bill-step><time datetime="([^"]+)">[^<]*<\/time> <b>([^<]*)<\/b> <span class="pdx-bill-step-x">([^<]*)<\/span><\/li>/g)];
+  const steps = [...html.matchAll(/<li data-pdx-bill-step(?: [^>]*)?>(?:<span class="pdx-sr pdx-bill-stance-w">[^<]*<\/span> )?<time datetime="([^"]+)">[^<]*<\/time> <b>([^<]*)<\/b> <span class="pdx-bill-step-x">([^<]*)<\/span>(?: <span class="pdx-sr pdx-bill-stance-w">[^<]*<\/span>)?<\/li>/g)];
   ok(steps.length === rec.a.length && steps.every((m, i) => m[1] === rec.a[i].d && unesc(m[3]) === rec.a[i].x), `${t.k}'s page prints the record's actions row for row`);
   ok(rec.a[0].s === "introduced" && rec.a[rec.a.length - 1].s === "filed", `${t.k}'s history runs from introduction to the Legislature's "filed"`);
   ok(!d.h.some((h) => /Became law|Signed by|Passed the/.test(h.a)), `${t.k}'s history holds no passage or signature`);
@@ -178,7 +178,10 @@ const gitShow = (f) => { try { return execFileSync("git", ["show", `HEAD:${f}`],
 for (const f of ["db/bill-docs.json", "db/bill-record.json", "person-bills.json", "bill-search-index.js"]) {
   const head = gitShow(f);
   if (head === null) { console.log(`      (no git baseline for ${f})`); continue; }
-  ok(head === R(f), `${f} changed`);
+  // db/bill-docs.json may gain the display-only both-sides flag `b: 1` (timeline
+  // stance colours); any other change to it still fails.
+  const strip = (x) => f === "db/bill-docs.json" && x !== null ? x.replace(/,\n\s*"b": 1\n/g, "\n") : x;
+  ok(head === R(f) || (head !== null && strip(head) === strip(R(f))), `${f} changed`);
 }
 {
   const w = {};

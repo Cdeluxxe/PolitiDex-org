@@ -308,6 +308,21 @@ export function billDocs(root, opts = {}) {
     for (const x of doc.m) {
       const side = x.k && !noSide(x.k) ? SIDE[a.dirs.get(x.k)] : "";
       if (side) x.d = side;
+      // Both sides of one key on one bill (a yea_supports row AND a yea_opposes
+      // row): `b: 1`, so the timeline colours read that key as no direction, the
+      // way stance-helpers.js does (_BOTH_SIDES). `d` itself is unchanged.
+      const set = x.k && !noSide(x.k) && a.sideSets ? a.sideSets.get(x.k) : null;
+      if (set && set.has("yea_supports") && set.has("yea_opposes")) x.b = 1;
+    }
+  }
+  // A ledger-published file keeps both sides on its own rows; mark them too.
+  for (const doc of Object.values(docs)) {
+    const rows = (doc.ld && doc.ld.rows) || [];
+    if (!rows.length || !doc.m) continue;
+    for (const x of doc.m) {
+      if (!x.k || noSide(x.k)) continue;
+      const ds = new Set(rows.filter((r) => r.k === x.k).map((r) => r.d));
+      if (ds.has("yea_supports") && ds.has("yea_opposes")) x.b = 1;
     }
   }
   // Official CRS blurbs, last of all, on any document we have a summary for

@@ -420,6 +420,52 @@
     .pdx-bill-hx-all > summary::-webkit-details-marker { display: none; }
     .pdx-bill-hx-all > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
 
+    /* STANCE-DIRECTION COLOURS on the history timeline and the status pill
+       (netlify/lib/bill-timeline-stance.mjs). Green: the step is in line with the
+       mapped topic; red: it runs against it; gray: no stance either way (a step
+       that neither advances nor blocks the bill, a bill with no sided topic, or
+       topics that point different ways). Layout is unchanged: a coloured dot on
+       the timeline rail and a coloured rail segment, plus a matching outline on
+       the status pill. The words are repeated in a visually hidden phrase. */
+    .pdx-bill-doc {
+      --pdx-stance-support: #4ade80; --pdx-stance-oppose: #f87171; --pdx-stance-neutral: #7f93b3;
+    }
+    .pdx-sr {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance] { position: relative; }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance]::before {
+      content: ""; position: absolute; left: -6px; top: 0.45rem; width: 10px; height: 10px;
+      border-radius: 50%; background: var(--pdx-stance-neutral); box-shadow: 0 0 0 2px #0a0f1e;
+    }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="support"]::before { background: var(--pdx-stance-support); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="oppose"]::before { background: var(--pdx-stance-oppose); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="support"] { box-shadow: inset 2px 0 0 rgba(74, 222, 128, 0.55); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="oppose"] { box-shadow: inset 2px 0 0 rgba(248, 113, 113, 0.55); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="support"] > b { color: #bbf7d0; }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="oppose"] > b { color: #fecaca; }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance] { border-left-width: 3px; }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance="support"] { border-left-color: rgba(74, 222, 128, 0.7); }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance="oppose"] { border-left-color: rgba(248, 113, 113, 0.7); }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance="neutral"] { border-left-color: rgba(127, 147, 179, 0.5); }
+    .pdx-bill-status[data-pdx-stance="support"] { box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.45); }
+    .pdx-bill-status[data-pdx-stance="oppose"] { box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.5); }
+    .pdx-bill-status[data-pdx-stance="neutral"] { box-shadow: 0 0 0 2px rgba(127, 147, 179, 0.3); }
+    .pdx-bill-stance-legend {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.45rem; margin: 0 0 0.6rem;
+      font-size: 0.78rem; color: #9fb4d4;
+    }
+    .pdx-bill-stance-sw { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; margin-left: 0.35rem; }
+    .pdx-bill-stance-legend .pdx-bill-stance-sw:first-child { margin-left: 0; }
+    .pdx-bill-stance-sw.is-support { background: var(--pdx-stance-support, #4ade80); }
+    .pdx-bill-stance-sw.is-oppose { background: var(--pdx-stance-oppose, #f87171); }
+    .pdx-bill-stance-sw.is-neutral { background: var(--pdx-stance-neutral, #7f93b3); }
+    .pdx-bill-issues-none { margin: 0; padding: 0.6rem 0.75rem; border: 1px dashed rgba(159, 180, 212, 0.25); border-radius: 10px; }
+    @media (forced-colors: active) {
+      .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance]::before { border: 1px solid CanvasText; }
+    }
+
     /* "What this bill does": plain-language points, each with the source
        wording it came from one tap away. Generated pages only. */
     .pdx-bill-does li { padding: 0.7rem 0.85rem; }
@@ -1202,6 +1248,69 @@
     }
     window.addEventListener('load', function () { arrive(); setTimeout(arrive, 700); });
     window.addEventListener('hashchange', arrive);
+  })();
+  </script>
+  <script>
+  // TOPIC CONTEXT. A bill page opened on one topic (/b/…#pdx-topic-<key>) colours
+  // its history and status for THAT topic instead of the bill's overall reading.
+  // The sides ride on data-pdx-stance-dirs ("key:s", "key:o", "key:b" both sides,
+  // "key:-"); each row carries data-pdx-motion (1 forward, -1 blocked, 0 neither).
+  // Same rule as netlify/lib/bill-timeline-stance.mjs. Display only.
+  (function () {
+    function topicFromHash() {
+      var m = /^#pdx-topic-([A-Za-z0-9_]+)$/.exec(location.hash || '');
+      return m ? m[1] : '';
+    }
+    function dirFor(dirs, key) {
+      var parts = String(dirs || '').split(/\s+/);
+      for (var i = 0; i < parts.length; i++) {
+        var at = parts[i].lastIndexOf(':');
+        if (at > 0 && parts[i].slice(0, at) === key) {
+          var d = parts[i].slice(at + 1);
+          return d === 's' || d === 'o' ? d : '';
+        }
+      }
+      return '';
+    }
+    function stance(motion, dir) {
+      if (!motion || (dir !== 's' && dir !== 'o')) return 'neutral';
+      return (dir === 's' ? motion > 0 : motion < 0) ? 'support' : 'oppose';
+    }
+    var WORD = { support: 'In line with the mapped topic', oppose: 'Runs against the mapped topic' };
+    function paint(el, st) {
+      el.setAttribute('data-pdx-stance', st);
+      var w = el.querySelector(':scope > .pdx-bill-stance-w');
+      if (st === 'neutral') { if (w) w.parentNode.removeChild(w); return; }
+      if (!w) {
+        w = document.createElement('span');
+        w.className = 'pdx-sr pdx-bill-stance-w';
+        el.insertBefore(w, el.firstChild);
+      }
+      w.textContent = WORD[st];
+    }
+    function apply() {
+      var key = topicFromHash();
+      var rows = document.querySelectorAll('[data-pdx-motion]');
+      for (var i = 0; i < rows.length; i++) {
+        var el = rows[i];
+        if (!el.hasAttribute('data-pdx-stance-base')) el.setAttribute('data-pdx-stance-base', el.getAttribute('data-pdx-stance') || 'neutral');
+        if (!key) { paint(el, el.getAttribute('data-pdx-stance-base')); continue; }
+        var host = el.hasAttribute('data-pdx-stance-dirs') ? el : (el.closest ? el.closest('[data-pdx-stance-dirs]') : null);
+        var dir = host ? dirFor(host.getAttribute('data-pdx-stance-dirs'), key) : '';
+        paint(el, stance(parseInt(el.getAttribute('data-pdx-motion'), 10) || 0, dir));
+      }
+      var legends = document.querySelectorAll('[data-pdx-bill-stance-legend]');
+      for (var j = 0; j < legends.length; j++) {
+        var lg = legends[j];
+        if (!lg.hasAttribute('data-pdx-legend-base')) lg.setAttribute('data-pdx-legend-base', lg.hidden ? '0' : '1');
+        if (!key) { lg.hidden = lg.getAttribute('data-pdx-legend-base') !== '1'; continue; }
+        var sec = lg.closest ? lg.closest('[data-pdx-stance-dirs]') : null;
+        lg.hidden = !(sec && dirFor(sec.getAttribute('data-pdx-stance-dirs'), key));
+      }
+    }
+    window.PDXBillStanceRecolor = apply;
+    window.addEventListener('hashchange', apply);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
   })();
   </script>
 </body>
