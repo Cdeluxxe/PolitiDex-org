@@ -3,11 +3,11 @@
  "source": "db/share-index.json people",
  "summary": {
   "site_roster": 8967,
-  "already_rotating": 984,
-  "added_tier3": 7983,
+  "already_rotating": 986,
+  "added_tier3": 7981,
   "added_board_holders": 0,
   "board_holders_skipped": 0,
-  "with_board": 2015,
+  "with_board": 2014,
   "with_stances": 257
  },
  "politicians": [
@@ -1766,7 +1766,6 @@
   {"politician_id":"darian_counts","name":"Darian Counts","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"darin_tompkins","name":"Darin Tompkins","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"darlene_taylor_ga","name":"Darlene Taylor","tier":3,"has_board":false,"has_stances":false},
-  {"politician_id":"darline_graham","name":"Darline Graham","tier":3,"has_board":true,"has_stances":false},
   {"politician_id":"darling_mt","name":"Julie Darling","tier":3,"has_board":true,"has_stances":false},
   {"politician_id":"darren_bailey","name":"Darren Bailey","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"darren_croft","name":"Darren Croft","tier":3,"has_board":false,"has_stances":true},
@@ -7374,7 +7373,6 @@
   {"politician_id":"tobiassen_nm","name":"Nicole Tobiassen","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"tobin_ak","name":"Löki Tobin","tier":3,"has_board":true,"has_stances":false},
   {"politician_id":"toby_hesselgrave","name":"Toby Hesselgrave","tier":3,"has_board":false,"has_stances":false},
-  {"politician_id":"todd_blanche","name":"Todd Blanche","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"todd_buchwald","name":"Todd Buchwald","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"todd_davis","name":"Todd M. Davis","tier":3,"has_board":false,"has_stances":false},
   {"politician_id":"todd_devries","name":"Todd DeVries","tier":3,"has_board":false,"has_stances":false},
