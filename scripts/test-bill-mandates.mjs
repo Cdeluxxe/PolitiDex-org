@@ -176,7 +176,7 @@ for (const key of Object.keys(OUT.mandates)) {
   ok(card.slice(0, 6000).includes(`handleAgendaVote(this,'${key}','up')`), `anchor: #${id} is not the ${key} card`);
 }
 eq((MD.match(/id="reform-/g) || []).length, Object.keys(OUT.mandates).length, "anchor: a reform id on something that is not a card");
-ok(/reform-\[a-z0-9\]\+\$\/\.test\(String\(location\.hash/.test(LANE), "anchor: mandate-lane.js does not load the bills for a #reform- link");
+ok(/reform-\[a-z0-9\]\+\$\/\.test\(String\(location\.hash/.test(LANE) || /REFORM_HASH = \/\^#reform-\[a-z0-9\]\+\$\//.test(LANE), "anchor: mandate-lane.js does not load the bills for a #reform- link");
 
 // ── 5 · loading ────────────────────────────────────────────────────────────
 {

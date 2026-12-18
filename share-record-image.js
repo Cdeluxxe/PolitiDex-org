@@ -775,6 +775,8 @@
       specificTopic: specificTopicOf(topicLabel, familyLabel, ident),
       issueKey: key, whatItDoes: wid, outcomes: outcomes,
       outcomesLabel: clean(b.outcomesLabel) || 'HOW IT PASSED',
+      // WHERE IT STANDS, upgraded: real status headline, chamber vote chips and a milestone trail.
+      stands: b.snapshot === true ? null : standsOf(b.stands),
       sponsors: sponsors, rows: rows, lanes: lanes, tags: [],
       lens: lens ? { id: lens.id, label: lens.label, index: lens.index, total: lens.total, prefix: clean(b.acronym) || ident } : null,
       citation: cites.length ? cites[0] : 'Source on the PolitiDex bill page',
@@ -1324,7 +1326,66 @@
       } else if (rec.whatItDoes) {
         y = panel(y, { rgb: '129,140,248', accent: '#818cf8', ink: '#a5b4fc', icon: 'document', label: 'WHAT IT DOES' }, function (yy) { return layWid(rec.whatItDoes, ix, iw, yy - 20, true) - 24; });
       }
-      if (rec.outcomes && rec.outcomes.length) {
+      if (rec.kind === 'bill' && rec.stands && !rec.snapshot) {
+        var SD = rec.stands, tone = STATUS_TONE[SD.group] || STATUS_TONE.pending;
+        var toneRgb = SD.group === 'enacted' ? '74,222,128' : SD.group === 'failed' ? '248,113,113' : SD.group === 'passed' ? '245,200,66' : '159,180,212';
+        y = panel(y, { rgb: toneRgb, accent: tone.ink, ink: '#f7d97a', icon: 'gavel', label: rec.outcomesLabel || 'WHERE IT STANDS' }, function (yy) {
+          // Status headline badge, in the status colour group the bill page uses.
+          var hf = '700 32px ' + COND, hls = 1.8;
+          var hl = wrap(mls(hls), SD.headline.toUpperCase(), hf, iw - 44, 2);
+          var bh = 50 + (hl.lines.length - 1) * 36;
+          var bw = Math.min(iw, Math.max.apply(null, hl.lines.map(function (ln) { return measure(ln, hf) + hls * ln.length; })) + 44);
+          ops.push({ op: 'pill', x: ix, y: yy, w: bw, h: bh, fill: tone.bg, line: tone.line, lw: 2, r: 14 });
+          hl.lines.forEach(function (ln, k) { text(ln, ix + 22, yy + 35 + k * 36, hf, tone.ink, 'left', hls); });
+          yy += bh + 14;
+          // Chamber vote chips: House / Senate result, tally and date.
+          if (SD.votes.length) {
+            var gap = 14, cw = SD.votes.length === 2 ? (iw - gap) / 2 : Math.min(iw, 440), chh = 62;
+            SD.votes.forEach(function (v, vi) {
+              var cx = ix + vi * (cw + gap);
+              var vt = STATUS_TONE[v.result === 'Failed' ? 'failed' : (SD.group === 'enacted' ? 'enacted' : 'passed')];
+              ops.push({ op: 'pill', x: cx, y: yy, w: cw, h: chh, fill: 'rgba(255,255,255,0.035)', line: vt.line, lw: 2, r: 14 });
+              ops.push({ op: 'dot', x: cx + 22, y: yy + chh / 2, r: 6, fill: vt.ink });
+              var main = v.chamber.toUpperCase() + '  ' + v.result.toUpperCase() + (v.tally ? '  ' + v.tally.toUpperCase() : '');
+              var mf = '700 28px ' + COND;
+              var dw = v.date ? measure(v.date.replace(/,\s*\d{4}$/, ''), '600 23px ' + COND) + 18 : 0;
+              var ml = wrap(mls(1.2), main, mf, cw - 44 - dw, 1);
+              text(ml.lines[0] || main, cx + 38, yy + 40, mf, vt.ink, 'left', 1.2);
+              if (v.date) text(v.date.replace(/,\s*\d{4}$/, ''), cx + cw - 16, yy + 39, '600 23px ' + COND, INK3, 'right', 0.4);
+            });
+            yy += chh + 14;
+          }
+          // Milestone trail: Introduced → Passed House 376–43 → Passed Senate 88–9 → …
+          if (SD.steps.length) {
+            var pf = '600 24px ' + COND, df = '500 20px ' + COND, pgap = 26;
+            var pills = SD.steps.map(function (mstep) {
+              var lab = mstep.label, dt = mstep.date;
+              var w = measure(lab, pf) + (dt ? measure(' · ' + dt, df) : 0) + 30;
+              return { lab: lab, dt: dt, w: Math.min(w, iw) };
+            });
+            var px = ix, py = yy, rowh = 44;
+            pills.forEach(function (pp, pi) {
+              var need = pp.w + (pi < pills.length - 1 ? pgap : 0);
+              if (px > ix && px + pp.w > ix + iw) { px = ix; py += rowh + 8; }
+              ops.push({ op: 'pill', x: px, y: py, w: pp.w, h: rowh, fill: 'rgba(245,200,66,0.07)', line: 'rgba(245,200,66,0.32)', lw: 1.5, r: 12 });
+              var lw2 = measure(pp.lab, pf);
+              text(pp.lab, px + 15, py + 30, pf, '#e8eefc');
+              if (pp.dt) text(' · ' + pp.dt, px + 15 + lw2, py + 29, df, INK3);
+              px += pp.w;
+              if (pi < pills.length - 1) {
+                if (px + pgap + pills[pi + 1].w <= ix + iw) {
+                  text('\u2192', px + 5, py + 30, '600 24px ' + SANS, '#f7d97a');
+                  px += pgap;
+                } else {
+                  px += pgap; // wraps on the next pill
+                }
+              }
+            });
+            yy = py + rowh;
+          }
+          return yy + 2;
+        });
+      } else if (rec.outcomes && rec.outcomes.length) {
         y = panel(y, { rgb: '245,200,66', accent: GOLD, ink: '#f7d97a', icon: 'gavel', label: rec.outcomesLabel || 'HOW IT PASSED' }, function (yy) {
           rec.outcomes.forEach(function (o, i) {
             if (rec.lens) {
@@ -2307,13 +2368,236 @@
   // the Bill Snapshot instead (see below). Bills the ground-truth ledger covers (H.R. 1,
   // S. 5653) ship a hand-checked payload in /share-bill-cards.json, which wins over this builder.
   var ROW_TEXT_MAX = 170;
+  // Abbreviations whose period is not the end of a sentence: "Title IV, Sec. 4102", "Secs. 12401",
+  // "H.R. 11270", "7 U.S.C. 2013", "Roll no. 355", "Dec. 11". Splitting on ". " alone cut topic
+  // lines right after "Sec." / "Secs." on the bill card.
+  var ABBR_WORDS = /(?:^|[\s(\[\/,"'“‘-])(?:secs?|sect|secy|mr|mrs|ms|dr|jr|sr|st|mt|no|nos|inc|dept|div|art|para|ch|chap|pt|fig|approx|est|gov|gen|lt|col|sgt|rep|reps|sen|sens|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|vs|etc|cf|al|e\.g|i\.e)\.$/i;
+  var ABBR_DOTTED = /(?:^|[\s(\[\/,"'“‘-])(?:[A-Za-z]\.){1,4}$/;
+  function isAbbreviationDot(head) {
+    // head ends with the '.' being tested.
+    if (ABBR_WORDS.test(head)) return true;
+    // Dotted initials and acronyms: H.R.  S.  U.S.  U.S.C.  D.C.  A.M.
+    if (ABBR_DOTTED.test(head)) return true;
+    return false;
+  }
+  // The first real sentence of s (ending punctuation kept), or '' when none ends inside s.
+  function firstSentence(s) {
+    var re = /[.!?](?=\s|$|["'”’)])/g, m;
+    while ((m = re.exec(s))) {
+      var end = m.index + 1;
+      // "?!" runs: take the last mark.
+      while (end < s.length && /[.!?]/.test(s[end])) end++;
+      var head = s.slice(0, m.index + 1);
+      if (s[m.index] === '.' && isAbbreviationDot(head)) { re.lastIndex = end; continue; }
+      // A period between digits is a decimal, never a sentence end.
+      if (s[m.index] === '.' && /\d/.test(s[m.index - 1] || '') && /\d/.test(s[m.index + 1] || '')) { re.lastIndex = end; continue; }
+      return s.slice(0, end);
+    }
+    return '';
+  }
   function clipSentence(s, n) {
     s = clean(s);
     if (s.length <= n) return s;
-    var first = /^(.+?[.!?])(\s|$)/.exec(s);
-    if (first && first[1].length <= n && first[1].length > 40) return first[1];
+    var fs = firstSentence(s);
+    if (fs && fs.length <= n && fs.length > 40) return fs;
     var cut = s.slice(0, n), sp = cut.lastIndexOf(' ');
     return cut.slice(0, sp > n * 0.6 ? sp : n).replace(/[\s,;:(\-–—]+$/, '') + '…';
+  }
+  // ── WHERE IT STANDS, upgraded ────────────────────────────────────────────────────────────────
+  // The bill card's status panel used to print the Voting Record API's own measure.status, which is
+  // often a stale "pending" (H.R. 11270: API says pending after passing the House 376–43 and the
+  // Senate 88–9), and its VOTE line read rc.yeaCount / rc.yea while the API stores counts under
+  // rc.totals, so no tally was ever printed. The bill page document (db/bill-docs.json) carries the
+  // status words the page prints and the official history, so the card now tells the story from it:
+  //   { st, group, headline, votes:[{ chamber, result, tally, date }], steps:[{ label, date }] }
+  // Nothing is written that the document or the record does not hold.
+  var STANDS_HEADLINE = { introduced: 'Introduced', in_committee: 'In committee', pending: 'Pending — no final action yet',
+    passed_house: 'Passed the House — not law', passed_senate: 'Passed the Senate — not law', passed_both: 'Passed both chambers — not yet law',
+    passed: 'Passed', adopted: 'Adopted', confirmed: 'Confirmed by the Senate', enacted: 'Signed into law', became_law: 'Signed into law',
+    signed: 'Signed into law', failed: 'Failed', vetoed: 'Vetoed' };
+  function standsGroupOf(st, headline) {
+    st = str(st);
+    // S. 5653: st is "pending" but the page's words say it became law through H.R. 2347.
+    if (/^became law|^enacted|^signed/i.test(clean(headline))) return 'enacted';
+    if (STATUS_GROUP[st]) return STATUS_GROUP[st];
+    if (/^(enacted|became_law|signed)$/.test(st)) return 'enacted';
+    if (st === 'vetoed' || /^failed/.test(st)) return 'failed';
+    if (/^passed/.test(st) || st === 'adopted' || st === 'confirmed') return 'passed';
+    var h = clean(headline);
+    if (/^enacted|^became law|^signed/i.test(h)) return 'enacted';
+    if (/^failed|^vetoed/i.test(h)) return 'failed';
+    if (/^passed|^adopted|^confirmed/i.test(h)) return 'passed';
+    return 'pending';
+  }
+  function standsOf(x) {
+    if (!x || typeof x !== 'object') return null;
+    var headline = clean(x.headline);
+    if (!headline) return null;
+    var votes = (Array.isArray(x.votes) ? x.votes : []).filter(function (v) { return v && clean(v.chamber) && clean(v.result); })
+      .map(function (v) { return { chamber: clean(v.chamber), result: clean(v.result), tally: clean(v.tally), date: clean(v.date) }; }).slice(0, 2);
+    var steps = (Array.isArray(x.steps) ? x.steps : []).filter(function (m) { return m && clean(m.label); })
+      .map(function (m) { return { label: clean(m.label), date: clean(m.date) }; }).slice(0, 6);
+    return { st: str(x.st), group: str(x.group) || standsGroupOf(x.st, headline), headline: headline, votes: votes, steps: steps };
+  }
+  function shortDay(d) {
+    var t = dayText(d);
+    return t ? t.replace(/,\s*\d{4}$/, '') : '';
+  }
+  function histTally(x) {
+    var t = docTally(x);
+    return t;
+  }
+  // Classify one official history step. chamber: 'House' | 'Senate' | ''.
+  function histKind(a) {
+    a = clean(a);
+    var base = a.replace(/^.*?\s—\s/, '');   // "H.R. 2347 — Passed the Senate" → "Passed the Senate"
+    var ch = /\bsenate\b/i.test(base) ? 'Senate' : /\bhouse\b/i.test(base) ? 'House' : '';
+    if (/^introduced\b/i.test(base)) return { kind: 'introduced', ch: ch };
+    if (/^veto override passed/i.test(base)) return { kind: 'override', ch: ch };
+    if (/^vetoed/i.test(base)) return { kind: 'vetoed', ch: '' };
+    if (/^became law|^signed by/i.test(base)) return { kind: 'law', ch: '' };
+    if (/^presented to the president|^sent to the (president|governor)/i.test(base)) return { kind: 'presented', ch: '' };
+    if (/^both chambers agreed/i.test(base)) return { kind: 'agreed', ch: '' };
+    if (/^passed the (house|senate)\b/i.test(base) || /^adopted\b/i.test(base)) return { kind: 'passed', ch: ch };
+    if (/^confirmed\b/i.test(base)) return { kind: 'passed', ch: 'Senate', confirm: true };
+    if (/^failed\b|floor vote against|enacting clause struck|^not passed out of/i.test(base)) return { kind: 'failed', ch: ch };
+    if (/^filed without/i.test(base) || /^died\b/i.test(base)) return { kind: 'died', ch: ch };
+    return { kind: '', ch: ch };
+  }
+  function stepLabel(row, k) {
+    var a = clean(row.a).replace(/^.*?\s—\s/, '');
+    var t = histTally(row.x);
+    var voice = !t && /voice vote/i.test(str(row.x));
+    var uc = !t && /unanimous consent/i.test(str(row.x));
+    var label = a.replace(/^Introduced in the (House|Senate)$/i, 'Introduced')
+      .replace(/^Presented to the President$/i, 'Sent to the President')
+      .replace(/^Signed by the President$/i, 'Signed into law')
+      .replace(/^Became law$/i, 'Became law');
+    if (k.confirm) label = 'Confirmed by the Senate';
+    if (t && (k.kind === 'passed' || k.kind === 'failed' || k.kind === 'override' || k.kind === 'agreed')) label += ' ' + t;
+    else if (voice && (k.kind === 'passed' || k.kind === 'agreed')) label += ' (voice vote)';
+    else if (uc && k.kind === 'passed') label += ' (unanimous consent)';
+    return label;
+  }
+  // Chamber vote chips from the official history: the latest passage / failure / override step per chamber.
+  function votesFromHistory(history) {
+    var latest = {};
+    (Array.isArray(history) ? history : []).forEach(function (row) {
+      if (!row) return;
+      var k = histKind(row.a);
+      if (!k.ch || !(k.kind === 'passed' || k.kind === 'failed' || k.kind === 'override')) return;
+      var t = histTally(row.x);
+      var result = k.kind === 'failed' ? 'Failed' : k.kind === 'override' ? 'Override passed' : (k.confirm ? 'Confirmed' : 'Passed');
+      if (!t && /voice vote/i.test(str(row.x))) t = 'voice vote';
+      else if (!t && /unanimous consent/i.test(str(row.x))) t = 'unanimous consent';
+      latest[k.ch] = { chamber: k.ch, result: result, tally: t, date: dayText(row.d) };
+    });
+    return [latest.House, latest.Senate].filter(Boolean);
+  }
+  function rollCounts(rc) {
+    var t = (rc && rc.totals) || {};
+    var y = rc.yeaCount != null ? rc.yeaCount : (rc.yea != null ? rc.yea : t.yea);
+    var n = rc.nayCount != null ? rc.nayCount : (rc.nay != null ? rc.nay : t.nay);
+    if (typeof y === 'number' && typeof n === 'number' && y + n > 0) return y + '\u2013' + n;
+    return '';
+  }
+  // Fallback chamber votes from the record's roll calls: passage votes only (never cloture or
+  // motions to proceed), latest per chamber, counts read from totals.
+  function votesFromRolls(rolls) {
+    var list = (Array.isArray(rolls) ? rolls : []).filter(function (rc) {
+      if (!rc || rc.procedural) return false;
+      if (rc.actionType) return /^(passage|adoption|confirmation|veto_override)$/i.test(str(rc.actionType));
+      return /\b(passage|pass|suspend the rules|agreeing to the resolution|confirmation)\b/i.test(str(rc.question)) && !/cloture|motion to proceed/i.test(str(rc.question));
+    });
+    list = list.map(function (rc, i) { return { rc: rc, i: i }; }).sort(function (a, b) {
+      var d = str(b.rc.voteDate).localeCompare(str(a.rc.voteDate));
+      return d || ((Number(b.rc.rollNumber) || 0) - (Number(a.rc.rollNumber) || 0)) || (a.i - b.i);
+    }).map(function (x) { return x.rc; });
+    var latest = {};
+    list.forEach(function (rc) {
+      var ch = /senate/i.test(str(rc.chamber)) ? 'Senate' : /house/i.test(str(rc.chamber)) ? 'House' : '';
+      if (!ch || latest[ch]) return;
+      var res = str(rc.result);
+      var failed = /fail|reject|not agree|defeat/i.test(res);
+      if (!failed && !/pass|agree|confirm|adopt|sustain/i.test(res)) return;
+      latest[ch] = { chamber: ch, result: failed ? 'Failed' : (/veto/i.test(str(rc.question)) ? 'Override passed' : 'Passed'), tally: rollCounts(rc), date: dayText(rc.voteDate) };
+    });
+    return [latest.House, latest.Senate].filter(Boolean);
+  }
+  // 2–5 key milestones: introduced, each chamber's latest passage/failure, agreement, sent to the
+  // President, veto / override, became law, died. Committee steps are left off to keep it compact.
+  function stepsFromHistory(history) {
+    var rows = (Array.isArray(history) ? history : []).filter(Boolean);
+    var keep = [], intro = null, chambers = {}, tail = [];
+    rows.forEach(function (row, i) {
+      var k = histKind(row.a);
+      if (!k.kind) return;
+      var item = { i: i, label: stepLabel(row, k), date: shortDay(row.d), kind: k.kind, ch: k.ch };
+      if (k.kind === 'introduced') { if (!intro) intro = item; return; }
+      if ((k.kind === 'passed' || k.kind === 'failed') && k.ch) { chambers[k.ch] = item; return; }
+      tail.push(item);
+    });
+    if (intro) keep.push(intro);
+    [chambers.House, chambers.Senate].filter(Boolean).sort(function (a, b) { return a.i - b.i; }).forEach(function (x) { keep.push(x); });
+    // Signed + became law on the same day: one step is enough.
+    var seenLaw = false;
+    tail.forEach(function (x) {
+      if (x.kind === 'law') { if (seenLaw) { keep[keep.length - 1] = /became law/i.test(x.label) ? x : keep[keep.length - 1]; return; } seenLaw = true; }
+      keep.push(x);
+    });
+    keep.sort(function (a, b) { return a.i - b.i; });
+    // Over six: drop "Sent to the President/Governor" first (the final step implies it), then
+    // keep the introduction plus the latest steps.
+    if (keep.length > 6) keep = keep.filter(function (x, i) { return !(x.kind === 'presented' && keep.length > 6); });
+    if (keep.length > 6) keep = [keep[0]].concat(keep.slice(keep.length - 5));
+    return keep.map(function (x) { return { label: x.label, date: x.date }; });
+  }
+  // Status from the record alone, used when the bill page document is missing.
+  function standsFromDetail(detail) {
+    var m = (detail && detail.measure) || {};
+    var votes = votesFromRolls(detail && detail.rollcalls);
+    var st = str(m.status);
+    var hp = votes.filter(function (v) { return v.chamber === 'House'; })[0];
+    var sp = votes.filter(function (v) { return v.chamber === 'Senate'; })[0];
+    var headline = '';
+    // A stale "pending" never wins over recorded passage votes.
+    if (!st || st === 'pending' || st === 'introduced' || st === 'in_committee') {
+      var hOk = hp && hp.result !== 'Failed', sOk = sp && sp.result !== 'Failed';
+      if (hOk && sOk) { st = 'passed_both'; }
+      else if (hOk) { st = 'passed_house'; }
+      else if (sOk) { st = 'passed_senate'; }
+    }
+    headline = st ? (STANDS_HEADLINE[st] || clean(st.replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); })) : '';
+    if (!headline && !votes.length) return null;
+    var steps = [];
+    votes.slice().sort(function (a, b) { return 0; }).forEach(function (v) {
+      steps.push({ label: v.result + ' the ' + v.chamber + (v.tally ? ' ' + v.tally : ''), date: shortDay(v.date) });
+    });
+    return standsOf({ st: st, group: standsGroupOf(st, headline), headline: headline || 'Pending — no final action yet', votes: votes, steps: steps });
+  }
+  // Status from the bill page document, which is what the bill page itself prints.
+  function standsFromDoc(doc, fallback) {
+    if (!doc) return fallback || null;
+    var hist = Array.isArray(doc.h) ? doc.h : [];
+    var st = str(doc.st);
+    var headline = clean(doc.sl);
+    if (!headline && st) headline = STANDS_HEADLINE[st] || '';
+    if (!headline && fallback) headline = fallback.headline;
+    if (!headline) return fallback || null;
+    var votes = votesFromHistory(hist);
+    if (!votes.length && fallback) votes = fallback.votes || [];
+    var steps = stepsFromHistory(hist);
+    if (!steps.length && fallback) steps = fallback.steps || [];
+    // The page's own status wins; but if the page says pending while its history records passage,
+    // say what the history records instead of "Pending".
+    if ((!st || st === 'pending') && /^pending/i.test(headline)) {
+      var hp = votes.filter(function (v) { return v.chamber === 'House' && v.result !== 'Failed'; })[0];
+      var sp = votes.filter(function (v) { return v.chamber === 'Senate' && v.result !== 'Failed'; })[0];
+      if (hp && sp) { st = 'passed_both'; headline = STANDS_HEADLINE.passed_both; }
+      else if (hp) { st = 'passed_house'; headline = STANDS_HEADLINE.passed_house; }
+      else if (sp) { st = 'passed_senate'; headline = STANDS_HEADLINE.passed_senate; }
+    }
+    return standsOf({ st: st, group: standsGroupOf(st, headline), headline: headline, votes: votes, steps: steps });
   }
   // Badge tones follow the bill page's status pill groups (bill.html data-pdx-bill-group).
   var STATUS_TONE = {
@@ -2357,7 +2641,7 @@
     }
     var srcs = [{ label: "What's in it: " + clean(m.number) + ' provisions', url: srcUrl }];
     return { congress: cong, number: clean(m.number), title: billTitleOf(m), outcomesLabel: 'WHERE IT STANDS',
-      rows: rows, lanes: [], sources: srcs, outcomes: outcomes };
+      rows: rows, lanes: [], sources: srcs, outcomes: outcomes, stands: standsFromDetail(detail) };
   }
   function billTitleOf(m) {
     var raw = clean(m.title || m.shortTitle);
@@ -2513,11 +2797,36 @@
   }
   // A snapshot is finished with its page document; without usable content it becomes null (link only).
   function finishSnapshot(p, ref) {
-    if (!p || !p.snapshot) return Promise.resolve(p);
+    if (!p) return Promise.resolve(p);
+    // Provision-breakdown cards: lay the bill page document's status, votes and history over
+    // WHERE IT STANDS, so the card never prints a stale "Pending." once the page records passage.
+    if (!p.snapshot) return loadBillDocs().then(function (docs) {
+      var doc = docFor(docs, ref, p);
+      if (!doc) return p;
+      var out = Object.assign({}, p);
+      var st = standsFromDoc(doc, standsOf(p.stands));
+      if (st) out.stands = st;
+      if (ref && ref.sitting && !out.congress) out.congress = str(ref.sitting);
+      return out;
+    }, function () { return p; });
     return loadBillDocs().then(function (docs) {
       var out = applyBillDoc(p, docFor(docs, ref, p), ref && ref.sitting);
       return snapshotUsable(out) ? out : null;
     });
+  }
+  function curatedStandsStale(hit) {
+    var outs = Array.isArray(hit && hit.outcomes) ? hit.outcomes : [];
+    if (hit && hit.stands) return false;
+    if (!outs.length) return true;
+    return outs.every(function (o) { return o && /^pending\.?$/i.test(clean(o.text)); });
+  }
+  function refreshCuratedStands(hit, ref) {
+    if (!curatedStandsStale(hit)) return Promise.resolve(hit);
+    return loadBillDocs().then(function (docs) {
+      var st = standsFromDoc(docFor(docs, ref, hit), null);
+      if (!st || /^pending/i.test(st.headline)) return hit;
+      return Object.assign({}, hit, { stands: st, outcomes: [] });
+    }, function () { return hit; });
   }
   // Which payload a bill gets: the hand-checked one for its key (a card is only ever drawn from what
   // the ground-truth ledger or the bill's own record says), else the builder above. null = link only.
@@ -2537,7 +2846,9 @@
         var n = clean(ref && ref.number), ks = Object.keys(cards).filter(function (k) { return k.slice(k.indexOf('/') + 1) === n; });
         if (ks.length === 1) hit = cards[ks[0]];
       }
-      if (hit) return hit;
+      // Hand-checked cards keep their own WHERE IT STANDS lines unless they are a single stale
+      // "Pending." status; then the bill page document's real status, votes and history replace it.
+      if (hit) return refreshCuratedStands(hit, ref);
       // No sourced provision list: the Bill Snapshot, finished with the bill page's own document.
       // When the record itself cannot be loaded, the page document alone can still make the snapshot.
       var fromDocOnly = function () {
@@ -2726,6 +3037,10 @@
     lensesOf: lensesOf,
     withLenses: withLenses,
     billPayloadFromDetail: billPayloadFromDetail,
+    standsFromDoc: standsFromDoc,
+    standsFromDetail: standsFromDetail,
+    _clipSentence: clipSentence,
+    _firstSentence: firstSentence,
     applyBillDoc: applyBillDoc,
     billChoices: billChoices,
     billRecord: billRecord,
