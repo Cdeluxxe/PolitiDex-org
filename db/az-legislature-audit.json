@@ -1,0 +1,510 @@
+{
+  "jurisdiction": "AZ",
+  "legislature": "Arizona Legislature (Bicameral: 60 House seats [59 sitting, 1 vacant] + 30 Senate = 89 sitting; 57th Legislature, 2nd Regular Session 2026)",
+  "source": "https://apps.azleg.gov/api/BillStatusFloorAction/",
+  "auditedAt": "2026-12-18",
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "houseSampleSize": 15,
+    "senateSampleSize": 15,
+    "finalPassageOnly": true,
+    "tallyExactMatches": "30/30",
+    "rosterMatchRatePct": 97.11,
+    "rosterThresholdPct": 90,
+    "passed": true
+  },
+  "summary": {
+    "totalVoterRows": 1350,
+    "matchedVoterRows": 1311,
+    "departedVoterRows": 39,
+    "unrecognizedRows": 0,
+    "departedNote": {
+      "2299": "Joseph Chaplik (House LD 3, resigned 2026-03-02 to run for Congress; succeeded by Cody Reim)",
+      "2321": "David Marshall, Sr. (House LD 7, resigned 2026-04-17; succeeded by Sylvia Allen)",
+      "2338": "Stephanie Stahl Hamilton (House LD 21, resigned 2026-11-28; seat vacant pending successor)",
+      "2374": "Eva Burch (Senate LD 9, resigned 2025-03-14; succeeded by Kiana Sears)"
+    }
+  },
+  "sample": [
+    {
+      "bill": "HCR 2001",
+      "chamber": "House",
+      "date": "2026-02-09",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83527",
+      "tally": [
+        32,
+        27,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HCR 2001",
+      "chamber": "House",
+      "date": "2026-06-12",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83527",
+      "tally": [
+        31,
+        23,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 59,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HCR 2003",
+      "chamber": "House",
+      "date": "2026-02-23",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83656",
+      "tally": [
+        32,
+        25,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HCR 2020",
+      "chamber": "House",
+      "date": "2026-02-26",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/84199",
+      "tally": [
+        31,
+        23,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HCR 2040",
+      "chamber": "House",
+      "date": "2026-03-02",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/84619",
+      "tally": [
+        31,
+        25,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HCR 2040",
+      "chamber": "House",
+      "date": "2026-06-13",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/84619",
+      "tally": [
+        31,
+        22,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 59,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HCR 2043",
+      "chamber": "House",
+      "date": "2026-02-04",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/84729",
+      "tally": [
+        33,
+        24,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2026",
+      "chamber": "House",
+      "date": "2026-02-23",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83566",
+      "tally": [
+        32,
+        25,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2028",
+      "chamber": "House",
+      "date": "2026-02-23",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83568",
+      "tally": [
+        32,
+        25,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2028",
+      "chamber": "House",
+      "date": "2026-06-09",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83568",
+      "tally": [
+        50,
+        5,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 59,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2048",
+      "chamber": "House",
+      "date": "2026-02-26",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83606",
+      "tally": [
+        34,
+        20,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2055",
+      "chamber": "House",
+      "date": "2026-02-25",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83617",
+      "tally": [
+        30,
+        23,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2055",
+      "chamber": "House",
+      "date": "2026-03-03",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83617",
+      "tally": [
+        32,
+        24,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2102",
+      "chamber": "House",
+      "date": "2026-02-26",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83723",
+      "tally": [
+        31,
+        23,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2142",
+      "chamber": "House",
+      "date": "2026-03-03",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83792",
+      "tally": [
+        34,
+        21,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 57,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HCR 2001",
+      "chamber": "Senate",
+      "date": "2026-06-12",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83527",
+      "tally": [
+        16,
+        12,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HCR 2003",
+      "chamber": "Senate",
+      "date": "2026-06-12",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83656",
+      "tally": [
+        16,
+        12,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HCR 2020",
+      "chamber": "Senate",
+      "date": "2026-04-20",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/84199",
+      "tally": [
+        17,
+        12,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HCR 2040",
+      "chamber": "Senate",
+      "date": "2026-06-12",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/84619",
+      "tally": [
+        16,
+        13,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HCR 2043",
+      "chamber": "Senate",
+      "date": "2026-04-21",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/84729",
+      "tally": [
+        16,
+        13,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2026",
+      "chamber": "Senate",
+      "date": "2026-04-07",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83566",
+      "tally": [
+        16,
+        13,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2028",
+      "chamber": "Senate",
+      "date": "2026-04-13",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83568",
+      "tally": [
+        16,
+        10,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2048",
+      "chamber": "Senate",
+      "date": "2026-06-09",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83606",
+      "tally": [
+        18,
+        11,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2055",
+      "chamber": "Senate",
+      "date": "2026-04-08",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83617",
+      "tally": [
+        16,
+        12,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2102",
+      "chamber": "Senate",
+      "date": "2026-04-08",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83723",
+      "tally": [
+        16,
+        12,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2142",
+      "chamber": "Senate",
+      "date": "2026-06-12",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83792",
+      "tally": [
+        14,
+        15,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2170",
+      "chamber": "Senate",
+      "date": "2026-04-21",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83832",
+      "tally": [
+        17,
+        12,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2261",
+      "chamber": "Senate",
+      "date": "2026-04-07",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/83985",
+      "tally": [
+        18,
+        11,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2406",
+      "chamber": "Senate",
+      "date": "2026-06-12",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/84169",
+      "tally": [
+        17,
+        12,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2456",
+      "chamber": "Senate",
+      "date": "2026-04-15",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://apps.azleg.gov/BillStatus/BillOverview/84228",
+      "tally": [
+        16,
+        12,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 30,
+      "departed": 0,
+      "unrecognized": 0
+    }
+  ]
+}

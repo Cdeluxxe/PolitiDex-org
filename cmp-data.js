@@ -68495,7 +68495,361 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
- }
+ },
+
+// ── Sitting state legislators, Arizona House of Representatives — roster shells (Dec 2026)
+// 58 new sitting Arizona House members from https://www.azleg.gov/MemberRoster/?body=H
+// (57th Legislature, 2nd Regular Session). Alexander Kolodin (LD 3) is already on file
+// as alexander_kolodin. Three resigned 57th-Legislature House members (Joseph Chaplik,
+// David Marshall Sr., and Stephanie Stahl Hamilton) are omitted and isolated in AZ_DEPARTED.
+ "abeytia_az": {
+  "name": "Anna Abeytia", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "aguilar_az": {
+  "name": "Cesar Aguilar", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "allen_az": {
+  "name": "Sylvia Allen", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "austin_az": {
+  "name": "Lorena Austin", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "biasiucci_az": {
+  "name": "Leo Biasiucci", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "blackman_az": {
+  "name": "Walt Blackman", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "blattman_az": {
+  "name": "Seth Blattman", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bliss_az": {
+  "name": "Selina Bliss", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "carbone_az": {
+  "name": "Michael Carbone", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "neal_carter_az": {
+  "name": "Neal Carter", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pamela_carter_az": {
+  "name": "Pamela Carter", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cavero_az": {
+  "name": "Junelle Cavero", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "connolly_az": {
+  "name": "Janeen Connolly", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lupe_contreras_az": {
+  "name": "Lupe Contreras", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "patty_contreras_az": {
+  "name": "Patty Contreras", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "crews_az": {
+  "name": "Quantá Crews", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "de_los_santos_az": {
+  "name": "Oscar De Los Santos", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lupe_diaz_az": {
+  "name": "Lupe Diaz", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fink_az": {
+  "name": "Lisa Fink", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "garcia_az": {
+  "name": "Brian Garcia", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gillette_az": {
+  "name": "John Gillette", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gress_az": {
+  "name": "Matt Gress", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "griffin_az": {
+  "name": "Gail Griffin", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gutierrez_az": {
+  "name": "Nancy Gutierrez", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heap_az": {
+  "name": "Ralph Heap", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hendrix_az": {
+  "name": "Laurin Hendrix", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alma_hernandez_az": {
+  "name": "Alma Hernandez", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "consuelo_hernandez_az": {
+  "name": "Consuelo Hernandez", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lydia_hernandez_az": {
+  "name": "Lydia Hernandez", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "keshel_az": {
+  "name": "Rachel Keshel", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kupper_az": {
+  "name": "Nick Kupper", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "liguori_az": {
+  "name": "Sarah Liguori", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "livingston_az": {
+  "name": "David Livingston", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lopez_az": {
+  "name": "Chris Lopez", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "luna_najera_az": {
+  "name": "Elda Luna-Nájera", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marquez_az": {
+  "name": "Aaron Márquez", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "martinez_az": {
+  "name": "Teresa Martinez", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mathis_az": {
+  "name": "Christopher Mathis", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "montenegro_az": {
+  "name": "Steve Montenegro", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nguyen_az": {
+  "name": "Quang H Nguyen", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "olson_az": {
+  "name": "Justin Olson", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pena_az": {
+  "name": "Michele Peña", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "peshlakai_az": {
+  "name": "Mae Peshlakai", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pingerelli_az": {
+  "name": "Beverly Pingerelli", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "powell_az": {
+  "name": "Khyl Powell", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "reim_az": {
+  "name": "Cody Reim", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rivero_az": {
+  "name": "Tony Rivero", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sandoval_az": {
+  "name": "Mariana Sandoval", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "simacek_az": {
+  "name": "Stephanie Simacek", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "taylor_az": {
+  "name": "James Taylor", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "travers_az": {
+  "name": "Stacey Travers", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tsosie_az": {
+  "name": "Myron Tsosie", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "villegas_az": {
+  "name": "Betty J Villegas", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "volk_az": {
+  "name": "Kevin Volk", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "way_az": {
+  "name": "Michael Way", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "weninger_az": {
+  "name": "Jeff Weninger", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "willoughby_az": {
+  "name": "Julie Willoughby", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wilmeth_az": {
+  "name": "Justin Wilmeth", "office": "Arizona State Representative",
+  "state": "Arizona", "district": "LD 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
 });
 /* Sitting officeholders who are 2026 nominees for a different office (Oct 2026)
    Each key is the person's existing roster id; the row above it is untouched.
