@@ -44,7 +44,7 @@ const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m} — ex
 const section = (t) => console.log(`\n   ── ${t}`);
 const must = (c, m) => { if (c) return; console.error(`✗ ballot measure scan: STALE HARNESS — ${m}`); process.exit(2); };
 
-const PAGES = ["ballot-ut-amendment-a.html", "ballot-ut-amendment-b.html"];
+const PAGES = ["ballot-ut-amendment-a.html", "ballot-ut-amendment-b.html", "ballot-fl-amendment-3.html"];
 const SHORT = 140;
 const text = (h) => String(h)
   .replace(/<[^>]+>/g, " ")
@@ -228,7 +228,7 @@ section("7 · the shell moved");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const SW = R("sw.js");
-  for (const f of ["/ballot-ut-amendment-a.html", "/ballot-ut-amendment-b.html", "/ballot-measure.css"]) ok(!SW.includes(`  '${f}',`), `sw: ${f} is runtime-cached, not on the v622 gateway-only precache`);
+  for (const f of ["/ballot-ut-amendment-a.html", "/ballot-ut-amendment-b.html", "/ballot-fl-amendment-3.html", "/ballot-measure.css"]) ok(!SW.includes(`  '${f}',`), `sw: ${f} is runtime-cached, not on the v622 gateway-only precache`);
   const ver = Number((/const CACHE_VERSION = 'v(\d+)';/.exec(SW) || [])[1]);
   ok(ver >= 403, `sw: CACHE_VERSION moved for the changed precached pages (v${ver})`);
 }

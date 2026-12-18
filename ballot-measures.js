@@ -57,9 +57,21 @@
       page: '/ballot/ut-amendment-b',
       record: { sitting: '2025GS', number: 'S.J.R. 2' },
       question: 'Shall the Utah Constitution be amended to require that citizen-proposed laws that increase taxes compared to existing law be approved by at least 60% of voters, instead of a simple majority?'
+    },
+    // Florida prints a ballot title and summary, not a "Shall…" question; the
+    // title and summary are the revised ones printed for the election. `result`
+    // and `topics` are optional: an entry without them renders as before.
+    {
+      id: 'fl-amendment-3', state: 'FL', election: '2026-11-03',
+      label: 'Constitutional Amendment 3',
+      what: 'Increased homestead exemption; lower cap on increases in non-homestead property assessments',
+      page: '/ballot/fl-amendment-3',
+      question: 'INCREASED HOMESTEAD EXEMPTION; LOWER CAP ON INCREASES IN NON-HOMESTEAD PROPERTY ASSESSMENTS.— This amendment increases the homestead exemption, for all non-school taxes, to $150,000 in 2027 and $250,000 in 2028, and adjusts for inflation thereafter. It requires the Legislature to prescribe a uniform procedure for counties and municipalities, for their respective levies, to increase the homestead exemption up to full assessed value, and allows special districts, subject to referendum approval, to do the same. Persons who are not Florida residents on December 31, 2026, will receive the existing homestead exemption upon qualifying for a homestead exemption, with the increased homestead exemption beginning with the fifth year of exemption, to the extent permitted by the U.S. Constitution. This amendment reduces the annual cap on assessment increases for non-homestead properties from 10% to 5%. This amendment requires counties and municipalities to use property taxes solely for public safety, education and schools, infrastructure, natural resources, bond debt service, retirement benefits for employees, and operations and administration. Other expenditures may be approved by county officers or county or municipal governing bodies unless prohibited by general law, notwithstanding Article VII, Section 9(a) of the Florida Constitution, which allows counties and municipalities to levy property taxes for their respective purposes. This amendment takes effect January 1, 2027.',
+      result: 'Approved · Yes 4,922,977 (61.98%), No 3,020,085 (38.02%) · 60% needed · effective January 1, 2027',
+      topics: [{ key: 'prop_tax', label: 'Property Tax Relief', href: '/i/prop_tax' }]
     }
   ];
-  var STATE_CODE = { utah: 'UT' };
+  var STATE_CODE = { utah: 'UT', florida: 'FL' };
 
   var _official = null;      // { effects, same } once bill-official.json lands
   var _officialP = null;
@@ -168,7 +180,7 @@
       out += '<ul class="bw-m-topics" data-bw-m-topics aria-label="Topics">' +
         topics.map(function (t) { return '<li class="bw-m-topic" data-issue="' + esc(t) + '">' + esc(issueLabel(t)) + '</li>'; }).join('') +
         '</ul>';
-    } else {
+    } else if (!(m.topics && m.topics.length)) {
       out += '<p class="bw-m-gap" data-bw-m-gap="topics">' + GAP_TOPICS + '.</p>';
     }
 
@@ -188,6 +200,14 @@
     if (fm && fm.members && fm.members.length > 1) {
       out += '<a class="bw-m-hist" data-bw-m-history href="' + esc(billHref(m)) + '#history">' +
         'History · the same text was voted on ' + fm.members.length + ' times <span aria-hidden="true">›</span></a>';
+    }
+    if (m.result) {
+      out += '<p class="bw-m-result" data-bw-m-result>' + esc(m.result) + '</p>';
+    }
+    if (!mapped && m.topics && m.topics.length) {
+      out += '<ul class="bw-m-topics" data-bw-m-topics="page" aria-label="Topics">' +
+        m.topics.map(function (t) { return '<li class="bw-m-topic"><a href="' + esc(t.href) + '">' + esc(t.label) + '</a></li>'; }).join('') +
+        '</ul>';
     }
     var links = '<a class="bw-m-go" href="' + esc(m.page) + '">This measure’s page <span aria-hidden="true">›</span></a>';
     if (mapped) links += '<a class="bw-m-go" data-bw-m-record href="' + esc(billHref(m)) + '">The record <span aria-hidden="true">›</span></a>';

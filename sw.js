@@ -13621,12 +13621,13 @@ const MONEY_NAV_RE = /^\/money\/?$/;
 // The two Utah 2026 ballot-question pages: three exact spellings each, matching
 // the six exact rules netlify.toml declares with no /ballot/* splat. A FALLBACK
 // selector only — never a cache slot. /ballot/senate is not one of them.
-const BALLOT_MEASURE_NAV_RE = /^\/ballot\/(ut-amendment-a|ut-amendment-b)(?:\/|\.html)?$/;
+const BALLOT_MEASURE_NAV_RE = /^\/ballot\/(ut-amendment-a|ut-amendment-b|fl-amendment-3)(?:\/|\.html)?$/;
 // Each path's OWN document: offline, Amendment A's address must never be
 // answered with Amendment B's question.
 const BALLOT_MEASURE_DOCS = {
   'ut-amendment-a': '/ballot-ut-amendment-a.html',
   'ut-amendment-b': '/ballot-ut-amendment-b.html',
+  'fl-amendment-3': '/ballot-fl-amendment-3.html',
 };
 // The bill document's addresses: /b/<sitting>/<number> and /b/<number>. A
 // FALLBACK selector only, like the nine above — never a cache slot.

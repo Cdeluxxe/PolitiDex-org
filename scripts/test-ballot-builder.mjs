@@ -1236,7 +1236,10 @@ section("3 · Location sets the measures, and only location");
   eq(gl(door), gl(ut), "…nor any seat, name or election line at a glance");
   const wcode = WORK.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
   ok(!/residen|PDXMembership|membership/i.test(wcode), "ballot-workspace.js reads no residency or membership state");
-  const code = MEAS.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  // String literals are dropped too: a measure's official ballot language may
+  // say "residents" (Florida Amendment 3) without the file reading residency.
+  const code = MEAS.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")
+    .replace(/'(?:[^'\\]|\\.)*'/g, "''").replace(/"(?:[^"\\]|\\.)*"/g, '""');
   ok(!/residen|membership|PDXMembership|member_?ship/i.test(code), "ballot-measures.js reads no residency or membership state");
 
   // Moving changes the ballot.
@@ -1247,6 +1250,27 @@ section("3 · Location sets the measures, and only location");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
+// ═════════════════════════════════════════════════════════════════════════════
+section("3b · Florida Amendment 3: on a Florida reader's ballot, with its result and topic");
+{
+  const fl = await loaded(boot({ location: { state: "Florida", city: "Tampa", county: "Hillsborough County" } }));
+  eq(JSON.stringify(measureIds(fl)), JSON.stringify(["fl-amendment-3"]), "a Florida reader sees Florida Amendment 3 and no Utah measure");
+  const e = entry(fl, "fl-amendment-3");
+  has(e, 'href="/ballot/fl-amendment-3"', "Amendment 3 links to its ballot page");
+  has(e, "INCREASED HOMESTEAD EXEMPTION; LOWER CAP ON INCREASES IN NON-HOMESTEAD PROPERTY ASSESSMENTS.", "Amendment 3 carries its official ballot title");
+  has(e, "data-bw-m-result", "Amendment 3 prints its official result");
+  has(e, "Approved", "…as approved");
+  has(e, "4,922,977 (61.98%)", "…with the Yes total");
+  has(e, "3,020,085 (38.02%)", "…and the No total");
+  has(e, 'href="/i/prop_tax"', "Amendment 3 links the Property Tax Relief topic");
+  lacks(e, 'data-bw-m-gap="topics"', "…so it does not also say no topics are mapped");
+  const code = boot({ location: { state: "FL" } });
+  eq(JSON.stringify(measureIds(await loaded(code))), JSON.stringify(["fl-amendment-3"]), "a two-letter FL code resolves the same measure");
+  const ut = await loaded(boot());
+  eq(JSON.stringify(measureIds(ut)), JSON.stringify(["ut-amendment-a", "ut-amendment-b"]), "a Utah reader still sees only Utah's two amendments");
+  lacks(ut, "fl-amendment-3", "…and not the Florida measure");
+}
+
 section("4 · Summaries are the archive's, or the honest gap");
 const FAM_KEY = "119|S.J.Res. 118";
 const FAMILY = OFF.same.families[OFF.same.byMeasure[FAM_KEY]];
