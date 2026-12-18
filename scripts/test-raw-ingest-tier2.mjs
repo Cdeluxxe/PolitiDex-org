@@ -283,7 +283,7 @@ await t("a tier-2 own-channel YouTube video with a cached transcript is scored a
 
 // ── 5. Pool version ─────────────────────────────────────────────────────────
 await t("the pool version is bumped and an older rotation state starts a fresh cycle", async () => {
-  assert.equal(core.POOL_VERSION, "pool-2026-11-v2");
+  assert.equal(core.POOL_VERSION, "pool-2026-12-v3");
   assert.equal(POOL.pool_version, core.POOL_VERSION);
   const old = core.rotationStateForPool({ cycle: 4, done: ["aoc", "cox"] });
   assert.equal(old.reset, true, "a v1 (unversioned) state resets");
