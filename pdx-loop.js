@@ -160,7 +160,7 @@
         ' aria-pressed="' + (on ? 'true' : 'false') + '" title="' + (on ? 'On: added to a letter or post about this bill' : 'Off: not added to a letter or post') + '">' +
         '<span class="pdx-loop-mtog-mark" aria-hidden="true">' + (on ? '\u2713' : '\u25CB') + '</span>' +
         '<span aria-hidden="true">' + esc(r.icon) + '</span> ' + esc(r.name) + '</button>' +
-      '<a class="pdx-loop-mtog-link" href="' + esc(reformHref(r.id)) + '" aria-label="Open ' + esc(r.name) + ' on the People\u2019s Mandate">\u2197</a>' +
+      '<a class="pdx-loop-mtog-link" href="' + esc(reformHref(r.id)) + '" aria-label="Open ' + esc(r.name) + ' on the People\u2019s Mandate" title="Open ' + esc(r.name) + ' on the People\u2019s Mandate"><span class="pdx-loop-mtog-open">Open</span> \u2197</a>' +
     '</span>';
   }
 

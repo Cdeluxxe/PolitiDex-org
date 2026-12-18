@@ -1737,3 +1737,8 @@ a.mbill-sum-src:hover { color: #f5c842; }
    and outline it so it is plain which reform the link meant. */
 .agenda-card[id^="reform-"] { scroll-margin-top: 5rem; }
 .agenda-card[id^="reform-"]:target { outline: 2px solid rgba(245, 200, 66, 0.6); outline-offset: 2px; }
+
+/* ── #reform-<card> deep links: cards up to the linked reform are laid out at
+   full size so the landing scroll is measured from real heights, not the
+   360px content-visibility guess. Added by mandate-lane.js on arrival. */
+.card-holo.pdx-reform-reveal { content-visibility: visible; }
