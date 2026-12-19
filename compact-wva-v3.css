@@ -316,3 +316,41 @@
   .pdxv3-verdict .k { display: none; }
   .pdxv3-proof .src { display: none; }
 }
+
+/* ── 3. Bigger topic-branch section headers ──────────────────────────────
+   Colt: the headers for each topic section should be bigger, so each section
+   is a little more obvious. The branch face (caret · title + emoji · count)
+   becomes a clear section heading in its own branch colour, with breathing
+   room above each section. Card styling (Option B frame) is untouched. */
+.pdxtree .pdxtree-branch + .pdxtree-branch { margin-top: 18px; }
+.pdxtree .pdxtree-branch > .pdxtree-bface {
+  padding: .8rem .75rem .72rem;
+  column-gap: .55rem;
+  row-gap: .38rem;
+}
+.pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-caret {
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+.pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-btitle {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 1.15rem;   /* ~18.4px on mobile (was .92rem / 14.7px) */
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: .005em;
+  overflow-wrap: break-word;
+}
+.pdxtree .pdxtree-branch.pdxtree-ic > .pdxtree-bface > .pdxtree-btitle {
+  color: var(--pdx-ic-ink, var(--pdx-ic, #eaf2ff));
+}
+.pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-bn {
+  font-size: .76rem;
+  padding: .14rem .5rem;
+}
+@media (min-width: 641px) {
+  .pdxtree .pdxtree-branch + .pdxtree-branch { margin-top: 22px; }
+  .pdxtree .pdxtree-branch > .pdxtree-bface { padding: .9rem .9rem .8rem; }
+  .pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-caret { font-size: 1.15rem; }
+  .pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-btitle { font-size: 1.28rem; } /* ~20.5px */
+}
