@@ -336,28 +336,28 @@
           '<div class="pdxv3-lab">✒️ What they say</div>' +
           '<div><span class="pdxv3-sp ' + saidCls + '">' + esc(saidLabel) + '</span></div>' +
           '<div class="pdxv3-q">' + esc(lf.baseline ? 'Baseline from the record' : stated ? (lf.promoted ? 'Stated in the Evidence Locker.' : 'Stated position on file.') : 'No stated position on file.') + '</div>' +
-          '<button type="button" class="pdxv3-proof" data-pdxv3-toggle="1" aria-expanded="' + ex + '">See proof' +
-            (srcN ? '<span class="src">· ' + srcN + ' source' + (srcN === 1 ? '' : 's') + '</span>' : '') + '</button>' +
+          '<button type="button" class="pdxv3-proof" data-pdxv3-toggle="sources" aria-expanded="' + ex + '">See proof' +
+            (srcN ? '<span class="src">' + srcN + ' source' + (srcN === 1 ? '' : 's') + '</span>' : '') + '</button>' +
           '<div class="pdxv3-srcs" data-pdxv3-srcs="1"></div>' +
         '</div>' +
         '<div class="pdxv3-col r">' +
           '<div class="pdxv3-lab">🗳️ What the votes did</div>' +
           '<div><span class="pdxv3-sp ' + rs.cls + '">' + esc(rs.label) + '</span></div>' +
           (depth ? '<div class="pdxv3-vs"><b>' + esc(depth) + '</b></div>' : '<div class="pdxv3-vs">' + esc(rec && rec.onRecord ? 'On file' : 'No formal record yet') + '</div>') +
-          (rec && rec.counts ? '<div class="pdxv3-q">' + esc(rec.counts) + '</div>' : '') +
+          '<button type="button" class="pdxv3-proof pdxv3-votesbtn" data-pdxv3-toggle="votes" aria-expanded="' + ex + '"' +
+            ' aria-label="See votes: ' + esc((rec && rec.counts) || depth || 'mapped votes') + '">' +
+            '<span class="vl">See votes</span>' +
+                        ((rec && rec.counts) ? '<span class="src">' + esc(rec.counts) + '</span>' : (depth ? '<span class="src">' + esc(depth) + '</span>' : '')) +
+          '</button>' +
           '<div class="pdxv3-votes" data-pdxv3-votes="1"></div>' +
         '</div>' +
       '</div>' +
       '<svg class="pdxv3-legs" viewBox="0 0 345 24" preserveAspectRatio="none" aria-hidden="true" style="--v3-leg:' + vd.leg + '">' +
         '<path class="ln" d="M86 0 C86 13, 172 9, 172 17"/><path class="ln" d="M259 0 C259 13, 172 9, 172 17"/>' +
         '<path class="ar" d="M172 24 L166 16.5 L178 16.5 Z"/></svg>' +
-      '<div class="pdxv3-vw"><button type="button" class="pdxv3-verdict ' + vd.cls + '" data-pdxv3-toggle="1" aria-expanded="' + ex + '">' +
+      '<div class="pdxv3-vw"><button type="button" class="pdxv3-verdict ' + vd.cls + '" data-pdxv3-toggle="both" aria-expanded="' + ex + '">' +
         '<span class="k">Word vs Action</span><span aria-hidden="true">·</span><span>' + esc(vd.text) + '</span>' +
-        (vd.pct !== null ? '<span class="pc">' + esc(vd.pct) + '%</span>' : '') + '</button></div>' +
-      '<div class="pdxv3-rec"><div class="pdxv3-rh">' +
-        '<button type="button" class="pdxv3-toggle" data-pdxv3-toggle="1" data-pdxv3-tail="' + esc(tail) + '" aria-expanded="' + ex + '">' +
-          toggleLabel(open, tail) + '</button>' +
-      '</div></div>' };
+        (vd.pct !== null ? '<span class="pc">' + esc(vd.pct) + '%</span>' : '') + '</button></div>' };
   }
 
   function fillDetails(leaf, pid, key) {
@@ -381,6 +381,7 @@
   function decorateLeaf(leaf) {
     if (!leaf) return;
     if (leaf.getAttribute('data-pdxv3') === '1') {
+      arrangeHeader(leaf);
       fillDetails(leaf, leaf.getAttribute('data-pdxv3-pid') || '', leaf.getAttribute('data-pdxtree-issue') || '');
       return;
     }
@@ -400,6 +401,7 @@
     leaf.classList.add('pdxv3-leaf');
     leaf.setAttribute('data-pdxv3', '1');
     leaf.setAttribute('data-pdxv3-pid', pid);
+    arrangeHeader(leaf);
     if (built.open) leaf.classList.add('is-open');
     fillDetails(leaf, pid, key);
   }
@@ -411,7 +413,7 @@
     }
   }
 
-  function setOpen(leaf, open) {
+  function setOpen(leaf, open, focus) {
     var pid = leaf.getAttribute('data-pdxv3-pid') || '';
     var key = leaf.getAttribute('data-pdxtree-issue') || '';
     OPEN[pid + '|' + key] = open;
@@ -420,8 +422,29 @@
     Array.prototype.forEach.call(leaf.querySelectorAll('[data-pdxv3-toggle]'), function (b) {
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    var t = leaf.querySelector('.pdxv3-toggle');
-    if (t) t.innerHTML = toggleLabel(open, t.getAttribute('data-pdxv3-tail') || '');
+    if (open && focus) {
+      var box = leaf.querySelector(focus === 'votes' ? '[data-pdxv3-votes]' : '[data-pdxv3-srcs]');
+      try { if (box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+    }
+  }
+
+  // 4. Header row: the issue title (dossier door), the ⓘ "what this issue covers"
+  //    control and the 🏛 Issue file link share one line at the top of the card.
+  function arrangeHeader(leaf) {
+    var face = leaf.querySelector(':scope > .pdxtree-face');
+    if (!face) return;
+    var info = leaf.querySelector(':scope > .pdxis-key');
+    var file = leaf.querySelector(':scope > .pdxtree-file');
+    if (!info && !file) return;
+    var row = leaf.querySelector(':scope > .pdxv3-head');
+    if (!row) {
+      row = document.createElement('div');
+      row.className = 'pdxv3-head';
+      face.insertAdjacentElement('beforebegin', row);
+      row.appendChild(face);
+    }
+    if (info && info.parentNode !== row) row.appendChild(info);
+    if (file && file.parentNode !== row) row.appendChild(file);
   }
 
   document.addEventListener('click', function (ev) {
@@ -434,7 +457,17 @@
       var leaf = tg.closest('.pdxtree-leaf');
       if (!leaf) return;
       ev.preventDefault();
-      setOpen(leaf, !leaf.classList.contains('is-open'));
+      var kind = tg.getAttribute('data-pdxv3-toggle') || 'both';
+      var isOpen = leaf.classList.contains('is-open');
+      // A column trigger on an already-open card keeps it open and moves to that
+      // column; tapping the same trigger again (or the verdict) closes it.
+      if (isOpen && kind !== 'both' && leaf.getAttribute('data-pdxv3-last') !== kind) {
+        leaf.setAttribute('data-pdxv3-last', kind);
+        setOpen(leaf, true, kind);
+        return;
+      }
+      leaf.setAttribute('data-pdxv3-last', isOpen ? '' : kind);
+      setOpen(leaf, !isOpen, kind === 'both' ? '' : kind);
     }
   }, false);
 
