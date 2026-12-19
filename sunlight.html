@@ -137,6 +137,24 @@
     .sh-graph .base { stroke: rgba(159,180,212,0.35); stroke-width: 1; }
     .sh-graph rect:hover { opacity: 0.85; }
 
+    /* What we're aiming toward: five founding principles. */
+    .sh-principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; counter-reset: shp; }
+    .sh-principles li {
+      position: relative; border: 1px solid rgba(245,215,122,0.28); background: rgba(10,15,30,0.6);
+      border-radius: 12px; padding: 0.85rem 0.95rem 0.9rem 3rem;
+    }
+    .sh-principles li::before {
+      counter-increment: shp; content: counter(shp);
+      position: absolute; left: 0.85rem; top: 0.85rem; width: 1.55rem; height: 1.55rem; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font: 700 0.9rem/1 'Barlow Condensed', system-ui, sans-serif; color: #0a0f1e; background: #f5d77a;
+    }
+    .sh-principles .ico { margin-right: 0.3rem; }
+    .sh-principles b { display: block; color: #fff7d6; font-size: 0.98rem; line-height: 1.3; margin-bottom: 0.25rem; }
+    .sh-principles b em { font-style: normal; color: #f5d77a; font-weight: 500; }
+    .sh-principles li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .sh-principles span:last-child { display: block; font-size: 0.86rem; color: #9fb4d4; line-height: 1.45; }
+
     /* Later: community programs. */
     .sh-later { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
     .sh-later li { border: 1px solid rgba(148,163,184,0.25); border-radius: 12px; padding: 0.8rem 0.85rem; background: rgba(10,15,30,0.5); }
@@ -159,7 +177,8 @@
 
     @media (max-width: 34rem) {
       .sh-symbols { grid-template-columns: repeat(2, 1fr); }
-      .sh-ba, .sh-later { grid-template-columns: 1fr; }
+      .sh-ba, .sh-later, .sh-principles { grid-template-columns: 1fr; }
+      .sh-principles li:last-child:nth-child(odd) { grid-column: auto; }
     }
   </style>
 </head>
@@ -249,6 +268,16 @@
       </svg>
     </figure>
     <p class="sh-small">When the request and the order sit side by side, anyone can see the gap — and ask what is behind it.</p>
+
+    <h2 class="sh-h2" id="sh-aim">What we&rsquo;re aiming toward</h2>
+    <p class="sh-note" data-sh-aim>Five founding principles guide every Sunlight ledger, toward a future that is fair, open and productive.</p>
+    <ol class="sh-principles" data-sh-principles>
+      <li data-sh-principle="transparency"><b><span class="ico" aria-hidden="true">☀️</span>Radical Transparency <em>&mdash; all out on the table</em></b><span>Open books, clear costs and plain-English numbers, so nothing hides behind the curtain.</span></li>
+      <li data-sh-principle="fair-pricing"><b><span class="ico" aria-hidden="true">🏷️</span>Cost-Anchored Fair Pricing</b><span>Prices stay tied to real costs, so no one pays more than they should for something they need.</span></li>
+      <li data-sh-principle="wealth-sharing"><b><span class="ico" aria-hidden="true">🤝</span>Broad Wealth-Sharing</b><span>The value is shared with everyone who helps make it run, instead of piling up only at the top.</span></li>
+      <li data-sh-principle="idea-rewards"><b><span class="ico" aria-hidden="true">💡</span>Impact-Scaled Idea Rewards</b><span>Anyone can share an idea that cuts waste or improves the work, and is rewarded by how much it helps.</span></li>
+      <li data-sh-principle="effort"><b><span class="ico" aria-hidden="true">🌱</span>Recognizing Effort Alongside Productivity</b><span>Even in the same job, rewards should see effort, showing up and helping the team, not just raw output. Output can lag while someone learns the ropes or works through a hard stretch, and noticing real effort is what keeps morale and growth alive.</span></li>
+    </ol>
 
     <h2 class="sh-h2" id="sh-later-h">The same idea, later</h2>
     <p class="sh-note">The same open ledger can later support community programs, where who takes part and what is paid back stay visible to everyone.</p>
