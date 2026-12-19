@@ -3823,6 +3823,56 @@
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-01", date:"2026-07-01", link:"https://x.com/RepThomasMassie/status/2072248317828833391", excerpt:"\"We just needed 12 more to vote No to stop this trojan-horse bill, because it takes 2/3 to pass under a suspension of the rules. Too many were afraid to vote against the “KIDS Act” title, or didn’t know what the bill will really do, or just want government to have total control.\"" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-01 (earlier version)", date:"2026-07-01", link:"https://x.com/RepThomasMassie/status/2072248194520502412", excerpt:"\"We just needed 11 more to vote No to stop this trojan-horse bill, because it takes 2/3 to pass under a suspension of the rules. Too many were afraid to vote against the “KIDS Act” title, or didn’t know what the bill will really do, or just want government to have total control.\"" },
         ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Vote by Mail", icon:"📬", pos:"oppose", issueKey:"mail_voting", issueStance:"oppose", claim:'campaign',
+        text:"Quoting a post that said Democrats were insisting on universal vote by mail in the COVID-19 relief talks, he posted: “Universal vote by mail would be the end of our republic as we know it.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2020-03-24.",
+        source:{label:"x.com — social media post, 2020-03-24", url:"https://x.com/RepThomasMassie/status/1242573156776378371"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2020-03-24", date:"2020-03-24", link:"https://x.com/RepThomasMassie/status/1242573156776378371", excerpt:"\"Universal vote by mail would be the end of our republic as we know it.\"" },
+        ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Electric-Vehicle Rules & Credits", icon:"🔌", pos:"oppose", issueKey:"ev_mandates", issueStance:"oppose", claim:'campaign',
+        text:"Replying to a constituent, he wrote: “Thank you for recognizing that federal mandates for electric cars and solar power will raise the price of energy and transportation for those who can least afford it.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2019-09-09.",
+        source:{label:"x.com — social media post, 2019-09-09", url:"https://x.com/RepThomasMassie/status/1170885590910427136"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2019-09-09", date:"2019-09-09", link:"https://x.com/RepThomasMassie/status/1170885590910427136", excerpt:"\"@tekstone Thank you for recognizing that federal mandates for electric cars and solar power will raise the price of energy and transportation for those who can least afford it.\"" },
+        ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Lower Prescription Drug Prices", icon:"💉", pos:"oppose", issueKey:"health_drug_prices", issueStance:"oppose", claim:'campaign',
+        text:"Responding to a video of Kamala Harris proposing mandatory set drug prices and threatening to “snatch” drug companies’ patents, he posted: “These policies are terrifying for two reasons: (1) if the govt sets drug prices, there will be massive suffering due to supply shortages of those drugs. (2) no one will invest billions of $ to develop life saving treatments, knowing a president could “snatch the patents.””",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2019-11-23.",
+        source:{label:"x.com — social media post, 2019-11-23", url:"https://x.com/RepThomasMassie/status/1198290647322632193"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2019-11-23", date:"2019-11-23", link:"https://x.com/RepThomasMassie/status/1198290647322632193", excerpt:"\"These policies are terrifying for two reasons: (1) if the govt sets drug prices, there will be massive suffering due to supply shortages of those drugs. (2) no one will invest billions of $ to develop life saving treatments, knowing a president could “snatch the patents.”\"" },
+        ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Tobacco & Vaping Rules", icon:"🚭", pos:"oppose", issueKey:"tobacco_nicotine", issueStance:"oppose", claim:'campaign',
+        text:"After Congress raised the federal tobacco and vaping purchase age to 21, he posted: “Hardly a peep today about the federal government banning sales of tobacco products to 18,19, and 20 year old adults yesterday. The cost to implement... $18,580,790 per year. Hey folks, no one said this nanny state was going to be cheap.” He later added: “Even if you think cigarettes/vape should be banned for certain adults, it’s a state issue.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2019-12-18.",
+        source:{label:"x.com — social media post, 2019-12-18", url:"https://x.com/RepThomasMassie/status/1207332279091179521"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2019-12-18", date:"2019-12-18", link:"https://x.com/RepThomasMassie/status/1207332279091179521", excerpt:"\"Hardly a peep today about the federal government banning sales of tobacco products to 18,19, and 20 year old adults yesterday. The cost to implement... $18,580,790 per year. Hey folks, no one said this nanny state was going to be cheap. Also, random unannounced inspections!\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2019-12-23", date:"2019-12-23", link:"https://x.com/RepThomasMassie/status/1209139114244751360", excerpt:"\"@Rowdy0044 1. The tobacco lobby asked for the ban. How does that affect your profit theory? 2. Even if you think cigarettes/vape should be banned for certain adults, it’s a state issue.\"" },
+        ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Countering China", icon:"🇨🇳", pos:"oppose", issueKey:"china_policy", issueStance:"oppose", claim:'campaign',
+        text:"Explaining his vote against sanctions on China, he posted: “I voted no tonight on the UIGHUR Act (sanctions against China) for the same reason I voted no in the Hong Kong bill two weeks ago: When our government meddles in the internal affairs of foreign countries, it invites those governments to meddle in our affairs.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2019-12-04.",
+        source:{label:"x.com — social media post, 2019-12-04", url:"https://x.com/RepThomasMassie/status/1202068942744936448"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2019-12-04", date:"2019-12-04", link:"https://x.com/RepThomasMassie/status/1202068942744936448", excerpt:"\"I voted no tonight on the UIGHUR Act (sanctions against China) for the same reason I voted no in the Hong Kong bill two weeks ago: When our government meddles in the internal affairs of foreign countries, it invites those governments to meddle in our affairs.\"" },
+        ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Permanent Daylight Saving Time", icon:"🕐", pos:"support", issueKey:"daylight_saving_time", issueStance:"support", claim:'campaign',
+        text:"He posted: “Tired of resetting clocks (including your biological clock) twice a year? Me too. Why would a civilized society do this to itself? I have cosponsored a bill that would allow States to stick with daylight saving time year round. Please, let’s pick one time and stick with it.” In 2022 he added: “End the time change!”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2020-03-07.",
+        source:{label:"x.com — social media post, 2020-03-07", url:"https://x.com/RepThomasMassie/status/1236308734340747267"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2020-03-07", date:"2020-03-07", link:"https://x.com/RepThomasMassie/status/1236308734340747267", excerpt:"\"Tired of resetting clocks (including your biological clock) twice a year? Me too. Why would a civilized society do this to itself? I have cosponsored a bill that would allow States to stick with daylight saving time year round. Please, let’s pick one time and stick with it.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2022-03-08", date:"2022-03-08", link:"https://x.com/RepThomasMassie/status/1501177183733227524", excerpt:"\"End the time change! “18 states have enacted legislation or passed resolutions to provide for year-round daylight saving time, if Congress were to allow such a change, and in some cases, if surrounding states enact the same legislation.”\"" },
+        ] },
     ],
     owens: [
       { topic:'Background-Check Bills', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Opposing the 2021 background-check bills, said "in this last week, I received over 1,000 emails from constituents in strong opposition to these anti-gun bills," describing the right to own a gun as "granted to me by God" and something that "cannot be taken away from me by D.C. bureaucrats."', source:{label:'Washington Examiner, March 11, 2021', url:'https://www.washingtonexaminer.com/news/burgess-owens-slams-gun-control-legislation-right-own-gun-granted-god'} },
