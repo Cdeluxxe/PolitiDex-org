@@ -1,0 +1,44 @@
+{
+  "state": "AK",
+  "stateName": "Alaska",
+  "legislature": "34th Alaska State Legislature (2025–2026)",
+  "auditedAt": "2026-12-19",
+  "officialSources": [
+    "https://www.akleg.gov/publicservice/basis/members?session=34&json=true",
+    "https://akleg.gov/house.php",
+    "https://akleg.gov/senate.php",
+    "https://www.akleg.gov/basis/Home/BillsandLaws?session=34"
+  ],
+  "seats": {
+    "total": 60,
+    "house": 40,
+    "senate": 20,
+    "vacant": 0
+  },
+  "rosterMatch": {
+    "onRoster": 60,
+    "houseMatched": 40,
+    "senateMatched": 20,
+    "shellsAdded": 0,
+    "membersWithCountingVotes": 60
+  },
+  "midSessionTransitions": [
+    "HD 40: Robyn Niayuq Burke changed surname to Robyn Niayuq Frier (same member; both 2025 'Burke' and 2026 'Frier' votes map to frier_ak).",
+    "HD 29 -> SD O: George Rauscher moved from House District 29 to Senate District O; both House and Senate votes map to rauscher_ak. Garret Nelson (garret_nelson_ak) succeeded him in HD 29.",
+    "HD 26 -> SD M: Cathy Tilton moved from House District 26 to Senate District M; both House and Senate votes map to tilton_ak. Steve St. Clair (st_clair_ak) succeeded her in HD 26.",
+    "House Nelson disambiguation: David Nelson (HD 18, nelson_ak) was sole 'Nelson' in 2025 and 'D.Nelson' in 2026; Garret Nelson (HD 29, garret_nelson_ak) is 'G.Nelson' in 2026."
+  ],
+  "departedIsolated": {
+    "Hughes": "Shelley Hughes (former Senate District M, resigned during 34th Legislature; succeeded by Cathy Tilton)",
+    "Shower": "Mike Shower (former Senate District O, resigned during 34th Legislature; succeeded by George Rauscher)"
+  },
+  "votesSummary": {
+    "mappedBills": 43,
+    "totalRolls": 84,
+    "countingRolls": 66,
+    "lopsidedRolls": 18,
+    "totalVoteCells": 2476,
+    "membersWithCountingVotes": 60,
+    "departedVotesIsolated": 24
+  }
+}
