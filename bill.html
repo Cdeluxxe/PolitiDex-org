@@ -670,6 +670,28 @@
       font-size: clamp(1.15rem, 4.8vw, 1.5rem); line-height: 1.35; color: #f7f0dc;
     }
     .pdx-bill-head .pdx-bill-glance { justify-content: center; }
+    /* ══ PDX MINI-LOGO BILL HEADER (Option D, Dec 18, 2026) ══
+       The PDX gold-pillar mini-logo sits centered above the docket line
+       ("119th Congress · U.S. House of Representatives · H.R. …"), and the
+       emblem + docket line are scaled together to 70% so the bill number stays
+       the dominant element. Drawn by the stylesheet so the edge's docket
+       markup (and its words) stay exactly as they are. */
+    .pdx-bill-head .pdx-bill-docket::before {
+      content: ""; display: block; width: 1.95rem; height: 1.95rem;
+      margin: 0 auto -0.2rem;
+      background: url('/assets/pdx-mark-header.png') center / contain no-repeat;
+    }
+    .pdx-bill-head .pdx-bill-docket { font-size: 0.546rem; }
+    @media (max-width: 30rem) {
+      .pdx-bill-head .pdx-bill-docket::before { width: 1.75rem; height: 1.75rem; }
+      /* Narrow phones (390px): keep the bill number on the same line as "H.R."
+         instead of orphaning it on a second line by itself. */
+      .pdx-bill-head .pdx-bill-docket { letter-spacing: 0.1em; }
+    }
+    @media (max-width: 23.5rem) {
+      .pdx-bill-head .pdx-bill-docket { font-size: 0.5rem; letter-spacing: 0.06em; }
+    }
+
     @media (max-width: 30rem) {
       .pdx-bill-head {
         padding-left: 0.35rem; padding-right: 0.35rem;

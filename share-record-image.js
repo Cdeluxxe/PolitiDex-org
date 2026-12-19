@@ -934,7 +934,8 @@
       }
       var frameTop = top;
       var yy = frameTop + 36;
-      // Seal + docket line
+      var PDX_MARK = 58, PDX_DOCKET_FS = 16.8, PDX_DOCKET_LS = 2.94;
+      // PDX mini-logo + docket line
       yy += 54;                       // seal
       var docket = (MH.docket || [rec.eyebrow, rec.ident].filter(Boolean).join(' · ')).toUpperCase();
       yy += 34;
@@ -990,9 +991,11 @@
       ops.push({ op: 'masthead', x: fx, y: frameTop, w: fw, h: frameBottom - frameTop, bw: 40 });
       // content
       var cy = frameTop + 36;
-      ops.push({ op: 'seal', x: cx0, y: cy + 26, r: 26 });
+      // Option D: the PDX gold-pillar mini-logo replaces the Capitol seal; the emblem and the
+      // docket line are scaled together to 70% so the bill number stays dominant.
+      ops.push({ op: 'pdxmark', x: cx0 - PDX_MARK / 2, y: cy, size: PDX_MARK });
       cy += 54;
-      text(docket, cx0, cy + 24, '600 24px ' + COND, '#f6d36b', 'center', 4.2);
+      text(docket, cx0, cy + 11, '600 ' + PDX_DOCKET_FS + 'px ' + COND, '#f6d36b', 'center', PDX_DOCKET_LS);
       cy += 34;
       ops.push({ op: 'rect', x: cx0 - innerW / 2, y: divY, w: innerW, h: 2, fill: 'rgba(214,178,94,0.55)' });
       ops.push({ op: 'rect', x: cx0 - innerW / 2, y: divY + 5, w: innerW, h: 1.5, fill: 'rgba(214,178,94,0.45)' });
@@ -2159,6 +2162,9 @@
           }
         }
         ctx.restore();
+      } else if (o.op === 'pdxmark') {
+        // PolitiDex gold-pillar mini-logo (assets/pdx-mark-header.png), full opacity, unclipped.
+        if (imgs.pdxmark) ctx.drawImage(imgs.pdxmark, o.x, o.y, o.size, o.size);
       } else if (o.op === 'seal') {
         // Official U.S. legislation seal: antique-gold engraved roundel with a Capitol dome motif.
         var sx = o.x, sy = o.y, sr = o.r, G1 = '#f1d68a', G2 = '#e8c878';
@@ -2296,11 +2302,11 @@
     canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext('2d');
     if (!ctx) return Promise.reject(new Error('no canvas'));
-    return Promise.all([fontsReady(), (rec.kind === 'bill' || rec.kind === 'topic') ? Promise.resolve(null) : loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png'), rec.kind === 'bill' ? loadMastheadFrame() : Promise.resolve(null)]).then(function (r) {
+    return Promise.all([fontsReady(), (rec.kind === 'bill' || rec.kind === 'topic') ? Promise.resolve(null) : loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png'), rec.kind === 'bill' ? loadMastheadFrame() : Promise.resolve(null), rec.kind === 'bill' ? loadImage('/assets/pdx-mark-header.png') : Promise.resolve(null)]).then(function (r) {
       var measure = function (t, f) { ctx.font = f; return ctx.measureText(t).width; };
       var p = plan(rec, measure);
       canvas.height = p.H;   // resets the context; every draw sets its own font
-      paint(canvas, p, { photo: r[1], logo: r[2], frame: r[3] });
+      paint(canvas, p, { photo: r[1], logo: r[2], frame: r[3], pdxmark: r[4] });
       return canvas;
     });
   }
