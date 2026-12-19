@@ -252,7 +252,14 @@ const thread = (h) => /data-eye-sunlight-thread="1"([\s\S]*?)(?=<div class="pdx-
 // ═════════════════════════════════════════════════════════════════════════════
 section("the stance generator and District Voice do not name the tag or the entry");
 for (const f of ["issue-map.js", "alignment-tool.js", "stance-studio.js", "voice-room.js", "issue-page.js", "issue.html", "voice.html"]) {
-  if (existsSync(join(ROOT, f))) ok(!/sunlight_governance|Sunlight Governance|sunlight-entries/.test(R(f)), `${f} names the Sunlight Governance tag`);
+  if (!existsSync(join(ROOT, f))) continue;
+  // voice.html may carry the one intentional navigation link to /sunlight at the
+  // foot of the Talk hub (Sunlight Governance links PR). The tag itself
+  // (sunlight_governance), the entries module and any other mention stay refused.
+  const src = f === "voice.html"
+    ? R(f).replace(/<a href="\/sunlight" data-pdx-sunlight-link[^>]*>Sunlight Governance<\/a>/g, "")
+    : R(f);
+  ok(!/sunlight_governance|Sunlight Governance|sunlight-entries/.test(src), `${f} names the Sunlight Governance tag`);
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
