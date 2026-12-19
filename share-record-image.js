@@ -3846,6 +3846,44 @@
     return { led: '#9fb4d4', val: '#cbd9ec', bar: '#9fb4d4', gap: '#526584' };
   }
 
+  // Issues-tree ORDER for the profile card's formal-record rows. The topic tree
+  // (stance-tree.js) files branches in CORE_NATIONAL_ISSUES order and leaves in each
+  // branch's own order; PDXStanceTree.placement(pid) publishes that place per issue.
+  // Without the tree on the page, the shared family order (PDXIssueColors.sortByFamily)
+  // stands in. Stable: ties and unplaced rows keep the order they arrived in.
+  function profileTreeSort(rows, pid) {
+    var list = (rows || []).slice();
+    if (list.length < 2) return list;
+    var rank = null;
+    try {
+      var T = window.PDXStanceTree;
+      if (pid && T && typeof T.placement === 'function') {
+        var map = T.placement(pid) || {};
+        rank = function (key) {
+          var p = map[key];
+          if (p && typeof p.at === 'number') return p.at;
+          var q = null;
+          try { q = typeof T.placeOf === 'function' ? T.placeOf(key) : null; } catch (e) { q = null; }
+          return q ? 100000 + (q.topicAt || 0) : 1e9;
+        };
+      }
+    } catch (e) { rank = null; }
+    if (!rank) {
+      try {
+        var C = window.PDXIssueColors;
+        if (C && typeof C.sortByFamily === 'function') {
+          var idx = {};
+          C.sortByFamily(list.map(function (r) { return r.key; })).forEach(function (k, i) { if (!(k in idx)) idx[k] = i; });
+          rank = function (key) { return key in idx ? idx[key] : 1e9; };
+        }
+      } catch (e) { rank = null; }
+    }
+    if (!rank) return list;
+    return list.map(function (r, i) { var k; try { k = rank(r.key); } catch (e) { k = 1e9; } return { r: r, i: i, k: k }; })
+      .sort(function (a, b) { return a.k !== b.k ? a.k - b.k : a.i - b.i; })
+      .map(function (o) { return o.r; });
+  }
+
   function fromProfile(data, pid) {
     data = data || {};
     var id = clean(data.pid || pid);
@@ -3873,15 +3911,17 @@
       var key = clean(r.key || r.issueKey);
       var lbl = clean(r.label || (key ? issueLabelOf(key) : ''));
       if (!lbl) return null;
+      // The row wears its issue's issues-tree colour (PDXIssueColors, the one table
+      // the topic tree, the formal-record brief and the issue pages all read).
       var fc = familyColor(key);
       var side = clean(r.side || r.pattern || 'Split');
       var kind = /oppos|against/i.test(side) ? 'opp' : (/support|for|advanc/i.test(side) ? 'sup' : 'spl');
       return {
         key: key,
         label: lbl,
-        color: r.color || fc.color,
-        ink: r.ink || fc.ink || fc.color,
-        rgb: rgbOf(r.color || fc.color),
+        color: fc.color,
+        ink: fc.ink || fc.color,
+        rgb: rgbOf(fc.color),
         hasStance: r.hasStance !== false,
         covText: clean(r.covText || (r.hasStance === false ? 'No stated stance · voting record only' : 'Stated stance on file')),
         side: side,
@@ -3891,8 +3931,8 @@
     }
 
     var formalIn = data.formal || {};
-    var tops = (formalIn.tops || []).map(normRow).filter(Boolean).slice(0, 3);
-    var splits = (formalIn.splits || []).map(normRow).filter(Boolean).slice(0, 3);
+    var tops = profileTreeSort((formalIn.tops || []).map(normRow).filter(Boolean), id).slice(0, 3);
+    var splits = profileTreeSort((formalIn.splits || []).map(normRow).filter(Boolean), id).slice(0, 3);
 
     return {
       kind: 'profile',
@@ -3987,8 +4027,8 @@
       };
     }
 
-    var tops = (sh && sh.tops ? sh.tops : []).map(mapShapeRow).filter(Boolean).slice(0, 3);
-    var splits = (sh && sh.splits ? sh.splits : []).map(mapShapeRow).filter(Boolean).slice(0, 3);
+    var tops = profileTreeSort((sh && sh.tops ? sh.tops : []).map(mapShapeRow).filter(Boolean).slice(0, 3), pid);
+    var splits = profileTreeSort((sh && sh.splits ? sh.splits : []).map(mapShapeRow).filter(Boolean).slice(0, 3), pid);
     var tailBits = [];
     if (sh && sh.splitN > splits.length) tailBits.push((sh.splitN - splits.length) + ' more split issue' + ((sh.splitN - splits.length) === 1 ? '' : 's') + ' in the topic tree');
     var tailN = sh ? (typeof sh.tailN === 'number' ? sh.tailN : (sh.thinN || 0)) : 0;

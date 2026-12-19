@@ -16,6 +16,8 @@
 //      "Updated <date>", "See something missing? Help add evidence → politidex.fyi")
 //      and politidex.fyi/p/<slug> + POLITIDEX · BOUND BY TRUTH footer.
 //   6. share-links.js exposes profileCardButtonHtml / openProfileCard.
+//   7. Formal-record issue rows follow the issues tree colours (PDXIssueColors) and
+//      order (PDXStanceTree.placement, else PDXIssueColors.sortByFamily).
 //
 //   node scripts/test-profile-share-card.mjs
 
@@ -150,6 +152,79 @@ ok(/Not enough on record yet/.test(R.plan(gov, measure).texts.join("\n")), "unte
 const sl = read("share-links.js");
 ok(/function profileCardButtonHtml/.test(sl) && /data-pdx-pcard/.test(sl) && /API\.profileCardButtonHtml = profileCardButtonHtml/.test(sl) && /API\.openProfileCard = openProfileCard/.test(sl),
   "share-links.js exposes profileCardButtonHtml, openProfileCard, and [data-pdx-pcard] tap handler");
+
+// 7. Issues follow the issues tree COLORS and ORDER (Colt, Dec 18, 2026)
+{
+  const win2 = {
+    location: win.location,
+    document: { readyState: "complete", getElementById: () => null, createElement: () => ({ style: {} }), querySelectorAll: () => [], addEventListener() {}, documentElement: { appendChild() {} }, head: { appendChild() {} } },
+    PROFILES: win.PROFILES,
+  };
+  win2.window = win2;
+  const ctx2 = vm.createContext(win2);
+  const el = () => ({ style: {}, setAttribute() {}, appendChild() {}, addEventListener() {}, classList: { add() {}, remove() {} }, querySelectorAll: () => [] });
+  win2.document.querySelector = () => null;
+  win2.document.createElement = el;
+  try { vm.runInContext(read("alignment-tool.js"), ctx2); } catch (e) { /* CORE_NATIONAL_ISSUES is assigned before any DOM init failure */ }
+  vm.runInContext(read("issue-colors.js"), ctx2);
+  vm.runInContext(read("share-record-image.js"), ctx2);
+  const C = win2.PDXIssueColors, R2 = win2.PDXShareRecordImage;
+  ok(Array.isArray(win2.CORE_NATIONAL_ISSUES) && win2.CORE_NATIONAL_ISSUES.length === 13 && C && typeof C.getIssueColor === "function",
+    "fixture: the real CORE_NATIONAL_ISSUES taxonomy and PDXIssueColors load");
+
+  // Same issues as the approved Massie card, fed OUT of tree order on purpose.
+  const shuffled = R2.normalize("profile", {
+    pid: "massie",
+    formal: {
+      issues: 65, acts: 84, characterised: 8,
+      tops: [
+        { key: "strong_defense", label: "Peace Through Strength", side: "Strongly opposes", detail: "5 formal acts on 4 measures" },
+        { key: "gov_transparency", label: "Transparency & Anti-Corruption", side: "Strongly supports", detail: "6 votes on 4 bills" }
+      ],
+      splits: [
+        { key: "tough_on_crime", label: "Tough on Crime", side: "Split", detail: "3 votes on 3 bills", color: "#ff00ff" },
+        { key: "proof_of_citizenship", label: "Proof of Citizenship to Register", side: "Split", detail: "3 formal acts on 2 measures" },
+        { key: "border_security", label: "Strong Border & Enforcement", side: "Split", detail: "3 votes on 2 bills" }
+      ]
+    }
+  }, "massie");
+  const labels = (rows) => rows.map((x) => x.label).join(" | ");
+  ok(labels(shuffled.formal.tops) === "Transparency & Anti-Corruption | Peace Through Strength",
+    "Strongest patterns follow issues-tree order: Checks & Balances (Transparency) before Foreign Policy (Peace Through Strength) — got " + labels(shuffled.formal.tops));
+  ok(labels(shuffled.formal.splits) === "Strong Border & Enforcement | Tough on Crime | Proof of Citizenship to Register",
+    "Ran both ways follow issues-tree order: Immigration & Border, Crime & Public Safety, Election Integrity — got " + labels(shuffled.formal.splits));
+
+  const expect = {
+    gov_transparency: "#64748B", strong_defense: "#0984E3", tough_on_crime: "#E74C3C",
+    border_security: "#2EC4B6", proof_of_citizenship: "#6C5CE7"
+  };
+  for (const row of shuffled.formal.tops.concat(shuffled.formal.splits)) {
+    const tok = C.getIssueColor(row.key);
+    ok(row.color.toUpperCase() === tok.color.toUpperCase() && row.color.toUpperCase() === expect[row.key],
+      row.label + " wears its issues-tree colour " + expect[row.key] + " (got " + row.color + ")");
+    ok(row.ink.toUpperCase() === tok.ink.toUpperCase(), row.label + " label uses the issues-tree ink " + tok.ink);
+  }
+  ok(!shuffled.formal.splits.some((x) => x.color.toLowerCase() === "#ff00ff"), "a caller-supplied colour never overrides the issues-tree colour");
+
+  const p2 = R2.plan(shuffled, measure);
+  const bars = p2.ops.filter((o) => o.op === "profile_grad_row").map((o) => String(o.bar).toUpperCase());
+  ok(bars.join(",") === ["#64748B", "#0984E3", "#2EC4B6", "#E74C3C", "#6C5CE7"].join(","),
+    "drawn row rails are the issues-tree colours in issues-tree order — got " + bars.join(","));
+  const drawn = p2.texts.filter((t) => /Transparency & Anti-Corruption|Peace Through Strength|Strong Border & Enforcement|Tough on Crime|Proof of Citizenship to Register/.test(t) && /›$/.test(t));
+  ok(drawn.join("|") === ["Transparency & Anti-Corruption ›", "Peace Through Strength ›", "Strong Border & Enforcement ›", "Tough on Crime ›", "Proof of Citizenship to Register ›"].join("|"),
+    "drawn issue labels appear in issues-tree order — got " + drawn.join("|"));
+
+  // With the topic tree on the page, its own placement (leaf order inside each branch) wins.
+  win2.PDXStanceTree = { placement: () => ({ proof_of_citizenship: { at: 40 }, tough_on_crime: { at: 30 }, border_security: { at: 10 } }), placeOf: () => null };
+  const placed = R2.normalize("profile", { pid: "massie", formal: { splits: [
+    { key: "tough_on_crime", label: "Tough on Crime", side: "Split" },
+    { key: "proof_of_citizenship", label: "Proof of Citizenship to Register", side: "Split" },
+    { key: "border_security", label: "Strong Border & Enforcement", side: "Split" }
+  ] } }, "massie");
+  ok(labels(placed.formal.splits) === "Strong Border & Enforcement | Tough on Crime | Proof of Citizenship to Register",
+    "PDXStanceTree.placement order is honoured — got " + labels(placed.formal.splits));
+  delete win2.PDXStanceTree;
+}
 
 if (failures.length) {
   console.error("FAILURES (" + failures.length + "):");
