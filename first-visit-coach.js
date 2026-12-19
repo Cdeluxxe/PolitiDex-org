@@ -282,8 +282,25 @@
       return true;
     } catch (e) { return false; }
   }
+  // AN ACTIVE SEARCH IS BUSY TOO. The welcome opens on a timer, and a reader
+  // who is typing in the homepage search (the field focused, or holding a
+  // query with its results open) had the welcome land on top of the results
+  // and pull focus out of the field. While that search session is active the
+  // welcome waits, however long it takes; it can show once the search is done.
+  function searchActive() {
+    try {
+      var i = document.getElementById(EYE_ID);
+      if (!i) return false;
+      if (document.activeElement === i) return true;
+      var box = document.getElementById('pdx-eye');
+      if (!box) return false;
+      if (box.classList.contains('is-focus')) return true;
+      return box.classList.contains('is-open') && String(i.value || '').trim() !== '';
+    } catch (e) { return false; }
+  }
   function busy() {
     try {
+      if (searchActive()) return 'the homepage search';
       var list = document.querySelectorAll(BUSY_SEL);
       for (var i = 0; i < list.length; i++) {
         if (shown(list[i])) return list[i].id ? '#' + list[i].id : (list[i].className || 'a dialog');
@@ -951,7 +968,7 @@
         return;
       }
       var blocker = busy();
-      if (blocker && waited < MAX_WAIT_MS) {
+      if (blocker && (waited < MAX_WAIT_MS || blocker === 'the homepage search')) {
         log('waiting: ' + blocker + ' is open; looking again in ' + (RETRY_MS / 1000) + 's.');
         schedule(RETRY_MS, waited + RETRY_MS, step);
         return;

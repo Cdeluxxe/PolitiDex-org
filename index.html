@@ -5085,6 +5085,42 @@ window.PDXLazy = (function () {
         .pdx-eye-ans-title{font-size:0.9rem;}
         .pdx-eye-ans-go{display:none;}
       }
+      /* ── MOBILE SEARCH WHILE TYPING: RESULTS STAY ABOVE THE KEYBOARD ──────
+         On a phone the lane switcher wrapped onto two rows and printed a
+         two-line explanation under it, so the first result started ~265px
+         below the search field. With the on-screen keyboard up (a visible
+         viewport ~400px tall) the first result sat at or below the keyboard.
+         While the eye is focused on a touch screen, the lane switcher and the
+         type chips become one slim, swipeable row each and the explanation is
+         folded away, so the first result sits directly under the field. The
+         search row lives in the fixed top nav, which mobileSearchPin() (in
+         all-seeing-eye.js) moves with the visual viewport when the phone pans
+         it, and the panel is capped to the visible height above the keyboard. */
+      @media (hover:none) and (pointer:coarse), (max-width:640px){
+        .pdx-eye-box.is-focus .pdx-eye-lane-say{display:none;}
+        .pdx-eye-box.is-focus .pdx-eye-lane,.pdx-eye-box.is-focus .pdx-eye-types{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:0.3rem;}
+        .pdx-eye-box.is-focus .pdx-eye-lane::-webkit-scrollbar,.pdx-eye-box.is-focus .pdx-eye-types::-webkit-scrollbar{display:none;}
+        .pdx-eye-box.is-focus .pdx-eye-lane-btn,.pdx-eye-box.is-focus .pdx-eye-type-btn{flex:0 0 auto;white-space:nowrap;}
+        .pdx-eye-box.is-focus .pdx-eye-panel{overscroll-behavior:contain;}
+        /* The earlier slim-row rules above DID apply, but one swipeable row of
+           lanes plus one of type chips still cost ~110px, and the brand row
+           above the field another ~72px, so result #1 started at y~313 and
+           result #2 sat under the keyboard. While the eye is focused or holds a
+           query on a phone, the brand row folds away so the field sits at the
+           top of the screen, and the lane switcher and type chips fold away so
+           the results start directly under the field. Each result's action
+           strip (always open on touch) stays on one swipeable row instead of
+           stacking into three, so the first two results are fully above a
+           ~420px keyboard-open viewport. Clearing the field brings it all back. */
+        #pdx-topnav:has(.pdx-eye-box.is-focus) > div:first-child,
+        #pdx-topnav:has(.pdx-eye-box.has-text.is-open) > div:first-child{display:none;}
+        .pdx-eye-box.is-focus .pdx-eye-lane,.pdx-eye-box.is-focus .pdx-eye-types,
+        .pdx-eye-box.has-text.is-open .pdx-eye-lane,.pdx-eye-box.has-text.is-open .pdx-eye-types{display:none;}
+        .pdx-eye-box.is-focus .pdx-eye-actions,.pdx-eye-box.has-text.is-open .pdx-eye-actions{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-left:0.6rem;}
+        .pdx-eye-box.is-focus .pdx-eye-actions::-webkit-scrollbar,.pdx-eye-box.has-text.is-open .pdx-eye-actions::-webkit-scrollbar{display:none;}
+        .pdx-eye-box.is-focus .pdx-eye-act,.pdx-eye-box.has-text.is-open .pdx-eye-act{flex:0 0 auto;padding:0.34rem 0.55rem;font-size:0.7rem;}
+        .pdx-eye-box.is-focus .pdx-eye-cat,.pdx-eye-box.has-text.is-open .pdx-eye-cat{padding-top:0.4rem;}
+      }
     </style>
     <div class="pdx-eye-row">
       <div class="pdx-eye-shell max-w-7xl mx-auto px-4">
