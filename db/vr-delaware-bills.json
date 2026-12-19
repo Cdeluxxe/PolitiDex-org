@@ -1,0 +1,789 @@
+{
+  "_meta": {
+    "jurisdiction": "DE",
+    "legislature": "153rd Delaware General Assembly (2025-2026)",
+    "source": "https://legis.delaware.gov/",
+    "curatedAt": "2026-12-18",
+    "rules": "NO WEIGHTS EVER. Each mapping row is one distinct policy idea and counts 1 on its canonical db/issue-keys.json topic. Contested floor roll calls only (losing side >= 10% of Yes + No)."
+  },
+  "bills": [
+    {
+      "bill": "HB 444",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Delaware John Lewis Voting Rights Act",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143415",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Delaware John Lewis Voting Rights Act creating state-level protections against voter suppression and vote dilution."
+        }
+      ]
+    },
+    {
+      "bill": "SS 1 for SB 3",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Constitutional Amendment: No-Excuse Absentee Voting (First Leg)",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142099",
+      "issues": [
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_supports",
+          "rationale": "Passes the first leg of a constitutional amendment removing excuse restrictions so any Delaware voter may cast an absentee ballot by mail."
+        },
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands voting access statewide by amending the Delaware Constitution to allow no-excuse absentee voting."
+        }
+      ]
+    },
+    {
+      "bill": "HB 180",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Constitutional Amendment: Felony Voting Rights Restoration (First Leg)",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142224",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Passes the first leg of a constitutional amendment limiting felony disenfranchisement to the period of imprisonment."
+        },
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restores voting rights upon release from prison rather than keeping individuals disenfranchised after incarceration."
+        }
+      ]
+    },
+    {
+      "bill": "HB 430",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Constitutional Amendment: Natural Persons Only Voting (First Leg)",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143349",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Passes the first leg of a constitutional amendment requiring that only natural persons may vote in Delaware elections and barring corporations or LLCs from voting."
+        }
+      ]
+    },
+    {
+      "bill": "HB 344",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Campaign Finance Disclosure and Enforcement Updates",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143047",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens campaign finance disclosure, loan documentation, and enforcement rules for political committees in Delaware."
+        }
+      ]
+    },
+    {
+      "bill": "SS 1 for SB 300",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "State Licensing Requirement for Firearm Dealers",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143254",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires firearm dealers to obtain a state firearm dealer license and comply with statutory security and compliance standards."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes new state-level licensing and regulatory requirements on firearm dealers beyond federal FFL licensing."
+        }
+      ]
+    },
+    {
+      "bill": "HB 418",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Ghost Gun Law Updates and Serialization Compliance",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143277",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates Delaware's ghost gun law to enforce serialization compliance for unserialized firearms through licensed dealers."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Reinforces state restrictions and serialization mandates on privately made or unserialized firearms."
+        }
+      ]
+    },
+    {
+      "bill": "HB 369",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Office of Gun Violence Prevention (DSHS)",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143111",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a state Office of Gun Violence Prevention within the Department of Safety and Homeland Security."
+        }
+      ]
+    },
+    {
+      "bill": "SB 82",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Lethal Violence Protective Orders: Extend Relief from 1 to 5 Years",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142033",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends the maximum duration of Delaware's red-flag lethal violence protective orders from 1 year to 5 years."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Lengthens court-ordered firearm relinquishment periods under lethal violence protective orders from 1 year to 5 years."
+        }
+      ]
+    },
+    {
+      "bill": "HB 182",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Prohibit Law-Enforcement Agreements for Federal Immigration Enforcement",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142367",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits Delaware state and local law-enforcement agencies from entering 287(g)-style agreements with federal immigration authorities."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars local law-enforcement agencies from participating in federal immigration enforcement agreements or data sharing for removals."
+        }
+      ]
+    },
+    {
+      "bill": "HS 2 for HB 94",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Restrict Law-Enforcement Cooperation with Federal Immigration Agencies at Sensitive Sites",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143081",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts state and local law enforcement from cooperating with federal civil immigration enforcement at schools, churches, and child-serving entities."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Limits state and local cooperation with federal civil immigration enforcement operations at protected locations."
+        }
+      ]
+    },
+    {
+      "bill": "HS 1 for HB 368",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Limits on Law-Enforcement and DOC Immigration Detention",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143280",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets statutory limits on state law enforcement and Department of Correction detention and holds for federal immigration purposes."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts state and correctional officers from detaining individuals solely for federal civil immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "HS 2 for HB 151",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Private Detention Facility Prohibitions",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143093",
+      "issues": [
+        {
+          "issueKey": "private_prisons",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits state and local governments in Delaware from contracting with or facilitating privately owned or operated detention facilities."
+        }
+      ]
+    },
+    {
+      "bill": "HS 1 for HB 150",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Prohibit Civil Arrests at Courthouses Without a Judicial Warrant",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142972",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars warrantless civil arrests—including civil immigration arrests—in Delaware courthouses and Department of Labor hearing offices."
+        },
+        {
+          "issueKey": "judicial_check",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires a judicial warrant or court order before any civil arrest may be carried out inside a courthouse."
+        }
+      ]
+    },
+    {
+      "bill": "HB 310",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Exclude Large Energy Use Facilities (Data Centers) from Tax Credits",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142891",
+      "issues": [
+        {
+          "issueKey": "datacenter_growth",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Excludes large energy use facilities such as hyperscale data centers from qualifying for state job-creation tax credits and license fee reductions."
+        }
+      ]
+    },
+    {
+      "bill": "HS 1 for HB 233",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Separate Utility Rate Class for Large Energy Use Facilities",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143381",
+      "issues": [
+        {
+          "issueKey": "datacenter_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires regulated utilities to create a separate rate class for large energy use facilities so data centers cover their own grid expansion costs."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects electric grid reliability and residential ratepayers from infrastructure costs driven by large energy-intensive facilities."
+        }
+      ]
+    },
+    {
+      "bill": "HB 348",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "DNREC Electric Vehicle Rebate Program Updates",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143054",
+      "issues": [
+        {
+          "issueKey": "ev_mandates",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates and continues Delaware's state electric vehicle rebate program administered by DNREC to support EV adoption."
+        },
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Maintains state incentives for zero-emission electric vehicles to reduce transportation emissions."
+        }
+      ]
+    },
+    {
+      "bill": "HB 164",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Electric Vehicles and Transportation Trust Fund Funding",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142312",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Addresses Transportation Trust Fund highway funding shortfalls caused by rising electric vehicle adoption through dedicated EV road funding."
+        }
+      ]
+    },
+    {
+      "bill": "HS 1 for HB 50",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Create Delaware Energy Fund for Low- and Moderate-Income Ratepayers",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142102",
+      "issues": [
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Delaware Energy Fund to provide utility bill assistance to households earning under 350% of the federal poverty level."
+        }
+      ]
+    },
+    {
+      "bill": "HS 2 for HB 116",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Public Service Commission Discounted Utility Rates for Low-Income Customers",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142439",
+      "issues": [
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes the Public Service Commission to approve a 20% discounted residential gas or electric utility rate for qualified low-income households."
+        }
+      ]
+    },
+    {
+      "bill": "HB 210",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Major Commercial Polluters Fine Structure and Community Penalties",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142436",
+      "issues": [
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases fines on major commercial polluters and directs more penalty funds to nearby impacted communities."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens state environmental enforcement penalties against major commercial facilities violating pollution standards."
+        }
+      ]
+    },
+    {
+      "bill": "SB 63",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Employer Misclassification of Independent Contractors (Veto Overridden)",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=141896",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens enforcement and penalties against employers who misclassify employees as independent contractors."
+        },
+        {
+          "issueKey": "gig_worker_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens worker classification enforcement to prevent companies from misclassifying workers as independent contractors."
+        }
+      ]
+    },
+    {
+      "bill": "SB 24",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Public School Employment Relations Act: Exclusive Representative Petitions",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142217",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates Delaware's Public School Employment Relations Act rules for petitioning and recognizing exclusive union bargaining representatives."
+        }
+      ]
+    },
+    {
+      "bill": "SB 26",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Unemployment Compensation Eligibility During Labor Disputes and Lockouts",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=141739",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands unemployment compensation eligibility for workers involved in labor disputes and employer lockouts."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides unemployment insurance wage replacement to eligible workers during qualifying labor disputes."
+        }
+      ]
+    },
+    {
+      "bill": "HS 2 for HB 105",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Pay Range Transparency Requirements for Job Postings",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142429",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires employers to disclose pay ranges in job postings so applicants have salary information to negotiate compensation."
+        }
+      ]
+    },
+    {
+      "bill": "HS 1 for HB 130",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Public Employee Labor Bargaining Unit Access Rights",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142188",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands information and workplace access rights for public-sector labor unions representing bargaining units."
+        }
+      ]
+    },
+    {
+      "bill": "SS 1 for SB 21",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Delaware General Corporation Law: Safe Harbor Procedures for Controllers and Directors",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=141930",
+      "issues": [
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Creates broader statutory safe-harbor protections for corporate directors, officers, and controlling stockholders in conflicted transactions, narrowing stockholder litigation."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Overhauls Delaware General Corporation Law safe harbors to retain corporate incorporations and Delaware's franchise business climate."
+        }
+      ]
+    },
+    {
+      "bill": "HB 225",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Fiscal Year 2026 State Budget Appropriations Act",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142565",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts Delaware's FY 2026 general fund operating budget funding public schools, health agencies, courts, and state services."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Authorizes annual state operating appropriations across Delaware government agencies for FY 2026."
+        }
+      ]
+    },
+    {
+      "bill": "HB 462",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "New Castle County School District Split Property Tax Rate After Reassessment",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143439",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adjusts split residential and commercial property tax rate authority for New Castle County school districts following countywide reassessment."
+        }
+      ]
+    },
+    {
+      "bill": "SB 322",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Cap School District Post-Reassessment Property Tax Revenue Increase from 10% to 2%",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143323",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals school districts' ability to raise property tax revenue by up to 10% after a reassessment, capping increases at 2% to protect homeowners."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits local school property tax hikes following countywide property reassessments."
+        }
+      ]
+    },
+    {
+      "bill": "SS 2 for SB 23",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Housing Supply, Zoning, and Comprehensive Plan Requirements",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143471",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reforms local zoning and comprehensive plan requirements to expand Delaware's housing supply and address affordable housing shortages."
+        }
+      ]
+    },
+    {
+      "bill": "SS 1 for SB 116",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Tenant Right of Redemption in Nonpayment Evictions",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142564",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows tenants facing eviction for nonpayment of rent to remain in their homes if they pay all amounts owed prior to eviction."
+        }
+      ]
+    },
+    {
+      "bill": "SS 2 for SB 115",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Expungement of Eviction Filings for Former Tenant Defendants",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142511",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a legal pathway for former defendants in eviction cases to shield eviction filings from public view so they can secure future housing."
+        }
+      ]
+    },
+    {
+      "bill": "HB 205",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Shield Delaware Medical Providers from Out-of-State Lawsuits and Investigations",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142421",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects Delaware medical providers delivering legally permitted reproductive and other care from out-of-state lawsuits and investigations."
+        },
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Shields Delaware providers from out-of-state civil or criminal actions targeting legally provided abortion and reproductive care."
+        }
+      ]
+    },
+    {
+      "bill": "SS 1 for SB 13",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Hospital Charity Care and Financial Assistance Requirements",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143519",
+      "issues": [
+        {
+          "issueKey": "medical_debt",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens hospital charity care and financial assistance requirements to protect low-income patients from medical debt."
+        },
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands mandatory hospital financial assistance standards to lower out-of-pocket bills for eligible Delaware patients."
+        }
+      ]
+    },
+    {
+      "bill": "SB 249",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Substance Use Harm Reduction Programs and Drug Paraphernalia Framework",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142912",
+      "issues": [
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a regulatory framework and legal immunities for substance use harm reduction programs and modifies drug paraphernalia definitions."
+        }
+      ]
+    },
+    {
+      "bill": "HB 119",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Public Library Materials: Establish Anti-Censorship Principles",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142127",
+      "issues": [
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statewide principles protecting public library collections against ideological removal and book-banning challenges."
+        },
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects public access to diverse library materials and prevents viewpoint-based censorship of library books."
+        }
+      ]
+    },
+    {
+      "bill": "HS 1 for HB 91",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Universal Free School Breakfasts for All Public School Students",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142140",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands the School Breakfast Program to provide free breakfasts to all students in participating Delaware public schools regardless of income."
+        },
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lowers household food costs by making school breakfast free for all families in participating schools."
+        }
+      ]
+    },
+    {
+      "bill": "HS 1 for HB 35",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Constitutional Amendment: Prohibit the Death Penalty (First Leg)",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142530",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Passes the first leg of a constitutional amendment prohibiting the imposition of the death penalty in Delaware."
+        }
+      ]
+    },
+    {
+      "bill": "SS 1 for SB 10",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Richard 'Mouse' Smith Compassionate Release Act",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142344",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands compassionate release and sentence modification review for incarcerated individuals with serious medical or age-related conditions."
+        }
+      ]
+    },
+    {
+      "bill": "SB 179",
+      "year": 2025,
+      "session": "153rd General Assembly",
+      "title": "Modernize Delaware Sentencing Accountability Commission (SENTAC)",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142445",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Recodifies and modernizes the Delaware Sentencing Accountability Commission overseeing state sentencing guidelines."
+        }
+      ]
+    },
+    {
+      "bill": "SS 2 for SB 100",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Constitutional Amendment: Fundamental Right to Marry (First Leg)",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142449",
+      "issues": [
+        {
+          "issueKey": "same_sex_marriage",
+          "supportMeaning": "yea_supports",
+          "rationale": "Passes the first leg of a constitutional amendment enshrining the fundamental right to marry regardless of gender or protected status."
+        },
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects marriage equality in the Delaware Constitution against denial or abridgment based on gender."
+        }
+      ]
+    },
+    {
+      "bill": "HB 380",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Delaware Personal Data Privacy Act Amendments",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143105",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates and aligns the Delaware Personal Data Privacy Act's consumer data protection thresholds and enforcement provisions."
+        }
+      ]
+    },
+    {
+      "bill": "HS 1 for HB 145",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Restrictions on Reverse-Keyword Search Court Orders",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=143080",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts government use of reverse-keyword search warrants that obtain bulk user search data without individualized probable cause."
+        }
+      ]
+    },
+    {
+      "bill": "SB 75",
+      "year": 2026,
+      "session": "153rd General Assembly",
+      "title": "Limit County Restrictions on Retail Marijuana Establishments (Veto Overridden)",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=141969",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Overrides the Governor's veto to limit county-level zoning bans and allow licensed retail marijuana establishments to operate."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "HB 140",
+      "why": "End-of-Life Options / Medical Aid in Dying (H 21-17, S 11-8): high-salience bill, refused because db/issue-keys.json has no canonical issue key for medical aid in dying."
+    },
+    {
+      "bill": "HB 458",
+      "why": "Water Backflow Preventers/Prohibitions (H 37-0, S 14-6): narrow plumbing/backflow technical rule with no canonical topic."
+    },
+    {
+      "bill": "HB 452",
+      "why": "DIAA Background Checks (H 41-0, S 13-3): narrow interscholastic athletics procedural check, unanimous in House."
+    },
+    {
+      "bill": "HB 195",
+      "why": "Change Bartender Age from 21 to 18 (H 31-5, S 14-5): narrow hospitality licensing age tweak with no canonical topic."
+    },
+    {
+      "bill": "HB 131",
+      "why": "Prohibit Retail Pet Stores Selling Dogs or Cats (H 33-4, S 15-6): animal-welfare retail rule with no canonical topic."
+    },
+    {
+      "bill": "HS 1 for HB 8",
+      "why": "Marriage Laws / First Cousins Outside DE (Defeated H 12-23): narrow family-law conflict-of-laws bill with no canonical topic."
+    },
+    {
+      "bill": "HB 500",
+      "why": "FY 2027 Bond and Capital Improvements Act (H 39-1 lopsided, S 17-3): House vote is >90% lopsided (97.5% Yes) and annual capital bond bill duplicates broad budget signal."
+    },
+    {
+      "bill": "SB 200",
+      "why": "FY 2026 Bond and Capital Improvements Act (H 38-0, S 21-0/14-2): unanimous in House and routine annual capital appropriations."
+    },
+    {
+      "bill": "449 unanimous/lopsided (>90%) 153rd GA bills",
+      "why": "Skipped all 449 floor-acted 153rd Delaware General Assembly bills whose Yes/No floor roll calls had <10% minority opposition (unanimous or >90% lopsided)."
+    }
+  ]
+}
