@@ -56,6 +56,26 @@
       return VR && typeof VR.billFocusCounts === 'function' ? VR.billFocusCounts(pid) : null;
     } catch (e) { return null; }
   }
+  // ── PROFILE DEFAULT LENS: Focused (1–2) ──────────────────────────────────
+  // The engine (PDXVotingRecord) keeps 'all' as its own default, so /compare,
+  // the homepage and every non-profile reader of memberRecords() stay
+  // unfiltered. Only the profile's compact Word vs Action header opts in to
+  // 'focused' as the landing lens, once per member, and only while the visitor
+  // has not tapped a pill themselves. A member with mapped votes but 0 Focused
+  // (1–2) votes lands on 'all' so no profile opens on an empty view.
+  var PROFILE_DEFAULT_LENS = 'focused';
+  var lensChosenByUser = false;
+  var defaultAppliedFor = null;
+  function applyProfileDefaultLens(pid) {
+    if (lensChosenByUser || !pid || defaultAppliedFor === pid) return;
+    var lc = lensCounts(pid);
+    if (!lc) return; // records not loaded yet; retried on the next mount
+    defaultAppliedFor = pid;
+    var want = (lc.focused > 0) ? PROFILE_DEFAULT_LENS : 'all';
+    if (activeLens() !== want) {
+      try { window.PDXVotingRecord.setBillFocusLens(want); } catch (e) {}
+    }
+  }
   function ensureValidLens(pid) {
     var lens = activeLens();
     if (lens === 'all') return 'all';
@@ -71,9 +91,9 @@
     var lc = lensCounts(pid);
     if (!lc || !lc.all) return '';
     var pills = [
-      { id: 'all',     label: 'All votes',     n: lc.all },
-      { id: 'focused', label: 'Focused (1–2)', n: lc.focused },
-      { id: 'bundled', label: 'Bundled (3+)',  n: lc.bundled }
+      { id: 'all',     label: 'All Votes',     sub: 'combined',    n: lc.all },
+      { id: 'focused', label: 'Focused',       sub: 'non-omnibus', n: lc.focused },
+      { id: 'bundled', label: 'Omnibus Bills', sub: '3+ topics',   n: lc.bundled }
     ];
     var btns = '';
     for (var i = 0; i < pills.length; i++) {
@@ -85,14 +105,15 @@
         ' data-pdxv3-lens="' + p.id + '" aria-pressed="' + (isAct ? 'true' : 'false') + '"' +
         (empty ? ' disabled aria-disabled="true" title="No ' + esc(p.label) + ' mapped for this member"' : '') + '>' +
         '<span class="lb">' + esc(p.label) + '</span>' +
+        (p.sub ? '<span class="sb">' + esc(p.sub) + '</span>' : '') +
         '<span class="ct">' + esc(sub) + '</span>' +
       '</button>';
     }
     var note = lens === 'focused'
-      ? '<b>Focused (1–2):</b> Narrow bills covering 1–2 topics only — no big multi-topic omnibus packages.'
+      ? '<b>Focused:</b> Non-omnibus bills — narrow 1–2 topic votes that show this politician&#39;s true position without bundled add-ons.'
       : lens === 'bundled'
-      ? '<b>Bundled (3+):</b> Big multi-topic packages covering 3+ topics in a single yes-or-no vote.'
-      : '<b>All votes:</b> Every mapped vote — single-topic bills and big multi-topic packages together.';
+      ? '<b>Omnibus Bills:</b> 3+ topic packages bundled into a single yes-or-no vote.'
+      : '<b>All Votes:</b> The combined average of every mapped vote — narrow bills and omnibus packages together.';
     var open = !!lensExplainOpen;
     return '<div class="pdxv3-lens-wrap">' +
       '<div class="pdxv3-lens-top">' +
@@ -105,8 +126,8 @@
       (open
         ? '<div class="pdxv3-lens-explain" id="pdxv3-lens-explain" role="note">' +
             '<p><b>Why three views?</b> Big bills in Congress often bundle many unrelated issues into one yes-or-no vote. ' +
-            'Flip between <b>All votes</b>, <b>Focused</b> (1–2 topic bills), and <b>Bundled</b> (3+ topic packages) ' +
-            'to see if a rep&#39;s score changes when omnibus bills are separated out. Every vote still counts equally.</p>' +
+            '<b>All Votes</b> is the combined average of every mapped vote. <b>Focused</b> shows only non-omnibus bills (narrow 1–2 topic votes), and <b>Omnibus Bills</b> shows only 3+ topic packages bundled into one yes-or-no vote. ' +
+            'Compare them to see if a rep&#39;s score changes when omnibus bills are separated out. Every vote still counts equally.</p>' +
           '</div>'
         : '') +
       '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> ' + note + '</p>' +
@@ -263,6 +284,7 @@
     if (!hero || !hero.parentNode) return;
     var pid = profilePid();
     if (!pid) return;
+    try { applyProfileDefaultLens(pid); } catch (e) {}
     var html = '';
     try { html = headerHtml(pid); } catch (e) { html = ''; }
     var box = hero.parentNode.querySelector(':scope > .pdxv3-hm');
@@ -558,6 +580,7 @@
     var lens = lb.getAttribute('data-pdxv3-lens');
     if (window.PDXVotingRecord && typeof window.PDXVotingRecord.setBillFocusLens === 'function') {
       ev.preventDefault();
+      lensChosenByUser = true;
       window.PDXVotingRecord.setBillFocusLens(lens);
     }
   }, false);
