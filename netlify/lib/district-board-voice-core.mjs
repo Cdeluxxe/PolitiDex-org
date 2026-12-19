@@ -326,6 +326,7 @@ export const COMPOSER_SEATS = {
   "ga-house-10": "ga-cd-10",
   "ga-house-11": "ga-cd-11",
   "ga-house-12": "ga-cd-12",
+  "ga-house-13": "ga-cd-13",
   "ga-house-14": "ga-cd-14",
   "ga-us-senate-jon_ossoff": "ga-us-senate-jon_ossoff",
   "ga-us-senate-warnock": "ga-us-senate-warnock",

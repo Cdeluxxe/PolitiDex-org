@@ -56,7 +56,10 @@ for (const M of DATA.measures) {
     assert.ok(typeof M.effect[i.issueKey] === "string" && M.effect[i.issueKey].length > 20, M.number + " " + i.issueKey + " effect text");
     n++;
   }
-  assert.equal(s.issues.length, M.issues.length, M.number + ": seed and batch data disagree");
+  // Follow-up migration 20270101001049 files prior_auth_reform on S.J.Res. 198 beside its medicare row.
+  const FOLLOW_UP = M.number === "S.J.Res. 198" ? ["prior_auth_reform"] : [];
+  for (const k of FOLLOW_UP) assert.ok(s.issues.some((x) => x.issueKey === k && x.supportMeaning === "yea_supports"), M.number + " " + k + " follow-up side missing from the seed");
+  assert.equal(s.issues.length, M.issues.length + FOLLOW_UP.length, M.number + ": seed and batch data disagree");
   if (!M.rolls.length) noRoll.push(M.number);
   for (const R of M.rolls) {
     const xml = fs.readFileSync("scripts/fixtures/" + R.chamber + "/" + R.file, "utf8");

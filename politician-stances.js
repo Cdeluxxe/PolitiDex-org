@@ -15694,6 +15694,129 @@
           { type:"official House press release (menendez.house.gov)", label:"menendez.house.gov — official press release, 2026-11-16", date:"2026-11-16", link:"https://menendez.house.gov/media/press-releases/menendez-mejia-lead-nj-democrats-to-block-russian-diesel-imports-warn-port-operators-of-legal-liability", excerpt:"Rep. Menendez and Rep. Mejia led the New Jersey delegation letters on Russian diesel imports; \"In the letter to New Jersey refineries and terminals, the lawmakers continued: \\\"We also know that any revenue from energy exports will bolster Russia's capacity to continue waging war against Ukraine and endanger U.S. security interests abroad. Importing Russian fuel betrays our ally ...\\\"\" \"The letters were cosigned by Representatives Frank Pallone (NJ-06), Bonnie Watson Coleman (NJ-12), Josh Gottheimer (NJ-05), LaMonica McIver (NJ-10), Herbert Conaway (NJ-03), Donald Norcross (NJ-01), and Nellie Pou (NJ-09).\"" }
         ] },
     ],
+
+    // ── Thin federal officials backfill (Dec 18, 2026), coverage audit gap 9.
+    // Each card quotes the official's own words on an official .senate.gov, gov.alaska.gov or justice.gov page
+    // (read 2026-12-18) and is marked claim:'campaign' (a stated position, not a vote). Nothing is inferred from party.
+    // No weights. Where the official already had a pipeline card on the same topic, the curated card keeps the
+    // pipeline quote and source as evidence (curated cards replace pipeline cards on the same issue key).
+    darline_graham: [ // Darline Graham — U.S. Senator (South Carolina); thin federal officials backfill (Dec 18, 2026)
+      { topic:"Data Centers, Power & Ratepayers", icon:"⚡", pos:"support", issueKey:"datacenter_power", issueStance:"support", claim:'campaign',
+        text:"Cosponsored the Ratepayer Protection Act (S. 5028) and said after Senate Democrats blocked it: \"Data centers should have to pay for any new energy infrastructure they need and that’s the standard set forth by the Ratepayer Protection Act.\" She added that \"local communities are actively involved in any decision whether to bring data centers to their community because they know what’s best.\"",
+        detail:"Stated position, not a vote — dgraham.senate.gov — official press release, 2026-10-01.",
+        source:{label:"dgraham.senate.gov — official press release, 2026-10-01", url:"https://www.dgraham.senate.gov/press-releases/senator-graham-democrats-failed-to-protect-south-carolinians-and-americans-from-rising-energy-costs-borne-by-data-centers"},
+        sources:[
+          { type:"official press release", label:"dgraham.senate.gov — official press release, 2026-10-01", date:"2026-10-01", link:"https://www.dgraham.senate.gov/press-releases/senator-graham-democrats-failed-to-protect-south-carolinians-and-americans-from-rising-energy-costs-borne-by-data-centers", excerpt:"\"Data centers should have to pay for any new energy infrastructure they need and that’s the standard set forth by the Ratepayer Protection Act.\"" },
+        ] },
+      { topic:"Disaster Recovery & Resilient Energy Infrastructure", icon:"🔥", pos:"support", issueKey:"disaster_resilience", issueStance:"support", claim:'campaign',
+        text:"Cosponsored the Disaster Zone Energy Affordability and Investment Act to help utility customers recover from Hurricane Helene damage: \"This legislation takes a practical approach to strengthening local energy infrastructure by helping energy producers invest in a more reliable and resilient electric grid.\"",
+        detail:"Stated position, not a vote — dgraham.senate.gov — official press release, 2026-09-29.",
+        source:{label:"dgraham.senate.gov — official press release, 2026-09-29", url:"https://www.dgraham.senate.gov/press-releases/senator-darline-graham-cosponsors-legislation-to-deliver-relief-to-south-carolinians-affected-by-hurricane-helene-other-natural-disasters"},
+        sources:[
+          { type:"official press release", label:"dgraham.senate.gov — official press release, 2026-09-29", date:"2026-09-29", link:"https://www.dgraham.senate.gov/press-releases/senator-darline-graham-cosponsors-legislation-to-deliver-relief-to-south-carolinians-affected-by-hurricane-helene-other-natural-disasters", excerpt:"\"This legislation takes a practical approach to strengthening local energy infrastructure by helping energy producers invest in a more reliable and resilient electric grid.\"" },
+        ] },
+      { topic:"Foreign Adversaries Buying American Farmland", icon:"🌾", pos:"oppose", issueKey:"foreign_farmland_ownership", issueStance:"oppose", claim:'campaign',
+        text:"Cosponsored the Promoting Agriculture Safeguards and Security (PASS) Act: \"I am proud to cosponsor the PASS Act to keep China, North Korea, Russia, and Iran from buying American agricultural land and businesses located near our military bases.\"",
+        detail:"Stated position, not a vote — dgraham.senate.gov — official press release, 2026-09-24.",
+        source:{label:"dgraham.senate.gov — official press release, 2026-09-24", url:"https://www.dgraham.senate.gov/press-releases/senator-darline-graham-cosponsors-legislation-to-ban-foreign-adversaries-from-buying-american-farmland-and-agricultural-businesses"},
+        sources:[
+          { type:"official press release", label:"dgraham.senate.gov — official press release, 2026-09-24", date:"2026-09-24", link:"https://www.dgraham.senate.gov/press-releases/senator-darline-graham-cosponsors-legislation-to-ban-foreign-adversaries-from-buying-american-farmland-and-agricultural-businesses", excerpt:"\"I am proud to cosponsor the PASS Act to keep China, North Korea, Russia, and Iran from buying American agricultural land and businesses located near our military bases.\"" },
+        ] },
+      { topic:"Sanctions on Russia", icon:"🇷🇺", pos:"support", issueKey:"russia_sanctions", issueStance:"support", claim:'campaign',
+        text:"Lead sponsor of the Lindsey O. Graham Sanctioning Russia and Iran Act of 2026. On its signing she said: \"I am confident that the sanctions and other measures contained in this legislation will do that and further increase the President’s negotiating leverage to secure a lasting peace.\"",
+        detail:"Stated position, not a vote — dgraham.senate.gov — official press release, 2026-09-21.",
+        source:{label:"dgraham.senate.gov — official press release, 2026-09-21", url:"https://www.dgraham.senate.gov/press-releases/senator-darline-graham-statement-on-president-trump-signing-the-lindsey-o-graham-sanctioning-russia-and-iran-act-of-2026-into-law"},
+        sources:[
+          { type:"official press release", label:"dgraham.senate.gov — official press release, 2026-09-21", date:"2026-09-21", link:"https://www.dgraham.senate.gov/press-releases/senator-darline-graham-statement-on-president-trump-signing-the-lindsey-o-graham-sanctioning-russia-and-iran-act-of-2026-into-law", excerpt:"\"I am confident that the sanctions and other measures contained in this legislation will do that and further increase the President’s negotiating leverage to secure a lasting peace.\"" },
+          { type:"official press release", label:"dgraham.senate.gov — Senate passage, 2026-08-07", date:"2026-08-07", link:"https://www.dgraham.senate.gov/press-releases/senator-darline-graham-applauds-senate-passage-of-the-lindsey-o-graham-sanctioning-russia-and-iran-act-of-2026", excerpt:"Senator Darline Graham applauds Senate passage of the Lindsey O. Graham Sanctioning Russia and Iran Act of 2026." },
+        ] },
+      { topic:"Logan’s Law & Violent Crime Reduction", icon:"🚔", pos:"support", issueKey:"tough_on_crime", issueStance:"support", claim:'campaign',
+        text:"At a Charleston roundtable on Logan’s Law and violent crime, she said as a cosponsor: \"As a co-sponsor of Logan’s Law, I have an 18-year-old daughter at home. She’s going away to college next year. I can assure you, I will put everything I have into this law and help with Russell [Fry], work on it to get it passed.\" She also pledged to \"help get some resources back to local law enforcement.\"",
+        detail:"Stated position, not a vote — dgraham.senate.gov — official release with roundtable video, 2026-10-09.",
+        source:{label:"dgraham.senate.gov — official release, 2026-10-09", url:"https://www.dgraham.senate.gov/press-releases/icymi-senator-darline-graham-holds-roundtable-on-logans-law-and-violent-crime-reduction-efforts-in-south-carolina"},
+        sources:[
+          { type:"official press release", label:"dgraham.senate.gov — official release, 2026-10-09", date:"2026-10-09", link:"https://www.dgraham.senate.gov/press-releases/icymi-senator-darline-graham-holds-roundtable-on-logans-law-and-violent-crime-reduction-efforts-in-south-carolina", excerpt:"\"As a co-sponsor of Logan’s Law, I have an 18-year-old daughter at home. She’s going away to college next year. I can assure you, I will put everything I have into this law and help with Russell [Fry], work on it to get it passed. This is my new passion.\"" },
+        ] },
+    ],
+    jonathan_tomkins: [ // Jonathan S. “JKT” Kreiss-Tomkins — Governor of Alaska; thin federal officials backfill (Dec 18, 2026)
+      { topic:"Invest in Public Schools", icon:"🍎", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
+        text:"His FY2028 baseline budget restores public education funding: \"On the campaign trail, I made a commitment to fully fund our public schools. Today, we’re delivering on that promise.\" His official platform calls to \"Fully fund our schools and reverse the decline of public education in Alaska.\"",
+        detail:"Stated position, not a vote — gov.alaska.gov — official budget release, 2026-12-15, and official platform page. Extra evidence on his existing pipeline card on this topic.",
+        source:{label:"gov.alaska.gov — FY2028 baseline budget release, 2026-12-15", url:"https://gov.alaska.gov/governor-kreiss-tomkins-releases-fy2028-baseline-budget-restoring-public-education-funding/"},
+        sources:[
+          { type:"official press release", label:"gov.alaska.gov — FY2028 baseline budget release, 2026-12-15", date:"2026-12-15", link:"https://gov.alaska.gov/governor-kreiss-tomkins-releases-fy2028-baseline-budget-restoring-public-education-funding/", excerpt:"\"On the campaign trail, I made a commitment to fully fund our public schools. Today, we’re delivering on that promise. This means a high-quality education for students, peace of mind for families, and much-needed stability for teachers.\"" },
+          { type:"official government platform page", label:"gov.alaska.gov — JKT's Platform for Alaska", date:"2026-11-29", link:"https://gov.alaska.gov/platform/", excerpt:"\"Fully fund our schools and reverse the decline of public education in Alaska.\"" },
+          { type:"official government page (existing pipeline card)", label:"gov.alaska.gov — official government page", date:"", link:"https://gov.alaska.gov/", excerpt:"\"In the House, he worked across party lines to support public schools, protect Alaska’s fisheries, and invest in roads and harbors.\"" },
+        ] },
+      { topic:"Build More Housing", icon:"🏗", pos:"support", issueKey:"housing_build", issueStance:"support", claim:'campaign',
+        text:"On his official platform: \"Bring down the cost of housing by cutting red tape so we can build affordable homes where Alaskans need them most.\" He also calls for unlocking state land near Alaska cities for housing and expedited permitting.",
+        detail:"Stated position, not a vote — gov.alaska.gov — official platform page, read 2026-12-18.",
+        source:{label:"gov.alaska.gov — JKT's Platform for Alaska", url:"https://gov.alaska.gov/platform/"},
+        sources:[
+          { type:"official government platform page", label:"gov.alaska.gov — JKT's Platform for Alaska", date:"2026-11-29", link:"https://gov.alaska.gov/platform/", excerpt:"\"Bring down the cost of housing by cutting red tape so we can build affordable homes where Alaskans need them most.\"" },
+        ] },
+      { topic:"Protect Medicaid Expansion", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
+        text:"Under \"Support Healthcare Access\" on his official platform, he lists: \"Protect Medicaid expansion.\"",
+        detail:"Stated position, not a vote — gov.alaska.gov — official platform page, read 2026-12-18.",
+        source:{label:"gov.alaska.gov — JKT's Platform for Alaska", url:"https://gov.alaska.gov/platform/"},
+        sources:[
+          { type:"official government platform page", label:"gov.alaska.gov — JKT's Platform for Alaska", date:"2026-11-29", link:"https://gov.alaska.gov/platform/", excerpt:"\"Protect Medicaid expansion.\"" },
+        ] },
+      { topic:"Data Centers Pay Their Own Power Costs", icon:"⚡", pos:"support", issueKey:"datacenter_power", issueStance:"support", claim:'campaign',
+        text:"On his official platform, under regulating data centers and AI: \"Make data centers pay the full cost of their electricity, without any direct or indirect subsidies from existing ratepayers. Prevent financial risk from being shifted to the public.\" He also backed a moratorium on new data centers until the legislature passes comprehensive regulation.",
+        detail:"Stated position, not a vote — gov.alaska.gov — official platform page, read 2026-12-18.",
+        source:{label:"gov.alaska.gov — JKT's Platform for Alaska", url:"https://gov.alaska.gov/platform/"},
+        sources:[
+          { type:"official government platform page", label:"gov.alaska.gov — JKT's Platform for Alaska", date:"2026-11-29", link:"https://gov.alaska.gov/platform/", excerpt:"\"Make data centers pay the full cost of their electricity, without any direct or indirect subsidies from existing ratepayers. Prevent financial risk from being shifted to the public.\"" },
+        ] },
+      { topic:"Rebuild the Alaska Marine Highway System", icon:"🚧", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
+        text:"His official platform says: \"Rebuild the ferry system. Support adequate funding. Build a new generation of mainline vessels, financed by GO bonds.\" His FY2028 baseline budget adds $7 million to increase Alaska Marine Highway System service.",
+        detail:"Stated position, not a vote — gov.alaska.gov — official platform page and FY2028 baseline budget release, 2026-12-15.",
+        source:{label:"gov.alaska.gov — JKT's Platform for Alaska", url:"https://gov.alaska.gov/platform/"},
+        sources:[
+          { type:"official government platform page", label:"gov.alaska.gov — JKT's Platform for Alaska", date:"2026-11-29", link:"https://gov.alaska.gov/platform/", excerpt:"\"Rebuild the ferry system. Support adequate funding. Build a new generation of mainline vessels, financed by GO bonds.\"" },
+          { type:"official press release", label:"gov.alaska.gov — FY2028 baseline budget release, 2026-12-15", date:"2026-12-15", link:"https://gov.alaska.gov/governor-kreiss-tomkins-releases-fy2028-baseline-budget-restoring-public-education-funding/", excerpt:"The baseline budget also includes an additional $7 million to increase service on the Alaska Marine Highway System (AMHS)." },
+        ] },
+      { topic:"Get Corporate Money Out of Politics", icon:"💸", pos:"support", issueKey:"campaign_finance", issueStance:"support", claim:'campaign',
+        text:"Under \"Better Government; NO Corruption\" on his official platform: \"Get corporate money out of politics: remove political spending power from the list of powers the State of Alaska grants its corporations.\" He also calls to \"Reinstitute campaign contribution limits for state elections.\"",
+        detail:"Stated position, not a vote — gov.alaska.gov — official platform page, read 2026-12-18.",
+        source:{label:"gov.alaska.gov — JKT's Platform for Alaska", url:"https://gov.alaska.gov/platform/"},
+        sources:[
+          { type:"official government platform page", label:"gov.alaska.gov — JKT's Platform for Alaska", date:"2026-11-29", link:"https://gov.alaska.gov/platform/", excerpt:"\"Get corporate money out of politics: remove political spending power from the list of powers the State of Alaska grants its corporations.\"" },
+        ] },
+    ],
+    todd_blanche: [ // Todd Blanche — U.S. Attorney General; thin federal officials backfill (Dec 18, 2026)
+      { topic:"Restore Federal Firearm Rights", icon:"🔫", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
+        text:"Finalized a federal rule creating a process for eligible people barred from owning firearms to apply to restore their rights: \"The Second Amendment is not a second-class right, and the federal government should not permanently deprive Americans of a constitutional right without regard to whether they pose a danger to public safety.\"",
+        detail:"Stated position, not a vote — justice.gov — official press release, 2026-08-17.",
+        source:{label:"justice.gov — official press release, 2026-08-17", url:"https://www.justice.gov/opa/pr/attorney-general-blanche-launches-new-process-restore-federal-firearm-rights"},
+        sources:[
+          { type:"official press release (Department of Justice)", label:"justice.gov — official press release, 2026-08-17", date:"2026-08-17", link:"https://www.justice.gov/opa/pr/attorney-general-blanche-launches-new-process-restore-federal-firearm-rights", excerpt:"\"The Second Amendment is not a second-class right, and the federal government should not permanently deprive Americans of a constitutional right without regard to whether they pose a danger to public safety.\"" },
+        ] },
+      { topic:"Federal Death Penalty", icon:"⚖️", pos:"support", issueKey:"death_penalty", issueStance:"support", claim:'campaign',
+        text:"Announcing actions to strengthen the federal death penalty, including readopting lethal injection and adding the firing squad: \"The prior administration failed in its duty to protect the American people by refusing to pursue and carry out the ultimate punishment against the most dangerous criminals, including terrorists, child murderers, and cop killers.\"",
+        detail:"Stated position, not a vote — justice.gov — official press release, 2026-04-24, issued while he was Acting Attorney General.",
+        source:{label:"justice.gov — official press release, 2026-04-24", url:"https://www.justice.gov/opa/pr/justice-department-takes-actions-strengthen-federal-death-penalty"},
+        sources:[
+          { type:"official press release (Department of Justice)", label:"justice.gov — official press release, 2026-04-24", date:"2026-04-24", link:"https://www.justice.gov/opa/pr/justice-department-takes-actions-strengthen-federal-death-penalty", excerpt:"\"The prior administration failed in its duty to protect the American people by refusing to pursue and carry out the ultimate punishment against the most dangerous criminals, including terrorists, child murderers, and cop killers.\"" },
+        ] },
+      { topic:"End Sanctuary Policies", icon:"🚫", pos:"support", issueKey:"sanctuary_cities", issueStance:"support", claim:'campaign',
+        text:"On a Justice Department lawsuit against Washtenaw County, Michigan: \"Counties may not deliberately interfere with our efforts to remove illegal aliens and arrest criminals — Washtenaw’s sanctuary policies will not stand.\" The release says he \"has vowed to continue bringing litigation to end sanctuary policies nationwide.\"",
+        detail:"Stated position, not a vote — justice.gov — official press release, 2026-04-10, issued while he was Acting Attorney General.",
+        source:{label:"justice.gov — official press release, 2026-04-10", url:"https://www.justice.gov/opa/pr/justice-department-files-lawsuit-against-washtenaw-county-michigan-interfering-federal-0"},
+        sources:[
+          { type:"official press release (Department of Justice)", label:"justice.gov — official press release, 2026-04-10", date:"2026-04-10", link:"https://www.justice.gov/opa/pr/justice-department-files-lawsuit-against-washtenaw-county-michigan-interfering-federal-0", excerpt:"\"Counties may not deliberately interfere with our efforts to remove illegal aliens and arrest criminals — Washtenaw’s sanctuary policies will not stand.\"" },
+        ] },
+      { topic:"Fighting Violent Crime & Funding Local Police Hiring", icon:"🚔", pos:"support", issueKey:"tough_on_crime", issueStance:"support", claim:'campaign',
+        text:"Announcing $150 million in COPS Hiring Program grants: \"Under the leadership of President Trump, violent crime has cratered to record lows\" and \"These funds will put more officers on the beat and keep the American people safe.\" On a gang indictment he said the case \"is part of our nationwide effort to stop violent crime and keep the American people safe.\"",
+        detail:"Stated position, not a vote — justice.gov — official press releases, 2026-11-23 and 2026-12-03.",
+        source:{label:"justice.gov — official press release, 2026-11-23", url:"https://www.justice.gov/opa/pr/department-justice-announces-nearly-150-million-hire-over-1000-law-enforcement-officers-and"},
+        sources:[
+          { type:"official press release (Department of Justice)", label:"justice.gov — official press release, 2026-11-23", date:"2026-11-23", link:"https://www.justice.gov/opa/pr/department-justice-announces-nearly-150-million-hire-over-1000-law-enforcement-officers-and", excerpt:"\"These funds will put more officers on the beat and keep the American people safe.\"" },
+          { type:"official press release (Department of Justice)", label:"justice.gov — official press release, 2026-12-03", date:"2026-12-03", link:"https://www.justice.gov/opa/pr/13-indianapolis-defendants-tied-father-killers-gang-charged-rico-conspiracy-drug-trafficking", excerpt:"\"This indictment against alleged members and associates of Los Mata Fathers is part of our nationwide effort to stop violent crime and keep the American people safe.\"" },
+        ] },
+    ],
+
     // ── Zero-stance backfill, Batch 11 (Dec 18, 2026): sitting House members with no stance cards.
     // Each card quotes the member's own official .house.gov press release or official .house.gov
     // issues/priorities page, read on 2026-12-18, and is marked claim:'campaign' (a stated position,
@@ -16617,6 +16740,27 @@
         sources:[
           { type:"social media post (own X account, @RepFletcher)", label:"x.com — social media post, 2026-02-24", date:"2026-02-24", link:"https://x.com/RepFletcher/status/2026367036784255453", excerpt:"\"Four years ago, Russia launched its unprovoked, unjustified, and unconscionable invasion of Ukraine. Today, Ukraine still stands. We must continue to support them as they fight for their sovereignty and for our shared democratic values.\"" }
         ] },
+      { topic:"Support for Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"In a press release on aid to Ukraine (single primary source), she said: \"For years, the Ukrainian people have demonstrated remarkable courage and perseverance in their fight for democracy and the preservation of their sovereignty,\"",
+        detail:"Official House press release, not a vote — fletcher.house.gov (single source), read 2026-12-18.",
+        source:{label:"fletcher.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fletcher.house.gov/news/documentsingle.aspx?DocumentID=7378"},
+        sources:[
+          { type:"official House press release", label:"fletcher.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fletcher.house.gov/news/documentsingle.aspx?DocumentID=7378", excerpt:"\"For years, the Ukrainian people have demonstrated remarkable courage and perseverance in their fight for democracy and the preservation of their sovereignty,\"" },
+        ] },
+      { topic:"Flood Protection & Community Resilience", icon:"🌊", pos:"support", issueKey:"disaster_resilience", issueStance:"support", claim:'campaign',
+        text:"In a press release on the Buffalo Bayou and Tributaries Resiliency Study (single primary source), she said: \"Since my first term in Congress, meeting the need to protect our community from flooding has been central to my work, and completing the Buffalo Bayou and Tributaries Resiliency Study is essential to that effort,\"",
+        detail:"Official House press release, not a vote — fletcher.house.gov (single source), read 2026-12-18.",
+        source:{label:"fletcher.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fletcher.house.gov/news/documentsingle.aspx?DocumentID=7425"},
+        sources:[
+          { type:"official House press release", label:"fletcher.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fletcher.house.gov/news/documentsingle.aspx?DocumentID=7425", excerpt:"\"Since my first term in Congress, meeting the need to protect our community from flooding has been central to my work, and completing the Buffalo Bayou and Tributaries Resiliency Study is essential to that effort,\"" },
+        ] },
+      { topic:"Permitting Reform for Energy Projects", icon:"🏗️", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
+        text:"In a press release on permitting reform (single primary source), she said: \"Since I came to Congress, not a week has gone by that I have not heard about the importance of permitting reform for energy projects.\"",
+        detail:"Official House press release, not a vote — fletcher.house.gov (single source), read 2026-12-18.",
+        source:{label:"fletcher.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fletcher.house.gov/news/documentsingle.aspx?DocumentID=7520"},
+        sources:[
+          { type:"official House press release", label:"fletcher.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fletcher.house.gov/news/documentsingle.aspx?DocumentID=7520", excerpt:"\"Since I came to Congress, not a week has gone by that I have not heard about the importance of permitting reform for energy projects.\"" },
+        ] },
     ],
     kim_schrier: [ // Kim Schrier — U.S. Representative (WA-08); Ukraine X stance cards (Dec 18, 2026)
       // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
@@ -16637,6 +16781,27 @@
         sources:[
           { type:"social media post (own X account, @RepKeithSelf)", label:"x.com — social media post, 2025-11-26", date:"2025-11-26", link:"https://x.com/RepKeithSelf/status/1993718169282744442", excerpt:"\"As Ukraine was finalizing terms of a negotiated peace deal, brokered by Americans and Europeans, Russia was launching another deadly missile and drone attack against innocent Ukrainian civilians and critical infrastructure. Russia has no reason to accept any ceasefire terms that are contrary to its own self-serving objectives. A blockade of Russian energy to countries like India and China should be enforced immediately in order to apply maximum pressure and strengthen the Trump administration's negotiating position on an agreement that will stop the bloodshed.\"" }
         ] },
+      { topic:"Border Security & Immigration Enforcement", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
+        text:"On his Border Security & Immigration issues page (single primary source), he writes: \"Enforcing existing laws, providing more resources to immigration agents, and expanding physical barriers are essential actions we must take to end the border crisis.\"",
+        detail:"Official House issues page, not a vote — keithself.house.gov (single source), read 2026-12-18.",
+        source:{label:"keithself.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://keithself.house.gov/issues/border-security-immigration"},
+        sources:[
+          { type:"official House issues page", label:"keithself.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://keithself.house.gov/issues/border-security-immigration", excerpt:"\"Enforcing existing laws, providing more resources to immigration agents, and expanding physical barriers are essential actions we must take to end the border crisis.\"" },
+        ] },
+      { topic:"Cutting Federal Spending & the National Debt", icon:"📉", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
+        text:"On his National Debt issues page (single primary source), he writes: \"I am committed to promoting pro-growth tax policies, cutting federal spending, and removing burdensome regulations.\"",
+        detail:"Official House issues page, not a vote — keithself.house.gov (single source), read 2026-12-18.",
+        source:{label:"keithself.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://keithself.house.gov/issues/national-debt"},
+        sources:[
+          { type:"official House issues page", label:"keithself.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://keithself.house.gov/issues/national-debt", excerpt:"\"I am committed to promoting pro-growth tax policies, cutting federal spending, and removing burdensome regulations.\"" },
+        ] },
+      { topic:"Protecting Second Amendment Rights", icon:"🎯", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
+        text:"On his Second Amendment issues page (single primary source), he writes: \"I will remain steadfast against any effort to restrict our Second Amendment rights.\"",
+        detail:"Official House issues page, not a vote — keithself.house.gov (single source), read 2026-12-18.",
+        source:{label:"keithself.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://keithself.house.gov/issues/second-amendment"},
+        sources:[
+          { type:"official House issues page", label:"keithself.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://keithself.house.gov/issues/second-amendment", excerpt:"\"I will remain steadfast against any effort to restrict our Second Amendment rights.\"" },
+        ] },
     ],
     pat_fallon: [ // Pat Fallon — U.S. Representative (TX-04); Ukraine X stance cards (Dec 18, 2026)
       // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
@@ -16646,6 +16811,27 @@
         source:{label:"x.com — social media post, 2025-10-02", url:"https://x.com/RepPatFallon/status/1973787487538651574"},
         sources:[
           { type:"social media post (own X account, @RepPatFallon)", label:"x.com — social media post, 2025-10-02", date:"2025-10-02", link:"https://x.com/RepPatFallon/status/1973787487538651574", excerpt:"\"Russia remains the number one obstacle to lasting peace and an end to the war in Ukraine. NATO must continue to show a united front against continued Russian aggression.\"" }
+        ] },
+      { topic:"Domestic Critical Mineral Production", icon:"⛏️", pos:"support", issueKey:"lands_energy", issueStance:"support", claim:'campaign',
+        text:"In a press release on the MERICA Act (single primary source), he said: \"I am proud to introduce a common-sense solution to unleash America's mineral wealth.\"",
+        detail:"Official House press release, not a vote — fallon.house.gov (single source), read 2026-12-18.",
+        source:{label:"fallon.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fallon.house.gov/news/documentsingle.aspx?DocumentID=1600"},
+        sources:[
+          { type:"official House press release", label:"fallon.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fallon.house.gov/news/documentsingle.aspx?DocumentID=1600", excerpt:"\"I am proud to introduce a common-sense solution to unleash America's mineral wealth.\"" },
+        ] },
+      { topic:"Modernizing the Military & Restoring Deterrence", icon:"🛡️", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
+        text:"In a press release on the FY26 NDAA (single primary source), he said: \"This legislation is critical to modernizing our military, spurring innovation and restoring deterrence towards our adversaries abroad.\"",
+        detail:"Official House press release, not a vote — fallon.house.gov (single source), read 2026-12-18.",
+        source:{label:"fallon.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fallon.house.gov/news/documentsingle.aspx?DocumentID=1626"},
+        sources:[
+          { type:"official House press release", label:"fallon.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fallon.house.gov/news/documentsingle.aspx?DocumentID=1626", excerpt:"\"This legislation is critical to modernizing our military, spurring innovation and restoring deterrence towards our adversaries abroad.\"" },
+        ] },
+      { topic:"Affordable Fertilizer for Farmers", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
+        text:"In a press release on fertilizer duties (single primary source), he said: \"Our corn, soybean, and wheat growers depend on affordable fertilizer to grow healthy, high-yielding crops, but these duties have cost American farmers billions since being implemented in 2021.\"",
+        detail:"Official House press release, not a vote — fallon.house.gov (single source), read 2026-12-18.",
+        source:{label:"fallon.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fallon.house.gov/news/documentsingle.aspx?DocumentID=1650"},
+        sources:[
+          { type:"official House press release", label:"fallon.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fallon.house.gov/news/documentsingle.aspx?DocumentID=1650", excerpt:"\"Our corn, soybean, and wheat growers depend on affordable fertilizer to grow healthy, high-yielding crops, but these duties have cost American farmers billions since being implemented in 2021.\"" },
         ] },
     ],
     betty_mccollum: [ // Betty McCollum — U.S. Representative (MN-04); Ukraine X stance cards (Dec 18, 2026)
@@ -16710,7 +16896,350 @@
           { type:"social media post (own X account, @Lancegooden)", label:"x.com — social media post, 2026-05-06", date:"2026-05-06", link:"https://x.com/Lancegooden/status/2052087874288226587", excerpt:"\"The party that sent nearly $200 billion to Ukraine with nothing to show for it is now worried about the cost of preventing the Iranian regime from obtaining a nuclear weapon. Make it make sense.\"" },
           { type:"official roll call (Clerk of the House)", label:"clerk.house.gov — House Roll Call 207, H.R. 2913 Ukraine Support Act, On Passage, 2026-06-04", date:"2026-06-04", link:"https://clerk.house.gov/evs/2026/roll207.xml", excerpt:"H R 2913 · On Passage · Ukraine Support Act · Gooden (R-TX): Nay · Passed 226–195" }
         ] },
-    ]
+      { topic:"Modernizing Infrastructure", icon:"🌉", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
+        text:"On his Infrastructure issues page (single primary source), he writes: \"Modernizing our nation’s infrastructure is necessary to ensure future prosperity for all Americans.\"",
+        detail:"Official House issues page, not a vote — gooden.house.gov (single source), read 2026-12-18.",
+        source:{label:"gooden.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://gooden.house.gov/issues/infrastructure"},
+        sources:[
+          { type:"official House issues page", label:"gooden.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://gooden.house.gov/issues/infrastructure", excerpt:"\"Modernizing our nation’s infrastructure is necessary to ensure future prosperity for all Americans.\"" },
+        ] },
+      { topic:"American Energy Production", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
+        text:"On his Energy & Natural Resources issues page (single primary source), he writes: \"Texas resources are essential to achieving American energy dominance and having an all-the-above approach to powering our country creates jobs, lowers costs to consumers, strengthens our national security, and ensures our energy needs are met for generations to come.\"",
+        detail:"Official House issues page, not a vote — gooden.house.gov (single source), read 2026-12-18.",
+        source:{label:"gooden.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://gooden.house.gov/issues/energy-natural-resources"},
+        sources:[
+          { type:"official House issues page", label:"gooden.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://gooden.house.gov/issues/energy-natural-resources", excerpt:"\"Texas resources are essential to achieving American energy dominance and having an all-the-above approach to powering our country creates jobs, lowers costs to consumers, strengthens our national security, and ensures our energy needs are met for generations to come.\"" },
+        ] },
+      { topic:"Cutting Government Waste, Fraud & Abuse", icon:"🔎", pos:"support", issueKey:"gov_waste", issueStance:"support", claim:'campaign',
+        text:"On his Government Oversight issues page (single primary source), he writes: \"For too long, unelected bureaucrats’ runaway spending has led to widespread waste, fraud and abuse.\"",
+        detail:"Official House issues page, not a vote — gooden.house.gov (single source), read 2026-12-18.",
+        source:{label:"gooden.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://gooden.house.gov/issues/government-oversight"},
+        sources:[
+          { type:"official House issues page", label:"gooden.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://gooden.house.gov/issues/government-oversight", excerpt:"\"For too long, unelected bureaucrats’ runaway spending has led to widespread waste, fraud and abuse.\"" },
+        ] },
+    ],
+    scott_desjarlais: [ // Scott DesJarlais; zero-stance backfill Batch 13 (Dec 18, 2026), official House issues pages
+      { topic:"Building a Border Wall & Enforcing Immigration Law", icon:"🧱", pos:"support", issueKey:"border_wall", issueStance:"support", claim:'campaign',
+        text:"On his Border & Immigration Enforcement issues page (single primary source), he writes: \"I support building a physical wall along the Mexican border, increasing agents and technology, and quickly arresting and deporting criminal aliens.\"",
+        detail:"Official House issues page, not a vote — desjarlais.house.gov (single source), read 2026-12-18.",
+        source:{label:"desjarlais.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://desjarlais.house.gov/border-immigration-enforcement"},
+        sources:[
+          { type:"official House issues page", label:"desjarlais.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://desjarlais.house.gov/border-immigration-enforcement", excerpt:"\"I support building a physical wall along the Mexican border, increasing agents and technology, and quickly arresting and deporting criminal aliens.\"" },
+        ] },
+      { topic:"Domestic Energy Production", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
+        text:"On his Energy & Infrastructure issues page (single primary source), he writes: \"To wean our country off foreign oil, and lower fuel prices for everything from groceries to heavy machinery, I support safe domestic production.\"",
+        detail:"Official House issues page, not a vote — desjarlais.house.gov (single source), read 2026-12-18.",
+        source:{label:"desjarlais.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://desjarlais.house.gov/energy-infrastructure"},
+        sources:[
+          { type:"official House issues page", label:"desjarlais.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://desjarlais.house.gov/energy-infrastructure", excerpt:"\"To wean our country off foreign oil, and lower fuel prices for everything from groceries to heavy machinery, I support safe domestic production.\"" },
+        ] },
+      { topic:"Improving Care & Accountability for Veterans", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"On his Veterans issues page (single primary source), he writes: \"I voted to hire more doctors and nurses, speed appeals, and improve accountability for negligent employees.\"",
+        detail:"Official House issues page, not a vote — desjarlais.house.gov (single source), read 2026-12-18.",
+        source:{label:"desjarlais.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://desjarlais.house.gov/veterans-issues"},
+        sources:[
+          { type:"official House issues page", label:"desjarlais.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://desjarlais.house.gov/veterans-issues", excerpt:"\"I voted to hire more doctors and nurses, speed appeals, and improve accountability for negligent employees.\"" },
+        ] },
+    ],
+    andrew_ogles: [ // Andrew Ogles; zero-stance backfill Batch 13 (Dec 18, 2026), official House press releases
+      { topic:"Veterans' Access to Specialty Care", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"In a press release on the MILCON-VA appropriations bill (single primary source), he said: \"The men and women who have served our country deserve to have excellent care.\"",
+        detail:"Official House press release, not a vote — ogles.house.gov (single source), read 2026-12-18.",
+        source:{label:"ogles.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ogles.house.gov/media/press-releases/rep-ogles-passes-several-amendments-2026-milcon-va-bill"},
+        sources:[
+          { type:"official House press release", label:"ogles.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ogles.house.gov/media/press-releases/rep-ogles-passes-several-amendments-2026-milcon-va-bill", excerpt:"\"The men and women who have served our country deserve to have excellent care.\"" },
+        ] },
+      { topic:"Deporting Those Who Break the Law", icon:"🛂", pos:"support", issueKey:"deportations", issueStance:"support", claim:'campaign',
+        text:"In a press release on the Remigration Act (single primary source), he said: \"If you abuse our generosity, break our laws, or threaten our people, you should be sent home.\"",
+        detail:"Official House press release, not a vote — ogles.house.gov (single source), read 2026-12-18.",
+        source:{label:"ogles.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ogles.house.gov/media/press-releases/rep-andy-ogles-introduces-remigration-act"},
+        sources:[
+          { type:"official House press release", label:"ogles.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ogles.house.gov/media/press-releases/rep-andy-ogles-introduces-remigration-act", excerpt:"\"If you abuse our generosity, break our laws, or threaten our people, you should be sent home.\"" },
+        ] },
+      { topic:"Expanding VA Health Care Facilities", icon:"🏥", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"In a press release on a new VA clinic (single primary source), he said: \"This clinic will provide enhanced access to healthcare and benefits for the brave men and women who selflessly served our nation,\"",
+        detail:"Official House press release, not a vote — ogles.house.gov (single source), read 2026-12-18.",
+        source:{label:"ogles.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ogles.house.gov/media/press-releases/rep-ogles-secures-74-million-veterans"},
+        sources:[
+          { type:"official House press release", label:"ogles.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ogles.house.gov/media/press-releases/rep-ogles-secures-74-million-veterans", excerpt:"\"This clinic will provide enhanced access to healthcare and benefits for the brave men and women who selflessly served our nation,\"" },
+        ] },
+    ],
+    john_rose: [ // John W. Rose; zero-stance backfill Batch 13 (Dec 18, 2026), official House press releases
+      { topic:"Lowering Housing Costs by Expanding Supply", icon:"🏠", pos:"support", issueKey:"housing_support", issueStance:"support", claim:'campaign',
+        text:"In a press release on the Housing Supply Expansion Act (single primary source), he said: \"Rent prices across Tennessee continue to soar because demand for housing still far exceeds supply.\"",
+        detail:"Official House press release, not a vote — johnrose.house.gov (single source), read 2026-12-18.",
+        source:{label:"johnrose.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://johnrose.house.gov/media/press-releases/rep-rose-introduces-bill-lower-housing-costs-increase-supply-nationally"},
+        sources:[
+          { type:"official House press release", label:"johnrose.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://johnrose.house.gov/media/press-releases/rep-rose-introduces-bill-lower-housing-costs-increase-supply-nationally", excerpt:"\"Rent prices across Tennessee continue to soar because demand for housing still far exceeds supply.\"" },
+        ] },
+      { topic:"Veterans Cemeteries Close to Home", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"In a press release on funding for a state veterans cemetery (single primary source), he said: \"I’m proud to have fought for the 25,000 veterans in the Upper Cumberland who’ve gone far too long without a nearby state-run cemetery,\"",
+        detail:"Official House press release, not a vote — johnrose.house.gov (single source), read 2026-12-18.",
+        source:{label:"johnrose.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://johnrose.house.gov/media/press-releases/rep-rose-delivers-upper-cumberland-veterans-new-state-cemetery-funding"},
+        sources:[
+          { type:"official House press release", label:"johnrose.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://johnrose.house.gov/media/press-releases/rep-rose-delivers-upper-cumberland-veterans-new-state-cemetery-funding", excerpt:"\"I’m proud to have fought for the 25,000 veterans in the Upper Cumberland who’ve gone far too long without a nearby state-run cemetery,\"" },
+        ] },
+      { topic:"Regulatory Relief for Farmers & Ranchers", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
+        text:"In a press release on the Black Vulture Relief Act (single primary source), he said: \"Tennessee farmers should be able to protect their livestock without being hamstrung by a cumbersome, time-consuming, and costly permitting process.\"",
+        detail:"Official House press release, not a vote — johnrose.house.gov (single source), read 2026-12-18.",
+        source:{label:"johnrose.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://johnrose.house.gov/media/press-releases/rep-roses-black-vulture-relief-act-clears-natural-resources-committee"},
+        sources:[
+          { type:"official House press release", label:"johnrose.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://johnrose.house.gov/media/press-releases/rep-roses-black-vulture-relief-act-clears-natural-resources-committee", excerpt:"\"Tennessee farmers should be able to protect their livestock without being hamstrung by a cumbersome, time-consuming, and costly permitting process.\"" },
+        ] },
+    ],
+    matt_van_epps: [ // Matt Van Epps; zero-stance backfill Batch 13 (Dec 18, 2026), official House press releases
+      { topic:"Delivering Earned Benefits to Veterans", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"In a press release on a veterans benefits package (single primary source), he said: \"As a veteran who represents a large military and veteran community, ensuring those who have sacrificed so much for our country receive the benefits they have earned is one of my top priorities.\"",
+        detail:"Official House press release, not a vote — vanepps.house.gov (single source), read 2026-12-18.",
+        source:{label:"vanepps.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://vanepps.house.gov/media/press-releases/rep-van-epps-applauds-passage-of-the-major-richard-star-take-care-of-america-s-veterans-act"},
+        sources:[
+          { type:"official House press release", label:"vanepps.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://vanepps.house.gov/media/press-releases/rep-van-epps-applauds-passage-of-the-major-richard-star-take-care-of-america-s-veterans-act", excerpt:"\"As a veteran who represents a large military and veteran community, ensuring those who have sacrificed so much for our country receive the benefits they have earned is one of my top priorities.\"" },
+        ] },
+      { topic:"Streamlining Federal Permitting", icon:"🏗️", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
+        text:"In a press release on permitting reform legislation (single primary source), he said: \"A dysfunctional permitting process has hindered American innovation and progress for long enough.\"",
+        detail:"Official House press release, not a vote — vanepps.house.gov (single source), read 2026-12-18.",
+        source:{label:"vanepps.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://vanepps.house.gov/media/press-releases/rep-van-epps-applauds-house-passage-of-landmark-permitting-reform-legislation"},
+        sources:[
+          { type:"official House press release", label:"vanepps.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://vanepps.house.gov/media/press-releases/rep-van-epps-applauds-house-passage-of-landmark-permitting-reform-legislation", excerpt:"\"A dysfunctional permitting process has hindered American innovation and progress for long enough.\"" },
+        ] },
+      { topic:"Funding National Defense", icon:"🛡️", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
+        text:"In a press release on a defense funding package (single primary source), he said: \"I was proud to vote in favor of this funding package, particularly given its significant wins for our nation’s defense.\"",
+        detail:"Official House press release, not a vote — vanepps.house.gov (single source), read 2026-12-18.",
+        source:{label:"vanepps.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://vanepps.house.gov/media/press-releases/rep-van-epps-applauds-funding-bill-to-bolster-national-defense-veterans-benefits-and-rural-communities"},
+        sources:[
+          { type:"official House press release", label:"vanepps.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://vanepps.house.gov/media/press-releases/rep-van-epps-applauds-funding-bill-to-bolster-national-defense-veterans-benefits-and-rural-communities", excerpt:"\"I was proud to vote in favor of this funding package, particularly given its significant wins for our nation’s defense.\"" },
+        ] },
+    ],
+    david_kustoff: [ // David Kustoff; zero-stance backfill Batch 13 (Dec 18, 2026), official House issues pages
+      { topic:"Supporting Farmers & Producers", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
+        text:"On his Agriculture issues page (single primary source), he writes: \"As your voice in Washington, I will always be a strong advocate for our farmers and producers.\"",
+        detail:"Official House issues page, not a vote — kustoff.house.gov (single source), read 2026-12-18.",
+        source:{label:"kustoff.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://kustoff.house.gov/issues/agriculture"},
+        sources:[
+          { type:"official House issues page", label:"kustoff.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://kustoff.house.gov/issues/agriculture", excerpt:"\"As your voice in Washington, I will always be a strong advocate for our farmers and producers.\"" },
+        ] },
+      { topic:"Domestic Energy Production", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
+        text:"On his Energy issues page (single primary source), he writes: \"I will always back policies that will unleash domestic energy production, reduce our reliance on foreign energy markets, and lower costs for West Tennessee families and businesses.\"",
+        detail:"Official House issues page, not a vote — kustoff.house.gov (single source), read 2026-12-18.",
+        source:{label:"kustoff.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://kustoff.house.gov/issues/energy"},
+        sources:[
+          { type:"official House issues page", label:"kustoff.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://kustoff.house.gov/issues/energy", excerpt:"\"I will always back policies that will unleash domestic energy production, reduce our reliance on foreign energy markets, and lower costs for West Tennessee families and businesses.\"" },
+        ] },
+      { topic:"Support & Care for Veterans", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"On his Veterans Affairs issues page (single primary source), he writes: \"I will continue to work in Congress to ensure the Department of Veterans Affairs (VA) is held to the highest standard and that our veterans have the support and care they need.\"",
+        detail:"Official House issues page, not a vote — kustoff.house.gov (single source), read 2026-12-18.",
+        source:{label:"kustoff.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://kustoff.house.gov/issues/veterans"},
+        sources:[
+          { type:"official House issues page", label:"kustoff.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://kustoff.house.gov/issues/veterans", excerpt:"\"I will continue to work in Congress to ensure the Department of Veterans Affairs (VA) is held to the highest standard and that our veterans have the support and care they need.\"" },
+        ] },
+    ],
+    steve_cohen: [ // Steve Cohen; zero-stance backfill Batch 13 (Dec 18, 2026), official House issues pages
+      { topic:"Veterans' Benefits & Care", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"On his Veterans' Affairs issues page (single primary source), his office wrote: \"Congressman Cohen strongly believes the federal government has a responsibility to ensure that veterans receive all of the benefits they have earned\"",
+        detail:"Official House issues page, not a vote — cohen.house.gov (single source), read 2026-12-18.",
+        source:{label:"cohen.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://cohen.house.gov/issues/veterans-affairs"},
+        sources:[
+          { type:"official House issues page", label:"cohen.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://cohen.house.gov/issues/veterans-affairs", excerpt:"\"Congressman Cohen strongly believes the federal government has a responsibility to ensure that veterans receive all of the benefits they have earned\"" },
+        ] },
+      { topic:"Affordable & Fair Housing", icon:"🏠", pos:"support", issueKey:"housing_support", issueStance:"support", claim:'campaign',
+        text:"On his Housing issues page (single primary source), his office wrote: \"Congressman Cohen has consistently fought for fair housing policies and increased federal investment in affordable housing.\"",
+        detail:"Official House issues page, not a vote — cohen.house.gov (single source), read 2026-12-18.",
+        source:{label:"cohen.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://cohen.house.gov/issues/housing"},
+        sources:[
+          { type:"official House issues page", label:"cohen.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://cohen.house.gov/issues/housing", excerpt:"\"Congressman Cohen has consistently fought for fair housing policies and increased federal investment in affordable housing.\"" },
+        ] },
+      { topic:"Federal Investment in Transportation Infrastructure", icon:"🌉", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
+        text:"On his Transportation issues page (single primary source), his office wrote: \"Congressman Cohen continues to advocate for federal investments in highways, bridges, ports, rail, transit, and airports that connect people and commerce across our community.\"",
+        detail:"Official House issues page, not a vote — cohen.house.gov (single source), read 2026-12-18.",
+        source:{label:"cohen.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://cohen.house.gov/issues/transportation"},
+        sources:[
+          { type:"official House issues page", label:"cohen.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://cohen.house.gov/issues/transportation", excerpt:"\"Congressman Cohen continues to advocate for federal investments in highways, bridges, ports, rail, transit, and airports that connect people and commerce across our community.\"" },
+        ] },
+    ],
+    nathaniel_moran: [ // Nathaniel Moran; zero-stance backfill Batch 13 (Dec 18, 2026), official House press releases
+      { topic:"Lower Taxes for Families", icon:"💵", pos:"support", issueKey:"lower_taxes", issueStance:"support", claim:'campaign',
+        text:"In a press release on the Working Families Tax Cuts (single primary source), he said: \"By lowering taxes and rolling back burdensome regulations, we are restoring opportunities for families, farmers, and small businesses to grow, invest, and plan for the future with confidence,\"",
+        detail:"Official House press release, not a vote — moran.house.gov (single source), read 2026-12-18.",
+        source:{label:"moran.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://moran.house.gov/news/documentsingle.aspx?DocumentID=2703"},
+        sources:[
+          { type:"official House press release", label:"moran.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://moran.house.gov/news/documentsingle.aspx?DocumentID=2703", excerpt:"\"By lowering taxes and rolling back burdensome regulations, we are restoring opportunities for families, farmers, and small businesses to grow, invest, and plan for the future with confidence,\"" },
+        ] },
+      { topic:"Expanding Apprenticeships & Workforce Training", icon:"🧰", pos:"support", issueKey:"econ_workers", issueStance:"support", claim:'campaign',
+        text:"In a press release on the WAGES Act (single primary source), he said: \"Apprenticeships are one of the most powerful—and underutilized—pathways to prosperity in America,\"",
+        detail:"Official House press release, not a vote — moran.house.gov (single source), read 2026-12-18.",
+        source:{label:"moran.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://moran.house.gov/news/documentsingle.aspx?DocumentID=2730"},
+        sources:[
+          { type:"official House press release", label:"moran.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://moran.house.gov/news/documentsingle.aspx?DocumentID=2730", excerpt:"\"Apprenticeships are one of the most powerful—and underutilized—pathways to prosperity in America,\"" },
+        ] },
+      { topic:"A Ready & Capable Military", icon:"🛡️", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
+        text:"In a press release on the NDAA (single primary source), he said: \"Our men and women in uniform deserve a military that is ready, capable, and dominant,\"",
+        detail:"Official House press release, not a vote — moran.house.gov (single source), read 2026-12-18.",
+        source:{label:"moran.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://moran.house.gov/news/documentsingle.aspx?DocumentID=2829"},
+        sources:[
+          { type:"official House press release", label:"moran.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://moran.house.gov/news/documentsingle.aspx?DocumentID=2829", excerpt:"\"Our men and women in uniform deserve a military that is ready, capable, and dominant,\"" },
+        ] },
+    ],
+    jake_ellzey: [ // Jake Ellzey; zero-stance backfill Batch 13 (Dec 18, 2026), official House press releases
+      { topic:"Funding Veterans' Health Care", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"In a press release on the FY26 MilCon-VA bill (single primary source), he said: \"This bill keeps faith with our veterans and military families.\"",
+        detail:"Official House press release, not a vote — ellzey.house.gov (single source), read 2026-12-18.",
+        source:{label:"ellzey.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ellzey.house.gov/2025/7/ellzey-supports-fy26-milcon-va-bill-to-strengthen-military-and-support-veterans"},
+        sources:[
+          { type:"official House press release", label:"ellzey.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ellzey.house.gov/2025/7/ellzey-supports-fy26-milcon-va-bill-to-strengthen-military-and-support-veterans", excerpt:"\"This bill keeps faith with our veterans and military families.\"" },
+        ] },
+      { topic:"National Defense as the Government's First Responsibility", icon:"🛡️", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
+        text:"In a press release on the FY26 NDAA (single primary source), he said: \"The first responsibility of the federal government is to protect its citizens,\"",
+        detail:"Official House press release, not a vote — ellzey.house.gov (single source), read 2026-12-18.",
+        source:{label:"ellzey.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ellzey.house.gov/2025/9/congressman-ellzey-s-statement-on-the-fy26-national-defense-authorization-act"},
+        sources:[
+          { type:"official House press release", label:"ellzey.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ellzey.house.gov/2025/9/congressman-ellzey-s-statement-on-the-fy26-national-defense-authorization-act", excerpt:"\"The first responsibility of the federal government is to protect its citizens,\"" },
+        ] },
+      { topic:"Certainty & Support for Farmers & Ranchers", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
+        text:"In a press release on the Farm, Food, and National Security Act of 2026 (single primary source), he said: \"Farmers and ranchers across Texas are facing some of the toughest conditions since the farm crisis of the 1980s,\"",
+        detail:"Official House press release, not a vote — ellzey.house.gov (single source), read 2026-12-18.",
+        source:{label:"ellzey.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ellzey.house.gov/2026/4/congressman-jake-ellzey-votes-in-favor-of-the-farm-food-and-national-security-act-of-2026-to-strengthen-american-agriculture-and-rural-communities"},
+        sources:[
+          { type:"official House press release", label:"ellzey.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://ellzey.house.gov/2026/4/congressman-jake-ellzey-votes-in-favor-of-the-farm-food-and-national-security-act-of-2026-to-strengthen-american-agriculture-and-rural-communities", excerpt:"\"Farmers and ranchers across Texas are facing some of the toughest conditions since the farm crisis of the 1980s,\"" },
+        ] },
+    ],
+    morgan_luttrell: [ // Morgan Luttrell; zero-stance backfill Batch 13 (Dec 18, 2026), official House press releases
+      { topic:"Accountability for Veterans' Health Care Providers", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"In a press release on the Brian Tally VA Employment Transparency Act (single primary source), he said: \"Our veterans deserve the highest standard of care, and they deserve to know that those entrusted with their health will be held accountable,\"",
+        detail:"Official House press release, not a vote — luttrell.house.gov (single source), read 2026-12-18.",
+        source:{label:"luttrell.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://luttrell.house.gov/media/press-releases/congressman-morgan-luttrell-introduces-brian-tally-va-employment-transparency"},
+        sources:[
+          { type:"official House press release", label:"luttrell.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://luttrell.house.gov/media/press-releases/congressman-morgan-luttrell-introduces-brian-tally-va-employment-transparency", excerpt:"\"Our veterans deserve the highest standard of care, and they deserve to know that those entrusted with their health will be held accountable,\"" },
+        ] },
+      { topic:"Readiness & Quality of Life for Service Members", icon:"🛡️", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
+        text:"In a press release on the annual defense bill (single primary source), he said: \"America's service members and their families deserve nothing less than our full commitment to their readiness, safety, and quality of life.\"",
+        detail:"Official House press release, not a vote — luttrell.house.gov (single source), read 2026-12-18.",
+        source:{label:"luttrell.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://luttrell.house.gov/media/press-releases/luttrell-applauds-house-passage-annual-defense-bill"},
+        sources:[
+          { type:"official House press release", label:"luttrell.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://luttrell.house.gov/media/press-releases/luttrell-applauds-house-passage-annual-defense-bill", excerpt:"\"America's service members and their families deserve nothing less than our full commitment to their readiness, safety, and quality of life.\"" },
+        ] },
+      { topic:"Hardening Communities Against Disasters", icon:"🌀", pos:"support", issueKey:"disaster_resilience", issueStance:"support", claim:'campaign',
+        text:"In a press release on legislation to keep critical businesses powered during disasters (single primary source), he said: \"The lessons from Beryl and other natural disasters across the country are clear: We must harden our communities, not just react to emergencies after they happen.\"",
+        detail:"Official House press release, not a vote — luttrell.house.gov (single source), read 2026-12-18.",
+        source:{label:"luttrell.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://luttrell.house.gov/media/press-releases/luttrell-introduces-legislation-help-critical-businesses-stay-powered-during"},
+        sources:[
+          { type:"official House press release", label:"luttrell.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://luttrell.house.gov/media/press-releases/luttrell-introduces-legislation-help-critical-businesses-stay-powered-during", excerpt:"\"The lessons from Beryl and other natural disasters across the country are clear: We must harden our communities, not just react to emergencies after they happen.\"" },
+        ] },
+    ],
+    al_green: [ // Al Green; zero-stance backfill Batch 13 (Dec 18, 2026), official House press releases
+      { topic:"Protecting Fair Housing", icon:"🏠", pos:"support", issueKey:"housing_support", issueStance:"support", claim:'campaign',
+        text:"In a press release on protecting the Fair Housing Initiatives Program (single primary source), he said: \"Discrimination does not disappear simply because we stop enforcing the laws designed to confront it.\"",
+        detail:"Official House press release, not a vote — algreen.house.gov (single source), read 2026-12-18.",
+        source:{label:"algreen.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://algreen.house.gov/media/press-releases/congressman-al-green-congresswoman-lateefah-simon-and-congresswoman-bonnie"},
+        sources:[
+          { type:"official House press release", label:"algreen.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://algreen.house.gov/media/press-releases/congressman-al-green-congresswoman-lateefah-simon-and-congresswoman-bonnie", excerpt:"\"Discrimination does not disappear simply because we stop enforcing the laws designed to confront it.\"" },
+        ] },
+      { topic:"Health Care, Housing & Support for Veterans", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"In a press release on the Houston Stand Down for veterans (single primary source), he said: \"Every individual who has dedicated themselves to serving in our nation’s military deserves access to good healthcare, housing, jobs, and community support.\"",
+        detail:"Official House press release, not a vote — algreen.house.gov (single source), read 2026-12-18.",
+        source:{label:"algreen.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://algreen.house.gov/media/press-releases/congressman-al-green-delivers-remarks-2024-houston-stand-down-providing"},
+        sources:[
+          { type:"official House press release", label:"algreen.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://algreen.house.gov/media/press-releases/congressman-al-green-delivers-remarks-2024-houston-stand-down-providing", excerpt:"\"Every individual who has dedicated themselves to serving in our nation’s military deserves access to good healthcare, housing, jobs, and community support.\"" },
+        ] },
+      { topic:"Lower Prescription Drug Costs", icon:"💊", pos:"support", issueKey:"health_drug_prices", issueStance:"support", claim:'campaign',
+        text:"In a press release on lower prescription drug costs (single primary source), he said: \"Lower drug costs are crucial to ensuring that seniors, individuals with disabilities, and underserved communities can access affordable healthcare and life saving prescriptions.\"",
+        detail:"Official House press release, not a vote — algreen.house.gov (single source), read 2026-12-18.",
+        source:{label:"algreen.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://algreen.house.gov/media/press-releases/congressman-al-green-biden-harris-administration-delivering-lower-drug-costs"},
+        sources:[
+          { type:"official House press release", label:"algreen.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://algreen.house.gov/media/press-releases/congressman-al-green-biden-harris-administration-delivering-lower-drug-costs", excerpt:"\"Lower drug costs are crucial to ensuring that seniors, individuals with disabilities, and underserved communities can access affordable healthcare and life saving prescriptions.\"" },
+        ] },
+    ],
+    michael_mccaul: [ // Michael McCaul; zero-stance backfill Batch 13 (Dec 18, 2026), official House issues pages
+      { topic:"Health Care, Education & Support for Veterans", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"On his Veterans issues page (single primary source), he writes: \"These brave patriots who defend our Constitution, values, and freedoms deserve the very best in healthcare, education, and financial assistance.\"",
+        detail:"Official House issues page, not a vote — mccaul.house.gov (single source), read 2026-12-18.",
+        source:{label:"mccaul.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mccaul.house.gov/issues/veterans"},
+        sources:[
+          { type:"official House issues page", label:"mccaul.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mccaul.house.gov/issues/veterans", excerpt:"\"These brave patriots who defend our Constitution, values, and freedoms deserve the very best in healthcare, education, and financial assistance.\"" },
+        ] },
+      { topic:"American-Made Energy", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
+        text:"On his Energy issues page (single primary source), he writes: \"Since coming to congress, I have supported and helped create policy that prioritizes American-made energy, reduces dependence on foreign oil, and brings jobs back to central Texas.\"",
+        detail:"Official House issues page, not a vote — mccaul.house.gov (single source), read 2026-12-18.",
+        source:{label:"mccaul.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mccaul.house.gov/issues/energy"},
+        sources:[
+          { type:"official House issues page", label:"mccaul.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mccaul.house.gov/issues/energy", excerpt:"\"Since coming to congress, I have supported and helped create policy that prioritizes American-made energy, reduces dependence on foreign oil, and brings jobs back to central Texas.\"" },
+        ] },
+      { topic:"Securing America's Borders", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
+        text:"On his Border Security issues page (single primary source), he writes: \"As the Chairman Emeritus of the Homeland Security Committee and a lifelong Texan, I am committed to securing America's borders.\"",
+        detail:"Official House issues page, not a vote — mccaul.house.gov (single source), read 2026-12-18.",
+        source:{label:"mccaul.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mccaul.house.gov/issues/border-security"},
+        sources:[
+          { type:"official House issues page", label:"mccaul.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mccaul.house.gov/issues/border-security", excerpt:"\"As the Chairman Emeritus of the Homeland Security Committee and a lifelong Texan, I am committed to securing America's borders.\"" },
+        ] },
+    ],
+    craig_goldman: [ // Craig Goldman; zero-stance backfill Batch 13 (Dec 18, 2026), official House issues pages
+      { topic:"Tax Relief for Families, Small Businesses & Seniors", icon:"💵", pos:"support", issueKey:"lower_taxes", issueStance:"support", claim:'campaign',
+        text:"On his Cutting Taxes issues page (single primary source), his office wrote: \"Rep. Goldman voted for the Working Families Tax Cut, providing the largest tax relief in U.S. history, delivering tax cuts for families, small businesses, and seniors.\"",
+        detail:"Official House issues page, not a vote — craiggoldman.house.gov (single source), read 2026-12-18.",
+        source:{label:"craiggoldman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://craiggoldman.house.gov/issues/cutting-taxes"},
+        sources:[
+          { type:"official House issues page", label:"craiggoldman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://craiggoldman.house.gov/issues/cutting-taxes", excerpt:"\"Rep. Goldman voted for the Working Families Tax Cut, providing the largest tax relief in U.S. history, delivering tax cuts for families, small businesses, and seniors.\"" },
+        ] },
+      { topic:"Protecting Family Farms from the Estate Tax", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
+        text:"On his Helping American Farmers issues page (single primary source), his office wrote: \"With this policy, multi-generational agricultural operations can be passed down to children and grandchildren without being devastated by federal taxes.\"",
+        detail:"Official House issues page, not a vote — craiggoldman.house.gov (single source), read 2026-12-18.",
+        source:{label:"craiggoldman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://craiggoldman.house.gov/issues/helping-american-farmers"},
+        sources:[
+          { type:"official House issues page", label:"craiggoldman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://craiggoldman.house.gov/issues/helping-american-farmers", excerpt:"\"With this policy, multi-generational agricultural operations can be passed down to children and grandchildren without being devastated by federal taxes.\"" },
+        ] },
+      { topic:"Protecting Lawful Firearm Sales", icon:"🎯", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
+        text:"On his Defending 2nd Amendment issues page (single primary source), his office wrote: \"Rep. Goldman is co-sponsoring the FIREARM Act to protect gun store owners from overly burdensome federal regulations designed to restrict lawful firearm sales.\"",
+        detail:"Official House issues page, not a vote — craiggoldman.house.gov (single source), read 2026-12-18.",
+        source:{label:"craiggoldman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://craiggoldman.house.gov/issues/defending-2nd-amendment"},
+        sources:[
+          { type:"official House issues page", label:"craiggoldman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://craiggoldman.house.gov/issues/defending-2nd-amendment", excerpt:"\"Rep. Goldman is co-sponsoring the FIREARM Act to protect gun store owners from overly burdensome federal regulations designed to restrict lawful firearm sales.\"" },
+        ] },
+    ],
+    randy_weber: [ // Randy Weber; zero-stance backfill Batch 13 (Dec 18, 2026), official House issues pages
+      { topic:"Expediting LNG Export Permitting", icon:"⛽", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
+        text:"On his Energy and the Environment issues page (single primary source), he writes: \"That is why I’ve urged the Department of Energy to expedite the permitting process so that more LNG export facilities can quickly ramp up production to meet global demand.\"",
+        detail:"Official House issues page, not a vote — weber.house.gov (single source), read 2026-12-18.",
+        source:{label:"weber.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://weber.house.gov/issues/issue/?IssueID=10177"},
+        sources:[
+          { type:"official House issues page", label:"weber.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://weber.house.gov/issues/issue/?IssueID=10177", excerpt:"\"That is why I’ve urged the Department of Energy to expedite the permitting process so that more LNG export facilities can quickly ramp up production to meet global demand.\"" },
+        ] },
+      { topic:"Strong Borders & Immigration Enforcement", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
+        text:"On his Homeland Security and National Defense issues page (single primary source), he writes: \"To ensure our security, it is essential that we have strong borders and enforce our immigration laws.\"",
+        detail:"Official House issues page, not a vote — weber.house.gov (single source), read 2026-12-18.",
+        source:{label:"weber.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://weber.house.gov/issues/issue/?IssueID=14888"},
+        sources:[
+          { type:"official House issues page", label:"weber.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://weber.house.gov/issues/issue/?IssueID=14888", excerpt:"\"To ensure our security, it is essential that we have strong borders and enforce our immigration laws.\"" },
+        ] },
+      { topic:"Cutting Federal Spending", icon:"📉", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
+        text:"On his Fiscal Policy issues page (single primary source), he writes: \"The answers are found through hard choices to cut spending and to limit the government, thereby ensuring a stronger, safer America for tomorrow.\"",
+        detail:"Official House issues page, not a vote — weber.house.gov (single source), read 2026-12-18.",
+        source:{label:"weber.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://weber.house.gov/issues/issue/?IssueID=14889"},
+        sources:[
+          { type:"official House issues page", label:"weber.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://weber.house.gov/issues/issue/?IssueID=14889", excerpt:"\"The answers are found through hard choices to cut spending and to limit the government, thereby ensuring a stronger, safer America for tomorrow.\"" },
+        ] },
+    ],
+    monica_de_la_cruz: [ // Monica De La Cruz; zero-stance backfill Batch 13 (Dec 18, 2026), official House press releases
+      { topic:"Farm Bill Support for Farmers & Producers", icon:"🌾", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
+        text:"In a press release on the Farm Bill (single primary source), she said: \"Food security is national security. As a member of the House Agriculture Committee, I am proud to deliver a major victory for South Texas farmers and producers.\"",
+        detail:"Official House press release, not a vote — delacruz.house.gov (single source), read 2026-12-18.",
+        source:{label:"delacruz.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://delacruz.house.gov/news/documentsingle.aspx?DocumentID=3745"},
+        sources:[
+          { type:"official House press release", label:"delacruz.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://delacruz.house.gov/news/documentsingle.aspx?DocumentID=3745", excerpt:"\"Food security is national security. As a member of the House Agriculture Committee, I am proud to deliver a major victory for South Texas farmers and producers.\"" },
+        ] },
+      { topic:"Lowering Home-Building Costs", icon:"🏠", pos:"support", issueKey:"housing_support", issueStance:"support", claim:'campaign',
+        text:"In a press release on the Freedom to Build Act (single primary source), she said: \"Government overregulation has created a hidden tax on new home builds, putting the American dream of homeownership out of reach for too many Texas families.\"",
+        detail:"Official House press release, not a vote — delacruz.house.gov (single source), read 2026-12-18.",
+        source:{label:"delacruz.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://delacruz.house.gov/news/documentsingle.aspx?DocumentID=3902"},
+        sources:[
+          { type:"official House press release", label:"delacruz.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://delacruz.house.gov/news/documentsingle.aspx?DocumentID=3902", excerpt:"\"Government overregulation has created a hidden tax on new home builds, putting the American dream of homeownership out of reach for too many Texas families.\"" },
+        ] },
+      { topic:"Water & Wastewater Infrastructure Investment", icon:"🚰", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
+        text:"In a press release on wastewater funding for Ben Bolt (single primary source), she said: \"This $31 million investment will be truly transformational for the community of Ben Bolt.\"",
+        detail:"Official House press release, not a vote — delacruz.house.gov (single source), read 2026-12-18.",
+        source:{label:"delacruz.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://delacruz.house.gov/news/documentsingle.aspx?DocumentID=4089"},
+        sources:[
+          { type:"official House press release", label:"delacruz.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://delacruz.house.gov/news/documentsingle.aspx?DocumentID=4089", excerpt:"\"This $31 million investment will be truly transformational for the community of Ben Bolt.\"" },
+        ] },
+    ],
     };
 
 })();
