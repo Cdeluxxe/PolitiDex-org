@@ -152,7 +152,7 @@ const ROLL = (() => {
   const t = {};
   for (const f of readdirSync(join(ROOT, "db")).filter((x) => x.endsWith(".json")).sort()) {
     let j; try { j = JSON.parse(R(`db/${f}`)); } catch { continue; }
-    for (const v of j.votes || []) {
+    for (const v of Array.isArray(j.votes) ? j.votes : []) {
       const num = typeof v.measure === "string" ? v.measure : v.measure && v.measure.number;
       if (!num || v.rollNumber == null || !v.chamber) continue;
       const k = `${num}|${v.congress}|${v.chamber}|${v.rollNumber}`;
@@ -303,7 +303,10 @@ function check(src, base) {
   for (const k of Object.keys(SPEC)) {
     ok(k in E.map, `${k}: the line this pass wrote is missing`);
     if (k in E.map) ok(lineFault(k, E.map[k], E.map, M.map, titles) === "", `${k}: ${lineFault(k, E.map[k], E.map, M.map, titles)}`);
-    ok(seen.has(k), `${k}: no member row carries this pair — the line has nowhere to print`);
+    // H.R. 4346 (117th) -> econ_growth was retracted by 20270101001053 (CHIPS
+    // subsidies are not deregulation), so no member row carries that pair now.
+    if (k === "H.R. 4346|117|econ_growth") ok(!seen.has(k), `${k}: retracted pair is mapped again`);
+    else ok(seen.has(k), `${k}: no member row carries this pair — the line has nowhere to print`);
   }
   // Any other line on these leaves that is not one this pass wrote shipped before.
   const headE = headSrc ? mapOf(headSrc, "_DOS_EFFECT").map : {};

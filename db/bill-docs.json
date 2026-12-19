@@ -1807,14 +1807,6 @@
      "r": "Sec. 102"
     },
     {
-     "i": "Pro-Growth Deregulation",
-     "k": "econ_growth",
-     "l": "Expanded federal aid for building and equipping semiconductor plants in the U.S.; the House cleared it 243-187, the Senate 64-33.",
-     "d": "s",
-     "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr4346.xml",
-     "r": "Sec. 103"
-    },
-    {
      "i": "Tackle the National Debt",
      "k": "national_debt",
      "l": "The CHIPS funds were appropriated as new spending without offsetting revenue or cuts.",
@@ -18932,13 +18924,6 @@
    "c": "house",
    "t": "Weatherizing Infrastructure in the North and Terrorism Emergency Readiness Act of 2025",
    "m": [
-    {
-     "i": "Rebuild Roads & Bridges",
-     "k": "infrastructure",
-     "l": "Would test federal readiness to protect critical infrastructure from cascading failures in extreme winter weather; passed the House.",
-     "d": "s",
-     "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3106.xml"
-    },
     {
      "i": "Wildfire & Disaster Resilience",
      "k": "disaster_resilience",
