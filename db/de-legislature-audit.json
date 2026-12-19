@@ -1,0 +1,648 @@
+{
+  "jurisdiction": "DE",
+  "legislature": "Delaware General Assembly (Bicameral: 21 Senate + 41 House = 62 sitting seats; 153rd General Assembly, 2025-2026)",
+  "source": "https://legis.delaware.gov/",
+  "auditedAt": "2026-12-18",
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "houseSampleSize": 15,
+    "senateSampleSize": 15,
+    "finalPassageOnly": true,
+    "tallyExactMatches": "30/30",
+    "rosterMatchRatePct": 99.35,
+    "rosterThresholdPct": 90,
+    "passed": true
+  },
+  "summary": {
+    "billsCount": 45,
+    "rollsCount": 81,
+    "houseRolls": 43,
+    "senateRolls": 38,
+    "totalVoterRows": 2552,
+    "matchedVoterRows": 2546,
+    "departedVoterRows": 6,
+    "unrecognizedRows": 0,
+    "fullMatchRatePct": 99.76,
+    "tallyExactMatches": "81/81",
+    "departedNote": {
+      "Parker Selby": "Stell Parker Selby (House District 20, resigned 2025-06-24 for health reasons; succeeded by Alonna Berry [berry_de] via 2025-08-05 special election). Isolated in roll.departed so zero votes leak into berry_de."
+    }
+  },
+  "midSessionTransitions2025_2026": [
+    {
+      "chamber": "Senate",
+      "district": "District 1",
+      "outgoing": "Sarah McBride (D, elected to U.S. House Nov 2024)",
+      "incoming": "Dan Cruce (D, cruce_de)",
+      "event": "Special election 2025-02-15; seated Feb 2025 (before all included 153rd GA Senate votes)"
+    },
+    {
+      "chamber": "Senate",
+      "district": "District 5",
+      "outgoing": "Kyle Evans Gay (D, elected Lt. Governor Nov 2024)",
+      "incoming": "Ray Seigfried (D, seigfried_de)",
+      "event": "Special election 2025-02-15; seated Feb 2025 (before all included 153rd GA Senate votes)"
+    },
+    {
+      "chamber": "House",
+      "district": "District 20",
+      "outgoing": "Stell Parker Selby (D, resigned 2025-06-24 for health reasons)",
+      "incoming": "Alonna Berry (D, berry_de)",
+      "event": "Special election 2025-08-05; Parker Selby's early-2025 roll-call entries isolated in roll.departed; Alonna Berry matched on all subsequent 2026 roll calls"
+    }
+  ],
+  "nov3_2026ElectionTransitions154thGA": {
+    "note": "Under Delaware Constitution Art. II § 3, winners of the Nov 3, 2026 general election take office for the 154th General Assembly (already reflected on legis.delaware.gov's live current roster). PolitiDex's 153rd GA roster (62/62) is preserved here until the coordinated officeholder changeover so all 153rd GA 2025-2026 floor votes attach cleanly to the members who cast them.",
+    "senate": [
+      {
+        "district": "District 5",
+        "outgoing153rd": "Ray Seigfried (seigfried_de, D)",
+        "incoming154th": "Shay Frisby (D)"
+      },
+      {
+        "district": "District 8",
+        "outgoing153rd": "Dave Sokola (sokola_de, D)",
+        "incoming154th": "Mara Gorman (D, previously HD 23)"
+      },
+      {
+        "district": "District 15",
+        "outgoing153rd": "Dave Lawson (lawson_de, R)",
+        "incoming154th": "Emily A. Thompson (R)"
+      }
+    ],
+    "house": [
+      {
+        "district": "District 2",
+        "outgoing153rd": "Stephanie Bolden (bolden_de, D)",
+        "incoming154th": "Michelle H. Booker (D)"
+      },
+      {
+        "district": "District 3",
+        "outgoing153rd": "Josue Ortega (ortega_de, D)",
+        "incoming154th": "Branden Fletcher-Dominguez (D)"
+      },
+      {
+        "district": "District 4",
+        "outgoing153rd": "Jeff Hilovsky (hilovsky_de, R)",
+        "incoming154th": "Gregg Lindner (D)"
+      },
+      {
+        "district": "District 6",
+        "outgoing153rd": "Debra Heffernan (heffernan_de, D)",
+        "incoming154th": "Rachel Krantz (D)"
+      },
+      {
+        "district": "District 9",
+        "outgoing153rd": "Kevin Hensley (hensley_de, R)",
+        "incoming154th": "Ayanna Khan-Flowers (D)"
+      },
+      {
+        "district": "District 16",
+        "outgoing153rd": "Frank Cooke (cooke_de, D)",
+        "incoming154th": "Pamela Salaam (D)"
+      },
+      {
+        "district": "District 23",
+        "outgoing153rd": "Mara Gorman (gorman_de, D, elected to SD 8)",
+        "incoming154th": "Dave Redlawsk (D)"
+      },
+      {
+        "district": "District 28",
+        "outgoing153rd": "Bill Carson (carson_de, D)",
+        "incoming154th": "Tyeisha Grier (D)"
+      },
+      {
+        "district": "District 33",
+        "outgoing153rd": "Charles Postles (postles_de, R)",
+        "incoming154th": "Morgan Hudson (R)"
+      },
+      {
+        "district": "District 34",
+        "outgoing153rd": "Lyndon Yearick (yearick_de, R)",
+        "incoming154th": "Annie Norman (D)"
+      },
+      {
+        "district": "District 38",
+        "outgoing153rd": "Ron Gray (gray_de, R)",
+        "incoming154th": "Carlie Carey (R)"
+      },
+      {
+        "district": "District 41",
+        "outgoing153rd": "Rich Collins (collins_de, R)",
+        "incoming154th": "John Atkins (R)"
+      }
+    ]
+  },
+  "sample": [
+    {
+      "bill": "SS 1 for SB 21",
+      "chamber": "House",
+      "date": "2025-03-25",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=141930",
+      "rollCallId": "RC56666",
+      "tally": [
+        32,
+        7,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HS 1 for HB 130",
+      "chamber": "House",
+      "date": "2025-05-13",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142188",
+      "rollCallId": "RC56896",
+      "tally": [
+        22,
+        14,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 119",
+      "chamber": "House",
+      "date": "2025-05-22",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142127",
+      "rollCallId": "RC57044",
+      "tally": [
+        27,
+        10,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HS 2 for HB 105",
+      "chamber": "House",
+      "date": "2025-06-10",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142429",
+      "rollCallId": "RC57073",
+      "tally": [
+        28,
+        12,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 164",
+      "chamber": "House",
+      "date": "2025-06-12",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142312",
+      "rollCallId": "RC57172",
+      "tally": [
+        27,
+        13,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 205",
+      "chamber": "House",
+      "date": "2025-06-17",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142421",
+      "rollCallId": "RC57223",
+      "tally": [
+        29,
+        11,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 182",
+      "chamber": "House",
+      "date": "2025-06-24",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142367",
+      "rollCallId": "RC57311",
+      "tally": [
+        28,
+        12,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 210",
+      "chamber": "House",
+      "date": "2025-06-24",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142436",
+      "rollCallId": "RC57313",
+      "tally": [
+        28,
+        12,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 225",
+      "chamber": "House",
+      "date": "2025-06-24",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142565",
+      "rollCallId": "RC57295",
+      "tally": [
+        35,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HS 1 for HB 35",
+      "chamber": "House",
+      "date": "2025-06-24",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142530",
+      "rollCallId": "RC57307",
+      "tally": [
+        28,
+        12,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HS 1 for HB 50",
+      "chamber": "House",
+      "date": "2025-06-26",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142102",
+      "rollCallId": "RC57443",
+      "tally": [
+        27,
+        13,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 24",
+      "chamber": "House",
+      "date": "2025-06-26",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142217",
+      "rollCallId": "RC57450",
+      "tally": [
+        26,
+        12,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SS 1 for SB 10",
+      "chamber": "House",
+      "date": "2025-06-26",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142344",
+      "rollCallId": "RC57447",
+      "tally": [
+        28,
+        12,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HS 2 for HB 116",
+      "chamber": "House",
+      "date": "2025-06-30",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142439",
+      "rollCallId": "RC57532",
+      "tally": [
+        26,
+        14,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SS 2 for SB 115",
+      "chamber": "House",
+      "date": "2025-07-01",
+      "stage": "Final Passage — House",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142511",
+      "rollCallId": "RC57602",
+      "tally": [
+        27,
+        12,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 40,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 82",
+      "chamber": "Senate",
+      "date": "2025-05-15",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142033",
+      "rollCallId": "RC56941",
+      "tally": [
+        15,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 24",
+      "chamber": "Senate",
+      "date": "2025-05-20",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142217",
+      "rollCallId": "RC56973",
+      "tally": [
+        14,
+        6,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SS 1 for SB 10",
+      "chamber": "Senate",
+      "date": "2025-05-22",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142344",
+      "rollCallId": "RC57021",
+      "tally": [
+        15,
+        5,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SS 2 for SB 100",
+      "chamber": "Senate",
+      "date": "2025-06-10",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142449",
+      "rollCallId": "RC57062",
+      "tally": [
+        16,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 164",
+      "chamber": "Senate",
+      "date": "2025-06-18",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142312",
+      "rollCallId": "RC57260",
+      "tally": [
+        16,
+        4,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 225",
+      "chamber": "Senate",
+      "date": "2025-06-26",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142565",
+      "rollCallId": "RC57408",
+      "tally": [
+        18,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HS 2 for HB 116",
+      "chamber": "Senate",
+      "date": "2025-06-26",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142439",
+      "rollCallId": "RC57414",
+      "tally": [
+        15,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 119",
+      "chamber": "Senate",
+      "date": "2025-06-30",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142127",
+      "rollCallId": "RC57574",
+      "tally": [
+        14,
+        6,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 182",
+      "chamber": "Senate",
+      "date": "2025-06-30",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142367",
+      "rollCallId": "RC57528",
+      "tally": [
+        17,
+        3,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 205",
+      "chamber": "Senate",
+      "date": "2025-06-30",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142421",
+      "rollCallId": "RC57483",
+      "tally": [
+        15,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 210",
+      "chamber": "Senate",
+      "date": "2025-06-30",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142436",
+      "rollCallId": "RC57559",
+      "tally": [
+        15,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HS 1 for HB 35",
+      "chamber": "Senate",
+      "date": "2025-06-30",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142530",
+      "rollCallId": "RC57592",
+      "tally": [
+        14,
+        7,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HS 1 for HB 50",
+      "chamber": "Senate",
+      "date": "2025-06-30",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142102",
+      "rollCallId": "RC57577",
+      "tally": [
+        15,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HS 1 for HB 91",
+      "chamber": "Senate",
+      "date": "2025-06-30",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142140",
+      "rollCallId": "RC57517",
+      "tally": [
+        16,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HS 2 for HB 105",
+      "chamber": "Senate",
+      "date": "2025-06-30",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://legis.delaware.gov/BillDetail?LegislationId=142429",
+      "rollCallId": "RC57522",
+      "tally": [
+        16,
+        4,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 21,
+      "departed": 0,
+      "unrecognized": 0
+    }
+  ]
+}
