@@ -33,6 +33,15 @@ for (const M of DATA.measures) {
 
   for (const i of M.issues) {
     assert.ok(keys.has(i.issueKey), "unknown key " + i.issueKey);
+    // Retracted later by 20270101001053: H.R. 3106 (119th) -> infrastructure. The
+    // bill orders a DHS preparedness exercise; it funds no roads or bridges.
+    if (cong === 119 && M.number === "H.R. 3106" && i.issueKey === "infrastructure") {
+      const s = seed.find((x) => x.congress === cong && x.chamber === M.chamber && x.number === M.number);
+      assert.ok(s && !s.issues.some((x) => x.issueKey === "infrastructure"), "H.R. 3106 infrastructure was retracted and must stay out of the seed");
+      assert.ok(!docKeys.has("infrastructure"), "H.R. 3106 infrastructure was retracted and must stay out of db/bill-docs.json");
+      sides++;
+      continue;
+    }
     const s = seed.find((x) => x.congress === cong && x.chamber === M.chamber && x.number === M.number);
     assert.ok(s && s.issues.some((x) => x.issueKey === i.issueKey && x.supportMeaning === i.supportMeaning), M.number + " " + i.issueKey + " not in the seed");
     assert.ok(!RANK.test(JSON.stringify(s)), M.number + ": seed entry carries a ranking field");

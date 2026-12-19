@@ -1531,11 +1531,6 @@
           "rationale": "Division A funds domestic semiconductor fabrication and Division B authorises the federal science agencies' research and innovation programs. Semiconductor competitiveness is the act's named subject."
         },
         {
-          "issueKey": "econ_growth",
-          "supportMeaning": "yea_supports",
-          "rationale": "Sec. 103 expands financial assistance to incentivise investment in U.S. facilities and equipment for semiconductor production, including a dedicated program for mature technology nodes."
-        },
-        {
           "issueKey": "strong_defense",
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 102 establishes the CHIPS for America Defense Fund for the National Network for Microelectronics Research and Development, and the International Technology Security and Innovation Fund for secure semiconductor supply chains."
@@ -12493,12 +12488,6 @@
           "issueKey": "disaster_resilience",
           "supportMeaning": "yea_supports",
           "rationale": "CRS summary: requires DHS to conduct a collective response exercise for a terrorist attack causing cascading effects on critical infrastructure during extreme cold weather.",
-          "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3106.xml"
-        },
-        {
-          "issueKey": "infrastructure",
-          "supportMeaning": "yea_supports",
-          "rationale": "CRS summary: directs federal emergency preparedness exercises focused on protecting critical infrastructure from cascading failures during extreme winter events.",
           "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3106.xml"
         }
       ]
