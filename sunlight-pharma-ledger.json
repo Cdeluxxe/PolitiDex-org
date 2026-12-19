@@ -1,0 +1,373 @@
+{
+ "title": "Sunlight Pharma & Drug Pricing",
+ "as_of": "December 18, 2026",
+ "note": "Built only from official public records. Each number says what it is and is not. Margins are calculated from the revenue, cost and net income each company reported in its Form 10-K.",
+ "medicare_negotiation": {
+  "page": "https://www.cms.gov/initiatives/medicare-prescription-drug-affordability/overview/medicare-drug-price-negotiation-program/selected-drugs-negotiated-prices",
+  "cycles": [
+   {
+    "price_year": 2026,
+    "drugs": 10,
+    "base_year": 2023,
+    "gross_cost": "$56.2 billion",
+    "gross_share": "about 20%",
+    "est_net_savings": "$6 billion",
+    "est_net_savings_pct": "22%",
+    "fact_sheet": "https://www.cms.gov/files/document/fact-sheet-negotiated-prices-initial-price-applicability-year-2026.pdf"
+   },
+   {
+    "price_year": 2027,
+    "drugs": 15,
+    "base_year": 2024,
+    "gross_cost": "$42.5 billion",
+    "gross_share": "about 15%",
+    "est_net_savings": "$12 billion",
+    "est_net_savings_pct": "44%",
+    "fact_sheet": "https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2027.pdf"
+   },
+   {
+    "price_year": 2028,
+    "drugs": 15,
+    "drugs_note": "14 selected for negotiation and one selected for renegotiation",
+    "base_year": 2025,
+    "gross_cost_part_d": "$22.3 billion",
+    "gross_cost_part_b": "$3.3 billion",
+    "est_net_savings": "$9.2 billion",
+    "est_net_savings_pct": "45%",
+    "fact_sheet": "https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2028.pdf"
+   }
+  ],
+  "ipay_2026_rows": [
+   {
+    "drug": "Januvia",
+    "company": "Merck Sharp & Dohme",
+    "negotiated_30day": 113.0,
+    "list_30day_cy2023": 527.0,
+    "discount_pct": 79,
+    "gross_cost_cy2023": 4091399000
+   },
+   {
+    "drug": "Fiasp; NovoLog (insulin aspart)",
+    "company": "Novo Nordisk Inc",
+    "negotiated_30day": 119.0,
+    "list_30day_cy2023": 495.0,
+    "discount_pct": 76,
+    "gross_cost_cy2023": 2612719000
+   },
+   {
+    "drug": "Farxiga",
+    "company": "AstraZeneca AB",
+    "negotiated_30day": 178.5,
+    "list_30day_cy2023": 556.0,
+    "discount_pct": 68,
+    "gross_cost_cy2023": 4342594000
+   },
+   {
+    "drug": "Enbrel",
+    "company": "Immunex Corporation",
+    "negotiated_30day": 2355.0,
+    "list_30day_cy2023": 7106.0,
+    "discount_pct": 67,
+    "gross_cost_cy2023": 2951778000
+   },
+   {
+    "drug": "Jardiance",
+    "company": "Boehringer Ingelheim",
+    "negotiated_30day": 197.0,
+    "list_30day_cy2023": 573.0,
+    "discount_pct": 66,
+    "gross_cost_cy2023": 8840947000
+   },
+   {
+    "drug": "Stelara",
+    "company": "Janssen Biotech, Inc.",
+    "negotiated_30day": 4695.0,
+    "list_30day_cy2023": 13836.0,
+    "discount_pct": 66,
+    "gross_cost_cy2023": 2988560000
+   },
+   {
+    "drug": "Xarelto",
+    "company": "Janssen Pharms",
+    "negotiated_30day": 197.0,
+    "list_30day_cy2023": 517.0,
+    "discount_pct": 62,
+    "gross_cost_cy2023": 6309766000
+   },
+   {
+    "drug": "Eliquis",
+    "company": "Bristol Myers Squibb",
+    "negotiated_30day": 231.0,
+    "list_30day_cy2023": 521.0,
+    "discount_pct": 56,
+    "gross_cost_cy2023": 18275108000
+   },
+   {
+    "drug": "Entresto",
+    "company": "Novartis Pharms Corp",
+    "negotiated_30day": 295.0,
+    "list_30day_cy2023": 628.0,
+    "discount_pct": 53,
+    "gross_cost_cy2023": 3430753000
+   },
+   {
+    "drug": "Imbruvica",
+    "company": "Pharmacyclics LLC",
+    "negotiated_30day": 9319.0,
+    "list_30day_cy2023": 14934.0,
+    "discount_pct": 38,
+    "gross_cost_cy2023": 2371858000
+   }
+  ]
+ },
+ "open_payments": {
+  "program_year": 2025,
+  "published": "2026-06-30",
+  "source": {
+   "label": "CMS Open Payments, Summary Dashboard - all years",
+   "url": "https://download.cms.gov/openpayments/SMRY_RPTS_P06302026_06032026/PBLCTN_DSHBRD_P06302026_06032026.csv",
+   "page": "https://openpaymentsdata.cms.gov/"
+  },
+  "all_payment_records_amount": 14670985192.09,
+  "general_amount": 3923550962.8,
+  "research_amount": 9497235058.89,
+  "ownership_invested_amount": 200158250.42,
+  "all_payment_records_count": 17066461,
+  "companies": 1833,
+  "physicians": 667898,
+  "by_year": [
+   {
+    "year": 2019,
+    "all": 11985958767.8,
+    "general": 3719284386.1,
+    "research": 6641778822.11
+   },
+   {
+    "year": 2020,
+    "all": 10790595810.07,
+    "general": 2193409440.78,
+    "research": 7053174835.79
+   },
+   {
+    "year": 2021,
+    "all": 13301832779.25,
+    "general": 3270711175.77,
+    "research": 8303425528.6
+   },
+   {
+    "year": 2022,
+    "all": 13386925941.4,
+    "general": 3845496173.61,
+    "research": 8209863720.98
+   },
+   {
+    "year": 2023,
+    "all": 13641185630.99,
+    "general": 3328079279.62,
+    "research": 8693765197.74
+   },
+   {
+    "year": 2024,
+    "all": 13749148772.32,
+    "general": 3424344413.22,
+    "research": 8887005544.21
+   },
+   {
+    "year": 2025,
+    "all": 14670985192.09,
+    "general": 3923550962.8,
+    "research": 9497235058.89
+   }
+  ],
+  "utah_general_2025": 32552596.39,
+  "utah_note": "Utah general payments, 2025, as printed on /sunlight-healthcare (CMS Open Payments state summary)."
+ },
+ "orange_book": {
+  "file_date": "2026-12-11",
+  "nda_applications": 5568,
+  "nda_with_patents": 1366,
+  "distinct_patents": 6646,
+  "median_per_nda": 4.0,
+  "mean_per_nda": 5.9,
+  "max_per_nda": 154,
+  "nda_with_10plus": 229,
+  "top": [
+   {
+    "appl": "215430",
+    "patents": 154,
+    "trade_name": "AUVELITY",
+    "applicant": "AXSOME THERAPEUTICS INC"
+   },
+   {
+    "appl": "215431",
+    "patents": 97,
+    "trade_name": "SYMBRAVO",
+    "applicant": "AXSOME THERAPEUTICS INC"
+   },
+   {
+    "appl": "208623",
+    "patents": 66,
+    "trade_name": "GALAFOLD",
+    "applicant": "AMICUS THERAPEUTICS US LLC"
+   },
+   {
+    "appl": "202057",
+    "patents": 61,
+    "trade_name": "VASCEPA",
+    "applicant": "AMARIN PHARMACEUTICALS IRELAND LTD"
+   },
+   {
+    "appl": "211675",
+    "patents": 45,
+    "trade_name": "RINVOQ",
+    "applicant": "ABBVIE INC"
+   },
+   {
+    "appl": "211230",
+    "patents": 42,
+    "trade_name": "SUNOSI",
+    "applicant": "AXSOME MALTA LTD"
+   },
+   {
+    "appl": "213973",
+    "patents": 42,
+    "trade_name": "QINLOCK",
+    "applicant": "DECIPHERA PHARMACEUTICALS LLC"
+   },
+   {
+    "appl": "210563",
+    "patents": 38,
+    "trade_name": "IMBRUVICA",
+    "applicant": "PHARMACYCLICS LLC"
+   },
+   {
+    "appl": "205552",
+    "patents": 34,
+    "trade_name": "IMBRUVICA",
+    "applicant": "PHARMACYCLICS LLC"
+   },
+   {
+    "appl": "217660",
+    "patents": 34,
+    "trade_name": "TRIKAFTA (COPACKAGED)",
+    "applicant": "VERTEX PHARMACEUTICALS INC"
+   }
+  ],
+  "source": {
+   "label": "FDA Orange Book data files",
+   "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files"
+  }
+ },
+ "sec_10k": [
+  {
+   "company": "Eli Lilly and Company",
+   "cik": 59478,
+   "accession": "0000059478-26-000013",
+   "form": "10-K",
+   "filed": "2026-02-12",
+   "fiscal_year_end": "2025-12-31",
+   "revenue": 65179000000,
+   "revenue_xbrl_tag": "Revenues",
+   "cost_of_products_sold": 11052000000,
+   "net_income": 20640000000,
+   "gross_margin_pct": 83.0,
+   "net_margin_pct": 31.7,
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/0000059478-26-000013-index.htm",
+   "company_facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000059478.json"
+  },
+  {
+   "company": "Merck & Co., Inc.",
+   "cik": 310158,
+   "accession": "0000310158-26-000063",
+   "form": "10-K",
+   "filed": "2026-02-24",
+   "fiscal_year_end": "2025-12-31",
+   "revenue": 65011000000,
+   "revenue_xbrl_tag": "Revenues",
+   "cost_of_products_sold": 16382000000,
+   "net_income": 18254000000,
+   "gross_margin_pct": 74.8,
+   "net_margin_pct": 28.1,
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/0000310158-26-000063-index.htm",
+   "company_facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000310158.json"
+  },
+  {
+   "company": "Pfizer Inc.",
+   "cik": 78003,
+   "accession": "0000078003-26-000026",
+   "form": "10-K",
+   "filed": "2026-02-26",
+   "fiscal_year_end": "2025-12-31",
+   "revenue": 62579000000,
+   "revenue_xbrl_tag": "Revenues",
+   "cost_of_products_sold": 16067000000,
+   "net_income": 7771000000,
+   "gross_margin_pct": 74.3,
+   "net_margin_pct": 12.4,
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/0000078003-26-000026-index.htm",
+   "company_facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000078003.json"
+  },
+  {
+   "company": "AbbVie Inc.",
+   "cik": 1551152,
+   "accession": "0001551152-26-000008",
+   "form": "10-K",
+   "filed": "2026-02-20",
+   "fiscal_year_end": "2025-12-31",
+   "revenue": 61160000000,
+   "revenue_xbrl_tag": "Revenues",
+   "cost_of_products_sold": 18204000000,
+   "net_income": 4226000000,
+   "gross_margin_pct": 70.2,
+   "net_margin_pct": 6.9,
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/0001551152-26-000008-index.htm",
+   "company_facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json"
+  },
+  {
+   "company": "Johnson & Johnson",
+   "cik": 200406,
+   "accession": "0000200406-26-000016",
+   "form": "10-K",
+   "filed": "2026-02-11",
+   "fiscal_year_end": "2025-12-28",
+   "revenue": 94193000000,
+   "revenue_xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_of_products_sold": 30256000000,
+   "net_income": 26804000000,
+   "gross_margin_pct": 67.9,
+   "net_margin_pct": 28.5,
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/0000200406-26-000016-index.htm",
+   "company_facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+  }
+ ],
+ "ftc_pbm": {
+  "interim_2024": {
+   "date": "2024-07-09",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/07/ftc-releases-interim-staff-report-prescription-drug-middlemen",
+   "report": "https://www.ftc.gov/reports/pharmacy-benefit-managers-report",
+   "top3_share": "nearly 80 percent",
+   "top6_share": "more than 90 percent",
+   "prescriptions_2023": "approximately 6.6 billion",
+   "affiliated_specialty_share_2023": "68%",
+   "read_from": "archived copy of the FTC release (web.archive.org, 2026-12-14)"
+  },
+  "second_interim_2025": {
+   "date": "2025-01-14",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-releases-second-interim-staff-report-prescription-drug-middlemen",
+   "report": "https://www.ftc.gov/reports/specialty-generic-drugs-growing-profit-center-vertically-integrated-pharmacy-benefit-managers",
+   "excess_over_nadac": "more than $7.3 billion",
+   "period": "2017-2022",
+   "spread_pricing": "$1.4 billion",
+   "drugs_analyzed": 51,
+   "read_from": "archived copy of the FTC release (web.archive.org, 2026-12-02)"
+  }
+ },
+ "gao_rebates": {
+  "report": "GAO-23-105270",
+  "published": "2023-09-05",
+  "url": "https://www.gao.gov/products/gao-23-105270",
+  "part_d_rebates_2021": "$48.6 billion",
+  "top3_classes_share": "73 percent",
+  "beneficiaries_paid_more": "79 of the 100 drugs receiving the most rebates"
+ }
+}

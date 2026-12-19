@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- ══════════════════════════════════════════════════════════════════════════════
+     sunlight-pharma.html — SUNLIGHT GOVERNANCE SUB-TAG LEDGER (/sunlight-pharma)
+     ────────────────────────────────────────────────────────────────────────────
+     The Sunlight Pharma & Drug Pricing sub-tag (sunlight_pharma, under
+     sunlight_governance; see PDXSunlight.SUB_TAGS). Served by pretty URLs, no
+     netlify.toml rewrite. PUBLIC DATA ONLY; NEUTRAL FRAMING: a filing label, not a
+     verdict on any company, agency or person.
+     scripts/test-sunlight-subtags.mjs pins this page.
+     ════════════════════════════════════════════════════════════════════════════════ -->
+  <title>Sunlight Pharma &amp; Drug Pricing &middot; Sunlight Governance &middot; PolitiDex</title>
+  <link rel="canonical" href="https://politidex.fyi/sunlight-pharma" />
+  <meta name="description" content="Medicare negotiated drug prices, drug and device company payments, patents listed with the FDA, drug company annual reports, and pharmacy benefit manager findings, from official public records." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PolitiDex" />
+  <meta property="og:title" content="Sunlight Pharma &amp; Drug Pricing &middot; Sunlight Governance &middot; PolitiDex" />
+  <meta property="og:description" content="Medicare negotiated drug prices, drug and device company payments, patents listed with the FDA, drug company annual reports, and pharmacy benefit manager findings, from official public records." />
+  <meta property="og:url" content="https://politidex.fyi/sunlight-pharma" />
+  <meta property="og:image" content="https://politidex.fyi/og-image.png" />
+  <meta property="og:image:alt" content="PolitiDex — Sunlight Governance" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sunlight Pharma &amp; Drug Pricing &middot; PolitiDex" />
+  <meta name="twitter:description" content="Medicare negotiated drug prices, drug and device company payments, patents listed with the FDA, drug company annual reports, and pharmacy benefit manager findings, from official public records." />
+  <meta name="theme-color" content="#0a0f1e" />
+  <style>
+    :root { --pdx-chrome: 3.25rem; color-scheme: dark; }
+    @supports (padding-top: env(safe-area-inset-top)) {
+      :root { --pdx-chrome: calc(3.25rem + env(safe-area-inset-top, 0px)); }
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    html, body { background: #070b16; color: #e7eefb; }
+    body {
+      margin: 0;
+      font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+      padding-top: calc(var(--pdx-chrome) + 0.75rem);
+    }
+    .sg-main { max-width: 44rem; margin: 0 auto; padding: 2.25rem 1.15rem 3rem; }
+    .sg-eyebrow {
+      font: 600 0.8rem/1 'Barlow Condensed', system-ui, sans-serif;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #f5d77a; margin: 0 0 0.6rem;
+    }
+    .sg-title {
+      font: 400 clamp(2.4rem, 7vw, 3.4rem)/1 'Bebas Neue', 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.02em; margin: 0 0 1.1rem; color: #fff7d6;
+    }
+    .sg-lede { font-size: 1.1rem; line-height: 1.65; color: #d6e1f5; margin: 0 0 1.6rem; }
+    .sg-card {
+      border: 1px solid rgba(245,215,122,0.28); background: rgba(245,215,122,0.05);
+      border-radius: 12px; padding: 1.05rem 1.15rem; margin: 0 0 1.25rem;
+    }
+    .sg-card h2 {
+      font: 600 1.05rem/1.2 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.04em;
+      text-transform: uppercase; color: #f5d77a; margin: 0 0 0.5rem;
+    }
+    .sg-card p, .sg-card li { color: #c3d1ea; line-height: 1.6; margin: 0; }
+    .sg-card ul { margin: 0; padding-left: 1.15rem; }
+    .sg-card li + li { margin-top: 0.3rem; }
+    .sg-tag {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem;
+      border-radius: 999px; border: 1px solid rgba(245,215,122,0.55); color: #f5d77a;
+      font: 600 0.85rem/1.3 'Barlow', system-ui, sans-serif;
+    }
+    .sg-entry { border-color: rgba(245,215,122,0.45); }
+    .sg-entry h3 {
+      font: 600 0.92rem/1.2 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.05em;
+      text-transform: uppercase; color: #fff7d6; margin: 1.15rem 0 0.45rem;
+    }
+    .sg-entry .sg-entry-title { font: 600 1.15rem/1.35 'Barlow', system-ui, sans-serif; color: #fff7d6; margin: 0.15rem 0 0.35rem; text-transform: none; letter-spacing: 0; }
+    .sg-meta { font-size: 0.88rem; color: #9fb4d4 !important; }
+    .sg-entry dl { display: grid; grid-template-columns: minmax(9rem, 40%) 1fr; gap: 0.3rem 0.8rem; margin: 0; }
+    .sg-entry dt { color: #9fb4d4; font-size: 0.9rem; }
+    .sg-entry dd { margin: 0; color: #e7eefb; font-size: 0.92rem; }
+    .sg-entry blockquote { margin: 0.2rem 0 0; padding-left: 0.7rem; border-left: 2px solid rgba(245,215,122,0.4); color: #c3d1ea; font-size: 0.9rem; }
+    .sg-pg { color: #8ea3c6; font-size: 0.82rem; white-space: nowrap; }
+    .sg-compare { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .sg-compare th, .sg-compare td { text-align: left; vertical-align: top; padding: 0.45rem 0.5rem; border-top: 1px solid rgba(245,215,122,0.18); }
+    .sg-compare thead th { color: #f5d77a; font-weight: 600; border-top: 0; }
+    .sg-compare td { color: #c3d1ea; }
+    .sg-compare td.sg-public { background: rgba(10,15,30,0.55); }
+    .sg-compare td.sg-full { background: rgba(245,215,122,0.07); }
+    .sg-redact { display: inline-block; background: #0b0f18; color: #0b0f18; border-radius: 3px; padding: 0 0.25rem; user-select: none; }
+    .sg-filings { margin-top: 0.4rem; padding: 0.5rem 0.75rem; border-radius: 8px; background: rgba(148,163,184,0.1); }
+    .sg-filings[data-sg-filings="new"] { background: rgba(245,215,122,0.12); }
+    .sg-filings ul { margin-top: 0.3rem; }
+    .sg-ask {
+      margin: 2rem -0.35rem 0.1rem; padding: 1.25rem 1.3rem 1.3rem; border-radius: 14px;
+      border: 2px solid #f5d77a; background: linear-gradient(160deg, rgba(245,215,122,0.22), rgba(245,215,122,0.06));
+      box-shadow: 0 0 0 6px rgba(245,215,122,0.07), 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .sg-ask p { color: #e7eefb !important; }
+    .sg-ask-kicker { font: 600 0.78rem/1 'Barlow Condensed', system-ui, sans-serif !important; letter-spacing: 0.16em; text-transform: uppercase; color: #f5d77a !important; margin: 0 0 0.45rem !important; }
+    .sg-ask-title b { font: 400 1.75rem/1.1 'Bebas Neue', 'Barlow Condensed', sans-serif; letter-spacing: 0.02em; color: #fff7d6; }
+    .sg-summary {
+      font-size: 1.22rem; line-height: 1.6; color: #fff7d6; margin: 0 0 1.1rem;
+      padding: 1rem 1.15rem; border-left: 4px solid #f5d77a; background: rgba(245,215,122,0.08);
+      border-radius: 0 12px 12px 0;
+    }
+    .sg-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+    .sg-steps { list-style: none; margin: 0.3rem 0 0.4rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; counter-reset: none; }
+    .sg-step {
+      position: relative; display: flex; flex-direction: column; gap: 0.35rem;
+      border: 1px solid rgba(245,215,122,0.35); background: rgba(10,15,30,0.6);
+      border-radius: 12px; padding: 0.9rem 0.9rem 1rem;
+    }
+    .sg-step + .sg-step { margin-top: 0 !important; }
+    .sg-step-icon { font-size: 1.7rem; line-height: 1; }
+    .sg-step-n { font: 600 0.72rem/1 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #f5d77a; }
+    .sg-step h4 { font: 600 1.05rem/1.25 'Barlow', system-ui, sans-serif; color: #fff7d6; margin: 0; }
+    .sg-step p { font-size: 0.9rem; flex: 1; }
+    .sg-step > a { font-size: 0.86rem; font-weight: 600; }
+    .sg-figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0.3rem 0 0.6rem; }
+    .sg-fig { display: flex; flex-direction: column; gap: 0.25rem; border-radius: 12px; padding: 0.85rem 0.9rem; background: rgba(10,15,30,0.6); border: 1px solid rgba(245,215,122,0.22); }
+    .sg-fig-key { border-color: rgba(245,215,122,0.7); background: rgba(245,215,122,0.1); }
+    .sg-fig-label { font: 600 0.78rem/1.25 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb4d4; }
+    .sg-fig-num { font: 400 2.6rem/1 'Bebas Neue', 'Barlow Condensed', sans-serif; color: #fff7d6; letter-spacing: 0.02em; }
+    .sg-fig-num small { font-size: 1.1rem; color: #c3d1ea; margin-left: 0.15rem; }
+    .sg-fig-sub { font-size: 0.82rem; color: #c3d1ea; }
+    .sg-more { margin: 0 0 0.3rem; }
+    .sg-more summary { cursor: pointer; color: #f5d77a; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.45rem; }
+    .sg-conf { list-style: none; padding: 0 !important; margin: 0.6rem 0 0 !important; display: grid; gap: 0.6rem; }
+    .sg-conf li { border-left: 3px solid rgba(245,215,122,0.55); background: rgba(10,15,30,0.5); border-radius: 0 10px 10px 0; padding: 0.6rem 0.8rem; margin: 0 !important; }
+    .sg-conf-plain { display: block; font: 600 1rem/1.3 'Barlow', system-ui, sans-serif; color: #fff7d6; margin-bottom: 0.15rem; }
+    .sg-conf b { display: block; font: 600 0.74rem/1.3 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #9fb4d4; margin-bottom: 0.25rem; }
+    .sg-conf blockquote { margin-top: 0.15rem; }
+    @media (max-width: 34rem) {
+      .sg-compare thead { display: none; }
+      .sg-compare tr { display: block; border-top: 1px solid rgba(245,215,122,0.25); padding: 0.35rem 0; }
+      .sg-compare td, .sg-compare th { display: block; border: 0; padding: 0.25rem 0.4rem; }
+      .sg-compare td.sg-public::before { content: 'Public version: '; color: #f5d77a; }
+      .sg-compare td.sg-full::before { content: 'Full visibility: '; color: #f5d77a; }
+      .sg-entry dl { grid-template-columns: 1fr; }
+      .sg-pair, .sg-steps, .sg-figs { grid-template-columns: 1fr; }
+    }
+    .sg-foot { color: #8ea3c6; font-size: 0.9rem; line-height: 1.55; margin-top: 1.75rem; }
+    .sg-foot a, .sg-main a { color: #f5d77a; }
+    .sg-stub { display:inline-block; margin-left:0.35rem; padding:0.1rem 0.5rem; border-radius:999px; border:1px dashed rgba(159,180,212,0.6); color:#9fb4d4; font-size:0.78rem; }
+    .sg-mpt ol { margin: 0.4rem 0 0.5rem; padding-left: 1.3rem; }
+    .sg-mpt li { color: #e7eefb; }
+    .sg-mpt li b { color: #fff7d6; }
+    .sg-live { display:block; text-decoration:none; border:2px solid #f5d77a; }
+    .sg-live b { color:#fff7d6; }
+    .sg-viz { margin-top: 0.8rem; padding: 0.7rem 0.8rem; background: rgba(10,15,30,0.5); border: 1px solid rgba(245,215,122,0.18); border-radius: 10px; }
+    .sg-viz-title { color: #fff7d6 !important; font-weight: 600; }
+    .sg-card ul.sg-bars { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+    .sg-card .sg-bars li { display: grid; grid-template-columns: 7.2rem 1fr 6.6rem; gap: 0.55rem; align-items: center; font-size: 0.86rem; margin: 0; padding: 0.14rem 0; }
+    .sg-bar-name { color: #e7eefb; }
+    .sg-bar-val { color: #c3d1ea; text-align: right; font-variant-numeric: tabular-nums; }
+    .sg-bar-track { height: 0.72rem; background: rgba(245,215,122,0.07); border-radius: 0 4px 4px 0; overflow: hidden; }
+    .sg-bar { display: block; height: 100%; min-width: 2px; background: #f5d77a; border-radius: 0 4px 4px 0; }
+    .sg-bar.is-est { background: repeating-linear-gradient(135deg, #f5d77a 0 6px, rgba(245,215,122,0.45) 6px 9px); }
+    .sg-bar.is-break { background: repeating-linear-gradient(135deg, #f5d77a 0 6px, rgba(245,215,122,0.35) 6px 9px); }
+    .sg-howto dt { color: #fff7d6; font-weight: 600; margin-top: 0.45rem; font-size: 0.9rem; }
+    .sg-howto dd { color: #c3d1ea; margin: 0.1rem 0 0; font-size: 0.88rem; line-height: 1.55; }
+    @media (max-width: 34rem) { .sg-card .sg-bars li { grid-template-columns: 5.8rem 1fr 5.6rem; gap: 0.4rem; font-size: 0.8rem; } }
+    .sg-bid { border-top: 1px solid rgba(245,215,122,0.2); padding: 0.55rem 0; }
+    .sg-bid summary { cursor: pointer; color: #fff7d6; line-height: 1.4; }
+    .sg-bid summary b { font-weight: 600; }
+    .sg-sum2 { display: block; color: #f5d77a; font-size: 0.9rem; margin-top: 0.15rem; }
+    .sg-low { color: #f5d77a; font-weight: 600; font-size: 0.78rem; }
+    .sg-bidtab { margin-top: 0.4rem; }
+    .sg-bidtab .sg-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-height: 26rem; overflow-y: auto; border: 1px solid rgba(245,215,122,0.18); border-radius: 8px; }
+    .sg-scroll .sg-bidtab { min-width: 34rem; margin: 0; }
+    .sg-scroll .sg-bidtab thead { display: table-header-group !important; }
+    .sg-scroll .sg-bidtab tr { display: table-row !important; padding: 0 !important; }
+    .sg-scroll .sg-bidtab td, .sg-scroll .sg-bidtab th { display: table-cell !important; font-size: 0.8rem; }
+    .sg-bidtab thead { display: table-header-group !important; }
+    .sg-bidtab tr { display: table-row !important; padding: 0 !important; }
+    .sg-bidtab td, .sg-bidtab th { display: table-cell !important; font-size: 0.82rem; }
+    .sg-bid .sg-bidtab thead { display: table-header-group !important; }
+    .sg-bid .sg-bidtab tr { display: table-row !important; padding: 0 !important; }
+    .sg-bid .sg-bidtab td, .sg-bid .sg-bidtab th { display: table-cell !important; font-size: 0.82rem; }
+    .hc-st { display:inline-block; padding:0.05rem 0.45rem; border-radius:999px; font-size:0.76rem; font-weight:600; white-space:nowrap; }
+    .hc-posted { background: rgba(134,239,172,0.14); color:#bbf7d0; border:1px solid rgba(134,239,172,0.4); }
+    .hc-cnc { background: rgba(148,163,184,0.14); color:#cbd5e1; border:1px solid rgba(148,163,184,0.45); }
+    .hc-nf { background: rgba(245,215,122,0.1); color:#f5d77a; border:1px solid rgba(245,215,122,0.4); }
+    .hc-ex { background: rgba(148,163,184,0.08); color:#9fb4d4; border:1px dashed rgba(148,163,184,0.45); }
+    .hc-note { display:block; color:#8ea3c6; font-size:0.74rem; margin-top:0.15rem; }
+    .sg-card .sg-bars.hc-wide li { grid-template-columns: 11rem 1fr 6.4rem; }
+    @media (max-width: 34rem) { .sg-card .sg-bars.hc-wide li { grid-template-columns: 7.6rem 1fr 5.4rem; } }
+  </style>
+</head>
+<body>
+  <header class="pdx-sh-bar">
+    <a class="pdx-sh-wordmark" href="/" title="PolitiDex — the front page">POLITI<span>DEX</span></a>
+    <nav class="pdx-sh-links" aria-label="PolitiDex">
+      <a class="pdx-sh-link" href="/reps"><span class="pdx-sh-full">🏛️ Who Represents Me</span><span class="pdx-sh-short">Reps</span></a>
+      <a class="pdx-sh-link" href="/#say-vs-do"><span class="pdx-sh-full">👁️ Find the Record</span><span class="pdx-sh-short">Record</span></a>
+      <a class="pdx-sh-link" href="/ballot"><span class="pdx-sh-full">⭐ Your Ballot</span><span class="pdx-sh-short">Ballot</span></a>
+      <a class="pdx-sh-link" href="/money"><span class="pdx-sh-full">💰 Follow the Money</span><span class="pdx-sh-short">Money</span></a>
+      <a class="pdx-sh-link" href="/"><span class="pdx-sh-full">&larr; Home</span><span class="pdx-sh-short">&larr; Home</span></a>
+    </nav>
+  </header>
+
+    <main id="sunlight-pharma" class="sg-main" data-category="sunlight_governance" data-sunlight-subtag="sunlight_pharma">
+    <p class="sg-eyebrow"><a href="/sunlight" data-sg-home>&larr; Sunlight Governance</a> &middot; <span class="sg-tag" data-sunlight-tag="sunlight_governance">☀️ Sunlight Governance</span> <span class="sg-tag" data-sunlight-tag="sunlight_pharma">💊 Sunlight Pharma &amp; Drug Pricing</span><span class="sg-stub" data-sg-ledger>First ledger &middot; partial</span></p>
+    <h1 class="sg-title">Sunlight Pharma &amp; Drug Pricing</h1>
+
+    <p class="sg-summary" id="sg-goal" data-sg-goal>Put Medicare negotiated drug prices, drug and device company payments, patents listed with the FDA, drug company annual reports and pharmacy benefit manager findings in one place, using only official public records.</p>
+    <p class="sg-lede">Nobody can opt out of needing medicine. Much of the money trail behind a drug&rsquo;s price is already public, but it is spread across Medicare, FDA, SEC and FTC records. This page pulls the national picture together and points to the Utah figures on <a href="/sunlight-healthcare">Sunlight Healthcare</a>. Each number says what it is and what it is not.</p>
+
+    <div class="sg-figs" data-sg-figs>
+      <div class="sg-fig"><span class="sg-fig-label">Company payments, 2025</span><span class="sg-fig-num">$14.7<small>B</small></span><span class="sg-fig-sub">all Open Payments records, U.S. &middot; 1,833 companies</span></div>
+      <div class="sg-fig sg-fig-key"><span class="sg-fig-label">Medicare price years negotiated</span><span class="sg-fig-num">3</span><span class="sg-fig-sub">2026, 2027 and 2028 &middot; 10, 15 and 15 drugs</span></div>
+      <div class="sg-fig"><span class="sg-fig-label">Patents listed with FDA</span><span class="sg-fig-num">6,646</span><span class="sg-fig-sub">distinct patents on 1,366 brand-name drug applications &middot; Orange Book, December 11, 2026</span></div>
+    </div>
+
+    <section class="sg-card sg-entry" id="sg-negotiation" data-sg-ledger-section="negotiation" aria-labelledby="sg-negotiation-h">
+      <h2 id="sg-negotiation-h">Ledger 1: Medicare negotiated drug prices</h2>
+      <p>The Inflation Reduction Act of 2022 lets Medicare negotiate prices, called maximum fair prices, for certain drugs with no generic or biosimilar competition. CMS has published negotiated prices for three price years:</p>
+      <ul style="margin-top:0.5rem;">
+        <li><b>2026: 10 drugs.</b> In 2023 these drugs accounted for <b>$56.2 billion</b> in Part D gross covered drug costs, about 20% of the Part D total. CMS estimated the negotiated prices would have saved about <b>$6 billion</b> in net costs that year, about 22% lower.</li>
+        <li><b>2027: 15 drugs.</b> In 2024 these drugs accounted for <b>$42.5 billion</b>, about 15% of Part D gross covered drug costs. CMS estimated savings of about <b>$12 billion</b>, about 44% lower.</li>
+        <li><b>2028: 15 drugs</b> (14 selected for negotiation and one selected for renegotiation), payable under Part B and/or covered under Part D. In 2025 the drugs covered under Part D accounted for <b>$22.3 billion</b> in Part D gross covered drug costs, and the drugs payable under Part B for <b>$3.3 billion</b> in Part B drug costs. CMS estimated savings of about <b>$9.2 billion</b>, about 45% lower.</li>
+      </ul>
+      <h3>The 10 drugs with negotiated prices for 2026</h3>
+      <div class="sg-scroll" style="margin-top:0.4rem;"><table class="sg-compare sg-bidtab" data-sg-neg><thead><tr><th>Drug</th><th class="sg-num">Negotiated price, 30-day supply, 2026</th><th class="sg-num">List price, 30-day supply, 2023</th><th class="sg-num">Discount from list price</th><th class="sg-num">Part D gross cost, 2023</th></tr></thead><tbody><tr><td>Januvia<span class="hc-note">Merck Sharp &amp; Dohme</span></td><td class="sg-num">$113.00</td><td class="sg-num">$527.00</td><td class="sg-num">79%</td><td class="sg-num">$4,091,399,000</td></tr><tr><td>Fiasp; NovoLog (insulin aspart)<span class="hc-note">Novo Nordisk Inc</span></td><td class="sg-num">$119.00</td><td class="sg-num">$495.00</td><td class="sg-num">76%</td><td class="sg-num">$2,612,719,000</td></tr><tr><td>Farxiga<span class="hc-note">AstraZeneca AB</span></td><td class="sg-num">$178.50</td><td class="sg-num">$556.00</td><td class="sg-num">68%</td><td class="sg-num">$4,342,594,000</td></tr><tr><td>Enbrel<span class="hc-note">Immunex Corporation</span></td><td class="sg-num">$2355.00</td><td class="sg-num">$7106.00</td><td class="sg-num">67%</td><td class="sg-num">$2,951,778,000</td></tr><tr><td>Jardiance<span class="hc-note">Boehringer Ingelheim</span></td><td class="sg-num">$197.00</td><td class="sg-num">$573.00</td><td class="sg-num">66%</td><td class="sg-num">$8,840,947,000</td></tr><tr><td>Stelara<span class="hc-note">Janssen Biotech, Inc.</span></td><td class="sg-num">$4695.00</td><td class="sg-num">$13836.00</td><td class="sg-num">66%</td><td class="sg-num">$2,988,560,000</td></tr><tr><td>Xarelto<span class="hc-note">Janssen Pharms</span></td><td class="sg-num">$197.00</td><td class="sg-num">$517.00</td><td class="sg-num">62%</td><td class="sg-num">$6,309,766,000</td></tr><tr><td>Eliquis<span class="hc-note">Bristol Myers Squibb</span></td><td class="sg-num">$231.00</td><td class="sg-num">$521.00</td><td class="sg-num">56%</td><td class="sg-num">$18,275,108,000</td></tr><tr><td>Entresto<span class="hc-note">Novartis Pharms Corp</span></td><td class="sg-num">$295.00</td><td class="sg-num">$628.00</td><td class="sg-num">53%</td><td class="sg-num">$3,430,753,000</td></tr><tr><td>Imbruvica<span class="hc-note">Pharmacyclics LLC</span></td><td class="sg-num">$9319.00</td><td class="sg-num">$14934.00</td><td class="sg-num">38%</td><td class="sg-num">$2,371,858,000</td></tr></tbody></table></div>
+      <p class="sg-meta" style="margin-top:0.4rem;"><b>What this is:</b> CMS&rsquo;s own tables. List prices are wholesale acquisition costs (WAC) for a 30-day supply, which are not the prices patients or plans finally pay after rebates and discounts. The savings are CMS estimates. <b>What it is not:</b> a price for everyone; the negotiated prices apply under Medicare. Source: CMS, <a href="https://www.cms.gov/files/document/fact-sheet-negotiated-prices-initial-price-applicability-year-2026.pdf" rel="noopener">Negotiated Prices for Initial Price Applicability Year 2026</a>, <a href="https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2027.pdf" rel="noopener">IPAY 2027</a> and <a href="https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2028.pdf" rel="noopener">IPAY 2028</a> fact sheets, listed on <a href="https://www.cms.gov/initiatives/medicare-prescription-drug-affordability/overview/medicare-drug-price-negotiation-program/selected-drugs-negotiated-prices" rel="noopener">Selected Drugs and Negotiated Prices</a>.</p>
+    </section>
+
+    <section class="sg-card sg-entry" id="sg-payments" data-sg-ledger-section="open_payments" aria-labelledby="sg-payments-h">
+      <h2 id="sg-payments-h">Ledger 2: Drug and device company payments, nationwide</h2>
+      <p>The Physician Payments Sunshine Act makes drug and device companies report what they pay doctors, other clinicians and teaching hospitals. For <b>2025</b>, the most recent full year, CMS reports <b>$14,670,985,192</b> across all payment records nationwide, in <b>17,066,461</b> records from <b>1,833</b> companies.</p>
+      <ul style="margin-top:0.5rem;">
+        <li><b>General payments</b> (such as meals, speaking, consulting and royalties): $3,923,550,963.</li>
+        <li><b>Research payments:</b> $9,497,235,059.</li>
+        <li><b>Ownership and investment interests,</b> amount invested: $200,158,250.</li>
+        <li><b>667,898 physicians</b> had associated payment records.</li>
+      </ul>
+      <div class="sg-viz" data-sg-viz="op-years"><p class="sg-viz-title">All payment records by program year, U.S. (billions of dollars)</p><ul class="sg-bars hc-wide"><li title="2019: $12.0 billion"><span class="sg-bar-name">2019</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:81.7%;"></span></span><span class="sg-bar-val">$12.0 billion</span></li><li title="2020: $10.8 billion"><span class="sg-bar-name">2020</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:73.6%;"></span></span><span class="sg-bar-val">$10.8 billion</span></li><li title="2021: $13.3 billion"><span class="sg-bar-name">2021</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:90.7%;"></span></span><span class="sg-bar-val">$13.3 billion</span></li><li title="2022: $13.4 billion"><span class="sg-bar-name">2022</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:91.2%;"></span></span><span class="sg-bar-val">$13.4 billion</span></li><li title="2023: $13.6 billion"><span class="sg-bar-name">2023</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:93.0%;"></span></span><span class="sg-bar-val">$13.6 billion</span></li><li title="2024: $13.7 billion"><span class="sg-bar-name">2024</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:93.7%;"></span></span><span class="sg-bar-val">$13.7 billion</span></li><li title="2025: $14.7 billion"><span class="sg-bar-name">2025</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:100.0%;"></span></span><span class="sg-bar-val">$14.7 billion</span></li></ul></div>
+      <p style="margin-top:0.5rem;">The Utah part of this record is on <a href="/sunlight-healthcare#sg-payments">Sunlight Healthcare</a>: $32,552,596 in general payments to Utah doctors, other clinicians and teaching hospitals in 2025.</p>
+      <p class="sg-meta" style="margin-top:0.4rem;"><b>What this is:</b> totals as companies reported them to CMS. <b>What it is not:</b> proof of anything wrong. These payments are legal and include meals, speaking fees, research funding and royalties. Source: CMS <a href="https://openpaymentsdata.cms.gov/" rel="noopener">Open Payments</a>, <a href="https://download.cms.gov/openpayments/SMRY_RPTS_P06302026_06032026/PBLCTN_DSHBRD_P06302026_06032026.csv" rel="noopener">Summary Dashboard - all years</a> (published 2026-06-30).</p>
+    </section>
+
+    <section class="sg-card sg-entry" id="sg-patents" data-sg-ledger-section="orange_book" aria-labelledby="sg-patents-h">
+      <h2 id="sg-patents-h">Ledger 3: Patents listed with the FDA</h2>
+      <p>Drug companies list patents for brand-name drugs in the FDA&rsquo;s Orange Book. In the data files dated <b>December 11, 2026</b>, <b>1,366</b> of the <b>5,568</b> brand-name drug applications (NDAs) in the Orange Book list at least one patent, and <b>6,646</b> distinct patents are listed in all.</p>
+      <ul style="margin-top:0.5rem;">
+        <li>Among applications with at least one listed patent, the median is <b>4</b> patents and the average is <b>5.9</b>.</li>
+        <li><b>229</b> applications list 10 or more patents.</li>
+        <li>The most on one application is <b>154</b>.</li>
+      </ul>
+      <h3>Applications with the most listed patents</h3>
+      <div class="sg-scroll" style="margin-top:0.4rem;"><table class="sg-compare sg-bidtab" data-sg-patents><thead><tr><th>Drug application</th><th class="sg-num">Distinct patents listed</th></tr></thead><tbody><tr><td>Auvelity<span class="hc-note">Axsome Therapeutics Inc. &middot; NDA 215430</span></td><td class="sg-num">154</td></tr><tr><td>Symbravo<span class="hc-note">Axsome Therapeutics Inc. &middot; NDA 215431</span></td><td class="sg-num">97</td></tr><tr><td>Galafold<span class="hc-note">Amicus Therapeutics US LLC &middot; NDA 208623</span></td><td class="sg-num">66</td></tr><tr><td>Vascepa<span class="hc-note">Amarin Pharmaceuticals Ireland Ltd. &middot; NDA 202057</span></td><td class="sg-num">61</td></tr><tr><td>Rinvoq<span class="hc-note">AbbVie Inc. &middot; NDA 211675</span></td><td class="sg-num">45</td></tr><tr><td>Sunosi<span class="hc-note">Axsome Malta Ltd. &middot; NDA 211230</span></td><td class="sg-num">42</td></tr><tr><td>Qinlock<span class="hc-note">Deciphera Pharmaceuticals LLC &middot; NDA 213973</span></td><td class="sg-num">42</td></tr><tr><td>Imbruvica<span class="hc-note">Pharmacyclics LLC &middot; NDA 210563</span></td><td class="sg-num">38</td></tr><tr><td>Imbruvica<span class="hc-note">Pharmacyclics LLC &middot; NDA 205552</span></td><td class="sg-num">34</td></tr><tr><td>Trikafta (copackaged)<span class="hc-note">Vertex Pharmaceuticals Inc. &middot; NDA 217660</span></td><td class="sg-num">34</td></tr></tbody></table></div>
+      <p class="sg-meta" style="margin-top:0.4rem;"><b>What this is:</b> a count of distinct patent numbers listed for each brand-name application, with pediatric exclusivity counted as the same patent. <b>What it is not:</b> a count of how long a drug is protected, or a finding about any company. A listed patent does not by itself show whether a generic can enter. Biologic drugs are listed in the FDA Purple Book, not the Orange Book. Source: FDA, <a href="https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files" rel="noopener">Orange Book data files</a> (patent.txt and products.txt, December 11, 2026).</p>
+    </section>
+
+    <section class="sg-card sg-entry" id="sg-margins" data-sg-ledger-section="sec_10k" aria-labelledby="sg-margins-h">
+      <h2 id="sg-margins-h">Ledger 4: Drug company revenue, costs and margins</h2>
+      <p>Public companies file an annual report (Form 10-K) with the SEC. Below are fiscal-year 2025 figures from five large companies, as reported in the SEC&rsquo;s structured filing data.</p>
+      <div class="sg-scroll" style="margin-top:0.4rem;"><table class="sg-compare sg-bidtab" data-sg-sec><thead><tr><th>Company</th><th class="sg-num">Revenue</th><th class="sg-num">Cost of products sold</th><th class="sg-num">Gross margin</th><th class="sg-num">Net income</th><th class="sg-num">Net margin</th></tr></thead><tbody><tr><td><a href="https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/0000059478-26-000013-index.htm" rel="noopener">Eli Lilly and Company</a><span class="hc-note">10-K filed 2026-02-12 &middot; year ended 2025-12-31</span></td><td class="sg-num">$65.2 billion</td><td class="sg-num">$11.1 billion</td><td class="sg-num">83.0%</td><td class="sg-num">$20.6 billion</td><td class="sg-num">31.7%</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/0000310158-26-000063-index.htm" rel="noopener">Merck &amp; Co., Inc.</a><span class="hc-note">10-K filed 2026-02-24 &middot; year ended 2025-12-31</span></td><td class="sg-num">$65.0 billion</td><td class="sg-num">$16.4 billion</td><td class="sg-num">74.8%</td><td class="sg-num">$18.3 billion</td><td class="sg-num">28.1%</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/0000078003-26-000026-index.htm" rel="noopener">Pfizer Inc.</a><span class="hc-note">10-K filed 2026-02-26 &middot; year ended 2025-12-31</span></td><td class="sg-num">$62.6 billion</td><td class="sg-num">$16.1 billion</td><td class="sg-num">74.3%</td><td class="sg-num">$7.8 billion</td><td class="sg-num">12.4%</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/0001551152-26-000008-index.htm" rel="noopener">AbbVie Inc.</a><span class="hc-note">10-K filed 2026-02-20 &middot; year ended 2025-12-31</span></td><td class="sg-num">$61.2 billion</td><td class="sg-num">$18.2 billion</td><td class="sg-num">70.2%</td><td class="sg-num">$4.2 billion</td><td class="sg-num">6.9%</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/0000200406-26-000016-index.htm" rel="noopener">Johnson &amp; Johnson</a><span class="hc-note">10-K filed 2026-02-11 &middot; year ended 2025-12-28</span></td><td class="sg-num">$94.2 billion</td><td class="sg-num">$30.3 billion</td><td class="sg-num">67.9%</td><td class="sg-num">$26.8 billion</td><td class="sg-num">28.5%</td></tr></tbody></table></div>
+      <div class="sg-viz" data-sg-viz="sec-net"><p class="sg-viz-title">Net margin, fiscal year 2025 (net income as a share of revenue)</p><ul class="sg-bars hc-wide"><li title="Eli Lilly and Company: 31.7% net margin"><span class="sg-bar-name">Eli Lilly and Company</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:100.0%;"></span></span><span class="sg-bar-val">31.7%</span></li><li title="Johnson &amp; Johnson: 28.5% net margin"><span class="sg-bar-name">Johnson &amp; Johnson</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:89.9%;"></span></span><span class="sg-bar-val">28.5%</span></li><li title="Merck &amp; Co., Inc.: 28.1% net margin"><span class="sg-bar-name">Merck &amp; Co., Inc.</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:88.6%;"></span></span><span class="sg-bar-val">28.1%</span></li><li title="Pfizer Inc.: 12.4% net margin"><span class="sg-bar-name">Pfizer Inc.</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:39.1%;"></span></span><span class="sg-bar-val">12.4%</span></li><li title="AbbVie Inc.: 6.9% net margin"><span class="sg-bar-name">AbbVie Inc.</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:21.8%;"></span></span><span class="sg-bar-val">6.9%</span></li></ul></div>
+      <p class="sg-meta" style="margin-top:0.4rem;"><b>What this is:</b> company-wide totals for each company&rsquo;s whole business. Gross margin is revenue minus cost of products sold, divided by revenue; net margin is net income divided by revenue. Both are calculated from the reported figures. <b>What it is not:</b> the margin on any one drug, or on U.S. sales alone. Johnson &amp; Johnson&rsquo;s totals include its medical device business. Source: SEC EDGAR Form 10-K filings linked in the table, read through the SEC&rsquo;s <a href="https://www.sec.gov/search-filings" rel="noopener">company filing</a> data.</p>
+    </section>
+
+    <section class="sg-card sg-entry" id="sg-pbm" data-sg-ledger-section="pbm_rebates" aria-labelledby="sg-pbm-h">
+      <h2 id="sg-pbm-h">Ledger 5: Drug middlemen and rebates</h2>
+      <p>Pharmacy benefit managers (PBMs) manage prescription drug benefits for health plans and negotiate rebates with drug companies. Their contracts are mostly private, but federal agencies have published findings:</p>
+      <ul style="margin-top:0.5rem;">
+        <li><b>FTC interim staff report, July 9, 2024.</b> The top three PBMs processed nearly 80% of the approximately 6.6 billion prescriptions dispensed by U.S. pharmacies in 2023, and the top six processed more than 90%. Pharmacies affiliated with the three largest PBMs received 68% of specialty drug dispensing revenue in 2023.</li>
+        <li><b>FTC second interim staff report, January 14, 2025.</b> Studying 51 specialty generic drugs from 2017 to 2022, FTC staff found that pharmacies affiliated with the three largest PBMs generated <b>more than $7.3 billion</b> in dispensing revenue above the drugs&rsquo; estimated acquisition cost (NADAC), and that the PBMs separately generated an estimated <b>$1.4 billion</b> from spread pricing, meaning billing plan clients more than they paid pharmacies.</li>
+        <li><b>GAO, September 5, 2023.</b> Medicare Part D plan sponsors received <b>$48.6 billion</b> in rebates from drug manufacturers in 2021. Three drug classes accounted for 73% of rebates. GAO found that payments by beneficiaries were more than plan sponsor payments, after rebates, for 79 of the 100 drugs receiving the most rebates.</li>
+      </ul>
+      <p class="sg-meta" style="margin-top:0.4rem;"><b>What this is:</b> findings as the agencies stated them. The FTC reports are staff reports from an ongoing study. <b>What it is not:</b> a finding about any one plan, pharmacy or patient. Sources: FTC, <a href="https://www.ftc.gov/news-events/news/press-releases/2024/07/ftc-releases-interim-staff-report-prescription-drug-middlemen" rel="noopener">interim staff report release (2024)</a> and <a href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-releases-second-interim-staff-report-prescription-drug-middlemen" rel="noopener">second interim staff report release (2025)</a>; GAO, <a href="https://www.gao.gov/products/gao-23-105270" rel="noopener">GAO-23-105270</a>.</p>
+    </section>
+
+    <section class="sg-card" id="sg-notyet" data-sg-notyet aria-labelledby="sg-notyet-h">
+      <h2 id="sg-notyet-h">Not yet in this ledger</h2>
+      <ul>
+        <li><b>Net prices after rebates.</b> Rebates between drug companies and PBMs are mostly confidential, so the price finally paid is often not public.</li>
+        <li><b>Biologic patents.</b> Biologics such as Enbrel and Stelara are listed in the FDA Purple Book, which is not counted here.</li>
+        <li><b>Utah drug prices.</b> Utah Medicaid and state employee plan drug costs are not read yet.</li>
+        <li><b>Research and development spending</b> by company, from the same 10-K filings.</li>
+        <li><b>Congressional Budget Office estimates</b> on drug prices and development.</li>
+      </ul>
+    </section>
+
+    <section class="sg-card" aria-labelledby="sg-mvl">
+      <h2 id="sg-mvl">Minimum viable ledger</h2>
+      <ul style="margin-top:0.5rem;" data-sg-mvl>
+          <li data-sg-mvl-item="negotiation">Each Medicare negotiated price beside the list price CMS published, by price year.</li>
+          <li data-sg-mvl-item="payments">Drug and device company payments, totaled nationwide and linked to the Utah totals.</li>
+          <li data-sg-mvl-item="patents">Patents listed in the FDA Orange Book, counted by drug application.</li>
+          <li data-sg-mvl-item="margins">Drug company revenue, costs and margins, quoted from Form 10-K.</li>
+          <li data-sg-mvl-item="middlemen">Federal findings on pharmacy benefit managers and rebates.</li>
+      </ul>
+    </section>
+
+    <section class="sg-card sg-mpt" data-sunlight-mpt aria-labelledby="sunlight-mpt-h">
+      <h2 id="sunlight-mpt-h">Market-Power Test: Pharma &amp; Drug Pricing</h2>
+      <p>Three questions to ask of any company or sector. Each one is answered from public records, not opinion.</p>
+      <ol>
+          <li data-mpt-q="choice"><b>Choice.</b> Can a customer or taxpayer walk away and use a real alternative?</li>
+          <li data-mpt-q="concentration"><b>Concentration.</b> Do a few firms hold most of the market in this place?</li>
+          <li data-mpt-q="public_backing"><b>Public backing.</b> Does public money, a public charter or a public guarantee stand behind it?</li>
+      </ol>
+      <p>The more of these the record answers “no choice”, “a few firms” or “yes, public backing”, the more a full public ledger helps people see the whole picture.</p>
+    </section>
+
+    <section class="sg-card" aria-labelledby="sg-moves">
+      <h2 id="sg-moves">Utah starting moves</h2>
+      <ol style="margin:0.3rem 0 0;padding-left:1.3rem;" data-sg-moves>
+          <li data-sg-move="utah_payments">Link each Utah company-payment total on Sunlight Healthcare to the nationwide totals here.</li>
+          <li data-sg-move="utah_medicaid">Read Utah Medicaid&rsquo;s public preferred drug list and add what Utah pays for a few common drugs, with the date.</li>
+          <li data-sg-move="utah_negotiation">Add the 2027 and 2028 negotiated-price tables beside the 2026 table, as CMS published them.</li>
+      </ol>
+    </section>
+
+    <section class="sg-card" aria-labelledby="sg-sources">
+      <h2 id="sg-sources">Public data sources</h2>
+      <ul style="margin-top:0.5rem;" data-sg-sources>
+          <li data-sg-source="cms_negotiation"><a href="https://www.cms.gov/initiatives/medicare-prescription-drug-affordability/overview/medicare-drug-price-negotiation-program/selected-drugs-negotiated-prices" rel="noopener">CMS Selected Drugs and Negotiated Prices</a> &middot; Medicare negotiated prices and list prices</li>
+          <li data-sg-source="open_payments"><a href="https://openpaymentsdata.cms.gov/" rel="noopener">CMS Open Payments</a> &middot; drug and device company payments</li>
+          <li data-sg-source="orange_book"><a href="https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files" rel="noopener">FDA Orange Book data files</a> &middot; patents listed for brand-name drugs</li>
+          <li data-sg-source="sec"><a href="https://www.sec.gov/search-filings" rel="noopener">SEC EDGAR company filings</a> &middot; Form 10-K annual reports</li>
+          <li data-sg-source="ftc"><a href="https://www.ftc.gov/reports/specialty-generic-drugs-growing-profit-center-vertically-integrated-pharmacy-benefit-managers" rel="noopener">FTC second interim staff report on PBMs</a> &middot; specialty generic drug markups</li>
+          <li data-sg-source="gao"><a href="https://www.gao.gov/products/gao-23-105270" rel="noopener">GAO-23-105270</a> &middot; Medicare Part D rebates</li>
+      </ul>
+    </section>
+
+    <a class="sg-card sg-live" href="/sunlight/rocky-mountain-power" data-sg-live-example>
+      <span class="sg-ask-kicker" style="display:block;font:600 0.78rem/1 'Barlow Condensed',system-ui,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#f5d77a;margin-bottom:0.45rem;">The live example</span>
+      <b>Rocky Mountain Power rate case &rarr;</b>
+      <span style="display:block;color:#c3d1ea;margin-top:0.3rem;">The same ledger pattern, filled in: what was asked for, what was ordered, what stayed confidential, and every source document.</span>
+    </a>
+
+    <p class="sg-foot">Sunlight Pharma &amp; Drug Pricing is a filing label for transparency under Sunlight Governance, not a verdict on any company, agency, pharmacy or official. As of December 18, 2026. <a href="/sunlight">What Sunlight Governance is</a> &middot; <a href="/sunlight-healthcare">Sunlight Healthcare</a> &middot; <a href="/#say-vs-do">Search the record</a>.</p>
+  </main>
+</body>
+</html>
