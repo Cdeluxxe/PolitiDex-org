@@ -3666,6 +3666,125 @@
         sources:[
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-08", date:"2026-07-08", link:"https://x.com/RepThomasMassie/status/2074985853651169361", excerpt:"\"Might as well call it Trumpcare now. Our party has made no serious effort to repeal Obamacare and legalize affordable health insurance after taking control of the House, Senate & White House. Why? Because the current system enriches insurance and hospital companies.\"" },
         ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026): official massie.house.gov press releases preferred; his own verified X posts otherwise ──
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Proof of Citizenship to Register", icon:"🪪", pos:"support", issueKey:"proof_of_citizenship", issueStance:"support", claim:'campaign',
+        text:"Asked about the SAVE Act, he replied: “I voted for the Save Act twice, even though it eventually became a weapon of mass distraction used on MAGA by DC RINOs.” He also wrote: “I say this as a Republican who’s voted for the SAVE Act multiple times.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-10-24.",
+        source:{label:"x.com — social media post, 2026-10-24", url:"https://x.com/RepThomasMassie/status/2114075782196899893"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-10-24", date:"2026-10-24", link:"https://x.com/RepThomasMassie/status/2114075782196899893", excerpt:"\"I voted for the Save Act twice, even though it eventually became a weapon of mass distraction used on MAGA by DC RINOs.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-09-05", date:"2026-09-05", link:"https://x.com/RepThomasMassie/status/2096239891860295697", excerpt:"\"Pure political theater. I say this as a Republican who’s voted for the SAVE Act multiple times.\"" }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Debt Limit", icon:"🏦", pos:"oppose", issueKey:"debt_ceiling", issueStance:"oppose", claim:'campaign',
+        text:"Explaining his vote against the Full Faith and Credit Act, he said: “I voted against the Full Faith and Credit Act today because it is a debt limit increase, and I think many do not realize that,” adding, “Instead of helping to bring the national debt under control, this bill will only make a bad problem worse.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2013-05-09.",
+        source:{label:"massie.house.gov — official press release, 2013-05-09", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395169"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2013-05-09", date:"2013-05-09", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395169", excerpt:"\"I voted against the Full Faith and Credit Act today because it is a debt limit increase, and I think many do not realize that,\" said Rep. Massie. ... \"Instead of helping to bring the national debt under control, this bill will only make a bad problem worse,\" continued Massie." }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Criminal Justice Reform", icon:"🤝", pos:"support", issueKey:"justice_reform", issueStance:"support", claim:'campaign',
+        text:"Introducing the bipartisan Justice Safety Valve Act with Rep. Bobby Scott, he said: “The one size fits all approach of federally mandated minimums does not give local judges the latitude they need to ensure that punishments fit the crimes,” adding that “nonviolent offenders are sometimes given excessive sentences.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2013-04-24.",
+        source:{label:"massie.house.gov — official press release, 2013-04-24", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395168"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2013-04-24", date:"2013-04-24", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395168", excerpt:"\"The one size fits all approach of federally mandated minimums does not give local judges the latitude they need to ensure that punishments fit the crimes,\" said Rep. Massie. \"As a result, nonviolent offenders are sometimes given excessive sentences.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepThomasMassie/status/2133368283143225682", excerpt:"\"Leave up to Republicans to pass an anti-gun mandatory-minimum bill on the last day of Congress. I’m a no on this turd. A crime is a crime, regardless of whether a gun is involved.\"" }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Climate Action & Clean Energy", icon:"🌱", pos:"oppose", issueKey:"climate_action", issueStance:"oppose", claim:'campaign',
+        text:"On the U.S. withdrawal from the Paris Climate Accord, he said: “There is no way to meet the level of CO2 emissions that President Obama signed up for in the Paris Climate Accord without drastically raising the price of energy on every consumer in the United States and hurting our economy. Pulling out of this agreement was the smart thing to do and I applaud President Trump on his decision.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2017-06-01.",
+        source:{label:"massie.house.gov — official press release, 2017-06-01", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395234"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2017-06-01", date:"2017-06-01", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395234", excerpt:"\"There is no way to meet the level of CO2 emissions that President Obama signed up for in the Paris Climate Accord without drastically raising the price of energy on every consumer in the United States and hurting our economy. Pulling out of this agreement was the smart thing to do and I applaud President Trump on his decision.\"" }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Religious Liberty Focus", icon:"⛪", pos:"support", issueKey:"religious_liberty", issueStance:"support", claim:'campaign',
+        text:"Co-sponsoring the Health Care Conscience Rights Act, he said: “Obamacare is expensive, unconstitutional, and threatens our First Amendment right of conscience. This bill protects churches, religious organizations, and business owners from being forced to violate their beliefs.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2013-04-16.",
+        source:{label:"massie.house.gov — official press release, 2013-04-16", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395166"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2013-04-16", date:"2013-04-16", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395166", excerpt:"\"Obamacare is expensive, unconstitutional, and threatens our First Amendment right of conscience,\" said Rep. Massie. \"This bill protects churches, religious organizations, and business owners from being forced to violate their beliefs.\"" }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"D.C. Self-Rule (Home Rule)", icon:"🏛️", pos:"oppose", issueKey:"dc_home_rule", issueStance:"oppose", claim:'campaign',
+        text:"He introduced an amendment to block the District of Columbia from using funds to enforce its firearms registration and related gun laws, saying “Congress has the authority to legislate in this area pursuant to Article I, Section 8, Clause 17 of the Constitution,” and later introduced the D.C. Personal Protection Reciprocity Act to let out-of-state permit holders carry in D.C.",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2014-07-24.",
+        source:{label:"massie.house.gov — official press release, 2014-07-24", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395146"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2014-07-24", date:"2014-07-24", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395146", excerpt:"Today, Congressman Massie introduced an amendment to the Financial Services and General Government Appropriations Act of 2015 that would block the District of Columbia from using taxpayer dollars to enforce the following DC laws: the Firearms Registration Amendment Act of 2008 ... Massie concluded, \"Congress has the authority to legislate in this area pursuant to Article I, Section 8, Clause 17 of the Constitution\"" },
+          { type:"official press release", label:"massie.house.gov — official press release, 2017-06-15", date:"2017-06-15", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395235", excerpt:"Congressman Massie Introduces the D.C Personal Protection Reciprocity Act ... would allow individuals with a valid concealed carry permit issued from their home state to carry their firearms in the District of Columbia." }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Rebuild Roads & Bridges", icon:"🚧", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
+        text:"Introducing the DRIVE Act, he said the bill “would help keep the Highway Trust Fund solvent and improve our national infrastructure, without raising the gas tax, by refocusing the Highway Trust Fund on its original and proper role of building and maintaining federal highways and bridges.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2015-03-19.",
+        source:{label:"massie.house.gov — official press release, 2015-03-19", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395202"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2015-03-19", date:"2015-03-19", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395202", excerpt:"The DRIVE Act (H.R. 1461) would help keep the Highway Trust Fund solvent and improve our national infrastructure, without raising the gas tax, by refocusing the Highway Trust Fund on its original and proper role of building and maintaining federal highways and bridges." }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Audit Spending & the Fed", icon:"🧾", pos:"support", issueKey:"audit_spending", issueStance:"support", claim:'campaign',
+        text:"Reintroducing H.R. 24, the Federal Reserve Transparency Act, “also known as ‘Audit the Fed,’” he said: “The American public deserves more insight into the practices of the Federal Reserve,” and “The American people benefit when we work to increase government transparency.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2025-01-03.",
+        source:{label:"massie.house.gov — official press release, 2025-01-03", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395681"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2025-01-03", date:"2025-01-03", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395681", excerpt:"Today, Congressman Thomas Massie reintroduced H.R. 24, the Federal Reserve Transparency Act of 2025, also known as \"Audit the Fed.\" The bill would require the Comptroller General to conduct a full examination of the Board of Governors of the Federal Reserve System and the Federal Reserve Banks. \"The American public deserves more insight into the practices of the Federal Reserve,\" Rep. Massie said." }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"America First", icon:"🇺🇸", pos:"support", issueKey:"america_first", issueStance:"support", claim:'campaign',
+        text:"Introducing the NATO Act to remove the United States from NATO, he said: “NATO is a Cold War relic. We should withdraw from NATO and use that money to defend our own country, not socialist countries,” and “Our Constitution did not authorize permanent foreign entanglements, something our Founding Fathers explicitly warned us against.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2025-12-09.",
+        source:{label:"massie.house.gov — official press release, 2025-12-09", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395782"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2025-12-09", date:"2025-12-09", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395782", excerpt:"\"NATO is a Cold War relic. We should withdraw from NATO and use that money to defend our own country, not socialist countries,\" said Rep. Thomas Massie. ... \"Our Constitution did not authorize permanent foreign entanglements, something our Founding Fathers explicitly warned us against.\"" }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Strategic Engagement", icon:"⚖️", pos:"oppose", issueKey:"foreign_balance", issueStance:"oppose", claim:'campaign',
+        text:"His NATO Act would require the President to notify NATO of U.S. withdrawal; he said: “We should withdraw from NATO and use that money to defend our own country, not socialist countries,” and “America should not be the world’s security blanket—especially when wealthy countries refuse to pay for their own defense.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2025-12-09.",
+        source:{label:"massie.house.gov — official press release, 2025-12-09", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395782"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2025-12-09", date:"2025-12-09", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395782", excerpt:"\"NATO is a Cold War relic. We should withdraw from NATO and use that money to defend our own country, not socialist countries,\" said Rep. Thomas Massie. ... \"America should not be the world’s security blanket—especially when wealthy countries refuse to pay for their own defense.\"" }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Pro-Growth Deregulation", icon:"📈", pos:"support", issueKey:"econ_growth", issueStance:"support", claim:'campaign',
+        text:"Voting to pass the REINS Act, which he originally cosponsored, he said: “Excessive regulation stifles economic growth, hurts small businesses, and raises consumer prices. It is vital that Congress act to reduce our regulatory burden which raises consumer prices, reduces wages, and costs jobs.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2013-08-02.",
+        source:{label:"massie.house.gov — official press release, 2013-08-02", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395184"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2013-08-02", date:"2013-08-02", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395184", excerpt:"\"Excessive regulation stifles economic growth, hurts small businesses, and raises consumer prices,\" said Rep. Massie. \"It is vital that Congress act to reduce our regulatory burden which raises consumer prices, reduces wages, and costs jobs.\"" }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Help Small Businesses", icon:"🏪", pos:"support", issueKey:"econ_smallbiz", issueStance:"support", claim:'campaign',
+        text:"On the REINS Act, he said: “Excessive regulation stifles economic growth, hurts small businesses, and raises consumer prices.” On the Red Meat Inspection Exemption Act, he said it “will reduce the regulatory burden placed on small meat producers and enhance their ability to sell directly to local consumers.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2013-08-02.",
+        source:{label:"massie.house.gov — official press release, 2013-08-02", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395184"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2013-08-02", date:"2013-08-02", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395184", excerpt:"\"Excessive regulation stifles economic growth, hurts small businesses, and raises consumer prices,\" said Rep. Massie." },
+          { type:"official press release", label:"massie.house.gov — official press release, 2026-10-05", date:"2026-10-05", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395858", excerpt:"\"The Red Meat Inspection Exemption Act will reduce the regulatory burden placed on small meat producers and enhance their ability to sell directly to local consumers.\"" }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Food Safety & FDA Oversight", icon:"🥫", pos:"oppose", issueKey:"food_drug_safety", issueStance:"oppose", claim:'campaign',
+        text:"Introducing the Interstate Milk Freedom Act, he said: “Executive branch agencies, such as the Food and Drug Administration (FDA), do not and should not have the power to shut down trade between peaceful farmers and willing consumers.” He also introduced the Red Meat Inspection Exemption Act so qualifying small farmers can process livestock for direct sale “without federal interference.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2026-03-10.",
+        source:{label:"massie.house.gov — official press release, 2026-03-10", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395807"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2026-03-10", date:"2026-03-10", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395807", excerpt:"\"Executive branch agencies, such as the Food and Drug Administration (FDA), do not and should not have the power to shut down trade between peaceful farmers and willing consumers,\" said Rep. Massie." },
+          { type:"official press release", label:"massie.house.gov — official press release, 2026-10-05", date:"2026-10-05", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395858", excerpt:"The bill allows qualifying small farmers to slaughter and process their own livestock for direct-to-consumer sale without federal interference." }
+        ] },
+      // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
+      { topic:"Congressional Oversight", icon:"🕵️", pos:"support", issueKey:"congress_oversight", issueStance:"support", claim:'campaign',
+        text:"On Bill and Hillary Clinton’s refusal to comply with an Oversight Committee subpoena, he said: “The Clintons are not above the law. If they fail to appear, they should be arrested.” He also criticized Leon Black for thumbing “his nose at congressional subpoena.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-01-16.",
+        source:{label:"x.com — social media post, 2026-01-16", url:"https://x.com/RepThomasMassie/status/2012216491555373084"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-01-16", date:"2026-01-16", link:"https://x.com/RepThomasMassie/status/2012216491555373084", excerpt:"\"Here’s the second half of my interview w/ @emilyjashinsky & @ryangrim about Bill & Hillary Clinton’s refusal to comply with an Oversight Committee subpoena. The Clintons are not above the law. If they fail to appear, they should be arrested.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-09-03", date:"2026-09-03", link:"https://x.com/RepThomasMassie/status/2095594888985272413", excerpt:"\"The height of arrogance. Billionaire and close Epstein associate Leon Black thumbs his nose at congressional subpoena.\"" }
+        ] },
     ],
     owens: [
       { topic:'Background-Check Bills', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Opposing the 2021 background-check bills, said "in this last week, I received over 1,000 emails from constituents in strong opposition to these anti-gun bills," describing the right to own a gun as "granted to me by God" and something that "cannot be taken away from me by D.C. bureaucrats."', source:{label:'Washington Examiner, March 11, 2021', url:'https://www.washingtonexaminer.com/news/burgess-owens-slams-gun-control-legislation-right-own-gun-granted-god'} },
