@@ -1962,6 +1962,20 @@
       { topic:'Social Security & Medicare', icon:'👵', pos:'support', issueKey:'social_security', issueStance:'support', text:'Campaigns on protecting Social Security and Medicare from cuts.' },
       { topic:'Prescription Drug Prices', icon:'💉', pos:'support', issueKey:'health_drug_prices', issueStance:'support', text:'Backed Medicare drug-price negotiation and capping insulin costs.', evidence:'Voted for the 2022 Inflation Reduction Act drug-pricing provisions.', source:{label:'Congress.gov', url:'https://www.congress.gov'} },
       { topic:'Cost of Living', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', text:'Focuses on lowering costs for working families.' },
+      { topic:"Restrictions on Foreign Farmland & Farm Credit", icon:"🌾", pos:"support", issueKey:"foreign_farmland_ownership", issueStance:"support", claim:'campaign',
+        text:"In a September 27, 2022 bipartisan Senate press release introducing legislation to bar foreign individuals from the Farm Credit System (single primary source), he said: \"We created the Farm Credit System to ensure farmers and agriculture workers in Ohio and across the country have access to affordable credit – not to benefit foreign investors and hostile governments. Foreign governments, especially China, have bought up prime farmland across this country at an alarming rate for decades.\"",
+        detail:"Official Senate press release, not a vote — grassley.senate.gov (single source), 2022-09-27.",
+        source:{label:"grassley.senate.gov — official bipartisan Senate press release, 2022-09-27", date:"2022-09-27", link:"https://www.grassley.senate.gov/news/news-releases/grassley-brown-propose-banning-foreign-individuals-from-obtaining-us-farm-credit"},
+        sources:[
+          { type:"official Senate press release", label:"grassley.senate.gov — official bipartisan Senate press release, 2022-09-27", date:"2022-09-27", link:"https://www.grassley.senate.gov/news/news-releases/grassley-brown-propose-banning-foreign-individuals-from-obtaining-us-farm-credit", excerpt:"\"We created the Farm Credit System to ensure farmers and agriculture workers in Ohio and across the country have access to affordable credit – not to benefit foreign investors and hostile governments.\"" },
+        ] },
+      { topic:"Targeting Farm Program Payments to Working Family Farmers", icon:"🌽", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
+        text:"In a July 27, 2023 bipartisan Senate press release introducing the Farm Program Integrity Act (single primary source), he said: \"Too often, farm program payments have gone to producers who do not need the support, or to people who aren’t even involved in farming. With this commonsense bill we can ensure assistance is directed toward working Ohio farmers.\"",
+        detail:"Official Senate press release, not a vote — grassley.senate.gov (single source), 2023-07-27.",
+        source:{label:"grassley.senate.gov — official bipartisan Senate press release, 2023-07-27", date:"2023-07-27", link:"https://www.grassley.senate.gov/news/news-releases/grassley-brown-introduce-bill-to-target-farm-payments-where-needed-most"},
+        sources:[
+          { type:"official Senate press release", label:"grassley.senate.gov — official bipartisan Senate press release, 2023-07-27", date:"2023-07-27", link:"https://www.grassley.senate.gov/news/news-releases/grassley-brown-introduce-bill-to-target-farm-payments-where-needed-most", excerpt:"\"Too often, farm program payments have gone to producers who do not need the support, or to people who aren’t even involved in farming. With this commonsense bill we can ensure assistance is directed toward working Ohio farmers.\"" },
+        ] },
     ],
     ryan_mackenzie: [ // Ryan Mackenzie — 🏛 U.S. Representative — Pennsylvania (PA-07)
       { topic:'Domestic Energy Production', icon:'🛢', pos:'support', issueKey:'energy_production', issueStance:'support', text:'Voted for the Protecting American Energy Production Act (H.R. 26), which bars a federal moratorium on hydraulic fracturing and affirms state primacy over it; it passed the House 226–188 on February 7, 2025.', evidence:'Recorded a yes vote on H.R. 26, Roll Call 35, February 7, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/202535'} },
@@ -12141,6 +12155,20 @@
         sources:[
           { type:"official House issues page", label:"amodei.house.gov — official House issues page", date:null, link:"https://amodei.house.gov/issues/national-debt", excerpt:"\"it is abundantly clear that unchecked government spending must be reeled in.\" ... \"I will continue to seek areas that merit cuts in spending.\"" },
         ] },
+      { topic:"Mining Permitting Reform & Regulatory Certainty", icon:"⏱", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
+        text:"In a December 18, 2025 official House press release on the Mining Regulatory Clarity Act (single primary source), he said: \"The Mining Regulatory Clarity Act restores decades of established precedent, repairs a permitting process undermined by the Rosemont decision, and gives domestic mining operations the certainty they need to compete aggressively and win.\"",
+        detail:"Official House press release, not a vote — amodei.house.gov (single source), 2025-12-18.",
+        source:{label:"amodei.house.gov — official House press release, 2025-12-18", date:"2025-12-18", link:"https://amodei.house.gov/news-releases/house-passes-amodeis-bill-strengthen-domestic-mineral-supply-chain"},
+        sources:[
+          { type:"official House press release", label:"amodei.house.gov — official House press release, 2025-12-18", date:"2025-12-18", link:"https://amodei.house.gov/news-releases/house-passes-amodeis-bill-strengthen-domestic-mineral-supply-chain", excerpt:"\"The Mining Regulatory Clarity Act restores decades of established precedent, repairs a permitting process undermined by the Rosemont decision, and gives domestic mining operations the certainty they need to compete aggressively and win.\"" },
+        ] },
+      { topic:"Securing the Border & Homeland Security Enforcement", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
+        text:"In a January 22, 2026 official House press release on FY26 Homeland Security funding (single primary source), he said: \"When we look back to a year ago and the disaster at the border the Trump Administration inherited, it’s clear the voices of the American people were taken seriously when they went to the ballot box with the hope of more secure borders, streets free of drugs and violent criminals, and the peace of mind that comes with safer communities.\"",
+        detail:"Official House press release, not a vote — amodei.house.gov (single source), 2026-01-22.",
+        source:{label:"amodei.house.gov — official House press release, 2026-01-22", date:"2026-01-22", link:"https://amodei.house.gov/news-releases/chairman-amodeis-fy26-homeland-security-bill-passes-house"},
+        sources:[
+          { type:"official House press release", label:"amodei.house.gov — official House press release, 2026-01-22", date:"2026-01-22", link:"https://amodei.house.gov/news-releases/chairman-amodeis-fy26-homeland-security-bill-passes-house", excerpt:"\"When we look back to a year ago and the disaster at the border the Trump Administration inherited, it’s clear the voices of the American people were taken seriously when they went to the ballot box with the hope of more secure borders, streets free of drugs and violent criminals, and the peace of mind that comes with safer communities,\"" },
+        ] },
     ],
     greg_stanton: [ // Greg Stanton — U.S. Representative (AZ-4); zero-stance backfill Batch 1 (Dec 17, 2026), own official page or release
       { topic:"Ban Congressional Stock Trading", icon:"🚫", pos:"support", issueKey:"stock_trading_ban", issueStance:"support", claim:'campaign',
@@ -13863,6 +13891,20 @@
         sources:[
           { type:"official House issues page", label:"soto.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://soto.house.gov/issues/housing", excerpt:"\"As Central Florida continues to grow, creating affordable housing opportunities remains a top priority for Congressman Soto.\"" },
         ] },
+      { topic:"Federal Investment in Transportation & Airport Infrastructure", icon:"🚧", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
+        text:"In a May 28, 2025 official House press release announcing over $33.5 million in FY25 Airport Infrastructure Grants (single primary source), he said: \"Thanks to our Infrastructure Law, we’ve helped secure millions in federal investments to modernize our airports—supporting safer, more efficient travel while meeting the demands of one of the fastest-growing regions in the country.\"",
+        detail:"Official House press release, not a vote — soto.house.gov (single source), 2025-05-28.",
+        source:{label:"soto.house.gov — official House press release, 2025-05-28", date:"2025-05-28", link:"https://soto.house.gov/media/press-releases/soto-announces-over-335-million-fy25-airport-infrastructure-grants-orlando"},
+        sources:[
+          { type:"official House press release", label:"soto.house.gov — official House press release, 2025-05-28", date:"2025-05-28", link:"https://soto.house.gov/media/press-releases/soto-announces-over-335-million-fy25-airport-infrastructure-grants-orlando", excerpt:"\"Thanks to our Infrastructure Law, we’ve helped secure millions in federal investments to modernize our airports—supporting safer, more efficient travel while meeting the demands of one of the fastest-growing regions in the country,\"" },
+        ] },
+      { topic:"Expanding VA Health Care & Burn-Pit Support for Veterans", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"On his official House Issues page under Military & Veterans (single primary source), his office states: \"Congressman Soto is a strong advocate for Central Florida veterans and service members. During the 117th Congress, he supported the PACT Act to ensure veterans exposed to toxic burn pits get the care they need.\"",
+        detail:"Official House issues page, not a vote — soto.house.gov (single source), read 2026-12-18.",
+        source:{label:"soto.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://soto.house.gov/issues"},
+        sources:[
+          { type:"official House issues page", label:"soto.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://soto.house.gov/issues", excerpt:"\"Congressman Soto is a strong advocate for Central Florida veterans and service members. During the 117th Congress, he supported the PACT Act to ensure veterans exposed to toxic burn pits get the care they need.\"" },
+        ] },
     ],
     daniel_webster: [ // Daniel Webster — U.S. Representative (FL-11); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
       { topic:"Balanced Budget Amendment", icon:"📉", pos:"support", issueKey:"balanced_budget_amendment", issueStance:"support", claim:'campaign',
@@ -14047,6 +14089,20 @@
         sources:[
           { type:"official House issues page", label:"frankel.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://frankel.house.gov/issues/issue/?IssueID=14905", excerpt:"\"As a grandmother, I believe no parent or grandparent should fear for their child’s safety at school, the movies, or the grocery store.\" ... \"That’s why I have supported several policies to keep our communities safe from gun violence.\"" },
         ] },
+      { topic:"Expanding Affordable Child Care for Working Families", icon:"🧸", pos:"support", issueKey:"child_care", issueStance:"support", claim:'campaign',
+        text:"On her Child and Long-Term Care issues page (single primary source), she writes: \"I am committed to ensuring families can access quality, affordable care for their children and their families.\"",
+        detail:"Official House issues page, not a vote — frankel.house.gov (single source), read 2026-12-18.",
+        source:{label:"frankel.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://frankel.house.gov/Issues/Issue/?IssueID=14903"},
+        sources:[
+          { type:"official House issues page", label:"frankel.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://frankel.house.gov/Issues/Issue/?IssueID=14903", excerpt:"\"I am committed to ensuring families can access quality, affordable care for their children and their families.\"" },
+        ] },
+      { topic:"Supporting Student Veterans & Transition Services", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"In a December 2, 2025 official House press release introducing the Veteran Education Empowerment Act (single primary source), she said: \"Our Veterans are patriots who have served our country—they deserve every tool to succeed in their next chapter. Student Veteran Success Centers provide the academic support, mentorship, and community that help them thrive.\"",
+        detail:"Official House press release, not a vote — frankel.house.gov (single source), 2025-12-02.",
+        source:{label:"frankel.house.gov — official House press release, 2025-12-02", date:"2025-12-02", link:"https://frankel.house.gov/news/documentsingle.aspx?DocumentID=4933"},
+        sources:[
+          { type:"official House press release", label:"frankel.house.gov — official House press release, 2025-12-02", date:"2025-12-02", link:"https://frankel.house.gov/news/documentsingle.aspx?DocumentID=4933", excerpt:"\"Our Veterans are patriots who have served our country—they deserve every tool to succeed in their next chapter. Student Veteran Success Centers provide the academic support, mentorship, and community that help them thrive.\"" },
+        ] },
     ],
     // ── Zero-stance backfill, Batch 7 (Dec 18, 2026): sitting House members with no stance cards.
     // Each card quotes the member's own official House issues page or press release, read on 2026-12-18,
@@ -14141,6 +14197,20 @@
         source:{label:"mariodiazbalart.house.gov — official issue page, read 2026-12-18", url:"https://mariodiazbalart.house.gov/issues/tax-relief"},
         sources:[
           { type:"official House issues page", label:"mariodiazbalart.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mariodiazbalart.house.gov/issues/tax-relief", excerpt:"\"I strongly believe that tax relief is an important step in securing a healthy economy and stimulating job growth.\" ... \"I support efforts to eliminate unfair taxes, such as the marriage penalty and the death tax.\"" },
+        ] },
+      { topic:"Peace Through Strength & Revitalizing the U.S. Military", icon:"🦅", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
+        text:"In a September 10, 2025 official House press release on the FY26 NDAA (single primary source), he said: \"Under President Trump’s leadership, we are restoring our military’s focus on its core mission of protecting the homeland and revitalizing the American military to defend the national security interests of the United States and its people.\"",
+        detail:"Official House press release, not a vote — mariodiazbalart.house.gov (single source), 2025-09-10.",
+        source:{label:"mariodiazbalart.house.gov — official House press release, 2025-09-10", date:"2025-09-10", link:"https://mariodiazbalart.house.gov/media-center/press-releases/diaz-balart-fy26-ndaa-delivers-peace-through-strength-agenda"},
+        sources:[
+          { type:"official House press release", label:"mariodiazbalart.house.gov — official House press release, 2025-09-10", date:"2025-09-10", link:"https://mariodiazbalart.house.gov/media-center/press-releases/diaz-balart-fy26-ndaa-delivers-peace-through-strength-agenda", excerpt:"\"Under President Trump’s leadership, we are restoring our military’s focus on its core mission of protecting the homeland and revitalizing the American military to defend the national security interests of the United States and its people.\"" },
+        ] },
+      { topic:"Streamlining Federal Permitting for Energy & Projects", icon:"⏱", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
+        text:"In a December 2, 2026 official House press release supporting permitting reform (single primary source), he said: \"Permitting reform is a vital step to unleash American energy and mineral production and lower the costs for the American people.\"",
+        detail:"Official House press release, not a vote — mariodiazbalart.house.gov (single source), 2026-12-02.",
+        source:{label:"mariodiazbalart.house.gov — official House press release, 2026-12-02", date:"2026-12-02", link:"https://mariodiazbalart.house.gov/media-center/press-releases/congressman-diaz-balart-supports-permitting-reform"},
+        sources:[
+          { type:"official House press release", label:"mariodiazbalart.house.gov — official House press release, 2026-12-02", date:"2026-12-02", link:"https://mariodiazbalart.house.gov/media-center/press-releases/congressman-diaz-balart-supports-permitting-reform", excerpt:"\"Permitting reform is a vital step to unleash American energy and mineral production and lower the costs for the American people.\"" },
         ] },
     ],
     maria_salazar: [ // Maria Elvira Salazar; zero-stance backfill Batch 7 (Dec 18, 2026), own official page or release
@@ -14302,6 +14372,20 @@
         source:{label:"nikemawilliams.house.gov — official press release, 2026-12-02", url:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-demands-repeal-to-republicans-medicaid-work-reporting-requirements-in-december-continuing-resolution"},
         sources:[
           { type:"official press release", label:"nikemawilliams.house.gov — official press release, 2026-12-02", date:"2026-12-02", link:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-demands-repeal-to-republicans-medicaid-work-reporting-requirements-in-december-continuing-resolution", excerpt:"\"The overnight loss of health coverage for millions of Americans on January 1st is a catastrophe that we can and must avoid. We urge you to repeal the so-called Medicaid work requirements from H.R. 1 in the Continuing Resolution to fund the government past December 11, 2026,\"" },
+        ] },
+      { topic:"Expanding Access to Affordable Child Care", icon:"🧸", pos:"support", issueKey:"child_care", issueStance:"support", claim:'campaign',
+        text:"In a September 4, 2026 official House press release reintroducing the Care is an Economic Development Strategy (CEDS) Act (single primary source), she said: \"As a mama, I know how critical early education and childcare are to the future of our children and the well-being of our families. We are in the midst of a childcare crisis. Too many working families in Georgia and across the country are struggling to find affordable, high-quality care for their children.\"",
+        detail:"Official House press release, not a vote — nikemawilliams.house.gov (single source), 2026-09-04.",
+        source:{label:"nikemawilliams.house.gov — official House press release, 2026-09-04", date:"2026-09-04", link:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-reintroduces-legislation-to-increase-access-to-child-care"},
+        sources:[
+          { type:"official House press release", label:"nikemawilliams.house.gov — official House press release, 2026-09-04", date:"2026-09-04", link:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-reintroduces-legislation-to-increase-access-to-child-care", excerpt:"\"As a mama, I know how critical early education and childcare are to the future of our children and the well-being of our families. We are in the midst of a childcare crisis. Too many working families in Georgia and across the country are struggling to find affordable, high-quality care for their children.\"" },
+        ] },
+      { topic:"Protecting SNAP Food Assistance Access", icon:"🛒", pos:"support", issueKey:"snap_benefits", issueStance:"support", claim:'campaign',
+        text:"In a November 18, 2025 official House press release opposing a USDA proposal requiring all SNAP recipients to reapply (single primary source), she and colleagues wrote: \"Your call to force all SNAP recipients to reapply is troubling. This would overrule federal law and existing state processes, jeopardizing the families that count on SNAP to feed their loved ones.\"",
+        detail:"Official House press release, not a vote — nikemawilliams.house.gov (single source), 2025-11-18.",
+        source:{label:"nikemawilliams.house.gov — official House press release, 2025-11-18", date:"2025-11-18", link:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-leads-opposition-to-usda-plan-requiring-all-snap-recipients-to-reapply"},
+        sources:[
+          { type:"official House press release", label:"nikemawilliams.house.gov — official House press release, 2025-11-18", date:"2025-11-18", link:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-leads-opposition-to-usda-plan-requiring-all-snap-recipients-to-reapply", excerpt:"\"Your call to force all SNAP recipients to reapply is troubling. This would overrule federal law and existing state processes, jeopardizing the families that count on SNAP to feed their loved ones.\"" },
         ] },
     ],
     lucy_mcbath: [ // Lucy McBath; zero-stance backfill Batch 7 (Dec 18, 2026), own official page or release
