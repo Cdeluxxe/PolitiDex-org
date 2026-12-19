@@ -225,4 +225,11 @@ body { overflow-x: clip; }
 .pdxth-nav .pdxth-tabs a:hover,.pdxth-nav .pdxth-tabs a:focus-visible{border-color:var(--ta,#7fb2ff);color:#fff;transform:translateY(-1px);background:linear-gradient(180deg,#26395f,#182644)}
 .pdxth-nav .pdxth-tabs a[aria-current="page"]:hover{background:var(--tb,#17305a)}
 .pdxth-nav .pdxth-tabs a:active{transform:translateY(1px);box-shadow:0 0 0 #0a1122}
+/* PICK-A-ROOM PROMPT. Colt asked that the five Talk rooms read as options to
+   pick from on the first screen. The prompt is drawn by CSS, not added to
+   voice.html, so that document's 16 KB gzip budget is untouched and there is
+   no flash before paint. Colours reuse the tray's own blues (#7fb2ff,
+   #dbe7fb) and slate border, no new palette. */
+.pdxth-nav::before{content:"Which voice do you want to follow today?";display:block;margin:.1rem .45rem .5rem;font:700 .8rem/1.3 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7fb2ff}
+.pdxth-nav .pdxth-tabs a:not([aria-current="page"]){border-color:#5b7aa8}
 @media(max-width:560px){.pdxth-nav .pdxth-tabs li{flex:1 1 calc(50% - .45rem)}.pdxth-nav .pdxth-tabs a{width:100%;justify-content:center;padding:.42rem .6rem}}
