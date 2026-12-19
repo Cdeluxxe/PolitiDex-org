@@ -2317,4 +2317,22 @@
       (document.head || document.documentElement).appendChild(_ls);
     }
   } catch (e) {}
+  // ── v3 COMPACT WORD VS ACTION HEADER MATH + SIDE-BY-SIDE STANCE CARDS ────
+  // compact-wva-v3.js / .css dress the letterhead and this tree's leaves. Loaded
+  // from here (like the Evidence Locker fold above) so person.html and
+  // index.html stay byte-identical. Display only; if either file fails to
+  // load, the page renders exactly as before.
+  try {
+    if (typeof document !== 'undefined' && document.createElement && !window.__pdxV3Load) {
+      window.__pdxV3Load = true;
+      var _v3c = document.createElement('link');
+      _v3c.rel = 'stylesheet';
+      _v3c.href = '/compact-wva-v3.css';
+      (document.head || document.documentElement).appendChild(_v3c);
+      var _v3j = document.createElement('script');
+      _v3j.src = '/compact-wva-v3.js';
+      _v3j.defer = true;
+      (document.head || document.documentElement).appendChild(_v3j);
+    }
+  } catch (e) {}
 })();

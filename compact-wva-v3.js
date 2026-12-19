@@ -1,0 +1,458 @@
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.__pdxV3Compact) return;
+  window.__pdxV3Compact = true;
+
+  /* compact-wva-v3.js — v3 Compact Word vs Action Header Math + Compact
+     Side-by-Side Stance Cards. Display only: nothing here scores or changes a
+     mapping. Every figure is read from engines already on the page:
+       · the Word vs Action figure/verdict off the letterhead stage tile (the
+         same text the header prints), PDXWordAction.read as fallback;
+       · tracked / stated / tested counts off PDXConsistency.profileCounts;
+       · each issue's stated side, record read and verdict off PDXStanceTree.leaf;
+       · mapped votes off PDXConsistency.dossierItems (the drawer's own list);
+       · stance sources off the stance cards (ISSUE_STANCE_DATA) plus the
+         Evidence Locker lines the leaf already carries.
+     The original leaf face button, the scope control, the issue-file link and
+     the Locker lines stay in the DOM (moved, never dropped), so existing taps,
+     filters, search and share hooks keep working. */
+
+  var OPEN = {};
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pidFromPath() {
+    var m = /^\/p\/([^\/?#]+)/.exec(location.pathname || '');
+    if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
+    return '';
+  }
+  function profilePid() {
+    var leaf = document.querySelector('[data-pdxtree-pid], [data-pdxst-pid]');
+    if (leaf) return leaf.getAttribute('data-pdxtree-pid') || leaf.getAttribute('data-pdxst-pid') || '';
+    return pidFromPath();
+  }
+  function jump(target) {
+    try {
+      if (window._pdxNavJump) { window._pdxNavJump(target); return; }
+      var e = document.getElementById(target);
+      if (e && e.scrollIntoView) e.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (x) {}
+  }
+
+  // ── 1. COMPACT HEADER MATH ───────────────────────────────────────────────
+  function headerFigure(pid) {
+    var out = { pct: null, word: '' };
+    var stage = document.querySelector('.pdx-gm-stage[data-pdx-guide="pdxsec-wordaction"] .pdx-onpage-v') ||
+      document.querySelector('.pdx-gm-stage .pdx-onpage-v');
+    if (stage) {
+      var t = (stage.textContent || '').trim();
+      var m = /(\d{1,3}(?:\.\d+)?)%/.exec(t);
+      if (m) out.pct = parseFloat(m[1]);
+      var parts = t.split('·');
+      if (parts.length > 1) out.word = parts.slice(1).join('·').trim();
+    }
+    if (out.pct === null) {
+      try {
+        var WA = window.PDXWordAction;
+        var r = WA && typeof WA.read === 'function' ? WA.read(pid) : null;
+        if (r && typeof r.pct === 'number') {
+          out.pct = r.pct;
+          if (!out.word && r.verdict) out.word = r.verdict.label || '';
+        }
+      } catch (e) {}
+    }
+    return out;
+  }
+  function verdictTone(pct, word) {
+    var w = String(word || '').toLowerCase();
+    if (/contradict|says one thing/.test(w)) return 'bad';
+    if (/mixed/.test(w)) return 'mid';
+    if (/back|stands by|consistent|kept/.test(w)) return 'good';
+    if (pct === null) return 'none';
+    return pct >= 80 ? 'good' : pct >= 65 ? 'mid' : 'bad';
+  }
+  var TONE = {
+    bad:  { c: '#f87171', c2: '#fca5a5', bg: 'rgba(248,113,113,.22)', b: 'rgba(248,113,113,.85)' },
+    mid:  { c: '#f5c842', c2: '#fcd66b', bg: 'rgba(245,200,66,.20)', b: 'rgba(245,200,66,.85)' },
+    good: { c: '#4ade80', c2: '#86efac', bg: 'rgba(74,222,128,.20)', b: 'rgba(74,222,128,.85)' },
+    none: { c: '#9fb4d4', c2: '#c9d6ec', bg: 'rgba(150,175,215,.14)', b: 'rgba(150,175,215,.7)' }
+  };
+
+  function scaleSvg(pct) {
+    // The beam tilts with how far the read sits from an even split (level at
+    // 50%), capped so the pans stay inside the frame. A higher read lifts the
+    // ACTION pan side; the pans themselves stay upright.
+    var tilt = pct === null ? 0 : Math.max(-1, Math.min(1, (pct - 50) / 50)) * 8;
+    var back = (-tilt).toFixed(2);
+    return '<svg class="pdxv3-scale" viewBox="0 0 350 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+      '<g stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+        '<path d="M175 78 V160 M140 163 H210" stroke="#e6eefb" stroke-width="5"/>' +
+        '<g transform="rotate(' + tilt.toFixed(2) + ' 175 86)">' +
+          '<path d="M56 86 H294" stroke="#e6eefb" stroke-width="5"/>' +
+          '<g transform="rotate(' + back + ' 64 86)">' +
+            '<path d="M64 86 L26 128 M64 86 L102 128" stroke="#9fb4d4" stroke-width="2"/>' +
+            '<path d="M18 128 H110 Q106 162 64 162 Q22 162 18 128 Z" stroke="#c4b5fd" stroke-width="3.2" fill="#140f2e"/>' +
+            '<text x="64" y="149" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="1.5" font-family="Barlow Condensed, sans-serif" fill="#d8ccff" stroke="none">WORD</text>' +
+            '<circle cx="64" cy="86" r="4.5" fill="#cbd9ec" stroke="none"/>' +
+          '</g>' +
+          '<g transform="rotate(' + back + ' 286 86)">' +
+            '<path d="M286 86 L248 128 M286 86 L324 128" stroke="#9fb4d4" stroke-width="2"/>' +
+            '<path d="M240 128 H332 Q328 162 286 162 Q244 162 240 128 Z" stroke="#93c5fd" stroke-width="3.2" fill="#0a1530"/>' +
+            '<text x="286" y="149" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="1.5" font-family="Barlow Condensed, sans-serif" fill="#cfe3ff" stroke="none">ACTION</text>' +
+            '<circle cx="286" cy="86" r="4.5" fill="#cbd9ec" stroke="none"/>' +
+          '</g>' +
+        '</g>' +
+        '<path d="M175 64 V86" stroke="#e6eefb" stroke-width="5"/>' +
+      '</g>' +
+      '<circle cx="175" cy="86" r="6.5" fill="#0b1226" stroke="#e6eefb" stroke-width="3"/>' +
+    '</svg>';
+  }
+
+  function headerHtml(pid) {
+    var CS = window.PDXConsistency;
+    var c = null;
+    try { c = CS && typeof CS.profileCounts === 'function' ? CS.profileCounts(pid) : null; } catch (e) { c = null; }
+    if (!c) return '';
+    var fig = headerFigure(pid);
+    var tracked = +c.shown || +c.total || 0;
+    var stated = +c.stated || 0;
+    var tested = +c.tested || 0;
+    var scorable = +c.scorable || 0;
+    if (!tracked) return '';
+    var statedOnly = Math.max(0, stated - tested);
+    var voteOnly = Math.max(0, tracked - stated);
+    var counts = null;
+    try {
+      var r = window.PDXWordAction && window.PDXWordAction.read ? window.PDXWordAction.read(pid) : null;
+      counts = r && r.counts ? r.counts : null;
+    } catch (e) { counts = null; }
+    var tone = TONE[verdictTone(fig.pct, fig.word)];
+    var chips = '';
+    if (counts) {
+      chips = '<div class="pdxv3-chips">' +
+        '<span class="g">' + (+counts.consistent || 0) + ' Backed up</span>' +
+        '<span class="y">' + (+counts.mixed || 0) + ' Mixed</span>' +
+        '<span class="r">' + (+counts.contradicts || 0) + ' Contradicted</span>' +
+      '</div>';
+    }
+    var pctTxt = fig.pct === null ? '—' : (Math.round(fig.pct * 10) / 10) + '%';
+    var word = fig.word || (fig.pct === null ? 'Building' : '');
+    var math = tracked + ' tracked = ' + tested + ' tested + ' + statedOnly + ' stated only + ' + voteOnly + ' vote only. ' +
+      stated + ' stated = ' + tested + ' tested + ' + statedOnly + ' stated only.';
+    return '' +
+      '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span><span class="pdxv3-hm-by">by topic</span></div>' +
+      '<div class="pdxv3-hm-top"><button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="' + tracked + ' tracked issues — open All Issues by Topic">' +
+        '<span class="ico" aria-hidden="true">🌳</span><b>' + tracked + '</b><span class="t">Tracked Issues</span></button></div>' +
+      '<svg class="pdxv3-down" viewBox="0 0 350 16" aria-hidden="true"><path d="M175 0 V10"/><path d="M170 6 L175 12 L180 6"/></svg>' +
+      '<div class="pdxv3-stage" style="--v3-vc:' + tone.c + ';--v3-vc2:' + tone.c2 + ';--v3-vbg:' + tone.bg + ';">' +
+        scaleSvg(fig.pct) +
+        '<button type="button" class="pdxv3-pivot" data-pdxv3-jump="pdxsec-wordaction" style="border-color:' + tone.b + ';" aria-label="Word vs Action: ' + esc(pctTxt + (word ? ' · ' + word : '')) + ' — open the Word vs Action section">' +
+          '<span class="k">Word vs Action</span>' +
+          '<span class="v"><span class="p">' + esc(pctTxt) + '</span>' + (word ? '<span class="c">· ' + esc(word) + '</span>' : '') + '</span>' +
+        '</button>' +
+      '</div>' +
+      '<svg class="pdxv3-branch" viewBox="0 0 350 32" aria-hidden="true">' +
+        '<path class="w" d="M62 1 V24"/><path class="w" d="M56 18 L62 26 L68 18"/>' +
+        '<path class="a" d="M288 1 V24"/><path class="a" d="M282 18 L288 26 L294 18"/>' +
+        '<path class="mid" d="M175 7 V25"/><path class="mid" d="M170 12 L175 6 L180 12"/><path class="mid" d="M170 20 L175 26 L180 20"/>' +
+      '</svg>' +
+      '<div class="pdxv3-bottom">' +
+        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-jump="pdxsec-evidence" aria-label="Word: ' + stated + ' stated, ' + statedOnly + ' stated only — open Evidence and sources">' +
+          '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Word</span>' +
+          '<span class="big">' + stated + '</span>' +
+          '<span class="sm">Stated</span>' +
+          '<span class="sm">' + statedOnly + ' stated only</span>' +
+          '<span class="btn">🧩 Evidence &amp; Sources</span>' +
+        '</button>' +
+        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="' + tested + ' of ' + scorable + ' tested — open the Word vs Action section">' +
+          '<span class="n">' + tested + ' <small>of ' + scorable + '</small></span>' +
+          '<span class="l">Tested</span>' + chips +
+        '</button>' +
+        '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: voting record, ' + voteOnly + ' vote only — open all votes">' +
+          '<span class="hd"><span class="ci" aria-hidden="true">🗳️</span>Action</span>' +
+          '<span class="big two">Voting<br>Record</span>' +
+          '<span class="sm">' + voteOnly + ' vote only</span>' +
+          '<span class="btn">🏛 All Votes</span>' +
+        '</button>' +
+      '</div>' +
+      '<p class="pdxv3-math"><b>Math:</b> ' + esc(math) + '</p>';
+  }
+
+  function mountHeader() {
+    var hero = document.querySelector('.profile-hero');
+    if (!hero || !hero.parentNode) return;
+    var pid = profilePid();
+    if (!pid) return;
+    var html = '';
+    try { html = headerHtml(pid); } catch (e) { html = ''; }
+    var box = hero.parentNode.querySelector(':scope > .pdxv3-hm');
+    if (!html) { if (box) box.parentNode.removeChild(box); return; }
+    if (!box) {
+      box = document.createElement('section');
+      box.className = 'pdxv3-hm';
+      box.setAttribute('aria-label', 'Word vs Action — how the score is built');
+      hero.insertAdjacentElement('afterend', box);
+    }
+    if (box.getAttribute('data-pdxv3-sig') !== html) {
+      box.innerHTML = html;
+      box.setAttribute('data-pdxv3-sig', html);
+    }
+  }
+
+  // ── 2. COMPACT SIDE-BY-SIDE STANCE CARDS ─────────────────────────────────
+  function stanceCards(pid, key) {
+    var out = [];
+    try {
+      var S = window.ISSUE_STANCE_DATA || {};
+      var arr = S[pid] || [];
+      for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].issueKey === key) out.push(arr[i]);
+    } catch (e) {}
+    return out;
+  }
+  function stanceSources(pid, key) {
+    var seen = {}, out = [];
+    stanceCards(pid, key).forEach(function (c) {
+      var list = [];
+      if (c.source && (c.source.url || c.source.label)) list.push({ label: c.source.label, url: c.source.url, excerpt: c.text });
+      (c.sources || []).forEach(function (s) { if (s) list.push({ label: s.label, url: s.link || s.url, excerpt: s.excerpt }); });
+      list.forEach(function (s) {
+        var k = String(s.url || s.label || '');
+        if (!k || seen[k]) return;
+        seen[k] = 1;
+        out.push(s);
+      });
+    });
+    return out;
+  }
+  function sideCls(k) {
+    k = String(k || '').toLowerCase();
+    if (k === 'support' || k === 'supports') return 'g';
+    if (k === 'oppose' || k === 'opposes') return 'r';
+    if (k === 'mixed' || k === 'split') return 'y';
+    return 'n';
+  }
+  function recordSide(rec) {
+    if (!rec || !rec.onRecord) return { label: 'No record yet', cls: 'n' };
+    var tone = rec.tone;
+    if (rec.state === 'scored' || rec.state === 'direction') {
+      if (tone === 'support') return { label: 'Supports', cls: 'g' };
+      if (tone === 'oppose') return { label: 'Opposes', cls: 'r' };
+      if (tone === 'split' || tone === 'mixed') return { label: 'Split', cls: 'y' };
+    }
+    return { label: rec.label || 'On file', cls: 'n' };
+  }
+  function verdictOf(lf) {
+    var rec = lf && lf.record;
+    if (rec && rec.state === 'scored') {
+      var lab = rec.label || '';
+      var cls = /backed/i.test(lab) ? 'g' : /contradict/i.test(lab) ? 'r' : /mixed/i.test(lab) ? 'y' : 'n';
+      var ico = cls === 'g' ? '✓ ' : cls === 'r' ? '✕ ' : cls === 'y' ? '~ ' : '';
+      return { text: ico + lab, pct: typeof rec.pct === 'number' ? rec.pct : null, cls: cls,
+        leg: cls === 'g' ? '#6fdc9a' : cls === 'r' ? '#f08a7a' : cls === 'y' ? '#f5c842' : '#9fb4d4' };
+    }
+    var txt = lf && lf.patternOnly ? 'Pattern only'
+      : (rec && rec.onRecord ? (rec.label || 'On file')
+      : (lf && lf.said && lf.said.stated ? 'Not tested yet' : 'On file'));
+    return { text: txt, pct: null, cls: 'n', leg: '#9fb4d4' };
+  }
+  function depthText(rec) {
+    if (!rec || !rec.onRecord) return '';
+    var d = rec.depth || '';
+    if (rec.docs && !rec.single) {
+      var noun = /vote/i.test(d) ? 'bills' : 'measures';
+      d += ' on ' + rec.docs + ' ' + noun;
+    } else if (rec.single) {
+      d += ' · 1 measure';
+    }
+    return d;
+  }
+
+  function sourcesHtml(leaf, pid, key) {
+    var lockers = leaf.querySelectorAll(':scope > .pdxtree-locker');
+    var srcs = stanceSources(pid, key);
+    var n = lockers.length + srcs.length;
+    var html = '<div class="pdxv3-gh">Stance sources' + (n ? ' · ' + n : '') + '</div>';
+    if (!n) {
+      html += '<div class="pdxv3-empty">' + (leaf.getAttribute('data-pdxtree-said') !== 'none' ? 'Stated position on file.' : 'No stated position on file.') + '</div>';
+    }
+    srcs.forEach(function (s) {
+      var url = /^https?:\/\//.test(String(s.url || '')) ? s.url : '';
+      var ex = String(s.excerpt || '').trim();
+      if (ex.length > 180) ex = ex.slice(0, 177).replace(/\s+\S*$/, '') + '…';
+      html += '<div class="pdxv3-src-item">' +
+        (ex ? '<span class="qt">' + esc(ex) + '</span>' : '') +
+        (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label || 'Source') + ' ↗</a>'
+             : '<span class="sl">' + esc(s.label || '') + '</span>') +
+      '</div>';
+    });
+    return { html: html, lockers: lockers };
+  }
+
+  function votesHtml(pid, key) {
+    var CS = window.PDXConsistency;
+    var items = [];
+    try { items = (CS && typeof CS.dossierItems === 'function' ? CS.dossierItems(pid, key) : []) || []; } catch (e) { items = []; }
+    var html = '<div class="pdxv3-gh">Mapped votes' + (items.length ? ' · ' + items.length : '') + '</div>';
+    if (!items.length) return html + '<div class="pdxv3-empty">No mapped votes or formal actions on file yet.</div>';
+    items.forEach(function (d) {
+      var v = { word: '', cls: 'o' };
+      try { v = CS.dossierActVote(d) || v; } catch (e) {}
+      var no = d.billNum || d.ident || '';
+      var url = /^https?:\/\//.test(String(d.url || d.sourceUrl || '')) ? (d.url || d.sourceUrl) : '';
+      html += '<div class="pdxv3-vote">' +
+        '<span class="no">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(no) + '</a>' : esc(no)) + '</span>' +
+        '<span class="bt">' + esc(String(d.title || '').trim()) + (d.held ? ' <span class="held">(not scored)</span>' : '') + '</span>' +
+        '<span class="vt ' + esc(v.cls || 'o') + '">' + esc(v.word || '') + '</span>' +
+      '</div>';
+    });
+    return html;
+  }
+
+  function toggleLabel(open, tail) {
+    return '<span class="cv" aria-hidden="true">' + (open ? '▾' : '▸') + '</span> ' +
+      (open ? 'Hide sources &amp; votes' : 'Sources &amp; votes') + (tail ? ' · ' + esc(tail) : '');
+  }
+
+  function cardHtml(leaf, pid, key, lf) {
+    var said = lf.said || {};
+    var stated = !!said.stated;
+    var saidLabel = lf.baseline ? (lf.baseline.word || 'From the record') : (stated ? (said.label || '') : 'Nothing stated');
+    var saidCls = lf.baseline ? 'n' : (stated ? sideCls(said.key) : 'n');
+    var rs = recordSide(lf.record);
+    var vd = verdictOf(lf);
+    var depth = depthText(lf.record);
+    var srcN = stanceSources(pid, key).length + leaf.querySelectorAll(':scope > .pdxtree-locker').length;
+    var rec = lf.record;
+    var tail = depth || (rec && rec.onRecord ? 'record on file' : 'sources & record');
+    var open = !!OPEN[pid + '|' + key];
+    var ex = open ? 'true' : 'false';
+    return { open: open, tail: tail, html:
+      '<div class="pdxv3-split">' +
+        '<div class="pdxv3-col l">' +
+          '<div class="pdxv3-lab">✒️ What they say</div>' +
+          '<div><span class="pdxv3-sp ' + saidCls + '">' + esc(saidLabel) + '</span></div>' +
+          '<div class="pdxv3-q">' + esc(lf.baseline ? 'Baseline from the record' : stated ? (lf.promoted ? 'Stated in the Evidence Locker.' : 'Stated position on file.') : 'No stated position on file.') + '</div>' +
+          '<button type="button" class="pdxv3-proof" data-pdxv3-toggle="1" aria-expanded="' + ex + '">See proof' +
+            (srcN ? '<span class="src">· ' + srcN + ' source' + (srcN === 1 ? '' : 's') + '</span>' : '') + '</button>' +
+          '<div class="pdxv3-srcs" data-pdxv3-srcs="1"></div>' +
+        '</div>' +
+        '<div class="pdxv3-col r">' +
+          '<div class="pdxv3-lab">🗳️ What the votes did</div>' +
+          '<div><span class="pdxv3-sp ' + rs.cls + '">' + esc(rs.label) + '</span></div>' +
+          (depth ? '<div class="pdxv3-vs"><b>' + esc(depth) + '</b></div>' : '<div class="pdxv3-vs">' + esc(rec && rec.onRecord ? 'On file' : 'No formal record yet') + '</div>') +
+          (rec && rec.counts ? '<div class="pdxv3-q">' + esc(rec.counts) + '</div>' : '') +
+          '<div class="pdxv3-votes" data-pdxv3-votes="1"></div>' +
+        '</div>' +
+      '</div>' +
+      '<svg class="pdxv3-legs" viewBox="0 0 345 24" preserveAspectRatio="none" aria-hidden="true" style="--v3-leg:' + vd.leg + '">' +
+        '<path class="ln" d="M86 0 C86 13, 172 9, 172 17"/><path class="ln" d="M259 0 C259 13, 172 9, 172 17"/>' +
+        '<path class="ar" d="M172 24 L166 16.5 L178 16.5 Z"/></svg>' +
+      '<div class="pdxv3-vw"><button type="button" class="pdxv3-verdict ' + vd.cls + '" data-pdxv3-toggle="1" aria-expanded="' + ex + '">' +
+        '<span class="k">Word vs Action</span><span aria-hidden="true">·</span><span>' + esc(vd.text) + '</span>' +
+        (vd.pct !== null ? '<span class="pc">' + esc(vd.pct) + '%</span>' : '') + '</button></div>' +
+      '<div class="pdxv3-rec"><div class="pdxv3-rh">' +
+        '<button type="button" class="pdxv3-toggle" data-pdxv3-toggle="1" data-pdxv3-tail="' + esc(tail) + '" aria-expanded="' + ex + '">' +
+          toggleLabel(open, tail) + '</button>' +
+      '</div></div>' };
+  }
+
+  function fillDetails(leaf, pid, key) {
+    var srcBox = leaf.querySelector('[data-pdxv3-srcs]');
+    if (srcBox && !srcBox.getAttribute('data-pdxv3-filled')) {
+      var s = sourcesHtml(leaf, pid, key);
+      srcBox.innerHTML = s.html;
+      Array.prototype.forEach.call(s.lockers, function (l) { srcBox.appendChild(l); });
+      srcBox.setAttribute('data-pdxv3-filled', '1');
+    } else if (srcBox) {
+      var late = leaf.querySelectorAll(':scope > .pdxtree-locker');
+      Array.prototype.forEach.call(late, function (l) { srcBox.appendChild(l); });
+    }
+    var vBox = leaf.querySelector('[data-pdxv3-votes]');
+    if (vBox && !vBox.getAttribute('data-pdxv3-filled')) {
+      vBox.innerHTML = votesHtml(pid, key);
+      vBox.setAttribute('data-pdxv3-filled', '1');
+    }
+  }
+
+  function decorateLeaf(leaf) {
+    if (!leaf) return;
+    if (leaf.getAttribute('data-pdxv3') === '1') {
+      fillDetails(leaf, leaf.getAttribute('data-pdxv3-pid') || '', leaf.getAttribute('data-pdxtree-issue') || '');
+      return;
+    }
+    var key = leaf.getAttribute('data-pdxtree-issue');
+    var face = leaf.querySelector(':scope > .pdxtree-face');
+    var pid = (face && face.getAttribute('data-pdxtree-pid')) || profilePid();
+    if (!key || !pid || !face || !window.PDXStanceTree || typeof window.PDXStanceTree.leaf !== 'function') return;
+    var lf = null;
+    try { lf = window.PDXStanceTree.leaf(pid, key); } catch (e) { lf = null; }
+    if (!lf) return;
+    var built;
+    try { built = cardHtml(leaf, pid, key, lf); } catch (e) { return; }
+    var card = document.createElement('div');
+    card.className = 'pdxv3-card';
+    card.innerHTML = built.html;
+    face.insertAdjacentElement('afterend', card);
+    leaf.classList.add('pdxv3-leaf');
+    leaf.setAttribute('data-pdxv3', '1');
+    leaf.setAttribute('data-pdxv3-pid', pid);
+    if (built.open) leaf.classList.add('is-open');
+    fillDetails(leaf, pid, key);
+  }
+
+  function decorateAll() {
+    var leaves = document.querySelectorAll('.pdxtree-leaf');
+    for (var i = 0; i < leaves.length; i++) {
+      try { decorateLeaf(leaves[i]); } catch (e) {}
+    }
+  }
+
+  function setOpen(leaf, open) {
+    var pid = leaf.getAttribute('data-pdxv3-pid') || '';
+    var key = leaf.getAttribute('data-pdxtree-issue') || '';
+    OPEN[pid + '|' + key] = open;
+    leaf.classList.toggle('is-open', open);
+    if (open) fillDetails(leaf, pid, key);
+    Array.prototype.forEach.call(leaf.querySelectorAll('[data-pdxv3-toggle]'), function (b) {
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    var t = leaf.querySelector('.pdxv3-toggle');
+    if (t) t.innerHTML = toggleLabel(open, t.getAttribute('data-pdxv3-tail') || '');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var j = t.closest('[data-pdxv3-jump]');
+    if (j) { jump(j.getAttribute('data-pdxv3-jump')); return; }
+    var tg = t.closest('[data-pdxv3-toggle]');
+    if (tg) {
+      var leaf = tg.closest('.pdxtree-leaf');
+      if (!leaf) return;
+      ev.preventDefault();
+      setOpen(leaf, !leaf.classList.contains('is-open'));
+    }
+  }, false);
+
+  var pending = 0;
+  function schedule() {
+    if (pending) return;
+    pending = setTimeout(function () {
+      pending = 0;
+      try { mountHeader(); } catch (e) {}
+      try { decorateAll(); } catch (e) {}
+    }, 60);
+  }
+  function start() {
+    schedule();
+    try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    var n = 0;
+    var iv = setInterval(function () { schedule(); if (++n > 40) clearInterval(iv); }, 750);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
