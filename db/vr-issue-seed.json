@@ -12209,6 +12209,12 @@
           "supportMeaning": "yea_supports",
           "rationale": "Congressional Review Act resolution that cancels the CMS notice \"Medicare Program; Implementation of Prior Authorization for Select Services for the Wasteful and Inappropriate Services Reduction (WISeR) Model\". A yea removes a prior authorization requirement on selected Medicare services, which keeps those services easier for Medicare patients to get. Follow-up: once PD-339 adds prior_auth_reform, file that key on this resolution too.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres198pcs/html/BILLS-119sjres198pcs.htm"
+        },
+        {
+          "issueKey": "prior_auth_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Congressional Review Act resolution that cancels the CMS notice \"Medicare Program; Implementation of Prior Authorization for Select Services for the Wasteful and Inappropriate Services Reduction (WISeR) Model\". A yea removes a prior authorization requirement on selected Medicare services. Filed here alongside its medicare row, not in place of it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres198pcs/html/BILLS-119sjres198pcs.htm"
         }
       ]
     },
