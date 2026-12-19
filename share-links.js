@@ -778,6 +778,41 @@
     ev.stopPropagation();
     openTopicCardPicker(b.getAttribute('data-pdx-tcard'), null);
   }
+  // ── SHARE A POLITICIAN PROFILE AS AN IMAGE (approved v2 Option D card) ───────
+  function openProfileCard(pid, btn) {
+    pid = String(pid || '').trim();
+    if (!pid) return Promise.resolve(null);
+    if (btn && btn.getAttribute('aria-busy') === 'true') return Promise.resolve(null);
+    if (btn) btn.setAttribute('aria-busy', 'true');
+    return loadRecordImage().then(function (R) {
+      if (!R || typeof R.shareProfile !== 'function') throw new Error('profile card missing');
+      return R.shareProfile(pid, btn || null);
+    }).catch(function () {
+      notice('pdx-shr-fail', 'Share image', 'Could not load the image maker. Check your connection and try again.');
+      return null;
+    }).then(function (res) {
+      if (btn) btn.removeAttribute('aria-busy');
+      return res;
+    });
+  }
+  function profileCardButtonHtml(pid, opts) {
+    pid = String(pid || '').trim();
+    if (!/^[a-z0-9_-]{1,80}$/i.test(pid)) return '';
+    try { recordImageStyles(); } catch (e) {}
+    var label = (opts && opts.label) ? String(opts.label) : 'Share profile image';
+    return '<button type="button" class="pdx-shr-btn pdx-pcard-btn" data-pdx-pcard="' + esc(pid) + '"' +
+      ' aria-label="Share this politician profile as an image" title="Share this politician profile as an image">' +
+      '<span aria-hidden="true">⤴</span> ' + esc(label) + '</button>';
+  }
+  function onProfileCardTap(ev) {
+    var t = ev.target;
+    var b = t && t.closest ? t.closest('[data-pdx-pcard]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    openProfileCard(b.getAttribute('data-pdx-pcard'), b);
+  }
+  try { document.addEventListener('click', onProfileCardTap, true); } catch (e) {}
   try { document.addEventListener('click', onTopicCardTap, true); } catch (e) {}
   try { document.addEventListener('click', onBillCardTap, true); } catch (e) {}
   try { document.addEventListener('click', onRecordImageTap, true); } catch (e) {}
@@ -807,6 +842,8 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBillPageShare); else addBillPageShare();
     setTimeout(addBillPageShare, 600);
   } catch (e) {}
+  API.profileCardButtonHtml = profileCardButtonHtml;
+  API.openProfileCard = openProfileCard;
   API.billCardButtonHtml = billCardButtonHtml;
   API.topicCardButtonHtml = topicCardButtonHtml;
   API.openTopicCardPicker = openTopicCardPicker;
