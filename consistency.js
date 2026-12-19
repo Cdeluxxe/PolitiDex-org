@@ -12912,10 +12912,6 @@
       did: 'Set up the CHIPS for America Defense Fund for the national microelectronics research network, and an International Technology Security and Innovation Fund aimed at securing semiconductor supply chains.',
       why: 'Supply of the chips defense systems are built from is what those two funds address, so a yea backs it. Narrow link: this is an industrial-policy act, and the defense funds are two of its four.'
     },
-    'H.R. 4346|117|econ_growth': {
-      did: 'Expanded federal financial assistance for building and equipping semiconductor plants in the United States, including a dedicated program for mature technology nodes.',
-      why: 'This chip reads measures meant to grow domestic industry, and the incentives are the act’s operative mechanism — so a yea counts as support. Supporting link: the act works by subsidy rather than by removing regulation.'
-    },
     // ── H.R. 5376 · 117th Congress ──
     'H.R. 5376|117|lower_taxes': {
       did: 'Imposed a 15% minimum tax on the reported income of corporations earning over $1 billion and a 1% excise tax on stock buybacks.',
@@ -19978,8 +19974,6 @@
       'Required enhanced checks for buyers aged 18 to 20 and created straw purchasing offences; the House cleared it 234-193, the Senate 65-33.',
     'S. 2938|117|health_mental':
       'Funded children’s and family mental-health services and paediatric access grants; the House cleared it 234-193, the Senate 65-33.',
-    'H.R. 4346|117|econ_growth':
-      'Expanded federal aid for building and equipping semiconductor plants in the U.S.; the House cleared it 243-187, the Senate 64-33.',
     'H.R. 4346|117|tech_innovation':
       'Created the CHIPS for America Fund and authorized NSF, NIST, DOE and NASA research; the House cleared it 243-187, the Senate 64-33.',
     'H.R. 5376|117|econ_corp_account':
@@ -21746,8 +21740,6 @@
       "Would let the General Services Administration award multiple-award contracts on best value rather than lowest upfront price; passed the House.",
     'H.R. 3106|119|disaster_resilience':
       "Would require Homeland Security to run a national preparedness exercise for cascading failures during extreme cold emergencies; passed the House.",
-    'H.R. 3106|119|infrastructure':
-      "Would test federal readiness to protect critical infrastructure from cascading failures in extreme winter weather; passed the House.",
     'H.R. 3944|119|veterans':
       "Funded FY2026 Department of Veterans Affairs medical care, benefits, and veterans programs; became law.",
     'H.R. 3944|119|strong_defense':
