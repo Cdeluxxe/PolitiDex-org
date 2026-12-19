@@ -206,3 +206,23 @@ body { overflow-x: clip; }
   color: transparent; overflow: hidden;
 }
 .pdx-sh-wordmark span { color: transparent; }
+
+/* ── /voice TALK TABS: READ AS CLICKABLE BUTTONS ──────────────────────────
+   The five Talk rooms (My District, USA Voice, Open Forum, Evidence Leads,
+   Proposals) sit in a bordered tray, and each inactive room is a raised
+   button with its own border and a pressed-key shadow. The open room keeps
+   its own colour plus a bright bar in that colour along its bottom edge. These
+   live here, not in voice.html, because that document is held under a 16 KB
+   gzip ceiling; this sheet is render-blocking on /voice, so there is no
+   flash. Selectors carry .pdxth-nav so they win over voice.html's own rules. */
+.pdxth-nav{margin:0 0 .7rem;padding:.4rem .3rem .45rem;border:1px solid rgba(127,178,255,.22);border-radius:.95rem;background:rgba(7,12,24,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.pdxth-nav .pdxth-tabs{margin:0}
+.pdxth-nav .pdxth-tabs li{display:flex}
+.pdxth-nav .pdxth-tabs a{position:relative;min-height:2.5rem;padding:.42rem .8rem;border-color:#3d5680;border-radius:.65rem;background:linear-gradient(180deg,#1d2d4e,#131e36);color:#dbe7fb;cursor:pointer;box-shadow:0 2px 0 #0a1122,0 3px 6px rgba(0,0,0,.35);transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.pdxth-nav .pdxth-tabs a[aria-current="page"]{background:var(--tb,#17305a);border-color:var(--ta,#5b8fdc);color:#fff;box-shadow:0 0 0 1px var(--ta,#5b8fdc),0 0 14px var(--tg,rgba(127,178,255,.25));transform:none}
+/* The open room wears a bright bar in its own colour along its bottom edge. */
+.pdxth-nav .pdxth-tabs a[aria-current="page"]::after{content:"";position:absolute;left:16%;right:16%;bottom:3px;height:3px;border-radius:3px;background:var(--ta,#5b8fdc)}
+.pdxth-nav .pdxth-tabs a:hover,.pdxth-nav .pdxth-tabs a:focus-visible{border-color:var(--ta,#7fb2ff);color:#fff;transform:translateY(-1px);background:linear-gradient(180deg,#26395f,#182644)}
+.pdxth-nav .pdxth-tabs a[aria-current="page"]:hover{background:var(--tb,#17305a)}
+.pdxth-nav .pdxth-tabs a:active{transform:translateY(1px);box-shadow:0 0 0 #0a1122}
+@media(max-width:560px){.pdxth-nav .pdxth-tabs li{flex:1 1 calc(50% - .45rem)}.pdxth-nav .pdxth-tabs a{width:100%;justify-content:center;padding:.42rem .6rem}}
