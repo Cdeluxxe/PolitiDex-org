@@ -25721,6 +25721,57 @@
  ],
  "status": [
   {
+   "date": "2026-12-19",
+   "key": "119|H.R. 11270",
+   "sitting": "119",
+   "number": "H.R. 11270",
+   "title": "Farm, Food, and National Security Act of 2026",
+   "change": "updated",
+   "before": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "after": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "119|H.R. 185",
+   "sitting": "119",
+   "number": "H.R. 185",
+   "title": "Epstein Files Transparency Act II",
+   "change": "updated",
+   "before": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "after": {
+    "st": "vetoed",
+    "sl": "Failed — vetoed by the President"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/185"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "119|H.R. 6703",
+   "sitting": "119",
+   "number": "H.R. 6703",
+   "title": "Lower Health Care Premiums for All Americans Act",
+   "change": "updated",
+   "before": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed the Senate with changes — back to the House"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6703"
+  },
+  {
    "date": "2026-12-15",
    "key": "119|H.R. 1432",
    "sitting": "119",
