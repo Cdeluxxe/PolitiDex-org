@@ -3946,13 +3946,86 @@
       nameTokenKey = key; nameTokenSet = set;
       return set;
     }
+    // A HALF-TYPED NAME IS STILL A NAME. "massi" is "massie" with the last
+    // letter still to come, but nameTokens holds whole words only, so the
+    // partial read as an issue and the formal lane opened on files and bills:
+    // "2026 Farm Bill" (matched on the keyword side) sat above Thomas Massie.
+    // A term of three or more letters that STARTS a word of somebody's name is
+    // that name being typed, so it is name-shaped too.
+    function namePrefixHit(set, t) {
+      if (!t || t.length < 3 || !/^\p{L}+$/u.test(t)) return false;
+      for (var k in set) { if (k.length > t.length && k.indexOf(t) === 0) return true; }
+      return false;
+    }
+    // THE WHOLE QUERY IS THE TITLE OF A RECORD. "farm bill" holds "bill", a
+    // first name a hundred legislators carry, so the any-term rule called it a
+    // name search and opened on Bill Cassidy, Bill Allemand and thirty other
+    // people named Bill, with the Farm Bill itself below them. When two or more
+    // words together are a phrase in the title of an issue file, a family or a
+    // measure ("farm bill", "stock act"), and the whole query is not itself
+    // somebody's full name, the reader named the record, not a person. Office
+    // words are not affected: "senator lee" is in no record title.
+    function phraseWords(s) {
+      return ' ' + norm(stripEmoji(String(s == null ? '' : s))).replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+    }
+    // A WORD THE RECORD ITSELF USES IS NOT A HALF-TYPED NAME. "border" starts
+    // "Borders" and "mass" starts "Massie", but both are whole words in issue
+    // titles ("Border Wall", "Mass Deportations"), and the reader typing them is
+    // asking about the issue. So a single-word prefix only counts as a name when
+    // it is not a whole word of an issue file, family or Spotlight title.
+    // "massi", "trum" and "medicai" are nobody's title word, so they stay names.
+    var recordWordSet = null, recordWordKey = '';
+    function recordWord(t, data) {
+      var lists = [data.files || [], data.families || [], data.issues || []];
+      var key = lists.map(function (l) { return l.length; }).join('|');
+      if (!recordWordSet || recordWordKey !== key) {
+        var ws = Object.create(null);
+        lists.forEach(function (l) {
+          l.forEach(function (e) {
+            phraseWords(e.title).trim().split(' ').forEach(function (w) { if (w) ws[w] = 1; });
+          });
+        });
+        recordWordSet = ws; recordWordKey = key;
+      }
+      return !!recordWordSet[t];
+    }
+    function queryNamesRecord(q, terms, data) {
+      if (!terms || terms.length < 2) return false;
+      var phrase = phraseWords(q);
+      if (!phrase.trim()) return false;
+      var people = data.people || [];
+      for (var p = 0; p < people.length; p++) {
+        if (phraseWords(people[p].titleLc || people[p].title) === phrase) return false;
+      }
+      var lists = [data.files || [], data.families || [], data.bills || []];
+      for (var l = 0; l < lists.length; l++) {
+        for (var i = 0; i < lists[l].length; i++) {
+          if (phraseWords(lists[l][i].title).indexOf(phrase) !== -1) return true;
+        }
+      }
+      return false;
+    }
     function queryShape(q, terms, data) {
       if (!q) return 'issue';
       try { if (citeOf(q)) return 'cite'; } catch (e) {}
       if (/^\s*\d{1,5}\s*$/.test(q)) return 'cite';
       var set = nameTokens(data);
-      for (var i = 0; i < terms.length; i++) { if (set[terms[i]]) return 'name'; }
-      return 'issue';
+      var named = false, whole = false;
+      for (var i = 0; i < terms.length; i++) {
+        if (set[terms[i]]) { named = true; whole = true; break; }
+      }
+      if (!named) {
+        if (terms.length === 1) named = namePrefixHit(set, terms[0]) && !recordWord(terms[0], data);
+        else {
+          named = true;
+          for (var j = 0; j < terms.length; j++) {
+            if (!(set[terms[j]] || namePrefixHit(set, terms[j]))) { named = false; break; }
+          }
+        }
+      }
+      if (!named) return 'issue';
+      if (terms.length > 1 && queryNamesRecord(q, terms, data)) return 'issue';
+      return 'name';
     }
 
     // ── SUNLIGHT GOVERNANCE, ONE THREAD ─────────────────────────────────────
@@ -4792,6 +4865,29 @@
         } catch (e) {}
       }) || 1;
     }
+    // ── and the search row stays inside the visible screen ─────────────
+    // The search row is the second row of the fixed top nav. A fixed element is
+    // pinned to the LAYOUT viewport; when a phone opens its keyboard and then
+    // pans the VISUAL viewport (iOS does this to keep the caret in view), the
+    // layout viewport's top can sit above what the reader sees, and the field
+    // and its results go with it. While the eye is focused on a touch screen,
+    // the nav is offset by the visual viewport's own top, so the field stays at
+    // the top of the visible area and the panel hangs directly under it. The
+    // offset is cleared as soon as the eye loses focus or the pan ends.
+    var pinNav = null, pinApplied = false;
+    function mobileSearchPin() {
+      if (!isTouch()) return;
+      try {
+        var vv = window.visualViewport;
+        if (!vv) return;
+        if (!pinNav) pinNav = document.getElementById('pdx-topnav');
+        if (!pinNav) return;
+        var focused = document.activeElement === input || eye.classList.contains('is-focus');
+        var off = Math.round(vv.offsetTop || 0);
+        if (focused && off > 0) { pinNav.style.top = off + 'px'; pinApplied = true; }
+        else if (pinApplied) { pinNav.style.top = ''; pinApplied = false; }
+      } catch (e) {}
+    }
     if (isTouch()) {
       try {
         var vvp = window.visualViewport;
@@ -4801,6 +4897,8 @@
         if (vvp && typeof vvp.addEventListener === 'function') {
           vvp.addEventListener('resize', fitPanel, { passive: true });
           vvp.addEventListener('scroll', fitPanel, { passive: true });
+          vvp.addEventListener('resize', mobileSearchPin, { passive: true });
+          vvp.addEventListener('scroll', mobileSearchPin, { passive: true });
         }
         else window.addEventListener('resize', fitPanel, { passive: true });
       } catch (e) {}
@@ -4894,6 +4992,7 @@
         typing = false;
         var t0 = nowMs();
         render(input.value); setActive(input.value.trim() ? 0 : -1); open();
+        mobileSearchPin();
         lastPaintMs = nowMs() - t0;
         if (!fitApplied) fitPanel();
       }, keyWait());
@@ -4913,6 +5012,7 @@
     }
     input.addEventListener('focus', function () {
       eye.classList.add('is-focus');
+      mobileSearchPin();
       growField();
       if (!isTouch()) { focusPaint(); return; }
       if (focusRaf) return;
@@ -4998,6 +5098,7 @@
       setTimeout(function () {
         if (!eye.contains(document.activeElement)) {
           eye.classList.remove('is-focus');
+          mobileSearchPin();
           // Keep the panel open while the field still has a query. A phone
           // blur (the keyboard, a roster toast, a late paint) is not a
           // dismiss. Outside taps already close via mousedown / pointerup.
