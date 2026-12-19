@@ -217,6 +217,17 @@
       '.vr-omni-cap{font-size:.66rem;color:#7596c0;letter-spacing:.03em;margin-bottom:.15rem;}',
       '.vr-omni-row{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;padding:.2rem 0;font-size:.75rem;color:#cbd9ec;line-height:1.4;}',
       '.vr-omni-issue{font-weight:600;color:#e6eefc;}',
+      /* branch-tinted issue tags (approved mockup, #1769/#1772 palette). Driven entirely by
+         the inline --pdx-ic / --pdx-ic-ink / --pdx-ic-soft vars from PDXIssueColors.skin();
+         no per-issue selectors. Semantic vote badges (Yea/Nay, verdicts, advances/cuts-against,
+         Multi-issue) are untouched. */
+      /* 1. Issue filter chips (.vr-chip) — "All issues" (data-vr-issue="") stays neutral */
+      '.vr-chip[data-vr-ic="on"]{background:var(--pdx-ic-soft,rgba(10,15,30,.5));border-color:color-mix(in srgb,var(--pdx-ic) 48%,transparent);color:var(--pdx-ic-ink,#c8d6ec);}',
+      '.vr-chip[data-vr-ic="on"]:hover{border-color:color-mix(in srgb,var(--pdx-ic) 75%,transparent);color:var(--pdx-ic-ink,#eaf1ff);}',
+      /* Active issue chip: stronger branch fill + solid branch ring so the selection stays obvious */
+      '.vr-chip[data-vr-ic="on"].is-active{background:color-mix(in srgb,var(--pdx-ic) 30%,rgba(10,15,30,.6));border-color:var(--pdx-ic);color:#ffffff;font-weight:700;box-shadow:0 0 0 1px var(--pdx-ic),0 0 10px color-mix(in srgb,var(--pdx-ic) 35%,transparent);}',
+      /* 2. Per-issue rows inside multi-issue bill cards (.vr-omni-issue) — branch-tinted pill */
+      '.vr-omni-issue[data-vr-ic="on"]{display:inline-block;padding:.08rem .5rem;border-radius:999px;font-weight:600;line-height:1.45;color:var(--pdx-ic-ink,#e6eefc);background:var(--pdx-ic-soft,transparent);border:1px solid color-mix(in srgb,var(--pdx-ic) 45%,transparent);}',
       '.vr-omni-eff{font-size:.64rem;letter-spacing:.03em;border-radius:999px;padding:.06rem .4rem;white-space:nowrap;}',
       '.vr-omni-eff-adv{background:rgba(96,165,250,.14);color:#93c5fd;border:1px solid rgba(96,165,250,.3);}',
       '.vr-omni-eff-opp{background:rgba(251,146,60,.14);color:#fdba74;border:1px solid rgba(251,146,60,.32);}',
@@ -1204,6 +1215,50 @@
   // and "⚠ against" on the ones it undercuts. Built entirely from the shared, tested
   // _measureComponentBreakdown primitive; empty for single-issue records so ordinary
   // votes are unchanged.
+  // ── Branch colour + canonical branch order for issue tags ───────────────────
+  // Display only. vrIcAttr() returns ` data-vr-ic="on" style="--pdx-ic…"` for a key
+  // that lands on a real core topic, '' otherwise (and '' when PDXIssueColors is
+  // not on the page), so an unresolved key keeps today's neutral look.
+  function vrIcAttr(key) {
+    if (!key) return '';
+    try {
+      var IC = window.PDXIssueColors;
+      if (!IC || typeof IC.skin !== 'function') return '';
+      var sk = IC.skin(key);
+      if (!sk || !sk.on || !sk.style) return '';
+      return ' data-vr-ic="on" style="' + sk.style + '"';
+    } catch (e) { return ''; }
+  }
+  // Canonical PolitiDex branch/topic order (Colt, Dec 19, 2026): branches in the
+  // topic tree's branch order, and topics inside a branch in the order
+  // CORE_NATIONAL_ISSUES declares them — PDXIssueColors.sortByFamily, never
+  // alphabetical by emoji/label. Keys no branch owns go last. When issue-colors.js
+  // is not on the page, falls back to the shared Big Picture order, then input order.
+  function vrTopicOrder(list, keyFn) {
+    var out = (list || []).slice();
+    var f = (typeof keyFn === 'function') ? keyFn : function (x) { return x; };
+    try {
+      var IC = window.PDXIssueColors;
+      if (IC && typeof IC.sortByFamily === 'function') {
+        var idx = {};
+        IC.sortByFamily(out.map(function (x) { return f(x); }).filter(Boolean))
+          .forEach(function (k, i) { if (!(k in idx)) idx[k] = i; });
+        return out.map(function (x, i) {
+          var k = f(x);
+          return { x: x, i: i, r: (k && k in idx) ? idx[k] : 1e9 };
+        }).sort(function (a, b) { return a.r !== b.r ? a.r - b.r : a.i - b.i; })
+          .map(function (o) { return o.x; });
+      }
+    } catch (e) {}
+    try {
+      if (typeof window._pdxBigPictureOrder === 'function') {
+        out = window._pdxBigPictureOrder(out.map(function (x) { return { issueKey: f(x), item: x }; }), { labelFn: issueLabel })
+          .map(function (o) { return o.item; });
+      }
+    } catch (e) {}
+    return out;
+  }
+
   var _OMNI_VERDICT = {
     consistent:  { cls: 'vr-v-consistent',  label: '✓ matches stance' },
     contradicts: { cls: 'vr-v-contradicts', label: '⚠ against stance' },
@@ -1235,9 +1290,10 @@
     // presentation forks here, into the shared Big Picture order that bill-detail
     // already uses: taxonomy category, then label. Same components, same count,
     // none dropped — only the sequence changes, and it no longer encodes a rank.
-    var comps = (typeof window._pdxBigPictureOrder === 'function')
-      ? window._pdxBigPictureOrder(brk.components, { labelFn: issueLabel })
-      : brk.components;
+    // Canonical branch/topic order (Colt, Dec 19, 2026): PDXIssueColors.sortByFamily —
+    // branch order, then the tree's declared order inside each branch. Both layers
+    // below read this same list.
+    var comps = vrTopicOrder(brk.components, function (c) { return c && c.issueKey; });
 
     // Layer 1 — the split, stated plainly. Issue labels only, so the reader sees
     // what one vote covered before any verdict language. Every mapped topic
@@ -1255,7 +1311,7 @@
         ? '<span class="vr-omni-v ' + _OMNI_VERDICT[c.verdict].cls + '">' + esc(_OMNI_VERDICT[c.verdict].label) + '</span>'
         : '';
       return '<div class="vr-omni-row">' +
-        '<span class="vr-omni-issue">' + esc(c.label) + '</span>' + eff + v +
+        '<span class="vr-omni-issue"' + vrIcAttr(c.issueKey) + '>' + esc(c.label) + '</span>' + eff + v +
       '</div>';
     }).join('');
 
@@ -1824,7 +1880,7 @@
       '" data-vr-issue="">All issues</button>' +
       facets.issues.map(function (k) {
         return '<button type="button" class="vr-chip' + (f.issue === k ? ' is-active' : '') +
-          '" data-vr-issue="' + escAttr(k) + '">' + esc(issueLabel(k)) + '</button>';
+          '" data-vr-issue="' + escAttr(k) + '"' + vrIcAttr(k) + '>' + esc(issueLabel(k)) + '</button>';
       }).join('');
 
     var opt = function (val, label, sel) {
@@ -2385,7 +2441,8 @@
         if (it.chamber) chambers[it.chamber] = true;
         if (it.kind === 'vote' && it.actionType) actions[it.actionType] = true;
       });
-      _state.facets.issues = Object.keys(issues).sort(function (a, b) { return issueLabel(a).localeCompare(issueLabel(b)); });
+      // Canonical branch/topic order, not alphabetical by label (Colt, Dec 19, 2026).
+      _state.facets.issues = vrTopicOrder(Object.keys(issues).sort(function (a, b) { return issueLabel(a).localeCompare(issueLabel(b)); }));
       _state.facets.chambers = Object.keys(chambers).sort();
       _state.facets.actionTypes = Object.keys(actions).sort();
 
