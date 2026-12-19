@@ -9804,6 +9804,15 @@
       { topic:'Energy', icon:'⚡', pos:'support', issueKey:'energy_production', issueStance:'support', text:'Supports expanded domestic energy — oil, gas, and nuclear — and opposes rules she argues raise costs and threaten reliability.', source:{label:'britt.senate.gov', url:'https://www.britt.senate.gov/news/'} },
       { topic:'Families & Child Care', icon:'👨‍👩‍👧', pos:'support', issueKey:'family_support', issueStance:'support', text:'Champions child-care access and pro-family tax policy, framing affordability for working parents as an economic priority.', source:{label:'britt.senate.gov', url:'https://www.britt.senate.gov/news/'} },
       { topic:'Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'A consistent supporter of Israel and its U.S. security aid and of a strong national defense.', source:{label:'britt.senate.gov', url:'https://www.britt.senate.gov/news/'} },
+      // ── Stopping Insider Trading Act (Dec 18, 2026): official Senate press release ──
+      { topic:'Ban Congressional Stock Trading', icon:'🚫', pos:'support', issueKey:'stock_trading_ban', issueStance:'support', claim:'campaign',
+        text:'Spoke on the Senate floor urging colleagues to pass the Stopping Insider Trading Act, which she introduced with Sen. Pete Ricketts: “This legislation would make sure that no member of Congress or senior governmental official, or their spouses or dependent children could buy new stocks in publicly traded companies while they hold office.” She added that the bill “places meaningful restrictions on the ability of members of Congress and other senior government officials to sell stock or other covered investments.”',
+        evidence:'Dec 18, 2026 Senate floor remarks, released by her office; she said she is “extremely disappointed” that Democratic colleagues had repeatedly blocked the bill from moving forward, and pledged to keep trying.',
+        detail:'Campaign claim, not a vote — britt.senate.gov — official press release, 2026-12-18.',
+        source:{label:'britt.senate.gov — official press release, 2026-12-18', url:'https://www.britt.senate.gov/news/press-releases/u-s-senator-katie-britt-urges-colleagues-to-pass-the-stopping-insider-trading-act/'},
+        sources:[
+          { type:'official press release', label:'britt.senate.gov — official press release, 2026-12-18', date:'2026-12-18', link:'https://www.britt.senate.gov/news/press-releases/u-s-senator-katie-britt-urges-colleagues-to-pass-the-stopping-insider-trading-act/', excerpt:'“Nobody in this body, or any elected official, should be able to profit off of information that only they have.”' },
+        ] },
     ],
     banks: [
       // ── Drug & Vaccine Liability (Dec 18, 2026): official Senate press release ──
@@ -10723,6 +10732,15 @@
       { topic:'Agriculture', icon:'🌾', pos:'support', issueKey:'rural_ag', issueStance:'support', text:'From Nebraska, backs the farm safety net, cattle and ag exports, and market access.', source:{label:'ricketts.senate.gov', url:'https://www.ricketts.senate.gov/news/press-releases/'} },
       { topic:'Spending & Taxes', icon:'📉', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'A fiscal conservative and businessman who backs spending cuts and lower taxes.', source:{label:'ricketts.senate.gov', url:'https://www.ricketts.senate.gov/news/press-releases/'} },
       { topic:'Israel’s Qualitative Military Edge', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'Calls Israel “the legitimate homeland of the Jewish people and our strongest and closest ally in the Middle East,” and says the United States must stay committed to helping it preserve its military edge.', source:{label:'Ricketts Senate Office', url:'https://www.ricketts.senate.gov/news/press-releases/ricketts-statement-on-israeli-presidents-speech/'} },
+      // ── Stopping Insider Trading Act (Dec 9, 2026): official Senate press release ──
+      { topic:'Ban Congressional Stock Trading', icon:'🚫', pos:'support', issueKey:'stock_trading_ban', issueStance:'support', claim:'campaign',
+        text:'Introduced the Stopping Insider Trading Act, which would prohibit members of Congress, the President, the Vice President, and Supreme Court justices from buying publicly traded stocks while in office, expanding his March 2026 Stop Insider Trading Act: “Public service is a privilege, not a profit center… We are here to serve the American people, not to line our own pocketbooks.”',
+        evidence:'The release says the bill would extend restrictions to the President, Vice President, Supreme Court justices, their spouses, and dependent children; prohibit covered officials, their spouses, and dependent children from purchasing any new stocks in publicly traded companies; require public notice 7 to 14 days before an intended sale; and set a penalty of $2,000 or 10% of the investment value, whichever is greater, plus forfeiture of any net gain. Sen. Katie Britt and five other Senate Republicans co-sponsored it.',
+        detail:'Campaign claim, not a vote — ricketts.senate.gov — official press release, 2026-12-09.',
+        source:{label:'ricketts.senate.gov — official press release, 2026-12-09', url:'https://www.ricketts.senate.gov/news/press-releases/ricketts-leads-the-stopping-insider-trading-act/'},
+        sources:[
+          { type:'official press release', label:'ricketts.senate.gov — official press release, 2026-12-09', date:'2026-12-09', link:'https://www.ricketts.senate.gov/news/press-releases/ricketts-leads-the-stopping-insider-trading-act/', excerpt:'“Americans are losing trust in their government institutions. They deserve to know that their elected leaders make decisions in the best interest of our country, not for personal financial gain. This bill is an opportunity to restore integrity and rebuild trust.”' },
+        ] },
     ],
     hoeven: [ // John Hoeven — 🛢 U.S. Senator (R-ND)
       { topic:'Energy', icon:'🛢', pos:'support', issueKey:'energy_production', issueStance:'support', text:'A former governor from the Bakken oil patch and a senior appropriator, Hoeven strongly backs oil, gas, coal, and pipeline infrastructure.', evidence:'Chair of the Senate Indian Affairs Committee; Appropriations and Agriculture committees.', source:{label:'hoeven.senate.gov', url:'https://www.hoeven.senate.gov/news/news-releases'} },
@@ -10957,6 +10975,23 @@
         sources:[
           { type:'press release', label:'Rep. Goodlander: House Armed Services adopts her military right-to-repair amendment, June 5, 2026', date:'2026-06-05', link:'https://goodlander.house.gov/media/press-releases/house-armed-services-committee-adopts-goodlander-led-bipartisan-amendment-to-strengthen-militarys-right-to-repair-its-own-equipment/', excerpt:'\u201cThis amendment cuts red tape, closes loopholes, and helps ensure our warfighters can do the jobs we\u2019ve asked them to do.\u201d', weight:'strong' },
           { type:'recorded vote', label:'House Clerk — Roll Call 278 (2026)', date:'2026-07-22', link:'https://clerk.house.gov/Votes/2026278', excerpt:'Voted no on passage of H.R. 8800, which passed 216–212 with Section 861 in the bill.', weight:'strong' },
+        ] },
+      // ── Farm Bill & SNAP (Dec 2026): no goodlander.house.gov release on the Farm Bill was found (checked Dec 19, 2026); sourced to her own verified X posts ──
+      { topic:'Farm Bill & Farm Programs', icon:'🌽', pos:'support', issueKey:'farm_programs', issueStance:'support', claim:'campaign',
+        text:'Welcomed House passage of the bipartisan Farm Bill, listing “$1B+ more for farmers” and “$145M for my bipartisan bill to protect our working forests” among its wins for New Hampshire, and after final passage said it is about “Standing with our family farmers, who put local, nutritious food on our tables.”',
+        detail:'Campaign claim, not a vote — x.com — social media posts with video, 2026-12-11 and 2026-12-19.',
+        source:{label:'x.com — social media post with video, 2026-12-11', url:'https://x.com/RepGoodlander/status/2131433441405091857'},
+        sources:[
+          { type:'social media post (own official X account, @RepGoodlander) with video', label:'x.com — social media post with video, 2026-12-11', date:'2026-12-11', link:'https://x.com/RepGoodlander/status/2131433441405091857', excerpt:'“Good news for New Hampshire: the House just passed a bipartisan Farm Bill. 🚜🌲 ✅ Protects SNAP for tens of thousands of Granite State families ✅ Stops $11.9M cost-shifting scheme that would have hit our state hard for 2 years ✅ $1B+ more for farmers ✅ $145M for my bipartisan bill to protect our working forests”' },
+          { type:'social media post (own X account, @MaggieG603) with video', label:'x.com — social media post with video, 2026-12-19', date:'2026-12-19', link:'https://x.com/MaggieG603/status/2134266222342537335', excerpt:'“For the first time since 2018, Congress passed a bipartisan Farm Bill.🚜 This is about 2 things: 1️⃣ Standing with our family farmers, who put local, nutritious food on our tables;”' },
+        ] },
+      { topic:'SNAP Food Assistance', icon:'🛒', pos:'support', issueKey:'snap_benefits', issueStance:'support', claim:'campaign',
+        text:'Backed the bipartisan Farm Bill in part because it “Protects SNAP for tens of thousands of Granite State families” and stops the “$11.9M cost-shifting scheme that would have hit our state hard for 2 years,” and said the bill is about “Making sure the tens of millions of people across New Hampshire and our country who rely on SNAP can put food on the table.”',
+        detail:'Campaign claim, not a vote — x.com — social media posts with video, 2026-12-11 and 2026-12-19.',
+        source:{label:'x.com — social media post with video, 2026-12-11', url:'https://x.com/RepGoodlander/status/2131433441405091857'},
+        sources:[
+          { type:'social media post (own official X account, @RepGoodlander) with video', label:'x.com — social media post with video, 2026-12-11', date:'2026-12-11', link:'https://x.com/RepGoodlander/status/2131433441405091857', excerpt:'“✅ Protects SNAP for tens of thousands of Granite State families ✅ Stops $11.9M cost-shifting scheme that would have hit our state hard for 2 years”' },
+          { type:'social media post (own X account, @MaggieG603) with video', label:'x.com — social media post with video, 2026-12-19', date:'2026-12-19', link:'https://x.com/MaggieG603/status/2134266222342537335', excerpt:'“2️⃣ Making sure the tens of millions of people across New Hampshire and our country who rely on SNAP can put food on the table. For New Hampshire, this bill means protecting SNAP, keeping $11.9M in new costs off our state”' },
         ] },
     ],
     pat_harrigan: [ // Pat Harrigan — U.S. Representative (R-NC-10); right-to-repair pass (Nov 2026)
