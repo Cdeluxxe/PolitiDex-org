@@ -272,12 +272,66 @@
       '</div>';
   }
 
+  function portraitOf(pid, p) {
+    try {
+      var u = p && p.photo ? String(p.photo).trim() : '';
+      if (u) return u;
+    } catch (e) {}
+    try {
+      if (pid && fn(window.pdxPortrait)) {
+        var r = String(window.pdxPortrait(pid) || '').trim();
+        if (r) return r;
+      }
+    } catch (e) {}
+    try {
+      if (pid && fn(window._getPhotoUrl)) {
+        var g = String(window._getPhotoUrl(pid) || '').trim();
+        if (g) return g;
+      }
+    } catch (e) {}
+    try {
+      var bp = window.BROWSE_PHOTOS && pid ? window.BROWSE_PHOTOS[pid] : '';
+      if (bp) return String(bp).trim();
+    } catch (e) {}
+    return '';
+  }
+
+  function initialsOf(name, icon) {
+    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+    if (parts.length === 1 && parts[0].length >= 2) return parts[0].slice(0, 2).toUpperCase();
+    return icon ? String(icon).trim() : '🏛';
+  }
+
+  function topicsOf(p) {
+    var out = [];
+    var seen = {};
+    function push(val) {
+      var t = String(val || '').trim();
+      if (!t || t.length > 36) return;
+      var k = t.toLowerCase();
+      if (seen[k]) return;
+      seen[k] = true;
+      out.push(t);
+    }
+    try {
+      if (p && Array.isArray(p.issues)) {
+        for (var i = 0; i < p.issues.length && out.length < 3; i++) push(p.issues[i]);
+      }
+      if (out.length < 3 && p && Array.isArray(p.stances)) {
+        for (var j = 0; j < p.stances.length && out.length < 3; j++) {
+          if (p.stances[j] && p.stances[j].topic) push(p.stances[j].topic);
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
   // ── ONE CARD, ONE SEAT ────────────────────────────────────────────────────
-  // Three lines at most: what the seat is, who sits in it, and the door or the
-  // absence of one. No count, no activity dot, no badge, no meter — a hallway
-  // says which rooms exist and says nothing about how busy they are, and a
-  // number here would turn neighbours' sentences into a metric on the page that
-  // exists to keep them from being one.
+  // Portrait, seat & sitting member, top conversation topics when on file, and
+  // the primary door or honest empty sentence. No count, no activity dot, no
+  // badge, no meter — a hallway says which rooms exist and says nothing about
+  // how busy they are.
   function seatHtml(s) {
     var name = String(s && s.name ? s.name : '');
     if (!name) return '';
@@ -286,9 +340,13 @@
     var who = '';
     var pid = String(s && s.pid ? s.pid : '');
     var href = pid ? personHref(pid) : '';
+    var p = href ? personOf(pid) : null;
+    var label = (p && p.name) ? String(p.name) : '';
+    var photo = pid ? portraitOf(pid, p) : '';
+    var fbMark = initialsOf(label, p && p.icon);
+    var topics = p ? topicsOf(p) : [];
+
     if (href) {
-      var p = personOf(pid);
-      var label = (p && p.name) ? String(p.name) : '';
       who = label
         ? '<p class="pdxvr-who">Sitting member: ' +
             '<a class="pdxvr-name" href="' + esc(href) + '">' + esc(label) + '</a></p>'
@@ -298,6 +356,23 @@
       // "On hand", not "on the way". We hold no holder for this seat and that is
       // the whole of the sentence.
       who = '<p class="pdxvr-who">No sitting member on hand for this seat.</p>';
+    }
+
+    var avatar = photo
+      ? '<span class="pdxvr-avatar" aria-hidden="true">' +
+          '<img class="pdxvr-avatar-img" src="' + esc(photo) + '" alt="" loading="lazy" decoding="async" ' +
+          'onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'flex\';" />' +
+          '<span class="pdxvr-avatar-fb" style="display:none;">' + esc(fbMark) + '</span>' +
+        '</span>'
+      : '<span class="pdxvr-avatar" aria-hidden="true"><span class="pdxvr-avatar-fb">' + esc(fbMark) + '</span></span>';
+
+    var topicHtml = '';
+    if (topics.length) {
+      var pills = [];
+      for (var ti = 0; ti < topics.length; ti++) {
+        pills.push('<span class="pdxvr-topic">' + esc(topics[ti]) + '</span>');
+      }
+      topicHtml = '<div class="pdxvr-topics" aria-label="Conversation topics">' + pills.join('') + '</div>';
     }
 
     var door;
@@ -327,8 +402,14 @@
       : esc(name);
 
     return '<li class="pdxvr-seat" data-pdxvr-board="' + (board ? 'on' : 'off') + '">' +
-      '<p class="pdxvr-chamber">' + chamber + '</p>' +
-      who + door +
+      '<div class="pdxvr-seat-top">' +
+        avatar +
+        '<div class="pdxvr-seat-info">' +
+          '<p class="pdxvr-chamber">' + chamber + '</p>' +
+          who + topicHtml +
+        '</div>' +
+      '</div>' +
+      door +
       '</li>';
   }
 
@@ -408,7 +489,8 @@
     var parts = [d.standing];
     for (var i = 0; i < d.seats.length; i++) {
       var s = d.seats[i] || {};
-      parts.push([s.key, s.name, s.line, s.seatKey, s.pid, s.board].join('~'));
+      var rp = s.pid ? personOf(s.pid) : null;
+      parts.push([s.key, s.name, s.line, s.seatKey, s.pid, s.board, rp ? portraitOf(s.pid, rp) : '', rp ? topicsOf(rp).join(',') : ''].join('~'));
     }
     return parts.join('|');
   }
@@ -504,7 +586,30 @@
     try { window.pdxRosterReady(afterRoster); } catch (e) { _rosterHooked = false; }
   }
 
+  function ensureCardStyles() {
+    try {
+      if (typeof document === 'undefined' || !document.head || document.getElementById('pdxvr-ui-css')) return;
+      var st = document.createElement('style');
+      st.id = 'pdxvr-ui-css';
+      st.textContent =
+        '.pdxvr-seat{background:linear-gradient(160deg,rgba(22,34,62,.86),rgba(14,22,41,.9));transition:border-color 140ms ease}' +
+        '.pdxvr-seat[data-pdxvr-board="on"]{border-color:rgba(91,155,255,.36)}' +
+        '.pdxvr-seat[data-pdxvr-board="on"]:hover{border-color:rgba(127,178,255,.6)}' +
+        '.pdxvr-seat-top{display:flex;align-items:flex-start;gap:.85rem}' +
+        '.pdxvr-avatar{width:3.15rem;height:3.15rem;flex:0 0 auto;border-radius:50%;overflow:hidden;border:2px solid rgba(245,200,66,.38);background:rgba(15,25,48,.95);display:flex;align-items:center;justify-content:center}' +
+        '.pdxvr-avatar-img{width:100%;height:100%;object-fit:cover;display:block}' +
+        '.pdxvr-avatar-fb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:700 .95rem/1 "Barlow Condensed","Barlow",sans-serif;letter-spacing:.04em;color:#f5c842}' +
+        '.pdxvr-seat-info{min-width:0;flex:1 1 auto}' +
+        '.pdxvr-topics{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .65rem}' +
+        '.pdxvr-topic{display:inline-flex;align-items:center;padding:.18rem .55rem;border-radius:999px;border:1px solid rgba(245,200,66,.26);background:rgba(245,200,66,.09);font:600 .74rem/1.2 "Barlow",sans-serif;color:#e9d59c}' +
+        '.pdxvr-seat[data-pdxvr-board="on"] .pdxvr-door{padding:.54rem 1.05rem;border-color:rgba(127,178,255,.62);background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 6px 16px -6px rgba(37,99,235,.55)}' +
+        '.pdxvr-seat[data-pdxvr-board="on"] .pdxvr-door:hover,.pdxvr-seat[data-pdxvr-board="on"] .pdxvr-door:focus-visible{background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:#93c5fd;color:#fff}';
+      document.head.appendChild(st);
+    } catch (e) {}
+  }
+
   function boot() {
+    ensureCardStyles();
     try { paint(); } catch (e) {}
     hookRoster();
     schedule();
