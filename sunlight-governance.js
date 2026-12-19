@@ -89,6 +89,15 @@
       href: '/sunlight-healthcare',
       blurb: 'Hospitals, drug and device companies and nonprofit hospital books: ' +
         'who posts prices, who pays doctors and what charity care is reported.'
+    }),
+    Object.freeze({
+      key: 'sunlight_pharma',
+      label: 'Sunlight Pharma & Drug Pricing',
+      icon: '💊',
+      parent: 'sunlight_governance',
+      href: '/sunlight-pharma',
+      blurb: 'Drug prices, payments, patents and company results: ' +
+        'Medicare negotiated prices, Open Payments, FDA patent listings, annual reports and drug middleman findings.'
     })
   ]);
   function subTagOf(key) {
@@ -143,7 +152,7 @@
     'public utility commission', 'sunlight governance', 'sunlight',
     'regulated monopoly', 'regulated monopolies', 'bayanihan',
     'sunlight banking', 'sunlight concrete', 'market power', 'market-power test',
-    'sunlight healthcare'
+    'sunlight healthcare', 'sunlight pharma', 'drug pricing'
   ]);
 
   // The subset strong enough to auto-tag an item's OWN text. Narrower than the

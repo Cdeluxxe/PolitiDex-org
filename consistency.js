@@ -21681,6 +21681,8 @@
       "Would authorize FY2027 military activities, military construction, defense energy programs and troop strength levels.",
     'S.J.Res. 198|119|medicare':
       "Would cancel the Medicare WISeR model, which requires prior authorization for selected services; the Senate rejected taking it up 46 to 50.",
+    'S.J.Res. 198|119|prior_auth_reform':
+      "Would cancel the Medicare WISeR model, which requires prior authorization for selected services; the Senate rejected taking it up 46 to 50.",
     'S.J.Res. 197|119|aca_subsidies':
       "Would cancel the 2027 ACA marketplace rule that carries out limits on premium tax credits; the Senate rejected taking it up 48 to 51.",
     'Blanche — AG|119|tough_on_crime':
