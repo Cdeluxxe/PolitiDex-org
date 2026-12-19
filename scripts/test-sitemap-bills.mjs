@@ -255,6 +255,7 @@ const SUNLIGHT = [
   ORIGIN + "/sunlight-concrete",
   ORIGIN + "/sunlight/rocky-mountain-power",
   ORIGIN + "/sunlight-healthcare",
+  ORIGIN + "/sunlight-pharma",
 ];
 for (const page of SUNLIGHT) eq(locs.filter((u) => u === page).length, 1, `${page} is advertised exactly once`);
 ok(!locs.some((u) => u === ORIGIN + "/sunlight-governance" || u.startsWith(ORIGIN + "/sunlight?") || /\/sunlight[^<]*\.(?:html)\/?$/.test(u)),
