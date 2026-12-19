@@ -85,7 +85,15 @@
     slow: 'Still waking the room up \u2014 the first read can take a few seconds.',
     failed: function (h) { return h + ' could not be opened here right now.'; },
     proposalsBody: 'Ideas the public put forward, and how many people backed each one. Propose a change or back one on the Mandate page.',
-    proposalsDoor: 'Go to the People\u2019s Proposals \u2192'
+    proposalsDoor: 'Go to the People\u2019s Proposals \u2192',
+    leadsTip: 'Community-submitted leads show up here for public discussion and moderator review. Have a formal record correction or source for the curated Evidence Locker?',
+    desc: {
+      district: 'Boards for the seats you vote in \u2014 verified residents of each seat.',
+      usa: 'One national board \u2014 verified U.S. residents talking across state lines.',
+      forum: 'Open discussion \u2014 sign in to post, vote, and reply on any topic.',
+      leads: 'Community-submitted leads \u2014 post tips and public sources for moderator review.',
+      proposals: 'People\u2019s Proposals \u2014 surface and back reform ideas on the Mandate page.'
+    }
   };
 
   var _active = '';
@@ -199,6 +207,9 @@
       '<div class="pdxth-head">' +
         '<h2 class="pdxth-h2" id="' + id + '-h">' + esc(c.h) + '</h2>' +
         '<p class="pdxth-gate" data-pdxth-gate="' + room + '">' + esc(c.gate) + '</p>' +
+        (room === 'leads'
+          ? '<p class="pdxth-leads-tip">' + esc(COPY.leadsTip) + ' <a href="/evidence#submit">Submit directly to the Evidence Locker &rarr;</a></p>'
+          : '') +
       '</div>' +
       '<div class="pdxth-body" data-pdxth-body="' + room + '"></div>' +
       '<p class="pdxth-solo"><a href="' + esc(c.solo) + '">' + esc(c.soloLabel) + '</a></p>';
@@ -295,9 +306,19 @@
 
   function mountProposals(el) {
     setState(el, 'ready',
-      '<div class="pdxth-door-card">' +
+      '<div class="pdxth-door-card pdxth-door-card--proposals">' +
+        '<p class="pdxth-prop-eyebrow">People\u2019s Mandate \u00b7 Open Reform Proposals</p>' +
+        '<h3 class="pdxth-prop-title">Put reforms on the table and rally public backing</h3>' +
         '<p class="pdxth-line">' + esc(COPY.proposalsBody) + '</p>' +
-        '<p><a class="pdxth-door" href="/mandate#peoples-proposals">' + esc(COPY.proposalsDoor) + '</a></p>' +
+        '<div class="pdxth-prop-grid">' +
+          '<div class="pdxth-prop-step"><strong>1. Propose a reform</strong><span>Submit a concrete policy or accountability idea for your state or the country.</span></div>' +
+          '<div class="pdxth-prop-step"><strong>2. Back what matters</strong><span>Support counts show real momentum without changing any official\u2019s record or score.</span></div>' +
+          '<div class="pdxth-prop-step"><strong>3. Track on Mandate</strong><span>Open proposals live on the Mandate page where residents rally behind shared priorities.</span></div>' +
+        '</div>' +
+        '<p class="pdxth-prop-actions">' +
+          '<a class="pdxth-door" href="/mandate#peoples-proposals">' + esc(COPY.proposalsDoor) + '</a>' +
+          '<a class="pdxth-prop-sec" href="/mandate">Explore the full Mandate page &rarr;</a>' +
+        '</p>' +
       '</div>');
     return Promise.resolve();
   }
@@ -328,6 +349,8 @@
       if (r === room) t[i].setAttribute('aria-current', 'page');
       else t[i].removeAttribute('aria-current');
     }
+    var descTxt = document.getElementById('pdx-talk-desc-txt');
+    if (descTxt && COPY.desc && COPY.desc[room]) descTxt.textContent = COPY.desc[room];
   }
   function show(room, opts) {
     opts = opts || {};
@@ -388,10 +411,49 @@
     }, 60);
   }
 
+  function ensureHubStyles() {
+    try {
+      if (typeof document === 'undefined' || !document.head || document.getElementById('pdxth-ui-css')) return;
+      var st = document.createElement('style');
+      st.id = 'pdxth-ui-css';
+      st.textContent =
+        '.pdxth-leads-tip{margin:.55rem 0 0;padding:.5rem .75rem;border:1px solid rgba(251,191,36,.24);border-radius:.55rem;background:rgba(67,47,11,.28);font:400 .84rem/1.5 "Barlow",system-ui,sans-serif;color:#e7d8b1}' +
+        '.pdxth-leads-tip a{color:#f5c842;text-decoration:underline;text-underline-offset:2px;font-weight:600}' +
+        '.pdxth-door-card--proposals{border-color:rgba(192,132,252,.32);background:linear-gradient(155deg,rgba(49,26,80,.42),rgba(16,24,44,.88));padding:1.25rem}' +
+        '.pdxth-prop-eyebrow{margin:0 0 .35rem;font:700 .7rem/1 "Barlow Condensed","Barlow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d8b4fe}' +
+        '.pdxth-prop-title{margin:0 0 .45rem;font:600 1.18rem/1.25 "Barlow",system-ui,sans-serif;color:#f5f0ff}' +
+        '.pdxth-prop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.9rem 0 1.1rem}' +
+        '@media(max-width:600px){.pdxth-prop-grid{grid-template-columns:1fr}}' +
+        '.pdxth-prop-step{padding:.75rem .8rem;border-radius:.6rem;border:1px solid rgba(192,132,252,.22);background:rgba(12,18,35,.68)}' +
+        '.pdxth-prop-step strong{display:block;margin:0 0 .2rem;font:600 .88rem/1.3 "Barlow",sans-serif;color:#eef4ff}' +
+        '.pdxth-prop-step span{display:block;font:400 .8rem/1.45 "Barlow",sans-serif;color:#9fb4d4}' +
+        '.pdxth-prop-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:0}' +
+        '.pdxth-prop-sec{color:#d8b4fe;font:600 .86rem/1.2 "Barlow",sans-serif;text-decoration:none}' +
+        '.pdxth-prop-sec:hover,.pdxth-prop-sec:focus-visible{text-decoration:underline}' +
+        '.pdxth-foot{margin:1.65rem 0 0;padding:1rem 1.1rem;border:1px solid rgba(251,191,36,.22);border-radius:.8rem;background:rgba(15,23,42,.72);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}' +
+        '.pdxth-foot-copy{margin:0;flex:1 1 16rem;font:400 .84rem/1.5 "Barlow",system-ui,sans-serif;color:#9fb4d4}' +
+        '.pdxth-foot-copy strong{color:#f5e2b3}' +
+        '.pdxth-foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}' +
+        '.pdxth-foot-cta{display:inline-flex;align-items:center;padding:.48rem .9rem;border-radius:999px;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.48);color:#fcd34d;font:600 .84rem/1 "Barlow",sans-serif;text-decoration:none}' +
+        '.pdxth-foot-cta:hover,.pdxth-foot-cta:focus-visible{background:rgba(251,191,36,.26);color:#fff}' +
+        '.pdxth-foot-sub{color:#9ec8ff;font:500 .82rem/1.2 "Barlow",sans-serif;text-decoration:underline;text-underline-offset:2px}';
+      document.head.appendChild(st);
+    } catch (e) {}
+  }
+
   function boot() {
+    ensureHubStyles();
     var nav = document.querySelector('[data-pdx-talk-tabs]');
     if (!nav || !document.getElementById('pdx-talk-district')) return false;
     nav.addEventListener('click', onTabClick);
+    document.addEventListener('click', function (e) {
+      var j = e.target && e.target.closest ? e.target.closest('a[data-pdx-room-jump]') : null;
+      if (!j || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var rm = j.getAttribute('data-pdx-room-jump');
+      if (ROOMS.indexOf(rm) < 0) return;
+      e.preventDefault();
+      show(rm, { url: hrefFor(rm), scroll: true });
+    });
     window.addEventListener('hashchange', onHash);
     show(roomFrom(location.search, location.hash), {});
     return true;
