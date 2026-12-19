@@ -21740,8 +21740,6 @@
       "Would let the General Services Administration award multiple-award contracts on best value rather than lowest upfront price; passed the House.",
     'H.R. 3106|119|disaster_resilience':
       "Would require Homeland Security to run a national preparedness exercise for cascading failures during extreme cold emergencies; passed the House.",
-    'H.R. 3106|119|infrastructure':
-      "Would test federal readiness to protect critical infrastructure from cascading failures in extreme winter weather; passed the House.",
     'H.R. 3944|119|veterans':
       "Funded FY2026 Department of Veterans Affairs medical care, benefits, and veterans programs; became law.",
     'H.R. 3944|119|strong_defense':

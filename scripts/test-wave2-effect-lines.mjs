@@ -106,7 +106,6 @@ const H = "house", S = "senate";
 const SPEC = {
   "S. 2938|117|gun_safety": ["straw purchasing", "did", [[H, 299], [S, 242]], "cleared"],
   "S. 2938|117|health_mental": ["children’s and family mental-health services", "did", [[H, 299], [S, 242]], "cleared"],
-  "H.R. 4346|117|econ_growth": ["semiconductor plants", "did", [[H, 404], [S, 271]], "cleared"],
   "H.R. 4346|117|tech_innovation": ["CHIPS for America Fund", "did", [[H, 404], [S, 271]], "cleared"],
   "H.R. 5376|117|econ_corp_account": ["15% minimum tax", "did", [[H, 420], [S, 325]], "cleared"],
   "H.R. 5376|117|health_drug_prices": ["insulin cost sharing", "did", [[H, 420], [S, 325]], "cleared"],
@@ -303,10 +302,15 @@ function check(src, base) {
   for (const k of Object.keys(SPEC)) {
     ok(k in E.map, `${k}: the line this pass wrote is missing`);
     if (k in E.map) ok(lineFault(k, E.map[k], E.map, M.map, titles) === "", `${k}: ${lineFault(k, E.map[k], E.map, M.map, titles)}`);
-    // H.R. 4346 (117th) -> econ_growth was retracted by 20270101001053 (CHIPS
-    // subsidies are not deregulation), so no member row carries that pair now.
-    if (k === "H.R. 4346|117|econ_growth") ok(!seen.has(k), `${k}: retracted pair is mapped again`);
-    else ok(seen.has(k), `${k}: no member row carries this pair — the line has nowhere to print`);
+    ok(seen.has(k), `${k}: no member row carries this pair — the line has nowhere to print`);
+  }
+  // Pairs retracted by 20270101001053 keep no stored line and no member row:
+  // H.R. 4346 (117th) -> econ_growth (CHIPS subsidies are not deregulation) and
+  // H.R. 3106 (119th) -> infrastructure (a preparedness exercise, not roads).
+  for (const k of ["H.R. 4346|117|econ_growth", "H.R. 3106|119|infrastructure"]) {
+    ok(!(k in E.map), `${k}: retracted pair has a stored effect line again`);
+    ok(!(k in M.map), `${k}: retracted pair has a stored did again`);
+    ok(!seen.has(k), `${k}: retracted pair is mapped again`);
   }
   // Any other line on these leaves that is not one this pass wrote shipped before.
   const headE = headSrc ? mapOf(headSrc, "_DOS_EFFECT").map : {};
