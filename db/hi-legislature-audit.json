@@ -1,0 +1,907 @@
+{
+  "jurisdiction": "HI",
+  "legislature": "Hawaii State Legislature (Bicameral: 51 House seats + 25 Senate seats = 76 seats; 33rd Legislature, 2025-2026 Regular Sessions)",
+  "source": "https://www.capitol.hawaii.gov/",
+  "auditedAt": "2026-12-18",
+  "rosterAudit": {
+    "seatsExpected": {
+      "senate": 25,
+      "house": 51,
+      "total": 76
+    },
+    "seatsBeforeAudit": {
+      "senate": 24,
+      "house": 51,
+      "total": 75
+    },
+    "seatsAfterAudit": {
+      "senate": 25,
+      "house": 51,
+      "total": 76
+    },
+    "missingSeatAdded": {
+      "politicianId": "awa_hi",
+      "name": "Brenton Awa",
+      "office": "Hawaii State Senator",
+      "district": "District 23",
+      "note": "Added missing sitting Senate District 23 shell to cmp-data.js (separate from U.S. House HI-2 candidate row brenton_awa)."
+    },
+    "midSessionTransitionsHandled": {
+      "SD-18": "Michelle Kidani (served 2025 & 2026 Regular Sessions; resigned July 29, 2026) isolated in departed; successor Danielle Bass (bass_hi, assumed Aug 9, 2026) receives 0 2025-2026 session votes.",
+      "SD-19": "Henry Aquino (served 2025 Regular Session; resigned late 2025) isolated in departed for 2025 Senate votes; successor Rachele Lamosao (lamosao_hi, assumed Dec 3, 2025) receives 2025 House votes (HD-36) and 2026 Senate votes (SD-19).",
+      "HD-36": "Rachele Lamosao (lamosao_hi) served 2025 Regular Session; successor Daisy Hartsfield (hartsfield_hi, assumed Jan 21, 2026) receives 2026 House votes only.",
+      "HD-18": "Gene Ward (retired March 31, 2025 / died April 4, 2025) isolated in departed for pre-April 2025 votes; seat vacant April 1 - May 27, 2025 (50 active House seats); successor Joe Gedeon (gedeon_hi, assumed May 28, 2025) receives 2026 House votes only.",
+      "HD-28": "Daniel Holt (resigned April 8, 2026) isolated in departed for 2025 and pre-April 9, 2026 votes; successor Cov Ratcliffe (ratcliffe_hi, assumed April 14, 2026) receives House votes on/after April 14, 2026 only."
+    },
+    "postSessionNov2026TransitionsNoted": [
+      "SD-10: Les Ihara -> Jackson Sayama (elected Nov 3, 2026 for 34th Legislature)",
+      "SD-13: Karl Rhoads -> Tricia Nakamatsu (elected Nov 3, 2026 for 34th Legislature)",
+      "SD-20: Kurt Fevella -> Bob McDermott (elected Nov 3, 2026 for 34th Legislature)",
+      "HD-14: Elle Cochran -> Pa'ele Kiakona (elected Nov 3, 2026 for 34th Legislature)",
+      "HD-18: Joe Gedeon -> Jamie Wataru (elected Nov 3, 2026 for 34th Legislature)",
+      "HD-21: Jackson Sayama -> Derek Turbin (elected Nov 3, 2026 for 34th Legislature)",
+      "HD-26: Della Belatti -> Ian Ross (elected Nov 3, 2026 for 34th Legislature)",
+      "HD-32: Garner Shimizu -> Micah Aiu (elected Nov 3, 2026 for 34th Legislature)",
+      "HD-39: Elijah Pierick -> Corey Rosenlee (elected Nov 3, 2026 for 34th Legislature)"
+    ]
+  },
+  "tier2Criteria": {
+    "sampleSize": 52,
+    "houseSampleSize": 36,
+    "senateSampleSize": 16,
+    "finalOrThirdReadingOnly": true,
+    "tallyExactMatches": "52/52",
+    "rosterMatchRatePct": 97.57,
+    "rosterThresholdPct": 90,
+    "passed": true
+  },
+  "summary": {
+    "mappedBills": 39,
+    "totalRollsStored": 76,
+    "countingRolls": 52,
+    "totalVoterRows": 2224,
+    "matchedVoterRows": 2170,
+    "departedVoterRows": 54,
+    "unrecognizedRows": 0,
+    "departedNote": {
+      "Kidani": "Michelle Kidani (Senate District 18, resigned July 29, 2026; succeeded by Danielle Bass on Aug 9, 2026 after 2026 Regular Session)",
+      "Aquino": "Henry Aquino (Senate District 19, resigned late 2025; succeeded by Rachele Lamosao on Dec 3, 2025)",
+      "Ward": "Gene Ward (House District 18, retired March 31, 2025 / died April 4, 2025; succeeded by Joe Gedeon on May 28, 2025)",
+      "Holt": "Daniel Holt (House District 28, resigned April 8, 2026; succeeded by Cov Ratcliffe on April 14, 2026)"
+    }
+  },
+  "sample": [
+    {
+      "bill": "SB 3125",
+      "chamber": "House",
+      "date": "2026-05-08",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=3125&year=2026",
+      "tally": [
+        45,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2999",
+      "chamber": "House",
+      "date": "2026-05-06",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2999&year=2026",
+      "tally": [
+        43,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2999",
+      "chamber": "Senate",
+      "date": "2026-05-06",
+      "stage": "Final Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2999&year=2026",
+      "tally": [
+        22,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 24,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2057",
+      "chamber": "House",
+      "date": "2026-05-06",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2057&year=2026",
+      "tally": [
+        42,
+        8,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1548",
+      "chamber": "Senate",
+      "date": "2026-05-06",
+      "stage": "Final Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1548&year=2026",
+      "tally": [
+        22,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 24,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2050",
+      "chamber": "House",
+      "date": "2026-05-06",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=2050&year=2026",
+      "tally": [
+        43,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2466",
+      "chamber": "House",
+      "date": "2026-04-30",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2466&year=2026",
+      "tally": [
+        42,
+        9,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2466",
+      "chamber": "Senate",
+      "date": "2026-04-30",
+      "stage": "Final Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2466&year=2026",
+      "tally": [
+        21,
+        3,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 24,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 847",
+      "chamber": "House",
+      "date": "2026-05-06",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=847&year=2026",
+      "tally": [
+        44,
+        7,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2694",
+      "chamber": "House",
+      "date": "2026-05-06",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2694&year=2026",
+      "tally": [
+        35,
+        15,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 1396",
+      "chamber": "House",
+      "date": "2025-05-02",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1396&year=2025",
+      "tally": [
+        40,
+        8,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 392",
+      "chamber": "House",
+      "date": "2025-03-04",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=392&year=2025",
+      "tally": [
+        42,
+        6,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 392",
+      "chamber": "Senate",
+      "date": "2025-03-31",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=392&year=2025",
+      "tally": [
+        22,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 23,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 125",
+      "chamber": "House",
+      "date": "2025-03-04",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=125&year=2025",
+      "tally": [
+        43,
+        5,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 137",
+      "chamber": "Senate",
+      "date": "2025-03-31",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=137&year=2025",
+      "tally": [
+        15,
+        10,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 23,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 103",
+      "chamber": "House",
+      "date": "2025-04-30",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=103&year=2025",
+      "tally": [
+        44,
+        5,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 103",
+      "chamber": "Senate",
+      "date": "2025-04-30",
+      "stage": "Final Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=103&year=2025",
+      "tally": [
+        22,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 23,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 825",
+      "chamber": "House",
+      "date": "2025-04-30",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=825&year=2025",
+      "tally": [
+        43,
+        6,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 825",
+      "chamber": "Senate",
+      "date": "2025-04-30",
+      "stage": "Final Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=825&year=2025",
+      "tally": [
+        22,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 23,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 1231",
+      "chamber": "House",
+      "date": "2025-04-04",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1231&year=2025",
+      "tally": [
+        42,
+        5,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1194",
+      "chamber": "House",
+      "date": "2025-04-14",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1194&year=2025",
+      "tally": [
+        34,
+        16,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1194",
+      "chamber": "Senate",
+      "date": "2025-04-10",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1194&year=2025",
+      "tally": [
+        20,
+        4,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 23,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 1433",
+      "chamber": "House",
+      "date": "2025-04-30",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1433&year=2025",
+      "tally": [
+        36,
+        13,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 796",
+      "chamber": "House",
+      "date": "2025-04-30",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=796&year=2025",
+      "tally": [
+        27,
+        22,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1369",
+      "chamber": "House",
+      "date": "2025-04-30",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1369&year=2025",
+      "tally": [
+        43,
+        6,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2338",
+      "chamber": "Senate",
+      "date": "2026-05-06",
+      "stage": "Final Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2338&year=2026",
+      "tally": [
+        22,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 24,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2061",
+      "chamber": "House",
+      "date": "2026-05-06",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2061&year=2026",
+      "tally": [
+        45,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2143",
+      "chamber": "House",
+      "date": "2026-05-06",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2143&year=2026",
+      "tally": [
+        42,
+        9,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 3262",
+      "chamber": "House",
+      "date": "2026-05-06",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=3262&year=2026",
+      "tally": [
+        34,
+        17,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 1469",
+      "chamber": "House",
+      "date": "2025-04-30",
+      "stage": "Final Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1469&year=2025",
+      "tally": [
+        43,
+        6,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 401",
+      "chamber": "House",
+      "date": "2025-04-04",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=401&year=2025",
+      "tally": [
+        39,
+        8,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 401",
+      "chamber": "Senate",
+      "date": "2025-03-04",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=401&year=2025",
+      "tally": [
+        20,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 23,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 3028",
+      "chamber": "House",
+      "date": "2026-04-14",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=3028&year=2026",
+      "tally": [
+        41,
+        10,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1516",
+      "chamber": "House",
+      "date": "2026-03-10",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1516&year=2026",
+      "tally": [
+        43,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 50,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1516",
+      "chamber": "Senate",
+      "date": "2026-04-14",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1516&year=2026",
+      "tally": [
+        22,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 24,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 127",
+      "chamber": "House",
+      "date": "2025-03-04",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=127&year=2025",
+      "tally": [
+        41,
+        7,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 127",
+      "chamber": "Senate",
+      "date": "2025-03-27",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=127&year=2025",
+      "tally": [
+        19,
+        3,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 23,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 1042",
+      "chamber": "House",
+      "date": "2025-04-08",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1042&year=2025",
+      "tally": [
+        43,
+        5,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 1166",
+      "chamber": "House",
+      "date": "2026-04-14",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1166&year=2026",
+      "tally": [
+        41,
+        9,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 1166",
+      "chamber": "Senate",
+      "date": "2025-03-04",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1166&year=2026",
+      "tally": [
+        22,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 23,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1886",
+      "chamber": "House",
+      "date": "2026-03-10",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1886&year=2026",
+      "tally": [
+        43,
+        7,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 50,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1886",
+      "chamber": "Senate",
+      "date": "2026-04-14",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1886&year=2026",
+      "tally": [
+        22,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 24,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 3322",
+      "chamber": "House",
+      "date": "2026-04-14",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=3322&year=2026",
+      "tally": [
+        42,
+        9,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 51,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 3322",
+      "chamber": "Senate",
+      "date": "2026-03-10",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=3322&year=2026",
+      "tally": [
+        22,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 24,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 504",
+      "chamber": "House",
+      "date": "2025-03-04",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=504&year=2026",
+      "tally": [
+        42,
+        7,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2386",
+      "chamber": "House",
+      "date": "2026-03-10",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=2386&year=2026",
+      "tally": [
+        41,
+        10,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 50,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2165",
+      "chamber": "House",
+      "date": "2026-03-10",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=2165&year=2026",
+      "tally": [
+        41,
+        10,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 50,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1990",
+      "chamber": "House",
+      "date": "2026-03-10",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1990&year=2026",
+      "tally": [
+        42,
+        9,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 50,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 476",
+      "chamber": "House",
+      "date": "2025-03-04",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=476&year=2025",
+      "tally": [
+        40,
+        9,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 1028",
+      "chamber": "House",
+      "date": "2025-04-08",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1028&year=2025",
+      "tally": [
+        41,
+        8,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1308",
+      "chamber": "House",
+      "date": "2025-03-04",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1308&year=2025",
+      "tally": [
+        34,
+        15,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1308",
+      "chamber": "Senate",
+      "date": "2025-04-08",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1308&year=2025",
+      "tally": [
+        15,
+        10,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 23,
+      "departed": 2,
+      "unrecognized": 0
+    }
+  ]
+}

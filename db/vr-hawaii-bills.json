@@ -1,0 +1,710 @@
+{
+  "_meta": {
+    "jurisdiction": "HI",
+    "legislature": "33rd Hawaii State Legislature (2025-2026 Regular Sessions)",
+    "source": "Hawaii State Legislature official measure status and floor roll call records (capitol.hawaii.gov)",
+    "policy": "NO WEIGHTS, NO weight levels, NO isPrimary labels. Every separate policy idea counts 1 on its canonical db/issue-keys.json topic.",
+    "reviewedAt": "2026-12-18",
+    "billCount": 39
+  },
+  "bills": [
+    {
+      "bill": "SB 3125",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Repeals future income tax bracket adjustments, modifies income tax rates, and caps the Renewable Energy Technologies Income Tax Credit",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=3125&year=2026",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Repeals scheduled future income tax bracket reductions and alters state income tax rates to preserve state tax revenue rather than cutting income taxes."
+        },
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Adds an aggregate cap, income thresholds, and certification restrictions that limit the Renewable Energy Technologies Income Tax Credit."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2999",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Requires the Department of Transportation to adopt rules establishing a statewide clean fuel standard for alternative fuels",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2999&year=2026",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Department of Transportation to adopt a binding statewide clean fuel standard to lower transportation carbon intensity."
+        },
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates clean and alternative fuel rules across Hawaii's transportation fuel supply by January 1, 2028."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2057",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Prohibits state and county law enforcement agencies from entering into federal 287(g) immigration enforcement agreements",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2057&year=2026",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars Hawaii state and county law enforcement agencies and officials from entering into federal agreements authorizing local participation in civil immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1548",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Caps the maximum term of imprisonment for nonviolent misdemeanors at 364 days",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1548&year=2026",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reduces maximum nonviolent misdemeanor sentences from one year to 364 days and allows resentencing for previously sentenced individuals."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2050",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Increases expenditure limits and partial public campaign financing matching funds for all elective offices",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=2050&year=2026",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands Hawaii's partial public campaign financing program by increasing public matching funds and updating qualifying contribution thresholds."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2466",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Specifies that Hawaii's Chief Election Officer may only be terminated for cause",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2466&year=2026",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Insulates the Chief Election Officer from at-will political removal by requiring cause for termination."
+        }
+      ]
+    },
+    {
+      "bill": "SB 847",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Establishes a three-year pilot program on Kauai and Hawaii Island granting qualified psychologists limited psychotropic prescriptive authority",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=847&year=2026",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands access to mental health medication management by authorizing supervised prescribing authority for qualified psychologists in underserved neighbor-island counties."
+        },
+        {
+          "issueKey": "health_rural",
+          "supportMeaning": "yea_supports",
+          "rationale": "Targets rural behavioral health provider shortages in Kauai County and Hawaii County through a three-year prescribing pilot."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2694",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Requires the Public Utilities Commission to establish an automatic inflationary cost index rate adjustment mechanism for interisland water carriers",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2694&year=2026",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Streamlines rate increases for regulated interisland water carriers via automatic inflationary adjustments rather than full rate-case review."
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Allows automatic upward shipping rate adjustments for interisland cargo carriers, raising consumer and business freight cost concerns."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1396",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Enacts Hawaii's Green Fee by raising the Transient Accommodations Tax to fund climate resilience, environmental stewardship, and disaster preparedness",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1396&year=2025",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Dedicates new Transient Accommodations Tax revenue to advance climate resilience, natural resource protection, and environmental stewardship across Hawaii."
+        },
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs dedicated state budget funding from visitor lodging taxes toward wildfire and climate disaster mitigation and preparedness."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Increases the Transient Accommodations Tax rate on lodging and cruise stays to generate dedicated environmental and resilience revenue."
+        }
+      ]
+    },
+    {
+      "bill": "HB 392",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Prohibits the possession, transfer, and sale of ghost guns and establishes mandatory minimum sentences for felony use",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=392&year=2025",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans unserialized ghost guns and imposes mandatory minimum sentences when a ghost gun is used in the commission of a felony."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits private possession, sale, and transfer of unserialized firearms and firearm parts."
+        }
+      ]
+    },
+    {
+      "bill": "HB 125",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Expands secure firearm storage requirements and mandates retail seller storage-law notices",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=125&year=2025",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens safe firearm storage mandates, requires retail sellers to notify buyers of storage laws, and clarifies criminally negligent storage."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes expanded statutory storage mandates and criminal liability on firearm owners and sellers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 137",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Imposes a mandatory prison term on violent felons who violate firearm or ammunition possession prohibitions",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=137&year=2025",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates prison sentences for violent felons convicted of unlawfully owning, possessing, or controlling firearms or ammunition."
+        },
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases criminal enforcement penalties against violent felons who illegally possess firearms or ammunition."
+        }
+      ]
+    },
+    {
+      "bill": "HB 103",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Prohibits sentencing individuals under age 21 at the time of an offense to life imprisonment without parole",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=103&year=2025",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Abolishes life-without-parole sentences for offenders who were under twenty-one years old at the time of the offense."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Eliminates the state's harshest non-capital sentence for young adult offenders aged 18 to 20."
+        }
+      ]
+    },
+    {
+      "bill": "SB 825",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Extends rental termination notice from five business days to ten calendar days and requires landlord-tenant mediation before eviction filing",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=825&year=2025",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens tenant protections by lengthening eviction notice windows and mandating pre-filing mediation between landlords and tenants."
+        },
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Delays landlords from filing summary possession actions and mandates pre-eviction mediation procedures."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1231",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Repeals the 1973 Uniform Parentage Act and enacts updated 2017 Uniform Parentage Act provisions",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1231&year=2025",
+      "issues": [
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modernizes Hawaii parentage law to recognize diverse family structures, assisted reproduction, and gender-neutral legal parentage."
+        },
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates statutory parentage rules to provide equal legal recognition for same-sex and non-biological parents."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1194",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Makes Hawaii's midwifery licensing and regulatory framework permanent with expanded certification requirements",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1194&year=2025",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes permanent state licensure, scope-of-practice standards, and continuing education requirements for certified midwives."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes permanent state occupational licensing rules restricting unlicensed traditional and community midwifery practice."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1433",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Transitions Hawaii's Sterile Needle and Syringe Exchange Program from one-to-one exchange to needs-based distribution",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1433&year=2025",
+      "issues": [
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands harm-reduction access by shifting sterile syringe distribution to a needs-based model and broadening participant eligibility."
+        }
+      ]
+    },
+    {
+      "bill": "HB 796",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Requires state income tax credits to include a five-year sunset or phased annual one-third reduction (vetoed by Governor)",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=796&year=2025",
+      "issues": [
+        {
+          "issueKey": "audit_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Forces periodic legislative review and sunsetting of state tax expenditures by automatically phasing down income tax credits after five years."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Sunsets or phases out existing and future state income tax credits after five years unless re-enacted."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1369",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Amends and repeals targeted exemptions under Hawaii's general excise tax and use tax laws (vetoed by Governor)",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1369&year=2025",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Repeals and narrows existing general excise tax and use tax exemptions, broadening the state tax base."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2338",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Exempts Hawaii Housing Finance and Development Corporation staffing actions from DBEDT Director approval",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2338&year=2026",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives Hawaii's primary affordable housing development finance agency direct hiring autonomy to accelerate housing project delivery."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2061",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Allows the Hawaii Community Development Authority to require owner-occupancy and ban rentals in 99-Year Leasehold condominium units",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2061&year=2026",
+      "issues": [
+        {
+          "issueKey": "housing_first_time",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects state-backed 99-year leasehold condominium units for resident owner-occupants rather than investor or short-term rentals."
+        },
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Authorizes state development rules restricting leasehold condominium owners from renting out or using their units for non-owner-occupied purposes."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2143",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Establishes a statutory order of succession for an Interim Chief Election Officer during a vacancy",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2143&year=2026",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a clear statutory line of succession to maintain continuity of state election administration during a Chief Election Officer vacancy."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3262",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Requires Board of Education appointment and Senate confirmation of the Hawaii Teacher Standards Board Executive Director (vetoed by Governor)",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=3262&year=2026",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases public and legislative oversight over teacher licensing leadership by requiring Board of Education appointment and Senate confirmation."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1469",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Suspends the statute of limitations on state tax collections during active tax assessment appeals",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1469&year=2025",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Extends the Department of Taxation's enforcement window by pausing collection statutes of limitations on income, excise, and transient accommodations taxes during appeals."
+        }
+      ]
+    },
+    {
+      "bill": "SB 401",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Prohibits assault rifles, assault shotguns, and .50 caliber firearms and expands Hawaii's ban on high-capacity detachable magazines",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=401&year=2025",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits assault rifles, assault shotguns, and .50 caliber firearms and broadens the state ban on detachable magazines exceeding ten rounds."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bans civilian acquisition and expands restrictions on semiautomatic rifles, shotguns, .50 caliber firearms, and standard-capacity magazines."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3028",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Restructures Hawaii's residential real estate conveyance tax into a progressive marginal rate system with cost-of-living adjustments",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=3028&year=2026",
+      "issues": [
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restructures residential property transfer taxes into a marginal rate schedule that targets higher-value residential sales while adjusting multifamily rates per unit."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Updates and indexes state conveyance tax brackets on residential real estate transfers rather than lowering transfer taxes."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1516",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Requires courts to consider a defendant's financial ability to afford bail when setting pretrial bail amounts",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1516&year=2026",
+      "issues": [
+        {
+          "issueKey": "bail_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires judges to evaluate a defendant's financial ability to pay before setting monetary bail, reducing wealth-based pretrial detention."
+        },
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reforms pretrial cash-bail determinations to incorporate affordability standards."
+        }
+      ]
+    },
+    {
+      "bill": "HB 127",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Requires pretrial bail to be set in an amount that the defendant can afford based on statutory financial factors",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=127&year=2025",
+      "issues": [
+        {
+          "issueKey": "bail_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates that monetary bail be set at an affordable amount based on a defendant's documented financial circumstances."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1042",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Establishes a two-year Mental Health Emerging Therapies Pilot Program within the Office of Wellness and Resilience",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1042&year=2025",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates and funds a state pilot program to evaluate emerging mental health therapies for trauma and behavioral health care."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1166",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Authorizes state and private property insurers to bring cost-recovery claims against fossil fuel and climate-disaster responsible parties",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1166&year=2026",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a statutory cause of action allowing Hawaii property insurers to recover climate-disaster and extreme-weather payouts from responsible parties."
+        },
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands corporate liability so insurers can sue companies whose emissions or conduct contributed to insured climate disaster losses."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1886",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Limits state and federal immigration enforcement collaboration and sets officer identification and facial-covering rules",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1886&year=2026",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts state and local collaboration with federal civil immigration enforcement operations."
+        },
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes mandatory identification and facial-covering standards for law enforcement officers conducting operations in Hawaii."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3322",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Restricts state and county law enforcement collaboration on civil immigration enforcement and mandates public written policies",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=3322&year=2026",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits local law enforcement participation in federal civil immigration enforcement and requires agencies to publish written non-collaboration policies."
+        }
+      ]
+    },
+    {
+      "bill": "HB 504",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Increases the Transient Accommodations Tax rate and imposes a $20 per passenger cruise port entry tax",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=504&year=2026",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Raises the Transient Accommodations Tax rate and establishes a new $20-per-passenger port entry tax on commercial cruise vessels."
+        },
+        {
+          "issueKey": "travel_tourism",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Increases lodging and cruise passenger taxes on Hawaii's tourism and maritime visitor industry."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2386",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Authorizes Public Utilities Commission automatic rate-adjustment rules for water carriers with Governor veto authority",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=2386&year=2026",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Allows the PUC to adopt automatic rate adjustment mechanisms and regulatory exemptions for interisland water carriers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2165",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Revises unemployment insurance eligibility qualifications and removes the two-year limit on recouping benefit overpayments",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=2165&year=2026",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens unemployment benefit rules and removes the two-year statutory limit on recouping unemployment benefit overpayments from workers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1990",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Establishes fines and county property liens against residential owners who fail to remediate zoning violations",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1990&year=2026",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Authorizes counties to impose escalating fines and record binding property liens against residential real property owners for unresolved zoning violations."
+        }
+      ]
+    },
+    {
+      "bill": "HB 476",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Increases Hawaii's capital gains tax rate for individuals, estates, trusts, and corporations",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=476&year=2025",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Raises individual, fiduciary, and corporate capital gains tax rates in Hawaii."
+        },
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases tax rates on investment capital gains for individuals, estates, trusts, and corporations."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1028",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Prohibits assessing court fees, fines, or costs against juveniles and discharges prior juvenile justice debt",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1028&year=2025",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Eliminates juvenile court fees, fines, and administrative costs for minors and families and cancels previously assessed juvenile court debt."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1308",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Legalizes, licenses, and taxes online sports wagering under the Department of Law Enforcement",
+      "sourceUrl": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=1308&year=2025",
+      "issues": [
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes a regulated commercial online sports wagering market in Hawaii with operator licensing and general excise tax revenue."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "HB 2344",
+      "why": "Near-unanimous (50-1 House, 24-1 Senate) — fails 10% lopsidedness threshold in both chambers."
+    },
+    {
+      "bill": "SB 3234",
+      "why": "Unanimous (51-0 House, 25-0 Senate) school pedestrian safety appropriation — lopsided."
+    },
+    {
+      "bill": "SB 3001",
+      "why": "Unanimous (51-0 House, 25-0 Senate) AI companion disclosure bill — lopsided."
+    },
+    {
+      "bill": "HB 1753",
+      "why": "Unanimous (51-0 House, 25-0 Senate) social media account deletion bill — lopsided."
+    },
+    {
+      "bill": "SB 2031",
+      "why": "Unanimous (51-0 House, 25-0 Senate) junk-fee pricing disclosure bill — lopsided."
+    },
+    {
+      "bill": "HB 1890",
+      "why": "Unanimous (51-0 House, 25-0 Senate) teacher salary step increase — lopsided."
+    },
+    {
+      "bill": "HB 1001",
+      "why": "Unanimous (50-0 House, 25-0 Senate) Maui Wildfires Settlement Trust Fund — lopsided."
+    },
+    {
+      "bill": "HB 712",
+      "why": "Unanimous (50-0 House, 25-0 Senate) 340B drug pricing bill — lopsided."
+    },
+    {
+      "bill": "HB 1026",
+      "why": "Routine collective bargaining unit appropriation — procedural/budgetary, not a directional policy vote."
+    },
+    {
+      "bill": "SB 572",
+      "why": "Unanimous (49-0 House, 25-0 Senate) Affordable Homeownership Revolving Fund CDFI priority — lopsided."
+    }
+  ]
+}
