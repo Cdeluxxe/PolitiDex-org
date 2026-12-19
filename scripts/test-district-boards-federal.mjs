@@ -204,9 +204,11 @@ for (const b of FED) {
   // The boards v517 opened get theirs in its seed; the rest in the federal one.
   const MIG = R("netlify/database/migrations/20261129000000_dd_districts_federal_board_seats.sql") +
     R(`netlify/database/migrations/${EVERY_BOARD_MIGRATION}`) +
-    // GA-13's board opened later, with the GA-13 roster changeover; its row is
-    // in its own forward-only migration.
-    R("netlify/database/migrations/20270101001048_dd_districts_ga_house_13.sql");
+    // Boards opened later by the Dec 2026 roster changeovers get theirs in
+    // their own forward-only row migrations, read here when present.
+    readdirSync(join(ROOT, "netlify/database/migrations")).sort()
+      .filter((f) => /^\d+_dd_districts_.*\.sql$/.test(f) && f > "20261204000000")
+      .map((f) => "\n" + R(`netlify/database/migrations/${f}`)).join("");
   for (const b of FED_VOICED) {
     const re = b.usHouse
       ? new RegExp(`\\('${b.seat}', '${b.seat.slice(0, 2).toUpperCase()}', 'house', ${b.district}, '`)

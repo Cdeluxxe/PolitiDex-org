@@ -164,16 +164,22 @@ ok(R._clipSentence("Short text.", 170) === "Short text.", "clipSentence: short t
 }
 
 
-// ── Page-mirror masthead: engraved frame, Capitol seal, sponsor line, overview, footer QR ─────
+// ── Page-mirror masthead: engraved frame, PDX mini-logo (Option D), sponsor line, overview, footer QR ─────
 {
   const p = await R.payloadFor({ sitting: "119", number: "H.R. 11270" }, farmDetail("pending"));
   ok(p.leadSponsor === "Sponsor · Rep. Glenn Thompson (R-PA-15) · House", "sponsor: H.R. 11270 lead sponsor line has name, party, state-district and chamber (" + p.leadSponsor + ")");
   const rec = R.billRecord(p, "");
   const plan = R.plan(rec, measure);
   const mast = plan.ops.find((o) => o.op === "masthead");
-  const seal = plan.ops.find((o) => o.op === "seal");
+  const mark = plan.ops.find((o) => o.op === "pdxmark");
   ok(mast && mast.bw === 40, "masthead: engraved banknote frame is drawn with the page's 40px border width");
-  ok(seal && mast && seal.y > mast.y && seal.y < mast.y + mast.h && Math.abs(seal.x - 540) < 1, "masthead: Capitol seal sits centered inside the engraved frame");
+  ok(!plan.ops.some((o) => o.op === "seal"), "masthead: the Capitol seal is replaced by the PDX mini-logo");
+  ok(mark && mast && mark.y > mast.y && mark.y + mark.size < mast.y + mast.h && Math.abs(mark.x + mark.size / 2 - 540) < 1, "masthead: PDX gold-pillar mini-logo sits centered inside the engraved frame");
+  const docketOp = plan.ops.find((o) => o.op === "text" && /^119TH CONGRESS · U\.S\. HOUSE OF REPRESENTATIVES · H\.R\. 11270$/.test(o.t));
+  ok(docketOp && mark && docketOp.y > mark.y && docketOp.y < mark.y + mark.size + 24, "masthead: docket line is drawn directly under the PDX mini-logo");
+  ok(docketOp && / 16\.8px /.test(docketOp.font) && Math.abs(docketOp.ls - 2.94) < 0.001, "masthead: docket line is scaled to 70% (16.8px, 2.94 spacing) so the bill number stays dominant");
+  const identOp = plan.ops.find((o) => o.op === "text" && o.t === "H.R. 11270");
+  ok(identOp && docketOp && parseFloat(identOp.font.match(/(\d+(?:\.\d+)?)px/)[1]) > parseFloat(docketOp.font.match(/(\d+(?:\.\d+)?)px/)[1]) * 3, "masthead: the bill number stays far larger than the docket line");
   const statusPill = plan.ops.find((o) => o.op === "pill" && o.y < mast.y && o.y > 150);
   ok(statusPill && statusPill.y + statusPill.h <= mast.y, "masthead: status pill sits above the engraved frame, clear of the corner filigree");
   const idx = (t) => plan.texts.indexOf(t);

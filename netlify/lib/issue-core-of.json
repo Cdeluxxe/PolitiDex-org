@@ -262,7 +262,8 @@
     "military_draft": "foreign_policy_defense",
     "foreign_farmland_ownership": "foreign_policy_defense",
     "congress_accountability": "checks_and_balances",
-    "prior_auth_reform": "healthcare"
+    "prior_auth_reform": "healthcare",
+    "pharma_liability": "healthcare"
   },
   "palette": {
     "economy_cost_of_living": {

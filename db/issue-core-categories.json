@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-core-categories.mjs (from CORE_NATIONAL_ISSUES in issue-map.js)",
-  "count": 251,
+  "count": 252,
   "categoryOf": {
     "aca_subsidies": "healthcare",
     "ai_content_labels": "economy_cost_of_living",
@@ -179,6 +179,7 @@
     "pardon_power": "checks_and_balances",
     "permitting_reform": "climate_energy",
     "pesticide_rules": "healthcare",
+    "pharma_liability": "healthcare",
     "police_reform": "crime_safety",
     "postal_service": "spending_debt_waste",
     "power_of_purse": "checks_and_balances",
