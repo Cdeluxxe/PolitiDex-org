@@ -13032,6 +13032,102 @@
           "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6019.xml"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4388",
+      "shortTitle": "PREP Repeal Act (H.R. 4388)",
+      "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr4388.xml",
+      "issues": [
+        {
+          "issueKey": "pharma_liability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 3. Sec. 3(a)-(b) repeals sections 319F-3 and 319F-4 of the Public Health Service Act (42 U.S.C. 247d-6d, 247d-6e), ending federal liability immunity for covered pandemic countermeasures and rescinding unobligated balances in the Covered Countermeasure Process Fund. Repealing the PREP Act shield ends federal lawsuit immunity for pandemic drug and vaccine makers, so it is scored Supports. Introduced July 15, 2025 and referred to House Energy and Commerce; no floor vote yet. Sec. 4. Sec. 4 provides that nothing in the Act limits any person from pursuing civil remedies under Federal or State law for injury or harm arising from the development, administration, or distribution of any drug, device, biological product, or covered countermeasure. Explicitly protecting federal and state civil remedies for injured patients strengthens accountability against pharmaceutical and device makers, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4388ih/html/BILLS-119hr4388ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3853",
+      "shortTitle": "End the Vaccine Carveout Act (S. 3853)",
+      "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3853.xml",
+      "issues": [
+        {
+          "issueKey": "pharma_liability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 2(a). Sec. 2(a) amends section 2111 and repeals sections 2121(a), 2122, and 2123 of the Public Health Service Act (42 U.S.C. 300aa-11, 300aa-21 to 300aa-23), allowing individuals injured by vaccines to bring direct civil lawsuits in State or Federal court against vaccine manufacturers or administrators without first exhausting the VICP. Repealing the 1986 civil-lawsuit shield restores direct court access against vaccine manufacturers, so it is scored Supports. Introduced Feb 11, 2026 and referred to Senate HELP; no floor vote yet. Sec. 2(b). Sec. 2(b) amends section 319F-3(i)(1) of the Public Health Service Act (42 U.S.C. 247d-6d(i)(1)) to exclude COVID-19 vaccines from the definition of a covered countermeasure under the PREP Act. Removing COVID-19 vaccines from PREP Act covered-countermeasure status ends federal lawsuit immunity for those vaccines, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3853is/html/BILLS-119s3853is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4668",
+      "shortTitle": "End the Vaccine Carveout Act (H.R. 4668)",
+      "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr4668.xml",
+      "issues": [
+        {
+          "issueKey": "pharma_liability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 2(a). Sec. 2(a) amends section 2111 and repeals sections 2121(a), 2122, and 2123 of the Public Health Service Act (42 U.S.C. 300aa-11, 300aa-21 to 300aa-23), allowing individuals injured by vaccines to sue vaccine manufacturers or administrators directly in State or Federal court. Ending the 1986 VICP liability shield lets injured patients sue vaccine manufacturers in court, so it is scored Supports. Introduced July 23, 2025 and referred to House Energy and Commerce; no floor vote yet. Sec. 2(b). Sec. 2(b) amends section 319F-3(i)(1) of the Public Health Service Act (42 U.S.C. 247d-6d(i)(1)) to exclude COVID-19 vaccines from the PREP Act definition of a covered countermeasure. Removing COVID-19 vaccines from PREP Act immunity ends their federal lawsuit shield, so it is scored Supports.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4668ih/html/BILLS-119hr4668ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1432",
+      "shortTitle": "LIABLE Act (H.R. 1432)",
+      "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1432.xml",
+      "issues": [
+        {
+          "issueKey": "pharma_liability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 2. Sec. 2(a)-(e) prohibits any Federal law, including sections 319F-3, 2111, and 2122 of the Public Health Service Act (42 U.S.C. 247d-6d, 300aa-11, 300aa-22), from making COVID-19 vaccine manufacturers immune from suit or limiting their liability, retroactively and without barring CICP or VICP claims. Stripping federal lawsuit immunity from COVID-19 vaccine manufacturers restores civil court accountability, so it is scored Supports. Introduced Feb 18, 2025 and referred to House Judiciary; no floor vote yet.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1432ih/html/BILLS-119hr1432ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9672",
+      "shortTitle": "VICP Modernization Act (H.R. 9672)",
+      "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9672.xml",
+      "issues": [
+        {
+          "issueKey": "pharma_liability",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Sec. 3(d). Sec. 3(d) provides that nothing in the Act limits section 319F-3 of the Public Health Service Act (42 U.S.C. 247d-6d) and keeps any civil action over a COVID-19 vaccine that was a covered countermeasure subject to PREP Act restrictions even if the claimant files and withdraws a VICP petition. Explicitly preserving PREP Act lawsuit immunity keeps the federal liability shield intact rather than restoring direct civil lawsuits, so it is scored Opposes. Introduced July 14, 2026 and referred to House Energy and Commerce and Ways and Means; no floor vote yet.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9672ih/html/BILLS-119hr9672ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8840",
+      "shortTitle": "Fair Care Act of 2026 (H.R. 8840)",
+      "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8840.xml",
+      "issues": [
+        {
+          "issueKey": "pharma_liability",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Sec. 386. Sec. 386 bars naming any health care provider who prescribes or dispenses an FDA-approved, licensed, or cleared medical product as a party to a product-liability lawsuit or holding them liable in a class action against the manufacturer, distributor, or seller. Adding a federal product-liability shield for prescribers and dispensers of FDA-approved drugs and devices expands medical-product lawsuit immunity, so it is scored Opposes. Introduced May 14, 2026; no floor vote yet. Sec. 383. Sec. 383(b) caps noneconomic damages in any health care lawsuit at $250,000 regardless of the number of parties or separate claims. Imposing a federal $250,000 cap on noneconomic damages limits patient recovery in medical-injury lawsuits, so it is scored Opposes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8840ih/html/BILLS-119hr8840ih.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {
