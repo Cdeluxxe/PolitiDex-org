@@ -168,7 +168,11 @@ await run("membership box", async () => {
   ok(!/daily cap is off[^'"]*\$3/.test(copy), "no static copy mixes the member line with the $3 offer");
   const me = R("me.html");
   const block = (/<!-- pdx:me-membership:begin[\s\S]*?<!-- pdx:me-membership:end -->/.exec(me) || [""])[0];
-  ok(!/\$3|\$20|Not ready for the year/.test(block.replace(/<!--[\s\S]*?-->/g, "")), "me.html's static block carries no price copy");
+  // Dec 17 presentation: the approved Free vs Membership table itself names
+  // "$20/year" and "$3 once, 3 tries"; the buttons still come only from the script.
+  const staticNoTable = block.replace(/<!--[\s\S]*?-->/g, "").replace(/<table[\s\S]*?<\/table>/, "")
+    .replace("Membership is $20 a year and lifts the daily caps on District Voice tools.", "");
+  ok(!/\$3|\$20|Not ready for the year/.test(staticNoTable), "me.html's static block carries no price copy outside the approved intro and table");
 });
 
 // ═════════════════════════════════════════════════════════════════════════════

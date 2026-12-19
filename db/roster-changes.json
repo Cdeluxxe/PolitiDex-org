@@ -3,6 +3,76 @@
  "changes": [
   {
    "date": "2026-12-18",
+   "pid": "eleanor_holmes_norton",
+   "state": "district-of-columbia",
+   "stateName": "District of Columbia",
+   "change": "added",
+   "name": "Eleanor Holmes Norton",
+   "office": "U.S. Delegate",
+   "seat": "District of Columbia"
+  },
+  {
+   "date": "2026-12-18",
+   "pid": "everton_blair_jr",
+   "state": "georgia",
+   "stateName": "Georgia",
+   "change": "added",
+   "name": "Everton Blair Jr.",
+   "office": "U.S. Representative",
+   "seat": "Georgia · GA-13"
+  },
+  {
+   "date": "2026-12-18",
+   "pid": "fgibson",
+   "state": "utah",
+   "stateName": "Utah",
+   "change": "removed",
+   "name": "Francis Gibson",
+   "office": "UT State Representative",
+   "seat": "UT District 60 (Utah County)"
+  },
+  {
+   "date": "2026-12-18",
+   "pid": "jdraxler",
+   "state": "utah",
+   "stateName": "Utah",
+   "change": "removed",
+   "name": "Jack Draxler",
+   "office": "UT State Representative",
+   "seat": "UT District 3 (Logan)"
+  },
+  {
+   "date": "2026-12-18",
+   "pid": "jknotts",
+   "state": "utah",
+   "stateName": "Utah",
+   "change": "removed",
+   "name": "John Knotts",
+   "office": "UT State Representative",
+   "seat": "UT District 65 (Park City)"
+  },
+  {
+   "date": "2026-12-18",
+   "pid": "abigail_spanberger",
+   "state": "virginia",
+   "stateName": "Virginia",
+   "change": "added",
+   "name": "Abigail D. Spanberger",
+   "office": "Governor",
+   "seat": "Virginia"
+  },
+  {
+   "date": "2026-12-18",
+   "pid": "glenn_youngkin",
+   "state": "virginia",
+   "stateName": "Virginia",
+   "change": "removed",
+   "name": "Glenn Youngkin",
+   "office": "Governor",
+   "seat": "Virginia"
+  },
+  {
+   "date": "2026-12-18",
    "pid": "abeytia_az",
    "state": "arizona",
    "stateName": "Arizona",

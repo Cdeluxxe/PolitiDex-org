@@ -21694,6 +21694,8 @@
       "Would authorize FY2027 military activities, military construction, defense energy programs and troop strength levels.",
     'S.J.Res. 198|119|medicare':
       "Would cancel the Medicare WISeR model, which requires prior authorization for selected services; the Senate rejected taking it up 46 to 50.",
+    'S.J.Res. 198|119|prior_auth_reform':
+      "Would cancel the Medicare WISeR model, which requires prior authorization for selected services; the Senate rejected taking it up 46 to 50.",
     'S.J.Res. 197|119|aca_subsidies':
       "Would cancel the 2027 ACA marketplace rule that carries out limits on premium tax credits; the Senate rejected taking it up 48 to 51.",
     'Blanche — AG|119|tough_on_crime':
@@ -21801,6 +21803,40 @@
       "Would tighten federal conflict-of-interest rules on stock and crypto purchases across all three branches; failed House suspension vote 242-177.",
     'H.R. 11244|119|strong_defense':
       "Would authorize FY2027 defense programs, military construction and force levels; failed House suspension vote 205-216.",
+    'H.R. 11244|119|israel_support':
+      "Would extend Israel war reserve stockpile, counter-drone and Iron Dome cooperation (drops Section 219); failed House suspension 205-216.",
+    'H.R. 11244|119|ukraine_aid':
+      "Would extend Ukraine intelligence support, third-party defense transfers, USAI and energy resilience aid; failed House suspension 205-216.",
+    'H.R. 11244|119|ukraine_policy':
+      "Would bar recognizing Russian sovereignty over Ukraine and extend unmanned-systems collaboration; failed House suspension 205-216.",
+    'H.R. 11244|119|taiwan_support':
+      "Would extend the Taiwan Security Cooperation Initiative, Taiwan funding and PRC deterrence measures; failed House suspension 205-216.",
+    'H.R. 11244|119|china_policy':
+      "Would restrict PRC-tied procurement, entertainment funding and IC tech use and extend PRC military reports; failed House suspension 205-216.",
+    'H.R. 11244|119|military_pay_families':
+      "Would raise FY2027 military pay, hostile-fire pay, housing allowance authority and family benefits; failed House suspension 205-216.",
+    'H.R. 11244|119|nuclear_weapons':
+      "Would authorize NNSA nuclear weapons programs and update stockpile, NC3 resilience and deterrence plans; failed House suspension 205-216.",
+    'H.R. 11244|119|cybersecurity':
+      "Would expand Cyber Command coordination, post-quantum cryptography and small-business CMMC grants; failed House suspension 205-216.",
+    'H.R. 11244|119|military_cyber_ai':
+      "Would build DoD and intelligence AI rapid-deployment frameworks, agent ecosystems and targeting reviews; failed House suspension 205-216.",
+    'H.R. 11244|119|foreign_balance':
+      "Would authorize FY2027 State Department diplomacy, Foreign Service reforms and targeted sanctions; failed House suspension 205-216.",
+    'H.R. 11244|119|end_dei':
+      "Would repeal statutory diversity requirements for military warrant officer and officer selection boards; failed House suspension 205-216.",
+    'H.R. 11244|119|privacy_rights':
+      "Would limit NCTC domestic intelligence work and update US watchlist reporting (FISA is separate); failed House suspension 205-216.",
+    'H.R. 11244|119|foreign_election_interference':
+      "Would tie ODNI funds to foreign election-threat reports and shield election-interference analysts; failed House suspension 205-216.",
+    'H.R. 11244|119|nuclear_power':
+      "Would add nuclear energy to DoD policy, advance base nuclear pilots and authorize DOE nuclear energy; failed House suspension 205-216.",
+    'H.R. 11244|119|water':
+      "Would authorize WRDA 2026 Army Corps water, levee, dam-safety and drinking/wastewater projects; failed House suspension 205-216.",
+    'H.R. 11244|119|disaster_resilience':
+      "Would enact Fix Our Forests wildfire mitigation, fireshed management and space-based wildfire data; failed House suspension 205-216.",
+    'H.R. 11244|119|lands_balance':
+      "Would expand shared stewardship, good-neighbor agreements and landscape-scale forest restoration; failed House suspension 205-216.",
     'H.R. 5267|119|econ_smallbiz':
       "Limits joint-employer liability between franchise brands and local franchise owners under federal labor law; passed the House 231-187.",
     'H.R. 5267|119|econ_workers':

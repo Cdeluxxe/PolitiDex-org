@@ -328,6 +328,7 @@ const BOARD_SEATS: Record<string, 1> = {
   "ga-house-10": 1,
   "ga-house-11": 1,
   "ga-house-12": 1,
+  "ga-house-13": 1,
   "ga-house-14": 1,
   "ga-us-senate-jon_ossoff": 1,
   "ga-us-senate-warnock": 1,

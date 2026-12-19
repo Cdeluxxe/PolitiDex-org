@@ -1,0 +1,990 @@
+{
+ "title": "Sunlight Pharma & Drug Pricing",
+ "as_of": "December 18, 2026",
+ "note": "Built only from official public records. Each number says what it is and is not. Margins are calculated from the revenue, cost and net income each company reported in its Form 10-K.",
+ "medicare_negotiation": {
+  "page": "https://www.cms.gov/initiatives/medicare-prescription-drug-affordability/overview/medicare-drug-price-negotiation-program/selected-drugs-negotiated-prices",
+  "cycles": [
+   {
+    "price_year": 2026,
+    "drugs": 10,
+    "base_year": 2023,
+    "gross_cost": "$56.2 billion",
+    "gross_share": "about 20%",
+    "est_net_savings": "$6 billion",
+    "est_net_savings_pct": "22%",
+    "fact_sheet": "https://www.cms.gov/files/document/fact-sheet-negotiated-prices-initial-price-applicability-year-2026.pdf"
+   },
+   {
+    "price_year": 2027,
+    "drugs": 15,
+    "base_year": 2024,
+    "gross_cost": "$42.5 billion",
+    "gross_share": "about 15%",
+    "est_net_savings": "$12 billion",
+    "est_net_savings_pct": "44%",
+    "fact_sheet": "https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2027.pdf"
+   },
+   {
+    "price_year": 2028,
+    "drugs": 15,
+    "drugs_note": "14 selected for negotiation and one selected for renegotiation",
+    "base_year": 2025,
+    "gross_cost_part_d": "$22.3 billion",
+    "gross_cost_part_b": "$3.3 billion",
+    "est_net_savings": "$9.2 billion",
+    "est_net_savings_pct": "45%",
+    "fact_sheet": "https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2028.pdf"
+   }
+  ],
+  "ipay_2026_rows": [
+   {
+    "drug": "Januvia",
+    "company": "Merck Sharp & Dohme",
+    "negotiated_30day": 113.0,
+    "list_30day_cy2023": 527.0,
+    "discount_pct": 79,
+    "gross_cost_cy2023": 4091399000
+   },
+   {
+    "drug": "Fiasp; NovoLog (insulin aspart)",
+    "company": "Novo Nordisk Inc",
+    "negotiated_30day": 119.0,
+    "list_30day_cy2023": 495.0,
+    "discount_pct": 76,
+    "gross_cost_cy2023": 2612719000
+   },
+   {
+    "drug": "Farxiga",
+    "company": "AstraZeneca AB",
+    "negotiated_30day": 178.5,
+    "list_30day_cy2023": 556.0,
+    "discount_pct": 68,
+    "gross_cost_cy2023": 4342594000
+   },
+   {
+    "drug": "Enbrel",
+    "company": "Immunex Corporation",
+    "negotiated_30day": 2355.0,
+    "list_30day_cy2023": 7106.0,
+    "discount_pct": 67,
+    "gross_cost_cy2023": 2951778000
+   },
+   {
+    "drug": "Jardiance",
+    "company": "Boehringer Ingelheim",
+    "negotiated_30day": 197.0,
+    "list_30day_cy2023": 573.0,
+    "discount_pct": 66,
+    "gross_cost_cy2023": 8840947000
+   },
+   {
+    "drug": "Stelara",
+    "company": "Janssen Biotech, Inc.",
+    "negotiated_30day": 4695.0,
+    "list_30day_cy2023": 13836.0,
+    "discount_pct": 66,
+    "gross_cost_cy2023": 2988560000
+   },
+   {
+    "drug": "Xarelto",
+    "company": "Janssen Pharms",
+    "negotiated_30day": 197.0,
+    "list_30day_cy2023": 517.0,
+    "discount_pct": 62,
+    "gross_cost_cy2023": 6309766000
+   },
+   {
+    "drug": "Eliquis",
+    "company": "Bristol Myers Squibb",
+    "negotiated_30day": 231.0,
+    "list_30day_cy2023": 521.0,
+    "discount_pct": 56,
+    "gross_cost_cy2023": 18275108000
+   },
+   {
+    "drug": "Entresto",
+    "company": "Novartis Pharms Corp",
+    "negotiated_30day": 295.0,
+    "list_30day_cy2023": 628.0,
+    "discount_pct": 53,
+    "gross_cost_cy2023": 3430753000
+   },
+   {
+    "drug": "Imbruvica",
+    "company": "Pharmacyclics LLC",
+    "negotiated_30day": 9319.0,
+    "list_30day_cy2023": 14934.0,
+    "discount_pct": 38,
+    "gross_cost_cy2023": 2371858000
+   }
+  ],
+  "ipay_2027_rows": [
+   {
+    "drug": "Ozempic; Rybelsus; Wegovy",
+    "company": "Novo Nordisk Inc.",
+    "negotiated_30day": 274.0,
+    "list_30day_cy2024": 959.0,
+    "discount_pct": 71,
+    "part_d_gross_cost_cy2024": 15161908000,
+    "part_d_enrollees_cy2024": 2282000
+   },
+   {
+    "drug": "Trelegy Ellipta",
+    "company": "GlaxoSmithKline Intellectual Property Development Ltd. England",
+    "negotiated_30day": 175.0,
+    "list_30day_cy2024": 654.0,
+    "discount_pct": 73,
+    "part_d_gross_cost_cy2024": 5296660000,
+    "part_d_enrollees_cy2024": 1269000
+   },
+   {
+    "drug": "Xtandi",
+    "company": "Astellas Pharma US, Inc.",
+    "negotiated_30day": 7004.0,
+    "list_30day_cy2024": 13480.0,
+    "discount_pct": 48,
+    "part_d_gross_cost_cy2024": 3401099000,
+    "part_d_enrollees_cy2024": 35000
+   },
+   {
+    "drug": "Pomalyst",
+    "company": "Bristol-Myers Squibb Company",
+    "negotiated_30day": 8650.0,
+    "list_30day_cy2024": 21744.0,
+    "discount_pct": 60,
+    "part_d_gross_cost_cy2024": 2150644000,
+    "part_d_enrollees_cy2024": 14000
+   },
+   {
+    "drug": "Ofev",
+    "company": "Boehringer Ingelheim Pharmaceuticals, Inc.",
+    "negotiated_30day": 6350.0,
+    "list_30day_cy2024": 12622.0,
+    "discount_pct": 50,
+    "part_d_gross_cost_cy2024": 2087330000,
+    "part_d_enrollees_cy2024": 24000
+   },
+   {
+    "drug": "Ibrance",
+    "company": "Pfizer Inc.",
+    "negotiated_30day": 7871.0,
+    "list_30day_cy2024": 15741.0,
+    "discount_pct": 50,
+    "part_d_gross_cost_cy2024": 2036178000,
+    "part_d_enrollees_cy2024": 16000
+   },
+   {
+    "drug": "Linzess",
+    "company": "AbbVie Inc.",
+    "negotiated_30day": 136.0,
+    "list_30day_cy2024": 539.0,
+    "discount_pct": 75,
+    "part_d_gross_cost_cy2024": 1982587000,
+    "part_d_enrollees_cy2024": 632000
+   },
+   {
+    "drug": "Calquence",
+    "company": "AstraZeneca UK Limited",
+    "negotiated_30day": 8600.0,
+    "list_30day_cy2024": 14228.0,
+    "discount_pct": 40,
+    "part_d_gross_cost_cy2024": 1703116000,
+    "part_d_enrollees_cy2024": 15000
+   },
+   {
+    "drug": "Austedo; Austedo XR",
+    "company": "Teva Branded Pharmaceutical Products R&D LLC",
+    "negotiated_30day": 4093.0,
+    "list_30day_cy2024": 6623.0,
+    "discount_pct": 38,
+    "part_d_gross_cost_cy2024": 1675176000,
+    "part_d_enrollees_cy2024": 27000
+   },
+   {
+    "drug": "Breo Ellipta",
+    "company": "GlaxoSmithKline Intellectual Property Development Ltd. England",
+    "negotiated_30day": 67.0,
+    "list_30day_cy2024": 397.0,
+    "discount_pct": 83,
+    "part_d_gross_cost_cy2024": 1428106000,
+    "part_d_enrollees_cy2024": 626000
+   },
+   {
+    "drug": "Xifaxan",
+    "company": "Salix Pharmaceuticals Inc.",
+    "negotiated_30day": 1000.0,
+    "list_30day_cy2024": 2696.0,
+    "discount_pct": 63,
+    "part_d_gross_cost_cy2024": 1158988000,
+    "part_d_enrollees_cy2024": 105000
+   },
+   {
+    "drug": "Vraylar",
+    "company": "AbbVie Inc.",
+    "negotiated_30day": 770.0,
+    "list_30day_cy2024": 1376.0,
+    "discount_pct": 44,
+    "part_d_gross_cost_cy2024": 1136814000,
+    "part_d_enrollees_cy2024": 118000
+   },
+   {
+    "drug": "Tradjenta",
+    "company": "Boehringer Ingelheim Pharmaceuticals, Inc.",
+    "negotiated_30day": 78.0,
+    "list_30day_cy2024": 488.0,
+    "discount_pct": 84,
+    "part_d_gross_cost_cy2024": 1128335000,
+    "part_d_enrollees_cy2024": 274000
+   },
+   {
+    "drug": "Janumet; Janumet XR",
+    "company": "Merck Sharp & Dohme LLC",
+    "negotiated_30day": 80.0,
+    "list_30day_cy2024": 526.0,
+    "discount_pct": 85,
+    "part_d_gross_cost_cy2024": 1067594000,
+    "part_d_enrollees_cy2024": 239000
+   },
+   {
+    "drug": "Otezla; Otezla XR",
+    "company": "Amgen Inc.",
+    "negotiated_30day": 1650.0,
+    "list_30day_cy2024": 4722.0,
+    "discount_pct": 65,
+    "part_d_gross_cost_cy2024": 1045443000,
+    "part_d_enrollees_cy2024": 31000
+   }
+  ],
+  "ipay_2028_rows": [
+   {
+    "drug": "Trulicity",
+    "company": "Eli Lilly and Company",
+    "negotiated_30day": 150.0,
+    "medicare_gross_cost_30day_cy2025": 965.0,
+    "discount_pct_as_printed": -84,
+    "part_b_and_d_expenditures_cy2025": 4830883000,
+    "medicare_enrollees_cy2025": 582000
+   },
+   {
+    "drug": "Biktarvy",
+    "company": "Gilead Sciences Inc",
+    "negotiated_30day": 2600.0,
+    "medicare_gross_cost_30day_cy2025": 4141.0,
+    "discount_pct_as_printed": -37,
+    "part_b_and_d_expenditures_cy2025": 4012497000,
+    "medicare_enrollees_cy2025": 102000
+   },
+   {
+    "drug": "Orencia",
+    "company": "Bristol-Myers Squibb Company",
+    "negotiated_30day": 1750.0,
+    "medicare_gross_cost_30day_cy2025": 4052.0,
+    "discount_pct_as_printed": -57,
+    "part_b_and_d_expenditures_cy2025": 2543755000,
+    "medicare_enrollees_cy2025": 72000
+   },
+   {
+    "drug": "Cosentyx",
+    "company": "Novartis Pharmaceuticals Corporation",
+    "negotiated_30day": 2600.0,
+    "medicare_gross_cost_30day_cy2025": 7835.0,
+    "discount_pct_as_printed": -67,
+    "part_b_and_d_expenditures_cy2025": 2475788000,
+    "medicare_enrollees_cy2025": 40000
+   },
+   {
+    "drug": "Erleada",
+    "company": "Janssen Biotech, Inc.",
+    "negotiated_30day": 7004.0,
+    "medicare_gross_cost_30day_cy2025": 14253.0,
+    "discount_pct_as_printed": -51,
+    "part_b_and_d_expenditures_cy2025": 2076066000,
+    "medicare_enrollees_cy2025": 19000
+   },
+   {
+    "drug": "Kisqali",
+    "company": "Novartis Pharmaceuticals Corporation",
+    "negotiated_30day": 8650.0,
+    "medicare_gross_cost_30day_cy2025": 15120.0,
+    "discount_pct_as_printed": -43,
+    "part_b_and_d_expenditures_cy2025": 1757622000,
+    "medicare_enrollees_cy2025": 17000
+   },
+   {
+    "drug": "Entyvio",
+    "company": "Takeda Pharmaceuticals U.S.A., Inc.",
+    "negotiated_30day": 2645.0,
+    "medicare_gross_cost_30day_cy2025": 4035.0,
+    "discount_pct_as_printed": -34,
+    "part_b_and_d_expenditures_cy2025": 1514109000,
+    "medicare_enrollees_cy2025": 37000
+   },
+   {
+    "drug": "Verzenio",
+    "company": "Eli Lilly and Company",
+    "negotiated_30day": 8650.0,
+    "medicare_gross_cost_30day_cy2025": 15423.0,
+    "discount_pct_as_printed": -44,
+    "part_b_and_d_expenditures_cy2025": 1506509000,
+    "medicare_enrollees_cy2025": 15000
+   },
+   {
+    "drug": "Lenvima",
+    "company": "Eisai Inc",
+    "negotiated_30day": 12985.0,
+    "medicare_gross_cost_30day_cy2025": 23878.0,
+    "discount_pct_as_printed": -46,
+    "part_b_and_d_expenditures_cy2025": 1135195000,
+    "medicare_enrollees_cy2025": 10000
+   },
+   {
+    "drug": "Rexulti",
+    "company": "Otsuka Pharmaceutical Company, Ltd.",
+    "negotiated_30day": 780.0,
+    "medicare_gross_cost_30day_cy2025": 1320.0,
+    "discount_pct_as_printed": -41,
+    "part_b_and_d_expenditures_cy2025": 1128501000,
+    "medicare_enrollees_cy2025": 121000
+   },
+   {
+    "drug": "Tradjenta (renegotiation)",
+    "company": "Boehringer Ingelheim Pharmaceuticals, Inc.",
+    "negotiated_30day": 81.0,
+    "medicare_gross_cost_30day_cy2025": 469.0,
+    "discount_pct_as_printed": -83,
+    "part_b_and_d_expenditures_cy2025": 1039189000,
+    "medicare_enrollees_cy2025": 248000,
+    "renegotiation": true
+   },
+   {
+    "drug": "Anoro Ellipta",
+    "company": "GlaxoSmithKline Intellectual Property Development Ltd. England",
+    "negotiated_30day": 130.0,
+    "medicare_gross_cost_30day_cy2025": 465.0,
+    "discount_pct_as_printed": -72,
+    "part_b_and_d_expenditures_cy2025": 815069000,
+    "medicare_enrollees_cy2025": 273000
+   },
+   {
+    "drug": "Cimzia",
+    "company": "UCB, Inc.",
+    "negotiated_30day": 1375.0,
+    "medicare_gross_cost_30day_cy2025": 2195.0,
+    "discount_pct_as_printed": -37,
+    "part_b_and_d_expenditures_cy2025": 767597000,
+    "medicare_enrollees_cy2025": 38000
+   }
+  ],
+  "ipay_2028_notes": {
+   "prices_listed": 13,
+   "selected": 15,
+   "footnote_2": "Only 13 prices are listed below. No MFP will apply for Xeljanz; Xeljanz XR or Xolair since CMS determined, before the end of or during the negotiation period, that at least one generic drug approved under section 505(j) of the Federal Food Drug & Cosmetics Act that identifies Xeljanz; Xeljanz XR as its listed drug and that at least one biosimilar biological product licensed under section 351(k) of the Public Health Service Act that identifies Xolair as its reference product are subject to bona fide marketing pursuant to such approval or licensure (respectively).",
+   "footnote_1": "Botox; Botox Cosmetic is currently not being treated as a selected drug, consistent with the court order in AbbVie v. HHS, 1:26-cv-00431 (D.D.C.). That litigation remains ongoing.",
+   "comparison_column": "Medicare Gross Cost for 30-day Supply, CY 2025 (not list price)",
+   "no_price_listed": [
+    "Xeljanz; Xeljanz XR",
+    "Xolair"
+   ]
+  }
+ },
+ "open_payments": {
+  "program_year": 2025,
+  "published": "2026-06-30",
+  "source": {
+   "label": "CMS Open Payments, Summary Dashboard - all years",
+   "url": "https://download.cms.gov/openpayments/SMRY_RPTS_P06302026_06032026/PBLCTN_DSHBRD_P06302026_06032026.csv",
+   "page": "https://openpaymentsdata.cms.gov/"
+  },
+  "all_payment_records_amount": 14670985192.09,
+  "general_amount": 3923550962.8,
+  "research_amount": 9497235058.89,
+  "ownership_invested_amount": 200158250.42,
+  "all_payment_records_count": 17066461,
+  "companies": 1833,
+  "physicians": 667898,
+  "by_year": [
+   {
+    "year": 2019,
+    "all": 11985958767.8,
+    "general": 3719284386.1,
+    "research": 6641778822.11
+   },
+   {
+    "year": 2020,
+    "all": 10790595810.07,
+    "general": 2193409440.78,
+    "research": 7053174835.79
+   },
+   {
+    "year": 2021,
+    "all": 13301832779.25,
+    "general": 3270711175.77,
+    "research": 8303425528.6
+   },
+   {
+    "year": 2022,
+    "all": 13386925941.4,
+    "general": 3845496173.61,
+    "research": 8209863720.98
+   },
+   {
+    "year": 2023,
+    "all": 13641185630.99,
+    "general": 3328079279.62,
+    "research": 8693765197.74
+   },
+   {
+    "year": 2024,
+    "all": 13749148772.32,
+    "general": 3424344413.22,
+    "research": 8887005544.21
+   },
+   {
+    "year": 2025,
+    "all": 14670985192.09,
+    "general": 3923550962.8,
+    "research": 9497235058.89
+   }
+  ],
+  "utah_general_2025": 32552596.39,
+  "utah_note": "Utah general payments, 2025, as printed on /sunlight-healthcare (CMS Open Payments state summary)."
+ },
+ "orange_book": {
+  "file_date": "2026-12-11",
+  "nda_applications": 5568,
+  "nda_with_patents": 1366,
+  "distinct_patents": 6646,
+  "median_per_nda": 4.0,
+  "mean_per_nda": 5.9,
+  "max_per_nda": 154,
+  "nda_with_10plus": 229,
+  "top": [
+   {
+    "appl": "215430",
+    "patents": 154,
+    "trade_name": "AUVELITY",
+    "applicant": "AXSOME THERAPEUTICS INC"
+   },
+   {
+    "appl": "215431",
+    "patents": 97,
+    "trade_name": "SYMBRAVO",
+    "applicant": "AXSOME THERAPEUTICS INC"
+   },
+   {
+    "appl": "208623",
+    "patents": 66,
+    "trade_name": "GALAFOLD",
+    "applicant": "AMICUS THERAPEUTICS US LLC"
+   },
+   {
+    "appl": "202057",
+    "patents": 61,
+    "trade_name": "VASCEPA",
+    "applicant": "AMARIN PHARMACEUTICALS IRELAND LTD"
+   },
+   {
+    "appl": "211675",
+    "patents": 45,
+    "trade_name": "RINVOQ",
+    "applicant": "ABBVIE INC"
+   },
+   {
+    "appl": "211230",
+    "patents": 42,
+    "trade_name": "SUNOSI",
+    "applicant": "AXSOME MALTA LTD"
+   },
+   {
+    "appl": "213973",
+    "patents": 42,
+    "trade_name": "QINLOCK",
+    "applicant": "DECIPHERA PHARMACEUTICALS LLC"
+   },
+   {
+    "appl": "210563",
+    "patents": 38,
+    "trade_name": "IMBRUVICA",
+    "applicant": "PHARMACYCLICS LLC"
+   },
+   {
+    "appl": "205552",
+    "patents": 34,
+    "trade_name": "IMBRUVICA",
+    "applicant": "PHARMACYCLICS LLC"
+   },
+   {
+    "appl": "217660",
+    "patents": 34,
+    "trade_name": "TRIKAFTA (COPACKAGED)",
+    "applicant": "VERTEX PHARMACEUTICALS INC"
+   }
+  ],
+  "source": {
+   "label": "FDA Orange Book data files",
+   "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files"
+  }
+ },
+ "sec_10k": [
+  {
+   "company": "Eli Lilly and Company",
+   "cik": 59478,
+   "accession": "0000059478-26-000013",
+   "form": "10-K",
+   "filed": "2026-02-12",
+   "fiscal_year_end": "2025-12-31",
+   "revenue": 65179000000,
+   "revenue_xbrl_tag": "Revenues",
+   "cost_of_products_sold": 11052000000,
+   "net_income": 20640000000,
+   "gross_margin_pct": 83.0,
+   "net_margin_pct": 31.7,
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/0000059478-26-000013-index.htm",
+   "company_facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000059478.json",
+   "research_and_development": 13337000000,
+   "rd_xbrl_tag": "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost",
+   "rd_10k_line_label": "Research and development",
+   "rd_pct_of_revenue": 20.5,
+   "rd_to_net_income": 0.65,
+   "acquired_in_process_rd": 2910000000,
+   "acquired_in_process_rd_10k_line_label": "Acquired in-process research and development"
+  },
+  {
+   "company": "Merck & Co., Inc.",
+   "cik": 310158,
+   "accession": "0000310158-26-000063",
+   "form": "10-K",
+   "filed": "2026-02-24",
+   "fiscal_year_end": "2025-12-31",
+   "revenue": 65011000000,
+   "revenue_xbrl_tag": "Revenues",
+   "cost_of_products_sold": 16382000000,
+   "net_income": 18254000000,
+   "gross_margin_pct": 74.8,
+   "net_margin_pct": 28.1,
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/0000310158-26-000063-index.htm",
+   "company_facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000310158.json",
+   "research_and_development": 15789000000,
+   "rd_xbrl_tag": "ResearchAndDevelopmentExpense",
+   "rd_10k_line_label": "Research and development",
+   "rd_pct_of_revenue": 24.3,
+   "rd_to_net_income": 0.86,
+   "acquired_in_process_rd": 0,
+   "acquired_in_process_rd_10k_line_label": "Charges for certain research and development asset acquisitions"
+  },
+  {
+   "company": "Pfizer Inc.",
+   "cik": 78003,
+   "accession": "0000078003-26-000026",
+   "form": "10-K",
+   "filed": "2026-02-26",
+   "fiscal_year_end": "2025-12-31",
+   "revenue": 62579000000,
+   "revenue_xbrl_tag": "Revenues",
+   "cost_of_products_sold": 16067000000,
+   "net_income": 7771000000,
+   "gross_margin_pct": 74.3,
+   "net_margin_pct": 12.4,
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/0000078003-26-000026-index.htm",
+   "company_facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000078003.json",
+   "research_and_development": 10437000000,
+   "rd_xbrl_tag": "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost",
+   "rd_10k_line_label": "Research and development expenses",
+   "rd_pct_of_revenue": 16.7,
+   "rd_to_net_income": 1.34,
+   "acquired_in_process_rd": 1613000000,
+   "acquired_in_process_rd_10k_line_label": "Acquired in-process research and development expenses"
+  },
+  {
+   "company": "AbbVie Inc.",
+   "cik": 1551152,
+   "accession": "0001551152-26-000008",
+   "form": "10-K",
+   "filed": "2026-02-20",
+   "fiscal_year_end": "2025-12-31",
+   "revenue": 61160000000,
+   "revenue_xbrl_tag": "Revenues",
+   "cost_of_products_sold": 18204000000,
+   "net_income": 4226000000,
+   "gross_margin_pct": 70.2,
+   "net_margin_pct": 6.9,
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/0001551152-26-000008-index.htm",
+   "company_facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json",
+   "research_and_development": 9096000000,
+   "rd_xbrl_tag": "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost",
+   "rd_10k_line_label": "Research and development",
+   "rd_pct_of_revenue": 14.9,
+   "rd_to_net_income": 2.15,
+   "acquired_in_process_rd": 5016000000,
+   "acquired_in_process_rd_10k_line_label": "Acquired IPR&D and milestones"
+  },
+  {
+   "company": "Johnson & Johnson",
+   "cik": 200406,
+   "accession": "0000200406-26-000016",
+   "form": "10-K",
+   "filed": "2026-02-11",
+   "fiscal_year_end": "2025-12-28",
+   "revenue": 94193000000,
+   "revenue_xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_of_products_sold": 30256000000,
+   "net_income": 26804000000,
+   "gross_margin_pct": 67.9,
+   "net_margin_pct": 28.5,
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/0000200406-26-000016-index.htm",
+   "company_facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+   "research_and_development": 14665000000,
+   "rd_xbrl_tag": "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost",
+   "rd_10k_line_label": "Research and development expense",
+   "rd_pct_of_revenue": 15.6,
+   "rd_to_net_income": 0.55,
+   "acquired_in_process_rd": 109000000,
+   "acquired_in_process_rd_10k_line_label": "Charges for acquired in-process research and development"
+  }
+ ],
+ "ftc_pbm": {
+  "interim_2024": {
+   "date": "2024-07-09",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/07/ftc-releases-interim-staff-report-prescription-drug-middlemen",
+   "report": "https://www.ftc.gov/reports/pharmacy-benefit-managers-report",
+   "top3_share": "nearly 80 percent",
+   "top6_share": "more than 90 percent",
+   "prescriptions_2023": "approximately 6.6 billion",
+   "affiliated_specialty_share_2023": "68%",
+   "read_from": "archived copy of the FTC release (web.archive.org, 2026-12-14)"
+  },
+  "second_interim_2025": {
+   "date": "2025-01-14",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-releases-second-interim-staff-report-prescription-drug-middlemen",
+   "report": "https://www.ftc.gov/reports/specialty-generic-drugs-growing-profit-center-vertically-integrated-pharmacy-benefit-managers",
+   "excess_over_nadac": "more than $7.3 billion",
+   "period": "2017-2022",
+   "spread_pricing": "$1.4 billion",
+   "drugs_analyzed": 51,
+   "read_from": "archived copy of the FTC release (web.archive.org, 2026-12-02)"
+  }
+ },
+ "gao_rebates": {
+  "report": "GAO-23-105270",
+  "published": "2023-09-05",
+  "url": "https://www.gao.gov/products/gao-23-105270",
+  "part_d_rebates_2021": "$48.6 billion",
+  "top3_classes_share": "73 percent",
+  "beneficiaries_paid_more": "79 of the 100 drugs receiving the most rebates"
+ },
+ "purple_book": {
+  "monthly_file": "November 2026",
+  "monthly_file_url": "https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-November-data-download.csv",
+  "monthly_file_last_modified": "2026-12-14",
+  "downloads_page": "https://purplebooksearch.fda.gov/downloads",
+  "product_rows": 2261,
+  "distinct_blas": 868,
+  "blas_351a_reference": 771,
+  "blas_351k_biosimilar_or_interchangeable": 97,
+  "blas_351k_with_interchangeable_license": 54,
+  "blas_with_patent_list_provided": 16,
+  "patent_list_page": "https://purplebooksearch.fda.gov/patent-list",
+  "patent_list_read": "2026-12-18",
+  "patent_list_rows": 424,
+  "patent_list_distinct_patents": 359,
+  "patent_list_blas": 16,
+  "patent_list_rows_expired_before_read_date": 57,
+  "patent_list_rows_disclaimer_filed": 1,
+  "patent_list_disclaimer_note": "Eylea patent 10,857,231: Disclaimer filed on March 14, 2022",
+  "median_patents_per_bla": 14.5,
+  "patents_per_bla": [
+   {
+    "bla": "125387",
+    "proprietary": "Eylea",
+    "proper": "aflibercept",
+    "applicant": "Regeneron Pharmaceuticals, Inc.",
+    "patents": 88
+   },
+   {
+    "bla": "125057",
+    "proprietary": "Humira",
+    "proper": "adalimumab",
+    "applicant": "AbbVie Inc.",
+    "patents": 66
+   },
+   {
+    "bla": "125320",
+    "proprietary": "Prolia and Xgeva",
+    "proper": "denosumab",
+    "applicant": "Amgen Inc.",
+    "patents": 57
+   },
+   {
+    "bla": "125409",
+    "proprietary": "Perjeta",
+    "proper": "pertuzumab",
+    "applicant": "Genentech, Inc.",
+    "patents": 47
+   },
+   {
+    "bla": "125276",
+    "proprietary": "Actemra",
+    "proper": "tocilizumab",
+    "applicant": "Genentech, Inc.",
+    "patents": 35
+   },
+   {
+    "bla": "125104",
+    "proprietary": "Tysabri",
+    "proper": "natalizumab",
+    "applicant": "Biogen Inc.",
+    "patents": 32
+   },
+   {
+    "bla": "125085",
+    "proprietary": "Avastin",
+    "proper": "bevacizumab",
+    "applicant": "Genentech, Inc.",
+    "patents": 22
+   },
+   {
+    "bla": "103705",
+    "proprietary": "Rituxan",
+    "proper": "rituximab",
+    "applicant": "Genentech, Inc.",
+    "patents": 15
+   },
+   {
+    "bla": "125289",
+    "proprietary": "Simponi",
+    "proper": "golimumab",
+    "applicant": "Janssen Biotech, Inc.",
+    "patents": 14
+   },
+   {
+    "bla": "125433",
+    "proprietary": "Simponi Aria",
+    "proper": "golimumab",
+    "applicant": "Janssen Biotech, Inc.",
+    "patents": 12
+   },
+   {
+    "bla": "125156",
+    "proprietary": "Lucentis",
+    "proper": "ranibizumab",
+    "applicant": "Genentech, Inc.",
+    "patents": 11
+   },
+   {
+    "bla": "103976",
+    "proprietary": "Xolair",
+    "proper": "omalizumab",
+    "applicant": "Genentech, Inc.",
+    "patents": 8
+   },
+   {
+    "bla": "125261",
+    "proprietary": "Stelara",
+    "proper": "ustekinumab",
+    "applicant": "Janssen Biotech, Inc.",
+    "patents": 6
+   },
+   {
+    "bla": "761044",
+    "proprietary": "Stelara",
+    "proper": "ustekinumab",
+    "applicant": "Janssen Biotech, Inc.",
+    "patents": 6
+   },
+   {
+    "bla": "103792",
+    "proprietary": "Herceptin",
+    "proper": "trastuzumab",
+    "applicant": "Genentech, Inc.",
+    "patents": 4
+   },
+   {
+    "bla": "125031",
+    "proprietary": "Neulasta",
+    "proper": "pegfilgrastim",
+    "applicant": "Amgen Inc.",
+    "patents": 1
+   }
+  ],
+  "biosimilars_by_reference": [
+   {
+    "reference_proprietary": [
+     "Prolia",
+     "Xgeva"
+    ],
+    "reference_proper": "denosumab",
+    "biosimilar_blas": 12,
+    "with_interchangeable_license": 12
+   },
+   {
+    "reference_proprietary": [
+     "Humira"
+    ],
+    "reference_proper": "adalimumab",
+    "biosimilar_blas": 10,
+    "with_interchangeable_license": 9
+   },
+   {
+    "reference_proprietary": [
+     "Stelara"
+    ],
+    "reference_proper": "ustekinumab",
+    "biosimilar_blas": 10,
+    "with_interchangeable_license": 10
+   },
+   {
+    "reference_proprietary": [
+     "Neulasta"
+    ],
+    "reference_proper": "pegfilgrastim",
+    "biosimilar_blas": 8,
+    "with_interchangeable_license": 0
+   },
+   {
+    "reference_proprietary": [
+     "Eylea"
+    ],
+    "reference_proper": "aflibercept",
+    "biosimilar_blas": 6,
+    "with_interchangeable_license": 5
+   },
+   {
+    "reference_proprietary": [
+     "Avastin"
+    ],
+    "reference_proper": "bevacizumab",
+    "biosimilar_blas": 6,
+    "with_interchangeable_license": 0
+   },
+   {
+    "reference_proprietary": [
+     "Herceptin"
+    ],
+    "reference_proper": "trastuzumab",
+    "biosimilar_blas": 6,
+    "with_interchangeable_license": 0
+   },
+   {
+    "reference_proprietary": [
+     "Neupogen"
+    ],
+    "reference_proper": "filgrastim",
+    "biosimilar_blas": 5,
+    "with_interchangeable_license": 0
+   },
+   {
+    "reference_proprietary": [
+     "Lucentis"
+    ],
+    "reference_proper": "ranibizumab",
+    "biosimilar_blas": 5,
+    "with_interchangeable_license": 4
+   },
+   {
+    "reference_proprietary": [
+     "Actemra"
+    ],
+    "reference_proper": "tocilizumab",
+    "biosimilar_blas": 5,
+    "with_interchangeable_license": 2
+   },
+   {
+    "reference_proprietary": [
+     "Remicade"
+    ],
+    "reference_proper": "infliximab",
+    "biosimilar_blas": 4,
+    "with_interchangeable_license": 0
+   },
+   {
+    "reference_proprietary": [
+     "Rituxan"
+    ],
+    "reference_proper": "rituximab",
+    "biosimilar_blas": 4,
+    "with_interchangeable_license": 1
+   },
+   {
+    "reference_proprietary": [
+     "Novolog"
+    ],
+    "reference_proper": "insulin aspart",
+    "biosimilar_blas": 3,
+    "with_interchangeable_license": 2
+   },
+   {
+    "reference_proprietary": [
+     "Lantus"
+    ],
+    "reference_proper": "insulin glargine",
+    "biosimilar_blas": 3,
+    "with_interchangeable_license": 3
+   },
+   {
+    "reference_proprietary": [
+     "Soliris"
+    ],
+    "reference_proper": "eculizumab",
+    "biosimilar_blas": 2,
+    "with_interchangeable_license": 2
+   },
+   {
+    "reference_proprietary": [
+     "Enbrel"
+    ],
+    "reference_proper": "etanercept",
+    "biosimilar_blas": 2,
+    "with_interchangeable_license": 1
+   },
+   {
+    "reference_proprietary": [],
+    "reference_proper": "",
+    "biosimilar_blas": 1,
+    "with_interchangeable_license": 0
+   },
+   {
+    "reference_proprietary": [
+     "Procrit"
+    ],
+    "reference_proper": "epoetin alfa",
+    "biosimilar_blas": 1,
+    "with_interchangeable_license": 0
+   },
+   {
+    "reference_proprietary": [
+     "Simponi",
+     "Simponi Aria"
+    ],
+    "reference_proper": "golimumab",
+    "biosimilar_blas": 1,
+    "with_interchangeable_license": 1
+   },
+   {
+    "reference_proprietary": [
+     "Tysabri"
+    ],
+    "reference_proper": "natalizumab",
+    "biosimilar_blas": 1,
+    "with_interchangeable_license": 0
+   },
+   {
+    "reference_proprietary": [
+     "Xolair"
+    ],
+    "reference_proper": "omalizumab",
+    "biosimilar_blas": 1,
+    "with_interchangeable_license": 1
+   },
+   {
+    "reference_proprietary": [
+     "Perjeta"
+    ],
+    "reference_proper": "pertuzumab",
+    "biosimilar_blas": 1,
+    "with_interchangeable_license": 1
+   }
+  ],
+  "note_blank_reference": "One 351(k) biosimilar BLA (Pebrilzo, pertuzumab-qcay, BLA 761501, approved November 12, 2026) has no reference product named in the November 2026 file."
+ }
+}

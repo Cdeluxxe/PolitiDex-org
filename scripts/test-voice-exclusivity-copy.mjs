@@ -53,6 +53,7 @@ const SENT = {
   board: "This board is this seat’s room, and a flag for another seat does not open it.",
   me: "Paying does not put you in a district you do not live in.",
 };
+const ME_FOOT = "Membership doesn't buy a voice: posting and voting still need the ID and address check for your seat.";
 const LOCKED = (R("district-composer.js").match(/var LOCKED_LINE = '([^']+)';/) || [])[1];
 must(LOCKED, "district-composer.js no longer declares LOCKED_LINE in a readable shape");
 
@@ -145,11 +146,10 @@ function check(S) {
 
   // /me membership block.
   const me = meSlice(S.me);
-  need(me.indexOf(ROOM) >= 0, "/me: the membership block lacks the three room sentences");
-  need(me.indexOf(SENT.me) >= 0, "/me: the membership block lacks the district sentence");
+  // Dec 17 Membership presentation: /me's two dense notes became the table and
+  // one footnote; /voice still carries the room sentences.
+  need(me.indexOf(ME_FOOT) >= 0, "/me: the membership block lacks the footnote that membership buys no voice");
   need(/reading stays free for everyone/i.test(me), "/me: reading is free is gone");
-  need(/a location on file is not proof of residency/i.test(me), "/me: a location is not proof is gone");
-  need(/membership does not verify residency and does not open a seat/i.test(me), "/me: the residency half is gone");
   need(/\$20 a year removes the cap/i.test(me), "/me: the cap sentence is gone");
   need(!BANNED_NEW.test(me), "/me: the block carries a banned word");
   return out;
@@ -202,9 +202,7 @@ section("4 · mutation: deleting any one sentence fails");
   const MUT = [
     ["/voice document", { ...TREE, voice: voiceTwoLines(TREE.voice) }],
     ["board", { ...TREE, board: TREE.board.replace(/\s*\+\s*'This board is this seat’s room, and a flag for another seat does not open it\.'/, "") }],
-    ["/me", { ...TREE, me: strip(TREE.me, " " + SENT.me) }],
-    ["/me room", { ...TREE, me: strip(TREE.me, ROOM) }],
-    ["/me location", { ...TREE, me: strip(TREE.me, " A location on file is not proof of residency.") }],
+    ["/me", { ...TREE, me: strip(TREE.me, ME_FOOT) }],
   ];
   for (const [name, S] of MUT) {
     const changed = Object.keys(S).some((k) => S[k] !== TREE[k]);
@@ -212,7 +210,7 @@ section("4 · mutation: deleting any one sentence fails");
     ok(check(S).length > 0, `mutation: deleting the ${name} sentence passed the checks`);
   }
   // A "demand" slipped onto a surface is caught too.
-  ok(check({ ...TREE, me: TREE.me.replace(SENT.me, SENT.me + " Demand a seat.") }).length > 0,
+  ok(check({ ...TREE, me: TREE.me.replace(ME_FOOT, ME_FOOT + " Demand a seat.") }).length > 0,
     "mutation: a demand on /me passed the checks");
   // The deleted homepage card put back (PHASE 2) fails.
   const reCard = '<!-- pdx:home-voice-gate:begin --><div class="pdxhv-card"><p class="pdxhv-title">The voice of your district.</p>' +

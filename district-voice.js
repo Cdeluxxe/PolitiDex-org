@@ -351,6 +351,7 @@
     'ga-house-10': '/district/ga-cd-10',
     'ga-house-11': '/district/ga-cd-11',
     'ga-house-12': '/district/ga-cd-12',
+    'ga-house-13': '/district/ga-cd-13',
     'ga-house-14': '/district/ga-cd-14',
     'ga-us-senate-jon_ossoff': '/district/ga-us-senate-jon_ossoff',
     'ga-us-senate-warnock': '/district/ga-us-senate-warnock',

@@ -6626,12 +6626,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Cost of Living"
   ]
  },
+ // ══ Identity-only office correction — Virginia governor changeover, Dec 2026 ═══
+ // Glenn Youngkin's term as Governor of Virginia ended Jan. 17, 2026, when
+ // Abigail D. Spanberger was sworn in as his successor (governor.virginia.gov now
+ // names Abigail D. Spanberger as Governor of Virginia). He took office Jan. 15,
+ // 2022. Same move as dunleavy (Alaska governor changeover, PR #1513): THIS IS NOT
+ // A MERGE AND NOT A DELETION. Only the identity fields move: `office` gains
+ // "Former", and termStart/termEnd give the tenure pill its dates and make
+ // _homeIsOfficeholder() false. Score, issue chips, stances and votes are untouched.
  "glenn_youngkin": {
   "name": "Glenn Youngkin",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Youngkin_Governor_Portrait.jpg/500px-Youngkin_Governor_Portrait.jpg",
-  "office": "Governor",
+  "office": "Former Governor",
   "state": "Virginia",
   "party": "R",
+  "termStart": "2022-01-15",
+  "termEnd": "2026-01-17",
   "score": 55,
   "kept": 0,
   "broken": 0,
@@ -10912,11 +10922,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Rural Broadband"
   ]
  },
+ // Former-member label — Utah House duplicate current rows, Dec 2026. Jack Draxler
+ // represented House District 3 from January 2007 until January 2017; le.utah.gov
+ // now lists Jason E. Thompson (jason_thompson) as the sitting District 3 member.
+ // Label only: THIS IS NOT A DELETION. Score, stances and record are untouched.
  "jdraxler": {
   "name": "Jack Draxler",
   "photo": "https://le.utah.gov/images/legislator/DRAXLJ.jpg",
-  "office": "UT State Representative",
-  "state": "UT District 3 (Logan)",
+  "office": "Former UT State Representative",
+  "state": "UT District 3 (Logan) · 2007–2017",
+  "termStart": "2007-01",
+  "termEnd": "2017-01",
   "party": "R",
   "score": 61,
   "kept": 12,
@@ -11709,11 +11725,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Worker Rights"
   ]
  },
+ // Former-member label — Utah House duplicate current rows, Dec 2026. le.utah.gov
+ // lists Doug Welton (doug_welton) as the sitting District 65 member; this record
+ // is a former-member record from before the earliest session on file (formal-index.js
+ // 'left_before'). Label only: THIS IS NOT A DELETION, and the name is left as-is.
  "jknotts": {
   "name": "John Knotts",
   "photo": "https://le.utah.gov/images/legislator/KNOTTJ.jpg",
-  "office": "UT State Representative",
-  "state": "UT District 65 (Park City)",
+  "office": "Former UT State Representative",
+  "state": "UT District 65 (Park City) · former member",
+  "termEnd": "2019-10",
   "party": "D",
   "score": 57,
   "kept": 10,
@@ -11727,11 +11748,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Water Conservation"
   ]
  },
+ // Former-member label — Utah House duplicate current rows, Dec 2026. Francis
+ // Gibson served in the Utah House from January 2009 and resigned effective
+ // Nov. 8, 2021; le.utah.gov now lists Grant Pace (grant_pace) as the sitting
+ // District 60 member. Label only: THIS IS NOT A DELETION.
  "fgibson": {
   "name": "Francis Gibson",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Francis_Gibson_%282021%29_%28cropped%29.jpeg",
-  "office": "UT State Representative",
-  "state": "UT District 60 (Utah County)",
+  "office": "Former UT State Representative",
+  "state": "UT District 60 (Utah County) · 2009–2021",
+  "termStart": "2009-01",
+  "termEnd": "2021-11",
   "party": "R",
   "score": 64,
   "kept": 15,
@@ -68874,6 +68901,106 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+
+// ── Roster changeover gaps (coverage audit gap 8), Dec 2026 ───────────────────
+// Sitting members with no profile on the roster. Identity rows only: no score,
+// no stance cards. Sources: House Clerk MemberData XML (clerk.house.gov) and the
+// unitedstates/congress-legislators dataset; governor.virginia.gov for Virginia.
+// GA-13 · Democrat · Bioguide B001328 — elected Aug. 25, 2026 to fill the vacancy
+// left by the death of David Scott (Apr. 22, 2026); sworn Sept. 1, 2026.
+ "everton_blair_jr": {
+  "name": "Everton Blair Jr.", "office": "U.S. Representative",
+  "photo": "https://bioguide.congress.gov/bioguide/photo/B/B001328.jpg",
+  "state": "Georgia · GA-13",
+  "district": "GA-13",
+  "party": "D",
+  "termStart": "2026-09-01",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // Non-voting members of the U.S. House, 119th Congress (sworn Jan. 3, 2025).
+ // Profiles only: the Voting Record roster (db/vr-roster-admitted.json) still
+ // leaves delegates and the Resident Commissioner out, as federal roster r1 decided.
+ // DC-AL · Democrat · Bioguide N000147
+ "eleanor_holmes_norton": {
+  "name": "Eleanor Holmes Norton", "office": "U.S. Delegate",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/N000147.jpg",
+  "state": "District of Columbia",
+  "district": "DC-AL",
+  "party": "D",
+  "termStart": "2025-01-03",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // PR-AL · Democrat · Bioguide H001103 — Puerto Rico's Resident Commissioner
+ "pablo_jose_hernandez": {
+  "name": "Pablo José Hernández", "office": "Resident Commissioner",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H001103.jpg",
+  "state": "Puerto Rico",
+  "district": "PR-AL",
+  "party": "D",
+  "termStart": "2025-01-03",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // VI-AL · Democrat · Bioguide P000610
+ "stacey_plaskett": {
+  "name": "Stacey E. Plaskett", "office": "U.S. Delegate",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/P000610.jpg",
+  "state": "U.S. Virgin Islands",
+  "district": "VI-AL",
+  "party": "D",
+  "termStart": "2025-01-03",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // GU-AL · Republican · Bioguide M001219
+ "james_moylan": {
+  "name": "James C. Moylan", "office": "U.S. Delegate",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001219.jpg",
+  "state": "Guam",
+  "district": "GU-AL",
+  "party": "R",
+  "termStart": "2025-01-03",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // AS-AL · Republican · Bioguide R000600
+ "aumua_amata": {
+  "name": "Aumua Amata Coleman Radewagen", "office": "U.S. Delegate",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/R000600.jpg",
+  "state": "American Samoa",
+  "district": "AS-AL",
+  "party": "R",
+  "termStart": "2025-01-03",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // MP-AL · Republican · Bioguide K000404
+ "kimberlyn_king_hinds": {
+  "name": "Kimberlyn King-Hinds", "office": "U.S. Delegate",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000404.jpg",
+  "state": "Northern Mariana Islands",
+  "district": "MP-AL",
+  "party": "R",
+  "termStart": "2025-01-03",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // ══ Virginia governor changeover, Dec 2026 ═══
+ // Abigail D. Spanberger was sworn in as Governor of Virginia on Jan. 17, 2026
+ // (governor.virginia.gov: "Abigail D. Spanberger, Governor of Virginia"), succeeding
+ // Glenn Youngkin (glenn_youngkin, now Former Governor). Portrait: governor.virginia.gov.
+ "abigail_spanberger": {
+  "name": "Abigail D. Spanberger", "office": "Governor",
+  "photo": "https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/images/Governor-Spanberger-Official-Portrait.jpg",
+  "state": "Virginia",
+  "party": "D",
+  "termStart": "2026-01-17",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+
 });
 /* Sitting officeholders who are 2026 nominees for a different office (Oct 2026)
    Each key is the person's existing roster id; the row above it is untouched.
