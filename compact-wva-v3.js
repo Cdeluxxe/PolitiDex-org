@@ -66,6 +66,7 @@
     }
     return lens;
   }
+  var lensExplainOpen = false;
   function lensControlsHtml(pid, lens) {
     var lc = lensCounts(pid);
     if (!lc || !lc.all) return '';
@@ -88,13 +89,27 @@
       '</button>';
     }
     var note = lens === 'focused'
-      ? '<b>Focused (1–2 topics):</b> single-issue &amp; narrow bills/actions only — no weights.'
+      ? '<b>Focused (1–2):</b> Narrow bills covering 1–2 topics only — no big multi-topic omnibus packages.'
       : lens === 'bundled'
-      ? '<b>Bundled (3+ topics):</b> multi-topic omnibus packages only — no weights.'
-      : '<b>All votes (default):</b> Focused = 1–2 topic bills · Bundled = 3+ topic packages.';
+      ? '<b>Bundled (3+):</b> Big multi-topic packages covering 3+ topics in a single yes-or-no vote.'
+      : '<b>All votes:</b> Every mapped vote — single-topic bills and big multi-topic packages together.';
+    var open = !!lensExplainOpen;
     return '<div class="pdxv3-lens-wrap">' +
-      '<div class="pdxv3-lens-bar" role="group" aria-label="Filter Word vs Action by bill focus">' + btns + '</div>' +
-      '<p class="pdxv3-lens-note">' + note + '</p>' +
+      '<div class="pdxv3-lens-top">' +
+        '<span class="pdxv3-lens-k">Filter by bill type</span>' +
+        '<button type="button" class="pdxv3-lens-info' + (open ? ' is-open' : '') + '" data-pdxv3-lens-info' +
+          ' aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="pdxv3-lens-explain">' +
+          '<span aria-hidden="true">ⓘ</span> What&#39;s the difference?</button>' +
+      '</div>' +
+      '<div class="pdxv3-lens-bar" role="group" aria-label="Filter Word vs Action by bill type">' + btns + '</div>' +
+      (open
+        ? '<div class="pdxv3-lens-explain" id="pdxv3-lens-explain" role="note">' +
+            '<p><b>Why three views?</b> Big bills in Congress often bundle many unrelated issues into one yes-or-no vote. ' +
+            'Flip between <b>All votes</b>, <b>Focused</b> (1–2 topic bills), and <b>Bundled</b> (3+ topic packages) ' +
+            'to see if a rep&#39;s score changes when omnibus bills are separated out. Every vote still counts equally.</p>' +
+          '</div>'
+        : '') +
+      '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> ' + note + '</p>' +
     '</div>';
   }
 
@@ -525,7 +540,20 @@
   document.addEventListener('click', function (ev) {
     var t = ev.target;
     if (!t || !t.closest) return;
+    var ib = t.closest('[data-pdxv3-lens-info]');
+    if (ib) {
+      ev.preventDefault();
+      lensExplainOpen = !lensExplainOpen;
+      try { mountHeader(); } catch (e) {}
+      try {
+        var again = document.querySelector('[data-pdxv3-lens-info]');
+        if (again && again.focus) again.focus({ preventScroll: true });
+      } catch (e) {}
+      return;
+    }
     var lb = t.closest('[data-pdxv3-lens]');
+    // The header box itself carries data-pdxv3-lens for styling; only the pills switch lenses.
+    if (lb && lb.classList && lb.classList.contains && lb.classList.contains('pdxv3-hm')) return;
     if (!lb || lb.disabled || lb.getAttribute('aria-disabled') === 'true') return;
     var lens = lb.getAttribute('data-pdxv3-lens');
     if (window.PDXVotingRecord && typeof window.PDXVotingRecord.setBillFocusLens === 'function') {

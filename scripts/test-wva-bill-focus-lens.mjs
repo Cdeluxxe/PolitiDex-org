@@ -416,7 +416,8 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   ok(hm.innerHTML.includes("79%") && hm.innerHTML.includes("22 Backed up") && hm.innerHTML.includes("Mixed record"),
     "header updated live to 79% · Mixed record · 22 Backed up");
   ok(hm.innerHTML.includes("29 <small>of 48</small>"), "header tested count updated live to 29 of 48");
-  ok(hm.innerHTML.includes("Focused (1–2 topics):"), "helper caption updated for Focused lens");
+  ok(hm.innerHTML.includes("<b>Focused (1–2):</b> Narrow bills covering 1–2 topics only"),
+    "helper caption updated for Focused lens with plain-English description");
 
   // Check stance card refreshed for 0-vote issue in Focused lens
   const card = leaf.querySelector(":scope > .pdxv3-card");
@@ -440,6 +441,82 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   ok(hm.innerHTML.includes('data-pdxv3-lens="bundled"') && hm.innerHTML.includes('disabled aria-disabled="true"'),
     "Bundled (3+) pill is disabled with aria-disabled='true' when count is 0");
   ok(hm.innerHTML.includes("0 votes"), "Bundled (3+) pill displays '0 votes'");
+
+  // ── Clear toggle labeling: FILTER BY BILL TYPE + ⓘ What's the difference? ──
+  currentPid = "massie";
+  activeLens = "all";
+  fakeWin.dispatchEvent(new fakeWin.CustomEvent("pdx-bill-focus-changed", { detail: { lens: "all" } }));
+  eq(activeLens, "all", "back on All votes for label checks");
+  ok(hm.innerHTML.includes('class="pdxv3-lens-k">Filter by bill type<'), "toggle header row shows 'Filter by bill type'");
+  ok(hm.innerHTML.includes("data-pdxv3-lens-info") && hm.innerHTML.includes("What&#39;s the difference?"),
+    "toggle header row has the clickable ⓘ What's the difference? button");
+  ok(hm.innerHTML.indexOf("pdxv3-lens-k") < hm.innerHTML.indexOf("pdxv3-lens-bar"), "label row sits above the segmented buttons");
+  ok(hm.innerHTML.includes('aria-expanded="false"') && !hm.innerHTML.includes('class="pdxv3-lens-explain"'),
+    "explainer box is collapsed by default");
+  ok(hm.innerHTML.includes("<b>All votes:</b> Every mapped vote — single-topic bills and big multi-topic packages together."),
+    "All votes caption is plain English");
+
+  const lensWrapHtml = () => {
+    const h = hm.innerHTML;
+    const a = h.indexOf("pdxv3-lens-wrap");
+    const b = h.indexOf("pdxv3-hm-top");
+    return a >= 0 ? h.slice(a, b > a ? b : undefined) : "";
+  };
+  ok(lensWrapHtml().length > 0 && !/weight/i.test(lensWrapHtml()), "All votes toggle UI has zero 'weight' text");
+
+  // Click ⓘ What's the difference? -> explainer expands, lens unchanged
+  const infoBtn = {
+    disabled: false,
+    getAttribute(k) { return k === "data-pdxv3-lens-info" ? "" : null; },
+    closest(sel) { return sel === "[data-pdxv3-lens-info]" ? this : (sel === "[data-pdxv3-lens]" ? hm : null); },
+  };
+  listeners.click.forEach(fn => fn({ target: infoBtn, preventDefault() {} }));
+  eq(activeLens, "all", "clicking ⓘ What's the difference? does not change the lens");
+  ok(hm.innerHTML.includes('class="pdxv3-lens-explain"') && hm.innerHTML.includes('aria-expanded="true"'),
+    "clicking ⓘ expands the plain-English explainer box");
+  ok(hm.innerHTML.indexOf("pdxv3-lens-bar") < hm.innerHTML.indexOf('class="pdxv3-lens-explain"') &&
+     hm.innerHTML.indexOf('class="pdxv3-lens-explain"') < hm.innerHTML.indexOf("pdxv3-lens-note"),
+    "explainer box sits right below the segmented bar");
+  ok(hm.innerHTML.includes("bundle many unrelated issues into one yes-or-no vote") &&
+     hm.innerHTML.includes("Every vote still counts equally."),
+    "explainer explains bundled bills in plain English and says every vote counts equally");
+  ok(!/weight/i.test(lensWrapHtml()), "expanded explainer has zero 'weight' text");
+
+  // Switch through all 3 lenses with explainer open; it stays open and captions follow
+  listeners.click.forEach(fn => fn({ target: focBtn, preventDefault() {} }));
+  eq(activeLens, "focused", "Focused (1–2) selectable while explainer is open");
+  ok(hm.innerHTML.includes('class="pdxv3-lens-explain"'), "explainer stays open after switching to Focused");
+  ok(hm.innerHTML.includes("<b>Focused (1–2):</b> Narrow bills covering 1–2 topics only — no big multi-topic omnibus packages."),
+    "Focused caption is plain English");
+  ok(!/weight/i.test(lensWrapHtml()), "Focused toggle UI has zero 'weight' text");
+  ok(/class="pdxv3-lens-btn is-active"[^>]*data-pdxv3-lens="focused"/.test(hm.innerHTML), "Focused pill is marked active");
+
+  listeners.click.forEach(fn => fn({ target: bunBtn, preventDefault() {} }));
+  eq(activeLens, "bundled", "Bundled (3+) selectable while explainer is open");
+  ok(hm.innerHTML.includes("<b>Bundled (3+):</b> Big multi-topic packages covering 3+ topics in a single yes-or-no vote."),
+    "Bundled caption is plain English");
+  ok(!/weight/i.test(lensWrapHtml()), "Bundled toggle UI has zero 'weight' text");
+  ok(/class="pdxv3-lens-btn is-active"[^>]*data-pdxv3-lens="bundled"/.test(hm.innerHTML), "Bundled pill is marked active");
+
+  const allBtn = {
+    disabled: false,
+    getAttribute(k) { return k === "data-pdxv3-lens" ? "all" : null; },
+    closest(sel) { return sel === "[data-pdxv3-lens]" ? this : null; },
+  };
+  listeners.click.forEach(fn => fn({ target: allBtn, preventDefault() {} }));
+  eq(activeLens, "all", "All votes selectable again (clean switch across all 3 lenses)");
+  ok(/class="pdxv3-lens-btn is-active"[^>]*data-pdxv3-lens="all"/.test(hm.innerHTML), "All votes pill is marked active");
+
+  // Click ⓘ again -> explainer collapses
+  listeners.click.forEach(fn => fn({ target: infoBtn, preventDefault() {} }));
+  ok(!hm.innerHTML.includes('class="pdxv3-lens-explain"') && hm.innerHTML.includes('aria-expanded="false"'),
+    "clicking ⓘ again collapses the explainer box");
+
+  // Source-level: no 'no weights' / 'weighted' copy anywhere in the lens UI sources
+  const lensSrc = R("compact-wva-v3.js");
+  const lensFn = lensSrc.slice(lensSrc.indexOf("function lensControlsHtml"), lensSrc.indexOf("function headerFigure"));
+  ok(lensFn.length > 0 && !/weight/i.test(lensFn.replace(/font-weight/g, "")), "lensControlsHtml source contains no 'weight' wording");
+  ok(!/no weights|weighted/i.test(R("wva-lens.css")), "wva-lens.css contains no 'no weights'/'weighted' wording");
 
   // Clicking a disabled pill does nothing
   const disabledBunBtn = {
