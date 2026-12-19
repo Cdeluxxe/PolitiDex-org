@@ -14516,6 +14516,20 @@
         sources:[
           { type:"official House issues page", label:"clyde.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://clyde.house.gov/issues/issue/?IssueID=14895", excerpt:"\"To achieve that, we must overhaul the current tax code and abolish the Internal Revenue Service (IRS) altogether. That's why I support the FairTax, a system of taxation that abolishes the IRS and replaces it with a one-time, inclusive, federal sales tax on new goods and services.\"" },
         ] },
+      { topic:"Maintaining the Most Lethal Fighting Force", icon:"🦅", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
+        text:"In a June 14, 2024 official House press release on the FY25 NDAA (single primary source), he said: \"As a 28-year Navy combat veteran, ensuring we maintain the most lethal fighting force in the world is one of my top priorities in Congress.\"",
+        detail:"Official House press release, not a vote — clyde.house.gov (single source), 2024-06-14.",
+        source:{label:"clyde.house.gov — official House press release, 2024-06-14", date:"2024-06-14", link:"https://clyde.house.gov/news/documentsingle.aspx?DocumentID=1523"},
+        sources:[
+          { type:"official House press release", label:"clyde.house.gov — official House press release, 2024-06-14", date:"2024-06-14", link:"https://clyde.house.gov/news/documentsingle.aspx?DocumentID=1523", excerpt:"\"As a 28-year Navy combat veteran, ensuring we maintain the most lethal fighting force in the world is one of my top priorities in Congress.\"" },
+        ] },
+      { topic:"Quality Care & Benefits for Veterans", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"On his Veterans issues page (single primary source), he writes: \"We owe it to these brave men and women and their families to uphold the promises our country has made to them when they took their oath to serve. We must ensure that our veterans receive the quality care that they earned and deserve.\"",
+        detail:"Official House issues page, not a vote — clyde.house.gov (single source), read 2026-12-18.",
+        source:{label:"clyde.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://clyde.house.gov/issues/issue/?IssueID=14891"},
+        sources:[
+          { type:"official House issues page", label:"clyde.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://clyde.house.gov/issues/issue/?IssueID=14891", excerpt:"\"We must ensure that our veterans receive the quality care that they earned and deserve.\"" },
+        ] },
     ],
     rick_allen: [ // Rick W. Allen; zero-stance backfill Batch 7 (Dec 18, 2026), own official page or release
       { topic:"Farm Bill & Crop Insurance", icon:"🌾", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
@@ -17392,6 +17406,86 @@
         source:{label:"delacruz.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://delacruz.house.gov/news/documentsingle.aspx?DocumentID=4089"},
         sources:[
           { type:"official House press release", label:"delacruz.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://delacruz.house.gov/news/documentsingle.aspx?DocumentID=4089", excerpt:"\"This $31 million investment will be truly transformational for the community of Ben Bolt.\"" },
+        ] },
+    ],
+    h_griffith: [ // H. Morgan Griffith; federal WvA gap backfill Batch 2 (Dec 18, 2026), official House issues pages
+      { topic:"All-of-the-Above Domestic Energy Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
+        text:"On his Energy and Environment issues page (single primary source), he writes: \"I support an “all of the above” energy strategy that serves American economic and security interests.\" and \"We need to increase current coal production and eliminate overly burdensome regulations that hurt industry with little to no environmental gains.\"",
+        detail:"Official House issues page, not a vote — morgangriffith.house.gov (single source), read 2026-12-18.",
+        source:{label:"morgangriffith.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://morgangriffith.house.gov/Issues/Issue/?IssueID=44643"},
+        sources:[
+          { type:"official House issues page", label:"morgangriffith.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://morgangriffith.house.gov/Issues/Issue/?IssueID=44643", excerpt:"\"I support an “all of the above” energy strategy that serves American economic and security interests.\"" },
+        ] },
+      { topic:"Border Wall, Smart Fences & Border Technology", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
+        text:"On his Immigration issues page (single primary source), he writes: \"Building a wall, in some places a physical wall, but in other areas smart fences and other technology, will help reduce human trafficking and the flow of illegal aliens and illicit drugs that now cross the border with relative ease.\"",
+        detail:"Official House issues page, not a vote — morgangriffith.house.gov (single source), read 2026-12-18.",
+        source:{label:"morgangriffith.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://morgangriffith.house.gov/Issues/Issue/?IssueID=44644"},
+        sources:[
+          { type:"official House issues page", label:"morgangriffith.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://morgangriffith.house.gov/Issues/Issue/?IssueID=44644", excerpt:"\"Building a wall, in some places a physical wall, but in other areas smart fences and other technology, will help reduce human trafficking and the flow of illegal aliens and illicit drugs that now cross the border with relative ease.\"" },
+        ] },
+    ],
+    suzanne_bonamici: [ // Suzanne Bonamici; federal WvA gap backfill Batch 2 (Dec 18, 2026), official House issues pages
+      { topic:"Affordable Child Care for Working Families", icon:"🧸", pos:"support", issueKey:"child_care", issueStance:"support", claim:'campaign',
+        text:"On her Child Care issues page (single primary source), she writes: \"Child care is an essential part of our economic infrastructure and an investment in our future.\" and \"It's time to provide working families with the solutions they need and adequately compensate child care workers for the complex and demanding jobs they perform.\"",
+        detail:"Official House issues page, not a vote — bonamici.house.gov (single source), read 2026-12-18.",
+        source:{label:"bonamici.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://bonamici.house.gov/issues/child-care"},
+        sources:[
+          { type:"official House issues page", label:"bonamici.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://bonamici.house.gov/issues/child-care", excerpt:"\"It's time to provide working families with the solutions they need and adequately compensate child care workers for the complex and demanding jobs they perform.\"" },
+        ] },
+      { topic:"Climate Action & a Clean Energy Economy", icon:"🌱", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
+        text:"On her Climate Action Plan issues page (single primary source), she writes: \"The science is clear and alarming and we must act immediately.\" and \"I will keep working with my colleagues to enact our full slate of policies; the future of our planet depends on it.\"",
+        detail:"Official House issues page, not a vote — bonamici.house.gov (single source), read 2026-12-18.",
+        source:{label:"bonamici.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://bonamici.house.gov/issues/climate-action-plan"},
+        sources:[
+          { type:"official House issues page", label:"bonamici.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://bonamici.house.gov/issues/climate-action-plan", excerpt:"\"The science is clear and alarming and we must act immediately.\"" },
+        ] },
+    ],
+    alma_adams: [ // Alma S. Adams; federal WvA gap backfill Batch 2 (Dec 18, 2026), own official page or release
+      { topic:"Protecting & Expanding SNAP Food Assistance", icon:"🛒", pos:"support", issueKey:"snap_benefits", issueStance:"support", claim:'campaign',
+        text:"In a February 12, 2026 official House press release reintroducing the Improving Access to Nutrition Act (single primary source), she said: \"The Improving Access to Nutrition Act puts people over politics and ensures that we keep all families healthy and fed, so they can pursue a career, continuing education, job training, and take care of themselves.\"",
+        detail:"Official House press release, not a vote — adams.house.gov (single source), 2026-02-12.",
+        source:{label:"adams.house.gov — official House press release, 2026-02-12", date:"2026-02-12", link:"https://adams.house.gov/media-center/press-releases/rep-adams-hayes-lee-and-simon-introduce-bill-improve-access-snap"},
+        sources:[
+          { type:"official House press release", label:"adams.house.gov — official House press release, 2026-02-12", date:"2026-02-12", link:"https://adams.house.gov/media-center/press-releases/rep-adams-hayes-lee-and-simon-introduce-bill-improve-access-snap", excerpt:"\"The Improving Access to Nutrition Act puts people over politics and ensures that we keep all families healthy and fed, so they can pursue a career, continuing education, job training, and take care of themselves.\"" },
+        ] },
+      { topic:"Affordable Housing for Vulnerable Communities", icon:"🏘", pos:"support", issueKey:"housing_support", issueStance:"support", claim:'campaign',
+        text:"On her Housing issues page (single primary source), her office writes: \"She also supports measures that will promote affordable housing for some of our most vulnerable communities including seniors, low income families, and veterans.\"",
+        detail:"Official House issues page, not a vote — adams.house.gov (single source), read 2026-12-18.",
+        source:{label:"adams.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://adams.house.gov/issues/housing"},
+        sources:[
+          { type:"official House issues page", label:"adams.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://adams.house.gov/issues/housing", excerpt:"\"She also supports measures that will promote affordable housing for some of our most vulnerable communities including seniors, low income families, and veterans.\"" },
+        ] },
+    ],
+    glenn_grothman: [ // Glenn Grothman; federal WvA gap backfill Batch 2 (Dec 18, 2026), official House issues pages
+      { topic:"Stronger Border Security & a Southern Border Wall", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
+        text:"On his Immigration issues page (single primary source), he writes: \"As your Congressman, I will continue to fight for stronger border security that includes a physical barrier along our southwest border with Mexico and increased resources for our hard-working border patrol agents.\"",
+        detail:"Official House issues page, not a vote — grothman.house.gov (single source), read 2026-12-18.",
+        source:{label:"grothman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://grothman.house.gov/issues/issue/?IssueID=14908"},
+        sources:[
+          { type:"official House issues page", label:"grothman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://grothman.house.gov/issues/issue/?IssueID=14908", excerpt:"\"As your Congressman, I will continue to fight for stronger border security that includes a physical barrier along our southwest border with Mexico and increased resources for our hard-working border patrol agents.\"" },
+        ] },
+      { topic:"Veterans' Support & Access to Care", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"On his Veterans issues page (single primary source), he writes: \"As your member of Congress, I have the duty to make sure that the approximately 44,000 veterans who live in the Sixth District receive the support and access to care they’ve earned.\"",
+        detail:"Official House issues page, not a vote — grothman.house.gov (single source), read 2026-12-18.",
+        source:{label:"grothman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://grothman.house.gov/issues/issue/?IssueID=14903"},
+        sources:[
+          { type:"official House issues page", label:"grothman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://grothman.house.gov/issues/issue/?IssueID=14903", excerpt:"\"As your member of Congress, I have the duty to make sure that the approximately 44,000 veterans who live in the Sixth District receive the support and access to care they’ve earned.\"" },
+        ] },
+    ],
+    kweisi_mfume: [ // Kweisi Mfume; federal WvA gap backfill Batch 2 (Dec 18, 2026), official House press releases
+      { topic:"Releasing the Epstein Files", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"In a December 17, 2026 official House press release on the vote to override the veto of the Epstein Files Transparency Act II (single primary source), he said: \"The message to the President could not be clearer. Congress will not let him bury the truth.\"",
+        detail:"Official House press release, not a vote — mfume.house.gov (single source), 2026-12-17.",
+        source:{label:"mfume.house.gov — official House press release, 2026-12-17", date:"2026-12-17", link:"https://mfume.house.gov/media/press-releases/mfume-votes-to-override-trump-s-veto-of-the-epstein-files-act-override-passed-415-5"},
+        sources:[
+          { type:"official House press release", label:"mfume.house.gov — official House press release, 2026-12-17", date:"2026-12-17", link:"https://mfume.house.gov/media/press-releases/mfume-votes-to-override-trump-s-veto-of-the-epstein-files-act-override-passed-415-5", excerpt:"\"The message to the President could not be clearer. Congress will not let him bury the truth.\"" },
+        ] },
+      { topic:"Transparency for Federal Settlement Agreements", icon:"🔍", pos:"support", issueKey:"gov_transparency", issueStance:"support", claim:'campaign',
+        text:"In a November 19, 2026 official House press release on House passage of the SAID Act (single primary source), he said: \"The American people deserve to know how their tax dollars are spent,\" and \"Under the SAID Act, no agency will be able to hide the terms of a settlement or consent decree just by calling them confidential.\"",
+        detail:"Official House press release, not a vote — mfume.house.gov (single source), 2026-11-19.",
+        source:{label:"mfume.house.gov — official House press release, 2026-11-19", date:"2026-11-19", link:"https://mfume.house.gov/media/press-releases/legislation-by-reps-mfume-palmer-to-increase-transparency-in-federal-agency-settlement-agreements-unanimously-passes-house-of-representatives"},
+        sources:[
+          { type:"official House press release", label:"mfume.house.gov — official House press release, 2026-11-19", date:"2026-11-19", link:"https://mfume.house.gov/media/press-releases/legislation-by-reps-mfume-palmer-to-increase-transparency-in-federal-agency-settlement-agreements-unanimously-passes-house-of-representatives", excerpt:"\"The American people deserve to know how their tax dollars are spent,\"" },
         ] },
     ],
     };

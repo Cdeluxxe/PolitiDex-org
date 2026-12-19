@@ -23,8 +23,8 @@
     "UT"
   ],
   "summary": {
-    "total": 1053,
-    "house": 86,
+    "total": 1048,
+    "house": 81,
     "state_legislators": 967,
     "priority_state_legislators": 668,
     "remaining_state_legislators": 299,
@@ -47,7 +47,6 @@
     "stephen_lynch",
     "william_keating",
     "johnny_olszewski",
-    "kweisi_mfume",
     "hillary_scholten",
     "john_james",
     "shri_thanedar",
@@ -61,7 +60,6 @@
     "mark_alford",
     "wesley_bell",
     "ryan_zinke",
-    "alma_adams",
     "charles_chuck_edwards",
     "tim_moore",
     "chris_pappas",
@@ -89,7 +87,6 @@
     "warren_davidson",
     "mark_tedford",
     "maxine_dexter",
-    "suzanne_bonamici",
     "valerie_hoyle",
     "madeleine_dean",
     "beth_van_duyne",
@@ -109,7 +106,6 @@
     "ben_cline",
     "donald_beyer",
     "eugene_vindman",
-    "h_griffith",
     "james_walkinshaw",
     "jennifer_kiggans",
     "jennifer_mcclellan",
@@ -121,7 +117,6 @@
     "emily_randall",
     "marilyn_strickland",
     "derrick_van_orden",
-    "glenn_grothman",
     "gwen_moore",
     "scott_fitzgerald",
     "thomas_tiffany",
@@ -1123,12 +1118,6 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "kweisi_mfume",
-      "name": "Kweisi Mfume",
-      "state": "MD",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "hillary_scholten",
       "name": "Hillary J. Scholten",
       "state": "MI",
@@ -1204,12 +1193,6 @@
       "politician_id": "ryan_zinke",
       "name": "Ryan K. Zinke",
       "state": "MT",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "alma_adams",
-      "name": "Alma S. Adams",
-      "state": "NC",
       "office": "U.S. Representative"
     },
     {
@@ -1375,12 +1358,6 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "suzanne_bonamici",
-      "name": "Suzanne Bonamici",
-      "state": "OR",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "valerie_hoyle",
       "name": "Val T. Hoyle",
       "state": "OR",
@@ -1495,12 +1472,6 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "h_griffith",
-      "name": "H. Morgan Griffith",
-      "state": "VA",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "james_walkinshaw",
       "name": "James R. Walkinshaw",
       "state": "VA",
@@ -1563,12 +1534,6 @@
     {
       "politician_id": "derrick_van_orden",
       "name": "Derrick Van Orden",
-      "state": "WI",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "glenn_grothman",
-      "name": "Glenn Grothman",
       "state": "WI",
       "office": "U.S. Representative"
     },
