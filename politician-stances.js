@@ -2381,6 +2381,128 @@
           { type:'stated', label:'Politico: Trump says he never promised no new wars, June 7, 2026 (the November 2024 remark)', date:'2024-11', link:'https://www.politico.com/news/2026/06/07/trump-says-never-promised-no-new-wars-00952870', excerpt:'“I’m not going to start a war. I’m going to stop wars.”' },
           { type:'stated', label:'Politico: Trump says he never promised no new wars, June 7, 2026', date:'2026-06-07', link:'https://www.politico.com/news/2026/06/07/trump-says-never-promised-no-new-wars-00952870', excerpt:'“I didn’t guarantee no war… I didn’t promise anything.”' },
         ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Control of the Civil Service", icon:"🗂", pos:"support", issueKey:"civil_service_control", issueStance:"support", claim:'campaign',
+        text:"Pledged to restore the President's authority to remove federal bureaucrats he called rogue, and to use that power very aggressively. In a March 2023 video laying out his plan to “dismantle the deep state,” he said he would restore “the President's authority to remove rogue bureaucrats,” adding, “I will wield that power very aggressively.”",
+        evidence:"Truth Social video, Mar. 22, 2023, archived by Trump's Truth.",
+        source:{label:"Trump's Truth — Truth Social video, Mar. 22, 2023", url:"https://www.trumpstruth.org/statuses/15914"},
+        sources:[
+          { type:'video transcript (own Truth Social account, @realDonaldTrump)', label:'Trump\'s Truth — Truth Social video transcript, 2023-03-22', date:'2023-03-22', link:'https://www.trumpstruth.org/statuses/15914', excerpt:"\"First, I will immediately reissue my [earlier order] restoring the President's authority to remove rogue bureaucrats, and I will wield that power very aggressively.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"No Tax on Tips", icon:"💵", pos:"support", issueKey:"no_tax_on_tips", issueStance:"support", claim:'campaign',
+        text:"Ran on ending federal income tax on tips. The platform he campaigned on lists “LARGE TAX CUTS FOR WORKERS, AND NO TAX ON TIPS!” among its core promises and says, “We will eliminate Taxes on Tips for millions of Restaurant and Hospitality Workers.” In August 2024 he posted, “NO TAX ON TIPS!”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — core promise and tax chapter; X post, Aug. 25, 2024.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"LARGE TAX CUTS FOR WORKERS, AND NO TAX ON TIPS!\" … \"We will eliminate Taxes on Tips for millions of Restaurant and Hospitality Workers, and pursue additional Tax Cuts.\"" },
+          { type:'social media post (own X account, @realDonaldTrump)', label:'x.com — social media post, 2024-08-25', date:'2024-08-25', link:'https://x.com/realDonaldTrump/status/1827785646645071958', excerpt:"\"NO TAX ON TIPS!\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Protect Social Security & Medicare", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
+        text:"Ran on protecting Social Security and Medicare with no cuts and no change to the retirement age. The platform he campaigned on promises to “FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE,” and says, “President Trump has made absolutely clear that he will not cut one penny from Medicare or Social Security.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE\" … \"President Trump has made absolutely clear that he will not cut one penny from Medicare or Social Security.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Electric-Vehicle Rules & Credits", icon:"🔌", pos:"oppose", issueKey:"ev_mandates", issueStance:"oppose", claim:'campaign',
+        text:"Ran on canceling the electric-vehicle mandate. The platform he campaigned on promises to “CANCEL THE ELECTRIC VEHICLE MANDATE AND CUT COSTLY AND BURDENSOME REGULATIONS,” and says Republicans will revive the auto industry by “canceling Biden's Electric Vehicle and other Mandates.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"CANCEL THE ELECTRIC VEHICLE MANDATE AND CUT COSTLY AND BURDENSOME REGULATIONS\" … \"canceling Biden's Electric Vehicle and other Mandates\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Transgender Athletes", icon:"🏅", pos:"oppose", issueKey:"trans_athletes", issueStance:"oppose", claim:'campaign',
+        text:"Ran on keeping transgender girls and women who were born male out of women's sports. The platform he campaigned on promises to “KEEP MEN OUT OF WOMEN'S SPORTS,” and says, “We will keep men out of women's sports … and restore protections for women and girls.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"KEEP MEN OUT OF WOMEN'S SPORTS\" … \"We will keep men out of women's sports, ban Taxpayer funding for sex change surgeries, and stop Taxpayer-funded Schools from promoting gender transition, reverse Biden's radical rewrite of Title IX Education Regulations, and restore protections for women and girls.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"End Sanctuary Cities", icon:"🚫", pos:"support", issueKey:"sanctuary_cities", issueStance:"support", claim:'campaign',
+        text:"Ran on ending sanctuary cities and requiring local cooperation with federal immigration enforcement. The platform he campaigned on says Republicans “will cut federal Funding to sanctuary jurisdictions that release dangerous Illegal Alien criminals onto our streets” and “will require local cooperation with Federal Immigration Enforcement.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Stop Sanctuary Cities\" — \"Republicans will cut federal Funding to sanctuary jurisdictions that release dangerous Illegal Alien criminals onto our streets, rather than handing them over to ICE. We will require local cooperation with Federal Immigration Enforcement.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Vote by Mail", icon:"📬", pos:"oppose", issueKey:"mail_voting", issueStance:"oppose", claim:'campaign',
+        text:"Attacked mail-in voting as a source of cheating and corruption. In December 2020 he posted, “How dare they allow this massive and ridiculous Mail-In Voting to occur,” and later that month wrote that the 2020 election, “with its millions and millions of corrupt Mail-In Ballots, was the election of a third world country.”",
+        evidence:"X posts, Dec. 13 and Dec. 26, 2020.",
+        source:{label:"x.com — social media post, 2020-12-13", url:"https://x.com/realDonaldTrump/status/1338246163368046593"},
+        sources:[
+          { type:'social media post (own X account, @realDonaldTrump)', label:'x.com — social media post, 2020-12-13', date:'2020-12-13', link:'https://x.com/realDonaldTrump/status/1338246163368046593', excerpt:"\"The RINOS that run the state voting apparatus have caused us this problem of allowing the Democrats to so blatantly cheat in their attempt to steal the election, which we won overwhelmingly. How dare they allow this massive and ridiculous Mail-In Voting to occur...\"" },
+          { type:'social media post (own X account, @realDonaldTrump)', label:'x.com — social media post, 2020-12-26', date:'2020-12-26', link:'https://x.com/realDonaldTrump/status/1342832582606598144', excerpt:"\"A young military man working in Afghanistan told me that elections in Afghanistan are far more secure and much better run than the USA’s 2020 Election. Ours, with its millions and millions of corrupt Mail-In Ballots, was the election of a third world country. Fake President!\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Pro-Life Protections", icon:"🕊", pos:"support", issueKey:"pro_life", issueStance:"support", claim:'campaign',
+        text:"Ran on standing for life and opposing late-term abortion, while leaving abortion law to the states. The platform he campaigned on says, “We proudly stand for families and Life,” and, “We will oppose Late Term Abortion, while supporting mothers and policies that advance Prenatal Care, access to Birth Control, and IVF (fertility treatments).”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"We proudly stand for families and Life.\" … \"We will oppose Late Term Abortion, while supporting mothers and policies that advance Prenatal Care, access to Birth Control, and IVF (fertility treatments).\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Countering China", icon:"🇨🇳", pos:"support", issueKey:"china_policy", issueStance:"support", claim:'campaign',
+        text:"Ran on tougher economic measures against China beyond tariffs. The platform he campaigned on says, under “Secure Strategic Independence from China,” that Republicans “will revoke China's Most Favored Nation status, phase out imports of essential goods, and stop China from buying American Real Estate and Industries.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Secure Strategic Independence from China\" — \"Republicans will revoke China's Most Favored Nation status, phase out imports of essential goods, and stop China from buying American Real Estate and Industries.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Support for Israel", icon:"🇮🇱", pos:"support", issueKey:"israel_support", issueStance:"support", claim:'campaign',
+        text:"Ran on standing with Israel. The platform he campaigned on says, “We will stand with Israel, and seek peace in the Middle East,” and promises to rebuild the U.S. alliance network in the region.",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"We will stand with Israel, and seek peace in the Middle East.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Transparency & Anti-Corruption", icon:"🔍", pos:"support", issueKey:"gov_transparency", issueStance:"support", claim:'campaign',
+        text:"Ran on opening government records and rooting out corruption. The platform he campaigned on says, “We will declassify Government records, root out wrongdoers, and fire corrupt employees,” as part of stopping what it calls the weaponization of government.",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"We will hold accountable those who have misused the power of Government to unjustly prosecute their Political Opponents. We will declassify Government records, root out wrongdoers, and fire corrupt employees.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Proof of Citizenship to Register", icon:"🪪", pos:"support", issueKey:"proof_of_citizenship", issueStance:"support", claim:'campaign',
+        text:"Ran on requiring proof of citizenship to vote. The platform he campaigned on promises to “SECURE OUR ELECTIONS, INCLUDING SAME DAY VOTING, VOTER IDENTIFICATION, PAPER BALLOTS, AND PROOF OF CITIZENSHIP,” and says Republicans “will implement measures to secure our Elections, including Voter ID, highly sophisticated paper ballots, proof of Citizenship, and same day Voting.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"SECURE OUR ELECTIONS, INCLUDING SAME DAY VOTING, VOTER IDENTIFICATION, PAPER BALLOTS, AND PROOF OF CITIZENSHIP\" … \"proof of Citizenship\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Border Wall", icon:"🧱", pos:"support", issueKey:"border_wall", issueStance:"support", claim:'campaign',
+        text:"Ran on finishing the border wall. The platform he campaigned on says, “We must secure our Southern Border by completing the Border Wall that President Trump started,” and, “We will complete the Border Wall.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"We must secure our Southern Border by completing the Border Wall that President Trump started.\" … \"We will complete the Border Wall\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Free Speech Protections", icon:"🗣", pos:"support", issueKey:"free_speech", issueStance:"support", claim:'campaign',
+        text:"Ran on protecting free speech and barring federal involvement in censorship. The platform he campaigned on lists defending “FREEDOM OF SPEECH” among its core promises and says, “We will ban the Federal Government from colluding with anyone to censor Lawful Speech … We will protect Free Speech online.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"DEFEND OUR CONSTITUTION, OUR BILL OF RIGHTS, AND OUR FUNDAMENTAL FREEDOMS, INCLUDING FREEDOM OF SPEECH, FREEDOM OF RELIGION, AND THE RIGHT TO KEEP AND BEAR ARMS\" … \"We will ban the Federal Government from colluding with anyone to censor Lawful Speech, defund institutions engaged in censorship, and hold accountable all bureaucrats involved with illegal censoring. We will protect Free Speech online.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Religious Liberty Focus", icon:"⛪", pos:"support", issueKey:"religious_liberty", issueStance:"support", claim:'campaign',
+        text:"Ran on defending religious liberty. The platform he campaigned on lists defending “FREEDOM OF RELIGION” among its core promises and says, “We are the defenders of the First Amendment Right to Religious Liberty.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"We are the defenders of the First Amendment Right to Religious Liberty.\"" },
+        ] },
     ],
     cox: [
       { topic:'Water & Great Salt Lake', icon:'💧', pos:'support', issueKey:'water', issueStance:'support',
