@@ -2142,6 +2142,40 @@
     .pdx-hdr-mark img { display: block; width: 100%; height: 100%; max-width: none; }
     .profile-hero { position: relative; padding-top: 2.15rem; }
     .profile-hero-mark { position: absolute; top: 0; left: 0; width: 1.6rem; height: 1.6rem; z-index: 1; }
+    /* Option D 70% gold letterhead band — matches approved v2 politician profile share card */
+    .profile-hero-gold {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 0.62rem 1rem 0.68rem;
+      margin: -0.25rem -1.25rem 1.15rem;
+      background: linear-gradient(180deg, rgba(245, 200, 66, 0.10), rgba(245, 200, 66, 0.03));
+      border-top: 2px solid #d9b65c;
+      border-bottom: 2px solid #d9b65c;
+      text-align: center;
+    }
+    .profile-hero-gold::before,
+    .profile-hero-gold::after {
+      content: "";
+      position: absolute;
+      left: 1.25rem;
+      right: 1.25rem;
+      height: 1px;
+      background: rgba(217, 182, 92, 0.45);
+      pointer-events: none;
+    }
+    .profile-hero-gold::before { top: 4px; }
+    .profile-hero-gold::after { bottom: 4px; }
+    .profile-hero-gold-emblem { display: block; height: 24px; width: auto; opacity: 1; border-radius: 0; margin: 0 auto; }
+    .profile-hero-gold-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.15rem 0.55rem; margin-top: -2px; }
+    .profile-hero-gold-t { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.15em; color: #e8c878; text-transform: uppercase; line-height: 1.2; }
+    .profile-hero-gold-sep { color: #d9b65c; font-size: 0.82rem; line-height: 1; }
+    .pdx-share-pcard { margin: 0.45rem 0 0.7rem; }
+    .pdx-share-pcard .pdx-shr-btn { width: 100%; justify-content: center; min-height: 38px; font-size: 0.78rem; letter-spacing: 0.07em; border-color: rgba(217, 182, 92, 0.45); background: rgba(245, 200, 66, 0.08); color: #e8c878; }
+    .pdx-share-pcard .pdx-shr-btn:hover { background: rgba(245, 200, 66, 0.16); color: #fff3cf; }
     @media (max-width: 480px) {
       .profile-hero {
         grid-template-columns: 96px minmax(0, 1fr);
@@ -2161,6 +2195,11 @@
       .profile-hero-id > .pdx-pnav > .pdx-pnav-lead .pdx-pnav-val { font-size: 0.84rem; }
       .profile-hero { padding-top: 1.85rem; }
       .profile-hero-mark { width: 1.35rem; height: 1.35rem; }
+      .profile-hero-gold { padding: 0.5rem 0.75rem 0.56rem; margin: -0.2rem -0.9rem 0.9rem; }
+      .profile-hero-gold::before, .profile-hero-gold::after { left: 0.75rem; right: 0.75rem; }
+      .profile-hero-gold-emblem { height: 21px; }
+      .profile-hero-gold-t { font-size: 0.76rem; letter-spacing: 0.12em; }
+      .profile-hero-gold-sep { font-size: 0.72rem; }
     }
 
     /* Activity footer — a compact "last touched / how much is tracked" strip. */

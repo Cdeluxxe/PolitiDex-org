@@ -797,6 +797,7 @@
     if (kind === 'stance') return fromStance(data, pid, extra);
     if (kind === 'bill') return fromBill(data);
     if (kind === 'topic') return fromTopic(data);
+    if (kind === 'profile') return fromProfile(data, pid);
     return null;
   }
 
@@ -1969,8 +1970,10 @@
   // as its content, and the other cards keep their 2400 cap.
   var LENS_MAX_H = 3000;
   var BILL_MAX_H = 2700;
+  var PROFILE_MAX_H = 2600;
   var BILL_COVERAGE_NOTE = 'Not every provision fits on one card — nothing is left out on purpose. Full record: politidex.fyi';
   function plan(rec, measure) {
+    if (rec && rec.kind === 'profile') return planProfile(rec, measure);
     if (rec.kind === 'topic') return planTopic(rec, measure);
     // Lay out against the tallest canvas (so shrinking does not re-wrap), then
     // cut the canvas to the stacked height of card + SOURCE + footer.
@@ -2256,6 +2259,92 @@
         ctx.restore();
         roundRect(ctx, o.x, o.y, o.w, o.h, 29);
         ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 2; ctx.stroke();
+      } else if (o.op === 'profile_gold') {
+        var gg = ctx.createLinearGradient(0, o.y, 0, o.y + o.h);
+        gg.addColorStop(0, 'rgba(245,200,66,0.10)'); gg.addColorStop(1, 'rgba(245,200,66,0.03)');
+        ctx.fillStyle = gg; ctx.fillRect(0, o.y, W, o.h);
+        ctx.fillStyle = '#d9b65c';
+        ctx.fillRect(0, o.y, W, 2);
+        ctx.fillRect(0, o.y + o.h - 2, W, 2);
+        ctx.fillStyle = 'rgba(217,182,92,0.45)';
+        ctx.fillRect(40, o.y + 7, W - 80, 1);
+        ctx.fillRect(40, o.y + o.h - 8, W - 80, 1);
+      } else if (o.op === 'profile_emblem') {
+        if (imgs.emblem && (imgs.emblem.naturalWidth || imgs.emblem.width)) {
+          var ew = imgs.emblem.naturalWidth || imgs.emblem.width;
+          var eh = imgs.emblem.naturalHeight || imgs.emblem.height;
+          var dw = Math.round(ew * (o.h / eh));
+          var dx = o.center ? Math.round(o.x - dw / 2) : o.x;
+          ctx.drawImage(imgs.emblem, dx, o.y, dw, o.h);
+        }
+      } else if (o.op === 'profile_hex') {
+        function hexPath(x0, y0, w0, h0) {
+          ctx.beginPath();
+          ctx.moveTo(x0 + w0 * 0.5, y0);
+          ctx.lineTo(x0 + w0, y0 + h0 * 0.22);
+          ctx.lineTo(x0 + w0, y0 + h0 * 0.78);
+          ctx.lineTo(x0 + w0 * 0.5, y0 + h0);
+          ctx.lineTo(x0, y0 + h0 * 0.78);
+          ctx.lineTo(x0, y0 + h0 * 0.22);
+          ctx.closePath();
+        }
+        ctx.save();
+        ctx.shadowColor = 'rgba(96,165,250,0.45)'; ctx.shadowBlur = 18;
+        hexPath(o.x, o.y, o.w, o.h);
+        var hg = ctx.createLinearGradient(o.x, o.y, o.x + o.w, o.y + o.h);
+        hg.addColorStop(0, 'rgba(96,165,250,0.65)');
+        hg.addColorStop(0.45, 'rgba(167,139,250,0.65)');
+        hg.addColorStop(0.8, 'rgba(248,113,113,0.65)');
+        hg.addColorStop(1, 'rgba(230,238,251,0.65)');
+        ctx.fillStyle = hg; ctx.fill();
+        ctx.restore();
+        ctx.save();
+        hexPath(o.x + 5, o.y + 5, o.w - 10, o.h - 10);
+        ctx.fillStyle = '#0a0f1e'; ctx.fill();
+        ctx.clip();
+        if (imgs.photo) coverDraw(ctx, imgs.photo, o.x + 5, o.y + 5, o.w - 10, o.h - 10);
+        else {
+          ctx.font = '400 72px ' + DISPLAY; ctx.fillStyle = '#9fb4d4';
+          ctx.textAlign = 'center';
+          ctx.fillText(o.initials || '', o.x + o.w / 2, o.y + o.h / 2 + 24);
+          ctx.textAlign = 'left';
+        }
+        ctx.restore();
+      } else if (o.op === 'profile_scales') {
+        ctx.save();
+        ctx.translate(o.x, o.y);
+        var sk = o.w / 120;
+        ctx.scale(sk, sk);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#e6eefb'; ctx.lineWidth = 3.4;
+        ctx.beginPath(); ctx.moveTo(60, 14); ctx.lineTo(60, 64); ctx.moveTo(44, 66); ctx.lineTo(76, 66); ctx.moveTo(22, 18); ctx.lineTo(98, 18); ctx.stroke();
+        ctx.strokeStyle = '#9fb4d4'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(22, 18); ctx.lineTo(8, 48); ctx.moveTo(22, 18); ctx.lineTo(36, 48); ctx.moveTo(98, 18); ctx.lineTo(84, 48); ctx.moveTo(98, 18); ctx.lineTo(112, 48); ctx.stroke();
+        ctx.strokeStyle = '#cbd9ec'; ctx.lineWidth = 2.4; ctx.fillStyle = '#0b1328';
+        ctx.beginPath(); ctx.moveTo(6, 48); ctx.lineTo(38, 48); ctx.quadraticCurveTo(36, 60, 22, 60); ctx.quadraticCurveTo(8, 60, 6, 48); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(82, 48); ctx.lineTo(114, 48); ctx.quadraticCurveTo(112, 60, 98, 60); ctx.quadraticCurveTo(84, 60, 82, 48); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#cbd9ec'; ctx.beginPath(); ctx.arc(60, 14, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '700 11px ' + COND; ctx.textAlign = 'center';
+        ctx.fillText('WORD', 22, 76); ctx.fillText('ACTION', 98, 76);
+        ctx.restore();
+      } else if (o.op === 'profile_xp') {
+        ctx.fillStyle = 'rgba(148,163,184,0.16)'; ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1; ctx.strokeRect(o.x + 0.5, o.y + 0.5, o.w - 1, o.h - 1);
+        var fw = Math.max(0, Math.min(o.w, Math.round(o.w * (o.pct || 0) / 100)));
+        if (fw > 0) {
+          ctx.save();
+          ctx.beginPath(); ctx.rect(o.x, o.y, fw, o.h); ctx.clip();
+          for (var sx = o.x; sx < o.x + fw; sx += 12) {
+            ctx.fillStyle = o.fill || '#f89b9b'; ctx.fillRect(sx, o.y, 10, o.h);
+            ctx.fillStyle = o.gap || '#a56a6f'; ctx.fillRect(sx + 10, o.y, 2, o.h);
+          }
+          ctx.restore();
+        }
+      } else if (o.op === 'profile_grad_row') {
+        var rg = ctx.createLinearGradient(o.x, o.y, o.x + o.w * 0.66, o.y);
+        rg.addColorStop(0, 'rgba(' + o.rgb + ',0.26)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg; ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.fillStyle = o.bar; ctx.fillRect(o.x, o.y, 6, o.h);
       }
     });
     ctx.textAlign = 'left';
@@ -2302,11 +2391,11 @@
     canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext('2d');
     if (!ctx) return Promise.reject(new Error('no canvas'));
-    return Promise.all([fontsReady(), (rec.kind === 'bill' || rec.kind === 'topic') ? Promise.resolve(null) : loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png'), rec.kind === 'bill' ? loadMastheadFrame() : Promise.resolve(null), rec.kind === 'bill' ? loadImage('/assets/pdx-mark-header.png') : Promise.resolve(null)]).then(function (r) {
+    return Promise.all([fontsReady(), (rec.kind === 'bill' || rec.kind === 'topic') ? Promise.resolve(null) : loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png'), rec.kind === 'bill' ? loadMastheadFrame() : Promise.resolve(null), (rec.kind === 'bill' || rec.kind === 'profile') ? loadImage('/assets/pdx-mark-header.png') : Promise.resolve(null)]).then(function (r) {
       var measure = function (t, f) { ctx.font = f; return ctx.measureText(t).width; };
       var p = plan(rec, measure);
       canvas.height = p.H;   // resets the context; every draw sets its own font
-      paint(canvas, p, { photo: r[1], logo: r[2], frame: r[3], pdxmark: r[4] });
+      paint(canvas, p, { photo: r[1], logo: r[2], frame: r[3], pdxmark: r[4], emblem: r[4] });
       return canvas;
     });
   }
@@ -2392,12 +2481,17 @@
     });
   }
   function fileName(rec) {
+    if (rec.kind === 'profile') return 'politidex-profile-' + str(rec.pid).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '-card.png';
     if (rec.kind === 'topic') return 'politidex-topic-' + rec.issueKey.replace(/_/g, '-') + (rec.mode === 'full' ? '-full' : '') + '-card.png';
     var base = rec.kind === 'bill' ? ['bill', rec.ident, rec.lens ? 'lens-' + rec.lens.id : '', 'card'].filter(Boolean).join('-')
       : [rec.pid, rec.ident || rec.kind, rec.date].filter(Boolean).join('-');
     return 'politidex-' + base.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) + '.png';
   }
   function caption(rec) {
+    if (rec.kind === 'profile') {
+      var w = rec.wva && rec.wva.headline ? ' — Word vs Action: ' + rec.wva.headline + (rec.wva.sub ? ' (' + rec.wva.sub + ')' : '') : '';
+      return rec.name + (rec.office ? ' (' + rec.office + ')' : '') + w + '. ' + rec.footUrl;
+    }
     if (rec.kind === 'topic') return 'Topic: ' + rec.label + ' — ' + rec.rows.length + ' bill' + (rec.rows.length === 1 ? '' : 's') + ' on file, split by whether a Yea vote advances or works against it. ' + rec.footUrl;
     if (rec.kind === 'bill' && rec.lens) return rec.ident + (rec.title ? ' — ' + rec.title : '') + ' · ' + rec.lens.label + ' (lens ' + rec.lens.index + ' of ' + rec.lens.total + '). Source: ' + rec.citation + '. ' + rec.footUrl;
     if (rec.kind === 'bill' && rec.snapshot) return rec.ident + (rec.title ? ' — ' + rec.title : '') + ': status, plain-English summary, recorded votes and topics. Source: ' + rec.citation + '. ' + rec.footUrl;
@@ -3670,6 +3764,564 @@
     }, function () { if (el.parentNode) pickerMsg(el, 'Could not get this topic right now. Try again in a moment.'); return el; });
   }
 
+  // ── POLITICIAN PROFILE SHARE CARD (approved v2 Option D design) ───────────────
+  // Mirrors the live politician profile page: top bar, Option D 70% gold-pillar PDX
+  // emblem + Congress/chamber letterhead band, clean hex portrait + identity (no
+  // duplicate small PDX mark above the portrait), On This Page (live Word vs Action
+  // block + By topic + Evidence + Voting record), The Formal Record (Strongest
+  // patterns + Ran both ways), positive Coverage & Transparency disclosure box, and
+  // the politidex.fyi/p/<slug> + POLITIDEX · BOUND BY TRUTH footer.
+  function profileGoldBandOf(p) {
+    if (typeof window._pdxProfileGoldBand === 'function') return window._pdxProfileGoldBand(p);
+    p = p || {};
+    var off = clean(p.office);
+    var low = off.toLowerCase();
+    var st = clean(p.state);
+    var cong = (p.congress && /^\d{2,3}$/.test(str(p.congress))) ? str(p.congress) + 'TH CONGRESS' : '119TH CONGRESS';
+    var isState = /\bstate\b/.test(low) || /assembly|general assembly|house of delegates|state senate|state house/.test(low);
+    if (!isState && /u\.?s\.?\s*rep|representative|congressman|congresswoman|u\.?s\.?\s*house|delegate to|resident commissioner/.test(low)) {
+      return { left: cong, right: 'U.S. HOUSE OF REPRESENTATIVES' };
+    }
+    if (!isState && /u\.?s\.?\s*senat|united states senat/.test(low)) {
+      return { left: cong, right: 'U.S. SENATE' };
+    }
+    if (isState && /senat/.test(low)) return { left: (st ? st.toUpperCase() + ' LEGISLATURE' : 'STATE LEGISLATURE'), right: 'STATE SENATE' };
+    if (isState && /rep|house|assembly|delegate/.test(low)) return { left: (st ? st.toUpperCase() + ' LEGISLATURE' : 'STATE LEGISLATURE'), right: 'STATE HOUSE' };
+    if (/governor|attorney general|secretary of state|treasurer|auditor|lieutenant governor/.test(low) && !/u\.?s\.?\s*attorney|secretary of (state|defense|treasury|homeland|health|energy|commerce|labor|education|agriculture|transportation|interior|veterans|housing)/.test(low)) {
+      return { left: (st ? 'STATE OF ' + st.toUpperCase() : 'STATE EXECUTIVE'), right: (off || 'PUBLIC OFFICIAL').toUpperCase() };
+    }
+    if (/president|vice president|secretary of|attorney general|director|administrator|ambassador|cabinet/.test(low)) {
+      return { left: 'UNITED STATES GOVERNMENT', right: (off || 'EXECUTIVE BRANCH').toUpperCase() };
+    }
+    if (/supreme court|justice|judge|circuit|district court/.test(low)) {
+      return { left: 'FEDERAL JUDICIARY', right: (off || 'U.S. COURTS').toUpperCase() };
+    }
+    return { left: st ? st.toUpperCase() : 'POLITIDEX FILE', right: (off || 'PUBLIC OFFICIAL').toUpperCase() };
+  }
+
+  function partyFullName(raw) {
+    var s = clean(raw);
+    if (!s) return '';
+    var c = s.charAt(0).toUpperCase();
+    if (s.length <= 2) {
+      if (c === 'R') return 'Republican';
+      if (c === 'D') return 'Democrat';
+      if (c === 'I') return 'Independent';
+    }
+    return s;
+  }
+
+  function profileSourceNote(p) {
+    var low = clean(p && p.office).toLowerCase();
+    var isState = /\bstate\b/.test(low) || /assembly|house of delegates|state senate|state house/.test(low);
+    if (!isState && /u\.?s\.?\s*rep|representative|congressman|congresswoman|house/.test(low)) {
+      return 'Positions are drawn from public statements and releases; votes from official roll calls (House Clerk, Congress.gov). Coverage is still expanding across every vote and statement.';
+    }
+    if (!isState && /u\.?s\.?\s*senat|united states senat/.test(low)) {
+      return 'Positions are drawn from public statements and releases; votes from official roll calls (U.S. Senate LIS, Congress.gov). Coverage is still expanding across every vote and statement.';
+    }
+    return 'Positions are drawn from public statements and releases; votes and actions from official legislative and government records. Coverage is still expanding across every vote and statement.';
+  }
+
+  function todayUpdatedText(rawDate) {
+    if (rawDate) {
+      var s = clean(rawDate);
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+      var d = m ? dayText(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0).toISOString()) : dayText(s);
+      if (d) return 'Updated ' + d;
+      return /^Updated/i.test(str(rawDate)) ? clean(rawDate) : 'Updated ' + clean(rawDate);
+    }
+    try {
+      return 'Updated ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function wvaToneFor(pct, label) {
+    var low = clean(label).toLowerCase();
+    var cBad = VERDICT.contradicts.c, cGood = VERDICT.consistent.c;
+    if (/contradict|against|broke|inconsistent/.test(low)) return { led: cBad, val: '#f89b9b', bar: '#f89b9b', gap: '#a56a6f' };
+    if (/consistent|match|aligned|backed/.test(low)) return { led: cGood, val: '#8fe0a8', bar: cGood, gap: '#2e7d51' };
+    if (/mixed|split/.test(low)) return { led: '#f5c842', val: '#f5c842', bar: '#f5c842', gap: '#9a7d2a' };
+    if (typeof pct === 'number') {
+      if (pct >= 75) return { led: cGood, val: '#8fe0a8', bar: cGood, gap: '#2e7d51' };
+      if (pct >= 60) return { led: '#f5c842', val: '#f5c842', bar: '#f5c842', gap: '#9a7d2a' };
+      return { led: cBad, val: '#f89b9b', bar: '#f89b9b', gap: '#a56a6f' };
+    }
+    return { led: '#9fb4d4', val: '#cbd9ec', bar: '#9fb4d4', gap: '#526584' };
+  }
+
+  // Issues-tree ORDER for the profile card's formal-record rows. The topic tree
+  // (stance-tree.js) files branches in CORE_NATIONAL_ISSUES order and leaves in each
+  // branch's own order; PDXStanceTree.placement(pid) publishes that place per issue.
+  // Without the tree on the page, the shared family order (PDXIssueColors.sortByFamily)
+  // stands in. Stable: ties and unplaced rows keep the order they arrived in.
+  function profileTreeSort(rows, pid) {
+    var list = (rows || []).slice();
+    if (list.length < 2) return list;
+    var rank = null;
+    try {
+      var T = window.PDXStanceTree;
+      if (pid && T && typeof T.placement === 'function') {
+        var map = T.placement(pid) || {};
+        rank = function (key) {
+          var p = map[key];
+          if (p && typeof p.at === 'number') return p.at;
+          var q = null;
+          try { q = typeof T.placeOf === 'function' ? T.placeOf(key) : null; } catch (e) { q = null; }
+          return q ? 100000 + (q.topicAt || 0) : 1e9;
+        };
+      }
+    } catch (e) { rank = null; }
+    if (!rank) {
+      try {
+        var C = window.PDXIssueColors;
+        if (C && typeof C.sortByFamily === 'function') {
+          var idx = {};
+          C.sortByFamily(list.map(function (r) { return r.key; })).forEach(function (k, i) { if (!(k in idx)) idx[k] = i; });
+          rank = function (key) { return key in idx ? idx[key] : 1e9; };
+        }
+      } catch (e) { rank = null; }
+    }
+    if (!rank) return list;
+    return list.map(function (r, i) { var k; try { k = rank(r.key); } catch (e) { k = 1e9; } return { r: r, i: i, k: k }; })
+      .sort(function (a, b) { return a.k !== b.k ? a.k - b.k : a.i - b.i; })
+      .map(function (o) { return o.r; });
+  }
+
+  function fromProfile(data, pid) {
+    data = data || {};
+    var id = clean(data.pid || pid);
+    var p = profileOf(id) || {};
+    var name = clean(data.name || p.name || id || 'Public Official');
+    var office = clean(data.office || p.office || 'Public Official');
+    var district = clean(data.district || p.district);
+    var state = clean(data.state || p.state);
+    var party = partyFullName(data.party || p.party);
+    var topOffice = clean(data.topOffice || [office, district || state].filter(Boolean).join(' · '));
+    var seatLine = clean(data.seatLine || [district || state, party].filter(Boolean).join(' · '));
+    var goldBand = data.goldBand || profileGoldBandOf({ office: office, state: state, congress: data.congress || p.congress });
+
+    var wvaIn = data.wva || {};
+    var wvaPct = (typeof wvaIn.pct === 'number' && isFinite(wvaIn.pct)) ? Math.max(0, Math.min(100, Math.round(wvaIn.pct))) : null;
+    var wvaLabel = clean(wvaIn.label);
+    var wvaHeadline = clean(wvaIn.headline || (wvaPct !== null ? (wvaPct + '%' + (wvaLabel ? ' · ' + wvaLabel : '')) : (wvaLabel || 'Not enough on record yet')));
+    var wvaSub = clean(wvaIn.sub || (typeof wvaIn.tested === 'number' && typeof wvaIn.scorable === 'number'
+      ? (wvaIn.tested + ' of ' + wvaIn.scorable + ' tested')
+      : ''));
+    var wvaTone = wvaToneFor(wvaPct, wvaLabel || wvaHeadline);
+
+    function normRow(r) {
+      if (!r) return null;
+      var key = clean(r.key || r.issueKey);
+      var lbl = clean(r.label || (key ? issueLabelOf(key) : ''));
+      if (!lbl) return null;
+      // The row wears its issue's issues-tree colour (PDXIssueColors, the one table
+      // the topic tree, the formal-record brief and the issue pages all read).
+      var fc = familyColor(key);
+      var side = clean(r.side || r.pattern || 'Split');
+      var kind = /oppos|against/i.test(side) ? 'opp' : (/support|for|advanc/i.test(side) ? 'sup' : 'spl');
+      return {
+        key: key,
+        label: lbl,
+        color: fc.color,
+        ink: fc.ink || fc.color,
+        rgb: rgbOf(fc.color),
+        hasStance: r.hasStance !== false,
+        covText: clean(r.covText || (r.hasStance === false ? 'No stated stance · voting record only' : 'Stated stance on file')),
+        side: side,
+        detail: clean(r.detail || r.tally),
+        kind: kind
+      };
+    }
+
+    var formalIn = data.formal || {};
+    var tops = profileTreeSort((formalIn.tops || []).map(normRow).filter(Boolean), id).slice(0, 3);
+    var splits = profileTreeSort((formalIn.splits || []).map(normRow).filter(Boolean), id).slice(0, 3);
+
+    return {
+      kind: 'profile',
+      pid: id,
+      name: name,
+      office: office,
+      topOffice: topOffice,
+      seatLine: seatLine,
+      goldBand: goldBand,
+      statedCount: typeof data.statedCount === 'number' ? data.statedCount : null,
+      billsSponsored: typeof data.billsSponsored === 'number' ? data.billsSponsored : null,
+      billsCosponsored: typeof data.billsCosponsored === 'number' ? data.billsCosponsored : null,
+      wva: { pct: wvaPct, label: wvaLabel, headline: wvaHeadline, sub: wvaSub, tone: wvaTone },
+      byTopic: data.byTopic || null,
+      evidence: data.evidence || null,
+      votingRecord: data.votingRecord || null,
+      formal: {
+        issues: typeof formalIn.issues === 'number' ? formalIn.issues : null,
+        acts: typeof formalIn.acts === 'number' ? formalIn.acts : null,
+        characterised: typeof formalIn.characterised === 'number' ? formalIn.characterised : null,
+        note: clean(formalIn.note),
+        tops: tops,
+        splits: splits,
+        tailNote: clean(formalIn.tailNote)
+      },
+      sourceNote: clean(data.sourceNote || profileSourceNote({ office: office })),
+      updatedText: todayUpdatedText(data.updated || data.updatedAt),
+      footUrl: clean(data.footUrl || slugUrl(id))
+    };
+  }
+
+  function profileRecord(pid) {
+    pid = clean(pid);
+    var p = profileOf(pid) || {};
+    var CS = window.PDXConsistency || null;
+    var WA = window.PDXWordAction || null;
+    var TR = window.PDXStanceTree || null;
+    var VR = window.PDXVotingRecord || null;
+    var pc = (CS && typeof CS.profileCounts === 'function') ? CS.profileCounts(pid) : null;
+    var waRead = (WA && typeof WA.read === 'function') ? WA.read(pid, p) : null;
+    var sh = (WA && typeof WA.shapeRead === 'function') ? WA.shapeRead(pid) : null;
+    var treeN = (TR && typeof TR.count === 'function') ? (TR.count(pid) || 0) : 0;
+
+    var statedN = pc && typeof pc.stated === 'number' ? pc.stated : null;
+    var onRecN = pc && typeof pc.onRecord === 'number' ? pc.onRecord : (sh && typeof sh.issues === 'number' ? sh.issues : null);
+    var actsN = pc && typeof pc.acts === 'number' ? pc.acts : (sh && typeof sh.judged === 'number' ? sh.judged : null);
+    var votesAll = null;
+    try {
+      var recs = VR && typeof VR.memberRecords === 'function' ? VR.memberRecords(pid) : null;
+      if (recs && recs.length) votesAll = recs.length;
+    } catch (e) {}
+
+    var evCount = null;
+    try {
+      if (window.ISSUE_STANCE_DATA && window.ISSUE_STANCE_DATA[pid]) {
+        var stArr = window.ISSUE_STANCE_DATA[pid];
+        if (Array.isArray(stArr)) {
+          if (statedN === null) statedN = stArr.length;
+          evCount = stArr.filter(function (s) { return s && (s.source || s.sourceUrl || s.url); }).length;
+        }
+      }
+    } catch (e) {}
+
+    var wva = {};
+    if (waRead) {
+      var noLane = WA && typeof WA.noFormalLane === 'function' && WA.noFormalLane(pid, waRead, p);
+      if (!noLane && typeof waRead.pct === 'number' && isFinite(waRead.pct)) wva.pct = Math.round(waRead.pct);
+      wva.label = clean((waRead.tier && waRead.tier.label) || waRead.verdict || '');
+      if (waRead.coverage && typeof waRead.coverage.tested === 'number' && typeof waRead.coverage.scorable === 'number') {
+        wva.tested = waRead.coverage.tested;
+        wva.scorable = waRead.coverage.scorable;
+      }
+    }
+
+    function mapShapeRow(x) {
+      if (!x) return null;
+      var k = clean(x.key || x.issueKey);
+      var lbl = clean(x.label || issueLabelOf(k));
+      var side = clean((x.tier && x.tier.label) || x.labelSide || (x.split ? 'Split' : (x.dir === 'oppose' ? 'Opposes' : 'Supports')));
+      var detail = '';
+      if (typeof x.votes === 'number' && typeof x.bills === 'number' && x.votes > 0) {
+        detail = x.votes + ' vote' + (x.votes === 1 ? '' : 's') + ' on ' + x.bills + ' bill' + (x.bills === 1 ? '' : 's');
+      } else if (typeof x.acts === 'number' && x.acts > 0) {
+        detail = x.acts + ' formal act' + (x.acts === 1 ? '' : 's') + (x.measures ? ' on ' + x.measures + ' measure' + (x.measures === 1 ? '' : 's') : '');
+      }
+      return {
+        key: k,
+        label: lbl,
+        hasStance: x.hasStance !== false && x.stated !== false,
+        side: side,
+        detail: detail
+      };
+    }
+
+    var tops = profileTreeSort((sh && sh.tops ? sh.tops : []).map(mapShapeRow).filter(Boolean).slice(0, 3), pid);
+    var splits = profileTreeSort((sh && sh.splits ? sh.splits : []).map(mapShapeRow).filter(Boolean).slice(0, 3), pid);
+    var tailBits = [];
+    if (sh && sh.splitN > splits.length) tailBits.push((sh.splitN - splits.length) + ' more split issue' + ((sh.splitN - splits.length) === 1 ? '' : 's') + ' in the topic tree');
+    var tailN = sh ? (typeof sh.tailN === 'number' ? sh.tailN : (sh.thinN || 0)) : 0;
+    if (tailN > 0) tailBits.push(tailN + ' more issue' + (tailN === 1 ? '' : 's') + ' ha' + (tailN === 1 ? 's' : 've') + ' a thin or unread formal file.');
+
+    var recordOnlyN = (treeN && statedN !== null) ? Math.max(0, treeN - statedN) : null;
+    var byTopicSub = statedN !== null
+      ? (statedN + ' stated' + (recordOnlyN ? ' + ' + recordOnlyN + ' known only from votes and actions' : ''))
+      : 'stated positions plus votes and actions';
+
+    var formalNote = (treeN > 0 && onRecN !== null && statedN !== null)
+      ? ('The topic tree lists ' + treeN + ' issues: ' + onRecN + ' with a formal record and ' + statedN + ' with a stated position.')
+      : '';
+
+    return fromProfile({
+      pid: pid,
+      name: p.name,
+      office: p.office,
+      district: p.district,
+      state: p.state,
+      party: p.party,
+      statedCount: statedN,
+      wva: wva,
+      byTopic: treeN > 0 ? { val: treeN + ' issues', sub: byTopicSub } : null,
+      evidence: evCount !== null && evCount > 0 ? { val: evCount + ' Evidence', sub: 'the sources behind it' } : null,
+      votingRecord: (onRecN !== null || votesAll !== null) ? {
+        recordVal: onRecN !== null ? (onRecN + ' issues') : 'On file',
+        recordSub: 'have a formal record on file' + (wva.tested !== undefined ? ' · ' + wva.tested + ' of ' + wva.scorable + ' tested by Direction Match' : ''),
+        votesVal: votesAll !== null ? (votesAll + ' votes') : (actsN !== null ? actsN + ' acts' : 'On file'),
+        votesSub: 'every roll-call vote on file'
+      } : null,
+      formal: {
+        issues: onRecN,
+        acts: actsN,
+        characterised: sh && typeof sh.characterised === 'number' ? sh.characterised : null,
+        note: formalNote,
+        tops: tops,
+        splits: splits,
+        tailNote: tailBits.join(' · ')
+      }
+    }, pid);
+  }
+
+  function planProfile(rec, measure) {
+    var ops = [], texts = [];
+    function text(t, x, y, font, color, align, ls) {
+      if (!t) return;
+      texts.push(t);
+      ops.push({ op: 'text', t: t, x: x, y: y, font: font, color: color, align: align || 'left', ls: ls || 0 });
+    }
+    function initialsOf(nm) {
+      var parts = clean(nm).split(/\s+/).filter(Boolean);
+      return ((parts[0] ? parts[0][0] : '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase() || 'PD';
+    }
+
+    var M = 56, CW = W - M * 2;
+    ops.push({ op: 'rect', x: 0, y: 0, w: W, h: PROFILE_MAX_H, fill: '#0d1526' });
+
+    // 1. Top bar (104px) — matches person.html modal top bar
+    ops.push({ op: 'rect', x: 0, y: 0, w: W, h: 104, fill: 'rgba(10,15,30,0.88)' });
+    ops.push({ op: 'line', x1: 0, y1: 104, x2: W, y2: 104, color: 'rgba(255,255,255,0.10)', lw: 1 });
+    ops.push({ op: 'logo', x: 40, y: 17, h: 70 });
+    texts.push('POLITIDEX');
+    var tx = 186;
+    text('PERSON FILE', tx, 27, '700 15px ' + COND, '#7f92b4', 'left', 2.2);
+    var kickW = measure('PERSON FILE', '700 15px ' + COND) + 2.2 * 11;
+    text(rec.footUrl, tx + kickW + 12, 27, '600 15px ' + COND, '#9fb4d4', 'left', 0.3);
+    text(rec.name.toUpperCase(), tx, 60, '400 30px ' + DISPLAY, '#ffffff', 'left', 1.5);
+    if (rec.topOffice) text(rec.topOffice.toUpperCase(), tx, 84, '600 19px ' + COND, '#8098b8', 'left', 1.9);
+
+    // 2. Option D 70% gold letterhead band — emblem centered above Congress/chamber line
+    var goldY = 104, goldH = 92;
+    ops.push({ op: 'profile_gold', y: goldY, h: goldH });
+    ops.push({ op: 'profile_emblem', x: W / 2, y: goldY + 13, h: 38, center: true });
+    var bandLine = [rec.goldBand && rec.goldBand.left, rec.goldBand && rec.goldBand.right].filter(Boolean).join('  ·  ');
+    text(bandLine, W / 2, goldY + 75, '700 24px ' + COND, '#e8c878', 'center', 3.5);
+
+    // 3. Hero (Hex portrait + identity — NO duplicate small PDX mark, NO 50px top spacer)
+    var y = goldY + goldH + 34;
+    var hexW = 196, hexH = 234;
+    ops.push({ op: 'profile_hex', x: M, y: y, w: hexW, h: hexH, initials: initialsOf(rec.name) });
+
+    var ix = M + hexW + 40, iw = W - M - ix;
+    var iy = y;
+    text(rec.office.toUpperCase(), ix, iy + 20, '700 22px ' + COND, '#7596c0', 'left', 4);
+    iy += 28;
+    var nameSize = 92;
+    var nameUp = rec.name.toUpperCase();
+    while (nameSize > 56 && measure(nameUp, '400 ' + nameSize + 'px ' + DISPLAY) + 3.6 * nameUp.length > iw) {
+      nameSize -= 6;
+    }
+    text(nameUp, ix, iy + nameSize * 0.88, '400 ' + nameSize + 'px ' + DISPLAY, '#ffffff', 'left', 3.2);
+    iy += Math.round(nameSize * 0.96) + 10;
+
+    if (rec.seatLine) {
+      var seatLines = wrap(measure, rec.seatLine, '600 31px ' + COND, iw, 2);
+      seatLines.lines.forEach(function (ln, k) {
+        text(ln, ix, iy + 26 + k * 34, '600 31px ' + COND, '#cbd9ec', 'left', 0.9);
+      });
+      iy += seatLines.lines.length * 34 + 14;
+    }
+
+    if (typeof rec.statedCount === 'number' && rec.statedCount > 0) {
+      var posTxt = 'PolitiDex has ' + rec.statedCount + ' stated position' + (rec.statedCount === 1 ? '' : 's') + '  ›';
+      var posW = Math.min(iw, Math.round(measure(posTxt, '600 24px ' + SANS) + 64));
+      ops.push({ op: 'pill', x: ix, y: iy, w: posW, h: 56, fill: 'rgba(124,58,237,0.14)', line: 'rgba(167,139,250,0.45)', lw: 1.5, r: 16 });
+      ops.push({ op: 'dot', x: ix + 24, y: iy + 28, r: 5.5, fill: '#a78bfa' });
+      text(posTxt, ix + 42, iy + 36, '600 24px ' + SANS, '#ddd6fe');
+      iy += 68;
+    }
+    if (typeof rec.billsSponsored === 'number' && (rec.billsSponsored > 0 || (rec.billsCosponsored || 0) > 0)) {
+      var bTxt = 'Bills · ' + rec.billsSponsored + ' sponsored' + (rec.billsCosponsored ? ' + ' + rec.billsCosponsored + ' co-sponsored' : '') + '  ›';
+      var bW = Math.min(iw, Math.round(measure(bTxt, '600 24px ' + SANS) + 64));
+      ops.push({ op: 'pill', x: ix, y: iy, w: bW, h: 56, fill: 'rgba(37,99,235,0.14)', line: 'rgba(96,165,250,0.45)', lw: 1.5, r: 16 });
+      ops.push({ op: 'dot', x: ix + 24, y: iy + 28, r: 5.5, fill: '#60a5fa' });
+      text(bTxt, ix + 42, iy + 36, '600 24px ' + SANS, '#dbeafe');
+      iy += 68;
+    }
+
+    y = Math.max(y + hexH, iy) + 28;
+
+    // 4. "ON THIS PAGE" panel (Word vs Action stage + By topic + Evidence + Voting record)
+    var opStart = y;
+    var opRectIdx = ops.length;
+    ops.push({ op: 'pill', x: M, y: opStart, w: CW, h: 100, fill: 'rgba(10,15,30,0.55)', line: 'rgba(96,165,250,0.26)', lw: 1.5, r: 18 });
+    var oy = opStart + 34;
+    text('◆  ON THIS PAGE', M + 20, oy, '700 19px ' + COND, '#c4b5fd', 'left', 3);
+    oy += 16;
+
+    // Word vs Action stage box
+    var stX = M + 16, stW = CW - 32, stH = 148;
+    ops.push({ op: 'pill', x: stX, y: oy, w: stW, h: stH, fill: '#0b1328', line: 'rgba(159,180,212,0.40)', lw: 1.5, r: 14 });
+    ops.push({ op: 'dot', x: stX + stW - 24, y: oy + 24, r: 6, fill: rec.wva.tone.led });
+    ops.push({ op: 'profile_scales', x: stX + 24, y: oy + 24, w: 150 });
+    var wx = stX + 200, ww = stW - 236;
+    text('Word vs Action', wx, oy + 42, '700 28px ' + COND, '#e6eefb', 'left', 0.8);
+    text(rec.wva.headline, wx, oy + 86, '700 40px ' + COND, rec.wva.tone.val);
+    if (rec.wva.pct !== null) {
+      ops.push({ op: 'profile_xp', x: wx, y: oy + 98, w: ww, h: 12, pct: rec.wva.pct, fill: rec.wva.tone.bar, gap: rec.wva.tone.gap });
+    }
+    if (rec.wva.sub) text(rec.wva.sub, wx, oy + 134, '500 20px ' + SANS, '#9fb4d4');
+    oy += stH + 14;
+
+    // By topic + Evidence tiles
+    if (rec.byTopic || rec.evidence) {
+      var colW = Math.floor((stW - 14) / 2), tileH = 114;
+      if (rec.byTopic) {
+        ops.push({ op: 'pill', x: stX, y: oy, w: colW, h: tileH, fill: '#0b1328', line: 'rgba(143,224,168,0.52)', lw: 1.5, r: 14 });
+        ops.push({ op: 'dot', x: stX + colW - 20, y: oy + 20, r: 5, fill: '#4ade80' });
+        text('By topic', stX + 20, oy + 36, '700 25px ' + COND, '#e6eefb');
+        text(rec.byTopic.val, stX + 20, oy + 68, '700 29px ' + COND, '#8fe0a8');
+        var btSub = wrap(measure, rec.byTopic.sub || '', '500 18px ' + SANS, colW - 40, 1);
+        if (btSub.lines[0]) text(btSub.lines[0], stX + 20, oy + 96, '500 18px ' + SANS, '#9fb4d4');
+      }
+      if (rec.evidence) {
+        var ex = stX + colW + 14;
+        ops.push({ op: 'pill', x: ex, y: oy, w: colW, h: tileH, fill: '#11182c', line: 'rgba(245,200,66,0.52)', lw: 1.5, r: 14 });
+        ops.push({ op: 'dot', x: ex + colW - 20, y: oy + 20, r: 5, fill: '#f5c842' });
+        text('Evidence', ex + 20, oy + 36, '700 25px ' + COND, '#e6eefb');
+        text(rec.evidence.val, ex + 20, oy + 68, '700 29px ' + COND, '#f5c842');
+        text(rec.evidence.sub || 'the sources behind it', ex + 20, oy + 96, '500 18px ' + SANS, '#9fb4d4');
+      }
+      oy += tileH + 14;
+    }
+
+    // Voting record module
+    if (rec.votingRecord) {
+      var vrH = 172;
+      ops.push({ op: 'pill', x: stX, y: oy, w: stW, h: vrH, fill: 'rgba(20,33,58,0.65)', line: 'rgba(159,211,209,0.50)', lw: 1.5, r: 14 });
+      text('VOTING RECORD', stX + 18, oy + 32, '700 22px ' + COND, '#9fdbd0', 'left', 3);
+      var subW = Math.floor((stW - 38) / 2), subY = oy + 44, subH = 114;
+      ops.push({ op: 'pill', x: stX + 12, y: subY, w: subW, h: subH, fill: 'rgba(8,12,26,0.85)', line: 'rgba(159,180,212,0.18)', lw: 1.5, r: 12 });
+      ops.push({ op: 'dot', x: stX + 12 + subW - 20, y: subY + 20, r: 5, fill: '#4ade80' });
+      text('Record', stX + 30, subY + 34, '700 24px ' + COND, '#e6eefb');
+      text(rec.votingRecord.recordVal, stX + 30, subY + 66, '700 29px ' + COND, '#9fdbd0');
+      var vrSub = wrap(measure, rec.votingRecord.recordSub || '', '500 16px ' + SANS, subW - 36, 2);
+      vrSub.lines.forEach(function (ln, k) { text(ln, stX + 30, subY + 88 + k * 18, '500 16px ' + SANS, '#9fb4d4'); });
+
+      var ax = stX + 26 + subW;
+      ops.push({ op: 'pill', x: ax, y: subY, w: subW, h: subH, fill: 'rgba(8,12,26,0.85)', line: 'rgba(159,180,212,0.18)', lw: 1.5, r: 12 });
+      ops.push({ op: 'dot', x: ax + subW - 20, y: subY + 20, r: 5, fill: '#60a5fa' });
+      text('All votes', ax + 18, subY + 34, '700 24px ' + COND, '#e6eefb');
+      text(rec.votingRecord.votesVal, ax + 18, subY + 66, '700 29px ' + COND, '#7fb4ff');
+      text(rec.votingRecord.votesSub || 'every roll-call vote on file', ax + 18, subY + 94, '500 17px ' + SANS, '#9fb4d4');
+      oy += vrH + 14;
+    }
+
+    ops[opRectIdx].h = oy - opStart + 4;
+    y = oy + 30;
+
+    // 5. "THE FORMAL RECORD — WHAT IT LOOKS LIKE"
+    var fm = rec.formal;
+    if (fm && (fm.issues !== null || fm.tops.length || fm.splits.length)) {
+      text('THE FORMAL RECORD — WHAT IT LOOKS LIKE', M, y + 20, '700 22px ' + COND, '#9fb4d4', 'left', 2.8);
+      y += 34;
+      var dBits = [];
+      if (fm.issues !== null) dBits.push(fm.issues + ' issues on the formal record');
+      if (fm.acts !== null) dBits.push(fm.acts + ' votes and formal actions read');
+      if (fm.characterised !== null) dBits.push(fm.characterised + ' deep enough to characterize');
+      if (dBits.length) {
+        var dl = wrap(measure, dBits.join(' · '), '600 23px ' + SANS, CW, 2);
+        dl.lines.forEach(function (ln, k) { text(ln, M, y + 22 + k * 28, '600 23px ' + SANS, '#dbe6f7'); });
+        y += dl.lines.length * 28 + 6;
+      }
+      if (fm.note) {
+        var nl = wrap(measure, fm.note, '500 20px ' + SANS, CW, 2);
+        nl.lines.forEach(function (ln, k) { text(ln, M, y + 20 + k * 25, '500 20px ' + SANS, '#9fb4d4'); });
+        y += nl.lines.length * 25 + 10;
+      }
+
+      function drawPatternGroup(heading, rows) {
+        if (!rows || !rows.length) return;
+        text(heading, M, y + 18, '700 18px ' + COND, '#7596c0', 'left', 2);
+        y += 28;
+        rows.forEach(function (r) {
+          var rh = 86;
+          ops.push({ op: 'profile_grad_row', x: M, y: y, w: CW, h: rh, rgb: r.rgb, bar: r.color });
+          var patTxt = 'RECORD  ' + r.side + (r.detail ? ' · ' + r.detail : '');
+          var patW = Math.min(560, Math.round(measure(patTxt, '700 19px ' + SANS) + 40));
+          var patCol = r.kind === 'sup' ? { bg: 'rgba(20,83,45,0.45)', bd: 'rgba(74,222,128,0.55)', ink: '#86efac' }
+            : r.kind === 'opp' ? { bg: 'rgba(127,29,29,0.45)', bd: 'rgba(248,113,113,0.55)', ink: '#fca5a5' }
+            : { bg: 'rgba(113,63,18,0.45)', bd: 'rgba(245,200,66,0.55)', ink: '#fde68a' };
+          ops.push({ op: 'pill', x: M + CW - patW - 12, y: y + 21, w: patW, h: 44, fill: patCol.bg, line: patCol.bd, lw: 1.5, r: 22 });
+          text(patTxt, M + CW - patW - 12 + patW / 2, y + 49, '700 19px ' + SANS, patCol.ink, 'center');
+
+          var maxLblW = CW - patW - 44;
+          var lblFit = wrap(measure, r.label + ' ›', '600 24px ' + SANS, maxLblW, 1);
+          text(lblFit.lines[0] || r.label, M + 18, y + 34, '600 24px ' + SANS, r.ink);
+
+          var covW = Math.min(maxLblW, Math.round(measure(r.covText, '500 17px ' + SANS) + 28));
+          ops.push({ op: 'pill', x: M + 18, y: y + 48, w: covW, h: 28, fill: 'transparent', line: r.hasStance ? 'rgba(207,224,248,0.45)' : 'rgba(159,180,212,0.35)', lw: 1.5, r: 14 });
+          text(r.covText, M + 32, y + 68, '500 17px ' + SANS, r.hasStance ? '#cfe0f8' : '#9fb4d4');
+          y += rh + 8;
+        });
+      }
+
+      drawPatternGroup('STRONGEST PATTERNS', fm.tops);
+      drawPatternGroup('RAN BOTH WAYS', fm.splits);
+
+      if (fm.tailNote) {
+        var tl = wrap(measure, fm.tailNote, '500 20px ' + SANS, CW, 2);
+        tl.lines.forEach(function (ln, k) { text(ln, M, y + 20 + k * 25, '500 20px ' + SANS, '#9fb4d4'); });
+        y += tl.lines.length * 25 + 6;
+      }
+    }
+
+    // 6. Positive "COVERAGE & TRANSPARENCY" disclosure box (approved v2 copy)
+    y += 22;
+    var discMain = "PolitiDex does not yet have every vote, issue, or public statement captured for this official. We're actively working to complete the record and track down every piece.";
+    var discMeta = rec.sourceNote + (rec.updatedText ? ' · ' + rec.updatedText : '');
+    var discCta = 'See something missing? Help add evidence → politidex.fyi';
+    var dmLines = wrap(measure, discMain, 'italic 500 22px ' + SANS, CW - 48, 3);
+    var mtLines = wrap(measure, discMeta, '500 20px ' + SANS, CW - 48, 3);
+    var discH = 22 + 24 + dmLines.lines.length * 31 + 10 + mtLines.lines.length * 27 + 22 + 34;
+
+    ops.push({ op: 'pill', x: M, y: y, w: CW, h: discH, fill: 'rgba(19,28,52,0.45)', line: 'rgba(159,180,212,0.22)', lw: 1, r: 10 });
+    ops.push({ op: 'rect', x: M, y: y, w: 4, h: discH, fill: 'rgba(245,200,66,0.55)' });
+    var dy = y + 32;
+    text('COVERAGE & TRANSPARENCY', M + 24, dy, '700 18px ' + COND, '#d9b65c', 'left', 2.6);
+    dy += 30;
+    dmLines.lines.forEach(function (ln) { text(ln, M + 24, dy, 'italic 500 22px ' + SANS, '#b9cae3'); dy += 31; });
+    dy += 6;
+    mtLines.lines.forEach(function (ln) { text(ln, M + 24, dy, '500 20px ' + SANS, '#9fb4d4'); dy += 27; });
+    dy += 4;
+    ops.push({ op: 'line', x1: M + 24, y1: dy, x2: M + CW - 24, y2: dy, color: 'rgba(159,180,212,0.14)', lw: 1 });
+    text(discCta, M + 24, dy + 28, '600 20px ' + SANS, '#b9cae3');
+    y += discH + 22;
+
+    // 7. Footer: politidex.fyi/p/<slug> + PDX POLITIDEX · BOUND BY TRUTH
+    ops.push({ op: 'line', x1: M, y1: y, x2: M + CW, y2: y, color: 'rgba(217,182,92,0.35)', lw: 1 });
+    var fy = y + 48;
+    text(rec.footUrl, M, fy, '600 28px ' + COND, '#e7ecf6', 'left', 1);
+    var brandTxt = 'POLITIDEX · BOUND BY TRUTH';
+    var brandW = measure(brandTxt, '700 24px ' + COND) + 3 * brandTxt.length;
+    text(brandTxt, M + CW, fy, '700 24px ' + COND, '#e8c878', 'right', 3);
+    ops.push({ op: 'profile_emblem', x: Math.round(M + CW - brandW - 56), y: y + 19, h: 38, center: false });
+
+    var finalH = Math.min(PROFILE_MAX_H, y + 76);
+    ops[0].h = finalH;
+    return { H: finalH, ops: ops, texts: texts, overflow: y + 76 > PROFILE_MAX_H };
+  }
+
+  function shareProfile(pid, btn) {
+    var rec = profileRecord(pid);
+    return share(rec, btn || null);
+  }
+
   window.PDXShareRecordImage = {
     W: W, H: H, MAX_H: MAX_H, LENS_MAX_H: LENS_MAX_H, BILL_MAX_H: BILL_MAX_H,
     qrEncode: qrEncode,
@@ -3696,7 +4348,11 @@
     fromStateVote: fromStateVote,
     fromStance: fromStance,
     fromBill: fromBill,
+    PROFILE_MAX_H: PROFILE_MAX_H,
     fromTopic: fromTopic,
+    fromProfile: fromProfile,
+    profileRecord: profileRecord,
+    shareProfile: shareProfile,
     plan: plan,
     render: render,
     toBlob: toBlob,

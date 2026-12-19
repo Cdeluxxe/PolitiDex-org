@@ -1,0 +1,1359 @@
+{
+  "jurisdiction": "RI",
+  "legislature": "Rhode Island General Assembly (Bicameral: 75 House seats [74 sitting, 1 vacant HD 31] + 38 Senate seats = 112 sitting / 113 total; 2025-2026 Sessions)",
+  "source": "https://votes.rilegislature.gov/",
+  "auditedAt": "2026-12-18",
+  "tier2Criteria": {
+    "sampleSize": 83,
+    "countingRolls": 66,
+    "houseCountingRolls": 32,
+    "senateCountingRolls": 34,
+    "finalPassageOnly": true,
+    "tallyExactMatches": "83/83",
+    "rosterMatchRatePct": 98.67,
+    "rosterThresholdPct": 90,
+    "passed": true
+  },
+  "summary": {
+    "totalVoterRows": 4671,
+    "matchedVoterRows": 4609,
+    "departedVoterRows": 62,
+    "unrecognizedRows": 0,
+    "midSessionTransitions": {
+      "SD 4": "Senate President Dominick J. Ruggerio (D) died Apr 21, 2025; Valarie J. Lawson (SD 14) elected Senate President (Madam President); Stefano V. Famiglietti (D) won the Aug 5, 2025 SD 4 special election and was seated before the 2026 session. Ruggerio votes isolated in roll.departed.",
+      "HD 31": "Rep. Julie A. Casimiro (D) resigned Aug 31, 2026 after relocating to South Carolina; HD 31 remains vacant for the remainder of the 2025-2026 term (74 sitting House seats + 1 vacant). Casimiro votes isolated in roll.departed.",
+      "House Speaker": "Rep. Christopher R. Blazejewski (HD 2) was elected Speaker of the House in May 2026 succeeding Rep. Joseph Shekarchi (HD 23, still sitting); Mr. Speaker slots are deterministically resolved by checking the exact omitted House member on each roll call (Shekarchi before May 2026; Blazejewski from May 2026 onward)."
+    },
+    "nov2026ElectionNote": "14 new lawmakers were elected on Nov 3, 2026 and take office at the start of the 2027-2028 General Assembly in January 2027; all 112 sitting members as of Dec 18, 2026 remain the active 2025-2026 roster."
+  },
+  "sample": [
+    {
+      "bill": "2025-H 5029",
+      "chamber": "House",
+      "date": "2025-06-12",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/21890",
+      "tally": [
+        56,
+        10,
+        9
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5029",
+      "chamber": "Senate",
+      "date": "2025-06-18",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17088",
+      "tally": [
+        33,
+        4,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5076",
+      "chamber": "House",
+      "date": "2025-06-17",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22030",
+      "tally": [
+        66,
+        9,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5076",
+      "chamber": "Senate",
+      "date": "2025-06-20",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17108",
+      "tally": [
+        32,
+        4,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5130",
+      "chamber": "House",
+      "date": "2025-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/21878",
+      "tally": [
+        47,
+        23,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5130",
+      "chamber": "Senate",
+      "date": "2025-06-20",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17252",
+      "tally": [
+        34,
+        1,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5565",
+      "chamber": "House",
+      "date": "2025-05-29",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/21742",
+      "tally": [
+        40,
+        24,
+        11
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5565",
+      "chamber": "Senate",
+      "date": "2025-06-21",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17274",
+      "tally": [
+        23,
+        10,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5575",
+      "chamber": "House",
+      "date": "2025-05-20",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/21696",
+      "tally": [
+        73,
+        0,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5575",
+      "chamber": "Senate",
+      "date": "2025-06-18",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17084",
+      "tally": [
+        23,
+        14,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5580",
+      "chamber": "House",
+      "date": "2025-06-16",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/21940",
+      "tally": [
+        72,
+        0,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5580",
+      "chamber": "Senate",
+      "date": "2025-06-20",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17216",
+      "tally": [
+        29,
+        5,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5687",
+      "chamber": "House",
+      "date": "2025-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/21883",
+      "tally": [
+        52,
+        18,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5687",
+      "chamber": "Senate",
+      "date": "2025-06-18",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17087",
+      "tally": [
+        28,
+        9,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5726",
+      "chamber": "House",
+      "date": "2025-06-16",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/21926",
+      "tally": [
+        62,
+        11,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5726",
+      "chamber": "Senate",
+      "date": "2025-06-20",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17187",
+      "tally": [
+        31,
+        5,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5797",
+      "chamber": "House",
+      "date": "2025-04-01",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/21579",
+      "tally": [
+        60,
+        9,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5797",
+      "chamber": "Senate",
+      "date": "2025-06-21",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17281",
+      "tally": [
+        23,
+        12,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5800",
+      "chamber": "House",
+      "date": "2025-06-21",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22333",
+      "tally": [
+        50,
+        9,
+        16
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5800",
+      "chamber": "Senate",
+      "date": "2025-06-21",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17258",
+      "tally": [
+        25,
+        10,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5801",
+      "chamber": "House",
+      "date": "2025-05-06",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/21663",
+      "tally": [
+        58,
+        14,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5801",
+      "chamber": "Senate",
+      "date": "2025-06-21",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17282",
+      "tally": [
+        21,
+        14,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5956",
+      "chamber": "House",
+      "date": "2025-06-18",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22157",
+      "tally": [
+        66,
+        7,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 5956",
+      "chamber": "Senate",
+      "date": "2025-06-20",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17150",
+      "tally": [
+        31,
+        5,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 6066",
+      "chamber": "House",
+      "date": "2025-06-18",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22092",
+      "tally": [
+        63,
+        9,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 6066",
+      "chamber": "Senate",
+      "date": "2025-06-21",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17288",
+      "tally": [
+        34,
+        0,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 6118",
+      "chamber": "House",
+      "date": "2025-06-18",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22074",
+      "tally": [
+        70,
+        0,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 6118",
+      "chamber": "Senate",
+      "date": "2025-06-21",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17290",
+      "tally": [
+        27,
+        6,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 6126",
+      "chamber": "House",
+      "date": "2025-06-20",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22211",
+      "tally": [
+        52,
+        19,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 6126",
+      "chamber": "Senate",
+      "date": "2025-06-20",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17218",
+      "tally": [
+        25,
+        10,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 6162",
+      "chamber": "House",
+      "date": "2025-05-27",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/21720",
+      "tally": [
+        56,
+        17,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 6162",
+      "chamber": "Senate",
+      "date": "2025-06-20",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17152",
+      "tally": [
+        28,
+        7,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 6173",
+      "chamber": "House",
+      "date": "2025-06-18",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22078",
+      "tally": [
+        62,
+        10,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-H 6173",
+      "chamber": "Senate",
+      "date": "2025-06-21",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17292",
+      "tally": [
+        34,
+        0,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-S 359",
+      "chamber": "House",
+      "date": "2025-06-20",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22299",
+      "tally": [
+        44,
+        28,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-S 359",
+      "chamber": "Senate",
+      "date": "2025-06-20",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17103",
+      "tally": [
+        25,
+        11,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-S 462",
+      "chamber": "House",
+      "date": "2025-05-29",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/21744",
+      "tally": [
+        51,
+        16,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-S 462",
+      "chamber": "Senate",
+      "date": "2025-05-13",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/16763",
+      "tally": [
+        27,
+        7,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-S 520",
+      "chamber": "House",
+      "date": "2025-06-18",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22134",
+      "tally": [
+        59,
+        13,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-S 520",
+      "chamber": "Senate",
+      "date": "2025-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/16966",
+      "tally": [
+        30,
+        4,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-S 828",
+      "chamber": "House",
+      "date": "2025-06-20",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22221",
+      "tally": [
+        67,
+        3,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2025-S 828",
+      "chamber": "Senate",
+      "date": "2025-05-15",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/16774",
+      "tally": [
+        29,
+        8,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 37,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7127",
+      "chamber": "House",
+      "date": "2026-06-05",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22723",
+      "tally": [
+        65,
+        10,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7127",
+      "chamber": "Senate",
+      "date": "2026-06-09",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17782",
+      "tally": [
+        32,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7163",
+      "chamber": "House",
+      "date": "2026-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22938",
+      "tally": [
+        57,
+        13,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7163",
+      "chamber": "Senate",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/18000",
+      "tally": [
+        34,
+        4,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7183",
+      "chamber": "House",
+      "date": "2026-12-01",
+      "stage": "Passage Notwithstanding the Veto of the Governor",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/23092",
+      "tally": [
+        50,
+        9,
+        16
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7183",
+      "chamber": "Senate",
+      "date": "2026-12-01",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/18045",
+      "tally": [
+        27,
+        5,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7202",
+      "chamber": "House",
+      "date": "2026-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22916",
+      "tally": [
+        63,
+        9,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7202",
+      "chamber": "Senate",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/18003",
+      "tally": [
+        31,
+        7,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7290",
+      "chamber": "House",
+      "date": "2026-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22920",
+      "tally": [
+        60,
+        11,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7290",
+      "chamber": "Senate",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17982",
+      "tally": [
+        32,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7361",
+      "chamber": "House",
+      "date": "2026-06-08",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22792",
+      "tally": [
+        61,
+        9,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7361",
+      "chamber": "Senate",
+      "date": "2026-06-10",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17878",
+      "tally": [
+        35,
+        3,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7415",
+      "chamber": "House",
+      "date": "2026-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22936",
+      "tally": [
+        60,
+        12,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7415",
+      "chamber": "Senate",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17998",
+      "tally": [
+        31,
+        6,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7434",
+      "chamber": "House",
+      "date": "2026-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22919",
+      "tally": [
+        58,
+        13,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7434",
+      "chamber": "Senate",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/18005",
+      "tally": [
+        31,
+        7,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7538",
+      "chamber": "House",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/23072",
+      "tally": [
+        54,
+        14,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7538",
+      "chamber": "Senate",
+      "date": "2026-06-11",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17953",
+      "tally": [
+        38,
+        0,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7625",
+      "chamber": "House",
+      "date": "2026-06-09",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22857",
+      "tally": [
+        57,
+        14,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7625",
+      "chamber": "Senate",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17961",
+      "tally": [
+        34,
+        4,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7753",
+      "chamber": "House",
+      "date": "2026-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22949",
+      "tally": [
+        69,
+        1,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7753",
+      "chamber": "Senate",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17984",
+      "tally": [
+        33,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7865",
+      "chamber": "House",
+      "date": "2026-05-05",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22540",
+      "tally": [
+        62,
+        11,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 7865",
+      "chamber": "Senate",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17999",
+      "tally": [
+        36,
+        1,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 8294",
+      "chamber": "House",
+      "date": "2026-06-08",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22804",
+      "tally": [
+        59,
+        8,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 8294",
+      "chamber": "Senate",
+      "date": "2026-06-10",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17877",
+      "tally": [
+        33,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 8400",
+      "chamber": "House",
+      "date": "2026-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22973",
+      "tally": [
+        60,
+        10,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 8400",
+      "chamber": "Senate",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17993",
+      "tally": [
+        29,
+        9,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 8463",
+      "chamber": "House",
+      "date": "2026-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22954",
+      "tally": [
+        64,
+        5,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 8463",
+      "chamber": "Senate",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/18022",
+      "tally": [
+        25,
+        13,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 8544",
+      "chamber": "House",
+      "date": "2026-06-04",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22666",
+      "tally": [
+        63,
+        1,
+        11
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-H 8544",
+      "chamber": "Senate",
+      "date": "2026-06-09",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17835",
+      "tally": [
+        29,
+        8,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-S 2160",
+      "chamber": "Senate",
+      "date": "2026-03-31",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17401",
+      "tally": [
+        32,
+        4,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-S 2480",
+      "chamber": "House",
+      "date": "2026-06-11",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22994",
+      "tally": [
+        67,
+        0,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-S 2480",
+      "chamber": "Senate",
+      "date": "2026-06-10",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17913",
+      "tally": [
+        33,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-S 2504",
+      "chamber": "House",
+      "date": "2026-06-08",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22849",
+      "tally": [
+        55,
+        9,
+        11
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-S 2504",
+      "chamber": "Senate",
+      "date": "2026-06-10",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17870",
+      "tally": [
+        34,
+        4,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-S 2921",
+      "chamber": "House",
+      "date": "2026-06-08",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22836",
+      "tally": [
+        56,
+        9,
+        10
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-S 2921",
+      "chamber": "Senate",
+      "date": "2026-05-28",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17615",
+      "tally": [
+        36,
+        0,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-S 3036",
+      "chamber": "House",
+      "date": "2026-06-09",
+      "stage": "Passage in Concurrence",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/House/Report/22890",
+      "tally": [
+        56,
+        14,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 74,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "2026-S 3036",
+      "chamber": "Senate",
+      "date": "2026-03-31",
+      "stage": "Final Passage",
+      "sourceUrl": "https://votes.rilegislature.gov/Votes/Senate/Report/17405",
+      "tally": [
+        34,
+        2,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 38,
+      "departed": 0,
+      "unrecognized": 0
+    }
+  ]
+}
