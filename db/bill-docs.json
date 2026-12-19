@@ -15117,6 +15117,54 @@
     "a": "2025-02-18"
    }
   },
+  "119|H.R. 1432": {
+   "s": "119",
+   "n": "H.R. 1432",
+   "c": "house",
+   "t": "LIABLE Act",
+   "m": [
+    {
+     "i": "Drug & Vaccine Liability",
+     "k": "pharma_liability",
+     "l": "Would bar any federal law, including the PREP Act, from shielding COVID-19 vaccine makers from lawsuits.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr1432ih/html/BILLS-119hr1432ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-18"
+   },
+   "sp": {
+    "s": [
+     "chip_roy"
+    ],
+    "c": [
+     "massie",
+     "josh_brecheen",
+     "michael_cloud",
+     "clay_higgins",
+     "eli_crane",
+     "paul_gosar",
+     "scott_perry",
+     "warren_davidson",
+     "ralph_norman",
+     "andy_harris",
+     "russ_fulcher"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-18",
+     "a": "Introduced in the House",
+     "x": "Referred to the House Committee on the Judiciary."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1432"
+  },
   "119|H.R. 1438": {
    "s": "119",
    "n": "H.R. 1438",
@@ -20969,6 +21017,46 @@
     "a": "2025-07-10"
    }
   },
+  "119|H.R. 4388": {
+   "s": "119",
+   "n": "H.R. 4388",
+   "c": "house",
+   "t": "PREP Repeal Act",
+   "m": [
+    {
+     "i": "Drug & Vaccine Liability",
+     "k": "pharma_liability",
+     "l": "Would repeal the PREP Act liability shield for pandemic products.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr4388ih/html/BILLS-119hr4388ih.htm#:~:text=SEC.%203.",
+     "r": "Sec. 3"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-07-15"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "paul_gosar",
+     "warren_davidson",
+     "glenn_grothman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-15",
+     "a": "Introduced in the House",
+     "x": "Referred to the House Committee on Energy and Commerce."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4388"
+  },
   "119|H.R. 4405": {
    "s": "119",
    "n": "H.R. 4405",
@@ -21436,6 +21524,73 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4611"
+  },
+  "119|H.R. 4668": {
+   "s": "119",
+   "n": "H.R. 4668",
+   "c": "house",
+   "t": "End the Vaccine Carveout Act",
+   "m": [
+    {
+     "i": "Drug & Vaccine Liability",
+     "k": "pharma_liability",
+     "l": "Would let people sue vaccine makers in court and end PREP Act immunity for COVID-19 vaccines.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr4668ih/html/BILLS-119hr4668ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-07-23"
+   },
+   "sp": {
+    "s": [
+     "paul_gosar"
+    ],
+    "c": [
+     "andy_biggs",
+     "boebert",
+     "josh_brecheen",
+     "tim_burchett",
+     "eric_burlison",
+     "mike_collins",
+     "eli_crane",
+     "warren_davidson",
+     "donalds",
+     "mtg",
+     "harriet_hageman",
+     "andy_harris",
+     "clay_higgins",
+     "ronny_jackson",
+     "luna",
+     "nancy_mace",
+     "massie",
+     "mary_miller",
+     "cory_mills",
+     "barry_moore",
+     "troy_nehls",
+     "ralph_norman",
+     "andrew_ogles",
+     "chip_roy",
+     "keith_self",
+     "victoria_spartz",
+     "w_steube",
+     "randy_weber",
+     "william_timmons",
+     "clay_fuller"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-23",
+     "a": "Introduced in the House",
+     "x": "Referred to the House Committee on Energy and Commerce."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4668"
   },
   "119|H.R. 4690": {
    "s": "119",
@@ -28687,6 +28842,41 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8823"
   },
+  "119|H.R. 8840": {
+   "s": "119",
+   "n": "H.R. 8840",
+   "c": "house",
+   "t": "Fair Care Act of 2026",
+   "m": [
+    {
+     "i": "Drug & Vaccine Liability",
+     "k": "pharma_liability",
+     "l": "Would cap damages in health care lawsuits and shield prescribers of FDA-approved products from suits.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8840ih/html/BILLS-119hr8840ih.htm#:~:text=SEC.%20386.",
+     "r": "Sec. 386"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-05-14"
+   },
+   "sp": {
+    "s": [
+     "bruce_westerman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-14",
+     "a": "Introduced in the House",
+     "x": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, Education and Workforce, the Judiciary, Oversight and Government Reform, Rules, the Budget, Armed Services, and House Administration."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8840"
+  },
   "119|H.R. 8884": {
    "s": "119",
    "n": "H.R. 8884",
@@ -29968,6 +30158,45 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9657"
+  },
+  "119|H.R. 9672": {
+   "s": "119",
+   "n": "H.R. 9672",
+   "c": "house",
+   "t": "Vaccine Injury Compensation Modernization Act of 2026",
+   "m": [
+    {
+     "i": "Drug & Vaccine Liability",
+     "k": "pharma_liability",
+     "l": "Would raise vaccine injury payout caps while keeping PREP Act lawsuit protections in place.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9672ih/html/BILLS-119hr9672ih.htm#:~:text=SEC.%203.",
+     "r": "Sec. 3(d)"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-14"
+   },
+   "sp": {
+    "s": [
+     "lloyd_doggett"
+    ],
+    "c": [
+     "lloyd_smucker",
+     "marlin_stutzman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-14",
+     "a": "Introduced in the House",
+     "x": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9672"
   },
   "119|H.R. 9694": {
    "s": "119",
@@ -39019,6 +39248,44 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3852"
+  },
+  "119|S. 3853": {
+   "s": "119",
+   "n": "S. 3853",
+   "c": "senate",
+   "t": "End the Vaccine Carveout Act",
+   "m": [
+    {
+     "i": "Drug & Vaccine Liability",
+     "k": "pharma_liability",
+     "l": "Would let people sue vaccine makers in court and end PREP Act immunity for COVID-19 vaccines.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s3853is/html/BILLS-119s3853is.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-02-11"
+   },
+   "sp": {
+    "s": [
+     "rand_paul"
+    ],
+    "c": [
+     "lee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-11",
+     "a": "Introduced in the Senate",
+     "x": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3853"
   },
   "119|S. 3897": {
    "s": "119",

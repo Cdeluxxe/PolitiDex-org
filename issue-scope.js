@@ -434,6 +434,12 @@
       out: 'Premium tax credits (ACA Premium Tax Credits), the size and benefits of Medicare (Protect Medicare), drug prices, price posting (Health Care Price Transparency) and general rules for artificial intelligence.',
       pole: 'Advanced = the vote added, kept or tightened rules on how plans use prior authorization. Against = it repealed, loosened or blocked them.',
     },
+    // Drug & Vaccine Liability key (Dec 18, 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    pharma_liability: {
+      inn: 'Federal liability shields, lawsuit immunity, damages caps and state tort preemption covering pharmaceutical, vaccine and medical-product manufacturers, distributors or prescribers, including the PREP Act, the 1986 Vaccine Injury Compensation Program civil-lawsuit bar, COVID-19 vaccine immunity and FDA-approved product liability shields.',
+      out: 'Vaccine mandates and workplace or school medical requirements (Medical Freedom), prescription drug pricing and PBM rules (Lower Prescription Drug Prices), general corporate governance (Corporate Accountability) and routine FDA approval standards (Food & Drug Safety).',
+      pole: 'Advanced = the vote ended, repealed or narrowed pharmaceutical, vaccine or medical-product liability shields to restore patients\' right to sue in court. Against = it preserved, expanded or added those liability shields, damages caps or tort preemption.',
+    },
   };
 
   // The three data-center keys and the three tariff keys were argued out as
@@ -675,6 +681,7 @@
     air_quality: "Whether to limit air pollution, such as soot, smog and engine emissions, so the air is clean and safe to breathe.",
     congress_accountability: "Whether Congress, its members and its staff should face background checks, disclosure and other rules that hold them to account.",
     prior_auth_reform: "Whether to set rules on how health plans use prior authorization, such as decision deadlines, public reporting and limits on automated denials.",
+    pharma_liability: "Whether to end or narrow federal lawsuit shields for pharmaceutical, vaccine and medical-product manufacturers so injured patients can sue in court.",
     bail_reform: "Whether to end or limit cash bail so release depends on risk, not money.",
     civil_asset_forfeiture: "Whether to end or restrict police taking property without a criminal conviction.",
     private_prisons: "Whether to end federal contracts with private prisons and detention centers.",

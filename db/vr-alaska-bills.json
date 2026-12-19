@@ -1,0 +1,766 @@
+{
+  "_meta": {
+    "state": "AK",
+    "stateName": "Alaska",
+    "legislature": "34th Alaska State Legislature (2025–2026)",
+    "source": "Alaska State Legislature official BASIS bill records & House/Senate Journals (akleg.gov)",
+    "rules": "No weights, no primary/secondary labels. Each issue row is one policy idea and counts 1 on its topic.",
+    "reviewedAt": "2026-12-18"
+  },
+  "bills": [
+    {
+      "bill": "HB 13",
+      "year": 2026,
+      "session": "34th",
+      "title": "Municipal property tax exemptions for first-time homebuyers, low-income rentals, and volunteer responders",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2013",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes optional municipal property tax exemptions and refunds for homeowners, volunteer emergency responders, and qualifying rental housing."
+        },
+        {
+          "issueKey": "housing_first_time",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes optional municipal property tax exemptions specifically for real property owned by first-time homebuyers."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes optional municipal property tax exemptions for long-term rental units, mobile home parks, and housing rented to low-income families."
+        }
+      ]
+    },
+    {
+      "bill": "HB 16",
+      "year": 2026,
+      "session": "34th",
+      "title": "Campaign finance contribution limits, APOC reporting, and foreign-influenced election spending ban",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2016",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restores statutory campaign contribution limits for state and local office, adds decade inflation adjustments, and expands APOC reporting."
+        },
+        {
+          "issueKey": "foreign_election_interference",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts state election expenditures and contributions by foreign-influenced corporations and foreign nationals."
+        }
+      ]
+    },
+    {
+      "bill": "HB 25",
+      "year": 2026,
+      "session": "34th",
+      "title": "Disposable food service ware and customer-provided container rules",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2025",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes state regulatory standards for disposable food service ware and customer-provided reusable containers at food establishments."
+        }
+      ]
+    },
+    {
+      "bill": "HB 26",
+      "year": 2026,
+      "session": "34th",
+      "title": "Statewide public and community transit plan",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2026",
+      "issues": [
+        {
+          "issueKey": "transit",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Department of Transportation and Public Facilities to establish a statewide public and community transit plan."
+        },
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state transportation infrastructure planning for public and community transit systems across Alaska."
+        }
+      ]
+    },
+    {
+      "bill": "HB 27",
+      "year": 2026,
+      "session": "34th",
+      "title": "Cardiopulmonary resuscitation (CPR) education in public schools",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2027",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires cardiopulmonary resuscitation (CPR) instruction as part of Alaska public school curricula."
+        }
+      ]
+    },
+    {
+      "bill": "HB 28",
+      "year": 2026,
+      "session": "34th",
+      "title": "Public school energy cost reimbursement, teachers' student loan repayment pilot, and local school funding",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2028",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reimburses school district energy costs, updates local contribution and correspondence rules, and supports public school staffing."
+        },
+        {
+          "issueKey": "student_debt_college_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a state teachers' student loan repayment pilot program to recruit and retain Alaska educators."
+        }
+      ]
+    },
+    {
+      "bill": "HB 33",
+      "year": 2026,
+      "session": "34th",
+      "title": "Conflict-of-interest rules for Boards of Fisheries and Game",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2033",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory conflict-of-interest and participation rules for members of the Alaska Boards of Fisheries and Game."
+        }
+      ]
+    },
+    {
+      "bill": "HB 35",
+      "year": 2025,
+      "session": "34th",
+      "title": "Prisoner identification cards and electronic device rules",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2035",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets statutory rules for prisoner identification cards and electronic device access to support reentry and correctional administration."
+        }
+      ]
+    },
+    {
+      "bill": "HB 48",
+      "year": 2026,
+      "session": "34th",
+      "title": "Civil Legal Services Fund appropriations",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2048",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes appropriations to the Civil Legal Services Fund to expand civil legal representation for low-income Alaskans."
+        }
+      ]
+    },
+    {
+      "bill": "HB 52",
+      "year": 2026,
+      "session": "34th",
+      "title": "Rights of minors in psychiatric hospitals and limits on seclusion and restraint",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2052",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens patient rights and restricts the use of seclusion and restraint for minors in psychiatric hospitals."
+        }
+      ]
+    },
+    {
+      "bill": "HB 57",
+      "year": 2025,
+      "session": "34th",
+      "title": "Education package: Base Student Allocation increase, class sizes, charter schools, and classroom phone ban",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2057",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises the Base Student Allocation, sets maximum class sizes, funds student transportation and vocational education, and restricts wireless devices in public schools."
+        },
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates and expands charter school authorization and funding provisions within Alaska's education framework."
+        }
+      ]
+    },
+    {
+      "bill": "HB 69",
+      "year": 2025,
+      "session": "34th",
+      "title": "Base Student Allocation (BSA) public school funding increase",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2069",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases the per-student Base Student Allocation funding formula for Alaska public school districts."
+        }
+      ]
+    },
+    {
+      "bill": "HB 70",
+      "year": 2025,
+      "session": "34th",
+      "title": "Emergency medical services for operational law-enforcement and rescue canines",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2070",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes emergency medical technicians to provide emergency care to operational law-enforcement and search-and-rescue canines."
+        }
+      ]
+    },
+    {
+      "bill": "HB 78",
+      "year": 2026,
+      "session": "34th",
+      "title": "Defined-benefit retirement option for public employees (PERS) and teachers (TRS)",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2078",
+      "issues": [
+        {
+          "issueKey": "retirement_savings",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restores a defined-benefit pension option for eligible Alaska public employees and teachers under PERS and TRS."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands retirement pension benefits for state, municipal, and public school workers across Alaska."
+        }
+      ]
+    },
+    {
+      "bill": "HB 93",
+      "year": 2026,
+      "session": "34th",
+      "title": "Residency requirements for hunting, trapping, and sport fishing privileges",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2093",
+      "issues": [
+        {
+          "issueKey": "lands_local",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens Alaska residency requirements for hunting, trapping, and sport fishing privileges to prioritize resident access to wildlife resources."
+        }
+      ]
+    },
+    {
+      "bill": "HB 96",
+      "year": 2026,
+      "session": "34th",
+      "title": "Home Care Employment Standards Advisory Board and personal care service payment standards",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%2096",
+      "issues": [
+        {
+          "issueKey": "long_term_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Home Care Employment Standards Advisory Board and addresses payment standards for personal care services."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a formal employment standards advisory board for Alaska home care workers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 110",
+      "year": 2026,
+      "session": "34th",
+      "title": "Rural Health Transformation Program and interstate health care licensure compacts",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20110",
+      "issues": [
+        {
+          "issueKey": "health_rural",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Rural Health Transformation Program and Advisory Council to expand rural Alaska health care capacity."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts interstate licensure compacts for physicians, PAs, psychologists, social workers, and EMS personnel and expands respiratory care telehealth."
+        }
+      ]
+    },
+    {
+      "bill": "HB 133",
+      "year": 2026,
+      "session": "34th",
+      "title": "State contract and grant payment deadlines and late-payment public reporting",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20133",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires state agencies to report late contract and grant payments to the legislature and publish financial transaction records online."
+        },
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes binding state payment deadlines for grants and contracts with municipalities, nonprofits, and Alaska Native organizations."
+        }
+      ]
+    },
+    {
+      "bill": "HB 174",
+      "year": 2025,
+      "session": "34th",
+      "title": "REAA and small municipal school district fund, Mt. Edgecumbe High School, and teacher housing",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20174",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands capital and operational support for rural REAA and small municipal school districts and Mt. Edgecumbe High School."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs dedicated state support toward teacher housing in rural Alaska school districts."
+        }
+      ]
+    },
+    {
+      "bill": "HB 176",
+      "year": 2026,
+      "session": "34th",
+      "title": "University of Alaska fee increase notice and student billing transparency",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20176",
+      "issues": [
+        {
+          "issueKey": "edu_college_cost",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires advance public notice of new University of Alaska fees and fee increases along with clearer student billing statements."
+        }
+      ]
+    },
+    {
+      "bill": "HB 184",
+      "year": 2026,
+      "session": "34th",
+      "title": "AIDEA financing for workforce housing development and municipal property tax exemption",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20184",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes Alaska Industrial Development and Export Authority financing for workforce housing development projects."
+        },
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates a municipal property tax exemption for qualifying AIDEA workforce housing assets."
+        }
+      ]
+    },
+    {
+      "bill": "HB 195",
+      "year": 2026,
+      "session": "34th",
+      "title": "Physician associate title modernization and collaborative practice with pharmacists",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20195",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modernizes physician associate licensure and collaborative practice authority with pharmacists to expand clinical care access."
+        }
+      ]
+    },
+    {
+      "bill": "HB 280",
+      "year": 2026,
+      "session": "34th",
+      "title": "Multistate Tax Compact corporate income apportionment for broadcasters, financial institutions, and telecom",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20280",
+      "issues": [
+        {
+          "issueKey": "corporate_tax_rate",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises Multistate Tax Compact apportionment rules to capture state corporate income tax from out-of-state broadcasters, financial institutions, and telecom providers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 302",
+      "year": 2026,
+      "session": "34th",
+      "title": "Travel and general insurance regulation and unemployment benefits",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20302",
+      "issues": [
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory licensing, rebate, and anti-deceptive advertising standards for travel and general insurance under the Division of Insurance."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates Alaska unemployment insurance benefit provisions for eligible workers."
+        }
+      ]
+    },
+    {
+      "bill": "SB 9",
+      "year": 2026,
+      "session": "34th",
+      "title": "Safe surrender of infants and infant safety devices",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20%20%209",
+      "issues": [
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands safe-haven infant surrender protections and authorizes regulated infant safety devices."
+        }
+      ]
+    },
+    {
+      "bill": "SB 21",
+      "year": 2026,
+      "session": "34th",
+      "title": "Alaska Work and Save retirement program and PFD investment accounts",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20%2021",
+      "issues": [
+        {
+          "issueKey": "retirement_savings",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the state-facilitated Alaska Work and Save retirement program and allows Permanent Fund Dividend deposits into investment accounts."
+        }
+      ]
+    },
+    {
+      "bill": "SB 24",
+      "year": 2026,
+      "session": "34th",
+      "title": "Raise tobacco and nicotine purchase age to 21 and tax electronic smoking products",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20%2024",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises the minimum age to purchase tobacco, nicotine, and e-cigarettes to 21 and taxes electronic smoking and vapor products."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Enacts a new state excise tax on electronic smoking products and vapor products."
+        }
+      ]
+    },
+    {
+      "bill": "SB 39",
+      "year": 2025,
+      "session": "34th",
+      "title": "Regulation of small loans under $25,000 and deferred deposit (payday) loans",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20%2039",
+      "issues": [
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens licensing, interest-rate computation, and consumer protections on small loans under $25,000 and payday (deferred deposit) loans."
+        }
+      ]
+    },
+    {
+      "bill": "SB 41",
+      "year": 2026,
+      "session": "34th",
+      "title": "Mental health education in public schools",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20%2041",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statewide mental health education standards and instruction for Alaska students."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Integrates mental health education into Alaska public school curricula."
+        }
+      ]
+    },
+    {
+      "bill": "SB 47",
+      "year": 2025,
+      "session": "34th",
+      "title": "Chugach State Park easements and land management",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20%2047",
+      "issues": [
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes formal easement and access management protections for Chugach State Park."
+        }
+      ]
+    },
+    {
+      "bill": "SB 50",
+      "year": 2025,
+      "session": "34th",
+      "title": "Borough comprehensive land-use plans and housing elements",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20%2050",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates comprehensive land-use planning requirements for first- and second-class boroughs to address housing supply and development."
+        }
+      ]
+    },
+    {
+      "bill": "SB 64",
+      "year": 2026,
+      "session": "34th",
+      "title": "Elections administration, PFD voter registration, and election interference penalties",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20%2064",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates voter registration through Permanent Fund Dividend applications and modernizes state voting administration."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes criminal offenses for unlawful interference with voting, election interference, and election official misconduct."
+        }
+      ]
+    },
+    {
+      "bill": "SB 95",
+      "year": 2025,
+      "session": "34th",
+      "title": "Child care assistance program and child care grant program expansion",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20%2095",
+      "issues": [
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands eligibility and state funding under Alaska's child care assistance program and child care grant program."
+        }
+      ]
+    },
+    {
+      "bill": "SB 96",
+      "year": 2025,
+      "session": "34th",
+      "title": "Employer business tax credits for child care payments and facilities",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20%2096",
+      "issues": [
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state business tax credits for employer payments and contributions toward child care and child care facilities."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Broadens income, insurance, oil and gas, mining, property, and fisheries tax credits for qualifying child care investments."
+        }
+      ]
+    },
+    {
+      "bill": "SB 113",
+      "year": 2025,
+      "session": "34th",
+      "title": "Corporate income tax apportionment on highly digitized businesses",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20113",
+      "issues": [
+        {
+          "issueKey": "corporate_tax_rate",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises Multistate Tax Compact apportionment so highly digitized out-of-state businesses pay Alaska corporate income tax."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Expands state corporate income tax liability to highly digitized businesses operating in Alaska."
+        }
+      ]
+    },
+    {
+      "bill": "SB 130",
+      "year": 2026,
+      "session": "34th",
+      "title": "Fisheries product development tax credit extension",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20130",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends the fisheries product development tax credit for Alaska commercial seafood processors."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Incentivizes capital investment in Alaska fisheries processing capacity and coastal economic output."
+        }
+      ]
+    },
+    {
+      "bill": "SB 164",
+      "year": 2026,
+      "session": "34th",
+      "title": "Eliminate vendor tax discounts on motor fuel, tobacco taxes, cigarette stamps, and tire fees",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20164",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Eliminates statutory tax remittance deductions and discounts on motor fuel tax, tobacco taxes, cigarette stamps, and tire fees."
+        },
+        {
+          "issueKey": "tobacco_nicotine",
+          "supportMeaning": "yea_supports",
+          "rationale": "Eliminates vendor discounts on cigarette stamps and tobacco tax remittances to increase effective tobacco tax collection."
+        }
+      ]
+    },
+    {
+      "bill": "SB 174",
+      "year": 2026,
+      "session": "34th",
+      "title": "Alaska Invasive Species Council and invasive species management",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20174",
+      "issues": [
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Alaska Invasive Species Council in the Department of Fish and Game to coordinate prevention and habitat protection."
+        }
+      ]
+    },
+    {
+      "bill": "SB 183",
+      "year": 2025,
+      "session": "34th",
+      "title": "Legislative Budget and Audit Committee oversight powers and audit hindrance penalties",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20183",
+      "issues": [
+        {
+          "issueKey": "audit_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens the investigative and audit powers of the Legislative Budget and Audit Committee and the Legislative Audit Division."
+        },
+        {
+          "issueKey": "checks_balances",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reinforces legislative oversight authority over executive agencies by penalizing hindrance of legislative audits."
+        }
+      ]
+    },
+    {
+      "bill": "SB 200",
+      "year": 2026,
+      "session": "34th",
+      "title": "Municipal property tax assessments for farm and agricultural land",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20200",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates municipal assessment protections for farm and agricultural land to support Alaska agricultural producers."
+        },
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adjusts municipal property tax assessment standards for qualifying farm and agricultural land."
+        }
+      ]
+    },
+    {
+      "bill": "SB 208",
+      "year": 2026,
+      "session": "34th",
+      "title": "Industrial hemp regulation and state land sales and leases for agriculture",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20208",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates industrial hemp regulation and authorizes the sale and lease of state land for agricultural uses."
+        }
+      ]
+    },
+    {
+      "bill": "SB 258",
+      "year": 2026,
+      "session": "34th",
+      "title": "State agency software licensing anti-lock-in contracting rules",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20258",
+      "issues": [
+        {
+          "issueKey": "tech_innovation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits restrictive software licensing contract terms that lock state agencies into a single vendor or platform."
+        }
+      ]
+    },
+    {
+      "bill": "SB 272",
+      "year": 2026,
+      "session": "34th",
+      "title": "Electronic health information exchange system modernization",
+      "sourceUrl": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB%20272",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modernizes Alaska's statewide electronic health information exchange system to improve clinical care coordination."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "HB 10",
+      "why": "Governance tweak adding one faculty member to the University of Alaska Board of Regents; no clear single issueKey direction."
+    },
+    {
+      "bill": "HB 53",
+      "why": "Omnibus FY2026 operating budget appropriation spanning dozens of unrelated state agencies."
+    },
+    {
+      "bill": "HB 263",
+      "why": "Omnibus FY2027 operating budget appropriation spanning dozens of unrelated state agencies."
+    },
+    {
+      "bill": "SB 57",
+      "why": "Omnibus FY2026 capital budget appropriation spanning hundreds of local projects."
+    },
+    {
+      "bill": "SB 214",
+      "why": "Omnibus FY2027 capital budget appropriation spanning hundreds of local projects."
+    },
+    {
+      "bill": "HB 79",
+      "why": "Ceremonial renaming of ISER to the Vic Fischer Institute of Social and Economic Research."
+    },
+    {
+      "bill": "HB 221",
+      "why": "Ceremonial designation of Arts and Culture Day."
+    },
+    {
+      "bill": "SB 40",
+      "why": "Ceremonial designation of Hispanic Heritage Month."
+    },
+    {
+      "bill": "SB 43",
+      "why": "Ceremonial designation of Women's History Month."
+    },
+    {
+      "bill": "SB 152",
+      "why": "Ceremonial renaming of Ruby Airport."
+    }
+  ]
+}

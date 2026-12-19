@@ -6057,6 +6057,11 @@ window.PDXLazy = (function () {
         #pdx-home-destinations .pdxdest-row-h:first-of-type{margin-top:0;}
         #pdx-home-destinations .pdxdest-step{display:inline-flex;align-items:center;justify-content:center;width:1.45rem;height:1.45rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.85rem;}
         @media (prefers-reduced-motion:reduce){#pdx-home-destinations .pdxdest{transition:none;}#pdx-home-destinations .pdxdest:hover{transform:none;}}
+        /* Members: unlimited — a small, quiet note on the Talk tile only (Dec 18, 2026).
+           Static text, not a link and not a popup: the homepage never opens a membership dialog. */
+        #pdx-home-destinations .pdxdest--talk .pdxdest-member{margin-left:auto;align-self:center;padding:0.05rem 0.45rem;border:1px solid rgba(245,200,66,0.28);border-radius:9999px;
+          font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;line-height:1.5;color:rgba(245,200,66,0.78);white-space:nowrap;}
+        @media (max-width:480px){#pdx-home-destinations .pdxdest--talk .pdxdest-member{font-size:0.62rem;padding:0.02rem 0.35rem;}}
       </style>
       <!-- THE LOOP, in three rows: see the problem (the record), see the solution
            (the reforms), take action (your reps, your ballot, talk). Same tiles,
@@ -6078,7 +6083,7 @@ window.PDXLazy = (function () {
         <a class="pdxdest" href="/reps" style="--pdxdest-c:#60a5fa;" onclick="if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}"><span class="pdxdest-ico" aria-hidden="true">🏛️</span><span class="pdxdest-lb">Who Represents Me</span><span class="pdxdest-sub">Your seats &amp; races — who holds power over you</span></a>
         <a class="pdxdest" href="#pdx-take-action" style="--pdxdest-c:#4ade80;"><span class="pdxdest-ico" aria-hidden="true">✉️</span><span class="pdxdest-lb">Contact Your Rep</span><span class="pdxdest-sub">Write to the people who represent you. You send it yourself.</span></a>
         <a class="pdxdest" href="/ballot" style="--pdxdest-c:#fbbf24;"><span class="pdxdest-ico" aria-hidden="true">⭐</span><span class="pdxdest-lb">Your Ballot</span><span class="pdxdest-sub">The picks you are working and finalizing</span></a>
-        <div class="pdxdest pdxdest--talk" data-pdx-talk-door="1" style="--pdxdest-c:#fca5a5;"><a class="pdxdest-main" href="/voice"><span class="pdxdest-ico" aria-hidden="true">💬</span><span class="pdxdest-lb">Talk</span><span class="pdxdest-sub">Every room in one place: district, USA, forum, leads</span></a><span class="pdxdest-subs"><a href="/voice">My District</a><a href="/voice?room=usa">USA Voice</a></span></div>
+        <div class="pdxdest pdxdest--talk" data-pdx-talk-door="1" style="--pdxdest-c:#fca5a5;"><a class="pdxdest-main" href="/voice"><span class="pdxdest-ico" aria-hidden="true">💬</span><span class="pdxdest-lb">Talk</span><span class="pdxdest-sub">Every room in one place: district, USA, forum, leads</span></a><span class="pdxdest-subs"><a href="/voice">My District</a><a href="/voice?room=usa">USA Voice</a><span class="pdxdest-member" data-pdx-members-badge="1" title="Membership is optional: it lifts the daily limits in District Voice.">Members: unlimited</span></span></div>
         <a class="pdxdest" href="/me" style="--pdxdest-c:#e6c96a;"><span class="pdxdest-ico" aria-hidden="true">🗂️</span><span class="pdxdest-lb">PersonalDex</span><span class="pdxdest-sub">The receipts, issues and politicians you have saved</span></a>
       </div>
     </nav>
@@ -7965,7 +7970,7 @@ window.PDXLazy = (function () {
                 <a href="/tracker" class="hover:text-white transition-colors">Politician Tracker</a>
                 <a href="/align" class="hover:text-white transition-colors pdx-align-entry">Alignment Tool</a>
                 <a href="/tracker#myteam-browse-panel" class="hover:text-white transition-colors">Browse Politicians</a>
-                <a href="/evidence#submit" class="hover:text-white transition-colors">Submit Evidence</a>
+                <a href="/evidence#submit" class="hover:text-white transition-colors">Submit Evidence</a> <a href="/voice?room=leads" class="hover:text-white transition-colors">Evidence Leads</a>
                 <a href="/mandate" class="hover:text-white transition-colors">People's Mandate</a>
               </div>
             </div>

@@ -547,3 +547,11 @@ eight are standalone. No key was refused.
 - **Family:** Healthcare Costs & Access.
 - **Bills:** H.R. 2290 Division A, Sec. 222 (prior authorization requirements for Medicare Advantage plans), carried by H.Res. 1697 (agreed 358-6, Dec 14, 2026, roll 356), in migration 20270101001039.
 - **Database:** the key goes into dd_issue_keys in the same migration, so district threads, polls, voice posts and letters on this topic are accepted.
+
+## Drug & Vaccine Liability key (1 key)
+
+- **Standalone, no parent:** pharma_liability. Added at the owner's request (Dec 18, 2026). No existing key covers pharmaceutical, vaccine and medical-product liability shields: medical_freedom covers mandates and personal medical choice, health_drug_prices covers pricing and PBMs, and econ_corp_account covers broader corporate governance.
+- **Direction note:** 'support' = end, repeal or narrow pharmaceutical, vaccine or medical-product liability shields and restore patients' right to sue in court. 'oppose' = preserve, expand or add those liability shields, damages caps or tort preemption.
+- **Family:** Healthcare Costs & Access.
+- **Bills:** H.R. 4388 (PREP Repeal Act), S. 3853 and H.R. 4668 (End the Vaccine Carveout Act), H.R. 1432 (LIABLE Act), H.R. 9672 (Vaccine Injury Compensation Modernization Act of 2026, Sec. 3(d) PREP Act liability preservation), and H.R. 8840 (Fair Care Act of 2026, Sec. 383 & Sec. 386), in migration 20270101001051.
+- **Database:** the key goes into dd_issue_keys in the same migration, so district threads, polls, voice posts and letters on this topic are accepted.

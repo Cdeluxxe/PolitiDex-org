@@ -210,46 +210,51 @@
       padding-top: calc(var(--pdx-chrome) + 0.75rem);
     }
 
-    /* ── TALK: THE HUB'S OWN SHAPES, `pdxth-` and nothing else ─────────────
-       The tab strip wraps rather than scrolling sideways, so a 375 px phone
-       shows all five rooms without a horizontal scrollbar. */
-    .pdxth-lede { margin: 0 0 1rem; max-width: 38rem; font: 400 0.98rem/1.55 'Barlow', system-ui, sans-serif; color: #b6c6de; }
-    .pdxth-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
-    .pdxth-tabs a { display: inline-flex; align-items: center; min-height: 2.35rem; box-sizing: border-box; padding: 0.4rem 0.85rem; border: 1px solid #263a5c; border-radius: 999px; background: rgba(18, 27, 48, 0.72); color: #cfe0fa; text-decoration: none; font: 600 0.9rem/1.15 'Barlow', sans-serif; white-space: nowrap; }
-    .pdxth-tabs a[aria-current="page"] { background: #17305a; border-color: #5b8fdc; color: #fff; box-shadow: 0 0 0 1px rgba(127, 178, 255, 0.25); }
-    .pdxth-tabs a:hover, .pdxth-tabs a:focus-visible { border-color: #7fb2ff; color: #fff; }
-    .pdxth-tabs a:focus-visible { outline: 2px solid #f5c842; outline-offset: 2px; }
-    .pdxvr-kick--room { margin-top: 0.2rem; }
-    .pdxvr-h2 { margin: 0 0 0.6rem; font: 400 clamp(1.6rem, 5vw, 2.2rem)/1.05 'Bebas Neue', 'Barlow Condensed', sans-serif; letter-spacing: 0.01em; color: #eef4ff; }
-    [data-pdx-room-panel][hidden] { display: none !important; }
-    .pdxth-head { margin: 0 0 0.9rem; }
-    .pdxth-h2 { margin: 0 0 0.4rem; font: 400 clamp(1.6rem, 5vw, 2.2rem)/1.05 'Bebas Neue', 'Barlow Condensed', sans-serif; letter-spacing: 0.01em; color: #eef4ff; }
-    .pdxth-gate { margin: 0; padding: 0.5rem 0.7rem; border-left: 3px solid #5b8fdc; background: rgba(18, 27, 48, 0.72); font: 400 0.86rem/1.5 'Barlow', system-ui, sans-serif; color: #b6c6de; }
-    [data-pdx-room-panel="leads"] .pdxth-gate, [data-pdx-room-panel="forum"] .pdxth-gate { border-left-color: #c4b58a; }
-    [data-pdx-room-panel="proposals"] .pdxth-gate { border-left-color: #f5c842; }
-    .pdxth-wait, .pdxth-fail, .pdxth-door-card { margin: 0 0 1rem; padding: 1rem 1.05rem; border: 1px solid rgba(127, 178, 255, 0.18); border-radius: 0.75rem; background: rgba(18, 27, 48, 0.72); font: 400 0.95rem/1.55 'Barlow', system-ui, sans-serif; color: #9fb4d4; }
-    .pdxth-wait { display: flex; align-items: center; gap: 0.6rem; }
-    .pdxth-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #7fb2ff; flex: 0 0 auto; animation: pdxthPulse 1.2s ease-in-out infinite; }
-    @keyframes pdxthPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) { .pdxth-dot { animation: none; } }
-    .pdxth-fail p, .pdxth-door-card p { margin: 0 0 0.5rem; }
-    .pdxth-fail a, .pdxth-solo a { color: #9ec8ff; }
-    .pdxth-door { display: inline-flex; padding: 0.55rem 1rem; border-radius: 999px; background: #f5c842; color: #1a1405; font: 700 0.92rem/1 'Barlow', sans-serif; text-decoration: none; }
-    .pdxth-slow { margin: 0 0 0.6rem; font: 400 0.84rem/1.5 'Barlow', system-ui, sans-serif; color: #8fa3c2; }
-    .pdxth-solo { margin: 0.4rem 0 1.5rem; font: 400 0.84rem/1.5 'Barlow', system-ui, sans-serif; }
-    /* The two community boards were laid out for a page of their own: their
-       outer padding and width are trimmed to sit inside a tab. */
-    .pdxth-body #open-forum, .pdxth-body #community-exchange { padding: 0 0 1rem; background: none; }
-    .pdxth-body .cee-shell, .pdxth-body .fbd-shell { max-width: none; }
-    /* The hub already prints the room's title and rule; hide the boards' own
-       badge, title and sub so the tab does not say the same thing twice. The
-       track notes, house rules and "not the Locker" notes stay. */
-    .pdxth-body .fbd-badge, .pdxth-body .fbd-title, .pdxth-body .fbd-sub,
-    .pdxth-body .cee-badge, .pdxth-body .cee-title, .pdxth-body .cee-sub { display: none; }
-    .pdxth-body .fbd-head, .pdxth-body .cee-head { margin: 0 0 0.85rem; }
-    .pdxth-body .pdxus-wrap { padding: 0; }
-
-    main#voice-room { padding: 0 0 2rem; }
+    /* ── TALK: THE HUB'S OWN SHAPES, `pdxth-` and nothing else ───────────── */
+    .pdxth-hero{display:flex;align-items:center;justify-content:space-between;gap:1.1rem;margin:0 0 1rem}
+    .pdxth-hero-copy{min-width:0;flex:1 1 auto}
+    .pdxth-hero-art{flex:0 0 auto}
+    .pdxth-hero-svg{display:block;width:168px;height:auto;max-width:100%}
+    @media(max-width:560px){.pdxth-hero{flex-direction:column-reverse;align-items:flex-start;gap:.6rem}.pdxth-hero-svg{width:132px}}
+    .pdxth-lede{margin:0;max-width:34rem;font:400 .96rem/1.55 'Barlow',system-ui,sans-serif;color:#b6c6de}
+    .pdxth-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 0.7rem; padding: 0; list-style: none; }
+    .pdxth-tabs a{display:inline-flex;align-items:center;gap:.3rem;min-height:2.35rem;box-sizing:border-box;padding:.4rem .9rem;border:1px solid #263a5c;border-radius:999px;background:rgba(18,27,48,.76);color:#cfe0fa;text-decoration:none;font:600 .9rem/1.15 'Barlow',sans-serif;white-space:nowrap}
+    .pdxth-tabs a[data-pdx-room="district"]{--ta:#5b9bff;--tb:#153160;--tg:rgba(91,155,255,.32)}
+    .pdxth-tabs a[data-pdx-room="usa"]{--ta:#e86375;--tb:#4a1925;--tg:rgba(232,99,117,.32)}
+    .pdxth-tabs a[data-pdx-room="forum"]{--ta:#34d399;--tb:#103b33;--tg:rgba(52,211,153,.3)}
+    .pdxth-tabs a[data-pdx-room="leads"]{--ta:#fbbf24;--tb:#432f0b;--tg:rgba(251,191,36,.3)}
+    .pdxth-tabs a[data-pdx-room="proposals"]{--ta:#c084fc;--tb:#311a50;--tg:rgba(192,132,252,.32)}
+    .pdxth-tabs a[aria-current="page"]{background:var(--tb,#17305a);border-color:var(--ta,#5b8fdc);color:#fff;box-shadow:0 0 0 1px var(--tg,rgba(127,178,255,.25))}
+    .pdxth-tabs a:hover,.pdxth-tabs a:focus-visible{border-color:var(--ta,#7fb2ff);color:#fff}
+    .pdxth-tabs a:focus-visible{outline:2px solid #f5c842;outline-offset:2px}
+    html[data-pdx-talk="district"],[data-pdx-room-panel="district"]{--ra:#5b9bff;--rw:rgba(59,130,246,.1)}
+    html[data-pdx-talk="usa"],[data-pdx-room-panel="usa"]{--ra:#e86375;--rw:rgba(225,29,72,.09)}
+    html[data-pdx-talk="forum"],[data-pdx-room-panel="forum"]{--ra:#34d399;--rw:rgba(16,185,129,.09)}
+    html[data-pdx-talk="leads"],[data-pdx-room-panel="leads"]{--ra:#fbbf24;--rw:rgba(245,158,11,.1)}
+    html[data-pdx-talk="proposals"],[data-pdx-room-panel="proposals"]{--ra:#c084fc;--rw:rgba(168,85,247,.1)}
+    .pdxth-room-bar{display:flex;align-items:center;gap:.5rem;margin:0 0 1rem;padding:.45rem .75rem;border-radius:.55rem;border:1px solid rgba(127,178,255,.14);background:rgba(14,22,41,.72);font:500 .84rem/1.4 'Barlow',system-ui,sans-serif;color:#b6c6de}
+    .pdxth-room-dot{width:.5rem;height:.5rem;border-radius:50%;flex:0 0 auto;background:var(--ra,#5b9bff)}
+    [data-pdx-room-panel]{border:1px solid rgba(127,178,255,.14);border-top:2px solid var(--ra,#5b9bff);border-radius:.9rem;padding:1.1rem 1.1rem .5rem;background:linear-gradient(180deg,var(--rw,rgba(59,130,246,.08)) 0%,rgba(12,19,36,.45) 150px)}
+    [data-pdx-room-panel][hidden]{display:none!important}
+    .pdxvr-kick--room{margin-top:0;color:var(--ra,#7fb2ff)}
+    .pdxvr-h2,.pdxth-h2{margin:0 0 .5rem;font:400 clamp(1.6rem,5vw,2.2rem)/1.05 'Bebas Neue','Barlow Condensed',sans-serif;letter-spacing:.01em;color:#eef4ff}
+    .pdxth-head{margin:0 0 .9rem}
+    .pdxth-gate{margin:0;padding:.5rem .7rem;border-left:3px solid var(--ra,#5b8fdc);border-radius:0 .45rem .45rem 0;background:rgba(18,27,48,.76);font:400 .86rem/1.5 'Barlow',system-ui,sans-serif;color:#b6c6de}
+    .pdxth-wait,.pdxth-fail,.pdxth-door-card{margin:0 0 1rem;padding:1rem 1.05rem;border:1px solid rgba(127,178,255,.18);border-radius:.75rem;background:rgba(18,27,48,.72);font:400 .95rem/1.55 'Barlow',system-ui,sans-serif;color:#9fb4d4}
+    .pdxth-wait{display:flex;align-items:center;gap:.6rem}
+    .pdxth-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--ra,#7fb2ff);flex:0 0 auto;animation:pdxthPulse 1.2s ease-in-out infinite}
+    @keyframes pdxthPulse{0%,100%{opacity:.35}50%{opacity:1}}
+    @media(prefers-reduced-motion:reduce){.pdxth-dot{animation:none}}
+    .pdxth-fail p,.pdxth-door-card p{margin:0 0 .5rem}
+    .pdxth-fail a,.pdxth-solo a{color:#9ec8ff}
+    .pdxth-door{display:inline-flex;align-items:center;padding:.58rem 1.1rem;border-radius:999px;background:#f5c842;color:#1a1405;font:700 .92rem/1 'Barlow',sans-serif;text-decoration:none}
+    .pdxth-slow,.pdxth-solo{margin:.4rem 0 .8rem;font:400 .84rem/1.5 'Barlow',system-ui,sans-serif;color:#8fa3c2}
+    .pdxth-body #open-forum,.pdxth-body #community-exchange{padding:0 0 1rem;background:none}
+    .pdxth-body .cee-shell,.pdxth-body .fbd-shell{max-width:none}
+    .pdxth-body .fbd-badge,.pdxth-body .fbd-title,.pdxth-body .fbd-sub,.pdxth-body .cee-badge,.pdxth-body .cee-title,.pdxth-body .cee-sub{display:none}
+    .pdxth-body .fbd-head,.pdxth-body .cee-head{margin:0 0 .85rem}
+    .pdxth-body .pdxus-wrap{padding:0}
+        main#voice-room { padding: 0 0 2rem; }
 
     /* ── THE STANDING BLOCK AND THE SEAT CARDS ─────────────────────────────
        voice-room.js's four standings and its seat cards, dressed here and
@@ -335,9 +340,9 @@
       display: flex; flex-direction: column; gap: 0.7rem;
     }
     .pdxvr-seat {
-      margin: 0; padding: 0.95rem 1.05rem;
-      border: 1px solid rgba(127, 178, 255, 0.18); border-radius: 0.75rem;
-      background: rgba(18, 27, 48, 0.72);
+      margin: 0; padding: 1.05rem 1.1rem;
+      border: 1px solid rgba(127, 178, 255, 0.22); border-radius: 0.85rem;
+      background: rgba(18, 27, 48, 0.8);
     }
     /* THE CHAMBER AND THE DISTRICT, and it is the loudest thing on the card
        because it is the only thing on it a reader is scanning for. */
@@ -567,9 +572,26 @@
            mounts a room the first time it is opened. The hallway below is the
            default room and is byte-for-byte what /voice always painted. Each
            room keeps its own backend, gate and words — see talk-hub.js. -->
-      <p class="pdxvr-kick">PolitiDex Talk</p>
-      <h1 class="pdxvr-h1">Talk to each other</h1>
-      <p class="pdxth-lede">Your district, the whole country, the open forum, evidence leads and proposals &mdash; one place. Each room keeps its own rules.</p>
+      <div class="pdxth-hero">
+        <div class="pdxth-hero-copy">
+          <p class="pdxvr-kick">PolitiDex Talk</p>
+          <h1 class="pdxvr-h1">Talk to each other</h1>
+          <p class="pdxth-lede">Your district, the whole country, the open forum, evidence leads and proposals &mdash; one place. Each room keeps its own rules.</p>
+        </div>
+        <div class="pdxth-hero-art" aria-hidden="true">
+          <svg class="pdxth-hero-svg" viewBox="0 0 184 108" width="184" height="108" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="180" height="104" rx="18" fill="rgba(16,27,51,0.78)" stroke="rgba(245,200,66,0.24)" stroke-width="1.2"/>
+            <path d="M58 20h44a10 10 0 0 1 10 10v10a10 10 0 0 1-10 10H72l-10 8v-8h-4a10 10 0 0 1-10-10V30a10 10 0 0 1 10-10Z" fill="rgba(91,155,255,0.16)" stroke="#7fb2ff" stroke-width="1.4"/>
+            <path d="M62 32h32M62 39h22" stroke="#cfe0ff" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+            <path d="M84 44h42a10 10 0 0 1 10 10v9a10 10 0 0 1-10 10h-3v8l-10-8H84a10 10 0 0 1-10-10v-9a10 10 0 0 1 10-10Z" fill="rgba(245,200,66,0.14)" stroke="#f5c842" stroke-width="1.4"/>
+            <path d="M88 55h30M88 62h20" stroke="#fae299" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+            <circle cx="34" cy="57" r="12" fill="#2a4f8f" stroke="#7fb2ff" stroke-width="1.5"/>
+            <path d="M16 96c2-15 11-22 19-22s16 7 18 22" fill="#1b3463" stroke="#7fb2ff" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="150" cy="57" r="12" fill="#6d5319" stroke="#f5c842" stroke-width="1.5"/>
+            <path d="M131 96c2-15 10-22 19-22s16 7 18 22" fill="#46350f" stroke="#f5c842" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
       <nav aria-label="Talk rooms" class="pdxth-nav"><ul class="pdxth-tabs" data-pdx-board-switcher="1" data-pdx-talk-tabs="1">
         <li><a href="/voice" aria-current="page" data-pdx-board="district" data-pdx-room="district"><span aria-hidden="true">📍 </span>My District</a></li>
         <li><a href="/usa" data-pdx-board="usa" data-pdx-room="usa">USA Voice</a></li>
@@ -577,6 +599,7 @@
         <li><a href="/community#community-exchange" data-pdx-room="leads"><span aria-hidden="true">🔎 </span>Evidence Leads</a></li>
         <li><a href="/mandate#peoples-proposals" data-pdx-room="proposals"><span aria-hidden="true">✊ </span>Proposals</a></li>
       </ul></nav>
+      <p class="pdxth-room-bar" id="pdx-talk-desc"><span class="pdxth-room-dot" aria-hidden="true"></span><span id="pdx-talk-desc-txt">Boards for the seats you vote in &mdash; verified residents of each seat.</span></p>
 
       <section id="pdx-talk-district" data-pdx-room-panel="district" aria-labelledby="pdx-talk-district-h">
       <p class="pdxvr-kick pdxvr-kick--room">District Voice</p>
@@ -629,6 +652,13 @@
       <!-- THE OTHER ROOMS' HOST. Empty in the markup; talk-hub.js adds one
            <section data-pdx-room-panel> per room the first time its tab opens. -->
       <div id="pdx-talk-panels"></div>
+      <footer class="pdxth-foot" aria-label="Evidence Leads submission">
+        <p class="pdxth-foot-copy"><strong>Spotted a public source or lead?</strong> Community-submitted leads show up in the <strong>Evidence Leads</strong> tab for public discussion and moderator review before anything enters the Evidence Locker.</p>
+        <div class="pdxth-foot-links">
+          <a class="pdxth-foot-cta" href="/voice?room=leads" data-pdx-room-jump="leads">🔎 Submit an Evidence Lead</a>
+          <a class="pdxth-foot-sub" href="/evidence#submit">Formal Locker intake &rarr;</a>
+        </div>
+      </footer>
     </div>
     <!-- THE ONE INLINE LOADER. It picks the room the address names before the
          first paint (so /voice?room=usa never flashes the hallway), records

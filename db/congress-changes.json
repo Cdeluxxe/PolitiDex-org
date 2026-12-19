@@ -25722,6 +25722,90 @@
  "status": [
   {
    "date": "2026-12-15",
+   "key": "119|H.R. 1432",
+   "sitting": "119",
+   "number": "H.R. 1432",
+   "title": "LIABLE Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1432"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 4388",
+   "sitting": "119",
+   "number": "H.R. 4388",
+   "title": "PREP Repeal Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4388"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 4668",
+   "sitting": "119",
+   "number": "H.R. 4668",
+   "title": "End the Vaccine Carveout Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4668"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 8840",
+   "sitting": "119",
+   "number": "H.R. 8840",
+   "title": "Fair Care Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8840"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|H.R. 9672",
+   "sitting": "119",
+   "number": "H.R. 9672",
+   "title": "Vaccine Injury Compensation Modernization Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9672"
+  },
+  {
+   "date": "2026-12-15",
+   "key": "119|S. 3853",
+   "sitting": "119",
+   "number": "S. 3853",
+   "title": "End the Vaccine Carveout Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3853"
+  },
+  {
+   "date": "2026-12-15",
    "key": "119|Blanche — AG",
    "sitting": "119",
    "number": "Blanche — AG",

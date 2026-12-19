@@ -272,12 +272,66 @@
       '</div>';
   }
 
+  function portraitOf(pid, p) {
+    try {
+      var u = p && p.photo ? String(p.photo).trim() : '';
+      if (u) return u;
+    } catch (e) {}
+    try {
+      if (pid && fn(window.pdxPortrait)) {
+        var r = String(window.pdxPortrait(pid) || '').trim();
+        if (r) return r;
+      }
+    } catch (e) {}
+    try {
+      if (pid && fn(window._getPhotoUrl)) {
+        var g = String(window._getPhotoUrl(pid) || '').trim();
+        if (g) return g;
+      }
+    } catch (e) {}
+    try {
+      var bp = window.BROWSE_PHOTOS && pid ? window.BROWSE_PHOTOS[pid] : '';
+      if (bp) return String(bp).trim();
+    } catch (e) {}
+    return '';
+  }
+
+  function initialsOf(name, icon) {
+    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+    if (parts.length === 1 && parts[0].length >= 2) return parts[0].slice(0, 2).toUpperCase();
+    return icon ? String(icon).trim() : '🏛';
+  }
+
+  function topicsOf(p) {
+    var out = [];
+    var seen = {};
+    function push(val) {
+      var t = String(val || '').trim();
+      if (!t || t.length > 36) return;
+      var k = t.toLowerCase();
+      if (seen[k]) return;
+      seen[k] = true;
+      out.push(t);
+    }
+    try {
+      if (p && Array.isArray(p.issues)) {
+        for (var i = 0; i < p.issues.length && out.length < 3; i++) push(p.issues[i]);
+      }
+      if (out.length < 3 && p && Array.isArray(p.stances)) {
+        for (var j = 0; j < p.stances.length && out.length < 3; j++) {
+          if (p.stances[j] && p.stances[j].topic) push(p.stances[j].topic);
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
   // ── ONE CARD, ONE SEAT ────────────────────────────────────────────────────
-  // Three lines at most: what the seat is, who sits in it, and the door or the
-  // absence of one. No count, no activity dot, no badge, no meter — a hallway
-  // says which rooms exist and says nothing about how busy they are, and a
-  // number here would turn neighbours' sentences into a metric on the page that
-  // exists to keep them from being one.
+  // Portrait, seat & sitting member, top conversation topics when on file, and
+  // the primary door or honest empty sentence. No count, no activity dot, no
+  // badge, no meter — a hallway says which rooms exist and says nothing about
+  // how busy they are.
   function seatHtml(s) {
     var name = String(s && s.name ? s.name : '');
     if (!name) return '';
@@ -286,9 +340,13 @@
     var who = '';
     var pid = String(s && s.pid ? s.pid : '');
     var href = pid ? personHref(pid) : '';
+    var p = href ? personOf(pid) : null;
+    var label = (p && p.name) ? String(p.name) : '';
+    var photo = pid ? portraitOf(pid, p) : '';
+    var fbMark = initialsOf(label, p && p.icon);
+    var topics = p ? topicsOf(p) : [];
+
     if (href) {
-      var p = personOf(pid);
-      var label = (p && p.name) ? String(p.name) : '';
       who = label
         ? '<p class="pdxvr-who">Sitting member: ' +
             '<a class="pdxvr-name" href="' + esc(href) + '">' + esc(label) + '</a></p>'
@@ -298,6 +356,23 @@
       // "On hand", not "on the way". We hold no holder for this seat and that is
       // the whole of the sentence.
       who = '<p class="pdxvr-who">No sitting member on hand for this seat.</p>';
+    }
+
+    var avatar = photo
+      ? '<span class="pdxvr-avatar" aria-hidden="true">' +
+          '<img class="pdxvr-avatar-img" src="' + esc(photo) + '" alt="" loading="lazy" decoding="async" ' +
+          'onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'flex\';" />' +
+          '<span class="pdxvr-avatar-fb" style="display:none;">' + esc(fbMark) + '</span>' +
+        '</span>'
+      : '<span class="pdxvr-avatar" aria-hidden="true"><span class="pdxvr-avatar-fb">' + esc(fbMark) + '</span></span>';
+
+    var topicHtml = '';
+    if (topics.length) {
+      var pills = [];
+      for (var ti = 0; ti < topics.length; ti++) {
+        pills.push('<span class="pdxvr-topic">' + esc(topics[ti]) + '</span>');
+      }
+      topicHtml = '<div class="pdxvr-topics" aria-label="Conversation topics">' + pills.join('') + '</div>';
     }
 
     var door;
@@ -327,8 +402,14 @@
       : esc(name);
 
     return '<li class="pdxvr-seat" data-pdxvr-board="' + (board ? 'on' : 'off') + '">' +
-      '<p class="pdxvr-chamber">' + chamber + '</p>' +
-      who + door +
+      '<div class="pdxvr-seat-top">' +
+        avatar +
+        '<div class="pdxvr-seat-info">' +
+          '<p class="pdxvr-chamber">' + chamber + '</p>' +
+          who + topicHtml +
+        '</div>' +
+      '</div>' +
+      door +
       '</li>';
   }
 
@@ -408,7 +489,8 @@
     var parts = [d.standing];
     for (var i = 0; i < d.seats.length; i++) {
       var s = d.seats[i] || {};
-      parts.push([s.key, s.name, s.line, s.seatKey, s.pid, s.board].join('~'));
+      var rp = s.pid ? personOf(s.pid) : null;
+      parts.push([s.key, s.name, s.line, s.seatKey, s.pid, s.board, rp ? portraitOf(s.pid, rp) : '', rp ? topicsOf(rp).join(',') : ''].join('~'));
     }
     return parts.join('|');
   }
@@ -504,7 +586,30 @@
     try { window.pdxRosterReady(afterRoster); } catch (e) { _rosterHooked = false; }
   }
 
+  function ensureCardStyles() {
+    try {
+      if (typeof document === 'undefined' || !document.head || document.getElementById('pdxvr-ui-css')) return;
+      var st = document.createElement('style');
+      st.id = 'pdxvr-ui-css';
+      st.textContent =
+        '.pdxvr-seat{background:linear-gradient(160deg,rgba(22,34,62,.86),rgba(14,22,41,.9));transition:border-color 140ms ease}' +
+        '.pdxvr-seat[data-pdxvr-board="on"]{border-color:rgba(91,155,255,.36)}' +
+        '.pdxvr-seat[data-pdxvr-board="on"]:hover{border-color:rgba(127,178,255,.6)}' +
+        '.pdxvr-seat-top{display:flex;align-items:flex-start;gap:.85rem}' +
+        '.pdxvr-avatar{width:3.15rem;height:3.15rem;flex:0 0 auto;border-radius:50%;overflow:hidden;border:2px solid rgba(245,200,66,.38);background:rgba(15,25,48,.95);display:flex;align-items:center;justify-content:center}' +
+        '.pdxvr-avatar-img{width:100%;height:100%;object-fit:cover;display:block}' +
+        '.pdxvr-avatar-fb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:700 .95rem/1 "Barlow Condensed","Barlow",sans-serif;letter-spacing:.04em;color:#f5c842}' +
+        '.pdxvr-seat-info{min-width:0;flex:1 1 auto}' +
+        '.pdxvr-topics{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .65rem}' +
+        '.pdxvr-topic{display:inline-flex;align-items:center;padding:.18rem .55rem;border-radius:999px;border:1px solid rgba(245,200,66,.26);background:rgba(245,200,66,.09);font:600 .74rem/1.2 "Barlow",sans-serif;color:#e9d59c}' +
+        '.pdxvr-seat[data-pdxvr-board="on"] .pdxvr-door{padding:.54rem 1.05rem;border-color:rgba(127,178,255,.62);background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 6px 16px -6px rgba(37,99,235,.55)}' +
+        '.pdxvr-seat[data-pdxvr-board="on"] .pdxvr-door:hover,.pdxvr-seat[data-pdxvr-board="on"] .pdxvr-door:focus-visible{background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:#93c5fd;color:#fff}';
+      document.head.appendChild(st);
+    } catch (e) {}
+  }
+
   function boot() {
+    ensureCardStyles();
     try { paint(); } catch (e) {}
     hookRoster();
     schedule();
@@ -540,4 +645,152 @@
   } else {
     boot();
   }
+})();
+
+(function () {
+  'use strict';
+  // District Voice first-visit welcome (Dec 18, 2026). Shown once on a reader's
+  // first visit to /voice: joining the people in District Voice is free for
+  // everyone, and the optional $20/yr Membership lifts the daily limits and
+  // supports the platform. Same dialog shape as district-room.js and
+  // first-visit-coach.js (role=dialog, aria-modal, labelled title, close by x,
+  // Escape or backdrop, focus to the title and back). Dismissal is remembered
+  // in ONE localStorage key, pdx_voice_welcome_seen. It waits while the
+  // site-wide coach or another visible dialog is open, and while the coach is
+  // still due this visit; past MAX_WAIT_MS it stands down for this visit
+  // without writing its key. Kept out of voice.html, which has a 16 KB gzip budget.
+  var KEY = 'pdx_voice_welcome_seen';
+  var ROOT_ID = 'pdx-voice-welcome';
+  var COACH_ID = 'pdx-first-visit-coach';
+  var COACH_KEY = 'pdx_coach_seen';
+  var COACH_SESSION = 'pdx_coach_visit';
+  var COACH_MAX_SHOWS = 5;
+  var DELAY_MS = 1500;
+  var COACH_DUE_MS = 10000;
+  var RETRY_MS = 1000;
+  var MAX_WAIT_MS = 60000;
+  var CSS = [
+    '#pdx-voice-welcome{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(3,7,18,0.62);}',
+    '#pdx-voice-welcome .pdxvw-panel{position:relative;width:100%;max-width:27rem;max-height:92vh;overflow-y:auto;padding:1.4rem 1.35rem 1.25rem;border:1px solid rgba(245,200,66,0.32);border-top:3px solid #f5c842;border-radius:1rem;background:#111a2e;box-shadow:0 28px 70px rgba(0,0,0,0.7);color:#dbe6f7;font-family:\'Barlow\',system-ui,sans-serif;}',
+    '#pdx-voice-welcome .pdxvw-x{position:absolute;top:0.7rem;right:0.7rem;width:36px;height:36px;border:1px solid rgba(255,255,255,0.1);border-radius:0.7rem;background:rgba(255,255,255,0.05);font:400 1.35rem/1 \'Barlow\',system-ui,sans-serif;color:#9fb4d4;cursor:pointer;}',
+    '#pdx-voice-welcome .pdxvw-x:hover{color:#fff;background:rgba(255,255,255,0.1);}',
+    '#pdx-voice-welcome .pdxvw-kick{margin:0 2.5rem 0.35rem 0;font:700 0.78rem/1.2 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#f5c842;}',
+    '#pdx-voice-welcome .pdxvw-title{margin:0 2.5rem 0.9rem 0;font:400 1.9rem/1.05 \'Bebas Neue\',\'Barlow Condensed\',sans-serif;letter-spacing:0.04em;color:#fff;outline:none;}',
+    '#pdx-voice-welcome .pdxvw-rows{display:grid;gap:0.6rem;margin:0 0 1rem;}',
+    '#pdx-voice-welcome .pdxvw-row{padding:0.75rem 0.85rem;border:1px solid rgba(127,178,255,0.18);border-left:3px solid #7fb2ff;border-radius:0.7rem;background:rgba(18,27,48,0.8);}',
+    '#pdx-voice-welcome .pdxvw-row--member{border-color:rgba(245,200,66,0.28);border-left-color:#f5c842;background:rgba(26,22,8,0.5);}',
+    '#pdx-voice-welcome .pdxvw-row h3{margin:0 0 0.25rem;font:700 0.98rem/1.3 \'Barlow\',system-ui,sans-serif;color:#eef4ff;}',
+    '#pdx-voice-welcome .pdxvw-row--member h3{color:#fad96a;}',
+    '#pdx-voice-welcome .pdxvw-row p{margin:0;font:400 0.92rem/1.5 \'Barlow\',system-ui,sans-serif;color:#b6c6de;}',
+    '#pdx-voice-welcome .pdxvw-acts{display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem 1rem;}',
+    '#pdx-voice-welcome .pdxvw-ok{min-height:44px;padding:0 1.3rem;border:0;border-radius:0.7rem;background:linear-gradient(90deg,#f5c842,#fad96a);color:#0a0f1e;font:800 0.9rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;}',
+    '#pdx-voice-welcome .pdxvw-link{font:600 0.92rem/1.4 \'Barlow\',system-ui,sans-serif;color:#f5c842;text-decoration:underline;text-underline-offset:3px;}',
+    '#pdx-voice-welcome .pdxvw-link:hover{color:#fad96a;}',
+    '#pdx-voice-welcome button:focus-visible,#pdx-voice-welcome a:focus-visible{outline:2px solid #fad96a;outline-offset:3px;}',
+    '@media (max-width:479px){#pdx-voice-welcome{align-items:flex-end;padding:0.5rem;}#pdx-voice-welcome .pdxvw-title{font-size:1.65rem;}}'
+  ].join('');
+  var d = document, root = null, returnFocus = null, started = Date.now();
+
+  function seen() { try { return !!window.localStorage.getItem(KEY); } catch (e) { return true; } }
+  function remember() { try { window.localStorage.setItem(KEY, '1'); } catch (e) {} }
+
+  function visible(n) {
+    try {
+      if (!n || n.hidden) return false;
+      var cs = window.getComputedStyle ? window.getComputedStyle(n) : null;
+      if (cs && (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0)) return false;
+      var r = n.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0;
+    } catch (e) { return false; }
+  }
+  function otherDialogOpen() {
+    if (visible(d.getElementById(COACH_ID))) return true;
+    var list = [];
+    try { list = d.querySelectorAll('[aria-modal="true"]:not([hidden]), dialog[open], #modal-overlay, .pdx-map-overlay'); } catch (e) {}
+    for (var i = 0; i < list.length; i++) if (list[i].id !== ROOT_ID && visible(list[i])) return true;
+    return false;
+  }
+  function coachDue() {
+    if (Date.now() - started > COACH_DUE_MS) return false;
+    try { if (window.sessionStorage.getItem(COACH_SESSION)) return false; } catch (e) {}
+    try { var A = window.PDXAuth; if (A && A.state === 'in') return false; } catch (e) {}
+    var raw = null;
+    try { raw = window.localStorage.getItem(COACH_KEY); } catch (e) { raw = null; }
+    if (!raw) return true;
+    var o = null;
+    try { o = JSON.parse(raw); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object' || o.v !== 3) return COACH_MAX_SHOWS > 1;
+    return !o.never && (parseInt(o.shows, 10) || 0) < COACH_MAX_SHOWS;
+  }
+
+  function close() {
+    if (!root) return;
+    remember();
+    d.removeEventListener('keydown', onKey);
+    try { if (root.parentNode) root.parentNode.removeChild(root); } catch (e) {}
+    root = null;
+    try { if (returnFocus && returnFocus.focus) returnFocus.focus(); } catch (e) {}
+    returnFocus = null;
+  }
+  function onKey(e) { if (e && (e.key === 'Escape' || e.key === 'Esc')) close(); }
+
+  function open() {
+    if (root || seen() || !d.body) return;
+    if (!d.getElementById('pdx-voice-welcome-css')) {
+      var st = d.createElement('style');
+      st.id = 'pdx-voice-welcome-css';
+      st.textContent = CSS;
+      (d.head || d.body).appendChild(st);
+    }
+    root = d.createElement('div');
+    root.id = ROOT_ID;
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-labelledby', 'pdx-voice-welcome-title');
+    root.setAttribute('aria-describedby', 'pdx-voice-welcome-free');
+    root.innerHTML =
+      '<div class="pdxvw-panel">' +
+        '<button type="button" class="pdxvw-x" data-pdxvw-close="1" aria-label="Close">&times;</button>' +
+        '<p class="pdxvw-kick">District Voice</p>' +
+        '<h2 class="pdxvw-title" id="pdx-voice-welcome-title" tabindex="-1">Welcome to District Voice</h2>' +
+        '<div class="pdxvw-rows">' +
+          '<div class="pdxvw-row"><h3>Free for everyone</h3>' +
+            '<p id="pdx-voice-welcome-free">Joining the people in District Voice is free for everyone. Read every board, and once you are verified as a resident of your seat, your voice counts there.</p></div>' +
+          '<div class="pdxvw-row pdxvw-row--member"><h3>Optional: Membership, $20/yr</h3>' +
+            '<p>Membership is optional. For $20 a year it lifts the daily limits and supports the platform. It never buys a voice.</p></div>' +
+        '</div>' +
+        '<div class="pdxvw-acts">' +
+          '<button type="button" class="pdxvw-ok" data-pdxvw-close="1">Got it</button>' +
+          '<a class="pdxvw-link" href="/me#membership" data-pdxvw-close="1">See what Membership includes &rarr;</a>' +
+        '</div>' +
+      '</div>';
+    root.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t === root) { close(); return; }
+      while (t && t !== root) {
+        if (t.getAttribute && t.getAttribute('data-pdxvw-close')) { close(); return; }
+        t = t.parentNode;
+      }
+    });
+    d.addEventListener('keydown', onKey);
+    try { returnFocus = d.activeElement || null; } catch (e) { returnFocus = null; }
+    d.body.appendChild(root);
+    try { var h = d.getElementById('pdx-voice-welcome-title'); if (h && h.focus) h.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function attempt(waited) {
+    if (seen()) return;
+    if ((otherDialogOpen() || coachDue()) && waited < MAX_WAIT_MS) {
+      setTimeout(function () { attempt(waited + RETRY_MS); }, RETRY_MS);
+      return;
+    }
+    if (otherDialogOpen() || coachDue()) return;
+    open();
+  }
+  function bootWelcome() { if (seen()) return; setTimeout(function () { attempt(0); }, DELAY_MS); }
+  if (!window.__PDX_VOICE_DOC) return;
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bootWelcome);
+  else bootWelcome();
+
+  window.addEventListener('storage', function (e) { if (e && e.key === KEY && e.newValue) close(); });
 })();
