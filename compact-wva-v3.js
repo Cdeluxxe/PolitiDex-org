@@ -44,16 +44,108 @@
   }
 
   // ── 1. COMPACT HEADER MATH ───────────────────────────────────────────────
-  function headerFigure(pid) {
+  function activeLens() {
+    try {
+      var VR = window.PDXVotingRecord;
+      return VR && typeof VR.billFocusLens === 'function' ? VR.billFocusLens() : 'all';
+    } catch (e) { return 'all'; }
+  }
+  function lensCounts(pid) {
+    try {
+      var VR = window.PDXVotingRecord;
+      return VR && typeof VR.billFocusCounts === 'function' ? VR.billFocusCounts(pid) : null;
+    } catch (e) { return null; }
+  }
+  // ── PROFILE DEFAULT LENS: Focused (1–2) ──────────────────────────────────
+  // The engine (PDXVotingRecord) keeps 'all' as its own default, so /compare,
+  // the homepage and every non-profile reader of memberRecords() stay
+  // unfiltered. Only the profile's compact Word vs Action header opts in to
+  // 'focused' as the landing lens, once per member, and only while the visitor
+  // has not tapped a pill themselves. A member with mapped votes but 0 Focused
+  // (1–2) votes lands on 'all' so no profile opens on an empty view.
+  var PROFILE_DEFAULT_LENS = 'focused';
+  var lensChosenByUser = false;
+  var defaultAppliedFor = null;
+  function applyProfileDefaultLens(pid) {
+    if (lensChosenByUser || !pid || defaultAppliedFor === pid) return;
+    var lc = lensCounts(pid);
+    if (!lc) return; // records not loaded yet; retried on the next mount
+    defaultAppliedFor = pid;
+    var want = (lc.focused > 0) ? PROFILE_DEFAULT_LENS : 'all';
+    if (activeLens() !== want) {
+      try { window.PDXVotingRecord.setBillFocusLens(want); } catch (e) {}
+    }
+  }
+  function ensureValidLens(pid) {
+    var lens = activeLens();
+    if (lens === 'all') return 'all';
+    var lc = lensCounts(pid);
+    if (lc && ((lens === 'focused' && !lc.focused) || (lens === 'bundled' && !lc.bundled))) {
+      try { window.PDXVotingRecord.setBillFocusLens('all'); } catch (e) {}
+      return 'all';
+    }
+    return lens;
+  }
+  var lensExplainOpen = false;
+  function lensControlsHtml(pid, lens) {
+    var lc = lensCounts(pid);
+    if (!lc || !lc.all) return '';
+    var pills = [
+      { id: 'all',     label: 'All Votes',     sub: 'combined',    n: lc.all },
+      { id: 'focused', label: 'Focused',       sub: 'non-omnibus', n: lc.focused },
+      { id: 'bundled', label: 'Omnibus Bills', sub: '3+ topics',   n: lc.bundled }
+    ];
+    var btns = '';
+    for (var i = 0; i < pills.length; i++) {
+      var p = pills[i];
+      var isAct = lens === p.id;
+      var empty = p.id !== 'all' && !p.n;
+      var sub = p.n + ' ' + (p.n === 1 ? 'vote' : 'votes');
+      btns += '<button type="button" class="pdxv3-lens-btn' + (isAct ? ' is-active' : '') + (empty ? ' is-empty' : '') + '"' +
+        ' data-pdxv3-lens="' + p.id + '" aria-pressed="' + (isAct ? 'true' : 'false') + '"' +
+        (empty ? ' disabled aria-disabled="true" title="No ' + esc(p.label) + ' mapped for this member"' : '') + '>' +
+        '<span class="lb">' + esc(p.label) + '</span>' +
+        (p.sub ? '<span class="sb">' + esc(p.sub) + '</span>' : '') +
+        '<span class="ct">' + esc(sub) + '</span>' +
+      '</button>';
+    }
+    var note = lens === 'focused'
+      ? '<b>Focused:</b> Non-omnibus bills — narrow 1–2 topic votes that show this politician&#39;s true position without bundled add-ons.'
+      : lens === 'bundled'
+      ? '<b>Omnibus Bills:</b> 3+ topic packages bundled into a single yes-or-no vote.'
+      : '<b>All Votes:</b> The combined average of every mapped vote — narrow bills and omnibus packages together.';
+    var open = !!lensExplainOpen;
+    return '<div class="pdxv3-lens-wrap">' +
+      '<div class="pdxv3-lens-top">' +
+        '<span class="pdxv3-lens-k">Filter by bill type</span>' +
+        '<button type="button" class="pdxv3-lens-info' + (open ? ' is-open' : '') + '" data-pdxv3-lens-info' +
+          ' aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="pdxv3-lens-explain">' +
+          '<span aria-hidden="true">ⓘ</span> What&#39;s the difference?</button>' +
+      '</div>' +
+      '<div class="pdxv3-lens-bar" role="group" aria-label="Filter Word vs Action by bill type">' + btns + '</div>' +
+      (open
+        ? '<div class="pdxv3-lens-explain" id="pdxv3-lens-explain" role="note">' +
+            '<p><b>Why three views?</b> Big bills in Congress often bundle many unrelated issues into one yes-or-no vote. ' +
+            '<b>All Votes</b> is the combined average of every mapped vote. <b>Focused</b> shows only non-omnibus bills (narrow 1–2 topic votes), and <b>Omnibus Bills</b> shows only 3+ topic packages bundled into one yes-or-no vote. ' +
+            'Compare them to see if a rep&#39;s score changes when omnibus bills are separated out. Every vote still counts equally.</p>' +
+          '</div>'
+        : '') +
+      '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> ' + note + '</p>' +
+    '</div>';
+  }
+
+  function headerFigure(pid, lens) {
     var out = { pct: null, word: '' };
-    var stage = document.querySelector('.pdx-gm-stage[data-pdx-guide="pdxsec-wordaction"] .pdx-onpage-v') ||
-      document.querySelector('.pdx-gm-stage .pdx-onpage-v');
-    if (stage) {
-      var t = (stage.textContent || '').trim();
-      var m = /(\d{1,3}(?:\.\d+)?)%/.exec(t);
-      if (m) out.pct = parseFloat(m[1]);
-      var parts = t.split('·');
-      if (parts.length > 1) out.word = parts.slice(1).join('·').trim();
+    if (!lens || lens === 'all') {
+      var stage = document.querySelector('.pdx-gm-stage[data-pdx-guide="pdxsec-wordaction"] .pdx-onpage-v') ||
+        document.querySelector('.pdx-gm-stage .pdx-onpage-v');
+      if (stage) {
+        var t = (stage.textContent || '').trim();
+        var m = /(\d{1,3}(?:\.\d+)?)%/.exec(t);
+        if (m) out.pct = parseFloat(m[1]);
+        var parts = t.split('·');
+        if (parts.length > 1) out.word = parts.slice(1).join('·').trim();
+      }
     }
     if (out.pct === null) {
       try {
@@ -62,6 +154,9 @@
         if (r && typeof r.pct === 'number') {
           out.pct = r.pct;
           if (!out.word && r.verdict) out.word = r.verdict.label || '';
+        } else if (r && lens && lens !== 'all') {
+          var tn = r.tested ? r.tested.length : 0;
+          out.word = tn > 0 ? 'Too few tested' : 'No tested issues';
         }
       } catch (e) {}
     }
@@ -113,11 +208,12 @@
   }
 
   function headerHtml(pid) {
+    var lens = ensureValidLens(pid);
     var CS = window.PDXConsistency;
     var c = null;
     try { c = CS && typeof CS.profileCounts === 'function' ? CS.profileCounts(pid) : null; } catch (e) { c = null; }
     if (!c) return '';
-    var fig = headerFigure(pid);
+    var fig = headerFigure(pid, lens);
     var tracked = +c.shown || +c.total || 0;
     var stated = +c.stated || 0;
     var tested = +c.tested || 0;
@@ -145,6 +241,7 @@
       stated + ' stated = ' + tested + ' tested + ' + statedOnly + ' stated only.';
     return '' +
       '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span><span class="pdxv3-hm-by">by topic</span></div>' +
+      lensControlsHtml(pid, lens) +
       '<div class="pdxv3-hm-top"><button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="' + tracked + ' tracked issues — open All Issues by Topic">' +
         '<span class="ico" aria-hidden="true">🌳</span><b>' + tracked + '</b><span class="t">Tracked Issues</span></button></div>' +
       '<svg class="pdxv3-down" viewBox="0 0 350 16" aria-hidden="true"><path d="M175 0 V10"/><path d="M170 6 L175 12 L180 6"/></svg>' +
@@ -187,6 +284,7 @@
     if (!hero || !hero.parentNode) return;
     var pid = profilePid();
     if (!pid) return;
+    try { applyProfileDefaultLens(pid); } catch (e) {}
     var html = '';
     try { html = headerHtml(pid); } catch (e) { html = ''; }
     var box = hero.parentNode.querySelector(':scope > .pdxv3-hm');
@@ -197,6 +295,7 @@
       box.setAttribute('aria-label', 'Word vs Action — how the score is built');
       hero.insertAdjacentElement('afterend', box);
     }
+    box.setAttribute('data-pdxv3-lens', activeLens());
     if (box.getAttribute('data-pdxv3-sig') !== html) {
       box.innerHTML = html;
       box.setAttribute('data-pdxv3-sig', html);
@@ -297,7 +396,7 @@
     var items = [];
     try { items = (CS && typeof CS.dossierItems === 'function' ? CS.dossierItems(pid, key) : []) || []; } catch (e) { items = []; }
     var html = '<div class="pdxv3-gh">Mapped votes' + (items.length ? ' · ' + items.length : '') + '</div>';
-    if (!items.length) return html + '<div class="pdxv3-empty">No mapped votes or formal actions on file yet.</div>';
+    if (!items.length) return html + '<div class="pdxv3-empty">' + (activeLens() !== 'all' ? 'No mapped votes in this lens.' : 'No mapped votes or formal actions on file yet.') + '</div>';
     items.forEach(function (d) {
       var v = { word: '', cls: 'o' };
       try { v = CS.dossierActVote(d) || v; } catch (e) {}
@@ -470,6 +569,61 @@
       setOpen(leaf, !isOpen, kind === 'both' ? '' : kind);
     }
   }, false);
+
+  function refreshLeavesForLens() {
+    var leaves = document.querySelectorAll('.pdxtree-leaf[data-pdxv3="1"]');
+    for (var i = 0; i < leaves.length; i++) {
+      var leaf = leaves[i];
+      var pid = leaf.getAttribute('data-pdxv3-pid') || profilePid();
+      var key = leaf.getAttribute('data-pdxtree-issue') || '';
+      if (!pid || !key || !window.PDXStanceTree || typeof window.PDXStanceTree.leaf !== 'function') continue;
+      var oldCard = leaf.querySelector(':scope > .pdxv3-card');
+      if (!oldCard) continue;
+      var lockers = oldCard.querySelectorAll('.pdxtree-locker');
+      for (var j = 0; j < lockers.length; j++) leaf.appendChild(lockers[j]);
+      var lf = null;
+      try { lf = window.PDXStanceTree.leaf(pid, key); } catch (e) { lf = null; }
+      if (!lf) continue;
+      var built = null;
+      try { built = cardHtml(leaf, pid, key, lf); } catch (e) { built = null; }
+      if (!built) continue;
+      oldCard.innerHTML = built.html;
+      fillDetails(leaf, pid, key);
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var ib = t.closest('[data-pdxv3-lens-info]');
+    if (ib) {
+      ev.preventDefault();
+      lensExplainOpen = !lensExplainOpen;
+      try { mountHeader(); } catch (e) {}
+      try {
+        var again = document.querySelector('[data-pdxv3-lens-info]');
+        if (again && again.focus) again.focus({ preventScroll: true });
+      } catch (e) {}
+      return;
+    }
+    var lb = t.closest('[data-pdxv3-lens]');
+    // The header box itself carries data-pdxv3-lens for styling; only the pills switch lenses.
+    if (lb && lb.classList && lb.classList.contains && lb.classList.contains('pdxv3-hm')) return;
+    if (!lb || lb.disabled || lb.getAttribute('aria-disabled') === 'true') return;
+    var lens = lb.getAttribute('data-pdxv3-lens');
+    if (window.PDXVotingRecord && typeof window.PDXVotingRecord.setBillFocusLens === 'function') {
+      ev.preventDefault();
+      lensChosenByUser = true;
+      window.PDXVotingRecord.setBillFocusLens(lens);
+    }
+  }, false);
+
+  try {
+    window.addEventListener('pdx-bill-focus-changed', function () {
+      try { mountHeader(); } catch (e) {}
+      try { refreshLeavesForLens(); } catch (e) {}
+    });
+  } catch (e) {}
 
   var pending = 0;
   function schedule() {

@@ -554,6 +554,8 @@
       this._repeats[key] = split.held;
       items = split.kept;
       this._records[key] = items.slice();
+      if (this._breadthCache) delete this._breadthCache[key];
+      if (this._lensFilteredCache) this._lensFilteredCache = {};
       // Provenance travels with the rows, so a later payload can be judged against
       // what is actually held rather than against arrival order alone.
       this._recordGen[key] = src;
@@ -608,7 +610,127 @@
       } catch (e) {}
       return true;
     },
-    memberRecords: function (id) { return this._records[canonPid(id)] || null; },
+    // ── BILL-FOCUS LENS (All votes | Focused 1–2 | Bundled 3+) ────────────────
+    // Read-time view over a member's kept records by distinct topic breadth per
+    // measure. NO WEIGHTS EVER: every distinct issueKey on a measure counts as 1.
+    //   · 'all'     (default) — every kept record, identical to unfiltered scoring
+    //   · 'focused'           — mapped measures covering 1 or 2 distinct topics
+    //   · 'bundled'           — mapped measures covering 3 or more distinct topics
+    // Switching the lens invalidates derivation caches via PDXDataChanged() and
+    // notifies UI surfaces with 'pdx-bill-focus-changed'.
+    BILL_FOCUS_LENSES: ['all', 'focused', 'bundled'],
+    _billFocusLens: 'all',
+    _breadthCache: {},
+    _lensFilteredCache: {},
+    _measureKey: function (r) {
+      if (!r) return '';
+      return r.number ? (String(r.number) + '|' + (r.congress == null ? '' : String(r.congress)))
+                      : ('id:' + String(r.measureId == null ? '' : r.measureId));
+    },
+    _distinctIssueCount: function (r) {
+      var seen = Object.create(null), n = 0;
+      var arr = r && Array.isArray(r.issues) ? r.issues : [];
+      for (var i = 0; i < arr.length; i++) {
+        var k = arr[i] && arr[i].issueKey;
+        if (k && !seen[k]) { seen[k] = 1; n++; }
+      }
+      return n;
+    },
+    _breadthFor: function (key, raw) {
+      if (this._breadthCache[key]) return this._breadthCache[key];
+      var map = Object.create(null);
+      for (var i = 0; i < raw.length; i++) {
+        var r = raw[i];
+        var mk = this._measureKey(r);
+        if (!mk) continue;
+        var entry = map[mk] || (map[mk] = { set: Object.create(null), count: 0 });
+        var arr = r && Array.isArray(r.issues) ? r.issues : [];
+        for (var j = 0; j < arr.length; j++) {
+          var ik = arr[j] && arr[j].issueKey;
+          if (ik && !entry.set[ik]) { entry.set[ik] = 1; entry.count++; }
+        }
+      }
+      this._breadthCache[key] = map;
+      return map;
+    },
+    measureTopicCount: function (r, id) {
+      var localN = this._distinctIssueCount(r);
+      if (!id) return localN;
+      var key = canonPid(id);
+      var raw = this._records[key];
+      if (!raw) return localN;
+      var bmap = this._breadthFor(key, raw);
+      var entry = bmap[this._measureKey(r)];
+      return entry && entry.count > localN ? entry.count : localN;
+    },
+    billFocusLens: function () { return this._billFocusLens || 'all'; },
+    billFocusCounts: function (id) {
+      var key = canonPid(id);
+      var raw = this._records[key];
+      if (!raw) return null;
+      var bmap = this._breadthFor(key, raw);
+      var all = 0, focused = 0, bundled = 0;
+      for (var i = 0; i < raw.length; i++) {
+        var r = raw[i];
+        var entry = bmap[this._measureKey(r)];
+        var localN = this._distinctIssueCount(r);
+        var b = entry && entry.count > localN ? entry.count : localN;
+        if (b >= 1) {
+          all++;
+          if (b <= 2) focused++;
+          else bundled++;
+        }
+      }
+      return { total: raw.length, all: all, focused: focused, bundled: bundled };
+    },
+    setBillFocusLens: function (lens) {
+      var next = (lens === 'focused' || lens === 'bundled') ? lens : 'all';
+      if (this._billFocusLens === next) return false;
+      this._billFocusLens = next;
+      this._lensFilteredCache = {};
+      try { if (typeof window.PDXDataChanged === 'function') window.PDXDataChanged(); } catch (e) {}
+      try {
+        if (typeof window.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
+          window.dispatchEvent(new CustomEvent('pdx-bill-focus-changed', { detail: { lens: next } }));
+        }
+      } catch (e) {}
+      return true;
+    },
+    withBillFocusLens: function (lens, fn) {
+      var prev = this._billFocusLens || 'all';
+      var next = (lens === 'focused' || lens === 'bundled') ? lens : 'all';
+      if (next === prev) return fn();
+      this._billFocusLens = next;
+      this._lensFilteredCache = {};
+      try { if (typeof window.PDXDataChanged === 'function') window.PDXDataChanged(); } catch (e) {}
+      try {
+        return fn();
+      } finally {
+        this._billFocusLens = prev;
+        this._lensFilteredCache = {};
+        try { if (typeof window.PDXDataChanged === 'function') window.PDXDataChanged(); } catch (e) {}
+      }
+    },
+    memberRecords: function (id) {
+      var key = canonPid(id);
+      var raw = this._records[key];
+      if (!raw) return null;
+      var lens = this._billFocusLens || 'all';
+      if (lens === 'all') return raw;
+      var ck = key + '|' + lens;
+      if (this._lensFilteredCache[ck]) return this._lensFilteredCache[ck];
+      var bmap = this._breadthFor(key, raw);
+      var out = [];
+      for (var i = 0; i < raw.length; i++) {
+        var r = raw[i];
+        var entry = bmap[this._measureKey(r)];
+        var localN = this._distinctIssueCount(r);
+        var b = entry && entry.count > localN ? entry.count : localN;
+        if (lens === 'focused' ? (b >= 1 && b <= 2) : (b >= 3)) out.push(r);
+      }
+      this._lensFilteredCache[ck] = out;
+      return out;
+    },
     // ── THE WHOLE RECORD'S COUNTS, FOR DISPLAY LINES ONLY ─────────────────────
     // The profile loads one page of 100, so the counts below the page size are
     // right and the counts past it are the newest page only. The API's summary

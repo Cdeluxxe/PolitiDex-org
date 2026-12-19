@@ -2329,6 +2329,10 @@
       _v3c.rel = 'stylesheet';
       _v3c.href = '/compact-wva-v3.css';
       (document.head || document.documentElement).appendChild(_v3c);
+      var _v3l = document.createElement('link');
+      _v3l.rel = 'stylesheet';
+      _v3l.href = '/wva-lens.css';
+      (document.head || document.documentElement).appendChild(_v3l);
       var _v3j = document.createElement('script');
       _v3j.src = '/compact-wva-v3.js';
       _v3j.defer = true;
