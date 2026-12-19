@@ -354,3 +354,55 @@
   .pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-caret { font-size: 1.15rem; }
   .pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-btitle { font-size: 1.28rem; } /* ~20.5px */
 }
+
+/* ── 4. Profile branch-palette unification (follow-up to #1769) ────────────
+   Colt approved: the topic section header carries its branch background
+   colour, so each section reads as one flow. The section box, header bar,
+   count pill, sub-topic headers, topic-score divider and the card's
+   See proof / See votes buttons all pick up the branch colour. Every rule is
+   driven by the tree's own --pdx-ic* properties (no per-issue selectors);
+   branches that are no core topic have no pdxtree-ic and stay as they were.
+   Green / red / amber verdict colours are untouched. */
+/* 4a. Topic section box + header bar */
+.pdxtree > .pdxtree-branch.pdxtree-ic {
+  border: 1.5px solid color-mix(in srgb, var(--pdx-ic) 42%, transparent);
+  border-left: 5px solid var(--pdx-ic);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pdx-ic) 9%, #0a0f1e), #0a0f1e 60%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pdx-ic) 10%, transparent), 0 6px 16px rgba(0, 0, 0, .22);
+}
+.pdxtree > .pdxtree-branch.pdxtree-ic > .pdxtree-bface {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pdx-ic) 30%, transparent), color-mix(in srgb, var(--pdx-ic) 12%, transparent) 70%, color-mix(in srgb, var(--pdx-ic) 5%, transparent));
+}
+.pdxtree > .pdxtree-branch.pdxtree-ic[data-pdxtree-open="1"] > .pdxtree-bface {
+  border-bottom: 1px solid color-mix(in srgb, var(--pdx-ic) 38%, transparent);
+}
+.pdxtree > .pdxtree-branch.pdxtree-ic > .pdxtree-bface > .pdxtree-caret { color: var(--pdx-ic-ink, var(--pdx-ic)); }
+
+/* 4b. Issue-count pill */
+.pdxtree > .pdxtree-branch.pdxtree-ic .pdxtree-bn {
+  color: var(--pdx-ic-ink, var(--pdx-ic));
+  background: color-mix(in srgb, var(--pdx-ic) 16%, rgba(8, 14, 30, .6));
+  border: 1px solid color-mix(in srgb, var(--pdx-ic) 55%, transparent);
+}
+
+/* 4c. Sub-topic (mid-group) headers + topic-score strip divider */
+.pdxtree-branch.pdxtree-ic .pdxtree-midhd {
+  color: var(--pdx-ic-ink, var(--pdx-ic));
+  display: flex; align-items: center; gap: .5rem;
+  padding-top: .45rem;
+}
+.pdxtree-branch.pdxtree-ic .pdxtree-midhd::after {
+  content: ''; flex: 1 1 auto; height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pdx-ic) 55%, transparent), transparent);
+}
+.pdxtree-branch.pdxtree-ic .pdxtree-fam {
+  padding-bottom: .35rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--pdx-ic) 28%, transparent);
+  margin-bottom: .35rem;
+}
+
+/* 4d. See proof / See votes buttons inside cards */
+.pdxtree-leaf.pdxv3-leaf.pdxtree-ic .pdxv3-proof {
+  border-color: color-mix(in srgb, var(--pdx-ic) 55%, transparent);
+  background: color-mix(in srgb, var(--pdx-ic) 12%, rgba(20, 30, 55, .55));
+}
