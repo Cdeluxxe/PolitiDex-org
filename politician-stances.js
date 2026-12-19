@@ -3503,6 +3503,169 @@
           { type:"resolution text (sponsor)", label:"govinfo.gov — resolution text, 2025-06-17", date:"2025-06-17", link:"https://www.govinfo.gov/content/pkg/BILLS-119hconres38ih/html/BILLS-119hconres38ih.htm", excerpt:"\"Mr. Massie (for himself, Mr. Khanna\" ... \"Directing the President pursuant to section 5(c) of the War Powers Resolution to remove United States Armed Forces from unauthorized hostilities in the Islamic Republic of Iran.\"", weight:"strong" },
           { type:"official press release", label:"massie.house.gov — official press release, 2025-06-17", date:"2025-06-17", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395731", excerpt:"\"The Constitution does not permit the executive branch to unilaterally commit an act of war against a sovereign nation that hasn't attacked the United States,\" ... \"Congress has the sole power to declare war against Iran.\"", weight:"strong" },
         ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"FISA Section 702 Surveillance", icon:"🕵️", pos:"oppose", issueKey:"fisa_surveillance", issueStance:"oppose", claim:'campaign',
+        text:"He posted that “The Constitution requires I vote No on FISA 702 reauthorization,” and after the House renewed Section 702 he wrote: “I voted NO. This was a Uni-Party vote in favor of unchecked government surveillance without adequate warrants or accountability.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-04-16.",
+        source:{label:"x.com — social media post, 2026-04-16", url:"https://x.com/RepThomasMassie/status/2044831945431843086"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-16", date:"2026-04-16", link:"https://x.com/RepThomasMassie/status/2044831945431843086", excerpt:"\"I just viewed 2 Top Secret FISA docs. ... The Constitution requires I vote No on FISA 702 reauthorization.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-30", date:"2026-04-30", link:"https://x.com/RepThomasMassie/status/2049794823859630164", excerpt:"\"The House passed FISA Section 702 renewal yesterday. I voted NO. This was a Uni-Party vote in favor of unchecked government surveillance without adequate warrants or accountability.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-14", date:"2026-12-14", link:"https://x.com/RepThomasMassie/status/2132522184094658573", excerpt:"\"I’m a cosponsor of @RepAndyBiggsAZ amendment to require that the FBI get a warrant before searching for Americans in the FISA 702 database.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Cannabis Reform", icon:"🌿", pos:"support", issueKey:"cannabis_reform", issueStance:"support", claim:'campaign',
+        text:"Opposing the federal ban on hemp-THC products, he posted: “I was one of only two republicans who voted against the ban on hemp-THC products. The liquor lobby got it inserted into a critical government funding bill and the GOP just went along with it.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-14.",
+        source:{label:"x.com — social media post, 2026-12-14", url:"https://x.com/RepThomasMassie/status/2132381611014402437"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-14", date:"2026-12-14", link:"https://x.com/RepThomasMassie/status/2132381611014402437", excerpt:"\"I was one of only two republicans who voted against the ban on hemp-THC products. The liquor lobby got it inserted into a critical government funding bill and the GOP just went along with it.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Foreign Farmland Ownership", icon:"🌾", pos:"support", issueKey:"foreign_farmland_ownership", issueStance:"support", claim:'campaign',
+        text:"Quoting a report that a House-passed amendment banning foreign adversaries from buying American farmland had been stripped, he posted: “So, we’re not going to sell computer chips to China, but we’re going to sell them our farmland? Make this make sense. I’m voting NO on the Farm Bill today.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-11.",
+        source:{label:"x.com — social media post, 2026-12-11", url:"https://x.com/RepThomasMassie/status/2131377761818489005"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-11", date:"2026-12-11", link:"https://x.com/RepThomasMassie/status/2131377761818489005", excerpt:"\"So, we’re not going to sell computer chips to China, but we’re going to sell them our farmland? Make this make sense. I’m voting NO on the Farm Bill today.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Pesticide Review & Safety Rules", icon:"🐛", pos:"support", issueKey:"pesticide_rules", issueStance:"support", claim:'campaign',
+        text:"After speaking outside the Supreme Court, he posted about the “No Immunity for Glyphosate Act,” which he co-authored: “Corporations should not be shielded from accountability, and Americans deserve their day in court.” He also said he spoke “to oppose a case that would give legal immunity to pesticides.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-04-27.",
+        source:{label:"x.com — social media post, 2026-04-27", url:"https://x.com/RepThomasMassie/status/2048827895737422255"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-27", date:"2026-04-27", link:"https://x.com/RepThomasMassie/status/2048827895737422255", excerpt:"\"I talked about the \"No Immunity for Glyphosate Act,\" which I co-authored with @chelliepingree. Corporations should not be shielded from accountability, and Americans deserve their day in court.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-28", date:"2026-04-28", link:"https://x.com/RepThomasMassie/status/2048916624141422662", excerpt:"\"I spoke in front of the Supreme Court to oppose a case that would give legal immunity to pesticides. And this evening I cosponsored an amendment with @chelliepingree to strip similar immunity from the Farm Bill.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-21", date:"2026-07-21", link:"https://x.com/RepThomasMassie/status/2079640104834846963", excerpt:"\"If we’re Making America Healthy Again, government shouldn't be promoting glyphosate and providing liability immunity for corporations making it.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Take Care of Veterans", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"He posted that he was “one of five Republicans who signed a discharge petition to get a vote on the Major Richard Star Act,” which “brings veterans who were medically retired one step closer to receiving full benefits without an offset,” and that he cosponsors that act and the TAP Promotion Act.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-11-12.",
+        source:{label:"x.com — social media post, 2026-11-12", url:"https://x.com/RepThomasMassie/status/2120909927543697715"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-11-12", date:"2026-11-12", link:"https://x.com/RepThomasMassie/status/2120909927543697715", excerpt:"\"I was one of five Republicans who signed a discharge petition to get a vote on the Major Richard Star Act. The Act passed the House today and now goes to the Senate. This brings veterans who were medically retired one step closer to receiving full benefits without an offset.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-03-11", date:"2026-03-11", link:"https://x.com/RepThomasMassie/status/2031715554239623308", excerpt:"\"We discussed the Major Richard Star Act & TAP Promotion Act, both of which I cosponsor.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Sanctions on Russia", icon:"🇷🇺", pos:"oppose", issueKey:"russia_sanctions", issueStance:"oppose", claim:'campaign',
+        text:"He posted: “In 2022 I voted against Russia sanctions, pointing out that U.S. citizens would suffer from higher prices,” and “We should lift sanctions on all petroleum products, and on raw metals like copper and aluminum.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-10-11.",
+        source:{label:"x.com — social media post, 2026-10-11", url:"https://x.com/RepThomasMassie/status/2109312446498230698"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-10-11", date:"2026-10-11", link:"https://x.com/RepThomasMassie/status/2109312446498230698", excerpt:"\"In 2022 I voted against Russia sanctions, pointing out that U.S. citizens would suffer from higher prices. Glad to see Trump came around to that reality this week. We should lift sanctions on all petroleum products, and on raw metals like copper and aluminum.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-10-17", date:"2026-10-17", link:"https://x.com/RepThomasMassie/status/2111462515016380665", excerpt:"\"I was one of only 7 republicans to vote against the short-sighted Lindsay Graham sanctions bill.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"U.S. Military Support for Israel", icon:"🇮🇱", pos:"oppose", issueKey:"israel_military_aid", issueStance:"oppose", claim:'campaign',
+        text:"On a package of bomb sales to Israel, he posted: “We should stop sending these weapons.” He also wrote: “America is morally obligated to end support of Israel’s devastation of Gaza and its people. I’m cosponsoring the Block the Bombs Act to limit the transfer of offensive weapons to Israel.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-19.",
+        source:{label:"x.com — social media post, 2026-12-19", url:"https://x.com/RepThomasMassie/status/2134138443219501157"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-19", date:"2026-12-19", link:"https://x.com/RepThomasMassie/status/2134138443219501157", excerpt:"\"In other words, enough to finish destroying every school, home, and hospital in Gaza. We should stop sending these weapons.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-06-03", date:"2026-06-03", link:"https://x.com/RepThomasMassie/status/2062208022546378892", excerpt:"\"Israel has used American-supplied munitions to kill tens of thousands of innocent civilians. America is morally obligated to end support of Israel’s devastation of Gaza and its people. I’m cosponsoring the Block the Bombs Act to limit the transfer of offensive weapons to Israel.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-14", date:"2026-07-14", link:"https://x.com/RepThomasMassie/status/2077055596298203235", excerpt:"\"My conscience is clear. I will vote against using American tax dollars to fund genocide.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"AI Safety Rules", icon:"🤖", pos:"oppose", issueKey:"ai_regulation", issueStance:"oppose", claim:'campaign',
+        text:"Replying about AI, he wrote: “Open AI is the key. Legalize math and technology, don’t ban or restrict it. Let the people have it; do not reserve it to the politicians or corporations.”",
+        detail:"Campaign claim, not a vote — x.com — social media post (reply), 2026-12-07.",
+        source:{label:"x.com — social media post, 2026-12-07", url:"https://x.com/RepThomasMassie/status/2129731642348749152"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie), reply", label:"x.com — social media post, 2026-12-07", date:"2026-12-07", link:"https://x.com/RepThomasMassie/status/2129731642348749152", excerpt:"\"Open AI is the key. Legalize math and technology, don’t ban or restrict it. Let the people have it; do not reserve it to the politicians or corporations.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Support for Taiwan", icon:"🇹🇼", pos:"oppose", issueKey:"taiwan_support", issueStance:"oppose", claim:'campaign',
+        text:"On the PROTECT Taiwan Act, he posted: “The intent is to draw the U.S. into a committal position in another foreign conflict. There are only two U.S. states beginning with a ‘T’; neither are Taiwan. I voted no.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-02-10.",
+        source:{label:"x.com — social media post, 2026-02-10", url:"https://x.com/RepThomasMassie/status/2021018406816973178"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-02-10", date:"2026-02-10", link:"https://x.com/RepThomasMassie/status/2021018406816973178", excerpt:"\"The PROTECT Taiwan Act is the same type of bill we entertained before the war in Ukraine escalated. The intent is to draw the U.S. into a committal position in another foreign conflict. There are only two U.S. states beginning with a ‘T’; neither are Taiwan. I voted no.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"TikTok Sell-or-Ban Law", icon:"📱", pos:"oppose", issueKey:"tiktok_ban", issueStance:"oppose", claim:'campaign',
+        text:"He posted: “I don’t even have the TikTok app but I knew there was a reason I voted not to ban it back in the day…”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-09-08.",
+        source:{label:"x.com — social media post, 2026-09-08", url:"https://x.com/RepThomasMassie/status/2097320937863475538"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-09-08", date:"2026-09-08", link:"https://x.com/RepThomasMassie/status/2097320937863475538", excerpt:"\"I don’t even have the TikTok app but I knew there was a reason I voted not to ban it back in the day…\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"End DEI Programs", icon:"🚫", pos:"support", issueKey:"end_dei", issueStance:"support", claim:'campaign',
+        text:"He posted: “I'm a cosponsor of the Dismantle DEI Act of 2025,” describing H.R. 925 as a bill that “would eliminate federal funding for DEI offices and programs, rescind related executive orders, and establish a private right of action for individuals to sue over violations of its provisions.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-04-22.",
+        source:{label:"x.com — social media post, 2026-04-22", url:"https://x.com/RepThomasMassie/status/2046985835195568193"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-22", date:"2026-04-22", link:"https://x.com/RepThomasMassie/status/2046985835195568193", excerpt:"\"I'm a cosponsor of the Dismantle DEI Act of 2025. HR 925, @RepMichaelCloud's bill, would eliminate federal funding for DEl offices and programs, rescind related executive orders, and establish a private right of action for individuals to sue over violations of its provisions.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Transgender Athletes", icon:"🏅", pos:"oppose", issueKey:"trans_athletes", issueStance:"oppose", claim:'campaign',
+        text:"He posted: “I voted for HR 1028 the ‘Protection of Women in Olympic and Amateur Sports Act’ today,” noting “The bill prohibits men from competing against women in federally sanctioned amateur athletic competitions.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-02-03.",
+        source:{label:"x.com — social media post, 2026-02-03", url:"https://x.com/RepThomasMassie/status/2018808853811413163"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-02-03", date:"2026-02-03", link:"https://x.com/RepThomasMassie/status/2018808853811413163", excerpt:"\"I voted for HR 1028 the “Protection of Women in Olympic and Amateur Sports Act” today in @JudiciaryGOP. The bill prohibits men from competing against women in federally sanctioned amateur athletic competitions. @RepHageman is right. This isn't complicated!\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Birthright Citizenship", icon:"📜", pos:"oppose", issueKey:"birthright_citizenship", issueStance:"oppose", claim:'campaign',
+        text:"He posted: “I signed a brief to the Supreme Court in support of Trump's EO on birthright citizenship. Giving children of illegal aliens automatic American citizenship incentivizes unlawful immigration. To protect our national sovereignty, this practice must end.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-01-28.",
+        source:{label:"x.com — social media post, 2026-01-28", url:"https://x.com/RepThomasMassie/status/2016656984380944509"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-01-28", date:"2026-01-28", link:"https://x.com/RepThomasMassie/status/2016656984380944509", excerpt:"\"I signed a brief to the Supreme Court in support of Trump's EO on birthright citizenship. Giving children of illegal aliens automatic American citizenship incentivizes unlawful immigration. To protect our national sovereignty, this practice must end.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-01-29", date:"2026-01-29", link:"https://x.com/RepThomasMassie/status/2016921730850177192", excerpt:"\"I am a cosponsor of @RepBrianBabin's HR 569, the Birthright Citizenship Act of 2025. This bill closes a loophole that incentivizes illegal aliens to break our laws. Under its provisions, children of illegal aliens would not qualify for 14th Amendment birthright citizenship.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Balanced Budget Amendment", icon:"📜", pos:"support", issueKey:"balanced_budget_amendment", issueStance:"support", claim:'campaign',
+        text:"He posted: “I voted YES on the Balanced Budget Amendment to the Constitution today. Congress must end the reckless spending!” He added that the version voted on “allows Congress to bust the budget with a 2/3 majority.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-03-18.",
+        source:{label:"x.com — social media post, 2026-03-18", url:"https://x.com/RepThomasMassie/status/2034386799498260981"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-03-18", date:"2026-03-18", link:"https://x.com/RepThomasMassie/status/2034386799498260981", excerpt:"\"I voted YES on the Balanced Budget Amendment to the Constitution today. Congress must end the reckless spending! Unfortunately this BBA allows Congress to bust the budget with a 2/3 majority — an already common threshold reached by the Uniparty for omnibus spending bills.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"End Sanctuary Cities", icon:"🚫", pos:"support", issueKey:"sanctuary_cities", issueStance:"support", claim:'campaign',
+        text:"He posted: “I voted for the Shut Down Sanctuary Policies Act of 2026,” adding “Sanctuary cities endanger citizens & encourage lawlessness.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-03-06.",
+        source:{label:"x.com — social media post, 2026-03-06", url:"https://x.com/RepThomasMassie/status/2029972984455180418"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-03-06", date:"2026-03-06", link:"https://x.com/RepThomasMassie/status/2029972984455180418", excerpt:"\"I voted for the Shut Down Sanctuary Policies Act of 2026 in @JudiciaryGOP. Sanctuary cities endanger citizens & encourage lawlessness. This common-sense bill protects local law enforcement when they choose to assist federal immigration authorities.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"USAID & Foreign Aid Cuts", icon:"🌍", pos:"support", issueKey:"usaid_foreign_aid", issueStance:"support", claim:'campaign',
+        text:"He posted “End all foreign aid,” and wrote that he offered an amendment “to zero out $315 mil. to NED” and “voted against the final bill which contained the NED funding.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-04-09.",
+        source:{label:"x.com — social media post, 2026-04-09", url:"https://x.com/RepThomasMassie/status/2042195158481924304"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-09", date:"2026-04-09", link:"https://x.com/RepThomasMassie/status/2042195158481924304", excerpt:"\"End all foreign aid\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-01-28", date:"2026-01-28", link:"https://x.com/RepThomasMassie/status/2016446808172413424", excerpt:"\"I offered an amendment to zero out $315 mil. to NED (as did Crane). I voted for Crane’s amendment to zero out NED. When Crane’s amendment to cut NED did not pass, I voted against the final bill which contained the NED funding.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Ban Congressional Stock Trading", icon:"🚫", pos:"support", issueKey:"stock_trading_ban", issueStance:"support", claim:'campaign',
+        text:"Replying to the Speaker about a stock trading ban vote, he wrote: “You could ban stock trading by U.S. Representatives tomorrow with a simple change to House rules,” and separately: “If we really wanted to ban stock trading for members of Congress, we would offer stand alone legislation and could get a large bipartisan majority.”",
+        detail:"Campaign claim, not a vote — x.com — social media post (reply), 2026-07-28.",
+        source:{label:"x.com — social media post, 2026-07-28", url:"https://x.com/RepThomasMassie/status/2082228300684857750"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie), reply", label:"x.com — social media post, 2026-07-28", date:"2026-07-28", link:"https://x.com/RepThomasMassie/status/2082228300684857750", excerpt:"\"You could ban stock trading by U.S. Representatives tomorrow with a simple change to House rules. It wouldn’t even have to go through the Senate or be signed by the President.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-22", date:"2026-07-22", link:"https://x.com/RepThomasMassie/status/2079956936913482028", excerpt:"\"If we really wanted to ban stock trading for members of Congress, we would offer stand alone legislation and could get a large bipartisan majority, and the bill would have a chance of passing on the Senate.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Congressional Accountability", icon:"🏛️", pos:"support", issueKey:"congress_accountability", issueStance:"support", claim:'campaign',
+        text:"He posted: “Transparency is essential to the operation of government, and Americans have a right to know if their taxpayer dollars settled congressional sexual misconduct claims. I introduced my resolution to expose the slush fund yesterday. It passed the House by a vote of 420-0.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-07-01.",
+        source:{label:"x.com — social media post, 2026-07-01", url:"https://x.com/RepThomasMassie/status/2072312450519568650"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-01", date:"2026-07-01", link:"https://x.com/RepThomasMassie/status/2072312450519568650", excerpt:"\"Transparency is essential to the operation of government, and Americans have a right to know if their taxpayer dollars settled congressional sexual misconduct claims. I introduced my resolution to expose the slush fund yesterday. It passed the House by a vote of 420-0.\"" },
+        ] },
+      // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
+      { topic:"Market-Based Healthcare", icon:"💊", pos:"support", issueKey:"healthcare_market", issueStance:"support", claim:'campaign',
+        text:"Criticizing his party’s record, he posted: “Our party has made no serious effort to repeal Obamacare and legalize affordable health insurance after taking control of the House, Senate & White House. Why? Because the current system enriches insurance and hospital companies.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-07-08.",
+        source:{label:"x.com — social media post, 2026-07-08", url:"https://x.com/RepThomasMassie/status/2074985853651169361"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-08", date:"2026-07-08", link:"https://x.com/RepThomasMassie/status/2074985853651169361", excerpt:"\"Might as well call it Trumpcare now. Our party has made no serious effort to repeal Obamacare and legalize affordable health insurance after taking control of the House, Senate & White House. Why? Because the current system enriches insurance and hospital companies.\"" },
+        ] },
     ],
     owens: [
       { topic:'Background-Check Bills', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Opposing the 2021 background-check bills, said "in this last week, I received over 1,000 emails from constituents in strong opposition to these anti-gun bills," describing the right to own a gun as "granted to me by God" and something that "cannot be taken away from me by D.C. bureaucrats."', source:{label:'Washington Examiner, March 11, 2021', url:'https://www.washingtonexaminer.com/news/burgess-owens-slams-gun-control-legislation-right-own-gun-granted-god'} },
