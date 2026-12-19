@@ -1,0 +1,781 @@
+{
+  "_meta": {
+    "jurisdiction": "WV",
+    "stateName": "West Virginia",
+    "legislature": "West Virginia Legislature",
+    "sessions": [
+      "87th Legislature — 2025 Regular Session",
+      "87th Legislature — 2026 Regular Session"
+    ],
+    "source": "West Virginia Legislature official bill history and floor roll call PDFs (wvlegislature.gov)",
+    "policy": "Hand-reviewed 2025–2026 87th West Virginia Legislature bills whose official Title and text point one clear way on a canonical db/issue-keys.json topic. Zero weights, levels, or primary labels; each mapped idea row counts 1 on its topic.",
+    "reviewedAt": "2026-12-18"
+  },
+  "bills": [
+    {
+      "bill": "SB 250",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Budget Bill",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=250&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts West Virginia's fiscal year 2027 general revenue budget funding public schools, Medicaid, state agencies, and public services."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Authorizes annual state general revenue appropriations across state departments and public programs rather than cutting overall spending."
+        }
+      ]
+    },
+    {
+      "bill": "SB 63",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Creating Sustaining Opportunities for Academics in Rural Schools Act",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=63&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes targeted funding and academic support provisions to sustain public schools in rural West Virginia counties."
+        }
+      ]
+    },
+    {
+      "bill": "SB 388",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Requiring public elementary or secondary schools to make Aitken Bible available to certain classrooms",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=388&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs public elementary and secondary schools to make the historic Aitken Bible available in designated social studies and history classrooms."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes a state mandate placing a religious text in public school classrooms over objections about church-state separation in public education."
+        }
+      ]
+    },
+    {
+      "bill": "SB 531",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Establishing First Amendment Preservation Act",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=531&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens statutory protections for free speech and expression against government restrictions under the First Amendment Preservation Act."
+        }
+      ]
+    },
+    {
+      "bill": "SB 586",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Modifying requirements for public water systems",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=586&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates operational, oversight, and compliance standards governing public drinking water systems in West Virginia."
+        }
+      ]
+    },
+    {
+      "bill": "SB 640",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Prohibiting release of certain personal information of contributors to political elections",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=640&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts public disclosure of certain personal identifying information about political campaign donors and contributors."
+        },
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Shields personal contact and identifying information of political contributors from public release."
+        }
+      ]
+    },
+    {
+      "bill": "SB 641",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Relating generally to aboveground storage tanks",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=641&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Relaxes and narrows state regulatory and inspection mandates on industrial aboveground storage tanks."
+        },
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Reduces state oversight requirements originally enacted to protect West Virginia drinking water sources from aboveground chemical storage tank leaks."
+        }
+      ]
+    },
+    {
+      "bill": "SB 645",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Prohibiting surprise billing of ground emergency medical services by nonparticipating providers",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=645&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects patients from out-of-network surprise balance bills for ground ambulance and emergency medical transport services."
+        },
+        {
+          "issueKey": "medical_debt",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits unexpected out-of-network emergency transport charges that commonly generate patient medical debt."
+        }
+      ]
+    },
+    {
+      "bill": "SB 659",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Prohibiting certain restrictions on regulation of accessory dwelling units",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=659&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Preempts restrictive local zoning barriers to make it easier for homeowners to build accessory dwelling units and expand housing supply."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases residential housing options by limiting municipal restrictions on accessory dwelling units."
+        }
+      ]
+    },
+    {
+      "bill": "SB 888",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Creating Judicial Deference Reform Act",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=888&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Ends automatic judicial deference to state administrative agencies' interpretations of statutes and rules, curbing executive regulatory power."
+        },
+        {
+          "issueKey": "checks_balances",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires courts to independently interpret state law rather than deferring to executive agency interpretations."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4012",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Relating to reducing the regulatory burden on utility companies when constructing and maintaining lines",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=4012&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Streamlines permitting and regulatory approval requirements for utility companies building and maintaining electric and service lines."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Reduces state regulatory obligations on utility infrastructure construction and maintenance."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4025",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Exempting certain employees from the classified civil service system",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=4025&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "civil_service_control",
+          "supportMeaning": "yea_supports",
+          "rationale": "Moves additional state positions out of the classified merit civil service system into at-will classified-exempt status."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4198",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "E-Verify Safe Harbor Act",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=4198&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "e_verify",
+          "supportMeaning": "yea_supports",
+          "rationale": "Encourages employer use of the federal E-Verify employment eligibility verification system by creating safe-harbor protections."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4481",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "WV Load Forecast Accountability Act",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=4481&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes accountability and verification standards for electric utility load forecasts to ensure grid capacity and reliability."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4600",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Require all ballots for primary and general elections be received not later than the close of polls",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=4600&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Ends post-election-day grace periods by requiring mail-in and absentee ballots to arrive before polls close on election day."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets a strict close-of-polls receipt deadline for all primary and general election ballots."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5074",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Relating to changing the allocation of proceeds in the Medical Cannabis Program Fund",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=5074&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates how West Virginia allocates state Medical Cannabis Program Fund revenues across program administration and related accounts."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5319",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Camping ban on certain public property",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=5319&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "homeless",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits unauthorized camping on designated public property rather than expanding housing-first shelter services."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates enforceable penalties restricting unauthorized encampments on public property."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5441",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Reforming State Personnel System",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=5441&year=2026&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "civil_service_control",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reforms West Virginia's state personnel structure to expand executive flexibility and at-will management over state employees."
+        }
+      ]
+    },
+    {
+      "bill": "SB 85",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Prohibiting use or sale of abortifacients",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=85&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits the sale, distribution, and use of abortion-inducing medications in West Virginia."
+        },
+        {
+          "issueKey": "mifepristone",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bans access to and distribution of abortifacient drugs including medication abortion pills."
+        }
+      ]
+    },
+    {
+      "bill": "SB 154",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Prohibiting sexual orientation instruction in public schools",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=154&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits public schools from providing classroom instruction on sexual orientation."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts public school classroom instruction on sexual orientation in favor of parental authority over sensitive topics."
+        }
+      ]
+    },
+    {
+      "bill": "SB 299",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Modifying WV regulations on pubertal modulation, hormonal therapy, and gender reassignment",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=299&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens state prohibitions on gender-affirming medical care including puberty blockers and hormone therapy for minors."
+        }
+      ]
+    },
+    {
+      "bill": "SB 460",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Relating to vaccine requirements",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=460&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates religious and philosophical exemptions from West Virginia's mandatory school immunization requirements."
+        }
+      ]
+    },
+    {
+      "bill": "SB 474",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Ending diversity, equity, and inclusion programs",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=474&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits state agencies, public schools, and public higher education institutions from operating diversity, equity, and inclusion offices and programs."
+        }
+      ]
+    },
+    {
+      "bill": "SB 505",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Ensuring Reliable and Affordable Electricity Act",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=505&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets state policy prioritizing dispatchable baseload power generation and grid reliability for West Virginia electric utilities."
+        },
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Supports continued operation and development of coal, natural gas, and other dispatchable power plants in West Virginia."
+        }
+      ]
+    },
+    {
+      "bill": "SB 526",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Creating Pharmacist Prescribing Authority Act",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=526&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "healthcare_market",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands scope of practice by authorizing licensed pharmacists to test and prescribe medications for specified common conditions."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Broadens patient access to routine clinical testing and prescriptions through community pharmacies."
+        }
+      ]
+    },
+    {
+      "bill": "SB 627",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Removing prohibition against leasing state-owned pore spaces underlying state lands",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=627&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "lands_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes leasing underground pore spaces beneath designated state lands for industrial carbon sequestration projects."
+        },
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Opens state-owned subsurface pore space to support energy and carbon-capture development."
+        }
+      ]
+    },
+    {
+      "bill": "SB 663",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Creating Fair Access to Financial Services Act",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=663&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits large financial institutions from denying banking services based on political, religious, or lawful-industry criteria."
+        },
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects individuals and businesses from being debanked over protected speech, beliefs, or lawful affiliations."
+        }
+      ]
+    },
+    {
+      "bill": "SB 718",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Relating to hospital transparency",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=718&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "health_price_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires hospitals to disclose standardized pricing and financial transparency data so patients can compare medical charges."
+        },
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Promotes price competition and cost visibility across West Virginia hospitals."
+        }
+      ]
+    },
+    {
+      "bill": "SB 837",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Eliminating WV Office of Equal Opportunity",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=837&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Abolishes the state Office of Equal Opportunity as part of rolling back state diversity and equal-opportunity offices."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Eliminates a dedicated state administrative office and its associated operating overhead."
+        }
+      ]
+    },
+    {
+      "bill": "SB 914",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Relating to testing and attendance requirements for private, parochial, and church schools",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=914&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reduces state testing and attendance regulatory mandates on private, parochial, and church schools."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands autonomy for families choosing nonpublic and religious education options."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2008",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Executive Branch Reorganization",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=2008&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "civil_service_control",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reorganizes executive branch agencies and expands gubernatorial authority over agency leadership and personnel."
+        },
+        {
+          "issueKey": "gov_waste",
+          "supportMeaning": "yea_supports",
+          "rationale": "Consolidates executive departments and agencies aimed at streamlining state government administration."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2013",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Transfer of employees to classified exempt service",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=2013&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "civil_service_control",
+          "supportMeaning": "yea_supports",
+          "rationale": "Transfers specified state agency positions from classified civil service protections to classified-exempt at-will status."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2014",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Certified Microgrid Program",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=2014&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "datacenter_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a Certified Microgrid Program allowing dedicated behind-the-meter power generation for high-impact data centers."
+        },
+        {
+          "issueKey": "datacenter_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a state permitting and tax framework to attract large-scale data center developments to West Virginia."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2026",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Budget Bill",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=2026&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts West Virginia's fiscal year 2026 general revenue budget funding public education, healthcare, infrastructure, and state agencies."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Authorizes annual statewide general fund appropriations across executive, judicial, and public service programs."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2117",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Relating to when Mail In Ballots are Due",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=2117&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens the receipt deadline for mail-in absentee ballots to close of polls on election day."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Eliminates post-election-day ballot arrival windows to establish a uniform election-day deadline."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2354",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Banning certain products from food in West Virginia",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=2354&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "food_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits seven synthetic food dyes and specified chemical preservatives in school meals and food products sold in West Virginia."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2451",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "To facilitate the creation of home-based businesses",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=2451&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes local regulatory barriers to starting and operating low-impact home-based small businesses."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Limits municipal licensing and zoning restrictions on home-based enterprises."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2755",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Providing that the West Virginia Board of Education submit rules and policies to the Legislature",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=2755&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "checks_balances",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires State Board of Education rules and policies to be submitted for legislative review and oversight."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Curbs the independent policymaking authority of the State Board of Education over public schools."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3016",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Photo voter ID",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=3016&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "voter_id",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires voters casting in-person ballots in West Virginia elections to present an approved photo identification."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens in-person voter identity verification standards at West Virginia polling places."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3030",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Administration of the West Virginia Water Pollution Control Act",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=3030&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Relaxes state water-quality permitting and enforcement provisions under the West Virginia Water Pollution Control Act."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Reduces state environmental compliance requirements on permitted water discharges."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3297",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Establishing the Washington Center for Civics, Culture, and Statesmanship at West Virginia University",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=3297&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "civics_education",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates and funds a dedicated academic center at West Virginia University focused on American civics, constitutional history, and statesmanship."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3342",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Firearms Industry Nondiscrimination Act",
+      "sourceUrl": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=3342&year=2025&sessiontype=RS&btype=bill",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits state contracts with financial institutions that boycott or discriminate against firearms and ammunition companies."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "SB 392",
+      "why": "2026 Personal income tax reduction: final passage votes were lopsided (<10% losing side: House 88-8, Senate 32-2)."
+    },
+    {
+      "bill": "SB 84",
+      "why": "2026 Prohibiting law enforcement surveillance cameras on private property: final concurrence votes were lopsided (House 93-0, Senate 34-0)."
+    },
+    {
+      "bill": "HB 4106",
+      "why": "2026 Constitutional carry for 18- to 20-year-olds: final passage votes were lopsided (<10% losing side: House 87-9, Senate 31-3)."
+    },
+    {
+      "bill": "SB 59",
+      "why": "2026 Voter eligibility and residency requirements: final passage votes were lopsided (House 92-4, Senate 33-0)."
+    },
+    {
+      "bill": "SB 643",
+      "why": "2026 Discontinuing WV Supreme Court Public Campaign Financing Program: final passage votes were lopsided (House 85-9, Senate 32-1)."
+    },
+    {
+      "bill": "SB 686",
+      "why": "2026 Coal Co-tenancy Modernization and Miners Protection Act: final passage votes were lopsided (House 85-8, Senate 34-0)."
+    },
+    {
+      "bill": "SB 481",
+      "why": "2026 Relating to elections: final passage votes were unanimous/lopsided (House 96-0, Senate 33-0)."
+    },
+    {
+      "bill": "SB 486",
+      "why": "2025 Clarifying eligibility requirements to vote in WV elections: final passage votes were lopsided (<10% losing side in both chambers)."
+    },
+    {
+      "bill": "SB 490",
+      "why": "2025 Prohibiting ranked-choice voting in WV elections: final passage votes were lopsided (<10% losing side in both chambers)."
+    },
+    {
+      "bill": "HB 2167",
+      "why": "2025 Public charter schools code provisions: final concurrence passage was lopsided (<10% losing side in both chambers)."
+    }
+  ]
+}

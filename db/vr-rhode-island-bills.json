@@ -1,0 +1,765 @@
+{
+  "_meta": {
+    "jurisdiction": "RI",
+    "stateName": "Rhode Island",
+    "legislature": "Rhode Island General Assembly",
+    "sessions": [
+      "2025–2026 Rhode Island General Assembly (2025 & 2026 Regular Sessions)"
+    ],
+    "source": "Rhode Island General Assembly official bill text (webserver.rilegislature.gov) and floor roll call votes (votes.rilegislature.gov)",
+    "policy": "Hand-reviewed 2025–2026 Rhode Island General Assembly bills whose official Title and Legislative Council Explanation point one clear way on a canonical db/issue-keys.json topic. Zero weights, levels, or primary labels; each mapped idea row counts 1 on its topic. Identical House/Senate companion bills are deduplicated.",
+    "reviewedAt": "2026-12-18"
+  },
+  "bills": [
+    {
+      "bill": "2025-H 5076",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "FY 2026 State Budget (Appropriations for Fiscal Year Ending June 30, 2026)",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5076Aaa.htm",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts Rhode Island's annual state operating budget funding public schools, Medicaid, infrastructure, and state agencies for fiscal year 2026."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Authorizes overall state general revenue and total appropriations for fiscal year 2026 rather than reducing state spending."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7127",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "FY 2027 State Budget (Appropriations for Support of the State for FY 2027)",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7127Aaa.htm",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts Rhode Island's annual state operating budget funding public education, health programs, public safety, and state services for fiscal year 2027."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Authorizes state general revenue and total appropriations for fiscal year 2027 rather than cutting state spending."
+        }
+      ]
+    },
+    {
+      "bill": "2025-S 359",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Unlawful Sale of Prohibited Firearms (Assault Weapons Ban)",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0359A.htm",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Defines prohibited semiautomatic assault-style firearms and bans their manufacture, sale, and purchase in Rhode Island."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts the lawful sale, transfer, and acquisition of defined semiautomatic firearms in Rhode Island."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 5029",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Minimum Wage Increase ($16 in 2026, $17 in 2027)",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5029.htm",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises Rhode Island's statutory minimum wage to $16 per hour in 2026 and $17 per hour in 2027."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 5726",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "The Freedom to Read Act",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5726A.htm",
+      "issues": [
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits public and school libraries from censoring or removing library materials based on partisan, ideological, or personal disapproval."
+        },
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects free expression and open access to books and information in Rhode Island public and school libraries."
+        }
+      ]
+    },
+    {
+      "bill": "2025-S 520",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Permanent Mail Ballot Application List Modernization",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0520A.htm",
+      "issues": [
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modernizes and streamlines the process for Rhode Island voters to enroll on the permanent mail ballot application list."
+        }
+      ]
+    },
+    {
+      "bill": "2025-S 462",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Harm Reduction Center Pilot Program Extension",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0462A.htm",
+      "issues": [
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends the sunset of Rhode Island's harm reduction center pilot program designed to prevent fatal drug overdoses."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 5565",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "The Rhode Island Kratom Act",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5565A.htm",
+      "issues": [
+        {
+          "issueKey": "food_drug_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Regulates the manufacture, labeling, and distribution of kratom products and bans adulterated or underage sales."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 5801",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Low and Moderate Income Housing Act Amendments",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5801A.htm",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Streamlines municipal review definitions and procedures for approving low- and moderate-income housing developments."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands eligibility and permitting pathways for income-restricted affordable housing units."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 5797",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Zoning Ordinances — Co-Living Housing",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5797A.htm",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds co-living housing to state zoning statutes to expand permitted residential housing supply options."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 5800",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Zoning Ordinances — Residential Development in Commercial Districts",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5800A.htm",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows residential housing development within commercial zoning districts to increase housing supply."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 6162",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Providence FY 2026 Property Tax Levy Cap Exception (Up to 8%)",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H6162.htm",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Permits the City of Providence a one-year exception to exceed Rhode Island's 4% municipal property tax levy cap up to 8% for FY 2026."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Authorizes a higher local property tax levy increase above the standard statewide statutory cap."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 6126",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Coastal Resources Management Council Restructuring",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H6126A.htm",
+      "issues": [
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restructures the Coastal Resources Management Council to require members with environmental qualifications and expertise to oversee coastal preservation."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 5687",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Energy Facility Siting Act — Underground Utility Cables",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5687A.htm",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Advances measures to underground electric utility transmission cables in Providence and East Providence to strengthen grid resilience."
+        },
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes financing mechanisms to bury and modernize electric utility transmission infrastructure."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7183",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Building Benchmarking and Reporting Act of 2026 (Veto Override)",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7183.htm",
+      "issues": [
+        {
+          "issueKey": "building_appliance_efficiency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a mandatory energy benchmarking and public reporting program for large residential and nonresidential buildings of 25,000+ square feet."
+        },
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires large-building energy performance reporting through the Office of Energy Resources to drive emissions reductions."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7434",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Prohibiting ICE Agents Within 200 Feet of Polling Places",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7434A.htm",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits federal ICE employees, agents, or officials from operating within 200 feet of any Rhode Island polling place during early or election-day voting."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7415",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Charter Public Schools Three-Year Approval Moratorium",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7415A.htm",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars state approval or funding of any new or expanded charter public schools for the 2026–2029 school years."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Pauses charter school expansion to protect funding and enrollment stability for traditional public school districts."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7163",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Prohibiting Participation in Federal School Voucher Tax Credit",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7163.htm",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits Rhode Island from opting into the federal school voucher tax credit for scholarship-granting organizations without approval of both the General Assembly and Governor."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Blocks automatic state participation in federal private-school voucher tax credits to prioritize public school funding."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7202",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "The Rhode Island Federal Constitution Defense Act",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7202.htm",
+      "issues": [
+        {
+          "issueKey": "checks_balances",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a state civil cause of action allowing residents to sue officials acting under color of federal law for violating federal constitutional rights."
+        },
+        {
+          "issueKey": "states_federal_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Asserts state court jurisdiction and remedies to check federal constitutional overreach against Rhode Island residents."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7290",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Restrictions on Self-Service Checkout Stations Act",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7290A.htm",
+      "issues": [
+        {
+          "issueKey": "ai_jobs_automation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates a minimum ratio of staffed manual checkout lanes to automated self-service checkout stations to protect retail workers from automation displacement."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits employer workload assignments on employees monitoring self-service checkout stations and preserves staffed cashier shifts."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Imposes state statutory staffing and ratio mandates on retail store checkout operations."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 8400",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Ban on Thermal Waste Conversion / Pyrolysis at Quonset",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8400A.htm",
+      "issues": [
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits the operation of thermal waste conversion and pyrolysis facilities within the Quonset Point/Davisville Industrial Park."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts a statutory industrial siting prohibition on thermal waste conversion facilities."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 8294",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Energy Storage Permitted By Right on Abandoned or Contaminated Property",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8294A.htm",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Permits battery and energy storage systems by right on abandoned or contaminated sites to strengthen electric grid storage capacity."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes local zoning barriers by designating energy storage on brownfield and abandoned properties as a permitted use by right."
+        }
+      ]
+    },
+    {
+      "bill": "2026-S 2504",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Warehouse Worker Protection Act",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2504A.htm",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires warehouse distribution centers to provide written quota disclosures and protects workers from unsafe or undisclosed productivity quotas."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes state workplace quota transparency and compliance rules for warehouse employers."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7625",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Zero Cost-Share Health Insurance Coverage for State-Recommended Vaccinations",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7625A.htm",
+      "issues": [
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates commercial insurers and Medicaid managed care plans cover state-recommended vaccinations without patient cost-sharing."
+        },
+        {
+          "issueKey": "pandemic_preparedness",
+          "supportMeaning": "yea_supports",
+          "rationale": "Guarantees no-cost access to vaccinations recommended by the Rhode Island Department of Health."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 5575",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Long-Term Utility Contracting for Nuclear Power",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5575A.htm",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes Rhode Island electric utilities to procure nuclear power and enter into long-term nuclear power supply contracts."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enables utility participation in baseload nuclear transmission and long-term supply procurement."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 8463",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Prohibiting Force or Weapons to Resist Custody in DOC Facilities",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8463A.htm",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes it a criminal offense for a person in Department of Corrections custody to use force or a weapon to resist correctional officers."
+        },
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens criminal penalties protecting correctional and law enforcement officers from violent resistance in custody."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 5130",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Crime Gun Ballistics Testing and NIBIN Reporting",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5130A.htm",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires law enforcement to submit crime guns and test-fired casings for ballistic testing and entry into the national NIBIN tracing network."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands forensic ballistics tracing to help investigators solve gun crimes and track illegal firearms."
+        }
+      ]
+    },
+    {
+      "bill": "2025-S 828",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Police Officer Line-of-Duty Cardiovascular Disability Presumption",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0828.htm",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends the line-of-duty disability presumption for heart disease, stroke, and hypertension to Rhode Island police officers."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 8544",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Rhode Island Cannabis Act — Social Equity and Retail Licensing",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8544.htm",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates Rhode Island Cannabis Act licensing rules and establishes a certification process for social equity and cannabis retail licenses."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7538",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Use of Artificial Intelligence by Healthcare Providers Notification Act",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7538A.htm",
+      "issues": [
+        {
+          "issueKey": "ai_content_labels",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires healthcare providers and facilities to notify patients when artificial intelligence is used to record or memorialize patient visits."
+        },
+        {
+          "issueKey": "ai_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory patient-disclosure rules governing clinical use of artificial intelligence tools."
+        }
+      ]
+    },
+    {
+      "bill": "2026-S 3036",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Expungement of Criminal Records for Multiple Offenses",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3036A.htm",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands criminal record expungement eligibility to allow individuals convicted of multiple felonies and misdemeanors to petition courts for expungement."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 6118",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Insurance Coverage for Acute Mental Health Crisis Mobile Response",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H6118A.htm",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires health insurers to cover acute mental health crisis mobile response and stabilization services."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 5580",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Renewable Net Metering Eligibility and Excess Energy Credits",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5580.htm",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits utilities from restricting net-metering site eligibility based on prior consumption and requires excess renewable generation to be credited to consumers."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 6173",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Rhode Island Anti-Bid-Rigging Act",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H6173A.htm",
+      "issues": [
+        {
+          "issueKey": "gov_waste",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Rhode Island Anti-Bid-Rigging Act to prohibit collusive bidding and protect taxpayer dollars in public procurement."
+        },
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates statutory enforcement and penalties against contractors that engage in anti-competitive bid rigging on public works."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 5956",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Rhode Island Housing Resources Act — Affordable Housing Underwriting Pilot",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5956A.htm",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Secretary of Housing to establish a four-year pilot program using alternative underwriting criteria to expand affordable housing development."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7753",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Felony Penalty for Disarming a Peace Officer",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7753A.htm",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes removing or attempting to remove a firearm or weapon from a peace officer a felony offense."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes felony criminal penalties for attempting to disarm law enforcement officers."
+        }
+      ]
+    },
+    {
+      "bill": "2026-S 2480",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Access to Public Records — Traffic Accident Data",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2480A.htm",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Designates traffic accident data as a public record under Rhode Island's Access to Public Records Act, subject to federal privacy law."
+        }
+      ]
+    },
+    {
+      "bill": "2025-H 6066",
+      "year": 2025,
+      "session": "2025 Regular",
+      "title": "Temporary Disability Insurance Taxable Wage Base Increase",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText25/HouseText25/H6066A.htm",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases the taxable wage base for Rhode Island's Temporary Disability Insurance and Temporary Caregiver Insurance fund to expand paid family and medical leave benefits."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7361",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Quality Self-Directed Supports Act of 2026",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7361A.htm",
+      "issues": [
+        {
+          "issueKey": "disability_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands access to self-directed community support programs for Rhode Islanders with developmental disabilities."
+        }
+      ]
+    },
+    {
+      "bill": "2026-S 2921",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Fair Employment Practices — Domestic Workers Inclusion",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2921A.htm",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends Rhode Island Fair Employment Practices Act workplace anti-discrimination protections to domestic service workers."
+        }
+      ]
+    },
+    {
+      "bill": "2026-H 7865",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Weather-Related Home Hardening Grant Framework",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7865A.htm",
+      "issues": [
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a state framework for the Department of Business Regulation to pursue grants funding home hardening against weather-related storm losses."
+        }
+      ]
+    },
+    {
+      "bill": "2026-S 2160",
+      "year": 2026,
+      "session": "2026 Regular",
+      "title": "Rhode Island Noncompetition Agreement Act Ban",
+      "sourceUrl": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2160.htm",
+      "issues": [
+        {
+          "issueKey": "noncompete_agreements",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits employee noncompetition agreements in Rhode Island except in connection with the sale of a business."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands worker job mobility by banning restrictive noncompete clauses while preserving trade-secret remedies."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "2025-S 125",
+      "why": "Identical Senate companion to 2025-H 5029 (Minimum Wages) — deduplicated to prevent double-counting."
+    },
+    {
+      "bill": "2025-S 238",
+      "why": "Identical Senate companion to 2025-H 5726 (Freedom to Read Act) — deduplicated to prevent double-counting."
+    },
+    {
+      "bill": "2025-H 5709",
+      "why": "Identical House companion to 2025-S 520 (Mail Ballots) — deduplicated to prevent double-counting."
+    },
+    {
+      "bill": "2025-S 792",
+      "why": "Identical Senate companion to 2025-H 5565 (Rhode Island Kratom Act) — deduplicated to prevent double-counting."
+    },
+    {
+      "bill": "2025-S 1088",
+      "why": "Identical Senate companion to 2025-H 5801 (Low and Moderate Income Housing) — deduplicated to prevent double-counting."
+    },
+    {
+      "bill": "2026-S 2260",
+      "why": "Identical Senate companion to 2026-H 7183 (Building Benchmarking Act veto override) — deduplicated to prevent double-counting."
+    },
+    {
+      "bill": "2026-S 3339",
+      "why": "Identical Senate companion to 2026-H 7434 (ICE Polling Place Buffer) — deduplicated to prevent double-counting."
+    },
+    {
+      "bill": "2026-S 2605",
+      "why": "Identical Senate companion to 2026-H 7202 (Federal Constitution Defense Act) — deduplicated to prevent double-counting."
+    },
+    {
+      "bill": "2026-S 2342",
+      "why": "Identical Senate companion to 2026-H 7290 (Self-Service Checkout Stations) — deduplicated to prevent double-counting."
+    },
+    {
+      "bill": "2025-H 6283",
+      "why": "Narrow municipal local bill (Burrillville Land Trust) — excluded in favor of statewide policy measures."
+    }
+  ]
+}
