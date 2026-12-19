@@ -318,7 +318,9 @@
   function searchHref() { return page() === 'home' ? '#' + EYE_ID : EYE_HREF; }
 
   var ZONES = {
-    join:   { title: 'Join the people', icon: '🗂️',
+    // Same person-plus glyph as the top bar's red JOIN THE PEOPLE button
+    // (compare-hub.js), drawn inline so it stays crisp at any size.
+    join:   { title: 'Join the people', icon: '<svg class="pdxfc-join-svg" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM3 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 019.374 21c-2.331 0-4.512-.645-6.374-1.766z"/></svg>',
               line: 'Make a profile, set your stances to compare with politicians, and choose how you show up.',
               more: 'Your profile keeps your stances in one place, so you can compare them with the people on your ballot.' },
     ballot: { title: 'Ballot and location', icon: '🗳️',
@@ -635,6 +637,9 @@
     '.pdxfc-tile[aria-pressed="false"]{opacity:0.82;}',
     '.pdxfc-tile[aria-pressed="false"]:hover{opacity:1;}',
     '.pdxfc-zh{display:flex;align-items:center;gap:0.55rem;margin-bottom:0.4rem;}',
+    // The Join the people person-plus glyph, sized to sit inside its red icon badge on tiles and the card header.
+    '.pdxfc-join-svg{display:block;width:1.15rem;height:1.15rem;color:#fecaca;}',
+    '.pdxfc-tile .pdxfc-join-svg{width:1.05rem;height:1.05rem;}',
     '.pdxfc-ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:0.6rem;border:1px solid rgba(245,200,66,0.35);background:rgba(245,200,66,0.1);font-size:1rem;line-height:1;}',
     '.pdxfc-zt{margin:0;font:700 0.95rem/1.15 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#fad96a;}',
     '.pdxfc-zl{margin:0 0 0.65rem;font:400 0.9rem/1.5 \'Barlow\',system-ui,sans-serif;color:#9fb4d4;}',
