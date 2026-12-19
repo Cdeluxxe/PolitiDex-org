@@ -140,11 +140,15 @@
    wash or rail across the card shell; green / red / amber stay on the pills. */
 .pdxtree-leaf.pdxv3-leaf {
   display: block; position: relative;
-  margin: 0 0 16px; padding: 10px 10px 9px;
-  border: 1px solid rgba(148, 170, 210, .34); border-left: 1px solid rgba(148, 170, 210, .34);
+  margin: 0 0 14px; padding: 0 10px 9px 13px;
+  /* Option B branch frame: subtle branch-coloured outer border + 6px branch-colour
+     left bar (the tree's own --pdx-ic), never a verdict colour. */
+  border: 1.5px solid color-mix(in srgb, var(--pdx-ic, #94A3B8) 50%, transparent);
+  border-left: 6px solid var(--pdx-ic, #94A3B8);
   border-radius: 12px;
   background: #0c1426;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, .35), 0 6px 16px rgba(0, 0, 0, .22);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pdx-ic, #94A3B8) 12%, transparent), 0 2px 0 rgba(0, 0, 0, .35), 0 6px 16px rgba(0, 0, 0, .22);
 }
 .pdxtree-leaf.pdxv3-leaf.pdxtree-ic { background: #0c1426; }
 .pdxtree-leaf.pdxv3-leaf.is-patternonly, .pdxtree-leaf.pdxv3-leaf.is-patternonly.pdxtree-ic { background: #0b1222; }
@@ -154,25 +158,44 @@
 
 /* The original face button stays the card's dossier door (same attributes and
    aria-label); it is laid out as the card's title row. */
+.pdxtree-leaf.pdxv3-leaf > .pdxv3-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto;
+  align-items: center; column-gap: 8px; row-gap: 2px; width: 100%; margin: 0 0 6px;
+}
+.pdxtree-leaf.pdxv3-leaf > .pdxv3-head > .pdxtree-face { grid-column: 1; grid-row: 1 / span 2; }
+.pdxtree-leaf.pdxv3-leaf > .pdxv3-head > .pdxis-key { grid-column: 2; grid-row: 1; justify-self: end; }
+.pdxtree-leaf.pdxv3-leaf > .pdxv3-head > .pdxtree-file { grid-column: 2; grid-row: 2; justify-self: end; }
+/* Richer branch-tinted header band: bleeds to the card's top / left / right inner
+   edges (negative margins cancel the card padding) and is clipped to the card's
+   rounded top corners by the card's overflow:hidden. Body below stays #0c1426. */
+.pdxtree-leaf.pdxv3-leaf > .pdxv3-head {
+  margin: 0 -10px 8px -13px;
+  padding: 7px 10px 7px 12px;
+  width: calc(100% + 23px);
+  box-sizing: border-box;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pdx-ic, #94A3B8) 42%, transparent), color-mix(in srgb, var(--pdx-ic, #94A3B8) 16%, transparent) 75%, color-mix(in srgb, var(--pdx-ic, #94A3B8) 8%, transparent));
+  border-bottom: 1px solid color-mix(in srgb, var(--pdx-ic, #94A3B8) 40%, transparent);
+}
+.pdxtree-leaf.pdxv3-leaf > .pdxtree-face { margin-top: 8px; }
+.pdxtree-leaf.pdxv3-leaf .pdxv3-head > .pdxtree-face {
+  display: flex; align-items: center; gap: 8px; flex: 1 1 auto; width: auto; min-width: 0;
+  min-height: 36px; padding: 0; margin: 0; background: none;
+}
 .pdxtree-leaf.pdxv3-leaf > .pdxtree-face {
   display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px;
-  padding: 0 26px 0 0; margin: 0 0 8px; background: none;
+  padding: 0 26px 0 0; margin: 0 0 6px; background: none;
 }
 .pdxtree-leaf.pdxv3-leaf > .pdxtree-face:hover { background: none; }
 .pdxtree-leaf.pdxv3-leaf .pdxtree-dot { display: none; }
 /* TWEAK 3 — bigger, bolder issue title headers. */
 .pdxtree-leaf.pdxv3-leaf .pdxtree-name {
   flex: 1 1 auto; min-width: 0;
-  font-size: 1.2rem; font-weight: 800; line-height: 1.18; letter-spacing: .005em;
+  font-size: 1.15rem; font-weight: 800; line-height: 1.18; letter-spacing: .005em;
   color: #f4f8ff;
 }
 .pdxtree-leaf.pdxv3-leaf .pdxtree-slots { display: none; }
-.pdxtree-leaf.pdxv3-leaf .pdxtree-go { position: absolute; right: 10px; top: 12px; color: #9fb4d4; font-size: 1.2rem; }
-.pdxtree-leaf.pdxv3-leaf > .pdxis-key {
-  position: absolute; right: 8px; top: 9px; margin: 0; z-index: 2;
-}
-.pdxtree-leaf.pdxv3-leaf > .pdxtree-face { padding-right: 46px; }
-.pdxtree-leaf.pdxv3-leaf .pdxtree-go { right: 32px; }
+.pdxtree-leaf.pdxv3-leaf .pdxtree-go { display: none; }
+
 
 .pdxv3-card { display: block; font-family: Barlow, system-ui, sans-serif; color: #e6eefb; }
 .pdxv3-split {
@@ -201,14 +224,15 @@
 .pdxv3-vs { margin-top: 4px; font-size: 12.5px; line-height: 1.25; color: #c9d6ec; }
 .pdxv3-vs b { color: #eef4ff; }
 .pdxv3-proof {
-  margin-top: 6px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  margin-top: 6px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0; cursor: pointer; width: 100%; box-sizing: border-box; text-align: center; line-height: 1.2;
   border: 1.5px solid rgba(150, 180, 235, .55); background: rgba(40, 60, 100, .45); border-radius: 8px;
   padding: 3px 7px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: .03em;
   text-transform: uppercase; font-size: 11.5px; color: #d6e4fb; white-space: nowrap; max-width: 100%;
 }
 .pdxv3-proof .src {
   font-family: Barlow, sans-serif; letter-spacing: 0; text-transform: none; font-weight: 600; font-size: 12px;
-  color: #f0d089; border-left: 1px solid rgba(150, 180, 235, .4); padding-left: 5px;
+  color: #f0d089;
 }
 .pdxv3-legs { display: block; width: 100%; height: 24px; }
 .pdxv3-legs path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -230,6 +254,8 @@
 .pdxv3-verdict.y { color: #fcd66b; border-color: #f5c842; background: rgba(245, 200, 66, .12); }
 .pdxv3-verdict.n { color: #c9d6ec; border-color: rgba(150, 175, 215, .55); background: rgba(120, 150, 200, .10); }
 
+.pdxv3-votesbtn { margin-top: 6px; max-width: 100%; white-space: normal; }
+.pdxv3-votesbtn .src { font-size: 11px; }
 .pdxv3-rec { margin-top: 8px; border-radius: 9px; border: 1px solid rgba(120, 150, 200, .28); background: rgba(8, 14, 30, .55); }
 .pdxv3-rh { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 6px 2px 4px; }
 .pdxv3-toggle {
@@ -271,17 +297,60 @@
 .pdxv3-vote .held { color: #8fa6c6; font-style: italic; }
 .pdxv3-empty { font-size: 11.5px; color: #8fa6c6; font-style: italic; }
 
-/* The ⓘ and issue-file controls keep their own footer line. */
-.pdxtree-leaf.pdxv3-leaf > .pdxis-key { position: static; margin: 6px 0 0; }
-.pdxtree-leaf.pdxv3-leaf > .pdxtree-file { display: inline-block; width: auto; padding: 6px 0 0 8px; }
+/* ⓘ (what this issue covers) and the Issue file link sit on the title line. */
+.pdxtree-leaf.pdxv3-leaf .pdxv3-head > .pdxis-key { position: static; margin: 0; flex: 0 0 auto; }
+.pdxtree-leaf.pdxv3-leaf .pdxv3-head > .pdxtree-file {
+  display: inline-flex; align-items: center; flex: 0 0 auto; width: auto; padding: 4px 0 4px 2px;
+  white-space: nowrap;
+}
 .pdxtree-leaf.pdxv3-leaf > .pdxtree-fail { margin: 6px 0 0; }
 
 @media (min-width: 641px) {
-  .pdxtree-leaf.pdxv3-leaf { padding: 12px 14px 10px; margin-bottom: 18px; }
+  .pdxtree-leaf.pdxv3-leaf { padding: 0 14px 11px 16px; margin-bottom: 16px; }
+  .pdxtree-leaf.pdxv3-leaf > .pdxv3-head { margin: 0 -14px 8px -16px; padding: 8px 14px 8px 14px; width: calc(100% + 30px); }
+  .pdxtree-leaf.pdxv3-leaf > .pdxtree-face { margin-top: 10px; }
   .pdxtree-leaf.pdxv3-leaf .pdxtree-name { font-size: 1.35rem; }
   .pdxv3-col { padding: 8px 12px 9px; }
 }
 @media (max-width: 350px) {
   .pdxv3-verdict .k { display: none; }
   .pdxv3-proof .src { display: none; }
+}
+
+/* ── 3. Bigger topic-branch section headers ──────────────────────────────
+   Colt: the headers for each topic section should be bigger, so each section
+   is a little more obvious. The branch face (caret · title + emoji · count)
+   becomes a clear section heading in its own branch colour, with breathing
+   room above each section. Card styling (Option B frame) is untouched. */
+.pdxtree .pdxtree-branch + .pdxtree-branch { margin-top: 18px; }
+.pdxtree .pdxtree-branch > .pdxtree-bface {
+  padding: .8rem .75rem .72rem;
+  column-gap: .55rem;
+  row-gap: .38rem;
+}
+.pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-caret {
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+.pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-btitle {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 1.15rem;   /* ~18.4px on mobile (was .92rem / 14.7px) */
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: .005em;
+  overflow-wrap: break-word;
+}
+.pdxtree .pdxtree-branch.pdxtree-ic > .pdxtree-bface > .pdxtree-btitle {
+  color: var(--pdx-ic-ink, var(--pdx-ic, #eaf2ff));
+}
+.pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-bn {
+  font-size: .76rem;
+  padding: .14rem .5rem;
+}
+@media (min-width: 641px) {
+  .pdxtree .pdxtree-branch + .pdxtree-branch { margin-top: 22px; }
+  .pdxtree .pdxtree-branch > .pdxtree-bface { padding: .9rem .9rem .8rem; }
+  .pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-caret { font-size: 1.15rem; }
+  .pdxtree .pdxtree-branch > .pdxtree-bface > .pdxtree-btitle { font-size: 1.28rem; } /* ~20.5px */
 }
