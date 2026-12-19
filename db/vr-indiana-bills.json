@@ -1,0 +1,787 @@
+{
+  "_meta": {
+    "state": "IN",
+    "stateName": "Indiana",
+    "legislature": "124th Indiana General Assembly (2025–2026 Regular Sessions)",
+    "source": "Indiana General Assembly official bill records and roll-call PDFs (iga.in.gov)",
+    "rules": {
+      "countingMotion": "Last floor Third Reading / Conference Committee Report / Concurrence / Veto Override vote in each chamber",
+      "lopsidedBelow": 0.1,
+      "weights": "NONE — every issue mapping row represents one distinct policy idea and counts 1 on its canonical issueKey"
+    }
+  },
+  "bills": [
+    {
+      "bill": "SB 1",
+      "year": 2025,
+      "session": "2025",
+      "title": "Local government finance (Property Tax Relief & Levy Caps, P.L. 68)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/1",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Caps local ad valorem property tax levy growth at 4% in 2026, restricts local general obligation borrowing, and expands homeowner property tax relief."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reduces local property tax burdens and limits local government levy increases statewide."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2",
+      "year": 2025,
+      "session": "2025",
+      "title": "Medicaid matters (Medicaid Oversight & Enrollment Restrictions, P.L. 126)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/2",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens Indiana Medicaid oversight, enforces the five-year lookback period, and restricts Medicaid program marketing and enrollment expansion."
+        },
+        {
+          "issueKey": "audit_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires FSSA to report detailed Medicaid fiscal data to the Medicaid Oversight Committee and annual budget audits."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3",
+      "year": 2026,
+      "session": "2026",
+      "title": "Constitutional amendment ballot language concerning bail (P.L. 4)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/senate/3",
+      "issues": [
+        {
+          "issueKey": "bail_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prescribes ballot language advancing a constitutional amendment expanding judicial authority to deny bail for non-murder offenses."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Advances a state constitutional amendment allowing judges to hold more accused offenders without bail on public-safety grounds."
+        }
+      ]
+    },
+    {
+      "bill": "SB 10",
+      "year": 2025,
+      "session": "2025",
+      "title": "Voter registration and voter ID requirements (P.L. 70)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/10",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Excludes educational institution IDs from acceptable voter identification and mandates 48-hour county voter roll maintenance."
+        }
+      ]
+    },
+    {
+      "bill": "SB 12",
+      "year": 2026,
+      "session": "2026",
+      "title": "Prohibition of ranked choice voting (P.L. 5)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/senate/12",
+      "issues": [
+        {
+          "issueKey": "ranked_choice_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits the use of ranked choice voting in Indiana elections."
+        }
+      ]
+    },
+    {
+      "bill": "SB 76",
+      "year": 2026,
+      "session": "2026",
+      "title": "Immigration matters (Sanctuary Policy Enforcement & Cooperation, P.L. 106)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/senate/76",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Strengthens enforcement of Indiana's prohibition on local and university sanctuary policies and authorizes Attorney General defense of cooperating officials."
+        },
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state, local, and postsecondary institutional cooperation with federal immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "SB 78",
+      "year": 2026,
+      "session": "2026",
+      "title": "School wireless communication device policy (P.L. 107)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/senate/78",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens K-12 school wireless communication device restrictions and grants good-faith civil immunity to school personnel enforcing phone-free policies."
+        }
+      ]
+    },
+    {
+      "bill": "SB 88",
+      "year": 2026,
+      "session": "2026",
+      "title": "Education matters (Good Citizenship Instruction & Classic Learning Test, P.L. 108)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/senate/88",
+      "issues": [
+        {
+          "issueKey": "civics_education",
+          "supportMeaning": "yea_supports",
+          "rationale": "Amends K-12 good citizenship instruction requirements and requires state universities to accept the Classic Learning Test alongside the ACT and SAT."
+        }
+      ]
+    },
+    {
+      "bill": "SB 91",
+      "year": 2026,
+      "session": "2026",
+      "title": "Syringe exchange program restrictions (P.L. 144)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/senate/91",
+      "issues": [
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits fixed-site syringe exchange programs within 1,000 feet of specified facilities and authorizes state health officials to deny, suspend, or revoke program approvals."
+        }
+      ]
+    },
+    {
+      "bill": "SB 120",
+      "year": 2025,
+      "session": "2025",
+      "title": "DNA samples at time of felony arrest (P.L. 44)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/120",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires sheriffs to collect a DNA sample from individuals taken into custody for a felony and makes refusal a Class C misdemeanor."
+        },
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Mandates warrantless biometric DNA collection upon felony arrest prior to conviction."
+        }
+      ]
+    },
+    {
+      "bill": "SB 176",
+      "year": 2026,
+      "session": "2026",
+      "title": "Shooting ranges zoning protection (P.L. 117)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/senate/176",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects the maintenance, modernization, and expansion of shooting range facilities as a permitted use shielded from restrictive local zoning."
+        }
+      ]
+    },
+    {
+      "bill": "SB 249",
+      "year": 2025,
+      "session": "2025",
+      "title": "Teacher compensation supplemental payments (P.L. 75)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/249",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands school corporations' authority to provide supplemental compensation to public school teachers above the base salary schedule."
+        }
+      ]
+    },
+    {
+      "bill": "SB 258",
+      "year": 2026,
+      "session": "2026",
+      "title": "Nuclear facility permits (P.L. 3)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/senate/258",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals state IDEM permitting prohibitions on constructing or operating nuclear powered generating facilities and nuclear fuel reprocessing plants."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Streamlines state environmental permitting rules for nuclear power facility construction."
+        }
+      ]
+    },
+    {
+      "bill": "SB 277",
+      "year": 2026,
+      "session": "2026",
+      "title": "Indiana Department of Environmental Management rulemaking limits (P.L. 135)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/senate/277",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts IDEM and Environmental Rules Board authority and bars decisions based solely on federal risk values not formally promulgated through federal rulemaking."
+        },
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Curbs state environmental agency regulatory powers and enforcement standards."
+        }
+      ]
+    },
+    {
+      "bill": "SB 284",
+      "year": 2026,
+      "session": "2026",
+      "title": "Law enforcement civilian oversight boards (P.L. 137)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/senate/284",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts local civilian law enforcement oversight boards to strictly advisory capacity without binding disciplinary authority."
+        },
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Shields local law enforcement agencies from binding disciplinary governance by municipal civilian oversight boards."
+        }
+      ]
+    },
+    {
+      "bill": "SB 285",
+      "year": 2026,
+      "session": "2026",
+      "title": "Housing matters (Continuum of Care Homelessness Funding Rules, P.L. 138)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/senate/285",
+      "issues": [
+        {
+          "issueKey": "homeless",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires the Indiana Housing and Community Development Authority to establish eligibility criteria and annual outcome reporting for federal Continuum of Care homelessness funding."
+        }
+      ]
+    },
+    {
+      "bill": "SB 287",
+      "year": 2025,
+      "session": "2025",
+      "title": "School board partisan affiliation disclosure (P.L. 195)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/287",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires school board candidates to state party affiliation, independent status, or non-disclosure on nominating petitions for parent and voter transparency."
+        }
+      ]
+    },
+    {
+      "bill": "SB 289",
+      "year": 2025,
+      "session": "2025",
+      "title": "Unlawful discrimination and DEI repeal (P.L. 196)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/289",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals public university diversity committees and prohibits diversity, equity, and inclusion preferences in education, public employment, and state licensure."
+        }
+      ]
+    },
+    {
+      "bill": "SB 405",
+      "year": 2025,
+      "session": "2025",
+      "title": "Labor organization membership in public-asset contracts (P.L. 136)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/405",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits state and local governments from requiring or considering union membership when contracting with private entities to manage or lease public assets."
+        }
+      ]
+    },
+    {
+      "bill": "SB 423",
+      "year": 2025,
+      "session": "2025",
+      "title": "Small modular nuclear reactor pilot program (P.L. 137)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/423",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes Indiana's small modular nuclear reactor partnership pilot program for electric utilities."
+        }
+      ]
+    },
+    {
+      "bill": "SB 424",
+      "year": 2025,
+      "session": "2025",
+      "title": "Small modular nuclear reactor development costs (P.L. 48)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/424",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes public utilities to petition the IURC for recovery of small modular nuclear reactor project development costs."
+        },
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Supports utility financing and deployment of baseload nuclear electricity generation in Indiana."
+        }
+      ]
+    },
+    {
+      "bill": "SB 425",
+      "year": 2025,
+      "session": "2025",
+      "title": "Energy production zones (P.L. 202)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/425",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Exempts qualifying energy production zone facilities from local zoning and land-use permit approvals."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Preempts local zoning permitting barriers to accelerate construction of new power generation facilities."
+        }
+      ]
+    },
+    {
+      "bill": "SB 442",
+      "year": 2025,
+      "session": "2025",
+      "title": "School instruction on human sexuality (P.L. 204)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/442",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statewide curriculum requirements for school human sexuality instruction including consent and human growth and development presentations."
+        }
+      ]
+    },
+    {
+      "bill": "SB 457",
+      "year": 2025,
+      "session": "2025",
+      "title": "Carbon dioxide sequestration pipelines (P.L. 25)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/457",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes IURC regulatory guidelines and permitting provisions for carbon dioxide capture and sequestration transmission pipelines."
+        }
+      ]
+    },
+    {
+      "bill": "SB 526",
+      "year": 2025,
+      "session": "2025",
+      "title": "Absentee ballot retraction and machine testing (P.L. 212)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/senate/526",
+      "issues": [
+        {
+          "issueKey": "election_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires county election boards to publicly test voting machines to confirm rejected absentee ballots can be retracted before tabulation."
+        },
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes stricter machine-testing and ballot-retraction safeguards governing absentee mail ballot processing."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1001",
+      "year": 2025,
+      "session": "2025",
+      "title": "State biennial budget (FY 2026–2027, P.L. 213)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1001",
+      "issues": [
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts Indiana's FY 2026–2027 biennial budget freezing legislative salaries and restraining state agency spending growth."
+        },
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands universal K-12 private school voucher eligibility and funding in the state biennial budget."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1002",
+      "year": 2025,
+      "session": "2025",
+      "title": "Various education matters (K-12 Deregulation, P.L. 214)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1002",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Repeals numerous state K-12 education statutory mandates, reporting rules, and administrative requirements."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1003",
+      "year": 2025,
+      "session": "2025",
+      "title": "Health matters (Medicaid Fraud & Billing Oversight, P.L. 215)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1003",
+      "issues": [
+        {
+          "issueKey": "health_price_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands Medicaid Fraud Control Unit authority to investigate provider fraud, insurer fraud, and duplicate healthcare billing."
+        },
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens state oversight of healthcare billing practices and Medicaid spending integrity."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1004",
+      "year": 2025,
+      "session": "2025",
+      "title": "Health care matters (Hospital Financing & Pricing Oversight, P.L. 216)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1004",
+      "issues": [
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a state-directed hospital payment program and managed care assessment to reform hospital financing and rein in medical costs."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1005",
+      "year": 2025,
+      "session": "2025",
+      "title": "Housing and building permit inspections (P.L. 146)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1005",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires local governments to allow private-provider building inspections for Class 2 residential construction to speed up housing delivery."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Streamlines local residential construction permitting by mandating private inspection options."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1006",
+      "year": 2025,
+      "session": "2025",
+      "title": "Prosecutor Review Board (P.L. 147)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1006",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a state Prosecutor Review Board to oversee local prosecutorial charging policies and enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1007",
+      "year": 2025,
+      "session": "2025",
+      "title": "Energy generation resources and SMR tax credit (P.L. 217)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1007",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a state tax credit for expenses incurred in manufacturing small modular nuclear reactors in Indiana."
+        },
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Incentivizes domestic power-generation equipment manufacturing and utility energy resource approvals."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1037",
+      "year": 2025,
+      "session": "2025",
+      "title": "Storm water management local preemption (P.L. 150)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1037",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits local governments from adopting stormwater management ordinances more stringent than state IDEM minimum requirements."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1041",
+      "year": 2025,
+      "session": "2025",
+      "title": "Student eligibility in collegiate interscholastic sports (P.L. 83)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1041",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Requires Indiana state and covered private higher education institutions to designate interscholastic athletic teams strictly by biological sex."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1042",
+      "year": 2026,
+      "session": "2026",
+      "title": "Regulation and investment of cryptocurrency (P.L. 49)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/house/1042",
+      "issues": [
+        {
+          "issueKey": "crypto_cbdc",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Indiana public retirement and defined-contribution plans to offer a self-directed brokerage option including cryptocurrency investments."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1122",
+      "year": 2025,
+      "session": "2025",
+      "title": "Unlawful encroachment on law enforcement (P.L. 4)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1122",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes law enforcement officers to order individuals to stay back 25 feet when reasonably necessary to prevent interference with official duties."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1193",
+      "year": 2026,
+      "session": "2026",
+      "title": "Civil Rights Commission authority limits (P.L. 83)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/house/1193",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits the Indiana Civil Rights Commission from representing private individuals in civil court actions and narrows its enforcement scope."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1274",
+      "year": 2026,
+      "session": "2026",
+      "title": "Insurance mandated gun-free zone notices ban (P.L. 61)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/house/1274",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits insurers from requiring insureds or prospective policyholders to post or display gun-free zone notices."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1302",
+      "year": 2026,
+      "session": "2026",
+      "title": "Various labor and safety matters (Youth Employment Database Repeal, P.L. 91)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/house/1302",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Repeals the Indiana Department of Labor employer database mandate for youth employment reporting."
+        },
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reduces state labor reporting and compliance burdens on Indiana employers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1393",
+      "year": 2025,
+      "session": "2025",
+      "title": "Immigration notice upon arrest (P.L. 121)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1393",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires jails and detention facilities to notify federal immigration authorities when there is probable cause an arrestee is not lawfully present."
+        },
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates local law enforcement notification to federal immigration officials upon felony or misdemeanor arrest."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1424",
+      "year": 2026,
+      "session": "2026",
+      "title": "Farm and homestead food sales exemptions (P.L. 163)",
+      "sourceUrl": "https://iga.in.gov/legislative/2026/bills/house/1424",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Exempts homestead vendors and small farm food vendors from specified state health department regulations."
+        },
+        {
+          "issueKey": "food_safety",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Exempts small farm and homestead food producers from state time-temperature control food-safety rules."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1425",
+      "year": 2025,
+      "session": "2025",
+      "title": "Cultivated meat moratorium and labeling (P.L. 229)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1425",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a two-year moratorium on the sale of cultivated meat products in Indiana and prohibits misbranding them as traditional meat."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1461",
+      "year": 2025,
+      "session": "2025",
+      "title": "Road funding and rail infrastructure tax credits (P.L. 173)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1461",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates Indiana road and transportation funding provisions and establishes state income tax credits for qualified railroad infrastructure investments."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1515",
+      "year": 2025,
+      "session": "2025",
+      "title": "Education and nonpublic school eligibility (P.L. 232)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1515",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands accredited nonpublic and charter school eligibility for state STEM teacher recruitment grants and leadership programs."
+        },
+        {
+          "issueKey": "school_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes accredited nonpublic schools to establish dedicated school police departments."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1601",
+      "year": 2025,
+      "session": "2025",
+      "title": "Quantum research and data center tax incentives (P.L. 178)",
+      "sourceUrl": "https://iga.in.gov/legislative/2025/bills/house/1601",
+      "issues": [
+        {
+          "issueKey": "datacenter_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands Indiana's state sales and use tax exemption for data centers to cover $50M+ quantum computing and advanced computing investments."
+        },
+        {
+          "issueKey": "tech_innovation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates state tax incentives for quantum computing research, advanced computing, and defense infrastructure networks."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "SB 468",
+      "why": "Lopsided (<10% losing side in both chambers: House 94-0, Senate 38-4; 2025 P.L. 141)"
+    },
+    {
+      "bill": "HB 1322",
+      "why": "Lopsided (<10% losing side in both chambers: House 86-9, Senate 47-0; 2025 P.L. 60)"
+    },
+    {
+      "bill": "HB 1358",
+      "why": "Lopsided (<10% losing side in both chambers: House 96-0, Senate 40-4; 2026 P.L. 96)"
+    },
+    {
+      "bill": "HB 1152",
+      "why": "Lopsided (<10% losing side in both chambers: House 81-2, Senate 41-4; 2026 P.L. 53)"
+    },
+    {
+      "bill": "SB 26",
+      "why": "Lopsided (<10% losing side in both chambers: House 83-8, Senate 48-1; 2025 P.L. 183)"
+    },
+    {
+      "bill": "HB 1273",
+      "why": "Lopsided (<10% losing side in both chambers: House 81-0, Senate 42-4; 2025 P.L. 162)"
+    },
+    {
+      "bill": "SB 482",
+      "why": "Lopsided (<10% losing side in both chambers: House 84-8, Senate 48-2; 2025 P.L. 208)"
+    },
+    {
+      "bill": "HB 1051",
+      "why": "Lopsided (<10% losing side in both chambers: House 92-0, Senate 43-4; 2025 P.L. 84)"
+    },
+    {
+      "bill": "HB 1249",
+      "why": "Lopsided (<10% losing side in both chambers: House 96-0, Senate 43-4; 2026 P.L. 158)"
+    },
+    {
+      "bill": "SB 498",
+      "why": "Lopsided (<10% losing side in both chambers: House 90-1, Senate 44-4; 2025 P.L. 81)"
+    }
+  ]
+}
