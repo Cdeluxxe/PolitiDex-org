@@ -144,14 +144,37 @@ section("2 · the record card: every topic, no crown, no ordinal");
     "the record card is not giving every mapped topic its own effect row");
 
   // The order is the shared one, on both layers of the card.
-  const rows = [...card.matchAll(/<span class="vr-omni-issue">([^<]*)<\/span>/g)].map((m) => m[1]);
+  const rows = [...card.matchAll(/<span class="vr-omni-issue"[^>]*>([^<]*)<\/span>/g)].map((m) => m[1]);
   const want = W._pdxBigPictureOrder(MAPPINGS, { labelFn: label }).map((m) => esc(label(m.issueKey)));
   eq(JSON.stringify(rows), JSON.stringify(want),
     "the record card's per-topic rows are not in the shared Big Picture order");
-  const touched = (card.match(/This vote touched: ([\s\S]*?)<\/p>/) || [])[1] || "";
-  const named = [...touched.matchAll(/<b>([^<]*)<\/b>/g)].map((m) => m[1]);
-  eq(JSON.stringify(named), JSON.stringify(want),
-    "the 'this vote touched' line and the rows below it disagree about the act");
+  // The separate "This vote touched: …" line was removed from the record card on
+  // purpose (3637501b, Dec 8, 2026), so there is no second layer left to compare;
+  // the per-topic rows above are the one list, and they carry the order check.
+  hasNot(card, "This vote touched:", "the removed 'This vote touched' line is back on the record card");
+
+  // Canonical branch order (Colt, Dec 19, 2026): on the live page issue-colors.js is
+  // loaded, and the record card's per-topic rows follow PDXIssueColors.sortByFamily —
+  // branches in the topic tree's order, topics inside a branch in the tree's declared
+  // order — instead of the older Big Picture order (category, then A-Z label).
+  {
+    const win2 = makeSandbox();
+    const ctx2 = vm.createContext(win2);
+    for (const f of [...ENGINE_FILES, "issue-colors.js", "issue-map.js", "voting-record.js"]) {
+      vm.runInContext(readFileSync(join(ROOT, f), "utf8"), ctx2, { filename: f });
+    }
+    const W2 = ctx2.window;
+    const card2 = W2._vrCardHtml(ITEM, {});
+    const rowTags = [...card2.matchAll(/<span class="vr-omni-issue"([^>]*)>([^<]*)<\/span>/g)];
+    const keyOf = {};
+    for (const k of KEYS) keyOf[esc(label(k))] = k;
+    const gotKeys = rowTags.map((m) => keyOf[m[2]]);
+    const wantKeys = W2.PDXIssueColors.sortByFamily(KEYS.slice());
+    eq(JSON.stringify(gotKeys), JSON.stringify(wantKeys),
+      "with issue-colors.js loaded, the record card's per-topic rows are not in canonical branch order");
+    eq(rowTags.filter((m) => /data-vr-ic="on"/.test(m[1]) && /--pdx-ic:/.test(m[1])).length, rowTags.length,
+      "a record card per-topic row is missing its branch colour tokens");
+  }
 
   // The two claims the badge used to make about the other topics.
   hasNot(card, "main issue", "the record card still calls one of the act's topics its main issue");
