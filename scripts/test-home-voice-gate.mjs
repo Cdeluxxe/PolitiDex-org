@@ -105,7 +105,7 @@ const VOICE = R("voice.html");
 const COVER = (/<p class="pdxvr-cover" data-pdxvr-cover="1">[\s\S]*?<\/p>/.exec(VOICE) || [""])[0];
 must(COVER.length > 40, "voice.html no longer carries its pdxvr-cover coverage sentence");
 const CARD_TEXT = textOf(COVER);
-const NOTE = "Twenty-five hundred eighteen seats have a board on file today. Every other seat says the room is not open.";
+const NOTE = "Twenty-five hundred nineteen seats have a board on file today. Every other seat says the room is not open.";
 has(CARD_TEXT, NOTE, "copy: /voice's coverage sentence is not the one true sentence about the allow-list");
 
 // ═════════════════════════════════════════════════════════════════════════════

@@ -5037,6 +5037,20 @@
   to = "/district-ga-cd-12.html"
   status = 200
 
+# Georgia's 13th Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/ga-cd-13"
+  to = "/district-ga-cd-13.html"
+  status = 200
+[[redirects]]
+  from = "/district/ga-cd-13/"
+  to = "/district-ga-cd-13.html"
+  status = 200
+[[redirects]]
+  from = "/district/ga-cd-13.html"
+  to = "/district-ga-cd-13.html"
+  status = 200
+
 # Georgia's 14th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ga-cd-14"

@@ -24,10 +24,10 @@
   ],
   "summary": {
     "total": 1053,
-    "house": 85,
-    "state_legislators": 968,
+    "house": 86,
+    "state_legislators": 967,
     "priority_state_legislators": 668,
-    "remaining_state_legislators": 300,
+    "remaining_state_legislators": 299,
     "by_state": {
       "MT": 146,
       "ND": 138,
@@ -39,10 +39,11 @@
       "ID": 99,
       "NE": 45,
       "NV": 59,
-      "UT": 1
+      "UT": 0
     }
   },
   "queue": [
+    "everton_blair_jr",
     "stephen_lynch",
     "william_keating",
     "johnny_olszewski",
@@ -1094,10 +1095,15 @@
     "taylor_nv",
     "torres_fossett_nv",
     "watts_nv",
-    "yeager_nv",
-    "jknotts"
+    "yeager_nv"
   ],
   "house": [
+    {
+      "politician_id": "everton_blair_jr",
+      "name": "Everton Blair Jr.",
+      "state": "Georgia · GA-13",
+      "office": "U.S. Representative"
+    },
     {
       "politician_id": "stephen_lynch",
       "name": "Stephen F. Lynch",
@@ -8378,13 +8384,6 @@
       "state": "NV",
       "priority_state": false,
       "office": "Nevada State Assembly Member"
-    },
-    {
-      "politician_id": "jknotts",
-      "name": "John Knotts",
-      "state": "UT",
-      "priority_state": false,
-      "office": "UT State Representative"
     }
   ]
 }

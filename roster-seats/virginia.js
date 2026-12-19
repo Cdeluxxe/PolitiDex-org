@@ -7,6 +7,7 @@
   'use strict';
   var T = window.PDX_SEAT_ROSTER = window.PDX_SEAT_ROSTER || {};
   var rows = {
+    "abigail_spanberger": {"name":"Abigail D. Spanberger","office":"Governor","state":"Virginia","party":"D"},
     "aird_va": {"name":"Lashrecse D. Aird","office":"Virginia State Senator","state":"Virginia","district":"SD 13"},
     "anderson_va": {"name":"Jessica L. Anderson","office":"Virginia State House Delegate","state":"Virginia","district":"HD 71"},
     "anthony_va": {"name":"Bonita G. Anthony","office":"Virginia State House Delegate","state":"Virginia","district":"HD 92"},
@@ -51,7 +52,6 @@
     "gardner_va": {"name":"Debra D. Gardner","office":"Virginia State House Delegate","state":"Virginia","district":"HD 76"},
     "garrett_va": {"name":"Thomas A., Jr. Garrett","office":"Virginia State House Delegate","state":"Virginia","district":"HD 56"},
     "glass_va": {"name":"Jackie Hope Glass","office":"Virginia State House Delegate","state":"Virginia","district":"HD 93"},
-    "glenn_youngkin": {"name":"Glenn Youngkin","office":"Governor","state":"Virginia","party":"R"},
     "graves_va": {"name":"Angelia Williams Graves","office":"Virginia State Senator","state":"Virginia","district":"SD 21"},
     "griffin_va": {"name":"Timothy P. Griffin","office":"Virginia State House Delegate","state":"Virginia","district":"HD 53"},
     "guzman_va": {"name":"Elizabeth R. Guzman","office":"Virginia State House Delegate","state":"Virginia","district":"HD 22"},
