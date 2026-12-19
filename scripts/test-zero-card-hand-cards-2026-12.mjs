@@ -135,6 +135,9 @@ if (base) {
   for (const k of UKRAINE_X) mine.add(k);
   const baseKeys = Object.keys(B);
   ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
+  // Federal Word vs Action gap backfill Batch 2 (Dec 18, 2026) adds first curated cards on voted topics for these five House members on purpose.
+  const FED_WVA_B2 = ["h_griffith", "suzanne_bonamici", "alma_adams", "glenn_grothman", "kweisi_mfume"];
+  for (const k of FED_WVA_B2) mine.add(k);
   ok(Object.keys(S).filter((k) => !(k in B)).every((k) => mine.has(k)), "the only new people are the four named here");
 } else console.log("  (origin/main not available; skipped)");
 

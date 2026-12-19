@@ -110,6 +110,31 @@
   var ID_HEAD = 'pdx-issue-file-head';
   var ID_LEDGER = 'pdx-issue-file-ledger';
   var ID_TOPIC_BILLS = 'pdx-issue-bills';
+  var ID_SUNLIGHT = 'pdx-issue-sunlight';
+  // The topic files that cross-link Sunlight Governance (/sunlight, the canonical
+  // address; /sunlight-governance is only an alias that forwards there).
+  var SUNLIGHT_KEYS = { econ_corp_account: 1, health_drug_prices: 1, pharma_liability: 1 };
+  var SUNLIGHT_NOTE = {
+    econ_corp_account: 'Public ledgers of costs, profits and contracts for the companies people cannot opt out of.',
+    health_drug_prices: 'The public money trail behind drug prices: Medicare negotiated prices, company payments and filings.',
+    pharma_liability: 'The public record behind drug and vaccine makers: payments, prices and filings, in one place.'
+  };
+  function sunlightHtml(key) {
+    var k = String(key || '');
+    if (!SUNLIGHT_KEYS[k]) return '';
+    return '<aside class="pdxif-sunlight" data-pdx-sunlight-crosslink="' + esc(k) + '" aria-label="Sunlight Governance">' +
+      '<p class="pdxif-sunlight-k">☀️ See the money in the open</p>' +
+      '<a class="pdxif-sunlight-a" href="/sunlight" data-pdx-sunlight-link>Sunlight Governance <span aria-hidden="true">→</span></a>' +
+      '<p class="pdxif-sunlight-n">' + esc(SUNLIGHT_NOTE[k]) + '</p>' +
+      '</aside>';
+  }
+  function paintSunlight(key) {
+    var host = el(ID_SUNLIGHT);
+    if (!host) return;
+    var h = '';
+    try { h = sunlightHtml(key); } catch (e) { h = ''; }
+    try { host.innerHTML = h; host.hidden = !h; } catch (e2) {}
+  }
   var ID_TITLE = 'pdx-issue-file-title';
   var ARROW = ' → ';
   var SEP = ' · ';
@@ -1080,7 +1105,14 @@
     topics.id = ID_TOPIC_BILLS;
     topics.className = 'pdxif-topics-host';
 
-    try { body.appendChild(head); body.appendChild(led); body.appendChild(topics); } catch (e) {}
+    // SUNLIGHT GOVERNANCE CROSS-LINK — its own host, a sibling AFTER the topic
+    // bills host, so the ledger host still holds the builder's string and nothing
+    // else. Painted only for the three keys the ledger speaks to.
+    var sunlight = d.createElement('div');
+    sunlight.id = ID_SUNLIGHT;
+    sunlight.className = 'pdxif-sunlight-host';
+
+    try { body.appendChild(head); body.appendChild(led); body.appendChild(topics); body.appendChild(sunlight); } catch (e) {}
     try { top.appendChild(idHost); top.appendChild(x); } catch (e) {}
     // THE BRAND MARK, TOP-LEFT — ON THE /i/ DOCUMENT ONLY. issue.html's shell
     // bar carries the PolitiDex mark, but this panel is fixed, full-bleed and
@@ -1178,6 +1210,7 @@
       if (scroller && !wantsTopicBills()) scroller.scrollTop = 0;
     } catch (e) {}
     paintTopicBills(k);
+    paintSunlight(k);
     hideTopicCrawl();
     return true;
   }
@@ -1281,6 +1314,7 @@
     var headHost = el(ID_HEAD);
     if (headHost) { try { headHost.innerHTML = headHtml(_key); } catch (e) {} }
     paintTopicBills(_key);
+    paintSunlight(_key);
     return true;
   }
 
@@ -1309,6 +1343,8 @@
     if (headHost) { try { headHost.innerHTML = ''; } catch (e) {} }
     var topicHost = el(ID_TOPIC_BILLS);
     if (topicHost) { try { topicHost.innerHTML = ''; } catch (e) {} }
+    var sunlightHost = el(ID_SUNLIGHT);
+    if (sunlightHost) { try { sunlightHost.innerHTML = ''; sunlightHost.hidden = true; } catch (e) {} }
     _key = '';
     _open = false;
     unwatchModal();
