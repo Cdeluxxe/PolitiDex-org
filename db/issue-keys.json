@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 251,
+  "count": 252,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -179,6 +179,7 @@
     "pardon_power",
     "permitting_reform",
     "pesticide_rules",
+    "pharma_liability",
     "police_reform",
     "postal_service",
     "power_of_purse",
@@ -2228,6 +2229,20 @@
       "federal insecticide, fungicide",
       "pesticide labeling",
       "pesticide preemption"
+    ],
+    "pharma_liability": [
+      "prep act",
+      "prep repeal",
+      "vaccine liability",
+      "vaccine carveout",
+      "pharmaceutical liability",
+      "drug manufacturer immunity",
+      "vicp",
+      "vaccine injury compensation",
+      "failure to warn",
+      "product liability",
+      "medical product liability",
+      "liable act"
     ],
     "police_reform": [
       "police accountability",
