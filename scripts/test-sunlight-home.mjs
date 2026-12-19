@@ -87,6 +87,22 @@ section("/sunlight is a short, visual big-picture home");
     ok(ba[1].indexOf('data-sh-side="before"') < ba[1].indexOf('data-sh-side="after"'), "before does not come first");
   }
 
+  // What we're aiming toward: the five founding principles, before the later uses.
+  const aim = /<ol class="sh-principles" data-sh-principles>([\s\S]*?)<\/ol>/.exec(main);
+  ok(/<h2[^>]*id="sh-aim"/.test(main), "the home has no 'What we're aiming toward' heading");
+  ok(aim, "the home does not list the founding principles");
+  if (aim) {
+    const keys = [...aim[1].matchAll(/data-sh-principle="([a-z-]+)"/g)].map((m) => m[1]);
+    ok(keys.join(",") === "transparency,fair-pricing,wealth-sharing,idea-rewards,effort", 'the principles are missing or out of order (' + keys.join(",") + ')');
+    const t = strip(aim[1]);
+    ok(/Radical Transparency/.test(t) && /all out on the table/i.test(t), "Radical Transparency is not named");
+    ok(/Cost-Anchored Fair Pricing/.test(t), "Cost-Anchored Fair Pricing is not named");
+    ok(/Broad Wealth-Sharing/.test(t), "Broad Wealth-Sharing is not named");
+    ok(/Impact-Scaled Idea Rewards/.test(t), "Impact-Scaled Idea Rewards is not named");
+    ok(/Recognizing Effort Alongside Productivity/.test(t) && /showing up/.test(t), "Recognizing Effort Alongside Productivity is not named");
+    ok(main.indexOf('id="sh-graph-h"') < main.indexOf('id="sh-aim"') && main.indexOf('id="sh-aim"') < main.indexOf('id="sh-later-h"'), "the principles are not between the graph and the later uses");
+  }
+
   // Later uses.
   const later = /<ul class="sh-later" data-sh-later>([\s\S]*?)<\/ul>/.exec(main);
   ok(later, "the home does not note the later community-program uses");
@@ -105,7 +121,8 @@ section("/sunlight is a short, visual big-picture home");
   ok(/publish one confidential contract/i.test(text), "the next step does not name the contract ask");
 
   // Short and neutral.
-  ok(text.split(/\s+/).length < 650, `the home is not short (${text.split(/\s+/).length} words)`);
+  // The cap moved from 650 to 850 when the "What we're aiming toward" principles were added.
+  ok(text.split(/\s+/).length < 850, `the home is not short (${text.split(/\s+/).length} words)`);
   ok(!/blockchain|\bchain\b|ledger technology|token|crypto/i.test(text), "the home carries blockchain wording");
   ok(!/must be required|should be required|require by law/i.test(text), "the home carries mandate language");
   ok(!/equity|equitable/i.test(text), "the home carries equity wording");

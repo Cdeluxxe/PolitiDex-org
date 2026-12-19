@@ -1199,7 +1199,8 @@
         source:{label:"x.com — social media post with video, 2026-12-16", url:"https://x.com/Rep_Stansbury/status/2133438631662469517"},
         sources:[
           { type:"social media post (own X account, @Rep_Stansbury) with video", label:"x.com — social media post with video, 2026-12-16", date:"2026-12-16", link:"https://x.com/Rep_Stansbury/status/2133438631662469517", excerpt:"“We are putting the Administration on notice: We will vote to override the President’s veto on the Epstein Bill tomorrow.” [Video: “we are putting them on notice. We will vote to override that veto and we will do so tomorrow.”]" },
-          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." }
+          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." },
+          { type:"social media post (own X account, @Rep_Stansbury) with video", label:"x.com — social media post with video, 2026-12-17", date:"2026-12-17", link:"https://x.com/Rep_Stansbury/status/2133673148335735253", excerpt:"“It’s clear the President has never read the Constitution. The Epstein Files Transparency Act II is now the law of the land. The veto is overridden, and the Oversight Committee will turn over every stone. Period.”" },
         ] },
     ],
     didi_okpareke: [ // Didi Okpareke — U.S. House — 2026 Republican Nominee (New Mexico 1st District)
@@ -2967,6 +2968,14 @@
       { topic:'Israel Aid & Conditions', icon:'🇮🇱', pos:'mixed', issueKey:'israel_support', issueStance:'mixed',
         text:'Opposed an amendment zeroing out all U.S. aid to Israel while arguing that "we should not provide a blank check for military aid to any country that does not comply with U.S. law, interests, and values."',
         source:{label:'katherineclark.house.gov', url:'https://katherineclark.house.gov/2026/07/15/whip-clark-statement-on-massie-amendment-to-gop-foreign-aid-budget-bill/'} },
+      // ── Bookmark stance card (Dec 19, 2026): own X post; no matching official release found on the office site ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:'After the House override, she posted: “We just passed a veto override in the House. Democrats will keep fighting until ALL the Files are released. Epstein’s survivors deserve nothing less.”',
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-17.",
+        source:{label:"x.com — social media post, 2026-12-17", url:"https://x.com/WhipKClark/status/2133591103718965395"},
+        sources:[
+          { type:"social media post (own X account, @WhipKClark)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/WhipKClark/status/2133591103718965395", excerpt:'“We just passed a veto override in the House. Democrats will keep fighting until ALL the Files are released. Epstein’s survivors deserve nothing less.”' },
+        ] },
     ],
     jim_jordan: [ // Jim Jordan — ⚖️ House Judiciary Committee Chair (R-OH)
       { topic:'2022 House Firearms Package', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Called the House package a "hodgepodge of bills that I don\'t think would have made one difference in tragedies that we\'ve seen recently," adding "I think it\'s just wrong to attack the Second Amendment liberties of law-abiding citizens, and that\'s what these bills do."', source:{label:'Fox News, May 31, 2022', url:'https://www.foxnews.com/politics/jim-jordan-house-democrats-gun-control-bill-republicans-vote'} },
@@ -3220,6 +3229,14 @@
         sources:[
           { type:'joint statement', label:'Warren, Sheehy statement on the right-to-repair win in the Senate FY27 NDAA, June 15, 2026', date:'2026-06-15', link:'https://www.warren.senate.gov/newsroom/press-releases/warren-sheehy-statement-on-right-to-repair-win-in-senate-fy-27-ndaa/', excerpt:'\u201cIt\u2019s common sense that our military should have the right to repair its own equipment.\u201d', weight:'strong' },
           { type:'recorded vote', label:'U.S. Senate — Roll Call Vote 195 (2026)', date:'2026-07-14', link:'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00195.htm', excerpt:'Voted no on cloture on the motion to proceed to S. 4784, which was rejected 50–46; not a vote on Section 804 itself.', weight:'strong' },
+        ] },
+      // ── Bookmark stance card (Dec 19, 2026): own X post; no matching official release found on the office site ──
+      { topic:"Private Prisons", icon:"🔒", pos:"oppose", issueKey:"private_prisons", issueStance:"oppose", claim:'campaign',
+        text:'Criticized federal payments to private prison companies for immigration detention: “The Trump admin is handing private prison companies billions to carry out its cruel immigration agenda. Then, corporate execs are turning around to cash out on their inflated stock values. We have to stop these contractors from ripping families apart and ripping off taxpayers.”',
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-18.",
+        source:{label:"x.com — social media post, 2026-12-18", url:"https://x.com/SenWarren/status/2133936954370638132"},
+        sources:[
+          { type:"social media post (own X account, @SenWarren)", label:"x.com — social media post, 2026-12-18", date:"2026-12-18", link:"https://x.com/SenWarren/status/2133936954370638132", excerpt:'“The Trump admin is handing private prison companies billions to carry out its cruel immigration agenda. Then, corporate execs are turning around to cash out on their inflated stock values. We have to stop these contractors from ripping families apart and ripping off taxpayers.”' },
         ] },
     ],
     fetterman: [ // John Fetterman — 🏛 U.S. Senator (D-PA)
@@ -3944,6 +3961,56 @@
         sources:[
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-01", date:"2026-07-01", link:"https://x.com/RepThomasMassie/status/2072248317828833391", excerpt:"\"We just needed 12 more to vote No to stop this trojan-horse bill, because it takes 2/3 to pass under a suspension of the rules. Too many were afraid to vote against the “KIDS Act” title, or didn’t know what the bill will really do, or just want government to have total control.\"" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-01 (earlier version)", date:"2026-07-01", link:"https://x.com/RepThomasMassie/status/2072248194520502412", excerpt:"\"We just needed 11 more to vote No to stop this trojan-horse bill, because it takes 2/3 to pass under a suspension of the rules. Too many were afraid to vote against the “KIDS Act” title, or didn’t know what the bill will really do, or just want government to have total control.\"" },
+        ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Vote by Mail", icon:"📬", pos:"oppose", issueKey:"mail_voting", issueStance:"oppose", claim:'campaign',
+        text:"Quoting a post that said Democrats were insisting on universal vote by mail in the COVID-19 relief talks, he posted: “Universal vote by mail would be the end of our republic as we know it.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2020-03-24.",
+        source:{label:"x.com — social media post, 2020-03-24", url:"https://x.com/RepThomasMassie/status/1242573156776378371"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2020-03-24", date:"2020-03-24", link:"https://x.com/RepThomasMassie/status/1242573156776378371", excerpt:"\"Universal vote by mail would be the end of our republic as we know it.\"" },
+        ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Electric-Vehicle Rules & Credits", icon:"🔌", pos:"oppose", issueKey:"ev_mandates", issueStance:"oppose", claim:'campaign',
+        text:"Replying to a constituent, he wrote: “Thank you for recognizing that federal mandates for electric cars and solar power will raise the price of energy and transportation for those who can least afford it.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2019-09-09.",
+        source:{label:"x.com — social media post, 2019-09-09", url:"https://x.com/RepThomasMassie/status/1170885590910427136"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2019-09-09", date:"2019-09-09", link:"https://x.com/RepThomasMassie/status/1170885590910427136", excerpt:"\"@tekstone Thank you for recognizing that federal mandates for electric cars and solar power will raise the price of energy and transportation for those who can least afford it.\"" },
+        ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Lower Prescription Drug Prices", icon:"💉", pos:"oppose", issueKey:"health_drug_prices", issueStance:"oppose", claim:'campaign',
+        text:"Responding to a video of Kamala Harris proposing mandatory set drug prices and threatening to “snatch” drug companies’ patents, he posted: “These policies are terrifying for two reasons: (1) if the govt sets drug prices, there will be massive suffering due to supply shortages of those drugs. (2) no one will invest billions of $ to develop life saving treatments, knowing a president could “snatch the patents.””",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2019-11-23.",
+        source:{label:"x.com — social media post, 2019-11-23", url:"https://x.com/RepThomasMassie/status/1198290647322632193"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2019-11-23", date:"2019-11-23", link:"https://x.com/RepThomasMassie/status/1198290647322632193", excerpt:"\"These policies are terrifying for two reasons: (1) if the govt sets drug prices, there will be massive suffering due to supply shortages of those drugs. (2) no one will invest billions of $ to develop life saving treatments, knowing a president could “snatch the patents.”\"" },
+        ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Tobacco & Vaping Rules", icon:"🚭", pos:"oppose", issueKey:"tobacco_nicotine", issueStance:"oppose", claim:'campaign',
+        text:"After Congress raised the federal tobacco and vaping purchase age to 21, he posted: “Hardly a peep today about the federal government banning sales of tobacco products to 18,19, and 20 year old adults yesterday. The cost to implement... $18,580,790 per year. Hey folks, no one said this nanny state was going to be cheap.” He later added: “Even if you think cigarettes/vape should be banned for certain adults, it’s a state issue.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2019-12-18.",
+        source:{label:"x.com — social media post, 2019-12-18", url:"https://x.com/RepThomasMassie/status/1207332279091179521"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2019-12-18", date:"2019-12-18", link:"https://x.com/RepThomasMassie/status/1207332279091179521", excerpt:"\"Hardly a peep today about the federal government banning sales of tobacco products to 18,19, and 20 year old adults yesterday. The cost to implement... $18,580,790 per year. Hey folks, no one said this nanny state was going to be cheap. Also, random unannounced inspections!\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2019-12-23", date:"2019-12-23", link:"https://x.com/RepThomasMassie/status/1209139114244751360", excerpt:"\"@Rowdy0044 1. The tobacco lobby asked for the ban. How does that affect your profit theory? 2. Even if you think cigarettes/vape should be banned for certain adults, it’s a state issue.\"" },
+        ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Countering China", icon:"🇨🇳", pos:"oppose", issueKey:"china_policy", issueStance:"oppose", claim:'campaign',
+        text:"Explaining his vote against sanctions on China, he posted: “I voted no tonight on the UIGHUR Act (sanctions against China) for the same reason I voted no in the Hong Kong bill two weeks ago: When our government meddles in the internal affairs of foreign countries, it invites those governments to meddle in our affairs.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2019-12-04.",
+        source:{label:"x.com — social media post, 2019-12-04", url:"https://x.com/RepThomasMassie/status/1202068942744936448"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2019-12-04", date:"2019-12-04", link:"https://x.com/RepThomasMassie/status/1202068942744936448", excerpt:"\"I voted no tonight on the UIGHUR Act (sanctions against China) for the same reason I voted no in the Hong Kong bill two weeks ago: When our government meddles in the internal affairs of foreign countries, it invites those governments to meddle in our affairs.\"" },
+        ] },
+      // ── Thomas Massie finishing stance sweep (Dec 19, 2026): verified older X posts on remaining Word vs Action gap topics ──
+      { topic:"Permanent Daylight Saving Time", icon:"🕐", pos:"support", issueKey:"daylight_saving_time", issueStance:"support", claim:'campaign',
+        text:"He posted: “Tired of resetting clocks (including your biological clock) twice a year? Me too. Why would a civilized society do this to itself? I have cosponsored a bill that would allow States to stick with daylight saving time year round. Please, let’s pick one time and stick with it.” In 2022 he added: “End the time change!”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2020-03-07.",
+        source:{label:"x.com — social media post, 2020-03-07", url:"https://x.com/RepThomasMassie/status/1236308734340747267"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2020-03-07", date:"2020-03-07", link:"https://x.com/RepThomasMassie/status/1236308734340747267", excerpt:"\"Tired of resetting clocks (including your biological clock) twice a year? Me too. Why would a civilized society do this to itself? I have cosponsored a bill that would allow States to stick with daylight saving time year round. Please, let’s pick one time and stick with it.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2022-03-08", date:"2022-03-08", link:"https://x.com/RepThomasMassie/status/1501177183733227524", excerpt:"\"End the time change! “18 states have enacted legislation or passed resolutions to provide for year-round daylight saving time, if Congress were to allow such a change, and in some cases, if surrounding states enact the same legislation.”\"" },
         ] },
     ],
     owens: [
@@ -9678,6 +9745,23 @@
       { topic:'AI Guardrails', icon:'🤖', pos:'support', issueKey:'tech_balance', issueStance:'support', text:'Backs federal rules for AI focused on transparency, deepfakes and election integrity, and consumer protection, while resisting a blanket ban on state AI laws she says protect the public.', source:{label:'klobuchar.senate.gov', url:'https://www.klobuchar.senate.gov/public/index.cfm/news-releases'} },
       { topic:'Prescription Drug Prices', icon:'💊', pos:'support', issueKey:'health_drug_prices', issueStance:'support', text:'A longtime advocate for letting Medicare negotiate drug prices and for allowing safe drug importation, framing affordability as a core cost-of-living issue.', source:{label:'klobuchar.senate.gov', url:'https://www.klobuchar.senate.gov/public/index.cfm/news-releases'} },
       { topic:'Agriculture & Rural Economy', icon:'🌾', pos:'support', issueKey:'rural_ag', issueStance:'support', text:'From a farm state, works on the Farm Bill, biofuels, and rural broadband, and warns that trade retaliation from tariffs hits Minnesota farmers\' export markets.', source:{label:'klobuchar.senate.gov', url:'https://www.klobuchar.senate.gov/public/index.cfm/news-releases'} },
+      // ── Bookmark stance cards (Dec 19, 2026): official Senate press release on Farm Bill passage, plus her own X post ──
+      { topic:"Farm Bill & Farm Programs", icon:"🌽", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
+        text:"As Senate Agriculture Committee Ranking Member, applauded Senate passage of the Farm Bill: “Today, the Senate delivered the first bipartisan Farm Bill in eight years that builds new markets for farmers, protects voluntary conservation programs, delivers year-round E15, and invests in rural communities… a five year farm bill provides much-needed certainty for Minnesota farmers, ranchers, rural communities, and families.”",
+        detail:"Campaign claim, not a vote — klobuchar.senate.gov — official press release, 2026-12-18.",
+        source:{label:"klobuchar.senate.gov — official press release, 2026-12-18", url:"https://www.klobuchar.senate.gov/public/index.cfm/2026/12/klobuchar-boozman-applaud-senate-passage-of-the-farm-bill"},
+        sources:[
+          { type:"official press release", label:"klobuchar.senate.gov — official press release, 2026-12-18", date:"2026-12-18", link:"https://www.klobuchar.senate.gov/public/index.cfm/2026/12/klobuchar-boozman-applaud-senate-passage-of-the-farm-bill", excerpt:"“Today, the Senate delivered the first bipartisan Farm Bill in eight years that builds new markets for farmers, protects voluntary conservation programs, delivers year-round E15, and invests in rural communities.” … “a five year farm bill provides much-needed certainty for Minnesota farmers, ranchers, rural communities, and families.”" },
+          { type:"social media post (own X account, @amyklobuchar)", label:"x.com — social media post, 2026-12-18", date:"2026-12-18", link:"https://x.com/amyklobuchar/status/2133792331593929001", excerpt:"“Finally yes it is Farm bill Friday! … We got this done! First Farm bill in eight years. Stability, Restored SNAP, and a whole lot more.”" },
+        ] },
+      { topic:"SNAP Food Assistance", icon:"🛒", pos:"support", issueKey:"snap_benefits", issueStance:"support", claim:'campaign',
+        text:"Credited the Farm Bill with protecting food assistance, saying it secured “a two-year agreement to address the SNAP cost-shift to states” so that “local property taxpayers will save over $10 billion,” and posted that the bill delivered “Stability, Restored SNAP, and a whole lot more.”",
+        detail:"Campaign claim, not a vote — klobuchar.senate.gov — official press release, 2026-12-18.",
+        source:{label:"klobuchar.senate.gov — official press release, 2026-12-18", url:"https://www.klobuchar.senate.gov/public/index.cfm/2026/12/klobuchar-boozman-applaud-senate-passage-of-the-farm-bill"},
+        sources:[
+          { type:"official press release", label:"klobuchar.senate.gov — official press release, 2026-12-18", date:"2026-12-18", link:"https://www.klobuchar.senate.gov/public/index.cfm/2026/12/klobuchar-boozman-applaud-senate-passage-of-the-farm-bill", excerpt:"“By securing a two-year agreement to address the SNAP cost-shift to states, local property taxpayers will save over $10 billion,” said Klobuchar.”" },
+          { type:"social media post (own X account, @amyklobuchar)", label:"x.com — social media post, 2026-12-18", date:"2026-12-18", link:"https://x.com/amyklobuchar/status/2133792331593929001", excerpt:"“We got this done! First Farm bill in eight years. Stability, Restored SNAP, and a whole lot more.”" },
+        ] },
     ],
     slotkin: [ // Elissa Slotkin — 🛡 U.S. Senator (D-MI)
       { topic:'Ballots & Voting Machines at the Polls', icon:'🛡', pos:'support', issueKey:'election_security', issueStance:'support', text:'Led the Protect Our Polls Act, warning that the President "refuses to rule out sending uniformed military to the polls" to collect ballots and election equipment. Her framing: "Our legislation prevents President Trump from weaponizing our military and armed federal officers to interfere in our elections."', evidence:'Press release, June 18, 2026.', source:{label:'slotkin.senate.gov', url:'https://www.slotkin.senate.gov/2026/06/18/slotkin-leads-purple-state-senators-on-bill-to-stop-trump-from-using-military-or-federal-law-enforcement-to-interfere-with-elections/'} },
@@ -9935,6 +10019,14 @@
         sources:[
           { type:'official press release', label:'britt.senate.gov — official press release, 2026-12-18', date:'2026-12-18', link:'https://www.britt.senate.gov/news/press-releases/u-s-senator-katie-britt-urges-colleagues-to-pass-the-stopping-insider-trading-act/', excerpt:'“Nobody in this body, or any elected official, should be able to profit off of information that only they have.”' },
         ] },
+      // ── Bookmark stance card (Dec 19, 2026): own X post; no matching official release found on the office site ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:'Before the Senate override vote, she posted: “The American people deserve full transparency into Epstein. I applaud the House for overriding the President’s veto and urge my colleagues in the Senate to do the same. Congress should deliver both accountability and transparency for these victims today.”',
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-17.",
+        source:{label:"x.com — social media post, 2026-12-17", url:"https://x.com/SenKatieBritt/status/2133624410036973737"},
+        sources:[
+          { type:"social media post (own X account, @SenKatieBritt)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/SenKatieBritt/status/2133624410036973737", excerpt:'“The American people deserve full transparency into Epstein. I applaud the House for overriding the President’s veto and urge my colleagues in the Senate to do the same. Congress should deliver both accountability and transparency for these victims today.”' },
+        ] },
     ],
     banks: [
       // ── Drug & Vaccine Liability (Dec 18, 2026): official Senate press release ──
@@ -10016,6 +10108,14 @@
       { topic:'Israel & Ukraine Aid', icon:'🌐', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'Backed the 2024 national-security supplemental funding Israel, Ukraine, and the Indo-Pacific.', source:{label:'CRS — U.S. Foreign Aid to Israel (RL33222)', url:'https://crsreports.congress.gov/product/pdf/RL/RL33222'} },
       { topic:'Reproductive Rights', icon:'⚕️', pos:'support', issueKey:'repro_balance', issueStance:'support', text:'A leading advocate for codifying abortion rights and protecting contraception and IVF access.', source:{label:'murray.senate.gov', url:'https://www.murray.senate.gov/category/press-releases/'} },
       { topic:'Affordable Child Care', icon:'👪', pos:'support', issueKey:'child_care', issueStance:'support', text:'Says “Trump says we can’t afford child care — the truth is we can’t afford to ignore child care,” and wants federal help capping what a typical family pays so parents are not pushed out of work.', source:{label:'Murray Senate Office', url:'https://www.murray.senate.gov/senator-murray-affirms-senate-democrats-commitment-to-delivering-affordable-child-care-blasts-trump-for-child-care-sabotage/'} },
+      // ── Bookmark stance card (Dec 19, 2026): own X post; no matching official release found on the office site ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:'After Congress overrode the veto, she posted: “Congress overrode Trump’s veto of the second Epstein transparency bill. The American people have demanded the truth, and the survivors deserve it. Release the files.”',
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-17.",
+        source:{label:"x.com — social media post, 2026-12-17", url:"https://x.com/PattyMurray/status/2133640108221870107"},
+        sources:[
+          { type:"social media post (own X account, @PattyMurray)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/PattyMurray/status/2133640108221870107", excerpt:'“BREAKING: Congress overrode Trump’s veto of the second Epstein transparency bill. The American people have demanded the truth, and the survivors deserve it. Release the files.”' },
+        ] },
     ],
     whitehouse: [ // Sheldon Whitehouse — 🌊 Senate EPW Ranking Member (D-RI)
       { topic:'Climate & Energy', icon:'🌱', pos:'oppose', issueKey:'enviro_energy', issueStance:'oppose', text:'The Senate\'s most persistent climate hawk and the top Democrat on Environment & Public Works, Whitehouse pushes carbon pricing and clean energy and opposes rollbacks of emissions rules and fossil-fuel expansion.', evidence:'Ranking Member of the Senate Environment & Public Works Committee.', source:{label:'Senate Environment & Public Works Committee', url:'https://www.epw.senate.gov/public/'} },
@@ -10393,6 +10493,15 @@
         sources:[
           { type:"official press release", label:"lujan.senate.gov — official press release, 2026-12-15", date:"2026-12-15", link:"https://www.lujan.senate.gov/newsroom/press-releases/as-senate-moves-farm-bill-forward-lujan-calls-for-passage-of-bipartisan-bill-and-repeal-of-republican-snap-cuts/", excerpt:"“People are hungry. Those that have served our country, veterans across the United States, they’re still waiting in line at food banks. Families that are working two to three jobs, they’re in lines at food banks,” ... “Fighting hunger should be one of the easiest votes we take in the United States Senate, and we’ll be given that opportunity.”" },
         ] },
+      // ── Bookmark stance (Dec 19, 2026): official Senate press release on the override, plus his own X post ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"Co-led the Epstein Files Transparency Act II in the Senate. After Congress overrode the veto he said: “I fought to pass this legislation because state attorneys general, lawmakers, and survivors need the power to take the Trump DOJ to court for withholding critical records… survivors in our state and across the country deserve justice.” In his own post he wrote: “Read the Constitution, Mr. President, and release the Epstein files.”",
+        detail:"Campaign claim, not a vote — lujan.senate.gov — official press release, 2026-12-17.",
+        source:{label:"lujan.senate.gov — official press release, 2026-12-17", url:"https://www.lujan.senate.gov/newsroom/press-releases/lujan-merkley-successfully-lead-override-of-trumps-veto-of-their-bipartisan-epstein-files-transparency-bill/"},
+        sources:[
+          { type:"official press release", label:"lujan.senate.gov — official press release, 2026-12-17", date:"2026-12-17", link:"https://www.lujan.senate.gov/newsroom/press-releases/lujan-merkley-successfully-lead-override-of-trumps-veto-of-their-bipartisan-epstein-files-transparency-bill/", excerpt:"“Congress will not be bullied into covering up for Trump and his powerful friends.” … “I fought to pass this legislation because state attorneys general, lawmakers, and survivors need the power to take the Trump DOJ to court for withholding critical records.”" },
+          { type:"social media post (own X account, @SenatorLujan) with video", label:"x.com — social media post with video, 2026-12-17", date:"2026-12-17", link:"https://x.com/SenatorLujan/status/2133650362783383765", excerpt:"“HOUSE AND SENATE OVERRIDE TRUMP VETO 15 HOURS LATER … Read the Constitution, Mr. President, and release the Epstein files.”" },
+        ] },
     ],
     torres: [ // Ritchie Torres — 🗽 U.S. Representative (D-NY)
       { topic:'Israel Aid', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'One of the most vocal pro-Israel Democrats, Torres strongly supports U.S. military aid and the alliance and has been an outspoken critic of efforts to condition or cut it.', evidence:'Member of the House Financial Services Committee.', source:{label:'ritchietorres.house.gov', url:'https://ritchietorres.house.gov/media/press-releases'} },
@@ -10414,6 +10523,14 @@
       { topic:'Privacy & Telecom', icon:'🔒', pos:'support', issueKey:'privacy_rights', issueStance:'support', text:'Champions consumer privacy, children\'s online protection, and universal broadband access.', source:{label:'markey.senate.gov', url:'https://www.markey.senate.gov/news/press-releases'} },
       // ── State vs. Federal Power (July 2026, verified) ──
       { topic:'State AI Laws', icon:'🤖', pos:'support', issueKey:'states_federal_power', issueStance:'support', text:'Spent weeks pressing to strip the proposed ten-year ban on state artificial-intelligence laws from the 2025 budget bill, arguing states must stay free to protect their own residents while federal AI rules are still unsettled.', evidence:'Public statements and floor remarks during the 2025 reconciliation debate.', source:{label:'markey.senate.gov', url:'https://www.markey.senate.gov'} },
+      // ── Bookmark stance card (Dec 19, 2026): own X post; no matching official release found on the office site ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:'After the override, he posted: “This bill is now the law, and the Trump administration must release the Epstein files in full. I am glad we are taking this important step, but we have a long way to go to hold perpetrators accountable and deliver justice for victims of horrific abuse.”',
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-17.",
+        source:{label:"x.com — social media post, 2026-12-17", url:"https://x.com/SenMarkey/status/2133697287725416566"},
+        sources:[
+          { type:"social media post (own X account, @SenMarkey)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/SenMarkey/status/2133697287725416566", excerpt:'“This bill is now the law, and the Trump administration must release the Epstein files in full. I am glad we are taking this important step, but we have a long way to go to hold perpetrators accountable and deliver justice for victims of horrific abuse.”' },
+        ] },
     ],
     clyburn: [ // Jim Clyburn — 🗳 U.S. Representative (D-SC)
       { topic:'Citizenship-Proof Rules & Fraud Claims', icon:'🔍', pos:'oppose', issueKey:'election_security', issueStance:'oppose', text:'Joined Reps. Cummings and Brady in a letter to election officials in all 50 states that treated claims of widespread fraud as unproven: "To investigate these claims, we are seeking information regarding confirmed incidents of voter fraud." The same members had opened an inquiry into an Election Assistance Commission move to add a citizenship-proof requirement to the federal registration form in Alabama, Georgia, and Kansas — an action a federal judge later halted.', evidence:'Joint letter and release, January 25, 2017.', source:{label:'clyburn.house.gov', url:'https://clyburn.house.gov/cummings-brady-and-clyburn-demand-proof-of-unsubstantiated-republican-claims-of-voter-fraud/'} },
@@ -10479,6 +10596,15 @@
       { topic:'Housing Supply', icon:'🏘', pos:'support', issueKey:'housing_build', issueStance:'support', text:'Backs major federal investment to expand affordable-housing supply.', source:{label:'merkley.senate.gov', url:'https://www.merkley.senate.gov/news/press-releases/'} },
       { topic:'Warrants Before Surveillance', icon:'🔒', pos:'support', issueKey:'privacy_rights', issueStance:'support', text:'Says “keeping Americans safe versus protecting Americans’ privacy is a false choice,” arguing agencies should need a warrant before reading a U.S. person’s emails and calls swept up in foreign collection.', source:{label:'Merkley Senate Office', url:'https://merkley.senate.gov/news/press-releases/merkley-introduces-bill-to-prevent-warrantless-surveillance-of-americans'} },
       { topic:'Disclosing Political Spending', icon:'🔦', pos:'support', issueKey:'gov_transparency', issueStance:'support', text:'Argues there is “no place in democracy for secret expenditures by special interests to buy our elections,” and wants groups spending on campaigns to name donors above $10,000.', source:{label:'Merkley Senate Office', url:'https://www.merkley.senate.gov/merkley-wyden-colleagues-reintroduce-updated-disclose-act-to-end-corrupting-influence-of-dark-money-in-american-elections/'} },
+      // ── Bookmark stance (Dec 19, 2026): official Senate press release on the override, plus his own X post ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"Co-led the Epstein Files Transparency Act II in the Senate. After Congress overrode the veto he said: “With the Epstein Files Transparency Act II now law, we’re one step closer to delivering the transparency and justice that the American public is demanding… This law gives us the tools to hold the Epstein Class accountable.” Earlier that day he posted that after the House’s 415-5 override, “Now the Senate needs to get the job done. We’re in this fight until the end.”",
+        detail:"Campaign claim, not a vote — merkley.senate.gov — official press release, 2026-12-17.",
+        source:{label:"merkley.senate.gov — official press release, 2026-12-17", url:"https://www.merkley.senate.gov/merkley-lujan-successfully-lead-override-of-trumps-veto-of-their-bipartisan-epstein-files-transparency-bill/"},
+        sources:[
+          { type:"official press release", label:"merkley.senate.gov — official press release, 2026-12-17", date:"2026-12-17", link:"https://www.merkley.senate.gov/merkley-lujan-successfully-lead-override-of-trumps-veto-of-their-bipartisan-epstein-files-transparency-bill/", excerpt:"“With the Epstein Files Transparency Act II now law, we’re one step closer to delivering the transparency and justice that the American public is demanding,” said Merkley. … “This law gives us the tools to hold the Epstein Class accountable for using their influence, money, and connections to cover up horrific crimes by Jeffrey Epstein and his associates.”" },
+          { type:"social media post (own X account, @SenJeffMerkley) with video", label:"x.com — social media post with video, 2026-12-17", date:"2026-12-17", link:"https://x.com/SenJeffMerkley/status/2133631986900115628", excerpt:"“The House voted to override Trump’s veto of the Epstein Files Transparency Act 2.0 AGAIN, 415-5. Now the Senate needs to get the job done. We’re in this fight until the end.”" },
+        ] },
     ],
     tlaib: [ // Rashida Tlaib — 🌿 U.S. Representative (D-MI)
       { topic:'Israel Aid & Gaza', icon:'🕊', pos:'oppose', issueKey:'israel_support', issueStance:'oppose', text:'The only Palestinian-American in Congress, Tlaib is among the most outspoken critics of U.S. military aid to Israel, calling for conditioning or halting arms over the conduct of the Gaza war.', evidence:'Member of the Congressional Progressive Caucus.', source:{label:'tlaib.house.gov', url:'https://tlaib.house.gov/media/press-releases'} },
@@ -10644,6 +10770,14 @@
       { topic:'Climate', icon:'🌡', pos:'support', issueKey:'climate_action', issueStance:'support', text:'Pushes aggressive climate action and a just transition for young and frontline communities.', source:{label:'frost.house.gov', url:'https://frost.house.gov/media/press-releases'} },
       { topic:'Youth & Democracy', icon:'🗳', pos:'support', issueKey:'voting_access', issueStance:'support', text:'Focuses on youth civic engagement, ballot access, and democratic participation.', source:{label:'frost.house.gov', url:'https://frost.house.gov/media/press-releases'} },
       { topic:'Healthcare', icon:'⚕️', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Supports expanding health coverage and affordable housing for young people.', source:{label:'frost.house.gov', url:'https://frost.house.gov/media/press-releases'} },
+      // ── Bookmark stance card (Dec 19, 2026): own X post; no matching official release found on the office site ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:'Posted after the House override: “I just voted to override Trump\'s shameful veto of the Epstein Files Transparency Act II. We won\'t let him protect pedophiles and billionaires over survivors. The American people deserve the truth.”',
+        detail:"Campaign claim, not a vote — x.com — social media post with video, 2026-12-17.",
+        source:{label:"x.com — social media post with video, 2026-12-17", url:"https://x.com/RepMaxwellFrost/status/2133591774597714290"},
+        sources:[
+          { type:"social media post (own X account, @RepMaxwellFrost) with video", label:"x.com — social media post with video, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepMaxwellFrost/status/2133591774597714290", excerpt:'“I just voted to override Trump\'s shameful veto of the Epstein Files Transparency Act II. We won\'t let him protect pedophiles and billionaires over survivors. The American people deserve the truth.”' },
+        ] },
     ],
     // ── National remaining leadership, ranking members & new senators · top-down federal wave 14 (Jul 2026) ─
     mcclain: [ // Lisa McClain — 🐘 House Republican Conference Chair (R-MI)
@@ -11185,6 +11319,25 @@
       { topic:'Border Security', icon:'🛂', pos:'support', issueKey:'border_security', issueStance:'support', text:'Supports strict border enforcement and finishing the border wall.', source:{label:'tuberville.senate.gov', url:'https://www.tuberville.senate.gov/newsroom/press-releases/'} },
       { topic:'Abortion', icon:'🍼', pos:'support', issueKey:'pro_life', issueStance:'support', text:'A strong abortion opponent who backs federal and state limits on abortion.', source:{label:'tuberville.senate.gov', url:'https://www.tuberville.senate.gov/newsroom/press-releases/'} },
       { topic:'Weapons Deliveries to Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'Calls Israel “one of our closest and most important allies” and says the United States should be consistent in supplying it “as they fight a war for their very survival,” describing a pause in munitions as a betrayal.', source:{label:'Tuberville Senate Office', url:'https://www.tuberville.senate.gov/newsroom/press-releases/tuberville-statement-on-confirmed-reports-of-biden-administration-delaying-weapon-sales-to-israel/'} },
+      // ── Facebook/X stance batch (Dec 19, 2026): his own Dec 17 statement on @SenTuberville (also posted on his verified Facebook page); no tuberville.senate.gov release on the vote is posted ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"oppose", issueKey:"epstein_files_transparency", issueStance:"oppose", claim:'campaign',
+        text:"After casting the lone Senate 'No' vote on overriding President Trump's veto of the Epstein Files Transparency Act II, he posted: “today, I was the lone Senate ‘No’ vote on overriding President Trump’s veto of the Epstein Files Transparency Act II,” and called the bill “nothing but political theater to distract the Senate from finishing its work and passing the NDAA, Farm Bill, and President Trump’s nominees and judges,” arguing that “The Trump DOJ has already complied with the law.”",
+        detail:"Campaign claim, backed by his recorded vote — x.com — social media post, 2026-12-17; Senate Vote 316 (98-1), Tuberville the lone Nay.",
+        source:{label:"x.com — social media post, 2026-12-17", url:"https://x.com/SenTuberville/status/2133656822389289293"},
+        sources:[
+          { type:"social media post (own X account, @SenTuberville; also posted on his verified Facebook page)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/SenTuberville/status/2133656822389289293", excerpt:"“So today, I was the lone Senate ‘No’ vote on overriding President Trump’s veto of the Epstein Files Transparency Act II.” … “The Trump DOJ has already complied with the law—this bill is nothing but political theater to distract the Senate from finishing its work and passing the NDAA, Farm Bill, and President Trump’s nominees and judges.”" },
+          { type:"official roll call (U.S. Senate)", label:"senate.gov — Vote 316, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00316.htm", excerpt:"On Overriding the Veto H.R. 185: Veto Overridden (98-1, 2/3 majority required). NAYs — 1: Tuberville (R-AL)." },
+        ] },
+      // ── Farm Bill (Dec 18, 2026): official Senate press release, also posted on his own X account ──
+      { topic:"Farm Bill & Farm Programs", icon:"🌽", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
+        text:"Applauded Senate passage of the 2026 Farm Bill: “This has been a long, drawn-out process, but I’m glad we finally passed a Farm Bill today for the first time since 2018. While this bill isn’t perfect, it includes a lot of great wins for Alabama’s ag community and ultimately, puts America’s farmers FIRST.”",
+        evidence:"His office listed wins he helped secure in the Senate’s 2026 Farm Bill, including making an additional 11,927 Alabama base acres eligible for federal farm support, expanding access to USDA farm loans, and reauthorizing the Feral Swine Eradication and Control Pilot Program.",
+        detail:"Campaign claim, not a vote — tuberville.senate.gov — official press release, 2026-12-18.",
+        source:{label:"tuberville.senate.gov — official press release, 2026-12-18", url:"https://www.tuberville.senate.gov/newsroom/press-releases/tuberville-applauds-passage-of-first-farm-bill-in-nearly-a-decade/"},
+        sources:[
+          { type:"official press release", label:"tuberville.senate.gov — official press release, 2026-12-18", date:"2026-12-18", link:"https://www.tuberville.senate.gov/newsroom/press-releases/tuberville-applauds-passage-of-first-farm-bill-in-nearly-a-decade/", excerpt:"“I’m glad we finally passed a Farm Bill today for the first time since 2018. While this bill isn’t perfect, it includes a lot of great wins for Alabama’s ag community and ultimately, puts America’s farmers FIRST.”" },
+          { type:"social media post (own X account, @SenTuberville)", label:"x.com — social media post, 2026-12-18", date:"2026-12-18", link:"https://x.com/SenTuberville/status/2133965862428082603", excerpt:"“This has been a long, drawn-out process, but I’m glad we finally passed a Farm Bill today for the first time since 2018. While this bill isn’t perfect, it includes a lot of great wins for Alabama’s ag community and ultimately, puts America’s farmers FIRST.”" },
+        ] },
     ],
     ayanna_pressley: [ // Ayanna Pressley — ✊ U.S. Representative (D-MA)
       { topic:'Healthcare', icon:'⚕️', pos:'support', issueKey:'healthcare', issueStance:'support', text:'A progressive "Squad" member, Pressley backs Medicare for All and expanding access to care.', evidence:'Member of the House Financial Services and Oversight committees.', source:{label:'pressley.house.gov', url:'https://pressley.house.gov/media/press-releases/'} },
@@ -11258,6 +11411,14 @@
       { topic:'State-Run Migrant Detention', icon:'🐊', pos:'support', issueKey:'deportations', issueStance:'support', text:'Stood up a state-run immigration detention center in the Everglades in 2025 — nicknamed "Alligator Alcatraz" — to hold detainees and support the federal deportation push, casting Florida as a model for state cooperation with enforcement.', evidence:'Florida opened the Everglades detention facility in July 2025.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'} },
       { topic:'Property Insurance', icon:'🏠', pos:'mixed', issueKey:'cost_living', issueStance:'mixed', text:'Signed property-insurance overhauls he credits with stabilizing Florida’s troubled market and slowing rate increases, though premiums remain among the highest in the nation.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'} },
       { topic:'State Spending Audits ("DOGE")', icon:'🔍', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'Launched a Florida "DOGE" initiative in 2025 to audit state universities and local-government spending for waste, mirroring the federal effort.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'} },
+      // ── Bookmark stance card (Dec 19, 2026): own X post; no matching release found on flgov.com ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:'Backed Congress overriding the veto, posting: “In Florida we released the Epstein records from Palm Beach years ago and the federal records should have been fully released by now. This action by Congress to override the President’s veto is appropriate.”',
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-17.",
+        source:{label:"x.com — social media post, 2026-12-17", url:"https://x.com/RonDeSantis/status/2133599975775084699"},
+        sources:[
+          { type:"social media post (own X account, @RonDeSantis)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/RonDeSantis/status/2133599975775084699", excerpt:'“In Florida we released the Epstein records from Palm Beach years ago and the federal records should have been fully released by now. This action by Congress to override the President’s veto is appropriate.”' },
+        ] },
     ],
     greg_abbott: [ // Greg Abbott — 🤠 Governor of Texas (R)
       { topic:'Border Security', icon:'🛂', pos:'support', issueKey:'border_security', issueStance:'support', text:'Governor of Texas, Abbott launched Operation Lone Star — state troops, razor wire, and busing — making him a national face of aggressive border enforcement.', evidence:'Governor of Texas; former Texas Attorney General.', source:{label:'gov.texas.gov', url:'https://gov.texas.gov/news'} },
@@ -13043,7 +13204,8 @@
         source:{label:"x.com — social media post with video, 2026-12-16", url:"https://x.com/RepYassamin/status/2133434769899765990"},
         sources:[
           { type:"social media post (own X account, @RepYassamin) with video", label:"x.com — social media post with video, 2026-12-16", date:"2026-12-16", link:"https://x.com/RepYassamin/status/2133434769899765990", excerpt:"“Donald Trump just vetoed the second Epstein Files Transparency Act. Here’s what happens now.” [Video: “tomorrow Democrats and Republicans are returning to the House to make sure to override Donald Trump's veto. … this White House cover-up continues.”]" },
-          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." }
+          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." },
+          { type:"social media post (own official X account, @RepYassamin) with video", label:"x.com — social media post with video, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepYassamin/status/2133613141796024684", excerpt:"“In a massive rebuke to Donald Trump, the House just voted overwhelmingly to override his veto of the second Epstein Files Transparency Act. Now it goes to the Senate.”" },
         ] },
     ],
     andy_biggs: [ // Andy Biggs — U.S. Representative (AZ-05); zero-stance backfill Batch 3 (Dec 17, 2026), own official page
@@ -17439,6 +17601,7 @@
         source:{label:"keithself.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://keithself.house.gov/issues/national-debt"},
         sources:[
           { type:"official House issues page", label:"keithself.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://keithself.house.gov/issues/national-debt", excerpt:"\"I am committed to promoting pro-growth tax policies, cutting federal spending, and removing burdensome regulations.\"" },
+          { type:"social media post (own X account, @RepKeithSelf)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepKeithSelf/status/2133640037233258622", excerpt:"“We are over $40 TRILLION in debt and adding another $1 TRILLION roughly every 150 days. This is absolute insanity.” … “If we are serious about America’s future, we must be serious about getting our fiscal house in order.”" },
         ] },
       { topic:"Protecting Second Amendment Rights", icon:"🎯", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
         text:"On his Second Amendment issues page (single primary source), he writes: \"I will remain steadfast against any effort to restrict our Second Amendment rights.\"",

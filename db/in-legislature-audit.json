@@ -1,0 +1,616 @@
+{
+  "jurisdiction": "IN",
+  "state": "IN",
+  "stateName": "Indiana",
+  "legislature": "124th Indiana General Assembly (2025–2026 Regular Sessions; 150 seats: 50 Senate + 100 House)",
+  "auditedAt": "2026-12-19",
+  "officialSources": [
+    "https://iga.in.gov/api/getBillDetails",
+    "https://iga.in.gov/pdf-documents/124/2025/",
+    "https://iga.in.gov/pdf-documents/124/2026/",
+    "https://iga.in.gov/api/getLegislators?session_lpid=session_2025",
+    "https://iga.in.gov/api/getLegislators?session_lpid=session_2026"
+  ],
+  "seats": {
+    "total": 150,
+    "house": 100,
+    "senate": 50,
+    "onRosterHouse": 96,
+    "onRosterSenate": 49,
+    "vacantOrOffRosterSeats": 5
+  },
+  "rosterMatch": {
+    "onRosterStateLegislators": 145,
+    "onRosterMatchedProfiles": 145,
+    "houseMatched": 96,
+    "senateMatched": 49,
+    "membersWithCountingVotes": 145,
+    "fullDatasetMatchRatePct": 95.8
+  },
+  "midSessionTransitions": [
+    "HD 9: Pat Boy retired after the 2025 session (isolated as House 'Boy' in roll.departed); succeeded by Randy Novak (novak_in) in the 2026 session.",
+    "SD 17: Andy Zay resigned after the 2025 session (isolated as Senate 'Zay' in roll.departed); succeeded by Nick McKinley (mckinley_in) in the 2026 session.",
+    "Off-roster sitting seats isolated in roll.departed (0 leakage): House HD 26 Chris Campbell ('Campbell'), HD 33 J.D. Prescott ('Prescott'), HD 63 Shane Lindauer ('Lindauer'), HD 100 Blake Johnson ('Johnson'/'Johnson, B'); Senate SD 29 J.D. Ford ('Ford J.D.')."
+  ],
+  "departedIsolated": {
+    "House": {
+      "Lindauer": 45,
+      "Prescott": 45,
+      "Boy": 29,
+      "Campbell": 45,
+      "Johnson": 29,
+      "Johnson, B": 16
+    },
+    "Senate": {
+      "Ford J.D.": 45,
+      "Zay": 29
+    }
+  },
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "houseRollsAudited": 15,
+    "senateRollsAudited": 15,
+    "exactTallyMatches": 30,
+    "floorFinalPassageOnly": true,
+    "zeroUnrecognizedVoters": true,
+    "rosterMatchThresholdPct": 90,
+    "actualMatchRatePct": 95.8,
+    "passed": true
+  },
+  "summary": {
+    "passed": true,
+    "rollsAudited": 30,
+    "exactTallyMatchPct": 100,
+    "fullDatasetMatchRatePct": 95.8,
+    "unrecognizedVoters": 0
+  },
+  "votesSummary": {
+    "mappedBills": 45,
+    "refusedBills": 10,
+    "totalRolls": 90,
+    "houseRolls": 45,
+    "senateRolls": 45
+  },
+  "sample": [
+    {
+      "bill": "SB 1",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-04-10",
+      "rcs": "RC433",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0001/rollcalls/SB0001.433_H.pdf",
+      "tally": [
+        65,
+        29,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 95,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-04-08",
+      "rcs": "RC390",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0002/rollcalls/SB0002.390_H.pdf",
+      "tally": [
+        66,
+        28,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 95,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 3",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-02-16",
+      "rcs": "RC245",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0003/rollcalls/SB0003.245_H.pdf",
+      "tally": [
+        63,
+        22,
+        15
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 10",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-04-01",
+      "rcs": "RC340",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0010/rollcalls/SB0010.340_H.pdf",
+      "tally": [
+        66,
+        26,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 95,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 12",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-02-17",
+      "rcs": "RC259",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0012/rollcalls/SB0012.259_H.pdf",
+      "tally": [
+        58,
+        30,
+        12
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 76",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-02-12",
+      "rcs": "RC240",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0076/rollcalls/SB0076.240_H.pdf",
+      "tally": [
+        61,
+        28,
+        11
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 78",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-02-24",
+      "rcs": "RC336",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0078/rollcalls/SB0078.336_H.pdf",
+      "tally": [
+        82,
+        13,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 88",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-02-24",
+      "rcs": "RC337",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0088/rollcalls/SB0088.337_H.pdf",
+      "tally": [
+        67,
+        29,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 91",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-02-18",
+      "rcs": "RC271",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0091/rollcalls/SB0091.271_H.pdf",
+      "tally": [
+        70,
+        22,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 120",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-03-20",
+      "rcs": "RC281",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0120/rollcalls/SB0120.281_H.pdf",
+      "tally": [
+        80,
+        10,
+        10
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 95,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 176",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-02-27",
+      "rcs": "RC403",
+      "stage": "Conference Committee Report — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0176/rollcalls/SB0176.403_H.pdf",
+      "tally": [
+        67,
+        25,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 249",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-03-25",
+      "rcs": "RC311",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0249/rollcalls/SB0249.311_H.pdf",
+      "tally": [
+        65,
+        29,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 95,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 258",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-02-09",
+      "rcs": "RC211",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0258/rollcalls/SB0258.211_H.pdf",
+      "tally": [
+        64,
+        28,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 277",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-02-24",
+      "rcs": "RC356",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0277/rollcalls/SB0277.356_H.pdf",
+      "tally": [
+        53,
+        45,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 284",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-02-24",
+      "rcs": "RC358",
+      "stage": "Third Reading Final Passage — House",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0284/rollcalls/SB0284.358_H.pdf",
+      "tally": [
+        70,
+        25,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 1",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-04-15",
+      "rcs": "RC417",
+      "stage": "Concurrence — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0001/rollcalls/SB0001.417_S.pdf",
+      "tally": [
+        27,
+        22,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 2",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-04-17",
+      "rcs": "RC470",
+      "stage": "Concurrence — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0002/rollcalls/SB0002.470_S.pdf",
+      "tally": [
+        37,
+        10,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 3",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-01-22",
+      "rcs": "RC45",
+      "stage": "Third Reading Final Passage — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0003/rollcalls/SB0003.45_S.pdf",
+      "tally": [
+        36,
+        9,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 10",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-04-07",
+      "rcs": "RC352",
+      "stage": "Concurrence — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0010/rollcalls/SB0010.352_S.pdf",
+      "tally": [
+        39,
+        9,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 12",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-01-20",
+      "rcs": "RC34",
+      "stage": "Third Reading Final Passage — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0012/rollcalls/SB0012.34_S.pdf",
+      "tally": [
+        38,
+        9,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 76",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-02-25",
+      "rcs": "RC271",
+      "stage": "Concurrence — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0076/rollcalls/SB0076.271_S.pdf",
+      "tally": [
+        37,
+        11,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 78",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-02-25",
+      "rcs": "RC291",
+      "stage": "Concurrence — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0078/rollcalls/SB0078.291_S.pdf",
+      "tally": [
+        36,
+        12,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 88",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-02-25",
+      "rcs": "RC292",
+      "stage": "Concurrence — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0088/rollcalls/SB0088.292_S.pdf",
+      "tally": [
+        34,
+        14,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 91",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-02-25",
+      "rcs": "RC273",
+      "stage": "Concurrence — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0091/rollcalls/SB0091.273_S.pdf",
+      "tally": [
+        38,
+        10,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 120",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-03-25",
+      "rcs": "RC296",
+      "stage": "Concurrence — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0120/rollcalls/SB0120.296_S.pdf",
+      "tally": [
+        39,
+        8,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 176",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-02-27",
+      "rcs": "RC309",
+      "stage": "Conference Committee Report — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0176/rollcalls/SB0176.309_S.pdf",
+      "tally": [
+        42,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 249",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-03-31",
+      "rcs": "RC311",
+      "stage": "Concurrence — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0249/rollcalls/SB0249.311_S.pdf",
+      "tally": [
+        34,
+        13,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 258",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-01-22",
+      "rcs": "RC61",
+      "stage": "Third Reading Final Passage — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0258/rollcalls/SB0258.61_S.pdf",
+      "tally": [
+        36,
+        9,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 277",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-02-25",
+      "rcs": "RC296",
+      "stage": "Concurrence — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0277/rollcalls/SB0277.296_S.pdf",
+      "tally": [
+        26,
+        21,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 49,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 284",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-01-26",
+      "rcs": "RC85",
+      "stage": "Third Reading Final Passage — Senate",
+      "sourceUrl": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0284/rollcalls/SB0284.85_S.pdf",
+      "tally": [
+        38,
+        6,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 48,
+      "departed": 1,
+      "unrecognized": 0
+    }
+  ]
+}
