@@ -12766,6 +12766,108 @@
           "supportMeaning": "yea_supports",
           "rationale": "Authorizes FY2027 Department of Defense military activities, military construction, Department of Energy defense programs, and armed forces end-strengths. Failed House suspension vote 205-216 (Roll no. 366) on Dec 16, 2026.",
           "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11244.xml"
+        },
+        {
+          "issueKey": "israel_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1216–1219 and 1657 extend Israel's war reserve stockpile, subterranean and counter-drone cooperation, the Abraham Accords Defense Cooperation Initiative, and Iron Dome co-development/co-production (noting H.R. 8800's Sec. 219 was dropped from H.R. 11244). Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "ukraine_aid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1226, 1228, and 1230 extend military intelligence support, pre-approve third-party defense article transfers, and modify USAI for Ukraine, alongside the Ukraine Energy Security and Resilience Program (Div. E, Sec. 5785). Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "ukraine_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1225 bars funds recognizing Russian sovereignty over Ukrainian territory, Sec. 1074 directs U.S.–Ukraine unmanned-systems collaboration reporting, and Div. F, Sec. 6811 extends the Ukraine lessons-learned working group. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1243 and 1254 extend the Taiwan Security Cooperation Initiative and capabilities reporting, reinforced by Div. E Taiwan funding and the Deter PRC Aggression Against Taiwan Act and Div. F, Sec. 6605 warning strategy. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "china_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 861, 1241–1242, 1253, and 1522 plus Div. F, Sec. 6606 tighten supply-chain, IT procurement, PRC entertainment funding, and intelligence-community restrictions against the PRC and extend PRC military reporting. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "military_pay_families",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title VI (Secs. 601–653) authorizes FY2027 military basic pay increases, bonus extensions, higher hostile-fire pay, permanent BAH authority, death-gratuity COLAs, PCS family information, and Military Retirement Fund payments. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "nuclear_weapons",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XVI, Subtitle C (Secs. 1631–1639) and Div. C, Sec. 3101 authorize NNSA nuclear security programs and strengthen nuclear stockpile, command-and-control cyber resilience, and deterrence planning. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "cybersecurity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XV, Subtitles A–B (Secs. 1501–1537) expand Cyber Command coordination, critical-infrastructure cyber exercises, post-quantum cryptography adoption, and small-business CMMC assessment grants. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "military_cyber_ai",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 234 and Title XV, Subtitle D (Secs. 1541–1549) plus Div. F, Title LXVII establish DoD and IC AI deployment frameworks, secure AI agent ecosystems, generative AI roadmaps, and AI targeting-review standards. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "foreign_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. E, Sec. 5001 (Jeanne Shaheen Department of State Authorization Act for FY2027, Titles LI–LVII) authorizes FY2027 State Department diplomacy, Foreign Service reforms, arms-control programs, and targeted sanctions. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 502 repeals statutory diversity requirements for military warrant officer and officer selection boards. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. F, Secs. 6301 and 6513 limit National Counterterrorism Center domestic intelligence activities to international-terrorism missions and update U.S.-person watchlist reporting; FISA Title VII reauthorization is a separate bill (H.R. 11245), not inside H.R. 11244. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "foreign_election_interference",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. F, Secs. 6305 and 6650 tie ODNI funds to foreign election-threat reports and protect IC analysts producing foreign election-interference assessments from reprisal without cause. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "nuclear_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 311 and 315–317 plus Div. C, Sec. 3104 add nuclear energy to DoD energy policy, advance installation/operational nuclear pilots, and authorize DOE nuclear energy programs. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. G, Sec. 7001 (Sam Graves Water Resources Development Act of 2026, Titles LXXI–LXXII) authorizes Army Corps water-resources, levee, dam-safety, and Clean Water / Safe Drinking Water infrastructure programs. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. H (Fix Our Forests, Titles XCI–XCIII) and Div. A, Sec. 1606 expand fireshed wildfire management, a Wildland Fire Intelligence Center, community wildfire mitigation, and commercial space-based wildfire data. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+        },
+        {
+          "issueKey": "lands_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. H, Secs. 9104 and 9111–9115 (Titles XCI–XCII) expand shared stewardship, good-neighbor agreements, stewardship contracting, locally led forest restoration, and reforestation across public and adjacent lands. Failed House suspension vote 205-216 (Roll 366) on Dec 16, 2026.",
+          "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
         }
       ]
     },

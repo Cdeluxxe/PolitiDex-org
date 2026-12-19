@@ -32557,11 +32557,144 @@
    "t": "Michael D. Rogers National Defense Authorization Act for Fiscal Year 2027",
    "m": [
     {
+     "i": "Balanced Land Use",
+     "k": "lands_balance",
+     "l": "Would expand shared stewardship, good-neighbor agreements and landscape-scale forest restoration; failed House suspension 205-216.",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 9104"
+    },
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Would restrict PRC-tied procurement, entertainment funding and IC tech use and extend PRC military reports; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 861"
+    },
+    {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Would expand Cyber Command coordination, post-quantum cryptography and small-business CMMC grants; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Secs. 1501–1537"
+    },
+    {
+     "i": "End DEI Programs",
+     "k": "end_dei",
+     "l": "Would repeal statutory diversity requirements for military warrant officer and officer selection boards; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 502"
+    },
+    {
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference",
+     "l": "Would tie ODNI funds to foreign election-threat reports and shield election-interference analysts; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 6305"
+    },
+    {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "l": "Would extend Ukraine intelligence support, third-party defense transfers, USAI and energy resilience aid; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 1226"
+    },
+    {
+     "i": "Military Cyber & AI",
+     "k": "military_cyber_ai",
+     "l": "Would build DoD and intelligence AI rapid-deployment frameworks, agent ecosystems and targeting reviews; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 234"
+    },
+    {
+     "i": "Military Pay & Families",
+     "k": "military_pay_families",
+     "l": "Would raise FY2027 military pay, hostile-fire pay, housing allowance authority and family benefits; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Secs. 601–653"
+    },
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Would add nuclear energy to DoD policy, advance base nuclear pilots and authorize DOE nuclear energy; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 311"
+    },
+    {
+     "i": "Nuclear Weapons & Deterrence",
+     "k": "nuclear_weapons",
+     "l": "Would authorize NNSA nuclear weapons programs and update stockpile, NC3 resilience and deterrence plans; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Secs. 1631–1639"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would authorize FY2027 defense programs, military construction and force levels; failed House suspension vote 205-216.",
      "d": "s",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11244.xml"
+    },
+    {
+     "i": "Privacy & Big-Tech Accountability",
+     "k": "privacy_rights",
+     "l": "Would limit NCTC domestic intelligence work and update US watchlist reporting (FISA is separate); failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 6301"
+    },
+    {
+     "i": "Strategic Engagement",
+     "k": "foreign_balance",
+     "l": "Would authorize FY2027 State Department diplomacy, Foreign Service reforms and targeted sanctions; failed House suspension 205-216.",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 5001"
+    },
+    {
+     "i": "Support for Israel",
+     "k": "israel_support",
+     "l": "Would extend Israel war reserve stockpile, counter-drone and Iron Dome cooperation (drops Section 219); failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Secs. 1216–1219"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Would extend the Taiwan Security Cooperation Initiative, Taiwan funding and PRC deterrence measures; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 1243"
+    },
+    {
+     "i": "Ukraine",
+     "k": "ukraine_policy",
+     "l": "Would bar recognizing Russian sovereignty over Ukraine and extend unmanned-systems collaboration; failed House suspension 205-216.",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 1225"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Would authorize WRDA 2026 Army Corps water, levee, dam-safety and drinking/wastewater projects; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 7001"
+    },
+    {
+     "i": "Wildfire & Disaster Resilience",
+     "k": "disaster_resilience",
+     "l": "Would enact Fix Our Forests wildfire mitigation, fireshed management and space-based wildfire data; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 1606"
     }
    ],
    "st": "pending",
