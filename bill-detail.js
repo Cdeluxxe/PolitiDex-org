@@ -1545,6 +1545,18 @@
         }
       }
     } catch (e) {}
+    // Sunlight Governance cross-link, only when this act is mapped to Corporate
+    // Accountability, Lower Prescription Drug Prices or Drug & Vaccine Liability.
+    // A plain anchor to /sunlight (the canonical address), so it navigates normally.
+    try {
+      var SUNLIGHT_KEYS = { econ_corp_account: 1, health_drug_prices: 1, pharma_liability: 1 };
+      var sunHit = (issues || []).some(function (it) { return it && SUNLIGHT_KEYS[it.issueKey]; });
+      if (sunHit) {
+        parts.push('<div class="bd-rel-group" data-pdx-sunlight-crosslink="1"><div class="bd-rel-lab">Follow the money in the open</div>' +
+          '<a class="bd-btn bd-sunlight" href="/sunlight" data-pdx-sunlight-link style="display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;border-color:rgba(245,200,66,.45);color:#f5d77a;">☀️ Sunlight Governance →</a>' +
+          '<p class="bd-empty" style="margin:.35rem 0 0;">Public ledgers of costs, profits and contracts for companies people cannot opt out of.</p></div>');
+      }
+    } catch (e) {}
     if (!parts.length) return '';
     return '<section class="bd-sec"><h3 class="bd-h">🔗 Related &amp; explore</h3>' + parts.join('') + '</section>';
   }

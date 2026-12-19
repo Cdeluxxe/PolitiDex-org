@@ -860,3 +860,23 @@
   border-color: var(--pdx-ic-soft); background: rgba(10, 15, 30, 0.45);
 }
 .pdxif-topics[data-ic] > h2 { color: var(--pdx-ic-ink); }
+
+/* SUNLIGHT GOVERNANCE CROSS-LINK — a quiet card under the topic's bills on
+   Corporate Accountability, Lower Prescription Drug Prices and Drug & Vaccine
+   Liability only. Gold hairline on navy, matching the /sunlight pages. */
+.pdxif-sunlight-host[hidden] { display: none; }
+.pdxif-sunlight {
+  margin: 1rem 0 0.25rem; padding: 0.8rem 1rem;
+  border: 1px solid rgba(245, 200, 66, 0.28); border-left: 3px solid rgba(245, 200, 66, 0.7);
+  border-radius: 0.7rem; background: rgba(15, 23, 42, 0.6);
+}
+.pdxif-sunlight-k {
+  margin: 0 0 0.2rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(217, 192, 122);
+}
+.pdxif-sunlight-a {
+  display: inline-block; color: rgb(245, 215, 122); text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.03em;
+}
+.pdxif-sunlight-a:hover, .pdxif-sunlight-a:focus-visible { text-decoration: underline; text-underline-offset: 3px; color: rgb(255, 233, 168); }
+.pdxif-sunlight-n { margin: 0.25rem 0 0; font-size: 0.84rem; line-height: 1.5; color: rgb(159, 180, 212); }

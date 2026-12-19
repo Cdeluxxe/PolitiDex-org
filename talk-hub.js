@@ -436,7 +436,9 @@
         '.pdxth-foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}' +
         '.pdxth-foot-cta{display:inline-flex;align-items:center;padding:.48rem .9rem;border-radius:999px;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.48);color:#fcd34d;font:600 .84rem/1 "Barlow",sans-serif;text-decoration:none}' +
         '.pdxth-foot-cta:hover,.pdxth-foot-cta:focus-visible{background:rgba(251,191,36,.26);color:#fff}' +
-        '.pdxth-foot-sub{color:#9ec8ff;font:500 .82rem/1.2 "Barlow",sans-serif;text-decoration:underline;text-underline-offset:2px}';
+        '.pdxth-foot-sub{color:#9ec8ff;font:500 .82rem/1.2 "Barlow",sans-serif;text-decoration:underline;text-underline-offset:2px}' +
+        '.pdxvr-sunlight{margin:1.1rem 0 1.5rem;text-align:center;font:500 .84rem/1.5 "Barlow",system-ui,sans-serif;color:#8fa3c2}' +
+        '.pdxvr-sunlight a{color:#f5d77a;text-decoration:underline;text-underline-offset:3px}';
       document.head.appendChild(st);
     } catch (e) {}
   }
