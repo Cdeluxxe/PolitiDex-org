@@ -3785,6 +3785,22 @@
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-01-16", date:"2026-01-16", link:"https://x.com/RepThomasMassie/status/2012216491555373084", excerpt:"\"Here’s the second half of my interview w/ @emilyjashinsky & @ryangrim about Bill & Hillary Clinton’s refusal to comply with an Oversight Committee subpoena. The Clintons are not above the law. If they fail to appear, they should be arrested.\"" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-09-03", date:"2026-09-03", link:"https://x.com/RepThomasMassie/status/2095594888985272413", excerpt:"\"The height of arrogance. Billionaire and close Epstein associate Leon Black thumbs his nose at congressional subpoena.\"" }
         ] },
+      // ── Thomas Massie stance cards, Batch 3 (Dec 18, 2026): campaign-site and verified X sources on remaining Word vs Action gap topics ──
+      { topic:"Border Wall", icon:"🧱", pos:"support", issueKey:"border_wall", issueStance:"support", claim:'campaign',
+        text:"Campaign site: “Secure our Border and Build the Wall … I support President Trump’s efforts to stop illegal immigration and voted to fund the wall for the full amount requested by the President.”",
+        detail:"Campaign claim, not a vote — thomasmassie.com — campaign site.",
+        source:{label:"thomasmassie.com — campaign site", url:"https://www.thomasmassie.com/"},
+        sources:[
+          { type:"campaign site (homepage issues section)", label:"thomasmassie.com — campaign site", date:null, link:"https://www.thomasmassie.com/", excerpt:"\"Secure our Border and Build the Wall\" ... \"I support President Trump’s efforts to stop illegal immigration and voted to fund the wall for the full amount requested by the President.\"" },
+        ] },
+      // ── Thomas Massie stance cards, Batch 3 (Dec 18, 2026) ──
+      { topic:"CHIPS & Factory Incentives", icon:"🔧", pos:"oppose", issueKey:"chips_manufacturing", issueStance:"oppose", claim:'campaign',
+        text:"On the CHIPS Act, he posted: “The CHIPS Act is a Biden corporate welfare program that failed. Only 24 Republicans voted for it. It should be part of a rescissions package…”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-08-26.",
+        source:{label:"x.com — social media post, 2025-08-26", url:"https://x.com/RepThomasMassie/status/1960348319080742933"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-08-26", date:"2025-08-26", link:"https://x.com/RepThomasMassie/status/1960348319080742933", excerpt:"\"The CHIPS Act is a Biden corporate welfare program that failed. Only 24 Republicans voted for it. It should be part of a rescissions package…\"" },
+        ] },
     ],
     owens: [
       { topic:'Background-Check Bills', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Opposing the 2021 background-check bills, said "in this last week, I received over 1,000 emails from constituents in strong opposition to these anti-gun bills," describing the right to own a gun as "granted to me by God" and something that "cannot be taken away from me by D.C. bureaucrats."', source:{label:'Washington Examiner, March 11, 2021', url:'https://www.washingtonexaminer.com/news/burgess-owens-slams-gun-control-legislation-right-own-gun-granted-god'} },
