@@ -1,0 +1,604 @@
+{
+  "_generatedBy": "scripts/tx-legislature-votes-build.mjs",
+  "state": "TX",
+  "stateName": "Texas",
+  "legislature": "89th Texas Legislature (2025 Regular Session)",
+  "source": "Texas Legislature Online (capitol.texas.gov) & official House/Senate Journals",
+  "rosterAudit": {
+    "houseRosterCount": 144,
+    "senateRosterCount": 28,
+    "activeHouseIn89R": 144,
+    "activeSenateIn89R": 26,
+    "postSessionSuccessorsProtected": [
+      "SD 4: Brett Ligon (ligon_tx) succeeded Brandon Creighton after Oct 2025 resignation; Creighton votes isolated in roll.departed with 0 leakage.",
+      "SD 9: Taylor Rehmet (rehmet_tx) succeeded Kelly Hancock after Jun 2025 resignation; Hancock votes isolated in roll.departed with 0 leakage."
+    ]
+  },
+  "departedIsolated": {
+    "House": {
+      "Goodwin": "Vikki Goodwin (former HD 47, ran for Lieutenant Governor in 2026; not on current roster)",
+      "Hinojosa": "Gina Hinojosa (former HD 49, ran for Governor in 2026; not on current roster)",
+      "Schatzline": "Nate Schatzline (former HD 93, retired in 2026; not on current roster)",
+      "Talarico": "James Talarico (former HD 50, ran for U.S. Senate in 2026; not on current roster)",
+      "Toth": "Steve Toth (former HD 15, ran for U.S. House TX-02 in 2026; not on current roster)",
+      "VanDeaver": "Gary VanDeaver (former HD 1, retired in 2026; not on current roster)"
+    },
+    "Senate": {
+      "Birdwell": "Brian Birdwell (former SD 22, retired in 2026; not on current roster)",
+      "Creighton": "Brandon Creighton (former SD 4, resigned Oct 2025 to become Texas Tech System Chancellor; succeeded by Brett Ligon)",
+      "Hancock": "Kelly Hancock (former SD 9, resigned Jun 2025 to serve as Acting Comptroller; succeeded by Taylor Rehmet)",
+      "Johnson": "Nathan Johnson (former SD 16, ran for Texas Attorney General in 2026; not on current roster)",
+      "Middleton": "Mayes Middleton (former SD 11, ran for Texas Attorney General in 2026; not on current roster)"
+    }
+  },
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "houseSampleSize": 15,
+    "senateSampleSize": 15,
+    "finalPassageOnly": true,
+    "tallyExactMatches": "30/30",
+    "rosterMatchRatePct": 93.89,
+    "rosterThresholdPct": 90,
+    "passed": true
+  },
+  "summary": {
+    "totalVoterRows": 2716,
+    "matchedVoterRows": 2550,
+    "departedVoterRows": 166,
+    "unrecognizedRows": 0
+  },
+  "votesSummary": {
+    "mappedBills": 45,
+    "totalRolls": 90,
+    "countingRolls": 90,
+    "lopsidedRolls": 0,
+    "totalVoteCells": 8146,
+    "matchedVoteCells": 7650,
+    "departedVotesIsolated": 496,
+    "unrecognizedVoterCells": 0,
+    "fullDatasetMatchRatePct": 93.91,
+    "membersWithCountingVotes": 170
+  },
+  "sample": [
+    {
+      "bill": "SB 2",
+      "chamber": "House",
+      "date": "2025-04-17",
+      "motion": "Passed",
+      "voteKey": "RV300",
+      "tally": {
+        "yes": 86,
+        "no": 61,
+        "other": 3
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY46FINAL.HTM"
+    },
+    {
+      "bill": "SB 3",
+      "chamber": "House",
+      "date": "2025-05-22",
+      "motion": "Passed as amended",
+      "voteKey": "RV3304",
+      "tally": {
+        "yes": 87,
+        "no": 54,
+        "other": 9
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY70FINAL.HTM"
+    },
+    {
+      "bill": "SB 8",
+      "chamber": "House",
+      "date": "2025-05-25",
+      "motion": "Passed",
+      "voteKey": "RV3502",
+      "tally": {
+        "yes": 86,
+        "no": 47,
+        "other": 17
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY73FINAL.HTM"
+    },
+    {
+      "bill": "SB 10",
+      "chamber": "House",
+      "date": "2025-05-25",
+      "motion": "Passed as amended",
+      "voteKey": "RV3503",
+      "tally": {
+        "yes": 82,
+        "no": 46,
+        "other": 22
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY73FINAL.HTM"
+    },
+    {
+      "bill": "SB 11",
+      "chamber": "House",
+      "date": "2025-05-23",
+      "motion": "Passed",
+      "voteKey": "RV3315",
+      "tally": {
+        "yes": 88,
+        "no": 48,
+        "other": 14
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY71FINAL.HTM"
+    },
+    {
+      "bill": "SB 12",
+      "chamber": "House",
+      "date": "2025-05-31",
+      "motion": "House adopts conference committee report",
+      "voteKey": "RV4119",
+      "tally": {
+        "yes": 77,
+        "no": 40,
+        "other": 33
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY79FINAL.HTM"
+    },
+    {
+      "bill": "SB 13",
+      "chamber": "House",
+      "date": "2025-05-31",
+      "motion": "House adopts conference committee report",
+      "voteKey": "RV4115",
+      "tally": {
+        "yes": 81,
+        "no": 48,
+        "other": 21
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY79FINAL.HTM"
+    },
+    {
+      "bill": "SB 14",
+      "chamber": "House",
+      "date": "2025-04-09",
+      "motion": "Passed",
+      "voteKey": "RV91",
+      "tally": {
+        "yes": 97,
+        "no": 51,
+        "other": 2
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY41FINAL.HTM"
+    },
+    {
+      "bill": "SB 21",
+      "chamber": "House",
+      "date": "2025-05-29",
+      "motion": "House adopts conference committee report",
+      "voteKey": "RV4050",
+      "tally": {
+        "yes": 110,
+        "no": 25,
+        "other": 15
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY77FINAL.HTM"
+    },
+    {
+      "bill": "SB 30",
+      "chamber": "House",
+      "date": "2025-05-28",
+      "motion": "Passed",
+      "voteKey": "RV3928",
+      "tally": {
+        "yes": 87,
+        "no": 51,
+        "other": 12
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY76FINAL.HTM"
+    },
+    {
+      "bill": "SB 33",
+      "chamber": "House",
+      "date": "2025-05-22",
+      "motion": "Passed",
+      "voteKey": "RV3195",
+      "tally": {
+        "yes": 87,
+        "no": 58,
+        "other": 5
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY70FINAL.HTM"
+    },
+    {
+      "bill": "SB 37",
+      "chamber": "House",
+      "date": "2025-05-31",
+      "motion": "House adopts conference committee report",
+      "voteKey": "RV4104",
+      "tally": {
+        "yes": 83,
+        "no": 47,
+        "other": 20
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY79FINAL.HTM"
+    },
+    {
+      "bill": "SB 38",
+      "chamber": "House",
+      "date": "2025-05-24",
+      "motion": "Passed",
+      "voteKey": "RV3464",
+      "tally": {
+        "yes": 85,
+        "no": 44,
+        "other": 21
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY72FINAL.HTM"
+    },
+    {
+      "bill": "SB 261",
+      "chamber": "House",
+      "date": "2025-05-25",
+      "motion": "Passed",
+      "voteKey": "RV3505",
+      "tally": {
+        "yes": 99,
+        "no": 36,
+        "other": 15
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY73FINAL.HTM"
+    },
+    {
+      "bill": "SB 379",
+      "chamber": "House",
+      "date": "2025-05-31",
+      "motion": "House adopts conference committee report",
+      "voteKey": "RV4118",
+      "tally": {
+        "yes": 84,
+        "no": 45,
+        "other": 21
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 144,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 96,
+      "sourceUrl": "https://journals.house.texas.gov/hjrnl/89r/html/89RDAY79FINAL.HTM"
+    },
+    {
+      "bill": "SB 2",
+      "chamber": "Senate",
+      "date": "2025-04-24",
+      "motion": "Senate concurs in House amendment(s)",
+      "voteKey": "SJ-1486",
+      "tally": {
+        "yes": 19,
+        "no": 12,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ04-24-F.HTM"
+    },
+    {
+      "bill": "SB 3",
+      "chamber": "Senate",
+      "date": "2025-05-25",
+      "motion": "Senate concurs in House amendment(s)",
+      "voteKey": "SJ-2641",
+      "tally": {
+        "yes": 25,
+        "no": 6,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ05-25-F.HTM"
+    },
+    {
+      "bill": "SB 8",
+      "chamber": "Senate",
+      "date": "2025-05-31",
+      "motion": "Senate adopts conference committee report",
+      "voteKey": "SJ-3696",
+      "tally": {
+        "yes": 20,
+        "no": 11,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ05-31-F.HTM"
+    },
+    {
+      "bill": "SB 10",
+      "chamber": "Senate",
+      "date": "2025-05-28",
+      "motion": "Senate concurs in House amendment(s)",
+      "voteKey": "SJ-2915",
+      "tally": {
+        "yes": 21,
+        "no": 10,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ05-28-F.HTM"
+    },
+    {
+      "bill": "SB 11",
+      "chamber": "Senate",
+      "date": "2025-03-18",
+      "motion": "Passed",
+      "voteKey": "SJ-586",
+      "tally": {
+        "yes": 24,
+        "no": 6,
+        "other": 1
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ03-18-F.HTM"
+    },
+    {
+      "bill": "SB 12",
+      "chamber": "Senate",
+      "date": "2025-05-31",
+      "motion": "Senate adopts conference committee report",
+      "voteKey": "SJ-3691",
+      "tally": {
+        "yes": 20,
+        "no": 11,
+        "other": 1
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 6,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 81.25,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ05-31-F.HTM"
+    },
+    {
+      "bill": "SB 13",
+      "chamber": "Senate",
+      "date": "2025-05-31",
+      "motion": "Senate adopts conference committee report",
+      "voteKey": "SJ-3697",
+      "tally": {
+        "yes": 23,
+        "no": 8,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ05-31-F.HTM"
+    },
+    {
+      "bill": "SB 14",
+      "chamber": "Senate",
+      "date": "2025-03-26",
+      "motion": "Passed",
+      "voteKey": "SJ-756",
+      "tally": {
+        "yes": 26,
+        "no": 5,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ03-26-F.HTM"
+    },
+    {
+      "bill": "SB 21",
+      "chamber": "Senate",
+      "date": "2025-05-30",
+      "motion": "Senate adopts conference committee report",
+      "voteKey": "SJ-3369",
+      "tally": {
+        "yes": 23,
+        "no": 8,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ05-30-F.HTM"
+    },
+    {
+      "bill": "SB 30",
+      "chamber": "Senate",
+      "date": "2025-04-16",
+      "motion": "Passed",
+      "voteKey": "SJ-1354",
+      "tally": {
+        "yes": 20,
+        "no": 11,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ04-16-F.HTM"
+    },
+    {
+      "bill": "SB 33",
+      "chamber": "Senate",
+      "date": "2025-05-26",
+      "motion": "Senate concurs in House amendment(s)",
+      "voteKey": "SJ-2692",
+      "tally": {
+        "yes": 22,
+        "no": 9,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ05-26-F.HTM"
+    },
+    {
+      "bill": "SB 37",
+      "chamber": "Senate",
+      "date": "2025-05-31",
+      "motion": "Senate adopts conference committee report",
+      "voteKey": "SJ-3688",
+      "tally": {
+        "yes": 22,
+        "no": 9,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ05-31-F.HTM"
+    },
+    {
+      "bill": "SB 38",
+      "chamber": "Senate",
+      "date": "2025-05-28",
+      "motion": "Senate concurs in House amendment(s)",
+      "voteKey": "SJ-2920",
+      "tally": {
+        "yes": 23,
+        "no": 8,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ05-28-F.HTM"
+    },
+    {
+      "bill": "SB 261",
+      "chamber": "Senate",
+      "date": "2025-05-28",
+      "motion": "Senate concurs in House amendment(s)",
+      "voteKey": "SJ-3047",
+      "tally": {
+        "yes": 27,
+        "no": 4,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ05-28-F.HTM"
+    },
+    {
+      "bill": "SB 379",
+      "chamber": "Senate",
+      "date": "2025-05-31",
+      "motion": "Senate adopts conference committee report",
+      "voteKey": "SJ-3704",
+      "tally": {
+        "yes": 22,
+        "no": 9,
+        "other": 0
+      },
+      "tallyExactMatch": true,
+      "matchedVoters": 26,
+      "departedIsolated": 5,
+      "unrecognizedVoters": 0,
+      "matchRatePct": 83.87,
+      "sourceUrl": "https://journals.senate.texas.gov/sjrnl/89r/html/89RSJ05-31-F.HTM"
+    }
+  ]
+}

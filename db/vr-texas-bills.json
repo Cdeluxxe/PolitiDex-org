@@ -1,0 +1,848 @@
+{
+  "_note": "Hand-reviewed substantive contested bills from the 89th Texas Legislature (2025 Regular Session, Jan 14–Jun 2, 2025) with verified capitol.texas.gov sources and official House & Senate floor record votes. NO WEIGHTS: every issue row counts 1 on its canonical db/issue-keys.json key.",
+  "state": "TX",
+  "stateName": "Texas",
+  "legislature": "89th Texas Legislature (2025 Regular Session)",
+  "session": "89R",
+  "source": "Texas Legislature Online (capitol.texas.gov) & official House/Senate Journals",
+  "bills": [
+    {
+      "bill": "SB 2",
+      "year": 2025,
+      "session": "89R",
+      "title": "Education Savings Accounts (School Vouchers)",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a statewide Education Savings Account (ESA) program allowing families to use public funds for private school tuition and educational expenses."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands parental authority to direct state education funds toward non-public schooling options chosen by the family."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3",
+      "year": 2025,
+      "session": "89R",
+      "title": "Ban on Consumable Hemp and THC Products",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB3",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits consumable hemp products containing THC and creates criminal penalties for their sale and possession (later vetoed by Gov. Abbott)."
+        }
+      ]
+    },
+    {
+      "bill": "SB 8",
+      "year": 2025,
+      "session": "89R",
+      "title": "Mandatory County Sheriff ICE 287(g) Agreements",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB8",
+      "issues": [
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires sheriffs in counties over 100,000 residents to request and enter 287(g) agreements with federal ICE to enforce federal immigration law."
+        },
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Mandates local law enforcement cooperation with federal immigration authorities and funds county participation."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands local sheriff participation in identifying and transferring unauthorized immigrants to federal immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "SB 10",
+      "year": 2025,
+      "session": "89R",
+      "title": "Ten Commandments Display in Public School Classrooms",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB10",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires every Texas public elementary and secondary school classroom to display a durable poster or framed copy of the Ten Commandments."
+        }
+      ]
+    },
+    {
+      "bill": "SB 11",
+      "year": 2025,
+      "session": "89R",
+      "title": "Period of Prayer and Bible Reading in Public Schools",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB11",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes school boards to adopt a voluntary daily period of prayer and reading of the Bible or other religious texts for students and staff."
+        }
+      ]
+    },
+    {
+      "bill": "SB 12",
+      "year": 2025,
+      "session": "89R",
+      "title": "K-12 Parental Rights and Ban on School DEI Programs",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB12",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Codifies a parental bill of rights over public school instruction, health services, and student clubs."
+        },
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits diversity, equity, and inclusion (DEI) offices, duties, and related hiring or training practices in Texas public K-12 schools."
+        }
+      ]
+    },
+    {
+      "bill": "SB 13",
+      "year": 2025,
+      "session": "89R",
+      "title": "School Library Material Review and Parental Control",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB13",
+      "issues": [
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates local school library advisory councils, requires board approval for new library acquisitions, and restricts access to challenged materials."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives parents online visibility into their child's school library checkouts and authority to block specific titles."
+        }
+      ]
+    },
+    {
+      "bill": "SB 14",
+      "year": 2025,
+      "session": "89R",
+      "title": "Texas Regulatory Efficiency Office ('Texas DOGE')",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB14",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Creates the Texas Regulatory Efficiency Office to identify and repeal unnecessary state agency rules and ends judicial deference to agency interpretations."
+        },
+        {
+          "issueKey": "doge",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a state government efficiency office modeled on deregulation and bureaucratic streamlining."
+        }
+      ]
+    },
+    {
+      "bill": "SB 21",
+      "year": 2025,
+      "session": "89R",
+      "title": "Texas Strategic Bitcoin Reserve",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21",
+      "issues": [
+        {
+          "issueKey": "crypto_cbdc",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Texas Strategic Bitcoin Reserve managed by the Comptroller to invest state funds in Bitcoin and qualifying digital assets."
+        }
+      ]
+    },
+    {
+      "bill": "SB 30",
+      "year": 2025,
+      "session": "89R",
+      "title": "Civil Tort Reform on Health Care-Related Damages",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB30",
+      "issues": [
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts how medical bills and noneconomic health care damages can be calculated and recovered in personal injury lawsuits."
+        }
+      ]
+    },
+    {
+      "bill": "SB 33",
+      "year": 2025,
+      "session": "89R",
+      "title": "Ban on Local Government Funding for Abortion Travel and Support",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB33",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits Texas cities, counties, and governmental entities from funding or providing logistical support to abortion providers or abortion-travel funds."
+        },
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Blocks local governments from using taxpayer funds to assist residents traveling out of state for abortion care."
+        }
+      ]
+    },
+    {
+      "bill": "SB 37",
+      "year": 2025,
+      "session": "89R",
+      "title": "Public University Governance, Curriculum Review, and Faculty Senates",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB37",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands governing board oversight over public university curricula, degree programs, and hiring while curtailing faculty senate authority."
+        }
+      ]
+    },
+    {
+      "bill": "SB 38",
+      "year": 2025,
+      "session": "89R",
+      "title": "Expedited Eviction of Unauthorized Occupants (Squatters)",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB38",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Streamlines court procedures and law enforcement authority to remove squatters and unauthorized occupants from private real property."
+        }
+      ]
+    },
+    {
+      "bill": "SB 261",
+      "year": 2025,
+      "session": "89R",
+      "title": "Ban on Sale of Cell-Cultured (Lab-Grown) Meat",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB261",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits the sale of lab-grown, cell-cultured protein for human consumption in Texas to protect conventional livestock and ranching."
+        },
+        {
+          "issueKey": "food_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes civil and criminal penalties against offering cell-cultured protein products for human consumption."
+        }
+      ]
+    },
+    {
+      "bill": "SB 379",
+      "year": 2025,
+      "session": "89R",
+      "title": "SNAP Restrictions on Sweetened Drinks and Candy",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB379",
+      "issues": [
+        {
+          "issueKey": "snap_benefits",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Directs Texas to seek a federal waiver prohibiting the purchase of sweetened drinks and candy using SNAP food assistance benefits."
+        }
+      ]
+    },
+    {
+      "bill": "SB 510",
+      "year": 2025,
+      "session": "89R",
+      "title": "Enforcement Against Voter Registrars Failing Compliance Duties",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB510",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens state oversight and enforcement remedies when county voter registrars fail to comply with voter roll maintenance laws."
+        }
+      ]
+    },
+    {
+      "bill": "SB 706",
+      "year": 2025,
+      "session": "89R",
+      "title": "Out-of-State Handgun Carry License Recognition",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB706",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Texas to automatically recognize valid handgun carry licenses issued by other U.S. states without waiting for bilateral reciprocity."
+        }
+      ]
+    },
+    {
+      "bill": "SB 870",
+      "year": 2025,
+      "session": "89R",
+      "title": "Open Carry of Handguns by Uniformed School Marshals",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB870",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows uniformed school marshals on Texas campuses to openly carry a handgun instead of keeping it concealed."
+        },
+        {
+          "issueKey": "school_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands armed school marshal deterrence and response authority on public school campuses."
+        }
+      ]
+    },
+    {
+      "bill": "SB 965",
+      "year": 2025,
+      "session": "89R",
+      "title": "Public School Employee Religious Speech and Prayer Protection",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB965",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects the right of public school teachers and employees to engage in personal religious speech or prayer while on duty."
+        },
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars school districts from disciplining employees for personal religious expression during the workday."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1025",
+      "year": 2025,
+      "session": "89R",
+      "title": "Mandatory Tax-Increase Disclosure on Local Ballot Propositions",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1025",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires local bond and tax-rate ballot measures that raise property taxes to display explicit 'THIS IS A TAX INCREASE' language."
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates clear taxpayer-facing disclosure language on local election ballots before voters approve new tax levies."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1257",
+      "year": 2025,
+      "session": "89R",
+      "title": "Insurance Coverage Mandate for Gender Transition Reversals",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1257",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Requires any health benefit plan covering gender transition procedures to also cover detransition reversals and related adverse-effect treatment."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1362",
+      "year": 2025,
+      "session": "89R",
+      "title": "Ban on Extreme Risk ('Red Flag') Protective Orders",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1362",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits Texas courts and law enforcement from recognizing, serving, or enforcing extreme risk ('red flag') firearm confiscation orders."
+        },
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars local and state authorities from implementing red-flag firearm removal orders and creates criminal penalties for enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1405",
+      "year": 2025,
+      "session": "89R",
+      "title": "Broadband Access Expansion and Internet Service Tax Relief",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1405",
+      "issues": [
+        {
+          "issueKey": "broadband",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands broadband deployment programs and updates state broadband infrastructure administration to increase high-speed internet access."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reduces state taxation on Internet access services for Texas residents and businesses."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1453",
+      "year": 2025,
+      "session": "89R",
+      "title": "Limits on Local Debt Rate and Property Tax Calculations",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1453",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens how local taxing units calculate their debt rate for ad valorem property tax purposes to curb local property tax increases."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts local governments from shifting non-voter-approved obligations into property tax debt rates."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1596",
+      "year": 2025,
+      "session": "89R",
+      "title": "Repeal of State Prohibition on Short-Barrel Firearms",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1596",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals Texas's state-level criminal prohibition on possessing short-barrel rifles and shotguns under Penal Code Section 46.05."
+        },
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Removes state-level restrictions on short-barrel firearms in Texas."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1957",
+      "year": 2025,
+      "session": "89R",
+      "title": "Eligibility Limits on Police Civilian Oversight Boards",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1957",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts who may serve on municipal civilian police oversight boards by barring individuals with felony or moral turpitude convictions."
+        },
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes new state eligibility restrictions on local civilian oversight boards reviewing law enforcement conduct."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1963",
+      "year": 2025,
+      "session": "89R",
+      "title": "Electric Utility Storm and Disaster Cost Securitization",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1963",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes electric utilities to use lower-cost securitization bonds to finance recovery and restoration after severe weather events."
+        },
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a dedicated financing mechanism for restoring electrical infrastructure damaged by natural disasters."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2337",
+      "year": 2025,
+      "session": "89R",
+      "title": "Regulation of ESG and Non-Financial Proxy Advisory Services",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2337",
+      "issues": [
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires proxy advisory firms to disclose when shareholder voting recommendations rely on non-financial factors rather than shareholder returns."
+        },
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Targets ESG and DEI-based corporate proxy advice by imposing mandatory financial-analysis and disclosure rules."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2753",
+      "year": 2025,
+      "session": "89R",
+      "title": "Integration of Early Voting and Election Day Voting Procedures",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2753",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Overhauls Texas's early voting and election day administration, ballot processing, and return reporting rules."
+        },
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Alters early voting schedules and county election-day procedures in ways critics argued could reduce flexibility for local polling sites."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2972",
+      "year": 2025,
+      "session": "89R",
+      "title": "Restrictions on Campus Protests at Public Universities",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2972",
+      "issues": [
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts expressive activities at public universities by allowing bans on nighttime protests, encampments, amplified sound, and non-affiliate demonstrations."
+        }
+      ]
+    },
+    {
+      "bill": "HB 18",
+      "year": 2025,
+      "session": "89R",
+      "title": "Rural Hospital and Health Care Stabilization Programs",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB18",
+      "issues": [
+        {
+          "issueKey": "health_rural",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes state grant and financial stabilization programs to keep rural hospitals and health care services operating in underserved Texas counties."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state investment in rural health care delivery, technical assistance, and hospital sustainability."
+        }
+      ]
+    },
+    {
+      "bill": "HB 40",
+      "year": 2025,
+      "session": "89R",
+      "title": "Texas Business Court Expansion",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB40",
+      "issues": [
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands the jurisdiction, funding, and operations of Texas's specialized Business Court to attract corporate headquarters and commercial litigation."
+        }
+      ]
+    },
+    {
+      "bill": "HB 229",
+      "year": 2025,
+      "session": "89R",
+      "title": "Statutory Definitions of Biological Sex ('What Is a Woman' Act)",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB229",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Codifies strictly biological definitions of male and female across Texas state law and government vital-record data collection."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1052",
+      "year": 2025,
+      "session": "89R",
+      "title": "Health Plan Coverage of Out-of-State Telehealth Appointments",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB1052",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands health benefit plan coverage for telemedicine, teledentistry, and telehealth services involving an out-of-state originating or distant site."
+        },
+        {
+          "issueKey": "health_rural",
+          "supportMeaning": "yea_supports",
+          "rationale": "Improves remote access to specialty medical and dental care for Texas patients via interstate telehealth coverage."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1586",
+      "year": 2025,
+      "session": "89R",
+      "title": "Streamlined Online Access to School Immunization Exemptions",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB1586",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows parents to download and print Texas conscientious-objection school vaccine exemption forms directly online instead of requesting them by mail."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1661",
+      "year": 2025,
+      "session": "89R",
+      "title": "Election Supply Security and Criminal Penalties",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB1661",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens chain-of-custody rules for election supplies and creates or increases criminal penalties for election-conduct violations."
+        },
+        {
+          "issueKey": "election_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens physical and procedural security requirements governing ballots and polling-place supplies."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1871",
+      "year": 2025,
+      "session": "89R",
+      "title": "Enhanced Penalties for Attempted Capital Murder of a Peace Officer",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB1871",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases criminal punishment and restricts parole eligibility for attempted capital murder of a law enforcement officer."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises mandatory sentencing severity and limits early release for violent attacks on peace officers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2440",
+      "year": 2025,
+      "session": "89R",
+      "title": "Ban on State Air-Quality Restrictions on Gas-Powered Vehicles",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB2440",
+      "issues": [
+        {
+          "issueKey": "ev_mandates",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits state agencies and the state air quality implementation plan from restricting internal-combustion motor vehicles."
+        },
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Limits state environmental agencies' authority to adopt vehicle-emission restrictions within Texas's air quality plan."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2674",
+      "year": 2025,
+      "session": "89R",
+      "title": "Prohibition on State Regulation of Home School Programs",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB2674",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars Texas state agencies and school districts from imposing new regulatory requirements on homeschool families."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Codifies broad parental autonomy over home education curricula and administration."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3053",
+      "year": 2025,
+      "session": "89R",
+      "title": "Ban on Municipal and County Gun Buyback Programs",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB3053",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits Texas cities and counties from organizing or funding local firearm buyback programs."
+        },
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Eliminates local governments' authority to conduct voluntary gun buyback initiatives."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3441",
+      "year": 2025,
+      "session": "89R",
+      "title": "Civil Liability for Vaccine Manufacturers Advertising Harmful Vaccines",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB3441",
+      "issues": [
+        {
+          "issueKey": "pharma_liability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes state civil liability for vaccine manufacturers that advertise a vaccine in Texas if it causes harm to an individual."
+        },
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands legal accountability for pharmaceutical companies promoting vaccines to Texas consumers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4076",
+      "year": 2025,
+      "session": "89R",
+      "title": "Ban on Organ Transplant Discrimination Over Vaccination Status",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB4076",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits hospitals and health care providers from denying an organ transplant based solely on a patient's vaccination status."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5115",
+      "year": 2025,
+      "session": "89R",
+      "title": "Increased Criminal Penalty for Election Fraud",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB5115",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases the criminal penalty classification for election fraud offenses under the Texas Election Code."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Elevates criminal penalties for election-related fraud violations."
+        }
+      ]
+    },
+    {
+      "bill": "HJR 2",
+      "year": 2025,
+      "session": "89R",
+      "title": "Constitutional Amendment Prohibiting State Death and Estate Taxes",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HJR2",
+      "issues": [
+        {
+          "issueKey": "estate_tax",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Proposes a Texas constitutional amendment permanently prohibiting the legislature from imposing an estate, inheritance, gift, or death tax."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Constitutionalizes a ban on state wealth-transfer and inheritance taxes in Texas."
+        }
+      ]
+    },
+    {
+      "bill": "SJR 18",
+      "year": 2025,
+      "session": "89R",
+      "title": "Constitutional Amendment Prohibiting State Capital Gains Tax",
+      "sourceUrl": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SJR18",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Proposes a Texas constitutional amendment prohibiting the imposition of a state tax on realized or unrealized capital gains."
+        },
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Permanently bars Texas from taxing capital gains of individuals, families, estates, or trusts."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "SB 1",
+      "why": "Lopsided Senate conference committee vote (31-0, 0.0% losing side; House 107-21)."
+    },
+    {
+      "bill": "SB 4",
+      "why": "Lopsided homestead exemption votes (House 143-0, 0.0%; Senate 28-3, 9.7%)."
+    },
+    {
+      "bill": "SB 5",
+      "why": "Lopsided Senate concurrence on DPRIT (29-1, 3.3% losing side; House 121-23)."
+    },
+    {
+      "bill": "SB 6",
+      "why": "Lopsided Senate concurrence on large-load grid reliability (31-0, 0.0%; House 103-25)."
+    },
+    {
+      "bill": "SB 7",
+      "why": "Unanimous Texas Water Fund passage (House 136-0, 0.0%; Senate 31-0, 0.0%)."
+    },
+    {
+      "bill": "SB 9",
+      "why": "Lopsided Senate concurrence on bail reform (29-2, 6.5% losing side; House 118-25)."
+    },
+    {
+      "bill": "SB 15",
+      "why": "Lopsided Senate conference committee vote on minimum lot sizes (29-2, 6.5%; House 78-57)."
+    },
+    {
+      "bill": "SB 17",
+      "why": "Lopsided Senate conference committee vote on foreign land ownership (30-1, 3.2%; House 85-57)."
+    },
+    {
+      "bill": "SB 20",
+      "why": "Unanimous House passage on AI-generated CSAM (House 139-0, 0.0%; Senate 27-4)."
+    },
+    {
+      "bill": "SB 25",
+      "why": "Unanimous Senate concurrence on Make Texas Healthy Again (31-0, 0.0%; House 116-24)."
+    },
+    {
+      "bill": "SB 29",
+      "why": "Lopsided corporate governance votes (House 109-7, 6.0%; Senate 30-1, 3.2%)."
+    },
+    {
+      "bill": "SB 31",
+      "why": "Lopsided Life of the Mother Act passage (House 134-4, 2.9%; Senate 31-0, 0.0%)."
+    },
+    {
+      "bill": "SB 34",
+      "why": "Unanimous wildfire preparedness passage (House 140-0, 0.0%; Senate 31-0, 0.0%)."
+    },
+    {
+      "bill": "SB 840",
+      "why": "Unanimous Senate concurrence on commercial-zone multifamily housing (31-0, 0.0%; House 106-33)."
+    }
+  ]
+}
