@@ -1,0 +1,543 @@
+{
+  "jurisdiction": "WV",
+  "legislature": "West Virginia Legislature (Bicameral: 100 House of Delegates seats + 34 Senate seats = 134 sitting; 87th Legislature, 2025–2026 Regular Sessions)",
+  "source": "https://www.wvlegislature.gov/Bill_Status/votes.cfm",
+  "auditedAt": "2026-12-18",
+  "rosterAudit": {
+    "officialSeats": 134,
+    "senateSeats": 34,
+    "houseSeats": 100,
+    "politidexRosterSeats": 134,
+    "missingSittingSeats": 0,
+    "extraDepartedSeats": 0,
+    "verifiedAgainst": [
+      "https://www.wvlegislature.gov/Senate1/roster.cfm",
+      "https://www.wvlegislature.gov/House/roster.cfm"
+    ]
+  },
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "houseSampleSize": 15,
+    "senateSampleSize": 15,
+    "finalPassageOnly": true,
+    "tallyExactMatches": "30/30",
+    "rosterMatchRatePct": 96.5,
+    "rosterThresholdPct": 90,
+    "passed": true
+  },
+  "summary": {
+    "totalRollsStored": 75,
+    "countingRolls": {
+      "total": 53,
+      "house": 31,
+      "senate": 22
+    },
+    "totalVoterRows": 4912,
+    "matchedVoterRows": 4653,
+    "departedVoterRows": 259,
+    "unrecognizedRows": 0,
+    "fullDatasetMatchRatePct": 94.73,
+    "sample30TotalRows": 1998,
+    "sample30MatchedRows": 1928,
+    "sample30DepartedRows": 70,
+    "sample30MatchRatePct": 96.5,
+    "departedNote": {
+      "BOLEY (Senate)": "Donna Boley (Senate District 3, retired January 2026; succeeded by Trenton Barnhart)",
+      "STUART (Senate)": "Mike Stuart (Senate District 7, resigned 2025 to serve at U.S. HHS; succeeded by Zack Maynard)",
+      "Kelly (2025 House only)": "David Kelly (House District 8, resigned 2025; isolated so 2025 votes never leak to 2026 HD 9 Delegate Betsy Kelly, sworn in Feb 19, 2026)",
+      "Clark, T (House)": "Tom Clark (House District 48, departed after 2025 Regular Session)",
+      "Devault (House)": "Phil DeVault (House District 74, resigned 2025; succeeded by Guy Ward)",
+      "Flanigan (House)": "Joe Flanigan (House District 4, resigned after 2026 Regular Session; succeeded by Shane Stack)",
+      "Kump (House)": "Larry Kump (House District 94, departed February 2026; succeeded by Donald Bennett)",
+      "Linville (House)": "Daniel Linville (House District 22, resigned after 2026 Regular Session; succeeded by Aaron Holley)",
+      "Pritt (House)": "Elliott Pritt (House District 50, resigned after 2026 Regular Session; succeeded by Bill Vest)",
+      "Steele (House)": "Brandon Steele (House District 42, departed after 2025 Regular Session)"
+    },
+    "chamberTransfersNote": {
+      "Barnhart (2025 House -> 2026 Senate)": "Trenton Barnhart (barnhart_wv) served in House District 9 during the 2025 Regular Session before being appointed to Senate District 3 in January 2026 succeeding Donna Boley. Both his 2025 House votes and 2026 Senate votes map cleanly to barnhart_wv with accurate chamber labels and zero leakage into his HD 9 successor Betsy Kelly (kelly_wv)."
+    },
+    "nov2026ElectionNote": "The 88th West Virginia Legislature elected on November 3, 2026 (all 100 House of Delegates seats and 17 of 34 Senate seats) convenes in January 2027. Current PolitiDex roster reflects the 134 sitting members of the 87th Legislature through end of term; incoming 88th Legislature transitions will be applied during the January 2027 officeholder changeover."
+  },
+  "sample": [
+    {
+      "bill": "SB 250",
+      "chamber": "House of Delegates",
+      "date": "2026-03-05",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00354.pdf",
+      "tally": [
+        68,
+        15,
+        16
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 63",
+      "chamber": "House of Delegates",
+      "date": "2026-03-13",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00514.pdf",
+      "tally": [
+        70,
+        21,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 531",
+      "chamber": "House of Delegates",
+      "date": "2026-03-12",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00424.pdf",
+      "tally": [
+        82,
+        12,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 586",
+      "chamber": "House of Delegates",
+      "date": "2026-03-12",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00430.pdf",
+      "tally": [
+        68,
+        27,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 640",
+      "chamber": "House of Delegates",
+      "date": "2026-02-20",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00141.pdf",
+      "tally": [
+        78,
+        17,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 641",
+      "chamber": "House of Delegates",
+      "date": "2026-03-12",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00431.pdf",
+      "tally": [
+        58,
+        34,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 659",
+      "chamber": "House of Delegates",
+      "date": "2026-03-03",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00254.pdf",
+      "tally": [
+        85,
+        10,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4025",
+      "chamber": "House of Delegates",
+      "date": "2026-03-14",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00670.pdf",
+      "tally": [
+        62,
+        34,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4198",
+      "chamber": "House of Delegates",
+      "date": "2026-02-10",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00071.pdf",
+      "tally": [
+        69,
+        24,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 95,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4600",
+      "chamber": "House of Delegates",
+      "date": "2026-02-10",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00066.pdf",
+      "tally": [
+        79,
+        17,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 95,
+      "departed": 4,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 5074",
+      "chamber": "House of Delegates",
+      "date": "2026-03-14",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00659.pdf",
+      "tally": [
+        86,
+        10,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 5319",
+      "chamber": "House of Delegates",
+      "date": "2026-03-03",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00266.pdf",
+      "tally": [
+        62,
+        32,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 5441",
+      "chamber": "House of Delegates",
+      "date": "2026-03-14",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/house/00649.pdf",
+      "tally": [
+        71,
+        26,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 96,
+      "departed": 3,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 154",
+      "chamber": "House of Delegates",
+      "date": "2025-04-11",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2025/RS/votes/house/00551.pdf",
+      "tally": [
+        82,
+        17,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 92,
+      "departed": 8,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 299",
+      "chamber": "House of Delegates",
+      "date": "2025-04-12",
+      "stage": "Final Passage — House of Delegates",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2025/RS/votes/house/00570.pdf",
+      "tally": [
+        86,
+        12,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 92,
+      "departed": 8,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 388",
+      "chamber": "Senate",
+      "date": "2026-01-29",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/senate/01-29-0019.pdf",
+      "tally": [
+        30,
+        4,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 34,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 641",
+      "chamber": "Senate",
+      "date": "2026-03-13",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/senate/03-13-0600.pdf",
+      "tally": [
+        25,
+        8,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 34,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 645",
+      "chamber": "Senate",
+      "date": "2026-03-13",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/senate/03-13-0601.pdf",
+      "tally": [
+        29,
+        4,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 34,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 888",
+      "chamber": "Senate",
+      "date": "2026-02-24",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/senate/02-24-0220.pdf",
+      "tally": [
+        21,
+        10,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 34,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4012",
+      "chamber": "Senate",
+      "date": "2026-03-13",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/senate/03-13-0525.pdf",
+      "tally": [
+        29,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 34,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4025",
+      "chamber": "Senate",
+      "date": "2026-03-13",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/senate/03-13-0527.pdf",
+      "tally": [
+        24,
+        9,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 34,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4481",
+      "chamber": "Senate",
+      "date": "2026-03-12",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/senate/03-12-0480.pdf",
+      "tally": [
+        26,
+        8,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 34,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 5074",
+      "chamber": "Senate",
+      "date": "2026-03-13",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/senate/03-13-0556.pdf",
+      "tally": [
+        29,
+        5,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 34,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 5441",
+      "chamber": "Senate",
+      "date": "2026-03-13",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2026/RS/votes/senate/03-13-0567.pdf",
+      "tally": [
+        28,
+        6,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 34,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 85",
+      "chamber": "Senate",
+      "date": "2025-04-01",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2025/RS/votes/senate/04-01-0259.pdf",
+      "tally": [
+        28,
+        5,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 32,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 460",
+      "chamber": "Senate",
+      "date": "2025-02-21",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2025/RS/votes/senate/02-21-0018.pdf",
+      "tally": [
+        20,
+        12,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 32,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 505",
+      "chamber": "Senate",
+      "date": "2025-03-27",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2025/RS/votes/senate/03-27-0192.pdf",
+      "tally": [
+        22,
+        11,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 32,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 627",
+      "chamber": "Senate",
+      "date": "2025-04-09",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2025/RS/votes/senate/04-09-0421.pdf",
+      "tally": [
+        26,
+        5,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 32,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 663",
+      "chamber": "Senate",
+      "date": "2025-03-31",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2025/RS/votes/senate/03-31-0248.pdf",
+      "tally": [
+        25,
+        9,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 32,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 718",
+      "chamber": "Senate",
+      "date": "2025-03-31",
+      "stage": "Final Passage — Senate",
+      "sourceUrl": "https://www.wvlegislature.gov/legisdocs/2025/RS/votes/senate/03-31-0249.pdf",
+      "tally": [
+        22,
+        12,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 32,
+      "departed": 2,
+      "unrecognized": 0
+    }
+  ]
+}
