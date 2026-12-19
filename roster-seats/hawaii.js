@@ -9,6 +9,7 @@
   var rows = {
     "alcos_hi": {"name":"David Alcos","office":"Hawaii State Representative","state":"Hawaii","district":"District 41"},
     "amato_hi": {"name":"Terez Amato","office":"Hawaii State Representative","state":"Hawaii","district":"District 11"},
+    "awa_hi": {"name":"Brenton Awa","office":"Hawaii State Senator","state":"Hawaii","district":"District 23"},
     "bass_hi": {"name":"Danielle Bass","office":"Hawaii State Senator","state":"Hawaii","district":"District 18"},
     "belatti_hi": {"name":"Della Belatti","office":"Hawaii State Representative","state":"Hawaii","district":"District 26"},
     "chang_hi": {"name":"Stanley Chang","office":"Hawaii State Senator","state":"Hawaii","district":"District 9"},

@@ -52871,6 +52871,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ "awa_hi": {
+  "name": "Brenton Awa", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
  "keohokalole_hi": {
   "name": "Jarrett Keohokalole", "office": "Hawaii State Senator",
   "state": "Hawaii", "district": "District 24", "candidate": false,
