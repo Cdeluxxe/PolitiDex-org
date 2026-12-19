@@ -1,0 +1,599 @@
+{
+  "jurisdiction": "OK",
+  "state": "OK",
+  "stateName": "Oklahoma",
+  "legislature": "60th Oklahoma Legislature (2025–2026 Regular Sessions; 149 seats: 48 Senate + 101 House)",
+  "auditedAt": "2026-12-18",
+  "officialSources": [
+    "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/",
+    "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/",
+    "https://www.oklegislature.gov/BillInfo.aspx",
+    "https://www.okhouse.gov/representatives",
+    "https://oksenate.gov/senators"
+  ],
+  "seats": {
+    "total": 149,
+    "house": 101,
+    "senate": 48,
+    "onRosterHouse": 97,
+    "onRosterSenate": 47,
+    "chamberTransfersOnRoster": 1,
+    "vacantOrOffRosterSeats": 5
+  },
+  "rosterMatch": {
+    "onRosterStateLegislators": 144,
+    "onRosterMatchedProfiles": 145,
+    "houseMatched": 97,
+    "senateMatched": 47,
+    "formerHouseMovedToCongress": [
+      "mark_tedford (HD 69 -> U.S. House OK-01 on 2026-11-30)"
+    ],
+    "membersWithCountingVotes": 144,
+    "fullDatasetMatchRatePct": 96.61
+  },
+  "midSessionTransitions": [
+    "HD 69 -> U.S. House OK-01: Mark Tedford served in the Oklahoma House throughout the 60th Legislature and was sworn in as U.S. Representative (OK-01) on Nov 30, 2026; his House votes map to mark_tedford.",
+    "HD 71: Amanda Swope resigned Jan 28, 2025 (isolated in roll.departed); succeeded by Amanda Clinton (clinton_ok, sworn in Jun 18, 2025).",
+    "HD 97: Jason Lowe resigned Apr 7, 2025 (isolated as 'Lowe (J)' in roll.departed); succeeded by Aletia Timmons (timmons_ok, sworn in Jun 18, 2025). Dick Lowe (lowe_ok, HD 56) appears as 'Lowe (D)' in early 2025 and 'Lowe' thereafter.",
+    "HD 35: Ty Burns resigned Oct 1, 2025 (isolated as House 'Burns' in roll.departed, distinct from Senate 'Burns' -> George Burns burns_ok); succeeded by Dillon Travis (travis_ok, sworn in Feb 16, 2026).",
+    "HD 92: Forrest Bennett resigned Nov 14, 2025 (isolated in roll.departed); succeeded by Sam Wargin Grimaldo (wargin_grimaldo_ok, sworn in Jun 26, 2026 after 2026 session adjourned, so 0 votes in 60th Legislature).",
+    "HD 99: Ajay Pittman resigned Jan 28, 2026 (isolated in roll.departed; seat vacant through 2026 session).",
+    "HD 77 & HD 85: John Waldron and Cyndi Munson retired after the 2026 session and are not on the current roster (isolated in roll.departed).",
+    "SD 24: Darrell Weaver resigned Jul 5, 2026 to become Cleveland County Sheriff and is not on the current roster (isolated in roll.departed).",
+    "SD 8: Bryan Logan (logan_ok) was sworn in May 21, 2025 following a special election for the vacant seat."
+  ],
+  "departedIsolated": {
+    "House": {
+      "Swope": "Amanda Swope (former HD 71, resigned Jan 28, 2025; succeeded by Amanda Clinton)",
+      "Lowe (J)": "Jason Lowe (former HD 97, resigned Apr 7, 2025; succeeded by Aletia Timmons)",
+      "Burns": "Ty Burns (former HD 35, resigned Oct 1, 2025; succeeded by Dillon Travis)",
+      "Bennett": "Forrest Bennett (former HD 92, resigned Nov 14, 2025; succeeded by Sam Wargin Grimaldo)",
+      "Pittman": "Ajay Pittman (former HD 99, resigned Jan 28, 2026; HD 99 vacant through 2026 session)",
+      "Munson": "Cyndi Munson (former HD 85, retired to run for Governor in 2026; not on current roster)",
+      "Waldron": "John Waldron (former HD 77, retired in 2026; not on current roster)"
+    },
+    "Senate": {
+      "Weaver": "Darrell Weaver (former SD 24, resigned Jul 5, 2026 to become Cleveland County Sheriff; not on current roster)"
+    }
+  },
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "houseSampleSize": 15,
+    "senateSampleSize": 15,
+    "finalPassageOnly": true,
+    "tallyExactMatches": "30/30",
+    "rosterMatchRatePct": 95.99,
+    "rosterThresholdPct": 90,
+    "passed": true
+  },
+  "summary": {
+    "totalVoterRows": 2194,
+    "matchedVoterRows": 2106,
+    "departedVoterRows": 88,
+    "unrecognizedRows": 0
+  },
+  "votesSummary": {
+    "mappedBills": 45,
+    "totalRolls": 90,
+    "countingRolls": 90,
+    "lopsidedRolls": 0,
+    "totalVoteCells": 6582,
+    "matchedVoteCells": 6359,
+    "departedVotesIsolated": 223,
+    "unrecognizedVoterCells": 0,
+    "fullDatasetMatchRatePct": 96.61,
+    "membersWithCountingVotes": 144
+  },
+  "sample": [
+    {
+      "bill": "HB 1047",
+      "chamber": "House",
+      "date": "2025-03-26",
+      "rcs": "RCS455",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB1047_VOTES.HTM",
+      "tally": [
+        62,
+        31,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 6,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1168",
+      "chamber": "House",
+      "date": "2025-03-25",
+      "rcs": "RCS352",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB1168_VOTES.HTM",
+      "tally": [
+        77,
+        19,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 6,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1250",
+      "chamber": "House",
+      "date": "2026-03-11",
+      "rcs": "RCS1179",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB1250_VOTES.HTM",
+      "tally": [
+        68,
+        23,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 97,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1576",
+      "chamber": "House",
+      "date": "2025-05-29",
+      "rcs": "RCS988",
+      "stage": "Veto Override — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB1576_VOTES.HTM",
+      "tally": [
+        76,
+        12,
+        10
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1590",
+      "chamber": "House",
+      "date": "2026-03-11",
+      "rcs": "RCS1202",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB1590_VOTES.HTM",
+      "tally": [
+        76,
+        16,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 97,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1595",
+      "chamber": "House",
+      "date": "2025-03-11",
+      "rcs": "RCS124",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB1595_VOTES.HTM",
+      "tally": [
+        73,
+        16,
+        10
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 6,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1727",
+      "chamber": "House",
+      "date": "2025-05-28",
+      "rcs": "RCS963",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB1727_VOTES.HTM",
+      "tally": [
+        60,
+        27,
+        11
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1910",
+      "chamber": "House",
+      "date": "2025-03-17",
+      "rcs": "RCS277",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB1910_VOTES.HTM",
+      "tally": [
+        51,
+        34,
+        14
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 6,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2147",
+      "chamber": "House",
+      "date": "2025-05-29",
+      "rcs": "RCS991",
+      "stage": "Veto Override — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB2147_VOTES.HTM",
+      "tally": [
+        70,
+        18,
+        10
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2163",
+      "chamber": "House",
+      "date": "2025-05-29",
+      "rcs": "RCS1001",
+      "stage": "Veto Override — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB2163_VOTES.HTM",
+      "tally": [
+        76,
+        13,
+        9
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2263",
+      "chamber": "House",
+      "date": "2025-05-29",
+      "rcs": "RCS995",
+      "stage": "Veto Override — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB2263_VOTES.HTM",
+      "tally": [
+        68,
+        21,
+        9
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2298",
+      "chamber": "House",
+      "date": "2025-05-29",
+      "rcs": "RCS1018",
+      "stage": "Veto Override — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB2298_VOTES.HTM",
+      "tally": [
+        68,
+        13,
+        17
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2584",
+      "chamber": "House",
+      "date": "2025-05-29",
+      "rcs": "RCS1017",
+      "stage": "Veto Override — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB2584_VOTES.HTM",
+      "tally": [
+        68,
+        16,
+        14
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2764",
+      "chamber": "House",
+      "date": "2025-05-20",
+      "rcs": "RCS834",
+      "stage": "Third Reading — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB2764_VOTES.HTM",
+      "tally": [
+        74,
+        19,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2778",
+      "chamber": "House",
+      "date": "2025-05-29",
+      "rcs": "RCS996",
+      "stage": "Veto Override — House",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/House/HB2778_VOTES.HTM",
+      "tally": [
+        69,
+        17,
+        12
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 93,
+      "departed": 5,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1047",
+      "chamber": "Senate",
+      "date": "2026-04-22",
+      "rcs": "RCS492",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB1047_VOTES.HTM",
+      "tally": [
+        21,
+        27,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1168",
+      "chamber": "Senate",
+      "date": "2026-04-30",
+      "rcs": "RCS661",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB1168_VOTES.HTM",
+      "tally": [
+        37,
+        10,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1250",
+      "chamber": "Senate",
+      "date": "2026-04-27",
+      "rcs": "RCS524",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB1250_VOTES.HTM",
+      "tally": [
+        32,
+        15,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1576",
+      "chamber": "Senate",
+      "date": "2025-05-29",
+      "rcs": "RCS965",
+      "stage": "Veto Override — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB1576_VOTES.HTM",
+      "tally": [
+        36,
+        9,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1590",
+      "chamber": "Senate",
+      "date": "2026-04-29",
+      "rcs": "RCS599",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB1590_VOTES.HTM",
+      "tally": [
+        37,
+        8,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1595",
+      "chamber": "Senate",
+      "date": "2025-05-01",
+      "rcs": "RCS498",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB1595_VOTES.HTM",
+      "tally": [
+        40,
+        6,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1727",
+      "chamber": "Senate",
+      "date": "2025-05-28",
+      "rcs": "RCS928",
+      "stage": "Fourth Reading — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB1727_VOTES.HTM",
+      "tally": [
+        35,
+        10,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 1910",
+      "chamber": "Senate",
+      "date": "2025-04-30",
+      "rcs": "RCS468",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB1910_VOTES.HTM",
+      "tally": [
+        35,
+        8,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 46,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2147",
+      "chamber": "Senate",
+      "date": "2025-05-29",
+      "rcs": "RCS971",
+      "stage": "Veto Override — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB2147_VOTES.HTM",
+      "tally": [
+        37,
+        8,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2163",
+      "chamber": "Senate",
+      "date": "2025-05-29",
+      "rcs": "RCS972",
+      "stage": "Veto Override — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB2163_VOTES.HTM",
+      "tally": [
+        37,
+        8,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2263",
+      "chamber": "Senate",
+      "date": "2025-05-29",
+      "rcs": "RCS976",
+      "stage": "Veto Override — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB2263_VOTES.HTM",
+      "tally": [
+        38,
+        7,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2298",
+      "chamber": "Senate",
+      "date": "2025-05-30",
+      "rcs": "RCS985",
+      "stage": "Veto Override — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB2298_VOTES.HTM",
+      "tally": [
+        32,
+        14,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2584",
+      "chamber": "Senate",
+      "date": "2025-05-30",
+      "rcs": "RCS984",
+      "stage": "Veto Override — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB2584_VOTES.HTM",
+      "tally": [
+        33,
+        13,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2764",
+      "chamber": "Senate",
+      "date": "2025-05-22",
+      "rcs": "RCS865",
+      "stage": "Third Reading — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB2764_VOTES.HTM",
+      "tally": [
+        34,
+        11,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 2778",
+      "chamber": "Senate",
+      "date": "2025-05-29",
+      "rcs": "RCS980",
+      "stage": "Veto Override — Senate",
+      "sourceUrl": "https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB2778_VOTES.HTM",
+      "tally": [
+        36,
+        9,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 47,
+      "departed": 1,
+      "unrecognized": 0
+    }
+  ]
+}

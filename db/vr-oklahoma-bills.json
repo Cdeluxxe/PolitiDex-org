@@ -1,0 +1,864 @@
+{
+  "_note": "Hand-reviewed 60th Oklahoma Legislature (2025–2026 Regular Sessions) contested substantive bills mapped to canonical db/issue-keys.json keys. ZERO weights, levels, or primary labels — every separate idea in a bill counts 1 on its topic.",
+  "bills": [
+    {
+      "bill": "HB 1047",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "State-Tribal Gaming Compact Supplement for Sports Betting",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB1047&Session=2600",
+      "issues": [
+        {
+          "issueKey": "tribal_consultation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a Model Tribal Gaming Compact Supplement authorizing Oklahoma tribes to offer sports betting in partnership with the state."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Legalizes regulated sports wagering and creates a state-tribal revenue-sharing framework to generate new economic activity and state fees."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1168",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Abortion-Inducing Drugs Trafficking Felony Penalties",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB1168&Session=2600",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates felony trafficking penalties for delivering or distributing abortion-inducing drugs in Oklahoma, expanding state abortion restrictions."
+        },
+        {
+          "issueKey": "mifepristone",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Criminalizes the unauthorized distribution and trafficking of medication abortion drugs such as mifepristone."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1250",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Public Safety Technology Revolving Fund for Local Law Enforcement",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB1250&Session=2600",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Public Safety Technology Revolving Fund to finance modern equipment and technology upgrades for local Oklahoma law enforcement agencies."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1576",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Medicaid Coverage and Medical Necessity Criteria Reform",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB1576&Session=2500",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory medical necessity coverage standards under the Oklahoma Health Care Authority to protect Medicaid beneficiaries' access to care."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens clinical coverage criteria and review standards for patients receiving care through state-administered health programs."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1590",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Education Infrastructure Linked Deposit Program Act",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB1590&Session=2600",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a State Treasurer linked-deposit loan program to help finance school infrastructure and facility capital improvements."
+        },
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes state-backed financing packages for capital construction and facility upgrades across Oklahoma educational institutions."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1595",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Increased Criminal Penalties for Assault and Battery Offenses",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB1595&Session=2500",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases statutory criminal penalties and sentencing exposure for assault and battery offenses under Oklahoma law."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1727",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Oklahoma's Promise College Scholarship Expansion for Teachers' Children",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB1727&Session=2500",
+      "issues": [
+        {
+          "issueKey": "edu_college_cost",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands eligibility for the Oklahoma Higher Learning Access Program (Oklahoma's Promise) tuition scholarship to children of experienced public school teachers."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides a higher-education benefit for career classroom educators to help retain experienced teachers in Oklahoma public schools."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1910",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Urban Agriculture Cost Share Program",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB1910&Session=2500",
+      "issues": [
+        {
+          "issueKey": "farm_programs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes an Urban Agriculture Cost Share Program under the Oklahoma Conservation Commission to support local agricultural production."
+        },
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state conservation and agricultural cost-share resources to community and urban growers across Oklahoma."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2147",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Municipal Code Lien Enforcement Act of 2025",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB2147&Session=2500",
+      "issues": [
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes municipalities to enforce housing and building code violation liens to address blighted and unsafe residential properties."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2163",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Open Records Act Public Access Counselor",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB2163&Session=2500",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a Public Access Counselor within the Attorney General's office with authority to review Open Records Act disputes and issue opinions."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2263",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Prohibition on Handheld Cell Phone Use in School and Work Zones",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB2263&Session=2500",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state traffic regulations by making handheld cellular telephone and electronic device use unlawful while driving in active school and construction zones."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2298",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Independent Prescriptive Authority for Advanced Practice Registered Nurses",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB2298&Session=2500",
+      "issues": [
+        {
+          "issueKey": "healthcare_market",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes physician-supervision bottlenecks by granting qualified Advanced Practice Registered Nurses independent prescriptive authority."
+        },
+        {
+          "issueKey": "health_rural",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands primary care provider capacity in underserved and rural Oklahoma communities by letting experienced nurse practitioners practice independently."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2584",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Physician Assistant Prescriptive Authority Expansion",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB2584&Session=2500",
+      "issues": [
+        {
+          "issueKey": "healthcare_market",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reforms licensing rules under the Physician Assistant Act and Pharmacy Act to expand physician assistants' authority to prescribe controlled medications."
+        },
+        {
+          "issueKey": "health_rural",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases clinical prescribing capacity for rural and community clinics relying on physician assistants."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2764",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "State Personal Income Tax Rate Cut and Revenue-Triggered Reduction Path",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB2764&Session=2500",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Cuts Oklahoma's personal income tax rate by 0.25 percentage points and establishes revenue triggers for further income tax rate reductions."
+        },
+        {
+          "issueKey": "tax_middle_class",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lowers state income tax brackets and rates for working Oklahoma households and families."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2778",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Teacher Recruitment and Retention Program and Child Care Subsidy Support",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB2778&Session=2500",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Teacher Recruitment and Retention Program to help Oklahoma public schools attract and retain classroom educators."
+        },
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends child care subsidy program support and income exemptions to ease child care costs for participating workers and families."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3127",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Employer Medical Marijuana Zero-Tolerance Policy Authorization",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB3127&Session=2600",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Rolls back employment protections for medical marijuana patients by authorizing broad employer zero-tolerance cannabis policies."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Reduces statutory workplace protections for applicants and employees holding valid Oklahoma medical marijuana licenses."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3372",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Charter School Capital Expenditures Revolving Loan Fund Program",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB3372&Session=2600",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes the Statewide Charter School Board to issue low-interest capital facility loans to expand Oklahoma charter schools."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3704",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Federal Scholarship-Granting Organization Income Tax Credit Opt-In",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB3704&Session=2600",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Elects Oklahoma to participate in the federal scholarship-granting organization tax credit program to fund private K-12 education scholarships."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Facilitates tax-credit donations to qualified scholarship-granting organizations through the Oklahoma Tax Commission."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3764",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Foreign Terrorist Organization Felony Enhancement Act",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB3764&Session=2600",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts the Foreign Terrorist Organization Felony Enhancement Act to mandate enhanced felony prison sentences for offenses tied to designated foreign terrorist groups."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4294",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Health Insurance Fair Coverage for Epilepsy Devices and Surgeries",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB4294&Session=2600",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires health insurers to provide fair coverage for epilepsy medical devices and surgeries and limits arbitrary coverage termination."
+        },
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects epilepsy patients from out-of-pocket denials for medically necessary surgical treatments and therapeutic devices."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4428",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Public Pension Proxy Voting Restricted to Pecuniary Factors",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB4428&Session=2600",
+      "issues": [
+        {
+          "issueKey": "retirement_savings",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires public retirement system boards to vote proxy shares based strictly on financial pecuniary factors to safeguard pension returns."
+        },
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory reporting, disclosure, and fiduciary standards governing how state pension trustees cast corporate proxy votes."
+        }
+      ]
+    },
+    {
+      "bill": "HJR 1067",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Constitutional Amendment Terminating Medicaid Expansion Mandate if Federal Match Drops",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HJR1067&Session=2600",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Proposes a constitutional amendment terminating Oklahoma's Medicaid expansion coverage mandate if the federal 90% matching rate is reduced."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Caps state general-fund exposure to Medicaid expansion costs by automatically ending the constitutional mandate if federal funding declines."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Wind Energy Facility Setback and Military Installation Protection Act",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB2&Session=2600",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes mandatory statewide setback restrictions on commercial wind energy turbines, constraining new wind power siting in Oklahoma."
+        },
+        {
+          "issueKey": "strong_defense",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes buffer zones around military installations and critical defense infrastructure to prevent wind-turbine radar and flight interference."
+        }
+      ]
+    },
+    {
+      "bill": "SB 76",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Expanded Parole Revocation Authority",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB76&Session=2500",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Broadens statutory authority to revoke parole for offenders who violate supervision terms."
+        },
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Expands parole revocation power and re-incarceration pathways rather than loosening community-supervision rules."
+        }
+      ]
+    },
+    {
+      "bill": "SB 105",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Lindsey Nicole Henry Disability Private School Scholarship Expansion",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB105&Session=2500",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Eliminates the prior public school enrollment requirement for the Lindsey Nicole Henry Scholarship program, expanding private school voucher access."
+        },
+        {
+          "issueKey": "disability_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands immediate state scholarship eligibility for students with disabilities seeking specialized private school placements."
+        }
+      ]
+    },
+    {
+      "bill": "SB 128",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Eviction Summons Service and Court Appearance Timeline Extension",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB128&Session=2500",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends the statutory notice and court appearance timelines in forcible entry and detainer (eviction) cases, giving tenants more time to respond."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reforms Oklahoma eviction court procedures to lengthen summons service windows before residential displacement."
+        }
+      ]
+    },
+    {
+      "bill": "SB 139",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Bell-to-Bell Public School Student Cell Phone Policy Mandate",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB139&Session=2500",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Oklahoma school district boards to adopt bell-to-bell student cell phone restriction policies to reduce classroom distractions."
+        },
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits students' personal smartphone and social media use during the school day to protect youth focus and well-being."
+        }
+      ]
+    },
+    {
+      "bill": "SB 140",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Oklahoma Math Instruction Funding and Higher Learning Access Expansion",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB140&Session=2500",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs dedicated state funding toward mathematics instruction and academic intervention programs in Oklahoma public schools."
+        },
+        {
+          "issueKey": "edu_college_cost",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends eligibility windows and participation exceptions for students entering the Oklahoma Higher Learning Access Program."
+        }
+      ]
+    },
+    {
+      "bill": "SB 235",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Grow Your Own Educator Program Teacher Grants",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB235&Session=2500",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Grow Your Own Educator Program providing state grant funding to help school staff and paraprofessionals earn teaching credentials."
+        }
+      ]
+    },
+    {
+      "bill": "SB 237",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Manufacturing and Battery Energy Storage Ad Valorem Tax Exemption",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB237&Session=2600",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modifies Oklahoma's manufacturing ad valorem tax exemption rules and county payment-in-lieu provisions for industrial facilities."
+        },
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Addresses property tax treatment for battery energy storage systems and energy infrastructure developments."
+        }
+      ]
+    },
+    {
+      "bill": "SB 324",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Oklahoma Research and Development Rebate Fund",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB324&Session=2500",
+      "issues": [
+        {
+          "issueKey": "tech_innovation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Oklahoma Research and Development Rebate Fund to incentivize private-sector R&D and technology commercialization in the state."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides state rebate incentives aimed at attracting high-tech employers and innovation investments to Oklahoma."
+        }
+      ]
+    },
+    {
+      "bill": "SB 364",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Prohibition on Corporal Punishment for Students with Disabilities",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB364&Session=2500",
+      "issues": [
+        {
+          "issueKey": "disability_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits Oklahoma public schools from using corporal punishment on any student identified with a disability."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets statewide student-discipline protections barring physical punishment of special-education students in public classrooms."
+        }
+      ]
+    },
+    {
+      "bill": "SB 574",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Expanded Uses for Attorney General Opioid Settlement Grant Awards",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB574&Session=2500",
+      "issues": [
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Broadens approved abatement purposes and authorized uses for Oklahoma Attorney General opioid settlement grant funds."
+        }
+      ]
+    },
+    {
+      "bill": "SB 687",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Broadband Equipment Sales Tax Exemption and Rebate Program",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB687&Session=2500",
+      "issues": [
+        {
+          "issueKey": "broadband",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Oklahoma Broadband Office and Tax Commission to administer a sales tax rebate program lowering deployment costs for high-speed internet."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides a targeted sales tax exemption and rebate for broadband infrastructure equipment purchases."
+        }
+      ]
+    },
+    {
+      "bill": "SB 713",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Wind Energy Facility Light-Mitigating Technology Mandate",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB713&Session=2500",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes mandatory federal-application and light-mitigating technology compliance requirements on newly established Oklahoma wind energy facilities."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes new statutory permitting and nighttime lighting compliance mandates for commercial wind farms."
+        }
+      ]
+    },
+    {
+      "bill": "SB 758",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Limits on Virtual Instruction Days in Public Schools",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB758&Session=2500",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts school districts from counting virtual instruction days toward mandatory in-person classroom days except during declared emergencies."
+        }
+      ]
+    },
+    {
+      "bill": "SB 915",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Commercial Solar Energy Facility Siting and Operational Standards",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB915&Session=2500",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes new statutory siting, decommissioning, and operational restrictions on commercial solar energy facilities in Oklahoma."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state regulatory standards governing commercial-scale solar power developments."
+        }
+      ]
+    },
+    {
+      "bill": "SB 998",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Natural Gas Generation Prudence Reviews and Electric Transmission Upgrades",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB998&Session=2500",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modifies Corporation Commission prudence-review rules to facilitate investment in natural gas power generation in Oklahoma."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates utility cost-recovery and application procedures for electric transmission upgrades and dispatchable generation capacity."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1027",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Initiative and Referendum Petition Overhaul and County Signature Caps",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB1027&Session=2500",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens Oklahoma's citizen initiative and referendum process by adding stricter gist rules, circulator restrictions, and county-level signature caps."
+        },
+        {
+          "issueKey": "democracy_balance",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Makes it significantly harder for citizens to qualify ballot initiatives and referendums for a statewide public vote."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1428",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Alzheimer's Disease and Related Dementias Office and Revolving Fund",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB1428&Session=2600",
+      "issues": [
+        {
+          "issueKey": "long_term_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a dedicated office, coordinator position, and revolving fund within the State Department of Health for Alzheimer's and dementia care."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state public-health infrastructure and funding dedicated to Alzheimer's disease and related dementias."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1451",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Voter Registration Application Verification Requirements",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB1451&Session=2600",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires additional verification information to be submitted on Oklahoma voter registration applications to tighten voter roll accuracy."
+        },
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Adds stricter mandatory fields and documentation hurdles to Oklahoma's voter registration process."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1730",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Law Enforcement Sex Offender Investigation Reporting to OSBI",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB1730&Session=2600",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens sex-offender enforcement by requiring law enforcement officers to submit formal complaints for official OSBI investigation."
+        },
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Coordinates mandatory reporting between local law enforcement and the Oklahoma State Bureau of Investigation on sex-offender cases."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1833",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "SNAP Federal Waiver Directing Purchase Restrictions",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB1833&Session=2600",
+      "issues": [
+        {
+          "issueKey": "snap_benefits",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Directs the Oklahoma Department of Human Services to seek a federal waiver restricting which food and beverage items SNAP recipients can buy."
+        },
+        {
+          "issueKey": "food_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Uses state SNAP waiver authority to align publicly funded food benefits with stricter nutritional standards."
+        }
+      ]
+    },
+    {
+      "bill": "SJR 39",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Constitutional Amendment Reducing Annual Property Tax Assessment Growth Cap",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SJR39&Session=2600",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Submits a constitutional amendment to voters lowering the annual percentage cap on ad valorem property tax fair cash value growth."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits annual property tax assessment increases for Oklahoma homeowners and property owners."
+        }
+      ]
+    },
+    {
+      "bill": "SJR 47",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Constitutional Amendment Requiring Proof of Identity (Voter ID) to Vote",
+      "sourceUrl": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SJR47&Session=2600",
+      "issues": [
+        {
+          "issueKey": "voter_id",
+          "supportMeaning": "yea_supports",
+          "rationale": "Proposes an Oklahoma constitutional amendment mandating proof of identity for voting in county and state election board elections."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enshrines mandatory voter identification requirements directly into the Oklahoma Constitution."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "HB 1137",
+      "why": "Lopsided (>90%): House 91-1 (1.1% minority), Senate 40-4 (9.1% minority) — state government administrative bill."
+    },
+    {
+      "bill": "HB 1138",
+      "why": "Lopsided (>90%): House 93-0 (0% minority), Senate 42-2 (4.5% minority) — law enforcement modification."
+    },
+    {
+      "bill": "HB 1273",
+      "why": "Lopsided (>90%): House 89-3 (3.3% minority), Senate 40-4 (9.1% minority) — domestic violence provisions."
+    },
+    {
+      "bill": "HB 1364",
+      "why": "Lopsided (>90%): House 90-0 (0% minority), Senate 46-0 (0% minority) — unanimous criminal code bill."
+    },
+    {
+      "bill": "HB 1369",
+      "why": "Lopsided (>90%): House 91-3 (3.2% minority), Senate 44-0 (0% minority) — oil and gas evidence bill."
+    },
+    {
+      "bill": "HB 1371",
+      "why": "Lopsided (>90%): House 88-3 (3.3% minority), Senate 44-0 (0% minority) — oil and gas Production Revenue Standards Act."
+    },
+    {
+      "bill": "HB 1389",
+      "why": "Lopsided (>90%): House 83-3 (3.5% minority), Senate 42-2 (4.5% minority) — mammography screening coverage."
+    },
+    {
+      "bill": "HB 1411",
+      "why": "Lopsided (>90%): House 92-0 (0% minority), Senate 46-0 (0% minority) — unanimous True Grit Trail designation."
+    },
+    {
+      "bill": "HB 1438",
+      "why": "Lopsided (>90%): House 91-2 (2.2% minority), Senate 44-1 (2.2% minority) — water rights bill."
+    },
+    {
+      "bill": "HB 1460",
+      "why": "Lopsided (>90%): House 84-3 (3.4% minority), Senate 42-0 (0% minority) — criminal procedure bill."
+    },
+    {
+      "bill": "HB 1462",
+      "why": "Lopsided (>90%): House 90-0 (0% minority), Senate 46-0 (0% minority) — unanimous criminal procedure bill."
+    },
+    {
+      "bill": "HB 1466",
+      "why": "Lopsided (>90%): House 89-0 (0% minority), Senate 44-0 (0% minority) — unanimous school accreditation bill."
+    },
+    {
+      "bill": "HB 1521",
+      "why": "Lopsided (>90%): House 78-0 (0% minority), Senate 45-0 (0% minority) — unanimous school subject-matter bill."
+    }
+  ]
+}
