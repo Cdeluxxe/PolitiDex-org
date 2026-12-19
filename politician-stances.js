@@ -3172,6 +3172,16 @@
         ] },
     ],
     massie: [
+      // ── Thomas Massie press-release mining (Dec 19, 2026): official massie.house.gov releases on remaining Word vs Action gap topics ──
+      { topic:"Protect Social Security & Medicare", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
+        text:"Reintroduced the Senior Citizens Tax Elimination Act (H.R. 1040) to end income tax on Social Security benefits: “This is simply a way for Congress to obtain more revenue for the federal government at the expense of seniors who have already paid into Social Security. My bill would exempt Social Security retirement benefits from taxation and boost the retirement income of millions of older Americans.”",
+        evidence:"Reintroduced H.R. 1040, the Senior Citizens Tax Elimination Act, on February 6, 2025, and in earlier Congresses (2014, 2015, 2017, 2019, 2022, 2023).",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2025-02-06.",
+        source:{label:"massie.house.gov — official press release, 2025-02-06", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395695"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2025-02-06", date:"2025-02-06", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395695", excerpt:"\"Although seniors have already paid tax on their Social Security contributions via the payroll tax, they are still required to list these benefits as taxable income on their tax returns,\" said Rep. Massie. \"This is simply a way for Congress to obtain more revenue for the federal government at the expense of seniors who have already paid into Social Security. My bill would exempt Social Security retirement benefits from taxation and boost the retirement income of millions of older Americans.\"" },
+          { type:"official press release", label:"massie.house.gov — official press release, 2023-05-12", date:"2023-05-12", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395548" }
+        ] },
       // ── Drug & Vaccine Liability (Dec 18, 2026): official House press release ──
       { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"support", issueKey:"pharma_liability", issueStance:"support", claim:'campaign',
         text:"Introduced the PREP Repeal Act (H.R. 4388) to repeal federal PREP Act liability immunity for pandemic products: “The PREP Act is medical malpractice martial law... Americans deserve the right to seek justice when injured by government-mandated products. The PREP Repeal Act will restore that right.”",
