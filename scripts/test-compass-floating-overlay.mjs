@@ -387,7 +387,7 @@ check("roomy composer min-height", /\.pdx-co-input \{ min-height: 72px; \}/.test
 check("keyboard auto-scroll on focus + viewport resize", js.includes("function scrollLogToBottom") && js.includes("ui.input.addEventListener('focus'") && js.includes("if (!ui.chat.hidden) scrollLogToBottom();"));
 check("header compass watermark", js.includes("pdx-co-head-watermark") && css.includes(".pdx-co-head-watermark") && css.includes("pointer-events: none;\n  z-index: 0;"));
 check("Compass reachable above Welcome", css.includes("pdx-co-over-welcome") && js.includes("function weaveIntoWelcome") && read("first-visit-coach.js").includes("Compass can explain each."));
-check("spoken British Concierge Welcome intro + tap-to-hear cue", js.includes("Welcome to PolitiDex. I'm Compass") && js.includes("Join the people, Ballot and location, Explore the record, or District Voice") && js.includes("Tap to hear Compass") && js.includes("armGestureUnlock"));
+check("spoken Compass intro (auto-talk) + first-tap unlock + Tap to mute", js.includes("Hey, I'm Compass. Welcome to PolitiDex.") && js.includes("Tap to mute") && !js.includes("Tap to hear Compass") && js.includes("armGestureUnlock"));
 try {
   const core = await import("../netlify/lib/stance-guide-agent-core.mjs");
   check("detectZipCode finds 84041", core.detectZipCode("84041") === "84041" && core.detectZipCode("my zip is 84041") === "84041" && core.detectZipCode("no zip here") === null);
