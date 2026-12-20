@@ -224,7 +224,7 @@ check("Fix 4: hero box centered with symmetric insets + auto margins (no transla
 check("Fix 7: barge-in refuses to interrupt while the first welcome intro is locked",
   /function bargeInSpeech\(\) \{\s*\/\/[^\n]*\n\s*if \(firstIntroLocked\) return false;/.test(overlaySrc));
 check("Fix 7: AI-guide 'ready to listen' handoff line is defined and mp3 clip untouched",
-  overlaySrc.includes("I'm your AI guide for PolitiDex, and now I'm ready to listen. What would you like to look up first?"));
+  overlaySrc.includes("I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready."));
 
 // 7. Browser checks in real headless Chromium (Playwright)
 let playwright = null;
@@ -394,6 +394,9 @@ if (playwright) {
         glimpse: g && !g.hidden ? g.textContent : null, heroCenter: hr ? (hr.left + hr.right) / 2 : null,
         lineCenter: lr ? (lr.left + lr.right) / 2 : null, vw: innerWidth, mm: A.micMuted(), vm: A.voiceMuted(),
         micLabel: document.querySelector('#pdx-compass-dockctl [data-dock="mic"]')?.getAttribute("aria-label"),
+        micLocked: A.micButtonLocked(), micCue: A.firstIntroMicCue(), tour: root.getAttribute("data-compass-tour"),
+        micCls: document.querySelector('#pdx-compass-dockctl [data-dock="mic"]')?.className || "",
+        micTitle: document.querySelector('#pdx-compass-dockctl [data-dock="mic"]')?.title || "",
         voiceLabel: document.querySelector('#pdx-compass-dockctl [data-dock="voice"]')?.getAttribute("aria-label")
       };
     });
@@ -409,35 +412,77 @@ if (playwright) {
       await c4.close();
     }
 
-    // Fix 7: first welcome intro plays uninterrupted; handoff; then listening activates
+    // Fix 7: first welcome intro plays uninterrupted; mic muted + locked; unlock cue + handoff; auto tour
     const c7 = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     await c7.addInitScript(fakeVoice);
     const p7 = await c7.newPage();
     await p7.route("**/api/**", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
     await p7.goto(base + "/", { waitUntil: "domcontentloaded" });
     await p7.waitForTimeout(1600);
+    const load7 = await snapV2(p7);
+    check("Fix 7: mic starts MUTED by default and locked on the first welcome (locked visual + 'Mic unlocks after welcome')",
+      load7.mm === true && load7.micLocked === true && /is-locked/.test(load7.micCls) && /unlocks after welcome/i.test(load7.micTitle), JSON.stringify(load7));
     await p7.evaluate(() => document.querySelector('[data-hero="start"]').click());
     await p7.waitForTimeout(2500);
     const mid = await snapV2(p7);
     const bargeDuring = await p7.evaluate(() => window.PDXCompassOverlay.bargeInSpeech());
     await p7.evaluate(() => { const r = window.__recog[window.__recog.length - 1]; if (r) r.say("hey what is this background noise"); });
+    await p7.evaluate(() => {
+      document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click();
+      document.querySelector('#pdx-compass-dockctl [data-dock="talk"]').click();
+    });
     await p7.waitForTimeout(300);
     const midAfter = await snapV2(p7);
     check("Fix 7: barge-in does NOT interrupt the initial welcome intro (locked, bargeInSpeech returns false, no listening yet)",
       mid.locked === true && bargeDuring === false && midAfter.locked === true && mid.loop === false && mid.recog === 0,
       JSON.stringify({ mid, bargeDuring, midAfter }));
+    check("Fix 7: clicking Mic / Talk during the welcome intro does NOT unmute, start listening, or interrupt",
+      midAfter.mm === true && midAfter.micLocked === true && midAfter.loop === false && midAfter.recog === 0 && midAfter.heroCenter !== null,
+      JSON.stringify(midAfter));
+    let unlocked = null;
+    for (let i = 0; i < 30; i++) {
+      await p7.waitForTimeout(500);
+      unlocked = await snapV2(p7);
+      if (!unlocked.micLocked) break;
+    }
+    check("Fix 7: after the welcome intro clip finishes, mic unlocks but stays muted (no forced mic prompt / listening)",
+      unlocked.micLocked === false && unlocked.mm === true && unlocked.loop === false && unlocked.recog === 0 && !/is-locked/.test(unlocked.micCls),
+      JSON.stringify(unlocked));
+    check("Fix 7: visual cue (pulse/pointer class) appears on the mic control after unlock",
+      unlocked.micCue === true && /is-mic-cue/.test(unlocked.micCls), JSON.stringify(unlocked));
     let after = null;
     for (let i = 0; i < 30; i++) {
-      await p7.waitForTimeout(700);
+      await p7.waitForTimeout(600);
       after = await snapV2(p7);
-      if (!after.locked && after.loop) break;
+      if (!after.locked && after.tour === "active") break;
     }
-    check("Fix 7: AI-guide 'ready to listen' handoff is spoken after the intro clip",
-      after.spoken.some((t) => /AI guide for Politi ?[Dd]ex, and now I'm ready to listen\. What would you like to look up first\?/.test(t)),
+    check("Fix 7: AI-guide 'unmute your mic anytime' handoff is spoken after the intro clip",
+      after.spoken.some((t) => /AI guide for Politi ?[Dd]ex — now you can unmute your mic anytime to talk with me whenever you're ready\./.test(t)),
       JSON.stringify(after.spoken));
-    check("Fix 7: live listening activates only after the welcome intro + handoff finish",
-      after.locked === false && after.loop === true && after.recog >= 1 && after.chatHidden === true, JSON.stringify(after));
+    check("Fix 7: four-directions tour auto-starts after the handoff, with mic still muted and not listening",
+      after.locked === false && after.tour === "active" && after.mm === true && after.loop === false && after.recog === 0 && after.chatHidden === true,
+      JSON.stringify(after));
+    await p7.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click());
+    await p7.waitForTimeout(500);
+    const unmute7 = await snapV2(p7);
+    check("Fix 7: clicking the unlocked mic button unmutes and starts listening in place cleanly",
+      unmute7.mm === false && unmute7.loop === true && unmute7.recog >= 1 && unmute7.chatHidden === true && unmute7.mode !== "chat",
+      JSON.stringify(unmute7));
     await c7.close();
+
+    // Fix 7: 'Not right now' stops the auto tour
+    const c7b = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await c7b.addInitScript(fakeVoice);
+    const p7b = await c7b.newPage();
+    await p7b.route("**/api/**", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
+    await p7b.goto(base + "/", { waitUntil: "domcontentloaded" });
+    await p7b.waitForTimeout(1600);
+    await p7b.evaluate(() => document.querySelector('[data-hero="dismiss"]').click());
+    await p7b.waitForTimeout(2500);
+    const dis7 = await snapV2(p7b);
+    check("Fix 7: 'Not right now' dismisses the welcome, unlocks the mic (still muted) and does NOT auto-start the tour",
+      dis7.heroCenter === null && dis7.micLocked === false && dis7.mm === true && dis7.tour !== "active", JSON.stringify(dis7));
+    await c7b.close();
 
     // Fixes 1, 2, 3, 5, 6 with the hero dismissed
     const c1 = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
@@ -449,8 +494,12 @@ if (playwright) {
     await p1.evaluate(() => document.querySelector('[data-hero="dismiss"]')?.click());
     await p1.waitForTimeout(1200);
     const labels0 = await snapV2(p1);
-    check("Fix 3: docked mic and speaker buttons carry distinct Mute mic / Mute voice labels",
-      /^Mute mic/.test(labels0.micLabel || "") && /^Mute voice/.test(labels0.voiceLabel || ""), JSON.stringify(labels0));
+    check("Fix 3: docked mic and speaker buttons carry distinct mic / voice labels",
+      /mic/i.test(labels0.micLabel || "") && !/voice/.test(labels0.micLabel || "") && /^Mute voice/.test(labels0.voiceLabel || ""), JSON.stringify(labels0));
+    // First welcome leaves the mic muted by default; unmute it so the docked mic test starts from listening.
+    if (labels0.mm === true) { await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click()); await p1.waitForTimeout(300); }
+    await p1.evaluate(() => { if (window.PDXCompassOverlay.voiceLoopActive()) document.querySelector('#pdx-compass-dockctl [data-dock="talk"]').click(); });
+    await p1.waitForTimeout(200);
     await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="voice"]').click());
     await p1.waitForTimeout(300);
     const v1 = await snapV2(p1);
