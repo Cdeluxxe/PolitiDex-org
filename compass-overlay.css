@@ -1851,5 +1851,14 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
 /* First-visit hero tour on phones: drop the pointer's step label below the
    "Tap to let Compass introduce PolitiDex" button so it never sits on the hero subtitle. */
 @media (max-width: 640px) {
-  .pdx-co-pointer[data-intro-tour="active"] .pdx-co-pointer-pill { top: 76px; left: 18px; }
+  .pdx-co-pointer[data-intro-tour="active"] .pdx-co-pointer-pill { top: 250px; left: 18px; }
+  /* Tour steps on the right-hand tiles: hang the step label back to the left so it
+     never runs off the right edge of a 390px phone. */
+  .pdx-co-pointer[data-intro-tour="active"][data-intro-step="1"] .pdx-co-pointer-pill { left: -36px; }
+  .pdx-co-pointer[data-intro-tour="active"][data-intro-step="3"] .pdx-co-pointer-pill { left: -12px; }
+}
+/* First-visit hero on phones: shift the Compass hello card down so the Welcome
+   card's PolitiDex logo stays visible above it while it covers the "Join the people" panel. */
+@media (max-width: 640px) {
+  .pdx-co-hero { top: 270px; }
 }
