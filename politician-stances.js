@@ -3707,7 +3707,9 @@
       // stated position did, so the Promise Tracker had nothing to compare them
       // against. Each position is taken from a formal action already in this
       // checkout's vote seeds — nothing here is inferred from a vote pattern.
-      { topic:'National Debt & Deficits', icon:'📉', pos:'support', issueKey:'national_debt', issueStance:'support', text:'Voted no on the FY2027 congressional budget resolution (H.Con.Res. 113), whose reconciliation instructions direct four House committees to report legislation increasing the deficit over fiscal years 2027 through 2036; it was agreed to 216–214 on July 22, 2026.', evidence:'Recorded a no vote on H.Con.Res. 113, Roll Call 281, July 22, 2026. Also voted no on the American Rescue Plan (H.R. 1319), the Infrastructure Investment and Jobs Act (H.R. 3684), the CHIPS Act (H.R. 4346) and the Inflation Reduction Act (H.R. 5376); cosponsors Audit the Fed.', source:{label:'House Clerk — Roll Call 281 (2026)', url:'https://clerk.house.gov/Votes/2026281'} },
+      { topic:'National Debt & Deficits', icon:'📉', pos:'support', issueKey:'national_debt', issueStance:'support', text:'Voted no on the FY2027 congressional budget resolution (H.Con.Res. 113), whose reconciliation instructions direct four House committees to report legislation increasing the deficit over fiscal years 2027 through 2036; it was agreed to 216–214 on July 22, 2026. On This Past Weekend with Theo Von (#592, June 24, 2025), he said, “Yeah, it\'s we\'re robbing the next generation, but it\'s got so bad we\'re robbing ourselves 5 years from now.”', evidence:'Recorded a no vote on H.Con.Res. 113, Roll Call 281, July 22, 2026. Also voted no on the American Rescue Plan (H.R. 1319), the Infrastructure Investment and Jobs Act (H.R. 3684), the CHIPS Act (H.R. 4346) and the Inflation Reduction Act (H.R. 5376); cosponsors Audit the Fed.', source:{label:'House Clerk — Roll Call 281 (2026)', url:'https://clerk.house.gov/Votes/2026281'}, sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 10:22)", date:"2025-06-24", link:"https://youtu.be/26s5N2Y_IZg?t=622", excerpt:"\"Yeah, it's we're robbing the next generation, but it's got so bad we're robbing ourselves 5 years from now.\"" },
+        ]},
       { topic:'Transparency & Anti-Corruption', icon:'🔍', pos:'support', issueKey:'gov_transparency', issueStance:'support', text:'Voted yes on the Stop Insider Trading Act (H.R. 7008), whose enforcement runs on disclosure — advance public notice of covered transactions and published divestiture certifications; it passed the House 232–198 on July 22, 2026.', evidence:'Recorded a yes vote on H.R. 7008, Roll Call 280, July 22, 2026, and a yes vote on H.Res. 1399 directing the Committee on Ethics to preserve and publicly release records of monetary settlements involving sexual harassment, agreed to 420–0 on June 30, 2026 (Roll Call 233).', source:{label:'House Clerk — Roll Call 280 (2026)', url:'https://clerk.house.gov/Votes/2026280'} },
       { topic:'Diplomacy & Restraint', icon:'🕊', pos:'support', issueKey:'restraint', issueStance:'support', text:'Voted yes on the war-powers concurrent resolution (H.Con.Res. 89) directing the President under section 5(c) of the War Powers Resolution to remove U.S. Armed Forces from hostilities with Iran; it was agreed to 214–208 on July 23, 2026.', evidence:'Recorded a yes vote on H.Con.Res. 89, Roll Call 282, July 23, 2026, and on the companion Lebanon resolution H.Con.Res. 108, Roll Call 232, June 30, 2026. He introduced a bipartisan war-powers resolution with Rep. Ro Khanna on the same question in June 2025.', source:{label:'House Clerk — Roll Call 282 (2026)', url:'https://clerk.house.gov/Votes/2026282'} },
       // ── Trump–Massie contrast (Nov 2026) ─────────────────────────────────────
@@ -3812,7 +3814,7 @@
         ] },
       { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|epstein_files_transparency|gt-100",
-        text:"Official press release: “We all deserve to know what’s in the Epstein files, who’s implicated, and how deep this corruption goes”",
+        text:"Official press release: “We all deserve to know what’s in the Epstein files, who’s implicated, and how deep this corruption goes” On This Past Weekend with Theo Von (#702, December 19, 2026), he said, “But we only found that out because I got those files released.”",
         detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2025-07-15.",
         source:{label:"massie.house.gov — official press release, 2025-07-15", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395739"},
         sources:[
@@ -3826,6 +3828,7 @@
           { type:"television interview (CBS Mornings)", label:"cbsnews.com — CBS Mornings interview, 2026-12-18", date:"2026-12-18", link:"https://www.cbsnews.com/video/rep-thomas-massie-on-push-for-epstein-files-transparency/", excerpt:"CBS Mornings interview with Rep. Thomas Massie on Congress overriding the President’s veto of the Epstein Files Transparency Act II.", weight:"strong" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-19", date:"2026-12-19", link:"https://x.com/RepThomasMassie/status/2134287956261101684", excerpt:"\"I joined @CBSMornings yesterday to discuss how Congress overrode the President’s veto, 415–5 in the House and 98–1 in the Senate. Epstein Files Transparency Act II strips away bogus privilege claims and empowers survivors, DAs, and state AGs to sue for unredacted files.\"", weight:"strong" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-19", date:"2026-12-19", link:"https://x.com/RepThomasMassie/status/2134348043939926190", excerpt:"\"I joined @kaitlancollins last night to discuss why standing with the Epstein survivors on the Capitol steps turned this fight into a crusade for justice. On my final day in Congress, we overrode the veto to make our Epstein bill law. I won’t be satisfied until they get justice.\"", weight:"strong" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 3:22)", date:"2026-12-19", link:"https://youtu.be/sRqkUKovHFA?t=202", excerpt:"\"But we only found that out because I got those files released.\"" },
         ] },
       { topic:"End the Federal Reserve", icon:"🏦", pos:"support", issueKey:"end_fed", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|end_fed|gt-089",
@@ -3840,7 +3843,7 @@
         ] },
       { topic:"Cut Federal Spending & Waste", icon:"✂️", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|cut_spending|gt-086",
-        text:"Campaign site: “Fix the Broken Appropriations Process … Congress has recklessly given up its Constitutionally delegated “power of the purse.”",
+        text:"Campaign site: “Fix the Broken Appropriations Process … Congress has recklessly given up its Constitutionally delegated “power of the purse.” On This Past Weekend with Theo Von (#702, December 19, 2026), he said, “And I'm a Republican and I'm for tax cuts, but they did two things that are incompatible in the big beautiful bill. They cut taxes and raise spending.”",
         detail:"Campaign claim, not a vote — thomasmassie.com — campaign site.",
         source:{label:"thomasmassie.com — campaign site", url:"https://www.thomasmassie.com/"},
         sources:[
@@ -3850,6 +3853,7 @@
           { type:"official press release", label:"massie.house.gov — official press release, 2025-03-05", date:"2025-03-05", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395707", excerpt:"\"During COVID, the Federal Reserve created trillions of dollars out of thin air and loaned it to the Treasury Department to enable unprecedented deficit spending. By monetizing the debt, the Federal Reserve devalued the dollar and enabled free money policies that caused high inflation.\"", weight:"mention" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-11-06", date:"2025-11-06", link:"https://x.com/RepThomasMassie/status/1986254282442596670", excerpt:"\"Grocery prices are not way down. The only way to reverse inflation is to quit spending more money than we bring in, which means we must cut spending. The big beautiful bill increased spending.\"", weight:"strong" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-07-03", date:"2025-07-03", link:"https://x.com/RepThomasMassie/status/1940847893675757858", excerpt:"\"Although there were some conservative wins in the budget reconciliation bill (OBBBA), I voted No on final passage because it will significantly increase U.S. budget deficits in the near term, negatively impacting all Americans through sustained inflation and high interest rates.\"", weight:"strong" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:34:20)", date:"2026-12-19", link:"https://youtu.be/sRqkUKovHFA?t=5660", excerpt:"\"And I'm a Republican and I'm for tax cuts, but they did two things that are incompatible in the big beautiful bill. They cut taxes and raise spending.\"" },
         ] },
       { topic:"Farmers & Rural Communities", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|rural_ag|gt-099",
@@ -3971,12 +3975,13 @@
         ] },
       { topic:"Congress Must Authorize Hostilities with Iran", icon:"⚔️", pos:"support", issueKey:"iran_hostilities", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|iran_hostilities|gt-005",
-        text:"Official press release: “The Constitution does not permit the executive branch to unilaterally commit an act of war against a sovereign nation that hasn't attacked the United States”",
+        text:"Official press release: “The Constitution does not permit the executive branch to unilaterally commit an act of war against a sovereign nation that hasn't attacked the United States” Explaining the war powers resolution he introduced with Rep. Ro Khanna on This Past Weekend with Theo Von (#592, June 24, 2025), he said, “Whether you think we should be engaged in a war with Iran or not, I would hope that your listeners understand that or agree that it's important that their members of Congress vote on whether that happens or not.”",
         detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2025-06-17.",
         source:{label:"massie.house.gov — official press release, 2025-06-17", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395731"},
         sources:[
           { type:"resolution text (sponsor)", label:"govinfo.gov — resolution text, 2025-06-17", date:"2025-06-17", link:"https://www.govinfo.gov/content/pkg/BILLS-119hconres38ih/html/BILLS-119hconres38ih.htm", excerpt:"\"Mr. Massie (for himself, Mr. Khanna\" ... \"Directing the President pursuant to section 5(c) of the War Powers Resolution to remove United States Armed Forces from unauthorized hostilities in the Islamic Republic of Iran.\"", weight:"strong" },
           { type:"official press release", label:"massie.house.gov — official press release, 2025-06-17", date:"2025-06-17", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395731", excerpt:"\"The Constitution does not permit the executive branch to unilaterally commit an act of war against a sovereign nation that hasn't attacked the United States,\" ... \"Congress has the sole power to declare war against Iran.\"", weight:"strong" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 1:25:15)", date:"2025-06-24", link:"https://youtu.be/26s5N2Y_IZg?t=5115", excerpt:"\"Whether you think we should be engaged in a war with Iran or not, I would hope that your listeners understand that or agree that it's important that their members of Congress vote on whether that happens or not.\"" },
         ] },
       // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
       { topic:"FISA Section 702 Surveillance", icon:"🕵️", pos:"oppose", issueKey:"fisa_surveillance", issueStance:"oppose", claim:'campaign',
@@ -4006,13 +4011,14 @@
         ] },
       // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
       { topic:"Pesticide Review & Safety Rules", icon:"🐛", pos:"support", issueKey:"pesticide_rules", issueStance:"support", claim:'campaign',
-        text:"After speaking outside the Supreme Court, he posted about the “No Immunity for Glyphosate Act,” which he co-authored: “Corporations should not be shielded from accountability, and Americans deserve their day in court.” He also said he spoke “to oppose a case that would give legal immunity to pesticides.”",
+        text:"After speaking outside the Supreme Court, he posted about the “No Immunity for Glyphosate Act,” which he co-authored: “Corporations should not be shielded from accountability, and Americans deserve their day in court.” He also said he spoke “to oppose a case that would give legal immunity to pesticides.” Discussing the farm bill on This Past Weekend with Theo Von (#702, December 19, 2026), he said, “And so in this farm bill, Democrats agreed to vote to let the pesticides off the hook for 5 years in order to get two more years of food stamp fraud.”",
         detail:"Campaign claim, not a vote — x.com — social media post, 2026-04-27.",
         source:{label:"x.com — social media post, 2026-04-27", url:"https://x.com/RepThomasMassie/status/2048827895737422255"},
         sources:[
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-27", date:"2026-04-27", link:"https://x.com/RepThomasMassie/status/2048827895737422255", excerpt:"\"I talked about the \"No Immunity for Glyphosate Act,\" which I co-authored with @chelliepingree. Corporations should not be shielded from accountability, and Americans deserve their day in court.\"" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-28", date:"2026-04-28", link:"https://x.com/RepThomasMassie/status/2048916624141422662", excerpt:"\"I spoke in front of the Supreme Court to oppose a case that would give legal immunity to pesticides. And this evening I cosponsored an amendment with @chelliepingree to strip similar immunity from the Farm Bill.\"" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-21", date:"2026-07-21", link:"https://x.com/RepThomasMassie/status/2079640104834846963", excerpt:"\"If we’re Making America Healthy Again, government shouldn't be promoting glyphosate and providing liability immunity for corporations making it.\"" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:24:00)", date:"2026-12-19", link:"https://youtu.be/sRqkUKovHFA?t=5040", excerpt:"\"And so in this farm bill, Democrats agreed to vote to let the pesticides off the hook for 5 years in order to get two more years of food stamp fraud.\"" },
         ] },
       // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
       { topic:"Take Care of Veterans", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
@@ -4034,21 +4040,23 @@
         ] },
       // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
       { topic:"U.S. Military Support for Israel", icon:"🇮🇱", pos:"oppose", issueKey:"israel_military_aid", issueStance:"oppose", claim:'campaign',
-        text:"On a package of bomb sales to Israel, he posted: “We should stop sending these weapons.” He also wrote: “America is morally obligated to end support of Israel’s devastation of Gaza and its people. I’m cosponsoring the Block the Bombs Act to limit the transfer of offensive weapons to Israel.”",
+        text:"On a package of bomb sales to Israel, he posted: “We should stop sending these weapons.” He also wrote: “America is morally obligated to end support of Israel’s devastation of Gaza and its people. I’m cosponsoring the Block the Bombs Act to limit the transfer of offensive weapons to Israel.” Asked on This Past Weekend with Theo Von (#592, June 24, 2025) whether America acts like “a shell company” for Israel, he said, “I would I wouldn't send him a dime. Like that's my position.”",
         detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-19.",
         source:{label:"x.com — social media post, 2026-12-19", url:"https://x.com/RepThomasMassie/status/2134138443219501157"},
         sources:[
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-19", date:"2026-12-19", link:"https://x.com/RepThomasMassie/status/2134138443219501157", excerpt:"\"In other words, enough to finish destroying every school, home, and hospital in Gaza. We should stop sending these weapons.\"" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-06-03", date:"2026-06-03", link:"https://x.com/RepThomasMassie/status/2062208022546378892", excerpt:"\"Israel has used American-supplied munitions to kill tens of thousands of innocent civilians. America is morally obligated to end support of Israel’s devastation of Gaza and its people. I’m cosponsoring the Block the Bombs Act to limit the transfer of offensive weapons to Israel.\"" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-14", date:"2026-07-14", link:"https://x.com/RepThomasMassie/status/2077055596298203235", excerpt:"\"My conscience is clear. I will vote against using American tax dollars to fund genocide.\"" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 1:06:30)", date:"2025-06-24", link:"https://youtu.be/26s5N2Y_IZg?t=3990", excerpt:"\"I would I wouldn't send him a dime. Like that's my position.\"" },
         ] },
       // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
       { topic:"AI Safety Rules", icon:"🤖", pos:"oppose", issueKey:"ai_regulation", issueStance:"oppose", claim:'campaign',
-        text:"Replying about AI, he wrote: “Open AI is the key. Legalize math and technology, don’t ban or restrict it. Let the people have it; do not reserve it to the politicians or corporations.”",
+        text:"Replying about AI, he wrote: “Open AI is the key. Legalize math and technology, don’t ban or restrict it. Let the people have it; do not reserve it to the politicians or corporations.” On This Past Weekend with Theo Von (#702, December 19, 2026), he said of the big tech companies, “Their lobbyists are always there trying to get Congress to pass laws so that they can keep the AI in their data centers.”",
         detail:"Campaign claim, not a vote — x.com — social media post (reply), 2026-12-07.",
         source:{label:"x.com — social media post, 2026-12-07", url:"https://x.com/RepThomasMassie/status/2129731642348749152"},
         sources:[
           { type:"social media post (own X account, @RepThomasMassie), reply", label:"x.com — social media post, 2026-12-07", date:"2026-12-07", link:"https://x.com/RepThomasMassie/status/2129731642348749152", excerpt:"\"Open AI is the key. Legalize math and technology, don’t ban or restrict it. Let the people have it; do not reserve it to the politicians or corporations.\"" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 2:07:10)", date:"2026-12-19", link:"https://youtu.be/sRqkUKovHFA?t=7630", excerpt:"\"Their lobbyists are always there trying to get Congress to pass laws so that they can keep the AI in their data centers.\"" },
         ] },
       // ── Thomas Massie X stance cards, Batch 1 (Dec 18, 2026): his own verified X post; single-source unless more of his posts are listed ──
       { topic:"Support for Taiwan", icon:"🇹🇼", pos:"oppose", issueKey:"taiwan_support", issueStance:"oppose", claim:'campaign',
@@ -4161,12 +4169,13 @@
         ] },
       // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
       { topic:"Criminal Justice Reform", icon:"🤝", pos:"support", issueKey:"justice_reform", issueStance:"support", claim:'campaign',
-        text:"Introducing the bipartisan Justice Safety Valve Act with Rep. Bobby Scott, he said: “The one size fits all approach of federally mandated minimums does not give local judges the latitude they need to ensure that punishments fit the crimes,” adding that “nonviolent offenders are sometimes given excessive sentences.”",
+        text:"Introducing the bipartisan Justice Safety Valve Act with Rep. Bobby Scott, he said: “The one size fits all approach of federally mandated minimums does not give local judges the latitude they need to ensure that punishments fit the crimes,” adding that “nonviolent offenders are sometimes given excessive sentences.” Speaking about Ross Ulbricht on This Past Weekend with Theo Von (#592, June 24, 2025), he said, “And he never should have been in prison uh for as long as he was.”",
         detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2013-04-24.",
         source:{label:"massie.house.gov — official press release, 2013-04-24", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395168"},
         sources:[
           { type:"official press release", label:"massie.house.gov — official press release, 2013-04-24", date:"2013-04-24", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395168", excerpt:"\"The one size fits all approach of federally mandated minimums does not give local judges the latitude they need to ensure that punishments fit the crimes,\" said Rep. Massie. \"As a result, nonviolent offenders are sometimes given excessive sentences.\"" },
-          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepThomasMassie/status/2133368283143225682", excerpt:"\"Leave up to Republicans to pass an anti-gun mandatory-minimum bill on the last day of Congress. I’m a no on this turd. A crime is a crime, regardless of whether a gun is involved.\"" }
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepThomasMassie/status/2133368283143225682", excerpt:"\"Leave up to Republicans to pass an anti-gun mandatory-minimum bill on the last day of Congress. I’m a no on this turd. A crime is a crime, regardless of whether a gun is involved.\"" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 1:38:00)", date:"2025-06-24", link:"https://youtu.be/26s5N2Y_IZg?t=5880", excerpt:"\"And he never should have been in prison uh for as long as he was.\"" },
         ] },
       // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
       { topic:"Climate Action & Clean Energy", icon:"🌱", pos:"oppose", issueKey:"climate_action", issueStance:"oppose", claim:'campaign',
@@ -4244,12 +4253,13 @@
         ] },
       // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
       { topic:"Food Safety & FDA Oversight", icon:"🥫", pos:"oppose", issueKey:"food_drug_safety", issueStance:"oppose", claim:'campaign',
-        text:"Introducing the Interstate Milk Freedom Act, he said: “Executive branch agencies, such as the Food and Drug Administration (FDA), do not and should not have the power to shut down trade between peaceful farmers and willing consumers.” He also introduced the Red Meat Inspection Exemption Act so qualifying small farmers can process livestock for direct sale “without federal interference.”",
+        text:"Introducing the Interstate Milk Freedom Act, he said: “Executive branch agencies, such as the Food and Drug Administration (FDA), do not and should not have the power to shut down trade between peaceful farmers and willing consumers.” He also introduced the Red Meat Inspection Exemption Act so qualifying small farmers can process livestock for direct sale “without federal interference.” On This Past Weekend with Theo Von (#592, June 24, 2025), he said, “I introduced a bill to legalize raw milk like the kind I got out there in my camper truck.”",
         detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2026-03-10.",
         source:{label:"massie.house.gov — official press release, 2026-03-10", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395807"},
         sources:[
           { type:"official press release", label:"massie.house.gov — official press release, 2026-03-10", date:"2026-03-10", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395807", excerpt:"\"Executive branch agencies, such as the Food and Drug Administration (FDA), do not and should not have the power to shut down trade between peaceful farmers and willing consumers,\" said Rep. Massie." },
-          { type:"official press release", label:"massie.house.gov — official press release, 2026-10-05", date:"2026-10-05", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395858", excerpt:"The bill allows qualifying small farmers to slaughter and process their own livestock for direct-to-consumer sale without federal interference." }
+          { type:"official press release", label:"massie.house.gov — official press release, 2026-10-05", date:"2026-10-05", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395858", excerpt:"The bill allows qualifying small farmers to slaughter and process their own livestock for direct-to-consumer sale without federal interference." },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 2:01:05)", date:"2025-06-24", link:"https://youtu.be/26s5N2Y_IZg?t=7265", excerpt:"\"I introduced a bill to legalize raw milk like the kind I got out there in my camper truck.\"" },
         ] },
       // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
       { topic:"Congressional Oversight", icon:"🕵️", pos:"support", issueKey:"congress_oversight", issueStance:"support", claim:'campaign',
@@ -4334,6 +4344,48 @@
         sources:[
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2020-03-07", date:"2020-03-07", link:"https://x.com/RepThomasMassie/status/1236308734340747267", excerpt:"\"Tired of resetting clocks (including your biological clock) twice a year? Me too. Why would a civilized society do this to itself? I have cosponsored a bill that would allow States to stick with daylight saving time year round. Please, let’s pick one time and stick with it.\"" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2022-03-08", date:"2022-03-08", link:"https://x.com/RepThomasMassie/status/1501177183733227524", excerpt:"\"End the time change! “18 states have enacted legislation or passed resolutions to provide for year-round daylight saving time, if Congress were to allow such a change, and in some cases, if surrounding states enact the same legislation.”\"" },
+        ] },
+      // ── Thomas Massie × Theo Von stance catch-up (Dec 19, 2026): verified quotes from This Past Weekend w/ Theo Von #592 and #702 ──
+      { topic:"1️⃣ One Subject Per Bill", icon:"1️⃣", pos:"support", issueKey:"one_subject_rule", issueStance:"support", claim:'campaign',
+        text:"Asked how to fix Congress on This Past Weekend with Theo Von (#592, June 24, 2025), he said, “Get rid of the giant bills. Okay you the omnibus bills, the continuing resolutions and even the big beautiful bill. Why not put that on the floor one at a time?” In his closing advice to voters he added, “you should you should ask your congressman to to advocate for separate bills on separate topics.”",
+        evidence:"This Past Weekend w/ Theo Von #592 (June 24, 2025), at 28:54 and 1:57:22.",
+        detail:"Stated position, not a vote — YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 28:54).",
+        source:{label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 28:54)", url:"https://youtu.be/26s5N2Y_IZg?t=1734"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 28:54)", date:"2025-06-24", link:"https://youtu.be/26s5N2Y_IZg?t=1734", excerpt:"\"Get rid of the giant bills. Okay you the omnibus bills, the continuing resolutions and even the big beautiful bill. Why not put that on the floor one at a time?\"" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 1:57:22)", date:"2025-06-24", link:"https://youtu.be/26s5N2Y_IZg?t=7042", excerpt:"\"you should you should ask your congressman to to advocate for separate bills on separate topics.\"" },
+        ] },
+      { topic:"Opioid Crisis Response", icon:"💊", pos:"oppose", issueKey:"opioid_crisis", issueStance:"oppose", claim:'campaign',
+        text:"Recounting a federal opioid bill on This Past Weekend with Theo Von (#592, June 24, 2025), he said, “And I voted against it,” explaining, “I’m not against research or things like that at the federal level, but this is basically a form of Obamacare,” because “this had treatment and stuff which should be handled at the state level.”",
+        evidence:"This Past Weekend w/ Theo Von #592 (June 24, 2025), at 42:18.",
+        detail:"Stated position, not a vote — YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 42:18).",
+        source:{label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 42:18)", url:"https://youtu.be/26s5N2Y_IZg?t=2538"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 42:18)", date:"2025-06-24", link:"https://youtu.be/26s5N2Y_IZg?t=2538", excerpt:"\"there was a bill that came to the floor. It was about opioids. Okay? And I voted against it. And the sponsor of the bill comes up to me and says, \"Why did you vote against my bill?\" And I said, \"Well, I'm not against research or things like that at the federal level, but this is basically a form of Obamacare.\" And I thought we were against that, like because this had treatment and stuff which should be handled at the state level.\"" },
+        ] },
+      { topic:"No New Wars", icon:"🏳", pos:"support", issueKey:"no_new_wars", issueStance:"support", claim:'campaign',
+        text:"Contrasting himself with Republicans he called ready for the next war, he said on This Past Weekend with Theo Von (#702, December 19, 2026), “I’m against the next war already and I don’t know where it is,”",
+        evidence:"This Past Weekend w/ Theo Von #702 (December 19, 2026), at 1:54:26.",
+        detail:"Stated position, not a vote — YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:54:26).",
+        source:{label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:54:26)", url:"https://youtu.be/sRqkUKovHFA?t=6866"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:54:26)", date:"2026-12-19", link:"https://youtu.be/sRqkUKovHFA?t=6866", excerpt:"\"I'm against the next war already and I don't know where it is,\"" },
+        ] },
+      { topic:"Iran", icon:"🇮🇷", pos:"oppose", issueKey:"iran_policy", issueStance:"oppose", claim:'campaign',
+        text:"Explaining his primary loss on This Past Weekend with Theo Von (#702, December 19, 2026), he said, “But part of the reason I lost is Republicans still like the war and I was against the war,” adding, “right now, most Republicans support the war in Iran.”",
+        evidence:"This Past Weekend w/ Theo Von #702 (December 19, 2026), at 1:19:23.",
+        detail:"Stated position, not a vote — YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:19:23).",
+        source:{label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:19:23)", url:"https://youtu.be/sRqkUKovHFA?t=4763"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:19:23)", date:"2026-12-19", link:"https://youtu.be/sRqkUKovHFA?t=4763", excerpt:"\"But part of the reason I lost is Republicans still like the war and I was against the war.\"" },
+        ] },
+      { topic:"Venezuela", icon:"🇻🇪", pos:"oppose", issueKey:"venezuela_policy", issueStance:"oppose", claim:'campaign',
+        text:"Criticizing the U.S. seizure of Nicolás Maduro on This Past Weekend with Theo Von (#702, December 19, 2026), he said, “Look, the reason Maduro is in jail in the United States is we went and kidnapped him without a a declaration of war from Congress and then the president admits we did it to take their oil.”",
+        evidence:"This Past Weekend w/ Theo Von #702 (December 19, 2026), at 1:15:32.",
+        detail:"Stated position, not a vote — YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:15:32).",
+        source:{label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:15:32)", url:"https://youtu.be/sRqkUKovHFA?t=4532"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:15:32)", date:"2026-12-19", link:"https://youtu.be/sRqkUKovHFA?t=4532", excerpt:"\"Look, the reason Maduro is in jail in the United States is we went and kidnapped him without a a declaration of war from Congress and then the president admits we did it to take their oil.\"" },
         ] },
     ],
     owens: [
