@@ -3,6 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- issue.html?i=<key> - the query-string spelling of an Issue File address.
+       Only on the bare /issue.html document (never on /i/<key>, which this same
+       document serves), a safe key is forwarded to its canonical /i/<key>
+       address. A key is safe when it decodes to 1-80 chars of a-z, 0-9, _ or -
+       (every key in db/issue-keys.json is a-z, 0-9 and _). Anything else, or no
+       key at all, stays here and gets a friendly note with a way back to search.
+       Pinned by scripts/test-issue-query-redirect.mjs. -->
+  <script>
+  (function () {
+    var path = String(location.pathname || '');
+    if (!/^\/issue\.html$/.test(path)) return;
+    var search = String(location.search || '');
+    var m = search.match(/[?&]i=([^&#]*)/);
+    var key = '';
+    if (m) {
+      var raw = m[1].replace(/\+/g, ' ');
+      try { raw = decodeURIComponent(raw); } catch (e) { raw = ''; }
+      raw = raw.trim().toLowerCase();
+      if (/^[a-z0-9_-]{1,80}$/.test(raw)) key = raw;
+    }
+    if (key) {
+      var rest = search.replace(/^\?/, '').split('&').filter(function (kv) { return kv && !/^i=/.test(kv); }).join('&');
+      location.replace('/i/' + encodeURIComponent(key) + (rest ? '?' + rest : '') + (location.hash || ''));
+      return;
+    }
+    window.__pdxIssueQueryFallback = m ? 'bad' : 'none';
+    function note() {
+      if (document.getElementById('pdx-issue-query-note')) return;
+      var bad = window.__pdxIssueQueryFallback === 'bad';
+      var box = document.createElement('div');
+      box.id = 'pdx-issue-query-note';
+      box.setAttribute('role', 'status');
+      box.setAttribute('data-issue-query-fallback', window.__pdxIssueQueryFallback);
+      box.style.cssText = 'max-width:40rem;margin:5.5rem auto 1rem;padding:1.1rem 1.2rem;border-radius:12px;border:1px solid rgba(245,215,122,0.45);background:rgba(245,215,122,0.07);color:#e7eefb;font:400 1rem/1.55 system-ui,sans-serif;';
+      var h = document.createElement('p');
+      h.style.cssText = 'margin:0 0 0.4rem;font-weight:600;color:#fff7d6;font-size:1.15rem;';
+      h.textContent = bad ? 'That topic link doesn\u2019t look right.' : 'No topic was named in this link.';
+      var t = document.createElement('p');
+      t.style.cssText = 'margin:0;color:#c3d1ea;';
+      t.appendChild(document.createTextNode('Issue files live at addresses like /i/ followed by a topic key. '));
+      var a = document.createElement('a');
+      a.href = '/#say-vs-do';
+      a.style.color = '#f5d77a';
+      a.textContent = 'Search the record to find a topic \u2192';
+      t.appendChild(a);
+      box.appendChild(h); box.appendChild(t);
+      document.body.insertBefore(box, document.body.firstChild);
+    }
+    if (document.body) note(); else document.addEventListener('DOMContentLoaded', note);
+  })();
+  </script>
 
 <!-- ═════════════════════════════════════════════════════════════════════════════
      issue.html — THE THIRD SHELL. /i/<key> IS ITS OWN DOCUMENT.
