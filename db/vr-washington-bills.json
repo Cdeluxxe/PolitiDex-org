@@ -1,0 +1,687 @@
+{
+  "state": "WA",
+  "stateName": "Washington",
+  "legislature": "Washington State Legislature",
+  "session": "2025-2026 Biennium (69th Legislature)",
+  "source": "Washington State Legislature official Web Services (wslwebservices.leg.wa.gov) and Legislative Information Center (app.leg.wa.gov)",
+  "bills": [
+    {
+      "bill": "HB 1052",
+      "billNumber": 1052,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Hate Crime Offense Clarification",
+      "officialTitle": "Clarifying a hate crime offense.",
+      "outcome": "Enacted (signed May 12, 2025; effective July 27, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1052&Year=2025",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Clarifies and broadens prosecution standards for bias-motivated hate crime offenses under Washington's criminal code."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1155",
+      "billNumber": 1155,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Prohibiting Noncompetition Agreements",
+      "officialTitle": "Prohibiting noncompetition agreements and clarifying nonsolicitation agreements.",
+      "outcome": "Enacted (signed Mar. 23, 2026; effective June 30, 2027)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1155&Year=2025",
+      "issues": [
+        {
+          "issueKey": "noncompete_agreements",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits noncompetition covenants restricting Washington workers from changing jobs and clarifies enforceable nonsolicitation limits."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands worker mobility and bargaining leverage by barring employer noncompete clauses statewide."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1163",
+      "billNumber": 1163,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Permit-to-Purchase Firearm Requirements",
+      "officialTitle": "Enhancing requirements relating to the purchase, transfer, and possession of firearms.",
+      "outcome": "Enacted (signed May 20, 2025; effective May 1, 2027)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1163&Year=2025",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a state permit-to-purchase requirement with safety training and background checks for buying or transferring firearms."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Adds a mandatory state permitting and training gate before law-abiding residents may purchase or receive a firearm."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1213",
+      "billNumber": 1213,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Paid Family and Medical Leave Expansion",
+      "officialTitle": "Expanding protections for workers in the state paid family and medical leave program.",
+      "outcome": "Enacted (signed May 17, 2025; effective Jan. 1, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1213&Year=2025",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands job-protection eligibility and health-coverage protections for workers using Washington's Paid Family and Medical Leave program."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens statutory employment protections for employees taking paid family or medical leave."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1217",
+      "billNumber": 1217,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Residential Rent Stabilization and Tenant Protections",
+      "officialTitle": "Improving housing stability for tenants subject to the residential landlord-tenant act and the manufactured/mobile home landlord-tenant act by limiting rent and fee increases, requiring notice of rent and fee increases, limiting fees and deposits, establishing a landlord resource center and associated services, authorizing tenant lease termination, creating parity between lease types, and providing for attorney general enforcement.",
+      "outcome": "Enacted (signed May 7, 2025; effective May 7, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1217&Year=2025",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Caps annual residential and manufactured-home rent increases, limits tenant fees, and authorizes Attorney General enforcement."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts statewide rent-stabilization limits and advance-notice rules for residential landlords and tenants."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1232",
+      "billNumber": 1232,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Private Detention Facility Standards and Oversight",
+      "officialTitle": "Concerning private detention facilities.",
+      "outcome": "Enacted (signed May 12, 2025; effective May 12, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1232&Year=2025",
+      "issues": [
+        {
+          "issueKey": "private_prisons",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Strengthens state health, safety, inspection, and enforcement mandates restricting for-profit private detention facility operations."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1296",
+      "billNumber": 1296,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Safe and Supportive Public Education System",
+      "officialTitle": "Promoting a safe and supportive public education system.",
+      "outcome": "Enacted (signed May 20, 2025; effective May 20, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1296&Year=2025",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates Washington's public-school student rights, anti-discrimination protections, and OSPI enforcement standards."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1392",
+      "billNumber": 1392,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Medicaid Access Program",
+      "officialTitle": "Creating the medicaid access program.",
+      "outcome": "Enacted (signed May 19, 2025; effective May 19, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1392&Year=2025",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Medicaid Access Program using dedicated assessments to draw federal matching funds and boost Medicaid provider reimbursement."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands provider reimbursement capacity and patient access to care across Washington's Medicaid safety net."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1409",
+      "billNumber": 1409,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Clean Fuels Program Strengthening",
+      "officialTitle": "Concerning the clean fuels program.",
+      "outcome": "Enacted (signed May 17, 2025; effective July 27, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1409&Year=2025",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Accelerates carbon-intensity reduction targets for transportation fuels under Washington's Clean Fuels Program."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1440",
+      "billNumber": 1440,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Civil Asset Forfeiture Procedures and Reporting",
+      "officialTitle": "Concerning seizure and forfeiture procedures and reporting.",
+      "outcome": "Enacted (signed May 17, 2025; effective Jan. 1, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1440&Year=2025",
+      "issues": [
+        {
+          "issueKey": "civil_asset_forfeiture",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Reforms Washington civil seizure and forfeiture procedures with stronger due-process protections and mandatory public reporting."
+        },
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases transparency and procedural fairness when law enforcement agencies seize and forfeit private property."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1491",
+      "billNumber": 1491,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Transit-Oriented Housing Development",
+      "officialTitle": "Promoting transit-oriented housing development.",
+      "outcome": "Enacted (signed May 13, 2025; effective July 27, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1491&Year=2025",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires cities to allow higher-density multifamily residential construction near major rail and bus rapid transit stations."
+        },
+        {
+          "issueKey": "transit",
+          "supportMeaning": "yea_supports",
+          "rationale": "Links housing supply growth directly to high-capacity public transit corridors across Washington."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1710",
+      "billNumber": 1710,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Washington Voting Rights Act Compliance",
+      "officialTitle": "Concerning compliance with the Washington voting rights act of 2018.",
+      "outcome": "Enacted (signed Mar. 25, 2026; effective June 11, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1710&Year=2025",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes preclearance and compliance mechanisms under the Washington Voting Rights Act to prevent discriminatory local election changes."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1837",
+      "billNumber": 1837,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Intercity Passenger Rail Improvement Priorities",
+      "officialTitle": "Establishing intercity passenger rail improvement priorities.",
+      "outcome": "Enacted (signed May 19, 2025; effective July 27, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=1837&Year=2025",
+      "issues": [
+        {
+          "issueKey": "transit",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets statutory frequency, speed, and reliability goals to expand intercity passenger rail service across Washington."
+        },
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs long-term state rail corridor planning and capital investment priorities."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2015",
+      "billNumber": 2015,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Local Public Safety and Policing Funding",
+      "officialTitle": "Improving public safety funding by providing resources to local governments and state and local criminal justice agencies, and authorizing a local option tax.",
+      "outcome": "Enacted (signed May 19, 2025; effective July 27, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=2015&Year=2025",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides dedicated state grants and a local-option tax authority to fund police hiring, retention, and local criminal justice agencies."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2049",
+      "billNumber": 2049,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "K-12 Public Education Funding Investment",
+      "officialTitle": "Investing in the state's paramount duty to fund K-12 education and build strong and safe communities.",
+      "outcome": "Enacted (signed May 20, 2025; effective July 27, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=2049&Year=2025",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases state funding formulas and local levy capacity for Washington's public K-12 school districts."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2081",
+      "billNumber": 2081,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Business and Occupation Tax Surcharges on Large Companies",
+      "officialTitle": "Modifying business and occupation tax surcharges, rates, and the advanced computing surcharge cap, clarifying the business and occupation tax deduction for certain investments, and creating a temporary business and occupation tax surcharge on large companies.",
+      "outcome": "Enacted (signed May 20, 2025; effective July 27, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=2081&Year=2025",
+      "issues": [
+        {
+          "issueKey": "corporate_tax_rate",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises Washington's business and occupation tax rates and imposes a new surcharge on large corporations and major technology firms."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Increases statewide business gross-receipts taxes and surcharges rather than reducing business tax burdens."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2105",
+      "billNumber": 2105,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Immigrant Worker Protections",
+      "officialTitle": "Concerning immigrant worker protections.",
+      "outcome": "Enacted (signed Mar. 30, 2026; effective June 11, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=2105&Year=2026",
+      "issues": [
+        {
+          "issueKey": "immigration_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes workplace notice and legal protections for immigrant workers regarding federal employment-eligibility audits."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands statutory labor protections guarding immigrant employees against workplace coercion and unfair practices."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2225",
+      "billNumber": 2225,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Regulating AI Companion Chatbots",
+      "officialTitle": "Regulating artificial intelligence companion chatbots.",
+      "outcome": "Enacted (signed Mar. 24, 2026; effective Jan. 1, 2027)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=2225&Year=2026",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Imposes mandatory disclosure, crisis-intervention, and safety rules on operators of AI companion chatbots in Washington."
+        },
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory guardrails protecting minors and vulnerable users interacting with AI companion chatbots."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2320",
+      "billNumber": 2320,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Regulation of Firearm Manufacturing",
+      "officialTitle": "Concerning the regulation of firearm manufacturing.",
+      "outcome": "Enacted (signed Mar. 24, 2026; effective Mar. 24, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=2320&Year=2026",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens state restrictions on unlicensed firearm manufacturing and the distribution of digital 3D-printed firearm fabrication files."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts private firearm fabrication and related digital design files under state law."
+        }
+      ]
+    },
+    {
+      "bill": "SB 5041",
+      "billNumber": 5041,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Unemployment Insurance for Striking and Lockout Workers",
+      "officialTitle": "Concerning unemployment insurance benefits for striking or lockout workers.",
+      "outcome": "Enacted (signed May 19, 2025; effective July 27, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=5041&Year=2025",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows striking and locked-out workers to qualify for state unemployment insurance benefits after a waiting period, strengthening union leverage."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends unemployment insurance income support to workers engaged in prolonged labor disputes."
+        }
+      ]
+    },
+    {
+      "bill": "SB 5122",
+      "billNumber": 5122,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Uniform Antitrust Premerger Notification Act",
+      "officialTitle": "Enacting the uniform antitrust premerger notification act.",
+      "outcome": "Enacted (signed Apr. 4, 2025; effective July 27, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=5122&Year=2025",
+      "issues": [
+        {
+          "issueKey": "antitrust_big_tech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires large merging corporations to share federal Hart-Scott-Rodino antitrust filings directly with the Washington Attorney General."
+        },
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state antitrust scrutiny and oversight of major corporate mergers and acquisitions."
+        }
+      ]
+    },
+    {
+      "bill": "SB 5184",
+      "billNumber": 5184,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Reforming Minimum Parking Requirements",
+      "officialTitle": "Concerning minimum parking requirements.",
+      "outcome": "Enacted (signed May 7, 2025; effective July 27, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=5184&Year=2025",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits local minimum off-street parking mandates for residential and commercial projects to lower construction costs and expand housing supply."
+        }
+      ]
+    },
+    {
+      "bill": "SB 5291",
+      "billNumber": 5291,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Long-Term Services and Supports Trust Updates",
+      "officialTitle": "Implementing the recommendations of the long-term services and supports trust commission.",
+      "outcome": "Enacted (signed May 20, 2025; effective Jan. 1, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=5291&Year=2025",
+      "issues": [
+        {
+          "issueKey": "long_term_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Implements statutory updates and supplemental coverage standards for Washington's WA Cares public long-term care insurance program."
+        }
+      ]
+    },
+    {
+      "bill": "SB 5480",
+      "billNumber": 5480,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Consumer Protections Against Medical Debt",
+      "officialTitle": "Protecting consumers by removing barriers created by medical debt.",
+      "outcome": "Enacted (signed Apr. 22, 2025; effective July 27, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=5480&Year=2025",
+      "issues": [
+        {
+          "issueKey": "medical_debt",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits reporting medical debt to consumer credit bureaus and shields Washington patients from credit-score penalties."
+        },
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reduces the financial and credit consequences of unpaid medical bills for Washington households."
+        }
+      ]
+    },
+    {
+      "bill": "SB 5813",
+      "billNumber": 5813,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Progressive Capital Gains and Estate Tax Rates",
+      "officialTitle": "Increasing funding to the education legacy trust account by creating a more progressive rate structure for the capital gains tax and estate tax.",
+      "outcome": "Enacted (signed May 20, 2025; effective May 20, 2025)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=5813&Year=2025",
+      "issues": [
+        {
+          "issueKey": "estate_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises top marginal estate tax rates on high-value Washington estates while dedicating revenue to the Education Legacy Trust Account."
+        },
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds a higher top bracket on capital gains above $1 million and increases progressive estate taxation on large wealth transfers."
+        }
+      ]
+    },
+    {
+      "bill": "SB 5855",
+      "billNumber": 5855,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Law Enforcement Face Covering Restrictions",
+      "officialTitle": "Concerning the use of face coverings by law enforcement officers.",
+      "outcome": "Enacted (signed Mar. 19, 2026; effective Mar. 19, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=5855&Year=2026",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts law enforcement officers from wearing identity-concealing face coverings during public operations to strengthen officer accountability."
+        }
+      ]
+    },
+    {
+      "bill": "SB 5917",
+      "billNumber": 5917,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Improving Access to Abortion Medications",
+      "officialTitle": "Improving access to abortion medications.",
+      "outcome": "Enacted (signed Mar. 14, 2026; effective Mar. 14, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=5917&Year=2026",
+      "issues": [
+        {
+          "issueKey": "mifepristone",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects and expands prescribing, dispensing, and access pathways for medication abortion drugs such as mifepristone in Washington."
+        },
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens statutory protections ensuring patient access to medication abortion care statewide."
+        }
+      ]
+    },
+    {
+      "bill": "SB 5981",
+      "billNumber": 5981,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "340B Drug Pricing Program Protections",
+      "officialTitle": "Concerning the 340B drug pricing program.",
+      "outcome": "Enacted (signed Mar. 25, 2026; effective June 11, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=5981&Year=2026",
+      "issues": [
+        {
+          "issueKey": "health_drug_prices",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects safety-net hospitals and community clinics from pharmaceutical manufacturer restrictions on discounted 340B contract-pharmacy drugs."
+        }
+      ]
+    },
+    {
+      "bill": "SB 6002",
+      "billNumber": 6002,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Driver Privacy Protections",
+      "officialTitle": "Concerning driver privacy protections.",
+      "outcome": "Enacted (signed Mar. 30, 2026; effective Mar. 30, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=6002&Year=2026",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits automated license-plate reader tracking and strengthens statutory data-privacy safeguards for Washington motorists."
+        }
+      ]
+    },
+    {
+      "bill": "SB 6035",
+      "billNumber": 6035,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Access to Voting Services",
+      "officialTitle": "Ensuring access to voting services for military, overseas, Native American, and disabled voters.",
+      "outcome": "Enacted (signed Mar. 25, 2026; effective June 11, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=6035&Year=2026",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands accessible voting services and ballot-access protections for military, overseas, Native American, and disabled voters."
+        }
+      ]
+    },
+    {
+      "bill": "SB 6182",
+      "billNumber": 6182,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Establishing an Abortion Savings Program",
+      "officialTitle": "Establishing an abortion savings program.",
+      "outcome": "Enacted (signed Mar. 25, 2026; effective June 11, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=6182&Year=2026",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a state-administered dedicated savings program to help fund and safeguard reproductive and abortion care access."
+        }
+      ]
+    },
+    {
+      "bill": "SB 6231",
+      "billNumber": 6231,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Removing Data Center Replacement Equipment Tax Exemption",
+      "officialTitle": "Expiring tax exemptions for data centers. (REVISED FOR ENGROSSED: Removing a tax exemption for the replacement of equipment for data centers.)",
+      "outcome": "Enacted (signed Apr. 1, 2026; effective June 11, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=6231&Year=2026",
+      "issues": [
+        {
+          "issueKey": "datacenter_growth",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Repeals the state sales and use tax exemption for replacement server equipment at qualifying Washington data centers."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Eliminates a business equipment sales-tax exemption for data centers to increase state tax collections."
+        }
+      ]
+    },
+    {
+      "bill": "SB 6346",
+      "billNumber": 6346,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Establishing a Tax on Millionaires",
+      "officialTitle": "Establishing a tax on millionaires.",
+      "outcome": "Enacted (signed Mar. 30, 2026; effective June 11, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=6346&Year=2026",
+      "issues": [
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a new state tax on high-earning households with annual income exceeding $1 million to increase tax progressivity."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Enacts a new state income tax on millionaires rather than holding down or reducing state tax rates."
+        }
+      ]
+    },
+    {
+      "bill": "SB 6355",
+      "billNumber": 6355,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Electric Transmission System Planning and Expansion",
+      "officialTitle": "Concerning the electric transmission system.",
+      "outcome": "Enacted (signed Mar. 30, 2026; effective June 11, 2026)",
+      "sourceUrl": "https://app.leg.wa.gov/billsummary?BillNumber=6355&Year=2026",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens long-range electric transmission planning and siting to expand grid capacity and reliability across Washington."
+        },
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Advances statewide high-voltage electric transmission infrastructure development."
+        }
+      ]
+    }
+  ]
+}
