@@ -1725,3 +1725,20 @@ body > .pdx-co-hear[data-cue="hear"] { border-color: rgba(125, 211, 252, 0.8); c
   .pdx-co-tour-spot { animation: none; }
   .pdx-co-karaoke { transition: none; }
 }
+
+
+/* ══ Unified Compass + All-Seeing Eye top strip handoff ══════════════════ */
+/* When Compass is idle on a page with the unified top All-Seeing Eye bar,
+   tuck the floating bottom-right corner orb away so there is ONE unified
+   assistant surface (no duplicate floating bubble covering page content). */
+#pdx-compass-overlay[data-unified-eye="true"][data-surface="topstrip"] .pdx-co-orb-wrap {
+  display: none !important;
+}
+#pdx-compass-overlay[data-unified-eye="true"][data-surface="topstrip"] {
+  pointer-events: none;
+}
+/* Active speaking/listening glow on the top bar's Truth North emblem */
+html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
+  border-color: rgba(245, 200, 66, 0.92);
+  box-shadow: 0 0 14px rgba(245, 200, 66, 0.42);
+}
