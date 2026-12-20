@@ -1,0 +1,1375 @@
+{
+  "state": "MS",
+  "stateName": "Mississippi",
+  "legislature": "Mississippi Legislature (2025–2026 Regular Sessions)",
+  "source": "Mississippi Legislature official bill history XMLs and House & Senate floor roll-call PDFs (billstatus.ls.state.ms.us)",
+  "seats": {
+    "total": 174,
+    "house": 122,
+    "senate": 52,
+    "onRosterHouse": 120,
+    "onRosterSenate": 51,
+    "vacantOnRoster": [
+      "SD 34",
+      "HD 70",
+      "HD 77"
+    ]
+  },
+  "summary": {
+    "mappedBills": 33,
+    "totalRolls": 66,
+    "houseRolls": 33,
+    "senateRolls": 33,
+    "countingRolls": 59,
+    "lopsidedSkippedRolls": 7,
+    "totalMatchedVoteRows": 5472,
+    "totalDepartedVoteRows": 190,
+    "unrecognizedNames": 0,
+    "allTalliesVerified": true
+  },
+  "rosterMatch": {
+    "houseRosterSize": 120,
+    "houseMatchedProfiles": 120,
+    "houseMatchRatePct": 100,
+    "senateRosterSize": 51,
+    "senateMatchedProfiles": 51,
+    "senateMatchRatePct": 100,
+    "fullDatasetMatchRatePct": 100
+  },
+  "midSessionTransitions": [
+    "House Brown: Former Rep. Bo Brown (HD 70) — departed mid-2026; seat vacant on current roster",
+    "House Lancaster: Former Rep. Jon Lancaster (HD 22) — resigned in 2025; succeeded via special election",
+    "House Paden: Former Rep. Orlando Paden (HD 26) — elected Mayor of Clarksdale in 2025; succeeded via special election",
+    "House Wallace: Former Rep. Price Wallace (HD 77) — departed mid-2026; seat vacant on current roster",
+    "Senate Barnett: Former Sen. Juan Barnett (SD 34) — departed mid-2026; seat vacant on current roster",
+    "Senate Horhn: Former Sen. John Horhn (SD 26) — elected Mayor of Jackson in 2025; succeeded by Sen. Kamesha Mumford",
+    "Senate Jordan: Former Sen. David Jordan (SD 24) — retired in 2025; succeeded by Sen. Justin Pope",
+    "Senate Parker: Former Sen. David Parker (SD 2) — resigned in 2025; succeeded by Sen. Theresa Gillespie Isom",
+    "Senate Polk: Former Sen. John Polk (SD 44) — departed in 2025; succeeded via special election",
+    "Senate Robinson: Former Sen. Robin Robinson (SD 42) — departed in 2025; succeeded by Sen. Don Hartness",
+    "House Bailey disambiguation: 2025 roll calls list sole Rep. Bailey as 'Bailey' (Willie Bailey, HD 49); after Perry Bailey (HD 23) won the late-2025 special election, 2026 roll calls distinguish 'Bailey (23rd)' and 'Bailey (49th)'.",
+    "Speaker Jason White (HD 48, white_ms) votes on House roll calls as 'Mr. Speaker'."
+  ],
+  "sample": [
+    {
+      "bill": "HB 1",
+      "chamber": "House",
+      "rc": "2025-H-0730003",
+      "date": "2025-03-20",
+      "tally": [
+        91,
+        27,
+        2
+      ],
+      "billPageTally": [
+        91,
+        27
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0730003.pdf"
+    },
+    {
+      "bill": "HB 1",
+      "chamber": "Senate",
+      "rc": "2025-S-0710030",
+      "date": "2025-03-18",
+      "tally": [
+        32,
+        16,
+        3
+      ],
+      "billPageTally": [
+        32,
+        16
+      ],
+      "matchedVoters": 45,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0710030.pdf"
+    },
+    {
+      "bill": "HB 565",
+      "chamber": "House",
+      "rc": "2025-H-0640003",
+      "date": "2025-03-11",
+      "tally": [
+        118,
+        0,
+        2
+      ],
+      "billPageTally": [
+        118,
+        0
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0640003.pdf"
+    },
+    {
+      "bill": "HB 565",
+      "chamber": "Senate",
+      "rc": "2025-S-0590046",
+      "date": "2025-03-06",
+      "tally": [
+        45,
+        5,
+        1
+      ],
+      "billPageTally": [
+        45,
+        5
+      ],
+      "matchedVoters": 45,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0590046.pdf"
+    },
+    {
+      "bill": "HB 811",
+      "chamber": "House",
+      "rc": "2025-H-0850006",
+      "date": "2025-04-01",
+      "tally": [
+        91,
+        23,
+        6
+      ],
+      "billPageTally": [
+        91,
+        23
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0850006.pdf"
+    },
+    {
+      "bill": "HB 811",
+      "chamber": "Senate",
+      "rc": "2025-S-0850048",
+      "date": "2025-04-01",
+      "tally": [
+        39,
+        10,
+        2
+      ],
+      "billPageTally": [
+        39,
+        10
+      ],
+      "matchedVoters": 45,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0850048.pdf"
+    },
+    {
+      "bill": "HB 1063",
+      "chamber": "House",
+      "rc": "2025-H-0670002",
+      "date": "2025-03-14",
+      "tally": [
+        118,
+        0,
+        2
+      ],
+      "billPageTally": [
+        118,
+        0
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0670002.pdf"
+    },
+    {
+      "bill": "HB 1063",
+      "chamber": "Senate",
+      "rc": "2025-S-0640047",
+      "date": "2025-03-11",
+      "tally": [
+        34,
+        16,
+        1
+      ],
+      "billPageTally": [
+        34,
+        16
+      ],
+      "matchedVoters": 45,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0640047.pdf"
+    },
+    {
+      "bill": "HB 1193",
+      "chamber": "House",
+      "rc": "2025-H-0850035",
+      "date": "2025-04-01",
+      "tally": [
+        73,
+        40,
+        7
+      ],
+      "billPageTally": [
+        73,
+        40
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0850035.pdf"
+    },
+    {
+      "bill": "HB 1193",
+      "chamber": "Senate",
+      "rc": "2025-S-0860027",
+      "date": "2025-04-02",
+      "tally": [
+        32,
+        13,
+        2
+      ],
+      "billPageTally": [
+        32,
+        13
+      ],
+      "matchedVoters": 41,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0860027.pdf"
+    },
+    {
+      "bill": "HB 1197",
+      "chamber": "House",
+      "rc": "2025-H-0300002",
+      "date": "2025-02-05",
+      "tally": [
+        81,
+        30,
+        9
+      ],
+      "billPageTally": [
+        81,
+        30
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0300002.pdf"
+    },
+    {
+      "bill": "HB 1197",
+      "chamber": "Senate",
+      "rc": "2025-S-0650057",
+      "date": "2025-03-12",
+      "tally": [
+        39,
+        12,
+        0
+      ],
+      "billPageTally": [
+        39,
+        12
+      ],
+      "matchedVoters": 45,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0650057.pdf"
+    },
+    {
+      "bill": "HB 1203",
+      "chamber": "House",
+      "rc": "2025-H-0850036",
+      "date": "2025-04-01",
+      "tally": [
+        73,
+        35,
+        12
+      ],
+      "billPageTally": [
+        73,
+        35
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0850036.pdf"
+    },
+    {
+      "bill": "HB 1203",
+      "chamber": "Senate",
+      "rc": "2025-S-0850028",
+      "date": "2025-04-01",
+      "tally": [
+        36,
+        12,
+        1
+      ],
+      "billPageTally": [
+        36,
+        12
+      ],
+      "matchedVoters": 44,
+      "departedVoters": 5,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0850028.pdf"
+    },
+    {
+      "bill": "HB 1459",
+      "chamber": "House",
+      "rc": "2025-H-0740004",
+      "date": "2025-03-21",
+      "tally": [
+        97,
+        20,
+        3
+      ],
+      "billPageTally": [
+        97,
+        20
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0740004.pdf"
+    },
+    {
+      "bill": "HB 1459",
+      "chamber": "Senate",
+      "rc": "2025-S-0630022",
+      "date": "2025-03-10",
+      "tally": [
+        38,
+        12,
+        1
+      ],
+      "billPageTally": [
+        38,
+        12
+      ],
+      "matchedVoters": 45,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0630022.pdf"
+    },
+    {
+      "bill": "HB 1544",
+      "chamber": "House",
+      "rc": "2025-H-0850010",
+      "date": "2025-04-01",
+      "tally": [
+        78,
+        36,
+        6
+      ],
+      "billPageTally": [
+        78,
+        36
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0850010.pdf"
+    },
+    {
+      "bill": "HB 1544",
+      "chamber": "Senate",
+      "rc": "2025-S-0860026",
+      "date": "2025-04-02",
+      "tally": [
+        33,
+        8,
+        4
+      ],
+      "billPageTally": [
+        33,
+        8
+      ],
+      "matchedVoters": 41,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0860026.pdf"
+    },
+    {
+      "bill": "SB 2145",
+      "chamber": "House",
+      "rc": "2025-H-0430003",
+      "date": "2025-02-18",
+      "tally": [
+        80,
+        29,
+        11
+      ],
+      "billPageTally": [
+        80,
+        29
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0430003.pdf"
+    },
+    {
+      "bill": "SB 2145",
+      "chamber": "Senate",
+      "rc": "2025-S-0390002",
+      "date": "2025-02-14",
+      "tally": [
+        24,
+        14,
+        11
+      ],
+      "billPageTally": [
+        24,
+        14
+      ],
+      "matchedVoters": 43,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0390002.pdf"
+    },
+    {
+      "bill": "SB 2280",
+      "chamber": "House",
+      "rc": "2025-H-0590024",
+      "date": "2025-03-06",
+      "tally": [
+        100,
+        13,
+        7
+      ],
+      "billPageTally": [
+        100,
+        13
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0590024.pdf"
+    },
+    {
+      "bill": "SB 2280",
+      "chamber": "Senate",
+      "rc": "2025-S-0630023",
+      "date": "2025-03-10",
+      "tally": [
+        29,
+        18,
+        4
+      ],
+      "billPageTally": [
+        29,
+        18
+      ],
+      "matchedVoters": 45,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0630023.pdf"
+    },
+    {
+      "bill": "SB 2328",
+      "chamber": "House",
+      "rc": "2025-H-0850037",
+      "date": "2025-04-01",
+      "tally": [
+        88,
+        24,
+        8
+      ],
+      "billPageTally": [
+        88,
+        24
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0850037.pdf"
+    },
+    {
+      "bill": "SB 2328",
+      "chamber": "Senate",
+      "rc": "2025-S-0850045",
+      "date": "2025-04-01",
+      "tally": [
+        38,
+        11,
+        2
+      ],
+      "billPageTally": [
+        38,
+        11
+      ],
+      "matchedVoters": 45,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0850045.pdf"
+    },
+    {
+      "bill": "SB 2748",
+      "chamber": "House",
+      "rc": "2025-H-0650012",
+      "date": "2025-03-12",
+      "tally": [
+        108,
+        7,
+        5
+      ],
+      "billPageTally": [
+        108,
+        7
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0650012.pdf"
+    },
+    {
+      "bill": "SB 2748",
+      "chamber": "Senate",
+      "rc": "2025-S-0360064",
+      "date": "2025-02-11",
+      "tally": [
+        40,
+        11,
+        0
+      ],
+      "billPageTally": [
+        40,
+        11
+      ],
+      "matchedVoters": 45,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0360064.pdf"
+    },
+    {
+      "bill": "SB 2768",
+      "chamber": "House",
+      "rc": "2025-H-0850011",
+      "date": "2025-04-01",
+      "tally": [
+        76,
+        37,
+        7
+      ],
+      "billPageTally": [
+        76,
+        37
+      ],
+      "matchedVoters": 116,
+      "departedVoters": 4,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/house/0850011.pdf"
+    },
+    {
+      "bill": "SB 2768",
+      "chamber": "Senate",
+      "rc": "2025-S-0860005",
+      "date": "2025-04-02",
+      "tally": [
+        38,
+        9,
+        4
+      ],
+      "billPageTally": [
+        38,
+        9
+      ],
+      "matchedVoters": 45,
+      "departedVoters": 6,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/votes/senate/0860005.pdf"
+    },
+    {
+      "bill": "HB 538",
+      "chamber": "House",
+      "rc": "2026-H-0850024",
+      "date": "2026-03-31",
+      "tally": [
+        76,
+        39,
+        7
+      ],
+      "billPageTally": [
+        76,
+        39
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0850024.pdf"
+    },
+    {
+      "bill": "HB 538",
+      "chamber": "Senate",
+      "rc": "2026-S-0850027",
+      "date": "2026-03-31",
+      "tally": [
+        36,
+        16,
+        0
+      ],
+      "billPageTally": [
+        36,
+        16
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0850027.pdf"
+    },
+    {
+      "bill": "HB 547",
+      "chamber": "House",
+      "rc": "2026-H-0360037",
+      "date": "2026-02-10",
+      "tally": [
+        71,
+        44,
+        7
+      ],
+      "billPageTally": [
+        71,
+        44
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0360037.pdf"
+    },
+    {
+      "bill": "HB 547",
+      "chamber": "Senate",
+      "rc": "2026-S-0590029",
+      "date": "2026-03-05",
+      "tally": [
+        34,
+        18,
+        0
+      ],
+      "billPageTally": [
+        34,
+        18
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0590029.pdf"
+    },
+    {
+      "bill": "HB 814",
+      "chamber": "House",
+      "rc": "2026-H-0380042",
+      "date": "2026-02-12",
+      "tally": [
+        101,
+        12,
+        9
+      ],
+      "billPageTally": [
+        101,
+        12
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0380042.pdf"
+    },
+    {
+      "bill": "HB 814",
+      "chamber": "Senate",
+      "rc": "2026-S-0440003",
+      "date": "2026-02-18",
+      "tally": [
+        37,
+        12,
+        3
+      ],
+      "billPageTally": [
+        37,
+        12
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0440003.pdf"
+    },
+    {
+      "bill": "HB 908",
+      "chamber": "House",
+      "rc": "2026-H-0300015",
+      "date": "2026-02-04",
+      "tally": [
+        89,
+        28,
+        5
+      ],
+      "billPageTally": [
+        89,
+        28
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0300015.pdf"
+    },
+    {
+      "bill": "HB 908",
+      "chamber": "Senate",
+      "rc": "2026-S-0640026",
+      "date": "2026-03-10",
+      "tally": [
+        31,
+        13,
+        0
+      ],
+      "billPageTally": [
+        31,
+        13
+      ],
+      "matchedVoters": 44,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0640026.pdf"
+    },
+    {
+      "bill": "HB 1073",
+      "chamber": "House",
+      "rc": "2026-H-0370013",
+      "date": "2026-02-11",
+      "tally": [
+        100,
+        16,
+        6
+      ],
+      "billPageTally": [
+        100,
+        16
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0370013.pdf"
+    },
+    {
+      "bill": "HB 1073",
+      "chamber": "Senate",
+      "rc": "2026-S-0630009",
+      "date": "2026-03-09",
+      "tally": [
+        48,
+        2,
+        2
+      ],
+      "billPageTally": [
+        48,
+        2
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0630009.pdf"
+    },
+    {
+      "bill": "HB 1224",
+      "chamber": "House",
+      "rc": "2026-H-0860002",
+      "date": "2026-04-01",
+      "tally": [
+        95,
+        17,
+        10
+      ],
+      "billPageTally": [
+        95,
+        17
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0860002.pdf"
+    },
+    {
+      "bill": "HB 1224",
+      "chamber": "Senate",
+      "rc": "2026-S-0860015",
+      "date": "2026-04-01",
+      "tally": [
+        52,
+        0,
+        0
+      ],
+      "billPageTally": [
+        52,
+        0
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0860015.pdf"
+    },
+    {
+      "bill": "HB 1613",
+      "chamber": "House",
+      "rc": "2026-H-0850029",
+      "date": "2026-03-31",
+      "tally": [
+        76,
+        38,
+        8
+      ],
+      "billPageTally": [
+        76,
+        38
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0850029.pdf"
+    },
+    {
+      "bill": "HB 1613",
+      "chamber": "Senate",
+      "rc": "2026-S-0850045",
+      "date": "2026-03-31",
+      "tally": [
+        37,
+        15,
+        0
+      ],
+      "billPageTally": [
+        37,
+        15
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0850045.pdf"
+    },
+    {
+      "bill": "HB 1662",
+      "chamber": "House",
+      "rc": "2026-H-0850014",
+      "date": "2026-03-31",
+      "tally": [
+        90,
+        10,
+        22
+      ],
+      "billPageTally": [
+        90,
+        10
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0850014.pdf"
+    },
+    {
+      "bill": "HB 1662",
+      "chamber": "Senate",
+      "rc": "2026-S-0860033",
+      "date": "2026-04-01",
+      "tally": [
+        39,
+        10,
+        3
+      ],
+      "billPageTally": [
+        39,
+        10
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0860033.pdf"
+    },
+    {
+      "bill": "HB 1677",
+      "chamber": "House",
+      "rc": "2026-H-0840016",
+      "date": "2026-03-30",
+      "tally": [
+        79,
+        41,
+        2
+      ],
+      "billPageTally": [
+        79,
+        41
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0840016.pdf"
+    },
+    {
+      "bill": "HB 1677",
+      "chamber": "Senate",
+      "rc": "2026-S-0840027",
+      "date": "2026-03-30",
+      "tally": [
+        34,
+        15,
+        1
+      ],
+      "billPageTally": [
+        34,
+        15
+      ],
+      "matchedVoters": 49,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0840027.pdf"
+    },
+    {
+      "bill": "HB 1793",
+      "chamber": "House",
+      "rc": "2026-H-0830060",
+      "date": "2026-03-29",
+      "tally": [
+        106,
+        6,
+        10
+      ],
+      "billPageTally": [
+        106,
+        6
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0830060.pdf"
+    },
+    {
+      "bill": "HB 1793",
+      "chamber": "Senate",
+      "rc": "2026-S-0830093",
+      "date": "2026-03-29",
+      "tally": [
+        33,
+        16,
+        1
+      ],
+      "billPageTally": [
+        33,
+        16
+      ],
+      "matchedVoters": 49,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0830093.pdf"
+    },
+    {
+      "bill": "HB 1944",
+      "chamber": "House",
+      "rc": "2026-H-0830061",
+      "date": "2026-03-29",
+      "tally": [
+        97,
+        11,
+        14
+      ],
+      "billPageTally": [
+        97,
+        11
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0830061.pdf"
+    },
+    {
+      "bill": "HB 1944",
+      "chamber": "Senate",
+      "rc": "2026-S-0830087",
+      "date": "2026-03-29",
+      "tally": [
+        31,
+        19,
+        2
+      ],
+      "billPageTally": [
+        31,
+        19
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0830087.pdf"
+    },
+    {
+      "bill": "SB 2114",
+      "chamber": "House",
+      "rc": "2026-H-0850021",
+      "date": "2026-03-31",
+      "tally": [
+        76,
+        39,
+        7
+      ],
+      "billPageTally": [
+        76,
+        39
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0850021.pdf"
+    },
+    {
+      "bill": "SB 2114",
+      "chamber": "Senate",
+      "rc": "2026-S-0850036",
+      "date": "2026-03-31",
+      "tally": [
+        34,
+        16,
+        0
+      ],
+      "billPageTally": [
+        34,
+        16
+      ],
+      "matchedVoters": 50,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0850036.pdf"
+    },
+    {
+      "bill": "SB 2202",
+      "chamber": "House",
+      "rc": "2026-H-0580027",
+      "date": "2026-03-04",
+      "tally": [
+        78,
+        39,
+        5
+      ],
+      "billPageTally": [
+        78,
+        39
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0580027.pdf"
+    },
+    {
+      "bill": "SB 2202",
+      "chamber": "Senate",
+      "rc": "2026-S-0310019",
+      "date": "2026-02-05",
+      "tally": [
+        27,
+        25,
+        0
+      ],
+      "billPageTally": [
+        27,
+        25
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0310019.pdf"
+    },
+    {
+      "bill": "SB 2310",
+      "chamber": "House",
+      "rc": "2026-H-0580051",
+      "date": "2026-03-04",
+      "tally": [
+        94,
+        17,
+        11
+      ],
+      "billPageTally": [
+        94,
+        17
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0580051.pdf"
+    },
+    {
+      "bill": "SB 2310",
+      "chamber": "Senate",
+      "rc": "2026-S-0360030",
+      "date": "2026-02-10",
+      "tally": [
+        41,
+        10,
+        1
+      ],
+      "billPageTally": [
+        41,
+        10
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0360030.pdf"
+    },
+    {
+      "bill": "SB 2322",
+      "chamber": "House",
+      "rc": "2026-H-0850022",
+      "date": "2026-03-31",
+      "tally": [
+        76,
+        38,
+        8
+      ],
+      "billPageTally": [
+        76,
+        38
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0850022.pdf"
+    },
+    {
+      "bill": "SB 2322",
+      "chamber": "Senate",
+      "rc": "2026-S-0850044",
+      "date": "2026-03-31",
+      "tally": [
+        29,
+        16,
+        3
+      ],
+      "billPageTally": [
+        29,
+        16
+      ],
+      "matchedVoters": 48,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0850044.pdf"
+    },
+    {
+      "bill": "SB 2588",
+      "chamber": "House",
+      "rc": "2026-H-0580038",
+      "date": "2026-03-04",
+      "tally": [
+        80,
+        41,
+        1
+      ],
+      "billPageTally": [
+        80,
+        41
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0580038.pdf"
+    },
+    {
+      "bill": "SB 2588",
+      "chamber": "Senate",
+      "rc": "2026-S-0770004",
+      "date": "2026-03-23",
+      "tally": [
+        31,
+        16,
+        1
+      ],
+      "billPageTally": [
+        31,
+        16
+      ],
+      "matchedVoters": 48,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0770004.pdf"
+    },
+    {
+      "bill": "SB 2710",
+      "chamber": "House",
+      "rc": "2026-H-0850017",
+      "date": "2026-03-31",
+      "tally": [
+        79,
+        39,
+        4
+      ],
+      "billPageTally": [
+        79,
+        39
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0850017.pdf"
+    },
+    {
+      "bill": "SB 2710",
+      "chamber": "Senate",
+      "rc": "2026-S-0850048",
+      "date": "2026-03-31",
+      "tally": [
+        35,
+        17,
+        0
+      ],
+      "billPageTally": [
+        35,
+        17
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0850048.pdf"
+    },
+    {
+      "bill": "SB 2821",
+      "chamber": "House",
+      "rc": "2026-H-0850027",
+      "date": "2026-03-31",
+      "tally": [
+        104,
+        1,
+        17
+      ],
+      "billPageTally": [
+        104,
+        1
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0850027.pdf"
+    },
+    {
+      "bill": "SB 2821",
+      "chamber": "Senate",
+      "rc": "2026-S-0850039",
+      "date": "2026-03-31",
+      "tally": [
+        33,
+        14,
+        3
+      ],
+      "billPageTally": [
+        33,
+        14
+      ],
+      "matchedVoters": 49,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0850039.pdf"
+    },
+    {
+      "bill": "SB 3124",
+      "chamber": "House",
+      "rc": "2026-H-0840020",
+      "date": "2026-03-30",
+      "tally": [
+        89,
+        26,
+        7
+      ],
+      "billPageTally": [
+        89,
+        26
+      ],
+      "matchedVoters": 120,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/house/0840020.pdf"
+    },
+    {
+      "bill": "SB 3124",
+      "chamber": "Senate",
+      "rc": "2026-S-0840005",
+      "date": "2026-03-30",
+      "tally": [
+        37,
+        15,
+        0
+      ],
+      "billPageTally": [
+        37,
+        15
+      ],
+      "matchedVoters": 51,
+      "departedVoters": 1,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/votes/senate/0840005.pdf"
+    }
+  ]
+}
