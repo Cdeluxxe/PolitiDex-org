@@ -434,3 +434,89 @@ html.pdx-co-reduced-motion .pdx-co-truth-bloom,
 #pdx-compass-overlay.pdx-co-reduced-motion .pdx-co-orb,
 #pdx-compass-overlay.pdx-co-reduced-motion[data-docked="true"] .pdx-co-orb-wrap { transition: none !important; }
 #pdx-compass-overlay.pdx-co-reduced-motion .pdx-co-orb { transform: none !important; }
+
+/* ── Minted coin-edge bezel: reeded / milled gold notches ─────────────────── */
+.pdx-co-orb {
+  border: 1px solid #8a6a1e;
+  background: radial-gradient(circle at 35% 30%, #1b3158 0%, #0f1d36 55%, #070e1c 100%);
+}
+.pdx-co-orb::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #FFF1B8 0deg 1.6deg, #D4AF37 1.6deg 3.2deg, #8a6a1e 3.2deg 5deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+}
+.pdx-co-orb::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 241, 184, 0.55);
+  box-shadow: inset 0 2px 4px rgba(255, 241, 184, 0.22), inset 0 -3px 6px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+/* Handoff button into the Welcome screen */
+.pdx-co-handoff {
+  width: 100%;
+  margin-top: 0.55rem;
+  border-color: rgba(245, 197, 66, 0.7);
+  color: #F5C542;
+}
+.pdx-co-handoff[hidden] { display: none !important; }
+
+/* Auto-growing input: 2 lines by default, up to ~5 */
+.pdx-co-input {
+  min-height: 3.9rem;
+  max-height: 9rem;
+  overflow-y: hidden;
+  line-height: 1.35;
+}
+.pdx-co-form { align-items: flex-end; }
+
+/* Hide the orb while the chat drawer is open so it never covers Settings */
+#pdx-compass-overlay.pdx-co-drawer-open .pdx-co-orb-wrap {
+  display: none;
+}
+
+/* Mobile keyboard: anchor the open drawer to the bottom of the visible viewport */
+@media (max-width: 900px) {
+  #pdx-compass-overlay.pdx-co-vv {
+    bottom: var(--pdx-co-vv-bottom, 0.75rem);
+    left: 0.5rem;
+    right: 0.5rem;
+    align-items: stretch;
+  }
+  #pdx-compass-overlay.pdx-co-vv .pdx-co-card {
+    width: 100%;
+    max-height: var(--pdx-co-vv-max, 80vh);
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+  }
+  #pdx-compass-overlay.pdx-co-vv .pdx-co-card[hidden] { display: none !important; }
+  #pdx-compass-overlay.pdx-co-vv .pdx-co-log {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+  #pdx-compass-overlay.pdx-co-vv .pdx-co-form,
+  #pdx-compass-overlay.pdx-co-vv .pdx-co-livebar,
+  #pdx-compass-overlay.pdx-co-vv .pdx-co-card-head { flex: none; }
+}
+
+/* Compact resting orb on mobile so it stays clear of right-aligned card badges */
+@media (max-width: 640px) {
+  #pdx-compass-overlay {
+    right: max(0.3rem, env(safe-area-inset-right, 0px));
+    bottom: calc(max(0.45rem, env(safe-area-inset-bottom, 0px)) + var(--pdx-co-lift, 0px));
+  }
+  #pdx-compass-overlay[data-mode="idle"] .pdx-co-orb { width: 2.7rem; height: 2.7rem; }
+  #pdx-compass-overlay[data-mode="idle"] .pdx-co-rose { width: 2.15rem; height: 2.15rem; }
+  #pdx-compass-overlay[data-mode="idle"] .pdx-co-label { font-size: 0.6rem; }
+}

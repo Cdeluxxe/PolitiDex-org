@@ -29,6 +29,27 @@
   var doc = root.document;
   if (!doc) return;
 
+  // Brand-new visitor on a page that shows the "Welcome to PolitiDex" popup:
+  // hold that popup from the very first moment so the Compass Truth intro can
+  // play first and then hand off to it. Released when the handoff happens.
+  try {
+    var earlyPath = String((root.location && root.location.pathname) || '/').toLowerCase();
+    var earlyFile = earlyPath.replace(/\/+$/, '').split('/').pop() || '';
+    var earlyPublic = !(earlyFile === 'compass' || earlyFile === 'compass.html' || /^admin/.test(earlyFile) || earlyFile === 'crawler.html');
+    if (earlyPublic && doc.querySelector('script[src="/first-visit-coach.js"]')) {
+      var seenRaw = root.localStorage.getItem('pdx_compass_intro_seen_v1');
+      var setRaw = root.localStorage.getItem('pdx_compass_overlay_settings_v1');
+      var setObj = setRaw ? JSON.parse(setRaw) : {};
+      var coachRaw = root.localStorage.getItem('pdx_coach_seen');
+      var coachObj = coachRaw ? JSON.parse(coachRaw) : null;
+      var coachDone = !!(coachObj && typeof coachObj === 'object' && coachObj.v === 3 && (coachObj.never || (parseInt(coachObj.shows, 10) || 0) >= 5));
+      var visitShown = !!root.sessionStorage.getItem('pdx_coach_visit');
+      if (seenRaw !== '1' && setObj.floating !== false && setObj.welcome !== false && setObj.defaultMode !== 'quiet' && !coachDone && !visitShown) {
+        doc.documentElement.setAttribute('data-pdx-compass-hold-welcome', 'true');
+      }
+    }
+  } catch (e) {}
+
   var ROOT_ID = 'pdx-compass-overlay';
   var CSS_ID = 'pdx-compass-overlay-css';
   var SETTINGS_KEY = 'pdx_compass_overlay_settings_v1';
@@ -194,7 +215,15 @@
      North is therefore ~1.44× longer than every other cardinal point. */
   var ROSE_SVG =
     '<svg class="pdx-co-rose" viewBox="0 0 100 100" aria-hidden="true" focusable="false" data-north-dominant="true">' +
-      '<circle cx="50" cy="54" r="45" fill="none" stroke="#D4AF37" stroke-width="1.2" opacity="0.55"/>' +
+      '<defs>' +
+        '<radialGradient id="pdx-co-depth" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#1b3158"/><stop offset="60%" stop-color="#0f1d36"/><stop offset="100%" stop-color="#070e1c"/></radialGradient>' +
+        '<linearGradient id="pdx-co-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF1B8"/><stop offset="45%" stop-color="#F5C542"/><stop offset="100%" stop-color="#B8891F"/></linearGradient>' +
+      '</defs>' +
+      '<circle class="pdx-co-dial" cx="50" cy="54" r="47" fill="url(#pdx-co-depth)"/>' +
+      '<circle cx="50" cy="54" r="46" fill="none" stroke="#8a6a1e" stroke-width="0.8" opacity="0.8"/>' +
+      '<circle cx="50" cy="54" r="45" fill="none" stroke="url(#pdx-co-sheen)" stroke-width="1.2" opacity="0.85"/>' +
+      '<circle cx="50" cy="54" r="40" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="1.5 3" opacity="0.45"/>' +
+      '<g class="pdx-co-ticks" stroke="#F5C542" opacity="0.75" data-degree-ticks="72"><line x1="50.00" y1="13.50" x2="50.00" y2="9.00" stroke-width="1.1"/><line x1="53.70" y1="11.66" x2="53.92" y2="9.17" stroke-width="0.6"/><line x1="57.38" y1="12.15" x2="57.81" y2="9.68" stroke-width="0.6"/><line x1="61.00" y1="12.95" x2="61.65" y2="10.53" stroke-width="0.6"/><line x1="64.54" y1="14.06" x2="65.39" y2="11.71" stroke-width="0.6"/><line x1="67.96" y1="15.48" x2="69.02" y2="13.22" stroke-width="0.6"/><line x1="70.25" y1="18.93" x2="72.50" y2="15.03" stroke-width="1.1"/><line x1="74.38" y1="19.19" x2="75.81" y2="17.14" stroke-width="0.6"/><line x1="77.32" y1="21.44" x2="78.93" y2="19.53" stroke-width="0.6"/><line x1="80.05" y1="23.95" x2="81.82" y2="22.18" stroke-width="0.6"/><line x1="82.56" y1="26.68" x2="84.47" y2="25.07" stroke-width="0.6"/><line x1="84.81" y1="29.62" x2="86.86" y2="28.19" stroke-width="0.6"/><line x1="85.07" y1="33.75" x2="88.97" y2="31.50" stroke-width="1.1"/><line x1="88.52" y1="36.04" x2="90.78" y2="34.98" stroke-width="0.6"/><line x1="89.94" y1="39.46" x2="92.29" y2="38.61" stroke-width="0.6"/><line x1="91.05" y1="43.00" x2="93.47" y2="42.35" stroke-width="0.6"/><line x1="91.85" y1="46.62" x2="94.32" y2="46.19" stroke-width="0.6"/><line x1="92.34" y1="50.30" x2="94.83" y2="50.08" stroke-width="0.6"/><line x1="90.50" y1="54.00" x2="95.00" y2="54.00" stroke-width="1.1"/><line x1="92.34" y1="57.70" x2="94.83" y2="57.92" stroke-width="0.6"/><line x1="91.85" y1="61.38" x2="94.32" y2="61.81" stroke-width="0.6"/><line x1="91.05" y1="65.00" x2="93.47" y2="65.65" stroke-width="0.6"/><line x1="89.94" y1="68.54" x2="92.29" y2="69.39" stroke-width="0.6"/><line x1="88.52" y1="71.96" x2="90.78" y2="73.02" stroke-width="0.6"/><line x1="85.07" y1="74.25" x2="88.97" y2="76.50" stroke-width="1.1"/><line x1="84.81" y1="78.38" x2="86.86" y2="79.81" stroke-width="0.6"/><line x1="82.56" y1="81.32" x2="84.47" y2="82.93" stroke-width="0.6"/><line x1="80.05" y1="84.05" x2="81.82" y2="85.82" stroke-width="0.6"/><line x1="77.32" y1="86.56" x2="78.93" y2="88.47" stroke-width="0.6"/><line x1="74.38" y1="88.81" x2="75.81" y2="90.86" stroke-width="0.6"/><line x1="70.25" y1="89.07" x2="72.50" y2="92.97" stroke-width="1.1"/><line x1="67.96" y1="92.52" x2="69.02" y2="94.78" stroke-width="0.6"/><line x1="64.54" y1="93.94" x2="65.39" y2="96.29" stroke-width="0.6"/><line x1="61.00" y1="95.05" x2="61.65" y2="97.47" stroke-width="0.6"/><line x1="57.38" y1="95.85" x2="57.81" y2="98.32" stroke-width="0.6"/><line x1="53.70" y1="96.34" x2="53.92" y2="98.83" stroke-width="0.6"/><line x1="50.00" y1="94.50" x2="50.00" y2="99.00" stroke-width="1.1"/><line x1="46.30" y1="96.34" x2="46.08" y2="98.83" stroke-width="0.6"/><line x1="42.62" y1="95.85" x2="42.19" y2="98.32" stroke-width="0.6"/><line x1="39.00" y1="95.05" x2="38.35" y2="97.47" stroke-width="0.6"/><line x1="35.46" y1="93.94" x2="34.61" y2="96.29" stroke-width="0.6"/><line x1="32.04" y1="92.52" x2="30.98" y2="94.78" stroke-width="0.6"/><line x1="29.75" y1="89.07" x2="27.50" y2="92.97" stroke-width="1.1"/><line x1="25.62" y1="88.81" x2="24.19" y2="90.86" stroke-width="0.6"/><line x1="22.68" y1="86.56" x2="21.07" y2="88.47" stroke-width="0.6"/><line x1="19.95" y1="84.05" x2="18.18" y2="85.82" stroke-width="0.6"/><line x1="17.44" y1="81.32" x2="15.53" y2="82.93" stroke-width="0.6"/><line x1="15.19" y1="78.38" x2="13.14" y2="79.81" stroke-width="0.6"/><line x1="14.93" y1="74.25" x2="11.03" y2="76.50" stroke-width="1.1"/><line x1="11.48" y1="71.96" x2="9.22" y2="73.02" stroke-width="0.6"/><line x1="10.06" y1="68.54" x2="7.71" y2="69.39" stroke-width="0.6"/><line x1="8.95" y1="65.00" x2="6.53" y2="65.65" stroke-width="0.6"/><line x1="8.15" y1="61.38" x2="5.68" y2="61.81" stroke-width="0.6"/><line x1="7.66" y1="57.70" x2="5.17" y2="57.92" stroke-width="0.6"/><line x1="9.50" y1="54.00" x2="5.00" y2="54.00" stroke-width="1.1"/><line x1="7.66" y1="50.30" x2="5.17" y2="50.08" stroke-width="0.6"/><line x1="8.15" y1="46.62" x2="5.68" y2="46.19" stroke-width="0.6"/><line x1="8.95" y1="43.00" x2="6.53" y2="42.35" stroke-width="0.6"/><line x1="10.06" y1="39.46" x2="7.71" y2="38.61" stroke-width="0.6"/><line x1="11.48" y1="36.04" x2="9.22" y2="34.98" stroke-width="0.6"/><line x1="14.93" y1="33.75" x2="11.03" y2="31.50" stroke-width="1.1"/><line x1="15.19" y1="29.62" x2="13.14" y2="28.19" stroke-width="0.6"/><line x1="17.44" y1="26.68" x2="15.53" y2="25.07" stroke-width="0.6"/><line x1="19.95" y1="23.95" x2="18.18" y2="22.18" stroke-width="0.6"/><line x1="22.68" y1="21.44" x2="21.07" y2="19.53" stroke-width="0.6"/><line x1="25.62" y1="19.19" x2="24.19" y2="17.14" stroke-width="0.6"/><line x1="29.75" y1="18.93" x2="27.50" y2="15.03" stroke-width="1.1"/><line x1="32.04" y1="15.48" x2="30.98" y2="13.22" stroke-width="0.6"/><line x1="35.46" y1="14.06" x2="34.61" y2="11.71" stroke-width="0.6"/><line x1="39.00" y1="12.95" x2="38.35" y2="10.53" stroke-width="0.6"/><line x1="42.62" y1="12.15" x2="42.19" y2="9.68" stroke-width="0.6"/><line x1="46.30" y1="11.66" x2="46.08" y2="9.17" stroke-width="0.6"/></g>' +
       '<circle cx="50" cy="54" r="40" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="1.5 3" opacity="0.45"/>' +
       '<g class="pdx-co-rose-minor" fill="#D4AF37" opacity="0.55">' +
         '<polygon points="50,54 57,47 69,35 54,50"/>' +
@@ -400,6 +429,8 @@
   var recStream = null;
   var recChunks = [];
   var lastInputWasVoice = false;
+  var handoffPending = false;
+  var handoffTimer = null;
 
   function setState(next) {
     state = next || 'idle';
@@ -437,6 +468,7 @@
           '<button type="button" class="pdx-co-btn" data-co="type"><span aria-hidden="true">&#9000;&#65039;</span> Type</button>' +
           '<button type="button" class="pdx-co-btn pdx-co-btn-quiet" data-co="browse">Just browsing</button>' +
         '</div>' +
+        '<button type="button" class="pdx-co-btn pdx-co-handoff" data-co="handoff" hidden>Pick your direction in the Welcome &rarr;</button>' +
       '</section>' +
       '<section class="pdx-co-card pdx-co-chat" role="dialog" aria-modal="false" aria-label="Talk with Compass" hidden>' +
         '<div class="pdx-co-card-head"><span class="pdx-co-badge">Compass</span>' +
@@ -445,7 +477,7 @@
         '<div class="pdx-co-chips" hidden aria-label="Topics you also touched on"></div>' +
         '<form class="pdx-co-form">' +
           '<label class="sr-only" for="pdx-co-input" style="position:absolute;left:-9999px">Your question for Compass</label>' +
-          '<textarea id="pdx-co-input" class="pdx-co-input" rows="1" placeholder="A bill, an issue, someone in office…"></textarea>' +
+          '<textarea id="pdx-co-input" class="pdx-co-input" rows="2" placeholder="A bill, an issue, someone in office…"></textarea>' +
           '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send</button>' +
           '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="mic" aria-pressed="false"><span aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Talk</span></button>' +
         '</form>' +
@@ -482,6 +514,7 @@
       budget: el.querySelector('.pdx-co-budget'),
       orbWrap: el.querySelector('.pdx-co-orb-wrap'),
       orb: el.querySelector('.pdx-co-orb'),
+      handoff: el.querySelector('[data-co="handoff"]'),
       rose: el.querySelector('.pdx-co-rose')
     };
     ui.hello.textContent = HELLO;
@@ -489,6 +522,7 @@
     ui.question.textContent = QUESTION;
 
     wireOverlayEvents();
+    wireViewport();
     avoidCollisions();
     return el;
   }
@@ -555,12 +589,14 @@
     ui.hello.hidden = !!opts.withIntro;
     ui.root.setAttribute('data-mode', 'welcome');
     ui.orb.setAttribute('aria-expanded', 'true');
+    syncDrawerToViewport();
     markWelcomed(true);
   }
 
   function showChat(opts) {
     if (!ui) return;
     opts = opts || {};
+    if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
     cancelIntro(true);
     markWelcomed(true);
     ui.welcome.hidden = true;
@@ -574,10 +610,13 @@
     ensureController();
     if (opts.focus) { try { ui.input.focus({ preventScroll: true }); } catch (e) { try { ui.input.focus(); } catch (e2) {} } }
     if (opts.mic) toggleMic();
+    autoGrowInput();
+    syncDrawerToViewport();
   }
 
   function sitBack() {
     if (!ui) return;
+    if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
     cancelIntro(true);
     stopMic(true);
     stopSpeaking();
@@ -588,6 +627,7 @@
     ui.orb.setAttribute('aria-expanded', 'false');
     setState('idle');
     markWelcomed(true);
+    syncDrawerToViewport();
   }
 
   function stopSpeaking() {
@@ -684,7 +724,7 @@
     text = String(text || '').trim();
     if (!text) return;
     appendMessage('user', text);
-    if (ui && ui.input) ui.input.value = '';
+    if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
     lastInputWasVoice = false;
     setState('thinking');
     ensureController().then(function (c) {
@@ -1077,6 +1117,7 @@
     markWelcomed(true);
     if (prefersReducedMotion()) {
       showWelcome({ withIntro: true });
+      offerHandoff();
       return;
     }
     introActive = true;
@@ -1156,6 +1197,8 @@
       ui.hello.hidden = true;
       ui.root.setAttribute('data-mode', 'welcome');
       ui.orb.setAttribute('aria-expanded', 'true');
+      syncDrawerToViewport();
+      offerHandoff();
     }, 1700);
   }
 
@@ -1249,6 +1292,33 @@
     } catch (e) {}
   }
 
+  function holdWelcome() {
+    try { doc.documentElement.setAttribute('data-pdx-compass-hold-welcome', 'true'); } catch (e) {}
+  }
+  function releaseWelcomeHold() {
+    try { doc.documentElement.removeAttribute('data-pdx-compass-hold-welcome'); } catch (e) {}
+  }
+  function openWelcome() {
+    releaseWelcomeHold();
+    handoffPending = false;
+    if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
+    if (ui && ui.handoff) ui.handoff.hidden = true;
+    sitBack();
+    try {
+      var coach = root.PDXCoach;
+      if (coach && typeof coach._open === 'function' && !doc.getElementById('pdx-first-visit-coach')) coach._open('');
+    } catch (e) {}
+  }
+  function offerHandoff() {
+    if (!handoffPending || !ui) return;
+    if (ui.handoff) ui.handoff.hidden = false;
+    // Hand off automatically after a short beat unless the visitor starts talking/typing.
+    handoffTimer = setTimeout(function () {
+      handoffTimer = null;
+      if (handoffPending && ui && ui.root.getAttribute('data-mode') === 'welcome') openWelcome();
+    }, 6000);
+  }
+
   function maybeFirstVisit() {
     var s = readSettings();
     var replay = takeReplay();
@@ -1260,16 +1330,74 @@
       else later(function () { playIntro(); }, 300);
       return;
     }
-    if (!s.welcome || s.defaultMode === 'quiet') return;
-    if (welcomed()) return;
-    if (welcomeOpen() || coachPending()) {
+    if (!s.welcome || s.defaultMode === 'quiet' || !s.floating) { releaseWelcomeHold(); return; }
+    if (welcomed()) { releaseWelcomeHold(); return; }
+    if (welcomeOpen()) {
+      // Welcome already on screen: never cover it.
+      releaseWelcomeHold();
       waitForWelcomeDismissal();
       return;
     }
+    if (coachPending()) {
+      // Brand-new visitor: Compass goes first (Truth bloom + intro), then
+      // hands off to the Welcome "pick your direction" screen.
+      handoffPending = true;
+      holdWelcome();
+      later(function () {
+        if (!introEligible()) { handoffPending = false; releaseWelcomeHold(); return; }
+        playIntro();
+      }, RETURNING_MS);
+      return;
+    }
+    releaseWelcomeHold();
     later(startIntroIfIdle, RETURNING_MS);
   }
 
   /* ── Events ──────────────────────────────────────────────────────────── */
+  function autoGrowInput() {
+    if (!ui || !ui.input) return;
+    var el = ui.input;
+    el.style.height = 'auto';
+    var cs = root.getComputedStyle(el);
+    var lh = parseFloat(cs.lineHeight) || 22;
+    var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + 2;
+    var max = lh * 5 + pad;
+    var min = lh * 2 + pad;
+    var h = Math.max(min, Math.min(max, el.scrollHeight));
+    el.style.height = h + 'px';
+    el.style.overflowY = el.scrollHeight > max ? 'auto' : 'hidden';
+  }
+
+  /* ── Mobile keyboard: keep the open drawer flush above the keyboard ───── */
+  function isMobileLayout() {
+    try { return (root.innerWidth || 1024) <= 640 || (root.matchMedia && root.matchMedia('(pointer: coarse)').matches && (root.innerWidth || 1024) <= 900); } catch (e) { return false; }
+  }
+  function syncDrawerToViewport() {
+    if (!ui) return;
+    var open = !ui.chat.hidden || !ui.welcome.hidden;
+    ui.root.classList.toggle('pdx-co-drawer-open', !ui.chat.hidden);
+    var vv = root.visualViewport;
+    if (!open || !vv || !isMobileLayout()) {
+      ui.root.classList.remove('pdx-co-vv');
+      ui.root.style.removeProperty('--pdx-co-vv-bottom');
+      ui.root.style.removeProperty('--pdx-co-vv-max');
+      ui.root.style.removeProperty('--pdx-co-vv-top');
+      return;
+    }
+    var layoutH = root.innerHeight || doc.documentElement.clientHeight;
+    var gap = Math.max(0, layoutH - (vv.height + vv.offsetTop));
+    ui.root.classList.add('pdx-co-vv');
+    ui.root.style.setProperty('--pdx-co-vv-bottom', Math.round(gap + 8) + 'px');
+    ui.root.style.setProperty('--pdx-co-vv-max', Math.round(vv.height - 16) + 'px');
+  }
+  function wireViewport() {
+    var vv = root.visualViewport;
+    if (!vv) return;
+    vv.addEventListener('resize', syncDrawerToViewport);
+    vv.addEventListener('scroll', syncDrawerToViewport);
+    root.addEventListener('resize', syncDrawerToViewport);
+  }
+
   function wireOverlayEvents() {
     ui.root.addEventListener('click', function (ev) {
       var b = ev.target.closest && ev.target.closest('[data-co], .pdx-co-orb, [data-co-topic]');
@@ -1289,8 +1417,10 @@
         return;
       }
       var act = b.getAttribute('data-co');
-      if (act === 'talk') showChat({ mic: true });
+      if (act === 'handoff') openWelcome();
+      else if (act === 'talk') showChat({ mic: true });
       else if (act === 'type') showChat({ focus: true });
+      else if (act === 'browse' && handoffPending && ui.root.getAttribute('data-mode') === 'welcome') openWelcome();
       else if (act === 'browse' || act === 'quiet') sitBack();
       else if (act === 'mic') toggleMic();
     });
@@ -1299,6 +1429,7 @@
       ev.preventDefault();
       sendText(ui.input.value);
     });
+    ui.input.addEventListener('input', autoGrowInput);
     ui.input.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); sendText(ui.input.value); }
     });
@@ -1370,6 +1501,7 @@
     SETTINGS_KEY: SETTINGS_KEY,
     WELCOMED_KEY: WELCOMED_KEY,
     welcomeOpen: welcomeOpen,
+    openWelcome: openWelcome,
     coachPending: coachPending,
     REPLAY_KEY: REPLAY_KEY,
     DEFAULT_SETTINGS: DEFAULT_SETTINGS,

@@ -137,9 +137,13 @@ export default async (req: Request) => {
   }
 
   const ip = clientIp(req);
-  const limit = checkLimits([
-    { key: `sg-agent-min:${ip}`, max: 20, windowMs: 60_000 },
-    { key: `sg-agent-hr:${ip}`, max: 180, windowMs: 3_600_000 },
+  // checkLimits(endpoint, actors) is async and resolves { ok }. Calling it with a
+  // single array returned a Promise, whose .ok is undefined, so every Compass
+  // request was refused with 429 and the client fell back to
+  // "I can't reach my AI side right now".
+  const limit = await checkLimits("stance-guide-agent", [
+    { cls: "ip-min", id: ip, limit: { max: 20, windowSeconds: 60 } },
+    { cls: "ip-hr", id: ip, limit: { max: 180, windowSeconds: 3_600 } },
   ]);
   if (!limit.ok) {
     return tooManyRequests(limit.retryAfterSec);

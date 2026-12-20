@@ -301,6 +301,10 @@
   function busy() {
     try {
       if (searchActive()) return 'the homepage search';
+      // The floating Compass intro goes first for a brand-new reader and then
+      // hands off to this welcome; hold while it asks to (bounded like the rest).
+      var co = document.getElementById('pdx-compass-overlay');
+      if (document.documentElement.getAttribute('data-pdx-compass-hold-welcome') === 'true' && !(co && co.hidden)) return 'the Compass intro';
       var list = document.querySelectorAll(BUSY_SEL);
       for (var i = 0; i < list.length; i++) {
         if (shown(list[i])) return list[i].id ? '#' + list[i].id : (list[i].className || 'a dialog');

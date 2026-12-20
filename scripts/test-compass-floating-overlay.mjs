@@ -221,17 +221,47 @@ async function browserChecks() {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
       const p = await ctx.newPage();
       await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
-      await p.waitForTimeout(3000);
-      const waiting = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), seen: localStorage.getItem("pdx_compass_intro_seen_v1") }));
-      check("new visitor: Compass waits while welcome is due/showing", waiting.mode === "idle" && !waiting.seen, JSON.stringify(waiting));
-      await p.waitForSelector("#pdx-first-visit-coach", { timeout: 20000 });
+      await p.waitForTimeout(1800);
+      const during = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), hold: document.documentElement.getAttribute("data-pdx-compass-hold-welcome"), coach: !!document.getElementById("pdx-first-visit-coach") }));
+      check("new visitor: Compass Truth intro plays first, Welcome held", (during.mode === "intro" || during.mode === "welcome") && during.hold === "true" && !during.coach, JSON.stringify(during));
+      await p.waitForTimeout(1800);
+      const card = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), handoff: !document.querySelector('[data-co="handoff"]')?.hidden, coach: !!document.getElementById("pdx-first-visit-coach") }));
+      check("new visitor: intro card offers handoff into Welcome", card.mode === "welcome" && card.handoff && !card.coach, JSON.stringify(card));
+      await p.click('[data-co="handoff"]');
       await p.waitForTimeout(800);
-      const during = await p.evaluate(mode);
-      check("new visitor: no intro while welcome is open", during === "idle", during);
-      await p.click('#pdx-first-visit-coach button:has-text("Got it")');
-      await p.waitForTimeout(1300);
-      const afterDismiss = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), seen: localStorage.getItem("pdx_compass_intro_seen_v1") }));
-      check("new visitor: Truth intro starts after welcome dismissal", (afterDismiss.mode === "intro" || afterDismiss.mode === "welcome") && afterDismiss.seen === "1", JSON.stringify(afterDismiss));
+      const ho = await p.evaluate(() => ({ coach: !!document.getElementById("pdx-first-visit-coach"), hold: document.documentElement.getAttribute("data-pdx-compass-hold-welcome"), mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode") }));
+      check("new visitor: handoff opens the Welcome pick-your-direction screen", ho.coach && !ho.hold && ho.mode === "idle", JSON.stringify(ho));
+      await ctx.close();
+    }
+
+    {
+      // Mobile: drawer hides orb, textarea input, compact resting orb, keyboard sizing
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      await ctx.addInitScript(() => { localStorage.setItem("pdx_coach_seen", JSON.stringify({ v: 3, shows: 0, never: true })); localStorage.setItem("pdx_compass_intro_seen_v1", "1"); });
+      const p = await ctx.newPage();
+      await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+      await p.waitForTimeout(2000);
+      const idle = await p.evaluate(() => { const o = document.querySelector(".pdx-co-orb").getBoundingClientRect(); return { w: o.width, right: innerWidth - o.right }; });
+      check("mobile resting orb is compact and tucked to the edge", idle.w <= 46 && idle.right <= 8, JSON.stringify(idle));
+      await p.click(".pdx-co-orb");
+      await p.waitForTimeout(400);
+      const chat = await p.evaluate(() => { const ta = document.getElementById("pdx-co-input"); return { tag: ta.tagName, rows: ta.rows, orb: getComputedStyle(document.querySelector(".pdx-co-orb-wrap")).display, h0: ta.getBoundingClientRect().height }; });
+      check("chat input is a 2-row textarea", chat.tag === "TEXTAREA" && chat.rows === 2, JSON.stringify(chat));
+      check("orb hidden while chat drawer open", chat.orb === "none", JSON.stringify(chat));
+      await p.fill("#pdx-co-input", "Line one of my question about public lands\nline two\nline three\nline four");
+      await p.waitForTimeout(200);
+      const grown = await p.evaluate(() => document.getElementById("pdx-co-input").getBoundingClientRect().height);
+      check("textarea auto-grows as the question grows", grown > chat.h0 + 10, JSON.stringify({ before: chat.h0, after: grown }));
+      const kb = await p.evaluate(async () => {
+        const vv = window.visualViewport;
+        Object.defineProperty(vv, "height", { configurable: true, get: () => 420 });
+        vv.dispatchEvent(new Event("resize"));
+        await new Promise((r) => setTimeout(r, 100));
+        const o = document.getElementById("pdx-compass-overlay");
+        const card = o.querySelector(".pdx-co-chat").getBoundingClientRect();
+        return { vv: o.classList.contains("pdx-co-vv"), bottom: o.style.getPropertyValue("--pdx-co-vv-bottom"), max: o.style.getPropertyValue("--pdx-co-vv-max"), cardBottom: card.bottom, cardTop: card.top };
+      });
+      check("keyboard: drawer anchors flush above keyboard via visualViewport", kb.vv && parseInt(kb.bottom, 10) >= 844 - 420 && parseInt(kb.max, 10) <= 420 && kb.cardTop >= 0, JSON.stringify(kb));
       await ctx.close();
     }
 
@@ -285,6 +315,19 @@ async function browserChecks() {
     server.kill();
   }
 }
+
+
+// Round 2 fixes (Colt's mobile recordings)
+check("coin-edge: reeded bezel on orb", css.includes("repeating-conic-gradient") && css.includes(".pdx-co-orb::before"));
+check("coin-edge: degree ticks + inner bevel + depth gradient", js.includes('data-degree-ticks="72"') && css.includes(".pdx-co-orb::after") && js.includes('id="pdx-co-depth"'));
+check("coin-edge: north still dominant", len(tips.north) >= 1.35 * len(tips.east));
+check("drawer hides orb while open", js.includes("pdx-co-drawer-open") && css.includes("#pdx-compass-overlay.pdx-co-drawer-open .pdx-co-orb-wrap"));
+check("visualViewport keyboard sizing wired", js.includes("root.visualViewport") && js.includes("vv.addEventListener('resize', syncDrawerToViewport)") && js.includes("vv.addEventListener('scroll', syncDrawerToViewport)") && css.includes("--pdx-co-vv-bottom"));
+check("auto-growing textarea input", js.includes('rows="2"') && js.includes("function autoGrowInput"));
+check("Welcome + Compass co-op: hold flag + handoff button", js.includes("data-pdx-compass-hold-welcome") && js.includes('data-co="handoff"') && read("first-visit-coach.js").includes("data-pdx-compass-hold-welcome"));
+const fnSrc = read("netlify/functions/stance-guide-agent.mts");
+check("stance-guide-agent calls async checkLimits(endpoint, actors)", fnSrc.includes('await checkLimits("stance-guide-agent"') && !/const limit = checkLimits\(\[/.test(fnSrc));
+check("mobile compact resting orb", css.includes('@media (max-width: 640px)') && css.includes('#pdx-compass-overlay[data-mode="idle"] .pdx-co-orb { width: 2.7rem'));
 
 await browserChecks();
 
