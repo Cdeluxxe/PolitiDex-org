@@ -207,6 +207,220 @@
     '</svg>';
   }
 
+
+  // ── 1b. BRANCH-FAIR INTERACTIVE HEADER HELPERS ───────────────────────────
+  // First-visit tooltip persistence ("Why are these numbers different?") —
+  // vanishes permanently after the visitor's first toggle click.
+  var FIRST_TIP_STORAGE_KEY = 'pdx_wva_lens_seen';
+  var firstTipDismissedMem = false;
+  var activeDropHighlight = null; // { pid, lens, bills, dropTopics }
+
+  function isFirstTipSeen() {
+    if (firstTipDismissedMem) return true;
+    try {
+      return typeof window.localStorage !== 'undefined' &&
+        window.localStorage &&
+        window.localStorage.getItem(FIRST_TIP_STORAGE_KEY) === '1';
+    } catch (e) { return false; }
+  }
+  function markFirstTipSeen() {
+    firstTipDismissedMem = true;
+    try {
+      if (typeof window.localStorage !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem(FIRST_TIP_STORAGE_KEY, '1');
+      }
+    } catch (e) {}
+  }
+
+  function readLensSnapshot(pid) {
+    try {
+      var BF = window.PDXBranchFair;
+      if (BF && typeof BF.lensScores === 'function') return BF.lensScores(pid);
+    } catch (e) {}
+    return null;
+  }
+
+  function ghostScoresHtml(pid, lens, snap) {
+    var lc = lensCounts(pid);
+    if (!lc || !lc.all) return '';
+    // Only show ghosted tappable percentages when there are other populated views to compare
+    var order = lens === 'focused' ? ['all', 'bundled']
+      : lens === 'bundled' ? ['focused', 'all']
+      : ['focused', 'bundled'];
+    var labels = {
+      focused: 'Focused',
+      all: 'All Votes',
+      bundled: 'Omnibus'
+    };
+    var items = '';
+    var shown = 0;
+    for (var i = 0; i < order.length; i++) {
+      var id = order[i];
+      var count = id === 'all' ? lc.all : (id === 'focused' ? lc.focused : lc.bundled);
+      if (id !== 'all' && !count) continue;
+      var s = snap && snap[id] ? snap[id] : null;
+      var pctStr = (s && typeof s.pct === 'number') ? (Math.round(s.pct * 10) / 10) + '%' : '—';
+      var hint = (id === 'all' || id === 'bundled')
+        ? 'Switch to ' + labels[id] + ' (' + pctStr + ') and highlight bills causing the score drop'
+        : 'Switch to ' + labels[id] + ' (' + pctStr + ')';
+      items += '<button type="button" class="pdxv3-ghost-btn" data-pdxv3-ghost-lens="' + id + '"' +
+        ' aria-label="' + esc(hint) + '" title="' + esc(hint) + '">' +
+        '<span class="gl">' + esc(labels[id]) + '</span>' +
+        '<span class="gp">' + esc(pctStr) + '</span>' +
+      '</button>';
+      shown++;
+    }
+    if (!shown) return '';
+    var showTip = !isFirstTipSeen();
+    var tipHtml = showTip
+      ? '<div class="pdxv3-first-tip" data-pdxv3-first-tip="1" role="tooltip">' +
+          '<span class="pdxv3-tip-arrow" aria-hidden="true"></span>' +
+          '<div class="pdxv3-tip-body">' +
+            '<b>Why are these numbers different?</b> ' +
+            'Congress often packs unrelated riders into omnibus bills. Tap a dimmed score to switch views and highlight the bundled bills causing the drop.' +
+          '</div>' +
+          '<button type="button" class="pdxv3-tip-close" data-pdxv3-tip-dismiss="1" aria-label="Dismiss tip">✕</button>' +
+        '</div>'
+      : '';
+    return '<div class="pdxv3-ghost-wrap">' +
+      '<div class="pdxv3-ghost-row" role="group" aria-label="Compare other bill-focus scores">' +
+        '<span class="pdxv3-ghost-k">Compare:</span>' + items +
+      '</div>' +
+      tipHtml +
+    '</div>';
+  }
+
+  function branchBenchmarkHtml(pid, lens, pct) {
+    if (pct === null) return '';
+    var bm = null;
+    try {
+      var BF = window.PDXBranchFair;
+      if (BF && typeof BF.branchBenchmark === 'function') {
+        bm = BF.branchBenchmark(pid, { lens: lens, score: pct });
+      }
+    } catch (e) { bm = null; }
+    if (!bm || !bm.branch) return '';
+    var sign = bm.delta > 0 ? '+' : '';
+    var deltaCls = bm.tier === 'above' ? 'up' : (bm.tier === 'below' ? 'dn' : 'eq');
+    var pctRank = bm.percentile !== null ? (' · ' + bm.percentile + 'th pct') : '';
+    return '<div class="pdxv3-bench" data-pdxv3-branch="' + esc(bm.branch.key) + '">' +
+      '<span class="pdxv3-bench-tag">Topic-Equal · 1 topic = 1 slot</span>' +
+      '<span class="pdxv3-bench-peer">' + esc(bm.branch.label) + ' Avg <b>' + esc(bm.peerAvg) + '%</b>' +
+        ' <span class="pdxv3-bench-delta ' + deltaCls + '">' + esc(sign + bm.delta) + ' vs ' + esc(bm.branch.shortLabel) + '</span>' +
+        esc(pctRank) +
+      '</span>' +
+    '</div>';
+  }
+
+  function omnibusCalloutHtml(pid, lens, snap) {
+    if (lens !== 'bundled' && !(lens === 'all' && activeDropHighlight && activeDropHighlight.pid === pid)) return '';
+    var drop = null;
+    try {
+      var BF = window.PDXBranchFair;
+      if (BF && typeof BF.bundledDropBills === 'function') drop = BF.bundledDropBills(pid);
+    } catch (e) { drop = null; }
+    var dropDelta = snap && typeof snap.dropDelta === 'number' && snap.dropDelta > 0 ? snap.dropDelta : null;
+    var lead = dropDelta
+      ? ('Omnibus packaging accounts for a <b>' + dropDelta + '-point</b> shift from Focused bills. ')
+      : '';
+    var billsHtml = '';
+    if (drop && drop.bills && drop.bills.length) {
+      var top = drop.bills.slice(0, 4);
+      var chips = '';
+      for (var i = 0; i < top.length; i++) {
+        var b = top[i];
+        var lbl = b.number ? (b.number + (b.title ? ' — ' + b.title : '')) : b.title;
+        if (lbl.length > 64) lbl = lbl.slice(0, 61) + '…';
+        chips += '<span class="pdxv3-drop-bill-chip" data-pdxv3-drop-bill="' + esc(b.measureKey || b.number) + '">' +
+          '<span class="bdg">Score-drop omnibus</span> ' + esc(lbl) + ' <small>(' + b.topicCount + ' topics)</small>' +
+        '</span>';
+      }
+      billsHtml = '<div class="pdxv3-drop-bills" data-pdxv3-drop-bills="1">' + chips + '</div>';
+    }
+    return '<div class="pdxv3-omnibus-callout" data-pdxv3-omnibus-callout="1" role="note">' +
+      '<div class="pdxv3-oc-h">Omnibus Packaging Callout</div>' +
+      '<p>' + lead + 'Congress regularly bundles unrelated riders into sprawling multi-topic bills, forcing a single yes-or-no vote across competing issues. ' +
+      'PolitiDex separates Focused bills from Omnibus packages so voters can see the practice clearly.</p>' +
+      billsHtml +
+    '</div>';
+  }
+
+  function clearDropHighlights() {
+    try {
+      var prev = document.querySelectorAll('.pdxv3-drop-highlight');
+      for (var i = 0; i < prev.length; i++) {
+        if (prev[i].classList) prev[i].classList.remove('pdxv3-drop-highlight');
+      }
+      var badges = document.querySelectorAll('.pdxv3-drop-badge-injected');
+      for (var j = 0; j < badges.length; j++) {
+        if (badges[j].parentNode) badges[j].parentNode.removeChild(badges[j]);
+      }
+    } catch (e) {}
+  }
+
+  function highlightDropBills(pid, targetLens) {
+    clearDropHighlights();
+    var drop = null;
+    try {
+      var BF = window.PDXBranchFair;
+      if (BF && typeof BF.bundledDropBills === 'function') drop = BF.bundledDropBills(pid);
+    } catch (e) { drop = null; }
+    activeDropHighlight = {
+      pid: pid,
+      lens: targetLens,
+      bills: (drop && drop.bills) || [],
+      dropTopics: (drop && drop.dropTopics) || []
+    };
+
+    var firstTarget = null;
+    try {
+      // 1. Highlight affected topic leaves in the stance tree
+      var dropTopics = activeDropHighlight.dropTopics;
+      var leaves = document.querySelectorAll('.pdxtree-leaf[data-pdxtree-issue]');
+      for (var i = 0; i < leaves.length; i++) {
+        var lf = leaves[i];
+        var ik = lf.getAttribute('data-pdxtree-issue');
+        if (dropTopics.indexOf(ik) >= 0) {
+          if (lf.classList) lf.classList.add('pdxv3-drop-highlight');
+          if (!lf.querySelector('.pdxv3-drop-badge-injected') && document.createElement) {
+            var bdg = document.createElement('span');
+            bdg.className = 'pdxv3-drop-badge pdxv3-drop-badge-injected';
+            bdg.textContent = 'Omnibus score drop';
+            lf.appendChild(bdg);
+          }
+          if (!firstTarget) firstTarget = lf;
+        }
+      }
+
+      // 2. Highlight matching bundled bill cards in #pdxsec-voting (if mounted)
+      var billNums = {};
+      for (var k = 0; k < activeDropHighlight.bills.length; k++) {
+        var bn = String(activeDropHighlight.bills[k].number || '').toLowerCase();
+        if (bn) billNums[bn] = 1;
+      }
+      var vrCards = document.querySelectorAll('.vr-card');
+      for (var v = 0; v < vrCards.length; v++) {
+        var card = vrCards[v];
+        var txt = String(card.textContent || '').toLowerCase();
+        var matched = false;
+        for (var numKey in billNums) {
+          if (txt.indexOf(numKey) >= 0) { matched = true; break; }
+        }
+        if (matched) {
+          if (card.classList) card.classList.add('pdxv3-drop-highlight');
+          if (!firstTarget) firstTarget = card;
+        }
+      }
+
+      if (!firstTarget) {
+        firstTarget = document.querySelector('[data-pdxv3-omnibus-callout="1"]');
+      }
+      if (firstTarget && typeof firstTarget.scrollIntoView === 'function') {
+        firstTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch (e) {}
+  }
+
   function headerHtml(pid) {
     var lens = ensureValidLens(pid);
     var CS = window.PDXConsistency;
@@ -239,19 +453,24 @@
     var word = fig.word || (fig.pct === null ? 'Building' : '');
     var math = tracked + ' tracked = ' + tested + ' tested + ' + statedOnly + ' stated only + ' + voteOnly + ' vote only. ' +
       stated + ' stated = ' + tested + ' tested + ' + statedOnly + ' stated only.';
+    var snap = readLensSnapshot(pid);
+    var activeLensLabel = lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? 'Omnibus Score' : 'All Votes Score');
     return '' +
       '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span><span class="pdxv3-hm-by">by topic</span></div>' +
       lensControlsHtml(pid, lens) +
+      ghostScoresHtml(pid, lens, snap) +
+      omnibusCalloutHtml(pid, lens, snap) +
       '<div class="pdxv3-hm-top"><button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="' + tracked + ' tracked issues — open All Issues by Topic">' +
         '<span class="ico" aria-hidden="true">🌳</span><b>' + tracked + '</b><span class="t">Tracked Issues</span></button></div>' +
       '<svg class="pdxv3-down" viewBox="0 0 350 16" aria-hidden="true"><path d="M175 0 V10"/><path d="M170 6 L175 12 L180 6"/></svg>' +
       '<div class="pdxv3-stage" style="--v3-vc:' + tone.c + ';--v3-vc2:' + tone.c2 + ';--v3-vbg:' + tone.bg + ';">' +
         scaleSvg(fig.pct) +
-        '<button type="button" class="pdxv3-pivot" data-pdxv3-jump="pdxsec-wordaction" style="border-color:' + tone.b + ';" aria-label="Word vs Action: ' + esc(pctTxt + (word ? ' · ' + word : '')) + ' — open the Word vs Action section">' +
-          '<span class="k">Word vs Action</span>' +
+        '<button type="button" class="pdxv3-pivot pdxv3-pivot-hero" data-pdxv3-jump="pdxsec-wordaction" style="border-color:' + tone.b + ';" aria-label="Word vs Action: ' + esc(pctTxt + (word ? ' · ' + word : '')) + ' — open the Word vs Action section">' +
+          '<span class="k">Word vs Action · ' + esc(activeLensLabel) + '</span>' +
           '<span class="v"><span class="p">' + esc(pctTxt) + '</span>' + (word ? '<span class="c">· ' + esc(word) + '</span>' : '') + '</span>' +
         '</button>' +
       '</div>' +
+      branchBenchmarkHtml(pid, lens, fig.pct) +
       '<svg class="pdxv3-branch" viewBox="0 0 350 32" aria-hidden="true">' +
         '<path class="w" d="M62 1 V24"/><path class="w" d="M56 18 L62 26 L68 18"/>' +
         '<path class="a" d="M288 1 V24"/><path class="a" d="M282 18 L288 26 L294 18"/>' +
@@ -606,6 +825,35 @@
       } catch (e) {}
       return;
     }
+    var tipClose = t.closest('[data-pdxv3-tip-dismiss]');
+    if (tipClose) {
+      ev.preventDefault();
+      markFirstTipSeen();
+      try { mountHeader(); } catch (e) {}
+      return;
+    }
+    var gb = t.closest('[data-pdxv3-ghost-lens]');
+    if (gb && !gb.disabled && gb.getAttribute('aria-disabled') !== 'true') {
+      var targetLens = gb.getAttribute('data-pdxv3-ghost-lens');
+      if (window.PDXVotingRecord && typeof window.PDXVotingRecord.setBillFocusLens === 'function') {
+        ev.preventDefault();
+        lensChosenByUser = true;
+        markFirstTipSeen();
+        var gpid = profilePid();
+        var changed = window.PDXVotingRecord.setBillFocusLens(targetLens);
+        if (!changed) { try { mountHeader(); } catch (e) {} }
+        if (targetLens === 'bundled' || targetLens === 'all') {
+          setTimeout(function () {
+            try { highlightDropBills(gpid, targetLens); } catch (e) {}
+            try { mountHeader(); } catch (e) {}
+          }, 0);
+        } else {
+          activeDropHighlight = null;
+          clearDropHighlights();
+        }
+      }
+      return;
+    }
     var lb = t.closest('[data-pdxv3-lens]');
     // The header box itself carries data-pdxv3-lens for styling; only the pills switch lenses.
     if (lb && lb.classList && lb.classList.contains && lb.classList.contains('pdxv3-hm')) return;
@@ -614,7 +862,13 @@
     if (window.PDXVotingRecord && typeof window.PDXVotingRecord.setBillFocusLens === 'function') {
       ev.preventDefault();
       lensChosenByUser = true;
-      window.PDXVotingRecord.setBillFocusLens(lens);
+      markFirstTipSeen();
+      if (lens === 'focused') {
+        activeDropHighlight = null;
+        clearDropHighlights();
+      }
+      var didChange = window.PDXVotingRecord.setBillFocusLens(lens);
+      if (!didChange) { try { mountHeader(); } catch (e) {} }
     }
   }, false);
 

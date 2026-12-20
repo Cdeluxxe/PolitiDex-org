@@ -239,3 +239,248 @@
     padding: 2px 7px;
   }
 }
+
+/* ── Ghosted tappable percentages beside the toggle ─────────────────────── */
+.pdxv3-ghost-wrap {
+  position: relative;
+  margin: 0 0 10px;
+}
+
+.pdxv3-ghost-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pdxv3-ghost-k {
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fa6c6;
+}
+
+.pdxv3-ghost-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px dashed rgba(148, 176, 220, 0.42);
+  background: rgba(15, 25, 48, 0.55);
+  color: rgba(203, 217, 238, 0.72);
+  font-family: Barlow, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 140ms ease, border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.pdxv3-ghost-btn .gp {
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(226, 196, 119, 0.82);
+}
+
+.pdxv3-ghost-btn:hover,
+.pdxv3-ghost-btn:focus-visible {
+  border-style: solid;
+  border-color: rgba(252, 211, 77, 0.78);
+  background: rgba(180, 83, 9, 0.20);
+  color: #fffbeb;
+}
+
+.pdxv3-ghost-btn:hover .gp,
+.pdxv3-ghost-btn:focus-visible .gp {
+  color: #fcd66b;
+}
+
+/* ── First-visit "Why are these numbers different?" tooltip ─────────────── */
+.pdxv3-first-tip {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px auto 0;
+  max-width: 460px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(252, 211, 77, 0.58);
+  background: linear-gradient(180deg, rgba(30, 41, 74, 0.96), rgba(15, 23, 46, 0.96));
+  color: #e6eefb;
+  font-size: 12px;
+  line-height: 1.4;
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.55);
+}
+
+.pdxv3-tip-arrow {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%) rotate(45deg);
+  background: rgba(30, 41, 74, 0.96);
+  border-left: 1px solid rgba(252, 211, 77, 0.58);
+  border-top: 1px solid rgba(252, 211, 77, 0.58);
+}
+
+.pdxv3-tip-body b {
+  color: #fcd66b;
+}
+
+.pdxv3-tip-close {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 1px solid rgba(148, 176, 220, 0.35);
+  background: rgba(15, 23, 46, 0.6);
+  color: #cbd5e1;
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  line-height: 1;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* ── Omnibus Packaging Callout ──────────────────────────────────────────── */
+.pdxv3-omnibus-callout {
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  background: linear-gradient(180deg, rgba(180, 83, 9, 0.22), rgba(15, 23, 42, 0.85));
+  color: #fef3c7;
+  font-size: 12px;
+  line-height: 1.42;
+}
+
+.pdxv3-oc-h {
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #fcd66b;
+  margin-bottom: 3px;
+}
+
+.pdxv3-omnibus-callout p {
+  margin: 0;
+  color: #e6eefb;
+}
+
+.pdxv3-omnibus-callout b {
+  color: #fcd66b;
+}
+
+.pdxv3-drop-bills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.pdxv3-drop-bill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  background: rgba(127, 29, 29, 0.35);
+  color: #fee2e2;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pdxv3-drop-bill-chip .bdg {
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fcd66b;
+}
+
+/* ── Branch Benchmark Normalization Bar ─────────────────────────────────── */
+.pdxv3-bench {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 2px 8px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(226, 196, 119, 0.28);
+  background: rgba(15, 25, 48, 0.68);
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.pdxv3-bench-tag {
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #e2c477;
+}
+
+.pdxv3-bench-peer b {
+  color: #ffffff;
+}
+
+.pdxv3-bench-delta {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.pdxv3-bench-delta.up {
+  background: rgba(74, 222, 128, 0.18);
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+}
+
+.pdxv3-bench-delta.eq {
+  background: rgba(148, 176, 220, 0.18);
+  color: #dbeafe;
+  border: 1px solid rgba(148, 176, 220, 0.45);
+}
+
+.pdxv3-bench-delta.dn {
+  background: rgba(248, 113, 113, 0.18);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+}
+
+/* ── Drop-Highlight Ring + Badge on bundled bills & affected topics ─────── */
+.pdxv3-drop-highlight {
+  outline: 2px solid rgba(245, 158, 11, 0.92) !important;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25), 0 0 18px rgba(248, 113, 113, 0.32) !important;
+  transition: box-shadow 220ms ease, outline-color 220ms ease;
+}
+
+.pdxv3-drop-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 211, 77, 0.7);
+  background: rgba(180, 83, 9, 0.35);
+  color: #fef3c7;
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
