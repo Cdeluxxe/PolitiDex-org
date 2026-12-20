@@ -14409,15 +14409,327 @@
     ],
     gavin_newsom: [ // Gavin Newsom — 🐻 Governor of California (D)
       { topic:'Climate & Energy', icon:'🌿', pos:'support', issueKey:'climate_action', issueStance:'support', text:'Governor of California, Newsom pushes aggressive climate action, clean energy, and emissions targets, positioning himself as a national counterweight to fossil-first policy.', evidence:'Governor of California; former Lieutenant Governor and Mayor of San Francisco.', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov/newsroom/'} },
-      { topic:'Immigration', icon:'🛂', pos:'support', issueKey:'immigration_reform', issueStance:'support', text:'Backs immigrant protections and has clashed with federal mass-deportation efforts in California.', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov/newsroom/'} },
-      { topic:'Abortion Rights', icon:'⚖️', pos:'support', issueKey:'pro_choice', issueStance:'support', text:'A national champion of abortion rights who has moved to make California a refuge for reproductive care.', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov/newsroom/'} },
+      { topic:'Immigration', icon:'🛂', pos:'support', issueKey:'immigration_reform', issueStance:'support', text:'Backs immigrant protections and has clashed with federal mass-deportation efforts in California. On Shawn Ryan Show, July 14, 2025, he said, “there needs to be a pathway for those folks as we secure the border and we own that issue.”', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov/newsroom/'},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:09:41)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=4181", excerpt:"\"there needs to be a pathway for those folks as we secure the border and we own that issue.\"" }
+        ] },
+      { topic:'Abortion Rights', icon:'⚖️', pos:'support', issueKey:'pro_choice', issueStance:'support', text:'A national champion of abortion rights who has moved to make California a refuge for reproductive care. On DeSantis vs. Newsom debate on Fox News (Hannity), November 30, 2023, he said, “I trust the mother and her doctor to make that decision”', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov/newsroom/'},
+        sources:[
+          { type:"debate (YouTube, DeSantis vs. Newsom debate on Fox News (Hannity))", label:"YouTube — Gavin Newsom | DeSantis vs. Newsom debate on Fox News (Hannity), Nov. 30, 2023 (at 43:49)", date:"2023-11-30", link:"https://youtu.be/p-HRaKmK7Bk?t=2629", excerpt:"\"I trust the mother and her doctor to make that decision\"" }
+        ] },
       { topic:'Clean Cars & EVs', icon:'🔋', pos:'support', issueKey:'enviro_energy', issueStance:'support', text:'Set California’s rule phasing out new gas-car sales, a policy Republicans have moved to block.', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov/newsroom/'} },
       // ── Recent action · state expansion (Batch 20, July 2026, verified) ──
-      { topic:'Mid-Decade Redistricting (Prop 50)', icon:'🗺', pos:'support', issueKey:'democracy_balance', issueStance:'mixed', text:'Championed Proposition 50, a November 2025 ballot measure to redraw California’s congressional map in Democrats’ favor as a direct counter to Texas’s mid-decade redistricting; voters approved it, escalating a cross-state map-drawing fight.', evidence:'California voters approved Prop 50 on Nov. 4, 2025.', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov/newsroom/'} },
+      { topic:'Mid-Decade Redistricting (Prop 50)', icon:'🗺', pos:'support', issueKey:'democracy_balance', issueStance:'mixed', text:'Championed Proposition 50, a November 2025 ballot measure to redraw California’s congressional map in Democrats’ favor as a direct counter to Texas’s mid-decade redistricting; voters approved it, escalating a cross-state map-drawing fight. On New York Times DealBook interview, December 3, 2025, he said, “Not only am I against it, I was one of its champions to for independent redistricting.”', evidence:'California voters approved Prop 50 on Nov. 4, 2025.', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov/newsroom/'},
+        sources:[
+          { type:"interview (YouTube, New York Times DealBook interview)", label:"YouTube — Gavin Newsom | New York Times DealBook interview, Dec. 3, 2025 (at 15:13)", date:"2025-12-03", link:"https://youtu.be/N8-dLwXkFOQ?t=913", excerpt:"\"Not only am I against it, I was one of its champions to for independent redistricting.\"" }
+        ] },
       { topic:'National Guard & Federal Power', icon:'🛡', pos:'oppose', issueKey:'gov_balance', issueStance:'oppose', text:'Sued the federal government over its 2025 deployment of the National Guard and Marines to Los Angeles during immigration protests, calling it an unlawful overreach into state authority.', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov/newsroom/'} },
-      { topic:'Housing & CEQA Reform', icon:'🏗', pos:'support', issueKey:'housing_build', issueStance:'support', text:'Signed a 2025 overhaul rolling back California’s landmark environmental-review law (CEQA) for most housing, aiming to speed construction — a significant departure from his climate-first record in the name of affordability.', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov/newsroom/'} },
+      { topic:'Housing & CEQA Reform', icon:'🏗', pos:'support', issueKey:'housing_build', issueStance:'support', text:'Signed a 2025 overhaul rolling back California’s landmark environmental-review law (CEQA) for most housing, aiming to speed construction — a significant departure from his climate-first record in the name of affordability. On Shawn Ryan Show, July 14, 2025, he said, “with an abundance agenda mindset. We went, we delivered it. And I think it will be the most significant thing. It\'s happened in housing in decades.”', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov/newsroom/'},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:01:41)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=7301", excerpt:"\"with an abundance agenda mindset. We went, we delivered it. And I think it will be the most significant thing. It's happened in housing in decades.\"" }
+        ] },
       // ── State vs. Federal Power (July 2026, verified) ──
       { topic:'A Governor\'s Control of the Guard', icon:'🎖', pos:'support', issueKey:'guard_authority', issueStance:'support', text:'Sued after National Guard units were federalized over his objection, calling it "a serious breach of state sovereignty" and saying "every governor, red or blue, should reject this outrageous overreach."', evidence:'Newsom v. Trump, filed June 9, 2025; a temporary restraining order was granted June 12, 2025. Later joined Oregon\'s parallel challenge.', source:{label:'gov.ca.gov', url:'https://www.gov.ca.gov'} },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Raise the Minimum Wage", icon:"💵", pos:"support", issueKey:"minimum_wage", issueStance:"support", claim:'campaign',
+        text:"Says he is proud to have enacted the highest minimum wage in the country, including $20 for fast-food workers. On Shawn Ryan Show, July 14, 2025, he said, “I'm proud, man. I did the highest minimum wage in the country.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 2:24:06.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:24:06)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:24:06)", url:"https://youtu.be/5BBq3Q_fHSU?t=8646"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:24:06)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=8646", excerpt:"\"I'm proud, man. I did the highest minimum wage in the country.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Keep Nuclear Power in the Energy Mix", icon:"⚛️", pos:"support", issueKey:"nuclear_power", issueStance:"support", claim:'campaign',
+        text:"Extended the life of California's last nuclear plant and calls nuclear critical to decarbonizing. On Shawn Ryan Show, July 14, 2025, he said, “I extended the life of the last remaining nuclear plant in California.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 3:41:31.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:41:31)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:41:31)", url:"https://youtu.be/5BBq3Q_fHSU?t=13291"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:41:31)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=13291", excerpt:"\"I extended the life of the last remaining nuclear plant in California.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support and Fund Police", icon:"👮", pos:"support", issueKey:"back_police", issueStance:"support", claim:'campaign',
+        text:"Says he was never a 'defund the police' supporter and as San Francisco mayor met minimum police staffing for the first time. On Shawn Ryan Show, July 14, 2025, he said, “I was never one of those defund police guys. Quite the contrary.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 3:08:18.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:08:18)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:08:18)", url:"https://youtu.be/5BBq3Q_fHSU?t=11298"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:08:18)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=11298", excerpt:"\"I was never one of those defund police guys. Quite the contrary.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Legalize Cannabis for Adult Use", icon:"🌿", pos:"support", issueKey:"cannabis_reform", issueStance:"support", claim:'campaign',
+        text:"Notes he legalized cannabis for adult use in California, citing it as part of his progressive record. On Shawn Ryan Show, July 14, 2025, he said, “when I did that gun safety initiative, I also did the uh the legalization uh of cannabis for adult use in California.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 14:26.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 14:26)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 14:26)", url:"https://youtu.be/5BBq3Q_fHSU?t=866"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 14:26)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=866", excerpt:"\"when I did that gun safety initiative, I also did the uh the legalization uh of cannabis for adult use in California.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Transgender Athletes in Women's Sports", icon:"🏅", pos:"mixed", issueKey:"trans_athletes", issueStance:"mixed", claim:'campaign',
+        text:"Told Charlie Kirk it is 'not fair' for trans athletes to compete in women's sports, while also saying trans people feel scapegoed. On Shawn Ryan Show, July 14, 2025, he said, “he said, 'Tell me that's not fair.' I said, 'It's not fair. You're right.'”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 2:43:58.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:43:58)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:43:58)", url:"https://youtu.be/5BBq3Q_fHSU?t=9838"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:43:58)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=9838", excerpt:"\"he said, 'Tell me that's not fair.' I said, 'It's not fair. You're right.'\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect LGBTQ Rights", icon:"🏳️‍🌈", pos:"support", issueKey:"lgbtq_rights", issueStance:"support", claim:'campaign',
+        text:"Says no governor has signed more pro-trans legislation and that no one has been a stronger advocate for the LGBTQ community. On The Ezra Klein Show, December 10, 2025, he said, “there's no governor that signed more protrans legislation than I have and no one has been a stronger advocate for the LGBTQ community.”",
+        evidence:"The Ezra Klein Show, December 10, 2025, at 1:38:19.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 1:38:19)",
+        source:{label:"YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 1:38:19)", url:"https://youtu.be/PqBsRNUXWfs?t=5899"},
+        sources:[
+          { type:"interview (YouTube, The Ezra Klein Show)", label:"YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 1:38:19)", date:"2025-12-10", link:"https://youtu.be/PqBsRNUXWfs?t=5899", excerpt:"\"there's no governor that signed more protrans legislation than I have and no one has been a stronger advocate for the LGBTQ community.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support Same-Sex Marriage", icon:"💍", pos:"support", issueKey:"same_sex_marriage", issueStance:"support", claim:'campaign',
+        text:"Cites issuing same-sex marriage licenses as San Francisco mayor in 2004, when his own party attacked him for being too progressive. On The Ezra Klein Show, December 10, 2025, he said, “former mayor that did same-sex marriage in 2004 where my party was attacking me for being too progressive.”",
+        evidence:"The Ezra Klein Show, December 10, 2025, at 1:31:00.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 1:31:00)",
+        source:{label:"YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 1:31:00)", url:"https://youtu.be/PqBsRNUXWfs?t=5460"},
+        sources:[
+          { type:"interview (YouTube, The Ezra Klein Show)", label:"YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 1:31:00)", date:"2025-12-10", link:"https://youtu.be/PqBsRNUXWfs?t=5460", excerpt:"\"former mayor that did same-sex marriage in 2004 where my party was attacking me for being too progressive.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Secure the Border", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
+        text:"Says 'Nations need borders' and that he believes in border security and the work of border personnel. On Shawn Ryan Show, July 14, 2025, he said, “Nations need borders.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 1:04:59.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:04:59)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:04:59)", url:"https://youtu.be/5BBq3Q_fHSU?t=3899"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:04:59)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=3899", excerpt:"\"Nations need borders.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Sanctuary Policies", icon:"🚫", pos:"mixed", issueKey:"sanctuary_cities", issueStance:"mixed", claim:'campaign',
+        text:"Says he supports the broader principle of sanctuary policy but is happy to advocate eliminating it once the federal government fixes immigration. On Shawn Ryan Show, July 14, 2025, he said, “So, I've been on this basis, but I support the broader principle. That said, I'm happy to advocate for eliminating sanctuary policy.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 1:19:07.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:19:07)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:19:07)", url:"https://youtu.be/5BBq3Q_fHSU?t=4747"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:19:07)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=4747", excerpt:"\"So, I've been on this basis, but I support the broader principle. That said, I'm happy to advocate for eliminating sanctuary policy.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Deportations and ICE Cooperation", icon:"🚨", pos:"mixed", issueKey:"deportations", issueStance:"mixed", claim:'campaign',
+        text:"Draws the line at enforcement against people without criminal records, while noting California turned over 11,000+ people to ICE and saying he vetoed bills that would have blocked ICE cooperation. On Shawn Ryan Show, July 14, 2025, he said, “Going after these people at Home Depot, day laborers, taking kids or taking parents from kids that don't have criminal records. It's where I draw the line.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 1:06:42.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:06:42)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:06:42)", url:"https://youtu.be/5BBq3Q_fHSU?t=4002"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:06:42)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=4002", excerpt:"\"Going after these people at Home Depot, day laborers, taking kids or taking parents from kids that don't have criminal records. It's where I draw the line.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support Israel", icon:"🇮🇱", pos:"support", issueKey:"israel_support", issueStance:"support", claim:'campaign',
+        text:"Describes himself as someone who reveres the state of Israel and has its back, while lamenting the toll on children in Gaza. On Shawn Ryan Show, July 14, 2025, he said, “this is someone that reveres the state of Israel and and and and and has its back.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 47:31.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 47:31)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 47:31)", url:"https://youtu.be/5BBq3Q_fHSU?t=2851"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 47:31)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=2851", excerpt:"\"this is someone that reveres the state of Israel and and and and and has its back.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Broad Tariffs That Raise Costs", icon:"💵", pos:"support", issueKey:"tariffs_prices", issueStance:"support", claim:'campaign',
+        text:"Accepts tariffs as a tool but says the current across-the-board tariffs have become a political weapon, citing the 50% copper tariff's cost to consumers. On Shawn Ryan Show, July 14, 2025, he said, “I get tariffs as a tool but now they're just a political weapon”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 3:03:30.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:03:30)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:03:30)", url:"https://youtu.be/5BBq3Q_fHSU?t=11010"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:03:30)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=11010", excerpt:"\"I get tariffs as a tool but now they're just a political weapon\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Debt-Financed Tax Cuts", icon:"📉", pos:"support", issueKey:"national_debt", issueStance:"support", claim:'campaign',
+        text:"Criticizes the 'big beautiful bill' for adding $3.5 trillion of debt for future generations to fund tax cuts for billionaires. On Shawn Ryan Show, July 14, 2025, he said, “Three and a half trillion dollars of debt stacked on my kids, your kids, our grandkids.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 2:24:49.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:24:49)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:24:49)", url:"https://youtu.be/5BBq3Q_fHSU?t=8689"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:24:49)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=8689", excerpt:"\"Three and a half trillion dollars of debt stacked on my kids, your kids, our grandkids.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect Medicaid", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
+        text:"Condemns cutting millions of people off Medicaid, saying 3.4 million Californians would lose coverage. On Shawn Ryan Show, July 14, 2025, he said, “And you're cutting a million of people off Medicaid. 3.4 million are going to lose it in my state.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 2:25:04.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:25:04)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:25:04)", url:"https://youtu.be/5BBq3Q_fHSU?t=8704"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:25:04)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=8704", excerpt:"\"And you're cutting a million of people off Medicaid. 3.4 million are going to lose it in my state.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect Kids Online", icon:"🧒", pos:"support", issueKey:"kids_online_safety", issueStance:"support", claim:'campaign',
+        text:"Says 'don't mess with our kids' and cites passing aggressive, nation-leading child privacy laws that tech companies are suing over. On Shawn Ryan Show, July 14, 2025, he said, “don't mess with our kids. You know, I passed some pretty aggressive child privacy laws, nationleading stuff.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 2:37:59.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:37:59)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:37:59)", url:"https://youtu.be/5BBq3Q_fHSU?t=9479"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:37:59)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=9479", excerpt:"\"don't mess with our kids. You know, I passed some pretty aggressive child privacy laws, nationleading stuff.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Build High-Speed Rail", icon:"🚆", pos:"support", issueKey:"transit", issueStance:"support", claim:'campaign',
+        text:"Says he carried high-speed rail forward, pushed reforms, and that track is finally being laid. On Shawn Ryan Show, July 14, 2025, he said, “I carried the baton. We just did seek reforms on highspeed rail two weeks ago.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 2:04:11.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:04:11)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:04:11)", url:"https://youtu.be/5BBq3Q_fHSU?t=7451"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:04:11)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=7451", excerpt:"\"I carried the baton. We just did seek reforms on highspeed rail two weeks ago.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Compete With but Engage China", icon:"🇨🇳", pos:"mixed", issueKey:"china_policy", issueStance:"mixed", claim:'campaign',
+        text:"Says 'divorce is not an option' with China, acknowledging it plays by different rules while warning against denying its existence. On Shawn Ryan Show, July 14, 2025, he said, “as I said, divorce is not an option. Um China's competitive beyond words.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 1:40:02.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:40:02)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:40:02)", url:"https://youtu.be/5BBq3Q_fHSU?t=6002"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 1:40:02)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=6002", excerpt:"\"as I said, divorce is not an option. Um China's competitive beyond words.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support the CHIPS Act and Industrial Policy", icon:"🔧", pos:"support", issueKey:"chips_manufacturing", issueStance:"support", claim:'campaign',
+        text:"Credits the CHIPS and Science Act industrial policy with bringing jobs back to the United States. On Shawn Ryan Show, July 14, 2025, he said, “we an industrial policy with the chips and science act that was about bringing jobs back to the United States”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 3:05:37.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:05:37)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:05:37)", url:"https://youtu.be/5BBq3Q_fHSU?t=11137"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:05:37)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=11137", excerpt:"\"we an industrial policy with the chips and science act that was about bringing jobs back to the United States\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support Consistent Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"Criticizes flip-flops on Patriot missiles and the defense package to Ukraine as inconsistency or incompetence. On Shawn Ryan Show, July 14, 2025, he said, “the flip-flops on the Patriot missiles and the defense package to Ukraine. It's just a masterclass in inconsistency andor incompetency depending on perspective.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 3:06:36.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:06:36)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:06:36)", url:"https://youtu.be/5BBq3Q_fHSU?t=11196"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 3:06:36)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=11196", excerpt:"\"the flip-flops on the Patriot missiles and the defense package to Ukraine. It's just a masterclass in inconsistency andor incompetency depending on perspective.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose a California Wealth Tax", icon:"📊", pos:"oppose", issueKey:"wealth_inequality_tax_fairness", issueStance:"oppose", claim:'campaign',
+        text:"Confirmed he is adamantly against a proposed California wealth tax, while saying he believes in progressive tax policy rather than redistributive policies. Asked on New York Times DealBook interview, December 3, 2025, whether he was adamantly against the wealth tax proposal, he said, “Yes, I am.”",
+        evidence:"New York Times DealBook interview, December 3, 2025, at 2:49.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | New York Times DealBook interview, Dec. 3, 2025 (at 2:49)",
+        source:{label:"YouTube — Gavin Newsom | New York Times DealBook interview, Dec. 3, 2025 (at 2:49)", url:"https://youtu.be/N8-dLwXkFOQ?t=169"},
+        sources:[
+          { type:"interview (YouTube, New York Times DealBook interview)", label:"YouTube — Gavin Newsom | New York Times DealBook interview, Dec. 3, 2025 (at 2:49)", date:"2025-12-03", link:"https://youtu.be/N8-dLwXkFOQ?t=169", excerpt:"\"Yes, I am.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Lower Insulin Costs", icon:"💉", pos:"support", issueKey:"insulin_costs", issueStance:"support", claim:'campaign',
+        text:"Points to California's $11 insulin, saying the state is manufacturing it to reduce costs rather than subsidize them. On New York Times DealBook interview, December 3, 2025, he said, “we just came out with $11 insulin. We're not subsidizing the cost of insulin. We're manufacturing it.”",
+        evidence:"New York Times DealBook interview, December 3, 2025, at 8:00.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | New York Times DealBook interview, Dec. 3, 2025 (at 8:00)",
+        source:{label:"YouTube — Gavin Newsom | New York Times DealBook interview, Dec. 3, 2025 (at 8:00)", url:"https://youtu.be/N8-dLwXkFOQ?t=480"},
+        sources:[
+          { type:"interview (YouTube, New York Times DealBook interview)", label:"YouTube — Gavin Newsom | New York Times DealBook interview, Dec. 3, 2025 (at 8:00)", date:"2025-12-03", link:"https://youtu.be/N8-dLwXkFOQ?t=480", excerpt:"\"we just came out with $11 insulin. We're not subsidizing the cost of insulin. We're manufacturing it.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Regulate AI Without Repeating Social Media Mistakes", icon:"🤖", pos:"support", issueKey:"ai_regulation", issueStance:"support", claim:'campaign',
+        text:"Says society cannot afford to repeat the mistakes made with social media when it comes to AI. On POLITICO interview, December 4, 2026, he said, “we're not going to make the mistakes we made with social media. We can't make it in terms of AI at our peril.”",
+        evidence:"POLITICO interview, December 4, 2026, at 7:26.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | POLITICO interview, Dec. 4, 2026 (at 7:26)",
+        source:{label:"YouTube — Gavin Newsom | POLITICO interview, Dec. 4, 2026 (at 7:26)", url:"https://youtu.be/RDPGAw3E0rE?t=446"},
+        sources:[
+          { type:"interview (YouTube, POLITICO interview)", label:"YouTube — Gavin Newsom | POLITICO interview, Dec. 4, 2026 (at 7:26)", date:"2026-12-04", link:"https://youtu.be/RDPGAw3E0rE?t=446", excerpt:"\"we're not going to make the mistakes we made with social media. We can't make it in terms of AI at our peril.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Prepare for AI Job Displacement", icon:"🤖", pos:"support", issueKey:"ai_jobs_automation", issueStance:"support", claim:'campaign',
+        text:"Says California is preparing for worst-case AI workforce displacement through employment insurance, universal basic capital and portable benefits. On POLITICO interview, December 4, 2026, he said, “one of the things I'm most proud of on AI is California's way ahead of everybody else on some of the worst-case scenario break glass concerns around workforce displacement.”",
+        evidence:"POLITICO interview, December 4, 2026, at 12:21.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | POLITICO interview, Dec. 4, 2026 (at 12:21)",
+        source:{label:"YouTube — Gavin Newsom | POLITICO interview, Dec. 4, 2026 (at 12:21)", url:"https://youtu.be/RDPGAw3E0rE?t=741"},
+        sources:[
+          { type:"interview (YouTube, POLITICO interview)", label:"YouTube — Gavin Newsom | POLITICO interview, Dec. 4, 2026 (at 12:21)", date:"2026-12-04", link:"https://youtu.be/RDPGAw3E0rE?t=741", excerpt:"\"one of the things I'm most proud of on AI is California's way ahead of everybody else on some of the worst-case scenario break glass concerns around workforce displacement.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Universal Health Coverage", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
+        text:"Says he believes in universal healthcare and made California the first state to cover people regardless of pre-existing conditions, ability to pay and immigration status. On The Ezra Klein Show, December 10, 2025, he said, “because I believe in universal healthcare.”",
+        evidence:"The Ezra Klein Show, December 10, 2025, at 1:13:02.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 1:13:02)",
+        source:{label:"YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 1:13:02)", url:"https://youtu.be/PqBsRNUXWfs?t=4382"},
+        sources:[
+          { type:"interview (YouTube, The Ezra Klein Show)", label:"YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 1:13:02)", date:"2025-12-10", link:"https://youtu.be/PqBsRNUXWfs?t=4382", excerpt:"\"because I believe in universal healthcare.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Expand Child Care and Universal Preschool", icon:"🧸", pos:"support", issueKey:"child_care", issueStance:"support", claim:'campaign',
+        text:"Plans to expand investments in child care and universal preschool, after-school and summer-school programs. On The Ezra Klein Show, December 10, 2025, he said, “the ability to expand our unprecedented investments into child care, expand our universal preschool program”",
+        evidence:"The Ezra Klein Show, December 10, 2025, at 50:15.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 50:15)",
+        source:{label:"YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 50:15)", url:"https://youtu.be/PqBsRNUXWfs?t=3015"},
+        sources:[
+          { type:"interview (YouTube, The Ezra Klein Show)", label:"YouTube — Gavin Newsom | The Ezra Klein Show, Dec. 10, 2025 (at 50:15)", date:"2025-12-10", link:"https://youtu.be/PqBsRNUXWfs?t=3015", excerpt:"\"the ability to expand our unprecedented investments into child care, expand our universal preschool program\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect Access to Contraception", icon:"🩺", pos:"support", issueKey:"contraception_access", issueStance:"support", claim:'campaign',
+        text:"Accuses Republicans of wanting to roll back rights including access to contraception, framing contraception access as a right to defend. On DeSantis vs. Newsom debate on Fox News (Hannity), November 30, 2023, he said, “on lgbtq rights on women's rights not just access to abortion but also access to contraception”",
+        evidence:"DeSantis vs. Newsom debate on Fox News (Hannity), November 30, 2023, at 5:30.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | DeSantis vs. Newsom debate on Fox News (Hannity), Nov. 30, 2023 (at 5:30)",
+        source:{label:"YouTube — Gavin Newsom | DeSantis vs. Newsom debate on Fox News (Hannity), Nov. 30, 2023 (at 5:30)", url:"https://youtu.be/p-HRaKmK7Bk?t=330"},
+        sources:[
+          { type:"debate (YouTube, DeSantis vs. Newsom debate on Fox News (Hannity))", label:"YouTube — Gavin Newsom | DeSantis vs. Newsom debate on Fox News (Hannity), Nov. 30, 2023 (at 5:30)", date:"2023-11-30", link:"https://youtu.be/p-HRaKmK7Bk?t=330", excerpt:"\"on lgbtq rights on women's rights not just access to abortion but also access to contraception\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Book Bans in Schools", icon:"📚", pos:"oppose", issueKey:"school_library_books", issueStance:"oppose", claim:'campaign',
+        text:"Accuses Florida of a 'book banning binge' and objects that many removed books are LGBTQ and African American titles. On DeSantis vs. Newsom debate on Fox News (Hannity), November 30, 2023, he said, “the bottom line is you are in a book Banning binge your state”",
+        evidence:"DeSantis vs. Newsom debate on Fox News (Hannity), November 30, 2023, at 36:29.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | DeSantis vs. Newsom debate on Fox News (Hannity), Nov. 30, 2023 (at 36:29)",
+        source:{label:"YouTube — Gavin Newsom | DeSantis vs. Newsom debate on Fox News (Hannity), Nov. 30, 2023 (at 36:29)", url:"https://youtu.be/p-HRaKmK7Bk?t=2189"},
+        sources:[
+          { type:"debate (YouTube, DeSantis vs. Newsom debate on Fox News (Hannity))", label:"YouTube — Gavin Newsom | DeSantis vs. Newsom debate on Fox News (Hannity), Nov. 30, 2023 (at 36:29)", date:"2023-11-30", link:"https://youtu.be/p-HRaKmK7Bk?t=2189", excerpt:"\"the bottom line is you are in a book Banning binge your state\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect Voting Rights", icon:"📩", pos:"support", issueKey:"voting_access", issueStance:"support", claim:'campaign',
+        text:"Accuses Republicans of trying to roll back hard-earned voting rights. On DeSantis vs. Newsom debate on Fox News (Hannity), November 30, 2023, he said, “you want to roll back hard-earned National rights on voting rights on civil rights”",
+        evidence:"DeSantis vs. Newsom debate on Fox News (Hannity), November 30, 2023, at 5:24.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | DeSantis vs. Newsom debate on Fox News (Hannity), Nov. 30, 2023 (at 5:24)",
+        source:{label:"YouTube — Gavin Newsom | DeSantis vs. Newsom debate on Fox News (Hannity), Nov. 30, 2023 (at 5:24)", url:"https://youtu.be/p-HRaKmK7Bk?t=324"},
+        sources:[
+          { type:"debate (YouTube, DeSantis vs. Newsom debate on Fox News (Hannity))", label:"YouTube — Gavin Newsom | DeSantis vs. Newsom debate on Fox News (Hannity), Nov. 30, 2023 (at 5:24)", date:"2023-11-30", link:"https://youtu.be/p-HRaKmK7Bk?t=324", excerpt:"\"you want to roll back hard-earned National rights on voting rights on civil rights\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Baby Bonds / Child Savings Accounts", icon:"🍼", pos:"support", issueKey:"family_support", issueStance:"support", claim:'campaign',
+        text:"Calls baby bonds 'good policy' and notes California created child savings accounts for 3.4 million kindergartners. On New York Times DealBook interview, December 3, 2025, he said, “these baby bonds, that's good policy.”",
+        evidence:"New York Times DealBook interview, December 3, 2025, at 8:56.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | New York Times DealBook interview, Dec. 3, 2025 (at 8:56)",
+        source:{label:"YouTube — Gavin Newsom | New York Times DealBook interview, Dec. 3, 2025 (at 8:56)", url:"https://youtu.be/N8-dLwXkFOQ?t=536"},
+        sources:[
+          { type:"interview (YouTube, New York Times DealBook interview)", label:"YouTube — Gavin Newsom | New York Times DealBook interview, Dec. 3, 2025 (at 8:56)", date:"2025-12-03", link:"https://youtu.be/N8-dLwXkFOQ?t=536", excerpt:"\"these baby bonds, that's good policy.\"" }
+        ] },
+
+      // ── Gov. Gavin Newsom YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Streamline Permitting (CEQA Reform)", icon:"⏱", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
+        text:"Says he signed 42 CEQA reform bills and delivered a major streamlining he calls the most significant housing change in decades. On Shawn Ryan Show, July 14, 2025, he said, “I've signed 42 seeker reform bills.”",
+        evidence:"Shawn Ryan Show, July 14, 2025, at 2:01:23.",
+        detail:"Stated position, not a vote — YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:01:23)",
+        source:{label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:01:23)", url:"https://youtu.be/5BBq3Q_fHSU?t=7283"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — Gavin Newsom | Shawn Ryan Show, Jul. 14, 2025 (at 2:01:23)", date:"2025-07-14", link:"https://youtu.be/5BBq3Q_fHSU?t=7283", excerpt:"\"I've signed 42 seeker reform bills.\"" }
+        ] },
     ],
     gretchen_whitmer: [ // Gretchen Whitmer — 🚗 Governor of Michigan (D)
       { topic:'Auto & Manufacturing', icon:'🏭', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'Governor of Michigan, Whitmer centers auto jobs, manufacturing, and union workers, courting factory investment to the state.', evidence:'Governor of Michigan; former state Senate Democratic leader.', source:{label:'michigan.gov/whitmer', url:'https://www.michigan.gov/whitmer/news'} },
