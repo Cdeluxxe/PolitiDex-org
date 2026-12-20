@@ -143,6 +143,7 @@ const SEED_SLUGS = {
   hyde_smith: "H001079",             // Cindy Hyde-Smith — Sen, MS (LIS S395)
   alan_armstrong: "A000383",         // Alan Armstrong — Sen, OK (LIS S440; sworn 2026-03-24)
   sherrod_brown: "B000944",          // Sherrod Brown — Sen, OH (senate.gov contact XML bioguide_id; sworn 2026-12-15)
+  vance: "V000137",                  // J.D. Vance — Sen, OH 2023–2025 (LIS S421; Bioguide V000137; resigned 2025-01-10 to become Vice President)
 
   // ── Former officials the most-talked-about ranking named (Dec 2026) ─────────
   // Al Gore has no file in unitedstates/images, so his official Vice Presidential portrait
