@@ -40,7 +40,8 @@
 - **Graceful downgrade:** Hitting a monthly Compass cap never traps a user—Compass hands off smoothly into manual mode with all confirmed stances and Transparency Ledger entries intact.
 - **Hard Sunlight Rule across all tiers:** Free, Basic, and Premium all share the exact same explicit-confirmation gate; no tier ever auto-saves a stance without the user's click.
 
-### Pricing-Math Example ($20/yr Membership @ 25% AI Budget)
+### Locked Baseline Pricing Decision — 25% AI Budget Slice (Dec 19, 2026)
+- **Status:** **LOCKED BASELINE** — Colt's decided Compass freemium pricing on Dec 19, 2026 (superseding the earlier 40% draft).
 - **Annual AI budget per member:** `25% × $20/yr = $5.00/yr` (keeping `$15.00/yr` / 75% for platform ops and subsidizing Free tier access).
 - **Monthly AI budget per member:** `$5.00 ÷ 12 = ~$0.42/month` (`$0.4167`).
 - **Funded-tier frontier chat (`$0.02–$0.05` per 10-turn conversation, text-only):** **~8 to 21 full conversations/month** (~80–210 frontier stance turns/month; voice audio adds its own per-minute cost).
