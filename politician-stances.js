@@ -3905,10 +3905,16 @@
         source:{label:'cruz.senate.gov', url:'https://www.cruz.senate.gov/newsroom/press-releases/sen-cruz-leads-resolution-in-support-of-israeli-arms-sales'} },
     ],
     aoc: [ // Alexandria Ocasio-Cortez — 🏛 U.S. Representative (D-NY)
-      { topic:'Voted Against H.R.1', icon:'🏥', pos:'oppose', issueKey:'healthcare', issueStance:'oppose', text:'Voted no on the One Big Beautiful Bill Act, condemning its Medicaid and SNAP reductions; it passed the House 218–214 on July 3, 2025 with every Democrat opposed.', evidence:'Recorded a No vote on H.R. 1, Roll Call 190, July 3, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/2025190'} },
-      { topic:'Green New Deal', icon:'🌱', pos:'support', issueKey:'climate_action', issueStance:'support', text:'The lead House author of the Green New Deal, a resolution pairing rapid decarbonization with a federal jobs-and-investment program to phase out fossil fuels.', evidence:'Lead House author of the Green New Deal resolution, introduced in 2019.', source:{label:'Congress.gov', url:'https://www.congress.gov/bill/116th-congress/house-resolution/109'} },
+      { topic:'Voted Against H.R.1', icon:'🏥', pos:'oppose', issueKey:'healthcare', issueStance:'oppose', text:'Voted no on the One Big Beautiful Bill Act, condemning its Medicaid and SNAP reductions; it passed the House 218–214 on July 3, 2025 with every Democrat opposed. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “I of course have have been a very vocal defender or advocate of Medicare for all, for example.”', evidence:'Recorded a No vote on H.R. 1, Roll Call 190, July 3, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/2025190'} , sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 38:54)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=2334", excerpt:"\"I of course have have been a very vocal defender or advocate of Medicare for all, for example.\"" },
+        ]},
+      { topic:'Green New Deal', icon:'🌱', pos:'support', issueKey:'climate_action', issueStance:'support', text:'The lead House author of the Green New Deal, a resolution pairing rapid decarbonization with a federal jobs-and-investment program to phase out fossil fuels. On Pod Save America, July 6, 2023, she said, “the inflation reduction Act was a massive step in terms of our climate agenda”', evidence:'Lead House author of the Green New Deal resolution, introduced in 2019.', source:{label:'Congress.gov', url:'https://www.congress.gov/bill/116th-congress/house-resolution/109'} , sources:[
+          { type:"interview (YouTube, Pod Save America)", label:"YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 52:52)", date:"2023-07-06", link:"https://youtu.be/y0JLzuJl7Ps?t=3172", excerpt:"\"the inflation reduction Act was a massive step in terms of our climate agenda\"" },
+        ]},
       { topic:'Cost of Living & Housing', icon:'💵', pos:'support', issueKey:'cost_living', issueStance:'support', text:'Centers her agenda on the cost of living for working families — rent and housing, health care and child care — arguing federal policy should ease those pressures rather than cut the safety net.', source:{label:'ocasio-cortez.house.gov', url:'https://ocasio-cortez.house.gov'} },
-      { topic:'Taxing Extreme Wealth', icon:'📈', pos:'support', issueKey:'econ_corp_account', issueStance:'support', text:'Argues the ultra-wealthy and large corporations should pay higher taxes to fund health care, housing and climate programs — the message behind her "tax the rich" advocacy.', source:{label:'ocasio-cortez.house.gov', url:'https://ocasio-cortez.house.gov'} },
+      { topic:'Taxing Extreme Wealth', icon:'📈', pos:'support', issueKey:'econ_corp_account', issueStance:'support', text:'Argues the ultra-wealthy and large corporations should pay higher taxes to fund health care, housing and climate programs — the message behind her "tax the rich" advocacy. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “that\'s an impossible amount of money to imagine in tax cuts to the wealthiest 1% of Americans.”', source:{label:'ocasio-cortez.house.gov', url:'https://ocasio-cortez.house.gov'} , sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 65:00)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=3900", excerpt:"\"that's an impossible amount of money to imagine in tax cuts to the wealthiest 1% of Americans.\"" },
+        ]},
       { topic:'Immigration', icon:'🛡', pos:'support', issueKey:'immigration_reform', issueStance:'support', text:'Supports a path to legal status for undocumented immigrants and opposes mass deportation and expanded detention, a consistent position since her first term.', source:{label:'ocasio-cortez.house.gov', url:'https://ocasio-cortez.house.gov'} },
       // ── Recent action (Batch 16, July 2026, verified) ──
       { topic:'"Fighting Oligarchy" Tour', icon:'📢', pos:'support', issueKey:'econ_corp_account', issueStance:'support', text:'Co-headlined a nationwide "Fighting Oligarchy" rally tour with Sen. Bernie Sanders through 2025, drawing large crowds around a message that concentrated corporate and billionaire wealth is distorting American politics.', source:{label:'ocasio-cortez.house.gov', url:'https://ocasio-cortez.house.gov'} },
@@ -3934,6 +3940,293 @@
         text:'Says she is opposed to any further military aid to Israel, including defensive systems, because "the Israeli government is well able to fund the Iron Dome system" and she will not send more taxpayer dollars to a government that "consistently ignores international law."',
         evidence:'A shift from her earlier record, which opposed offensive weapons while explicitly backing Iron Dome and other defensive systems.',
         source:{label:'ocasio-cortez.house.gov', url:'https://ocasio-cortez.house.gov'} },
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect Medicare", icon:"🩺", pos:"support", issueKey:"medicare", issueStance:"support", claim:'campaign',
+        text:"Wants to lower the Medicare eligibility age: \"I want the age of Medicare to be lowered to zero,\" and says even lowering it to 50 would make many people more secure. On The Weekly Show with Jon Stewart, January 23, 2025, she said, “we should be lowering the age of Medicare I want the age of Medicare to be lowered to zero”",
+        evidence:"The Weekly Show with Jon Stewart, January 23, 2025, at 51:05.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | The Weekly Show with Jon Stewart, Jan. 23, 2025 (at 51:05)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | The Weekly Show with Jon Stewart, Jan. 23, 2025 (at 51:05)", url:"https://youtu.be/eeheoxWzf2o?t=3065"},
+        sources:[
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Alexandria Ocasio-Cortez | The Weekly Show with Jon Stewart, Jan. 23, 2025 (at 51:05)", date:"2025-01-23", link:"https://youtu.be/eeheoxWzf2o?t=3065", excerpt:"\"we should be lowering the age of Medicare I want the age of Medicare to be lowered to zero\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect Medicaid", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
+        text:"Criticizes efforts to kick people with disabilities off Medicaid while the Pentagon has not passed an audit, calling it corruption stealing from the public. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “And we are out here trying to kick people with disabilities disabilities off of Medicaid. It is corruption that is stealing from the public coffers.”",
+        evidence:"Town Hall (Glens Falls, NY), March 9, 2026, at 68:35.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 68:35)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 68:35)", url:"https://youtu.be/PGXcJChlcxM?t=4115"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 68:35)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=4115", excerpt:"\"And we are out here trying to kick people with disabilities disabilities off of Medicaid. It is corruption that is stealing from the public coffers.\"" },
+        ] },
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect Social Security", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
+        text:"Condemns votes to cut hundreds of billions from Medicaid, veterans benefits and Social Security to fund tax cuts for billionaires. On Fighting Oligarchy rally (Los Angeles), April 13, 2025, she said, “advance cuts on hundreds of billions of dollars from Medicaid and veterans benefits and Social Security so that they can take that money and give it to the billionaires”",
+        evidence:"Fighting Oligarchy rally (Los Angeles), April 13, 2025, at 6:21.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 6:21)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 6:21)", url:"https://youtu.be/msQ9_YDmrC4?t=381"},
+        sources:[
+          { type:"rally speech (YouTube, Fighting Oligarchy rally (Los Angeles))", label:"YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 6:21)", date:"2025-04-13", link:"https://youtu.be/msQ9_YDmrC4?t=381", excerpt:"\"advance cuts on hundreds of billions of dollars from Medicaid and veterans benefits and Social Security so that they can take that money and give it to the billionaires\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Raise the Minimum Wage", icon:"💵", pos:"support", issueKey:"minimum_wage", issueStance:"support", claim:'campaign',
+        text:"Calls for raising the minimum wage to a living wage. On UChicago Institute of Politics, May 9, 2026, she said, “We need to raise a living wage in America.”",
+        evidence:"UChicago Institute of Politics, May 9, 2026, at 10:38.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 10:38)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 10:38)", url:"https://youtu.be/nbzYO_e9xnw?t=638"},
+        sources:[
+          { type:"interview (YouTube, UChicago Institute of Politics)", label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 10:38)", date:"2026-05-09", link:"https://youtu.be/nbzYO_e9xnw?t=638", excerpt:"\"We need to raise a living wage in America.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Union & Bargaining Rights", icon:"🤝", pos:"support", issueKey:"union_rights", issueStance:"support", claim:'campaign',
+        text:"Says unions won weekends and higher wages through collective power, and that collective power is needed again to achieve universal health care. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “the only way unions ever got us a weekend and higher wages is because we had the audacity to believe in our collective power.”",
+        evidence:"Town Hall (Glens Falls, NY), March 9, 2026, at 59:57.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 59:57)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 59:57)", url:"https://youtu.be/PGXcJChlcxM?t=3597"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 59:57)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=3597", excerpt:"\"the only way unions ever got us a weekend and higher wages is because we had the audacity to believe in our collective power.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Get Money Out of Politics", icon:"💸", pos:"support", issueKey:"campaign_finance", issueStance:"support", claim:'campaign',
+        text:"Supports legislation to overturn Citizens United and kick big money out of politics. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “We have to kick out big money in politics. Um I'm a huge fan of legislation supporting the overturning of Citizens United”",
+        evidence:"Town Hall (Glens Falls, NY), March 9, 2026, at 86:47.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 86:47)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 86:47)", url:"https://youtu.be/PGXcJChlcxM?t=5207"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 86:47)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=5207", excerpt:"\"We have to kick out big money in politics. Um I'm a huge fan of legislation supporting the overturning of Citizens United\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Ban Congressional Stock Trading", icon:"🚫", pos:"support", issueKey:"stock_trading_ban", issueStance:"support", claim:'campaign',
+        text:"Says it should not be normal for elected representatives to day trade individual stocks with sensitive information, and that members cannot vote objectively when their money is tied up in industry stocks. On Fighting Oligarchy rally (Los Angeles), April 13, 2025, she said, “it is normal for elected representatives who swear an oath to the American people to day trade individual stocks”",
+        evidence:"Fighting Oligarchy rally (Los Angeles), April 13, 2025, at 9:44.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 9:44)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 9:44)", url:"https://youtu.be/msQ9_YDmrC4?t=584"},
+        sources:[
+          { type:"rally speech (YouTube, Fighting Oligarchy rally (Los Angeles))", label:"YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 9:44)", date:"2025-04-13", link:"https://youtu.be/msQ9_YDmrC4?t=584", excerpt:"\"it is normal for elected representatives who swear an oath to the American people to day trade individual stocks\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Senate Filibuster", icon:"🎙", pos:"oppose", issueKey:"senate_filibuster", issueStance:"oppose", claim:'campaign',
+        text:"Argues the filibuster lets senators avoid responsibility for consequential votes and should not shield them. On UChicago Institute of Politics, May 9, 2026, she said, “let these senators actually assume personal responsibility for once for their own political decisions instead of hiding be behind this amorphous lack of responsibility for anything. And that's what the filibuster represents.”",
+        evidence:"UChicago Institute of Politics, May 9, 2026, at 47:18.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 47:18)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 47:18)", url:"https://youtu.be/nbzYO_e9xnw?t=2838"},
+        sources:[
+          { type:"interview (YouTube, UChicago Institute of Politics)", label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 47:18)", date:"2026-05-09", link:"https://youtu.be/nbzYO_e9xnw?t=2838", excerpt:"\"let these senators actually assume personal responsibility for once for their own political decisions instead of hiding be behind this amorphous lack of responsibility for anything. And that's what the filibuster represents.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Redistricting & Gerrymandering", icon:"🧩", pos:"support", issueKey:"redistricting_gerrymandering", issueStance:"support", claim:'campaign',
+        text:"Says elected officials choosing their voters is unhealthy and backs looking at redistricting as Americans rather than by state. On UChicago Institute of Politics, May 9, 2026, she said, “I don't think that that uh elected officials choosing their voters is healthy as opposed to voters choosing their elected officials.”",
+        evidence:"UChicago Institute of Politics, May 9, 2026, at 54:23.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 54:23)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 54:23)", url:"https://youtu.be/nbzYO_e9xnw?t=3263"},
+        sources:[
+          { type:"interview (YouTube, UChicago Institute of Politics)", label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 54:23)", date:"2026-05-09", link:"https://youtu.be/nbzYO_e9xnw?t=3263", excerpt:"\"I don't think that that uh elected officials choosing their voters is healthy as opposed to voters choosing their elected officials.\"" },
+        ] },
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Mass Deportations & ICE", icon:"🚨", pos:"oppose", issueKey:"deportations", issueStance:"oppose", claim:'campaign',
+        text:"Calls to abolish ICE, saying Americans will not benefit from rounding up innocent people and building a mass surveillance state. On UChicago Institute of Politics, May 9, 2026, she said, “I'm We need to abolish ICE.”",
+        evidence:"UChicago Institute of Politics, May 9, 2026, at 71:06.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 71:06)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 71:06)", url:"https://youtu.be/nbzYO_e9xnw?t=4266"},
+        sources:[
+          { type:"interview (YouTube, UChicago Institute of Politics)", label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 71:06)", date:"2026-05-09", link:"https://youtu.be/nbzYO_e9xnw?t=4266", excerpt:"\"I'm We need to abolish ICE.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"DACA & Dreamers", icon:"🎓", pos:"support", issueKey:"daca_dreamers", issueStance:"support", claim:'campaign',
+        text:"Asks where the DREAM Act and immigration reform are, saying the Democratic Party has not tried with Latino voters. On Pod Save America, October 25, 2022, she said, “where's our DREAM Act? Where is our immigration reform?”",
+        evidence:"Pod Save America, October 25, 2022, at 12:56.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Pod Save America, Oct. 25, 2022 (at 12:56)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Pod Save America, Oct. 25, 2022 (at 12:56)", url:"https://youtu.be/wfZL3GVj8ps?t=776"},
+        sources:[
+          { type:"interview (YouTube, Pod Save America)", label:"YouTube — Alexandria Ocasio-Cortez | Pod Save America, Oct. 25, 2022 (at 12:56)", date:"2022-10-25", link:"https://youtu.be/wfZL3GVj8ps?t=776", excerpt:"\"where's our DREAM Act? Where is our immigration reform?\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Tariffs & Household Prices", icon:"💵", pos:"oppose", issueKey:"tariffs_prices", issueStance:"oppose", claim:'campaign',
+        text:"Calls Trump tariff scheme corrupt and disastrous and says it was about manipulating markets and hurting retirees, not manufacturing. On Fighting Oligarchy rally (Los Angeles), April 13, 2025, she said, “Trump's corrupt and disastrous tariff scheme. I hope that we all see now that this that the White House house's tariff shuffle here didn't have anything to do with manufacturing like they claimed.”",
+        evidence:"Fighting Oligarchy rally (Los Angeles), April 13, 2025, at 10:28.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 10:28)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 10:28)", url:"https://youtu.be/msQ9_YDmrC4?t=628"},
+        sources:[
+          { type:"rally speech (YouTube, Fighting Oligarchy rally (Los Angeles))", label:"YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 10:28)", date:"2025-04-13", link:"https://youtu.be/msQ9_YDmrC4?t=628", excerpt:"\"Trump's corrupt and disastrous tariff scheme. I hope that we all see now that this that the White House house's tariff shuffle here didn't have anything to do with manufacturing like they claimed.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"Calls the cover-up around the Epstein files a clear break of the law, saying DOJ has not released what Congress required and victims have been exposed. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “the cover-up around the Epstein files is such a clear uh break of the law. Congress gave explicit um explicit instruction to the Department of Justice on what needs to be made public, and that has not happened.”",
+        evidence:"Town Hall (Glens Falls, NY), March 9, 2026, at 84:38.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 84:38)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 84:38)", url:"https://youtu.be/PGXcJChlcxM?t=5078"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 84:38)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=5078", excerpt:"\"the cover-up around the Epstein files is such a clear uh break of the law. Congress gave explicit um explicit instruction to the Department of Justice on what needs to be made public, and that has not happened.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Big Tech Antitrust", icon:"🔍", pos:"support", issueKey:"antitrust_big_tech", issueStance:"support", claim:'campaign',
+        text:"Calls for going after monopoly power and antitrust enforcement as mechanisms of economic agency. On UChicago Institute of Politics, May 9, 2026, she said, “we also need to go after monopoly power, antirust.”",
+        evidence:"UChicago Institute of Politics, May 9, 2026, at 10:12.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 10:12)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 10:12)", url:"https://youtu.be/nbzYO_e9xnw?t=612"},
+        sources:[
+          { type:"interview (YouTube, UChicago Institute of Politics)", label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 10:12)", date:"2026-05-09", link:"https://youtu.be/nbzYO_e9xnw?t=612", excerpt:"\"we also need to go after monopoly power, antirust.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Student Debt & College Access", icon:"🎒", pos:"support", issueKey:"student_debt_college_access", issueStance:"support", claim:'campaign',
+        text:"Urges suspending interest on student loans while the new debt relief plan proceeds, noting borrowers may pay interest on balances set to be forgiven. On Pod Save America, July 6, 2023, she said, “I think suspending interest is um totally fair game”",
+        evidence:"Pod Save America, July 6, 2023, at 39:23.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 39:23)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 39:23)", url:"https://youtu.be/y0JLzuJl7Ps?t=2363"},
+        sources:[
+          { type:"interview (YouTube, Pod Save America)", label:"YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 39:23)", date:"2023-07-06", link:"https://youtu.be/y0JLzuJl7Ps?t=2363", excerpt:"\"I think suspending interest is um totally fair game\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect LGBTQ+ Rights", icon:"🏳️‍🌈", pos:"support", issueKey:"lgbtq_rights", issueStance:"support", claim:'campaign',
+        text:"Warns the Supreme Court is stripping inalienable rights from LGBTQ Americans after overturning Roe, and asks where the line is. On Pod Save America, July 6, 2023, she said, “they are now stripping certain inalienable rights from lgbtq Americans and we have to ask ourselves what if they can do this”",
+        evidence:"Pod Save America, July 6, 2023, at 51:43.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 51:43)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 51:43)", url:"https://youtu.be/y0JLzuJl7Ps?t=3103"},
+        sources:[
+          { type:"interview (YouTube, Pod Save America)", label:"YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 51:43)", date:"2023-07-06", link:"https://youtu.be/y0JLzuJl7Ps?t=3103", excerpt:"\"they are now stripping certain inalienable rights from lgbtq Americans and we have to ask ourselves what if they can do this\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Insulin Costs", icon:"💉", pos:"support", issueKey:"insulin_costs", issueStance:"support", claim:'campaign',
+        text:"Points to capping insulin at $35 as a material change people felt. On Pod Save America, July 6, 2023, she said, “we've brought insulin down we've cap the price of insulin to 35”",
+        evidence:"Pod Save America, July 6, 2023, at 60:05.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 60:05)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 60:05)", url:"https://youtu.be/y0JLzuJl7Ps?t=3605"},
+        sources:[
+          { type:"interview (YouTube, Pod Save America)", label:"YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 60:05)", date:"2023-07-06", link:"https://youtu.be/y0JLzuJl7Ps?t=3605", excerpt:"\"we've brought insulin down we've cap the price of insulin to 35\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Lower Prescription Drug Prices", icon:"💉", pos:"support", issueKey:"health_drug_prices", issueStance:"support", claim:'campaign',
+        text:"Criticizes industry-aligned Democrats for blocking a Build Back Better prescription drug pricing provision that would have made prescriptions more affordable. On The Weekly Show with Jon Stewart, January 23, 2025, she said, “we had this massive prescription drug pricing provision in there that was going to make so many prescriptions more affordable for people”",
+        evidence:"The Weekly Show with Jon Stewart, January 23, 2025, at 24:32.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | The Weekly Show with Jon Stewart, Jan. 23, 2025 (at 24:32)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | The Weekly Show with Jon Stewart, Jan. 23, 2025 (at 24:32)", url:"https://youtu.be/eeheoxWzf2o?t=1472"},
+        sources:[
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Alexandria Ocasio-Cortez | The Weekly Show with Jon Stewart, Jan. 23, 2025 (at 24:32)", date:"2025-01-23", link:"https://youtu.be/eeheoxWzf2o?t=1472", excerpt:"\"we had this massive prescription drug pricing provision in there that was going to make so many prescriptions more affordable for people\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Child Tax Credit", icon:"👶", pos:"support", issueKey:"child_tax_credit", issueStance:"support", claim:'campaign',
+        text:"Supports extending or making permanent the COVID-era child tax credit if Democrats win seats back. On Pod Save America, July 6, 2023, she said, “during covid we did have that child tax credit um that we were able to implement and if we get those seats back then we can see if we can extend it or make it permanent”",
+        evidence:"Pod Save America, July 6, 2023, at 60:20.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 60:20)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 60:20)", url:"https://youtu.be/y0JLzuJl7Ps?t=3620"},
+        sources:[
+          { type:"interview (YouTube, Pod Save America)", label:"YouTube — Alexandria Ocasio-Cortez | Pod Save America, Jul. 6, 2023 (at 60:20)", date:"2023-07-06", link:"https://youtu.be/y0JLzuJl7Ps?t=3620", excerpt:"\"during covid we did have that child tax credit um that we were able to implement and if we get those seats back then we can see if we can extend it or make it permanent\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"ACA Premium Tax Credits", icon:"🧾", pos:"support", issueKey:"aca_subsidies", issueStance:"support", claim:'campaign',
+        text:"Says the immediate fix is to extend the ACA subsidies as Democrats have been fighting to do in Congress. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “We need to extend the ACA subsidies as we've been fighting in Congress.”",
+        evidence:"Town Hall (Glens Falls, NY), March 9, 2026, at 38:03.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 38:03)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 38:03)", url:"https://youtu.be/PGXcJChlcxM?t=2283"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 38:03)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=2283", excerpt:"\"We need to extend the ACA subsidies as we've been fighting in Congress.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Federal Workforce Cuts", icon:"✂️", pos:"oppose", issueKey:"federal_workforce_cuts", issueStance:"oppose", claim:'campaign',
+        text:"Condemns the administration for firing federal workers, noting many federal workers are veterans. On Fighting Oligarchy rally (Los Angeles), April 13, 2025, she said, “to fire our federal workers and fleece and abandon our veterans”",
+        evidence:"Fighting Oligarchy rally (Los Angeles), April 13, 2025, at 15:29.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 15:29)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 15:29)", url:"https://youtu.be/msQ9_YDmrC4?t=929"},
+        sources:[
+          { type:"rally speech (YouTube, Fighting Oligarchy rally (Los Angeles))", label:"YouTube — Alexandria Ocasio-Cortez | Fighting Oligarchy rally (Los Angeles), Apr. 13, 2025 (at 15:29)", date:"2025-04-13", link:"https://youtu.be/msQ9_YDmrC4?t=929", excerpt:"\"to fire our federal workers and fleece and abandon our veterans\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"AI Safety Rules", icon:"🤖", pos:"support", issueKey:"ai_regulation", issueStance:"support", claim:'campaign',
+        text:"Criticizes the administration for giving the AI industry preferential treatment in exchange for little to no common-sense guardrails, while it builds a surveillance state. On UChicago Institute of Politics, May 9, 2026, she said, “they're doing it in exchange for little to no common sense guard rails for people.”",
+        evidence:"UChicago Institute of Politics, May 9, 2026, at 42:58.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 42:58)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 42:58)", url:"https://youtu.be/nbzYO_e9xnw?t=2578"},
+        sources:[
+          { type:"interview (YouTube, UChicago Institute of Politics)", label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 42:58)", date:"2026-05-09", link:"https://youtu.be/nbzYO_e9xnw?t=2578", excerpt:"\"they're doing it in exchange for little to no common sense guard rails for people.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Chemical & Pesticide Maker Liability", icon:"🧪", pos:"support", issueKey:"public_health_vs_chemical_liability", issueStance:"support", claim:'campaign',
+        text:"Highlights glyphosate (Roundup) as identified as a tremendous cause of cancer and criticizes big companies that obscure and discredit scientists sounding alarms. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “the spraying glyphosate aka Roundup um the source of huge amounts of lawsuits uh because it has been identified as a tremendous cause of cancer”",
+        evidence:"Town Hall (Glens Falls, NY), March 9, 2026, at 95:27.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 95:27)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 95:27)", url:"https://youtu.be/PGXcJChlcxM?t=5727"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 95:27)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=5727", excerpt:"\"the spraying glyphosate aka Roundup um the source of huge amounts of lawsuits uh because it has been identified as a tremendous cause of cancer\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Keep Public Lands Public", icon:"🏞", pos:"support", issueKey:"lands_keep_public", issueStance:"support", claim:'campaign',
+        text:"Warns that taking public lands away from the public prevents people’s own access to them. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “the increased using of public lands and taking public lands away from the public uh as well, which prevents our own access to it.”",
+        evidence:"Town Hall (Glens Falls, NY), March 9, 2026, at 95:00.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 95:00)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 95:00)", url:"https://youtu.be/PGXcJChlcxM?t=5700"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 95:00)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=5700", excerpt:"\"the increased using of public lands and taking public lands away from the public uh as well, which prevents our own access to it.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Invest in Public Schools", icon:"🍎", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
+        text:"Says we should treat teaching as dignified, honorable work through how teachers are paid, working conditions and school design. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “treating teaching as the dignified and honorable work that it is.”",
+        evidence:"Town Hall (Glens Falls, NY), March 9, 2026, at 79:15.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 79:15)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 79:15)", url:"https://youtu.be/PGXcJChlcxM?t=4755"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 79:15)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=4755", excerpt:"\"treating teaching as the dignified and honorable work that it is.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Air Quality", icon:"🌬️", pos:"support", issueKey:"air_quality", issueStance:"support", claim:'campaign',
+        text:"Notes air pollution in a neighborhood is directly correlated with school outcomes. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “That that air pollution in a neighborhood is directly correlated to school outcomes.”",
+        evidence:"Town Hall (Glens Falls, NY), March 9, 2026, at 80:09.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 80:09)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 80:09)", url:"https://youtu.be/PGXcJChlcxM?t=4809"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 80:09)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=4809", excerpt:"\"That that air pollution in a neighborhood is directly correlated to school outcomes.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Criminal Justice Reform", icon:"🤝", pos:"support", issueKey:"justice_reform", issueStance:"support", claim:'campaign',
+        text:"Criticizes using second-grade test scores to plan future prison beds and says we should plan for colleges and businesses instead. On Town Hall (Glens Falls, NY), March 9, 2026, she said, “we can stop living in a world where we're planning for prison beds instead of planning for new for colleges”",
+        evidence:"Town Hall (Glens Falls, NY), March 9, 2026, at 80:27.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 80:27)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 80:27)", url:"https://youtu.be/PGXcJChlcxM?t=4827"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall (Glens Falls, NY))", label:"YouTube — Alexandria Ocasio-Cortez | Town Hall (Glens Falls, NY), Mar. 9, 2026 (at 80:27)", date:"2026-03-09", link:"https://youtu.be/PGXcJChlcxM?t=4827", excerpt:"\"we can stop living in a world where we're planning for prison beds instead of planning for new for colleges\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Wealth Inequality & Tax Fairness", icon:"📊", pos:"support", issueKey:"wealth_inequality_tax_fairness", issueStance:"support", claim:'campaign',
+        text:"Says the country needs to revisit its historic tax systems because taxation is about the construction of oligarchy in the economy. On UChicago Institute of Politics, May 9, 2026, she said, “we need to revisit the tax systems that we have already had in the history of our country.”",
+        evidence:"UChicago Institute of Politics, May 9, 2026, at 9:53.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 9:53)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 9:53)", url:"https://youtu.be/nbzYO_e9xnw?t=593"},
+        sources:[
+          { type:"interview (YouTube, UChicago Institute of Politics)", label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 9:53)", date:"2026-05-09", link:"https://youtu.be/nbzYO_e9xnw?t=593", excerpt:"\"we need to revisit the tax systems that we have already had in the history of our country.\"" },
+        ] },
+
+      // ── Rep. Alexandria Ocasio-Cortez YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Expand Voting Access", icon:"📩", pos:"support", issueKey:"voting_access", issueStance:"support", claim:'campaign',
+        text:"Warns against looking the other way as Voting Rights Act districts are stripped out of Congress. On UChicago Institute of Politics, May 9, 2026, she said, “We start looking the other way as a as as VRA districts start to get stripped out of our Congress.”",
+        evidence:"UChicago Institute of Politics, May 9, 2026, at 74:06.",
+        detail:"Stated position, not a vote — YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 74:06)",
+        source:{label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 74:06)", url:"https://youtu.be/nbzYO_e9xnw?t=4446"},
+        sources:[
+          { type:"interview (YouTube, UChicago Institute of Politics)", label:"YouTube — Alexandria Ocasio-Cortez | UChicago Institute of Politics, May 9, 2026 (at 74:06)", date:"2026-05-09", link:"https://youtu.be/nbzYO_e9xnw?t=4446", excerpt:"\"We start looking the other way as a as as VRA districts start to get stripped out of our Congress.\"" },
+        ] },
     ],
     // ── National / federal figures · Batch 9 · Top of the federal ticket (July 2026) ──
     // Top-down completion of the federal org chart: Cabinet leadership (AG, DHS,
