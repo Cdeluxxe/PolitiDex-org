@@ -25,3 +25,17 @@
 
 4. **Test Suite (`scripts/test-stance-guide-funded.mjs`)**
    - Offline Node tests covering interrupt detection, action allowlisting, Hard Sunlight invariants, voice + thinking routing, and client checkpoint/revert + manual fallback.
+
+## Compass Freemium Tier Breakdown
+**Core principle — express lane, never a lockout:** Every PolitiDex stance card, issue page, Word vs Action record, and manual stance-recording tool stays 100% open to every visitor on every tier. **Compass** is the conversational express lane—never a paywall on civic data or participation.
+
+| Tier | What's Included | Role in Unit Economics | Cap & Refill Behavior |
+|---|---|---|---|
+| **Free** | Generous starter allowance of Compass prompts (conversational Q&A + stance drafting) plus full manual stance access | Zero-barrier onboarding and habit formation | Monthly refill cap (same pattern as PolitiDex's existing monthly caps); gracefully switches to default-to-manual mode when reached |
+| **Basic Membership** | Expanded monthly Compass prompt allowance across all 252 canonical topics | Covers AI serving cost cleanly with predictable unit economics | Higher monthly refill cap; automatic default-to-manual fallback if exhausted |
+| **Premium** | Full **frontier voice listening + frontier thinking + live screen-control actions** (`open_topic`, `highlight_card`, `show_evidence`, `open_confirm_card`, instant stop-and-revert) | High-value margin tier that funds free civic access | Generous monthly refill cap with optional top-up/refill; never locks out manual stance editing |
+
+### Key Guardrails
+- **Monthly refill cap:** Mirrors PolitiDex's existing monthly refill model so serving costs stay bounded without punitive hard lockouts.
+- **Graceful downgrade:** Hitting a monthly Compass cap never traps a user—Compass hands off smoothly into manual mode with all confirmed stances and Transparency Ledger entries intact.
+- **Hard Sunlight Rule across all tiers:** Free, Basic, and Premium all share the exact same explicit-confirmation gate; no tier ever auto-saves a stance without the user's click.
