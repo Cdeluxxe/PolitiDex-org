@@ -566,3 +566,200 @@ html.pdx-co-reduced-motion .pdx-co-truth-bloom,
 .pdx-co-zip-head { font-weight: 700; color: #F5C542; font-size: 0.8rem; }
 .pdx-co-zip-rep { color: #dbe7ff; text-decoration: underline; text-underline-offset: 2px; font-size: 0.86rem; }
 #pdx-compass-overlay.pdx-co-over-welcome.pdx-co-drawer-open .pdx-co-orb-wrap { display: none; }
+
+/* ══ Truth North "Eye of Light" emblem ══════════════════════════════════════ */
+.pdx-co-orb { overflow: visible; }
+.pdx-co-orb .pdx-co-rose.pdx-tn {
+  width: 3.55rem;
+  height: 3.55rem;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 480px) { .pdx-co-orb .pdx-co-rose.pdx-tn { width: 3.15rem; height: 3.15rem; } }
+@media (max-width: 640px) {
+  #pdx-compass-overlay[data-mode="idle"] .pdx-co-orb .pdx-co-rose.pdx-tn { width: 2.5rem; height: 2.5rem; }
+}
+.pdx-tn-orbit, .pdx-tn-rays, .pdx-tn-bezel, .pdx-tn-eye, .pdx-tn-iris, .pdx-tn-stars, .pdx-tn-star {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+}
+.pdx-tn-star, .pdx-tn-dot, .pdx-tn-orbit, .pdx-tn-eye, .pdx-tn-iris, .pdx-tn-rays, .pdx-tn-bezel {
+  transition: stroke 300ms ease, fill 300ms ease, opacity 300ms ease, filter 300ms ease;
+}
+
+/* Idle: warm gold shimmer on bezel & rays, breathing eye glow, slow star twinkle */
+.pdx-tn-rays { animation: pdxTnGoldShimmer 4.5s ease-in-out infinite; }
+.pdx-tn-bezel { animation: pdxTnGoldShimmer 4.5s ease-in-out infinite; }
+.pdx-tn-eye { animation: pdxTnEyeBreathe 3.6s ease-in-out infinite; }
+.pdx-tn-star { animation: pdxTnTwinkle 3.2s ease-in-out infinite; }
+.pdx-tn-star-2 { animation-delay: 0.6s; }
+.pdx-tn-star-3 { animation-delay: 1.2s; }
+.pdx-tn-star-4 { animation-delay: 1.8s; }
+.pdx-tn-star-5 { animation-delay: 2.4s; }
+@keyframes pdxTnGoldShimmer {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 0.5px rgba(245, 197, 66, 0.3)); }
+  50% { filter: brightness(1.22) drop-shadow(0 0 2px rgba(245, 197, 66, 0.65)); }
+}
+@keyframes pdxTnEyeBreathe {
+  0%, 100% { filter: drop-shadow(0 0 1px rgba(125, 211, 252, 0.55)); }
+  50% { filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.95)); }
+}
+@keyframes pdxTnTwinkle {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+/* Listening: orbital rings + stars shift to luminous cyan/teal pulse; iris widens */
+#pdx-compass-overlay[data-orb-state="listening"] .pdx-tn-orbits, #pdx-compass-overlay[data-orb-state="listening"] .pdx-tn-orbit { stroke: #38bdf8; opacity: 1; animation: pdxTnListenPulse 1.3s ease-in-out infinite; }
+#pdx-compass-overlay[data-orb-state="listening"] .pdx-tn-stars { fill: #22d3ee; }
+#pdx-compass-overlay[data-orb-state="listening"] .pdx-tn-star { animation: pdxTnListenStar 1.3s ease-in-out infinite; }
+#pdx-compass-overlay[data-orb-state="listening"] .pdx-tn-iris { transform: scale(1.18); transition: transform 320ms ease; }
+@keyframes pdxTnListenPulse {
+  0%, 100% { filter: drop-shadow(0 0 0.5px rgba(56, 189, 248, 0.5)); opacity: 0.75; }
+  50% { filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.95)); opacity: 1; }
+}
+@keyframes pdxTnListenStar {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+#pdx-compass-overlay[data-orb-state="listening"] .pdx-co-orb {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 5px rgba(56, 189, 248, 0.22), 0 0 26px rgba(34, 211, 238, 0.5);
+}
+
+/* Thinking: orbital rings counter-rotate; golden-amber shimmer sweeps rays + bezel */
+#pdx-compass-overlay[data-orb-state="thinking"] .pdx-tn-orbit-a { animation: pdxTnSpin 7s linear infinite; }
+#pdx-compass-overlay[data-orb-state="thinking"] .pdx-tn-orbit-b { animation: pdxTnSpinRev 7s linear infinite; }
+#pdx-compass-overlay[data-orb-state="thinking"] .pdx-tn-rays,
+#pdx-compass-overlay[data-orb-state="thinking"] .pdx-tn-bezel { animation: pdxTnAmberSweep 1.6s ease-in-out infinite; }
+@keyframes pdxTnSpin { from { transform: rotate(-32deg); } to { transform: rotate(328deg); } }
+@keyframes pdxTnSpinRev { from { transform: rotate(32deg); } to { transform: rotate(-328deg); } }
+@keyframes pdxTnAmberSweep {
+  0%, 100% { filter: brightness(0.95) drop-shadow(0 0 0 rgba(251, 191, 36, 0)); }
+  50% { filter: brightness(1.35) drop-shadow(0 0 3px rgba(251, 191, 36, 0.85)); }
+}
+
+/* Talking: eye hub + sun rays bloom with speech-cadence pulse; stars brighten on peaks */
+#pdx-compass-overlay[data-orb-state="talking"] .pdx-tn-eye { animation: pdxTnTalkEye 0.9s ease-in-out infinite; }
+#pdx-compass-overlay[data-orb-state="talking"] .pdx-tn-rays { animation: pdxTnTalkRays 0.9s ease-in-out infinite; }
+#pdx-compass-overlay[data-orb-state="talking"] .pdx-tn-star { animation: pdxTnTalkStar 0.9s ease-in-out infinite; }
+@keyframes pdxTnTalkEye {
+  0%, 100% { filter: drop-shadow(0 0 1.5px rgba(125, 211, 252, 0.7)); }
+  45% { filter: drop-shadow(0 0 6px rgba(186, 230, 253, 1)) drop-shadow(0 0 10px rgba(245, 197, 66, 0.55)); }
+}
+@keyframes pdxTnTalkRays {
+  0%, 100% { filter: brightness(1); }
+  45% { filter: brightness(1.45) drop-shadow(0 0 3px rgba(255, 226, 138, 0.9)); }
+}
+@keyframes pdxTnTalkStar {
+  0%, 100% { opacity: 0.6; }
+  45% { opacity: 1; filter: drop-shadow(0 0 2px #FFF1B8); }
+}
+
+/* Inline PolitiDex links inside Compass replies */
+.pdx-co-inline-link { color: #F5C542; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+
+/* Reduced motion: keep state colors, drop animation */
+@media (prefers-reduced-motion: reduce) {
+  .pdx-tn-rays, .pdx-tn-bezel, .pdx-tn-eye, .pdx-tn-star, .pdx-tn-orbit { animation: none !important; }
+}
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-tn-rays,
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-tn-bezel,
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-tn-eye,
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-tn-star,
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-tn-orbit { animation: none !important; }
+
+/* ══ Living sun rays (state-reactive) ═══════════════════════════════════ */
+.pdx-tn-ray {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+/* Idle: slow calm warm sunlight breathe/drift */
+.pdx-tn-rays { animation: pdxTnRayDrift 9s ease-in-out infinite; }
+.pdx-tn-ray { animation: pdxTnRayBreathe 5.5s ease-in-out infinite; }
+@keyframes pdxTnRayDrift {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+@keyframes pdxTnRayBreathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+/* Listening: gentle inward-attuned teal/gold ripple */
+#pdx-compass-overlay[data-orb-state="listening"] .pdx-tn-rays { animation: none; }
+#pdx-compass-overlay[data-orb-state="listening"] .pdx-tn-ray {
+  stroke: #5eead4;
+  animation: pdxTnRayInward 2.2s ease-in-out infinite;
+}
+@keyframes pdxTnRayInward {
+  0% { stroke-dashoffset: -60; opacity: 0.35; }
+  50% { opacity: 1; }
+  100% { stroke-dashoffset: 40; opacity: 0.45; }
+}
+
+/* Thinking: faster rotational solar-sweep shimmer around the dial */
+#pdx-compass-overlay[data-orb-state="thinking"] .pdx-tn-rays { animation: pdxTnRaySweep 3.2s linear infinite; }
+#pdx-compass-overlay[data-orb-state="thinking"] .pdx-tn-ray { animation: pdxTnRaySweepPulse 0.9s ease-in-out infinite; }
+@keyframes pdxTnRaySweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes pdxTnRaySweepPulse {
+  0%, 100% { opacity: 0.5; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.5); }
+}
+
+/* Talking: warm radiant outward sun-flare pulses synced with speech cadence */
+#pdx-compass-overlay[data-orb-state="talking"] .pdx-tn-rays { animation: none; }
+#pdx-compass-overlay[data-orb-state="talking"] .pdx-tn-ray { animation: pdxTnRayFlare 0.9s ease-out infinite; }
+@keyframes pdxTnRayFlare {
+  0% { stroke-dashoffset: 45; opacity: 0.55; transform: scale(0.94); filter: brightness(1); }
+  40% { opacity: 1; transform: scale(1.08); filter: brightness(1.55) drop-shadow(0 0 2px rgba(255, 226, 138, 0.9)); }
+  100% { stroke-dashoffset: -30; opacity: 0.6; transform: scale(1); filter: brightness(1); }
+}
+
+/* ══ Eye of Light: gaze + blinking ══════════════════════════════════════ */
+.pdx-co-eye-iris {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  transform: translate(var(--pdx-eye-x, 0px), var(--pdx-eye-y, 0px));
+  transition: transform 420ms cubic-bezier(.2,.8,.2,1);
+}
+.pdx-tn-lid {
+  fill: #0B1628;
+  stroke: #D4AF37;
+  stroke-width: 0.5;
+  transform-box: view-box;
+  transition: transform 90ms ease-in-out;
+}
+.pdx-tn-lid-upper { transform: translateY(-9px); }
+.pdx-tn-lid-lower { transform: translateY(9px); }
+.pdx-tn-eye.is-blinking .pdx-tn-lid-upper { animation: pdxTnBlinkUpper 200ms ease-in-out; }
+.pdx-tn-eye.is-blinking .pdx-tn-lid-lower { animation: pdxTnBlinkLower 200ms ease-in-out; }
+@keyframes pdxTnBlinkUpper {
+  0%, 100% { transform: translateY(-9px); }
+  45%, 60% { transform: translateY(0.6px); }
+}
+@keyframes pdxTnBlinkLower {
+  0%, 100% { transform: translateY(9px); }
+  45%, 60% { transform: translateY(-0.4px); }
+}
+#pdx-compass-overlay[data-orb-state="listening"] .pdx-tn-eye-aura { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pdx-tn-ray, .pdx-tn-rays, .pdx-tn-eye.is-blinking .pdx-tn-lid { animation: none !important; }
+  .pdx-co-eye-iris { transition: none !important; transform: none !important; }
+}
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-tn-ray,
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-tn-rays { animation: none !important; }
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-co-eye-iris { transition: none !important; transform: none !important; }
+
+/* Truth North emblem carries its own antique-gold bezel + orbital rings, so the
+   older reeded coin-edge ring is retired visually to give the emblem room. */
+.pdx-co-orb::before { display: none; }
+.pdx-co-orb { border-color: rgba(212, 175, 55, 0.35); }
+.pdx-co-orb .pdx-co-rose.pdx-tn { width: 4rem; height: 4rem; }
+@media (max-width: 480px) { .pdx-co-orb .pdx-co-rose.pdx-tn { width: 3.5rem; height: 3.5rem; } }
+@media (max-width: 640px) {
+  #pdx-compass-overlay[data-mode="idle"] .pdx-co-orb .pdx-co-rose.pdx-tn { width: 2.7rem; height: 2.7rem; }
+}

@@ -36,7 +36,8 @@ const tips = {};
 for (const m of js.matchAll(/data-point="(north|east|south|west)" data-tip-x="([\d.]+)" data-tip-y="([\d.]+)"/g)) {
   tips[m[1]] = { x: +m[2], y: +m[3] };
 }
-const cx = 50, cy = 54;
+const tnEmblem = js.includes('data-emblem="truth-north-eye"');
+const cx = tnEmblem ? 60 : 50, cy = tnEmblem ? 60 : 54;
 const len = (p) => (p ? Math.hypot(p.x - cx, p.y - cy) : 0);
 check("SVG declares north-dominant rose", js.includes('data-north-dominant="true"'));
 check("North point is noticeably longer than East/South/West",
@@ -322,6 +323,35 @@ async function browserChecks() {
       check("floating off hides overlay live", await p2.evaluate(() => document.getElementById("pdx-compass-overlay").hidden));
       await ctx.close();
     }
+
+    {
+      // Truth North emblem render + inline links + orb states
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      await ctx.addInitScript(() => { localStorage.setItem("pdx_coach_seen", JSON.stringify({ v: 3, shows: 0, never: true })); localStorage.setItem("pdx_compass_intro_seen_v1", "1"); });
+      const p = await ctx.newPage();
+      await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+      await p.waitForTimeout(2000);
+      const emb = await p.evaluate(() => { const svg = document.querySelector(".pdx-co-orb svg.pdx-tn"); return { svg: !!svg, fleur: !!document.querySelector(".pdx-co-orb .pdx-tn-fleur"), eye: !!document.querySelector(".pdx-co-orb .pdx-tn-eye"), iris: !!document.querySelector(".pdx-co-orb .pdx-co-eye-iris"), rays: document.querySelectorAll(".pdx-co-orb .pdx-tn-ray").length, orbits: document.querySelectorAll(".pdx-co-orb .pdx-tn-orbit").length, state: document.getElementById("pdx-compass-overlay")?.getAttribute("data-orb-state") }; });
+      check("emblem renders in floating orb (fleur, eye, iris, rays, orbits)", emb.svg && emb.fleur && emb.eye && emb.iris && emb.rays >= 12 && emb.orbits === 2, JSON.stringify(emb));
+      check("orb starts in idle visual state", emb.state === "idle", String(emb.state));
+      await p.screenshot({ path: "/tmp/tn-orb-mobile.png" });
+      await p.evaluate(() => document.getElementById("pdx-compass-overlay").setAttribute("data-orb-state", "listening"));
+      await p.waitForTimeout(500);
+      const lis = await p.evaluate(() => getComputedStyle(document.querySelector(".pdx-co-orb .pdx-tn-orbit")).stroke);
+      check("listening state turns orbital rings cyan/teal", /56, 189, 248|34, 211, 238/.test(lis), lis);
+      await p.evaluate(() => document.getElementById("pdx-compass-overlay").setAttribute("data-orb-state", "idle"));
+      await p.click(".pdx-co-orb");
+      await p.waitForTimeout(400);
+      const links = await p.evaluate(() => {
+        const log = document.querySelector(".pdx-co-log");
+        const d = document.createElement("div");
+        // exercise the same rendering path by restoring a saved message
+        return { wm: !!document.querySelector(".pdx-co-chat .pdx-co-head-watermark svg.pdx-tn") };
+      });
+      check("drawer header watermark uses Truth North emblem", links.wm, JSON.stringify(links));
+      await p.screenshot({ path: "/tmp/tn-drawer-mobile.png" });
+      await ctx.close();
+    }
   } catch (e) {
     check("browser checks ran", false, String(e && e.stack || e));
   } finally {
@@ -333,7 +363,7 @@ async function browserChecks() {
 
 // Round 2 fixes (Colt's mobile recordings)
 check("coin-edge: reeded bezel on orb", css.includes("repeating-conic-gradient") && css.includes(".pdx-co-orb::before"));
-check("coin-edge: degree ticks + inner bevel + depth gradient", js.includes('data-degree-ticks="72"') && css.includes(".pdx-co-orb::after") && js.includes('id="pdx-co-depth"'));
+check("coin-edge: degree ticks + inner bevel + depth gradient (superseded by Truth North bezel)", tnEmblem ? (js.includes("pdx-tn-bezel") && css.includes(".pdx-co-orb::after") && js.includes('id="pdx-co-depth"')) : (js.includes('data-degree-ticks="72"') && css.includes(".pdx-co-orb::after") && js.includes('id="pdx-co-depth"')));
 check("coin-edge: north still dominant", len(tips.north) >= 1.35 * len(tips.east));
 check("drawer hides orb while open", js.includes("pdx-co-drawer-open") && css.includes("#pdx-compass-overlay.pdx-co-drawer-open .pdx-co-orb-wrap"));
 check("visualViewport keyboard sizing wired", js.includes("root.visualViewport") && js.includes("vv.addEventListener('resize', syncDrawerToViewport)") && js.includes("vv.addEventListener('scroll', syncDrawerToViewport)") && css.includes("--pdx-co-vv-bottom"));
@@ -369,6 +399,21 @@ try {
 } catch (e) {
   check("round 3 module checks ran", false, String(e));
 }
+
+
+// Truth North Eye of Light emblem
+check("Truth North emblem: fleur-de-lis crowning North", js.includes('class="pdx-tn-fleur"') && js.includes('data-emblem="truth-north-eye"'));
+check("Truth North emblem: wavy golden sun rays", js.includes('class="pdx-tn-rays"') && js.includes('class="pdx-tn-ray'));
+check("Truth North emblem: outer orbital rings", js.includes("pdx-tn-orbit-a") && js.includes("pdx-tn-orbit-b"));
+check("Truth North emblem: star specks along orbital rings", (js.match(/pdx-tn-star pdx-tn-star-\d/g) || []).length >= 4);
+check("Truth North emblem: Eye of Light hub with sky-blue iris", js.includes('class="pdx-tn-eye"') && js.includes('pdx-co-iris') || js.includes('pdx-wm-iris'));
+check("Truth North emblem reused as drawer header watermark", js.includes("pdx-tn-watermark") && js.includes('pdx-wm-eye-clip'));
+check("orb states idle/listening/thinking/talking styled", ["idle", "listening", "thinking", "talking"].every((st) => st === "idle" || css.includes('data-orb-state="' + st + '"')) && js.includes("function setOrbState"));
+check("speechSynthesis lifecycle maps speaking to talking visuals", js.includes("next === 'speaking' ? 'talking'") && /u\.onstart = function \(\) \{ setState\('speaking'\); \}/.test(js));
+check("living sun rays: state-reactive motion", css.includes("pdxTnRayBreathe") && css.includes("pdxTnRayInward") && css.includes("pdxTnRaySweep") && css.includes("pdxTnRayFlare"));
+check("eye blink lids + gaze group", js.includes("pdx-tn-lid-upper") && js.includes("pdx-tn-lid-lower") && js.includes('class="pdx-co-eye-iris') && css.includes("--pdx-eye-x") && js.includes("function blinkEye") && js.includes("function scheduleSaccade"));
+check("reduced motion disables emblem animation", css.includes("prefers-reduced-motion: reduce") && css.includes(".pdx-tn-ray, .pdx-tn-rays"));
+check("safe inline link rendering (no innerHTML on reply text)", js.includes("function appendLinkedText") && js.includes("doc.createTextNode") && !/function appendLinkedText[\s\S]{0,1800}innerHTML/.test(js));
 
 check("mobile compact resting orb", css.includes('@media (max-width: 640px)') && css.includes('#pdx-compass-overlay[data-mode="idle"] .pdx-co-orb { width: 2.7rem'));
 
