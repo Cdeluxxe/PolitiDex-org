@@ -587,6 +587,7 @@
         state === 'thinking' ? 'Thinking…' :
         state === 'speaking' ? 'Speaking…' : 'Ready';
     }
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   function clearIntroTimers() {
@@ -805,8 +806,10 @@
     if (!ui || !ui.log || !text) return;
     var d = doc.createElement('div');
     d.className = 'pdx-co-msg pdx-co-msg-' + role;
-    if (role === 'compass') appendLinkedText(d, text);
-    else d.textContent = text;
+    if (role === 'compass') {
+      appendLinkedText(d, text);
+      if (typeof setTopStripLine === 'function') setTopStripLine(text);
+    } else d.textContent = text;
     ui.log.appendChild(d);
     ui.log.scrollTop = ui.log.scrollHeight;
     if (!restoringChat) saveChat();
@@ -848,6 +851,7 @@
     ui.orb.setAttribute('aria-expanded', 'true');
     syncDrawerToViewport();
     markWelcomed(true);
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   function showChat(opts) {
@@ -870,6 +874,7 @@
     if (opts.mic) toggleMic();
     autoGrowInput();
     syncDrawerToViewport();
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   function sitBack() {
@@ -887,6 +892,7 @@
     setState('idle');
     markWelcomed(true);
     syncDrawerToViewport();
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   function stopSpeaking() {
@@ -897,6 +903,7 @@
     var s = readSettings();
     var finished = false;
     function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
+    if (text && typeof setTopStripLine === 'function') setTopStripLine(text);
     if (!s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
     stopClip();
     try {
@@ -1317,14 +1324,16 @@
       triggerScaleFocusEasing(el);
       return;
     }
-    var size = ui.orb.getBoundingClientRect().width || 64;
+    var wasDocked = ui.root.getAttribute('data-docked') === 'true';
+    ui.root.setAttribute('data-docked', 'true');
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
     var home = ui.orb.getBoundingClientRect();
+    var size = home.width || 64;
     var pos = dockPosition(el.getBoundingClientRect(), size, root.innerWidth, root.innerHeight);
-    if (ui.root.getAttribute('data-docked') !== 'true') {
+    if (!wasDocked) {
       ui.orbWrap.style.left = home.left + 'px';
       ui.orbWrap.style.top = home.top + 'px';
     }
-    ui.root.setAttribute('data-docked', 'true');
     dockTarget = el;
     dockScrollY = root.pageYOffset || 0;
     triggerScaleFocusEasing(el);
@@ -1347,6 +1356,7 @@
       ui.orbWrap.style.left = '';
       ui.orbWrap.style.top = '';
     }
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   /* ── Page-guide actions: smooth scroll + golden highlight + pill ──────── */
@@ -2710,6 +2720,7 @@
     });
     ui.root.insertBefore(el, ui.orbWrap);
     followupEl = el;
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
     requestAnimationFrame(function () { if (followupEl) followupEl.classList.add('is-in'); });
   }
   function hideFollowup() {
@@ -2718,6 +2729,7 @@
     var el = followupEl;
     followupEl = null;
     if (el.parentNode) el.parentNode.removeChild(el);
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   function dockHero(immediate) {
@@ -3062,9 +3074,11 @@
     if (!doc.body) return null;
     if (!buildOverlay()) return doc.getElementById(ROOT_ID);
     applyFloatingSetting();
+    if (typeof bindUnifiedTopStrip === 'function') bindUnifiedTopStrip();
     setState('idle');
     keepReachableOverWelcome();
     maybeFirstVisit();
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
     return ui.root;
   }
 
@@ -3204,6 +3218,7 @@
   function karaokeShow(key, stepLabel) {
     var el = ensureKaraoke();
     var text = CLIP_TEXT[key] || '';
+    if (text && typeof setTopStripLine === 'function') setTopStripLine(text);
     karaokeWords = text.split(/\s+/).filter(Boolean);
     el.innerHTML = (stepLabel ? '<span class="pdx-co-karaoke-step">' + stepLabel + '</span>' : '') +
       '<span class="pdx-co-karaoke-words">' + karaokeWords.map(function (w, i) {
@@ -3366,6 +3381,7 @@
     v.classList.toggle('is-off', vm);
     var tb = tourBarEl && tourBarEl.querySelector('[data-tour="mute"]');
     if (tb) { tb.innerHTML = vm ? '&#128263; Unmute' : '&#128266; Mute'; tb.setAttribute('aria-pressed', vm ? 'true' : 'false'); }
+    if (typeof syncTopBarMuteButtons === 'function') syncTopBarMuteButtons(mm, vm);
   }
   function toggleMicMuted() {
     var v = !micMuted();
@@ -3408,7 +3424,8 @@
   }
   function placeDockControls() {
     if (!dockCtlEl || !ui) return;
-    var show = readSettings().floating && ui.root && !ui.root.hidden;
+    var inTopStrip = typeof hasUnifiedEyeBar === 'function' && hasUnifiedEyeBar() && typeof isCompassActiveSurface === 'function' && !isCompassActiveSurface();
+    var show = readSettings().floating && ui.root && !ui.root.hidden && !inTopStrip;
     dockCtlEl.hidden = !show;
     if (!show) { if (dockGhostEl) dockGhostEl.hidden = true; return; }
     var away = tourActive || ui.root.getAttribute('data-docked') === 'true' || heroActive;
@@ -3598,11 +3615,13 @@
     stopClip();
     try { if (root.speechSynthesis && root.speechSynthesis.cancel) root.speechSynthesis.cancel(); } catch (e) {}
     showHearCue(false);
-    if (!tourActive) {
-      try { var h = ui.orb.getBoundingClientRect(); tourHome = { left: h.left, top: h.top, width: h.width, height: h.height }; } catch (e) {}
-    }
+    var wasTour = tourActive;
     tourActive = true;
     tourEnding = false;
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    if (!wasTour) {
+      try { var h = ui.orb.getBoundingClientRect(); tourHome = h.width ? { left: h.left, top: h.top, width: h.width, height: h.height } : cornerHomeRect(); } catch (e) {}
+    }
     ui.root.setAttribute('data-compass-tour', 'active');
     doc.documentElement.setAttribute('data-pdx-compass-tour', 'active');
     ensureDockControls();
@@ -3709,6 +3728,7 @@
     tourSeq++;
     clearTourAdvance();
     stopClip();
+    if (state === 'speaking') setState('idle');
     tourClearSpots();
     karaokeHide();
     if (tourBarEl) tourBarEl.hidden = true;
@@ -3716,7 +3736,8 @@
     doc.documentElement.removeAttribute('data-pdx-compass-tour');
     returnEmblemHome();
     if (dockGhostEl) dockGhostEl.hidden = true;
-    setTimeout(placeDockControls, 800);
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    setTimeout(function () { placeDockControls(); if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface(); }, 800);
   }
   function endTour(skip) {
     if (!tourActive) return;
@@ -3745,7 +3766,11 @@
   // Welcome closed mid-tour → end the tour cleanly.
   if (typeof setInterval === 'function') setInterval(function () {
     if (tourActive && !welcomeOpen()) finishTourReturn();
-    if (ui) { placeDockControls(); if (karaokeEl && !karaokeEl.hidden) placeKaraoke(); }
+    if (ui) {
+      if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+      placeDockControls();
+      if (karaokeEl && !karaokeEl.hidden) placeKaraoke();
+    }
   }, 250);
   root.addEventListener('resize', function () { placeTourBar(); placeKaraoke(); placeDockControls(); });
 
@@ -3813,6 +3838,140 @@
     });
   }
 
+
+  /* ══ Unified Compass + All-Seeing Eye slim sticky top strip ═══════════ */
+  var TOP_LINE_KEY = 'pdx_compass_last_line_v1';
+  var DEFAULT_TOP_LINE = 'Bound by Truth — search the record or ask Compass anything.';
+  var topStripBound = false;
+  var lastTopStripLine = DEFAULT_TOP_LINE;
+
+  function hasUnifiedEyeBar() {
+    return !!(doc.getElementById('pdx-eye') && doc.getElementById('pdx-compass-topstrip'));
+  }
+
+  function isCompassActiveSurface() {
+    if (heroActive || tourActive || walkthroughActive || introActive || followupEl) return true;
+    if (welcomeOpen()) return true;
+    if (ui && ui.root) {
+      if (ui.root.getAttribute('data-docked') === 'true') return true;
+      var m = ui.root.getAttribute('data-mode');
+      if (m === 'chat' || m === 'welcome' || m === 'intro') return true;
+    }
+    if (state === 'speaking' || state === 'listening' || state === 'thinking') return true;
+    return false;
+  }
+
+  function syncTopBarMuteButtons(mm, vm) {
+    var eye = doc.getElementById('pdx-eye');
+    if (!eye) return;
+    var m = eye.querySelector('[data-co-bar="mic"]');
+    var v = eye.querySelector('[data-co-bar="voice"]');
+    if (m) {
+      m.innerHTML = mm ? ICON_MIC_OFF : ICON_MIC;
+      m.setAttribute('aria-pressed', mm ? 'true' : 'false');
+      m.setAttribute('aria-label', mm ? 'Compass mic is muted — tap to unmute the mic' : 'Mute Compass mic');
+      m.title = mm ? 'Mic muted' : 'Mute mic';
+      m.classList.toggle('is-off', mm);
+    }
+    if (v) {
+      v.innerHTML = vm ? ICON_SPK_OFF : ICON_SPK;
+      v.setAttribute('aria-pressed', vm ? 'true' : 'false');
+      v.setAttribute('aria-label', vm ? 'Compass voice is muted — tap to unmute Compass voice' : 'Stop / mute Compass voice');
+      v.title = vm ? 'Voice muted' : 'Mute voice';
+      v.classList.toggle('is-off', vm);
+    }
+  }
+
+  function setTopStripLine(text) {
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+    if (clean.length > 220) clean = clean.slice(0, 217).trimEnd() + '…';
+    lastTopStripLine = clean;
+    try { if (ss()) ss().setItem(TOP_LINE_KEY, clean); } catch (e) {}
+    var txtEl = doc.getElementById('pdx-compass-topstrip-text');
+    if (txtEl) txtEl.textContent = clean;
+    var lineBtn = doc.querySelector('#pdx-compass-topstrip .pdx-co-topstrip-line');
+    if (lineBtn) lineBtn.title = clean;
+  }
+
+  function getTopStripLine() {
+    var txtEl = doc.getElementById('pdx-compass-topstrip-text');
+    return (txtEl && txtEl.textContent) ? txtEl.textContent : lastTopStripLine;
+  }
+
+  function launchGuidedTour() {
+    unlockAudioSync();
+    if (ui && ui.root.getAttribute('data-mode') === 'chat') sitBack();
+    if (startTour()) return true;
+    try {
+      var coach = root.PDXCoach;
+      if (coach && typeof coach._open === 'function' && !doc.getElementById('pdx-first-visit-coach')) {
+        if (!coach._open('')) coach._open('loc');
+      } else {
+        openWelcome();
+      }
+    } catch (e) { openWelcome(); }
+    setTimeout(function () { startTour(); }, 90);
+    return true;
+  }
+
+  function syncUnifiedSurface() {
+    if (!ui || !ui.root) return 'active';
+    var unified = hasUnifiedEyeBar();
+    ui.root.setAttribute('data-unified-eye', unified ? 'true' : 'false');
+    var surface = (unified && !isCompassActiveSurface()) ? 'topstrip' : 'active';
+    ui.root.setAttribute('data-surface', surface);
+    try { doc.documentElement.setAttribute('data-pdx-compass-surface', surface); } catch (e) {}
+    var strip = doc.getElementById('pdx-compass-topstrip');
+    if (strip) {
+      strip.setAttribute('data-state', state || 'idle');
+      strip.setAttribute('data-surface', surface);
+      strip.hidden = !readSettings().floating;
+    }
+    var embBtn = doc.getElementById('pdx-eye-compass-btn');
+    if (embBtn) {
+      embBtn.setAttribute('aria-expanded', ui.root.getAttribute('data-mode') === 'chat' ? 'true' : 'false');
+    }
+    syncTopBarMuteButtons(micMuted(), voiceMuted());
+    if (dockCtlEl) placeDockControls();
+    return surface;
+  }
+
+  function bindUnifiedTopStrip() {
+    if (topStripBound) return;
+    var eye = doc.getElementById('pdx-eye');
+    if (!eye) return;
+    topStripBound = true;
+    try {
+      var saved = ss() && ss().getItem(TOP_LINE_KEY);
+      if (saved) setTopStripLine(saved);
+    } catch (e) {}
+    eye.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest && ev.target.closest('[data-co-bar]');
+      if (!btn) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      var action = btn.getAttribute('data-co-bar');
+      if (action === 'ask') {
+        unlockAudioSync();
+        if (ui && ui.root.getAttribute('data-mode') === 'chat') sitBack();
+        else showChat({ focus: true });
+      } else if (action === 'tour') {
+        launchGuidedTour();
+      } else if (action === 'mic') {
+        ensureDockControls();
+        toggleMicMuted();
+      } else if (action === 'voice') {
+        ensureDockControls();
+        toggleVoiceMuted();
+      }
+    });
+    doc.addEventListener('pdx:coach-dismissed', function () {
+      setTimeout(syncUnifiedSurface, 20);
+    });
+    syncTopBarMuteButtons(micMuted(), voiceMuted());
+  }
+
   root.PDXCompassOverlay = {
     SETTINGS_KEY: SETTINGS_KEY,
     WELCOMED_KEY: WELCOMED_KEY,
@@ -3859,7 +4018,12 @@
     setDrawerView: setDrawerView,
     openProfile: function () { showChat({ view: 'profile' }); },
     setState: setState,
-    getState: function () { return state; }
+    getState: function () { return state; },
+    syncUnifiedSurface: syncUnifiedSurface,
+    setTopStripLine: setTopStripLine,
+    getTopStripLine: getTopStripLine,
+    getSurface: function () { return ui && ui.root ? ui.root.getAttribute('data-surface') : 'active'; },
+    launchGuidedTour: launchGuidedTour
   };
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
