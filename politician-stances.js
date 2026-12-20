@@ -5869,11 +5869,342 @@
     ],
     fetterman: [ // John Fetterman — 🏛 U.S. Senator (D-PA)
       { topic:'Independent Streak', icon:'⚖️', pos:'mixed', issueKey:'gov_balance', issueStance:'mixed', text:'Judges legislation and nominations case by case rather than on a fixed ideological line, positioning himself as pragmatic and hard to pigeonhole.', source:{label:'fetterman.senate.gov', url:'https://www.fetterman.senate.gov'} },
-      { topic:'Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'An outspoken supporter of Israel, holding a notably more hawkish position on Middle East policy than much of the American left.', source:{label:'fetterman.senate.gov', url:'https://www.fetterman.senate.gov'} },
-      { topic:'Border Security', icon:'🛡', pos:'mixed', issueKey:'border_security', issueStance:'mixed', text:'Says Democrats should take border security seriously, and voted to confirm several of the administration’s nominees, including the EPA administrator.', evidence:'Voted to confirm Lee Zeldin as EPA Administrator, Jan. 29, 2025.', source:{label:'The Hill', url:'https://thehill.com/policy/energy-environment/5113937-lee-zeldin-confirmed-epa/'} },
-      { topic:'Steel & Manufacturing', icon:'🏭', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'A vocal defender of the domestic steel industry and union jobs in Pennsylvania.', source:{label:'fetterman.senate.gov', url:'https://www.fetterman.senate.gov'} },
-      { topic:'Healthcare', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Supports protecting Medicaid and the Affordable Care Act and opposed the 2025 law\'s health-coverage reductions.', source:{label:'fetterman.senate.gov', url:'https://www.fetterman.senate.gov'} },
-      { topic:'Deporting Criminal Migrants', icon:'🛂', pos:'support', issueKey:'deportations', issueStance:'support', text:'Describes himself as “a very pro-immigration Democrat” who still believes the country “deserves a secured border” and that migrants who commit crimes should be deported, while pressing for a path to citizenship for working families.', source:{label:'Sen. John Fetterman — statement', url:'https://www.fetterman.senate.gov/fetterman-statement-on-department-of-homeland-security-in-minnesota-minibus-appropriations/'} },
+      { topic:'Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'An outspoken supporter of Israel, holding a notably more hawkish position on Middle East policy than much of the American left. On The Weekly Show with Jon Stewart, August 5, 2026, he said, “I can\'t ever turn my back to Israel after after where it\'s at.”', source:{label:'fetterman.senate.gov', url:'https://www.fetterman.senate.gov'},
+        sources:[
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 47:31)", date:"2026-08-05", link:"https://youtu.be/U3BMAkJIlnw?t=2851", excerpt:"\"I can't ever turn my back to Israel after after where it's at.\"" }
+        ] },
+      { topic:'Border Security', icon:'🛡', pos:'mixed', issueKey:'border_security', issueStance:'mixed', text:'Says Democrats should take border security seriously, and voted to confirm several of the administration’s nominees, including the EPA administrator. On POLITICO "The Conversation" interview, February 13, 2026, he said, “For me, it\'s always like secure our border.”', evidence:'Voted to confirm Lee Zeldin as EPA Administrator, Jan. 29, 2025.', source:{label:'The Hill', url:'https://thehill.com/policy/energy-environment/5113937-lee-zeldin-confirmed-epa/'},
+        sources:[
+          { type:"interview (YouTube, POLITICO \"The Conversation\" interview)", label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 3:48)", date:"2026-02-13", link:"https://youtu.be/LlT6d9Dz3eU?t=228", excerpt:"\"For me, it's always like secure our border.\"" }
+        ] },
+      { topic:'Steel & Manufacturing', icon:'🏭', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'A vocal defender of the domestic steel industry and union jobs in Pennsylvania. On The Joe Rogan Experience #2222, November 2, 2024, he said, “to me steel is National Security”', source:{label:'fetterman.senate.gov', url:'https://www.fetterman.senate.gov'},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2222)", label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:46:49)", date:"2024-11-02", link:"https://youtu.be/_y-59phRHRM?t=6409", excerpt:"\"to me steel is National Security\"" }
+        ] },
+      { topic:'Healthcare', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Supports protecting Medicaid and the Affordable Care Act and opposed the 2025 law\'s health-coverage reductions. On NewsNation interview, October 16, 2025, he said, “I would love to have a conversation about uh extending the tax credits for healthcare.”', source:{label:'fetterman.senate.gov', url:'https://www.fetterman.senate.gov'},
+        sources:[
+          { type:"interview (YouTube, NewsNation interview)", label:"YouTube — John Fetterman | NewsNation interview, Oct. 16, 2025 (at 12:07)", date:"2025-10-16", link:"https://youtu.be/jfwihLdUq38?t=727", excerpt:"\"I would love to have a conversation about uh extending the tax credits for healthcare.\"" }
+        ] },
+      { topic:'Deporting Criminal Migrants', icon:'🛂', pos:'support', issueKey:'deportations', issueStance:'support', text:'Describes himself as “a very pro-immigration Democrat” who still believes the country “deserves a secured border” and that migrants who commit crimes should be deported, while pressing for a path to citizenship for working families. On The Weekly Show with Jon Stewart, August 5, 2026, he said, “deport all of the criminals, 100% deport all of them.”', source:{label:'Sen. John Fetterman — statement', url:'https://www.fetterman.senate.gov/fetterman-statement-on-department-of-homeland-security-in-minnesota-minibus-appropriations/'},
+        sources:[
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 13:43)", date:"2026-08-05", link:"https://youtu.be/U3BMAkJIlnw?t=823", excerpt:"\"deport all of the criminals, 100% deport all of them.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Congress Must Authorize Hostilities with Iran", icon:"⚔️", pos:"oppose", issueKey:"iran_hostilities", issueStance:"oppose", claim:'campaign',
+        text:"Says he supports President Trump's decision to launch the war with Iran and calls what it accomplished remarkable. He has also said he would vote down the Iranian War Powers resolution again and that presidents should keep flexibility for surgical strikes. On Face the Nation (CBS), March 12, 2026, he said, “I think it makes me the only Democrat in the Senate that supports that.”",
+        evidence:"Face the Nation (CBS), March 12, 2026, at 0:15.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 0:15)",
+        source:{label:"YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 0:15)", url:"https://youtu.be/HBUrAZJj4ek?t=15"},
+        sources:[
+          { type:"interview (YouTube, Face the Nation (CBS))", label:"YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 0:15)", date:"2026-03-12", link:"https://youtu.be/HBUrAZJj4ek?t=15", excerpt:"\"I think it makes me the only Democrat in the Senate that supports that.\"" },
+          { type:"interview (YouTube, POLITICO \"The Conversation\" interview)", label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 18:15)", date:"2026-02-13", link:"https://youtu.be/LlT6d9Dz3eU?t=1095", excerpt:"\"they want to bring up the Iranian War Powers Act. I'll vote that down too again.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Iran", icon:"🇮🇷", pos:"support", issueKey:"iran_policy", issueStance:"support", claim:'campaign',
+        text:"Says the Iranian regime must be held accountable and must never be allowed to build a nuclear bomb. He adds that he will continue to vote to support the operation. On Face the Nation (CBS), April 29, 2026, he said, “we really must demand that they can't have a nuclear bomb.”",
+        evidence:"Face the Nation (CBS), April 29, 2026, at 1:09.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | Face the Nation (CBS), Apr. 29, 2026 (at 1:09)",
+        source:{label:"YouTube — John Fetterman | Face the Nation (CBS), Apr. 29, 2026 (at 1:09)", url:"https://youtu.be/SI-PUFBAQpY?t=69"},
+        sources:[
+          { type:"interview (YouTube, Face the Nation (CBS))", label:"YouTube — John Fetterman | Face the Nation (CBS), Apr. 29, 2026 (at 1:09)", date:"2026-04-29", link:"https://youtu.be/SI-PUFBAQpY?t=69", excerpt:"\"we really must demand that they can't have a nuclear bomb.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Government Shutdowns", icon:"⏸", pos:"support", issueKey:"government_shutdowns", issueStance:"support", claim:'campaign',
+        text:"Says keeping the government open is a core Senate responsibility and opposes using shutdowns as leverage. On NewsNation interview, October 16, 2025, he said, “But you don't hold shutting the government down as a hostage.”",
+        evidence:"NewsNation interview, October 16, 2025, at 1:37.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | NewsNation interview, Oct. 16, 2025 (at 1:37)",
+        source:{label:"YouTube — John Fetterman | NewsNation interview, Oct. 16, 2025 (at 1:37)", url:"https://youtu.be/jfwihLdUq38?t=97"},
+        sources:[
+          { type:"interview (YouTube, NewsNation interview)", label:"YouTube — John Fetterman | NewsNation interview, Oct. 16, 2025 (at 1:37)", date:"2025-10-16", link:"https://youtu.be/jfwihLdUq38?t=97", excerpt:"\"But you don't hold shutting the government down as a hostage.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Mail-In Voting", icon:"📬", pos:"support", issueKey:"mail_voting", issueStance:"support", claim:'campaign',
+        text:"Defends mail-in voting as safe and notes Pennsylvania Republicans pushed for it in 2019. On Face the Nation (CBS), March 12, 2026, he said, “The president is constantly critical on mail-in voting, and that's ridiculous. It's safe.”",
+        evidence:"Face the Nation (CBS), March 12, 2026, at 6:38.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 6:38)",
+        source:{label:"YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 6:38)", url:"https://youtu.be/HBUrAZJj4ek?t=398"},
+        sources:[
+          { type:"interview (YouTube, Face the Nation (CBS))", label:"YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 6:38)", date:"2026-03-12", link:"https://youtu.be/HBUrAZJj4ek?t=398", excerpt:"\"The president is constantly critical on mail-in voting, and that's ridiculous. It's safe.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Voter ID", icon:"🪪", pos:"support", issueKey:"voter_id", issueStance:"support", claim:'campaign',
+        text:"Says showing basic state ID to vote is reasonable and supports free state IDs if it becomes mandatory. On Face the Nation (CBS), March 12, 2026, he said, “I believe 83% of Americans think that it's reasonable to show ID to vote.”",
+        evidence:"Face the Nation (CBS), March 12, 2026, at 7:39.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 7:39)",
+        source:{label:"YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 7:39)", url:"https://youtu.be/HBUrAZJj4ek?t=459"},
+        sources:[
+          { type:"interview (YouTube, Face the Nation (CBS))", label:"YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 7:39)", date:"2026-03-12", link:"https://youtu.be/HBUrAZJj4ek?t=459", excerpt:"\"I believe 83% of Americans think that it's reasonable to show ID to vote.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"SAVE Act / Proof of Citizenship", icon:"🪪", pos:"oppose", issueKey:"proof_of_citizenship", issueStance:"oppose", claim:'campaign',
+        text:"Says he will not vote for the SAVE Act, while also refusing to call voter ID 'Jim Crow 2.0'. On POLITICO \"The Conversation\" interview, February 13, 2026, he said, “No. No, I'm I I won't.”",
+        evidence:"POLITICO \"The Conversation\" interview, February 13, 2026, at 24:49.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 24:49)",
+        source:{label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 24:49)", url:"https://youtu.be/LlT6d9Dz3eU?t=1489"},
+        sources:[
+          { type:"interview (YouTube, POLITICO \"The Conversation\" interview)", label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 24:49)", date:"2026-02-13", link:"https://youtu.be/LlT6d9Dz3eU?t=1489", excerpt:"\"No. No, I'm I I won't.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Senate Filibuster", icon:"🎙", pos:"support", issueKey:"senate_filibuster", issueStance:"support", claim:'campaign',
+        text:"Says Democrats, including himself, were wrong to want to eliminate the filibuster and that it is their only real leverage. On The Weekly Show with Jon Stewart, August 5, 2026, he said, “we, including me, we were so wrong about scrapping the filibuster back in the 2022 cycle.”",
+        evidence:"The Weekly Show with Jon Stewart, August 5, 2026, at 9:02.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 9:02)",
+        source:{label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 9:02)", url:"https://youtu.be/U3BMAkJIlnw?t=542"},
+        sources:[
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 9:02)", date:"2026-08-05", link:"https://youtu.be/U3BMAkJIlnw?t=542", excerpt:"\"we, including me, we were so wrong about scrapping the filibuster back in the 2022 cycle.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"LGBTQ Rights", icon:"🏳️‍🌈", pos:"support", issueKey:"lgbtq_rights", issueStance:"support", claim:'campaign',
+        text:"Says he has not backed away from support for the gay and trans community. On The Weekly Show with Jon Stewart, August 5, 2026, he said, “I don't pick on turn our back on the gay or trans community in America.”",
+        evidence:"The Weekly Show with Jon Stewart, August 5, 2026, at 13:20.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 13:20)",
+        source:{label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 13:20)", url:"https://youtu.be/U3BMAkJIlnw?t=800"},
+        sources:[
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 13:20)", date:"2026-08-05", link:"https://youtu.be/U3BMAkJIlnw?t=800", excerpt:"\"I don't pick on turn our back on the gay or trans community in America.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Same-Sex Marriage", icon:"💍", pos:"support", issueKey:"same_sex_marriage", issueStance:"support", claim:'campaign',
+        text:"Recalls solemnizing a same-sex marriage as Braddock mayor when it was illegal in Pennsylvania and says he believes in that equality. On Face the Nation (CBS), March 12, 2026, he said, “I believe in in that kinds of equality.”",
+        evidence:"Face the Nation (CBS), March 12, 2026, at 10:16.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 10:16)",
+        source:{label:"YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 10:16)", url:"https://youtu.be/HBUrAZJj4ek?t=616"},
+        sources:[
+          { type:"interview (YouTube, Face the Nation (CBS))", label:"YouTube — John Fetterman | Face the Nation (CBS), Mar. 12, 2026 (at 10:16)", date:"2026-03-12", link:"https://youtu.be/HBUrAZJj4ek?t=616", excerpt:"\"I believe in in that kinds of equality.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Ukraine Aid", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"Says he fully supports a rigorous defense of Ukraine against Putin and urged Tomahawk missiles for Ukraine. On NewsNation interview, October 16, 2025, he said, “I in fact, I just on social media encouraged uh President Trump to provide tomahawks uh to the Ukrainians.”",
+        evidence:"NewsNation interview, October 16, 2025, at 2:07.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | NewsNation interview, Oct. 16, 2025 (at 2:07)",
+        source:{label:"YouTube — John Fetterman | NewsNation interview, Oct. 16, 2025 (at 2:07)", url:"https://youtu.be/jfwihLdUq38?t=127"},
+        sources:[
+          { type:"interview (YouTube, NewsNation interview)", label:"YouTube — John Fetterman | NewsNation interview, Oct. 16, 2025 (at 2:07)", date:"2025-10-16", link:"https://youtu.be/jfwihLdUq38?t=127", excerpt:"\"I in fact, I just on social media encouraged uh President Trump to provide tomahawks uh to the Ukrainians.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Infrastructure Investment", icon:"🚧", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
+        text:"Highlights working across party lines to unfreeze infrastructure project funding for Pennsylvania. On NewsNation interview, October 16, 2025, he said, “I was able to unfreeze $1.3 billion dollars of projects in Pennsylvania.”",
+        evidence:"NewsNation interview, October 16, 2025, at 14:37.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | NewsNation interview, Oct. 16, 2025 (at 14:37)",
+        source:{label:"YouTube — John Fetterman | NewsNation interview, Oct. 16, 2025 (at 14:37)", url:"https://youtu.be/jfwihLdUq38?t=877"},
+        sources:[
+          { type:"interview (YouTube, NewsNation interview)", label:"YouTube — John Fetterman | NewsNation interview, Oct. 16, 2025 (at 14:37)", date:"2025-10-16", link:"https://youtu.be/jfwihLdUq38?t=877", excerpt:"\"I was able to unfreeze $1.3 billion dollars of projects in Pennsylvania.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"ACA Subsidies", icon:"🧾", pos:"support", issueKey:"aca_subsidies", issueStance:"support", claim:'campaign',
+        text:"Supports extending ACA tax credits but says shutting down the government is the wrong way to do it. On POLITICO \"The Conversation\" interview, February 13, 2026, he said, “Let's just get a clean C1, one clean one-year CR for extending the ACA things.”",
+        evidence:"POLITICO \"The Conversation\" interview, February 13, 2026, at 10:24.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 10:24)",
+        source:{label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 10:24)", url:"https://youtu.be/LlT6d9Dz3eU?t=624"},
+        sources:[
+          { type:"interview (YouTube, POLITICO \"The Conversation\" interview)", label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 10:24)", date:"2026-02-13", link:"https://youtu.be/LlT6d9Dz3eU?t=624", excerpt:"\"Let's just get a clean C1, one clean one-year CR for extending the ACA things.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Back Law Enforcement", icon:"👮", pos:"support", issueKey:"back_police", issueStance:"support", claim:'campaign',
+        text:"Describes himself as unapologetically pro-police. On The Free Press interview, November 11, 2025, he said, “I'm very unapologetically pro police”",
+        evidence:"The Free Press interview, November 11, 2025, at 22:33.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Free Press interview, Nov. 11, 2025 (at 22:33)",
+        source:{label:"YouTube — John Fetterman | The Free Press interview, Nov. 11, 2025 (at 22:33)", url:"https://youtu.be/60rPRdsbr0M?t=1353"},
+        sources:[
+          { type:"interview (YouTube, The Free Press interview)", label:"YouTube — John Fetterman | The Free Press interview, Nov. 11, 2025 (at 22:33)", date:"2025-11-11", link:"https://youtu.be/60rPRdsbr0M?t=1353", excerpt:"\"I'm very unapologetically pro police\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Congressional Stock Trading Ban", icon:"🚫", pos:"support", issueKey:"stock_trading_ban", issueStance:"support", claim:'campaign',
+        text:"Says members of Congress should not hold stocks because they pass laws that can affect them. On The Joe Rogan Experience #2222, November 2, 2024, he said, “if you are on Congress you shouldn't have any kinds of stocks”",
+        evidence:"The Joe Rogan Experience #2222, November 2, 2024, at 55:33.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 55:33)",
+        source:{label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 55:33)", url:"https://youtu.be/_y-59phRHRM?t=3333"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2222)", label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 55:33)", date:"2024-11-02", link:"https://youtu.be/_y-59phRHRM?t=3333", excerpt:"\"if you are on Congress you shouldn't have any kinds of stocks\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Campaign Finance / Money in Politics", icon:"💸", pos:"support", issueKey:"campaign_finance", issueStance:"support", claim:'campaign',
+        text:"Blames Citizens United and unlimited money for poisoning politics and supports removing unlimited money. On The Joe Rogan Experience #2222, November 2, 2024, he said, “the real problem in American politics for me is is uh citizens uh United and unlimited money”",
+        evidence:"The Joe Rogan Experience #2222, November 2, 2024, at 22:47.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 22:47)",
+        source:{label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 22:47)", url:"https://youtu.be/_y-59phRHRM?t=1367"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2222)", label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 22:47)", date:"2024-11-02", link:"https://youtu.be/_y-59phRHRM?t=1367", excerpt:"\"the real problem in American politics for me is is uh citizens uh United and unlimited money\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Domestic Energy Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
+        text:"Answers '100%' when asked if he favors drilling for oil and fracking. On The Joe Rogan Experience #2222, November 2, 2024, he said, “yeah 100%.”",
+        evidence:"The Joe Rogan Experience #2222, November 2, 2024, at 1:50:33.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:50:33)",
+        source:{label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:50:33)", url:"https://youtu.be/_y-59phRHRM?t=6633"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2222)", label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:50:33)", date:"2024-11-02", link:"https://youtu.be/_y-59phRHRM?t=6633", excerpt:"\"yeah 100%.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Nuclear Power", icon:"⚛️", pos:"support", issueKey:"nuclear_power", issueStance:"support", claim:'campaign',
+        text:"Says nuclear must be part of the energy conversation because it is zero-emission and dependable. On The Joe Rogan Experience #2222, November 2, 2024, he said, “you really have to make sure that nuclear is part of that conversation too”",
+        evidence:"The Joe Rogan Experience #2222, November 2, 2024, at 1:51:43.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:51:43)",
+        source:{label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:51:43)", url:"https://youtu.be/_y-59phRHRM?t=6703"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2222)", label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:51:43)", date:"2024-11-02", link:"https://youtu.be/_y-59phRHRM?t=6703", excerpt:"\"you really have to make sure that nuclear is part of that conversation too\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"All-of-the-Above Energy", icon:"⚡", pos:"support", issueKey:"enviro_energy", issueStance:"support", claim:'campaign',
+        text:"Supports an all-of-the-above energy mix and criticizes both parties for going after natural gas, solar or wind. On POLITICO \"The Conversation\" interview, February 13, 2026, he said, “we need to make sure our energy stack is diverse and you know we can't turn our back on anyone whether solar or natural gas or anything.”",
+        evidence:"POLITICO \"The Conversation\" interview, February 13, 2026, at 42:11.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 42:11)",
+        source:{label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 42:11)", url:"https://youtu.be/LlT6d9Dz3eU?t=2531"},
+        sources:[
+          { type:"interview (YouTube, POLITICO \"The Conversation\" interview)", label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 42:11)", date:"2026-02-13", link:"https://youtu.be/LlT6d9Dz3eU?t=2531", excerpt:"\"we need to make sure our energy stack is diverse and you know we can't turn our back on anyone whether solar or natural gas or anything.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Free Speech", icon:"🗣", pos:"support", issueKey:"free_speech", issueStance:"support", claim:'campaign',
+        text:"Calls himself a free-speech person and says he errs on the side of free speech. On The Joe Rogan Experience #2222, November 2, 2024, he said, “I'm always going to try to air on the side of free speech”",
+        evidence:"The Joe Rogan Experience #2222, November 2, 2024, at 1:54:31.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:54:31)",
+        source:{label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:54:31)", url:"https://youtu.be/_y-59phRHRM?t=6871"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2222)", label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:54:31)", date:"2024-11-02", link:"https://youtu.be/_y-59phRHRM?t=6871", excerpt:"\"I'm always going to try to air on the side of free speech\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Food Safety & Additives", icon:"🍽", pos:"support", issueKey:"food_safety", issueStance:"support", claim:'campaign',
+        text:"Supports making food more pure and safe, including removing additives not allowed in other countries. On The Joe Rogan Experience #2222, November 2, 2024, he said, “I think having a more pure and safe and abundant kinds of food in in our country I absolutely support that”",
+        evidence:"The Joe Rogan Experience #2222, November 2, 2024, at 2:01:14.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 2:01:14)",
+        source:{label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 2:01:14)", url:"https://youtu.be/_y-59phRHRM?t=7274"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2222)", label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 2:01:14)", date:"2024-11-02", link:"https://youtu.be/_y-59phRHRM?t=7274", excerpt:"\"I think having a more pure and safe and abundant kinds of food in in our country I absolutely support that\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"CHIPS & Domestic Manufacturing", icon:"🔧", pos:"support", issueKey:"chips_manufacturing", issueStance:"support", claim:'campaign',
+        text:"Supports the CHIPS legislation to make chips in America and reduce dependence on overseas supply. On The Joe Rogan Experience #2222, November 2, 2024, he said, “President Biden led the whole chips the whole chips you know legislation and it's like we got to make our we got to make in America”",
+        evidence:"The Joe Rogan Experience #2222, November 2, 2024, at 1:48:22.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:48:22)",
+        source:{label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:48:22)", url:"https://youtu.be/_y-59phRHRM?t=6502"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2222)", label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:48:22)", date:"2024-11-02", link:"https://youtu.be/_y-59phRHRM?t=6502", excerpt:"\"President Biden led the whole chips the whole chips you know legislation and it's like we got to make our we got to make in America\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Immigration Reform / Path Forward", icon:"🤝", pos:"support", issueKey:"immigration_reform", issueStance:"support", claim:'campaign',
+        text:"Wants a path forward for immigrants who follow the law, alongside border security. On The Joe Rogan Experience #2222, November 2, 2024, he said, “to me America has to be open and a path for anyone that's are playing by the rules”",
+        evidence:"The Joe Rogan Experience #2222, November 2, 2024, at 1:34:19.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:34:19)",
+        source:{label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:34:19)", url:"https://youtu.be/_y-59phRHRM?t=5659"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2222)", label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:34:19)", date:"2024-11-02", link:"https://youtu.be/_y-59phRHRM?t=5659", excerpt:"\"to me America has to be open and a path for anyone that's are playing by the rules\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Legal Immigration", icon:"📋", pos:"support", issueKey:"immig_legal", issueStance:"support", claim:'campaign',
+        text:"Calls himself very pro-immigration and says immigration is one of America's secret weapons. On The Joe Rogan Experience #2222, November 2, 2024, he said, “I personally I do think immigration is is really one of our our secret weapons”",
+        evidence:"The Joe Rogan Experience #2222, November 2, 2024, at 1:27:08.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:27:08)",
+        source:{label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:27:08)", url:"https://youtu.be/_y-59phRHRM?t=5228"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2222)", label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:27:08)", date:"2024-11-02", link:"https://youtu.be/_y-59phRHRM?t=5228", excerpt:"\"I personally I do think immigration is is really one of our our secret weapons\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Tariffs & Household Prices", icon:"💵", pos:"support", issueKey:"tariffs_prices", issueStance:"support", claim:'campaign',
+        text:"Says he never understood many tariffs, especially on allies like Canada, and that tariffs tend to raise prices. On POLITICO \"The Conversation\" interview, February 13, 2026, he said, “tariffs rarely ever results in cheaper. If anything, it it actually continues to raise things”",
+        evidence:"POLITICO \"The Conversation\" interview, February 13, 2026, at 22:48.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 22:48)",
+        source:{label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 22:48)", url:"https://youtu.be/LlT6d9Dz3eU?t=1368"},
+        sources:[
+          { type:"interview (YouTube, POLITICO \"The Conversation\" interview)", label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 22:48)", date:"2026-02-13", link:"https://youtu.be/LlT6d9Dz3eU?t=1368", excerpt:"\"tariffs rarely ever results in cheaper. If anything, it it actually continues to raise things\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Tariffs on China", icon:"🇨🇳", pos:"support", issueKey:"tariffs_china", issueStance:"support", claim:'campaign',
+        text:"Disagrees with tariffs on allies but says holding China accountable with tariffs is appropriate. On The Free Press interview, November 11, 2025, he said, “I do think it's entirely appropriate to hold China accountable”",
+        evidence:"The Free Press interview, November 11, 2025, at 36:53.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Free Press interview, Nov. 11, 2025 (at 36:53)",
+        source:{label:"YouTube — John Fetterman | The Free Press interview, Nov. 11, 2025 (at 36:53)", url:"https://youtu.be/60rPRdsbr0M?t=2213"},
+        sources:[
+          { type:"interview (YouTube, The Free Press interview)", label:"YouTube — John Fetterman | The Free Press interview, Nov. 11, 2025 (at 36:53)", date:"2025-11-11", link:"https://youtu.be/60rPRdsbr0M?t=2213", excerpt:"\"I do think it's entirely appropriate to hold China accountable\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Election Security", icon:"🔐", pos:"support", issueKey:"election_security", issueStance:"support", claim:'campaign',
+        text:"Says an absolutely secure voting system should never be controversial. On The Joe Rogan Experience #2222, November 2, 2024, he said, “we need a secure border and we need an absolutely secure voting voting system as well too”",
+        evidence:"The Joe Rogan Experience #2222, November 2, 2024, at 1:14:17.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:14:17)",
+        source:{label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:14:17)", url:"https://youtu.be/_y-59phRHRM?t=4457"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2222)", label:"YouTube — John Fetterman | The Joe Rogan Experience #2222, Nov. 2, 2024 (at 1:14:17)", date:"2024-11-02", link:"https://youtu.be/_y-59phRHRM?t=4457", excerpt:"\"we need a secure border and we need an absolutely secure voting voting system as well too\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Data Center Growth", icon:"🖥", pos:"support", issueKey:"datacenter_growth", issueStance:"support", claim:'campaign',
+        text:"Opposes banning data centers or imposing a long-term moratorium, arguing it would help China in the AI race. On The Weekly Show with Jon Stewart, August 5, 2026, he said, “data centers, if we ban them or we have a long-term moratorium, uh China would be elated elated on that.”",
+        evidence:"The Weekly Show with Jon Stewart, August 5, 2026, at 27:26.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 27:26)",
+        source:{label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 27:26)", url:"https://youtu.be/U3BMAkJIlnw?t=1646"},
+        sources:[
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 27:26)", date:"2026-08-05", link:"https://youtu.be/U3BMAkJIlnw?t=1646", excerpt:"\"data centers, if we ban them or we have a long-term moratorium, uh China would be elated elated on that.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"AI Regulation", icon:"🤖", pos:"support", issueKey:"ai_regulation", issueStance:"support", claim:'campaign',
+        text:"Agrees AI should be regulated while warning against hindering American AI development. On The Weekly Show with Jon Stewart, August 5, 2026, he said, “we should we should have we should have regulation.”",
+        evidence:"The Weekly Show with Jon Stewart, August 5, 2026, at 28:18.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 28:18)",
+        source:{label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 28:18)", url:"https://youtu.be/U3BMAkJIlnw?t=1698"},
+        sources:[
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 28:18)", date:"2026-08-05", link:"https://youtu.be/U3BMAkJIlnw?t=1698", excerpt:"\"we should we should have we should have regulation.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Abortion Rights", icon:"✊", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
+        text:"Says he is and will always be pro-choice. On POLITICO \"The Conversation\" interview, February 13, 2026, he said, “I'm always going to be a pro-choice person.”",
+        evidence:"POLITICO \"The Conversation\" interview, February 13, 2026, at 30:34.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 30:34)",
+        source:{label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 30:34)", url:"https://youtu.be/LlT6d9Dz3eU?t=1834"},
+        sources:[
+          { type:"interview (YouTube, POLITICO \"The Conversation\" interview)", label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 30:34)", date:"2026-02-13", link:"https://youtu.be/LlT6d9Dz3eU?t=1834", excerpt:"\"I'm always going to be a pro-choice person.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Union Rights", icon:"🤝", pos:"support", issueKey:"union_rights", issueStance:"support", claim:'campaign',
+        text:"Describes himself as very pro-union and says that has not changed. On The Weekly Show with Jon Stewart, August 5, 2026, he said, “very very pro-immigration, very very pro-union.”",
+        evidence:"The Weekly Show with Jon Stewart, August 5, 2026, at 13:24.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 13:24)",
+        source:{label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 13:24)", url:"https://youtu.be/U3BMAkJIlnw?t=804"},
+        sources:[
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — John Fetterman | The Weekly Show with Jon Stewart, Aug. 5, 2026 (at 13:24)", date:"2026-08-05", link:"https://youtu.be/U3BMAkJIlnw?t=804", excerpt:"\"very very pro-immigration, very very pro-union.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Cannabis Legalization", icon:"🌿", pos:"support", issueKey:"cannabis_reform", issueStance:"support", claim:'campaign',
+        text:"Supports legal, regulated recreational marijuana and championed legal weed as lieutenant governor. On IMPAULSIVE interview, July 7, 2026, he said, “it should be legal, pure, and appropriately taxed”",
+        evidence:"IMPAULSIVE interview, July 7, 2026, at 1:02:43.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | IMPAULSIVE interview, July 7, 2026 (at 1:02:43)",
+        source:{label:"YouTube — John Fetterman | IMPAULSIVE interview, July 7, 2026 (at 1:02:43)", url:"https://youtu.be/e5oKX4UOJwE?t=3763"},
+        sources:[
+          { type:"interview (YouTube, IMPAULSIVE interview)", label:"YouTube — John Fetterman | IMPAULSIVE interview, July 7, 2026 (at 1:02:43)", date:"2026-07-07", link:"https://youtu.be/e5oKX4UOJwE?t=3763", excerpt:"\"it should be legal, pure, and appropriately taxed\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"Says the Epstein files should all be released and anyone indictable should be indicted. On POLITICO \"The Conversation\" interview, February 13, 2026, he said, “the one thing is always right is to just release everything”",
+        evidence:"POLITICO \"The Conversation\" interview, February 13, 2026, at 12:35.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 12:35)",
+        source:{label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 12:35)", url:"https://youtu.be/LlT6d9Dz3eU?t=755"},
+        sources:[
+          { type:"interview (YouTube, POLITICO \"The Conversation\" interview)", label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 12:35)", date:"2026-02-13", link:"https://youtu.be/LlT6d9Dz3eU?t=755", excerpt:"\"the one thing is always right is to just release everything\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Congressional War Powers", icon:"⚔️", pos:"oppose", issueKey:"war_powers", issueStance:"oppose", claim:'campaign',
+        text:"Says he will vote down the Iranian War Powers resolution and that presidents should keep flexibility for surgical strikes. On POLITICO \"The Conversation\" interview, February 13, 2026, he said, “they want to bring up the Iranian War Powers Act. I'll vote that down too again.”",
+        evidence:"POLITICO \"The Conversation\" interview, February 13, 2026, at 18:15.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 18:15)",
+        source:{label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 18:15)", url:"https://youtu.be/LlT6d9Dz3eU?t=1095"},
+        sources:[
+          { type:"interview (YouTube, POLITICO \"The Conversation\" interview)", label:"YouTube — John Fetterman | POLITICO \"The Conversation\" interview, Feb. 13, 2026 (at 18:15)", date:"2026-02-13", link:"https://youtu.be/LlT6d9Dz3eU?t=1095", excerpt:"\"they want to bring up the Iranian War Powers Act. I'll vote that down too again.\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Medicaid", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
+        text:"Says he opposed the big bill that cut Medicare and Medicaid and would never cut them. On IMPAULSIVE interview, July 7, 2026, he said, “I would never cut those things”",
+        evidence:"IMPAULSIVE interview, July 7, 2026, at 51:08.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | IMPAULSIVE interview, July 7, 2026 (at 51:08)",
+        source:{label:"YouTube — John Fetterman | IMPAULSIVE interview, July 7, 2026 (at 51:08)", url:"https://youtu.be/e5oKX4UOJwE?t=3068"},
+        sources:[
+          { type:"interview (YouTube, IMPAULSIVE interview)", label:"YouTube — John Fetterman | IMPAULSIVE interview, July 7, 2026 (at 51:08)", date:"2026-07-07", link:"https://youtu.be/e5oKX4UOJwE?t=3068", excerpt:"\"I would never cut those things\"" }
+        ] },
+      // ── Sen. John Fetterman YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Opioid Crisis & Drug Policy", icon:"💊", pos:"mixed", issueKey:"opioid_crisis", issueStance:"mixed", claim:'campaign',
+        text:"Calls decriminalizing drug use a mistake and favors court diversion and intervention for addiction. On IMPAULSIVE interview, July 7, 2026, he said, “a mistake that our party made is is is decriminalize drug use.”",
+        evidence:"IMPAULSIVE interview, July 7, 2026, at 51:15.",
+        detail:"Stated position, not a vote — YouTube — John Fetterman | IMPAULSIVE interview, July 7, 2026 (at 51:15)",
+        source:{label:"YouTube — John Fetterman | IMPAULSIVE interview, July 7, 2026 (at 51:15)", url:"https://youtu.be/e5oKX4UOJwE?t=3075"},
+        sources:[
+          { type:"interview (YouTube, IMPAULSIVE interview)", label:"YouTube — John Fetterman | IMPAULSIVE interview, July 7, 2026 (at 51:15)", date:"2026-07-07", link:"https://youtu.be/e5oKX4UOJwE?t=3075", excerpt:"\"a mistake that our party made is is is decriminalize drug use.\"" }
+        ] },
     ],
     booker: [ // Cory Booker — 🏛 U.S. Senator (D-NJ)
       { topic:'Record 25-Hour Speech', icon:'🗣', pos:'oppose', issueKey:'democracy_balance', issueStance:'oppose', text:'Delivered the longest speech in Senate history — more than 25 hours in April 2025 — protesting the administration\'s agenda and its effects on health care, Social Security and democratic norms.', source:{label:'booker.senate.gov', url:'https://www.booker.senate.gov'} },

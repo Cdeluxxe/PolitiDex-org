@@ -220,6 +220,24 @@ export const LIVE_STANCE_EXTRA_QUOTES = {
       speaker: "Gavin Newsom", pronoun: "he",
     }],
   },
+  fetterman: {
+    snap_benefits: [{
+      direction: "support",
+      quote: "do you really want to play chicken with SNAP benefits for 42 million Americans? I refuse I refuse to do that.",
+      video_id: "60rPRdsbr0M", t: 632, date: "2025-11-11",
+      show: "The Free Press interview", kind: "interview",
+      episode_title: "John Fetterman Speaks: Defying His Party on Israel, Zohran, Shutdown & More",
+      speaker: "John Fetterman", pronoun: "he",
+    }],
+    rural_ag: [{
+      direction: "support",
+      quote: "I strongly disagree on going after a lot of the migrants that are important part of our economy in agriculture or in uh entertainment.",
+      video_id: "60rPRdsbr0M", t: 2196, date: "2025-11-11",
+      show: "The Free Press interview", kind: "interview",
+      episode_title: "John Fetterman Speaks: Defying His Party on Israel, Zohran, Shutdown & More",
+      speaker: "John Fetterman", pronoun: "he",
+    }],
+  },
   ron_desantis: {
     school_choice: [{
       direction: "support",
