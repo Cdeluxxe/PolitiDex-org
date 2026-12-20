@@ -31008,6 +31008,24 @@
      "s": "vetoed",
      "c": "",
      "x": "Vetoed by President."
+    },
+    {
+     "d": "2026-12-17",
+     "s": "override_passed",
+     "c": "house",
+     "x": "Passed House over veto by the Yeas and Nays: (2/3 required): 415 - 5 (Roll no. 379)."
+    },
+    {
+     "d": "2026-12-17",
+     "s": "override_passed",
+     "c": "senate",
+     "x": "Passed Senate over veto by Yea-Nay Vote: (2/3 required): 98 - 1 (Record Vote Number 316)."
+    },
+    {
+     "d": "2026-12-17",
+     "s": "law",
+     "c": "",
+     "x": "Became Public Law No: 119-164."
     }
    ]
   },

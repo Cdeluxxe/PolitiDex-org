@@ -4039,7 +4039,7 @@
             "basis": "congressional_action_record",
             "sourceLabel": "Congress.gov — H.R. 185 (119th Congress), All Actions (House Roll No. 379 and Senate Record No. 316)",
             "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions",
-            "note": "BOTH CHAMBERS ACTED ON DECEMBER 17, 2026. The House of Representatives first passed H.R. 185 over the President's objections by 415 in favour and 5 against (Clerk of the House Roll No. 379), and the Senate completed reconsideration the same afternoon by 98 in favour and 1 against (Senate Record No. 316, two-thirds required, result: Veto Overridden), enacting the measure into law under Article I, section 7. The Archivist had not yet published a Public Law number on the day of enactment. This states what Congress did with the returned bill and says nothing about any challenge to the veto or to the measure."
+            "note": "BOTH CHAMBERS ACTED ON DECEMBER 17, 2026. The House of Representatives first passed H.R. 185 over the President's objections by 415 in favour and 5 against (Clerk of the House Roll No. 379), and the Senate completed reconsideration the same afternoon by 98 in favour and 1 against (Senate Record No. 316, two-thirds required, result: Veto Overridden), enacting the measure into law under Article I, section 7. The measure became Public Law 119-164 on December 17, 2026, as recorded by GovInfo's BILLSTATUS for H.R. 185. This states what Congress did with the returned bill and says nothing about any challenge to the veto or to the measure."
           }
         ]
       }
