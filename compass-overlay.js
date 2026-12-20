@@ -44,9 +44,9 @@
       var coachObj = coachRaw ? JSON.parse(coachRaw) : null;
       var coachDone = !!(coachObj && typeof coachObj === 'object' && coachObj.v === 3 && (coachObj.never || (parseInt(coachObj.shows, 10) || 0) >= 5));
       var visitShown = !!root.sessionStorage.getItem('pdx_coach_visit');
-      if (seenRaw !== '1' && setObj.floating !== false && setObj.welcome !== false && setObj.defaultMode !== 'quiet' && !coachDone && !visitShown) {
-        doc.documentElement.setAttribute('data-pdx-compass-hold-welcome', 'true');
-      }
+      // Welcome is no longer held back: Compass is woven into the Welcome
+      // screen itself and stays reachable while it is open.
+      void seenRaw; void coachDone; void visitShown;
     }
   } catch (e) {}
 
@@ -193,6 +193,20 @@
       if (String(voices[j].lang || '').toLowerCase().indexOf('en') === 0) return voices[j];
     }
     return null; // browser default voice
+  }
+
+  function compassWatermarkSvg() {
+    var rays = '';
+    for (var i = 0; i < 24; i++) {
+      rays += '<line x1="100" y1="100" x2="100" y2="14" transform="rotate(' + (i * 15) + ' 100 100)"/>';
+    }
+    return '<svg viewBox="0 0 200 200" width="200" height="200" focusable="false" aria-hidden="true">' +
+      '<g fill="none" stroke="#F5C542" stroke-width="1.2">' + rays +
+      '<circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="30"/>' +
+      '</g>' +
+      '<path fill="#F5C542" d="M100 8 L112 78 L100 92 L88 78 Z M100 192 L112 122 L100 108 L88 122 Z M8 100 L78 88 L92 100 L78 112 Z M192 100 L122 88 L108 100 L122 112 Z"/>' +
+      '<path fill="#F5C542" opacity="0.7" d="M100 46 L106 94 L100 100 L94 94 Z" transform="rotate(45 100 100)"/>' +
+      '</svg>';
   }
 
   function escHtml(s) {
@@ -471,13 +485,13 @@
         '<button type="button" class="pdx-co-btn pdx-co-handoff" data-co="handoff" hidden>Pick your direction in the Welcome &rarr;</button>' +
       '</section>' +
       '<section class="pdx-co-card pdx-co-chat" role="dialog" aria-modal="false" aria-label="Talk with Compass" hidden>' +
-        '<div class="pdx-co-card-head"><span class="pdx-co-badge">Compass</span>' +
+        '<div class="pdx-co-card-head"><span class="pdx-co-head-watermark" aria-hidden="true">' + compassWatermarkSvg() + '</span><span class="pdx-co-badge">Compass</span>' +
           '<button type="button" class="pdx-co-x" data-co="quiet" aria-label="Close conversation">&times;</button></div>' +
         '<div class="pdx-co-log" role="log" aria-live="polite"></div>' +
         '<div class="pdx-co-chips" hidden aria-label="Topics you also touched on"></div>' +
         '<form class="pdx-co-form">' +
           '<label class="sr-only" for="pdx-co-input" style="position:absolute;left:-9999px">Your question for Compass</label>' +
-          '<textarea id="pdx-co-input" class="pdx-co-input" rows="2" placeholder="A bill, an issue, someone in office…"></textarea>' +
+          '<textarea id="pdx-co-input" class="pdx-co-input" rows="3" placeholder="A bill, an issue, someone in office…"></textarea>' +
           '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send</button>' +
           '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="mic" aria-pressed="false"><span aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Talk</span></button>' +
         '</form>' +
@@ -530,6 +544,13 @@
   /* Lift above the homepage alignment launcher if it is visible bottom-right. */
   function avoidCollisions() {
     if (!ui) return;
+    if (!ui.chat.hidden && !isMobileLayout()) {
+      try {
+        var chromeD = bottomChromeHeight();
+        ui.root.style.setProperty('--pdx-co-lift', chromeD ? chromeD + 8 + 'px' : '0px');
+        if (chromeD) return;
+      } catch (e) {}
+    }
     try {
       var fab = doc.getElementById('align-fab');
       var lift = 0;
@@ -711,6 +732,7 @@
       setState('idle');
       return;
     }
+    if (res.visitor_location && res.visitor_location.zip) renderVisitorReps(res.visitor_location);
     if (res.reply) {
       appendMessage('compass', res.reply);
       if (spoken) speak(res.reply); else setState('idle');
@@ -814,6 +836,32 @@
     }
     return 1e9;
   }
+  function renderVisitorReps(loc) {
+    if (!ui || !ui.log || !loc) return;
+    var reps = Array.isArray(loc.reps) ? loc.reps : [];
+    if (!reps.length) return;
+    var key = String(loc.zip) + ':' + reps.map(function (r) { return r.id; }).join(',');
+    if (ui.log.querySelector('[data-zip-reps="' + key + '"]')) return;
+    var box = doc.createElement('div');
+    box.className = 'pdx-co-msg pdx-co-msg-system pdx-co-zip-reps';
+    box.setAttribute('data-zip-reps', key);
+    var place = [loc.city, loc.state].filter(Boolean).join(', ');
+    var head = doc.createElement('div');
+    head.className = 'pdx-co-zip-head';
+    head.textContent = 'ZIP ' + loc.zip + (place ? ' · ' + place : '') + (loc.congressionalDistrict ? ' · ' + loc.congressionalDistrict : '');
+    box.appendChild(head);
+    reps.forEach(function (r) {
+      if (!r || !r.name) return;
+      var a = doc.createElement('a');
+      a.className = 'pdx-co-zip-rep';
+      a.href = r.id ? '/p/' + encodeURIComponent(r.id) : '#';
+      a.textContent = r.name + ' — ' + (r.seat || 'Representative');
+      box.appendChild(a);
+    });
+    ui.log.appendChild(box);
+    scrollLogToBottom();
+  }
+
   function renderParked(list) {
     if (!ui || !ui.chips) return;
     if (!Array.isArray(list) || !list.length) {
@@ -1303,7 +1351,6 @@
     handoffPending = false;
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
     if (ui && ui.handoff) ui.handoff.hidden = true;
-    sitBack();
     try {
       var coach = root.PDXCoach;
       if (coach && typeof coach._open === 'function' && !doc.getElementById('pdx-first-visit-coach')) coach._open('');
@@ -1319,6 +1366,121 @@
     }, 6000);
   }
 
+  var wovenWelcomes = false;
+  function setOverWelcome(on) {
+    if (!ui) return;
+    ui.root.classList.toggle('pdx-co-over-welcome', !!on);
+  }
+  function weaveIntoWelcome() {
+    if (wovenWelcomes) return;
+    var started = false;
+    function onWelcomeShown() {
+      if (started) return;
+      started = true;
+      wovenWelcomes = true;
+      setOverWelcome(true);
+      // Speak / greet right as Welcome appears, before the visitor reads the options.
+      playWelcomeVoiceIntro();
+      watchWelcomeClose();
+    }
+    if (welcomeOpen()) { onWelcomeShown(); return; }
+    var poll = setInterval(function () {
+      if (welcomeOpen()) { clearInterval(poll); onWelcomeShown(); }
+      else if (!coachPending() && !welcomeOpen()) { clearInterval(poll); later(startIntroIfIdle, RETURNING_MS); }
+    }, 250);
+    setTimeout(function () { clearInterval(poll); }, 30000);
+  }
+  function watchWelcomeClose() {
+    function done() {
+      if (welcomeOpen()) return;
+      setOverWelcome(false);
+      doc.removeEventListener('pdx:coach-dismissed', done);
+    }
+    doc.addEventListener('pdx:coach-dismissed', done);
+    var poll = setInterval(function () { if (!welcomeOpen()) { clearInterval(poll); done(); } }, 500);
+  }
+
+  /* ── Spoken Welcome intro (default British Concierge voice) ─────────── */
+  var WELCOME_SPEECH = "Welcome to PolitiDex. I'm Compass, your guide here. From this Welcome screen you can head in four directions: Join the people, Ballot and location, Explore the record, or District Voice. I'm here to help you find your way around. What brought you to PolitiDex today, and which direction would you like to explore first?";
+  var welcomeSpeechState = 'idle'; // idle | speaking | waiting | done
+  var gestureArmed = false;
+  function voiceAllowed() {
+    var s = readSettings();
+    return !!s.voiceAutoSpeak && s.voicePreset !== 'text_only';
+  }
+  function showHearCue(on) {
+    if (!ui) return;
+    var cue = ui.root.querySelector('.pdx-co-hear');
+    if (!cue && on) {
+      cue = doc.createElement('button');
+      cue.type = 'button';
+      cue.className = 'pdx-co-hear';
+      cue.setAttribute('aria-label', 'Tap to hear Compass');
+      cue.innerHTML = '<span aria-hidden="true">&#128266;</span> Tap to hear Compass';
+      cue.addEventListener('click', function (ev) { ev.stopPropagation(); speakWelcomeIntro(true); });
+      ui.orbWrap.appendChild(cue);
+    }
+    if (cue) cue.hidden = !on;
+  }
+  function armGestureUnlock() {
+    if (gestureArmed) return;
+    gestureArmed = true;
+    var handler = function (ev) {
+      if (welcomeSpeechState !== 'waiting') { cleanup(); return; }
+      if (ev && ev.target && ev.target.closest && ev.target.closest('.pdx-co-hear')) { cleanup(); return; }
+      cleanup();
+      speakWelcomeIntro(true);
+    };
+    function cleanup() {
+      gestureArmed = false;
+      doc.removeEventListener('pointerdown', handler, true);
+      doc.removeEventListener('keydown', handler, true);
+      doc.removeEventListener('touchend', handler, true);
+    }
+    doc.addEventListener('pointerdown', handler, true);
+    doc.addEventListener('keydown', handler, true);
+    doc.addEventListener('touchend', handler, true);
+  }
+  function speakWelcomeIntro(fromGesture) {
+    if (welcomeSpeechState === 'speaking' || welcomeSpeechState === 'done') return;
+    if (!voiceAllowed()) { welcomeSpeechState = 'done'; showHearCue(false); return; }
+    if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') { welcomeSpeechState = 'done'; return; }
+    var s = readSettings();
+    var started = false;
+    try {
+      var u = new root.SpeechSynthesisUtterance(WELCOME_SPEECH);
+      var v = pickVoice(s.voicePreset || 'british_concierge');
+      if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
+      else u.lang = (VOICE_PRESETS[s.voicePreset] || VOICE_PRESETS.british_concierge).lang || 'en-GB';
+      u.pitch = (VOICE_PRESETS[s.voicePreset] || VOICE_PRESETS.british_concierge).pitch || 0.9;
+      u.rate = SPEED_RATES[s.voiceSpeed] || 1;
+      u.onstart = function () { started = true; welcomeSpeechState = 'speaking'; showHearCue(false); setState('speaking'); };
+      u.onend = function () { welcomeSpeechState = 'done'; if (state === 'speaking') setState('idle'); };
+      u.onerror = function () {
+        if (welcomeSpeechState === 'speaking') welcomeSpeechState = 'done';
+        if (state === 'speaking') setState('idle');
+      };
+      welcomeSpeechState = 'speaking';
+      root.speechSynthesis.speak(u);
+    } catch (e) { welcomeSpeechState = 'idle'; return; }
+    if (fromGesture) return;
+    setTimeout(function () {
+      if (started || welcomeSpeechState === 'done') return;
+      // Autoplay blocked (mobile before a gesture): offer a tap cue and speak on first tap.
+      welcomeSpeechState = 'waiting';
+      try { root.speechSynthesis.cancel(); } catch (e) {}
+      showHearCue(true);
+      armGestureUnlock();
+    }, 900);
+  }
+  function playWelcomeVoiceIntro() {
+    if (!ui) return;
+    markWelcomed(true);
+    // Keep the orb visible above the Welcome backdrop.
+    ui.root.setAttribute('data-mode', ui.root.getAttribute('data-mode') === 'chat' ? 'chat' : 'idle');
+    speakWelcomeIntro(false);
+  }
+
   function maybeFirstVisit() {
     var s = readSettings();
     var replay = takeReplay();
@@ -1332,21 +1494,12 @@
     }
     if (!s.welcome || s.defaultMode === 'quiet' || !s.floating) { releaseWelcomeHold(); return; }
     if (welcomed()) { releaseWelcomeHold(); return; }
-    if (welcomeOpen()) {
-      // Welcome already on screen: never cover it.
+    if (welcomeOpen() || coachPending()) {
+      // Brand-new visitor: let the Welcome screen open on its own schedule and
+      // weave Compass into it as soon as it appears. Compass stays reachable
+      // while Welcome is open.
       releaseWelcomeHold();
-      waitForWelcomeDismissal();
-      return;
-    }
-    if (coachPending()) {
-      // Brand-new visitor: Compass goes first (Truth bloom + intro), then
-      // hands off to the Welcome "pick your direction" screen.
-      handoffPending = true;
-      holdWelcome();
-      later(function () {
-        if (!introEligible()) { handoffPending = false; releaseWelcomeHold(); return; }
-        playIntro();
-      }, RETURNING_MS);
+      weaveIntoWelcome();
       return;
     }
     releaseWelcomeHold();
@@ -1362,7 +1515,7 @@
     var lh = parseFloat(cs.lineHeight) || 22;
     var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + 2;
     var max = lh * 5 + pad;
-    var min = lh * 2 + pad;
+    var min = Math.max(72, lh * 3 + pad);
     var h = Math.max(min, Math.min(max, el.scrollHeight));
     el.style.height = h + 'px';
     el.style.overflowY = el.scrollHeight > max ? 'auto' : 'hidden';
@@ -1372,6 +1525,40 @@
   function isMobileLayout() {
     try { return (root.innerWidth || 1024) <= 640 || (root.matchMedia && root.matchMedia('(pointer: coarse)').matches && (root.innerWidth || 1024) <= 900); } catch (e) { return false; }
   }
+  function scrollLogToBottom() {
+    if (!ui || !ui.log) return;
+    var go = function () { if (ui && ui.log) ui.log.scrollTop = ui.log.scrollHeight; };
+    go();
+    if (root.requestAnimationFrame) root.requestAnimationFrame(go);
+    setTimeout(go, 180);
+  }
+
+  /* Height of fixed bottom chrome overlapping the bottom edge (e.g. the
+     "Collaborate / Log in" bar on Deploy Previews, app bottom bars). */
+  function bottomChromeHeight() {
+    var h = 0;
+    try {
+      var vh = root.innerHeight || 0;
+      var nodes = doc.body ? doc.body.children : [];
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        if (!n || n.id === ROOT_ID || n.id === 'pdx-first-visit-coach') continue;
+        var cs = root.getComputedStyle(n);
+        var r = n.getBoundingClientRect();
+        var fixed = cs.position === 'fixed' || cs.position === 'sticky';
+        if (!fixed && n.firstElementChild) {
+          var c0 = n.firstElementChild;
+          var cs0 = root.getComputedStyle(c0);
+          if (cs0.position === 'fixed') { fixed = true; r = c0.getBoundingClientRect(); cs = cs0; }
+        }
+        if (!fixed || cs.display === 'none' || cs.visibility === 'hidden') continue;
+        if (r.height < 20 || r.height > vh * 0.3 || r.width < (root.innerWidth || 0) * 0.5) continue;
+        if (r.bottom >= vh - 24 && r.top > vh * 0.6) h = Math.max(h, Math.ceil(vh - r.top));
+      }
+    } catch (e) {}
+    return h;
+  }
+
   function syncDrawerToViewport() {
     if (!ui) return;
     var open = !ui.chat.hidden || !ui.welcome.hidden;
@@ -1386,9 +1573,12 @@
     }
     var layoutH = root.innerHeight || doc.documentElement.clientHeight;
     var gap = Math.max(0, layoutH - (vv.height + vv.offsetTop));
+    var keyboardOpen = gap > 80;
+    var chrome = keyboardOpen ? 0 : bottomChromeHeight();
     ui.root.classList.add('pdx-co-vv');
-    ui.root.style.setProperty('--pdx-co-vv-bottom', Math.round(gap + 8) + 'px');
-    ui.root.style.setProperty('--pdx-co-vv-max', Math.round(vv.height - 16) + 'px');
+    ui.root.style.setProperty('--pdx-co-vv-bottom', Math.round(gap + chrome + 8) + 'px');
+    ui.root.style.setProperty('--pdx-co-vv-max', Math.round(vv.height - chrome - 16) + 'px');
+    if (!ui.chat.hidden) scrollLogToBottom();
   }
   function wireViewport() {
     var vv = root.visualViewport;
@@ -1430,6 +1620,10 @@
       sendText(ui.input.value);
     });
     ui.input.addEventListener('input', autoGrowInput);
+    ui.input.addEventListener('focus', function () {
+      scrollLogToBottom();
+      setTimeout(syncDrawerToViewport, 250);
+    });
     ui.input.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); sendText(ui.input.value); }
     });

@@ -451,7 +451,7 @@
           '<div class="pdxfc-hello">' +
             '<img class="pdxfc-logo" src="' + LOGO + '" alt="PolitiDex — Bound by Truth" width="360" height="197" decoding="async" />' +
             '<p class="pdxfc-welcome">Welcome to PolitiDex</p>' +
-            '<p class="pdxfc-intro">See how lawmakers voted, from official, sourced records, and compare with your own stances.</p>' +
+            '<p class="pdxfc-intro">See how lawmakers voted, from official, sourced records, and compare with your own stances. Compass can explain each.</p>' +
             '<h2 class="pdxfc-title" id="' + TITLE_ID + '" tabindex="-1">Pick a direction to start</h2>' +
           '</div>' +
         '</div>' +

@@ -87,7 +87,7 @@ check("Preview Voice button", js.includes('id="pdx-co-preview-voice"'));
 check("Clear chat history + reset preferences", js.includes('id="pdx-co-clear-chat"') && js.includes('id="pdx-co-reset-prefs"'));
 check("monthly AI allowance meter + sunlight note", js.includes("Monthly AI allowance") && js.includes("Nothing is saved without your click."));
 check("voice presets incl. British Concierge default", js.includes("voicePreset: 'british_concierge'") && ["british_concierge", "warm_guide", "clear_anchor", "text_only"].every((k) => js.includes(k + ":")) && js.includes("'Daniel', 'George', 'Google UK English Male'"));
-check("conversation style reaches the Compass prompt", funded.includes("preferences: prefs") && core.includes("buildThinkingSystemPrompt(issueKeys, body?.preferences)") && core.includes("conversationStyleLines"));
+check("conversation style reaches the Compass prompt", funded.includes("preferences: prefs") && core.includes("buildThinkingSystemPrompt(issueKeys, body?.preferences") && core.includes("conversationStyleLines"));
 check("settings panel only on /compass.html", /if \(kind === 'compass'\) \{ mountSettingsPanel\(\); return; \}/.test(js));
 
 check("compass.html loads overlay script + css (settings)", compassHtml.includes('src="/compass-overlay.js"') && js.includes("'/compass-overlay.css'"));
@@ -222,15 +222,29 @@ async function browserChecks() {
       const p = await ctx.newPage();
       await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
       await p.waitForTimeout(1800);
-      const during = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), hold: document.documentElement.getAttribute("data-pdx-compass-hold-welcome"), coach: !!document.getElementById("pdx-first-visit-coach") }));
-      check("new visitor: Compass Truth intro plays first, Welcome held", (during.mode === "intro" || during.mode === "welcome") && during.hold === "true" && !during.coach, JSON.stringify(during));
-      await p.waitForTimeout(1800);
-      const card = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), handoff: !document.querySelector('[data-co="handoff"]')?.hidden, coach: !!document.getElementById("pdx-first-visit-coach") }));
-      check("new visitor: intro card offers handoff into Welcome", card.mode === "welcome" && card.handoff && !card.coach, JSON.stringify(card));
-      await p.click('[data-co="handoff"]');
-      await p.waitForTimeout(800);
-      const ho = await p.evaluate(() => ({ coach: !!document.getElementById("pdx-first-visit-coach"), hold: document.documentElement.getAttribute("data-pdx-compass-hold-welcome"), mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode") }));
-      check("new visitor: handoff opens the Welcome pick-your-direction screen", ho.coach && !ho.hold && ho.mode === "idle", JSON.stringify(ho));
+      await p.waitForTimeout(9000);
+      const woven = await p.evaluate(() => {
+        const o = document.getElementById("pdx-compass-overlay");
+        const orb = document.querySelector(".pdx-co-orb");
+        const r = orb ? orb.getBoundingClientRect() : null;
+        const top = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+        return {
+          coach: !!document.getElementById("pdx-first-visit-coach"),
+          hold: document.documentElement.getAttribute("data-pdx-compass-hold-welcome"),
+          over: !!o && o.classList.contains("pdx-co-over-welcome"),
+          orbVisible: !!orb && getComputedStyle(orb).display !== "none" && !!r && r.width > 0,
+          orbOnTop: !!(top && orb && (top === orb || orb.contains(top))),
+          cue: !!document.querySelector(".pdx-co-hear"),
+          intro: document.querySelector("#pdx-first-visit-coach .pdxfc-intro")?.textContent || ""
+        };
+      });
+      check("new visitor: Welcome opens on its own, not held by Compass", woven.coach && woven.hold !== "true", JSON.stringify(woven));
+      check("new visitor: Compass woven into Welcome and reachable above it", woven.over && woven.orbVisible && woven.orbOnTop, JSON.stringify(woven));
+      check("Welcome modal mentions Compass", /Compass/.test(woven.intro), woven.intro);
+      await p.click(".pdx-co-orb");
+      await p.waitForTimeout(500);
+      const opened = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), coach: !!document.getElementById("pdx-first-visit-coach") }));
+      check("tapping Compass during Welcome opens the chat without closing Welcome", opened.mode === "chat" && opened.coach, JSON.stringify(opened));
       await ctx.close();
     }
 
@@ -246,7 +260,7 @@ async function browserChecks() {
       await p.click(".pdx-co-orb");
       await p.waitForTimeout(400);
       const chat = await p.evaluate(() => { const ta = document.getElementById("pdx-co-input"); return { tag: ta.tagName, rows: ta.rows, orb: getComputedStyle(document.querySelector(".pdx-co-orb-wrap")).display, h0: ta.getBoundingClientRect().height }; });
-      check("chat input is a 2-row textarea", chat.tag === "TEXTAREA" && chat.rows === 2, JSON.stringify(chat));
+      check("chat input is a 3-row textarea", chat.tag === "TEXTAREA" && chat.rows === 3, JSON.stringify(chat));
       check("orb hidden while chat drawer open", chat.orb === "none", JSON.stringify(chat));
       await p.fill("#pdx-co-input", "Line one of my question about public lands\nline two\nline three\nline four");
       await p.waitForTimeout(200);
@@ -323,11 +337,39 @@ check("coin-edge: degree ticks + inner bevel + depth gradient", js.includes('dat
 check("coin-edge: north still dominant", len(tips.north) >= 1.35 * len(tips.east));
 check("drawer hides orb while open", js.includes("pdx-co-drawer-open") && css.includes("#pdx-compass-overlay.pdx-co-drawer-open .pdx-co-orb-wrap"));
 check("visualViewport keyboard sizing wired", js.includes("root.visualViewport") && js.includes("vv.addEventListener('resize', syncDrawerToViewport)") && js.includes("vv.addEventListener('scroll', syncDrawerToViewport)") && css.includes("--pdx-co-vv-bottom"));
-check("auto-growing textarea input", js.includes('rows="2"') && js.includes("function autoGrowInput"));
+check("auto-growing textarea input", js.includes('rows="3"') && js.includes("function autoGrowInput"));
 check("Welcome + Compass co-op: hold flag + handoff button", js.includes("data-pdx-compass-hold-welcome") && js.includes('data-co="handoff"') && read("first-visit-coach.js").includes("data-pdx-compass-hold-welcome"));
 const fnSrc = read("netlify/functions/stance-guide-agent.mts");
 check("stance-guide-agent calls async checkLimits(endpoint, actors)", fnSrc.includes('await checkLimits("stance-guide-agent"') && !/const limit = checkLimits\(\[/.test(fnSrc));
 check("Compass thinking model is one the AI Gateway serves (claude-sonnet-5-5)", read("netlify/lib/stance-guide-agent-core.mjs").includes("DEFAULT_THINK_MODEL = " + String.fromCharCode(34) + "claude-sonnet-5-5"));
+// Round 3 polish
+const coreSrc = read("netlify/lib/stance-guide-agent-core.mjs");
+const fundedSrc = read("stance-guide-funded.js");
+const zipSrc = read("netlify/lib/compass-zip-lookup.mjs");
+check("AI reliability: salvage parser + one retry on invalid JSON", coreSrc.includes("export function salvageModelTurn") && coreSrc.includes("parsed = salvageModelTurn(rawText)") && coreSrc.includes("raw = await callThinkingModel(callArgs);\n      validated"));
+check("sticky manual fix: transient fallback does not lock later turns", fundedSrc.includes("A single transient AI fallback must not lock") && fundedSrc.includes("state.mode = 'frontier';"));
+check("ZIP detection + visitor location prompt", coreSrc.includes("export function detectZipCode") && coreSrc.includes("VISITOR LOCATION"));
+check("ZIP lookup wired into /api/stance-guide-agent", fnSrc.includes("lookupZipReps(zip)") && fnSrc.includes("visitorLocation") && zipSrc.includes("zippopotam.us/us/") && zipSrc.includes("MapServer/8/query"));
+check("federal reps lookup data has senators + house districts", (() => { const d = JSON.parse(read("db/federal-reps-by-district.json")); const ut = d.members.filter((m) => m.state === "UT").map((m) => m.name); return d.members.filter((m) => m.role === "senator").length === 100 && ["Mike Lee", "John Curtis", "Blake Moore"].every((n) => ut.includes(n)); })());
+check("open-ended follow-up question instruction", coreSrc.includes("OPEN-ENDED ENGAGEMENT") && coreSrc.includes("open-ended follow-up question"));
+check("drawer lifts above bottom chrome", js.includes("function bottomChromeHeight") && js.includes("gap + chrome + 8"));
+check("roomy composer min-height", /\.pdx-co-input \{ min-height: 72px; \}/.test(css));
+check("keyboard auto-scroll on focus + viewport resize", js.includes("function scrollLogToBottom") && js.includes("ui.input.addEventListener('focus'") && js.includes("if (!ui.chat.hidden) scrollLogToBottom();"));
+check("header compass watermark", js.includes("pdx-co-head-watermark") && css.includes(".pdx-co-head-watermark") && css.includes("pointer-events: none;\n  z-index: 0;"));
+check("Compass reachable above Welcome", css.includes("pdx-co-over-welcome") && js.includes("function weaveIntoWelcome") && read("first-visit-coach.js").includes("Compass can explain each."));
+check("spoken British Concierge Welcome intro + tap-to-hear cue", js.includes("Welcome to PolitiDex. I'm Compass") && js.includes("Join the people, Ballot and location, Explore the record, or District Voice") && js.includes("Tap to hear Compass") && js.includes("armGestureUnlock"));
+try {
+  const core = await import("../netlify/lib/stance-guide-agent-core.mjs");
+  check("detectZipCode finds 84041", core.detectZipCode("84041") === "84041" && core.detectZipCode("my zip is 84041") === "84041" && core.detectZipCode("no zip here") === null);
+  const salv = core.parseModelTurnOutput('{"reply": "Line one\nline two", "active_topic_key": null}', "x", new Set());
+  check("salvage recovers reply with raw newline", !!salv && /Line one/.test(salv.reply));
+  const zip = await import("../netlify/lib/compass-zip-lookup.mjs");
+  const reps = zip.repsForSeat("UT", 1).map((r) => r.name);
+  check("UT-01 resolves Lee, Curtis, Moore", ["Mike Lee", "John Curtis", "Blake Moore"].every((n) => reps.includes(n)), reps.join(","));
+} catch (e) {
+  check("round 3 module checks ran", false, String(e));
+}
+
 check("mobile compact resting orb", css.includes('@media (max-width: 640px)') && css.includes('#pdx-compass-overlay[data-mode="idle"] .pdx-co-orb { width: 2.7rem'));
 
 await browserChecks();

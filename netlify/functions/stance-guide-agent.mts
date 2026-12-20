@@ -20,8 +20,10 @@ import {
   DEFAULT_VOICE_MODEL,
   buildManualFallback,
   currentMonthKey,
+  detectZipCode,
   handleAgentRequest,
 } from "../lib/stance-guide-agent-core.mjs";
+import { lookupZipReps } from "../lib/compass-zip-lookup.mjs";
 
 const ISSUE_KEYS: string[] = Array.isArray((issueKeysData as any)?.keys)
   ? (issueKeysData as any).keys.filter((k: any) => typeof k === "string")
@@ -167,8 +169,25 @@ export default async (req: Request) => {
 
   const mergedBudget = mergeIpBudget(ip, body?.budget);
 
+  // ZIP → reps: if this message (or an earlier visitor turn) names a 5-digit
+  // ZIP, resolve city/state, congressional district, and the sitting senators
+  // + House member, and hand that to Compass as VISITOR LOCATION context.
+  let visitorLocation: any = null;
+  try {
+    let zip = detectZipCode(body?.message);
+    if (!zip && Array.isArray(body?.history)) {
+      for (let i = body.history.length - 1; i >= 0 && !zip; i--) {
+        const h = body.history[i];
+        if (h && h.role === "user") zip = detectZipCode(h.content);
+      }
+    }
+    if (zip) visitorLocation = await lookupZipReps(zip);
+  } catch {
+    visitorLocation = null;
+  }
+
   const result = await handleAgentRequest(
-    { ...body, budget: mergedBudget },
+    { ...body, budget: mergedBudget, ...(visitorLocation ? { visitorLocation } : {}) },
     {
       issueKeys: ISSUE_KEYS,
       callThinkingModel,
@@ -184,7 +203,9 @@ export default async (req: Request) => {
     recordIpBudget(ip, result.budget);
   }
 
-  return Response.json(result, {
+  const payload = visitorLocation && result && typeof result === "object" ? { ...result, visitor_location: visitorLocation } : result;
+
+  return Response.json(payload, {
     status: 200,
     headers: { "Cache-Control": "no-store" },
   });

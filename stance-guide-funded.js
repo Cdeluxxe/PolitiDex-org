@@ -241,7 +241,15 @@
 
     async function sendPayload(payload) {
       if (state.mode === 'manual') {
-        return { mode: 'manual', fallback_to_manual: true, actions: [], budget: state.budget };
+        var lockReason = String(state.fallbackReason || '');
+        var sticky = lockReason === 'user_interrupt_manual' || /budget|turn_cap/.test(lockReason);
+        if (sticky) {
+          return { mode: 'manual', fallback_to_manual: true, actions: [], budget: state.budget };
+        }
+        // A single transient AI fallback must not lock the whole session:
+        // the next visitor turn tries the AI again.
+        state.mode = 'frontier';
+        state.fallbackReason = null;
       }
       if (!fetchImpl) {
         switchToManual('fetch_unavailable');

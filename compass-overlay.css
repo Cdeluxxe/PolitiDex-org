@@ -520,3 +520,49 @@ html.pdx-co-reduced-motion .pdx-co-truth-bloom,
   #pdx-compass-overlay[data-mode="idle"] .pdx-co-rose { width: 2.15rem; height: 2.15rem; }
   #pdx-compass-overlay[data-mode="idle"] .pdx-co-label { font-size: 0.6rem; }
 }
+
+/* Roomier composer: ~3 lines at rest */
+.pdx-co-input { min-height: 72px; }
+
+/* Drawer header watermark: zoomed-in compass points, subtle gold */
+.pdx-co-chat .pdx-co-card-head { position: relative; overflow: hidden; }
+.pdx-co-head-watermark {
+  position: absolute;
+  right: -46px;
+  top: -78px;
+  width: 200px;
+  height: 200px;
+  opacity: 0.09;
+  pointer-events: none;
+  z-index: 0;
+}
+.pdx-co-chat .pdx-co-card-head > .pdx-co-badge,
+.pdx-co-chat .pdx-co-card-head > .pdx-co-x { position: relative; z-index: 1; }
+
+/* Keep Compass above the Welcome backdrop and tappable */
+#pdx-compass-overlay.pdx-co-over-welcome { z-index: 2147483002; }
+#pdx-compass-overlay.pdx-co-over-welcome .pdx-co-orb-wrap { display: flex; }
+
+.pdx-co-hear {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  white-space: nowrap;
+  border: 1px solid rgba(245, 197, 66, 0.7);
+  background: #0B1628;
+  color: #F5C542;
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  font: 700 0.74rem/1 "Barlow", system-ui, sans-serif;
+  cursor: pointer;
+  animation: pdxCoHearPulse 1.6s ease-in-out infinite;
+}
+.pdx-co-hear[hidden] { display: none !important; }
+@keyframes pdxCoHearPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 197, 66, 0.55); }
+  50% { box-shadow: 0 0 0 8px rgba(245, 197, 66, 0); }
+}
+.pdx-co-zip-reps { display: flex; flex-direction: column; gap: 0.2rem; }
+.pdx-co-zip-head { font-weight: 700; color: #F5C542; font-size: 0.8rem; }
+.pdx-co-zip-rep { color: #dbe7ff; text-decoration: underline; text-underline-offset: 2px; font-size: 0.86rem; }
+#pdx-compass-overlay.pdx-co-over-welcome.pdx-co-drawer-open .pdx-co-orb-wrap { display: none; }
