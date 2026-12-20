@@ -1801,3 +1801,45 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
 .pdx-co-tap-start { display: flex; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; min-height: 46px; margin: 0 0 0.65rem; padding: 0.55rem 0.8rem; cursor: pointer; border-radius: 0.8rem; border: 1px solid rgba(245, 197, 66, 0.85); background: linear-gradient(135deg, #fad96a, #e6b800); color: #0a0f1e; font: 700 0.9rem/1.2 "Barlow", system-ui, sans-serif; box-shadow: 0 6px 20px rgba(245, 197, 66, 0.25); }
 .pdx-co-tap-start[hidden] { display: none !important; }
 .pdx-co-tap-start--hero { width: auto; max-width: 100%; margin: 0.8rem auto 0; padding: 0.6rem 1rem; border-radius: 999px; position: relative; z-index: 2; }
+
+/* ── Sunlight Governance solution chip in Compass chat (Colt, Dec 20 2026) ── */
+.pdx-co-sunlight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+.pdx-co-sunlight-chip,
+.pdx-co-sunlight-ask {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  padding: 0.26rem 0.65rem;
+  font: 600 0.8rem/1.2 "Barlow", system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pdx-co-sunlight-chip {
+  color: #fff3c4;
+  background: rgba(245, 215, 122, 0.14);
+  border: 1px solid rgba(245, 215, 122, 0.65);
+}
+.pdx-co-sunlight-chip:hover,
+.pdx-co-sunlight-chip:focus-visible { background: rgba(245, 215, 122, 0.26); }
+.pdx-co-sunlight-ask {
+  color: #dbe6fb;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(245, 215, 122, 0.45);
+}
+.pdx-co-sunlight-ask:hover,
+.pdx-co-sunlight-ask:focus-visible { background: rgba(245, 215, 122, 0.12); }
+.pdx-co-msg a[data-sunlight-link] { color: #f5d77a; }
+@media (max-width: 480px) {
+  .pdx-co-sunlight { gap: 0.3rem; margin: 0; }
+  .pdx-co-sunlight-chip,
+  .pdx-co-sunlight-ask { padding: 0.22rem 0.55rem; font-size: 0.76rem; }
+}

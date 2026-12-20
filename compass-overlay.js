@@ -628,6 +628,10 @@
           '</div>' +
         '</div>' +
         '<div class="pdx-co-chat-body">' +
+          '<div class="pdx-co-sunlight" aria-label="Sunlight Governance solutions">' +
+            '<a class="pdx-co-sunlight-chip" href="/sunlight" data-co-sunlight="open" title="Open Sunlight Governance, PolitiDex&#8217;s open-ledger solution pages"><span aria-hidden="true">&#9728;&#65039;</span> Sunlight Governance</a>' +
+            '<button type="button" class="pdx-co-sunlight-ask" data-co-sunlight="ask" title="Ask Compass how Sunlight Governance approaches solutions">How do we fix it?</button>' +
+          '</div>' +
           '<div class="pdx-co-log" role="log" aria-live="polite"></div>' +
           '<div class="pdx-co-chips" hidden aria-label="Topics you also touched on"></div>' +
           '<form class="pdx-co-form">' +
@@ -783,6 +787,8 @@
     t = t.replace(/\[([^\]\n]+)\]\(\s*\/[^)\s]*\s*\)/g, '$1');
     t = t.replace(/\(\s*\/(?:p|b|bill|bills|find|reps|voice|education|learn|ballot|me|compare|issues?)(?:\/[A-Za-z0-9_.%-]+)*\/?\s*\)/g, '');
     t = t.replace(/(^|[\s(\[{"'])\/(?:p|b|bill)\/[A-Za-z0-9_.%-]+\/?/g, '$1');
+    t = t.replace(/\(\s*\/sunlight[A-Za-z0-9_\/.%-]*(?:#[A-Za-z0-9_-]+)?\s*\)/g, '');
+    t = t.replace(/(^|[\s(\[{"'])\/sunlight(?:[\/-][A-Za-z0-9_.%-]+)*\/?(?:#[A-Za-z0-9_-]+)?/g, '$1');
     t = t.replace(/\bPoliti\s?[Dd]ex\b/g, 'Politi dex');
     return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
   }
@@ -859,7 +865,36 @@
     }
     appendPlainLinkedText(container, str);
   }
+  var MD_LINK_RE = /\[([^\]\n]+)\]\(\s*(\/[^)\s]*)\s*\)/g;
   function appendPlainLinkedText(container, text) {
+    var str = String(text == null ? '' : text);
+    var mdLast = 0;
+    var md;
+    var sawMd = false;
+    MD_LINK_RE.lastIndex = 0;
+    while ((md = MD_LINK_RE.exec(str))) {
+      sawMd = true;
+      if (md.index > mdLast) appendBareLinkedText(container, str.slice(mdLast, md.index));
+      var href = md[2];
+      if (/^\/[a-z0-9\/_-]+(?:#[a-z0-9_-]+)?$/i.test(href) && href.indexOf('//') !== 0) {
+        var mda = doc.createElement('a');
+        mda.className = 'pdx-co-inline-link';
+        mda.setAttribute('href', href);
+        if (/^\/sunlight/i.test(href)) mda.setAttribute('data-sunlight-link', '1');
+        mda.textContent = md[1];
+        container.appendChild(mda);
+      } else {
+        container.appendChild(doc.createTextNode(md[1]));
+      }
+      mdLast = md.index + md[0].length;
+    }
+    if (sawMd) {
+      if (mdLast < str.length) appendBareLinkedText(container, str.slice(mdLast));
+      return;
+    }
+    appendBareLinkedText(container, str);
+  }
+  function appendBareLinkedText(container, text) {
     var str = String(text == null ? '' : text);
     var last = 0;
     var m;
@@ -1102,6 +1137,71 @@
     renderParked(res.suggested_topics);
   }
 
+  /* ── Sunlight Governance solution grounding (client side) ─────────────────
+     Mirrors netlify/lib/compass-sunlight-solutions.mjs so a clear solution
+     question ("how do we fix drug prices?", "what is Sunlight Governance?")
+     still gets the grounded answer with links to the live Sunlight pages when
+     the Compass companion's online side is resting or unreachable. */
+  var SUNLIGHT_ROUTES = {
+    hub: '/sunlight',
+    pharma: '/sunlight-pharma',
+    healthcare: '/sunlight-healthcare',
+    banking: '/sunlight-banking',
+    concrete: '/sunlight-concrete',
+    rmp: '/sunlight/rocky-mountain-power'
+  };
+  var SG_SOLUTION_CUE = /\b(how (do|can|could|should|would) (we|i|you|they)|how to fix|what('s| is| are)? (the |a |some )?(solution|solutions|fix|answer)|any solutions?|solutions? (for|to)|fix (this|that|it)|solve|the fix|ideas? (for|to) fix|what can be done|what should be done)\b/;
+  var SG_TOPICS = [
+    { key: 'pharma', re: /\b(pharma\w*|drug (prices?|pricing|costs?)|prescription (prices?|costs?)|medicine (prices?|costs?)|insulin)\b/ },
+    { key: 'healthcare', re: /\b(health ?care|health insurance|medical (bills?|costs?|prices?)|hospital (bills?|prices?|costs?)|hospitals?)\b/ },
+    { key: 'insurance', re: /\b(insurance|insurers?|premiums?)\b/ },
+    { key: 'housing', re: /\b(housing|rent|cost of living|afford\w*|groceries|grocery prices)\b/ },
+    { key: 'corporate', re: /\b(corporate greed|corporations?|monopol\w*|price gouging|wall street|banks?|banking)\b/ },
+    { key: 'utilities', re: /\b(utilit(y|ies)|power bill|electric(ity)? (bill|rates?)|rocky mountain power|rate case)\b/ },
+    { key: 'waste', re: /\b(government waste|wasteful spending|government spending|transparency|accountab\w*|contracts?)\b/ },
+    { key: 'publicworks', re: /\b(concrete|public works|construction bids?)\b/ },
+    { key: 'ideas', re: /\b(my idea|ideas? from (citizens|people|workers)|citizen(-| )submitted ideas?|reward(ing)? ideas)\b/ }
+  ];
+  function detectSunlightSolutionIntent(text) {
+    var t = String(text || '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+    if (!t) return null;
+    var topic = null;
+    for (var i = 0; i < SG_TOPICS.length; i++) { if (SG_TOPICS[i].re.test(t)) { topic = SG_TOPICS[i].key; break; } }
+    if (/\bsunlight( governance| ledger)?\b/.test(t)) return { intent: 'sunlight', topic: topic };
+    if (SG_SOLUTION_CUE.test(t)) return { intent: 'solution', topic: topic };
+    if (topic && /\b(prices?|pricing|costs?|greed|gouging|overcharg\w*|too expensive|too high|so high|rip(ping)? off)\b/.test(t) && /\?|\b(why|what|how)\b/.test(t)) {
+      return { intent: 'solution', topic: topic };
+    }
+    return null;
+  }
+  function sunlightTopicLine(topic) {
+    var R = SUNLIGHT_ROUTES;
+    switch (topic) {
+      case 'pharma': return 'For drug prices, [Sunlight Pharma & Drug Pricing](' + R.pharma + ') puts Medicare negotiated prices, company payments, patents and drug company margins in one open place, with the Utah hospital side on [Sunlight Healthcare](' + R.healthcare + ').';
+      case 'healthcare': return 'For health care costs, [Sunlight Healthcare](' + R.healthcare + ') gathers Utah hospital prices, company payments and nonprofit hospital books, and [Sunlight Pharma & Drug Pricing](' + R.pharma + ') does the same for medicine.';
+      case 'insurance': return 'For insurance and banking, [Sunlight Banking](' + R.banking + ') lays out who holds deposits and public funds and what public backing stands behind them, and [Sunlight Healthcare](' + R.healthcare + ') opens up hospital prices behind medical bills.';
+      case 'housing': return 'For housing and cost of living, [Sunlight Concrete](' + R.concrete + ') follows who bids, wins and supplies public works, and [Sunlight Banking](' + R.banking + ') tracks public deposits and loans, including housing loans.';
+      case 'corporate': return 'For corporate accountability, [Sunlight Banking](' + R.banking + ') and [Sunlight Concrete](' + R.concrete + ') show who holds the money and who wins public contracts, and the [Rocky Mountain Power rate case](' + R.rmp + ') is the first working example.';
+      case 'utilities': return 'The [Rocky Mountain Power rate case](' + R.rmp + ') is the first working example: what was asked for, what was approved, and what stayed confidential, side by side.';
+      case 'publicworks': return '[Sunlight Concrete](' + R.concrete + ') follows who bids, who wins and who supplies concrete for public works in northern Utah.';
+      case 'waste': return 'On waste and transparency, the [Rocky Mountain Power rate case](' + R.rmp + ') shows how putting a request and the decision side by side lets anyone see the gap, and [Sunlight Banking](' + R.banking + ') and [Sunlight Concrete](' + R.concrete + ') follow public money and public contracts.';
+      case 'ideas': return 'On ideas, Sunlight Governance rewards ideas by how much they help the organization, and recognizes real effort alongside results.';
+      default: return 'You can see it in action on [Sunlight Pharma & Drug Pricing](' + R.pharma + '), [Sunlight Healthcare](' + R.healthcare + '), [Sunlight Banking](' + R.banking + '), [Sunlight Concrete](' + R.concrete + ') and the [Rocky Mountain Power rate case](' + R.rmp + ').';
+    }
+  }
+  function buildSunlightSolutionReply(text) {
+    var hit = detectSunlightSolutionIntent(text);
+    if (!hit) return null;
+    var hub = '[Sunlight Governance](' + SUNLIGHT_ROUTES.hub + ')';
+    var opener = hit.intent === 'sunlight'
+      ? hub + " is PolitiDex's open-ledger approach for systems people can't opt out of: every cost, profit, contract and decision in one public place."
+      : 'One concrete approach PolitiDex lays out is ' + hub + ', which opens up the full ledger of costs, profits, contracts and decisions so everyone can see the whole picture.';
+    var pillars = 'It rests on four founding ideas: radical transparency (everything out on the table — costs, pricing, margins and decisions), ' +
+      'cost-anchored fair pricing (never overcharging people for essential services), broad wealth-sharing (sharing the gains across everyone an organization touches), ' +
+      'and impact-scaled idea rewards, paired with recognizing genuine effort, showing up and helping the team, not raw output alone.';
+    return [opener, pillars, sunlightTopicLine(hit.topic), 'Which part of this would you like to look at more closely?'].join(' ');
+  }
+
   function sendText(text) {
     text = String(text || '').trim();
     if (!text) return;
@@ -1114,10 +1214,18 @@
     lastInputWasVoice = false;
     if (voiceLoop) stopVoiceLoop();
     setState('thinking');
+    var sgReply = buildSunlightSolutionReply(text);
     ensureController().then(function (c) {
-      if (!c) { handleResult({ fallback_to_manual: true }); return; }
-      return c.sendTurn(text).then(function (res) { handleResult(res, false); });
-    }).catch(function () { handleResult({ fallback_to_manual: true }); });
+      if (!c) { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }); return; }
+      return c.sendTurn(text).then(function (res) {
+        if (sgReply && (!res || res.fallback_to_manual || res.mode === 'manual')) res = sunlightLocalResult(sgReply);
+        handleResult(res, false);
+      });
+    }).catch(function () { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }); });
+  }
+
+  function sunlightLocalResult(reply) {
+    return { mode: 'frontier', fallback_to_manual: false, reply: reply, suggested_topics: [], actions: [], sunlight_solution: true };
   }
 
   function blobToBase64(blob) {
@@ -1177,10 +1285,14 @@
     appendMessage('user', text);
     lastInputWasVoice = true;
     setState('thinking');
+    var sgReply = buildSunlightSolutionReply(text);
     ensureController().then(function (c) {
-      if (!c) { handleResult({ fallback_to_manual: true }, true); return; }
-      return c.sendTurn(text).then(function (res) { handleResult(res, true); });
-    }).catch(function () { handleResult({ fallback_to_manual: true }, true); });
+      if (!c) { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); return; }
+      return c.sendTurn(text).then(function (res) {
+        if (sgReply && (!res || res.fallback_to_manual || res.mode === 'manual')) res = sunlightLocalResult(sgReply);
+        handleResult(res, true);
+      });
+    }).catch(function () { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); });
   }
   function startRecognitionTurn() {
     var Ctor = SR();
@@ -2990,6 +3102,12 @@
 
   function wireOverlayEvents() {
     ui.root.addEventListener('click', function (ev) {
+      var sgAsk = ev.target.closest && ev.target.closest('[data-co-sunlight="ask"]');
+      if (sgAsk) {
+        ev.preventDefault();
+        sendText('What is Sunlight Governance, and how does it help fix things?');
+        return;
+      }
       var b = ev.target.closest && ev.target.closest('[data-co], .pdx-co-orb, [data-co-topic]');
       if (!b) return;
       if (b.classList.contains('pdx-co-orb')) {
@@ -4288,6 +4406,9 @@
     HELLO: HELLO,
     INTRO: INTRO,
     formatForSpeech: formatForSpeech,
+    SUNLIGHT_ROUTES: SUNLIGHT_ROUTES,
+    detectSunlightSolutionIntent: detectSunlightSolutionIntent,
+    buildSunlightSolutionReply: buildSunlightSolutionReply,
     readGuidedFlow: readGuided,
     stopCompassGuide: stopCompassGuide,
     QUESTION: QUESTION,
