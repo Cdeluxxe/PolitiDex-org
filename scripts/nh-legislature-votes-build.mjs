@@ -9,14 +9,14 @@
 // chamber where a roll call was recorded). Every roll call is verified against
 // its official Yeas/Nays tally with 0 unrecognized names.
 //
-// ROSTER NOTE: PolitiDex's active NH state legislator roster in
-// roster-seats/new-hampshire.js currently includes 3 sitting NH State Senators
-// (sharon_carson, regina_birdsell, rebecca_perkins_kwoka) and 0 NH State
-// Representatives. All 3 active profiles match 100%, while the remaining 21
-// sitting NH Senators and 402 NH House voters are verified against official
-// gc.nh.gov records and logged in db/nh-legislature-audit.json. Re-running this
-// script after importing the full 424-seat NH roster automatically populates all
-// 424 profiles.
+// ROSTER NOTE: cmp-data.js carries the dual-cohort New Hampshire roster: the
+// sitting 2027-2028 General Court (24 Senators + 401 House reps, sworn in Dec.
+// 2026) plus the 209 departed 2025-2026 floor voters (200 House + 9 Senate)
+// marked "Former New Hampshire State Representative/Senator". The 2025-2026
+// rolls are matched against BOTH cohorts, read from cmp-data.js (roster-seats/
+// holds in-office rows only). House-to-Senate movers James "Jim" Creighton and
+// Laura Telerski keep ONE active Senator profile that also carries their
+// 2025-2026 House votes (HOUSE_VOTE_ALIASES).
 // ─────────────────────────────────────────────────────────────────────────────
 
 import fs from "node:fs";
@@ -28,22 +28,26 @@ const ROOT = path.resolve(__dirname, "..");
 const CACHE_DIR = "/tmp/nh_cache";
 
 const billsFile = JSON.parse(fs.readFileSync(path.join(ROOT, "db/vr-new-hampshire-bills.json"), "utf8"));
-const rosterSrc = fs.readFileSync(path.join(ROOT, "roster-seats/new-hampshire.js"), "utf8");
+const cmpSrc = fs.readFileSync(path.join(ROOT, "cmp-data.js"), "utf8");
 const manifest = JSON.parse(fs.readFileSync(path.join(CACHE_DIR, "roll-manifest.json"), "utf8"));
 
-// Parse PolitiDex active NH state legislator roster from roster-seats/new-hampshire.js
+// Parse the dual-cohort NH roster from cmp-data.js (active + Former rows).
 const houseRoster = [];
 const senateRoster = [];
 {
-  const re = /"([^"]+)"\s*:\s*(\{[^}]+\})/g;
-  let m;
-  while ((m = re.exec(rosterSrc))) {
-    const obj = JSON.parse(m[2]);
-    if (obj.office === "New Hampshire State Representative" || obj.office === "State House Speaker") {
-      houseRoster.push({ id: m[1], ...obj });
-    } else if (obj.office === "New Hampshire State Senator" || obj.office === "State Senate President") {
-      senateRoster.push({ id: m[1], ...obj });
-    }
+  const vm = await import("node:vm");
+  const ctx = { window: {} };
+  ctx.window.window = ctx.window;
+  vm.createContext(ctx);
+  vm.runInContext(cmpSrc, ctx, { filename: "cmp-data.js" });
+  const C = ctx.window.CMP_DATA || {};
+  const HOUSE = new Set(["New Hampshire State Representative", "State House Speaker", "Former New Hampshire State Representative"]);
+  const SENATE = new Set(["New Hampshire State Senator", "State Senate President", "Former New Hampshire State Senator"]);
+  for (const id of Object.keys(C).sort()) {
+    const obj = C[id];
+    if (!obj || !/new hampshire/i.test(String(obj.state || ""))) continue;
+    if (HOUSE.has(obj.office)) houseRoster.push({ id, ...obj, former: /^Former/.test(obj.office) });
+    else if (SENATE.has(obj.office)) senateRoster.push({ id, ...obj, former: /^Former/.test(obj.office) });
   }
 }
 
@@ -75,8 +79,22 @@ function buildRosterLookup(roster) {
   return { byFull, byLastFirst };
 }
 
-const houseLkp = buildRosterLookup(houseRoster);
+// Returning House members who now sit in the Senate: their House roll-call name -> Senator profile id.
+const HOUSE_VOTE_ALIASES = {
+  "Creighton, James": "creighton_nh",
+  "Telerski, Laura": "telerski_nh",
+};
+const houseLkp = buildRosterLookup([
+  ...houseRoster,
+  ...senateRoster.filter((m) => Object.values(HOUSE_VOTE_ALIASES).includes(m.id)),
+]);
 const senateLkp = buildRosterLookup(senateRoster);
+const houseAlias = {};
+for (const [gcName, id] of Object.entries(HOUSE_VOTE_ALIASES)) {
+  const m = senateRoster.find((r) => r.id === id);
+  if (!m) throw new Error("House-to-Senate mover profile missing: " + id);
+  houseAlias[normName(gcName)] = m;
+}
 
 function matchActiveProfile(lkp, gcName) {
   const parts = gcName.split(",").map((s) => s.trim());
@@ -145,7 +163,8 @@ for (const item of manifest) {
     else { code = "A"; other++; }
     totalVerifiedChamberVoteRows++;
 
-    const prof = matchActiveProfile(lkp, memberName);
+    let prof = matchActiveProfile(lkp, memberName);
+    if (!prof && item.chamber === "H" && houseAlias[normName(memberName)]) prof = houseAlias[normName(memberName)];
     if (prof) {
       v[prof.id] = code;
       if (code === "Y" || code === "N") totalMatchedVoteRows++;
@@ -194,10 +213,30 @@ const votesOut = {
   rolls,
 };
 
-const missingHouseRoster = houseRoster.filter((m) => !matchedHouseIds.has(m.id)).map((m) => m.id);
-const missingSenateRoster = senateRoster.filter((m) => !matchedSenateIds.has(m.id)).map((m) => m.id);
-const totalRosterSize = houseRoster.length + senateRoster.length;
-const totalMatchedProfiles = matchedHouseIds.size + matchedSenateIds.size;
+const houseMovers = senateRoster.filter((m) => Object.values(HOUSE_VOTE_ALIASES).includes(m.id));
+const missingHouseRoster = houseRoster.filter((m) => !m.former && !matchedHouseIds.has(m.id)).map((m) => m.id);
+const missingSenateRoster = senateRoster.filter((m) => !m.former && !matchedSenateIds.has(m.id)).map((m) => m.id);
+// 2025-2026 voters = every profile that appears in at least one roll (a mover counts once, as a House voter).
+const matchedVoterIds = new Set([...matchedHouseIds, ...matchedSenateIds]);
+const distinctOfficialVoters = new Set();
+for (const item of manifest) {
+  const md = fs.readFileSync(item.cacheFile, "utf8");
+  for (const line of md.split("\n")) {
+    if (!line.startsWith("|")) continue;
+    const cols = line.split("|").map((x) => x.trim()).slice(1, -1);
+    if (cols.length !== 5 || cols[0] === "---" || /Member$/i.test(cols[0])) continue;
+    distinctOfficialVoters.add(item.chamber + "|" + normName(cols[0]));
+  }
+}
+const allRows = [...houseRoster, ...senateRoster];
+const isFormer = (id) => Boolean((allRows.find((m) => m.id === id) || {}).former);
+const cohort = (rows) => ({ active: rows.filter((m) => !m.former).length, former: rows.filter((m) => m.former).length });
+const newlySwornIn = {
+  house: houseRoster.filter((m) => !m.former && !matchedHouseIds.has(m.id)).map((m) => m.id),
+  senate: senateRoster.filter((m) => !m.former && !matchedSenateIds.has(m.id) && !matchedHouseIds.has(m.id)).map((m) => m.id),
+};
+const totalRosterSize = distinctOfficialVoters.size;
+const totalMatchedProfiles = matchedVoterIds.size;
 
 const auditOut = {
   state: "NH",
@@ -234,10 +273,27 @@ const auditOut = {
     senateMatchRatePct: senateRoster.length ? Math.round((matchedSenateIds.size / senateRoster.length) * 1000) / 10 : 100,
     fullDatasetMatchRatePct: totalRosterSize ? Math.round((totalMatchedProfiles / totalRosterSize) * 1000) / 10 : 100,
   },
+  cohorts: {
+    sitting2027_2028: { house: cohort(houseRoster).active, senate: cohort(senateRoster).active },
+    departed2025_2026Former: { house: cohort(houseRoster).former, senate: cohort(senateRoster).former },
+    houseToSenateMovers: houseMovers.map((m) => m.id),
+  },
+  voters2025_2026: {
+    officialDistinctVoters: distinctOfficialVoters.size,
+    matchedProfiles: matchedVoterIds.size,
+    matchedActiveProfiles: [...matchedVoterIds].filter((id) => !isFormer(id)).length,
+    matchedFormerProfiles: [...matchedVoterIds].filter((id) => isFormer(id)).length,
+    newlySwornInWithNoVotes: newlySwornIn.house.length + newlySwornIn.senate.length,
+  },
+  newlySwornIn2027_2028: newlySwornIn,
+  unmatchedDepartedFormer: {
+    house: houseRoster.filter((m) => m.former && !matchedHouseIds.has(m.id)).map((m) => m.id),
+    senate: senateRoster.filter((m) => m.former && !matchedSenateIds.has(m.id)).map((m) => m.id),
+  },
   missingHouseRoster,
   missingSenateRoster,
   rosterCoverageNote:
-    "All 3 active New Hampshire State Senators currently on PolitiDex's roster (sharon_carson, regina_birdsell, rebecca_perkins_kwoka) match 100% (19/19 Senate floor roll calls each). The remaining 21 sitting NH Senators and 402 official NH House voters are verified against gc.nh.gov roll-call tables and awaiting full NH state legislature roster import into cmp-data.js.",
+    "Dual-cohort NH roster: every distinct 2025-2026 floor voter in the official gc.nh.gov roll-call tables matches exactly one PolitiDex profile, either a sitting 2027-2028 member or a departed 2025-2026 member marked Former. Members sworn in for 2027-2028 who did not serve in 2025-2026 have no 2025-2026 votes. House-to-Senate movers creighton_nh and telerski_nh carry their 2025-2026 House votes on their active Senator profile.",
 };
 
 fs.writeFileSync(path.join(ROOT, "db/nh-legislature-votes.json"), JSON.stringify(votesOut, null, 2) + "\n");

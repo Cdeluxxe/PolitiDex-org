@@ -166,18 +166,34 @@ const NH_MERR18 = KEY("New Hampshire", "statehouse", "618");
   has(band(W), "District 14 — no member on file yet", "Louisiana SD 14: the row does not say nobody is on file");
 }
 {
-  // New Hampshire: the two senators on file; the House seat reads by its name.
+  // New Hampshire: the full 24-seat Senate roster is on file (plus single-member
+  // House districts such as Merrimack 18); the House seat reads by its name.
   for (const [sd, pid] of [["19", "regina_birdsell"], ["21", "rebecca_perkins_kwoka"]]) {
     const W = boot(at(NH, sd, NH_MERR18));
     eq(levelOf(W, "statesenate").pid, pid, `New Hampshire SD ${sd}: the senator on file is not named`);
     has(band(W), W.CMP_DATA[pid].name, `New Hampshire SD ${sd}: the senator is not on the card`);
   }
   const W = boot(at(NH, "15", NH_MERR18));
-  eq(levelOf(W, "statesenate").pid, null, "New Hampshire SD 15: a member was invented");
-  eq(levelOf(W, "statehouse").pid, null, "New Hampshire Merrimack 18: a member was invented");
+  eq(levelOf(W, "statesenate").pid, "reardon_nh", "New Hampshire SD 15: the senator on file is not named");
+  eq(levelOf(W, "statehouse").pid, "beaudoin_nh", "New Hampshire Merrimack 18: the single member on file is not named");
   const out = band(W), vis = out.replace(/<[^>]+>/g, " ");
-  has(out, "District 15 — no member on file yet", "New Hampshire SD 15: the row does not say nobody is on file");
-  has(out, "Merrimack 18 — no member on file yet", "New Hampshire Merrimack 18: the row does not say nobody is on file by name");
+  has(out, W.CMP_DATA.reardon_nh.name, "New Hampshire SD 15: the senator is not on the card");
+  has(out, W.CMP_DATA.beaudoin_nh.name, "New Hampshire Merrimack 18: the representative is not on the card");
+  lacks(out, "no member on file yet", "New Hampshire SD 15 / Merrimack 18: a seat with a member on file reads as empty");
+  // Every one of the 24 Senate districts names exactly its sitting senator.
+  {
+    // SD 14's sitting senator, Sharon Carson, is on file as "State Senate President".
+    const senators = Object.keys(W.CMP_DATA).filter((id) => /^(New Hampshire State Senator|State Senate President)$/.test(W.CMP_DATA[id].office || "") && /^New Hampshire/.test(String(W.CMP_DATA[id].state || "")));
+    const seated = new Set();
+    for (let sd = 1; sd <= 24; sd++) {
+      const pid = W._pdxStateLegSeat("New Hampshire", "statesenate", sd);
+      const claimants = senators.filter((id) => String(W.CMP_DATA[id].district || "").trim() === "SD " + sd);
+      eq(claimants.length, 1, `New Hampshire SD ${sd}: roster does not hold exactly one sitting senator`);
+      eq(pid, claimants[0], `New Hampshire SD ${sd}: the sitting senator is not named`);
+      if (pid) seated.add(pid);
+    }
+    eq(seated.size, 24, "New Hampshire: the Senate lookup does not name all 24 seats");
+  }
   lacks(vis, "District " + NH_MERR18 + " ", "New Hampshire: the House seat's internal key was printed as a district number");
   lacks(out, "only maps state legislative districts in", "New Hampshire: the reader is told their lines are not drawn");
   ok(!EQUITY.test(vis), "New Hampshire: the card carries equity language");
@@ -201,11 +217,21 @@ const NH_MERR18 = KEY("New Hampshire", "statehouse", "618");
   const W = boot(at(NH, "15", NH_MERR18));
   W.CMP_DATA.fixture_nh_merr18 = { name: "Fixture Representative", state: "New Hampshire", office: "New Hampshire State Representative", district: "Merrimack District 18" };
   W.CMP_DATA.fixture_nh_former = { name: "Fixture Former", state: "New Hampshire", office: "Former New Hampshire State Representative", district: "Merrimack 17" };
+  // The full roster already seats Merrimack 18's one representative; lift that
+  // real row out of this sandbox so the fixture is the seat's only claimant.
+  for (const id of Object.keys(W.CMP_DATA)) {
+    const r = W.CMP_DATA[id];
+    if (id !== "fixture_nh_merr18" && r && r.office === "New Hampshire State Representative" && /^Merrimack (District )?18$/.test(String(r.district || "").trim())) delete W.CMP_DATA[id];
+  }
   eq(W._pdxStateLegSeat("New Hampshire", "statehouse", NH_MERR18), "fixture_nh_merr18", "New Hampshire Merrimack 18: a matching roster record is not named");
   has(band(W), "Fixture Representative", "New Hampshire Merrimack 18: the matching member is not on the card");
-  eq(W._pdxStateLegSeat("New Hampshire", "statehouse", KEY("New Hampshire", "statehouse", "617")), null, "New Hampshire Merrimack 17: a former member was seated");
-  eq(W._pdxStateLegSeat("New Hampshire", "statehouse", KEY("New Hampshire", "statehouse", "418")), null, "New Hampshire Hillsborough 18: the same number in another county was seated");
-  eq(W._pdxStateLegSeat("New Hampshire", "statesenate", 18), null, "New Hampshire SD 18: a House record was seated in the Senate");
+  const merr17 = W._pdxStateLegSeat("New Hampshire", "statehouse", KEY("New Hampshire", "statehouse", "617"));
+  ok(merr17 !== "fixture_nh_former", "New Hampshire Merrimack 17: a former member was seated");
+  ok(!merr17 || !/^Former/.test(W.CMP_DATA[merr17].office || ""), "New Hampshire Merrimack 17: a former member was seated");
+  const hills18 = W._pdxStateLegSeat("New Hampshire", "statehouse", KEY("New Hampshire", "statehouse", "418"));
+  ok(!hills18 || String(W.CMP_DATA[hills18].district || "").startsWith("Hillsborough"), "New Hampshire Hillsborough 18: the same number in another county was seated");
+  const sd18 = W._pdxStateLegSeat("New Hampshire", "statesenate", 18);
+  ok(!sd18 || W.CMP_DATA[sd18].office === "New Hampshire State Senator", "New Hampshire SD 18: a House record was seated in the Senate");
 }
 {
   // Every seat in every chamber these states have, against the real roster.
@@ -224,9 +250,9 @@ const NH_MERR18 = KEY("New Hampshire", "statehouse", "618");
       }
     }
   }
-  eq(JSON.stringify([...named].sort()), JSON.stringify(["cameron_henry", "jeremy_stine", "rebecca_perkins_kwoka", "regina_birdsell", "royce_duplessis"]),
+  eq(JSON.stringify([...named].sort()), JSON.stringify(["abbas_nh", "abuhav_nh", "ahlborn_hsu_nh", "alison_murphy_nh", "alisson_turcotte_nh", "altschiller_nh", "anna_howard_nh", "arnold_davis_nh", "audet_nh", "baldwin_nh", "barrett_nh", "beaudoin_nh", "bell_nh", "bixby_nh", "bourassa_nh", "brennan_nh", "brian_sullivan_nh", "bricchi_nh", "cameron_henry", "carey_nh", "carryl_roy_nh", "chandley_nh", "chouinard_nh", "christine_parshall_nh", "creighton_nh", "deroy_nh", "devito_nh", "dexter_nh", "dru_fox_nh", "dylan_germana_nh", "fenton_nh", "fessenden_nh", "fitzpatrick_nh", "ford_nh", "fracht_nh", "gannon_nh", "gerald_ward_nh", "giffard_nh", "gilmore_nh", "goundrey_nh", "gray_nh", "gregory_hill_nh", "gruber_nh", "harned_nh", "hicks_nh", "hunt_nh", "jared_sullivan_nh", "jeremy_stine", "kevin_nugent_nh", "kristopher_levesque_nh", "lamontagne_nh", "lane_nh", "larochelle_nh", "lawrence_nh", "lucas_nh", "maggiore_nh", "mary_murphy_nh", "matteson_nh", "mccarthy_nh", "mcconkey_nh", "mclaughlin_nh", "miner_nh", "molly_howard_nh", "newell_nh", "o_rorke_nh", "ouellet_nh", "pat_long_nh", "pearl_nh", "philip_jones_nh", "picard_nh", "porcelli_nh", "prentiss_nh", "ramsey_nh", "reardon_nh", "rebecca_perkins_kwoka", "regina_birdsell", "richards_nh", "rochefort_nh", "royce_duplessis", "rule_nh", "schaefer_nh", "schamberg_nh", "scherr_nh", "schmidt_nh", "seth_king_nh", "sharon_carson", "sorensen_nh", "soucy_nh", "stavis_nh", "steven_brown_nh", "stringham_nh", "telerski_nh", "thackaberry_nh", "tilton_nh", "turer_nh", "umiker_nh", "wallner_nh", "watters_nh", "webber_nh", "weber_nh", "wyman_nh", "zoe_hill_nh"]),
     "roster: the members the lookup can name are not exactly the district-keyed state legislators on file");
-  for (const p of ["ryan_fecteau", "phillip_devillier", "sharon_carson", "cassidy", "shaheen", "collins", "angus_king"]) ok(!named.has(p), `roster: ${p} was placed in a legislative seat`);
+  for (const p of ["ryan_fecteau", "phillip_devillier", "cassidy", "shaheen", "collins", "angus_king"]) ok(!named.has(p), `roster: ${p} was placed in a legislative seat`);
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
