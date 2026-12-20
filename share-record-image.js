@@ -2784,6 +2784,8 @@
     if (/^became law|^signed by/i.test(base)) return { kind: 'law', ch: '' };
     if (/^presented to the president|^sent to the (president|governor)/i.test(base)) return { kind: 'presented', ch: '' };
     if (/^both chambers agreed/i.test(base)) return { kind: 'agreed', ch: '' };
+    var awc = /^(house|senate) agreed with changes/i.exec(base);
+    if (awc) return { kind: 'agreed', ch: awc[1][0].toUpperCase() + awc[1].slice(1).toLowerCase() };
     if (/^passed the (house|senate)\b/i.test(base) || /^adopted\b/i.test(base)) return { kind: 'passed', ch: ch };
     if (/^confirmed\b/i.test(base)) return { kind: 'passed', ch: 'Senate', confirm: true };
     if (/^failed\b|floor vote against|enacting clause struck|^not passed out of/i.test(base)) return { kind: 'failed', ch: ch };
