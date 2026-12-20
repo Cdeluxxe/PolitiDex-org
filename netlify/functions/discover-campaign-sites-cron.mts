@@ -19,7 +19,26 @@ import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 export const DISCOVERY_PAUSE_SWITCH = "PDX_DISCOVERY_CRON_DISABLED";
 
+// PAUSED FOR THE MONTHLY URL-FINDER (TAVILY) CAP — Dec 20, 2026.
+// Campaign-site discovery stopped finding sites once the month's Tavily
+// searches were used up. While DISCOVERY_PAUSED_FOR_MONTHLY_CAP is true the
+// scheduled run (and the /admin "Run now" start, which calls this same entry
+// point) logs one line and returns before the budget check, the ticket and
+// the background run, so Tavily is never called.
+// Re-enable next month, one step: set PDX_DISCOVERY_ENABLED=1 in Netlify
+// (environment variables), or set DISCOVERY_PAUSED_FOR_MONTHLY_CAP to false.
+export const DISCOVERY_PAUSED_FOR_MONTHLY_CAP = true;
+export const DISCOVERY_ENABLE_SWITCH = "PDX_DISCOVERY_ENABLED";
+
+export function discoveryPausedForMonthlyCap(env: Record<string, string | undefined> = process.env as any): boolean {
+  return DISCOVERY_PAUSED_FOR_MONTHLY_CAP && env?.[DISCOVERY_ENABLE_SWITCH] !== "1";
+}
+
 export default async (): Promise<void> => {
+  if (discoveryPausedForMonthlyCap(process.env as any)) {
+    console.log(`campaign-site discovery (scheduled): paused until the monthly URL-finder cap resets — skipping, Tavily not called (re-enable: set ${DISCOVERY_ENABLE_SWITCH}=1)`);
+    return;
+  }
   // env var > /admin engines switch > default (runtime-switches.mjs): the
   // monthly budget (TAVILY_MONTHLY_BUDGET) and the scheduled-run pause.
   const env = await switchedEnv();
