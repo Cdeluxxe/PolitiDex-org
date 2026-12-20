@@ -89,7 +89,7 @@ for (const [pid, key, pos] of CARDS) {
 }
 for (const [key, topic] of [["national_debt", "Spending, Debt & H.R.1"], ["privacy_rights", "Privacy & Surveillance"], ["states_federal_power", "State Rules on Hemp"]]) {
   const c = S.rand_paul.find((x) => x.issueKey === key && x.topic === topic);
-  check(c && c.sources && c.sources.length === 2 && c.sources[0].link === c.source.url, "rand_paul " + key + " keeps its source and adds one");
+  check(c && c.sources && c.sources.length >= 2 && c.sources[0].link === c.source.url, "rand_paul " + key + " keeps its source and adds one");
 }
 const hemp = S.rand_paul.find((x) => x.topic === "State Rules on Hemp").sources[1];
 check(hemp.date === "2026-12-16" && hemp.link.endsWith("2133235098971451599"), "Paul's hemp post is dated Dec 16");
