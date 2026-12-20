@@ -1561,3 +1561,167 @@ body > .pdx-co-hear {
   min-height: 40px;
 }
 body > .pdx-co-hear[hidden] { display: none !important; }
+
+
+/* ══ Male-voice intro, corner dock controls, live 4-tab tour, karaoke bubble ══ */
+
+/* Tighter corner question bubble: hugs its text + action pills (no empty space). */
+.pdx-co-followup {
+  width: max-content;
+  max-width: min(80vw, 17.5rem);
+  padding: 0.5rem 0.6rem 0.5rem;
+  border-radius: 0.85rem;
+}
+.pdx-co-followup-q { margin: 0 1.1rem 0.35rem 0; font-size: 0.84rem; line-height: 1.25; }
+.pdx-co-followup-x { top: 0.05rem; right: 0.2rem; min-height: 24px; font-size: 1.05rem; }
+.pdx-co-followup-actions { gap: 0.3rem; }
+.pdx-co-followup-btn { padding: 0.34rem 0.6rem; font-size: 0.73rem; min-height: 30px; }
+@media (max-width: 430px) {
+  .pdx-co-followup { max-width: min(76vw, 16.5rem); padding: 0.45rem 0.55rem 0.45rem; }
+  .pdx-co-followup-q { font-size: 0.8rem; line-height: 1.22; margin-bottom: 0.3rem; }
+}
+
+/* Corner dock controls: tiny mic-mute + voice-mute buttons that travel with the
+   corner Compass and stay parked in the corner while the emblem glides. */
+.pdx-co-dockctl {
+  position: fixed;
+  z-index: 2147483006;
+  display: flex;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(11, 22, 40, 0.92);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+.pdx-co-dockctl[hidden] { display: none !important; }
+.pdx-co-dockctl.is-parked { /* positioned inline, just left of the corner home spot */ }
+.pdx-co-dockbtn {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 5px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #F5C542;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.pdx-co-dockbtn svg { width: 17px; height: 17px; display: block; }
+.pdx-co-dockbtn.is-off { color: #FCA5A5; background: rgba(248, 113, 113, 0.16); }
+.pdx-co-dockbtn:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 1px; }
+.pdx-co-dock-ghost {
+  position: fixed;
+  z-index: 2147483003;
+  border-radius: 999px;
+  border: 2px dashed rgba(212, 175, 55, 0.55);
+  background: radial-gradient(circle at 35% 30%, rgba(19, 35, 63, 0.55), rgba(11, 22, 40, 0.35));
+  pointer-events: none;
+}
+.pdx-co-dock-ghost[hidden] { display: none !important; }
+
+/* During the tour the emblem glides above the Welcome backdrop and stays visible. */
+html[data-pdx-compass-tour="active"] #pdx-compass-overlay { z-index: 2147483004; }
+html[data-pdx-compass-tour="active"] #pdx-compass-overlay .pdx-co-orb-wrap { display: flex; opacity: 1; }
+html[data-pdx-compass-tour="active"] #pdx-compass-overlay .pdx-co-followup { display: none; }
+#pdx-compass-overlay[data-compass-tour="active"] .pdx-co-orb {
+  border-color: #F5C542;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 5px rgba(245, 197, 66, 0.3), 0 0 30px 6px rgba(245, 197, 66, 0.6);
+}
+
+/* Active tour tile: animated glow ring in the tile's own accent colour. */
+.pdx-co-tour-spot {
+  position: relative;
+  z-index: 2;
+  outline: 2px solid var(--pdx-co-tour-c, #f5c842);
+  outline-offset: 2px;
+  animation: pdxCoTourGlow 1.4s ease-in-out infinite;
+}
+@keyframes pdxCoTourGlow {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--pdx-co-tour-c, #f5c842) 45%, transparent), 0 0 18px 4px color-mix(in srgb, var(--pdx-co-tour-c, #f5c842) 55%, transparent); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--pdx-co-tour-c, #f5c842) 18%, transparent), 0 0 30px 10px color-mix(in srgb, var(--pdx-co-tour-c, #f5c842) 75%, transparent); }
+}
+
+/* Tour control bar */
+.pdx-co-tourbar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483006;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: calc(100vw - 16px);
+  padding: 0.3rem 0.4rem 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 197, 66, 0.7);
+  background: rgba(11, 22, 40, 0.96);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+  font-family: "Barlow", system-ui, sans-serif;
+}
+.pdx-co-tourbar[hidden] { display: none !important; }
+.pdx-co-tourbar-step {
+  font: 700 0.74rem/1 "Barlow", system-ui, sans-serif;
+  color: #f5c542;
+  max-width: 44vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pdx-co-tourbar-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #13233F;
+  color: #dbe7ff;
+  border-radius: 999px;
+  padding: 0.34rem 0.6rem;
+  min-height: 30px;
+  font: 700 0.73rem/1 "Barlow", system-ui, sans-serif;
+  cursor: pointer;
+}
+.pdx-co-tourbar-next { border-color: rgba(245, 197, 66, 0.85); color: #0B1628; background: linear-gradient(135deg, #fad96a, #e6b800); }
+
+/* Karaoke caption bubble that travels with Compass */
+.pdx-co-karaoke {
+  position: fixed;
+  z-index: 2147483005;
+  width: max-content;
+  max-width: min(78vw, 19rem);
+  box-sizing: border-box;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(245, 197, 66, 0.65);
+  background: rgba(11, 22, 40, 0.95);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  font: 600 0.8rem/1.3 "Barlow", system-ui, sans-serif;
+  color: #9fb0cc;
+  pointer-events: none;
+  transition: left 220ms ease, top 220ms ease;
+}
+.pdx-co-karaoke[hidden] { display: none !important; }
+.pdx-co-karaoke-step {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: rgba(245, 197, 66, 0.18);
+  color: #f5c542;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.pdx-co-kw { transition: color 120ms ease; }
+.pdx-co-kw.is-said { color: #f3f7ff; }
+.pdx-co-kw.is-now { color: #0B1628; background: #f5c542; border-radius: 0.2rem; padding: 0 0.12rem; }
+@media (max-width: 430px) {
+  .pdx-co-karaoke { max-width: min(84vw, 18rem); font-size: 0.76rem; }
+}
+body > .pdx-co-hear[data-cue="hear"] { border-color: rgba(125, 211, 252, 0.8); color: #bfe6fb; }
+@media (prefers-reduced-motion: reduce) {
+  .pdx-co-tour-spot { animation: none; }
+  .pdx-co-karaoke { transition: none; }
+}
