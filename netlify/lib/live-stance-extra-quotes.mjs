@@ -184,6 +184,16 @@ export const LIVE_STANCE_EXTRA_QUOTES = {
       speaker: "Hakeem Jeffries", pronoun: "he",
     }],
   },
+  rand_paul: {
+    audit_spending: [{
+      direction: "support",
+      quote: "I'm big on auditing the fed you got to also audit the [Applause] Pentagon",
+      video_id: "15vw_2DNPJU", t: 1419, date: "2016-01-06",
+      show: "Town Hall Meeting in Exeter, NH", kind: "town hall",
+      episode_title: "Rand Paul full speech and Q&A at Town Hall Meeting in Exeter, NH",
+      speaker: "Rand Paul", pronoun: "he",
+    }],
+  },
 };
 
 export function timestampLink(q) {

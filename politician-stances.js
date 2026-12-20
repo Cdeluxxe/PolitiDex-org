@@ -5352,17 +5352,25 @@
         ] }, // Rand Paul — 🏛 Senate Homeland Security Chair (R-KY)
       { topic:'Government Waste', icon:'✂️', pos:'support', issueKey:'gov_waste', issueStance:'support', text:'As chairman of Homeland Security and Governmental Affairs, publishes an annual "Festivus" report of what he calls wasteful federal spending and presses to cut budgets.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
       { topic:'Cutting Spending', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'As chairman of Homeland Security and Governmental Affairs, publishes an annual "Festivus" report of what he calls wasteful federal spending and presses to cut budgets.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
-      { topic:'Tariffs & Trade Authority', icon:'⚖️', pos:'oppose', issueKey:'tariffs_authority', issueStance:'oppose', text:'Opposed the 2025 tariffs, calling them a tax on American families, and forced Senate votes aimed at reclaiming tariff-setting authority for Congress.', source:{label:'Congress.gov', url:'https://www.congress.gov'} },
-      { topic:'Spending, Debt & H.R.1', icon:'📈', pos:'oppose', issueKey:'national_debt', issueStance:'support', text:'One of the Senate\'s most consistent votes against large spending bills; voted against the One Big Beautiful Bill Act over its debt-ceiling increase and deficit effect.', evidence:'Recorded a Nay vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.', source:{label:'U.S. Senate', url:'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm'},
+      { topic:'Tariffs & Trade Authority', icon:'⚖️', pos:'oppose', issueKey:'tariffs_authority', issueStance:'oppose', text:'Opposed the 2025 tariffs, calling them a tax on American families, and forced Senate votes aimed at reclaiming tariff-setting authority for Congress. On PBD Podcast, January 31, 2026, he said, “It it mentions tariffs in the Constitution, says that they are in the prerogative of the House.”', source:{label:'Congress.gov', url:'https://www.congress.gov'},
+        sources:[
+          { type:"interview (YouTube, PBD Podcast)", label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 51:21)", date:"2026-01-31", link:"https://youtu.be/BpsYpYWl2YI?t=3081", excerpt:"\"It it mentions tariffs in the Constitution, says that they are in the prerogative of the House.\"" }
+        ] },
+      { topic:'Spending, Debt & H.R.1', icon:'📈', pos:'oppose', issueKey:'national_debt', issueStance:'support', text:'One of the Senate\'s most consistent votes against large spending bills; voted against the One Big Beautiful Bill Act over its debt-ceiling increase and deficit effect. On Joe Rogan Experience #2437, January 13, 2026, he said, “you can balance your budget gradually over a five-year period. And I\'ve called this the penny plan.”', evidence:'Recorded a Nay vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.', source:{label:'U.S. Senate', url:'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm'},
         sources:[ // PD-339 (Dec 16, 2026): the original source, then the new post
           { type:"official roll call vote", label:"U.S. Senate — roll call vote 372, 2025-07-01", date:"2025-07-01", link:"https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm", excerpt:"Recorded a Nay vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025." },
           { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/SenRandPaul/status/2132966661087216124", excerpt:"Nearly half the deficit exists because Congress won't follow its own rules!" },
+          { type:"interview (YouTube, Joe Rogan Experience #2437)", label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:31:44)", date:"2026-01-13", link:"https://youtu.be/koSIQ-ASW8k?t=5504", excerpt:"\"you can balance your budget gradually over a five-year period. And I've called this the penny plan.\"" }
         ] },
-      { topic:'Foreign-Policy Restraint', icon:'🕊', pos:'support', issueKey:'restraint', issueStance:'support', text:'A leading noninterventionist who opposes open-ended foreign aid and military commitments and pushes war-powers limits on the executive.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'} },
-      { topic:'Privacy & Surveillance', icon:'🔒', pos:'support', issueKey:'privacy_rights', issueStance:'support', text:'A longtime opponent of warrantless surveillance who has fought reauthorizing federal spying powers without a warrant requirement.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'},
+      { topic:'Foreign-Policy Restraint', icon:'🕊', pos:'support', issueKey:'restraint', issueStance:'support', text:'A leading noninterventionist who opposes open-ended foreign aid and military commitments and pushes war-powers limits on the executive. On Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, he said, “I\'m not a fan of war, and I think war should be the last resort.”', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'},
+        sources:[
+          { type:"town hall (YouTube, Senate Telephone Town Hall (Forbes Breaking News))", label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 14:04)", date:"2026-04-14", link:"https://youtu.be/zdQ7hCg3KHs?t=844", excerpt:"\"I'm not a fan of war, and I think war should be the last resort.\"" }
+        ] },
+      { topic:'Privacy & Surveillance', icon:'🔒', pos:'support', issueKey:'privacy_rights', issueStance:'support', text:'A longtime opponent of warrantless surveillance who has fought reauthorizing federal spying powers without a warrant requirement. On Sen. Rand Paul Live Telephone Town Hall, October 27, 2021, he said, “this does go against the fourth amendment this is an unreasonable search without a warrant”', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'},
         sources:[ // PD-339 (Dec 16, 2026): the original source, then the new post
           { type:"official website", label:"paul.senate.gov", link:"https://www.paul.senate.gov", excerpt:"A longtime opponent of warrantless surveillance who has fought reauthorizing federal spying powers without a warrant requirement." },
           { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2026-12-15", date:"2026-12-15", link:"https://x.com/SenRandPaul/status/2132869039135642046", excerpt:"Now it’s 2026, and Washington is once again demanding reauthorization of FISA Section 702 with no reforms. I will continue to fight a federal government that regards ordinary Americans as suspects rather than free citizens protected by the Constitution." },
+          { type:"town hall (YouTube, Sen. Rand Paul Live Telephone Town Hall)", label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 25:51)", date:"2021-10-27", link:"https://youtu.be/V8Jh8upoj-w?t=1551", excerpt:"\"this does go against the fourth amendment this is an unreasonable search without a warrant\"" }
         ] },
       // ── Recent action (Batch 15, July 2026, verified) ──
       { topic:'Oversight of COVID Origins', icon:'🔬', pos:'support', issueKey:'gov_transparency', issueStance:'support', text:'As chairman of the Homeland Security and Governmental Affairs Committee, made investigating the origins of COVID-19 and pandemic-era decision-making a priority, pressing for records and referrals in what supporters call accountability and critics call politicized.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'},
@@ -5373,10 +5381,11 @@
           { type:"social media post (own X account, @RandPaul)", label:"x.com — social media post, 2026-12-18", date:"2026-12-18", link:"https://x.com/RandPaul/status/2133943544842752492", excerpt:"“BIG WIN for transparency: This week, the Senate unanimously passed my Royalty Transparency Act.” … “if a federal official gets paid royalties on a product, the American people deserve to know who is paying and how much.”" }
         ] },
       // ── State vs. Federal Power (July 2026, verified) ──
-      { topic:'State Rules on Hemp', icon:'🌿', pos:'support', issueKey:'states_federal_power', issueStance:'support', text:'Fought the hemp restriction written into the November 2025 funding bill on the ground that it "overrides the regulatory frameworks of several states," noting Kentucky had already built its own, and said he would introduce a bill letting state hemp laws stand.', evidence:'Senate floor remarks and amendment, November 10, 2025; the amendment was tabled.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'},
+      { topic:'State Rules on Hemp', icon:'🌿', pos:'support', issueKey:'states_federal_power', issueStance:'support', text:'Fought the hemp restriction written into the November 2025 funding bill on the ground that it "overrides the regulatory frameworks of several states," noting Kentucky had already built its own, and said he would introduce a bill letting state hemp laws stand. On Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, he said, “Federal government should be very small, provide for the national defense, the courts, maybe some roads and almost all the rest of the stuff we ought to leave to the states and to the people respectively.”', evidence:'Senate floor remarks and amendment, November 10, 2025; the amendment was tabled.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'},
         sources:[ // PD-339 (Dec 16, 2026): the original source, then the new post
           { type:"official website", label:"paul.senate.gov", link:"https://www.paul.senate.gov", excerpt:"Senate floor remarks and amendment, November 10, 2025; the amendment was tabled." },
           { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2026-12-16", date:"2026-12-16", link:"https://x.com/SenRandPaul/status/2133235098971451599", excerpt:"If we pass my Hemp Safety Enforcement Act, we can suspend the federal ban for states that already have rules to regulate hemp sales." },
+          { type:"town hall (YouTube, Senate Telephone Town Hall (Forbes Breaking News))", label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 35:23)", date:"2026-04-14", link:"https://youtu.be/zdQ7hCg3KHs?t=2123", excerpt:"\"Federal government should be very small, provide for the national defense, the courts, maybe some roads and almost all the rest of the stuff we ought to leave to the states and to the people respectively.\"" }
         ] },
       { topic:'Foreign Aid to Israel', icon:'🇮🇱', pos:'oppose', issueKey:'israel_support', issueStance:'oppose',
         text:'Argues the U.S. cannot keep funding foreign aid on borrowed money, saying he does not support "funding both sides of the arms race, particularly when we have to borrow the money from China," and told an Israeli audience it "will be harder to defend Israel if we destroy our country in the process."',
@@ -5400,11 +5409,362 @@
         ] },
       // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
       { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"oppose", issueKey:"ukraine_aid", issueStance:"oppose", claim:'campaign',
-        text:"He posted: “I’ve been one of the loudest voices in the Senate fighting to stop blank-check U.S. taxpayer dollars from flowing to Ukraine,” and said he “publicly vowed to block any government funding bill that included more Ukraine aid.”",
+        text:"He posted: “I’ve been one of the loudest voices in the Senate fighting to stop blank-check U.S. taxpayer dollars from flowing to Ukraine,” and said he “publicly vowed to block any government funding bill that included more Ukraine aid.” On Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, he said, “Russia attacked them, but we shouldn't borrow money from China to send it to Ukraine.”",
         detail:"Campaign claim, not a vote — x.com — social media post, 2026-03-27.",
         source:{label:"x.com — social media post, 2026-03-27", url:"https://x.com/SenRandPaul/status/2037558229924729324"},
         sources:[
-          { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2026-03-27", date:"2026-03-27", link:"https://x.com/SenRandPaul/status/2037558229924729324", excerpt:"\"I've been one of the loudest voices in the Senate fighting to stop blank-check U.S. taxpayer dollars from flowing to Ukraine. I single-handedly blocked quick passage of the $40 billion Ukraine aid package by denying unanimous consent and demanding an independent Inspector General for real oversight. I then voted NO on final passage. I introduced the Ukraine Aid Oversight Act to force proper auditing of every dollar sent so Americans know exactly where their money is going. I publicly vowed to block any government funding bill that included more Ukraine aid. I led a filibuster and used procedural delays to slow and oppose the $95 billion foreign aid package (which contained roughly $60 billion more for Ukraine), calling it “Ukraine First, America Last.”\"" }
+          { type:"social media post (own X account, @SenRandPaul)", label:"x.com — social media post, 2026-03-27", date:"2026-03-27", link:"https://x.com/SenRandPaul/status/2037558229924729324", excerpt:"\"I've been one of the loudest voices in the Senate fighting to stop blank-check U.S. taxpayer dollars from flowing to Ukraine. I single-handedly blocked quick passage of the $40 billion Ukraine aid package by denying unanimous consent and demanding an independent Inspector General for real oversight. I then voted NO on final passage. I introduced the Ukraine Aid Oversight Act to force proper auditing of every dollar sent so Americans know exactly where their money is going. I publicly vowed to block any government funding bill that included more Ukraine aid. I led a filibuster and used procedural delays to slow and oppose the $95 billion foreign aid package (which contained roughly $60 billion more for Ukraine), calling it “Ukraine First, America Last.”\"" },
+          { type:"town hall (YouTube, Senate Telephone Town Hall (Forbes Breaking News))", label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 33:50)", date:"2026-04-14", link:"https://youtu.be/zdQ7hCg3KHs?t=2030", excerpt:"\"Russia attacked them, but we shouldn't borrow money from China to send it to Ukraine.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Congressional Power to Declare War", icon:"⚔️", pos:"support", issueKey:"war_powers", issueStance:"support", claim:'campaign',
+        text:"Says the Constitution gives Congress, not the president, the power to initiate or declare war. On PBD Podcast, January 31, 2026, he said, “We're going to give the power to initiate or declare war to Congress.”",
+        evidence:"PBD Podcast, January 31, 2026, at 27:29.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 27:29)",
+        source:{label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 27:29)", url:"https://youtu.be/BpsYpYWl2YI?t=1649"},
+        sources:[
+          { type:"interview (YouTube, PBD Podcast)", label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 27:29)", date:"2026-01-31", link:"https://youtu.be/BpsYpYWl2YI?t=1649", excerpt:"\"We're going to give the power to initiate or declare war to Congress.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Military Action & Regime Change in Venezuela", icon:"🇻🇪", pos:"oppose", issueKey:"venezuela_policy", issueStance:"oppose", claim:'campaign',
+        text:"Says he disagreed with the strikes on alleged drug boats and the operation to remove Maduro, while adding he is \"not too unhappy with the result.\" On Joe Rogan Experience #2437, January 13, 2026, he said, “I disagreed with the bombing of the boats and the bombing of Maduro.”",
+        evidence:"Joe Rogan Experience #2437, January 13, 2026, at 1:12:33.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:12:33)",
+        source:{label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:12:33)", url:"https://youtu.be/koSIQ-ASW8k?t=4353"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2437)", label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:12:33)", date:"2026-01-13", link:"https://youtu.be/koSIQ-ASW8k?t=4353", excerpt:"\"I disagreed with the bombing of the boats and the bombing of Maduro.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Lethal Strikes on Suspected Drug Boats", icon:"🎯", pos:"oppose", issueKey:"cartel_strikes", issueStance:"oppose", claim:'campaign',
+        text:"Argues suspected drug traffickers should not simply be blown up, comparing it to police who knock on a door rather than blow up a drug house because sometimes they have the wrong house. On PBD Podcast, January 31, 2026, he said, “But you can't just blow people up and say that that is a is any way just or justice.”",
+        evidence:"PBD Podcast, January 31, 2026, at 38:18.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 38:18)",
+        source:{label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 38:18)", url:"https://youtu.be/BpsYpYWl2YI?t=2298"},
+        sources:[
+          { type:"interview (YouTube, PBD Podcast)", label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 38:18)", date:"2026-01-31", link:"https://youtu.be/BpsYpYWl2YI?t=2298", excerpt:"\"But you can't just blow people up and say that that is a is any way just or justice.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"War Only in Defense, No Offensive Wars", icon:"🏳", pos:"support", issueKey:"no_new_wars", issueStance:"support", claim:'campaign',
+        text:"Describes his non-interventionist philosophy: go to war in defense when attacked, not offensive wars. On PBD Podcast, January 31, 2026, he said, “I don't really believe in offensive war.”",
+        evidence:"PBD Podcast, January 31, 2026, at 33:33.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 33:33)",
+        source:{label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 33:33)", url:"https://youtu.be/BpsYpYWl2YI?t=2013"},
+        sources:[
+          { type:"interview (YouTube, PBD Podcast)", label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 33:33)", date:"2026-01-31", link:"https://youtu.be/BpsYpYWl2YI?t=2013", excerpt:"\"I don't really believe in offensive war.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose War with Iran Unless Attacked", icon:"🇮🇷", pos:"oppose", issueKey:"iran_policy", issueStance:"oppose", claim:'campaign',
+        text:"Says that as much as he wants freedom for Iran, he does not want wars there unless the U.S. is attacked, since neither Iran nor Venezuela is a threat to U.S. national security. On PBD Podcast, January 31, 2026, he said, “uh I don't really want to get involved with with wars over there, um unless we were attacked.”",
+        evidence:"PBD Podcast, January 31, 2026, at 33:40.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 33:40)",
+        source:{label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 33:40)", url:"https://youtu.be/BpsYpYWl2YI?t=2020"},
+        sources:[
+          { type:"interview (YouTube, PBD Podcast)", label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 33:40)", date:"2026-01-31", link:"https://youtu.be/BpsYpYWl2YI?t=2020", excerpt:"\"uh I don't really want to get involved with with wars over there, um unless we were attacked.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Free Trade Is Mutually Beneficial", icon:"📦", pos:"support", issueKey:"econ_trade", issueStance:"support", claim:'campaign',
+        text:"Argues voluntary trade, including with China, benefits both sides and rejects the claim that the U.S. is being ripped off. On All-In Podcast, September 5, 2025, he said, “Every volunteer voluntary trade ever made it in humanity, every second of the day is all mutually beneficial or it doesn't occur.”",
+        evidence:"All-In Podcast, September 5, 2025, at 14:10.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 14:10)",
+        source:{label:"YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 14:10)", url:"https://youtu.be/Xe0F969v8-8?t=850"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 14:10)", date:"2025-09-05", link:"https://youtu.be/Xe0F969v8-8?t=850", excerpt:"\"Every volunteer voluntary trade ever made it in humanity, every second of the day is all mutually beneficial or it doesn't occur.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Tariffs Are a Tax", icon:"💵", pos:"support", issueKey:"tariffs_prices", issueStance:"support", claim:'campaign',
+        text:"Calls tariffs a tax and says imposing them was never the president's prerogative. On PBD Podcast, January 31, 2026, he said, “A tariff is a tax and it never was the prerogative of the president.”",
+        evidence:"PBD Podcast, January 31, 2026, at 51:32.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 51:32)",
+        source:{label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 51:32)", url:"https://youtu.be/BpsYpYWl2YI?t=3092"},
+        sources:[
+          { type:"interview (YouTube, PBD Podcast)", label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 51:32)", date:"2026-01-31", link:"https://youtu.be/BpsYpYWl2YI?t=3092", excerpt:"\"A tariff is a tax and it never was the prerogative of the president.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Large Debt Ceiling Increases", icon:"🏦", pos:"oppose", issueKey:"debt_ceiling", issueStance:"oppose", claim:'campaign',
+        text:"Explains he voted against the reconciliation bill because it would increase the debt ceiling by $5 trillion, which he calls extraordinary and unheard of. On All-In Podcast, September 5, 2025, he said, “Increase the debt ceiling by 5 trillion. This is not only extraordinary but unheard of.”",
+        evidence:"All-In Podcast, September 5, 2025, at 20:53.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 20:53)",
+        source:{label:"YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 20:53)", url:"https://youtu.be/Xe0F969v8-8?t=1253"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 20:53)", date:"2025-09-05", link:"https://youtu.be/Xe0F969v8-8?t=1253", excerpt:"\"Increase the debt ceiling by 5 trillion. This is not only extraordinary but unheard of.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Raise Social Security Retirement Age", icon:"👵", pos:"oppose", issueKey:"social_security", issueStance:"oppose", claim:'campaign',
+        text:"Says he voted to raise the Social Security age and that the program will not survive unless the age rises to 70. On All-In Podcast, September 5, 2025, he said, “but it's not going to be around unless you raise the age to 70.”",
+        evidence:"All-In Podcast, September 5, 2025, at 24:59.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 24:59)",
+        source:{label:"YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 24:59)", url:"https://youtu.be/Xe0F969v8-8?t=1499"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 24:59)", date:"2025-09-05", link:"https://youtu.be/Xe0F969v8-8?t=1499", excerpt:"\"but it's not going to be around unless you raise the age to 70.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"A Country Must Have Borders", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
+        text:"Calls the border crisis terrible and says a country has to have borders or it is not really a country. On Sen. Rand Paul Live Telephone Town Hall, October 27, 2021, he said, “i think it is terrible a country has to have borders or it's not really a country”",
+        evidence:"Sen. Rand Paul Live Telephone Town Hall, October 27, 2021, at 27:51.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 27:51)",
+        source:{label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 27:51)", url:"https://youtu.be/V8Jh8upoj-w?t=1671"},
+        sources:[
+          { type:"town hall (YouTube, Sen. Rand Paul Live Telephone Town Hall)", label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 27:51)", date:"2021-10-27", link:"https://youtu.be/V8Jh8upoj-w?t=1671", excerpt:"\"i think it is terrible a country has to have borders or it's not really a country\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"No Welfare for Refugees", icon:"🧾", pos:"oppose", issueKey:"immigrant_benefits", issueStance:"oppose", claim:'campaign',
+        text:"Says refugees should be supported by their sponsors, not taxpayers, and that he has a bill to bar refugee welfare. On Joe Rogan Experience #2437, January 13, 2026, he said, “I don't think refugees should get welfare, and I have a bill to say they shouldn't get it.”",
+        evidence:"Joe Rogan Experience #2437, January 13, 2026, at 2:00:48.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 2:00:48)",
+        source:{label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 2:00:48)", url:"https://youtu.be/koSIQ-ASW8k?t=7248"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2437)", label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 2:00:48)", date:"2026-01-13", link:"https://youtu.be/koSIQ-ASW8k?t=7248", excerpt:"\"I don't think refugees should get welfare, and I have a bill to say they shouldn't get it.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Work Authorization Without Citizenship for Long-Term Undocumented Workers", icon:"⚖️", pos:"mixed", issueKey:"immig_balance", issueStance:"mixed", claim:'campaign',
+        text:"Calls himself a moderate on immigration: long-term undocumented people who are working and pass a background check could keep working without arrest, but get no welfare, citizenship or voting rights; more recent arrivals and those committing crimes should go back. On Joe Rogan Experience #2437, January 13, 2026, he said, “I would give them no welfare, and I would I give them no citizenship, no voting privileges, but you can work and we won't arrest you.”",
+        evidence:"Joe Rogan Experience #2437, January 13, 2026, at 2:18:30.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 2:18:30)",
+        source:{label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 2:18:30)", url:"https://youtu.be/koSIQ-ASW8k?t=8310"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2437)", label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 2:18:30)", date:"2026-01-13", link:"https://youtu.be/koSIQ-ASW8k?t=8310", excerpt:"\"I would give them no welfare, and I would I give them no citizenship, no voting privileges, but you can work and we won't arrest you.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Medical Decisions, Including Vaccination, Are Personal", icon:"🩺", pos:"support", issueKey:"medical_freedom", issueStance:"support", claim:'campaign',
+        text:"Says he is pro-vaccine for those at risk but that in a free country vaccination is a personal decision no one should force. On Sen. Rand Paul Live Telephone Town Hall, October 27, 2021, he said, “but the thing is is in a free country it ought to be your decision no one should force you to do it”",
+        evidence:"Sen. Rand Paul Live Telephone Town Hall, October 27, 2021, at 2:24.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 2:24)",
+        source:{label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 2:24)", url:"https://youtu.be/V8Jh8upoj-w?t=144"},
+        sources:[
+          { type:"town hall (YouTube, Sen. Rand Paul Live Telephone Town Hall)", label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 2:24)", date:"2021-10-27", link:"https://youtu.be/V8Jh8upoj-w?t=144", excerpt:"\"but the thing is is in a free country it ought to be your decision no one should force you to do it\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Regulate Government-Funded Gain-of-Function Research", icon:"🔬", pos:"support", issueKey:"pandemic_preparedness", issueStance:"support", claim:'campaign',
+        text:"Wants legislation to more strictly regulate government-funded gain-of-function research. On John Stossel, November 14, 2023, he said, “That is one of my goals, is to create legislation that more strictly regulates gain of function research being funded by our government.”",
+        evidence:"John Stossel, November 14, 2023, at 28:29.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | John Stossel, Nov. 14, 2023 (at 28:29)",
+        source:{label:"YouTube — Rand Paul | John Stossel, Nov. 14, 2023 (at 28:29)", url:"https://youtu.be/3I7HFriEVxQ?t=1709"},
+        sources:[
+          { type:"interview (YouTube, John Stossel)", label:"YouTube — Rand Paul | John Stossel, Nov. 14, 2023 (at 28:29)", date:"2023-11-14", link:"https://youtu.be/3I7HFriEVxQ?t=1709", excerpt:"\"That is one of my goals, is to create legislation that more strictly regulates gain of function research being funded by our government.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Stop Government Coordination With Platforms on Censorship", icon:"🗣", pos:"support", issueKey:"free_speech", issueStance:"support", claim:'campaign',
+        text:"Says the First Amendment does not let government force platforms to host speech, but believes government should be stopped from coordinating with them. On John Stossel, November 14, 2023, he said, “But I am of the belief that we should stop government from coordinating with these people.”",
+        evidence:"John Stossel, November 14, 2023, at 5:59.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | John Stossel, Nov. 14, 2023 (at 5:59)",
+        source:{label:"YouTube — Rand Paul | John Stossel, Nov. 14, 2023 (at 5:59)", url:"https://youtu.be/3I7HFriEVxQ?t=359"},
+        sources:[
+          { type:"interview (YouTube, John Stossel)", label:"YouTube — Rand Paul | John Stossel, Nov. 14, 2023 (at 5:59)", date:"2023-11-14", link:"https://youtu.be/3I7HFriEVxQ?t=359", excerpt:"\"But I am of the belief that we should stop government from coordinating with these people.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Federal Hemp Ban", icon:"🌿", pos:"support", issueKey:"cannabis_reform", issueStance:"support", claim:'campaign',
+        text:"Calls the federal legislation banning hemp completely a disaster and says he is working across the aisle on a bill responding to it. On Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, he said, “but then the federal government came back last year and passed legislation to ban hemp completely and I think this is a disaster.”",
+        evidence:"Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, at 37:44.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 37:44)",
+        source:{label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 37:44)", url:"https://youtu.be/zdQ7hCg3KHs?t=2264"},
+        sources:[
+          { type:"town hall (YouTube, Senate Telephone Town Hall (Forbes Breaking News))", label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 37:44)", date:"2026-04-14", link:"https://youtu.be/zdQ7hCg3KHs?t=2264", excerpt:"\"but then the federal government came back last year and passed legislation to ban hemp completely and I think this is a disaster.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Restrict SNAP Purchases of Sugary Drinks & Junk Food", icon:"🛒", pos:"mixed", issueKey:"snap_benefits", issueStance:"mixed", claim:'campaign',
+        text:"Supports removing sugary drinks, chips and candy from what SNAP can buy, comparing it to WIC, which only covers healthy food, while saying his bill does not reduce the money. On Joe Rogan Experience #2437, January 13, 2026, he said, “But I'd get rid of the sugar drinks. I'd get rid of chips. I'd get rid of candy.”",
+        evidence:"Joe Rogan Experience #2437, January 13, 2026, at 1:39:53.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:39:53)",
+        source:{label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:39:53)", url:"https://youtu.be/koSIQ-ASW8k?t=5993"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2437)", label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:39:53)", date:"2026-01-13", link:"https://youtu.be/koSIQ-ASW8k?t=5993", excerpt:"\"But I'd get rid of the sugar drinks. I'd get rid of chips. I'd get rid of candy.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Work Requirements for Welfare", icon:"📝", pos:"support", issueKey:"safety_net_work_requirements", issueStance:"support", claim:'campaign',
+        text:"Says he would mandate work for able-bodied people on welfare programs. On Joe Rogan Experience #2437, January 13, 2026, he said, “And with regard to work, I think work is something so necessary that the problems we have in our society are with the people who aren't getting the benefit of working.”",
+        evidence:"Joe Rogan Experience #2437, January 13, 2026, at 1:52:03.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:52:03)",
+        source:{label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:52:03)", url:"https://youtu.be/koSIQ-ASW8k?t=6723"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2437)", label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:52:03)", date:"2026-01-13", link:"https://youtu.be/koSIQ-ASW8k?t=6723", excerpt:"\"And with regard to work, I think work is something so necessary that the problems we have in our society are with the people who aren't getting the benefit of working.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Barring Sales of Homes to Corporate Buyers", icon:"🏘", pos:"oppose", issueKey:"institutional_homebuyers", issueStance:"oppose", claim:'campaign',
+        text:"Frames proposals to stop corporations from buying single-family homes as a freedom-of-contract issue and says he would not limit whom owners can sell to. On Joe Rogan Experience #2437, January 13, 2026, he said, “If I tell you u you can't sell your house to Blackstone, that's me limiting your choices.”",
+        evidence:"Joe Rogan Experience #2437, January 13, 2026, at 1:25:01.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:25:01)",
+        source:{label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:25:01)", url:"https://youtu.be/koSIQ-ASW8k?t=5101"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2437)", label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:25:01)", date:"2026-01-13", link:"https://youtu.be/koSIQ-ASW8k?t=5101", excerpt:"\"If I tell you u you can't sell your house to Blackstone, that's me limiting your choices.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Make Federal Permitting Easier", icon:"✂️", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
+        text:"Says that where permits are federal, the government should make it easier to get permitting. On PBD Podcast, January 31, 2026, he said, “If the if the permits are federal, we should make it easier to get permitting.”",
+        evidence:"PBD Podcast, January 31, 2026, at 46:18.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 46:18)",
+        source:{label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 46:18)", url:"https://youtu.be/BpsYpYWl2YI?t=2778"},
+        sources:[
+          { type:"interview (YouTube, PBD Podcast)", label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 46:18)", date:"2026-01-31", link:"https://youtu.be/BpsYpYWl2YI?t=2778", excerpt:"\"If the if the permits are federal, we should make it easier to get permitting.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Wealth Taxes", icon:"📊", pos:"oppose", issueKey:"wealth_inequality_tax_fairness", issueStance:"oppose", claim:'campaign',
+        text:"Calls California's proposed wealth tax a terrible idea and argues wealthy people already pay most taxes. On PBD Podcast, January 31, 2026, he said, “California is now entertaining this wealth tax and it's a terrible idea”",
+        evidence:"PBD Podcast, January 31, 2026, at 49:12.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 49:12)",
+        source:{label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 49:12)", url:"https://youtu.be/BpsYpYWl2YI?t=2952"},
+        sources:[
+          { type:"interview (YouTube, PBD Podcast)", label:"YouTube — Rand Paul | PBD Podcast, Jan. 31, 2026 (at 49:12)", date:"2026-01-31", link:"https://youtu.be/BpsYpYWl2YI?t=2952", excerpt:"\"California is now entertaining this wealth tax and it's a terrible idea\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support DOGE Spending Cuts", icon:"🏛", pos:"support", issueKey:"doge", issueStance:"support", claim:'campaign',
+        text:"Praises DOGE and says he wants more of its spending cuts. On All-In Podcast, September 5, 2025, he said, “I want more of the Doge cuts. I'm all for it”",
+        evidence:"All-In Podcast, September 5, 2025, at 47:50.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 47:50)",
+        source:{label:"YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 47:50)", url:"https://youtu.be/Xe0F969v8-8?t=2870"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 47:50)", date:"2025-09-05", link:"https://youtu.be/Xe0F969v8-8?t=2870", excerpt:"\"I want more of the Doge cuts. I'm all for it\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support Pocket Rescissions of Unneeded Spending", icon:"💵", pos:"oppose", issueKey:"power_of_purse", issueStance:"oppose", claim:'campaign',
+        text:"Backs the administration's rescissions, arguing that money saved should go back to the Treasury rather than be spent when the government is $2 trillion over budget. On All-In Podcast, September 5, 2025, he said, “So, I'm with them on the recision stuff.”",
+        evidence:"All-In Podcast, September 5, 2025, at 47:50.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 47:50)",
+        source:{label:"YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 47:50)", url:"https://youtu.be/Xe0F969v8-8?t=2870"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — Rand Paul | All-In Podcast, Sep. 5, 2025 (at 47:50)", date:"2025-09-05", link:"https://youtu.be/Xe0F969v8-8?t=2870", excerpt:"\"So, I'm with them on the recision stuff.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"AI & Automation Will Not Destroy Jobs Overall", icon:"🤖", pos:"oppose", issueKey:"ai_jobs_automation", issueStance:"oppose", claim:'campaign',
+        text:"Says historically every wave of automation led to more jobs and hopes people will not preach that AI will mean no work. On Joe Rogan Experience #2437, January 13, 2026, he said, “every bit of automation has led to more jobs.”",
+        evidence:"Joe Rogan Experience #2437, January 13, 2026, at 1:53:36.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:53:36)",
+        source:{label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:53:36)", url:"https://youtu.be/koSIQ-ASW8k?t=6816"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2437)", label:"YouTube — Rand Paul | Joe Rogan Experience #2437, Jan. 13, 2026 (at 1:53:36)", date:"2026-01-13", link:"https://youtu.be/koSIQ-ASW8k?t=6816", excerpt:"\"every bit of automation has led to more jobs.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Paper Ballots & ID Checks to Secure Elections", icon:"🗳", pos:"support", issueKey:"election_integrity", issueStance:"support", claim:'campaign',
+        text:"Says he suggested voting on paper ballots to secure elections, and describes checking ID and signatures at the polls. On Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, he said, “One of the things I suggested is that we vote on paper ballots.”",
+        evidence:"Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, at 6:22.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 6:22)",
+        source:{label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 6:22)", url:"https://youtu.be/zdQ7hCg3KHs?t=382"},
+        sources:[
+          { type:"town hall (YouTube, Senate Telephone Town Hall (Forbes Breaking News))", label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 6:22)", date:"2026-04-14", link:"https://youtu.be/zdQ7hCg3KHs?t=382", excerpt:"\"One of the things I suggested is that we vote on paper ballots.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Prefer In-Person Voting Over Mail Ballots", icon:"📬", pos:"oppose", issueKey:"mail_voting", issueStance:"oppose", claim:'campaign',
+        text:"Says voting by mail is inherently less accurate and more prone to fraud, and that most people should vote in person. On Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, he said, “So, I think voting by mail is just inherently less um accurate and more prone to fraud.”",
+        evidence:"Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, at 7:56.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 7:56)",
+        source:{label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 7:56)", url:"https://youtu.be/zdQ7hCg3KHs?t=476"},
+        sources:[
+          { type:"town hall (YouTube, Senate Telephone Town Hall (Forbes Breaking News))", label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 7:56)", date:"2026-04-14", link:"https://youtu.be/zdQ7hCg3KHs?t=476", excerpt:"\"So, I think voting by mail is just inherently less um accurate and more prone to fraud.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Second Amendment Is a Natural Right", icon:"🔫", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
+        text:"Calls the right to bear arms a natural right, like the right to self-defense, and part of the Bill of Rights. On Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, he said, “The Second Amendment says that you have a right to bear all arms. I consider this to be a natural right.”",
+        evidence:"Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, at 8:20.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 8:20)",
+        source:{label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 8:20)", url:"https://youtu.be/zdQ7hCg3KHs?t=500"},
+        sources:[
+          { type:"town hall (YouTube, Senate Telephone Town Hall (Forbes Breaking News))", label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 8:20)", date:"2026-04-14", link:"https://youtu.be/zdQ7hCg3KHs?t=500", excerpt:"\"The Second Amendment says that you have a right to bear all arms. I consider this to be a natural right.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Subsidies to Big Chip Companies", icon:"🔧", pos:"oppose", issueKey:"chips_manufacturing", issueStance:"oppose", claim:'campaign',
+        text:"Criticizes the CHIPS bill for subsidizing big companies like Intel with taxpayer money. On Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, he said, “they subsidized big companies like Intel which we've got no business taking your money from average ordinary Kentuckians and giving it to a big multi-billion dollar corporation.”",
+        evidence:"Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, at 31:38.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 31:38)",
+        source:{label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 31:38)", url:"https://youtu.be/zdQ7hCg3KHs?t=1898"},
+        sources:[
+          { type:"town hall (YouTube, Senate Telephone Town Hall (Forbes Breaking News))", label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 31:38)", date:"2026-04-14", link:"https://youtu.be/zdQ7hCg3KHs?t=1898", excerpt:"\"they subsidized big companies like Intel which we've got no business taking your money from average ordinary Kentuckians and giving it to a big multi-billion dollar corporation.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Consumers, Not Government, Should Decide on Electric Cars", icon:"🔌", pos:"oppose", issueKey:"ev_mandates", issueStance:"oppose", claim:'campaign',
+        text:"Says these things should be left to the marketplace, that he is neither anti- nor pro-electric car, and that the consumer should make the decision; criticizes subsidies for electric cars and charging stations. On Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, he said, “I'm not anti-electric car or pro-electric car, but the consumer should make the decision.”",
+        evidence:"Senate Telephone Town Hall (Forbes Breaking News), April 14, 2026, at 30:33.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 30:33)",
+        source:{label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 30:33)", url:"https://youtu.be/zdQ7hCg3KHs?t=1833"},
+        sources:[
+          { type:"town hall (YouTube, Senate Telephone Town Hall (Forbes Breaking News))", label:"YouTube — Rand Paul | Senate Telephone Town Hall (Forbes Breaking News), Apr. 14, 2026 (at 30:33)", date:"2026-04-14", link:"https://youtu.be/zdQ7hCg3KHs?t=1833", excerpt:"\"I'm not anti-electric car or pro-electric car, but the consumer should make the decision.\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Make College Costs Tax Deductible", icon:"🎓", pos:"support", issueKey:"edu_college_cost", issueStance:"support", claim:'campaign',
+        text:"Says he introduced a bill to make college tax deductible to make it easier for working families to pay for college. On Sen. Rand Paul Live Telephone Town Hall, October 27, 2021, he said, “we introduced a bill to make college tax deductible which we think will help people in kentucky but across the across the country”",
+        evidence:"Sen. Rand Paul Live Telephone Town Hall, October 27, 2021, at 15:05.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 15:05)",
+        source:{label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 15:05)", url:"https://youtu.be/V8Jh8upoj-w?t=905"},
+        sources:[
+          { type:"town hall (YouTube, Sen. Rand Paul Live Telephone Town Hall)", label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 15:05)", date:"2021-10-27", link:"https://youtu.be/V8Jh8upoj-w?t=905", excerpt:"\"we introduced a bill to make college tax deductible which we think will help people in kentucky but across the across the country\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Limits on Domestic Oil, Gas & Coal Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
+        text:"Blames the administration's limits on oil, gas and coal production for higher prices and says we need to stand up to efforts to restrict fossil fuel production. On Sen. Rand Paul Live Telephone Town Hall, October 27, 2021, he said, “the biden administration specifically is against energy and so they're trying to forbid and limit the production of fossil fuels oil and gas and coal”",
+        evidence:"Sen. Rand Paul Live Telephone Town Hall, October 27, 2021, at 17:37.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 17:37)",
+        source:{label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 17:37)", url:"https://youtu.be/V8Jh8upoj-w?t=1057"},
+        sources:[
+          { type:"town hall (YouTube, Sen. Rand Paul Live Telephone Town Hall)", label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 17:37)", date:"2021-10-27", link:"https://youtu.be/V8Jh8upoj-w?t=1057", excerpt:"\"the biden administration specifically is against energy and so they're trying to forbid and limit the production of fossil fuels oil and gas and coal\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Defunding the Police", icon:"👮", pos:"support", issueKey:"back_police", issueStance:"support", claim:'campaign',
+        text:"Says defunding the police would make violence worse and that he has opposed and will continue to oppose legislation to defund the police. On Sen. Rand Paul Live Telephone Town Hall, October 27, 2021, he said, “i've opposed any legislation in kentucky to defund the police i oppose and will continue to”",
+        evidence:"Sen. Rand Paul Live Telephone Town Hall, October 27, 2021, at 18:45.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 18:45)",
+        source:{label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 18:45)", url:"https://youtu.be/V8Jh8upoj-w?t=1125"},
+        sources:[
+          { type:"town hall (YouTube, Sen. Rand Paul Live Telephone Town Hall)", label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 18:45)", date:"2021-10-27", link:"https://youtu.be/V8Jh8upoj-w?t=1125", excerpt:"\"i've opposed any legislation in kentucky to defund the police i oppose and will continue to\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Lower the Corporate Income Tax", icon:"🏢", pos:"oppose", issueKey:"corporate_tax_rate", issueStance:"oppose", claim:'campaign',
+        text:"Argues the U.S. corporate income tax was the highest in the world and was driving companies to reincorporate in lower-tax countries, and asks how to get to lower taxes. On Town Hall Meeting in Exeter, NH, January 6, 2016, he said, “we have the highest taxes in the world the corporate income tax is 35% in our country it's the highest tax in the world”",
+        evidence:"Town Hall Meeting in Exeter, NH, January 6, 2016, at 6:47.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Town Hall Meeting in Exeter, NH, Jan. 6, 2016 (at 6:47)",
+        source:{label:"YouTube — Rand Paul | Town Hall Meeting in Exeter, NH, Jan. 6, 2016 (at 6:47)", url:"https://youtu.be/15vw_2DNPJU?t=407"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall Meeting in Exeter, NH)", label:"YouTube — Rand Paul | Town Hall Meeting in Exeter, NH, Jan. 6, 2016 (at 6:47)", date:"2016-01-06", link:"https://youtu.be/15vw_2DNPJU?t=407", excerpt:"\"we have the highest taxes in the world the corporate income tax is 35% in our country it's the highest tax in the world\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Governing by Executive Order", icon:"⚖️", pos:"support", issueKey:"checks_balances", issueStance:"support", claim:'campaign',
+        text:"Says having the president legislate is not consistent with the founding principles and cites Montesquieu that tyranny follows when the executive begins to legislate. On Town Hall Meeting in Exeter, NH, January 6, 2016, he said, “when the executive begins to legislate a form of tyranny will ensue”",
+        evidence:"Town Hall Meeting in Exeter, NH, January 6, 2016, at 9:33.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Town Hall Meeting in Exeter, NH, Jan. 6, 2016 (at 9:33)",
+        source:{label:"YouTube — Rand Paul | Town Hall Meeting in Exeter, NH, Jan. 6, 2016 (at 9:33)", url:"https://youtu.be/15vw_2DNPJU?t=573"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall Meeting in Exeter, NH)", label:"YouTube — Rand Paul | Town Hall Meeting in Exeter, NH, Jan. 6, 2016 (at 9:33)", date:"2016-01-06", link:"https://youtu.be/15vw_2DNPJU?t=573", excerpt:"\"when the executive begins to legislate a form of tyranny will ensue\"" }
+        ] },
+
+      // ── Sen. Rand Paul YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"No Government Funding for Planned Parenthood", icon:"🕊", pos:"support", issueKey:"pro_life", issueStance:"support", claim:'campaign',
+        text:"Says government money should not go to Planned Parenthood at all and that it could be defunded using the leverage of the purse. On Town Hall Meeting in Exeter, NH, January 6, 2016, he said, “but i don't think government money should go to them at all”",
+        evidence:"Town Hall Meeting in Exeter, NH, January 6, 2016, at 51:32.",
+        detail:"Stated position, not a vote — YouTube — Rand Paul | Town Hall Meeting in Exeter, NH, Jan. 6, 2016 (at 51:32)",
+        source:{label:"YouTube — Rand Paul | Town Hall Meeting in Exeter, NH, Jan. 6, 2016 (at 51:32)", url:"https://youtu.be/15vw_2DNPJU?t=3092"},
+        sources:[
+          { type:"town hall (YouTube, Town Hall Meeting in Exeter, NH)", label:"YouTube — Rand Paul | Town Hall Meeting in Exeter, NH, Jan. 6, 2016 (at 51:32)", date:"2016-01-06", link:"https://youtu.be/15vw_2DNPJU?t=3092", excerpt:"\"but i don't think government money should go to them at all\"" }
         ] },
     ],
     graham: [ // Lindsey Graham — 🦅 Senate Budget Committee Chair (R-SC)
