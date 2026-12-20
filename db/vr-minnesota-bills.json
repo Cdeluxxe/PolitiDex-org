@@ -1,0 +1,561 @@
+{
+  "_meta": {
+    "state": "MN",
+    "stateName": "Minnesota",
+    "legislature": "94th Minnesota Legislature (2025–2026)",
+    "source": "Minnesota Legislature Office of the Revisor of Statutes (revisor.mn.gov)",
+    "rules": "NO BILL WEIGHTS. Each issue row carries only issueKey, supportMeaning (yea_supports | yea_opposes), and rationale."
+  },
+  "bills": [
+    {
+      "bill": "SF 2370",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Cannabis licensing, hemp edibles, Tribal consultation, and felony cannabis expungement",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF2370&ssn=0&y=2025",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands regulated cannabis and lower-potency hemp edible licensing, delivery, municipal licenses, event samples, and felony cannabis expungement provisions."
+        },
+        {
+          "issueKey": "tribal_consultation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds the Office of Cannabis Management to Minnesota's statutory government-to-government Tribal consultation mandate."
+        }
+      ]
+    },
+    {
+      "bill": "SF 2298",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Minnesota Housing Finance Agency biennial budget and housing infrastructure bonds",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF2298&ssn=0&y=2025",
+      "issues": [
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Minnesota Housing Finance Agency biennial budget and funds statewide housing programs and landlord-tenant updates."
+        },
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes housing infrastructure bonds and housing development aid to finance new and preserved affordable housing supply."
+        }
+      ]
+    },
+    {
+      "bill": "HF 2563",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Legacy Fund appropriations for outdoor heritage, clean water, parks and trails",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF2563&ssn=0&y=2025",
+      "issues": [
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates Legacy funds for Outdoor Heritage habitat conservation and state and regional parks and trails."
+        },
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates Clean Water Fund dollars to protect, enhance, and restore Minnesota lakes, rivers, and groundwater."
+        }
+      ]
+    },
+    {
+      "bill": "SF 3045",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "State Government Operations biennial budget",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF3045&ssn=0&y=2025",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the biennial operating budget for Minnesota constitutional offices, state agencies, and public operations."
+        }
+      ]
+    },
+    {
+      "bill": "SF 3",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "Environment and Natural Resources biennial budget and Trust Fund appropriations",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF3&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates biennial Environment and Natural Resources and Trust Fund dollars for conservation and natural resource protection."
+        }
+      ]
+    },
+    {
+      "bill": "HF 1",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "MinnesotaCare eligibility modification ending coverage for undocumented adults",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF1&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "immigrant_benefits",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Ends MinnesotaCare public health coverage eligibility for undocumented noncitizen adults ages 18 and older starting January 1, 2026."
+        }
+      ]
+    },
+    {
+      "bill": "HF 2",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "Department of Health biennial finance, policy, and pharmacy benefits",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF2&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts the Department of Health biennial finance and policy package funding public health programs, licensing boards, and emergency medical services."
+        },
+        {
+          "issueKey": "health_drug_prices",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts pharmacy benefit and prescription drug oversight provisions within the Department of Health finance package."
+        }
+      ]
+    },
+    {
+      "bill": "HF 4",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "Department of Commerce and Office of Cannabis Management biennial budget",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF4&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the biennial Department of Commerce budget supporting regulated markets, consumer protection, and commercial licensing."
+        },
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates and transfers funding for Office of Cannabis Management operations and legal market implementation."
+        }
+      ]
+    },
+    {
+      "bill": "SF 1",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "Higher Education biennial budget (OHE, Minnesota State, and University of Minnesota)",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF1&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "edu_college_cost",
+          "supportMeaning": "yea_supports",
+          "rationale": "Funds the Office of Higher Education, Minnesota State Colleges and Universities, and the University of Minnesota to support public college affordability and student aid."
+        }
+      ]
+    },
+    {
+      "bill": "SF 17",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "Jobs, Labor, and Economic Development biennial budget",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF17&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the biennial budget for the Department of Labor and Industry and state workforce programs."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Funds Department of Employment and Economic Development programs supporting job creation and state economic growth."
+        }
+      ]
+    },
+    {
+      "bill": "SF 2",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "Energy and Renewable Development Account biennial budget and energy modernization",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF2&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates and transfers money for Minnesota energy and renewable development account programs and modernizes state energy statutes."
+        }
+      ]
+    },
+    {
+      "bill": "HF 14",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "Transportation biennial budget (MnDOT, Public Safety, and Metropolitan Council transit)",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF14&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the biennial transportation budget funding MnDOT roads, bridges, and statewide transportation infrastructure."
+        },
+        {
+          "issueKey": "transit",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates Metropolitan Council transit and public transportation funding within the biennial transportation budget."
+        }
+      ]
+    },
+    {
+      "bill": "HF 3",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "Human Services biennial budget (aging, disability services, and substance use treatment)",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF3&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "disability_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Funds and updates Minnesota aging, older adult, and disability services programs."
+        },
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Funds and updates substance use disorder treatment and Direct Care and Treatment services."
+        }
+      ]
+    },
+    {
+      "bill": "HF 5",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "PreK–12 Education biennial budget, Read Act literacy, and public school funding",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF5&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides biennial PreK–12 general education funding, Read Act literacy support, teacher funding, and public school aid."
+        }
+      ]
+    },
+    {
+      "bill": "HF 16",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "Data center environmental and energy regulation and clean energy capacity tariff",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF16&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes a clean energy and capacity tariff and sets environmental and energy regulatory standards for large data centers."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes utility capacity and energy regulatory requirements governing large-scale data center power demand."
+        }
+      ]
+    },
+    {
+      "bill": "HF 17",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "2025 Capital Investment bonding for public land, buildings, and infrastructure",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF17&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes state capital investment bonding to acquire and improve public land, buildings, and statewide infrastructure."
+        }
+      ]
+    },
+    {
+      "bill": "HF 18",
+      "year": 2025,
+      "session": "2025 1st Special Session",
+      "title": "2025 Capital Investment cash appropriations for public facilities and infrastructure",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF18&ssn=1&y=2025",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates capital investment funds to acquire and improve public land, buildings, and statewide infrastructure."
+        }
+      ]
+    },
+    {
+      "bill": "HF 3425",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Supportive housing provider grants appropriation",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF3425&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates state grant funding to supportive housing providers serving residents in need of housing stability."
+        },
+        {
+          "issueKey": "homeless",
+          "supportMeaning": "yea_supports",
+          "rationale": "Funds supportive housing providers that help prevent and address homelessness across Minnesota."
+        }
+      ]
+    },
+    {
+      "bill": "HF 4075",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Uniform procedures for firearm restrictions following criminal convictions and judicial orders",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF4075&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a uniform statutory procedure for imposing, implementing, and overseeing firearm restrictions resulting from qualifying criminal convictions and judicial orders."
+        }
+      ]
+    },
+    {
+      "bill": "SF 1750",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Common interest communities (HOA) unit owner rights and governance reform",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF1750&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens individual unit owner rights and modifies HOA governance powers and termination thresholds in common interest communities."
+        }
+      ]
+    },
+    {
+      "bill": "SF 476",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Direct Care and Treatment, behavioral health, aging, and disability services policy",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF476&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modifies and supports Direct Care and Treatment and behavioral health service programs across Minnesota."
+        },
+        {
+          "issueKey": "disability_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates aging, disability services, and housing support provisions for vulnerable Minnesotans."
+        }
+      ]
+    },
+    {
+      "bill": "SF 4760",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Domestic violence policy, victim rights, stalking as a violent crime, and impaired driving",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF4760&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Classifies stalking as a violent crime, strengthens domestic violence and impaired driving statutes, and expands victim rights protections."
+        }
+      ]
+    },
+    {
+      "bill": "SF 3210",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Minnesota Human Rights Act disability accommodation protections",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF3210&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "disability_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds disability accommodations explicitly as a protected right against discrimination under the Minnesota Human Rights Act."
+        }
+      ]
+    },
+    {
+      "bill": "HF 1141",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Supplemental Minnesota Housing Finance Agency budget and housing infrastructure bonds",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF1141&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts a supplemental budget for the Minnesota Housing Finance Agency and updates state housing finance programs."
+        },
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes additional housing infrastructure bonds to finance affordable housing construction and preservation."
+        }
+      ]
+    },
+    {
+      "bill": "HF 3426",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "2026 Environment and Natural Resources Trust Fund appropriations",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF3426&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates Environment and Natural Resources Trust Fund money for conservation, habitat protection, and natural resource projects."
+        }
+      ]
+    },
+    {
+      "bill": "SF 4282",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Permanent school fund aid for Tribal contract schools, paraprofessionals, and school aid",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF4282&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides permanent school fund aid for Tribal contract schools, clarifies paraprofessional qualifications, and authorizes school district fund flexibility."
+        }
+      ]
+    },
+    {
+      "bill": "HF 4252",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Higher education student aid reporting and limits on student fees for athletic facilities",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF4252&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "edu_college_cost",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits use of mandatory student fees for athletic facility maintenance and strengthens higher education student aid reporting."
+        }
+      ]
+    },
+    {
+      "bill": "SF 3432",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Capitol security and public safety protections for state facilities and officials",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF3432&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens Capitol security operations and public safety protections for state facilities and elected officials."
+        }
+      ]
+    },
+    {
+      "bill": "SF 4476",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Long-term care facilities, continuity of care, and DHS Inspector General oversight",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF4476&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "long_term_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates continuity-of-care standards, long-term care facility provisions, and DHS Inspector General oversight."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens health care continuity-of-care and background study standards across Minnesota health programs."
+        }
+      ]
+    },
+    {
+      "bill": "SF 4401",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Cannabis and hemp business licensing and cannabis macrobusiness license",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF4401&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands legal cannabis and hemp business licensing pathways, establishes a cannabis macrobusiness license, and updates cannabis event and labeling rules."
+        }
+      ]
+    },
+    {
+      "bill": "SF 2077",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Lessard-Sams Outdoor Heritage Council and Greater Minnesota Regional Parks and Trails",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF2077&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates Lessard-Sams Outdoor Heritage Council and Greater Minnesota Regional Parks and Trails land-acquisition and conservation provisions."
+        }
+      ]
+    },
+    {
+      "bill": "SF 4612",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Department of Health, hospital stabilization, and Medical Assistance updates",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF4612&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts Department of Health, hospital stabilization, and health care policy updates supporting Minnesota hospitals and patients."
+        },
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates Medical Assistance (Medicaid) and hospital stabilization provisions in Minnesota statute."
+        }
+      ]
+    },
+    {
+      "bill": "HF 2484",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "2026 Capital Investment bonding for public land, buildings, and infrastructure",
+      "sourceUrl": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF2484&ssn=0&y=2026",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes 2026 state capital investment spending to acquire and improve public land, buildings, and statewide infrastructure."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "HF 3699",
+      "why": "2026 Ch. 57 — State park license plate contest administrative rule; too narrow/trivial for a substantive national issue direction."
+    },
+    {
+      "bill": "HF 4239",
+      "why": "2026 Ch. 101 — State campaign finance noncampaign disbursement and data classification technicalities; no clean canonical PolitiDex issue key."
+    },
+    {
+      "bill": "HF 9",
+      "why": "2025 1st Special Session Ch. 13 — Omnibus tax bill mixing tax reductions, local government aids, TIF, and tax increases with no single directional vector."
+    },
+    {
+      "bill": "HF 4591",
+      "why": "2026 Ch. 119 — Mixed state government housekeeping across legislative operations, Board of the Arts, Barber Examiners, and Cosmetology Examiners."
+    }
+  ]
+}
