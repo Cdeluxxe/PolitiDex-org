@@ -256,9 +256,9 @@ async function browserChecks() {
       const p = await ctx.newPage();
       await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
       await p.waitForTimeout(2000);
-      const idle = await p.evaluate(() => { const o = document.querySelector(".pdx-co-orb").getBoundingClientRect(); return { w: o.width, right: innerWidth - o.right }; });
-      check("mobile resting orb is compact and tucked to the edge", idle.w <= 46 && idle.right <= 8, JSON.stringify(idle));
-      await p.click(".pdx-co-orb");
+      const idle = await p.evaluate(() => { const ov = document.getElementById("pdx-compass-overlay"); const o = document.querySelector(".pdx-co-orb-wrap").getBoundingClientRect(); const s = document.getElementById("pdx-compass-topstrip")?.getBoundingClientRect(); return { surface: ov?.getAttribute("data-surface"), orbW: o.width, stripH: s ? Math.round(s.height) : 0 }; });
+      check("mobile idle docks into unified slim top strip (no duplicate corner orb)", idle.surface === "topstrip" && idle.orbW === 0 && idle.stripH > 0 && idle.stripH <= 28, JSON.stringify(idle));
+      await p.click('#pdx-eye [data-co-bar="ask"]');
       await p.waitForTimeout(400);
       const chat = await p.evaluate(() => { const ta = document.getElementById("pdx-co-input"); return { tag: ta.tagName, rows: ta.rows, orb: getComputedStyle(document.querySelector(".pdx-co-orb-wrap")).display, h0: ta.getBoundingClientRect().height }; });
       check("chat input is a 3-row textarea", chat.tag === "TEXTAREA" && chat.rows === 3, JSON.stringify(chat));
@@ -340,7 +340,7 @@ async function browserChecks() {
       const lis = await p.evaluate(() => getComputedStyle(document.querySelector(".pdx-co-orb .pdx-tn-orbit")).stroke);
       check("listening state turns orbital rings cyan/teal", /56, 189, 248|34, 211, 238/.test(lis), lis);
       await p.evaluate(() => document.getElementById("pdx-compass-overlay").setAttribute("data-orb-state", "idle"));
-      await p.click(".pdx-co-orb");
+      await p.click('#pdx-eye [data-co-bar="ask"]');
       await p.waitForTimeout(400);
       const links = await p.evaluate(() => {
         const log = document.querySelector(".pdx-co-log");
