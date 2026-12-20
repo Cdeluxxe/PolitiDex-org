@@ -220,6 +220,16 @@ export const LIVE_STANCE_EXTRA_QUOTES = {
       speaker: "Gavin Newsom", pronoun: "he",
     }],
   },
+  ron_desantis: {
+    school_choice: [{
+      direction: "support",
+      quote: "the best thing for our school districts has been our choice initiative.",
+      video_id: "7MButaTTZfo", t: 567, date: "2026-12-19",
+      show: "Firing Line with Margaret Hoover (PBS)", kind: "interview",
+      episode_title: "PBS Firing Line with Margaret Hoover: Ron DeSantis | Full Episode 12.18.26",
+      speaker: "Ron DeSantis", pronoun: "he",
+    }],
+  },
 };
 
 export function timestampLink(q) {

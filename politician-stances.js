@@ -14380,13 +14380,31 @@
       { topic:'Consumer Protection', icon:'🛡', pos:'support', issueKey:'econ_corp_account', issueStance:'support', text:'Pursues enforcement against fraud, data-privacy abuses, and deceptive business practices.', source:{label:'ftc.gov', url:'https://www.ftc.gov/news-events'} },
     ],
     ron_desantis: [ // Ron DeSantis — 🌴 Governor of Florida (R)
-      { topic:'Immigration & Border', icon:'🛂', pos:'support', issueKey:'border_security', issueStance:'support', text:'Governor of Florida, DeSantis backs strict immigration enforcement, state cooperation with deportations, and cracking down on illegal immigration.', evidence:'Governor of Florida; former U.S. Representative.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'} },
-      { topic:'Education & Parental Rights', icon:'🎓', pos:'support', issueKey:'edu_parental', issueStance:'support', text:'A national leader on parental rights, school choice, and curriculum limits in public schools and universities.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'} },
-      { topic:'Abortion', icon:'🍼', pos:'support', issueKey:'pro_life', issueStance:'support', text:'Signed a six-week abortion limit in Florida and backs strong restrictions on abortion.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'} },
-      { topic:'Government Spending', icon:'🧾', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'Champions state spending restraint, tax cuts, and rooting out what he calls government waste and "woke" programs.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'} },
+      { topic:'Immigration & Border', icon:'🛂', pos:'support', issueKey:'border_security', issueStance:'support', text:"Governor of Florida, DeSantis backs strict immigration enforcement, state cooperation with deportations, and cracking down on illegal immigration. On PBD Podcast Ep. 321, October 30, 2023, he said, “territorial Integrity of your country must be enforced”", evidence:'Governor of Florida; former U.S. Representative.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'},
+        sources:[
+          { type:"interview (YouTube, PBD Podcast Ep. 321)", label:"YouTube — Ron DeSantis | PBD Podcast Ep. 321, Oct. 30, 2023 (at 12:02)", date:"2023-10-30", link:"https://youtu.be/ThxqH1E9Wq4?t=722", excerpt:"\"territorial Integrity of your country must be enforced\"" }
+        ] },
+      { topic:'Education & Parental Rights', icon:'🎓', pos:'support', issueKey:'edu_parental', issueStance:'support', text:"A national leader on parental rights, school choice, and curriculum limits in public schools and universities. On NBC News interview, August 7, 2023, he said, “we believe protecting parents rights letting them direct the education”", source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'},
+        sources:[
+          { type:"interview (YouTube, NBC News interview)", label:"YouTube — Ron DeSantis | NBC News interview, Aug. 7, 2023 (at 32:34)", date:"2023-08-07", link:"https://youtu.be/652XtSGHEg0?t=1954", excerpt:"\"we believe protecting parents rights letting them direct the education\"" }
+        ] },
+      { topic:'Abortion', icon:'🍼', pos:'support', issueKey:'pro_life', issueStance:'support', text:"Signed a six-week abortion limit in Florida and backs strong restrictions on abortion. On Graham Bensinger interview, April 27, 2026, he said, “And I think that when you see that, you see the DNA, you see the heartbeat, it's a separate life.”", source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'},
+        sources:[
+          { type:"interview (YouTube, Graham Bensinger interview)", label:"YouTube — Ron DeSantis | Graham Bensinger interview, Apr. 27, 2026 (at 1:04:47)", date:"2026-04-27", link:"https://youtu.be/olTgd0EycE4?t=3887", excerpt:"\"And I think that when you see that, you see the DNA, you see the heartbeat, it's a separate life.\"" }
+        ] },
+      { topic:'Government Spending', icon:'🧾', pos:'support', issueKey:'cut_spending', issueStance:'support', text:"Champions state spending restraint, tax cuts, and rooting out what he calls government waste and \"woke\" programs. On John Stossel interview, May 23, 2023, he said, “you need to return the amount of money that the government's spending to pre Covid levels.”", source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 24:11)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=1451", excerpt:"\"you need to return the amount of money that the government's spending to pre Covid levels.\"" }
+        ] },
       // ── Recent action · state expansion (Batch 20, July 2026, verified) ──
-      { topic:'State-Run Migrant Detention', icon:'🐊', pos:'support', issueKey:'deportations', issueStance:'support', text:'Stood up a state-run immigration detention center in the Everglades in 2025 — nicknamed "Alligator Alcatraz" — to hold detainees and support the federal deportation push, casting Florida as a model for state cooperation with enforcement.', evidence:'Florida opened the Everglades detention facility in July 2025.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'} },
-      { topic:'Property Insurance', icon:'🏠', pos:'mixed', issueKey:'cost_living', issueStance:'mixed', text:'Signed property-insurance overhauls he credits with stabilizing Florida’s troubled market and slowing rate increases, though premiums remain among the highest in the nation.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'} },
+      { topic:'State-Run Migrant Detention', icon:'🐊', pos:'support', issueKey:'deportations', issueStance:'support', text:"Stood up a state-run immigration detention center in the Everglades in 2025 — nicknamed \"Alligator Alcatraz\" — to hold detainees and support the federal deportation push, casting Florida as a model for state cooperation with enforcement. On Stephen A. Smith interview, November 3, 2026, he said, “they are going to notify DHS. And and that person should be sent back to their home country.”", evidence:'Florida opened the Everglades detention facility in July 2025.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'},
+        sources:[
+          { type:"interview (YouTube, Stephen A. Smith interview)", label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 37:00)", date:"2026-11-03", link:"https://youtu.be/Sipy7IoGz5Q?t=2220", excerpt:"\"they are going to notify DHS. And and that person should be sent back to their home country.\"" }
+        ] },
+      { topic:'Property Insurance', icon:'🏠', pos:'mixed', issueKey:'cost_living', issueStance:'mixed', text:"Signed property-insurance overhauls he credits with stabilizing Florida’s troubled market and slowing rate increases, though premiums remain among the highest in the nation. On Hoover Institution interview, May 5, 2026, he said, “we've done reforms to like insurance, which has helped the market and it's important”", source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'},
+        sources:[
+          { type:"interview (YouTube, Hoover Institution interview)", label:"YouTube — Ron DeSantis | Hoover Institution interview, May 5, 2026 (at 17:37)", date:"2026-05-05", link:"https://youtu.be/Yx9EDpo58rw?t=1057", excerpt:"\"we've done reforms to like insurance, which has helped the market and it's important\"" }
+        ] },
       { topic:'State Spending Audits ("DOGE")', icon:'🔍', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'Launched a Florida "DOGE" initiative in 2025 to audit state universities and local-government spending for waste, mirroring the federal effort.', source:{label:'flgov.com', url:'https://www.flgov.com/eog/news'} },
       // ── Bookmark stance card (Dec 19, 2026): own X post; no matching release found on flgov.com ──
       { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
@@ -14395,6 +14413,321 @@
         source:{label:"x.com — social media post, 2026-12-17", url:"https://x.com/RonDeSantis/status/2133599975775084699"},
         sources:[
           { type:"social media post (own X account, @RonDeSantis)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/RonDeSantis/status/2133599975775084699", excerpt:'“In Florida we released the Epstein records from Palm Beach years ago and the federal records should have been fully released by now. This action by Congress to override the President’s veto is appropriate.”' },
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Balanced Budget Amendment", icon:"📉", pos:"support", issueKey:"balanced_budget_amendment", issueStance:"support", claim:'campaign',
+        text:"Says lasting federal fiscal restraint requires a constitutional constraint such as a balanced-budget amendment, which he advocates for across states. On Firing Line with Margaret Hoover (PBS), December 19, 2026, he said, “So you're never going to have it stick for the long term unless you have some type of constitutional restraint.”",
+        evidence:"Firing Line with Margaret Hoover (PBS), December 19, 2026, at 8:03.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Firing Line with Margaret Hoover (PBS), Dec. 19, 2026 (at 8:03)",
+        source:{label:"YouTube — Ron DeSantis | Firing Line with Margaret Hoover (PBS), Dec. 19, 2026 (at 8:03)", url:"https://youtu.be/7MButaTTZfo?t=483"},
+        sources:[
+          { type:"interview (YouTube, Firing Line with Margaret Hoover (PBS))", label:"YouTube — Ron DeSantis | Firing Line with Margaret Hoover (PBS), Dec. 19, 2026 (at 8:03)", date:"2026-12-19", link:"https://youtu.be/7MButaTTZfo?t=483", excerpt:"\"So you're never going to have it stick for the long term unless you have some type of constitutional restraint.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Lower Taxes", icon:"💰", pos:"support", issueKey:"lower_taxes", issueStance:"support", claim:'campaign',
+        text:"Credits Florida's no-tax-increase approach with building a bigger economic base and more revenue, contrasting it with high-tax states. On Firing Line with Margaret Hoover (PBS), December 19, 2026, he said, “lower taxes, good economy means we're actually getting more revenue.”",
+        evidence:"Firing Line with Margaret Hoover (PBS), December 19, 2026, at 5:36.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Firing Line with Margaret Hoover (PBS), Dec. 19, 2026 (at 5:36)",
+        source:{label:"YouTube — Ron DeSantis | Firing Line with Margaret Hoover (PBS), Dec. 19, 2026 (at 5:36)", url:"https://youtu.be/7MButaTTZfo?t=336"},
+        sources:[
+          { type:"interview (YouTube, Firing Line with Margaret Hoover (PBS))", label:"YouTube — Ron DeSantis | Firing Line with Margaret Hoover (PBS), Dec. 19, 2026 (at 5:36)", date:"2026-12-19", link:"https://youtu.be/7MButaTTZfo?t=336", excerpt:"\"lower taxes, good economy means we're actually getting more revenue.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Women's Sports and Single-Sex Spaces", icon:"🏅", pos:"oppose", issueKey:"trans_athletes", issueStance:"oppose", claim:'campaign',
+        text:"Says Florida protected girls' and women's sports and locker rooms and bathrooms, and that he would look to do the same nationally within federal authority. On Megyn Kelly interview, July 31, 2023, he said, “girl Sports women's sports is protected men can't be injecting themselves into those competitions”",
+        evidence:"Megyn Kelly interview, July 31, 2023, at 30:00.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 30:00)",
+        source:{label:"YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 30:00)", url:"https://youtu.be/KNc88lHcXfA?t=1800"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly interview)", label:"YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 30:00)", date:"2023-07-31", link:"https://youtu.be/KNc88lHcXfA?t=1800", excerpt:"\"girl Sports women's sports is protected men can't be injecting themselves into those competitions\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Presidential Control of Federal Agencies", icon:"🏛", pos:"support", issueKey:"civil_service_control", issueStance:"support", claim:'campaign',
+        text:"Says a president should tell DOJ, the FBI and other agencies they are not independent and must answer to the elected president. On Megyn Kelly interview, July 31, 2023, he said, “you are not independent agencies you answer to the elected president of the United States”",
+        evidence:"Megyn Kelly interview, July 31, 2023, at 2:06.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 2:06)",
+        source:{label:"YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 2:06)", url:"https://youtu.be/KNc88lHcXfA?t=126"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly interview)", label:"YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 2:06)", date:"2023-07-31", link:"https://youtu.be/KNc88lHcXfA?t=126", excerpt:"\"you are not independent agencies you answer to the elected president of the United States\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Deadly Force Against Drug Cartels", icon:"🎯", pos:"support", issueKey:"cartel_strikes", issueStance:"support", claim:'campaign',
+        text:"Says border patrol and the military should be authorized to use deadly force against cartel members bringing fentanyl across the border. On Megyn Kelly interview, July 31, 2023, he said, “authorized to use deadly force against the Mexican drug cartels who are infiltrating our country”",
+        evidence:"Megyn Kelly interview, July 31, 2023, at 36:18.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 36:18)",
+        source:{label:"YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 36:18)", url:"https://youtu.be/KNc88lHcXfA?t=2178"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly interview)", label:"YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 36:18)", date:"2023-07-31", link:"https://youtu.be/KNc88lHcXfA?t=2178", excerpt:"\"authorized to use deadly force against the Mexican drug cartels who are infiltrating our country\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Domestic Energy Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
+        text:"Says fighting inflation requires expanding domestic energy production and rejecting a Green New Deal. On Megyn Kelly interview, July 31, 2023, he said, “you have to increase and expand our domestic energy production”",
+        evidence:"Megyn Kelly interview, July 31, 2023, at 38:55.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 38:55)",
+        source:{label:"YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 38:55)", url:"https://youtu.be/KNc88lHcXfA?t=2335"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly interview)", label:"YouTube — Ron DeSantis | Megyn Kelly interview, Jul. 31, 2023 (at 38:55)", date:"2023-07-31", link:"https://youtu.be/KNc88lHcXfA?t=2335", excerpt:"\"you have to increase and expand our domestic energy production\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Border Wall", icon:"🧱", pos:"support", issueKey:"border_wall", issueStance:"support", claim:'campaign',
+        text:"Says a border wall is needed to channel crossings into staffed ports of entry because there are not enough resources to police the whole border. On John Stossel interview, May 23, 2023, he said, “I do think you need a border wall”",
+        evidence:"John Stossel interview, May 23, 2023, at 11:39.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 11:39)",
+        source:{label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 11:39)", url:"https://youtu.be/_uGoWr1hspM?t=699"},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 11:39)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=699", excerpt:"\"I do think you need a border wall\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Asylum Claims at the Southern Border", icon:"🛂", pos:"support", issueKey:"asylum_rules", issueStance:"support", claim:'campaign',
+        text:"Says most asylum claims at the southern border are bogus and he would not entertain asylum claims made there. On John Stossel interview, May 23, 2023, he said, “we're just not gonna entertain an asylum claim coming across the southern border.”",
+        evidence:"John Stossel interview, May 23, 2023, at 11:20.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 11:20)",
+        source:{label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 11:20)", url:"https://youtu.be/_uGoWr1hspM?t=680"},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 11:20)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=680", excerpt:"\"we're just not gonna entertain an asylum claim coming across the southern border.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Merit-Based Legal Immigration", icon:"📋", pos:"support", issueKey:"immig_legal", issueStance:"support", claim:'campaign',
+        text:"Favors a merit-based legal immigration system like Canada or Australia and says the diversity lottery should be abolished. On John Stossel interview, May 23, 2023, he said, “They do merit-based immigration.”",
+        evidence:"John Stossel interview, May 23, 2023, at 16:24.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 16:24)",
+        source:{label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 16:24)", url:"https://youtu.be/_uGoWr1hspM?t=984"},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 16:24)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=984", excerpt:"\"They do merit-based immigration.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Presidential Line-Item Veto", icon:"🖊", pos:"support", issueKey:"line_item_veto", issueStance:"support", claim:'campaign',
+        text:"Says giving the president a line-item veto, which he uses as governor, would help with large omnibus spending bills. On John Stossel interview, May 23, 2023, he said, “I think it would help to have the president do that because they give these big omnibus bills.”",
+        evidence:"John Stossel interview, May 23, 2023, at 22:23.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 22:23)",
+        source:{label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 22:23)", url:"https://youtu.be/_uGoWr1hspM?t=1343"},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 22:23)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=1343", excerpt:"\"I think it would help to have the president do that because they give these big omnibus bills.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Federal vs. State Role in Education", icon:"🗺", pos:"support", issueKey:"states_federal_power", issueStance:"support", claim:'campaign',
+        text:"Says education should be a state issue, not federal, and names the Department of Education as an agency to reduce. On John Stossel interview, May 23, 2023, he said, “the Department of Education should be a state issue.”",
+        evidence:"John Stossel interview, May 23, 2023, at 25:30.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 25:30)",
+        source:{label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 25:30)", url:"https://youtu.be/_uGoWr1hspM?t=1530"},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 25:30)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=1530", excerpt:"\"the Department of Education should be a state issue.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Reducing the Federal Bureaucracy", icon:"✂️", pos:"support", issueKey:"federal_workforce_cuts", issueStance:"support", claim:'campaign',
+        text:"Says the federal bureaucracy should be reduced through attrition by not backfilling positions. On John Stossel interview, May 23, 2023, he said, “You should simply reduce the federal bureaucracy through attrition.”",
+        evidence:"John Stossel interview, May 23, 2023, at 26:09.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 26:09)",
+        source:{label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 26:09)", url:"https://youtu.be/_uGoWr1hspM?t=1569"},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 26:09)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=1569", excerpt:"\"You should simply reduce the federal bureaucracy through attrition.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Audit the Pentagon", icon:"🧾", pos:"support", issueKey:"audit_spending", issueStance:"support", claim:'campaign',
+        text:"Wants more military capacity but says the Pentagon has bloat, its civilian bureaucracy should be reduced, and it should be audited. On John Stossel interview, May 23, 2023, he said, “I think you need to audit the Pentagon.”",
+        evidence:"John Stossel interview, May 23, 2023, at 32:40.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 32:40)",
+        source:{label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 32:40)", url:"https://youtu.be/_uGoWr1hspM?t=1960"},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 32:40)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=1960", excerpt:"\"I think you need to audit the Pentagon.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Strong Military and Clear Missions", icon:"🦅", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
+        text:"Says he wants a strong military and peace through strength, but not commitments without a clear rationale and definition of victory. On John Stossel interview, May 23, 2023, he said, “I want peace through strength.”",
+        evidence:"John Stossel interview, May 23, 2023, at 33:00.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 33:00)",
+        source:{label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 33:00)", url:"https://youtu.be/_uGoWr1hspM?t=1980"},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 33:00)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=1980", excerpt:"\"I want peace through strength.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Social Security and Medicare Sustainability", icon:"👵", pos:"mixed", issueKey:"social_security", issueStance:"mixed", claim:'campaign',
+        text:"Says promises to current seniors must be honored, while changes for younger people may be needed to keep entitlement programs sustainable. On John Stossel interview, May 23, 2023, he said, “But I would not do things for people that are currently receiving these benefits”",
+        evidence:"John Stossel interview, May 23, 2023, at 28:32.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 28:32)",
+        source:{label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 28:32)", url:"https://youtu.be/_uGoWr1hspM?t=1712"},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 28:32)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=1712", excerpt:"\"But I would not do things for people that are currently receiving these benefits\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Central Bank Digital Currency", icon:"🪙", pos:"support", issueKey:"crypto_cbdc", issueStance:"support", claim:'campaign',
+        text:"Opposes a central bank digital currency as a privacy and control risk and signed a Florida law barring its use in the state. On John Stossel interview, May 23, 2023, he said, “I think it'd be a total disaster.”",
+        evidence:"John Stossel interview, May 23, 2023, at 37:05.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 37:05)",
+        source:{label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 37:05)", url:"https://youtu.be/_uGoWr1hspM?t=2225"},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 37:05)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=2225", excerpt:"\"I think it'd be a total disaster.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"COVID Vaccine and Mask Mandates", icon:"🩺", pos:"support", issueKey:"medical_freedom", issueStance:"support", claim:'campaign',
+        text:"Says Florida barred COVID vaccine mandates and mask requirements, siding with individual choice on biomedical decisions. On John Stossel interview, May 23, 2023, he said, “So we barred the vax mandates and said, that's your choice.”",
+        evidence:"John Stossel interview, May 23, 2023, at 6:13.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 6:13)",
+        source:{label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 6:13)", url:"https://youtu.be/_uGoWr1hspM?t=373"},
+        sources:[
+          { type:"interview (YouTube, John Stossel interview)", label:"YouTube — Ron DeSantis | John Stossel interview, May 23, 2023 (at 6:13)", date:"2023-05-23", link:"https://youtu.be/_uGoWr1hspM?t=373", excerpt:"\"So we barred the vax mandates and said, that's your choice.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Congressional Stock Trading Ban", icon:"🚫", pos:"support", issueKey:"stock_trading_ban", issueStance:"support", claim:'campaign',
+        text:"Calls for banning congressional stock trading and says he has never traded a stock while in elected office. On Stephen A. Smith interview, November 3, 2026, he said, “How are we not banning the congressional stock trading?”",
+        evidence:"Stephen A. Smith interview, November 3, 2026, at 38:35.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 38:35)",
+        source:{label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 38:35)", url:"https://youtu.be/Sipy7IoGz5Q?t=2315"},
+        sources:[
+          { type:"interview (YouTube, Stephen A. Smith interview)", label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 38:35)", date:"2026-11-03", link:"https://youtu.be/Sipy7IoGz5Q?t=2315", excerpt:"\"How are we not banning the congressional stock trading?\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Congressional Term Limits", icon:"⏳", pos:"support", issueKey:"term_limits", issueStance:"support", claim:'campaign',
+        text:"Says he believes in congressional term limits and is working to get states to call for them. On Stephen A. Smith interview, November 3, 2026, he said, “and I believe in congressional term limits.”",
+        evidence:"Stephen A. Smith interview, November 3, 2026, at 39:57.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 39:57)",
+        source:{label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 39:57)", url:"https://youtu.be/Sipy7IoGz5Q?t=2397"},
+        sources:[
+          { type:"interview (YouTube, Stephen A. Smith interview)", label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 39:57)", date:"2026-11-03", link:"https://youtu.be/Sipy7IoGz5Q?t=2397", excerpt:"\"and I believe in congressional term limits.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Local Control Over Hyperscale Data Centers", icon:"🖥", pos:"oppose", issueKey:"datacenter_growth", issueStance:"oppose", claim:'campaign',
+        text:"Opposes tech companies placing hyperscale data centers in communities that do not want them, and says local governments should be able to reject them. On Stephen A. Smith interview, November 3, 2026, he said, “I don't think a tech company should be able to just hotline a hyperscale data center into a community that doesn't want it.”",
+        evidence:"Stephen A. Smith interview, November 3, 2026, at 18:54.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 18:54)",
+        source:{label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 18:54)", url:"https://youtu.be/Sipy7IoGz5Q?t=1134"},
+        sources:[
+          { type:"interview (YouTube, Stephen A. Smith interview)", label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 18:54)", date:"2026-11-03", link:"https://youtu.be/Sipy7IoGz5Q?t=1134", excerpt:"\"I don't think a tech company should be able to just hotline a hyperscale data center into a community that doesn't want it.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Data Centers and Electricity Rates", icon:"⚡", pos:"support", issueKey:"datacenter_power", issueStance:"support", claim:'campaign',
+        text:"Opposes residents paying higher electricity rates because of hyperscale data centers and cites a Florida law barring utilities from raising rates for large-load customers. On Stephen A. Smith interview, November 3, 2026, he said, “utilities cannot increase anybody's rates because of a large load customer like a hyperscale.”",
+        evidence:"Stephen A. Smith interview, November 3, 2026, at 21:06.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 21:06)",
+        source:{label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 21:06)", url:"https://youtu.be/Sipy7IoGz5Q?t=1266"},
+        sources:[
+          { type:"interview (YouTube, Stephen A. Smith interview)", label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 21:06)", date:"2026-11-03", link:"https://youtu.be/Sipy7IoGz5Q?t=1266", excerpt:"\"utilities cannot increase anybody's rates because of a large load customer like a hyperscale.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"License Plate Reader Surveillance", icon:"🔒", pos:"support", issueKey:"privacy_rights", issueStance:"support", claim:'campaign',
+        text:"Questions private companies collecting data on everyone passing license-plate reader cameras and says he ordered such cameras removed. On Stephen A. Smith interview, November 3, 2026, he said, “What the hell do they have a right a private company be collecting this data?”",
+        evidence:"Stephen A. Smith interview, November 3, 2026, at 22:10.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 22:10)",
+        source:{label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 22:10)", url:"https://youtu.be/Sipy7IoGz5Q?t=1330"},
+        sources:[
+          { type:"interview (YouTube, Stephen A. Smith interview)", label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 22:10)", date:"2026-11-03", link:"https://youtu.be/Sipy7IoGz5Q?t=1330", excerpt:"\"What the hell do they have a right a private company be collecting this data?\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Diversity, Equity and Inclusion Programs", icon:"🚫", pos:"support", issueKey:"end_dei", issueStance:"support", claim:'campaign',
+        text:"Says Florida takes a color-blind approach and does not believe in DEI because it discriminates in different ways. On Stephen A. Smith interview, November 3, 2026, he said, “we don't believe in the DEI cuz I think it discriminates in different ways.”",
+        evidence:"Stephen A. Smith interview, November 3, 2026, at 28:23.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 28:23)",
+        source:{label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 28:23)", url:"https://youtu.be/Sipy7IoGz5Q?t=1703"},
+        sources:[
+          { type:"interview (YouTube, Stephen A. Smith interview)", label:"YouTube — Ron DeSantis | Stephen A. Smith interview, Nov. 3, 2026 (at 28:23)", date:"2026-11-03", link:"https://youtu.be/Sipy7IoGz5Q?t=1703", excerpt:"\"we don't believe in the DEI cuz I think it discriminates in different ways.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Property Tax on Primary Residences", icon:"🏦", pos:"support", issueKey:"prop_tax", issueStance:"support", claim:'campaign',
+        text:"Proposed eliminating property tax on primary homesteaded residences, saying Floridians pay too much and it hurts young homebuyers. On Hoover Institution interview, May 5, 2026, he said, “So people are paying too much in property tax here.”",
+        evidence:"Hoover Institution interview, May 5, 2026, at 18:12.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Hoover Institution interview, May 5, 2026 (at 18:12)",
+        source:{label:"YouTube — Ron DeSantis | Hoover Institution interview, May 5, 2026 (at 18:12)", url:"https://youtu.be/Yx9EDpo58rw?t=1092"},
+        sources:[
+          { type:"interview (YouTube, Hoover Institution interview)", label:"YouTube — Ron DeSantis | Hoover Institution interview, May 5, 2026 (at 18:12)", date:"2026-05-05", link:"https://youtu.be/Yx9EDpo58rw?t=1092", excerpt:"\"So people are paying too much in property tax here.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Prescription Drug Prices and Canadian Imports", icon:"💊", pos:"support", issueKey:"health_drug_prices", issueStance:"support", claim:'campaign',
+        text:"Says Florida tried to import cheaper prescription drugs from Canada with federal approval, but pharmaceutical companies blocked it. On Hoover Institution interview, May 5, 2026, he said, “We said, let me buy buy drugs from Canada.”",
+        evidence:"Hoover Institution interview, May 5, 2026, at 34:25.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Hoover Institution interview, May 5, 2026 (at 34:25)",
+        source:{label:"YouTube — Ron DeSantis | Hoover Institution interview, May 5, 2026 (at 34:25)", url:"https://youtu.be/Yx9EDpo58rw?t=2065"},
+        sources:[
+          { type:"interview (YouTube, Hoover Institution interview)", label:"YouTube — Ron DeSantis | Hoover Institution interview, May 5, 2026 (at 34:25)", date:"2026-05-05", link:"https://youtu.be/Yx9EDpo58rw?t=2065", excerpt:"\"We said, let me buy buy drugs from Canada.\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"AI Safeguards and State Authority", icon:"🤖", pos:"support", issueKey:"ai_regulation", issueStance:"support", claim:'campaign',
+        text:"Proposes an AI framework protecting children, respecting parental rights, requiring consumer disclosure and legal recourse for AI harm, and opposes barring states from regulating AI. On Graham Bensinger interview, April 27, 2026, he said, “what we're proposing is let's just have a framework where children are protected”",
+        evidence:"Graham Bensinger interview, April 27, 2026, at 1:52:52.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | Graham Bensinger interview, Apr. 27, 2026 (at 1:52:52)",
+        source:{label:"YouTube — Ron DeSantis | Graham Bensinger interview, Apr. 27, 2026 (at 1:52:52)", url:"https://youtu.be/olTgd0EycE4?t=6772"},
+        sources:[
+          { type:"interview (YouTube, Graham Bensinger interview)", label:"YouTube — Ron DeSantis | Graham Bensinger interview, Apr. 27, 2026 (at 1:52:52)", date:"2026-04-27", link:"https://youtu.be/olTgd0EycE4?t=6772", excerpt:"\"what we're proposing is let's just have a framework where children are protected\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Mass Mail Ballots and Ballot Harvesting", icon:"📬", pos:"oppose", issueKey:"mail_voting", issueStance:"oppose", claim:'campaign',
+        text:"Says mass mail ballots and ballot harvesting are wrong and notes Florida banned ballot harvesting. On NBC News interview, August 7, 2023, he said, “they do Mass mail ballots I think that's wrong I think ballot harvesting is wrong”",
+        evidence:"NBC News interview, August 7, 2023, at 12:07.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | NBC News interview, Aug. 7, 2023 (at 12:07)",
+        source:{label:"YouTube — Ron DeSantis | NBC News interview, Aug. 7, 2023 (at 12:07)", url:"https://youtu.be/652XtSGHEg0?t=727"},
+        sources:[
+          { type:"interview (YouTube, NBC News interview)", label:"YouTube — Ron DeSantis | NBC News interview, Aug. 7, 2023 (at 12:07)", date:"2023-08-07", link:"https://youtu.be/652XtSGHEg0?t=727", excerpt:"\"they do Mass mail ballots I think that's wrong I think ballot harvesting is wrong\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Access to Contraception", icon:"🩺", pos:"support", issueKey:"contraception_access", issueStance:"support", claim:'campaign',
+        text:"Says contraception should be available over the counter and accessible, noting Florida provides it at no cost to about 100,000 people a year. On NBC News interview, August 7, 2023, he said, “I think it should be available over the counter and I think people should be able to have access to it”",
+        evidence:"NBC News interview, August 7, 2023, at 23:47.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | NBC News interview, Aug. 7, 2023 (at 23:47)",
+        source:{label:"YouTube — Ron DeSantis | NBC News interview, Aug. 7, 2023 (at 23:47)", url:"https://youtu.be/652XtSGHEg0?t=1427"},
+        sources:[
+          { type:"interview (YouTube, NBC News interview)", label:"YouTube — Ron DeSantis | NBC News interview, Aug. 7, 2023 (at 23:47)", date:"2023-08-07", link:"https://youtu.be/652XtSGHEg0?t=1427", excerpt:"\"I think it should be available over the counter and I think people should be able to have access to it\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support for Law Enforcement", icon:"👮", pos:"support", issueKey:"back_police", issueStance:"support", claim:'campaign',
+        text:"Says Florida backs the police, contrasting it with California officers who told him they lack support. On DeSantis vs. Newsom debate on Fox News, November 30, 2023, he said, “we back the blue”",
+        evidence:"DeSantis vs. Newsom debate on Fox News, November 30, 2023, at 8:18.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 8:18)",
+        source:{label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 8:18)", url:"https://youtu.be/p-HRaKmK7Bk?t=498"},
+        sources:[
+          { type:"debate (YouTube, DeSantis vs. Newsom debate on Fox News)", label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 8:18)", date:"2023-11-30", link:"https://youtu.be/p-HRaKmK7Bk?t=498", excerpt:"\"we back the blue\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Tough on Crime and Retail Theft", icon:"🚔", pos:"support", issueKey:"tough_on_crime", issueStance:"support", claim:'campaign',
+        text:"Criticizes California for putting criminals' interests over public safety, including on retail theft and sex offenders, and points to Florida's lower crime. On DeSantis vs. Newsom debate on Fox News, November 30, 2023, he said, “they have chosen in California to put the interest of the criminals over Public Safety”",
+        evidence:"DeSantis vs. Newsom debate on Fox News, November 30, 2023, at 26:50.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 26:50)",
+        source:{label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 26:50)", url:"https://youtu.be/p-HRaKmK7Bk?t=1610"},
+        sources:[
+          { type:"debate (YouTube, DeSantis vs. Newsom debate on Fox News)", label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 26:50)", date:"2023-11-30", link:"https://youtu.be/p-HRaKmK7Bk?t=1610", excerpt:"\"they have chosen in California to put the interest of the criminals over Public Safety\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Homeless Encampments", icon:"🏕", pos:"support", issueKey:"homeless", issueStance:"support", claim:'campaign',
+        text:"Criticizes California for allowing homeless encampments and says it has failed to address its homeless population. On DeSantis vs. Newsom debate on Fox News, November 30, 2023, he said, “you have the freedom to create a homeless encampment under a freeway”",
+        evidence:"DeSantis vs. Newsom debate on Fox News, November 30, 2023, at 57:42.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 57:42)",
+        source:{label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 57:42)", url:"https://youtu.be/p-HRaKmK7Bk?t=3462"},
+        sources:[
+          { type:"debate (YouTube, DeSantis vs. Newsom debate on Fox News)", label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 57:42)", date:"2023-11-30", link:"https://youtu.be/p-HRaKmK7Bk?t=3462", excerpt:"\"you have the freedom to create a homeless encampment under a freeway\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Electric Vehicle Mandates", icon:"🔌", pos:"oppose", issueKey:"ev_mandates", issueStance:"oppose", claim:'campaign',
+        text:"Opposes EV mandates and California-style energy policies, saying they would take away the ability to buy the car you want. On DeSantis vs. Newsom debate on Fox News, November 30, 2023, he said, “he wants to take away your ability to purchase the car that you want”",
+        evidence:"DeSantis vs. Newsom debate on Fox News, November 30, 2023, at 55:30.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 55:30)",
+        source:{label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 55:30)", url:"https://youtu.be/p-HRaKmK7Bk?t=3330"},
+        sources:[
+          { type:"debate (YouTube, DeSantis vs. Newsom debate on Fox News)", label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 55:30)", date:"2023-11-30", link:"https://youtu.be/p-HRaKmK7Bk?t=3330", excerpt:"\"he wants to take away your ability to purchase the car that you want\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support for Israel", icon:"🇮🇱", pos:"support", issueKey:"israel_support", issueStance:"support", claim:'campaign',
+        text:"Says Israel has every right to defend itself fully and criticizes the Biden administration for holding it back. On DeSantis vs. Newsom debate on Fox News, November 30, 2023, he said, “Israel has every right to defend itself to the hilt”",
+        evidence:"DeSantis vs. Newsom debate on Fox News, November 30, 2023, at 1:03:44.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 1:03:44)",
+        source:{label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 1:03:44)", url:"https://youtu.be/p-HRaKmK7Bk?t=3824"},
+        sources:[
+          { type:"debate (YouTube, DeSantis vs. Newsom debate on Fox News)", label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 1:03:44)", date:"2023-11-30", link:"https://youtu.be/p-HRaKmK7Bk?t=3824", excerpt:"\"Israel has every right to defend itself to the hilt\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Foreign Ownership of Farmland", icon:"🌾", pos:"support", issueKey:"foreign_farmland_ownership", issueStance:"support", claim:'campaign',
+        text:"Says Florida banned China from buying land and that China should not be able to buy farmland anywhere. On DeSantis vs. Newsom debate on Fox News, November 30, 2023, he said, “well first in Florida we ban China from buying land in our state”",
+        evidence:"DeSantis vs. Newsom debate on Fox News, November 30, 2023, at 1:05:13.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 1:05:13)",
+        source:{label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 1:05:13)", url:"https://youtu.be/p-HRaKmK7Bk?t=3913"},
+        sources:[
+          { type:"debate (YouTube, DeSantis vs. Newsom debate on Fox News)", label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 1:05:13)", date:"2023-11-30", link:"https://youtu.be/p-HRaKmK7Bk?t=3913", excerpt:"\"well first in Florida we ban China from buying land in our state\"" }
+        ] },
+      // ── Gov. Ron DeSantis YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Decoupling from China", icon:"🇨🇳", pos:"support", issueKey:"china_policy", issueStance:"support", claim:'campaign',
+        text:"Calls China the top geopolitical threat and says the U.S. needs hard power in the Indo-Pacific and should decouple its economy from China. On DeSantis vs. Newsom debate on Fox News, November 30, 2023, he said, “we need to decouple from China”",
+        evidence:"DeSantis vs. Newsom debate on Fox News, November 30, 2023, at 1:05:33.",
+        detail:"Stated position, not a vote — YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 1:05:33)",
+        source:{label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 1:05:33)", url:"https://youtu.be/p-HRaKmK7Bk?t=3933"},
+        sources:[
+          { type:"debate (YouTube, DeSantis vs. Newsom debate on Fox News)", label:"YouTube — Ron DeSantis | DeSantis vs. Newsom debate on Fox News, Nov. 30, 2023 (at 1:05:33)", date:"2023-11-30", link:"https://youtu.be/p-HRaKmK7Bk?t=3933", excerpt:"\"we need to decouple from China\"" }
         ] },
     ],
     greg_abbott: [ // Greg Abbott — 🤠 Governor of Texas (R)
