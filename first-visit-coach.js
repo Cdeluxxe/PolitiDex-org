@@ -301,6 +301,10 @@
   function busy() {
     try {
       if (searchActive()) return 'the homepage search';
+      // The floating Compass intro goes first for a brand-new reader and then
+      // hands off to this welcome; hold while it asks to (bounded like the rest).
+      var co = document.getElementById('pdx-compass-overlay');
+      if (document.documentElement.getAttribute('data-pdx-compass-hold-welcome') === 'true' && !(co && co.hidden)) return 'the Compass intro';
       var list = document.querySelectorAll(BUSY_SEL);
       for (var i = 0; i < list.length; i++) {
         if (shown(list[i])) return list[i].id ? '#' + list[i].id : (list[i].className || 'a dialog');
@@ -447,7 +451,7 @@
           '<div class="pdxfc-hello">' +
             '<img class="pdxfc-logo" src="' + LOGO + '" alt="PolitiDex — Bound by Truth" width="360" height="197" decoding="async" />' +
             '<p class="pdxfc-welcome">Welcome to PolitiDex</p>' +
-            '<p class="pdxfc-intro">See how lawmakers voted, from official, sourced records, and compare with your own stances.</p>' +
+            '<p class="pdxfc-intro">See how lawmakers voted, from official, sourced records, and compare with your own stances. Compass can explain each.</p>' +
             '<h2 class="pdxfc-title" id="' + TITLE_ID + '" tabindex="-1">Pick a direction to start</h2>' +
           '</div>' +
         '</div>' +

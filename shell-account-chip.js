@@ -201,6 +201,21 @@
     }
   } catch (e) {}
 
+  // ── THE FLOATING NORTH-STAR COMPASS ──────────────────────────────────────
+  // compass-overlay.js rides along the same way: this chip is on the front page
+  // and every shell / district board, so the overlay reaches them without a tag
+  // in each document. It loads its own stylesheet and never mounts on
+  // /compass.html or admin pages. Public pages without this chip carry their
+  // own <script defer src="/compass-overlay.js"> tag.
+  try {
+    if (!window.PDXCompassOverlay && !document.querySelector('script[src="/compass-overlay.js"]')) {
+      var compass = document.createElement('script');
+      compass.src = '/compass-overlay.js';
+      compass.async = true;
+      (document.head || document.documentElement).appendChild(compass);
+    }
+  } catch (e) {}
+
   function first() {
     var A = window.PDXAuth;
     paint((A && A.user) || null, (A && A.state) || 'unknown');

@@ -20,8 +20,10 @@ import {
   DEFAULT_VOICE_MODEL,
   buildManualFallback,
   currentMonthKey,
+  detectZipCode,
   handleAgentRequest,
 } from "../lib/stance-guide-agent-core.mjs";
+import { lookupZipReps } from "../lib/compass-zip-lookup.mjs";
 
 const ISSUE_KEYS: string[] = Array.isArray((issueKeysData as any)?.keys)
   ? (issueKeysData as any).keys.filter((k: any) => typeof k === "string")
@@ -85,7 +87,13 @@ async function callThinkingModel(opts: {
 
   const res = await anthropic.messages.create({
     model: opts.model || DEFAULT_THINK_MODEL,
-    max_tokens: 1000,
+    // Claude 5.x thinks adaptively by default and thinking counts against
+    // max_tokens, so give the JSON reply room and keep effort low (same
+    // approach as district-letter-core modelParams).
+    max_tokens: 4000,
+    ...(/^claude-[a-z]+-[5-9](?:-|$)/.test(opts.model || DEFAULT_THINK_MODEL)
+      ? { output_config: { effort: "low" } }
+      : {}),
     system: [
       {
         type: "text",
@@ -99,8 +107,11 @@ async function callThinkingModel(opts: {
     ],
   });
 
-  const textBlock = res.content.find((b: any) => b.type === "text") as { type: "text"; text: string } | undefined;
-  return textBlock?.text || "";
+  return (res.content as any[])
+    .filter((b) => b && b.type === "text" && typeof b.text === "string")
+    .map((b) => b.text)
+    .join("")
+    .trim();
 }
 
 async function callVoiceModel(opts: { audioBase64: string; mimeType: string; model: string }) {
@@ -137,9 +148,13 @@ export default async (req: Request) => {
   }
 
   const ip = clientIp(req);
-  const limit = checkLimits([
-    { key: `sg-agent-min:${ip}`, max: 20, windowMs: 60_000 },
-    { key: `sg-agent-hr:${ip}`, max: 180, windowMs: 3_600_000 },
+  // checkLimits(endpoint, actors) is async and resolves { ok }. Calling it with a
+  // single array returned a Promise, whose .ok is undefined, so every Compass
+  // request was refused with 429 and the client fell back to
+  // "I can't reach my AI side right now".
+  const limit = await checkLimits("stance-guide-agent", [
+    { cls: "ip-min", id: ip, limit: { max: 20, windowSeconds: 60 } },
+    { cls: "ip-hr", id: ip, limit: { max: 180, windowSeconds: 3_600 } },
   ]);
   if (!limit.ok) {
     return tooManyRequests(limit.retryAfterSec);
@@ -154,8 +169,25 @@ export default async (req: Request) => {
 
   const mergedBudget = mergeIpBudget(ip, body?.budget);
 
+  // ZIP → reps: if this message (or an earlier visitor turn) names a 5-digit
+  // ZIP, resolve city/state, congressional district, and the sitting senators
+  // + House member, and hand that to Compass as VISITOR LOCATION context.
+  let visitorLocation: any = null;
+  try {
+    let zip = detectZipCode(body?.message);
+    if (!zip && Array.isArray(body?.history)) {
+      for (let i = body.history.length - 1; i >= 0 && !zip; i--) {
+        const h = body.history[i];
+        if (h && h.role === "user") zip = detectZipCode(h.content);
+      }
+    }
+    if (zip) visitorLocation = await lookupZipReps(zip);
+  } catch {
+    visitorLocation = null;
+  }
+
   const result = await handleAgentRequest(
-    { ...body, budget: mergedBudget },
+    { ...body, budget: mergedBudget, ...(visitorLocation ? { visitorLocation } : {}) },
     {
       issueKeys: ISSUE_KEYS,
       callThinkingModel,
@@ -171,7 +203,9 @@ export default async (req: Request) => {
     recordIpBudget(ip, result.budget);
   }
 
-  return Response.json(result, {
+  const payload = visitorLocation && result && typeof result === "object" ? { ...result, visitor_location: visitorLocation } : result;
+
+  return Response.json(payload, {
     status: 200,
     headers: { "Cache-Control": "no-store" },
   });

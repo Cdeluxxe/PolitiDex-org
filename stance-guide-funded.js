@@ -241,7 +241,15 @@
 
     async function sendPayload(payload) {
       if (state.mode === 'manual') {
-        return { mode: 'manual', fallback_to_manual: true, actions: [], budget: state.budget };
+        var lockReason = String(state.fallbackReason || '');
+        var sticky = lockReason === 'user_interrupt_manual' || /budget|turn_cap/.test(lockReason);
+        if (sticky) {
+          return { mode: 'manual', fallback_to_manual: true, actions: [], budget: state.budget };
+        }
+        // A single transient AI fallback must not lock the whole session:
+        // the next visitor turn tries the AI again.
+        state.mode = 'frontier';
+        state.fallbackReason = null;
       }
       if (!fetchImpl) {
         switchToManual('fetch_unavailable');
@@ -253,7 +261,20 @@
       state.lastError = null;
       notify();
 
-      var reqBody = Object.assign({}, payload, {
+      // Conversation Style preferences from Compass Settings (localStorage).
+      var prefs = null;
+      try {
+        var rawPrefs = root.localStorage && root.localStorage.getItem('pdx_compass_overlay_settings_v1');
+        if (true) {
+          var parsedPrefs = rawPrefs ? JSON.parse(rawPrefs) : {};
+          if (parsedPrefs && typeof parsedPrefs === 'object') {
+            prefs = { replyDepth: 'brief', citeSources: true };
+            if (parsedPrefs.replyDepth === 'brief' || parsedPrefs.replyDepth === 'deep') prefs.replyDepth = parsedPrefs.replyDepth;
+            if (typeof parsedPrefs.citeSources === 'boolean') prefs.citeSources = parsedPrefs.citeSources;
+          }
+        }
+      } catch (e) { prefs = null; }
+      var reqBody = Object.assign({}, payload, prefs ? { preferences: prefs } : {}, {
         budget: {
           tier: state.budget.tier,
           monthKey: state.budget.monthKey,
