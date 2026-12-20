@@ -6665,7 +6665,7 @@
         ] },
       { topic:"Climate Action & Clean Energy", icon:"🌱", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|climate_action|gt-110",
-        text:"Press release: “Solar for All means lower utility bills, many thousands of good-paying jobs and real action to address the existential threat of climate change.”",
+        text:"Press release: “Solar for All means lower utility bills, many thousands of good-paying jobs and real action to address the existential threat of climate change.” On This Past Weekend w/ Theo Von #524, August 13, 2024, he said, “I happen to believe strongly that climate change is real.”",
         detail:"Campaign claim, not a vote — sanders.senate.gov — press release, 2025-08-05.",
         source:{label:"sanders.senate.gov — press release, 2025-08-05", url:"https://www.sanders.senate.gov/press-releases/news-sanders-statement-on-trump-canceling-7-billion-for-solar-for-all/"},
         sources:[
@@ -6673,16 +6673,18 @@
           { type:"press release (own Senate office, statement, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2025-07-13", date:"2025-07-13", link:"https://www.sanders.senate.gov/press-releases/news-sanders-no-mr-president-climate-change-is-not-a-hoax/", excerpt:"\"In the midst of everything else going on, it’s easy to ignore the extraordinary planetary crisis we face from climate change. But we just can’t allow ourselves to do that.\"", weight:"strong" },
           { type:"press release (own Senate office, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2025-07-25", date:"2025-07-25", link:"https://www.sanders.senate.gov/press-releases/news-sanders-omar-introduce-legislation-to-repeal-corporate-welfare-for-fossil-fuels-in-trumps-big-beautiful-bill-end-giveaways-that-destroy-the-planet/", excerpt:"\"No more polluter welfare for an industry that is making billions every year destroying the planet.\"", weight:"strong" },
           { type:"press release (own Senate office, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2026-08-06", date:"2026-08-06", link:"https://www.sanders.senate.gov/press-releases/news-sanders-ocasio-cortez-ramirez-reintroduce-the-green-new-deal-for-public-housing-act/", excerpt:"\"What the Green New Deal for Public Housing Act does is say that yes, we can create decent and affordable public housing for more than 1.5 million Americans that is based on energy efficiency and sustainable sources of power.\"", weight:"weak" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #524)", label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #524, Aug. 13, 2024 (at 43:21)", date:"2024-08-13", link:"https://youtu.be/TwED_Znc9XQ?t=2601", excerpt:"\"I happen to believe strongly that climate change is real.\"" }
         ] },
       { topic:"Lower College & Trade Costs", icon:"🎓", pos:"support", issueKey:"edu_college_cost", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|edu_college_cost|gt-111",
-        text:"Press release: “We are going to make public colleges and universities tuition free so that working class students can succeed and are not burdened with a lifetime of debt.”",
+        text:"Press release: “We are going to make public colleges and universities tuition free so that working class students can succeed and are not burdened with a lifetime of debt.” On The Joe Rogan Experience #1330, August 6, 2019, he said, “We're going to cancel student debt by imposing a tax on Wall Street speculation.”",
         detail:"Campaign claim, not a vote — sanders.senate.gov — press release, 2025-05-21.",
         source:{label:"sanders.senate.gov — press release, 2025-05-21", url:"https://www.sanders.senate.gov/press-releases/news-sanders-jayapal-colleagues-introduce-bill-to-make-public-colleges-and-universities-tuition-free/"},
         sources:[
           { type:"press release (own Senate office, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2025-05-21", date:"2025-05-21", link:"https://www.sanders.senate.gov/press-releases/news-sanders-jayapal-colleagues-introduce-bill-to-make-public-colleges-and-universities-tuition-free/", excerpt:"\"We are going to make public colleges and universities tuition free so that working class students can succeed and are not burdened with a lifetime of debt.\"", weight:"strong" },
           { type:"press release (own Senate office, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2023-06-14", date:"2023-06-14", link:"https://www.sanders.senate.gov/press-releases/news-sanders-jayapal-and-colleagues-introduce-legislation-to-make-college-tuition-and-debt-free-for-working-families/", excerpt:"\"Today, this country tells young people to get the best education they can, and then saddles them for decades with crushing student loan debt. To my mind, that does not make any sense whatsoever,\" ... \"In the wealthiest country in the history of the world, a higher education should be a right for all, not a privilege for the few.\"", weight:"strong" },
           { type:"press release (own Senate office, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2026-08-17", date:"2026-08-17", link:"https://www.sanders.senate.gov/press-releases/news-sanders-to-introduce-bill-to-stop-trump-from-garnishing-social-security-checks-of-seniors-with-student-debt/", excerpt:"\"In the richest country in the history of the world, no senior should have their Social Security payments taken away from them to pay back student debt.\"", weight:"weak" },
+          { type:"interview (YouTube, The Joe Rogan Experience #1330)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 17:37)", date:"2019-08-06", link:"https://youtu.be/2O-iLk1G_ng?t=1057", excerpt:"\"We're going to cancel student debt by imposing a tax on Wall Street speculation.\"" }
         ] },
       { topic:"Corporate Accountability", icon:"🏦", pos:"support", issueKey:"econ_corp_account", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|econ_corp_account|gt-113",
@@ -6717,7 +6719,7 @@
         ] },
       { topic:"Peace Through Strength", icon:"🦅", pos:"oppose", issueKey:"strong_defense", issueStance:"oppose", claim:'campaign',
         position:"oppose", status:'active', groundTruth:"sanders|strong_defense|gt-117",
-        text:"Press release: “Congress comes together, Democrats and Republicans, with minimal debate to support an exploding Pentagon budget which is now higher than the next 13 nations combined, and represents more than half of our discretionary…”",
+        text:"Press release: “Congress comes together, Democrats and Republicans, with minimal debate to support an exploding Pentagon budget which is now higher than the next 13 nations combined, and represents more than half of our discretionary…” On The Weekly Show with Jon Stewart, December 5, 2024, he said, “the defense budget is bloated that many of the major defense contractors engage in fraud and waste massive cost overruns all right I have legislation in to cut military spending by 10%”",
         detail:"Campaign claim, not a vote — sanders.senate.gov — press release, 2021-11-17.",
         source:{label:"sanders.senate.gov — press release, 2021-11-17", url:"https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-senate-floor-speech-on-defense-spending-bill/"},
         sources:[
@@ -6725,6 +6727,7 @@
           { type:"press release (own Senate office, prepared remarks, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2026-09-21", date:"2026-09-21", link:"https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-ahead-of-un-general-assembly-oligarchy-is-ascending-and-democracy-is-in-retreat-working-together-that-must-change/", excerpt:"\"Instead of producing more bombs and weapons and seeing the military-industrial complex enjoy huge profits, governments throughout the world need to come together to feed the children, take care of the vulnerable and protect our planet from the ravages of climate change.\"", weight:"strong" },
           { type:"press release (own Senate office, statement, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2020-02-10", date:"2020-02-10", link:"https://www.sanders.senate.gov/press-releases/sanders-calls-on-congress-to-reject-trumps-budget-of-by-and-for-the-1-percent/", excerpt:"\"Now Trump’s budget uses that same deficit—which he ran up to cut taxes for the wealthy and inflate a bloated, wasteful Pentagon budget—as an excuse to cut programs for the most vulnerable people in America.\"", weight:"weak" },
           { type:"press release (own Senate office, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2026-07-30", date:"2026-07-30", link:"https://www.sanders.senate.gov/press-releases/news-sanders-grassley-reintroduce-bipartisan-bill-to-audit-the-pentagon-and-end-wasteful-spending/", excerpt:"\"Year after year, the Pentagon fails an audit, and year after year, Congress hands it another blank check.\"", weight:"weak" },
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Bernie Sanders | The Weekly Show with Jon Stewart, Dec. 5, 2024 (at 18:57)", date:"2024-12-05", link:"https://youtu.be/B4vtiiIo_Bc?t=1137", excerpt:"\"the defense budget is bloated that many of the major defense contractors engage in fraud and waste massive cost overruns all right I have legislation in to cut military spending by 10%\"" }
         ] },
       { topic:"Get Money Out of Politics", icon:"💸", pos:"support", issueKey:"campaign_finance", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|campaign_finance|gt-109",
@@ -6747,13 +6750,14 @@
         ] },
       { topic:"Protect Reproductive Rights", icon:"✊", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|pro_choice|gt-118",
-        text:"Press release: “In the year 2022 they have made the outrageous and reactionary assertion that women in our country should not be able to control their own bodies. This decision cannot be allowed to stand.”",
+        text:"Press release: “In the year 2022 they have made the outrageous and reactionary assertion that women in our country should not be able to control their own bodies. This decision cannot be allowed to stand.” On This Past Weekend w/ Theo Von #524, August 13, 2024, he said, “women have a right to control their own bodies. All right. I don't want as a man somebody saying, \"Oh, Bernie, you know, you can't have a vasectomy. You can't do this. You can't.\" My business, not the governments.”",
         detail:"Campaign claim, not a vote — sanders.senate.gov — press release, 2022-06-24.",
         source:{label:"sanders.senate.gov — press release, 2022-06-24", url:"https://www.sanders.senate.gov/press-releases/news-sanders-calls-for-end-of-filibuster-to-codify-right-to-abortion/"},
         sources:[
           { type:"press release (own Senate office, statement, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2022-06-24", date:"2022-06-24", link:"https://www.sanders.senate.gov/press-releases/news-sanders-calls-for-end-of-filibuster-to-codify-right-to-abortion/", excerpt:"\"In the year 2022 they have made the outrageous and reactionary assertion that women in our country should not be able to control their own bodies. This decision cannot be allowed to stand.\" ... \"Democrats can and must end the filibuster, codify Roe v. Wade, and make abortion legal and safe.\"", weight:"strong" },
           { type:"press release (own Senate office, prepared floor remarks, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2022-05-10", date:"2022-05-10", link:"https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-calls-for-ending-the-filibuster-to-protect-the-right-to-abortion/", excerpt:"\"We cannot go back to the days when women had to risk their lives to end an unwanted pregnancy. We cannot go back to the days of back alley abortions.\"", weight:"strong" },
           { type:"press release (own Senate office, statement, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2018-05-18", date:"2018-05-18", link:"https://www.sanders.senate.gov/press-releases/sanders-statement-on-trump-plan-to-ban-federal-funds-for-clinics-that-refer-for-abortions/", excerpt:"\"Today’s announcement of the ‘domestic gag rule’ which will prevent abortion providers from receiving Title X funds is the latest disgraceful attack on women’s rights by the Trump administration.\"", weight:"strong" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #524)", label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #524, Aug. 13, 2024 (at 43:06)", date:"2024-08-13", link:"https://youtu.be/TwED_Znc9XQ?t=2586", excerpt:"\"women have a right to control their own bodies. All right. I don't want as a man somebody saying, \"Oh, Bernie, you know, you can't have a vasectomy. You can't do this. You can't.\" My business, not the governments.\"" }
         ] },
       { topic:"Protect Social Security & Medicare", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|social_security|gt-108",
@@ -6788,13 +6792,14 @@
         ] },
       { topic:"Raise Wages & Protect Workers", icon:"🛠", pos:"support", issueKey:"econ_workers", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|econ_workers|gt-106",
-        text:"Press release: “The $7.25 an hour minimum wage is a starvation wage. It must be raised to a living wage – at least $17 an hour”",
+        text:"Press release: “The $7.25 an hour minimum wage is a starvation wage. It must be raised to a living wage – at least $17 an hour.” On This Past Weekend w/ Theo Von #524, August 13, 2024, he said, “If you are worker producing a hell of a lot more than was the case 50 years ago, you should benefit from an increased technology. And one of the breakout people is you mentioned a moment of living under a lot of stress, right? If you can lower that work week without loss of pay,”",
         detail:"Campaign claim, not a vote — sanders.senate.gov — press release, 2025-04-08.",
         source:{label:"sanders.senate.gov — press release, 2025-04-08", url:"https://www.sanders.senate.gov/press-releases/news-sanders-scott-174-colleagues-introduce-bill-to-raise-minimum-wage-to-17-by-2030-benefitting-nearly-22-million-americans/"},
         sources:[
           { type:"press release (own Senate office, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2025-04-08", date:"2025-04-08", link:"https://www.sanders.senate.gov/press-releases/news-sanders-scott-174-colleagues-introduce-bill-to-raise-minimum-wage-to-17-by-2030-benefitting-nearly-22-million-americans/", excerpt:"\"The $7.25 an hour minimum wage is a starvation wage. It must be raised to a living wage – at least $17 an hour,\" ... \"In the year 2025, a job should lift you out of poverty, not keep you in it.\"", weight:"strong" },
           { type:"press release (own Senate office, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2026-05-18", date:"2026-05-18", link:"https://www.sanders.senate.gov/press-releases/news-sanders-takano-introduce-legislation-to-expand-overtime-pay-to-nearly-30-million-workers/", excerpt:"\"We should be making it easier, not harder, for Americans who work more than 40 hours a week to get the time-and-a-half pay that they have earned and deserve. That’s precisely what this bill would do.\"", weight:"strong" },
           { type:"press release (own Senate office, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2026-09-08", date:"2026-09-08", link:"https://www.sanders.senate.gov/press-releases/news-sanders-takano-reintroduce-bill-to-move-toward-32-hour-workweek-ensure-americas-workers-benefit-from-ai-and-automation/", excerpt:"\"One important way to do that is through a 32-hour workweek with no loss in pay or benefits,\" ... \"A 32-hour workweek is not a radical idea.\"", weight:"strong" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #524)", label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #524, Aug. 13, 2024 (at 1:00:03)", date:"2024-08-13", link:"https://youtu.be/TwED_Znc9XQ?t=3603", excerpt:"\"If you are worker producing a hell of a lot more than was the case 50 years ago, you should benefit from an increased technology. And one of the breakout people is you mentioned a moment of living under a lot of stress, right? If you can lower that work week without loss of pay,\"" }
         ] },
       { topic:"Expand Healthcare Access", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|healthcare|gt-003",
@@ -6808,7 +6813,7 @@
         ] },
       { topic:"U.S. Military Support for Israel", icon:"🇮🇱", pos:"mixed", issueKey:"israel_military_aid", issueStance:"mixed", claim:'campaign',
         position:"mixed", status:'active', groundTruth:"sanders|israel_military_aid|gt-006",
-        text:"U.S. military support for Israel: opposes certain offensive arms sales; leaves defensive systems alone and affirms Israel's right to self-defense.",
+        text:"U.S. military support for Israel: opposes certain offensive arms sales; leaves defensive systems alone and affirms Israel's right to self-defense. On FLAGRANT, May 19, 2025, he said, “I introduced legislation to say we're going to block the sale of certain military weaponry to Israel. I got 15 Democrats to support me. I got zero Republicans.”",
         detail:"Campaign claim, not a vote — sanders.senate.gov — floor speech, 2024-11-20.",
         source:{label:"sanders.senate.gov — floor speech, 2024-11-20", url:"https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-speech-on-senate-vote-to-block-offensive-arms-sales-to-israel/"},
         sources:[
@@ -6816,7 +6821,299 @@
           { type:"roll-call vote (Senate)", label:"senate.gov — roll-call vote, 2024-11-20", date:"2024-11-20", link:"https://www.senate.gov/legislative/LIS/roll_call_votes/vote1182/vote_118_2_00292.xml", excerpt:"S.J.Res. 111 · On the Motion to Discharge · Motion to Discharge Rejected · Sanders (I-VT): Yea", weight:"strong" },
           { type:"floor speech (prepared remarks, official release)", label:"sanders.senate.gov — floor speech, 2024-11-20", date:"2024-11-20", link:"https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-speech-on-senate-vote-to-block-offensive-arms-sales-to-israel/", excerpt:"\"these resolutions are aimed at offensive weapons that have been used to devastating effect against civilians in Gaza and Lebanon. They would not affect any of the systems Israel uses to defend itself from incoming attacks.\"", weight:"strong" },
           { type:"official press release", label:"sanders.senate.gov — official press release, 2025-02-24", date:"2025-02-24", link:"https://www.sanders.senate.gov/press-releases/news-sanders-files-joint-resolutions-of-disapproval-to-block-trump-arms-sales-to-israel/", excerpt:"\"Israel had the right to defend itself against Hamas and respond to the barbaric October 7, 2023, terrorist attack, which killed 1,200 innocent people and took over 240 hostages,\" ... \"block the sale of $8.56 billion in offensive U.S. weaponry to Israel\"", weight:"strong" },
+          { type:"interview (YouTube, FLAGRANT)", label:"YouTube — Bernie Sanders | FLAGRANT, May 19, 2025 (at 26:36)", date:"2025-05-19", link:"https://youtu.be/PbWVbQQwWJo?t=1596", excerpt:"\"I introduced legislation to say we're going to block the sale of certain military weaponry to Israel. I got 15 Democrats to support me. I got zero Republicans.\"" }
         ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Stronger Gun Safety Laws", icon:"🦺", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
+        text:"Calls for expanding and making universal the background checks for gun buyers (\"we need to expand uh the background checks that currently exist ... we got to make that universal\"). On The Joe Rogan Experience #1330, August 6, 2019, he said, “we need to expand uh the background checks that currently exist. Okay, so we've got to know did you beat up your wife? Have you committed crimes? Uh etc. etc. What is the state of your mental health? Uh number two, we got to make that universal.”",
+        evidence:"The Joe Rogan Experience #1330, August 6, 2019, at 34:37.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 34:37)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 34:37)", url:"https://youtu.be/2O-iLk1G_ng?t=2077"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #1330)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 34:37)", date:"2019-08-06", link:"https://youtu.be/2O-iLk1G_ng?t=2077", excerpt:"\"we need to expand uh the background checks that currently exist. Okay, so we've got to know did you beat up your wife? Have you committed crimes? Uh etc. etc. What is the state of your mental health? Uh number two, we got to make that universal.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Cannabis Reform", icon:"🌿", pos:"support", issueKey:"cannabis_reform", issueStance:"support", claim:'campaign',
+        text:"Calls for federal legalization of marijuana, noting it is scheduled like heroin under the Controlled Substances Act. On The Joe Rogan Experience #1330, August 6, 2019, he said, “what I called for then and I call for now is the legalization of marijuana in America. Right now, you have a federal law, it's called the Controlled Substance Act. Here's heroin, here is marijuana, they're at the same level. That is insane. Heroin is a killer drug. You can argue the plusses and minuses of marijuana, but marijuana ain't heroin.”",
+        evidence:"The Joe Rogan Experience #1330, August 6, 2019, at 46:42.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 46:42)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 46:42)", url:"https://youtu.be/2O-iLk1G_ng?t=2802"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #1330)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 46:42)", date:"2019-08-06", link:"https://youtu.be/2O-iLk1G_ng?t=2802", excerpt:"\"what I called for then and I call for now is the legalization of marijuana in America. Right now, you have a federal law, it's called the Controlled Substance Act. Here's heroin, here is marijuana, they're at the same level. That is insane. Heroin is a killer drug. You can argue the plusses and minuses of marijuana, but marijuana ain't heroin.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Mental Health & Addiction", icon:"🧠", pos:"support", issueKey:"health_mental", issueStance:"support", claim:'campaign',
+        text:"Says mental health is health care and that mental health counseling must be available to everyone when needed, at a price they can afford. On The Joe Rogan Experience #1330, August 6, 2019, he said, “mental health is health care. You break your arm, that's a health issue. It's a that's a medical issue. Mental health is a medical issue. And we have got to make mental health counseling available to all people in this country when they need it, not 6 months from now, at a price they can afford.”",
+        evidence:"The Joe Rogan Experience #1330, August 6, 2019, at 44:18.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 44:18)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 44:18)", url:"https://youtu.be/2O-iLk1G_ng?t=2658"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #1330)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 44:18)", date:"2019-08-06", link:"https://youtu.be/2O-iLk1G_ng?t=2658", excerpt:"\"mental health is health care. You break your arm, that's a health issue. It's a that's a medical issue. Mental health is a medical issue. And we have got to make mental health counseling available to all people in this country when they need it, not 6 months from now, at a price they can afford.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Criminal Justice Reform", icon:"🤝", pos:"support", issueKey:"justice_reform", issueStance:"support", claim:'campaign',
+        text:"Describes a \"broken criminal justice system\" that leaves the U.S. with more people in jail than any other country, in the context of marijuana arrests. On The Joe Rogan Experience #1330, August 6, 2019, he said, “I talked about a broken criminal justice system which ends up having in the United States more people in jail than any other country. We have more people in jail than China does,”",
+        evidence:"The Joe Rogan Experience #1330, August 6, 2019, at 46:27.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 46:27)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 46:27)", url:"https://youtu.be/2O-iLk1G_ng?t=2787"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #1330)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 46:27)", date:"2019-08-06", link:"https://youtu.be/2O-iLk1G_ng?t=2787", excerpt:"\"I talked about a broken criminal justice system which ends up having in the United States more people in jail than any other country. We have more people in jail than China does,\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Strong Border & Enforcement", icon:"🛡", pos:"mixed", issueKey:"border_security", issueStance:"mixed", claim:'campaign',
+        text:"Agrees \"our border security was weak,\" says illegal entry \"should be prohibited\" and \"We need borders, strong borders,\" while pairing this with comprehensive immigration reform. On This Past Weekend w/ Theo Von #635, January 21, 2026, he said, “I agree with you that our border security was weak. Okay? There is no excuse. All right? My dad came from Poland. You know, other people's parents came from all over the world. All right? You come through it. Um there are reasons why people have kind of try to slip into the United States. 99% of the times it's poverty. It's uh violence, drug violence in wherever it is, Mexico, Guatemala or whatever. All right. But other but that's illegal and it should be prohibited. We need borders, strong borders.”",
+        evidence:"This Past Weekend w/ Theo Von #635, January 21, 2026, at 1:10:23.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:10:23)",
+        source:{label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:10:23)", url:"https://youtu.be/ThstIT3d0HE?t=4223"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #635)", label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:10:23)", date:"2026-01-21", link:"https://youtu.be/ThstIT3d0HE?t=4223", excerpt:"\"I agree with you that our border security was weak. Okay? There is no excuse. All right? My dad came from Poland. You know, other people's parents came from all over the world. All right? You come through it. Um there are reasons why people have kind of try to slip into the United States. 99% of the times it's poverty. It's uh violence, drug violence in wherever it is, Mexico, Guatemala or whatever. All right. But other but that's illegal and it should be prohibited. We need borders, strong borders.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Pathways to Citizenship", icon:"🤝", pos:"support", issueKey:"immigration_reform", issueStance:"support", claim:'campaign',
+        text:"Supports a path toward citizenship for undocumented people who obey the law and work hard, as part of comprehensive immigration reform. On This Past Weekend w/ Theo Von #635, January 21, 2026, he said, “if you have lived in this, even if you came across the border illegally, but if you have obeyed the rules of America, you haven't committed crimes, you're working hard, you're raising your family, you need a path towards citizenship as part of comprehensive immigration reform.”",
+        evidence:"This Past Weekend w/ Theo Von #635, January 21, 2026, at 1:11:29.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:11:29)",
+        source:{label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:11:29)", url:"https://youtu.be/ThstIT3d0HE?t=4289"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #635)", label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:11:29)", date:"2026-01-21", link:"https://youtu.be/ThstIT3d0HE?t=4289", excerpt:"\"if you have lived in this, even if you came across the border illegally, but if you have obeyed the rules of America, you haven't committed crimes, you're working hard, you're raising your family, you need a path towards citizenship as part of comprehensive immigration reform.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Mass Deportations & Border Security", icon:"🚨", pos:"oppose", issueKey:"deportations", issueStance:"oppose", claim:'campaign',
+        text:"Criticizes the expanded ICE enforcement, saying \"What Trump is using ICE for now is a domestic military operation and it's part of this intimidation.\" On This Past Weekend w/ Theo Von #635, January 21, 2026, he said, “What Trump is using ICE for now is a domestic military operation and it's part of this intimidation.”",
+        evidence:"This Past Weekend w/ Theo Von #635, January 21, 2026, at 1:12:32.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:12:32)",
+        source:{label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:12:32)", url:"https://youtu.be/ThstIT3d0HE?t=4352"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #635)", label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:12:32)", date:"2026-01-21", link:"https://youtu.be/ThstIT3d0HE?t=4352", excerpt:"\"What Trump is using ICE for now is a domestic military operation and it's part of this intimidation.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"AI and Jobs", icon:"🤖", pos:"support", issueKey:"ai_jobs_automation", issueStance:"support", claim:'campaign',
+        text:"Warns AI will displace millions of workers and says these issues must be addressed \"in a bold way\"; earlier proposes using AI gains to shorten the workweek rather than lay workers off. On The Joe Rogan Experience #2341, June 24, 2025, he said, “I think artificial intelligence is going to displace millions and millions of workers. People are going to be thrown out on the streets. I think the corporate guys who are running these companies could care less about these workers. Uh I think robotics is going to be running a lot of the factories in America. And I think these are issues that we just have got to address in a bold way.”",
+        evidence:"The Joe Rogan Experience #2341, June 24, 2025, at 52:14.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 52:14)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 52:14)", url:"https://youtu.be/mYVzme2fybU?t=3134"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2341)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 52:14)", date:"2025-06-24", link:"https://youtu.be/mYVzme2fybU?t=3134", excerpt:"\"I think artificial intelligence is going to displace millions and millions of workers. People are going to be thrown out on the streets. I think the corporate guys who are running these companies could care less about these workers. Uh I think robotics is going to be running a lot of the factories in America. And I think these are issues that we just have got to address in a bold way.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"AI Safety Rules", icon:"🤖", pos:"support", issueKey:"ai_regulation", issueStance:"support", claim:'campaign',
+        text:"Says AI is \"incredibly risky and they don't have the safeguards to protect us,\" and earlier says \"I think we got to slow it down.\" On This Past Weekend w/ Theo Von #635, January 21, 2026, he said, “I think we got to slow it down”",
+        evidence:"This Past Weekend w/ Theo Von #635, January 21, 2026, at 48:51.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 48:51)",
+        source:{label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 48:51)", url:"https://youtu.be/ThstIT3d0HE?t=2931"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #635)", label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 48:51)", date:"2026-01-21", link:"https://youtu.be/ThstIT3d0HE?t=2931", excerpt:"\"I think we got to slow it down\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Union & Bargaining Rights", icon:"🤝", pos:"support", issueKey:"union_rights", issueStance:"support", claim:'campaign',
+        text:"Defends the right of workers, including federal employees, to form unions, condemns stripping federal workers of union representation, and pledges \"we're going to fight for federal employees.\" On Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, August 9, 2025, he said, “Workers in America, the last that I heard, have the constitutional right to form a union, including federal employees. But this president who tells people in West Virginia, always for working people, they just did a couple of things. Not only did they lay off tens of thousands of federal employees, they destroyed arbitrarily and illegally the right of federal employees to have union representation. And the other thing they did, again, I'm speaking to people who voted for Trump, workingass people, union members. They have now neutered the National Labor Relations Board. And you know what that means? It means that if workers today are forming a union and millions of workers want to do that, they really if the employer objects to the the vote, it'll be tied up forever because there's nobody at the NLRB who can make a decision. They did that on behalf of Jeff Bezos and Elon Musk. So, thank you for your point and yes, we're going to fight for federal employees and thank you for what you're doing.”",
+        evidence:"Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, August 9, 2025, at 40:17.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 40:17)",
+        source:{label:"YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 40:17)", url:"https://youtu.be/PFoGSwkra24?t=2417"},
+        sources:[
+          { type:"town hall (YouTube, Fighting Oligarchy: Town Hall Conversation with Bernie Sanders)", label:"YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 40:17)", date:"2025-08-09", link:"https://youtu.be/PFoGSwkra24?t=2417", excerpt:"\"Workers in America, the last that I heard, have the constitutional right to form a union, including federal employees. But this president who tells people in West Virginia, always for working people, they just did a couple of things. Not only did they lay off tens of thousands of federal employees, they destroyed arbitrarily and illegally the right of federal employees to have union representation. And the other thing they did, again, I'm speaking to people who voted for Trump, workingass people, union members. They have now neutered the National Labor Relations Board. And you know what that means? It means that if workers today are forming a union and millions of workers want to do that, they really if the employer objects to the the vote, it'll be tied up forever because there's nobody at the NLRB who can make a decision. They did that on behalf of Jeff Bezos and Elon Musk. So, thank you for your point and yes, we're going to fight for federal employees and thank you for what you're doing.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect Medicaid", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
+        text:"Opposes the \"big ugly bill\" because \"it makes massive cuts to Medicaid,\" warning it will worsen the health care crisis. On Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, August 9, 2025, he said, “What it does is it makes massive cuts to Medicaid. So if you think you got a health care crisis now, it will make it worse.”",
+        evidence:"Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, August 9, 2025, at 23:42.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 23:42)",
+        source:{label:"YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 23:42)", url:"https://youtu.be/PFoGSwkra24?t=1422"},
+        sources:[
+          { type:"town hall (YouTube, Fighting Oligarchy: Town Hall Conversation with Bernie Sanders)", label:"YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 23:42)", date:"2025-08-09", link:"https://youtu.be/PFoGSwkra24?t=1422", excerpt:"\"What it does is it makes massive cuts to Medicaid. So if you think you got a health care crisis now, it will make it worse.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect Rural Hospitals", icon:"🚑", pos:"support", issueKey:"health_rural", issueStance:"support", claim:'campaign',
+        text:"Warns the reconciliation bill threatens whether \"rural hospitals, community health centers will be able to stay open.\" On Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, August 9, 2025, he said, “We worry not only about people losing their health insurance. It's a question of whether rural hospitals, community health centers will be able to stay open.”",
+        evidence:"Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, August 9, 2025, at 25:27.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 25:27)",
+        source:{label:"YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 25:27)", url:"https://youtu.be/PFoGSwkra24?t=1527"},
+        sources:[
+          { type:"town hall (YouTube, Fighting Oligarchy: Town Hall Conversation with Bernie Sanders)", label:"YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 25:27)", date:"2025-08-09", link:"https://youtu.be/PFoGSwkra24?t=1527", excerpt:"\"We worry not only about people losing their health insurance. It's a question of whether rural hospitals, community health centers will be able to stay open.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Child Tax Credit", icon:"👶", pos:"support", issueKey:"child_tax_credit", issueStance:"support", claim:'campaign',
+        text:"Proudly cites cutting childhood poverty by 40% through the expanded child tax credit in the American Rescue Plan. On Lex Fridman Podcast #450, October 23, 2024, he said, “We cut childhood poverty by 40% by providing a child tax credit.”",
+        evidence:"Lex Fridman Podcast #450, October 23, 2024, at 55:16.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | Lex Fridman Podcast #450, Oct. 23, 2024 (at 55:16)",
+        source:{label:"YouTube — Bernie Sanders | Lex Fridman Podcast #450, Oct. 23, 2024 (at 55:16)", url:"https://youtu.be/MzkgWDCucNY?t=3316"},
+        sources:[
+          { type:"interview (YouTube, Lex Fridman Podcast #450)", label:"YouTube — Bernie Sanders | Lex Fridman Podcast #450, Oct. 23, 2024 (at 55:16)", date:"2024-10-23", link:"https://youtu.be/MzkgWDCucNY?t=3316", excerpt:"\"We cut childhood poverty by 40% by providing a child tax credit.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Lobbying Revolving Door", icon:"🚪", pos:"support", issueKey:"lobbying_revolving_door", issueStance:"support", claim:'campaign',
+        text:"Criticizes the revolving door between the military and defense contractors such as General Dynamics and Lockheed Martin. On Lex Fridman Podcast #450, October 23, 2024, he said, “You got a revolving door. People go from the military into the General Dynamics into Lockheed Martin and the other large companies.”",
+        evidence:"Lex Fridman Podcast #450, October 23, 2024, at 7:49.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | Lex Fridman Podcast #450, Oct. 23, 2024 (at 7:49)",
+        source:{label:"YouTube — Bernie Sanders | Lex Fridman Podcast #450, Oct. 23, 2024 (at 7:49)", url:"https://youtu.be/MzkgWDCucNY?t=469"},
+        sources:[
+          { type:"interview (YouTube, Lex Fridman Podcast #450)", label:"YouTube — Bernie Sanders | Lex Fridman Podcast #450, Oct. 23, 2024 (at 7:49)", date:"2024-10-23", link:"https://youtu.be/MzkgWDCucNY?t=469", excerpt:"\"You got a revolving door. People go from the military into the General Dynamics into Lockheed Martin and the other large companies.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Farmers & Rural Communities", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
+        text:"Calls family farmers being driven off the land \"a real tragedy\" and asks how to put the emphasis \"on family-based agriculture, not corporate agriculture.\" On The Joe Rogan Experience #2341, June 24, 2025, he said, “family farmers are you know, they're just being driven off of the land. And that to me is a real tragedy because and again, Vermont is one of the most rural states in America. Growing up, if you talk to people who grew up on farms, they say, you know, Bernie, that was a pretty good way of life. And we're losing that. So, how do you create an economy in which we once again put an emphasis on family-based agriculture, not corporate agriculture,”",
+        evidence:"The Joe Rogan Experience #2341, June 24, 2025, at 1:03:01.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:03:01)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:03:01)", url:"https://youtu.be/mYVzme2fybU?t=3781"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2341)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:03:01)", date:"2025-06-24", link:"https://youtu.be/mYVzme2fybU?t=3781", excerpt:"\"family farmers are you know, they're just being driven off of the land. And that to me is a real tragedy because and again, Vermont is one of the most rural states in America. Growing up, if you talk to people who grew up on farms, they say, you know, Bernie, that was a pretty good way of life. And we're losing that. So, how do you create an economy in which we once again put an emphasis on family-based agriculture, not corporate agriculture,\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Food Dyes & Additives", icon:"🍽", pos:"support", issueKey:"food_safety", issueStance:"support", claim:'campaign',
+        text:"Agrees ultra-processed foods are killing Americans and says \"that's got to change\"; held a hearing pressing the FDA commissioner on strong food warning labels. On The Joe Rogan Experience #2341, June 24, 2025, he said, “we worked very hard to get to serious labeling. You know, some kid drinks a Mom buys a bottle of Coca-Cola for the kid. There's like what? 10 teaspoons of sugar in that that product. Yeah. You know, I don't think people know that. And we tried to get labeling,”",
+        evidence:"The Joe Rogan Experience #2341, June 24, 2025, at 1:01:45.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:01:45)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:01:45)", url:"https://youtu.be/mYVzme2fybU?t=3705"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2341)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:01:45)", date:"2025-06-24", link:"https://youtu.be/mYVzme2fybU?t=3705", excerpt:"\"we worked very hard to get to serious labeling. You know, some kid drinks a Mom buys a bottle of Coca-Cola for the kid. There's like what? 10 teaspoons of sugar in that that product. Yeah. You know, I don't think people know that. And we tried to get labeling,\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"U.S. Postal Service", icon:"📮", pos:"support", issueKey:"postal_service", issueStance:"support", claim:'campaign',
+        text:"Opposes privatizing the Postal Service, saying privatization would lose its universal-service mission, and says he is fighting for an efficient post office that serves its customers. On The Weekly Show with Jon Stewart, December 5, 2024, he said, “you can privatize the post office tomorrow make it more efficient and yet you will lose the beauty of what the post office is supposed to be the challenge that we face is can you have a post office functioning in the year 2024 which is efficient which serves the needs of its customers I believe we can I believe we can and I'm fighting for that”",
+        evidence:"The Weekly Show with Jon Stewart, December 5, 2024, at 36:45.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Weekly Show with Jon Stewart, Dec. 5, 2024 (at 36:45)",
+        source:{label:"YouTube — Bernie Sanders | The Weekly Show with Jon Stewart, Dec. 5, 2024 (at 36:45)", url:"https://youtu.be/B4vtiiIo_Bc?t=2205"},
+        sources:[
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Bernie Sanders | The Weekly Show with Jon Stewart, Dec. 5, 2024 (at 36:45)", date:"2024-12-05", link:"https://youtu.be/B4vtiiIo_Bc?t=2205", excerpt:"\"you can privatize the post office tomorrow make it more efficient and yet you will lose the beauty of what the post office is supposed to be the challenge that we face is can you have a post office functioning in the year 2024 which is efficient which serves the needs of its customers I believe we can I believe we can and I'm fighting for that\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Free Speech Protections", icon:"🗣", pos:"support", issueKey:"free_speech", issueStance:"support", claim:'campaign',
+        text:"Opposes presidents suing media outlets, saying such lawsuits intimidate the media, and affirms First Amendment freedom of speech. On The Joe Rogan Experience #2341, June 24, 2025, he said, “But I don't like presidents suing media”",
+        evidence:"The Joe Rogan Experience #2341, June 24, 2025, at 1:44:12.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:44:12)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:44:12)", url:"https://youtu.be/mYVzme2fybU?t=6252"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2341)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:44:12)", date:"2025-06-24", link:"https://youtu.be/mYVzme2fybU?t=6252", excerpt:"\"But I don't like presidents suing media\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Congress as a Check on the Executive", icon:"⚖️", pos:"support", issueKey:"checks_balances", issueStance:"support", claim:'campaign',
+        text:"Warns about a \"movement toward authoritarianism\" that includes suing media and \"taking away the authority that Congress has.\" On The Joe Rogan Experience #2341, June 24, 2025, he said, “this movement toward authoritarianism. And going after media, suing media taking away the authority that Congress has.”",
+        evidence:"The Joe Rogan Experience #2341, June 24, 2025, at 1:37:41.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:37:41)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:37:41)", url:"https://youtu.be/mYVzme2fybU?t=5861"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2341)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:37:41)", date:"2025-06-24", link:"https://youtu.be/mYVzme2fybU?t=5861", excerpt:"\"this movement toward authoritarianism. And going after media, suing media taking away the authority that Congress has.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"Calls for releasing all of the Epstein files: \"Trump said release all the files. Release all the files.\" On This Past Weekend w/ Theo Von #635, January 21, 2026, he said, “my own view is Trump said release all the files.”",
+        evidence:"This Past Weekend w/ Theo Von #635, January 21, 2026, at 1:16:14.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:16:14)",
+        source:{label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:16:14)", url:"https://youtu.be/ThstIT3d0HE?t=4574"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #635)", label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #635, Jan. 21, 2026 (at 1:16:14)", date:"2026-01-21", link:"https://youtu.be/ThstIT3d0HE?t=4574", excerpt:"\"my own view is Trump said release all the files.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Iran", icon:"🇮🇷", pos:"oppose", issueKey:"iran_policy", issueStance:"oppose", claim:'campaign',
+        text:"Says he is opposed to the war in Iran, aligning himself with Rep. Thomas Massie's opposition. On The Joe Rogan Experience #2341, June 24, 2025, he said, “And this guy, as I am, is opposed to this war in in Iran.”",
+        evidence:"The Joe Rogan Experience #2341, June 24, 2025, at 16:15.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 16:15)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 16:15)", url:"https://youtu.be/mYVzme2fybU?t=975"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2341)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 16:15)", date:"2025-06-24", link:"https://youtu.be/mYVzme2fybU?t=975", excerpt:"\"And this guy, as I am, is opposed to this war in in Iran.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"No New Wars", icon:"🏳", pos:"support", issueKey:"no_new_wars", issueStance:"support", claim:'campaign',
+        text:"Says \"we should not be having wars right now\" and that countries should settle disagreements at the table rather than \"go around killing people.\" On The Joe Rogan Experience #2341, June 24, 2025, he said, “we should not be having wars right now. What countries have disagreements? There are bad news guys out there, no question about it. But bring them to the table, argue it out. Right. We don't have to go around killing people.”",
+        evidence:"The Joe Rogan Experience #2341, June 24, 2025, at 1:23:08.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:23:08)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:23:08)", url:"https://youtu.be/mYVzme2fybU?t=4988"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #2341)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #2341, June 24, 2025 (at 1:23:08)", date:"2025-06-24", link:"https://youtu.be/mYVzme2fybU?t=4988", excerpt:"\"we should not be having wars right now. What countries have disagreements? There are bad news guys out there, no question about it. But bring them to the table, argue it out. Right. We don't have to go around killing people.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Raise Corporate Taxes", icon:"🏢", pos:"support", issueKey:"corporate_tax_rate", issueStance:"support", claim:'campaign',
+        text:"Condemns Amazon and other corporations paying zero or little in federal income taxes and stashing profits in tax havens: \"That is insane and that has got to end.\" On The Joe Rogan Experience #1330, August 6, 2019, he said, “Amazon paid zero in federal income taxes. And it's not just them. Dozens of corporations paid nothing or very very little. And on top of all of that you got these guys able to stash all over the world trillions of dollars trillions of dollars in the Cayman Islands in Bermuda, in Luxembourg, and other tax havens. That is insane and that has got to end.”",
+        evidence:"The Joe Rogan Experience #1330, August 6, 2019, at 22:49.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 22:49)",
+        source:{label:"YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 22:49)", url:"https://youtu.be/2O-iLk1G_ng?t=1369"},
+        sources:[
+          { type:"interview (YouTube, The Joe Rogan Experience #1330)", label:"YouTube — Bernie Sanders | The Joe Rogan Experience #1330, Aug. 6, 2019 (at 22:49)", date:"2019-08-06", link:"https://youtu.be/2O-iLk1G_ng?t=1369", excerpt:"\"Amazon paid zero in federal income taxes. And it's not just them. Dozens of corporations paid nothing or very very little. And on top of all of that you got these guys able to stash all over the world trillions of dollars trillions of dollars in the Cayman Islands in Bermuda, in Luxembourg, and other tax havens. That is insane and that has got to end.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Medical Debt", icon:"🧾", pos:"support", issueKey:"medical_debt", issueStance:"support", claim:'campaign',
+        text:"Highlights that about half of people treated for cancer end up bankrupt or depleted financially, calling the prospect of bankruptcy to pay medical bills \"insane.\" On This Past Weekend w/ Theo Von #524, August 13, 2024, he said, “half the people who get cancer treatment either end up in bankruptcy or utilizing all of the financial natural resources of the family. They're depleted. They're broke. So imagine that you go into the hospital doc doctor. Sir, you got cancer. Terrible. You're worried to death, right? Your friends, your family are worried. And then on top of that, what are you worried about? Oh my god, what? I'm going to have to sell my house. I have to go bankrupt in order to pay medical bills.”",
+        evidence:"This Past Weekend w/ Theo Von #524, August 13, 2024, at 15:20.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #524, Aug. 13, 2024 (at 15:20)",
+        source:{label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #524, Aug. 13, 2024 (at 15:20)", url:"https://youtu.be/TwED_Znc9XQ?t=920"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #524)", label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #524, Aug. 13, 2024 (at 15:20)", date:"2024-08-13", link:"https://youtu.be/TwED_Znc9XQ?t=920", excerpt:"\"half the people who get cancer treatment either end up in bankruptcy or utilizing all of the financial natural resources of the family. They're depleted. They're broke. So imagine that you go into the hospital doc doctor. Sir, you got cancer. Terrible. You're worried to death, right? Your friends, your family are worried. And then on top of that, what are you worried about? Oh my god, what? I'm going to have to sell my house. I have to go bankrupt in order to pay medical bills.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Health Care Price Transparency", icon:"💲", pos:"support", issueKey:"health_price_transparency", issueStance:"support", claim:'campaign',
+        text:"Says he is working with Republican Sen. Braun on a health care price transparency bill that has not yet passed. On This Past Weekend w/ Theo Von #524, August 13, 2024, he said, “No, it has not. I'm working with it um with a guy named Senator Brawn from Indiana who's a Republican.”",
+        evidence:"This Past Weekend w/ Theo Von #524, August 13, 2024, at 34:05.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #524, Aug. 13, 2024 (at 34:05)",
+        source:{label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #524, Aug. 13, 2024 (at 34:05)", url:"https://youtu.be/TwED_Znc9XQ?t=2045"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #524)", label:"YouTube — Bernie Sanders | This Past Weekend w/ Theo Von #524, Aug. 13, 2024 (at 34:05)", date:"2024-08-13", link:"https://youtu.be/TwED_Znc9XQ?t=2045", excerpt:"\"No, it has not. I'm working with it um with a guy named Senator Brawn from Indiana who's a Republican.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"ACA Premium Tax Credits", icon:"🧾", pos:"support", issueKey:"aca_subsidies", issueStance:"support", claim:'campaign',
+        text:"Criticizes the reconciliation bill for doing away with Affordable Care Act premium credits as well as cutting Medicaid. On Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, August 9, 2025, he said, “And that's just not Medicaid that's doing away with the credits. the Affordable Care Act as well.”",
+        evidence:"Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, August 9, 2025, at 24:03.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 24:03)",
+        source:{label:"YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 24:03)", url:"https://youtu.be/PFoGSwkra24?t=1443"},
+        sources:[
+          { type:"town hall (YouTube, Fighting Oligarchy: Town Hall Conversation with Bernie Sanders)", label:"YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 24:03)", date:"2025-08-09", link:"https://youtu.be/PFoGSwkra24?t=1443", excerpt:"\"And that's just not Medicaid that's doing away with the credits. the Affordable Care Act as well.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"SNAP Food Assistance", icon:"🛒", pos:"support", issueKey:"snap_benefits", issueStance:"support", claim:'campaign',
+        text:"Opposes cutting nutrition programs for working-class and low-income families, calling it \"taking food out of the mouths of hungry kids.\" On Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, August 9, 2025, he said, “It's going to cut back on nutrition programs for workingclass and lowincome families. Literally taking food out of the mouths of hungry kids.”",
+        evidence:"Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, August 9, 2025, at 24:07.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 24:07)",
+        source:{label:"YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 24:07)", url:"https://youtu.be/PFoGSwkra24?t=1447"},
+        sources:[
+          { type:"town hall (YouTube, Fighting Oligarchy: Town Hall Conversation with Bernie Sanders)", label:"YouTube — Bernie Sanders | Fighting Oligarchy: Town Hall Conversation with Bernie Sanders, Aug. 9, 2025 (at 24:07)", date:"2025-08-09", link:"https://youtu.be/PFoGSwkra24?t=1447", excerpt:"\"It's going to cut back on nutrition programs for workingclass and lowincome families. Literally taking food out of the mouths of hungry kids.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Rebuild Roads & Bridges", icon:"🚧", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
+        text:"Highlights bringing billions of dollars to Vermont to rebuild crumbling infrastructure and says \"we did that all over America,\" while noting shortages of construction workers. On FLAGRANT, May 19, 2025, he said, “I brought in several billion dollars into the state of Vermont for infrastructure to rebuild our crumbling infrastructure. That's we did that all over America.”",
+        evidence:"FLAGRANT, May 19, 2025, at 51:16.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | FLAGRANT, May 19, 2025 (at 51:16)",
+        source:{label:"YouTube — Bernie Sanders | FLAGRANT, May 19, 2025 (at 51:16)", url:"https://youtu.be/PbWVbQQwWJo?t=3076"},
+        sources:[
+          { type:"interview (YouTube, FLAGRANT)", label:"YouTube — Bernie Sanders | FLAGRANT, May 19, 2025 (at 51:16)", date:"2025-05-19", link:"https://youtu.be/PbWVbQQwWJo?t=3076", excerpt:"\"I brought in several billion dollars into the state of Vermont for infrastructure to rebuild our crumbling infrastructure. That's we did that all over America.\"" },
+        ] },
+
+      // ── Sen. Bernie Sanders YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect Medicare", icon:"🩺", pos:"support", issueKey:"medicare", issueStance:"support", claim:'campaign',
+        text:"Supports expanding Medicare to cover hearing, vision and dental care and criticizes privatized Medicare Advantage for eating away at traditional Medicare. On The Weekly Show with Jon Stewart, December 5, 2024, he said, “if we expand in Medicare which the American people want to go be hearing vision and dental care if we got rid of Medicare Advantage”",
+        evidence:"The Weekly Show with Jon Stewart, December 5, 2024, at 38:24.",
+        detail:"Stated position, not a vote — YouTube — Bernie Sanders | The Weekly Show with Jon Stewart, Dec. 5, 2024 (at 38:24)",
+        source:{label:"YouTube — Bernie Sanders | The Weekly Show with Jon Stewart, Dec. 5, 2024 (at 38:24)", url:"https://youtu.be/B4vtiiIo_Bc?t=2304"},
+        sources:[
+          { type:"interview (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Bernie Sanders | The Weekly Show with Jon Stewart, Dec. 5, 2024 (at 38:24)", date:"2024-12-05", link:"https://youtu.be/B4vtiiIo_Bc?t=2304", excerpt:"\"if we expand in Medicare which the American people want to go be hearing vision and dental care if we got rid of Medicare Advantage\"" },
+        ] },
+
     ],
     nhaley: [
       { topic:'Foreign Policy', icon:'🦅', pos:'support', issueKey:'strong_defense', issueStance:'support',
