@@ -180,6 +180,24 @@
       border-radius: 0.55rem; padding: 0.3rem 0.65rem;
     }
     .wrm-contact:hover, .wrm-contact:focus-visible { background: #fad96a; }
+    /* Balanced seat actions: Contact and Compare share one full-width column. */
+    .wrm-contact {
+      align-self: stretch; display: flex; align-items: center; justify-content: center;
+      width: 100%; box-sizing: border-box; min-height: 44px; margin: 0.1rem 0 0.3rem;
+      text-align: center; white-space: normal; line-height: 1.2;
+    }
+    .wrm-seatcompare .rs-seat-strip, .wrm-seatcompare .rs-entry { width: 100%; box-sizing: border-box; }
+    /* Compact Word vs. Action mini-stats in the right-hand space of each seat row. */
+    .wrm-wva {
+      flex: none; display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 0.3rem;
+      padding: 0.2rem 0.45rem; border-radius: 0.5rem; border: 1px solid rgba(245, 200, 66, 0.35);
+      background: rgba(245, 200, 66, 0.08); font-family: 'Barlow Condensed', sans-serif; line-height: 1.05;
+      text-align: right; max-width: 7.2rem;
+    }
+    .wrm-wva-k { grid-column: 1 / -1; font-size: 0.56rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #f5c842; }
+    .wrm-wva-score { font-family: 'Bebas Neue', sans-serif; font-size: 1.15rem; color: #fff; }
+    .wrm-wva-sub { font-size: 0.6rem; font-weight: 700; color: #9fb4d4; white-space: nowrap; }
+    @media (max-width: 420px) { .wrm-row:has(.wrm-wva) .wrm-rowgo { display: none; } }
   </style>
 </head>
 <body class="bg-navy-900 text-white font-body">

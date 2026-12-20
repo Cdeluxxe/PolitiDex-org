@@ -503,8 +503,13 @@ html.pdx-co-reduced-motion .pdx-co-truth-bloom,
     border-radius: 16px;
   }
   #pdx-compass-overlay.pdx-co-vv .pdx-co-card[hidden] { display: none !important; }
+  #pdx-compass-overlay.pdx-co-vv .pdx-co-chat {
+    height: auto;
+    max-height: min(76dvh, var(--pdx-co-vv-max, 76dvh));
+  }
+  #pdx-compass-overlay.pdx-co-vv .pdx-co-chat .pdx-co-chat-body { flex: 0 1 auto; }
   #pdx-compass-overlay.pdx-co-vv .pdx-co-log {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-height: 0;
     max-height: none;
   }
@@ -1742,3 +1747,57 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
   border-color: rgba(245, 200, 66, 0.92);
   box-shadow: 0 0 14px rgba(245, 200, 66, 0.42);
 }
+
+/* ── Video-feedback polish ─────────────────────────────────────────────── */
+/* Jarvis waveform (mirrors #cp-wave on /compass) */
+.pdx-co-jarvis-wave { display: inline-flex; align-items: center; gap: 3px; height: 18px; margin-left: 0.5rem; opacity: 0.35; }
+.pdx-co-jarvis-wave i { display: block; width: 3px; height: 5px; border-radius: 2px; background: #7dd3fc; transform-origin: center; }
+#pdx-compass-overlay[data-state="listening"] .pdx-co-jarvis-wave,
+#pdx-compass-overlay[data-state="thinking"] .pdx-co-jarvis-wave,
+#pdx-compass-overlay[data-state="speaking"] .pdx-co-jarvis-wave { opacity: 1; }
+#pdx-compass-overlay[data-state="listening"] .pdx-co-jarvis-wave i,
+#pdx-compass-overlay[data-state="thinking"] .pdx-co-jarvis-wave i,
+#pdx-compass-overlay[data-state="speaking"] .pdx-co-jarvis-wave i { animation: pdx-co-jarvis 0.9s ease-in-out infinite; }
+#pdx-compass-overlay[data-state="thinking"] .pdx-co-jarvis-wave i { background: #f5c542; animation-duration: 1.3s; }
+#pdx-compass-overlay[data-state="speaking"] .pdx-co-jarvis-wave i { background: #34d399; animation-duration: 0.6s; }
+.pdx-co-jarvis-wave i:nth-child(1) { animation-delay: 0s; }
+.pdx-co-jarvis-wave i:nth-child(2) { animation-delay: 0.12s; }
+.pdx-co-jarvis-wave i:nth-child(3) { animation-delay: 0.24s; }
+.pdx-co-jarvis-wave i:nth-child(4) { animation-delay: 0.12s; }
+.pdx-co-jarvis-wave i:nth-child(5) { animation-delay: 0s; }
+@keyframes pdx-co-jarvis { 0%, 100% { height: 5px; } 50% { height: 17px; } }
+@media (prefers-reduced-motion: reduce) { .pdx-co-jarvis-wave i { animation: none !important; height: 10px; } }
+
+/* Compact rep mini-cards inside Compass replies */
+.pdx-co-repcard { display: flex; align-items: center; gap: 0.5rem; margin: 0.35rem 0; padding: 0.35rem 0.55rem 0.35rem 0.4rem; border-radius: 0.65rem; border: 1px solid rgba(245, 197, 66, 0.45); background: rgba(19, 35, 63, 0.92); color: #e7eefb !important; text-decoration: none !important; max-width: 100%; }
+.pdx-co-repcard:hover, .pdx-co-repcard:focus-visible { border-color: #f5c542; background: rgba(30, 53, 96, 0.95); }
+.pdx-co-repcard-photo { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; border: 1.5px solid #60a5fa; background: #0a0f1e; }
+.pdx-co-repcard-photo--empty { display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+.pdx-co-repcard-body { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; line-height: 1.15; }
+.pdx-co-repcard-name { font-weight: 700; font-size: 0.88rem; color: #fff; }
+.pdx-co-repcard-sub { font-size: 0.7rem; color: #9fb4d4; }
+.pdx-co-repcard-go { flex: none; color: #f5c542; font-size: 1.1rem; }
+
+/* Open-direction tour pills */
+.pdx-co-tourbar { flex-wrap: wrap; justify-content: center; border-radius: 1rem; white-space: normal; }
+.pdx-co-tourbar-pills { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; max-width: none; overflow: visible; }
+.pdx-co-tourpill { appearance: none; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.18); background: #13233F; color: #c9d8f2; border-radius: 999px; padding: 0.25rem 0.5rem; font: 700 0.66rem/1.1 "Barlow Condensed", "Barlow", system-ui, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; min-height: 28px; }
+.pdx-co-tourpill.is-seen { border-color: var(--pdx-co-pill-c, #f5c542); }
+.pdx-co-tourpill.is-on { background: var(--pdx-co-pill-c, #f5c542); color: #0a0f1e; border-color: var(--pdx-co-pill-c, #f5c542); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18); }
+.pdx-co-tourbar[data-complete="true"] .pdx-co-tourpill { border-color: #34d399; }
+
+/* Stop Compass */
+.pdx-co-stop-compass { border-color: rgba(248, 113, 113, 0.55) !important; color: #fecaca !important; }
+.pdx-co-stop-compass[hidden] { display: none !important; }
+
+/* Cross-page guidance prompt */
+.pdx-co-guide-prompt { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(max(0.75rem, env(safe-area-inset-bottom, 0px)) + 76px); z-index: 2147483004; display: flex; align-items: center; gap: 0.5rem; max-width: calc(100vw - 20px); padding: 0.45rem 0.55rem 0.45rem 0.7rem; border-radius: 0.9rem; border: 1px solid rgba(245, 197, 66, 0.7); background: rgba(11, 22, 40, 0.96); color: #e7eefb; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); font: 600 0.84rem/1.25 "Barlow", system-ui, sans-serif; }
+.pdx-co-guide-prompt[hidden] { display: none !important; }
+.pdx-co-guide-prompt-badge { flex: none; font: 700 0.66rem/1 "Barlow Condensed", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #0a0f1e; background: #f5c542; border-radius: 999px; padding: 0.25rem 0.45rem; }
+.pdx-co-guide-prompt-stop { flex: none; appearance: none; cursor: pointer; border: 1px solid rgba(248, 113, 113, 0.55); background: transparent; color: #fecaca; border-radius: 999px; padding: 0.25rem 0.5rem; font: 700 0.7rem/1 "Barlow", sans-serif; min-height: 30px; }
+
+/* Welcome back + first-visit tap-to-start (inside the Welcome card) */
+.pdx-co-welcome-back { margin: -0.35rem 0 0.7rem; font: 600 0.95rem/1.3 "Barlow", system-ui, sans-serif; color: #f5c542; }
+.pdx-co-tap-start { display: flex; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; min-height: 46px; margin: 0 0 0.65rem; padding: 0.55rem 0.8rem; cursor: pointer; border-radius: 0.8rem; border: 1px solid rgba(245, 197, 66, 0.85); background: linear-gradient(135deg, #fad96a, #e6b800); color: #0a0f1e; font: 700 0.9rem/1.2 "Barlow", system-ui, sans-serif; box-shadow: 0 6px 20px rgba(245, 197, 66, 0.25); }
+.pdx-co-tap-start[hidden] { display: none !important; }
+.pdx-co-tap-start--hero { width: auto; max-width: 100%; margin: 0.8rem auto 0; padding: 0.6rem 1rem; border-radius: 999px; position: relative; z-index: 2; }

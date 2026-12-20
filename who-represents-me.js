@@ -463,6 +463,7 @@
         '<span class="wrm-rowname">' + esc(name) + party + '</span>' +
         '<span class="wrm-rowsub">' + esc((person && person.office) || lv.tierLabel) + '</span>' +
       '</span>' +
+      seatWva(pid) +
       '<span class="wrm-rowgo" style="color:' + color + ';">See their record ›</span>' +
     (plAttrs ? '</a>' : '</div>') + seatRecord(pid, lv) + seatContact(pid, name) + seatCompare(lv) + districtRoom(lv, reps);
   }
@@ -530,6 +531,24 @@
       if (h) return h;
     }
     return '';
+  }
+
+  // ── Compact Word vs. Action mini-stats beside the portrait ───────────────
+  // Uses the lightweight roster fields already loaded in cmp-data.js (score,
+  // kept, broken, pending) — no extra bundle. '' when the rep has no score yet,
+  // so the row falls back to the plain "See their record ›" affordance.
+  function seatWva(pid) {
+    var d = pid && window.CMP_DATA && window.CMP_DATA[pid];
+    if (!d || d.score == null || d.score === '' || isNaN(Number(d.score))) return '';
+    var kept = Number(d.kept) || 0, broken = Number(d.broken) || 0, pending = Number(d.pending) || 0;
+    var sub = (kept || broken || pending)
+      ? kept + ' kept \u00b7 ' + broken + ' broken'
+      : 'Word vs. Action';
+    return '<span class="wrm-wva" title="Word vs. Action score ' + esc(String(d.score)) + '">' +
+      '<span class="wrm-wva-k">Word vs. Action</span>' +
+      '<span class="wrm-wva-score">' + esc(String(Math.round(Number(d.score)))) + '</span>' +
+      '<span class="wrm-wva-sub">' + esc(sub) + '</span>' +
+    '</span>';
   }
 
   // ── "Contact" — write to the person who holds this seat ──────────────────
