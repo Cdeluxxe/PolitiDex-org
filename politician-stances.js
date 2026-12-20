@@ -2504,6 +2504,137 @@
         sources:[
           { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"We are the defenders of the First Amendment Right to Religious Liberty.\"" },
         ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Parental Rights in Schools", icon:"👪", pos:"support", issueKey:"edu_parental", issueStance:"support", claim:'campaign',
+        text:"Ran on restoring parents' rights in their children's education. The platform he campaigned on says, “Republicans offer a plan to cultivate great K-12 schools, ensure safe learning environments free from political meddling, and restore Parental Rights,” and pledges, “Republicans will restore Parental Rights in Education… We trust Parents!”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Republicans offer a plan to cultivate great K-12 schools, ensure safe learning environments free from political meddling, and restore Parental Rights.\" … \"Republicans will restore Parental Rights in Education, and enforce our Civil Rights Laws to stop schools from discriminating on the basis of Race. We trust Parents!\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Back Law Enforcement", icon:"👮", pos:"support", issueKey:"back_police", issueStance:"support", claim:'campaign',
+        text:"Ran on rebuilding and backing police departments. The platform he campaigned on says, “Republicans will restore safety in our neighborhoods by replenishing Police Departments, restoring Common Sense Policing, and protecting Officers from frivolous lawsuits.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Republicans will restore safety in our neighborhoods by replenishing Police Departments, restoring Common Sense Policing, and protecting Officers from frivolous lawsuits.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Take Care of Veterans", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"Ran on taking care of veterans, including homeless veterans and more choice in veterans' health care. The platform he campaigned on pledges to “use those savings to shelter and treat homeless Veterans” and says, “We will restore Trump Administration reforms to expand Veterans' Healthcare Choices, protect Whistleblowers, and hold accountable poorly performing employees not giving our Veterans the care they deserve.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Republicans will end luxury housing and Taxpayer benefits for Illegal Immigrants and use those savings to shelter and treat homeless Veterans. We will restore Trump Administration reforms to expand Veterans' Healthcare Choices, protect Whistleblowers, and hold accountable poorly performing employees not giving our Veterans the care they deserve.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Cut Federal Red Tape", icon:"✂️", pos:"support", issueKey:"gov_regulation", issueStance:"support", claim:'campaign',
+        text:"Ran on cutting federal regulations. The platform he campaigned on lists “CANCEL THE ELECTRIC VEHICLE MANDATE AND CUT COSTLY AND BURDENSOME REGULATIONS” among its core promises and says, “Republicans will reinstate President Trump's Deregulation Policies, which saved Americans $11,000 per household,” and “Republicans will slash Regulations that stifle Jobs, Freedom, Innovation and make everything more expensive.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — core promise and deregulation planks.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"CUT COSTLY AND BURDENSOME REGULATIONS\" … \"Republicans will reinstate President Trump's Deregulation Policies, which saved Americans $11,000 per household, and end Democrats' regulatory onslaught that disproportionately harms low- and middle-income households.\" … \"Republicans will slash Regulations that stifle Jobs, Freedom, Innovation and make everything more expensive.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Faster Permits & Reviews", icon:"⏱", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
+        text:"Ran on streamlining permits for energy projects. The platform he campaigned on says, “Republicans will increase Energy Production across the board, streamline permitting, and end market-distorting restrictions on Oil, Natural Gas, and Coal.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Republicans will increase Energy Production across the board, streamline permitting, and end market-distorting restrictions on Oil, Natural Gas, and Coal.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Nuclear Power", icon:"⚛️", pos:"support", issueKey:"nuclear_power", issueStance:"support", claim:'campaign',
+        text:"Ran on expanding energy production from all sources, including nuclear. The platform he campaigned on says, “Republicans will unleash Energy Production from all sources, including nuclear, to immediately slash Inflation and power American homes, cars, and factories with reliable, abundant, and affordable Energy.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Republicans will unleash Energy Production from all sources, including nuclear, to immediately slash Inflation and power American homes, cars, and factories with reliable, abundant, and affordable Energy.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Child Tax Credit", icon:"👶", pos:"support", issueKey:"child_tax_credit", issueStance:"support", claim:'campaign',
+        text:"Ran on making permanent the 2017 tax law that expanded the Child Tax Credit. The platform he campaigned on says, “Republicans will make permanent the provisions of the Trump Tax Cuts and Jobs Act that doubled the standard deduction, expanded the Child Tax Credit, and spurred Economic Growth for all Americans.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Republicans will make permanent the provisions of the Trump Tax Cuts and Jobs Act that doubled the standard deduction, expanded the Child Tax Credit, and spurred Economic Growth for all Americans.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Help First-Time Buyers", icon:"🔑", pos:"support", issueKey:"housing_first_time", issueStance:"support", claim:'campaign',
+        text:"Ran on helping first-time home buyers. The platform he campaigned on says, “To help new home buyers, Republicans will reduce mortgage rates by slashing Inflation, open limited portions of Federal Lands to allow for new home construction, promote homeownership through Tax Incentives and support for first-time buyers, and cut unnecessary Regulations that raise housing costs.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"To help new home buyers, Republicans will reduce mortgage rates by slashing Inflation, open limited portions of Federal Lands to allow for new home construction, promote homeownership through Tax Incentives and support for first-time buyers, and cut unnecessary Regulations that raise housing costs.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"School Safety", icon:"🏫", pos:"support", issueKey:"school_safety", issueStance:"support", claim:'campaign',
+        text:"Ran on hardening schools against violence. The platform he campaigned on says, “Republicans will support overhauling standards on school discipline, advocate for immediate suspension of violent students, and support hardening schools to help keep violence away from our places of learning.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Republicans will support overhauling standards on school discipline, advocate for immediate suspension of violent students, and support hardening schools to help keep violence away from our places of learning.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Civics Education", icon:"🏛", pos:"support", issueKey:"civics_education", issueStance:"support", claim:'campaign',
+        text:"Ran on patriotic civics education. The platform he campaigned on says, “Republicans will reinstate the 1776 Commission, promote Fair and Patriotic Civics Education, and veto efforts to nationalize Civics Education. We will support schools that teach America's Founding Principles and Western Civilization.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Republicans will reinstate the 1776 Commission, promote Fair and Patriotic Civics Education, and veto efforts to nationalize Civics Education. We will support schools that teach America's Founding Principles and Western Civilization.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"AI Safety Rules", icon:"🤖", pos:"oppose", issueKey:"ai_regulation", issueStance:"oppose", claim:'campaign',
+        text:"Ran on repealing the Biden administration's AI rules as a hindrance to innovation. The platform he campaigned on says, “We will repeal Joe Biden's dangerous Executive Order that hinders AI Innovation, and imposes Radical Leftwing ideas on the development of this technology. In its place, Republicans support AI Development rooted in Free Speech and Human Flourishing.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"We will repeal Joe Biden's dangerous Executive Order that hinders AI Innovation, and imposes Radical Leftwing ideas on the development of this technology. In its place, Republicans support AI Development rooted in Free Speech and Human Flourishing.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Military Pay & Families", icon:"🎖️", pos:"support", issueKey:"military_pay_families", issueStance:"support", claim:'campaign',
+        text:"Ran on higher pay for troops. The platform he campaigned on says Republicans will modernize the military and “support our Troops with higher pay.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Republicans will ensure our Military is the most modern, lethal and powerful Force in the World. We will invest in cutting-edge research and advanced technologies, including an Iron Dome Missile Defense Shield, support our Troops with higher pay, and get woke Leftwing Democrats fired as soon as possible.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Long-Term Care", icon:"🏡", pos:"support", issueKey:"long_term_care", issueStance:"support", claim:'campaign',
+        text:"Ran on more focus on long-term care and care at home for seniors. The platform he campaigned on says, “Republicans will support increased focus on Chronic Disease prevention and management, Long-Term Care, and Benefit flexibility,” and “Republicans will shift resources back to at-home Senior Care, overturn disincentives that lead to Care Worker shortages, and support unpaid Family Caregivers through Tax Credits and reduced red tape.”",
+        evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
+        source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
+        sources:[
+          { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"\"Republicans will support increased focus on Chronic Disease prevention and management, Long-Term Care, and Benefit flexibility.\" … \"Republicans will shift resources back to at-home Senior Care, overturn disincentives that lead to Care Worker shortages, and support unpaid Family Caregivers through Tax Credits and reduced red tape.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Iran", icon:"🇮🇷", pos:"support", issueKey:"iran_policy", issueStance:"support", claim:'campaign',
+        text:"Took a hard line against Iran's government: withdrew from the Iran nuclear deal and warned of overwhelming retaliation for any attack. He posted, “I withdrew from the disastrous Iran Nuclear Deal—and instead of endless war, we are forging PEACE in the Middle East!” and, “Any attack by Iran, in any form, against the United States will be met with an attack on Iran that will be 1,000 times greater in magnitude!” In December 2020 he warned, “If one American is killed, I will hold Iran responsible.”",
+        evidence:"X posts, Oct. 31, 2020, Sep. 14, 2020, and Dec. 23, 2020.",
+        source:{label:"x.com — social media post, Oct. 31, 2020", url:"https://x.com/realDonaldTrump/status/1322651141134430208"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — social media post, 2020-10-31", date:'2020-10-31', link:"https://x.com/realDonaldTrump/status/1322651141134430208", excerpt:"\"Al-Baghdadi and Soleimani are DEAD. I withdrew from the disastrous Iran Nuclear Deal—and instead of endless war, we are forging PEACE in the Middle East!\"" },
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — social media post, 2020-09-14", date:'2020-09-14', link:"https://x.com/realDonaldTrump/status/1305704032988622848", excerpt:"\"Any attack by Iran, in any form, against the United States will be met with an attack on Iran that will be 1,000 times greater in magnitude!\"" },
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — social media post, 2020-12-23", date:'2020-12-23', link:"https://x.com/realDonaldTrump/status/1341862955604975617", excerpt:"\"Some friendly health advice to Iran: If one American is killed, I will hold Iran responsible. Think it over.\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Venezuela", icon:"🇻🇪", pos:"support", issueKey:"venezuela_policy", issueStance:"support", claim:'campaign',
+        text:"Stood against the Maduro government and with the Venezuelan opposition. He posted, “I will ALWAYS stand against socialism and with the people of Venezuela. My Admin has always stood on the side of FREEDOM and LIBERTY and against the oppressive Maduro regime! I would only meet with Maduro to discuss one thing: a peaceful exit from power!”",
+        evidence:"X posts, Jun. 22, 2020 and May 1, 2019.",
+        source:{label:"x.com — social media post, Jun. 22, 2020", url:"https://x.com/realDonaldTrump/status/1275072468709859328"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — social media post, 2020-06-22", date:'2020-06-22', link:"https://x.com/realDonaldTrump/status/1275072468709859328", excerpt:"\"Unlike the radical left, I will ALWAYS stand against socialism and with the people of Venezuela. My Admin has always stood on the side of FREEDOM and LIBERTY and against the oppressive Maduro regime! I would only meet with Maduro to discuss one thing: a peaceful exit from power!\"" },
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — social media post, 2019-05-01", date:'2019-05-01', link:"https://x.com/realDonaldTrump/status/1123782573442904064", excerpt:"\"I am continuing to monitor the situation in Venezuela very closely. The United States stands with the People of Venezuela and their Freedom!\"" },
+        ] },
+      // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Yemen", icon:"🇾🇪", pos:"support", issueKey:"yemen_policy", issueStance:"support", claim:'campaign',
+        text:"Ordered military action against the Houthis in Yemen to stop their attacks on shipping. In a March 2025 Truth Social post he wrote, “Today, I have ordered the United States Military to launch decisive and powerful Military action against the Houthi terrorists in Yemen,” and, “We will use overwhelming lethal force until we have achieved our objective.”",
+        evidence:"Truth Social post, Mar. 15, 2025, archived by Trump's Truth.",
+        source:{label:"Trump's Truth — Truth Social post, Mar. 15, 2025", url:"https://www.trumpstruth.org/statuses/30199"},
+        sources:[
+          { type:"social media post (own Truth Social account, @realDonaldTrump, archived by Trump's Truth)", label:"Trump's Truth — Truth Social post, 2025-03-15", date:'2025-03-15', link:"https://www.trumpstruth.org/statuses/30199", excerpt:"\"Today, I have ordered the United States Military to launch decisive and powerful Military action against the Houthi terrorists in Yemen.\" … \"We will use overwhelming lethal force until we have achieved our objective.\"" },
+        ] },
     ],
     cox: [
       { topic:'Water & Great Salt Lake', icon:'💧', pos:'support', issueKey:'water', issueStance:'support',
