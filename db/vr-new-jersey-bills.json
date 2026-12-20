@@ -1,0 +1,979 @@
+{
+  "state": "NJ",
+  "stateName": "New Jersey",
+  "legislature": "New Jersey Legislature",
+  "sessions": [
+    "2024-2025 (221st Legislature)",
+    "2026-2027 (222nd Legislature)"
+  ],
+  "source": "New Jersey Legislature official bill status & Senate/General Assembly floor roll-call archives (njleg.state.nj.us & pub.njleg.state.nj.us/votes)",
+  "bills": [
+    {
+      "bill": "A1715",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "John R. Lewis Voter Empowerment Act of New Jersey",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A1715",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts a state-level Voting Rights Act prohibiting voter suppression, vote dilution, and intimidation while expanding language access and judicial remedies."
+        }
+      ]
+    },
+    {
+      "bill": "A2757",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Require electric transmission owners to join regional transmission entities",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A2757",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires electric transmission owners to participate in coordinated regional transmission entities to strengthen power grid planning and reliability."
+        }
+      ]
+    },
+    {
+      "bill": "A3497",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Prohibit coordinated rent price-fixing agreements among residential landlords",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A3497",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects renters by prohibiting landlords and software vendors from facilitating coordinated or algorithmic rent price-fixing agreements."
+        },
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_supports",
+          "rationale": "Uses state antitrust enforcement to ban collusive pricing coordination across residential rental property owners."
+        }
+      ]
+    },
+    {
+      "bill": "A3877",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "State funding preference for municipalities expanding housing development",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A3877",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes state funding preferences for municipalities that proactively expand housing development opportunities and residential supply."
+        }
+      ]
+    },
+    {
+      "bill": "A4070",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Privacy Protection Act restricting collection and sharing of personal information",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A4070",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts the collection, retention, and sharing of sensitive personal information to strengthen consumer and resident data privacy."
+        }
+      ]
+    },
+    {
+      "bill": "A4071",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Strengthening Trust Between Law Enforcement and Immigrant Communities",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A4071",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Codifies limits on state and local law enforcement cooperation with federal civil immigration enforcement, opposing policies that end sanctuary-style restrictions."
+        }
+      ]
+    },
+    {
+      "bill": "A4085",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Prohibit using consumer personal data for individualized surveillance pricing",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A4085",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans businesses from exploiting consumers' personal data to set individualized algorithmic prices for goods and services."
+        },
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_supports",
+          "rationale": "Checks corporate pricing power by outlawing data-driven personalized price discrimination against consumers."
+        }
+      ]
+    },
+    {
+      "bill": "A5188",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Advanced Grid Technologies Act",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A5188",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires state oversight of supplemental transmission projects and promotes advanced grid-enhancing technologies to improve reliability."
+        }
+      ]
+    },
+    {
+      "bill": "A5276",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Clarify overtime compensation for law enforcement and fire protection employees",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A5276",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens and clarifies overtime compensation protections for police officers and fire protection personnel."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects public-safety workers' earned overtime pay under state wage-and-hour standards."
+        }
+      ]
+    },
+    {
+      "bill": "A5322",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Temporary $1M cap on corporate business tax net operating loss deductions",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A5322",
+      "issues": [
+        {
+          "issueKey": "corporate_tax_rate",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises effective state corporate business tax liability by capping net operating loss deductions at $1 million during the covered period."
+        }
+      ]
+    },
+    {
+      "bill": "A5324",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Employer fee for large companies whose workers rely on State Medicaid",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A5324",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes an employer assessment to help fund New Jersey's Medicaid program when large employers' workers enroll in state Medicaid coverage."
+        },
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_supports",
+          "rationale": "Holds large employers financially accountable when their workforce relies on taxpayer-funded Medicaid benefits."
+        }
+      ]
+    },
+    {
+      "bill": "A5328",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Regulate data brokers and personal information dissemination",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A5328",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes state regulatory safeguards governing data brokers and data collectors that compile and sell personal information."
+        }
+      ]
+    },
+    {
+      "bill": "A796",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Special electric utility rate and grid rules for large data centers",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/A796",
+      "issues": [
+        {
+          "issueKey": "datacenter_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires electric public utilities to adopt dedicated tariff and grid rules for large data centers so ratepayers do not subsidize data-center power loads."
+        }
+      ]
+    },
+    {
+      "bill": "S2260",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Shield protections for patients and providers of legally protected health care",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/S2260",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens legal shield protections for patients and providers involved in reproductive and other legally protected health care services in New Jersey."
+        }
+      ]
+    },
+    {
+      "bill": "S2996",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Eliminate practice restrictions for advanced practice nurses",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/S2996",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands primary and clinical care access by removing collaborative-agreement practice restrictions on advanced practice nurses."
+        },
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lowers barriers and overhead costs in outpatient care by allowing qualified advanced practice nurses to practice independently."
+        }
+      ]
+    },
+    {
+      "bill": "S3114",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Require law enforcement officers to reveal facial identity in public interactions",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/S3114",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases law enforcement transparency and accountability by requiring officers to keep their faces visible during covered public interactions."
+        }
+      ]
+    },
+    {
+      "bill": "S3183",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Modify New Jersey renewable energy incentive programs",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/S3183",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates and maintains state renewable energy incentive programs to support clean-energy deployment across New Jersey."
+        }
+      ]
+    },
+    {
+      "bill": "S3412",
+      "year": 2026,
+      "session": "2026-2027",
+      "title": "Require social media platforms to address user mental health risks",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2026/S3412",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires covered social media platforms to implement safeguards mitigating compulsive use and mental-health harms to users and minors."
+        },
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Targets online behavioral-health risks by imposing statutory mental-health protection duties on major social media platforms."
+        }
+      ]
+    },
+    {
+      "bill": "A4",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Overhaul municipal Mount Laurel affordable housing obligations ($16M)",
+      "outcome": "Enacted (2024)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes binding regional housing-need calculations and streamlined compliance rules to require municipalities to zone for new housing construction."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Codifies and funds New Jersey's fourth-round municipal affordable housing obligations to expand below-market homes for lower-income households."
+        }
+      ]
+    },
+    {
+      "bill": "A1495",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Exempt affordable housing construction materials from sales and use tax",
+      "outcome": "Enacted (2024)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A1495",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lowers construction costs for qualifying affordable housing developments by exempting building materials from state sales tax."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Cuts state sales and use taxes on construction materials used in covered affordable housing projects."
+        }
+      ]
+    },
+    {
+      "bill": "A1657",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Permit public school referral of students to private mental health counselors",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A1657",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands youth mental-health access by authorizing public school personnel to refer students to licensed private professional counselors."
+        }
+      ]
+    },
+    {
+      "bill": "A1677",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Authorize competitive contracting and extended terms for electric school buses",
+      "outcome": "Enacted (2024)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A1677",
+      "issues": [
+        {
+          "issueKey": "ev_mandates",
+          "supportMeaning": "yea_supports",
+          "rationale": "Facilitates school-district adoption of zero-emission electric school buses through competitive contracting and extended lease/purchase terms."
+        },
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Accelerates replacement of diesel school buses with electric fleets to cut transportation emissions."
+        }
+      ]
+    },
+    {
+      "bill": "A2390",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "State grants and assistance for municipalities meeting affordable housing obligations",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A2390",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides dedicated state grants and technical assistance to help municipalities finance and fulfill affordable housing obligations."
+        }
+      ]
+    },
+    {
+      "bill": "A3016",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Allow Suicide Hopeline operators to make follow-up calls to at-risk minors",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A3016",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens youth suicide prevention by authorizing trained Hopeline operators to conduct follow-up outreach to at-risk minors."
+        }
+      ]
+    },
+    {
+      "bill": "A3337",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Exempt projects supported by affordable housing fees from property tax",
+      "outcome": "Enacted (2024)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A3337",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Supports affordable housing financing by exempting qualifying fee-supported housing developments from local property taxation."
+        },
+        {
+          "issueKey": "prop_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides targeted property-tax relief for qualifying affordable housing developments."
+        }
+      ]
+    },
+    {
+      "bill": "A3361",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Cap annual rent increases for manufactured and modular home tenants",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A3361",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects residents of manufactured and modular home communities by establishing statutory limits on annual lot-rent increases."
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits housing-cost spikes for lower- and fixed-income manufactured-home residents."
+        }
+      ]
+    },
+    {
+      "bill": "A3446",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Freedom to Read Act protecting school and public library collections",
+      "outcome": "Enacted (2024)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A3446",
+      "issues": [
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Protects librarians and restricts arbitrary book removals in public and school libraries, opposing broad board book-removal authority."
+        }
+      ]
+    },
+    {
+      "bill": "A3451",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Expand employee job-reinstatement protections under Family Leave Act",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A3451",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens job-protection and reinstatement guarantees for workers taking family leave in New Jersey."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands workplace protections so employees do not lose their jobs when caring for family members."
+        }
+      ]
+    },
+    {
+      "bill": "A4011",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Transportation Trust Fund Authority Act renewal (gas tax & EV fee)",
+      "outcome": "Enacted (2024)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4011",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reauthorizes New Jersey's Transportation Trust Fund with updated gas-tax and electric-vehicle fee revenue to finance roads and bridges."
+        },
+        {
+          "issueKey": "transit",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides dedicated multi-year capital funding for state public transit and rail infrastructure."
+        }
+      ]
+    },
+    {
+      "bill": "A4161",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Stabilized School Budget Aid Grant Program ($44.7M)",
+      "outcome": "Enacted (2024)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4161",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates $44.7 million in supplemental state aid grants to stabilize public school district budgets facing funding cuts."
+        }
+      ]
+    },
+    {
+      "bill": "A4175",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Require Attorney General biennial review of statewide police use-of-force policy",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4175",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates that the Attorney General review and update New Jersey's statewide police use-of-force policy at least once every two years."
+        }
+      ]
+    },
+    {
+      "bill": "A4182",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Expand employment and labor protections for cannabis industry workers",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4182",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory workplace standards and employment protections for workers in New Jersey's regulated cannabis industry."
+        },
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens labor-peace and collective-bargaining conditions for cannabis sector employees."
+        }
+      ]
+    },
+    {
+      "bill": "A4374",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Establish criminal penalties for Prevailing Wage Act violations",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4374",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Cracks down on wage theft on public works projects by establishing criminal penalties for willful Prevailing Wage Act violations."
+        },
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enforces union-scale prevailing wage requirements on public construction contracts."
+        }
+      ]
+    },
+    {
+      "bill": "A4702",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Phase out sales and use tax exemption on zero-emission vehicles",
+      "outcome": "Enacted (2024)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4702",
+      "issues": [
+        {
+          "issueKey": "ev_mandates",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Phases out New Jersey's sales-tax exemption for zero-emission electric vehicles, reducing state EV purchase incentives."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Ends an existing state sales-tax exemption, raising taxes paid on zero-emission vehicle purchases."
+        }
+      ]
+    },
+    {
+      "bill": "A4704",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "2.5% Corporate Transit Fee on corporate net income over $10M",
+      "outcome": "Enacted (2024)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4704",
+      "issues": [
+        {
+          "issueKey": "corporate_tax_rate",
+          "supportMeaning": "yea_supports",
+          "rationale": "Imposes a 2.5% corporate transit surcharge on businesses with allocated taxable net income exceeding $10 million."
+        },
+        {
+          "issueKey": "transit",
+          "supportMeaning": "yea_supports",
+          "rationale": "Dedicates corporate transit-fee revenue to fund NJ Transit operations and public transportation."
+        }
+      ]
+    },
+    {
+      "bill": "A4899",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Cap residential landlord application fees at actual credit-check cost",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4899",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects prospective renters by prohibiting residential landlords from charging application fees above the actual cost of a credit check."
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Eliminates junk rental application markups that raise upfront moving costs for tenants."
+        }
+      ]
+    },
+    {
+      "bill": "A4974",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Criminal penalties for sale and possession of machine gun conversion devices",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4974",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens firearm laws by establishing strict criminal penalties for selling or possessing auto-sear machine gun conversion devices."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates tougher felony criminal penalties for illegal automatic-weapon conversion devices."
+        }
+      ]
+    },
+    {
+      "bill": "A4975",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Criminalize sharing digital instructions to illegally manufacture firearms",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4975",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Targets untraceable ghost guns by criminalizing distribution of 3D-printing and digital files to illegally manufacture firearms or components."
+        }
+      ]
+    },
+    {
+      "bill": "A4976",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Establish criminal offense for reckless discharge of a firearm",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4976",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens gun-safety enforcement by establishing a standalone criminal offense for recklessly discharging a firearm."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Imposes explicit criminal liability and penalties on reckless gunfire."
+        }
+      ]
+    },
+    {
+      "bill": "A4981",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Allow courts additional time to consider pretrial detention in firearm cases",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A4981",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives courts additional time to evaluate pretrial detention motions for defendants charged with firearm offenses."
+        },
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens pretrial review in gun-crime cases to reduce repeat firearm violence."
+        }
+      ]
+    },
+    {
+      "bill": "A5267",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Require BPU to procure and incentivize transmission-scale energy storage",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A5267",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Board of Public Utilities to procure and incentivize utility-scale battery storage supporting renewable power integration."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands transmission-scale energy storage capacity to stabilize the electric grid during peak demand."
+        }
+      ]
+    },
+    {
+      "bill": "A5358",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Adjust employer qualification threshold for Secure Choice retirement program",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A5358",
+      "issues": [
+        {
+          "issueKey": "retirement_savings",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates New Jersey's Secure Choice auto-IRA program thresholds to broaden worker access to payroll-deduction retirement savings."
+        }
+      ]
+    },
+    {
+      "bill": "A5804",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Increase realty transfer fee on property sales exceeding $2 million",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A5804",
+      "issues": [
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises graduated realty transfer taxes on high-value real estate transactions above $2 million to shift more tax burden onto wealthy sellers."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Increases state real estate transfer fees and taxes on property sales over $2 million."
+        }
+      ]
+    },
+    {
+      "bill": "A5805",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Increase tax rate on nicotine and tobacco products",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/A5805",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens state tobacco and vaping policy by raising excise tax rates on covered nicotine products."
+        }
+      ]
+    },
+    {
+      "bill": "S1446",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Expand down payment assistance for first-generation and first-time homebuyers",
+      "outcome": "Enacted (2024)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/S1446",
+      "issues": [
+        {
+          "issueKey": "housing_first_time",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modifies and strengthens New Jersey's down payment assistance program to help first-generation and first-time buyers purchase a home."
+        }
+      ]
+    },
+    {
+      "bill": "S2283",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Psilocybin Behavioral Health Access and Services Act",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/S2283",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes regulated therapeutic production and clinical administration of psilocybin for behavioral health treatment."
+        }
+      ]
+    },
+    {
+      "bill": "S2930",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Open Public Records Act (OPRA) overhaul restricting public records access",
+      "outcome": "Enacted (2024)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/S2930",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts public access to government records, removes mandatory attorney fee-shifting for requesters, and narrows OPRA disclosure rules."
+        }
+      ]
+    },
+    {
+      "bill": "S3910",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Expand preschool aid and facilities funding for early childhood education",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/S3910",
+      "issues": [
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state preschool aid and facilities support to broaden access to public pre-K and early childhood learning."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Invests state funding in public school district preschool classrooms and facilities."
+        }
+      ]
+    },
+    {
+      "bill": "S3990",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Extend early voting period for primary elections",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/S3990",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands in-person early voting days for New Jersey primary elections to broaden ballot access."
+        }
+      ]
+    },
+    {
+      "bill": "S4530",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Require BPU to revise and expand Community Solar program targets",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/S4530",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Board of Public Utilities to expand New Jersey's Community Solar capacity targets to accelerate clean energy."
+        }
+      ]
+    },
+    {
+      "bill": "S4835",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Allow voters to cure mail-in ballots with envelope or certificate deficiencies",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/S4835",
+      "issues": [
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects mail-in voters from disenfranchisement by establishing a cure process for envelope deficiencies and missing certificates."
+        },
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands ballot access by ensuring eligible voters can fix technical mail-ballot errors so their votes count."
+        }
+      ]
+    },
+    {
+      "bill": "S4864",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Authorize local project labor agreements on public works below $5M",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/S4864",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands union collective-bargaining participation by permitting local governments to use project labor agreements on projects under $5 million."
+        }
+      ]
+    },
+    {
+      "bill": "S4928",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Require prevailing wages on large data center construction projects",
+      "outcome": "Enacted (2026)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/S4928",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends union-scale prevailing wage standards to covered data center construction projects."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises and protects construction-worker wages on large-scale private data center builds."
+        }
+      ]
+    },
+    {
+      "bill": "SJR154",
+      "year": 2024,
+      "session": "2024-2025",
+      "title": "Direct BPU to investigate PJM Interconnection Reliability Pricing Model",
+      "outcome": "Enacted (2025)",
+      "sourceUrl": "https://www.njleg.state.nj.us/bill-search/2024/SJR154",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs state utility regulators to investigate PJM capacity-market rules affecting power supply reliability and wholesale pricing."
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Addresses electric utility bill spikes driven by PJM capacity auction pricing for New Jersey households."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "A4700 (2024-2025)",
+      "why": "Omnibus FY2025 state budget ($56.6B) bundling hundreds of unrelated policy and spending items; no single issue key."
+    },
+    {
+      "bill": "S2026 (2024-2025)",
+      "why": "Omnibus FY2026 state budget ($58.8B) bundling hundreds of unrelated appropriations; no single issue key."
+    },
+    {
+      "bill": "A5327 (2026-2027)",
+      "why": "Omnibus FY2027 state budget ($60.7B) bundling hundreds of unrelated appropriations; no single issue key."
+    },
+    {
+      "bill": "A4531 (2026-2027)",
+      "why": "Developer alternative-compliance EV charging rule has mixed regulatory/EV-incentive direction."
+    },
+    {
+      "bill": "A5051 (2026-2027)",
+      "why": "Combined intoxicating-hemp restrictions and medical-cannabis revisions cut in opposite directions on cannabis_reform."
+    }
+  ]
+}
