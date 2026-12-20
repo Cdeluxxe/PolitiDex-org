@@ -551,20 +551,113 @@
     '</span>';
   }
 
+  // ── "Known for" label → canonical core branch ───────────────────────────
+  // cmp-data.js stores roster branding as free-text labels ("Western Water
+  // Rights", "Fiscal Conservatism"), not issue keys, so PDXIssueColors cannot
+  // colour them directly. Resolve each label through the ISSUE_MAP vocabulary
+  // (issue-map.js) to the core branch whose colour the rest of the site uses:
+  //   1. a declared alias for common roster labels,
+  //   2. a key / rollup / exact ISSUE_MAP label,
+  //   3. whole-word keyword match, longest keyword first (plurals folded),
+  //      ignoring generic words; a cross-branch tie goes to a strict majority,
+  //      otherwise stays neutral,
+  //   4. place names and role titles stay neutral rather than borrowing a colour.
+  var KF_ALIAS = {
+    'taxes': 'spending_debt_waste', 'tax cuts': 'spending_debt_waste', 'tax policy': 'spending_debt_waste', 'income taxes': 'spending_debt_waste', 'income-tax cuts': 'spending_debt_waste', 'flat tax': 'spending_debt_waste', 'tax reform': 'spending_debt_waste',
+    'constitutional originalism': 'checks_and_balances', 'constitutional conservatism': 'checks_and_balances',
+    'ai & tech': 'economy_cost_of_living', 'tech & ai': 'economy_cost_of_living', 'technology': 'economy_cost_of_living', 'artificial intelligence policy': 'economy_cost_of_living',
+    'mental health': 'healthcare', 'social security': 'healthcare', 'parental rights': 'education_parental',
+    'tariffs & trade': 'economy_cost_of_living', 'trade & tariffs': 'economy_cost_of_living', 'tariffs': 'economy_cost_of_living', 'trade': 'economy_cost_of_living', 'china & trade': 'economy_cost_of_living',
+    'transparency': 'checks_and_balances', 'transparency & accountability': 'checks_and_balances', 'government accountability': 'checks_and_balances', 'campaign finance': 'checks_and_balances', 'term limits': 'checks_and_balances',
+    'national security': 'foreign_policy_defense', 'china': 'foreign_policy_defense', 'china & ccp': 'foreign_policy_defense', 'china & ai': 'foreign_policy_defense',
+    'state fiscal sovereignty': 'spending_debt_waste',
+    'minimum wage': 'economy_cost_of_living', 'roads & infrastructure': 'economy_cost_of_living', 'water & drought': 'climate_energy', 'water rights': 'climate_energy', 'western water rights': 'climate_energy',
+    'justice reform': 'crime_safety', 'criminal-justice reform': 'crime_safety', 'fentanyl': 'immigration_border', 'fentanyl & cartels': 'immigration_border',
+    'fiscal restraint': 'spending_debt_waste', 'economic development': 'economy_cost_of_living'
+  };
+  var KF_GENERIC = ['county', 'development', 'growth', 'reform', 'prices', 'price', 'jobs', 'investment', 'accountability', 'transfer', 'industry', 'business', 'affordable', 'children', 'families', 'seniors', 'competitiveness', 'tax revenue', 'tax base', 'restraint'];
+  var KF_PLACE = /(^|\b)(county|district)\b|\bcity$|\//i;
+  var KF_ROLE = /leader|president|whip|chair|leadership|pro tem|speaker|caucus|nominee|retiring|running for|ally|aligned/i;
+  var _kfSrc = null, _kfLabelIdx = null, _kfRows = null, _kfMemo = null;
+  function kfStrip(s) { return String(s == null ? '' : s).replace(/^[^A-Za-z0-9]+/, '').toLowerCase().trim(); }
+  function kfSing(w) { return w.length > 3 && /[^s]s$/.test(w) && !/(ss|justice|bus|gas|caucus|census)$/.test(w) ? w.slice(0, -1) : w; }
+  function kfNorm(s) { return kfStrip(s).split(/([^a-z0-9]+)/).map(kfSing).join(''); }
+  function kfIndex(im) {
+    if (_kfSrc === im && _kfRows) return;
+    var generic = {};
+    KF_GENERIC.forEach(function (g) { generic[kfNorm(g)] = 1; });
+    _kfLabelIdx = {};
+    _kfRows = [];
+    Object.keys(im).forEach(function (k) {
+      var e = im[k] || {};
+      if (e.label) { var ln = kfNorm(e.label); if (ln && !_kfLabelIdx[ln]) _kfLabelIdx[ln] = k; }
+      (e.keywords || []).forEach(function (kw) {
+        var w = kfNorm(kw);
+        if (w.length < 4 || generic[w]) return;
+        _kfRows.push({ k: k, w: w, re: new RegExp('(?:^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:[^a-z0-9]|$)') });
+      });
+    });
+    _kfRows.sort(function (a, b) { return b.w.length - a.w.length; });
+    _kfSrc = im;
+    _kfMemo = {};
+  }
+  function knownForCore(label) {
+    var IC = window.PDXIssueColors;
+    if (!IC || typeof IC.coreKeyFor !== 'function') return '';
+    var raw = String(label == null ? '' : label).toLowerCase().trim();
+    if (!raw) return '';
+    var n = kfNorm(label);
+    if (KF_ALIAS[raw]) return KF_ALIAS[raw];
+    if (KF_ALIAS[n]) return KF_ALIAS[n];
+    var direct = '';
+    try { direct = IC.coreKeyFor(raw) || ''; } catch (e) { direct = ''; }
+    if (direct) return direct;
+    var im = null;
+    try { im = window.ISSUE_MAP || null; } catch (e) { im = null; }
+    if (!im) return '';
+    kfIndex(im);
+    if (Object.prototype.hasOwnProperty.call(_kfMemo, raw)) return _kfMemo[raw];
+    var out = '';
+    var lk = _kfLabelIdx[n];
+    if (lk) { try { out = IC.coreKeyFor(lk) || ''; } catch (e) { out = ''; } }
+    if (!out && !KF_PLACE.test(raw) && !KF_ROLE.test(raw)) {
+      var best = 0, hits = {};
+      for (var i = 0; i < _kfRows.length; i++) {
+        var r = _kfRows[i];
+        if (best && r.w.length < best) break;
+        if (n === r.w || r.re.test(n)) { best = r.w.length; hits[r.k] = 1; }
+      }
+      var byCore = {};
+      Object.keys(hits).forEach(function (k) {
+        var c = '';
+        try { c = IC.coreKeyFor(k) || ''; } catch (e) { c = ''; }
+        if (c) byCore[c] = (byCore[c] || 0) + 1;
+      });
+      var ranked = Object.keys(byCore).sort(function (a, b) { return byCore[b] - byCore[a]; });
+      if (ranked.length === 1) out = ranked[0];
+      else if (ranked.length > 1 && byCore[ranked[0]] > byCore[ranked[1]]) out = ranked[0];
+    }
+    _kfMemo[raw] = out;
+    return out;
+  }
+
   // ── Introducing the rep: what they stand for ─────────────────────────────
   // 1–2 issue tags from the already-loaded cmp-data.js roster, in canonical topic
-  // order and canonical branch colour when PDXIssueColors is on the page.
+  // order and the canonical branch colour from PDXIssueColors (via knownForCore).
   function seatStances(pid) {
     var d = pid && window.CMP_DATA && window.CMP_DATA[pid];
     var list = d && Array.isArray(d.issues) ? d.issues.filter(Boolean) : [];
     if (!list.length) return '';
     var IC = window.PDXIssueColors;
-    try { if (IC && typeof IC.sortByTopic === 'function') list = IC.sortByTopic(list); } catch (e) {}
+    try { if (IC && typeof IC.sortByTopic === 'function') list = IC.sortByTopic(list, function (t) { return knownForCore(t) || t; }); } catch (e) {}
     return '<div class="wrm-stances" aria-label="Known for">' +
       '<span class="wrm-stances-k">Known for</span>' +
       list.slice(0, 2).map(function (t) {
         var st = '';
-        try { if (IC && typeof IC.styleFor === 'function') st = IC.styleFor(t) || ''; } catch (e) {}
+        try {
+          var core = knownForCore(t);
+          if (IC && typeof IC.styleFor === 'function') st = IC.styleFor(core || t) || '';
+        } catch (e) {}
         return '<span class="wrm-stance"' + (st ? ' style="' + esc(st) + '"' : '') + '>' + esc(String(t)) + '</span>';
       }).join('') +
     '</div>';
