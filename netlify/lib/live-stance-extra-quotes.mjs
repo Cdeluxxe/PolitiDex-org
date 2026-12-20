@@ -108,6 +108,32 @@ export const LIVE_STANCE_EXTRA_QUOTES = {
       speaker: "John Thune", pronoun: "he",
     }],
   },
+  schumer: {
+    child_care: [{
+      direction: "support",
+      quote: "Congress can't sit by as 90% of Americans tell us that our childcare system is in a state of crisis.",
+      video_id: "Wlxk8OREvj0", t: 707, date: "2026-12-07",
+      show: "C-SPAN", kind: "speech",
+      episode_title: "Sen. Schumer Outlined the Democratic Majorities Agenda for the 120th Congress",
+      speaker: "Chuck Schumer", pronoun: "he",
+    }],
+    tariffs_prices: [{
+      direction: "support",
+      quote: "We'll give them the chance to do the right thing and end these reckless tariffs and put money back in your pocket.",
+      video_id: "Wlxk8OREvj0", t: 279, date: "2026-12-07",
+      show: "C-SPAN", kind: "speech",
+      episode_title: "Sen. Schumer Outlined the Democratic Majorities Agenda for the 120th Congress",
+      speaker: "Chuck Schumer", pronoun: "he",
+    }],
+    voting_access: [{
+      direction: "support",
+      quote: "it's number one it's the most important to stand up to voter suppression to end the influence of big money and dark money in politics",
+      video_id: "Q3Ux24iNvAY", t: 1714, date: "2021-06-17",
+      show: "Working Families Party Virtual Town Hall", kind: "town hall",
+      episode_title: "Virtual town hall featuring Senator Schumer",
+      speaker: "Chuck Schumer", pronoun: "he",
+    }],
+  },
 };
 
 export function timestampLink(q) {
