@@ -315,8 +315,15 @@ export function parseModelTurnOutput(rawText, userWords, validIssueKeys) {
   if (typeof rawText !== "string" || !rawText.trim()) return null;
   const keySet = validIssueKeys instanceof Set ? validIssueKeys : new Set(validIssueKeys || []);
   let cleaned = rawText.trim();
-  const fence = cleaned.match(/^```(?:json)?\s*([\s\S]*?)```$/i);
+  // Tolerate a ```json fence anywhere, or prose around the object: take the
+  // outermost {...} span, the same way bill-provisions-core extracts JSON.
+  const fence = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (fence) cleaned = fence[1].trim();
+  if (!cleaned.startsWith("{")) {
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start !== -1 && end > start) cleaned = cleaned.slice(start, end + 1);
+  }
 
   let parsed;
   try {

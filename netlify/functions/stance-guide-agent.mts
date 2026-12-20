@@ -85,7 +85,13 @@ async function callThinkingModel(opts: {
 
   const res = await anthropic.messages.create({
     model: opts.model || DEFAULT_THINK_MODEL,
-    max_tokens: 1000,
+    // Claude 5.x thinks adaptively by default and thinking counts against
+    // max_tokens, so give the JSON reply room and keep effort low (same
+    // approach as district-letter-core modelParams).
+    max_tokens: 4000,
+    ...(/^claude-[a-z]+-[5-9](?:-|$)/.test(opts.model || DEFAULT_THINK_MODEL)
+      ? { output_config: { effort: "low" } }
+      : {}),
     system: [
       {
         type: "text",
@@ -99,8 +105,11 @@ async function callThinkingModel(opts: {
     ],
   });
 
-  const textBlock = res.content.find((b: any) => b.type === "text") as { type: "text"; text: string } | undefined;
-  return textBlock?.text || "";
+  return (res.content as any[])
+    .filter((b) => b && b.type === "text" && typeof b.text === "string")
+    .map((b) => b.text)
+    .join("")
+    .trim();
 }
 
 async function callVoiceModel(opts: { audioBase64: string; mimeType: string; model: string }) {
