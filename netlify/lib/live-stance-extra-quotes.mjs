@@ -194,6 +194,32 @@ export const LIVE_STANCE_EXTRA_QUOTES = {
       speaker: "Rand Paul", pronoun: "he",
     }],
   },
+  gavin_newsom: {
+    gun_safety: [{
+      direction: "support",
+      quote: "I'm not anti-gun at all. I'm for just some gun safety common sense",
+      video_id: "5BBq3Q_fHSU", t: 282, date: "2025-07-14",
+      show: "Shawn Ryan Show", kind: "interview",
+      episode_title: "Gavin Newsom - Governor of California | SRS #218",
+      speaker: "Gavin Newsom", pronoun: "he",
+    }],
+    tough_on_crime: [{
+      direction: "support",
+      quote: "They're right about organized retail theft. They're right about these punks coming in and smashing and grabbing. Every single one of those sons of [ __ ] should be arrested.",
+      video_id: "5BBq3Q_fHSU", t: 12870, date: "2025-07-14",
+      show: "Shawn Ryan Show", kind: "interview",
+      episode_title: "Gavin Newsom - Governor of California | SRS #218",
+      speaker: "Gavin Newsom", pronoun: "he",
+    }],
+    public_schools: [{
+      direction: "support",
+      quote: "we created a brand new grade prek for all we're doing after school and summer school for all",
+      video_id: "p-HRaKmK7Bk", t: 2371, date: "2023-11-30",
+      show: "DeSantis vs. Newsom debate on Fox News (Hannity)", kind: "debate",
+      episode_title: "DeSantis Newsom Full Debate Fox News 11/30/23",
+      speaker: "Gavin Newsom", pronoun: "he",
+    }],
+  },
 };
 
 export function timestampLink(q) {

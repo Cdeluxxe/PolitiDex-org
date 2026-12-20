@@ -120,6 +120,7 @@ import { meAttachStateRecord } from "../lib/me-legislature-votes.js";
 import { miAttachStateRecord } from "../lib/mi-legislature-votes.js";
 import { mnAttachStateRecord } from "../lib/mn-legislature-votes.js";
 import { msAttachStateRecord } from "../lib/ms-legislature-votes.js";
+import { moAttachStateRecord } from "../lib/mo-legislature-votes.js";
 import { caMergeItems, caIssueActs } from "../lib/ca-governor-actions.js";
 import { measureAxis } from "../lib/vr-axis.js";
 // Offline-pack build/cache lives in the shared lib (shared with the ingest path).
@@ -825,6 +826,9 @@ async function getMemberStateVotes(politicianId: string, url: URL): Promise<Resp
     // A Maine legislator with counting votes in db/me-legislature-votes.json also gets
     // the separate State record (netlify/lib/me-legislature-votes.ts); otherwise unchanged.
     meAttachStateRecord(
+    // A Missouri legislator with counting votes in db/mo-legislature-votes.json also gets
+    // the separate State record (netlify/lib/mo-legislature-votes.ts); otherwise unchanged.
+    moAttachStateRecord(
     // A Mississippi legislator with counting votes in db/ms-legislature-votes.json also gets
     // the separate State record (netlify/lib/ms-legislature-votes.ts); otherwise unchanged.
     msAttachStateRecord(
@@ -866,6 +870,7 @@ async function getMemberStateVotes(politicianId: string, url: URL): Promise<Resp
       politicianId, params),
       politicianId, params),
       politicianId, params),
+    politicianId, params),
     politicianId, params),
     politicianId, params),
     politicianId, params),
