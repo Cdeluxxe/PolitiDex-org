@@ -172,6 +172,9 @@ export function nameTokens(name) {
   return String(name || "")
     .normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/["“”][^"“”]*["“”]|\([^)]*\)/g, " ")
+    // Two or more dotted initials in a row ("J.B.", "J. D.", "T.J.") are one given name: join them ("jb")
+    // so the single-letter filter below does not drop them. A lone middle initial ("John Q. Public") is untouched.
+    .replace(/(?<![A-Za-z])(?:[A-Za-z]\.[ \t]*){2,}(?![A-Za-z])/g, (m) => " " + m.replace(/[^A-Za-z]/g, "") + " ")
     .toLowerCase().replace(/[^a-z\s-]/g, " ").replace(/-/g, " ")
     .split(/\s+/).filter((t) => t.length > 1 && !SUFFIX.has(t));
 }
