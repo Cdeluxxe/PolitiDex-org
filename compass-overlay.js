@@ -196,7 +196,7 @@
   }
 
   function compassWatermarkSvg() {
-    return '<svg class="pdx-tn pdx-tn-watermark" width="200" height="200" viewBox="0 0 120 120" aria-hidden="true" focusable="false" data-north-dominant="true" data-emblem="truth-north-eye"><defs><radialGradient id="pdx-wm-depth" cx="38%" cy="32%" r="75%"><stop offset="0%" stop-color="#1b3158"/><stop offset="60%" stop-color="#0d1a31"/><stop offset="100%" stop-color="#050a15"/></radialGradient><linearGradient id="pdx-wm-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4C4"/><stop offset="45%" stop-color="#F5C542"/><stop offset="100%" stop-color="#A87B1C"/></linearGradient><linearGradient id="pdx-wm-needle" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF1B8"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient><radialGradient id="pdx-wm-iris" cx="50%" cy="48%" r="55%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="22%" stop-color="#DDF4FF"/><stop offset="48%" stop-color="#7DD3FC"/><stop offset="78%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0B3A66"/></radialGradient><radialGradient id="pdx-wm-eye-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.55"/><stop offset="100%" stop-color="#7DD3FC" stop-opacity="0"/></radialGradient><radialGradient id="pdx-wm-eye-halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F0F9FF" stop-opacity="0.95"/><stop offset="28%" stop-color="#E0F2FE" stop-opacity="0.8"/><stop offset="55%" stop-color="#7DD3FC" stop-opacity="0.5"/><stop offset="80%" stop-color="#38BDF8" stop-opacity="0.2"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/></radialGradient><filter id="pdx-wm-eye-bloom" x="-60%" y="-120%" width="220%" height="340%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.5"/></filter></defs><g class="pdx-tn-fit" transform="translate(60 60) scale(0.8) translate(-60 -60)"><g class="pdx-tn-orbits" fill="none" stroke="#D4AF37" stroke-width="0.55" opacity="0.8"><ellipse class="pdx-tn-orbit pdx-tn-orbit-a" cx="60" cy="60" rx="58" ry="47" transform="rotate(-32 60 60)"/><ellipse class="pdx-tn-orbit pdx-tn-orbit-b" cx="60" cy="60" rx="58" ry="47" transform="rotate(32 60 60)"/></g><g class="pdx-tn-stars" fill="#FFF1B8"><path class="pdx-tn-star pdx-tn-star-1" d="M14 27.4 L14.73 29.27 L16.6 30 L14.73 30.73 L14 32.6 L13.27 30.73 L11.4 30 L13.27 29.27 Z"/><path class="pdx-tn-star pdx-tn-star-2" d="M104 24.8 L104.62 26.38 L106.2 27 L104.62 27.62 L104 29.2 L103.38 27.62 L101.8 27 L103.38 26.38 Z"/><path class="pdx-tn-star pdx-tn-star-3" d="M110 83.6 L110.67 85.33 L112.4 86 L110.67 86.67 L110 88.4 L109.33 86.67 L107.6 86 L109.33 85.33 Z"/><path class="pdx-tn-star pdx-tn-star-4" d="M20 94 L20.56 95.44 L22 96 L20.56 96.56 L20 98 L19.44 96.56 L18 96 L19.44 95.44 Z"/><path class="pdx-tn-star pdx-tn-star-5" d="M60 111.2 L60.5 112.5 L61.8 113 L60.5 113.5 L60 114.8 L59.5 113.5 L58.2 113 L59.5 112.5 Z"/><circle class="pdx-tn-dot" cx="30" cy="12" r="0.7"/><circle class="pdx-tn-dot" cx="93" cy="12" r="0.7"/><circle class="pdx-tn-dot" cx="8" cy="62" r="0.7"/><circle class="pdx-tn-dot" cx="113" cy="60" r="0.7"/><circle class="pdx-tn-dot" cx="44" cy="110" r="0.7"/><circle class="pdx-tn-dot" cx="80" cy="109" r="0.7"/></g><circle class="pdx-tn-dial" cx="60" cy="60" r="44" fill="url(#pdx-wm-depth)"/><g class="pdx-tn-bezel" fill="none"><circle cx="60" cy="60" r="44" stroke="#8a6a1e" stroke-width="0.8"/><circle cx="60" cy="60" r="42.6" stroke="url(#pdx-wm-sheen)" stroke-width="2.2"/><circle cx="60" cy="60" r="40.6" stroke="#FFF1B8" stroke-width="0.45" opacity="0.7"/></g><g class="pdx-tn-rays" fill="none" stroke="url(#pdx-wm-sheen)" stroke-linecap="round"><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:0ms" pathLength="100" d="M62.63 46.76 C66.34 39.42 63.57 30.79 67.32 23.22" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:140ms" pathLength="100" d="M67.5 48.78 C72.54 45.2 72.09 37.95 77.22 34.22" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:280ms" pathLength="100" d="M71.22 52.5 C79.03 49.93 83.17 41.87 91.18 39.17" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:420ms" pathLength="100" d="M73.24 57.37 C79.33 58.4 84.14 52.96 90.4 53.95" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:560ms" pathLength="100" d="M73.24 62.63 C80.58 66.34 89.21 63.57 96.78 67.32" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:700ms" pathLength="100" d="M71.22 67.5 C74.8 72.54 82.05 72.09 85.78 77.22" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:840ms" pathLength="100" d="M67.5 71.22 C70.07 79.03 78.13 83.17 80.83 91.18" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:980ms" pathLength="100" d="M62.63 73.24 C61.6 79.33 67.04 84.14 66.05 90.4" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:1120ms" pathLength="100" d="M57.37 73.24 C53.66 80.58 56.43 89.21 52.68 96.78" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:1260ms" pathLength="100" d="M52.5 71.22 C47.46 74.8 47.91 82.05 42.78 85.78" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:1400ms" pathLength="100" d="M48.78 67.5 C40.97 70.07 36.83 78.13 28.82 80.83" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:1540ms" pathLength="100" d="M46.76 62.63 C40.67 61.6 35.86 67.04 29.6 66.05" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:1680ms" pathLength="100" d="M46.76 57.37 C39.42 53.66 30.79 56.43 23.22 52.68" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:1820ms" pathLength="100" d="M48.78 52.5 C45.2 47.46 37.95 47.91 34.22 42.78" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:1960ms" pathLength="100" d="M52.5 48.78 C49.93 40.97 41.87 36.83 39.17 28.82" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:2100ms" pathLength="100" d="M57.37 46.76 C58.4 40.67 52.96 35.86 53.95 29.6" stroke-width="0.9" opacity="0.7"/><line x1="65.36" y1="47.07" x2="75.12" y2="23.51" stroke-width="0.45" opacity="0.55"/><line x1="72.93" y1="54.64" x2="96.49" y2="44.88" stroke-width="0.45" opacity="0.55"/><line x1="72.93" y1="65.36" x2="96.49" y2="75.12" stroke-width="0.45" opacity="0.55"/><line x1="65.36" y1="72.93" x2="75.12" y2="96.49" stroke-width="0.45" opacity="0.55"/><line x1="54.64" y1="72.93" x2="44.88" y2="96.49" stroke-width="0.45" opacity="0.55"/><line x1="47.07" y1="65.36" x2="23.51" y2="75.12" stroke-width="0.45" opacity="0.55"/><line x1="47.07" y1="54.64" x2="23.51" y2="44.88" stroke-width="0.45" opacity="0.55"/><line x1="54.64" y1="47.07" x2="44.88" y2="23.51" stroke-width="0.45" opacity="0.55"/></g><g class="pdx-tn-minor" opacity="0.85"><g transform="rotate(45 60 60)"><polygon points="60,60 62.2,55 60,27 57.8,55" fill="#F5C542"/><polygon points="60,60 62.2,55 60,27" fill="#FFF1B8" opacity="0.6"/></g><g transform="rotate(135 60 60)"><polygon points="60,60 62.2,55 60,27 57.8,55" fill="#F5C542"/><polygon points="60,60 62.2,55 60,27" fill="#FFF1B8" opacity="0.6"/></g><g transform="rotate(225 60 60)"><polygon points="60,60 62.2,55 60,27 57.8,55" fill="#F5C542"/><polygon points="60,60 62.2,55 60,27" fill="#FFF1B8" opacity="0.6"/></g><g transform="rotate(315 60 60)"><polygon points="60,60 62.2,55 60,27 57.8,55" fill="#F5C542"/><polygon points="60,60 62.2,55 60,27" fill="#FFF1B8" opacity="0.6"/></g></g><g class="pdx-tn-cardinal"><g transform="translate(60 60) scale(0.86) translate(-60 -60)"><g data-point-group="east"><polygon points="60,60 66,56.6 98,58.4 98,61.6 66,63.4" fill="url(#pdx-wm-needle)"/><polygon points="60,60 66,63.4 98,61.6" fill="#9C7C22"/><path d="M97 55.6 L107 60 L97 64.4 L99.4 60 Z" fill="#F5C542" stroke="#8a6a1e" stroke-width="0.3"/><path class="pdx-tn-fleury" d="M95.2 56.4 C97.6 55.2 97.8 53.2 96.4 52.2 C98.8 52.4 99.4 54.8 97.6 56.6 Z M95.2 63.6 C97.6 64.8 97.8 66.8 96.4 67.8 C98.8 67.6 99.4 65.2 97.6 63.4 Z" fill="#D4AF37"/></g></g><polygon data-point="east" data-tip-x="100.4" data-tip-y="60" points="60,60 107,60 66,57" fill="none"/><g transform="translate(60 60) scale(0.86) translate(-60 -60)"><g transform="rotate(180 60 60)"><polygon points="60,60 66,56.6 98,58.4 98,61.6 66,63.4" fill="url(#pdx-wm-needle)"/><polygon points="60,60 66,63.4 98,61.6" fill="#9C7C22"/><path d="M97 55.6 L107 60 L97 64.4 L99.4 60 Z" fill="#F5C542" stroke="#8a6a1e" stroke-width="0.3"/><path d="M95.2 56.4 C97.6 55.2 97.8 53.2 96.4 52.2 C98.8 52.4 99.4 54.8 97.6 56.6 Z M95.2 63.6 C97.6 64.8 97.8 66.8 96.4 67.8 C98.8 67.6 99.4 65.2 97.6 63.4 Z" fill="#D4AF37"/></g></g><polygon data-point="west" data-tip-x="19.6" data-tip-y="60" points="60,60 13,60 54,57" fill="none"/><g transform="translate(60 60) scale(0.86) translate(-60 -60)"><g transform="rotate(90 60 60)"><polygon points="60,60 66,56.6 98,58.4 98,61.6 66,63.4" fill="url(#pdx-wm-needle)"/><polygon points="60,60 66,63.4 98,61.6" fill="#9C7C22"/><path d="M97 55.6 L107 60 L97 64.4 L99.4 60 Z" fill="#F5C542" stroke="#8a6a1e" stroke-width="0.3"/><path d="M95.2 56.4 C97.6 55.2 97.8 53.2 96.4 52.2 C98.8 52.4 99.4 54.8 97.6 56.6 Z M95.2 63.6 C97.6 64.8 97.8 66.8 96.4 67.8 C98.8 67.6 99.4 65.2 97.6 63.4 Z" fill="#D4AF37"/></g></g><polygon data-point="south" data-tip-x="60" data-tip-y="100.4" points="60,60 60,107 57,66" fill="none"/><g data-point-group="north" transform="rotate(-90 60 60)"><polygon points="60,60 67,56.2 104,58.2 104,61.8 67,63.8" fill="url(#pdx-wm-needle)"/><polygon points="60,60 67,63.8 104,61.8" fill="#B8891F"/></g><polygon data-point="north" data-tip-x="60" data-tip-y="1" points="60,60 60,1 56,52" fill="none"/><g transform="translate(60 16.2) scale(1.6) translate(-60 -15.6)"><g class="pdx-tn-fleur" fill="url(#pdx-wm-sheen)" stroke="#8a6a1e" stroke-width="0.35"><path d="M60 1 C62.2 4.2 63.4 7.2 62.4 10.4 C61.8 12.2 60.8 13.2 60 14.6 C59.2 13.2 58.2 12.2 57.6 10.4 C56.6 7.2 57.8 4.2 60 1 Z"/><path d="M57.4 9.2 C54.2 8.6 51.8 6.2 52.6 3.8 C53.2 2.2 55.4 2.4 55.6 4.2 C55.8 6 54.4 6.8 55.4 8.2 C56.2 9.2 57.4 9.4 58.4 10.2 Z"/><path d="M62.6 9.2 C65.8 8.6 68.2 6.2 67.4 3.8 C66.8 2.2 64.6 2.4 64.4 4.2 C64.2 6 65.6 6.8 64.6 8.2 C63.8 9.2 62.6 9.4 61.6 10.2 Z"/><rect x="56.2" y="11.2" width="7.6" height="1.8" rx="0.7"/><path d="M58 13 L62 13 L61.2 15.6 L58.8 15.6 Z"/></g></g></g><g class="pdx-tn-eye"><g class="pdx-tn-eye-fit" transform="translate(60 60) scale(1.18) translate(-60 -60)"><defs><clipPath id="pdx-wm-eye-clip"><path d="M45.5 60 C51 52.6 69 52.6 74.5 60 C69 67.4 51 67.4 45.5 60 Z"/></clipPath></defs><circle class="pdx-tn-eye-bloom" cx="60" cy="60" r="15.5" fill="url(#pdx-wm-eye-halo)" filter="url(#pdx-wm-eye-bloom)"/><ellipse class="pdx-tn-eye-halo" cx="60" cy="60" rx="19" ry="12.5" fill="url(#pdx-wm-eye-halo)" opacity="0.75"/><circle class="pdx-tn-eye-aura" cx="60" cy="60" r="19" fill="url(#pdx-wm-eye-glow)"/><path class="pdx-tn-eye-lid" d="M45.5 60 C51 52.6 69 52.6 74.5 60 C69 67.4 51 67.4 45.5 60 Z" fill="#0B1628" stroke="url(#pdx-wm-sheen)" stroke-width="1.6"/><g clip-path="url(#pdx-wm-eye-clip)"><g class="pdx-co-eye-iris pdx-tn-iris"><circle cx="60" cy="60" r="5.6" fill="url(#pdx-wm-iris)" stroke="#FFF1B8" stroke-width="0.5"/><g class="pdx-tn-iris-fibers" pointer-events="none"><line x1="62.46" y1="60.42" x2="65.22" y2="60.90" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="62.17" y1="61.24" x2="64.08" y2="62.33" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="61.62" y1="61.91" x2="63.43" y2="64.04" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="60.87" y1="62.35" x2="61.63" y2="64.41" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="60.01" y1="62.50" x2="60.02" y2="65.30" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="59.16" y1="62.35" x2="58.41" y2="64.42" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="58.40" y1="61.92" x2="56.61" y2="64.08" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="57.84" y1="61.26" x2="55.94" y2="62.37" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="57.54" y1="60.45" x2="54.78" y2="60.94" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="57.54" y1="59.58" x2="55.37" y2="59.20" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="57.83" y1="58.76" x2="55.40" y2="57.37" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="58.38" y1="58.09" x2="56.96" y2="56.41" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="59.13" y1="57.65" x2="58.16" y2="55.03" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="59.99" y1="57.50" x2="59.98" y2="55.30" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="60.84" y1="57.65" x2="61.79" y2="55.01" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="61.60" y1="58.08" x2="63.00" y2="56.39" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="62.16" y1="58.74" x2="64.58" y2="57.33" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="62.46" y1="59.55" x2="64.62" y2="59.16" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/></g><circle class="pdx-tn-pupil" cx="60" cy="60" r="2.3" fill="#0A2540"/><circle cx="60" cy="60" r="1.2" fill="#E0F2FE" opacity="0.9"/><circle class="pdx-tn-eye-glint" cx="58.5" cy="58.4" r="1.05" fill="#FFFFFF"/><circle cx="61.3" cy="61.4" r="0.45" fill="#E0F2FE" opacity="0.85"/></g><g class="pdx-tn-wisps" pointer-events="none"><path class="pdx-tn-wisp pdx-tn-wisp-1" d="M53.1 56.4 C53.6 54.6 55.4 53.2 57.4 52.9" fill="none" stroke="#BAE6FD" stroke-width="0.38" stroke-linecap="round"/><path class="pdx-tn-wisp pdx-tn-wisp-2" d="M66.9 63.8 C66.2 65.6 64.4 66.8 62.4 67.1" fill="none" stroke="#BAE6FD" stroke-width="0.38" stroke-linecap="round"/><path class="pdx-tn-wisp pdx-tn-wisp-3" d="M65.8 55.2 C67.1 56.2 67.7 57.8 67.6 59.4" fill="none" stroke="#BAE6FD" stroke-width="0.38" stroke-linecap="round"/></g><g class="pdx-tn-eyelids"><path class="pdx-tn-lid pdx-tn-lid-upper" d="M45.5 60 C51 52.6 69 52.6 74.5 60 L74.5 50 L45.5 50 Z"/><path class="pdx-tn-lid pdx-tn-lid-lower" d="M45.5 60 C51 67.4 69 67.4 74.5 60 L74.5 70 L45.5 70 Z"/></g></g><path class="pdx-tn-eye-rim" d="M45.5 60 C51 52.6 69 52.6 74.5 60 C69 67.4 51 67.4 45.5 60 Z" fill="none" stroke="url(#pdx-wm-sheen)" stroke-width="1.4"/></g></g></g></svg>';
+    return '<span class="pdx-tn-hybrid pdx-tn-watermark-wrap" aria-hidden="true"><picture class="pdx-tn-art"><source srcset="/assets/compass-truth-north.webp" type="image/webp"/><img src="/assets/compass-truth-north.png" alt="" aria-hidden="true" decoding="async" draggable="false"/></picture><svg class="pdx-tn pdx-tn-fx pdx-tn-watermark" width="200" height="200" viewBox="0 0 120 120" aria-hidden="true" focusable="false" data-north-dominant="true" data-emblem="truth-north-eye"><defs><radialGradient id="pdx-wm-iris" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="#F0F9FF"/><stop offset="22%" stop-color="#BAE6FD"/><stop offset="50%" stop-color="#7DD3FC"/><stop offset="80%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1D6FA8"/></radialGradient><radialGradient id="pdx-wm-eye-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.75"/><stop offset="45%" stop-color="#7DD3FC" stop-opacity="0.45"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/></radialGradient><clipPath id="pdx-wm-eye-clip"><circle cx="60" cy="60" r="6.3"/></clipPath><clipPath id="pdx-wm-ray-clip"><circle cx="60" cy="60" r="29.6"/></clipPath><linearGradient id="pdx-wm-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FBEBC0"/><stop offset="100%" stop-color="#D9B36A"/></linearGradient></defs><g class="pdx-tn-points" fill="none" stroke="none" aria-hidden="true"><polygon data-point="east" data-tip-x="100.4" data-tip-y="60" points="60,60 107,60 66,57"/><polygon data-point="west" data-tip-x="19.6" data-tip-y="60" points="60,60 13,60 54,57"/><polygon data-point="south" data-tip-x="60" data-tip-y="100.4" points="60,60 60,107 57,66"/><polygon data-point="north" data-tip-x="60" data-tip-y="1" points="60,60 60,1 56,52"/></g><g class="pdx-tn-rays" clip-path="url(#pdx-wm-ray-clip)"><g class="pdx-tn-ray-sweep"><foreignObject x="28" y="28" width="64" height="64"><div xmlns="http://www.w3.org/1999/xhtml" class="pdx-tn-sunwash"></div></foreignObject></g><circle class="pdx-tn-ray-pulse" cx="60" cy="60" r="29.6"/></g><g class="pdx-tn-orbits" fill="none" stroke="#D4AF37" stroke-width="0.01" opacity="0"><ellipse class="pdx-tn-orbit pdx-tn-orbit-a" cx="60" cy="60" rx="46" ry="40" transform="rotate(-32 60 60)"/><ellipse class="pdx-tn-orbit pdx-tn-orbit-b" cx="60" cy="60" rx="46" ry="40" transform="rotate(32 60 60)"/></g><g class="pdx-tn-stars" fill="#FFF4CC"><path class="pdx-tn-star pdx-tn-star-1" d="M18.5 31.3 L19.0 32.5 L20.2 33.0 L19.0 33.5 L18.5 34.7 L18.0 33.5 L16.8 33.0 L18.0 32.5 Z"/><path class="pdx-tn-star pdx-tn-star-2" d="M101.5 30.0 L101.9 31.1 L103.0 31.5 L101.9 31.9 L101.5 33.0 L101.1 31.9 L100.0 31.5 L101.1 31.1 Z"/><path class="pdx-tn-star pdx-tn-star-3" d="M108.0 78.4 L108.4 79.6 L109.6 80.0 L108.4 80.4 L108.0 81.6 L107.6 80.4 L106.4 80.0 L107.6 79.6 Z"/><path class="pdx-tn-star pdx-tn-star-4" d="M15.0 82.5 L15.4 83.6 L16.5 84.0 L15.4 84.4 L15.0 85.5 L14.6 84.4 L13.5 84.0 L14.6 83.6 Z"/><path class="pdx-tn-star pdx-tn-star-5" d="M60.0 104.9 L60.4 106.1 L61.6 106.5 L60.4 106.9 L60.0 108.1 L59.6 106.9 L58.4 106.5 L59.6 106.1 Z"/><path class="pdx-tn-star pdx-tn-star-6" d="M84.0 14.2 L84.4 15.1 L85.3 15.5 L84.4 15.9 L84.0 16.8 L83.6 15.9 L82.7 15.5 L83.6 15.1 Z"/></g><g class="pdx-tn-eye"><circle class="pdx-tn-eye-aura" cx="60" cy="60" r="7.2" fill="url(#pdx-wm-eye-glow)"/><g clip-path="url(#pdx-wm-eye-clip)"><g class="pdx-co-eye-iris pdx-tn-iris"><circle cx="60" cy="60" r="4.5" fill="url(#pdx-wm-iris)"/><g class="pdx-tn-iris-fibers"><line x1="61.67" y1="60.34" x2="63.63" y2="60.74" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="61.41" y1="60.95" x2="62.65" y2="61.79" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="60.94" y1="61.42" x2="62.04" y2="63.08" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="60.33" y1="61.67" x2="60.61" y2="63.14" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="59.66" y1="61.67" x2="59.26" y2="63.63" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="59.05" y1="61.41" x2="58.21" y2="62.65" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="58.58" y1="60.94" x2="56.92" y2="62.04" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="58.33" y1="60.33" x2="56.86" y2="60.61" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="58.33" y1="59.66" x2="56.37" y2="59.26" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="58.59" y1="59.05" x2="57.35" y2="58.21" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="59.06" y1="58.58" x2="57.96" y2="56.92" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="59.67" y1="58.33" x2="59.39" y2="56.86" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="60.34" y1="58.33" x2="60.74" y2="56.37" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="60.95" y1="58.59" x2="61.79" y2="57.35" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="61.42" y1="59.06" x2="63.08" y2="57.96" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="61.67" y1="59.67" x2="63.14" y2="59.39" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/></g><circle cx="60" cy="60" r="4.25" fill="none" stroke="#0B3A66" stroke-width="0.35" opacity="0.55"/><circle class="pdx-tn-pupil" cx="60" cy="60" r="1.55" fill="#0A2540"/><circle cx="60" cy="60" r="0.7" fill="#E0F2FE" opacity="0.8"/><circle class="pdx-tn-eye-glint" cx="58.7" cy="58.6" r="0.75" fill="#FFFFFF"/></g></g><g class="pdx-tn-eyelids" clip-path="url(#pdx-wm-eye-clip)"><path class="pdx-tn-lid pdx-tn-lid-upper" d="M55.2 60 A4.8 4.8 0 0 1 64.8 60 L64.8 54.6 L55.2 54.6 Z" fill="url(#pdx-wm-lid)"/><path class="pdx-tn-lid pdx-tn-lid-lower" d="M55.2 60 A4.8 4.8 0 0 0 64.8 60 L64.8 65.4 L55.2 65.4 Z" fill="url(#pdx-wm-lid)"/></g></g><circle class="pdx-tn-eye-rim" cx="60" cy="60" r="4.55" fill="none" stroke="#8a6a1e" stroke-width="0.25" opacity="0.6"/></g></svg></span>';
   }
 
   function escHtml(s) {
@@ -218,6 +218,7 @@
      tips reach x=86 / x=14 (36 units); South tip reaches y=90 (36 units).
      North is therefore ~1.44× longer than every other cardinal point. */
   var ROSE_SVG =
+    '<span class="pdx-co-rose pdx-tn-hybrid" aria-hidden="true"><picture class="pdx-tn-art"><source srcset="/assets/compass-truth-north.webp" type="image/webp"/><img src="/assets/compass-truth-north.png" alt="" aria-hidden="true" decoding="async" draggable="false"/></picture><svg class="pdx-tn pdx-tn-fx" viewBox="0 0 120 120" aria-hidden="true" focusable="false" data-north-dominant="true" data-emblem="truth-north-eye"><defs><radialGradient id="pdx-co-iris" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="#F0F9FF"/><stop offset="22%" stop-color="#BAE6FD"/><stop offset="50%" stop-color="#7DD3FC"/><stop offset="80%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1D6FA8"/></radialGradient><radialGradient id="pdx-co-eye-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.75"/><stop offset="45%" stop-color="#7DD3FC" stop-opacity="0.45"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/></radialGradient><clipPath id="pdx-co-eye-clip"><circle cx="60" cy="60" r="6.3"/></clipPath><clipPath id="pdx-co-ray-clip"><circle cx="60" cy="60" r="29.6"/></clipPath><linearGradient id="pdx-co-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FBEBC0"/><stop offset="100%" stop-color="#D9B36A"/></linearGradient></defs><g class="pdx-tn-points" fill="none" stroke="none" aria-hidden="true"><polygon data-point="east" data-tip-x="100.4" data-tip-y="60" points="60,60 107,60 66,57"/><polygon data-point="west" data-tip-x="19.6" data-tip-y="60" points="60,60 13,60 54,57"/><polygon data-point="south" data-tip-x="60" data-tip-y="100.4" points="60,60 60,107 57,66"/><polygon data-point="north" data-tip-x="60" data-tip-y="1" points="60,60 60,1 56,52"/></g><g class="pdx-tn-rays" clip-path="url(#pdx-co-ray-clip)"><g class="pdx-tn-ray-sweep"><foreignObject x="28" y="28" width="64" height="64"><div xmlns="http://www.w3.org/1999/xhtml" class="pdx-tn-sunwash"></div></foreignObject></g><circle class="pdx-tn-ray-pulse" cx="60" cy="60" r="29.6"/></g><g class="pdx-tn-orbits" fill="none" stroke="#D4AF37" stroke-width="0.01" opacity="0"><ellipse class="pdx-tn-orbit pdx-tn-orbit-a" cx="60" cy="60" rx="46" ry="40" transform="rotate(-32 60 60)"/><ellipse class="pdx-tn-orbit pdx-tn-orbit-b" cx="60" cy="60" rx="46" ry="40" transform="rotate(32 60 60)"/></g><g class="pdx-tn-stars" fill="#FFF4CC"><path class="pdx-tn-star pdx-tn-star-1" d="M18.5 31.3 L19.0 32.5 L20.2 33.0 L19.0 33.5 L18.5 34.7 L18.0 33.5 L16.8 33.0 L18.0 32.5 Z"/><path class="pdx-tn-star pdx-tn-star-2" d="M101.5 30.0 L101.9 31.1 L103.0 31.5 L101.9 31.9 L101.5 33.0 L101.1 31.9 L100.0 31.5 L101.1 31.1 Z"/><path class="pdx-tn-star pdx-tn-star-3" d="M108.0 78.4 L108.4 79.6 L109.6 80.0 L108.4 80.4 L108.0 81.6 L107.6 80.4 L106.4 80.0 L107.6 79.6 Z"/><path class="pdx-tn-star pdx-tn-star-4" d="M15.0 82.5 L15.4 83.6 L16.5 84.0 L15.4 84.4 L15.0 85.5 L14.6 84.4 L13.5 84.0 L14.6 83.6 Z"/><path class="pdx-tn-star pdx-tn-star-5" d="M60.0 104.9 L60.4 106.1 L61.6 106.5 L60.4 106.9 L60.0 108.1 L59.6 106.9 L58.4 106.5 L59.6 106.1 Z"/><path class="pdx-tn-star pdx-tn-star-6" d="M84.0 14.2 L84.4 15.1 L85.3 15.5 L84.4 15.9 L84.0 16.8 L83.6 15.9 L82.7 15.5 L83.6 15.1 Z"/></g><g class="pdx-tn-eye"><circle class="pdx-tn-eye-aura" cx="60" cy="60" r="7.2" fill="url(#pdx-co-eye-glow)"/><g clip-path="url(#pdx-co-eye-clip)"><g class="pdx-co-eye-iris pdx-tn-iris"><circle cx="60" cy="60" r="4.5" fill="url(#pdx-co-iris)"/><g class="pdx-tn-iris-fibers"><line x1="61.67" y1="60.34" x2="63.63" y2="60.74" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="61.41" y1="60.95" x2="62.65" y2="61.79" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="60.94" y1="61.42" x2="62.04" y2="63.08" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="60.33" y1="61.67" x2="60.61" y2="63.14" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="59.66" y1="61.67" x2="59.26" y2="63.63" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="59.05" y1="61.41" x2="58.21" y2="62.65" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="58.58" y1="60.94" x2="56.92" y2="62.04" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="58.33" y1="60.33" x2="56.86" y2="60.61" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="58.33" y1="59.66" x2="56.37" y2="59.26" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="58.59" y1="59.05" x2="57.35" y2="58.21" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="59.06" y1="58.58" x2="57.96" y2="56.92" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="59.67" y1="58.33" x2="59.39" y2="56.86" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="60.34" y1="58.33" x2="60.74" y2="56.37" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="60.95" y1="58.59" x2="61.79" y2="57.35" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="61.42" y1="59.06" x2="63.08" y2="57.96" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="61.67" y1="59.67" x2="63.14" y2="59.39" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/></g><circle cx="60" cy="60" r="4.25" fill="none" stroke="#0B3A66" stroke-width="0.35" opacity="0.55"/><circle class="pdx-tn-pupil" cx="60" cy="60" r="1.55" fill="#0A2540"/><circle cx="60" cy="60" r="0.7" fill="#E0F2FE" opacity="0.8"/><circle class="pdx-tn-eye-glint" cx="58.7" cy="58.6" r="0.75" fill="#FFFFFF"/></g></g><g class="pdx-tn-eyelids" clip-path="url(#pdx-co-eye-clip)"><path class="pdx-tn-lid pdx-tn-lid-upper" d="M55.2 60 A4.8 4.8 0 0 1 64.8 60 L64.8 54.6 L55.2 54.6 Z" fill="url(#pdx-co-lid)"/><path class="pdx-tn-lid pdx-tn-lid-lower" d="M55.2 60 A4.8 4.8 0 0 0 64.8 60 L64.8 65.4 L55.2 65.4 Z" fill="url(#pdx-co-lid)"/></g></g><circle class="pdx-tn-eye-rim" cx="60" cy="60" r="4.55" fill="none" stroke="#8a6a1e" stroke-width="0.25" opacity="0.6"/></g></svg></span>';
     '<svg class="pdx-co-rose pdx-tn" viewBox="0 0 120 120" aria-hidden="true" focusable="false" data-north-dominant="true" data-emblem="truth-north-eye"><defs><radialGradient id="pdx-co-depth" cx="38%" cy="32%" r="75%"><stop offset="0%" stop-color="#1b3158"/><stop offset="60%" stop-color="#0d1a31"/><stop offset="100%" stop-color="#050a15"/></radialGradient><linearGradient id="pdx-co-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4C4"/><stop offset="45%" stop-color="#F5C542"/><stop offset="100%" stop-color="#A87B1C"/></linearGradient><linearGradient id="pdx-co-needle" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF1B8"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient><radialGradient id="pdx-co-iris" cx="50%" cy="48%" r="55%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="22%" stop-color="#DDF4FF"/><stop offset="48%" stop-color="#7DD3FC"/><stop offset="78%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0B3A66"/></radialGradient><radialGradient id="pdx-co-eye-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.55"/><stop offset="100%" stop-color="#7DD3FC" stop-opacity="0"/></radialGradient><radialGradient id="pdx-co-eye-halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F0F9FF" stop-opacity="0.95"/><stop offset="28%" stop-color="#E0F2FE" stop-opacity="0.8"/><stop offset="55%" stop-color="#7DD3FC" stop-opacity="0.5"/><stop offset="80%" stop-color="#38BDF8" stop-opacity="0.2"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/></radialGradient><filter id="pdx-co-eye-bloom" x="-60%" y="-120%" width="220%" height="340%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.5"/></filter></defs><g class="pdx-tn-fit" transform="translate(60 60) scale(0.8) translate(-60 -60)"><g class="pdx-tn-orbits" fill="none" stroke="#D4AF37" stroke-width="0.55" opacity="0.8"><ellipse class="pdx-tn-orbit pdx-tn-orbit-a" cx="60" cy="60" rx="58" ry="47" transform="rotate(-32 60 60)"/><ellipse class="pdx-tn-orbit pdx-tn-orbit-b" cx="60" cy="60" rx="58" ry="47" transform="rotate(32 60 60)"/></g><g class="pdx-tn-stars" fill="#FFF1B8"><path class="pdx-tn-star pdx-tn-star-1" d="M14 27.4 L14.73 29.27 L16.6 30 L14.73 30.73 L14 32.6 L13.27 30.73 L11.4 30 L13.27 29.27 Z"/><path class="pdx-tn-star pdx-tn-star-2" d="M104 24.8 L104.62 26.38 L106.2 27 L104.62 27.62 L104 29.2 L103.38 27.62 L101.8 27 L103.38 26.38 Z"/><path class="pdx-tn-star pdx-tn-star-3" d="M110 83.6 L110.67 85.33 L112.4 86 L110.67 86.67 L110 88.4 L109.33 86.67 L107.6 86 L109.33 85.33 Z"/><path class="pdx-tn-star pdx-tn-star-4" d="M20 94 L20.56 95.44 L22 96 L20.56 96.56 L20 98 L19.44 96.56 L18 96 L19.44 95.44 Z"/><path class="pdx-tn-star pdx-tn-star-5" d="M60 111.2 L60.5 112.5 L61.8 113 L60.5 113.5 L60 114.8 L59.5 113.5 L58.2 113 L59.5 112.5 Z"/><circle class="pdx-tn-dot" cx="30" cy="12" r="0.7"/><circle class="pdx-tn-dot" cx="93" cy="12" r="0.7"/><circle class="pdx-tn-dot" cx="8" cy="62" r="0.7"/><circle class="pdx-tn-dot" cx="113" cy="60" r="0.7"/><circle class="pdx-tn-dot" cx="44" cy="110" r="0.7"/><circle class="pdx-tn-dot" cx="80" cy="109" r="0.7"/></g><circle class="pdx-tn-dial" cx="60" cy="60" r="44" fill="url(#pdx-co-depth)"/><g class="pdx-tn-bezel" fill="none"><circle cx="60" cy="60" r="44" stroke="#8a6a1e" stroke-width="0.8"/><circle cx="60" cy="60" r="42.6" stroke="url(#pdx-co-sheen)" stroke-width="2.2"/><circle cx="60" cy="60" r="40.6" stroke="#FFF1B8" stroke-width="0.45" opacity="0.7"/></g><g class="pdx-tn-rays" fill="none" stroke="url(#pdx-co-sheen)" stroke-linecap="round"><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:0ms" pathLength="100" d="M62.63 46.76 C66.34 39.42 63.57 30.79 67.32 23.22" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:140ms" pathLength="100" d="M67.5 48.78 C72.54 45.2 72.09 37.95 77.22 34.22" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:280ms" pathLength="100" d="M71.22 52.5 C79.03 49.93 83.17 41.87 91.18 39.17" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:420ms" pathLength="100" d="M73.24 57.37 C79.33 58.4 84.14 52.96 90.4 53.95" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:560ms" pathLength="100" d="M73.24 62.63 C80.58 66.34 89.21 63.57 96.78 67.32" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:700ms" pathLength="100" d="M71.22 67.5 C74.8 72.54 82.05 72.09 85.78 77.22" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:840ms" pathLength="100" d="M67.5 71.22 C70.07 79.03 78.13 83.17 80.83 91.18" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:980ms" pathLength="100" d="M62.63 73.24 C61.6 79.33 67.04 84.14 66.05 90.4" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:1120ms" pathLength="100" d="M57.37 73.24 C53.66 80.58 56.43 89.21 52.68 96.78" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:1260ms" pathLength="100" d="M52.5 71.22 C47.46 74.8 47.91 82.05 42.78 85.78" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:1400ms" pathLength="100" d="M48.78 67.5 C40.97 70.07 36.83 78.13 28.82 80.83" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:1540ms" pathLength="100" d="M46.76 62.63 C40.67 61.6 35.86 67.04 29.6 66.05" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:1680ms" pathLength="100" d="M46.76 57.37 C39.42 53.66 30.79 56.43 23.22 52.68" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:1820ms" pathLength="100" d="M48.78 52.5 C45.2 47.46 37.95 47.91 34.22 42.78" stroke-width="0.9" opacity="0.7"/><path class="pdx-tn-ray pdx-tn-ray-long" style="animation-delay:1960ms" pathLength="100" d="M52.5 48.78 C49.93 40.97 41.87 36.83 39.17 28.82" stroke-width="1.3" opacity="0.95"/><path class="pdx-tn-ray" style="animation-delay:2100ms" pathLength="100" d="M57.37 46.76 C58.4 40.67 52.96 35.86 53.95 29.6" stroke-width="0.9" opacity="0.7"/><line x1="65.36" y1="47.07" x2="75.12" y2="23.51" stroke-width="0.45" opacity="0.55"/><line x1="72.93" y1="54.64" x2="96.49" y2="44.88" stroke-width="0.45" opacity="0.55"/><line x1="72.93" y1="65.36" x2="96.49" y2="75.12" stroke-width="0.45" opacity="0.55"/><line x1="65.36" y1="72.93" x2="75.12" y2="96.49" stroke-width="0.45" opacity="0.55"/><line x1="54.64" y1="72.93" x2="44.88" y2="96.49" stroke-width="0.45" opacity="0.55"/><line x1="47.07" y1="65.36" x2="23.51" y2="75.12" stroke-width="0.45" opacity="0.55"/><line x1="47.07" y1="54.64" x2="23.51" y2="44.88" stroke-width="0.45" opacity="0.55"/><line x1="54.64" y1="47.07" x2="44.88" y2="23.51" stroke-width="0.45" opacity="0.55"/></g><g class="pdx-tn-minor" opacity="0.85"><g transform="rotate(45 60 60)"><polygon points="60,60 62.2,55 60,27 57.8,55" fill="#F5C542"/><polygon points="60,60 62.2,55 60,27" fill="#FFF1B8" opacity="0.6"/></g><g transform="rotate(135 60 60)"><polygon points="60,60 62.2,55 60,27 57.8,55" fill="#F5C542"/><polygon points="60,60 62.2,55 60,27" fill="#FFF1B8" opacity="0.6"/></g><g transform="rotate(225 60 60)"><polygon points="60,60 62.2,55 60,27 57.8,55" fill="#F5C542"/><polygon points="60,60 62.2,55 60,27" fill="#FFF1B8" opacity="0.6"/></g><g transform="rotate(315 60 60)"><polygon points="60,60 62.2,55 60,27 57.8,55" fill="#F5C542"/><polygon points="60,60 62.2,55 60,27" fill="#FFF1B8" opacity="0.6"/></g></g><g class="pdx-tn-cardinal"><g transform="translate(60 60) scale(0.86) translate(-60 -60)"><g data-point-group="east"><polygon points="60,60 66,56.6 98,58.4 98,61.6 66,63.4" fill="url(#pdx-co-needle)"/><polygon points="60,60 66,63.4 98,61.6" fill="#9C7C22"/><path d="M97 55.6 L107 60 L97 64.4 L99.4 60 Z" fill="#F5C542" stroke="#8a6a1e" stroke-width="0.3"/><path class="pdx-tn-fleury" d="M95.2 56.4 C97.6 55.2 97.8 53.2 96.4 52.2 C98.8 52.4 99.4 54.8 97.6 56.6 Z M95.2 63.6 C97.6 64.8 97.8 66.8 96.4 67.8 C98.8 67.6 99.4 65.2 97.6 63.4 Z" fill="#D4AF37"/></g></g><polygon data-point="east" data-tip-x="100.4" data-tip-y="60" points="60,60 107,60 66,57" fill="none"/><g transform="translate(60 60) scale(0.86) translate(-60 -60)"><g transform="rotate(180 60 60)"><polygon points="60,60 66,56.6 98,58.4 98,61.6 66,63.4" fill="url(#pdx-co-needle)"/><polygon points="60,60 66,63.4 98,61.6" fill="#9C7C22"/><path d="M97 55.6 L107 60 L97 64.4 L99.4 60 Z" fill="#F5C542" stroke="#8a6a1e" stroke-width="0.3"/><path d="M95.2 56.4 C97.6 55.2 97.8 53.2 96.4 52.2 C98.8 52.4 99.4 54.8 97.6 56.6 Z M95.2 63.6 C97.6 64.8 97.8 66.8 96.4 67.8 C98.8 67.6 99.4 65.2 97.6 63.4 Z" fill="#D4AF37"/></g></g><polygon data-point="west" data-tip-x="19.6" data-tip-y="60" points="60,60 13,60 54,57" fill="none"/><g transform="translate(60 60) scale(0.86) translate(-60 -60)"><g transform="rotate(90 60 60)"><polygon points="60,60 66,56.6 98,58.4 98,61.6 66,63.4" fill="url(#pdx-co-needle)"/><polygon points="60,60 66,63.4 98,61.6" fill="#9C7C22"/><path d="M97 55.6 L107 60 L97 64.4 L99.4 60 Z" fill="#F5C542" stroke="#8a6a1e" stroke-width="0.3"/><path d="M95.2 56.4 C97.6 55.2 97.8 53.2 96.4 52.2 C98.8 52.4 99.4 54.8 97.6 56.6 Z M95.2 63.6 C97.6 64.8 97.8 66.8 96.4 67.8 C98.8 67.6 99.4 65.2 97.6 63.4 Z" fill="#D4AF37"/></g></g><polygon data-point="south" data-tip-x="60" data-tip-y="100.4" points="60,60 60,107 57,66" fill="none"/><g data-point-group="north" transform="rotate(-90 60 60)"><polygon points="60,60 67,56.2 104,58.2 104,61.8 67,63.8" fill="url(#pdx-co-needle)"/><polygon points="60,60 67,63.8 104,61.8" fill="#B8891F"/></g><polygon data-point="north" data-tip-x="60" data-tip-y="1" points="60,60 60,1 56,52" fill="none"/><g transform="translate(60 16.2) scale(1.6) translate(-60 -15.6)"><g class="pdx-tn-fleur" fill="url(#pdx-co-sheen)" stroke="#8a6a1e" stroke-width="0.35"><path d="M60 1 C62.2 4.2 63.4 7.2 62.4 10.4 C61.8 12.2 60.8 13.2 60 14.6 C59.2 13.2 58.2 12.2 57.6 10.4 C56.6 7.2 57.8 4.2 60 1 Z"/><path d="M57.4 9.2 C54.2 8.6 51.8 6.2 52.6 3.8 C53.2 2.2 55.4 2.4 55.6 4.2 C55.8 6 54.4 6.8 55.4 8.2 C56.2 9.2 57.4 9.4 58.4 10.2 Z"/><path d="M62.6 9.2 C65.8 8.6 68.2 6.2 67.4 3.8 C66.8 2.2 64.6 2.4 64.4 4.2 C64.2 6 65.6 6.8 64.6 8.2 C63.8 9.2 62.6 9.4 61.6 10.2 Z"/><rect x="56.2" y="11.2" width="7.6" height="1.8" rx="0.7"/><path d="M58 13 L62 13 L61.2 15.6 L58.8 15.6 Z"/></g></g></g><g class="pdx-tn-eye"><g class="pdx-tn-eye-fit" transform="translate(60 60) scale(1.18) translate(-60 -60)"><defs><clipPath id="pdx-co-eye-clip"><path d="M45.5 60 C51 52.6 69 52.6 74.5 60 C69 67.4 51 67.4 45.5 60 Z"/></clipPath></defs><circle class="pdx-tn-eye-bloom" cx="60" cy="60" r="15.5" fill="url(#pdx-co-eye-halo)" filter="url(#pdx-co-eye-bloom)"/><ellipse class="pdx-tn-eye-halo" cx="60" cy="60" rx="19" ry="12.5" fill="url(#pdx-co-eye-halo)" opacity="0.75"/><circle class="pdx-tn-eye-aura" cx="60" cy="60" r="19" fill="url(#pdx-co-eye-glow)"/><path class="pdx-tn-eye-lid" d="M45.5 60 C51 52.6 69 52.6 74.5 60 C69 67.4 51 67.4 45.5 60 Z" fill="#0B1628" stroke="url(#pdx-co-sheen)" stroke-width="1.6"/><g clip-path="url(#pdx-co-eye-clip)"><g class="pdx-co-eye-iris pdx-tn-iris"><circle cx="60" cy="60" r="5.6" fill="url(#pdx-co-iris)" stroke="#FFF1B8" stroke-width="0.5"/><g class="pdx-tn-iris-fibers" pointer-events="none"><line x1="62.46" y1="60.42" x2="65.22" y2="60.90" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="62.17" y1="61.24" x2="64.08" y2="62.33" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="61.62" y1="61.91" x2="63.43" y2="64.04" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="60.87" y1="62.35" x2="61.63" y2="64.41" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="60.01" y1="62.50" x2="60.02" y2="65.30" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="59.16" y1="62.35" x2="58.41" y2="64.42" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="58.40" y1="61.92" x2="56.61" y2="64.08" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="57.84" y1="61.26" x2="55.94" y2="62.37" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="57.54" y1="60.45" x2="54.78" y2="60.94" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="57.54" y1="59.58" x2="55.37" y2="59.20" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="57.83" y1="58.76" x2="55.40" y2="57.37" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="58.38" y1="58.09" x2="56.96" y2="56.41" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="59.13" y1="57.65" x2="58.16" y2="55.03" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="59.99" y1="57.50" x2="59.98" y2="55.30" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="60.84" y1="57.65" x2="61.79" y2="55.01" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="61.60" y1="58.08" x2="63.00" y2="56.39" stroke="#E0F2FE" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/><line x1="62.16" y1="58.74" x2="64.58" y2="57.33" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.85"/><line x1="62.46" y1="59.55" x2="64.62" y2="59.16" stroke="#38BDF8" stroke-width="0.32" stroke-linecap="round" opacity="0.6"/></g><circle class="pdx-tn-pupil" cx="60" cy="60" r="2.3" fill="#0A2540"/><circle cx="60" cy="60" r="1.2" fill="#E0F2FE" opacity="0.9"/><circle class="pdx-tn-eye-glint" cx="58.5" cy="58.4" r="1.05" fill="#FFFFFF"/><circle cx="61.3" cy="61.4" r="0.45" fill="#E0F2FE" opacity="0.85"/></g><g class="pdx-tn-wisps" pointer-events="none"><path class="pdx-tn-wisp pdx-tn-wisp-1" d="M53.1 56.4 C53.6 54.6 55.4 53.2 57.4 52.9" fill="none" stroke="#BAE6FD" stroke-width="0.38" stroke-linecap="round"/><path class="pdx-tn-wisp pdx-tn-wisp-2" d="M66.9 63.8 C66.2 65.6 64.4 66.8 62.4 67.1" fill="none" stroke="#BAE6FD" stroke-width="0.38" stroke-linecap="round"/><path class="pdx-tn-wisp pdx-tn-wisp-3" d="M65.8 55.2 C67.1 56.2 67.7 57.8 67.6 59.4" fill="none" stroke="#BAE6FD" stroke-width="0.38" stroke-linecap="round"/></g><g class="pdx-tn-eyelids"><path class="pdx-tn-lid pdx-tn-lid-upper" d="M45.5 60 C51 52.6 69 52.6 74.5 60 L74.5 50 L45.5 50 Z"/><path class="pdx-tn-lid pdx-tn-lid-lower" d="M45.5 60 C51 67.4 69 67.4 74.5 60 L74.5 70 L45.5 70 Z"/></g></g><path class="pdx-tn-eye-rim" d="M45.5 60 C51 52.6 69 52.6 74.5 60 C69 67.4 51 67.4 45.5 60 Z" fill="none" stroke="url(#pdx-co-sheen)" stroke-width="1.4"/></g></g></g></svg>';
 
   function ensureCss() {
@@ -531,7 +532,8 @@
         '<button type="button" class="pdx-co-btn pdx-co-handoff" data-co="handoff" hidden>Pick your direction in the Welcome &rarr;</button>' +
       '</section>' +
       '<section class="pdx-co-card pdx-co-chat" role="dialog" aria-modal="false" aria-label="Talk with Compass" hidden>' +
-        '<div class="pdx-co-card-head"><span class="pdx-co-head-watermark" aria-hidden="true">' + compassWatermarkSvg() + '</span><span class="pdx-co-badge">Compass</span>' +
+        '<span class="pdx-co-head-watermark" aria-hidden="true">' + compassWatermarkSvg() + '</span>' +
+        '<div class="pdx-co-card-head"><span class="pdx-co-badge pdx-co-wordmark">Compass</span>' +
           '<button type="button" class="pdx-co-x" data-co="quiet" aria-label="Close conversation">&times;</button></div>' +
         '<div class="pdx-co-log" role="log" aria-live="polite"></div>' +
         '<div class="pdx-co-chips" hidden aria-label="Topics you also touched on"></div>' +
@@ -543,6 +545,7 @@
         '</form>' +
         '<div class="pdx-co-livebar">' +
           '<span class="pdx-co-status" aria-live="polite">Ready</span>' +
+          '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-stop" data-co="voice-stop" hidden>&#9632; Stop voice</button>' +
           '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="quiet">Sit back / Quiet</button>' +
           '<a class="pdx-co-settings-link" href="/compass.html#settings">Settings</a>' +
           '<span class="pdx-co-budget" hidden></span>' +
@@ -593,10 +596,10 @@
   /* Lift above the homepage alignment launcher if it is visible bottom-right. */
   function avoidCollisions() {
     if (!ui) return;
-    if (!ui.chat.hidden && !isMobileLayout()) {
+    {
       try {
         var chromeD = bottomChromeHeight();
-        ui.root.style.setProperty('--pdx-co-lift', chromeD ? chromeD + 8 + 'px' : '0px');
+        ui.root.style.setProperty('--pdx-co-lift', chromeD ? chromeD + 14 + 'px' : '0px');
         if (chromeD) return;
       } catch (e) {}
     }
@@ -720,6 +723,7 @@
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
     cancelIntro(true);
     stopMic(true);
+    stopVoiceLoop();
     stopSpeaking();
     clearHighlight();
     ui.welcome.hidden = true;
@@ -735,11 +739,13 @@
     try { if (root.speechSynthesis && root.speechSynthesis.cancel) root.speechSynthesis.cancel(); } catch (e) {}
   }
 
-  function speak(text) {
+  function speak(text, onDone) {
     var s = readSettings();
-    if (!s.voiceAutoSpeak || !text || s.voicePreset === 'text_only') { setState('idle'); return; }
+    var finished = false;
+    function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
+    if (!s.voiceAutoSpeak || !text || s.voicePreset === 'text_only') { setState('idle'); done(); return; }
     try {
-      if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') { setState('idle'); return; }
+      if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') { setState('idle'); done(); return; }
       root.speechSynthesis.cancel();
       var u = new root.SpeechSynthesisUtterance(String(text));
       var v = pickVoice(s.voicePreset);
@@ -748,11 +754,29 @@
       u.pitch = (VOICE_PRESETS[s.voicePreset] || {}).pitch || 1;
       u.rate = SPEED_RATES[s.voiceSpeed] || 1;
       u.onstart = function () { setState('speaking'); };
-      u.onend = function () { if (state === 'speaking') setState('idle'); };
-      u.onerror = function () { if (state === 'speaking') setState('idle'); };
+      u.onend = function () { if (state === 'speaking') setState('idle'); done(); };
+      u.onerror = function () { if (state === 'speaking') setState('idle'); done(); };
       setState('speaking');
       root.speechSynthesis.speak(u);
-    } catch (e) { setState('idle'); }
+      // Safety: if the engine never fires onend (some mobile browsers), continue anyway.
+      if (typeof onDone === 'function') setTimeout(done, Math.min(45000, 2500 + String(text).length * 90));
+    } catch (e) { setState('idle'); done(); }
+  }
+
+  /* Mobile speech unlock: iOS/Android only allow speechSynthesis after a speak()
+     that started inside a user gesture. Prime it with a silent utterance on the
+     first tap of Talk / Send / the orb / the hear cue. */
+  var speechPrimed = false;
+  function unlockSpeech() {
+    if (speechPrimed) return;
+    try {
+      if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') return;
+      try { root.speechSynthesis.getVoices(); } catch (e) {}
+      var u = new root.SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      root.speechSynthesis.speak(u);
+      speechPrimed = true;
+    } catch (e) {}
   }
 
   /* ── Existing Compass backend (lazy-loaded) ─────────────────────────── */
@@ -810,13 +834,14 @@
       appendMessage('compass', "I can't reach my AI side right now, but the full Compass page has every topic ready to browse.");
       renderBudget({ mode: 'manual' });
       setState('idle');
+      if (voiceLoop) stopVoiceLoop('Compass AI is resting — voice conversation paused.');
       return;
     }
     if (res.visitor_location && res.visitor_location.zip) renderVisitorReps(res.visitor_location);
     if (res.reply) {
       appendMessage('compass', res.reply);
       try { blinkEye(); } catch (e) {}
-      if (spoken) speak(res.reply); else setState('idle');
+      if (spoken) speak(res.reply, afterSpokenReply); else { setState('idle'); afterSpokenReply(); }
     } else {
       setState('idle');
     }
@@ -829,6 +854,7 @@
     appendMessage('user', text);
     if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
     lastInputWasVoice = false;
+    if (voiceLoop) stopVoiceLoop();
     setState('thinking');
     ensureController().then(function (c) {
       if (!c) { handleResult({ fallback_to_manual: true }); return; }
@@ -860,7 +886,102 @@
     if (state === 'listening') setState('idle');
   }
 
+  /* ── Hands-free back-and-forth voice loop ──────────────────────────────
+     Tap Talk → Compass listens (browser SpeechRecognition when available, so the
+     words go to the AI as text — the same reliable path as typing). After the
+     reply is spoken, listening restarts automatically until Stop / close / typing. */
+  var voiceLoop = false;
+  var recog = null;
+  var recogHeard = '';
+  function SR() { return root.SpeechRecognition || root.webkitSpeechRecognition || null; }
+  function setMicUi(mode) {
+    if (!ui || !ui.mic) return;
+    ui.mic.setAttribute('aria-pressed', mode === 'idle' ? 'false' : 'true');
+    if (ui.micLabel) ui.micLabel.textContent = mode === 'idle' ? 'Talk' : (mode === 'recorder' ? 'Done' : 'Stop');
+    var sb = ui.root.querySelector('.pdx-co-voice-stop');
+    if (sb) sb.hidden = !(voiceLoop && mode !== 'idle');
+  }
+  function stopVoiceLoop(noteText) {
+    voiceLoop = false;
+    if (recog) { var r = recog; recog = null; try { r.onend = null; r.onresult = null; r.onerror = null; r.abort(); } catch (e) {} }
+    if (recorder && recorder.state === 'recording') stopMic(true);
+    setMicUi('idle');
+    if (state === 'listening') setState('idle');
+    if (noteText) appendMessage('system', noteText);
+  }
+  function afterSpokenReply() {
+    if (!voiceLoop || !ui || ui.chat.hidden) return;
+    setTimeout(function () { if (voiceLoop && !recog && ui && !ui.chat.hidden) startRecognitionTurn(); }, 350);
+  }
+  function sendVoiceTranscript(text) {
+    text = String(text || '').trim();
+    if (!text) { afterSpokenReply(); return; }
+    appendMessage('user', text);
+    lastInputWasVoice = true;
+    setState('thinking');
+    ensureController().then(function (c) {
+      if (!c) { handleResult({ fallback_to_manual: true }, true); return; }
+      return c.sendTurn(text).then(function (res) { handleResult(res, true); });
+    }).catch(function () { handleResult({ fallback_to_manual: true }, true); });
+  }
+  function startRecognitionTurn() {
+    var Ctor = SR();
+    if (!Ctor) return false;
+    var r;
+    try { r = new Ctor(); } catch (e) { return false; }
+    recog = r;
+    recogHeard = '';
+    var failed = false;
+    r.lang = (doc.documentElement && doc.documentElement.lang) || 'en-US';
+    r.interimResults = false;
+    r.continuous = false;
+    r.maxAlternatives = 1;
+    r.onresult = function (ev) {
+      try {
+        var t = '';
+        for (var i = ev.resultIndex || 0; i < ev.results.length; i++) t += ev.results[i][0].transcript + ' ';
+        recogHeard = (recogHeard + ' ' + t).trim();
+      } catch (e) {}
+    };
+    r.onerror = function (ev) {
+      var err = ev && ev.error;
+      if (err === 'not-allowed' || err === 'service-not-allowed') {
+        failed = true;
+        stopVoiceLoop('Microphone permission was not granted — you can type right here anytime.');
+      } else if (err === 'audio-capture') {
+        failed = true;
+        stopVoiceLoop('No microphone was found — you can type right here anytime.');
+      }
+    };
+    r.onend = function () {
+      if (recog !== r) return;
+      recog = null;
+      if (failed || !voiceLoop) return;
+      var heard = recogHeard;
+      recogHeard = '';
+      if (heard) { setMicUi('busy'); sendVoiceTranscript(heard); return; }
+      setTimeout(function () { if (voiceLoop && !recog && ui && !ui.chat.hidden) startRecognitionTurn(); }, 400);
+    };
+    try { r.start(); } catch (e) { recog = null; return false; }
+    setMicUi('listening');
+    setState('listening');
+    return true;
+  }
+
   function toggleMic() {
+    unlockSpeech();
+    if (voiceLoop) { stopVoiceLoop(); return; }
+    if (recorder && recorder.state === 'recording') { stopMic(false); return; }
+    if (SR()) {
+      voiceLoop = true;
+      stopSpeaking();
+      if (startRecognitionTurn()) return;
+      voiceLoop = false;
+    }
+    startRecorderTurn();
+  }
+
+  function startRecorderTurn() {
     if (recorder && recorder.state === 'recording') { stopMic(false); return; }
     if (!root.navigator || !root.navigator.mediaDevices || !root.navigator.mediaDevices.getUserMedia || typeof root.MediaRecorder !== 'function') {
       appendMessage('system', 'Voice is not available in this browser — you can type right here anytime.');
@@ -886,7 +1007,7 @@
         Promise.all([blobToBase64(blob), ensureController()]).then(function (r) {
           var c = r[1];
           if (!c) { handleResult({ fallback_to_manual: true }); return; }
-          return c.sendVoiceAudio(r[0], blob.type || 'audio/webm').then(function (res) { handleResult(res, true); });
+          return c.sendVoiceAudio(r[0], String(blob.type || 'audio/webm').split(';')[0].trim() || 'audio/webm').then(function (res) { handleResult(res, true); });
         }).catch(function () { handleResult({ fallback_to_manual: true }); });
       };
       rec.start();
@@ -1560,6 +1681,9 @@
     markWelcomed(true);
     // Keep the orb visible above the Welcome backdrop.
     ui.root.setAttribute('data-mode', ui.root.getAttribute('data-mode') === 'chat' ? 'chat' : 'idle');
+    // Always offer the tap cue beside the orb while Welcome is open and the
+    // intro has not started speaking (mobile autoplay stays blocked until a tap).
+    if (welcomeSpeechState === 'idle' && voiceAllowed()) showHearCue(true);
     speakWelcomeIntro(false);
   }
 
@@ -1675,6 +1799,7 @@
       var b = ev.target.closest && ev.target.closest('[data-co], .pdx-co-orb, [data-co-topic]');
       if (!b) return;
       if (b.classList.contains('pdx-co-orb')) {
+        unlockSpeech();
         if (introActive) { cancelIntro(true); return; }
         var mode = ui.root.getAttribute('data-mode');
         if (mode === 'chat' || mode === 'welcome') sitBack();
@@ -1695,10 +1820,12 @@
       else if (act === 'browse' && handoffPending && ui.root.getAttribute('data-mode') === 'welcome') openWelcome();
       else if (act === 'browse' || act === 'quiet') sitBack();
       else if (act === 'mic') toggleMic();
+      else if (act === 'voice-stop') stopVoiceLoop();
     });
 
     ui.form.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      unlockSpeech();
       sendText(ui.input.value);
     });
     ui.input.addEventListener('input', autoGrowInput);
@@ -1707,7 +1834,7 @@
       setTimeout(syncDrawerToViewport, 250);
     });
     ui.input.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); sendText(ui.input.value); }
+      if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); unlockSpeech(); sendText(ui.input.value); }
     });
 
     doc.addEventListener('keydown', function (ev) {
@@ -1731,6 +1858,9 @@
       if (dockTarget && Math.abs((root.pageYOffset || 0) - dockScrollY) > 160) { undock(); }
       else if (dockTarget) { aimNeedleAt(dockTarget); }
     }, { passive: true });
+    root.addEventListener('scroll', function () { avoidCollisions(); }, { passive: true });
+    setTimeout(avoidCollisions, 1200);
+    setTimeout(avoidCollisions, 3000);
     root.addEventListener('resize', function () { avoidCollisions(); if (pillEl) placePill(); if (dockTarget) undock(); });
 
     root.addEventListener(SETTINGS_EVENT, function () { applyFloatingSetting(); });

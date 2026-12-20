@@ -331,8 +331,8 @@ async function browserChecks() {
       const p = await ctx.newPage();
       await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
       await p.waitForTimeout(2000);
-      const emb = await p.evaluate(() => { const svg = document.querySelector(".pdx-co-orb svg.pdx-tn"); return { svg: !!svg, fleur: !!document.querySelector(".pdx-co-orb .pdx-tn-fleur"), eye: !!document.querySelector(".pdx-co-orb .pdx-tn-eye"), iris: !!document.querySelector(".pdx-co-orb .pdx-co-eye-iris"), rays: document.querySelectorAll(".pdx-co-orb .pdx-tn-ray").length, orbits: document.querySelectorAll(".pdx-co-orb .pdx-tn-orbit").length, state: document.getElementById("pdx-compass-overlay")?.getAttribute("data-orb-state") }; });
-      check("emblem renders in floating orb (fleur, eye, iris, rays, orbits)", emb.svg && emb.fleur && emb.eye && emb.iris && emb.rays >= 12 && emb.orbits === 2, JSON.stringify(emb));
+      const emb = await p.evaluate(() => { const svg = document.querySelector(".pdx-co-orb svg.pdx-tn-fx"); const img = document.querySelector(".pdx-co-orb .pdx-tn-art img"); return { svg: !!svg, art: !!img && img.complete && img.naturalWidth > 0 && /compass-truth-north\.(png|webp)/.test(img.currentSrc || img.src), eye: !!document.querySelector(".pdx-co-orb .pdx-tn-eye"), iris: !!document.querySelector(".pdx-co-orb .pdx-co-eye-iris"), rays: document.querySelectorAll(".pdx-co-orb .pdx-tn-rays .pdx-tn-sunwash").length, stars: document.querySelectorAll(".pdx-co-orb .pdx-tn-star").length, orbits: document.querySelectorAll(".pdx-co-orb .pdx-tn-orbit").length, state: document.getElementById("pdx-compass-overlay")?.getAttribute("data-orb-state") }; });
+      check("hybrid emblem renders in floating orb (Mockup 2 art, eye, iris, sun-ray shimmer, stars, orbits)", emb.svg && emb.art && emb.eye && emb.iris && emb.rays === 1 && emb.stars >= 5 && emb.orbits === 2, JSON.stringify(emb));
       check("orb starts in idle visual state", emb.state === "idle", String(emb.state));
       await p.screenshot({ path: "/tmp/tn-orb-mobile.png" });
       await p.evaluate(() => document.getElementById("pdx-compass-overlay").setAttribute("data-orb-state", "listening"));
