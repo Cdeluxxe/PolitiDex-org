@@ -52969,8 +52969,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "cochran_hi": {
-  "name": "Elle Cochran", "office": "Hawaii State Representative",
-  "state": "Hawaii", "district": "District 14", "candidate": false,
+  "name": "Elle Cochran", "office": "Former Hawaii State Representative",
+  "state": "Hawaii", "district": "District 14", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -53041,8 +53041,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "belatti_hi": {
-  "name": "Della Belatti", "office": "Hawaii State Representative",
-  "state": "Hawaii", "district": "District 26", "candidate": false,
+  "name": "Della Belatti", "office": "Former Hawaii State Representative",
+  "state": "Hawaii", "district": "District 26", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },

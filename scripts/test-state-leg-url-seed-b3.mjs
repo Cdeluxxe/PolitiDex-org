@@ -145,8 +145,9 @@ const earlierIds = new Set([...Object.keys(b1.politicians), ...Object.keys(b2.po
 // Batch 4 (spread after batch 3) touches its own rows too; they are not "rows batch 3 does not seed".
 const b4 = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch4.json"));
 const rc = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-roster-cleanup.json")); // roster-cleanup seed, spread after batch 4
-const b4Ids = new Set([...Object.keys(b4.politicians), ...Object.keys(rc.politicians)]);
-const b4Urls = new Map([...Object.entries(b4.politicians), ...Object.entries(rc.politicians)].map(([p, v]) => [p, v.url]));
+const f4 = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-final-4.json")); // final-4 seed, spread after the roster-cleanup seed
+const b4Ids = new Set([...Object.keys(b4.politicians), ...Object.keys(rc.politicians), ...Object.keys(f4.politicians)]);
+const b4Urls = new Map([...Object.entries(b4.politicians), ...Object.entries(rc.politicians), ...Object.entries(f4.politicians)].map(([p, v]) => [p, v.url]));
 
 const STATE_NAME = { "New Hampshire": "NH", "West Virginia": "WV", Arizona: "AZ", "New Jersey": "NJ", "New York": "NY", Utah: "UT", Alaska: "AK", Colorado: "CO", Delaware: "DE", Hawaii: "HI", Idaho: "ID", Indiana: "IN", Maine: "ME", Michigan: "MI", Minnesota: "MN", Missouri: "MO", Mississippi: "MS", Montana: "MT", "North Dakota": "ND", Nebraska: "NE", "New Mexico": "NM", Nevada: "NV", Oklahoma: "OK", "Rhode Island": "RI", "South Dakota": "SD", Texas: "TX", Wyoming: "WY" };
 const sittingAny = (pid) => {
@@ -192,14 +193,14 @@ t("every row batch 3 does not seed is unchanged by batch 3; no row loses a URL",
   assert.equal(lost, 0);
 });
 
-t("earlier resolutions are unchanged: batch 1 still resolves 310 rows and batch 2 its 260", () => {
+t("earlier resolutions are unchanged: batch 1 still resolves 311 rows (310 + zamora_nm since the final-4 cleanup) and batch 2 its 260", () => {
   const res = new Map(on.res.filter((x) => x.via === "openstates").map((x) => [x.pid, x.url]));
   for (const src of [b1, b2]) for (const [pid, v] of Object.entries(src.politicians)) if (res.has(pid)) assert.equal(res.get(pid), v.url, pid);
-  assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b1.politicians).length, 310);
+  assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b1.politicians).length, 311);
   assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b2.politicians).length, 260);
 });
 
-t("net coverage: sitting tier-3 gap 604 -> 179 (NH 422 -> 0, WV 1 -> 0, AZ 2 -> 0; was 625 -> 200 before the Dec 2026 roster cleanup marked 21 departed gap rows Former; gallant_nv and gorman_de count as gaps until the roster-cleanup seed)", () => {
+t("net coverage: sitting tier-3 gap 601 -> 176 (was 604 -> 179 before the final-4 cleanup marked belatti_hi and cochran_hi Former and let zamora_nm take his batch-1 page; NH 422 -> 0, WV 1 -> 0, AZ 2 -> 0; was 625 -> 200 before the Dec 2026 roster cleanup marked 21 departed gap rows Former; gallant_nv and gorman_de count as gaps until the roster-cleanup seed)", () => {
   const b3Urls = new Map(Object.entries(seed.politicians).map(([p, v]) => [p, v.url]));
   // A URL that batch 4 added later does not count as "had before batch 3".
   const hadBefore = (r) => r.urls.some((u) => u !== b3Urls.get(r.pid) && !(b4Ids.has(r.pid) && u === b4Urls.get(r.pid)));
@@ -214,8 +215,8 @@ t("net coverage: sitting tier-3 gap 604 -> 179 (NH 422 -> 0, WV 1 -> 0, AZ 2 -> 
     if (!r.urls.length || ((seedIds.has(r.pid) || b4Ids.has(r.pid)) && !hadBefore(r))) { before++; per[st].b++; } // rows whose only URL came from batch 4 were gaps before batch 3
   }
   console.log("    gap before -> after:", before, "->", after, JSON.stringify(per));
-  assert.equal(before, 604);
-  assert.equal(after, 179);
+  assert.equal(before, 601);
+  assert.equal(after, 176);
   assert.deepEqual([per.NH.b, per.NH.a, per.WV.b, per.WV.a, per.AZ.b, per.AZ.a], [422, 0, 1, 0, 2, 0]);
 });
 

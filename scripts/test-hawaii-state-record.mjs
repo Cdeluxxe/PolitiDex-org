@@ -39,11 +39,17 @@ function test(name, fn) {
 
 console.log("Hawaii State record tests:");
 
-test("roster-seats/hawaii.js covers all 76 seats (25 Senate + 51 House, including SD-23 Brenton Awa)", () => {
+const sharePeople = JSON.parse(fs.readFileSync(path.join(ROOT, "db/share-index.json"), "utf8")).people || {};
+const formerHi = (pid) => /^Former Hawaii State /.test(sharePeople[pid]?.o || "");
+
+// Final-4 cleanup: belatti_hi (HD-26) and cochran_hi (HD-14) left office Nov 3, 2026 and are Former,
+// so roster-seats/hawaii.js lists 49 sitting House members; their successors are not on the roster yet.
+test("roster-seats/hawaii.js covers the sitting seats (25 Senate + 49 House, including SD-23 Brenton Awa)", () => {
   const sen = Object.entries(rosterRows).filter(([, r]) => r.office === "Hawaii State Senator");
   const house = Object.entries(rosterRows).filter(([, r]) => r.office === "Hawaii State Representative");
   assert.equal(sen.length, 25, "expected 25 Hawaii State Senators");
-  assert.equal(house.length, 51, "expected 51 Hawaii State Representatives");
+  assert.equal(house.length, 49, "expected 49 sitting Hawaii State Representatives");
+  assert.equal("belatti_hi" in rosterRows || "cochran_hi" in rosterRows, false, "departed belatti_hi / cochran_hi are not sitting seat rows");
   assert.ok(rosterRows.awa_hi, "SD-23 awa_hi present");
   assert.equal(rosterRows.awa_hi.name, "Brenton Awa");
   assert.equal(rosterRows.awa_hi.district, "District 23");
@@ -88,7 +94,7 @@ test("hiMappingOk rejects weights, weightLevel, isPrimary, and non-capitol.hawai
   assert.equal(mod.hiMappingOk(badUrl), false);
 });
 
-test("hi-legislature-votes.json tallies match exact voter rows and every voter pid is in roster-seats/hawaii.js", () => {
+test("hi-legislature-votes.json tallies match exact voter rows and every voter pid is in roster-seats/hawaii.js or a Former Hawaii legislator", () => {
   assert.ok(Array.isArray(votesFile.rolls) && votesFile.rolls.length >= 50);
   const counting = mod.hiCountingRolls(votesFile, billsFile);
   assert.ok(counting.size >= 45, "expected >=45 counting rolls, got " + counting.size);
@@ -97,7 +103,7 @@ test("hi-legislature-votes.json tallies match exact voter rows and every voter p
     assert.match(r.u, /^https:\/\/(?:www\.)?capitol\.hawaii\.gov\//);
     let y = 0, n = 0, a = 0;
     for (const [pid, code] of Object.entries(r.v)) {
-      assert.ok(rosterRows[pid], "unknown voter pid in roll " + r.b + ": " + pid);
+      assert.ok(rosterRows[pid] || formerHi(pid), "unknown voter pid in roll " + r.b + ": " + pid);
       if (code === "Y") y++;
       else if (code === "N") n++;
       else if (code === "A") a++;

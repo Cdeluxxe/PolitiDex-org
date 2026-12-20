@@ -218,12 +218,28 @@ const uniq = (a) => [...new Set(a)];
 const inRoster = new Map(core.ROSTER.map((r) => [r.politician_id, r]));
 const rosterUrls = new Map(core.ROSTER.map((r) => [r.politician_id, new Set([...(r.sources || []), ...(r.official ? [r.official] : [])].map((s) => norm(s.url)))]));
 
+// ── Per-person page exclusions (final-4 tier-3 cleanup) ───────────────────
+// A page cited in the curated stance data for one row can be the official
+// member page of a DIFFERENT row for the same person. Exclude it from the
+// citing row only, by exact politician id + normalized URL, so the page stays
+// with the row it belongs to. Nothing else is filtered.
+//   · martin_zamora (his NM-3 candidacy row) cites
+//     https://www.nmlegis.gov/members/Legislator?SponCode=HZAMO in
+//     politician-stances.js, but that official NM House member page belongs to
+//     his sitting NM House row zamora_nm (batch 1 seed), so it stays off
+//     martin_zamora here; his campaign page is unaffected.
+const PAGE_EXCLUSIONS = new Map([
+  ["martin_zamora", new Set([norm("https://www.nmlegis.gov/members/Legislator?SponCode=HZAMO")])],
+]);
+const excludedPage = (pid, url) => PAGE_EXCLUSIONS.get(pid)?.has(norm(url)) === true;
+
 /** Curated stance claims for `pid` grouped by page: url → { url, label, keys[] } (scored keys only). */
 function curatedPages(pid) {
   const by = new Map();
   for (const s of STANCES[pid] || []) {
     const url = s.source?.url;
     if (!url || !s.issueKey || !hasRulesFor(s.issueKey)) continue;
+    if (excludedPage(pid, url)) continue; // cited for this row, but the page belongs to another row (see PAGE_EXCLUSIONS)
     const e = by.get(norm(url)) || { url, label: s.source.label || "", keys: [] };
     e.keys.push(s.issueKey);
     by.set(norm(url), e);

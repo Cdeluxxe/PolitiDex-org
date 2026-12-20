@@ -16,6 +16,7 @@ import STATE_LEG_URL_SEED_BATCH2 from "../../db/raw-ingest-state-leg-url-seed-ba
 import STATE_LEG_URL_SEED_BATCH3 from "../../db/raw-ingest-state-leg-url-seed-batch3.json" with { type: "json" };
 import STATE_LEG_URL_SEED_BATCH4 from "../../db/raw-ingest-state-leg-url-seed-batch4.json" with { type: "json" };
 import STATE_LEG_URL_SEED_ROSTER_CLEANUP from "../../db/raw-ingest-state-leg-url-seed-roster-cleanup.json" with { type: "json" };
+import STATE_LEG_URL_SEED_FINAL_4 from "../../db/raw-ingest-state-leg-url-seed-final-4.json" with { type: "json" };
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import PRIORITY_PEOPLE from "../../db/priority-people.json" with { type: "json" };
 import ZERO_STANCE_QUEUE from "../../db/zero-stance-queue.json" with { type: "json" };
@@ -217,7 +218,10 @@ export const DISCOVERY_PATTERNS = [
 export const MIN_STABLE_BODY_CHARS = 200;
 
 const normUrl = (u) => {
-  try { const x = new URL(u); x.hash = ""; return (x.origin + x.pathname.replace(/\/+$/, "") + x.search).toLowerCase(); }
+// Montana's Legislator Explorer keeps the member id after "#" (https://legislators.legmt.gov/#/legislator/<id>),
+// so for that host only, a "#/legislator/<digits>" route stays part of the normalized URL (final-4 tier-3 cleanup).
+const montanaExplorerHash = (x) => (x.hostname.toLowerCase().replace(/^www\d?\./, "") === "legislators.legmt.gov" && /^#\/legislator\/\d{1,6}$/.test(x.hash) ? x.hash : "");
+  try { const x = new URL(u); const mt = montanaExplorerHash(x); x.hash = ""; return (x.origin + x.pathname.replace(/\/+$/, "") + x.search + mt).toLowerCase(); }
   catch { return String(u || "").toLowerCase(); }
 };
 
@@ -793,7 +797,7 @@ export const OPENSTATES_APPLIED = !(typeof process !== "undefined" && process.en
 // Set PDX_STATE_LEG_URL_SEED_DISABLED=1 in the site environment to leave the seed out (no code change).
 export const STATE_LEG_URL_SEED_APPLIED = !(typeof process !== "undefined" && process.env?.PDX_STATE_LEG_URL_SEED_DISABLED);
 export const OPENSTATES_WITH_STATE_LEG_SEED = STATE_LEG_URL_SEED_APPLIED
-  ? { ...OPENSTATES_MEMBER_PAGES, politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}) } }
+  ? { ...OPENSTATES_MEMBER_PAGES, politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_FINAL_4.politicians || {}) } }
   : OPENSTATES_MEMBER_PAGES;
 export const URL_RESOLUTION_APPLIED = FULL_ROSTER_APPLIED && !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_RESOLVE);
 export const RESOLUTION = URL_RESOLUTION_APPLIED

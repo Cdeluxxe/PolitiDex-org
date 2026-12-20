@@ -79,7 +79,10 @@ export const FRESH_KINDS = {
 };
 
 export const normUrl = (u) => {
-  try { const x = new URL(u); x.hash = ""; return (x.origin + x.pathname.replace(/\/+$/, "") + x.search).toLowerCase(); }
+// Montana's Legislator Explorer keeps the member id after "#" (https://legislators.legmt.gov/#/legislator/<id>),
+// so for that host only, a "#/legislator/<digits>" route stays part of the normalized URL (final-4 tier-3 cleanup).
+const montanaExplorerHash = (x) => (x.hostname.toLowerCase().replace(/^www\d?\./, "") === "legislators.legmt.gov" && /^#\/legislator\/\d{1,6}$/.test(x.hash) ? x.hash : "");
+  try { const x = new URL(u); const mt = montanaExplorerHash(x); x.hash = ""; return (x.origin + x.pathname.replace(/\/+$/, "") + x.search + mt).toLowerCase(); }
   catch { return String(u || "").toLowerCase(); }
 };
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };

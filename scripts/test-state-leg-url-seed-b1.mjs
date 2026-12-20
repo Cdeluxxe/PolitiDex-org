@@ -28,7 +28,7 @@ const t = (n, f) => { try { f(); passed++; console.log("  ✓", n); } catch (e) 
 
 const STATES = ["ND", "OK", "NM", "DE", "ID"];
 const EXPECT_SEED = { ND: 139, OK: 143, NM: 109, DE: 43, ID: 15 };
-const EXPECT_GAIN = { ND: 113, OK: 85, NM: 73, DE: 29, ID: 10 };
+const EXPECT_GAIN = { ND: 113, OK: 85, NM: 74, DE: 29, ID: 10 }; // NM 73 -> 74: zamora_nm (final-4 cleanup)
 const KEYS = ["accepted_because", "chamber", "district", "openstates_id", "openstates_name", "state", "url"];
 const norm = (u) => String(u).toLowerCase().replace(/\/$/, "");
 
@@ -113,7 +113,7 @@ const seedIds = new Set(Object.keys(seed.politicians));
 // Batch 2 (WV, AZ, MN, IN, MO, NV) shares the same kill switch, so its rows change between on and off too.
 const seed2 = JSON.parse(readFileSync(path.join(root, "db/raw-ingest-state-leg-url-seed-batch2.json"), "utf8"));
 const touchedIds = new Set([...seedIds, ...Object.keys(seed2.politicians)]);
-const b4Ids = new Set([...Object.keys(JSON.parse(readFileSync(path.join(root, "db/raw-ingest-state-leg-url-seed-batch4.json"), "utf8")).politicians), ...Object.keys(JSON.parse(readFileSync(path.join(root, "db/raw-ingest-state-leg-url-seed-roster-cleanup.json"), "utf8")).politicians)]); // + the roster-cleanup seed spread after batch 4
+const b4Ids = new Set([...Object.keys(JSON.parse(readFileSync(path.join(root, "db/raw-ingest-state-leg-url-seed-batch4.json"), "utf8")).politicians), ...Object.keys(JSON.parse(readFileSync(path.join(root, "db/raw-ingest-state-leg-url-seed-roster-cleanup.json"), "utf8")).politicians), ...Object.keys(JSON.parse(readFileSync(path.join(root, "db/raw-ingest-state-leg-url-seed-final-4.json"), "utf8")).politicians)]); // + the roster-cleanup seed and the final-4 seed spread after batch 4
 
 t("env kill switch: PDX_STATE_LEG_URL_SEED_DISABLED=1 leaves the seed out", () => {
   assert.equal(on.seedApplied, true);
@@ -127,12 +127,12 @@ t("env kill switch: PDX_STATE_LEG_URL_SEED_DISABLED=1 leaves the seed out", () =
   const seedUrls = new Set(Object.values(seed.politicians).map((v) => v.url));
   assert.equal(off.rows.filter((r) => seedIds.has(r.pid) && r.urls.some((u) => seedUrls.has(u))).length, 0, "no seeded URL on a row while disabled");
   const seededResolvedOn = on.res.filter((x) => seedIds.has(x.pid) && x.via === "openstates");
-  assert.equal(seededResolvedOn.length, 310);
+  assert.equal(seededResolvedOn.length, 311); // 310 + zamora_nm, whose batch-1 page moved off martin_zamora in the final-4 cleanup
 });
 
 // Rows seeded by later batches (2 and 3) change when the shared kill switch is off; they are not "rows the seed does not touch".
 // Batch 4 (spread after batch 3) touches its own rows too, including galaviz_id, whose stale Open States ID house row it overrides.
-const laterSeedIds = new Set(["db/raw-ingest-state-leg-url-seed-batch2.json", "db/raw-ingest-state-leg-url-seed-batch3.json", "db/raw-ingest-state-leg-url-seed-batch4.json", "db/raw-ingest-state-leg-url-seed-roster-cleanup.json"].flatMap((f) => Object.keys(JSON.parse(readFileSync(path.join(root, f), "utf8")).politicians)));
+const laterSeedIds = new Set(["db/raw-ingest-state-leg-url-seed-batch2.json", "db/raw-ingest-state-leg-url-seed-batch3.json", "db/raw-ingest-state-leg-url-seed-batch4.json", "db/raw-ingest-state-leg-url-seed-roster-cleanup.json", "db/raw-ingest-state-leg-url-seed-final-4.json"].flatMap((f) => Object.keys(JSON.parse(readFileSync(path.join(root, f), "utf8")).politicians)));
 t("every row the seed does not touch is byte-identical with the seed on or off; no row loses a URL", () => {
   const b = new Map(off.rows.map((r) => [r.pid, r]));
   let changedOutside = 0, lost = 0;
@@ -180,10 +180,10 @@ t("net coverage gain: seeded sitting tier-3 legislators who gain a URL, per stat
   console.log("    seeded rows before -> after:", STATES.map((st) => st + " " + before[st] + " -> " + after[st]).join(", "));
   console.log("    gained:", STATES.map((st) => st + " " + gain[st]).join(", "), "total", Object.values(gain).reduce((a, x) => a + x, 0));
   assert.deepEqual(gain, EXPECT_GAIN);
-  assert.equal(Object.values(gain).reduce((a, x) => a + x, 0), 310);
+  assert.equal(Object.values(gain).reduce((a, x) => a + x, 0), 311);
 });
 
-t("net coverage gain: all sitting tier-3 legislators per state (ND 26->139, OK 58->143, NM 35->108, DE 20->49, ID 91->101)", () => {
+t("net coverage gain: all sitting tier-3 legislators per state (ND 26->139, OK 58->143, NM 35->109, DE 20->49, ID 91->101)", () => {
   const b = new Map(off.rows.map((r) => [r.pid, r]));
   const before = {}, after = {}, total = {};
   for (const st of STATES) { before[st] = 0; after[st] = 0; total[st] = 0; }
@@ -196,13 +196,15 @@ t("net coverage gain: all sitting tier-3 legislators per state (ND 26->139, OK 5
   }
   console.log("    sitting tier-3 legislators before -> after:", STATES.map((st) => st + " " + before[st] + " -> " + after[st] + " of " + total[st]).join(", "));
   assert.deepEqual(before, { ND: 26, OK: 58, NM: 35, DE: 20, ID: 91 });
-  assert.deepEqual(after, { ND: 139, OK: 143, NM: 108, DE: 49, ID: 101 });
+  assert.deepEqual(after, { ND: 139, OK: 143, NM: 109, DE: 49, ID: 101 });
 });
 
-t("zamora_nm: seeded page is already on martin_zamora's row, so step 6 correctly leaves it off", () => {
+t("zamora_nm: batch 1's seeded NM House page now resolves onto zamora_nm (final-4 cleanup moved it off martin_zamora)", () => {
   const r = on.rows.find((x) => x.pid === "zamora_nm");
   assert.ok(seed.politicians.zamora_nm);
-  assert.equal(r.urls.length, 0);
+  assert.deepEqual(r.urls, [seed.politicians.zamora_nm.url]);
+  const mz = on.rows.find((x) => x.pid === "martin_zamora");
+  assert.ok(mz && !mz.urls.some((u) => u.toLowerCase() === seed.politicians.zamora_nm.url.toLowerCase()), "martin_zamora no longer holds the NM House page");
 });
 
 console.log("\n" + passed + " passed, " + failures + " failed");
