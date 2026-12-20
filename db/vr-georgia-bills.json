@@ -1,0 +1,718 @@
+{
+  "state": "GA",
+  "stateName": "Georgia",
+  "legislature": "Georgia General Assembly",
+  "session": "2025-2026 Regular Session",
+  "source": "Georgia General Assembly official Legislative Information System (www.legis.ga.gov)",
+  "bills": [
+    {
+      "bill": "HB111",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 69464,
+      "title": "State Individual Income Tax Rate Reduction",
+      "officialTitle": "Income tax; reduce rate of tax",
+      "outcome": "Enacted (Act 7, signed Apr. 15, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69464",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Accelerates reductions to Georgia's flat state individual income tax rate, lowering state income tax collections."
+        },
+        {
+          "issueKey": "tax_middle_class",
+          "supportMeaning": "yea_supports",
+          "rationale": "Cuts the state income tax rate across all Georgia individual income taxpayers, including middle-income households."
+        }
+      ]
+    },
+    {
+      "bill": "HB113",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 69466,
+      "title": "Prohibit State Procurement from Foreign Adversary Countries",
+      "officialTitle": "State government; prohibit the state or its agencies from purchasing goods from certain foreign countries or related entities",
+      "outcome": "Enacted (Act 86, signed May 9, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69466",
+      "issues": [
+        {
+          "issueKey": "china_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits Georgia state agencies from purchasing goods from designated foreign adversary nations and related entities, including China."
+        },
+        {
+          "issueKey": "econ_trade",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts public-sector trade and procurement from designated foreign countries on national-security grounds."
+        }
+      ]
+    },
+    {
+      "bill": "HB150",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 69587,
+      "title": "Combating Threats from China Act of 2025 — Higher Education",
+      "officialTitle": "Combating Threats from China Act of 2025 - Higher Education; enact",
+      "outcome": "Enacted (Act 127, signed May 12, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69587",
+      "issues": [
+        {
+          "issueKey": "china_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires quarterly public disclosure of funding received by University System of Georgia institutions from China-affiliated individuals or entities."
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates recurring public reporting of foreign-linked grants, contracts, and gifts at public Georgia universities."
+        }
+      ]
+    },
+    {
+      "bill": "HB268",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 69929,
+      "title": "School Safety, Threat Assessment, and Student Mental Health Act",
+      "officialTitle": "Education; safety, health, and well-being of students and school communities; provide",
+      "outcome": "Enacted (Act 17, signed Apr. 28, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69929",
+      "issues": [
+        {
+          "issueKey": "school_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statewide school threat-assessment teams, anonymous threat-reporting systems, and rapid student disciplinary-record transfers."
+        },
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands school-based behavioral health coordinators and student mental health intervention services across Georgia public schools."
+        }
+      ]
+    },
+    {
+      "bill": "HB295",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 69969,
+      "title": "Property Owner Compensation for Local Government Regulatory Losses",
+      "officialTitle": "Local government; procedures for real property owners to make claims for compensation for loss of property value or expenses incurred; provisions",
+      "outcome": "Enacted (Act 713, signed May 12, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69969",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates statutory procedures allowing real property owners to claim compensation from local governments for regulatory loss of property value."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Checks local land-use and regulatory enforcement by exposing municipalities to compensation claims when ordinances diminish property value."
+        }
+      ]
+    },
+    {
+      "bill": "HB328",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 70057,
+      "title": "Expand Student Scholarship Organization Tax Credit Cap",
+      "officialTitle": "Revenue and taxation; increase annual aggregate limit for tax credits available for certain contributions to student scholarship organizations",
+      "outcome": "Enacted (Act 463, signed May 11, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70057",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases the annual aggregate cap on Georgia income tax credits for donations to private-school student scholarship organizations."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands dollar-for-dollar state income tax credits available to Georgia taxpayers contributing to scholarship organizations."
+        }
+      ]
+    },
+    {
+      "bill": "HB340",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 70072,
+      "title": "Distraction-Free Education Act (K-8 Student Cell Phone Ban)",
+      "officialTitle": "Distraction-Free Education Act; enact",
+      "outcome": "Enacted (Act 74, signed May 9, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70072",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Georgia public school systems to prohibit personal electronic device use by K-8 students during the school day."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a statewide classroom distraction-free policy aimed at improving learning environments in Georgia public schools."
+        }
+      ]
+    },
+    {
+      "bill": "HB358",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 70120,
+      "title": "Restrict Foreign Adversary Acquisition of Georgia Agricultural Land",
+      "officialTitle": "Agriculture; prohibiting acquisition of possessory interest in certain land by certain foreign persons and entities; provide for a definition",
+      "outcome": "Enacted (Act 261, signed May 14, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70120",
+      "issues": [
+        {
+          "issueKey": "foreign_farmland_ownership",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens Georgia's statutory ban on foreign adversary persons and entities acquiring possessory interests in agricultural and sensitive land."
+        },
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects domestic ownership of Georgia farmland and agricultural production areas from foreign-adversary control."
+        }
+      ]
+    },
+    {
+      "bill": "HB399",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 70200,
+      "title": "Require In-State Staff for Out-of-State Institutional Residential Landlords",
+      "officialTitle": "Property; require certain residential landlords to have in-state staff to manage tenant communications",
+      "outcome": "Enacted (Act 315, signed May 14, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70200",
+      "issues": [
+        {
+          "issueKey": "institutional_homebuyers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Imposes accountability requirements on large out-of-state institutional residential landlords by requiring in-state staff for tenant communications."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens tenant protections by ensuring Georgia renters have an accessible in-state point of contact for property issues."
+        }
+      ]
+    },
+    {
+      "bill": "HB426",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 70275,
+      "title": "Nonpartisan Election of County Magistrates",
+      "officialTitle": "Courts; nonpartisan election of magistrates; provide",
+      "outcome": "Enacted (Act 302, signed May 14, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70275",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Transitions Georgia magistrate judge elections to nonpartisan ballots to insulate local judicial elections from party primaries."
+        },
+        {
+          "issueKey": "judicial_check",
+          "supportMeaning": "yea_supports",
+          "rationale": "Promotes judicial independence in Georgia magistrate courts by removing partisan ballot labels."
+        }
+      ]
+    },
+    {
+      "bill": "HB463",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 70350,
+      "title": "Statewide Homestead Property Tax Exemption for Senior Volunteers",
+      "officialTitle": "Ad valorem tax; certain senior citizens who volunteer with local governments; provide homestead exemption",
+      "outcome": "Enacted (Act 465, signed May 11, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70350",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a statewide homestead ad valorem property tax exemption for eligible senior citizens who volunteer with local governments."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reduces local property tax bills for participating Georgia senior homeowners."
+        }
+      ]
+    },
+    {
+      "bill": "HB483",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 70404,
+      "title": "Enhanced Criminal Penalties for Assaulting Code Enforcement Inspectors",
+      "officialTitle": "Crimes and offenses; protections for inspectors of code enforcement; provide",
+      "outcome": "Enacted (Act 380, signed May 5, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70404",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes heightened assault and battery criminal penalties for offenses committed against local code enforcement inspectors."
+        },
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends public-safety officer assault protections to municipal and county code enforcement personnel."
+        }
+      ]
+    },
+    {
+      "bill": "HB987",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 72247,
+      "title": "Voluntary Portable Benefit Plan Act for Independent Contractors",
+      "officialTitle": "Voluntary Portable Benefit Plan Act; enact",
+      "outcome": "Enacted (Act 466, signed May 11, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/72247",
+      "issues": [
+        {
+          "issueKey": "gig_worker_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes companies to contribute to voluntary portable benefit accounts for independent contractors and gig workers without triggering reclassification."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands access to retirement, health, and income-replacement benefits for flexible and self-employed Georgia workers."
+        }
+      ]
+    },
+    {
+      "bill": "HB1247",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 73010,
+      "title": "Georgia Bureaucratic Deference Elimination Act",
+      "officialTitle": "Georgia Bureaucratic Deference Elimination Act; enact",
+      "outcome": "Enacted (Act 718, signed May 12, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/73010",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits Georgia courts and administrative hearing officers from deferring to state agency interpretations of statutes and regulations."
+        },
+        {
+          "issueKey": "checks_balances",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reinforces separation of powers by requiring independent judicial review of executive-branch regulatory interpretations."
+        }
+      ]
+    },
+    {
+      "bill": "HB1277",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 73119,
+      "title": "Raise Cost Threshold for State Environmental Reviews of Roads and Airports",
+      "officialTitle": "Conservation and natural resources; increase project cost threshold for public roads or airports requiring environmental evaluations",
+      "outcome": "Enacted (Act 454, signed May 11, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/73119",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Streamlines state infrastructure permitting by raising the project cost threshold at which public road and airport projects require environmental evaluations."
+        },
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reduces regulatory review delays for state and local transportation, road, and airport construction projects."
+        }
+      ]
+    },
+    {
+      "bill": "HB1379",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 73368,
+      "title": "Foreign Funding Transparency and Accountability Act",
+      "officialTitle": "Foreign Funding Transparency and Accountability Act; enact",
+      "outcome": "Enacted (Act 632, signed May 12, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/73368",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires semiannual public reporting of foreign funding received by Georgia universities, technical colleges, and local school systems."
+        },
+        {
+          "issueKey": "china_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Targets undisclosed foreign-adversary financial influence across Georgia's public K-12 and higher education institutions."
+        }
+      ]
+    },
+    {
+      "bill": "SB1",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 69274,
+      "title": "Fair and Safe Athletic Opportunities Act",
+      "officialTitle": "'Fair and Safe Athletic Opportunities Act'; enact",
+      "outcome": "Enacted (Act 11, signed Apr. 28, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69274",
+      "issues": [
+        {
+          "issueKey": "trans_athletes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires middle school, high school, and collegiate athletic teams designated for females in Georgia to be based on biological sex."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statewide sex-separated athletic eligibility and locker-room standards across Georgia public schools and colleges."
+        }
+      ]
+    },
+    {
+      "bill": "SB13",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 69384,
+      "title": "Authorize State Financing for Natural Gas Facilities (GEFA)",
+      "officialTitle": "Georgia Environmental Finance Authority; finance and perform certain duties in connection with projects relating to natural gas facilities; authorize",
+      "outcome": "Enacted (Act 306, signed May 14, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69384",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes the Georgia Environmental Finance Authority to finance natural gas infrastructure and pipeline facility projects."
+        },
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state-backed financing tools for municipal and regional natural gas distribution infrastructure."
+        }
+      ]
+    },
+    {
+      "bill": "SB33",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 69550,
+      "title": "Georgia Hemp Farming Act — Total THC Limits on Consumable Hemp",
+      "officialTitle": "\"Georgia Hemp Farming Act\"; total THC concentration of consumable hemp products; provide limits",
+      "outcome": "Enacted (Act 461, signed May 11, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69550",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens state restrictions on intoxicating hemp-derived THC products by capping total THC concentration in consumable hemp."
+        },
+        {
+          "issueKey": "food_drug_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Imposes potency caps and testing certification standards on retail consumable hemp products sold in Georgia."
+        }
+      ]
+    },
+    {
+      "bill": "SB36",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 69556,
+      "title": "Georgia Religious Freedom Restoration Act (RFRA)",
+      "officialTitle": "\"Georgia Religious Freedom Restoration Act\"; enact",
+      "outcome": "Enacted (Act 6, signed Apr. 4, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69556",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts a state Religious Freedom Restoration Act prohibiting government from substantially burdening religious exercise without a compelling interest and least-restrictive means."
+        },
+        {
+          "issueKey": "rights_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a statutory strict-scrutiny standard balancing state and local government mandates against individual religious liberty claims."
+        }
+      ]
+    },
+    {
+      "bill": "SB68",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 69756,
+      "title": "Comprehensive Civil Practice and Tort Liability Reform",
+      "officialTitle": "Civil Practice; substantive and comprehensive revision of provisions regarding civil practice, evidentiary matters, damages, and liability in tort actions; provide",
+      "outcome": "Enacted (Act 9, signed Apr. 21, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69756",
+      "issues": [
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Overhauls Georgia civil litigation rules, premises liability standards, and medical-damages evidence to curb nuclear verdicts and business insurance costs."
+        },
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits negligent-security tort exposure and phantom-damages awards to reduce commercial liability insurance burdens on Georgia businesses."
+        }
+      ]
+    },
+    {
+      "bill": "SB79",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 69811,
+      "title": "Fentanyl Eradication and Removal Act",
+      "officialTitle": "\"Fentanyl Eradication and Removal Act\"; enact",
+      "outcome": "Enacted (Act 123, signed May 12, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69811",
+      "issues": [
+        {
+          "issueKey": "immig_fentanyl",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts strict mandatory minimum prison sentences and enhanced trafficking penalties targeting illicit fentanyl distribution in Georgia."
+        },
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens criminal enforcement against fentanyl trafficking to combat fatal synthetic opioid overdoses."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes steeper mandatory minimum sentences for fentanyl trafficking offenses."
+        }
+      ]
+    },
+    {
+      "bill": "SB82",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 69808,
+      "title": "Local Charter School Authorization and Support Act of 2025",
+      "officialTitle": "\"Local Charter School Authorization and Support Act of 2025\"; enact",
+      "outcome": "Enacted (Act 15, signed Apr. 28, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/69808",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands local charter school authorization pathways, facilities funding, and operational support across Georgia school districts."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reforms local board charter review procedures and funding structures for public charter schools."
+        }
+      ]
+    },
+    {
+      "bill": "SB125",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 70079,
+      "title": "Decouple Licensing Experience and Exam Order for Engineers and Surveyors",
+      "officialTitle": "Professional Engineers and Land Surveyors; decouple the sequential order of experience and examination requirements",
+      "outcome": "Enacted (Act 93, signed May 9, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70079",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Reduces occupational licensing barriers by allowing aspiring engineers and land surveyors to take licensing exams before completing all experience hours."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Accelerates entry into licensed engineering and surveying careers for Georgia workers."
+        }
+      ]
+    },
+    {
+      "bill": "SB144",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 70190,
+      "title": "Pesticide and Fertilizer Manufacturer EPA-Label Liability Shield",
+      "officialTitle": "Fertilizers or Pesticides; a manufacturer cannot be held liable for failing to warn consumers of health risks above those required by the United States Environmental Protection Agency; clarify",
+      "outcome": "Enacted (Act 94, signed May 9, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70190",
+      "issues": [
+        {
+          "issueKey": "public_health_vs_chemical_liability",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Shields pesticide and fertilizer manufacturers from state failure-to-warn health lawsuits whenever product labels comply with federal EPA requirements."
+        },
+        {
+          "issueKey": "pesticide_rules",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Preempts state failure-to-warn tort claims seeking health warnings beyond federal EPA pesticide labels."
+        }
+      ]
+    },
+    {
+      "bill": "SB220",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 70559,
+      "title": "Putting Georgia's Patients First Act (Medical Cannabis Expansion)",
+      "officialTitle": "\"Putting Georgia's Patients First Act\"; enact",
+      "outcome": "Enacted (Act 712, signed May 12, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70559",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Renames Georgia's low-THC oil program as medical cannabis and expands regulated patient access to medical cannabis therapies."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Broadens qualifying medical cannabis treatment options and oversight for Georgia patients."
+        }
+      ]
+    },
+    {
+      "bill": "SB244",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 70712,
+      "title": "Attorney's Fees for Criminal Defendants After Prosecutor Disqualification",
+      "officialTitle": "Criminal Proceedings; the award of reasonable attorney's fees and costs in a criminal case to the defendant upon such defendant making a successful motion to disqualify the prosecuting attorney for misconduct in connection with the case; provide",
+      "outcome": "Enacted (Act 361, signed May 14, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70712",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows criminal defendants to recover reasonable attorney's fees and costs when a prosecutor is disqualified for misconduct."
+        },
+        {
+          "issueKey": "checks_balances",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a financial accountability check against prosecutorial misconduct in Georgia criminal proceedings."
+        }
+      ]
+    },
+    {
+      "bill": "SB255",
+      "year": 2025,
+      "session": "2025-2026",
+      "legislationId": 70787,
+      "title": "Codify General Assembly Committee Investigatory and Subpoena Powers",
+      "officialTitle": "General Assembly; authorization of statutory investigatory powers to certain committees of the General Assembly; codify a process",
+      "outcome": "Enacted (Act 314, signed May 14, 2025)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/70787",
+      "issues": [
+        {
+          "issueKey": "checks_balances",
+          "supportMeaning": "yea_supports",
+          "rationale": "Codifies statutory investigatory and subpoena authority for General Assembly oversight committees."
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens legislative oversight tools to compel testimony and records in state government investigations."
+        }
+      ]
+    },
+    {
+      "bill": "SB443",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 72639,
+      "title": "Enhanced Criminal Penalties for Obstructing Highways and Public Passages",
+      "officialTitle": "Offenses Against Public Order; the punishment for the offense of obstructing highways, streets, sidewalks, or other public passages; increase",
+      "outcome": "Enacted (Act 512, signed May 11, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/72639",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases criminal penalties for unlawfully obstructing highways, streets, sidewalks, or other public passages."
+        },
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Raises criminal exposure for street and highway protest demonstrations that block public thoroughfares."
+        }
+      ]
+    },
+    {
+      "bill": "SB472",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 72966,
+      "title": "Suspend Local School Board Members After Audit Findings of Financial Misconduct",
+      "officialTitle": "Local Boards of Education; audit findings or findings by the state auditor of financial mismanagement or misconduct; provide for the suspension of members",
+      "outcome": "Enacted (Act 722, signed May 12, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/72966",
+      "issues": [
+        {
+          "issueKey": "audit_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes suspension of local school board members following state auditor findings of serious financial mismanagement or misconduct."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens fiscal oversight and accountability over local Georgia public school boards."
+        }
+      ]
+    },
+    {
+      "bill": "SB552",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 73523,
+      "title": "True Patriotism and Universal Student Access (TPUSA) Act",
+      "officialTitle": "\"True Patriotism and Universal Student Access (TPUSA) Act\"; enact",
+      "outcome": "Enacted (Act 497, signed May 11, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/73523",
+      "issues": [
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Guarantees equal public-school club access for student organizations engaging in political or philosophical expression."
+        },
+        {
+          "issueKey": "civics_education",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects student-led civic and political club participation within Georgia public schools."
+        }
+      ]
+    },
+    {
+      "bill": "SB591",
+      "year": 2026,
+      "session": "2025-2026",
+      "legislationId": 73654,
+      "title": "Prohibit and Enhance Penalties for Disrupting a Religious Service",
+      "officialTitle": "Offenses Against Public Order; the disruption of a religious service; prohibit",
+      "outcome": "Enacted (Act 626, signed May 12, 2026)",
+      "sourceUrl": "https://www.legis.ga.gov/legislation/73654",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates specific criminal prohibitions and enhanced penalties for intentionally disrupting a religious worship service."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes heightened criminal public-order penalties for interfering with houses of worship."
+        }
+      ]
+    }
+  ]
+}
