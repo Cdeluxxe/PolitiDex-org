@@ -180,6 +180,115 @@
       .sh-ba, .sh-later, .sh-principles { grid-template-columns: 1fr; }
       .sh-principles li:last-child:nth-child(odd) { grid-column: auto; }
     }
+    /* ── Rising-sun hero + guided story (redesign) ───────────────────────── */
+    .sl-hero { position: relative; isolation: isolate; padding: 7.5rem 0 0.5rem; margin: -0.5rem 0 1.4rem; }
+    .sl-sun {
+      position: absolute; z-index: -1; left: 50%; top: -1.5rem; width: min(46rem, 150vw); aspect-ratio: 2 / 1.15;
+      transform: translateX(-50%); pointer-events: none; overflow: visible;
+    }
+    .sl-sun-rays {
+      position: absolute; left: 50%; bottom: 8%; width: 130%; aspect-ratio: 1; transform: translateX(-50%);
+      background: repeating-conic-gradient(from 0deg at 50% 50%,
+        rgba(245,215,122,0.20) 0deg 5deg, rgba(245,215,122,0) 5deg 15deg);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 14%, rgba(0,0,0,0.55) 30%, transparent 62%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 0 14%, rgba(0,0,0,0.55) 30%, transparent 62%);
+      opacity: 0.85;
+    }
+    .sl-sun-glow {
+      position: absolute; left: 50%; bottom: -18%; width: 90%; aspect-ratio: 1; transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(255,226,140,0.30) 0 22%, rgba(245,190,90,0.14) 38%, rgba(245,190,90,0) 66%);
+    }
+    .sl-sun-disc {
+      position: absolute; left: 50%; bottom: 6%; width: 44%; aspect-ratio: 2 / 1; transform: translateX(-50%);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      background: linear-gradient(180deg, rgba(255,236,170,0.42), rgba(245,200,100,0.20) 60%, rgba(245,190,90,0.04));
+      box-shadow: 0 -6px 40px rgba(245,205,110,0.22), inset 0 2px 0 rgba(255,244,205,0.35);
+    }
+    .sl-sun-horizon {
+      position: absolute; left: 8%; right: 8%; bottom: 6%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,215,122,0.55), transparent);
+    }
+    .sl-hero .sg-title, .sl-hero .sh-title { text-shadow: 0 2px 18px rgba(7,11,22,0.85); }
+    .sl-dawn { font: 600 0.78rem/1 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #f5d77a; }
+
+    /* Story map: jump from chapter to chapter. */
+    .sl-map { margin: 0 0 1.6rem; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid rgba(245,215,122,0.25); background: rgba(10,15,30,0.55); }
+    .sl-map-k { display: block; font: 600 0.74rem/1 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #9fb4d4; margin-bottom: 0.55rem; }
+    .sl-map ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; counter-reset: slm; }
+    .sl-map li { margin: 0 !important; }
+    .sl-map a {
+      display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; padding: 0.3rem 0.7rem 0.3rem 0.35rem;
+      border-radius: 999px; border: 1px solid rgba(245,215,122,0.4); color: #fff7d6 !important; font-size: 0.86rem; line-height: 1.25;
+    }
+    .sl-map a::before {
+      counter-increment: slm; content: counter(slm); width: 1.35rem; height: 1.35rem; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; background: #f5d77a; color: #0a0f1e;
+      font: 700 0.8rem/1 'Barlow Condensed', system-ui, sans-serif;
+    }
+    .sl-map a:hover, .sl-map a:focus-visible { background: rgba(245,215,122,0.14); }
+
+    /* Amplified chapter headers. */
+    .sl-chapter { scroll-margin-top: calc(var(--pdx-chrome) + 1rem); }
+    .sl-chap-k {
+      display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.35rem;
+      font: 700 0.82rem/1 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #f5d77a;
+    }
+    .sl-chap-k::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(245,215,122,0.55), transparent); }
+    .sl-chap-n {
+      display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #fff1bd, #f5d77a 60%, #c9a43f); color: #0a0f1e;
+      font: 700 1.05rem/1 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0; box-shadow: 0 0 16px rgba(245,215,122,0.35);
+    }
+    .sg-card.sg-entry > h2.sl-chap-h, h2.sl-chap-h {
+      font: 400 clamp(1.9rem, 5.2vw, 2.5rem)/1.02 'Bebas Neue', 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.025em; text-transform: none; color: #fff7d6; margin: 0 0 0.7rem;
+    }
+    .sg-card.sg-entry { border-top: 3px solid rgba(245,215,122,0.6); }
+
+    /* Guided narrative transitions between chapters. */
+    .sl-bridge {
+      position: relative; margin: 1.9rem 0 1.4rem; padding: 0.2rem 0 0.2rem 2.4rem;
+      color: #d6e1f5; font-size: 1.02rem; line-height: 1.6;
+    }
+    .sl-bridge::before {
+      content: ""; position: absolute; left: 0.95rem; top: -1.5rem; bottom: -1rem; width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(245,215,122,0.6), transparent);
+    }
+    .sl-bridge::after {
+      content: "☀"; position: absolute; left: 0.25rem; top: 0.15rem; width: 1.45rem; height: 1.45rem; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #0a0f1e;
+      background: #f5d77a; box-shadow: 0 0 14px rgba(245,215,122,0.45);
+    }
+    .sl-bridge b { color: #fff7d6; }
+    .sl-bridge .sl-bridge-k { display: block; font: 600 0.72rem/1 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #f5d77a; margin-bottom: 0.25rem; }
+
+    /* Founding Guidelines framing. */
+    .sl-guide-k { display: inline-block; margin: 0 0 0.5rem; padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid rgba(245,215,122,0.55); color: #f5d77a; font: 600 0.78rem/1.3 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+    .sh-principles { counter-reset: shp; }
+    .sh-principles > li[data-sh-principle] { counter-increment: shp; }
+    .sh-principles > li[data-sh-principle]::before { content: counter(shp); }
+    .sh-principles > li.sl-pair {
+      grid-column: 1 / -1; padding: 0.9rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem;
+      border: 1px solid rgba(245,215,122,0.5); background: rgba(245,215,122,0.05);
+    }
+    .sh-principles > li.sl-pair::before { display: none; }
+    .sh-principles .sl-pair-card { position: relative; border-radius: 10px; padding: 0.75rem 0.85rem 0.8rem 2.9rem; background: rgba(10,15,30,0.6); border: 1px solid rgba(245,215,122,0.28); counter-increment: shp; }
+    .sh-principles .sl-pair-card::before {
+      content: counter(shp); position: absolute; left: 0.75rem; top: 0.75rem; width: 1.55rem; height: 1.55rem; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font: 700 0.9rem/1 'Barlow Condensed', system-ui, sans-serif; color: #0a0f1e; background: #f5d77a;
+    }
+    .sh-principles .sl-pair-card[data-sh-principle="effort"]::before { content: "4b"; font-size: 0.78rem; }
+    .sh-principles .sl-pair-tag { display: block; font: 600 0.72rem/1.2 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #f5d77a; margin-bottom: 0.25rem; }
+    .sh-principles .sl-pair-link { grid-column: 1 / -1; text-align: center; color: #f5d77a; font-size: 0.82rem; letter-spacing: 0.04em; }
+    @media (max-width: 34rem) {
+      .sl-hero { padding-top: 6rem; }
+      .sh-principles > li.sl-pair { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .sl-sun-rays { animation: sl-rays 90s linear infinite; }
+      @keyframes sl-rays { from { transform: translateX(-50%) rotate(0deg); } to { transform: translateX(-50%) rotate(360deg); } }
+    }
   </style>
 </head>
 <body>
@@ -195,12 +304,27 @@
   </header>
 
   <main id="sunlight-governance" class="sh-main" data-category="sunlight_governance" data-sunlight-home>
+    <div class="sl-hero" data-sl-hero>
+      <div class="sl-sun" aria-hidden="true" data-sl-rising-sun><span class="sl-sun-rays"></span><span class="sl-sun-glow"></span><span class="sl-sun-disc"></span><span class="sl-sun-horizon"></span></div>
     <p class="sh-eyebrow">☀️ Sunlight Governance</p>
     <h1 class="sh-title">Sunlight Governance</h1>
 
     <p class="sh-idea" id="sh-idea" data-sh-idea>Some systems you can’t opt out of: the power company, the water utility, the roads and the programs your taxes pay for. Sunlight Governance means a full public ledger for them — every cost, every profit and every contract in one open place — so everyone can see the whole picture, head to toe.</p>
 
-    <h2 class="sh-h2" id="sh-ledger">What a full ledger shows</h2>
+    </div>
+
+    <nav class="sl-map" aria-label="Story chapters" data-sl-story-map>
+            <ol>
+        <li><a href="#sh-ledger">What a full ledger shows</a></li>
+        <li><a href="#sh-bill">Your bill, two ways</a></li>
+        <li><a href="#sh-before-after">Before &amp; after</a></li>
+        <li><a href="#sh-graph-h">Asked for vs. approved</a></li>
+        <li><a href="#sh-aim">What we&rsquo;re aiming toward</a></li>
+      </ol>
+    </nav>
+
+    <p class="sl-chap-k" aria-hidden="true"><span class="sl-chap-n">1</span></p>
+    <h2 class="sh-h2 sl-chap-h sl-chapter" id="sh-ledger">What a full ledger shows</h2>
     <ul class="sh-symbols" data-sh-symbols>
       <li class="sh-sym" data-sh-sym="costs"><span class="sh-sym-icon" aria-hidden="true">🧾</span><b>Costs</b><span>What it takes to run the system</span></li>
       <li class="sh-sym" data-sh-sym="profits"><span class="sh-sym-icon" aria-hidden="true">📈</span><b>Profits</b><span>What the owner is allowed to earn</span></li>
@@ -208,7 +332,9 @@
       <li class="sh-sym" data-sh-sym="decisions"><span class="sh-sym-icon" aria-hidden="true">⚖️</span><b>Decisions</b><span>What was asked for, and what was approved</span></li>
     </ul>
 
-    <h2 class="sh-h2" id="sh-bill">Your bill, two ways</h2>
+    <p class="sl-bridge" data-sl-bridge>Now, on your bill.</p>
+    <p class="sl-chap-k" aria-hidden="true"><span class="sl-chap-n">2</span></p>
+    <h2 class="sh-h2 sl-chap-h sl-chapter" id="sh-bill">Your bill, two ways</h2>
     <div class="sh-bill" data-sh-picture role="group" aria-label="Picture example: the same bill shown as one closed total, and as an open stack of its parts">
       <figure>
         <div class="sh-stack sh-stack-closed" aria-hidden="true"><div>🔒 One total</div></div>
@@ -227,7 +353,9 @@
     </div>
     <p class="sh-small">A picture example. The blocks are not to scale and are not any one utility’s figures.</p>
 
-    <h2 class="sh-h2" id="sh-before-after">Before and after: one real rate case</h2>
+    <p class="sl-bridge" data-sl-bridge>Now, one real case.</p>
+    <p class="sl-chap-k" aria-hidden="true"><span class="sl-chap-n">3</span></p>
+    <h2 class="sh-h2 sl-chap-h sl-chapter" id="sh-before-after">Before and after: one real rate case</h2>
     <div class="sh-ba" data-sh-before-after>
       <section class="sh-side sh-before" data-sh-side="before" aria-labelledby="sh-before-h">
         <h3 id="sh-before-h">🔒 Hidden costs</h3>
@@ -250,7 +378,9 @@
     </div>
     <p class="sh-small">Figures from the Utah Public Service Commission’s April 25, 2025 order in Rocky Mountain Power’s rate case. The redacted line is the part the full ledger would still open.</p>
 
-    <h2 class="sh-h2" id="sh-graph-h">Asked for vs. approved</h2>
+    <p class="sl-bridge" data-sl-bridge>Side by side.</p>
+    <p class="sl-chap-k" aria-hidden="true"><span class="sl-chap-n">4</span></p>
+    <h2 class="sh-h2 sl-chap-h sl-chapter" id="sh-graph-h">Asked for vs. approved</h2>
     <figure class="sh-graph" data-sh-graph>
       <figcaption>Rocky Mountain Power rate increase, Utah PSC Docket No. 24-035-04 (millions of dollars)</figcaption>
       <svg viewBox="0 0 520 124" role="img" aria-labelledby="sh-graph-desc">
@@ -269,14 +399,19 @@
     </figure>
     <p class="sh-small">When the request and the order sit side by side, anyone can see the gap — and ask what is behind it.</p>
 
-    <h2 class="sh-h2" id="sh-aim">What we&rsquo;re aiming toward</h2>
+    <p class="sl-bridge" data-sl-bridge>Where it points.</p>
+    <p class="sl-chap-k" aria-hidden="true"><span class="sl-chap-n">5</span></p>
+    <h2 class="sh-h2 sl-chap-h sl-chapter" id="sh-aim">What we&rsquo;re aiming toward</h2>
+    <p class="sl-guide-k" data-sl-guidelines>Founding Guidelines for Sunlight Governance</p>
     <p class="sh-note" data-sh-aim>Five founding principles guide every Sunlight ledger, toward a future that is fair, open and productive.</p>
     <ol class="sh-principles" data-sh-principles>
       <li data-sh-principle="transparency"><b><span class="ico" aria-hidden="true">☀️</span>Radical Transparency <em>&mdash; all out on the table</em></b><span>Open books, clear costs and plain-English numbers, so nothing hides behind the curtain.</span></li>
       <li data-sh-principle="fair-pricing"><b><span class="ico" aria-hidden="true">🏷️</span>Cost-Anchored Fair Pricing</b><span>Prices stay tied to real costs, so no one pays more than they should for something they need.</span></li>
       <li data-sh-principle="wealth-sharing"><b><span class="ico" aria-hidden="true">🤝</span>Broad Wealth-Sharing</b><span>The value is shared with everyone who helps make it run, instead of piling up only at the top.</span></li>
-      <li data-sh-principle="idea-rewards"><b><span class="ico" aria-hidden="true">💡</span>Impact-Scaled Idea Rewards</b><span>Anyone can share an idea that cuts waste or improves the work, and is rewarded by how much it helps.</span></li>
-      <li data-sh-principle="effort"><b><span class="ico" aria-hidden="true">🌱</span>Recognizing Effort Alongside Productivity</b><span>Even in the same job, rewards should see effort, showing up and helping the team, not just raw output. Output can lag while someone learns the ropes or works through a hard stretch, and noticing real effort is what keeps morale and growth alive.</span></li>
+      <li class="sl-pair" data-sl-paired>
+        <div class="sl-pair-card" data-sh-principle="idea-rewards"><span class="sl-pair-tag">4</span><b><span class="ico" aria-hidden="true">💡</span>Impact-Scaled Idea Rewards</b><span>Anyone can share an idea that cuts waste or improves the work, and is rewarded by how much it helps.</span></div>
+        <div class="sl-pair-card" data-sh-principle="effort"><span class="sl-pair-tag">Paired &middot; Effort &amp; Team Incentive Principle</span><b><span class="ico" aria-hidden="true">🌱</span>Recognizing Effort Alongside Productivity</b><span>Even in the same job, rewards should see effort, showing up and helping the team, not just raw output. Output can lag while someone learns the ropes or works through a hard stretch, and noticing real effort is what keeps morale and growth alive.</span></div>
+      </li>
     </ol>
 
     <h2 class="sh-h2" id="sh-later-h">The same idea, later</h2>

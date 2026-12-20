@@ -26,6 +26,7 @@
   <meta name="twitter:title" content="Sunlight Pharma &amp; Drug Pricing &middot; PolitiDex" />
   <meta name="twitter:description" content="Medicare negotiated drug prices, drug and device company payments, patents listed with the FDA, drug company annual reports, and pharmacy benefit manager findings, from official public records." />
   <meta name="theme-color" content="#0a0f1e" />
+  <link rel="stylesheet" href="/shell-chrome.css" />
   <style>
     :root { --pdx-chrome: 3.25rem; color-scheme: dark; }
     @supports (padding-top: env(safe-area-inset-top)) {
@@ -182,6 +183,115 @@
     .hc-note { display:block; color:#8ea3c6; font-size:0.74rem; margin-top:0.15rem; }
     .sg-card .sg-bars.hc-wide li { grid-template-columns: 11rem 1fr 6.4rem; }
     @media (max-width: 34rem) { .sg-card .sg-bars.hc-wide li { grid-template-columns: 7.6rem 1fr 5.4rem; } }
+    /* ── Rising-sun hero + guided story (redesign) ───────────────────────── */
+    .sl-hero { position: relative; isolation: isolate; padding: 7.5rem 0 0.5rem; margin: -0.5rem 0 1.4rem; }
+    .sl-sun {
+      position: absolute; z-index: -1; left: 50%; top: -1.5rem; width: min(46rem, 150vw); aspect-ratio: 2 / 1.15;
+      transform: translateX(-50%); pointer-events: none; overflow: visible;
+    }
+    .sl-sun-rays {
+      position: absolute; left: 50%; bottom: 8%; width: 130%; aspect-ratio: 1; transform: translateX(-50%);
+      background: repeating-conic-gradient(from 0deg at 50% 50%,
+        rgba(245,215,122,0.20) 0deg 5deg, rgba(245,215,122,0) 5deg 15deg);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 14%, rgba(0,0,0,0.55) 30%, transparent 62%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 0 14%, rgba(0,0,0,0.55) 30%, transparent 62%);
+      opacity: 0.85;
+    }
+    .sl-sun-glow {
+      position: absolute; left: 50%; bottom: -18%; width: 90%; aspect-ratio: 1; transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(255,226,140,0.30) 0 22%, rgba(245,190,90,0.14) 38%, rgba(245,190,90,0) 66%);
+    }
+    .sl-sun-disc {
+      position: absolute; left: 50%; bottom: 6%; width: 44%; aspect-ratio: 2 / 1; transform: translateX(-50%);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      background: linear-gradient(180deg, rgba(255,236,170,0.42), rgba(245,200,100,0.20) 60%, rgba(245,190,90,0.04));
+      box-shadow: 0 -6px 40px rgba(245,205,110,0.22), inset 0 2px 0 rgba(255,244,205,0.35);
+    }
+    .sl-sun-horizon {
+      position: absolute; left: 8%; right: 8%; bottom: 6%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,215,122,0.55), transparent);
+    }
+    .sl-hero .sg-title, .sl-hero .sh-title { text-shadow: 0 2px 18px rgba(7,11,22,0.85); }
+    .sl-dawn { font: 600 0.78rem/1 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #f5d77a; }
+
+    /* Story map: jump from chapter to chapter. */
+    .sl-map { margin: 0 0 1.6rem; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid rgba(245,215,122,0.25); background: rgba(10,15,30,0.55); }
+    .sl-map-k { display: block; font: 600 0.74rem/1 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #9fb4d4; margin-bottom: 0.55rem; }
+    .sl-map ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; counter-reset: slm; }
+    .sl-map li { margin: 0 !important; }
+    .sl-map a {
+      display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; padding: 0.3rem 0.7rem 0.3rem 0.35rem;
+      border-radius: 999px; border: 1px solid rgba(245,215,122,0.4); color: #fff7d6 !important; font-size: 0.86rem; line-height: 1.25;
+    }
+    .sl-map a::before {
+      counter-increment: slm; content: counter(slm); width: 1.35rem; height: 1.35rem; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; background: #f5d77a; color: #0a0f1e;
+      font: 700 0.8rem/1 'Barlow Condensed', system-ui, sans-serif;
+    }
+    .sl-map a:hover, .sl-map a:focus-visible { background: rgba(245,215,122,0.14); }
+
+    /* Amplified chapter headers. */
+    .sl-chapter { scroll-margin-top: calc(var(--pdx-chrome) + 1rem); }
+    .sl-chap-k {
+      display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.35rem;
+      font: 700 0.82rem/1 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #f5d77a;
+    }
+    .sl-chap-k::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(245,215,122,0.55), transparent); }
+    .sl-chap-n {
+      display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #fff1bd, #f5d77a 60%, #c9a43f); color: #0a0f1e;
+      font: 700 1.05rem/1 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0; box-shadow: 0 0 16px rgba(245,215,122,0.35);
+    }
+    .sg-card.sg-entry > h2.sl-chap-h, h2.sl-chap-h {
+      font: 400 clamp(1.9rem, 5.2vw, 2.5rem)/1.02 'Bebas Neue', 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.025em; text-transform: none; color: #fff7d6; margin: 0 0 0.7rem;
+    }
+    .sg-card.sg-entry { border-top: 3px solid rgba(245,215,122,0.6); }
+
+    /* Guided narrative transitions between chapters. */
+    .sl-bridge {
+      position: relative; margin: 1.9rem 0 1.4rem; padding: 0.2rem 0 0.2rem 2.4rem;
+      color: #d6e1f5; font-size: 1.02rem; line-height: 1.6;
+    }
+    .sl-bridge::before {
+      content: ""; position: absolute; left: 0.95rem; top: -1.5rem; bottom: -1rem; width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(245,215,122,0.6), transparent);
+    }
+    .sl-bridge::after {
+      content: "☀"; position: absolute; left: 0.25rem; top: 0.15rem; width: 1.45rem; height: 1.45rem; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #0a0f1e;
+      background: #f5d77a; box-shadow: 0 0 14px rgba(245,215,122,0.45);
+    }
+    .sl-bridge b { color: #fff7d6; }
+    .sl-bridge .sl-bridge-k { display: block; font: 600 0.72rem/1 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #f5d77a; margin-bottom: 0.25rem; }
+
+    /* Founding Guidelines framing. */
+    .sl-guide-k { display: inline-block; margin: 0 0 0.5rem; padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid rgba(245,215,122,0.55); color: #f5d77a; font: 600 0.78rem/1.3 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+    .sh-principles { counter-reset: shp; }
+    .sh-principles > li[data-sh-principle] { counter-increment: shp; }
+    .sh-principles > li[data-sh-principle]::before { content: counter(shp); }
+    .sh-principles > li.sl-pair {
+      grid-column: 1 / -1; padding: 0.9rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem;
+      border: 1px solid rgba(245,215,122,0.5); background: rgba(245,215,122,0.05);
+    }
+    .sh-principles > li.sl-pair::before { display: none; }
+    .sh-principles .sl-pair-card { position: relative; border-radius: 10px; padding: 0.75rem 0.85rem 0.8rem 2.9rem; background: rgba(10,15,30,0.6); border: 1px solid rgba(245,215,122,0.28); counter-increment: shp; }
+    .sh-principles .sl-pair-card::before {
+      content: counter(shp); position: absolute; left: 0.75rem; top: 0.75rem; width: 1.55rem; height: 1.55rem; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font: 700 0.9rem/1 'Barlow Condensed', system-ui, sans-serif; color: #0a0f1e; background: #f5d77a;
+    }
+    .sh-principles .sl-pair-card[data-sh-principle="effort"]::before { content: "4b"; font-size: 0.78rem; }
+    .sh-principles .sl-pair-tag { display: block; font: 600 0.72rem/1.2 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #f5d77a; margin-bottom: 0.25rem; }
+    .sh-principles .sl-pair-link { grid-column: 1 / -1; text-align: center; color: #f5d77a; font-size: 0.82rem; letter-spacing: 0.04em; }
+    @media (max-width: 34rem) {
+      .sl-hero { padding-top: 6rem; }
+      .sh-principles > li.sl-pair { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .sl-sun-rays { animation: sl-rays 90s linear infinite; }
+      @keyframes sl-rays { from { transform: translateX(-50%) rotate(0deg); } to { transform: translateX(-50%) rotate(360deg); } }
+    }
   </style>
 </head>
 <body>
@@ -197,11 +307,26 @@
   </header>
 
     <main id="sunlight-pharma" class="sg-main" data-category="sunlight_governance" data-sunlight-subtag="sunlight_pharma">
+    <div class="sl-hero" data-sl-hero>
+      <div class="sl-sun" aria-hidden="true" data-sl-rising-sun><span class="sl-sun-rays"></span><span class="sl-sun-glow"></span><span class="sl-sun-disc"></span><span class="sl-sun-horizon"></span></div>
     <p class="sg-eyebrow"><a href="/sunlight" data-sg-home>&larr; Sunlight Governance</a> &middot; <span class="sg-tag" data-sunlight-tag="sunlight_governance">☀️ Sunlight Governance</span> <span class="sg-tag" data-sunlight-tag="sunlight_pharma">💊 Sunlight Pharma &amp; Drug Pricing</span><span class="sg-stub" data-sg-ledger>First ledger &middot; partial</span></p>
     <h1 class="sg-title">Sunlight Pharma &amp; Drug Pricing</h1>
 
     <p class="sg-summary" id="sg-goal" data-sg-goal>Put Medicare negotiated drug prices, drug and device company payments, patents listed with the FDA, drug company annual reports and pharmacy benefit manager findings in one place, using only official public records.</p>
     <p class="sg-lede">Nobody can opt out of needing medicine. Much of the money trail behind a drug&rsquo;s price is already public, but it is spread across Medicare, FDA, SEC and FTC records. This page pulls the national picture together and points to the Utah figures on <a href="/sunlight-healthcare">Sunlight Healthcare</a>. Each number says what it is and what it is not.</p>
+
+    </div>
+
+    <nav class="sl-map" aria-label="Ledger chapters" data-sl-story-map>
+      <span class="sl-map-k">Follow the story &middot; five ledger chapters</span>
+      <ol>
+        <li><a href="#sg-negotiation">Medicare negotiated prices</a></li>
+        <li><a href="#sg-payments">Company payments</a></li>
+        <li><a href="#sg-patents">Patents listed with the FDA</a></li>
+        <li><a href="#sg-margins">Revenue, costs and margins</a></li>
+        <li><a href="#sg-pbm">Drug middlemen and rebates</a></li>
+      </ol>
+    </nav>
 
     <div class="sg-figs" data-sg-figs>
       <div class="sg-fig"><span class="sg-fig-label">Company payments, 2025</span><span class="sg-fig-num">$14.7<small>B</small></span><span class="sg-fig-sub">all Open Payments records, U.S. &middot; 1,833 companies</span></div>
@@ -209,8 +334,11 @@
       <div class="sg-fig"><span class="sg-fig-label">Patents listed with FDA</span><span class="sg-fig-num">6,646</span><span class="sg-fig-sub">distinct patents on 1,366 brand-name drug applications &middot; Orange Book, December 11, 2026</span></div>
     </div>
 
-    <section class="sg-card sg-entry" id="sg-negotiation" data-sg-ledger-section="negotiation" aria-labelledby="sg-negotiation-h">
-      <h2 id="sg-negotiation-h">Ledger 1: Medicare negotiated drug prices</h2>
+    <p class="sl-bridge" data-sl-bridge><span class="sl-bridge-k">Start here</span>Start with the price itself: what Medicare now negotiates for some of the most-used drugs, and how those prices compare with list prices.</p>
+
+    <section class="sg-card sg-entry sl-chapter" id="sg-negotiation" data-sg-ledger-section="negotiation" aria-labelledby="sg-negotiation-h">
+      <p class="sl-chap-k" aria-hidden="true"><span class="sl-chap-n">1</span>Chapter 1 of 5</p>
+      <h2 id="sg-negotiation-h" class="sl-chap-h">Ledger 1: Medicare negotiated drug prices</h2>
       <p>The Inflation Reduction Act of 2022 lets Medicare negotiate prices, called maximum fair prices, for certain drugs with no generic or biosimilar competition. CMS has published negotiated prices for three price years:</p>
       <ul style="margin-top:0.5rem;">
         <li><b>2026: 10 drugs.</b> In 2023 these drugs accounted for <b>$56.2 billion</b> in Part D gross covered drug costs, about 20% of the Part D total. CMS estimated the negotiated prices would have saved about <b>$6 billion</b> in net costs that year, about 22% lower.</li>
@@ -229,8 +357,11 @@
       <p class="sg-meta" style="margin-top:0.4rem;"><b>What this is:</b> CMS&rsquo;s own tables. List prices are wholesale acquisition costs (WAC) for a 30-day supply, which are not the prices patients or plans finally pay after rebates and discounts. For 2028, the comparison is Medicare gross cost for a 30-day supply, not list price. The savings are CMS estimates. <b>What it is not:</b> a price for everyone; the negotiated prices apply under Medicare. Source: CMS, <a href="https://www.cms.gov/files/document/fact-sheet-negotiated-prices-initial-price-applicability-year-2026.pdf" rel="noopener">Negotiated Prices for Initial Price Applicability Year 2026</a>, <a href="https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2027.pdf" rel="noopener">IPAY 2027</a> and <a href="https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2028.pdf" rel="noopener">IPAY 2028</a> fact sheets, listed on <a href="https://www.cms.gov/initiatives/medicare-prescription-drug-affordability/overview/medicare-drug-price-negotiation-program/selected-drugs-negotiated-prices" rel="noopener">Selected Drugs and Negotiated Prices</a>.</p>
     </section>
 
-    <section class="sg-card sg-entry" id="sg-payments" data-sg-ledger-section="open_payments" aria-labelledby="sg-payments-h">
-      <h2 id="sg-payments-h">Ledger 2: Drug and device company payments, nationwide</h2>
+    <p class="sl-bridge" data-sl-bridge><span class="sl-bridge-k">Next in the story</span>A drug&rsquo;s price is only one part of the money trail. The next chapter follows what drug and device companies report paying to doctors, clinicians and teaching hospitals.</p>
+
+    <section class="sg-card sg-entry sl-chapter" id="sg-payments" data-sg-ledger-section="open_payments" aria-labelledby="sg-payments-h">
+      <p class="sl-chap-k" aria-hidden="true"><span class="sl-chap-n">2</span>Chapter 2 of 5</p>
+      <h2 id="sg-payments-h" class="sl-chap-h">Ledger 2: Drug and device company payments, nationwide</h2>
       <p>The Physician Payments Sunshine Act makes drug and device companies report what they pay doctors, other clinicians and teaching hospitals. For <b>2025</b>, the most recent full year, CMS reports <b>$14,670,985,192</b> across all payment records nationwide, in <b>17,066,461</b> records from <b>1,833</b> companies.</p>
       <ul style="margin-top:0.5rem;">
         <li><b>General payments</b> (such as meals, speaking, consulting and royalties): $3,923,550,963.</li>
@@ -243,8 +374,11 @@
       <p class="sg-meta" style="margin-top:0.4rem;"><b>What this is:</b> totals as companies reported them to CMS. <b>What it is not:</b> proof of anything wrong. These payments are legal and include meals, speaking fees, research funding and royalties. Source: CMS <a href="https://openpaymentsdata.cms.gov/" rel="noopener">Open Payments</a>, <a href="https://download.cms.gov/openpayments/SMRY_RPTS_P06302026_06032026/PBLCTN_DSHBRD_P06302026_06032026.csv" rel="noopener">Summary Dashboard - all years</a> (published 2026-06-30).</p>
     </section>
 
-    <section class="sg-card sg-entry" id="sg-patents" data-sg-ledger-section="orange_book" aria-labelledby="sg-patents-h">
-      <h2 id="sg-patents-h">Ledger 3: Patents listed with the FDA</h2>
+    <p class="sl-bridge" data-sl-bridge><span class="sl-bridge-k">Next in the story</span>Payments show money moving between companies and clinicians. The next chapter looks at patents, the public listings that shape how long a brand-name drug can face less competition.</p>
+
+    <section class="sg-card sg-entry sl-chapter" id="sg-patents" data-sg-ledger-section="orange_book" aria-labelledby="sg-patents-h">
+      <p class="sl-chap-k" aria-hidden="true"><span class="sl-chap-n">3</span>Chapter 3 of 5</p>
+      <h2 id="sg-patents-h" class="sl-chap-h">Ledger 3: Patents listed with the FDA</h2>
       <p>Drug companies list patents for brand-name drugs in the FDA&rsquo;s Orange Book. In the data files dated <b>December 11, 2026</b>, <b>1,366</b> of the <b>5,568</b> brand-name drug applications (NDAs) in the Orange Book list at least one patent, and <b>6,646</b> distinct patents are listed in all.</p>
       <ul style="margin-top:0.5rem;">
         <li>Among applications with at least one listed patent, the median is <b>4</b> patents and the average is <b>5.9</b>.</li>
@@ -269,8 +403,11 @@
       <p class="sg-meta" style="margin-top:0.4rem;"><b>What this is:</b> counts from FDA’s own Purple Book files. A BLA can cover several strengths or presentations, so applications are counted once each. <b>What it is not:</b> a count of how long a biologic is protected, or a finding about any company. FDA says its role in publishing patent lists is ministerial, and it does not judge whether a patent is valid or infringed. A licensed biosimilar is not necessarily on the market. Sources: FDA, <a href="https://purplebooksearch.fda.gov/downloads" rel="noopener">Purple Book data downloads</a>, <a href="https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-November-data-download.csv" rel="noopener">November 2026 monthly data file (CSV)</a>, and the <a href="https://purplebooksearch.fda.gov/patent-list" rel="noopener">Purple Book Patent List</a> (read December 18, 2026).</p>
     </section>
 
-    <section class="sg-card sg-entry" id="sg-margins" data-sg-ledger-section="sec_10k" aria-labelledby="sg-margins-h">
-      <h2 id="sg-margins-h">Ledger 4: Drug company revenue, costs and margins</h2>
+    <p class="sl-bridge" data-sl-bridge><span class="sl-bridge-k">Next in the story</span>From patents, the story turns to the companies&rsquo; own books: revenue, costs, research spending and margins, as reported in annual filings.</p>
+
+    <section class="sg-card sg-entry sl-chapter" id="sg-margins" data-sg-ledger-section="sec_10k" aria-labelledby="sg-margins-h">
+      <p class="sl-chap-k" aria-hidden="true"><span class="sl-chap-n">4</span>Chapter 4 of 5</p>
+      <h2 id="sg-margins-h" class="sl-chap-h">Ledger 4: Drug company revenue, costs and margins</h2>
       <p>Public companies file an annual report (Form 10-K) with the SEC. Below are fiscal-year 2025 figures from five large companies, as reported in the SEC&rsquo;s structured filing data.</p>
       <div class="sg-scroll" style="margin-top:0.4rem;"><table class="sg-compare sg-bidtab" data-sg-sec><thead><tr><th>Company</th><th class="sg-num">Revenue</th><th class="sg-num">Cost of products sold</th><th class="sg-num">Gross margin</th><th class="sg-num">Net income</th><th class="sg-num">Net margin</th><th class="sg-num">Research and development</th><th class="sg-num">R&amp;D as % of revenue</th><th class="sg-num">R&amp;D as share of net income</th></tr></thead><tbody><tr><td><a href="https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/0000059478-26-000013-index.htm" rel="noopener">Eli Lilly and Company</a><span class="hc-note">10-K filed 2026-02-12 &middot; year ended 2025-12-31</span></td><td class="sg-num">$65.2 billion</td><td class="sg-num">$11.1 billion</td><td class="sg-num">83.0%</td><td class="sg-num">$20.6 billion</td><td class="sg-num">31.7%</td><td class="sg-num">$13.3 billion</td><td class="sg-num">20.5%</td><td class="sg-num">65%</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/0000310158-26-000063-index.htm" rel="noopener">Merck &amp; Co., Inc.</a><span class="hc-note">10-K filed 2026-02-24 &middot; year ended 2025-12-31</span></td><td class="sg-num">$65.0 billion</td><td class="sg-num">$16.4 billion</td><td class="sg-num">74.8%</td><td class="sg-num">$18.3 billion</td><td class="sg-num">28.1%</td><td class="sg-num">$15.8 billion</td><td class="sg-num">24.3%</td><td class="sg-num">86%</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/0000078003-26-000026-index.htm" rel="noopener">Pfizer Inc.</a><span class="hc-note">10-K filed 2026-02-26 &middot; year ended 2025-12-31</span></td><td class="sg-num">$62.6 billion</td><td class="sg-num">$16.1 billion</td><td class="sg-num">74.3%</td><td class="sg-num">$7.8 billion</td><td class="sg-num">12.4%</td><td class="sg-num">$10.4 billion</td><td class="sg-num">16.7%</td><td class="sg-num">134%</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/0001551152-26-000008-index.htm" rel="noopener">AbbVie Inc.</a><span class="hc-note">10-K filed 2026-02-20 &middot; year ended 2025-12-31</span></td><td class="sg-num">$61.2 billion</td><td class="sg-num">$18.2 billion</td><td class="sg-num">70.2%</td><td class="sg-num">$4.2 billion</td><td class="sg-num">6.9%</td><td class="sg-num">$9.1 billion</td><td class="sg-num">14.9%</td><td class="sg-num">215%</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/0000200406-26-000016-index.htm" rel="noopener">Johnson &amp; Johnson</a><span class="hc-note">10-K filed 2026-02-11 &middot; year ended 2025-12-28</span></td><td class="sg-num">$94.2 billion</td><td class="sg-num">$30.3 billion</td><td class="sg-num">67.9%</td><td class="sg-num">$26.8 billion</td><td class="sg-num">28.5%</td><td class="sg-num">$14.7 billion</td><td class="sg-num">15.6%</td><td class="sg-num">55%</td></tr></tbody></table></div>
       <div class="sg-viz" data-sg-viz="sec-net"><p class="sg-viz-title">Net margin, fiscal year 2025 (net income as a share of revenue)</p><ul class="sg-bars hc-wide"><li title="Eli Lilly and Company: 31.7% net margin"><span class="sg-bar-name">Eli Lilly and Company</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:100.0%;"></span></span><span class="sg-bar-val">31.7%</span></li><li title="Johnson &amp; Johnson: 28.5% net margin"><span class="sg-bar-name">Johnson &amp; Johnson</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:89.9%;"></span></span><span class="sg-bar-val">28.5%</span></li><li title="Merck &amp; Co., Inc.: 28.1% net margin"><span class="sg-bar-name">Merck &amp; Co., Inc.</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:88.6%;"></span></span><span class="sg-bar-val">28.1%</span></li><li title="Pfizer Inc.: 12.4% net margin"><span class="sg-bar-name">Pfizer Inc.</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:39.1%;"></span></span><span class="sg-bar-val">12.4%</span></li><li title="AbbVie Inc.: 6.9% net margin"><span class="sg-bar-name">AbbVie Inc.</span><span class="sg-bar-track" aria-hidden="true"><span class="sg-bar" style="width:21.8%;"></span></span><span class="sg-bar-val">6.9%</span></li></ul></div>
@@ -280,8 +417,11 @@
       <p class="sg-meta" style="margin-top:0.4rem;"><b>What this is:</b> company-wide totals for each company&rsquo;s whole business. Gross margin is revenue minus cost of products sold, divided by revenue; net margin is net income divided by revenue. Both are calculated from the reported figures. R&amp;D as % of revenue is the R&amp;D line divided by revenue; R&amp;D as share of net income is the R&amp;D line divided by net income. Both are calculated from the reported figures. <b>What it is not:</b> the margin on any one drug, or on U.S. sales alone. Johnson &amp; Johnson&rsquo;s totals include its medical device business. Source: SEC EDGAR Form 10-K filings linked in the table, read through the SEC&rsquo;s <a href="https://www.sec.gov/search-filings" rel="noopener">company filing</a> data.</p>
     </section>
 
-    <section class="sg-card sg-entry" id="sg-pbm" data-sg-ledger-section="pbm_rebates" aria-labelledby="sg-pbm-h">
-      <h2 id="sg-pbm-h">Ledger 5: Drug middlemen and rebates</h2>
+    <p class="sl-bridge" data-sl-bridge><span class="sl-bridge-k">Next in the story</span>Between the drug maker and the pharmacy counter sit middlemen. The last ledger chapter follows pharmacy benefit managers and rebates.</p>
+
+    <section class="sg-card sg-entry sl-chapter" id="sg-pbm" data-sg-ledger-section="pbm_rebates" aria-labelledby="sg-pbm-h">
+      <p class="sl-chap-k" aria-hidden="true"><span class="sl-chap-n">5</span>Chapter 5 of 5</p>
+      <h2 id="sg-pbm-h" class="sl-chap-h">Ledger 5: Drug middlemen and rebates</h2>
       <p>Pharmacy benefit managers (PBMs) manage prescription drug benefits for health plans and negotiate rebates with drug companies. Their contracts are mostly private, but federal agencies have published findings:</p>
       <ul style="margin-top:0.5rem;">
         <li><b>FTC interim staff report, July 9, 2024.</b> The top three PBMs processed nearly 80% of the approximately 6.6 billion prescriptions dispensed by U.S. pharmacies in 2023, and the top six processed more than 90%. Pharmacies affiliated with the three largest PBMs received 68% of specialty drug dispensing revenue in 2023.</li>
@@ -290,6 +430,8 @@
       </ul>
       <p class="sg-meta" style="margin-top:0.4rem;"><b>What this is:</b> findings as the agencies stated them. The FTC reports are staff reports from an ongoing study. <b>What it is not:</b> a finding about any one plan, pharmacy or patient. Sources: FTC, <a href="https://www.ftc.gov/news-events/news/press-releases/2024/07/ftc-releases-interim-staff-report-prescription-drug-middlemen" rel="noopener">interim staff report release (2024)</a> and <a href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-releases-second-interim-staff-report-prescription-drug-middlemen" rel="noopener">second interim staff report release (2025)</a>; GAO, <a href="https://www.gao.gov/products/gao-23-105270" rel="noopener">GAO-23-105270</a>.</p>
     </section>
+
+    <p class="sl-bridge" data-sl-bridge><span class="sl-bridge-k">Where the story goes next</span>That is the five ledger chapters. Below, see what is not yet in this ledger, the minimum a full ledger would show, and the Market-Power Test.</p>
 
     <section class="sg-card" id="sg-notyet" data-sg-notyet aria-labelledby="sg-notyet-h">
       <h2 id="sg-notyet-h">Not yet in this ledger</h2>
