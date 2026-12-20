@@ -1,0 +1,175 @@
+{
+ "_note": "Batch 4 of state-legislator URL seeding for the raw-ingest URL resolver's step 6 (netlify/lib/raw-ingest-resolve.mjs resolveOpenStates). Same record shape as db/raw-ingest-openstates-member-pages-2026-12.json and db/raw-ingest-state-leg-url-seed-batch1/2/3.json, all left byte-for-byte unchanged; netlify/lib/raw-ingest-core.mjs merges these rows AFTER batch 3, batch 2, batch 1 and the Open States file before step 6 runs. Rows: official legislature member pages for 10 of the 35 scattered sitting tier-3 state legislators still without a raw-ingest URL after batch 3 (AK, TX, DE, ID, MO, NM, IN, NY). galaviz_id is the one intended override: the Open States file has it as an ID house row that step 6 rejects (the site office is now Idaho State Senator), and this senate row replaces it. howell_mt is left out: its official page is the hash route https://legislators.legmt.gov/#/legislator/117, which page-ownership.mjs does not read as the member's own page. Zero Tavily calls.",
+ "version": "state-leg-url-seed-batch4-v1",
+ "batch": 4,
+ "states": [
+  "AK",
+  "TX",
+  "DE",
+  "ID",
+  "MO",
+  "NM",
+  "IN",
+  "NY"
+ ],
+ "source": "https://www.akleg.gov/basis/Member/Detail/34?code=jim; https://house.texas.gov/members/; https://housedems.delaware.gov/members/house-district-15/; https://legislature.idaho.gov/legislators/c2mhy/; https://house.mo.gov/MemberDetails.aspx?district=9; https://www.nmlegis.gov/Members/Legislator; https://iga.in.gov/legislative/2026/legislators/; Wayback snapshot of https://www.nysenate.gov/senators/bill-weber (2026-11-21); https://data.openstates.org/people/current/{ak,tx,de,id,mo,in,ny}.csv (fetched 2026-12-20)",
+ "fetched_on": "2026-12-20",
+ "summary": {
+  "seeded": 10,
+  "by_state_chamber": {
+   "AK house": 1,
+   "TX house": 2,
+   "DE house": 1,
+   "ID senate": 1,
+   "MO house": 1,
+   "NM house": 2,
+   "IN house": 1,
+   "NY senate": 1
+  }
+ },
+ "politicians": {
+  "jimmie_ak": {
+   "url": "https://www.akleg.gov/basis/Member/Detail/34?code=jim",
+   "state": "AK",
+   "chamber": "house",
+   "district": "38",
+   "openstates_id": "ocd-person/1454451c-f821-4b6d-903e-07bef45ab0de",
+   "openstates_name": "Nellie Jimmie",
+   "accepted_because": [
+    "sitting Alaska legislator (Alaska State Representative) on the PolitiDex roster with no raw-ingest URL",
+    "exactly one current Open States AK house record for Nellie Jimmie (ocd-person/1454451c-f821-4b6d-903e-07bef45ab0de), District 38, listing this official member page",
+    "the official Alaska Legislature member detail page (akleg.gov BASIS) names \"Representative Nellie Unangiq Jimmie\", District 38, 34th Legislature",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "louderback_tx": {
+   "url": "https://house.texas.gov/members/4620",
+   "state": "TX",
+   "chamber": "house",
+   "district": "30",
+   "openstates_id": "ocd-person/dd3e49ca-2b2b-4a83-ae63-0ade6ccef73f",
+   "openstates_name": "A.J. Louderback",
+   "accepted_because": [
+    "sitting Texas legislator (Texas State Representative) on the PolitiDex roster with no raw-ingest URL",
+    "exactly one current Open States TX house record for A.J. Louderback (ocd-person/dd3e49ca-2b2b-4a83-ae63-0ade6ccef73f), District 30, listing this official member page",
+    "the official Texas House member page title reads \"Website for Rep. Louderback, AJ.\" and the page names District 30",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "lozano_tx": {
+   "url": "https://house.texas.gov/members/2065",
+   "state": "TX",
+   "chamber": "house",
+   "district": "43",
+   "openstates_id": "ocd-person/a43f2db5-4b24-4dfa-af7f-a2c7cbc5ea21",
+   "openstates_name": "J.M. Lozano",
+   "accepted_because": [
+    "sitting Texas legislator (Texas State Representative) on the PolitiDex roster with no raw-ingest URL",
+    "exactly one current Open States TX house record for J.M. Lozano (ocd-person/a43f2db5-4b24-4dfa-af7f-a2c7cbc5ea21), District 43, listing this official member page",
+    "the official Texas House member page title reads \"Website for Rep. Lozano, J. M.\" and the page names District 43",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "kam_smith_de": {
+   "url": "https://housedems.delaware.gov/members/house-district-15/",
+   "state": "DE",
+   "chamber": "house",
+   "district": "15",
+   "openstates_id": "ocd-person/5b43a977-2fe9-49e8-b3de-6873eab0692c",
+   "openstates_name": "Kam Smith",
+   "accepted_because": [
+    "sitting Delaware legislator (Delaware State Representative) on the PolitiDex roster with no raw-ingest URL",
+    "exactly one current Open States DE house record for Kam Smith (ocd-person/5b43a977-2fe9-49e8-b3de-6873eab0692c), District 15, listing this member page",
+    "the Delaware House Democrats member page (the chamber caucus site on delaware.gov) names \"Representative Kamela Smith\", District 15",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "galaviz_id": {
+   "url": "https://legislature.idaho.gov/legislators/c2mhy/",
+   "state": "ID",
+   "chamber": "senate",
+   "district": "16",
+   "openstates_id": "ocd-person/b5b4cf71-98db-47f1-84ec-087a4b46641a",
+   "openstates_name": "Soñia Galaviz",
+   "accepted_because": [
+    "sitting Idaho legislator (Idaho State Senator) on the PolitiDex roster with no raw-ingest URL",
+    "the Open States member-page file carries galaviz_id as an ID house row (District 16A, https://legislature.idaho.gov/legislators/membership/2026/id7862/), which step 6 correctly rejects because the site office is now Idaho State Senator",
+    "the current Open States ID list has Soñia Galaviz as upper chamber, District 16, and lists this official legislature.idaho.gov member page",
+    "the official Idaho Legislature page is titled \"2027 Soñia Galaviz - Idaho State Legislature\" and names \"Senator Soñia R. Galaviz (D)\", District 16 (served 2 terms in the House 2022-2026)",
+    "spread after the Open States file, so this senate row overrides the stale house row for galaviz_id only",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "van_schoiack_mo": {
+   "url": "https://house.mo.gov/MemberDetails.aspx?district=9",
+   "state": "MO",
+   "chamber": "house",
+   "district": "009",
+   "openstates_id": "ocd-person/f3250139-5c42-40d9-b535-2e7137f83f1e",
+   "openstates_name": "Dean Van Schoiack",
+   "accepted_because": [
+    "sitting Missouri legislator (Missouri State Representative) on the PolitiDex roster with no raw-ingest URL",
+    "exactly one current Open States MO house record for Dean VanSchoiack (ocd-person/f3250139-5c42-40d9-b535-2e7137f83f1e), District 9, listing this official member page",
+    "step 6 compares openstates_name with the roster name, so it is the roster name Dean Van Schoiack here; Open States lists them as Dean VanSchoiack",
+    "the official Missouri House member page title reads \"Representative Dean Van Schoiack\", District 009",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "lori_martinez_nm": {
+   "url": "https://www.nmlegis.gov/Members/Legislator?SponCode=HMALO",
+   "state": "NM",
+   "chamber": "house",
+   "district": "37",
+   "openstates_id": null,
+   "openstates_name": "Lori Martinez",
+   "accepted_because": [
+    "sitting New Mexico legislator (New Mexico State Representative) on the PolitiDex roster with no raw-ingest URL",
+    "the official New Mexico Legislature member page (nmlegis.gov) names \"Representative Lori Martinez - (D) District: 37\", Representative since 2026",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "no Open States id recorded: the current Open States NM list does not carry this member, and the row does not depend on it"
+   ]
+  },
+  "yolanda_jaramillo_nm": {
+   "url": "https://www.nmlegis.gov/Members/Legislator?SponCode=HJAYO",
+   "state": "NM",
+   "chamber": "house",
+   "district": "41",
+   "openstates_id": null,
+   "openstates_name": "Yolanda Jaramillo",
+   "accepted_because": [
+    "sitting New Mexico legislator (New Mexico State Representative) on the PolitiDex roster with no raw-ingest URL",
+    "the official New Mexico Legislature member page (nmlegis.gov) names \"Representative Yolanda Jaramillo - (D) District: 41\"",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "no Open States id recorded: the current Open States NM list does not carry this member, and the row does not depend on it"
+   ]
+  },
+  "sweet_in": {
+   "url": "https://iga.in.gov/legislative/2026/legislators/legislator_lorissa_sweet_1",
+   "state": "IN",
+   "chamber": "house",
+   "district": "50",
+   "openstates_id": "ocd-person/3568c1ff-87a5-4121-a468-ced11a824691",
+   "openstates_name": "Lorissa Sweet",
+   "accepted_because": [
+    "sitting Indiana legislator (Indiana State Representative) on the PolitiDex roster with no raw-ingest URL",
+    "the official Indiana General Assembly legislator list for 2026 (iga.in.gov) lists Representative Lorissa Sweet, District 50, at this URL",
+    "exactly one current Open States IN house record for Lorissa Sweet (ocd-person/3568c1ff-87a5-4121-a468-ced11a824691), District 50",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "weber_ny": {
+   "url": "https://www.nysenate.gov/senators/bill-weber",
+   "state": "NY",
+   "chamber": "senate",
+   "district": "SD 38",
+   "openstates_id": "ocd-person/8285be34-48a9-4bbe-b231-f8e5f40df301",
+   "openstates_name": "Bill Weber",
+   "accepted_because": [
+    "sitting New York legislator (New York State Senator) on the PolitiDex roster with no raw-ingest URL",
+    "exactly one current Open States NY senate record for Bill Weber (ocd-person/8285be34-48a9-4bbe-b231-f8e5f40df301), District 38, listing this official member page",
+    "live nysenate.gov blocks automated fetches, so the page was verified from the archived official nysenate.gov Wayback snapshot of 2026-11-21, titled \"Senator Bill Weber | NYSenate.gov\", naming \"New York State Senator Bill Weber\", 38th Senate District",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  }
+ }
+}
