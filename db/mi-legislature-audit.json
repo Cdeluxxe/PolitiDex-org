@@ -1,0 +1,912 @@
+{
+  "jurisdiction": "MI",
+  "state": "MI",
+  "stateName": "Michigan",
+  "legislature": "103rd Michigan Legislature (2025–2026; 148 seats: 38 Senate + 110 House)",
+  "auditedAt": "2026-12-20",
+  "officialSources": [
+    "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/",
+    "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/",
+    "https://www.legislature.mi.gov/Bills/Bill"
+  ],
+  "seats": {
+    "total": 148,
+    "house": 110,
+    "senate": 38,
+    "onRosterHouse": 110,
+    "onRosterSenate": 38
+  },
+  "rosterMatch": {
+    "rollCallNamesSeen": 148,
+    "rollCallNamesMatched": 148,
+    "houseNamesSeen": 110,
+    "senateNamesSeen": 38,
+    "houseMatchedProfiles": 110,
+    "senateMatchedProfiles": 38,
+    "onRosterMatchedProfiles": 148,
+    "houseCastVotes": 4616,
+    "allCachedRollCallFiles": 100,
+    "allCachedHouseCastVotes": "5136/5136",
+    "allCachedSenateCastVotes": "1722/1722",
+    "senateCastVotes": 1561,
+    "fullDatasetMatchRatePct": 100
+  },
+  "midSessionTransitions": [
+    "No 103rd Michigan legislator departed mid-session; roll.departed is empty on every roll call.",
+    "SD 35 was vacant until Chedrick Greene (chedrick_greene_mi) was seated in 2026; Senate roll calls taken before then list 37 senators. A vacancy, not a departed member.",
+    "Leadership offices matched to their own profiles: Speaker Matt Hall (matt_hall, HD 42), Democratic Leader Ranjeev Puri (ranjeev_puri, HD 24), Senate Majority Leader Winnie Brinks (winnie_brinks, SD 29)."
+  ],
+  "departedIsolated": {
+    "House": {},
+    "Senate": {}
+  },
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "houseRollsAudited": 15,
+    "senateRollsAudited": 15,
+    "exactTallyMatches": 30,
+    "floorFinalPassageOnly": true,
+    "zeroUnrecognizedVoters": true,
+    "rosterMatchThresholdPct": 90,
+    "actualMatchRatePct": 100,
+    "passed": true
+  },
+  "summary": {
+    "passed": true,
+    "rollsAudited": 30,
+    "exactTallyMatchPct": 100,
+    "fullDatasetMatchRatePct": 100,
+    "unrecognizedVoters": 0
+  },
+  "votesSummary": {
+    "mappedBills": 45,
+    "refusedBills": 5,
+    "totalRolls": 90,
+    "houseRolls": 45,
+    "senateRolls": 45,
+    "contestedCountingRolls": 77,
+    "lopsidedRollsSkippedAtRead": 13
+  },
+  "sample": [
+    {
+      "bill": "SB 8",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-02-19",
+      "rcs": "RC8",
+      "stage": "Passage (Immediate Effect) — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2025-HJ-02-19-018.htm",
+      "journal": "HJ 18 Pg. 129",
+      "tally": [
+        69,
+        40,
+        1
+      ],
+      "printedTally": [
+        69,
+        40
+      ],
+      "billPageTally": [
+        69,
+        40
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 109,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4951",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-09-25",
+      "rcs": "RC234",
+      "stage": "Passage (Immediate Effect) — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2025-HJ-09-25-087.htm",
+      "journal": "HJ 87 Pg. 1044",
+      "tally": [
+        78,
+        21,
+        11
+      ],
+      "printedTally": [
+        78,
+        21
+      ],
+      "billPageTally": [
+        78,
+        21
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 99,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 5806",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-07-03",
+      "rcs": "RC335",
+      "stage": "Floor Passage Vote — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-07-03-056.htm",
+      "journal": "HJ 56 Pg. 1221",
+      "tally": [
+        94,
+        12,
+        4
+      ],
+      "printedTally": [
+        94,
+        12
+      ],
+      "billPageTally": [
+        94,
+        12
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 106,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 722",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-07-03",
+      "rcs": "RC296",
+      "stage": "Passage (Immediate Effect) — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-07-03-056.htm",
+      "journal": "HJ 56 Pg. 992",
+      "tally": [
+        97,
+        11,
+        2
+      ],
+      "printedTally": [
+        97,
+        11
+      ],
+      "billPageTally": [
+        97,
+        11
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 108,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4062",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-07-03",
+      "rcs": "RC326",
+      "stage": "Floor Passage Vote — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-07-03-056.htm",
+      "journal": "HJ 56 Pg. 1027",
+      "tally": [
+        89,
+        18,
+        3
+      ],
+      "printedTally": [
+        89,
+        18
+      ],
+      "billPageTally": [
+        89,
+        18
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 107,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 293",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-07-03",
+      "rcs": "RC292",
+      "stage": "Passage (Immediate Effect) — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-07-03-056.htm",
+      "journal": "HJ 56 Pg. 988",
+      "tally": [
+        84,
+        24,
+        2
+      ],
+      "printedTally": [
+        84,
+        24
+      ],
+      "billPageTally": [
+        84,
+        24
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 108,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4746",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-09-03",
+      "rcs": "RC186",
+      "stage": "Passage (Immediate Effect) — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2025-HJ-09-03-078.htm",
+      "journal": "HJ 78 Pg. 895",
+      "tally": [
+        77,
+        28,
+        5
+      ],
+      "printedTally": [
+        77,
+        28
+      ],
+      "billPageTally": [
+        77,
+        28
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 105,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 793",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-12-16",
+      "rcs": "RC439",
+      "stage": "Passage (Immediate Effect) — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-12-16-089.htm",
+      "journal": "HJ 89 Pg. 0",
+      "tally": [
+        63,
+        35,
+        12
+      ],
+      "printedTally": [
+        63,
+        35
+      ],
+      "billPageTally": [
+        63,
+        35
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 98,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 5099",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-12-02",
+      "rcs": "RC387",
+      "stage": "Passage (Immediate Effect) — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-12-02-086.htm",
+      "journal": "HJ 86 Pg. 1871",
+      "tally": [
+        80,
+        17,
+        13
+      ],
+      "printedTally": [
+        80,
+        17
+      ],
+      "billPageTally": [
+        80,
+        17
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 97,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 6243",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-08-26",
+      "rcs": "RC356",
+      "stage": "Passage (Immediate Effect) — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-08-26-063.htm",
+      "journal": "HJ 63 Pg. 1658",
+      "tally": [
+        83,
+        15,
+        12
+      ],
+      "printedTally": [
+        83,
+        15
+      ],
+      "billPageTally": [
+        83,
+        15
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 98,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 938",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-12-03",
+      "rcs": "RC398",
+      "stage": "Passage — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-12-03-087.htm",
+      "journal": "HJ 87 Pg. 1893",
+      "tally": [
+        90,
+        10,
+        10
+      ],
+      "printedTally": [
+        90,
+        10
+      ],
+      "billPageTally": [
+        90,
+        10
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 100,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4220",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-12-17",
+      "rcs": "RC451",
+      "stage": "Floor Passage Vote — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-12-17-090.htm",
+      "journal": "HJ 90 Pg. 0",
+      "tally": [
+        80,
+        15,
+        15
+      ],
+      "printedTally": [
+        80,
+        15
+      ],
+      "billPageTally": [
+        80,
+        15
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 95,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 698",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-12-16",
+      "rcs": "RC413",
+      "stage": "Passage — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-12-16-089.htm",
+      "journal": "HJ 89 Pg. 0",
+      "tally": [
+        91,
+        10,
+        9
+      ],
+      "printedTally": [
+        91,
+        10
+      ],
+      "billPageTally": [
+        91,
+        10
+      ],
+      "tallyVerified": true,
+      "contested": false,
+      "rosterMatched": 101,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4947",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-01-14",
+      "rcs": "RC8",
+      "stage": "Passage (Immediate Effect) — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-01-14-001.htm",
+      "journal": "HJ 1 Pg. 13",
+      "tally": [
+        87,
+        22,
+        1
+      ],
+      "printedTally": [
+        87,
+        22
+      ],
+      "billPageTally": [
+        87,
+        22
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 109,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 979",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-12-16",
+      "rcs": "RC433",
+      "stage": "Passage (Immediate Effect) — House",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/House/htm/2026-HJ-12-16-089.htm",
+      "journal": "HJ 89 Pg. 0",
+      "tally": [
+        73,
+        25,
+        12
+      ],
+      "printedTally": [
+        73,
+        25
+      ],
+      "billPageTally": [
+        73,
+        25
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 98,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 8",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-02-13",
+      "rcs": "RC7",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2025-SJ-02-13-014.htm",
+      "journal": "SJ 14 Pg. 117",
+      "tally": [
+        20,
+        12,
+        5
+      ],
+      "printedTally": [
+        20,
+        12
+      ],
+      "billPageTally": [
+        20,
+        12
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 32,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4951",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-10-03",
+      "rcs": "RC264",
+      "stage": "Passage (Immediate Effect) — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2025-SJ-10-03-088.htm",
+      "journal": "SJ 88 Pg. 1059",
+      "tally": [
+        19,
+        17,
+        1
+      ],
+      "printedTally": [
+        19,
+        17
+      ],
+      "billPageTally": [
+        19,
+        17
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 36,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 5806",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-07-03",
+      "rcs": "RC181",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2026-SJ-07-03-062.htm",
+      "journal": "SJ 62 Pg. 801",
+      "tally": [
+        21,
+        15,
+        2
+      ],
+      "printedTally": [
+        21,
+        15
+      ],
+      "billPageTally": [
+        21,
+        15
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 36,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 722",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-12-09",
+      "rcs": "RC329",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2025-SJ-12-09-109.htm",
+      "journal": "SJ 109 Pg. 1815",
+      "tally": [
+        22,
+        13,
+        2
+      ],
+      "printedTally": [
+        22,
+        13
+      ],
+      "billPageTally": [
+        22,
+        13
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4062",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-07-03",
+      "rcs": "RC194",
+      "stage": "Passage (Immediate Effect) — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2026-SJ-07-03-062.htm",
+      "journal": "SJ 62 Pg. 814",
+      "tally": [
+        29,
+        7,
+        2
+      ],
+      "printedTally": [
+        29,
+        7
+      ],
+      "billPageTally": [
+        29,
+        7
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 36,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 293",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-09-18",
+      "rcs": "RC229",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2025-SJ-09-18-079.htm",
+      "journal": "SJ 79 Pg. 954",
+      "tally": [
+        29,
+        4,
+        4
+      ],
+      "printedTally": [
+        29,
+        4
+      ],
+      "billPageTally": [
+        29,
+        4
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 33,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4746",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-07-03",
+      "rcs": "RC176",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2026-SJ-07-03-062.htm",
+      "journal": "SJ 62 Pg. 796",
+      "tally": [
+        35,
+        1,
+        2
+      ],
+      "printedTally": [
+        35,
+        1
+      ],
+      "billPageTally": [
+        35,
+        1
+      ],
+      "tallyVerified": true,
+      "contested": false,
+      "rosterMatched": 36,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 793",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-07-02",
+      "rcs": "RC171",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2026-SJ-07-02-061.htm",
+      "journal": "SJ 61 Pg. 770",
+      "tally": [
+        26,
+        11,
+        1
+      ],
+      "printedTally": [
+        26,
+        11
+      ],
+      "billPageTally": [
+        26,
+        11
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 37,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 5099",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-12-16",
+      "rcs": "RC299",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2026-SJ-12-16-088.htm",
+      "journal": "SJ 88 Pg. 0",
+      "tally": [
+        22,
+        12,
+        4
+      ],
+      "printedTally": [
+        22,
+        12
+      ],
+      "billPageTally": [
+        22,
+        12
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 34,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 6243",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-12-16",
+      "rcs": "RC309",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2026-SJ-12-16-088.htm",
+      "journal": "SJ 88 Pg. 0",
+      "tally": [
+        25,
+        7,
+        6
+      ],
+      "printedTally": [
+        25,
+        7
+      ],
+      "billPageTally": [
+        25,
+        7
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 32,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 938",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-12-15",
+      "rcs": "RC284",
+      "stage": "Floor Passage Vote — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2026-SJ-12-15-087.htm",
+      "journal": "SJ 87 Pg. 0",
+      "tally": [
+        33,
+        4,
+        1
+      ],
+      "printedTally": [
+        33,
+        4
+      ],
+      "billPageTally": [
+        33,
+        4
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 37,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4220",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-12-16",
+      "rcs": "RC301",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2026-SJ-12-16-088.htm",
+      "journal": "SJ 88 Pg. 0",
+      "tally": [
+        27,
+        5,
+        6
+      ],
+      "printedTally": [
+        27,
+        5
+      ],
+      "billPageTally": [
+        27,
+        5
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 32,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 698",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-03-18",
+      "rcs": "RC41",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2026-SJ-03-18-026.htm",
+      "journal": "SJ 26 Pg. 237",
+      "tally": [
+        28,
+        5,
+        4
+      ],
+      "printedTally": [
+        28,
+        5
+      ],
+      "billPageTally": [
+        28,
+        5
+      ],
+      "tallyVerified": true,
+      "contested": true,
+      "rosterMatched": 33,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "HB 4947",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-12-17",
+      "rcs": "RC319",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2026-SJ-12-17-089.htm",
+      "journal": "SJ 89 Pg. 0",
+      "tally": [
+        30,
+        1,
+        7
+      ],
+      "printedTally": [
+        30,
+        1
+      ],
+      "billPageTally": [
+        30,
+        1
+      ],
+      "tallyVerified": true,
+      "contested": false,
+      "rosterMatched": 31,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "SB 979",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-10-14",
+      "rcs": "RC261",
+      "stage": "Passage — Senate",
+      "sourceUrl": "https://www.legislature.mi.gov/documents/2025-2026/journal/Senate/htm/2026-SJ-10-14-073.htm",
+      "journal": "SJ 73 Pg. 1543",
+      "tally": [
+        34,
+        0,
+        4
+      ],
+      "printedTally": [
+        34,
+        0
+      ],
+      "billPageTally": [
+        34,
+        0
+      ],
+      "tallyVerified": true,
+      "contested": false,
+      "rosterMatched": 34,
+      "departed": 0,
+      "unrecognized": 0
+    }
+  ]
+}
