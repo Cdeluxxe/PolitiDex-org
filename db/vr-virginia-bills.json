@@ -1,0 +1,641 @@
+{
+  "state": "VA",
+  "stateName": "Virginia",
+  "legislature": "Virginia General Assembly",
+  "sessions": [
+    "2026 Regular Session"
+  ],
+  "source": "Virginia General Assembly official Legislative Information System (lis.virginia.gov) bill details and official LIS bulk datasets (lis.blob.core.windows.net/lisfiles/20261/: BILLS.CSV, HISTORY.CSV, VOTE.CSV, Members.csv, Summaries.csv)",
+  "bills": [
+    {
+      "bill": "HB1",
+      "year": 2026,
+      "session": "20261",
+      "title": "Minimum wage increase to $15.00 per hour by January 1, 2028",
+      "outcome": "Chapter 350 of 2026, enacted 2026-04-08",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB1",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "supportMeaning": "yea_supports",
+          "rationale": "Codifies Virginia's $12.77 hourly minimum wage and increases the state minimum wage incrementally to $13.75 and then $15.00 per hour by January 1, 2028."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises the statutory wage floor for hourly workers across Virginia through scheduled statewide minimum wage increases."
+        }
+      ]
+    },
+    {
+      "bill": "HB2",
+      "year": 2026,
+      "session": "20261",
+      "title": "Electric utility energy efficiency upgrades for low-income residents",
+      "outcome": "Chapter 1030 of 2026, enacted 2026-04-22",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB2",
+      "issues": [
+        {
+          "issueKey": "building_appliance_efficiency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs Phase I and Phase II electric utilities to expand energy efficiency upgrades aimed at lowering residential heating and energy consumption."
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes state policy to reduce heating-related costs of living for low-income Virginia households through utility-funded efficiency upgrades."
+        }
+      ]
+    },
+    {
+      "bill": "HB4",
+      "year": 2026,
+      "session": "20261",
+      "title": "Affordable housing preservation and local right of first refusal",
+      "outcome": "Chapter 352 of 2026, enacted 2026-04-08",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB4",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a statutory framework authorizing Virginia localities to preserve publicly supported affordable housing by exercising a right of first refusal."
+        }
+      ]
+    },
+    {
+      "bill": "HB5",
+      "year": 2026,
+      "session": "20261",
+      "title": "Paid sick leave requirement for private and public employers",
+      "outcome": "Chapter 1128 of 2026, enacted 2026-05-20",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB5",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires private employers and state and local governments to provide one hour of paid sick leave for every 30 hours worked, with civil enforcement remedies."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a statewide paid sick leave workplace standard protecting workers from losing pay when ill or caring for family."
+        }
+      ]
+    },
+    {
+      "bill": "HB6",
+      "year": 2026,
+      "session": "20261",
+      "title": "Statutory right to obtain contraception",
+      "outcome": "Chapter 524 of 2026, enacted 2026-04-08",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB6",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes an enforceable statutory right in Virginia to obtain contraceptives and engage in contraception."
+        }
+      ]
+    },
+    {
+      "bill": "HB19",
+      "year": 2026,
+      "session": "20261",
+      "title": "Firearm prohibition after assault and battery of a family member or intimate partner",
+      "outcome": "Chapter 527 of 2026, enacted 2026-04-10",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB19",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands Virginia's prohibition on purchasing, possessing, or transporting firearms following conviction for assault and battery of an intimate partner or family member."
+        }
+      ]
+    },
+    {
+      "bill": "HB21",
+      "year": 2026,
+      "session": "20261",
+      "title": "Firearm industry standards of responsible conduct and civil liability",
+      "outcome": "Chapter 529 of 2026, enacted 2026-04-10",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB21",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires firearm industry members to implement reasonable controls on manufacturing, marketing, and sales and authorizes civil liability for violations."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes new state statutory conduct mandates and civil litigation exposure on firearm manufacturers and dealers."
+        }
+      ]
+    },
+    {
+      "bill": "HB25",
+      "year": 2026,
+      "session": "20261",
+      "title": "Railroad safety minimum two-person freight train crew",
+      "outcome": "Chapter 548 of 2026, enacted 2026-04-13",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB25",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires a crew of at least two qualified individuals on freight trains, locomotives, and light engines operating in Virginia."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Preserves two-person crew staffing requirements for railroad workers moving freight across the Commonwealth."
+        }
+      ]
+    },
+    {
+      "bill": "HB26",
+      "year": 2026,
+      "session": "20261",
+      "title": "Sentence modification process for felony marijuana-related offenses",
+      "outcome": "Chapter 1103 of 2026, enacted 2026-05-14",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB26",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a judicial process to petition for modification of sentences for prior felony marijuana-related convictions and supervision violations."
+        },
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows courts to review and reduce past felony sentences tied to marijuana possession, manufacture, or distribution."
+        }
+      ]
+    },
+    {
+      "bill": "HB38",
+      "year": 2026,
+      "session": "20261",
+      "title": "Public schools mental health awareness training for teachers and staff",
+      "outcome": "Chapter 47 of 2026, enacted 2026-04-02",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB38",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires full-time public school teachers and designated school personnel to complete mental health awareness training."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands mandatory student mental health training requirements across Virginia public school divisions."
+        }
+      ]
+    },
+    {
+      "bill": "HB40",
+      "year": 2026,
+      "session": "20261",
+      "title": "Prohibition on plastic firearms, unfinished receivers, and unserialized ghost guns",
+      "outcome": "Chapter 531 of 2026, enacted 2026-04-10",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB40",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a Class 5 felony for knowingly manufacturing, importing, purchasing, transferring, or possessing plastic or unserialized ghost firearms and unfinished receivers."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bans homemade unserialized firearms and unfinished frames or receivers under felony criminal penalties."
+        }
+      ]
+    },
+    {
+      "bill": "HB67",
+      "year": 2026,
+      "session": "20261",
+      "title": "Offshore Wind Industry Workforce Program",
+      "outcome": "Chapter 361 of 2026, enacted 2026-04-08",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB67",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Virginia Department of Energy to develop workforce training programs and resources supporting offshore wind energy development."
+        }
+      ]
+    },
+    {
+      "bill": "HB82",
+      "year": 2026,
+      "session": "20261",
+      "title": "Absentee ballot receipt and cure deadline extended to 5:00 p.m. on third day after election",
+      "outcome": "Chapter 61 of 2026, enacted 2026-04-06",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB82",
+      "issues": [
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends the deadline to 5:00 p.m. on the third day after an election for receipt of postmarked absentee ballots and ballot-cure documentation."
+        },
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives absentee voters additional time after Election Day for ballots and curing information to arrive and be counted."
+        }
+      ]
+    },
+    {
+      "bill": "HB217",
+      "year": 2026,
+      "session": "20261",
+      "title": "Prohibition on purchase, sale, or transfer of assault firearms and certain ammunition feeding devices",
+      "outcome": "Chapter 1106 of 2026, enacted 2026-05-14",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB217",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits the import, sale, manufacture, purchase, or transfer of defined assault firearms and covered ammunition feeding devices under criminal penalty."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts lawful acquisition and transfer of covered semiautomatic firearms and magazines in Virginia."
+        }
+      ]
+    },
+    {
+      "bill": "HB273",
+      "year": 2026,
+      "session": "20261",
+      "title": "Law-enforcement officers duty to render aid upon danger to life or limb",
+      "outcome": "Chapter 583 of 2026, enacted 2026-04-13",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB273",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes an affirmative statutory duty for on-duty law-enforcement officers to render aid to any person observed suffering serious danger to life or limb."
+        }
+      ]
+    },
+    {
+      "bill": "HB318",
+      "year": 2026,
+      "session": "20261",
+      "title": "Virginia Parole Board expansion and juvenile offender parole procedures",
+      "outcome": "Chapter 1046 of 2026, enacted 2026-04-22",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB318",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands the Virginia Parole Board from up to five to at least 11 members and updates parole review procedures and considerations for juvenile offenders."
+        }
+      ]
+    },
+    {
+      "bill": "HB328",
+      "year": 2026,
+      "session": "20261",
+      "title": "Health insurance essential health benefits benchmark plan update",
+      "outcome": "Chapter 1048 of 2026, enacted 2026-04-22",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB328",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Bureau of Insurance to select an updated essential health benefits benchmark plan governing covered health insurance benefits in Virginia."
+        }
+      ]
+    },
+    {
+      "bill": "HB355",
+      "year": 2026,
+      "session": "20261",
+      "title": "Public school grades 6–12 annual mental health screening guidance",
+      "outcome": "Chapter 593 of 2026, enacted 2026-04-13",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB355",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Department of Education's School Health Services Committee to develop guidance and best practices for annual mental health screenings for students in grades 6–12."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state public-school health framework to support annual middle and high school student mental health screenings."
+        }
+      ]
+    },
+    {
+      "bill": "HB357",
+      "year": 2026,
+      "session": "20261",
+      "title": "Release of felony accused on secured or unsecured bond",
+      "outcome": "Chapter 123 of 2026, enacted 2026-04-06",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB357",
+      "issues": [
+        {
+          "issueKey": "bail_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes statutory requirements mandating secured bond conditions for felony defendants based solely on prior felony convictions, unrelated pending bond, or probation status."
+        }
+      ]
+    },
+    {
+      "bill": "HB397",
+      "year": 2026,
+      "session": "20261",
+      "title": "Clean energy and community flood preparedness carbon trading program (RGGI)",
+      "outcome": "Chapter 920 of 2026, enacted 2026-04-13",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB397",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs state environmental regulators to establish and maintain a market-based carbon trading program consistent with the Regional Greenhouse Gas Initiative."
+        },
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Re-establishes carbon allowance auctions for power-sector emissions to fund clean energy and community flood preparedness programs."
+        }
+      ]
+    },
+    {
+      "bill": "HB422",
+      "year": 2026,
+      "session": "20261",
+      "title": "Prohibition on multiple water utility rate increases within a three-year period",
+      "outcome": "Chapter 390 of 2026, enacted 2026-04-08",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB422",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits public water and sewer utilities from filing rate-increase applications more frequently than once every three years."
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits how often regulated water utilities can seek rate hikes from Virginia households and ratepayers."
+        }
+      ]
+    },
+    {
+      "bill": "HB496",
+      "year": 2026,
+      "session": "20261",
+      "title": "Water use consumption reporting for data centers and large water users",
+      "outcome": "Chapter 623 of 2026, enacted 2026-04-13",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB496",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires registered water providers to report water withdrawal and consumption data specifically attributable to data centers."
+        },
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state water-resource transparency and tracking of domestic, commercial, industrial, and data-center water consumption."
+        }
+      ]
+    },
+    {
+      "bill": "HB507",
+      "year": 2026,
+      "session": "20261",
+      "title": "Data center air permit requirements and emission limits for backup generators",
+      "outcome": "Chapter 397 of 2026, enacted 2026-04-08",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB507",
+      "issues": [
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits the Department of Environmental Quality from issuing new data-center air permits unless backup engine-generator sets meet stricter emission limits."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds new state environmental permitting and emissions compliance rules on data-center facilities applying on or after July 1, 2026."
+        }
+      ]
+    },
+    {
+      "bill": "HB590",
+      "year": 2026,
+      "session": "20261",
+      "title": "Smart Solar Permitting Platform for residential solar energy systems",
+      "outcome": "Chapter 633 of 2026, enacted 2026-04-13",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB590",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a streamlined statewide Smart Solar Permitting Platform to speed up local permitting for eligible residential solar installations."
+        },
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lowers administrative friction for homeowners and contractors installing residential solar energy systems."
+        }
+      ]
+    },
+    {
+      "bill": "HB630",
+      "year": 2026,
+      "session": "20261",
+      "title": "Ranked choice voting expanded to any local governing body",
+      "outcome": "Chapter 1062 of 2026, enacted 2026-04-22",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB630",
+      "issues": [
+        {
+          "issueKey": "ranked_choice_voting",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands Virginia's local ranked choice voting option beyond county boards and city councils to any local governing body."
+        }
+      ]
+    },
+    {
+      "bill": "HB675",
+      "year": 2026,
+      "session": "20261",
+      "title": "Protection of employees from coercion or threats based on immigration status",
+      "outcome": "Chapter 1115 of 2026, enacted 2026-05-14",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB675",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits private and public employers from using coercion or issuing threats against employees based on immigration status, backed by civil penalties."
+        },
+        {
+          "issueKey": "immigration_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates state workplace protections shielding immigrant workers from employer retaliation or status-based intimidation."
+        }
+      ]
+    },
+    {
+      "bill": "HB781",
+      "year": 2026,
+      "session": "20261",
+      "title": "Voter referendum on constitutional amendment for fundamental right to reproductive freedom",
+      "outcome": "Chapter 2 of 2026, enacted 2026-02-06",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB781",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Places a proposed constitutional amendment establishing a fundamental right to reproductive freedom before Virginia voters at the November 3, 2026 election."
+        },
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Advances a state constitutional amendment to enshrine abortion and reproductive decision-making rights in the Virginia Constitution."
+        }
+      ]
+    },
+    {
+      "bill": "HB871",
+      "year": 2026,
+      "session": "20261",
+      "title": "Safe storage of firearms in residences where minors or prohibited persons are present",
+      "outcome": "Chapter 1074 of 2026, enacted 2026-04-22",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB871",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires firearms to be safely stored under criminal penalty in residences where the owner knows a minor or person prohibited from possessing firearms is present."
+        }
+      ]
+    },
+    {
+      "bill": "HB1182",
+      "year": 2026,
+      "session": "20261",
+      "title": "Health insurance coverage for contraceptive drugs and devices including over-the-counter",
+      "outcome": "Chapter 1092 of 2026, enacted 2026-04-22",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB1182",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Virginia health insurance carriers offering outpatient prescription coverage to cover contraceptive drugs and devices, including over-the-counter options."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands mandatory health insurance benefit coverage for preventive reproductive medications and devices."
+        }
+      ]
+    },
+    {
+      "bill": "HB1207",
+      "year": 2026,
+      "session": "20261",
+      "title": "Paid family and medical leave insurance program",
+      "outcome": "Chapter 1093 of 2026, enacted 2026-04-22",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB1207",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Virginia Employment Commission to establish and administer a statewide paid family and medical leave insurance program with benefits beginning April 1, 2028."
+        },
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a state-run paid leave benefit helping working families take time off for childbirth, caregiving, or serious medical conditions."
+        }
+      ]
+    },
+    {
+      "bill": "HB1279",
+      "year": 2026,
+      "session": "20261",
+      "title": "Affordable housing development on tax-exempt religious and nonprofit land",
+      "outcome": "Chapter 1096 of 2026, enacted 2026-04-22",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB1279",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes streamlined administrative approval to develop and construct housing on land owned by tax-exempt religious organizations and qualifying nonprofits."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands local pathways for building affordable housing on faith-based and nonprofit-owned parcels."
+        }
+      ]
+    },
+    {
+      "bill": "HB1441",
+      "year": 2026,
+      "session": "20261",
+      "title": "Restrictions on state and local law-enforcement federal immigration agreements",
+      "outcome": "Chapter 1098 of 2026, enacted 2026-04-22",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB1441",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits Virginia state and local law-enforcement agencies from entering into, renewing, or maintaining federal immigration enforcement agreements unless specific statutory conditions are met."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts local and state police participation in delegated federal immigration enforcement and removal partnerships."
+        }
+      ]
+    },
+    {
+      "bill": "HB1482",
+      "year": 2026,
+      "session": "20261",
+      "title": "Restrictions on law-enforcement officers wearing facial coverings on duty",
+      "outcome": "Chapter 1131 of 2026, enacted 2026-05-20",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/HB1482",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits law-enforcement officers from wearing facial coverings while performing official duties, subject to narrow statutory exceptions and penalties."
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires on-duty officers to remain visually identifiable to the public during law-enforcement operations."
+        }
+      ]
+    },
+    {
+      "bill": "SB181",
+      "year": 2026,
+      "session": "20261",
+      "title": "Partial real property tax exemption for repurposing underutilized structures for residential housing",
+      "outcome": "Chapter 994 of 2026, enacted 2026-04-22",
+      "sourceUrl": "https://lis.virginia.gov/bill-details/20261/SB181",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes Virginia localities to grant partial real estate tax exemptions for converting underutilized commercial or vacant buildings into residential housing."
+        },
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates local tax incentives to encourage adaptive reuse of underutilized structures into new housing supply."
+        }
+      ]
+    }
+  ]
+}
