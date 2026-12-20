@@ -1,0 +1,61 @@
+{
+  "state": "MO",
+  "stateName": "Missouri",
+  "legislature": "Missouri General Assembly (103rd General Assembly, 2025–2026 Regular Sessions)",
+  "source": "Missouri General Assembly official bill histories and House & Senate Journal roll-call PDFs (house.mo.gov, documents.house.mo.gov, senate.mo.gov)",
+  "seats": {
+    "total": 197,
+    "house": 163,
+    "senate": 34,
+    "onRosterHouse": 154,
+    "onRosterSenate": 32,
+    "vacantOnRoster": [
+      "SD 10",
+      "SD 31",
+      "HD 12",
+      "HD 29",
+      "HD 95",
+      "HD 99",
+      "HD 110",
+      "HD 114",
+      "HD 149",
+      "HD 159",
+      "HD 160"
+    ]
+  },
+  "summary": {
+    "mappedBills": 36,
+    "totalRolls": 72,
+    "houseRolls": 36,
+    "senateRolls": 36,
+    "countingRolls": 63,
+    "lopsidedSkippedRolls": 9,
+    "totalMatchedVoteRows": 5957,
+    "totalDepartedVoteRows": 267,
+    "unrecognizedNames": 0,
+    "allTalliesVerified": true
+  },
+  "rosterMatch": {
+    "houseRosterSize": 154,
+    "houseMatchedProfiles": 154,
+    "houseMatchRatePct": 100,
+    "senateRosterSize": 32,
+    "senateMatchedProfiles": 32,
+    "senateMatchRatePct": 100,
+    "fullDatasetMatchRatePct": 100
+  },
+  "missingHouseRoster": [],
+  "missingSenateRoster": [],
+  "midSessionTransitions": [
+    "House Baker: Former Rep. Ben Baker (HD 160) — departed during 103rd GA; seat vacant on current roster",
+    "House Brown 149: Former Rep. Donnie Brown (HD 149) — departed during 103rd GA; seat vacant on current roster",
+    "House Crossley: Former Rep. Aaron Crossley (HD 29) — departed during 103rd GA; seat vacant on current roster",
+    "House Deaton: Former Rep. Dirk Deaton (HD 159) — departed during 103rd GA; seat vacant on current roster",
+    "House Jones 12: Former Rep. Mike Jones (HD 12) — departed during 103rd GA; seat vacant on current roster",
+    "House Mackey: Former Rep. Ian Mackey (HD 99) — departed during 103rd GA; seat vacant on current roster",
+    "House Sparks: Former Rep. Justin Sparks (HD 110) — departed during 103rd GA; seat vacant on current roster",
+    "House Waller: Former Rep. Ken Waller (HD 114) — departed during 103rd GA; seat vacant on current roster",
+    "Senate Brattin: Former Sen. Rick Brattin (SD 31) — departed during 103rd GA; seat vacant on current roster",
+    "Senate Fitzwater: Former Sen. Travis Fitzwater (SD 10) — departed during 103rd GA; seat vacant on current roster"
+  ]
+}

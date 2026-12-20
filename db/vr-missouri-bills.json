@@ -1,0 +1,679 @@
+{
+  "_note": "Hand-reviewed 2025–2026 Missouri General Assembly (103rd General Assembly, 1st & 2nd Regular Sessions) enacted laws whose official Truly Agreed to and Finally Passed (TAFP) text and summary point clearly one way on canonical PolitiDex issue keys. Zero bill weights: every issue row counts 1 on its topic.",
+  "bills": [
+    {
+      "bill": "SB 4",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Utilities & Energy Infrastructure Regulation (SS#2 SB 4)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2025&billid=66",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts electric, natural gas, water, and sewer utility rate-recovery and generation investment rules aimed at expanding baseload capacity and grid reliability."
+        },
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes construction work in progress (CWIP) recovery and utility investment incentives for new electric generation facilities."
+        }
+      ]
+    },
+    {
+      "bill": "SB 22",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Statewide Ballot Measure Summary Statements (SS#2 SCS SB 22)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2025&billid=394",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes structured judicial and legislative procedures for drafting and revising official summary statements on statewide ballot measures."
+        },
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Expands Secretary of State and General Assembly control over ballot summary language and gives officials multiple rewrites during court challenges."
+        }
+      ]
+    },
+    {
+      "bill": "SB 49",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Public School & Charter School Chaplains (SS SCS SBs 49 & 118)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2025&billid=368",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes Missouri public school districts and charter schools to employ or accept volunteer chaplains to provide support services."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives local public school boards authority to adopt optional chaplain support programs for students and staff."
+        }
+      ]
+    },
+    {
+      "bill": "SB 63",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Homeschool & Nontraditional Student Public School Participation (CCS HCS SS SB 63)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2025&billid=328",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Guarantees homeschooled, virtual, and family-paced education students the right to participate in local public school athletics and extracurricular activities."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands educational options for families choosing nontraditional instruction without forfeiting access to district extracurricular programs."
+        }
+      ]
+    },
+    {
+      "bill": "SB 68",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "K–12 Education, School Safety & Student Cell-Phone Ban (CCS HCS SS SCS SB 68)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2025&billid=422",
+      "issues": [
+        {
+          "issueKey": "school_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts statewide school safety, emergency readiness, and anti-distraction cell-phone policies across Missouri public school districts."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates elementary and secondary education standards, classroom distraction policies, and district operational support."
+        }
+      ]
+    },
+    {
+      "bill": "SB 82",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Missouri Water Preservation Act (SS SCS SB 82)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2025&billid=193",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts large-scale out-of-state water exports from Missouri rivers and aquifers without a Department of Natural Resources permit."
+        },
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects Missouri's surface and groundwater supplies for in-state agricultural, rural, and municipal users."
+        }
+      ]
+    },
+    {
+      "bill": "SB 145",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Municipal Business License Tax Restrictions (SS#2 SB 145)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2025&billid=435",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts cities from imposing business license taxes on qualifying businesses operating without a physical municipal storefront."
+        },
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reduces local licensing fees and compliance burdens on small and home-based businesses."
+        }
+      ]
+    },
+    {
+      "bill": "SB 152",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Ban on Foreign Spending in Ballot Measure Elections (SS SB 152)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2025&billid=330",
+      "issues": [
+        {
+          "issueKey": "foreign_election_interference",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits foreign nationals and foreign-funded entities from spending directly or indirectly to influence Missouri ballot measure campaigns."
+        },
+        {
+          "issueKey": "campaign_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens campaign-finance disclosure and source bans for statewide ballot measure committees."
+        }
+      ]
+    },
+    {
+      "bill": "SB 221",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Repeal of Judicial Deference to State Agencies (SS SB 221)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2025&billid=297",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Ends court deference to state administrative agency interpretations of statutes, rules, and subregulatory guidance."
+        },
+        {
+          "issueKey": "judicial_check",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Missouri courts to review statutory and regulatory meaning de novo rather than deferring to executive agencies."
+        }
+      ]
+    },
+    {
+      "bill": "HB 145",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Judicial Privacy Act & Missouri Sunshine Law Closures (SS SCS HCS HBs 145 & 59)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB145&year=2025&code=R",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens Judicial Privacy Act protections and allows closure of public records containing personally identifying information of minors."
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Expands exemptions allowing state and local government bodies to close records under the Missouri Sunshine Law."
+        }
+      ]
+    },
+    {
+      "bill": "HB 199",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Political Subdivisions & Local Construction Authority (SS#2 SCS HB 199)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB199&year=2025&code=R",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes permanent design-build and construction-manager-at-risk contracting authority for Missouri political subdivisions' public works."
+        }
+      ]
+    },
+    {
+      "bill": "HB 495",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Public Safety & St. Louis Police State Board Control (SS#2 SCS HCS#2 HB 495)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB495&year=2025&code=R",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Places the St. Louis Metropolitan Police Department under a state-appointed Board of Police Commissioners and expands inter-agency law enforcement assistance."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases criminal penalties for stunt driving, street takeovers, and violent felonies, and requires immigration-status tracking in crime referrals."
+        }
+      ]
+    },
+    {
+      "bill": "HB 567",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Repeal of Paid Sick Leave & Minimum Wage CPI Indexing (HCS#2 HBs 567, 546, 758 & 958)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB567&year=2025&code=R",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Repeals voter-enacted statewide mandatory earned paid sick time requirements for Missouri employers."
+        },
+        {
+          "issueKey": "minimum_wage",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Terminates automatic annual Consumer Price Index (CPI) increases to Missouri's state minimum wage after 2026."
+        }
+      ]
+    },
+    {
+      "bill": "HB 594",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Capital Gains Tax Elimination & Tax Relief Package (SS#2 HCS HBs 594 & 508)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB594&year=2025&code=R",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a 100% state income tax deduction for capital gains and exempts feminine hygiene products and broadband equipment from state sales tax."
+        },
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Expands Missouri's senior citizens property tax credit relief to lower property tax burdens on older homeowners."
+        }
+      ]
+    },
+    {
+      "bill": "HB 595",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Real Estate & Preemption of Local Eviction Moratoriums (CCS SS HCS HBs 595 & 343)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB595&year=2025&code=R",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Preempts counties and municipalities from enacting local eviction moratoriums or restricting landlords' statutory remedies."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars local governments from imposing eviction-protection ordinances for tenants."
+        }
+      ]
+    },
+    {
+      "bill": "HB 754",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Financial Institutions & Affordable Housing Tax Credits (SS SCS HB 754)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB754&year=2025&code=R",
+      "issues": [
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Streamlines Missouri banking and trust company regulatory requirements and operating rules."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modifies Missouri's Neighborhood Assistance Program affordable housing tax credits for distressed communities."
+        }
+      ]
+    },
+    {
+      "bill": "SB 863",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Interscholastic Athletic Oversight Commission (SS#2 SB 863)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&billid=80",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a state Interscholastic Athletic Oversight Commission to govern public secondary school athletics eligibility and appeals."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes state accountability and appeal rights for families challenging interscholastic athletic eligibility rulings."
+        }
+      ]
+    },
+    {
+      "bill": "SB 888",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Criminal & Juvenile Justice Revisions (SS#3 SB 888)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&billid=326",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands juvenile fingerprinting, prosecution authority, and criminal sentencing provisions across Missouri's criminal justice system."
+        },
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens criminal and juvenile justice rules rather than expanding leniency or diversion."
+        }
+      ]
+    },
+    {
+      "bill": "SB 905",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "School Protection Officers & Missouri Rangers Program (SS SCS SB 905)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&billid=444",
+      "issues": [
+        {
+          "issueKey": "school_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Missouri Rangers armed school-safety training program and updates school protection officer standards."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands trained armed protection personnel options authorized to carry firearms on Missouri school campuses."
+        }
+      ]
+    },
+    {
+      "bill": "SB 913",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "State Tax Credits & Wood Energy Credit Extension (SS SB 913)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&billid=541",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends and modifies state tax credits to reduce tax liability for qualifying Missouri energy and business producers."
+        },
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends Missouri's Wood Energy Tax Credit incentivizing domestic biomass energy production."
+        }
+      ]
+    },
+    {
+      "bill": "SB 953",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Department of Natural Resources Environmental Programs (HCS SB 953)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&billid=83",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises Missouri Department of Natural Resources environmental permitting, compliance, and regulatory program procedures."
+        },
+        {
+          "issueKey": "enviro_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Balances state environmental oversight with streamlined DNR regulatory administration."
+        }
+      ]
+    },
+    {
+      "bill": "SB 977",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "No Foreign Laws Act — International Mandate Ban (SS SCS SBs 977 & 1011)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&billid=327",
+      "issues": [
+        {
+          "issueKey": "states_federal_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits Missouri state and local agencies from enforcing rules or mandates issued by international bodies such as the WHO or UN."
+        },
+        {
+          "issueKey": "america_first",
+          "supportMeaning": "yea_supports",
+          "rationale": "Asserts state and U.S. legal sovereignty by barring application of foreign or international organization mandates in Missouri."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1002",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Local School Board Election Governance (SS SB 1002)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&billid=361",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Standardizes election procedures and timing for local school board elections across qualifying Missouri school districts."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modifies governance and voter-submitted election rules for public school boards."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1019",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Health Care & Hospital Service Areas (HCS SB 1019)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&billid=422",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modifies state health care delivery, hospital investment, and service-area provisions to expand patient access."
+        },
+        {
+          "issueKey": "health_rural",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates hospital service-area and investment rules affecting regional and rural Missouri hospitals."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1119",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Article V Constitutional Convention Commissioners (SB 1119)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&billid=163",
+      "issues": [
+        {
+          "issueKey": "checks_balances",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory appointment procedures and binding scope limits for Missouri delegates to an Article V constitutional convention."
+        },
+        {
+          "issueKey": "states_federal_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Operationalizes Missouri's state-level participation rules under Article V of the U.S. Constitution."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1408",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Rural Interstate Speed Limit Increase to 75 MPH (SB 1408)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&billid=701",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises the maximum speed limit from 70 mph to 75 mph on Missouri's rural interstates and freeways."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Relaxes state highway speed-limit restrictions on rural interstate corridors."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1553",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Critical Materials & Pharmaceutical Production Incentives (SS SB 1553)",
+      "sourceUrl": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&billid=746301",
+      "issues": [
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes state economic incentives to attract domestic manufacturing of critical materials and pharmaceuticals to Missouri."
+        },
+        {
+          "issueKey": "chips_manufacturing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Promotes domestic supply-chain resilience and strategic manufacturing capacity in critical materials and pharmaceuticals."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1871",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Missouri Elections Administration & Committee Rules (SS SCS HCS HB 1871)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB1871&year=2026&code=R",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates Missouri election administration procedures, local candidate committee rules, and official election worker recognition."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2061",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Prohibiting Antisemitic Actions at Educational Institutions (SS HB 2061)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB2061&year=2026&code=R",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Defines antisemitism in statute and requires Missouri public schools and universities to adopt anti-antisemitism nondiscrimination policies."
+        },
+        {
+          "issueKey": "israel_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Codifies protections against antisemitic harassment and discrimination across Missouri public K–12 and higher education institutions."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2372",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Health Care, Telehealth & Community Paramedic Expansion (SS SCS HCS HB 2372)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB2372&year=2026&code=R",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands telehealth services, community paramedic scope of practice, doula coverage, and epinephrine access."
+        },
+        {
+          "issueKey": "health_rural",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens telehealth and EMS delivery pathways that expand care in rural and underserved Missouri communities."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2596",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Multiple-Employer Self-Insured Health Benefit Plans (CCS SS HCS HB 2596)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB2596&year=2026&code=R",
+      "issues": [
+        {
+          "issueKey": "healthcare_market",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands market-based multiple-employer self-insured health plan eligibility for self-employed individuals and small businesses."
+        },
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Broadens pooled health-benefit plan options for small and self-employed Missouri employers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2637",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Public Safety, AG Prosecution Assistance & Sentencing (CCS SS SCS HCS HBs 2637 & 3155)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB2637&year=2026&code=R",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes Attorney General prosecution assistance, expands dangerous felony and sex offender registry rules, and tightens prison-term standards."
+        },
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens state prosecution support and law enforcement tools for violent and repeat offenses."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2641",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Hemp Definition & Medical Cannabis Patient Privacy (SS HCS HB 2641)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB2641&year=2026&code=R",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory hemp/cannabis product definitions and strengthens protections for qualifying medical cannabis patients."
+        },
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits state agencies and employees from disclosing personally identifying information of qualifying medical cannabis patients."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2974",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Health Care Licensure Reciprocity & Interstate Compacts (SS HCS HB 2974)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB2974&year=2026&code=R",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enters Missouri into interstate licensure compacts for physician assistants, dietitians, and athletic trainers and expands telehealth reciprocity."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Reduces state occupational licensing barriers through reciprocity waivers and multistate practice compacts."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3080",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Historic Preservation Tax Credit Revisions (HCS HB 3080)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB3080&year=2026&code=R",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates and applies retroactively Missouri's Historic Preservation Tax Credit for qualifying redevelopment projects."
+        },
+        {
+          "issueKey": "dev_district_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Supports public-private historic redevelopment financing through Missouri's Historic Preservation Tax Credit program."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3231",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Economic Development, Downtown Stimulus & Rural Growth Incentives (SS#2 SCS HCS HBs 3231 & 2531)",
+      "sourceUrl": "https://house.mo.gov/bill.aspx?bill=HB3231&year=2026&code=R",
+      "issues": [
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reauthorizes the Missouri Downtown Economic Stimulus Act and establishes capital investment, employer retention, and rural development incentives."
+        },
+        {
+          "issueKey": "dev_district_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates Missouri Innovation Zones, Opportunity Zones, and office-to-residential redevelopment financing tools."
+        }
+      ]
+    }
+  ]
+}
