@@ -2017,6 +2017,18 @@
      "id": "C001110",
      "n": "Rep. Correa, J. Luis [D-CA-46]",
      "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000402",
+     "n": "Rep. Kennedy, Timothy M. [D-NY-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H000874",
+     "n": "Rep. Hoyer, Steny H. [D-MD-5]",
+     "h": "H"
     }
    ],
    "a": [
@@ -7127,7 +7139,7 @@
      "d": "2026-09-14",
      "s": "passed",
      "c": "house",
-     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote."
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H5586-5596)"
     },
     {
      "d": "2026-12-02",
@@ -7140,6 +7152,12 @@
      "s": "passed",
      "c": "senate",
      "x": "Passed Senate with an amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-16",
+     "s": "resolved",
+     "c": "house",
+     "x": "House agreed to the Senate amendment with amendment pursuant to H.Res. 1703."
     }
    ],
    "t": "Northern Nevada Economic Development and Conservation Act of 2026",
@@ -7409,6 +7427,12 @@
      "r": "cosponsor",
      "id": "N000191",
      "n": "Rep. Neguse, Joe [D-CO-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000620",
+     "n": "Rep. Pettersen, Brittany [D-CO-7]",
      "h": "H"
     }
    ],
@@ -18488,6 +18512,12 @@
      "id": "C001112",
      "n": "Rep. Carbajal, Salud O. [D-CA-24]",
      "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001313",
+     "n": "Rep. Brown, Shontel M. [D-OH-11]",
+     "h": "H"
     }
    ],
    "a": [
@@ -22143,6 +22173,12 @@
      "r": "cosponsor",
      "id": "K000367",
      "n": "Sen. Klobuchar, Amy [D-MN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000608",
+     "n": "Sen. Rosen, Jacky [D-NV]",
      "h": "S"
     }
    ],

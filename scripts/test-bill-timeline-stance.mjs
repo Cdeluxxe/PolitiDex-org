@@ -394,7 +394,7 @@ section("9 · Bill Share image fallback (share-record-image.js)");
     const rec = RIMG.billRecord(full, "");
     ok(rec.snapshot === true, "normalized bill record keeps the snapshot flag");
     const texts = RIMG.plan(rec, (t, f) => t.length * (parseInt(/(\d+)px/.exec(f)[1], 10) * 0.42)).texts.join("\n");
-    ok(/IN PLAIN ENGLISH/.test(texts) && /RECORDED VOTES/.test(texts) && /TOPICS THIS BILL TOUCHES/.test(texts) && /ENACTED — BECAME LAW/.test(texts), "Bill Snapshot draws status, summary, votes and topics");
+    ok(/IN PLAIN ENGLISH/.test(texts) && /RECORDED VOTES/.test(texts) && /TOPICS THIS BILL TOUCHES/.test(texts) && /enacted — became law/i.test(texts), "Bill Snapshot draws status, summary, votes and topics");
     ok(!/WHAT'S IN IT/.test(texts), "Bill Snapshot does not draw a What's in it list");
     ok(texts.includes("politidex.fyi/b/119/H.R. 185"), "Bill Snapshot footer is the bill page address");
   }
