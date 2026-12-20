@@ -1049,6 +1049,106 @@ export async function cachedBaselineCounts(lockerStore, cacheStore, { flags = nu
   return { counts: onlyPids(all, pids), video: videoOf({ video }), source: "refreshed", ms: Date.now() - t0 };
 }
 
+// ── Read-only baseline counts for the raw-ingest run ───────────────────────
+// The refresh above reads EVERY Locker item. By Dec 18, 2026 that scan took
+// 47-58 s, longer than the 36 s hard stop and close to the 60 s function
+// limit, so the run that found the cache older than the TTL died at
+// "raw-ingest: step — reading baseline counts (cache)" before it pulled.
+// raw-ingest now only READS the cache doc, within a short deadline, and uses
+// it however old it is. The scan itself runs in
+// baseline-counts-refresh-background.mts (15-minute background limit).
+export const BASELINE_CACHE_READ_TIMEOUT_MS = 4_000;
+
+/**
+ * Cache-only baseline counts, bounded by `timeoutMs`. Never lists the Locker,
+ * never writes, never refreshes. Returns { counts, video, source, ms, age_ms,
+ * needs_refresh } where source is:
+ *   "cache"   the doc is younger than the TTL
+ *   "stale"   the doc is older than the TTL (still used)
+ *   "missing" no usable doc (counts {} — every pair reads as not filled)
+ *   "timeout" the cache read did not answer in time (counts {})
+ * needs_refresh is true unless source is "cache".
+ */
+export async function readBaselineCountsForRun(cacheStore, { pids = null, timeoutMs = BASELINE_CACHE_READ_TIMEOUT_MS, now = () => new Date(), ttlMs = BASELINE_CACHE_TTL_MS } = {}) {
+  const t0 = Date.now();
+  const empty = (source) => ({ counts: {}, video: {}, source, ms: Date.now() - t0, age_ms: null, needs_refresh: true, computed_at: null });
+  if (!cacheStore || typeof cacheStore.get !== "function") return empty("missing");
+  let timer;
+  const TIMEOUT = Symbol("timeout");
+  const timeout = new Promise((resolve) => { timer = setTimeout(() => resolve(TIMEOUT), timeoutMs); });
+  let doc;
+  try {
+    doc = await Promise.race([cacheStore.get(BASELINE_CACHE_KEY, { type: "json" }), timeout]);
+  } catch {
+    doc = null;
+  } finally {
+    clearTimeout(timer);
+  }
+  if (doc === TIMEOUT) return empty("timeout");
+  try { if (typeof doc === "string") doc = JSON.parse(doc); } catch { doc = null; }
+  if (!doc || typeof doc !== "object" || !doc.counts || typeof doc.counts !== "object") return empty("missing");
+  const age = now().getTime() - Date.parse(doc.computed_at || 0);
+  const fresh = Number.isFinite(age) && age >= 0 && age < ttlMs;
+  return {
+    counts: onlyPids(doc.counts, pids),
+    video: onlyPids(doc.video && typeof doc.video === "object" ? doc.video : {}, pids, true),
+    source: fresh ? "cache" : "stale",
+    ms: Date.now() - t0,
+    age_ms: Number.isFinite(age) ? age : null,
+    needs_refresh: !fresh,
+    computed_at: doc.computed_at || null,
+  };
+}
+
+export const BASELINE_REFRESH_REQUEST_KEY = "baseline-counts-refresh-request.json";
+export const BASELINE_BACKGROUND_CLAIM_MS = 10 * 60_000;
+
+/** Ask the background refresher to run: one small doc the background function claims. */
+export async function requestBaselineRefresh(cacheStore, { reason = "stale", now = () => new Date() } = {}) {
+  if (!cacheStore || typeof cacheStore.setJSON !== "function") return false;
+  await cacheStore.setJSON(BASELINE_REFRESH_REQUEST_KEY, { requested_at: now().toISOString(), reason });
+  return true;
+}
+
+/**
+ * Out-of-band refresh (background function). Runs the whole-Locker scan and
+ * saves the cache doc. Skips when the cache is still fresh, or when another
+ * background refresh holds an unexpired claim. Returns { refreshed, why, ms, pairs }.
+ */
+export async function refreshBaselineCountsInBackground(lockerStore, cacheStore, { flags = null, log = console.log, now = () => new Date(), ttlMs = BASELINE_CACHE_TTL_MS, force = false } = {}) {
+  const t0 = Date.now();
+  if (!cacheStore || typeof cacheStore.get !== "function" || typeof cacheStore.setJSON !== "function") return { refreshed: false, why: "no cache store", ms: 0 };
+  let doc = null;
+  try {
+    doc = await cacheStore.get(BASELINE_CACHE_KEY, { type: "json" });
+    if (typeof doc === "string") doc = JSON.parse(doc);
+  } catch { doc = null; }
+  const nowMs = now().getTime();
+  const has = doc && typeof doc === "object" && doc.counts && typeof doc.counts === "object";
+  const age = has ? nowMs - Date.parse(doc.computed_at || 0) : Infinity;
+  if (!force && has && age >= 0 && age < ttlMs) return { refreshed: false, why: "cache still fresh", ms: Date.now() - t0 };
+  if (!force && has && Number(doc.background_refreshing_until) > nowMs) return { refreshed: false, why: "another background refresh is running", ms: Date.now() - t0 };
+  try { await cacheStore.setJSON(BASELINE_CACHE_KEY, { ...(has ? doc : {}), background_refreshing_until: nowMs + BASELINE_BACKGROUND_CLAIM_MS }); } catch { /* best effort */ }
+  const video = {};
+  const all = await lockerBaselineCounts(lockerStore, { flags, log, video });
+  // A failed or empty scan must not wipe a usable cached doc.
+  if (!Object.keys(all).length && has && Object.keys(doc.counts).length) {
+    log("evidence-locker: baseline refresh scan came back empty — keeping the previous cached counts");
+    try { await cacheStore.setJSON(BASELINE_CACHE_KEY, { ...doc }); } catch { /* best effort */ }
+    return { refreshed: false, why: "scan came back empty", ms: Date.now() - t0 };
+  }
+  // Re-read so writes made to the doc meanwhile (none expected) are not required;
+  // the fresh counts replace the doc and clear both claims.
+  try {
+    await cacheStore.setJSON(BASELINE_CACHE_KEY, { computed_at: now().toISOString(), pairs: Object.keys(all).length, counts: all, video, refreshed_by: "baseline-counts-refresh-background" });
+  } catch (e) {
+    log(`evidence-locker: baseline cache not saved — ${e?.message || e}`);
+    return { refreshed: false, why: "cache not saved", ms: Date.now() - t0 };
+  }
+  try { await cacheStore.delete?.(BASELINE_REFRESH_REQUEST_KEY); } catch { /* best effort */ }
+  return { refreshed: true, why: "refreshed", ms: Date.now() - t0, pairs: Object.keys(all).length };
+}
+
 /** counts + this run's Locker writes (strong / weak only), without re-reading the Locker. */
 export function bumpBaselineCounts(counts, writes = []) {
   const out = {};

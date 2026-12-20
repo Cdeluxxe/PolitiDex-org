@@ -110,8 +110,8 @@ await t("bumpBaselineCounts adds strong / weak writes only and leaves the input 
 await t("the scheduled entry point turns the cache on; direct run() calls do not", async () => {
   const src = readFileSync(new URL("../netlify/functions/raw-ingest-cron.mts", import.meta.url), "utf8");
   const sched = src.slice(src.indexOf("export async function scheduled("));
-  assert.match(sched.slice(0, 3000), /baselineCache: true/);
-  assert.match(src, /else if \(deps\.baselineCache\) \{\s*\/\/[^\n]*\n[^\n]*\n\s*const b = await cachedBaselineCounts\(deps\.lockerStore, deps\.rotationStore/);
+  assert.match(sched.slice(0, 6000), /baselineCache: true/);
+  assert.match(src, /else if \(deps\.baselineCache\) \{[\s\S]{0,400}?const b: any = await readBaselineCountsForRun\(deps\.rotationStore/, "raw-ingest reads the cache only");
   assert.match(src, /deps\.baselineCache \? bumpBaselineCounts\(counts, lockerWrites\)/, "no second whole-Locker read at the end of a cached run");
 });
 
