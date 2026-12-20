@@ -140,7 +140,9 @@ async function browserChecks() {
   }));
   const openFollowup = async (p) => {
     await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
-    await p.waitForSelector("#pdx-compass-followup", { timeout: 30000 });
+    await p.waitForSelector('#pdx-compass-hero [data-hero="dismiss"]', { timeout: 10000 });
+    await p.click('#pdx-compass-hero [data-hero="dismiss"]');
+    await p.waitForSelector("#pdx-compass-followup", { timeout: 15000 });
     await p.waitForTimeout(400);
   };
   try {

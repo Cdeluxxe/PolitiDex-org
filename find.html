@@ -3908,19 +3908,42 @@
       var pt = { lat: parseFloat(m[1]), lng: parseFloat(m[2]), acc: parseFloat(m[3]) };
       return (isFinite(pt.lat) && isFinite(pt.lng)) ? pt : null;
     }
+    function zipFromQuery(){
+      try {
+        var sp = new URLSearchParams(location.search || '');
+        var z = String(sp.get('zip') || '').trim();
+        return /^\d{5}$/.test(z) ? z : '';
+      } catch (e) { return ''; }
+    }
     function bootFinder(){
       if (_arrived) return;
       _arrived = true;
       var pt = detectFromHash();
+      var qZip = pt ? '' : zipFromQuery();
       try { window.openDistrictMapModal(); } catch(e) {}
-      if (!pt) return;
-      // The map is code-split; the geometry test does not need it, but the
-      // circle does, so wait briefly for Leaflet rather than drawing nothing.
-      var tries = 0;
-      (function go(){
-        if (!_map && typeof L === 'undefined' && tries++ < 40) { setTimeout(go, 150); return; }
-        try { window.pdxMapDetectAt(pt); } catch (e) {}
-      })();
+      if (pt) {
+        // The map is code-split; the geometry test does not need it, but the
+        // circle does, so wait briefly for Leaflet rather than drawing nothing.
+        var tries = 0;
+        (function go(){
+          if (!_map && typeof L === 'undefined' && tries++ < 40) { setTimeout(go, 150); return; }
+          try { window.pdxMapDetectAt(pt); } catch (e) {}
+        })();
+        return;
+      }
+      if (qZip) {
+        var zTries = 0;
+        (function goZip(){
+          var inp = document.getElementById('pdx-map-search-input');
+          if ((!inp || typeof window.pdxMapSearchAddress !== 'function') && zTries++ < 40) {
+            setTimeout(goZip, 120);
+            return;
+          }
+          if (!inp) return;
+          inp.value = qZip;
+          try { window.pdxMapSearchAddress(); } catch (e) {}
+        })();
+      }
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootFinder);
     else bootFinder();

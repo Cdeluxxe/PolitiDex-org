@@ -1862,3 +1862,181 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
 @media (max-width: 640px) {
   .pdx-co-hero { top: 270px; }
 }
+
+/* ══ Walkthrough fixes: Hero actions, chat mute/live-voice, compact mobile tour, /reps guided cards ══ */
+.pdx-co-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  position: relative;
+  z-index: 2;
+}
+.pdx-co-hero-actions .pdx-co-tap-start--hero {
+  margin: 0;
+}
+.pdx-co-hero-dismiss {
+  appearance: none;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(11, 22, 40, 0.82);
+  color: #dbe7ff;
+  font: 600 0.84rem/1.15 "Barlow", system-ui, sans-serif;
+}
+.pdx-co-hero-dismiss:hover,
+.pdx-co-hero-dismiss:focus-visible {
+  border-color: rgba(245, 197, 66, 0.65);
+  color: #fff;
+  outline: none;
+}
+
+.pdx-co-voice-mute {
+  min-width: 34px;
+  padding: 0.28rem 0.52rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  white-space: nowrap;
+}
+.pdx-co-voice-mute.is-muted {
+  border-color: rgba(248, 113, 113, 0.65);
+  color: #fecaca;
+}
+.pdx-co-btn[data-co="mic"].is-live-listening {
+  border-color: rgba(245, 197, 66, 0.95);
+  background: rgba(245, 197, 66, 0.18);
+  color: #fef08a;
+}
+.pdx-co-btn[data-co="mic"].is-live-speaking {
+  border-color: rgba(96, 165, 250, 0.85);
+  background: rgba(59, 130, 246, 0.18);
+  color: #dbeafe;
+}
+
+@media (max-width: 520px) {
+  .pdx-co-karaoke {
+    max-width: min(92vw, 21rem);
+    max-height: 7.4rem;
+    overflow-y: auto;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+}
+
+.pdx-co-reps-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.6rem 0.68rem;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(245, 197, 66, 0.35);
+  background: rgba(11, 22, 40, 0.78);
+}
+.pdx-co-reps-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.pdx-co-reps-guide-title {
+  font: 700 0.8rem/1.2 "Barlow", system-ui, sans-serif;
+  color: #f8fafc;
+}
+.pdx-co-reps-guide-topic {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font: 700 0.68rem/1.1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--pdx-topic-color, rgba(245, 197, 66, 0.7));
+  color: var(--pdx-topic-color, #f5c542);
+  background: rgba(255, 255, 255, 0.05);
+}
+.pdx-co-reps-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.pdx-co-reps-guide-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.38rem 0.48rem;
+  border-radius: 0.62rem;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.03);
+}
+.pdx-co-reps-guide-item.is-active {
+  border-color: rgba(245, 197, 66, 0.75);
+  background: rgba(245, 197, 66, 0.1);
+}
+.pdx-co-reps-guide-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.pdx-co-reps-guide-name {
+  font: 700 0.82rem/1.2 "Barlow", system-ui, sans-serif;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pdx-co-reps-guide-seat {
+  font: 500 0.72rem/1.2 "Barlow", system-ui, sans-serif;
+  color: #9fb3d3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pdx-co-reps-guide-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: none;
+}
+.pdx-co-reps-guide-spot,
+.pdx-co-reps-guide-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  font: 700 0.72rem/1 "Barlow", system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pdx-co-reps-guide-spot {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #dbe7ff;
+}
+.pdx-co-reps-guide-open {
+  border: 1px solid rgba(245, 197, 66, 0.78);
+  background: rgba(245, 197, 66, 0.16);
+  color: #fde68a;
+}
+.pdx-co-reps-guide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-top: 0.2rem;
+}
+.pdx-co-reps-guide-step {
+  font: 600 0.72rem/1.2 "Barlow", system-ui, sans-serif;
+  color: #9fb3d3;
+}

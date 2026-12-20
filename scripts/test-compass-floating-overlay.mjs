@@ -145,7 +145,7 @@ try {
   check("dockPosition huge target: clamped inside viewport", d3.left >= 8 && d3.top >= 8 && d3.left + 58 <= 382 && d3.top + 58 <= 836, JSON.stringify(d3));
   win.speechSynthesis = { getVoices: () => [{ name: "Google US English", lang: "en-US" }, { name: "Daniel", lang: "en-GB" }, { name: "Samantha", lang: "en-US" }] };
   check("British Concierge picks Daniel (en-GB)", (O.pickVoice("british_concierge") || {}).name === "Daniel");
-  win.speechSynthesis = { getVoices: () => [{ name: "Google UK English Female", lang: "en-GB" }, { name: "Google US English", lang: "en-US" }] };
+  win.speechSynthesis = { getVoices: () => [{ name: "Google UK English", lang: "en-GB" }, { name: "Google US English", lang: "en-US" }] };
   check("British Concierge falls back to another en-GB voice", /UK English/.test((O.pickVoice("british_concierge") || {}).name || ""));
   win.speechSynthesis = { getVoices: () => [{ name: "Google US English", lang: "en-US" }] };
   check("British Concierge falls back to any English voice", (O.pickVoice("british_concierge") || {}).name === "Google US English");
@@ -223,7 +223,8 @@ async function browserChecks() {
       const p = await ctx.newPage();
       await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
       await p.waitForTimeout(1800);
-      await p.waitForTimeout(9000);
+      const dismissHero = await p.$('#pdx-compass-hero [data-hero="dismiss"]');
+      if (dismissHero) { await dismissHero.click(); await p.waitForTimeout(900); }
       const woven = await p.evaluate(() => {
         const o = document.getElementById("pdx-compass-overlay");
         const orb = document.querySelector(".pdx-co-orb");
