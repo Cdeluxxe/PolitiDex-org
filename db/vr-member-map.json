@@ -1,6 +1,6 @@
 {
   "_comment": "bioguide -> roster slug for the Voting Record ingest. Regenerate with scripts/vr-gen-member-map.mjs. The ingest reads `map`; `members` is for human review only. Roster scope is db/vr-roster-admitted.json.",
-  "count": 549,
+  "count": 550,
   "serving119": 532,
   "annotated": true,
   "unadmittedPortraits": 11,
@@ -522,6 +522,7 @@
     "V000134": "beth_van_duyne",
     "V000135": "derrick_van_orden",
     "V000136": "gabe_vasquez",
+    "V000137": "vance",
     "V000138": "eugene_vindman",
     "V000139": "matt_van_epps",
     "W000187": "maxine_waters",
@@ -5271,6 +5272,15 @@
       "state": "MD",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "V000137",
+      "slug": "vance",
+      "name": "J.D. Vance",
+      "chamber": "senate",
+      "state": "OH",
+      "party": "Republican",
+      "serving119": false
     },
     {
       "bioguide": "B001260",
