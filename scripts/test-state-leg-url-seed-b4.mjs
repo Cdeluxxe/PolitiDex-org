@@ -124,7 +124,7 @@ t("batch 1, batch 2, batch 3 and the Open States file are unchanged (byte-identi
 t("merge order: batch 4 is spread last, after batch 3 and the Open States file", () => {
   const core = rd("netlify/lib/raw-ingest-core.mjs");
   assert.ok(core.includes('import STATE_LEG_URL_SEED_BATCH4 from "../../db/raw-ingest-state-leg-url-seed-batch4.json"'), "batch 4 imported");
-  assert.ok(core.includes("...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}) } }"), "batch 4 spread last");
+  assert.ok(core.includes("...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}) } }"), "batch 4 spread after batch 3, before the roster-cleanup seed");
   assert.ok(core.includes("process.env?.PDX_STATE_LEG_URL_SEED_DISABLED"), "kill switch env read");
 });
 
@@ -138,6 +138,9 @@ const coreOut = (env) => JSON.parse(execFileSync(process.execPath, ["--input-typ
 
 const on = coreOut({});
 const off = coreOut({ PDX_STATE_LEG_URL_SEED_DISABLED: "1" });
+const rcSeed = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-roster-cleanup.json")); // roster-cleanup seed, spread after batch 4 (gallant_nv, gorman_de)
+const rcIds = new Set(Object.keys(rcSeed.politicians));
+const rcUrls = new Map(Object.entries(rcSeed.politicians).map(([p, v]) => [p, v.url]));
 const seedIds = new Set(Object.keys(seed.politicians));
 const earlierIds = new Set([...Object.keys(b1.politicians), ...Object.keys(b2.politicians), ...Object.keys(b3.politicians)]);
 
@@ -194,7 +197,7 @@ t("every row batch 4 does not seed is unchanged by batch 4; no row loses a URL",
   let changedOutside = 0, lost = 0;
   for (const r of on.rows) {
     const o = b.get(r.pid);
-    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && r.json !== o.json) changedOutside++;
+    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && !rcIds.has(r.pid) && r.json !== o.json) changedOutside++;
     if (o.urls.length && !r.urls.length) lost++;
   }
   assert.equal(changedOutside, 0);
@@ -209,24 +212,30 @@ t("earlier resolutions are unchanged: batch 1 still resolves 310 rows, batch 2 i
   assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b3.politicians).length, 425);
 });
 
-t("net coverage: sitting tier-3 gap 200 -> 190 (AK 1->0, TX 2->0, MO 1->0, NY 1->0, IN 1->0, ID 1->0, NM 3->1, DE 13->12)", () => {
+t("net coverage: sitting tier-3 gap 177 -> 169 as of batch 4, 167 after the roster-cleanup seed (AK 1->0, TX 2->0, MO 1->0, NY 1->0, IN 1->0, ID 1->0, NM 3->1, DE 1->1; was 200 -> 190 before the Dec 2026 roster cleanup)", () => {
   const b4Urls = new Map(Object.entries(seed.politicians).map(([p, v]) => [p, v.url]));
-  const hadBefore = (r) => r.urls.some((u) => !(seedIds.has(r.pid) && u === b4Urls.get(r.pid)));
-  let before = 0, after = 0;
+  // A URL that the roster-cleanup seed added later does not count as "had before batch 4" or as covered right after batch 4.
+  const fromRc = (r, u) => rcIds.has(r.pid) && u === rcUrls.get(r.pid);
+  const hadBefore = (r) => r.urls.some((u) => !(seedIds.has(r.pid) && u === b4Urls.get(r.pid)) && !fromRc(r, u));
+  const gapAfter = (r) => !r.urls.some((u) => !fromRc(r, u));
+  let before = 0, after = 0, now = 0;
   const per = {};
   for (const r of on.rows) {
     const st = r.tier === 3 ? sittingAny(r.pid) : null;
     if (!st) continue;
     per[st] = per[st] || { b: 0, a: 0 };
-    if (!r.urls.length) { after++; per[st].a++; }
+    if (!r.urls.length) now++;
+    if (gapAfter(r)) { after++; per[st].a++; }
     if (!r.urls.length || (seedIds.has(r.pid) && !hadBefore(r))) { before++; per[st].b++; }
   }
   console.log("    gap before -> after:", before, "->", after, JSON.stringify(per));
-  assert.equal(before, 200);
-  assert.equal(after, 190);
-  assert.deepEqual(["AK", "TX", "MO", "NY", "IN", "ID", "NM", "DE"].map((s) => [per[s].b, per[s].a]), [[1, 0], [2, 0], [1, 0], [1, 0], [1, 0], [1, 0], [3, 1], [13, 12]]);
+  assert.equal(before, 177);
+  assert.equal(after, 169);
+  assert.equal(now, 167, "sitting tier-3 gap after the roster cleanup and its seed");
+  assert.deepEqual(["AK", "TX", "MO", "NY", "IN", "ID", "NM", "DE"].map((s) => [per[s].b, per[s].a]), [[1, 0], [2, 0], [1, 0], [1, 0], [1, 0], [1, 0], [3, 1], [1, 1]]);
   const scattered = Object.entries(per).filter(([s, v]) => !["HI", "ME", "MI"].includes(s)).reduce((a, [, v]) => a + v.a, 0);
-  assert.equal(scattered, 25, "scattered gaps left: 35 -> 25");
+  assert.equal(scattered, 4, "scattered gaps left right after batch 4: 25 -> 4 after the roster cleanup");
+  assert.equal(scattered - 2, 2, "scattered gaps left now: howell_mt and zamora_nm");
   assert.equal(per.HI.a + per.ME.a + per.MI.a, 165);
 });
 

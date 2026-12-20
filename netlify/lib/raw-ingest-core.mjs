@@ -15,6 +15,7 @@ import STATE_LEG_URL_SEED_BATCH1 from "../../db/raw-ingest-state-leg-url-seed-ba
 import STATE_LEG_URL_SEED_BATCH2 from "../../db/raw-ingest-state-leg-url-seed-batch2.json" with { type: "json" };
 import STATE_LEG_URL_SEED_BATCH3 from "../../db/raw-ingest-state-leg-url-seed-batch3.json" with { type: "json" };
 import STATE_LEG_URL_SEED_BATCH4 from "../../db/raw-ingest-state-leg-url-seed-batch4.json" with { type: "json" };
+import STATE_LEG_URL_SEED_ROSTER_CLEANUP from "../../db/raw-ingest-state-leg-url-seed-roster-cleanup.json" with { type: "json" };
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import PRIORITY_PEOPLE from "../../db/priority-people.json" with { type: "json" };
 import ZERO_STANCE_QUEUE from "../../db/zero-stance-queue.json" with { type: "json" };
@@ -792,7 +793,7 @@ export const OPENSTATES_APPLIED = !(typeof process !== "undefined" && process.en
 // Set PDX_STATE_LEG_URL_SEED_DISABLED=1 in the site environment to leave the seed out (no code change).
 export const STATE_LEG_URL_SEED_APPLIED = !(typeof process !== "undefined" && process.env?.PDX_STATE_LEG_URL_SEED_DISABLED);
 export const OPENSTATES_WITH_STATE_LEG_SEED = STATE_LEG_URL_SEED_APPLIED
-  ? { ...OPENSTATES_MEMBER_PAGES, politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}) } }
+  ? { ...OPENSTATES_MEMBER_PAGES, politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}) } }
   : OPENSTATES_MEMBER_PAGES;
 export const URL_RESOLUTION_APPLIED = FULL_ROSTER_APPLIED && !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_RESOLVE);
 export const RESOLUTION = URL_RESOLUTION_APPLIED

@@ -32,8 +32,10 @@ const t = (n, f) => { try { f(); passed++; console.log("  ✓", n); } catch (e) 
 const STATES = ["WV", "AZ", "MN", "IN", "MO", "NV"];
 const EXPECT_SEED = { WV: 117, AZ: 72, MN: 36, IN: 28, MO: 5, NV: 2 };
 const EXPECT_GAIN = { WV: 117, AZ: 72, MN: 36, IN: 28, MO: 5, NV: 2 };
-const EXPECT_GAP_BEFORE = { WV: 118, AZ: 74, MN: 37, IN: 29, MO: 6, NV: 9 };
-const EXPECT_GAP_AFTER = { WV: 1, AZ: 2, MN: 1, IN: 1, MO: 1, NV: 7 };
+// Roster cleanup (Dec 2026): schomacker_mn and the departed NV Assembly rows are now Former, and gallant_nv (moved to the Senate) counts as a gap until the roster-cleanup seed, so MN 37 -> 36 and NV 9 -> 3 before batch 2.
+const EXPECT_GAP_BEFORE = { WV: 118, AZ: 74, MN: 36, IN: 29, MO: 6, NV: 3 };
+// After the roster cleanup MN 1 -> 0 and NV 7 -> 1 (gallant_nv is still a gap right after batch 2; the roster-cleanup seed covers her).
+const EXPECT_GAP_AFTER = { WV: 1, AZ: 2, MN: 0, IN: 1, MO: 1, NV: 1 };
 const KEYS = ["accepted_because", "chamber", "district", "openstates_id", "openstates_name", "state", "url"];
 const norm = (u) => String(u).toLowerCase().replace(/\/$/, "");
 
@@ -147,7 +149,7 @@ const b1Ids = new Set(Object.keys(b1.politicians));
 // Batch 3 (spread after batch 2) touches its own rows too; they are not "rows neither seed touches".
 const b3Ids = new Set(Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch3.json")).politicians));
 // Batch 4 (spread after batch 3) touches its own rows too, including galaviz_id, whose stale Open States ID house row it overrides.
-const b4Ids = new Set(Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch4.json")).politicians));
+const b4Ids = new Set([...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch4.json")).politicians), ...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-roster-cleanup.json")).politicians)]); // + the roster-cleanup seed spread after batch 4
 
 const STATE_NAME = { "West Virginia": "WV", Arizona: "AZ", Minnesota: "MN", Indiana: "IN", Missouri: "MO", Nevada: "NV" };
 const sittingAny = (pid) => {
@@ -214,7 +216,7 @@ const b2Urls = new Map(Object.entries(seed.politicians).map(([p, v]) => [p, v.ur
 // A URL that batch 3 added later does not count as "had before batch 2".
 const b3Urls = new Map(Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch3.json")).politicians).map(([p, v]) => [p, v.url]));
 // A URL that batch 4 added later does not count as "had before batch 2" either.
-const b4Urls = new Map(Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch4.json")).politicians).map(([p, v]) => [p, v.url]));
+const b4Urls = new Map([...Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch4.json")).politicians), ...Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-roster-cleanup.json")).politicians)].map(([p, v]) => [p, v.url]));
 const hadBefore = (r) => r.urls.some((u) => !(seedIds.has(r.pid) && u === b2Urls.get(r.pid)) && !(b3Ids.has(r.pid) && u === b3Urls.get(r.pid)) && !(b4Ids.has(r.pid) && u === b4Urls.get(r.pid)));
 
 t("net coverage gain: seeded sitting tier-3 legislators who gain a URL, per state", () => {

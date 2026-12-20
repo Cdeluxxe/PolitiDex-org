@@ -96,7 +96,6 @@
     "manger_ok": {"name":"Robert Manger","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 101"},
     "mann_ok": {"name":"Mark Mann","office":"Oklahoma State Senator","state":"Oklahoma","district":"District 46"},
     "mark_tedford": {"name":"Mark Tedford","office":"U.S. Representative","state":"Oklahoma · OK-01","district":"OK-1","party":"R"},
-    "marti_ok": {"name":"T.J. Marti","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 75"},
     "may_ok": {"name":"Stan May","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 80"},
     "maynard_ok": {"name":"Cody Maynard","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 21"},
     "mccane_ok": {"name":"Michelle McCane","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 72"},
