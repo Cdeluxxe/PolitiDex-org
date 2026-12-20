@@ -2822,7 +2822,7 @@
     // attributed to the CBO. (Trump's new H.R.1/birthright/Ukraine cards are appended
     // to his existing array above; lee & curtis already have deep records.)
     vance: [ // J.D. Vance — 🇺🇸 Vice President of the United States
-      { topic:'Tie-Breaking H.R.1 Vote', icon:'⚖️', pos:'support', issueKey:'lower_taxes', issueStance:'support', text:'Cast the tie-breaking vote to pass the One Big Beautiful Bill Act 51-50, after the Senate tied 50-50, on July 1, 2025 — his fifth tie-breaker — after working GOP holdouts one-by-one.', source:{label:'PBS NewsHour', url:'https://www.pbs.org/newshour/politics/senate-passes-trumps-reconciliation-bill-with-vance-casting-tie-breaking-vote'} },
+      { topic:'Tie-Breaking H.R.1 Vote', icon:'⚖️', pos:'support', issueKey:'lower_taxes', issueStance:'support', text:'Cast the tie-breaking vote to pass the One Big Beautiful Bill Act 51-50, after the Senate tied 50-50, on July 1, 2025 — his fifth tie-breaker — after working GOP holdouts one-by-one. In September 2026 he listed tax cuts among the agenda\'s results, posting, “Close the border, put up tariffs, cut taxes for the working class, and what do you get? One million new jobs since the start of this administration.”', sources:[{ type:'social media post (own X account, @JDVance)', label:'x.com — social media post, Sep. 4, 2026', date:'2026-09-04', link:'https://x.com/JDVance/status/2096009512448663672', excerpt:'"Close the border, put up tariffs, cut taxes for the working class, and what do you get? One million new jobs since the start of this administration. 100% of the gains to American citizens."' }], source:{label:'PBS NewsHour', url:'https://www.pbs.org/newshour/politics/senate-passes-trumps-reconciliation-bill-with-vance-casting-tie-breaking-vote'} },
       { topic:'Munich Speech: Free Speech', icon:'🗣', pos:'support', issueKey:'free_speech', issueStance:'support', text:'At Munich (Feb. 2025) argued Europe\'s threat is internal — censorship and excluding populists — and warned U.S. support hinges on free-speech and democratic norms.', source:{label:'Foreign Policy', url:'https://foreignpolicy.com/2025/02/18/vance-speech-munich-full-text-read-transcript-europe/'} },
       { topic:'Ukraine: Push for Peace', icon:'🕊', pos:'mixed', issueKey:'restraint', issueStance:'mixed', text:'Central to the Feb. 28, 2025 Oval Office clash with Zelensky, pressing gratitude and diplomacy to \'end the destruction\'; skeptical of open-ended aid.', source:{label:'CNN', url:'https://www.cnn.com/2025/02/28/politics/trump-zelensky-vance-oval-office'} },
       { topic:'Immigration Enforcement', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', text:'A consistent hawk on interior enforcement, deportations, and tighter border/asylum limits, tying immigration levels to worker wages and housing costs.', source:{label:'Foreign Policy', url:'https://foreignpolicy.com/2025/02/18/vance-speech-munich-full-text-read-transcript-europe/'} },
@@ -2834,6 +2834,198 @@
       // ── Recent positions · tech & family policy (Batch 14, July 2026, verified) ──
       { topic:'AI & Tech Regulation', icon:'🤖', pos:'support', issueKey:'tech_innovation', issueStance:'support', text:'In the U.S. address at the Paris AI Action Summit (Feb. 11, 2025), warned that "excessive regulation" could kill a transformative industry, pressing for a lighter-touch, pro-growth approach to artificial intelligence rather than European-style rules.', evidence:'Delivered the U.S. keynote at the Paris AI Action Summit, Feb. 11, 2025.', source:{label:'WhiteHouse.gov', url:'https://www.whitehouse.gov'} },
       { topic:'Family Formation & Birth Rates', icon:'👶', pos:'support', issueKey:'family_support', issueStance:'support', text:'A prominent advocate for pro-family policy who argues government should make it easier to marry and raise children, and has publicly backed expanding the child tax credit as part of that agenda.', source:{label:'WhiteHouse.gov', url:'https://www.whitehouse.gov'} },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"School Choice & Education Freedom", icon:"🎓", pos:"support", issueKey:"school_choice", issueStance:"support", claim:'campaign',
+        text:"Backs school choice so parents can pick their children's school. Criticizing teachers unions' push to bring AI into classrooms, he posted, “This partnership is another example of why school choice matters so much. We need to give parents options.”",
+        evidence:"X post, Dec. 7, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Dec. 7, 2026.",
+        source:{label:"x.com — social media post, Dec. 7, 2026", url:"https://x.com/JDVance/status/2129996267795206495"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Dec. 7, 2026", date:'2026-12-07', link:"https://x.com/JDVance/status/2129996267795206495", excerpt:"\"This partnership is another example of why school choice matters so much. We need to give parents options.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Parental Rights in Schools", icon:"👪", pos:"support", issueKey:"edu_parental", issueStance:"support", claim:'campaign',
+        text:"Says parents, not tech companies or teachers unions, should decide what their children are exposed to. He posted, “Parents should decide on what level of SI their children are exposed to. Not Big Tech or far-left teachers unions,” calling an FTC action “a huge win for parent's choice and the protection of the data of minors.”",
+        evidence:"X post, Dec. 16, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Dec. 16, 2026.",
+        source:{label:"x.com — social media post, Dec. 16, 2026", url:"https://x.com/JDVance/status/2133325936846319878"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Dec. 16, 2026", date:'2026-12-16', link:"https://x.com/JDVance/status/2133325936846319878", excerpt:"\"Parents should decide on what level of SI their children are exposed to. Not Big Tech or far-left teachers unions.\" … \"This is a huge win for parent's choice and the protection of the data of minors.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Big Investors Buying Homes", icon:"🏘", pos:"support", issueKey:"institutional_homebuyers", issueStance:"support", claim:'campaign',
+        text:"Backs keeping large investors from outbidding families for homes. He posted, “The American Dream doesn't belong to Wall Street. It belongs to the American people,” and wrote that thanks to the administration, “families don't have to worry about getting out-bid on their dream homes by private equity barons.” In May 2026 he posted, “The American Dream doesn't belong to the highest bidder on Wall Street,” and urged the House to pass the bill.",
+        evidence:"X posts, Oct. 22, 2026 and May 11, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Oct. 22, 2026.",
+        source:{label:"x.com — social media post, Oct. 22, 2026", url:"https://x.com/JDVance/status/2113387051630440608"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Oct. 22, 2026", date:'2026-10-22', link:"https://x.com/JDVance/status/2113387051630440608", excerpt:"\"The American Dream doesn't belong to Wall Street. It belongs to the American people.\" … \"families don't have to worry about getting out-bid on their dream homes by private equity barons. And we're making those same big investors give financial support to families buying their first homes.\"" },
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, May 11, 2026", date:'2026-05-11', link:"https://x.com/JDVance/status/2053986428531470443", excerpt:"\"The American Dream doesn't belong to the highest bidder on Wall Street. It belongs to the American people, who work hard, save up, and play by the rules.\" … \"I applaud President Trump's leadership on this issue and urge the House to pass this bill.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Help First-Time Buyers", icon:"🔑", pos:"support", issueKey:"housing_first_time", issueStance:"support", claim:'campaign',
+        text:"Backs help for families buying their first homes. Praising the administration's action on big investors buying homes, he posted, “we're making those same big investors give financial support to families buying their first homes.”",
+        evidence:"X post, Oct. 22, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Oct. 22, 2026.",
+        source:{label:"x.com — social media post, Oct. 22, 2026", url:"https://x.com/JDVance/status/2113387051630440608"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Oct. 22, 2026", date:'2026-10-22', link:"https://x.com/JDVance/status/2113387051630440608", excerpt:"\"And we're making those same big investors give financial support to families buying their first homes.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Pathways to Citizenship", icon:"🤝", pos:"oppose", issueKey:"immigration_reform", issueStance:"oppose", claim:'campaign',
+        text:"Opposes immigration deals he sees as amnesty for people who broke immigration law. Asked what “bipartisan immigration reform” means, he wrote that cracking down on visa fraud and employers who violate immigration law would be welcome, but “to a lot of people, this sounds like an effort to give amnesty to people who have broken our laws. It is morally and electorally disastrous.”",
+        evidence:"X post, Nov. 19, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Nov. 19, 2026.",
+        source:{label:"x.com — social media post, Nov. 19, 2026", url:"https://x.com/JDVance/status/2123435419828212007"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Nov. 19, 2026", date:'2026-11-19', link:"https://x.com/JDVance/status/2123435419828212007", excerpt:"\"But to a lot of people, this sounds like an effort to give amnesty to people who have broken our laws. It is morally and electorally disastrous.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Tighter Asylum Rules", icon:"🛂", pos:"support", issueKey:"asylum_rules", issueStance:"support", claim:'campaign',
+        text:"Rejects letting asylum claims made after long journeys serve as a legal stay. He posted, “If your position is that a person can claim asylum after traversing eight countries, and they are therefore ‘legal immigrants’ because the president ignores the law and allows them to stay, then you're advocating for an open border,” and called the prior administration's CBP One app a way to “allow anyone who claimed asylum to stay indefinitely,” which he called “illegitimate, illegal.”",
+        evidence:"X post, Feb. 2, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Feb. 2, 2026.",
+        source:{label:"x.com — social media post, Feb. 2, 2026", url:"https://x.com/JDVance/status/2018362208229503454"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Feb. 2, 2026", date:'2026-02-02', link:"https://x.com/JDVance/status/2018362208229503454", excerpt:"\"If your position is that a person can claim asylum after traversing eight countries, and they are therefore \"legal immigrants\" because the president ignores the law and allows them to stay, then you're advocating for an open border. The Biden-Harris administration literally created an app (CBPOne) to digitize the violation of federal immigration law and allow anyone who claimed asylum to stay indefinitely. This is illegitimate, illegal, and the American people rejected it.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Mass Deportations & Border Security", icon:"🚨", pos:"support", issueKey:"deportations", issueStance:"support", claim:'campaign',
+        text:"Backs arresting and deporting people in the country illegally. He posted, “Arresting and deporting these people is absolutely critical to national security,” and later, “We sealed the border and are getting illegal immigrants the hell out of our country.”",
+        evidence:"X posts, Jan. 11, 2026 and Sep. 5, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Jan. 11, 2026.",
+        source:{label:"x.com — social media post, Jan. 11, 2026", url:"https://x.com/JDVance/status/2010211676847780299"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Jan. 11, 2026", date:'2026-01-11', link:"https://x.com/JDVance/status/2010211676847780299", excerpt:"\"Arresting and deporting these people is absolutely critical to national security.\"" },
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Sep. 5, 2026", date:'2026-09-05', link:"https://x.com/JDVance/status/2096269362982203830", excerpt:"\"We sealed the border and are getting illegal immigrants the hell out of our country.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"End Sanctuary Cities", icon:"🚫", pos:"support", issueKey:"sanctuary_cities", issueStance:"support", claim:'campaign',
+        text:"Faults sanctuary jurisdictions whose local officials refuse to cooperate with federal immigration enforcement. He posted, “you're only seeing chaotic ICE raids in blue sanctuary cities where local officials are fighting against federal law enforcement,” and in another post said that in cities that are not sanctuary cities, “the deportation process is orderly and normal.”",
+        evidence:"X posts, Jan. 13, 2026 and Jan. 14, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Jan. 13, 2026.",
+        source:{label:"x.com — social media post, Jan. 13, 2026", url:"https://x.com/JDVance/status/2011077419684479077"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Jan. 13, 2026", date:'2026-01-13', link:"https://x.com/JDVance/status/2011077419684479077", excerpt:"\"you're only seeing chaotic ICE raids in blue sanctuary cities where local officials are fighting against federal law enforcement.\"" },
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Jan. 14, 2026", date:'2026-01-14', link:"https://x.com/JDVance/status/2011427960775909717", excerpt:"\"In the cities that are not sanctuary cities, the deportation process is orderly and normal--like most law enforcement.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Proof of Citizenship to Register", icon:"🪪", pos:"support", issueKey:"proof_of_citizenship", issueStance:"support", claim:'campaign',
+        text:"Backs the SAVE America Act so that only U.S. citizens vote. He posted, “This is very simple: only Americans citizens should be allowed to vote in American elections. The SAVE America Act is common sense, and we need to pass it now!” and, “The appropriate number of illegal immigrants voting in our elections is ZERO.”",
+        evidence:"X posts, Mar. 12, 2026 and Mar. 13, 2026; also Jul. 21, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Mar. 12, 2026.",
+        source:{label:"x.com — social media post, Mar. 12, 2026", url:"https://x.com/JDVance/status/2032120734353338404"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Mar. 12, 2026", date:'2026-03-12', link:"https://x.com/JDVance/status/2032120734353338404", excerpt:"\"This is very simple: only Americans citizens should be allowed to vote in American elections. The SAVE America Act is common sense, and we need to pass it now!\"" },
+          { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Mar. 13, 2026", date:'2026-03-13', link:"https://x.com/JDVance/status/2032544614696071391", excerpt:"\"The appropriate number of illegal immigrants voting in our elections is ZERO. We can make that a reality if we pass the SAVE America Act into law today.\"" },
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Jul. 21, 2026", date:'2026-07-21', link:"https://x.com/JDVance/status/2079706120105439271", excerpt:"\"I hope Senators @CoryBooker and @SenatorAndyKim will join us in voting to pass the SAVE America Act to ensure that only eligible American voters can participate in New Jersey elections, and all elections across the United States.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Election Integrity", icon:"🗳", pos:"support", issueKey:"election_integrity", issueStance:"support", claim:'campaign',
+        text:"Calls election integrity a national, nonpartisan priority. He posted, “Election integrity is not a partisan issue, it is an AMERICAN ISSUE. Let us unite and pass the SAVE America Act and ensure every American's right to vote in a free and fair election is protected,” and urged Congress to “fund our troops, support our farmers, and secure our elections.”",
+        evidence:"X posts, Jul. 17, 2026 and Jul. 16, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Jul. 17, 2026.",
+        source:{label:"x.com — social media post, Jul. 17, 2026", url:"https://x.com/JDVance/status/2077939638220505189"},
+        sources:[
+          { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Jul. 17, 2026", date:'2026-07-17', link:"https://x.com/JDVance/status/2077939638220505189", excerpt:"\"Election integrity is not a partisan issue, it is an AMERICAN ISSUE. Let us unite and pass the SAVE America Act and ensure every American's right to vote in a free and fair election is protected.\"" },
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Jul. 16, 2026", date:'2026-07-16', link:"https://x.com/JDVance/status/2077760984353997253", excerpt:"\"It's time for us to unite again and do something that really matters: fund our troops, support our farmers, and secure our elections.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Iran", icon:"🇮🇷", pos:"support", issueKey:"iran_policy", issueStance:"support", claim:'campaign',
+        text:"Takes a hard line that Iran must never have a nuclear weapon, while saying the goal is not a long war. He posted, “Iran can never be allowed to obtain a nuclear weapon,” and “President Trump will not get the United States into a years-long conflict with no clear objective.” In April 2026 he said, “Iran can never have a nuclear weapon. At the same time, if it gives up its nuclear program, it can gain a lot from these negotiations,” and after a June 2026 ceasefire, “violence will be met with violence.”",
+        evidence:"X posts, Mar. 3, Apr. 14, Jun. 15 and Jun. 26, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Mar. 3, 2026.",
+        source:{label:"x.com — social media post, Mar. 3, 2026", url:"https://x.com/JDVance/status/2028661698928767271"},
+        sources:[
+          { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Mar. 3, 2026", date:'2026-03-03', link:"https://x.com/JDVance/status/2028661698928767271", excerpt:"\"President Trump will not get the United States into a years-long conflict with no clear objective. Iran can never be allowed to obtain a nuclear weapon. That is the goal of this operation and President Trump will see it through to completion.\"" },
+          { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Apr. 14, 2026", date:'2026-04-14', link:"https://x.com/JDVance/status/2043868066518282260", excerpt:"\"We've been extremely clear on our redlines. Iran can never have a nuclear weapon. At the same time, if it gives up its nuclear program, it can gain a lot from these negotiations. I hope they choose wisely.\"" },
+          { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Jun. 15, 2026", date:'2026-06-15', link:"https://x.com/JDVance/status/2066664516373315784", excerpt:"\"The President has been clear from day one: Iran will never have a nuclear weapon.\"" },
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Jun. 26, 2026", date:'2026-06-26', link:"https://x.com/JDVance/status/2070630231023792362", excerpt:"\"Iran signed a ceasefire agreement. We have honored it. If they have disagreements about how the MOU is being applied, they can pick up the phone. But violence will be met with violence.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Tariffs & Trade Authority", icon:"⚖️", pos:"oppose", issueKey:"tariffs_authority", issueStance:"oppose", claim:'campaign',
+        text:"Defends the president's power to impose tariffs. After the Supreme Court ruled against the administration's tariff authority, he posted, “Today, the Supreme Court decided that Congress, despite giving the president the ability to ‘regulate imports’, didn't actually mean it. This is lawlessness from the Court, plain and simple,” adding, “President Trump has a wide range of other tariff powers and he will use them to defend American workers and advance this administration's trade priorities.”",
+        evidence:"X post, Feb. 20, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Feb. 20, 2026.",
+        source:{label:"x.com — social media post, Feb. 20, 2026", url:"https://x.com/JDVance/status/2024928034667545067"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Feb. 20, 2026", date:'2026-02-20', link:"https://x.com/JDVance/status/2024928034667545067", excerpt:"\"Today, the Supreme Court decided that Congress, despite giving the president the ability to \"regulate imports\", didn't actually mean it. This is lawlessness from the Court, plain and simple.\" … \"President Trump has a wide range of other tariff powers and he will use them to defend American workers and advance this administration's trade priorities.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Expand Domestic Energy Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
+        text:"Backs “energy dominance.” Announcing federal support for Alaska grid buildout, he posted, “Today, we're taking another major step towards making that promise of energy dominance a reality.”",
+        evidence:"X post (video), Oct. 6, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Oct. 6, 2026.",
+        source:{label:"x.com — social media post, Oct. 6, 2026", url:"https://x.com/JDVance/status/2107316163927519652"},
+        sources:[
+          { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Oct. 6, 2026", date:'2026-10-06', link:"https://x.com/JDVance/status/2107316163927519652", excerpt:"\"Today, we're taking another major step towards making that promise of energy dominance a reality.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Power Grid Reliability", icon:"🔌", pos:"support", issueKey:"grid_reliability", issueStance:"support", claim:'campaign',
+        text:"Backs building out power transmission to strengthen grid reliability. Announcing the Alaska Railbelt Transmission Project, he said it would devote $400 million to Alaska's power grid and help develop more than two hundred miles of new transmission line, “lowering costs and strengthening grid reliability for 75% of the population of the state.”",
+        evidence:"X post (video), Oct. 6, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Oct. 6, 2026.",
+        source:{label:"x.com — social media post, Oct. 6, 2026", url:"https://x.com/JDVance/status/2107316163927519652"},
+        sources:[
+          { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Oct. 6, 2026", date:'2026-10-06', link:"https://x.com/JDVance/status/2107316163927519652", excerpt:"\"With this project, the Trump Administration will help develop more than two hundred miles of new transmission line, lowering costs and strengthening grid reliability for 75% of the population of the state.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Protect American Jobs", icon:"🏭", pos:"support", issueKey:"econ_trade", issueStance:"support", claim:'campaign',
+        text:"Says American jobs should go to American workers rather than cheaper foreign labor. He posted, “The days of undercutting American workers with cheap foreign labor are over. If you want to succeed in the American economy, you have to hire American workers,” and, “We're not going to let you lay off American workers so you can replace them with cheap foreign labor.”",
+        evidence:"X posts, Dec. 11, 2026 and Sep. 24, 2026; also Aug. 24, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Dec. 11, 2026.",
+        source:{label:"x.com — social media post, Dec. 11, 2026", url:"https://x.com/JDVance/status/2131423246465585440"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Dec. 11, 2026", date:'2026-12-11', link:"https://x.com/JDVance/status/2131423246465585440", excerpt:"\"The days of undercutting American workers with cheap foreign labor are over. If you want to succeed in the American economy, you have to hire American workers. It's that simple.\"" },
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Sep. 24, 2026", date:'2026-09-24', link:"https://x.com/JDVance/status/2103119477240168589", excerpt:"\"Our message to corporate America is simple: We're not going to let you lay off American workers so you can replace them with cheap foreign labor.\"" },
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Aug. 24, 2026", date:'2026-08-24', link:"https://x.com/JDVance/status/2091979408537960769", excerpt:"\"If an American corporation needs workers, it should hire and train Americans.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Housing Affordability", icon:"🏠", pos:"support", issueKey:"housing", issueStance:"support", claim:'campaign',
+        text:"Ties housing affordability to immigration enforcement. He posted, “Stopping the flood of illegal migrants into this country will bring down home prices and make housing affordable again for young Americans who are trying to start a family,” adding, “There is still work to be done, but this is huge progress toward restoring the American Dream as a reality for our nation's young people.”",
+        evidence:"X post, Jul. 7, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Jul. 7, 2026.",
+        source:{label:"x.com — social media post, Jul. 7, 2026", url:"https://x.com/JDVance/status/2074509625471209839"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Jul. 7, 2026", date:'2026-07-07', link:"https://x.com/JDVance/status/2074509625471209839", excerpt:"\"Stopping the flood of illegal migrants into this country will bring down home prices and make housing affordable again for young Americans who are trying to start a family.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Countering China", icon:"🇨🇳", pos:"support", issueKey:"china_policy", issueStance:"support", claim:'campaign',
+        text:"Says being tough on China requires rebuilding American industry. He posted, “Being tough on China means we have to reindustrialize in the United States. President Trump knows that and thanks to him, American workers are making things in this country again.”",
+        evidence:"X post (video), Nov. 17, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Nov. 17, 2026.",
+        source:{label:"x.com — social media post, Nov. 17, 2026", url:"https://x.com/JDVance/status/2122524071149674598"},
+        sources:[
+          { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Nov. 17, 2026", date:'2026-11-17', link:"https://x.com/JDVance/status/2122524071149674598", excerpt:"\"Being tough on China means we have to reindustrialize in the United States.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Cut Waste, Not Services", icon:"🧹", pos:"support", issueKey:"gov_waste", issueStance:"support", claim:'campaign',
+        text:"Leads the administration's fraud task force and pushes to stop improper payments. He posted, “We've already uncovered and BLOCKED billions in fraudulent spending thanks to President Trump's war on fraud. Now we need Congress to join us in this effort to protect American taxpayers and defeat the fraud industrial complex once and for all,” and, “We will not stand by while our country is being looted for billions by foreign fraudsters.”",
+        evidence:"X posts, Aug. 5, 2026 and Dec. 10, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Aug. 5, 2026.",
+        source:{label:"x.com — social media post, Aug. 5, 2026", url:"https://x.com/JDVance/status/2084987032988725661"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Aug. 5, 2026", date:'2026-08-05', link:"https://x.com/JDVance/status/2084987032988725661", excerpt:"\"We've already uncovered and BLOCKED billions in fraudulent spending thanks to President Trump's war on fraud. Now we need Congress to join us in this effort to protect American taxpayers and defeat the fraud industrial complex once and for all.\"" },
+          { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Dec. 10, 2026", date:'2026-12-10', link:"https://x.com/JDVance/status/2131034583500275949", excerpt:"\"We will not stand by while our country is being looted for billions by foreign fraudsters. President Trump's Fraud Task Force will find you and hold you accountable.\"" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"End DEI Programs", icon:"🚫", pos:"support", issueKey:"end_dei", issueStance:"support", claim:'campaign',
+        text:"Condemns DEI-style discrimination policies. Quoting a clip in which he said, “We institutionalized anti-white, anti-male discrimination in this country. Totally disgusting,” he posted, “The left's discrimination regime was immoral and evil.”",
+        evidence:"X post, Oct. 2, 2026, quoting a video of his remarks.",
+        detail:"Stated position, not a vote — x.com — social media post, Oct. 2, 2026.",
+        source:{label:"x.com — social media post, Oct. 2, 2026", url:"https://x.com/JDVance/status/2105838888296345877"},
+        sources:[
+          { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Oct. 2, 2026", date:'2026-10-02', link:"https://x.com/JDVance/status/2105838888296345877", excerpt:"\"The left's discrimination regime was immoral and evil.\" (quoting: \"We institutionalized anti-white, anti-male discrimination in this country. Totally disgusting. There is a lot more work to do, but we are NOT discriminating against people.\")" },
+        ] },
+      // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
+      { topic:"Tough on Crime", icon:"🚔", pos:"support", issueKey:"tough_on_crime", issueStance:"support", claim:'campaign',
+        text:"Backs prison for people who attack federal officers or storm churches. He posted, “Our plan is very simple: if you storm a church or assault a federal officer, we're going to do everything we can to put you in prison.”",
+        evidence:"X post (video), Jan. 22, 2026.",
+        detail:"Stated position, not a vote — x.com — social media post, Jan. 22, 2026.",
+        source:{label:"x.com — social media post, Jan. 22, 2026", url:"https://x.com/JDVance/status/2014446104289407185"},
+        sources:[
+          { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Jan. 22, 2026", date:'2026-01-22', link:"https://x.com/JDVance/status/2014446104289407185", excerpt:"\"Our plan is very simple: if you storm a church or assault a federal officer, we're going to do everything we can to put you in prison.\"" },
+        ] },
     ],
     thune: [ // John Thune — 🏛 U.S. Senate Majority Leader (R-SD)
       { topic:'Shepherded H.R.1', icon:'🏛', pos:'support', issueKey:'lower_taxes', issueStance:'support', text:'As Majority Leader, guided the One Big Beautiful Bill Act to a 51-50 Senate vote, with the Vice President breaking the 50-50 tie (July 1, 2025) and delivered the first rescissions package in ~30 years.', source:{label:'The Hill', url:'https://thehill.com/homenews/senate/5379224-senate-passes-trump-gop-megabill/'} },
