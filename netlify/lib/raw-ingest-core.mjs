@@ -13,6 +13,7 @@ import DISCOVERED from "../../db/raw-ingest-discovered-2026-11.json" with { type
 import OPENSTATES_MEMBER_PAGES from "../../db/raw-ingest-openstates-member-pages-2026-12.json" with { type: "json" };
 import STATE_LEG_URL_SEED_BATCH1 from "../../db/raw-ingest-state-leg-url-seed-batch1.json" with { type: "json" };
 import STATE_LEG_URL_SEED_BATCH2 from "../../db/raw-ingest-state-leg-url-seed-batch2.json" with { type: "json" };
+import STATE_LEG_URL_SEED_BATCH3 from "../../db/raw-ingest-state-leg-url-seed-batch3.json" with { type: "json" };
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import PRIORITY_PEOPLE from "../../db/priority-people.json" with { type: "json" };
 import ZERO_STANCE_QUEUE from "../../db/zero-stance-queue.json" with { type: "json" };
@@ -784,10 +785,11 @@ export const OPENSTATES_APPLIED = !(typeof process !== "undefined" && process.en
 // State-legislator URL seed, batch 1 (ND, OK, NM, DE, ID): official member pages for sitting tier-3 legislators
 // who joined the roster after the Open States file was built. Merged UNDER that file, so an existing row always wins.
 // Batch 2 (WV, AZ, MN Senate, IN Senate, MO, NV) is spread last, so batch 1 and Open States rows always win.
+// Batch 3 (NH, plus the dotted-initials rows akers_wv, mesnard_az, shope_az) is spread last, so batch 2, batch 1 and Open States rows always win.
 // Set PDX_STATE_LEG_URL_SEED_DISABLED=1 in the site environment to leave the seed out (no code change).
 export const STATE_LEG_URL_SEED_APPLIED = !(typeof process !== "undefined" && process.env?.PDX_STATE_LEG_URL_SEED_DISABLED);
 export const OPENSTATES_WITH_STATE_LEG_SEED = STATE_LEG_URL_SEED_APPLIED
-  ? { ...OPENSTATES_MEMBER_PAGES, politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}) } }
+  ? { ...OPENSTATES_MEMBER_PAGES, politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}) } }
   : OPENSTATES_MEMBER_PAGES;
 export const URL_RESOLUTION_APPLIED = FULL_ROSTER_APPLIED && !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_RESOLVE);
 export const RESOLUTION = URL_RESOLUTION_APPLIED

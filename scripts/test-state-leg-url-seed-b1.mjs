@@ -91,7 +91,7 @@ t("existing Open States file is unchanged (byte-identical to HEAD / origin/main 
 
 t("merge order: seed rows go UNDER the Open States rows, so an existing row always wins", () => {
   const core = readFileSync(path.join(root, "netlify/lib/raw-ingest-core.mjs"), "utf8");
-  assert.ok(core.includes("politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}) }"), "seed spread before Open States spread");
+  assert.ok(core.includes("politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {})"), "seed spread before Open States spread");
   assert.ok(core.includes("openstates: OPENSTATES_WITH_STATE_LEG_SEED"), "resolver receives the merged doc");
   assert.ok(core.includes("process.env?.PDX_STATE_LEG_URL_SEED_DISABLED"), "kill switch env read");
   const someOs = Object.keys(os.politicians)[0];
@@ -129,12 +129,14 @@ t("env kill switch: PDX_STATE_LEG_URL_SEED_DISABLED=1 leaves the seed out", () =
   assert.equal(seededResolvedOn.length, 310);
 });
 
+// Rows seeded by later batches (2 and 3) change when the shared kill switch is off; they are not "rows the seed does not touch".
+const laterSeedIds = new Set(["db/raw-ingest-state-leg-url-seed-batch2.json", "db/raw-ingest-state-leg-url-seed-batch3.json"].flatMap((f) => Object.keys(JSON.parse(readFileSync(path.join(root, f), "utf8")).politicians)));
 t("every row the seed does not touch is byte-identical with the seed on or off; no row loses a URL", () => {
   const b = new Map(off.rows.map((r) => [r.pid, r]));
   let changedOutside = 0, lost = 0;
   for (const r of on.rows) {
     const o = b.get(r.pid);
-    if (!touchedIds.has(r.pid) && r.json !== o.json) changedOutside++;
+    if (!touchedIds.has(r.pid) && !laterSeedIds.has(r.pid) && r.json !== o.json) changedOutside++;
     if (o.urls.length && !r.urls.length) lost++;
   }
   assert.equal(changedOutside, 0);

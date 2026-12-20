@@ -124,7 +124,7 @@ t("batch 1 and the existing Open States file are unchanged (byte-identical to HE
 
 t("merge order: batch 2 is spread last, so batch 1 and Open States rows always win", () => {
   const core = rd("netlify/lib/raw-ingest-core.mjs");
-  assert.ok(core.includes("politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}) }"), "batch 2 spread last");
+  assert.ok(core.includes("politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {})"), "batch 2 spread last");
   assert.ok(core.includes("openstates: OPENSTATES_WITH_STATE_LEG_SEED"), "resolver receives the merged doc");
   assert.ok(core.includes("process.env?.PDX_STATE_LEG_URL_SEED_DISABLED"), "kill switch env read");
   const someB1 = Object.keys(b1.politicians)[0];
@@ -144,6 +144,8 @@ const on = coreOut({});
 const off = coreOut({ PDX_STATE_LEG_URL_SEED_DISABLED: "1" });
 const seedIds = new Set(Object.keys(seed.politicians));
 const b1Ids = new Set(Object.keys(b1.politicians));
+// Batch 3 (spread after batch 2) touches its own rows too; they are not "rows neither seed touches".
+const b3Ids = new Set(Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch3.json")).politicians));
 
 const STATE_NAME = { "West Virginia": "WV", Arizona: "AZ", Minnesota: "MN", Indiana: "IN", Missouri: "MO", Nevada: "NV" };
 const sittingAny = (pid) => {
@@ -181,7 +183,7 @@ t("every row neither seed touches is byte-identical with the seed on or off; no 
   let changedOutside = 0, lost = 0;
   for (const r of on.rows) {
     const o = b.get(r.pid);
-    if (!seedIds.has(r.pid) && !b1Ids.has(r.pid) && r.json !== o.json) changedOutside++;
+    if (!seedIds.has(r.pid) && !b1Ids.has(r.pid) && !b3Ids.has(r.pid) && r.json !== o.json) changedOutside++;
     if (o.urls.length && !r.urls.length) lost++;
   }
   assert.equal(changedOutside, 0);
@@ -207,7 +209,9 @@ t("existing batch 1 and Open States resolutions are unchanged by batch 2", () =>
 // The kill switch turns off batch 1 as well, so compare against batch 1 alone (batch 2 file emptied in memory is not
 // possible here); instead "before" is measured with the seed on, counting only rows whose URL did not come from batch 2.
 const b2Urls = new Map(Object.entries(seed.politicians).map(([p, v]) => [p, v.url]));
-const hadBefore = (r) => r.urls.some((u) => u !== b2Urls.get(r.pid)) ;
+// A URL that batch 3 added later does not count as "had before batch 2".
+const b3Urls = new Map(Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch3.json")).politicians).map(([p, v]) => [p, v.url]));
+const hadBefore = (r) => r.urls.some((u) => !(seedIds.has(r.pid) && u === b2Urls.get(r.pid)) && !(b3Ids.has(r.pid) && u === b3Urls.get(r.pid)));
 
 t("net coverage gain: seeded sitting tier-3 legislators who gain a URL, per state", () => {
   const gain = {};
@@ -227,8 +231,8 @@ t("net coverage: sitting tier-3 gap per state, before batch 2 -> after (WV 118->
     const st = r.tier === 3 ? sittingAny(r.pid) : null;
     if (!st) continue;
     total[st]++;
-    if (!r.urls.length) after[st]++;
-    if (!r.urls.length || (seedIds.has(r.pid) && !hadBefore(r))) before[st]++;
+    if (!hadBefore(r) && !(seedIds.has(r.pid) && r.urls.includes(b2Urls.get(r.pid)))) after[st]++; // rows whose only URL came from batch 3 were still gaps right after batch 2
+    if (!hadBefore(r)) before[st]++;
   }
   console.log("    sitting tier-3 gap before -> after:", STATES.map((st) => st + " " + before[st] + " -> " + after[st] + " of " + total[st]).join(", "));
   assert.deepEqual(before, EXPECT_GAP_BEFORE);
