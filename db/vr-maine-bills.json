@@ -1,0 +1,822 @@
+{
+  "_note": "Hand-reviewed 132nd Maine Legislature (2025–2026) contested bills mapped to canonical PolitiDex issue keys. NO WEIGHTS: each issue row represents one separate policy idea and counts 1 on its topic. Source: legislature.maine.gov/LawMakerWeb.",
+  "bills": [
+    {
+      "bill": "LD 1126",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act Requiring Serial Numbers on Firearms and Prohibiting Undetectable Firearms",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097587",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires serial numbers on unserialized firearms (ghost guns) and prohibits undetectable firearms in Maine."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts privately made unserialized firearms and imposes new criminal prohibitions on firearm possession and transfer."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1299",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Prohibit the Unsecured Storage of Handguns in Motor Vehicles",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097740",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates secure storage of handguns left unattended in motor vehicles to reduce theft and unauthorized access."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes new statutory storage restrictions and penalties on law-abiding handgun owners transporting firearms in vehicles."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1743",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Allow Municipalities to Prohibit Firearms Within Their Municipal Buildings and Voting Places and at Their Municipal Public Proceedings",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280098714",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes Maine municipalities to ban firearms inside municipal buildings, polling places, and public proceedings."
+        },
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Carves back state firearms preemption by permitting local governments to prohibit carrying firearms in public buildings and voting locations."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1971",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Protect Workers in This State by Clarifying the Relationship of State and Local Law Enforcement Agencies with Federal Immigration Authorities",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280099282",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits state and local law enforcement cooperation with federal immigration enforcement authorities in Maine."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts local police participation in federal immigration detainers and removal operations."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1868",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Advance a Clean Energy Economy by Updating Renewable and Clean Resource Procurement Laws",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280098980",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates Maine's clean energy procurement standards to accelerate renewable generation and state decarbonization targets."
+        },
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state procurement of renewable and clean energy resources across Maine's electricity grid."
+        }
+      ]
+    },
+    {
+      "bill": "LD 837",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Require the Office of the Public Advocate to Implement the State's Climate Action Plan",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097061",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs Maine's Office of the Public Advocate to factor and implement the state's Climate Action Plan in utility proceedings."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1138",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Reduce Pollution Associated with Transportation in Alignment with the State's Climate Action Plan",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097539",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs state transportation planning to cut greenhouse gas emissions in alignment with Maine's Climate Action Plan."
+        },
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_supports",
+          "rationale": "Targets reductions in vehicle and transportation-sector air pollution across the state."
+        }
+      ]
+    },
+    {
+      "bill": "LD 556",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Preserve Heating and Energy Choice by Prohibiting a Municipality from Prohibiting a Particular Energy System or Energy Distributor",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096361",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Preempts local bans on natural gas, heating oil, or other fuel systems to preserve consumer energy choice."
+        },
+        {
+          "issueKey": "building_appliance_efficiency",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Blocks municipalities from adopting local all-electric building mandates or prohibiting specific heating fuel systems."
+        }
+      ]
+    },
+    {
+      "bill": "LD 585",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Use Certain Regional Transmission Organization Payments for Beneficial Electrification to Reduce Electricity Rates",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096594",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Channels regional transmission organization payments into beneficial electrification programs to cut emissions and utility costs."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs transmission payments toward grid electrification investments designed to lower electricity rates."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1258",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Include Qualified Out-of-state Electric Vehicle Providers and Clarify Provisions Regarding Electric Bicycles Under the Electric Vehicle Fund",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097777",
+      "issues": [
+        {
+          "issueKey": "ev_mandates",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands eligibility under Maine's Electric Vehicle Fund to include out-of-state EV providers and clarifies e-bike incentives."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1420",
+      "year": 2025,
+      "session": "132nd",
+      "title": "Resolve, to Establish the Commission to Ensure a Just and Equitable Energy Transition for Maine's Workforce",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280098008",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a state commission to plan and coordinate Maine's clean energy transition for affected workers."
+        },
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Supports institutional workforce planning for shifting Maine's economy toward renewable and clean energy."
+        }
+      ]
+    },
+    {
+      "bill": "LD 457",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Fund Climate Resiliency Projects Related to the Repair of Campus Infrastructure Used for Active Transportation and Outdoor Recreation",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096310",
+      "issues": [
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides state funding for climate-resilient repairs to campus transportation and outdoor recreation infrastructure."
+        },
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Invests public funds in climate resiliency and active-transportation infrastructure upgrades."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1507",
+      "year": 2026,
+      "session": "132nd",
+      "title": "An Act to Require General Public Notification of Oil Terminal Facility Transfer Activities",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280098255",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates public notification of petroleum transfer activities at oil terminal facilities."
+        },
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases environmental oversight and community notice around oil terminal transfer operations."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1928",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Prohibit Lodging Establishments from Providing Single-use Plastic Containers",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280099093",
+      "issues": [
+        {
+          "issueKey": "enviro_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans hotels and lodging establishments from supplying single-use plastic toiletry containers to cut plastic waste."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Imposes a statewide environmental mandate regulating amenities provided by private lodging businesses."
+        }
+      ]
+    },
+    {
+      "bill": "LD 493",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Expand Testing for Perfluoroalkyl and Polyfluoroalkyl Substances to Private Drinking Water Wells",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096384",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state-supported testing for PFAS forever chemicals in private residential drinking water wells."
+        }
+      ]
+    },
+    {
+      "bill": "LD 500",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Ensure Access to Safe Drinking Water from Household Wells in Rural Areas by Expanding Testing",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096395",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands drinking water testing programs for rural household wells to detect contamination."
+        },
+        {
+          "issueKey": "health_rural",
+          "supportMeaning": "yea_supports",
+          "rationale": "Targets rural communities with expanded public health access to safe well-water testing."
+        }
+      ]
+    },
+    {
+      "bill": "LD 297",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act Regarding the Management of Oversized Bulky Waste from Wastewater Treatment Plants",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096121",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates state environmental standards for handling oversized bulky waste generated by wastewater treatment plants."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1948",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Fund MaineCare",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280099172",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides emergency state appropriations to sustain MaineCare (Maine's Medicaid program) coverage and provider payments."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Maintains public health insurance funding for low-income Maine residents and participating clinics."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1123",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Provide Funding for MaineCare-related Services for Public Schools",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097581",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Funds MaineCare-covered health and behavioral services delivered to students inside public schools."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases state funding for health services and support staff operating in Maine public schools."
+        }
+      ]
+    },
+    {
+      "bill": "LD 896",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Provide Young Children Stable Access to Health Care",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097168",
+      "issues": [
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes continuous MaineCare eligibility so young children do not lose health coverage due to procedural gaps."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands stable public health insurance coverage for infants and young children in Maine."
+        }
+      ]
+    },
+    {
+      "bill": "LD 70",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Fund Free Health Clinics",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280095624",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates state funding to support free community health clinics serving uninsured and low-income patients."
+        },
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lowers out-of-pocket medical barriers by subsidizing no-cost primary care clinics."
+        }
+      ]
+    },
+    {
+      "bill": "LD 143",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Improve Women's Health and Economic Security by Funding Family Planning Services",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280095733",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides state funding to family planning clinics and reproductive healthcare providers in Maine."
+        },
+        {
+          "issueKey": "contraception_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs public funding to sustain access to contraception and preventive reproductive care."
+        }
+      ]
+    },
+    {
+      "bill": "LD 163",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Require Health Insurance Coverage for Federally Approved Nonprescription Oral Hormonal Contraceptives and Nonprescription Emergency Contraceptives",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280095744",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires health insurers to cover FDA-approved over-the-counter oral hormonal and emergency contraceptives."
+        }
+      ]
+    },
+    {
+      "bill": "LD 784",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Require Health Insurance Coverage for Specialized Risk Screening for First Responders",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096904",
+      "issues": [
+        {
+          "issueKey": "cancer_screening",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates insurance coverage for specialized cancer and occupational health risk screenings for first responders."
+        },
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands health benefits and preventive screening protections for police officers, firefighters, and EMS personnel."
+        }
+      ]
+    },
+    {
+      "bill": "LD 633",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act Concerning the Restoration of Electricity During Emergencies for Certain Medically Vulnerable Individuals Who Rely on Electronic Medical Apparatuses",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096703",
+      "issues": [
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires utilities to prioritize emergency power restoration protections for customers reliant on life-sustaining medical devices."
+        },
+        {
+          "issueKey": "disability_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens utility emergency safeguards for medically vulnerable and disabled Maine residents."
+        }
+      ]
+    },
+    {
+      "bill": "LD 166",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Prohibit the Sale of Tobacco Products in Pharmacies and Retail Establishments Containing Pharmacies",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280095749",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits pharmacies and retail stores housing pharmacies from selling tobacco products in Maine."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1519",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Create a Stewardship Program for Electronic Smoking Devices and Related Products",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280098329",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a manufacturer-funded stewardship and disposal regulation program for e-cigarettes and vaping devices."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1822",
+      "year": 2026,
+      "session": "132nd",
+      "title": "An Act to Enact the Maine Online Data Privacy Act",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280098884",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts comprehensive consumer online data privacy rights and data-minimization limits on commercial tracking."
+        }
+      ]
+    },
+    {
+      "bill": "LD 61",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Regulate Employer Surveillance to Protect Workers",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280095602",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts electronic workplace surveillance and requires notice and privacy protections for employees."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens workplace rights by curbing intrusive employer monitoring of workers."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1228",
+      "year": 2026,
+      "session": "132nd",
+      "title": "An Act to Clarify Certain Terms in the Automotive Right to Repair Laws",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097781",
+      "issues": [
+        {
+          "issueKey": "right_to_repair",
+          "supportMeaning": "yea_supports",
+          "rationale": "Clarifies and implements Maine's voter-approved automotive Right to Repair law for independent mechanics and vehicle owners."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1666",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Include in the Ranked-choice Election Method for General and Special Elections the Offices of Governor, State Senator and State Representative and to Make Other Related Changes",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280098539",
+      "issues": [
+        {
+          "issueKey": "ranked_choice_voting",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands Maine's ranked-choice voting system to general and special elections for Governor and the State Legislature."
+        }
+      ]
+    },
+    {
+      "bill": "LD 588",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Enact the Agricultural Employees Concerted Activity Protection Act",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096598",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects agricultural workers' right to organize and engage in concerted workplace activity without retaliation."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends statutory labor organizing protections to farmworkers previously excluded from coverage."
+        }
+      ]
+    },
+    {
+      "bill": "LD 589",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Make Agricultural Workers and Other Related Workers Employees Under the Wage and Hour Laws",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096599",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "supportMeaning": "yea_supports",
+          "rationale": "Brings agricultural workers under Maine's state minimum wage and overtime wage-and-hour protections."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Classifies farm and related agricultural workers as covered employees under Maine labor law."
+        }
+      ]
+    },
+    {
+      "bill": "LD 598",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Require Minimum Pay for Reporting to Work",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096608",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "supportMeaning": "yea_supports",
+          "rationale": "Guarantees minimum reporting pay when employees show up for scheduled shifts that employers cancel or cut short."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens scheduling and wage protections for hourly workers across Maine."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1611",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Decrease the Retirement Contributions Required for Teachers and State Employees",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280098451",
+      "issues": [
+        {
+          "issueKey": "retirement_savings",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lowers mandatory employee pension contribution rates for Maine teachers and state employees."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Improves take-home compensation and retirement terms for Maine public school educators."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1879",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Support Maine's Agricultural Economy by Increasing Revenue from the Corporate Income Tax and Providing Property Tax Exemptions",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280099023",
+      "issues": [
+        {
+          "issueKey": "corporate_tax_rate",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises revenue from Maine's corporate income tax to fund agricultural economy and tax-relief initiatives."
+        },
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs targeted tax exemptions and revenue support to Maine's farming and agricultural sector."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1016",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Establish the Manufactured Housing Community and Mobile Home Park Preservation and Assistance Fund",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097374",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a state preservation and assistance fund to help residents maintain affordable manufactured housing communities."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Invests in preserving mobile home parks as a core source of affordable housing in Maine."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1145",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Protect Residents Living in Mobile Home Parks",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097597",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens tenant protections and rent/sale safeguards for residents of Maine mobile home parks."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects affordability and housing stability in manufactured housing communities."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1768",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Protect Residents of Mobile Home Parks by Amending the Real Estate Transfer Tax",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280098756",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Uses real estate transfer tax changes to discourage speculative park flips and protect mobile home residents."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Targets housing affordability and resident purchase opportunities in manufactured home communities."
+        }
+      ]
+    },
+    {
+      "bill": "LD 698",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Sustain Emergency Homeless Shelters in Maine",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280096667",
+      "issues": [
+        {
+          "issueKey": "homeless",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides dedicated state funding to sustain emergency homeless shelters operating across Maine."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands public funding for emergency shelter capacity and homelessness response services."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1080",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act Prohibiting Public Utilities from Requiring Deposits Based Solely on a Residential Customer's Income",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097507",
+      "issues": [
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans utilities from imposing upfront security deposits on residential customers solely because of low income."
+        },
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts public utility billing practices that penalize lower-income households."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1941",
+      "year": 2026,
+      "session": "132nd",
+      "title": "An Act to Implement Recommendations of the Commission to Examine Reestablishing Parole",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280099165",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Implements commission recommendations toward reestablishing a parole system in Maine's criminal justice system."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1366",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Amend Certain Provisions of the Drug Laws Related to Cocaine Base",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097951",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reforms statutory sentencing disparities in Maine drug laws involving cocaine base offenses."
+        }
+      ]
+    },
+    {
+      "bill": "LD 1034",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act to Decriminalize Personal Possession of Therapeutic Amounts of Psilocybin for Adults",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280097425",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Decriminalizes adult personal possession of therapeutic amounts of psilocybin."
+        },
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes criminal penalties around therapeutic psilocybin use for mental health support."
+        }
+      ]
+    },
+    {
+      "bill": "LD 210",
+      "year": 2025,
+      "session": "132nd",
+      "title": "An Act Making Unified Appropriations and Allocations from the General Fund and Other Funds for the Expenditures of State Government and Changing Certain Provisions of the Law Necessary to the Proper Operations of State Government for the Fiscal Years Ending June 30, 2025, June 30, 2026 and June 30, 2027",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/summary.asp?ID=280095830",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts Maine's unified biennial General Fund budget funding core state agencies, education, and public services."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Approves expanded biennial General Fund appropriations rather than reducing overall state spending."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "LD 1730",
+      "why": "Lopsided Senate vote (29-3, 9.4% losing side < 10% threshold) on plug-in solar / beneficial electrification policy."
+    },
+    {
+      "bill": "LD 1792",
+      "why": "Unanimous Senate vote (34-0, 0% losing side < 10% threshold) on state energy policy."
+    },
+    {
+      "bill": "LD 2136",
+      "why": "Unanimous Senate vote (34-0, 0% losing side < 10% threshold) on supporting trafficking victims."
+    },
+    {
+      "bill": "LD 222",
+      "why": "Lopsided in both chambers (House 140-4, 2.8%; Senate 30-0, 0% < 10% threshold) on firefighting foam take-back program."
+    },
+    {
+      "bill": "LD 697",
+      "why": "Lopsided in both chambers (House 125-9, 6.7%; Senate 35-0, 0% < 10% threshold) on Prescription Drug Affordability Board assessment."
+    }
+  ]
+}

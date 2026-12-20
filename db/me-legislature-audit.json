@@ -1,0 +1,609 @@
+{
+  "jurisdiction": "ME",
+  "state": "ME",
+  "stateName": "Maine",
+  "legislature": "132nd Maine Legislature (2025–2026; 186 seats: 35 Senate + 151 House)",
+  "auditedAt": "2026-12-20",
+  "officialSources": [
+    "https://legislature.maine.gov/LawMakerWeb/rollcall.asp",
+    "https://legislature.maine.gov/LawMakerWeb/rollcalls.asp",
+    "https://legislature.maine.gov/LawMakerWeb/summary.asp"
+  ],
+  "seats": {
+    "total": 186,
+    "house": 151,
+    "senate": 35,
+    "onRosterHouse": 151,
+    "onRosterSenate": 35
+  },
+  "rosterMatch": {
+    "rollCallNamesSeen": 187,
+    "rollCallNamesMatched": 185,
+    "houseNamesSeen": 152,
+    "senateNamesSeen": 35,
+    "houseMatchedProfiles": 150,
+    "senateMatchedProfiles": 35,
+    "onRosterMatchedProfiles": 185,
+    "fullDatasetMatchRatePct": 99.03
+  },
+  "midSessionTransitions": [
+    "HD 94: former member Cloutier of Lewiston isolated in roll.departed; successor Scott Harriman (harriman_me) matched only on his own rows.",
+    "HD 29: former member Javner of Chester isolated in roll.departed; successor Nancy Theriault (theriault_me) matched only on her own rows.",
+    "Shared surnames disambiguated by the town printed on the official roll call: BOYER of Poland → boyer_me, BOYER of Cape Elizabeth → michelle_boyer_me, WHITE of Guilford → jim_white_me, WHITE of Ellsworth → white_me, WOOD of Norway → wood_me, WOOD of Greene → steve_wood_me.",
+    "Rows coded Z (seat vacant / member not voting; 7 rows) are not recorded votes and are excluded."
+  ],
+  "departedIsolated": {
+    "House": {
+      "CLOUTIER of Lewiston": 39,
+      "JAVNER of Chester": 39
+    },
+    "Senate": {}
+  },
+  "tier2Criteria": {
+    "sampleSize": 30,
+    "houseRollsAudited": 15,
+    "senateRollsAudited": 15,
+    "exactTallyMatches": 30,
+    "floorFinalPassageOnly": true,
+    "zeroUnrecognizedVoters": true,
+    "rosterMatchThresholdPct": 90,
+    "actualMatchRatePct": 99.03,
+    "passed": true
+  },
+  "summary": {
+    "passed": true,
+    "rollsAudited": 30,
+    "exactTallyMatchPct": 100,
+    "fullDatasetMatchRatePct": 99.03,
+    "unrecognizedVoters": 0
+  },
+  "votesSummary": {
+    "mappedBills": 45,
+    "refusedBills": 5,
+    "totalRolls": 90,
+    "houseRolls": 45,
+    "senateRolls": 45
+  },
+  "sample": [
+    {
+      "bill": "LD 1126",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-06-17",
+      "rcs": "RC557",
+      "stage": "Enactment — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280097587&chamber=House&serialnumber=557",
+      "tally": [
+        76,
+        72,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1299",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-06-16",
+      "rcs": "RC516",
+      "stage": "Accept Majority Ought to Pass as Amended Report — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280097740&chamber=House&serialnumber=516",
+      "tally": [
+        64,
+        79,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1743",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-06-12",
+      "rcs": "RC461",
+      "stage": "Accept Majority Ought to Pass Report — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280098714&chamber=House&serialnumber=461",
+      "tally": [
+        69,
+        77,
+        5
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1971",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-06-18",
+      "rcs": "RC574",
+      "stage": "Enactment — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280099282&chamber=House&serialnumber=574",
+      "tally": [
+        75,
+        73,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1868",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-06-16",
+      "rcs": "RC515",
+      "stage": "Enactment — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280098980&chamber=House&serialnumber=515",
+      "tally": [
+        77,
+        68,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 837",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-04-30",
+      "rcs": "RC104",
+      "stage": "Accept Majority Ought to Pass as Amended Report — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280097061&chamber=House&serialnumber=104",
+      "tally": [
+        74,
+        67,
+        9
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 148,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1138",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-06-11",
+      "rcs": "RC449",
+      "stage": "Accept Majority Ought to Pass as Amended Report — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280097539&chamber=House&serialnumber=449",
+      "tally": [
+        68,
+        73,
+        10
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 556",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-06-18",
+      "rcs": "RC582",
+      "stage": "Enactment — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280096361&chamber=House&serialnumber=582",
+      "tally": [
+        78,
+        67,
+        6
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 585",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-04-15",
+      "rcs": "RC82",
+      "stage": "Accept Majority Ought to Pass Report — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280096594&chamber=House&serialnumber=82",
+      "tally": [
+        77,
+        72,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 148,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1258",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-05-29",
+      "rcs": "RC241",
+      "stage": "Accept Majority Ought to Pass Report — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280097777&chamber=House&serialnumber=241",
+      "tally": [
+        75,
+        69,
+        7
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1420",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-05-29",
+      "rcs": "RC230",
+      "stage": "Accept Majority Ought to Pass as Amended Report — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280098008&chamber=House&serialnumber=230",
+      "tally": [
+        76,
+        67,
+        8
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 457",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-04-23",
+      "rcs": "RC96",
+      "stage": "Accept Majority Ought to Pass as Amended Report — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280096310&chamber=House&serialnumber=96",
+      "tally": [
+        75,
+        64,
+        11
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 148,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1507",
+      "year": 2026,
+      "chamber": "House",
+      "date": "2026-02-10",
+      "rcs": "RC607",
+      "stage": "Accept Majority Ought to Pass as Amended Report — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280098255&chamber=House&serialnumber=607",
+      "tally": [
+        66,
+        72,
+        11
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1928",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-06-04",
+      "rcs": "RC319",
+      "stage": "Accept Majority Ought to Pass as Amended Report — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280099093&chamber=House&serialnumber=319",
+      "tally": [
+        72,
+        70,
+        9
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 493",
+      "year": 2025,
+      "chamber": "House",
+      "date": "2025-05-28",
+      "rcs": "RC216",
+      "stage": "Accept Majority Ought to Pass as Amended Report — House",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280096384&chamber=House&serialnumber=216",
+      "tally": [
+        78,
+        69,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 149,
+      "departed": 2,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1126",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-06-25",
+      "rcs": "RC654",
+      "stage": "Enactment — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280097587&chamber=Senate&serialnumber=654",
+      "tally": [
+        17,
+        16,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1299",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-06-12",
+      "rcs": "RC490",
+      "stage": "Accept Majority Ought to Pass Report — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280097740&chamber=Senate&serialnumber=490",
+      "tally": [
+        13,
+        21,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1743",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-06-12",
+      "rcs": "RC518",
+      "stage": "Accept Majority Ought to Pass Report — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280098714&chamber=Senate&serialnumber=518",
+      "tally": [
+        18,
+        17,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1971",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-06-18",
+      "rcs": "RC634",
+      "stage": "Enactment — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280099282&chamber=Senate&serialnumber=634",
+      "tally": [
+        20,
+        14,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1868",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-06-17",
+      "rcs": "RC612",
+      "stage": "Enactment — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280098980&chamber=Senate&serialnumber=612",
+      "tally": [
+        19,
+        16,
+        0
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 837",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-05-14",
+      "rcs": "RC169",
+      "stage": "Enactment — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280097061&chamber=Senate&serialnumber=169",
+      "tally": [
+        20,
+        14,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1138",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-06-11",
+      "rcs": "RC454",
+      "stage": "Passage to be Engrossed as Amended — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280097539&chamber=Senate&serialnumber=454",
+      "tally": [
+        20,
+        14,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 556",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-06-25",
+      "rcs": "RC646",
+      "stage": "Enactment — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280096361&chamber=Senate&serialnumber=646",
+      "tally": [
+        18,
+        14,
+        3
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 585",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-04-10",
+      "rcs": "RC103",
+      "stage": "Accept Majority Ought to Pass Report — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280096594&chamber=Senate&serialnumber=103",
+      "tally": [
+        19,
+        15,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1258",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-06-02",
+      "rcs": "RC282",
+      "stage": "Accept Majority Ought to Pass Report — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280097777&chamber=Senate&serialnumber=282",
+      "tally": [
+        19,
+        15,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1420",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-05-28",
+      "rcs": "RC248",
+      "stage": "Accept Majority Ought to Pass Report — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280098008&chamber=Senate&serialnumber=248",
+      "tally": [
+        25,
+        9,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 457",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-04-22",
+      "rcs": "RC120",
+      "stage": "Accept Majority Ought to Pass Report — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280096310&chamber=Senate&serialnumber=120",
+      "tally": [
+        21,
+        12,
+        2
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1507",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-03-10",
+      "rcs": "RC751",
+      "stage": "Passage to be Engrossed as Amended — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280098255&chamber=Senate&serialnumber=751",
+      "tally": [
+        16,
+        15,
+        4
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 1928",
+      "year": 2025,
+      "chamber": "Senate",
+      "date": "2025-06-09",
+      "rcs": "RC403",
+      "stage": "Passage to be Engrossed as Amended — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280099093&chamber=Senate&serialnumber=403",
+      "tally": [
+        14,
+        20,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    },
+    {
+      "bill": "LD 493",
+      "year": 2026,
+      "chamber": "Senate",
+      "date": "2026-04-14",
+      "rcs": "RC956",
+      "stage": "Enactment — Senate",
+      "sourceUrl": "https://legislature.maine.gov/LawMakerWeb/rollcall.asp?ID=280096384&chamber=Senate&serialnumber=956",
+      "tally": [
+        21,
+        13,
+        1
+      ],
+      "tallyVerified": true,
+      "rosterMatched": 35,
+      "departed": 0,
+      "unrecognized": 0
+    }
+  ]
+}
