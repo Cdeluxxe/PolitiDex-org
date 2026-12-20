@@ -11,6 +11,12 @@
 //     gracefully to manual mode with zero lockout of stance data.
 //   - Any gateway error, timeout, or invalid output falls back cleanly to manual mode.
 
+import {
+  buildSunlightSolutionTurn,
+  detectSunlightSolutionIntent,
+  sunlightSolutionPromptLines,
+} from "./compass-sunlight-solutions.mjs";
+
 export const ALLOWED_DIRECTIONS = new Set(["support", "mixed", "oppose", "unclear"]);
 export const ALLOWED_ACTION_TYPES = new Set([
   "open_topic",
@@ -471,6 +477,7 @@ export function buildThinkingSystemPrompt(issueKeys, prefs, visitorLocation, pag
     "  ]",
     "}",
     "",
+    ...sunlightSolutionPromptLines(),
     "CANONICAL POLITIDEX ISSUE KEYS:",
     keysList,
     ...(visitorLocation && typeof visitorLocation === "object" ? ["", visitorLocationBlock(visitorLocation)] : []),
@@ -677,6 +684,7 @@ export async function handleAgentRequest(body, deps) {
     return buildInterruptResponse(body?.command || "stop", Boolean(body?.switchToManual));
   }
 
+
   // Evaluate 25% monthly refill budget BEFORE any paid model call.
   // Never locks out stance data: gracefully hands off to manual mode.
   const budgetEval = evaluateMonthlyBudget(body?.budget, {
@@ -697,9 +705,20 @@ export async function handleAgentRequest(body, deps) {
     }
   }
 
+  // Sunlight Governance solution grounding (Colt, Dec 20 2026): a typed
+  // solution question ("how do we fix drug prices?", "what is Sunlight
+  // Governance?") gets the grounded answer with links to the live Sunlight
+  // pages directly — no model call and no budget spend, so it also works when
+  // the monthly allowance is used up. Voice turns are checked after transcription.
+  if (mode !== "voice" && typeof body?.message === "string" && detectSunlightSolutionIntent(body.message)) {
+    const sunlightTurn = buildSunlightSolutionTurn(body.message, null, budgetEval);
+    if (sunlightTurn) return sunlightTurn;
+  }
+
   if (!budgetEval.allowed) {
     return buildManualFallback(budgetEval.reason || "monthly_budget_cap_reached", null, budgetEval);
   }
+
 
   let userText = String(body?.message || "").trim();
   let transcript = null;
@@ -737,6 +756,11 @@ export async function handleAgentRequest(body, deps) {
   }
   if (userText.length > MAX_MESSAGE_CHARS) {
     userText = userText.slice(0, MAX_MESSAGE_CHARS);
+  }
+
+  if (mode === "voice" && detectSunlightSolutionIntent(userText)) {
+    const sunlightTurn = buildSunlightSolutionTurn(userText, transcript, budgetEval);
+    if (sunlightTurn) return sunlightTurn;
   }
 
   // Instant deterministic interrupt check (works for both typed & spoken commands)
