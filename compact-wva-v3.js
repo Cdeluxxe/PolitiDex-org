@@ -359,6 +359,9 @@
       '<span class="pdxv3-bench-peer">' + esc(bm.branch.label) + ' Avg <b>' + esc(bm.peerAvg) + '%</b>' +
         ' <span class="pdxv3-bench-delta ' + deltaCls + '">' + esc(sign + bm.delta) + ' vs ' + esc(bm.branch.shortLabel) + '</span>' +
         esc(pctRank) +
+        (bm.source === 'live' && typeof bm.peerCount === 'number'
+          ? '<span class="pdxv3-bench-n"> · ' + esc(bm.peerCount) + (bm.peerCount === 1 ? ' peer' : ' peers') + '</span>'
+          : '') +
       '</span>' +
     '</div>';
   }

@@ -162,6 +162,38 @@
     return BRANCH_META.other;
   }
 
+  // Benchmark-only refinement of classifyBranch. classifyBranch itself is
+  // unchanged; this only decides which peer group an official is compared
+  // against in the Branch Benchmark.
+  //  · Senate / House leadership & committee titles that never say "U.S."
+  //    ("Senate Judiciary Chair", "House Majority Leader") -> that chamber.
+  //  · State-legislature leadership ("Utah Senate President") -> State Legislature.
+  //  · Federal agency heads, ambassadors and envoys -> Executive.
+  var EXEC_AGENCY_TITLE = /\b(epa|fda|cia|fbi|fcc|ftc|sec|nih|cms|sba|fema|nasa|omb|irs|faa|tsa|cfpb|atf)\b|\b(ambassador|director of national intelligence|director of nat\.? intel\.?|trade representative|envoy)\b|council of economic advisers|national economic council|\b(hhs|hud|va|usda) secretary\b/i;
+
+  function classifyBranchForBenchmark(person) {
+    if (!person || typeof person !== 'object') return BRANCH_META.other;
+    var office = String(person.office || person.title || person.role || '').toLowerCase();
+    var chamber = String(person.chamber || '').toLowerCase();
+    var level = String(person.level || '').toLowerCase();
+    var isState = /state/.test(office) || chamber === 'state_senate' || chamber === 'state_house' || level === 'state';
+
+    if (!isState && !/\bu\.s\./.test(office) && !/vice president/.test(office) &&
+        /\b(senate president|house speaker|assembly speaker)\b/.test(office)) {
+      return BRANCH_META.state_leg;
+    }
+    // Checked before classifyBranch: "President pro tempore" would otherwise
+    // read as Executive.
+    if (!isState && /\bsenate\b/.test(office)) return BRANCH_META.us_senate;
+    if (!isState && /\bhouse\b/.test(office) && !/white house/.test(office)) return BRANCH_META.us_house;
+    var base = classifyBranch(person);
+    if (base.key !== 'other') return base;
+
+    if (EXEC_AGENCY_TITLE.test(office) && !/school|county|city|state board/.test(office)) return BRANCH_META.executive;
+    if (/congressional .*caucus|resident commissioner|\b(nrcc|dccc)\b|republican study committee/.test(office)) return BRANCH_META.us_house;
+    return base;
+  }
+
   function computeBranchBenchmark(score, peerScores, branchInfo) {
     var branch = (branchInfo && branchInfo.key && BRANCH_META[branchInfo.key])
       ? BRANCH_META[branchInfo.key]
@@ -243,10 +275,59 @@
     try { return WA.read(pid); } catch (e) { return null; }
   }
 
+  var PEER_CACHE = {};
+  var PEER_CACHE_MS = 60000;
+
+  function rosterMap() {
+    var out = {};
+    try {
+      var sources = [root.CMP_DATA, root.PROFILES];
+      for (var si = 0; si < sources.length; si++) {
+        var src = sources[si];
+        if (!src || typeof src !== 'object') continue;
+        for (var k in src) {
+          if (!Object.prototype.hasOwnProperty.call(src, k)) continue;
+          var ck = canonPid(k);
+          if (ck && !out[ck] && src[k] && typeof src[k] === 'object') out[ck] = src[k];
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function collectBranchPeers(branchKey, lens) {
+    var list = [];
+    var WA = root.PDXWordAction;
+    if (!WA || typeof WA.read !== 'function' || !branchKey) return list;
+    var roster = rosterMap();
+    var ids = Object.keys(roster);
+    var run = function () {
+      for (var i = 0; i < ids.length; i++) {
+        var id = ids[i];
+        var person = roster[id];
+        if (classifyBranchForBenchmark(person).key !== branchKey) continue;
+        var office = String(person.office || person.title || '').toLowerCase();
+        if (/candidate|nominee/.test(office)) continue;
+        var pr = null;
+        try { pr = WA.read(id); } catch (e) { pr = null; }
+        // Only officials whose headline Word vs Action percentage is published.
+        if (!pr || typeof pr.pct !== 'number' || !isFinite(pr.pct)) continue;
+        list.push({ pid: id, score: pr.pct });
+      }
+    };
+    var VR = root.PDXVotingRecord;
+    if (lens && lens !== 'all' && VR && typeof VR.withBillFocusLens === 'function') {
+      try { VR.withBillFocusLens(lens, run); } catch (e) {}
+    } else {
+      run();
+    }
+    return list;
+  }
+
   function branchBenchmark(pid, opts) {
     opts = opts || {};
     var person = opts.person || personRecord(pid);
-    var branch = classifyBranch(person);
+    var branch = classifyBranchForBenchmark(person);
     var lens = opts.lens || (root.PDXVotingRecord && typeof root.PDXVotingRecord.billFocusLens === 'function' ? root.PDXVotingRecord.billFocusLens() : 'all');
 
     var score = typeof opts.score === 'number' ? opts.score : null;
@@ -263,25 +344,26 @@
       return computeBranchBenchmark(score, opts.peerScores, branch);
     }
 
-    // Collect live peer scores from loaded voting records in the same branch
+    // Live peer scores: every roster official in the same branch benchmark
+    // group whose Word vs Action headline is published (read().pct), read at
+    // the same lens. Peers come from the roster, not only from loaded voting
+    // records, so executive officials without floor votes count as peers too.
+    // The official themself is not counted as their own peer. No cap.
     var livePeers = [];
+    var branchKey = branch && branch.key;
+    var selfKey = canonPid(pid);
     try {
-      var VR = root.PDXVotingRecord;
-      var recs = VR && VR._records ? VR._records : null;
-      if (recs && typeof recs === 'object') {
-        var keys = Object.keys(recs);
-        for (var i = 0; i < keys.length && livePeers.length < 120; i++) {
-          var peerId = keys[i];
-          var peerObj = personRecord(peerId);
-          if (!peerObj || classifyBranch(peerObj).key !== branch.key) continue;
-          var pr = readForLens(peerId, lens);
-          if (!pr) continue;
-          var pte = topicEqualScore(pr);
-          var pScore = pte.pct !== null ? pte.pct : (typeof pr.pct === 'number' ? pr.pct : null);
-          if (typeof pScore === 'number' && isFinite(pScore)) livePeers.push(pScore);
-        }
+      var cacheKey = branchKey + '|' + (lens || '');
+      var cached = PEER_CACHE[cacheKey];
+      if (!cached || (Date.now() - cached.at) > PEER_CACHE_MS) {
+        cached = { at: Date.now(), list: collectBranchPeers(branchKey, lens) };
+        PEER_CACHE[cacheKey] = cached;
       }
-    } catch (e) {}
+      for (var pi = 0; pi < cached.list.length; pi++) {
+        if (cached.list[pi].pid === selfKey) continue;
+        livePeers.push(cached.list[pi].score);
+      }
+    } catch (e) { livePeers = []; }
 
     return computeBranchBenchmark(score, livePeers, branch);
   }
@@ -413,6 +495,7 @@
     classifyBranch: classifyBranch,
     computeBranchBenchmark: computeBranchBenchmark,
     branchBenchmark: branchBenchmark,
+    classifyBranchForBenchmark: classifyBranchForBenchmark,
     lensScores: lensScores,
     bundledDropBills: bundledDropBills
   };
