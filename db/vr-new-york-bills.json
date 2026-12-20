@@ -1,0 +1,708 @@
+{
+  "state": "NY",
+  "stateName": "New York",
+  "legislature": "New York State Legislature",
+  "sessions": [
+    "2025-2026 Regular Session"
+  ],
+  "source": "New York State Legislature official floor roll calls: NY Assembly bill pages (nyassembly.gov/leg, Floor Votes) and NY Senate bill pages (nysenate.gov/legislation/bills, archived official copies)",
+  "bills": [
+    {
+      "bill": "S36",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Medication abortion prescription label privacy",
+      "outcome": "Enacted 2025-02-03 (Chapter 7 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S36&term=2025",
+      "issues": [
+        {
+          "issueKey": "mifepristone",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets prescription labels for mifepristone and misoprostol list the prescribing or dispensing health care practice instead of the individual clinician, shielding abortion providers."
+        },
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects providers of medication abortion from identification on prescription labels, supporting access to abortion care."
+        }
+      ]
+    },
+    {
+      "bill": "S759",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Expand food donation and food scraps recycling",
+      "outcome": "Enacted 2025-02-14 (Chapter 80 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S759&term=2025",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends and expands the food donation and food scraps recycling program, diverting organic waste from landfills and cutting methane emissions."
+        }
+      ]
+    },
+    {
+      "bill": "S820",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Short-term rental regulation and registry",
+      "outcome": "Enacted 2025-02-28 (Chapter 99 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S820&term=2025",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Regulates short-term rentals with registration and local-option rules, limiting conversion of housing stock into short-term rentals."
+        }
+      ]
+    },
+    {
+      "bill": "S824",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Climate Change Superfund Act adaptation cost recovery",
+      "outcome": "Enacted 2025-02-28 (Chapter 100 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S824&term=2025",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a climate change adaptation cost recovery program requiring major fossil fuel companies to pay into a fund for climate-adaptive infrastructure."
+        }
+      ]
+    },
+    {
+      "bill": "S799",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Candidates employed by boards of elections",
+      "outcome": "Enacted 2025-03-07 (Chapter 105 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S799&term=2025",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows a candidate to be employed by a board of elections only with prior authorization and a majority vote of the election commissioners, adding oversight."
+        }
+      ]
+    },
+    {
+      "bill": "S752",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Ballot drop box technical changes for absentee and early voting",
+      "outcome": "Enacted 2025-03-20 (Chapter 109 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S752&term=2025",
+      "issues": [
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes technical changes to the 2024 law authorizing ballot drop boxes for absentee and early voting ballots, supporting drop-box voting."
+        },
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Supports implementation of ballot drop boxes that let voters return absentee and early voting ballots."
+        }
+      ]
+    },
+    {
+      "bill": "S801",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "EV charging and EV-ready parking standards in new buildings",
+      "outcome": "Enacted 2025-03-20 (Chapter 111 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S801&term=2025",
+      "issues": [
+        {
+          "issueKey": "ev_mandates",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the state energy conservation construction code to set standards for electric vehicle charging stations and EV-ready parking spaces in certain new buildings."
+        }
+      ]
+    },
+    {
+      "bill": "S818",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Cannabis showcase event permits",
+      "outcome": "Enacted 2025-03-20 (Chapter 112 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S818&term=2025",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets rules and permits for sales of adult-use cannabis at cannabis showcase events, expanding the legal adult-use market."
+        }
+      ]
+    },
+    {
+      "bill": "S743",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Gun suicide and death risk warnings include rifles and shotguns",
+      "outcome": "Enacted 2025-04-03 (Chapter 114 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S743&term=2025",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends required consumer warnings about the risk of death or suicide in homes with firearms to include rifles and shotguns."
+        }
+      ]
+    },
+    {
+      "bill": "S744",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Classify pistol converters as rapid-fire modification devices",
+      "outcome": "Enacted 2025-04-03 (Chapter 115 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S744&term=2025",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds pistol converters that turn handguns into rapid-fire weapons to the definition of illegal rapid-fire modification devices."
+        }
+      ]
+    },
+    {
+      "bill": "S745",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Exempt ammunition dealers from firearm merchant category codes",
+      "outcome": "Enacted 2025-04-03 (Chapter 116 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S745&term=2025",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes ammunition dealers from requirements that payment card networks use firearm-specific merchant category codes, easing tracking of ammunition purchases."
+        }
+      ]
+    },
+    {
+      "bill": "A1241",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Repeal ban on nominal items inducing poll attendance",
+      "outcome": "Enacted 2025-06-21 (Chapter 156 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A1241&term=2025",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals the election law provision criminalizing furnishing items of nominal value to induce attendance at the polls, easing voter-turnout efforts."
+        }
+      ]
+    },
+    {
+      "bill": "S8344",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Extend New York City school speed zones",
+      "outcome": "Enacted 2025-06-30 (Chapter 184 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S8344&term=2025",
+      "issues": [
+        {
+          "issueKey": "school_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends and makes technical corrections to school speed zone camera provisions in New York City to protect students near schools."
+        }
+      ]
+    },
+    {
+      "bill": "S8390",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Extend COVID-19 emergency rental assistance payments",
+      "outcome": "Enacted 2025-09-26 (Chapter 428 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S8390&term=2025",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends provisions on payments under the COVID-19 emergency rental assistance program, keeping rental aid flowing to tenants and landlords."
+        }
+      ]
+    },
+    {
+      "bill": "A56",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Cap landlord fees for dishonored rent checks",
+      "outcome": "Enacted 2025-10-16 (Chapter 431 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A56&term=2025",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits residential landlords from charging tenants more than actual costs for a dishonored rent check, protecting tenants from excessive fees."
+        }
+      ]
+    },
+    {
+      "bill": "S1985",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Temporary firearm custody in family violence responses",
+      "outcome": "Enacted 2025-10-16 (Chapter 466 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S1985&term=2025",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires police responding to reports of family violence to take temporary custody of firearms for at least 120 hours."
+        }
+      ]
+    },
+    {
+      "bill": "S2551",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Increase corporate fines for penal law offenses",
+      "outcome": "Enacted 2025-10-16 (Chapter 467 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S2551&term=2025",
+      "issues": [
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases the fines imposed on corporations convicted of offenses under the penal law, strengthening corporate accountability."
+        }
+      ]
+    },
+    {
+      "bill": "S7882",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Ban algorithmic rent price coordination by landlords",
+      "outcome": "Enacted 2025-10-16 (Chapter 437 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S7882&term=2025",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits landlords from using algorithmic pricing software to coordinate rents and avoid competing, protecting tenants from rent price-fixing."
+        }
+      ]
+    },
+    {
+      "bill": "S952",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Security deposit and rental protections",
+      "outcome": "Enacted 2025-10-16 (Chapter 436 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S952&term=2025",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires refund of rental deposits within 14 days with an itemized statement of damages and gives tenants a chance to inspect premises before signing a lease."
+        }
+      ]
+    },
+    {
+      "bill": "S8012",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Assessment of solar and wind energy systems",
+      "outcome": "Enacted 2025-12-03 (Chapter 575 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S8012&term=2025",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds considerations for assessing solar or wind energy systems using a discounted cash flow approach, shaping property taxation of renewable energy systems."
+        }
+      ]
+    },
+    {
+      "bill": "A1820",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Remove discriminatory restrictive covenants before property sales",
+      "outcome": "Enacted 2025-12-05 (Chapter 578 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A1820&term=2025",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires discriminatory restrictive covenants based on race, religion, disability, source of income and other protected classes to be modified before real property is sold."
+        }
+      ]
+    },
+    {
+      "bill": "S7416",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Electronic wills",
+      "outcome": "Enacted 2025-12-12 (Chapter 637 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S7416&term=2025",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts procedures for executing, attesting, revoking and filing electronic wills."
+        }
+      ]
+    },
+    {
+      "bill": "A4040",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Codify disparate impact standard in housing discrimination",
+      "outcome": "Enacted 2025-12-19 (Chapter 649 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A4040&term=2025",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Codifies the disparate impact standard in the state human rights law so housing discrimination can be established by a practice's discriminatory effect."
+        }
+      ]
+    },
+    {
+      "bill": "A4997",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Prohibit commercial and biomedical taking of horseshoe crabs",
+      "outcome": "Enacted 2025-12-19 (Chapter 653 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A4997&term=2025",
+      "issues": [
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits taking horseshoe crabs for commercial and biomedical purposes and extends DEC authority over crab management, protecting the species and shore ecosystems."
+        }
+      ]
+    },
+    {
+      "bill": "S1353",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Right of action for coerced debts",
+      "outcome": "Enacted 2025-12-19 (Chapter 710 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S1353&term=2025",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars creditors from enforcing consumer debts incurred through fraud, duress, identity theft or economic abuse and gives debtors a right of action for relief."
+        }
+      ]
+    },
+    {
+      "bill": "S3072",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Ban consumer credit history in hiring and licensing",
+      "outcome": "Enacted 2025-12-19 (Chapter 681 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S3072&term=2025",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits employers and licensing bodies from using consumer credit history in hiring, employment and licensing decisions."
+        }
+      ]
+    },
+    {
+      "bill": "S4914",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Shield law for legally protected health activity",
+      "outcome": "Enacted 2025-12-19 (Chapter 694 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S4914&term=2025",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects people who provide or receive legally protected health activity, including reproductive health care, from liability or sanctions imposed by other states."
+        }
+      ]
+    },
+    {
+      "bill": "S7111",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Political parties without county committees",
+      "outcome": "Enacted 2025-12-19 (Chapter 701 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S7111&term=2025",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Permits political parties to nominate candidates and perform party functions without forming county committees, easing ballot access for parties."
+        }
+      ]
+    },
+    {
+      "bill": "S8415",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Correctional services oversight and accountability package",
+      "outcome": "Enacted 2025-12-19 (Chapter 707 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S8415&term=2025",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires disclosure of video of deaths of incarcerated people to the attorney general, camera coverage standards, next-of-kin notice, and oversight of prison conditions."
+        }
+      ]
+    },
+    {
+      "bill": "S8416",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "FAIR Business Practices Act",
+      "outcome": "Enacted 2025-12-19 (Chapter 708 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S8416&term=2025",
+      "issues": [
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands the attorney general's authority to protect New Yorkers from unfair, deceptive and abusive business practices."
+        }
+      ]
+    },
+    {
+      "bill": "S8417",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "End the 100-foot rule gas hookup subsidy",
+      "outcome": "Enacted 2025-12-19 (Chapter 709 of 2025)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S8417&term=2025",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ends the 100-foot rule under which existing gas ratepayers subsidize new gas hookups, removing a ratepayer-funded incentive to expand gas infrastructure."
+        }
+      ]
+    },
+    {
+      "bill": "A136",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Medical Aid in Dying Act",
+      "outcome": "Enacted 2026-02-06 (Chapter 714 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A136&term=2025",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets terminally ill, mentally capable adults request and self-administer medication for medical aid in dying."
+        }
+      ]
+    },
+    {
+      "bill": "A9515",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Medical aid in dying provider and facility requirements",
+      "outcome": "Enacted 2026-02-06 (Chapter 1 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A9515&term=2025",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets requirements for medical professionals and facilities providing medication for medical aid in dying and extends the initial effectiveness of the aid-in-dying law."
+        }
+      ]
+    },
+    {
+      "bill": "A10710",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Immunization regulations include medical society recommendations",
+      "outcome": "Enacted 2026-05-15 (Chapter 114 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A10710&term=2025",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Includes recommendations of national medical organizations in setting state immunization administration regulations, maintaining established vaccine standards."
+        }
+      ]
+    },
+    {
+      "bill": "A10711",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Childhood vaccine rules based on medical society standards",
+      "outcome": "Enacted 2026-05-15 (Chapter 115 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A10711&term=2025",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Requires childhood vaccines to be administered under state regulations based on professional medical organizations and removes requirements tied to federal guidance, maintaining vaccine standards."
+        }
+      ]
+    },
+    {
+      "bill": "S8807",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Procedures protecting legally protected health activities",
+      "outcome": "Enacted 2026-06-05 (Chapter 128 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S8807&term=2025",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars insurers from penalizing providers for gender-affirming care drugs and adds procedural protections against out-of-state warrants for data on legally protected health activities."
+        }
+      ]
+    },
+    {
+      "bill": "S10113",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Cannabis microbusiness showcase event roles",
+      "outcome": "Enacted 2026-08-06 (Chapter 207 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S10113&term=2025",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets microbusiness licensees serve as processors and cultivators for cannabis showcase event permits, easing participation in the legal cannabis market."
+        }
+      ]
+    },
+    {
+      "bill": "S3460",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Employee access to personnel records",
+      "outcome": "Enacted 2026-09-09 (Chapter 293 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S3460&term=2025",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives employees access to their personnel records, requires notice of negative information and a chance for review, and lets employees add information to the records."
+        }
+      ]
+    },
+    {
+      "bill": "A2657",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Electric landscaping equipment rebate program",
+      "outcome": "Enacted 2026-09-28 (Chapter 308 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A2657&term=2025",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates point-of-sale rebates for zero-emission electric landscaping equipment to reduce greenhouse gas emissions, air pollution and noise."
+        }
+      ]
+    },
+    {
+      "bill": "A1962",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Francesco's Law firearm safe storage",
+      "outcome": "Enacted 2026-10-21 (Chapter 315 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A1962&term=2025",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes violations for failing to safely store rifles, shotguns and firearms around minors or prohibited persons and tracks injuries to minors from unsecured guns."
+        }
+      ]
+    },
+    {
+      "bill": "S7236",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Block ammunition purchases after failed background checks",
+      "outcome": "Enacted 2026-10-21 (Chapter 316 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S7236&term=2025",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits ammunition purchases by people who failed a background check, are prohibited by federal law, or are subject to an extreme risk protection order."
+        }
+      ]
+    },
+    {
+      "bill": "S10643",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Labor peace agreements and cannabis industry wage board",
+      "outcome": "Enacted 2026-10-28 (Chapter 369 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=S10643&term=2025",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Addresses labor peace agreements and the cannabis industry wage board, supporting organized labor standards for cannabis workers."
+        }
+      ]
+    },
+    {
+      "bill": "A8388",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "College students as election inspectors and poll clerks",
+      "outcome": "Enacted 2026-11-20 (Chapter 387 of 2026)",
+      "sourceUrl": "https://nyassembly.gov/leg/?bn=A8388&term=2025",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets full-time college students serve as election inspectors and poll clerks in the election district where their college is located, expanding poll worker staffing."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "A3009 (2025-2026)",
+      "why": "Omnibus FY2026 state fiscal plan bill bundling many unrelated policy and spending items; no single issue key."
+    },
+    {
+      "bill": "A3002 (2025-2026)",
+      "why": "Debt service budget bill; appropriations without a single issue direction."
+    },
+    {
+      "bill": "S9009 (2025-2026)",
+      "why": "Omnibus FY2027 state fiscal plan bill bundling many unrelated policy and spending items; no single issue key."
+    },
+    {
+      "bill": "A5285 (2025-2026)",
+      "why": "Chapter amendment restating the medication abortion label provisions of S36; duplicate policy."
+    },
+    {
+      "bill": "S8760 (2025-2026)",
+      "why": "Chapter amendment to the restrictive covenant provisions of A1820; duplicate policy."
+    },
+    {
+      "bill": "S8830 (2025-2026)",
+      "why": "Chapter amendment to the coerced debt provisions of S1353; duplicate policy."
+    },
+    {
+      "bill": "S8812 (2025-2026)",
+      "why": "Chapter amendment on the effectiveness of the gas service provisions of S8417; duplicate policy."
+    },
+    {
+      "bill": "S754 (2025-2026)",
+      "why": "Changes the recommendation list size for Republic airport commission appointments; too narrow for an issue key."
+    },
+    {
+      "bill": "S783 (2025-2026)",
+      "why": "Removes municipal website requirements for certain smaller municipalities; weak issue signal."
+    },
+    {
+      "bill": "A10518 (2025-2026)",
+      "why": "Grants peace officer status to security officers at three Albany hospitals; narrow local bill."
+    }
+  ]
+}

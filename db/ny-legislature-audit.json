@@ -1,0 +1,1806 @@
+{
+  "state": "NY",
+  "stateName": "New York",
+  "generatedAt": "2026-12-20",
+  "allTalliesVerified": true,
+  "verificationMethod": "Each selected roll call's official Aye/Yes and Nay/No tally was recomputed from the member votes on the official chamber page (NY Assembly live bill page; NY Senate bill page via archived official copy) and matched to the Open States roll call; every member's vote was compared with Open States (Assembly 'Mr. Speaker' = Heastie; Senate 'Ryan' entries disambiguated by senator profile slug).",
+  "unrecognizedNames": [],
+  "counts": {
+    "curatedBills": 43,
+    "countingRolls": 86,
+    "senateRolls": 43,
+    "assemblyRolls": 43,
+    "totalChamberVoteRows": 9155,
+    "matchedActiveVoteRows": 8449,
+    "activeSenateRoster": 61,
+    "matchedActiveSenators": 61,
+    "activeAssemblyRoster": 148,
+    "matchedActiveAssembly": 148,
+    "nonRosterSenateVoters": 4,
+    "nonRosterAssemblyVoters": 5
+  },
+  "unmatchedActiveRoster": {
+    "senate": [],
+    "assembly": []
+  },
+  "nonRosterVoters": {
+    "senate": [
+      "brad-hoylman-sigal",
+      "michael-gianaris",
+      "peter-oberacker",
+      "simcha-felder"
+    ],
+    "assembly": [
+      "Epstein",
+      "Jones",
+      "Lasher",
+      "Mamdani",
+      "Valdez"
+    ]
+  },
+  "rollVerification": [
+    {
+      "bill": "S36",
+      "chamber": "Assembly",
+      "date": "2025-01-22",
+      "officialTally": [
+        95,
+        42,
+        13
+      ],
+      "listedTally": [
+        95,
+        42
+      ],
+      "openStatesTally": [
+        95,
+        42
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S36",
+      "chamber": "Senate",
+      "date": "2025-01-21",
+      "officialTally": [
+        39,
+        20,
+        4
+      ],
+      "listedTally": [
+        39,
+        20
+      ],
+      "openStatesTally": [
+        39,
+        20
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20261115030934/https://www.nysenate.gov/legislation/bills/2025/S36"
+    },
+    {
+      "bill": "S759",
+      "chamber": "Assembly",
+      "date": "2025-02-12",
+      "officialTally": [
+        106,
+        43,
+        1
+      ],
+      "listedTally": [
+        106,
+        43
+      ],
+      "openStatesTally": [
+        106,
+        43
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S759",
+      "chamber": "Senate",
+      "date": "2025-01-14",
+      "officialTally": [
+        48,
+        12,
+        3
+      ],
+      "listedTally": [
+        48,
+        12
+      ],
+      "openStatesTally": [
+        48,
+        12
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20251014141214/https://www.nysenate.gov/legislation/bills/2025/S759"
+    },
+    {
+      "bill": "S820",
+      "chamber": "Assembly",
+      "date": "2025-02-25",
+      "officialTally": [
+        115,
+        32,
+        3
+      ],
+      "listedTally": [
+        115,
+        32
+      ],
+      "openStatesTally": [
+        115,
+        32
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S820",
+      "chamber": "Senate",
+      "date": "2025-02-24",
+      "officialTally": [
+        41,
+        19,
+        3
+      ],
+      "listedTally": [
+        41,
+        19
+      ],
+      "openStatesTally": [
+        41,
+        19
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20251207223735/https://www.nysenate.gov/legislation/bills/2025/S820"
+    },
+    {
+      "bill": "S824",
+      "chamber": "Assembly",
+      "date": "2025-02-24",
+      "officialTally": [
+        97,
+        48,
+        5
+      ],
+      "listedTally": [
+        97,
+        48
+      ],
+      "openStatesTally": [
+        97,
+        48
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S824",
+      "chamber": "Senate",
+      "date": "2025-01-22",
+      "officialTally": [
+        35,
+        24,
+        4
+      ],
+      "listedTally": [
+        35,
+        24
+      ],
+      "openStatesTally": [
+        35,
+        24
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260331025905/https://www.nysenate.gov/legislation/bills/2025/S824"
+    },
+    {
+      "bill": "S799",
+      "chamber": "Assembly",
+      "date": "2025-03-03",
+      "officialTally": [
+        101,
+        47,
+        2
+      ],
+      "listedTally": [
+        101,
+        47
+      ],
+      "openStatesTally": [
+        101,
+        47
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S799",
+      "chamber": "Senate",
+      "date": "2025-02-05",
+      "officialTally": [
+        44,
+        18,
+        1
+      ],
+      "listedTally": [
+        44,
+        18
+      ],
+      "openStatesTally": [
+        44,
+        18
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260120210722/https://www.nysenate.gov/legislation/bills/2025/S799"
+    },
+    {
+      "bill": "S752",
+      "chamber": "Assembly",
+      "date": "2025-03-12",
+      "officialTally": [
+        94,
+        50,
+        6
+      ],
+      "listedTally": [
+        94,
+        50
+      ],
+      "openStatesTally": [
+        94,
+        50
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S752",
+      "chamber": "Senate",
+      "date": "2025-02-03",
+      "officialTally": [
+        41,
+        22,
+        0
+      ],
+      "listedTally": [
+        41,
+        22
+      ],
+      "openStatesTally": [
+        41,
+        22
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20250326030437/https://www.nysenate.gov/legislation/bills/2025/S752"
+    },
+    {
+      "bill": "S801",
+      "chamber": "Assembly",
+      "date": "2025-03-12",
+      "officialTally": [
+        88,
+        57,
+        5
+      ],
+      "listedTally": [
+        88,
+        57
+      ],
+      "openStatesTally": [
+        88,
+        57
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S801",
+      "chamber": "Senate",
+      "date": "2025-02-10",
+      "officialTally": [
+        44,
+        17,
+        2
+      ],
+      "listedTally": [
+        44,
+        17
+      ],
+      "openStatesTally": [
+        44,
+        17
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20251214225523/https://www.nysenate.gov/legislation/bills/2025/S801"
+    },
+    {
+      "bill": "S818",
+      "chamber": "Assembly",
+      "date": "2025-03-11",
+      "officialTally": [
+        96,
+        53,
+        1
+      ],
+      "listedTally": [
+        96,
+        53
+      ],
+      "openStatesTally": [
+        96,
+        53
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S818",
+      "chamber": "Senate",
+      "date": "2025-02-12",
+      "officialTally": [
+        43,
+        16,
+        4
+      ],
+      "listedTally": [
+        43,
+        16
+      ],
+      "openStatesTally": [
+        43,
+        16
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20251210154707/https://www.nysenate.gov/legislation/bills/2025/S818"
+    },
+    {
+      "bill": "S743",
+      "chamber": "Assembly",
+      "date": "2025-03-19",
+      "officialTally": [
+        98,
+        50,
+        2
+      ],
+      "listedTally": [
+        98,
+        50
+      ],
+      "openStatesTally": [
+        98,
+        50
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S743",
+      "chamber": "Senate",
+      "date": "2025-02-03",
+      "officialTally": [
+        43,
+        20,
+        0
+      ],
+      "listedTally": [
+        43,
+        20
+      ],
+      "openStatesTally": [
+        43,
+        20
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260119025458/https://www.nysenate.gov/legislation/bills/2025/S743"
+    },
+    {
+      "bill": "S744",
+      "chamber": "Assembly",
+      "date": "2025-03-19",
+      "officialTally": [
+        100,
+        48,
+        2
+      ],
+      "listedTally": [
+        100,
+        48
+      ],
+      "openStatesTally": [
+        100,
+        48
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S744",
+      "chamber": "Senate",
+      "date": "2025-02-03",
+      "officialTally": [
+        50,
+        13,
+        0
+      ],
+      "listedTally": [
+        50,
+        13
+      ],
+      "openStatesTally": [
+        50,
+        13
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260117030937/https://www.nysenate.gov/legislation/bills/2025/S744"
+    },
+    {
+      "bill": "S745",
+      "chamber": "Assembly",
+      "date": "2025-03-19",
+      "officialTally": [
+        96,
+        52,
+        2
+      ],
+      "listedTally": [
+        96,
+        52
+      ],
+      "openStatesTally": [
+        96,
+        52
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S745",
+      "chamber": "Senate",
+      "date": "2025-02-03",
+      "officialTally": [
+        46,
+        17,
+        0
+      ],
+      "listedTally": [
+        46,
+        17
+      ],
+      "openStatesTally": [
+        46,
+        17
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20251119070530/https://www.nysenate.gov/legislation/bills/2025/S745"
+    },
+    {
+      "bill": "A1241",
+      "chamber": "Assembly",
+      "date": "2025-05-15",
+      "officialTally": [
+        94,
+        47,
+        9
+      ],
+      "listedTally": [
+        94,
+        47
+      ],
+      "openStatesTally": [
+        94,
+        47
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A1241",
+      "chamber": "Senate",
+      "date": "2025-06-09",
+      "officialTally": [
+        44,
+        18,
+        1
+      ],
+      "listedTally": [
+        44,
+        18
+      ],
+      "openStatesTally": [
+        44,
+        18
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20250623021452/https://www.nysenate.gov/legislation/bills/2025/A1241/amendment/a"
+    },
+    {
+      "bill": "S8344",
+      "chamber": "Assembly",
+      "date": "2025-06-17",
+      "officialTally": [
+        110,
+        31,
+        9
+      ],
+      "listedTally": [
+        110,
+        31
+      ],
+      "openStatesTally": [
+        110,
+        31
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S8344",
+      "chamber": "Senate",
+      "date": "2025-06-13",
+      "officialTally": [
+        38,
+        21,
+        4
+      ],
+      "listedTally": [
+        38,
+        21
+      ],
+      "openStatesTally": [
+        38,
+        21
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20251014081855/https://www.nysenate.gov/legislation/bills/2025/S8344"
+    },
+    {
+      "bill": "S8390",
+      "chamber": "Assembly",
+      "date": "2025-06-16",
+      "officialTally": [
+        88,
+        56,
+        6
+      ],
+      "listedTally": [
+        88,
+        56
+      ],
+      "openStatesTally": [
+        88,
+        56
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S8390",
+      "chamber": "Senate",
+      "date": "2025-06-11",
+      "officialTally": [
+        43,
+        16,
+        4
+      ],
+      "listedTally": [
+        43,
+        16
+      ],
+      "openStatesTally": [
+        43,
+        16
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260106190915/https://www.nysenate.gov/legislation/bills/2025/S8390"
+    },
+    {
+      "bill": "A56",
+      "chamber": "Assembly",
+      "date": "2025-05-27",
+      "officialTally": [
+        85,
+        60,
+        5
+      ],
+      "listedTally": [
+        85,
+        60
+      ],
+      "openStatesTally": [
+        85,
+        60
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A56",
+      "chamber": "Senate",
+      "date": "2025-06-12",
+      "officialTally": [
+        37,
+        22,
+        4
+      ],
+      "listedTally": [
+        37,
+        22
+      ],
+      "openStatesTally": [
+        37,
+        22
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20251109140022/https://www.nysenate.gov/legislation/bills/2025/A56/amendment/original"
+    },
+    {
+      "bill": "S1985",
+      "chamber": "Assembly",
+      "date": "2025-06-11",
+      "officialTally": [
+        93,
+        46,
+        11
+      ],
+      "listedTally": [
+        93,
+        46
+      ],
+      "openStatesTally": [
+        93,
+        46
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S1985",
+      "chamber": "Senate",
+      "date": "2025-06-09",
+      "officialTally": [
+        43,
+        19,
+        1
+      ],
+      "listedTally": [
+        43,
+        19
+      ],
+      "openStatesTally": [
+        43,
+        19
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260105113003/https://www.nysenate.gov/legislation/bills/2025/S1985/amendment/a"
+    },
+    {
+      "bill": "S2551",
+      "chamber": "Assembly",
+      "date": "2025-06-17",
+      "officialTally": [
+        107,
+        33,
+        10
+      ],
+      "listedTally": [
+        107,
+        33
+      ],
+      "openStatesTally": [
+        107,
+        33
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S2551",
+      "chamber": "Senate",
+      "date": "2025-03-25",
+      "officialTally": [
+        42,
+        20,
+        1
+      ],
+      "listedTally": [
+        42,
+        20
+      ],
+      "openStatesTally": [
+        42,
+        20
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260105235838/https://www.nysenate.gov/legislation/bills/2025/S2551"
+    },
+    {
+      "bill": "S7882",
+      "chamber": "Assembly",
+      "date": "2025-06-10",
+      "officialTally": [
+        95,
+        51,
+        4
+      ],
+      "listedTally": [
+        95,
+        51
+      ],
+      "openStatesTally": [
+        95,
+        51
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S7882",
+      "chamber": "Senate",
+      "date": "2025-06-09",
+      "officialTally": [
+        40,
+        22,
+        1
+      ],
+      "listedTally": [
+        40,
+        22
+      ],
+      "openStatesTally": [
+        40,
+        22
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20261205081040/https://www.nysenate.gov/legislation/bills/2025/S7882"
+    },
+    {
+      "bill": "S952",
+      "chamber": "Assembly",
+      "date": "2025-05-27",
+      "officialTally": [
+        95,
+        50,
+        5
+      ],
+      "listedTally": [
+        95,
+        50
+      ],
+      "openStatesTally": [
+        95,
+        50
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S952",
+      "chamber": "Senate",
+      "date": "2025-04-29",
+      "officialTally": [
+        38,
+        23,
+        1
+      ],
+      "listedTally": [
+        38,
+        23
+      ],
+      "openStatesTally": [
+        38,
+        23
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260218041238/https://www.nysenate.gov/legislation/bills/2025/A6423/amendment/a"
+    },
+    {
+      "bill": "S8012",
+      "chamber": "Assembly",
+      "date": "2025-06-16",
+      "officialTally": [
+        88,
+        56,
+        6
+      ],
+      "listedTally": [
+        88,
+        56
+      ],
+      "openStatesTally": [
+        88,
+        56
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S8012",
+      "chamber": "Senate",
+      "date": "2025-06-10",
+      "officialTally": [
+        43,
+        15,
+        5
+      ],
+      "listedTally": [
+        43,
+        15
+      ],
+      "openStatesTally": [
+        43,
+        15
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260120093122/https://www.nysenate.gov/legislation/bills/2025/S8012"
+    },
+    {
+      "bill": "A1820",
+      "chamber": "Assembly",
+      "date": "2025-04-02",
+      "officialTally": [
+        100,
+        48,
+        2
+      ],
+      "listedTally": [
+        100,
+        48
+      ],
+      "openStatesTally": [
+        100,
+        48
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A1820",
+      "chamber": "Senate",
+      "date": "2025-06-11",
+      "officialTally": [
+        47,
+        12,
+        4
+      ],
+      "listedTally": [
+        47,
+        12
+      ],
+      "openStatesTally": [
+        47,
+        12
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20251118103514/https://www.nysenate.gov/legislation/bills/2025/A1820/amendment/original"
+    },
+    {
+      "bill": "S7416",
+      "chamber": "Assembly",
+      "date": "2025-06-17",
+      "officialTally": [
+        94,
+        41,
+        15
+      ],
+      "listedTally": [
+        94,
+        41
+      ],
+      "openStatesTally": [
+        94,
+        41
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S7416",
+      "chamber": "Senate",
+      "date": "2025-06-05",
+      "officialTally": [
+        39,
+        21,
+        3
+      ],
+      "listedTally": [
+        39,
+        21
+      ],
+      "openStatesTally": [
+        39,
+        21
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260605095706/https://www.nysenate.gov/legislation/bills/2025/A7856/amendment/a"
+    },
+    {
+      "bill": "A4040",
+      "chamber": "Assembly",
+      "date": "2025-06-06",
+      "officialTally": [
+        95,
+        46,
+        9
+      ],
+      "listedTally": [
+        95,
+        46
+      ],
+      "openStatesTally": [
+        95,
+        46
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A4040",
+      "chamber": "Senate",
+      "date": "2025-06-11",
+      "officialTally": [
+        39,
+        20,
+        4
+      ],
+      "listedTally": [
+        39,
+        20
+      ],
+      "openStatesTally": [
+        39,
+        20
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20251108162223/https://www.nysenate.gov/legislation/bills/2025/A4040/amendment/original"
+    },
+    {
+      "bill": "A4997",
+      "chamber": "Assembly",
+      "date": "2025-06-05",
+      "officialTally": [
+        100,
+        45,
+        5
+      ],
+      "listedTally": [
+        100,
+        45
+      ],
+      "openStatesTally": [
+        100,
+        45
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A4997",
+      "chamber": "Senate",
+      "date": "2025-06-11",
+      "officialTally": [
+        43,
+        16,
+        4
+      ],
+      "listedTally": [
+        43,
+        16
+      ],
+      "openStatesTally": [
+        43,
+        16
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20251223014612/https://www.nysenate.gov/legislation/bills/2025/A4997"
+    },
+    {
+      "bill": "S1353",
+      "chamber": "Assembly",
+      "date": "2025-06-11",
+      "officialTally": [
+        96,
+        50,
+        4
+      ],
+      "listedTally": [
+        96,
+        50
+      ],
+      "openStatesTally": [
+        96,
+        50
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S1353",
+      "chamber": "Senate",
+      "date": "2025-06-09",
+      "officialTally": [
+        51,
+        11,
+        1
+      ],
+      "listedTally": [
+        51,
+        11
+      ],
+      "openStatesTally": [
+        51,
+        11
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260116120136/https://www.nysenate.gov/legislation/bills/2025/S1353/amendment/a"
+    },
+    {
+      "bill": "S3072",
+      "chamber": "Assembly",
+      "date": "2025-05-28",
+      "officialTally": [
+        98,
+        46,
+        6
+      ],
+      "listedTally": [
+        98,
+        46
+      ],
+      "openStatesTally": [
+        98,
+        46
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S3072",
+      "chamber": "Senate",
+      "date": "2025-04-03",
+      "officialTally": [
+        40,
+        20,
+        3
+      ],
+      "listedTally": [
+        40,
+        20
+      ],
+      "openStatesTally": [
+        40,
+        20
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260713123624/https://www.nysenate.gov/legislation/bills/2025/S3072"
+    },
+    {
+      "bill": "S4914",
+      "chamber": "Assembly",
+      "date": "2025-06-16",
+      "officialTally": [
+        94,
+        50,
+        6
+      ],
+      "listedTally": [
+        94,
+        50
+      ],
+      "openStatesTally": [
+        94,
+        50
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S4914",
+      "chamber": "Senate",
+      "date": "2025-05-22",
+      "officialTally": [
+        37,
+        20,
+        5
+      ],
+      "listedTally": [
+        37,
+        20
+      ],
+      "openStatesTally": [
+        37,
+        20
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20261115030935/https://www.nysenate.gov/legislation/bills/2025/S4914"
+    },
+    {
+      "bill": "S7111",
+      "chamber": "Assembly",
+      "date": "2025-06-17",
+      "officialTally": [
+        82,
+        49,
+        19
+      ],
+      "listedTally": [
+        82,
+        49
+      ],
+      "openStatesTally": [
+        82,
+        49
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S7111",
+      "chamber": "Senate",
+      "date": "2025-06-11",
+      "officialTally": [
+        37,
+        22,
+        4
+      ],
+      "listedTally": [
+        37,
+        22
+      ],
+      "openStatesTally": [
+        37,
+        22
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260222212725/https://www.nysenate.gov/legislation/bills/2025/S7111/amendment/original"
+    },
+    {
+      "bill": "S8415",
+      "chamber": "Assembly",
+      "date": "2025-06-12",
+      "officialTally": [
+        93,
+        49,
+        8
+      ],
+      "listedTally": [
+        93,
+        49
+      ],
+      "openStatesTally": [
+        93,
+        49
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S8415",
+      "chamber": "Senate",
+      "date": "2025-06-12",
+      "officialTally": [
+        36,
+        23,
+        4
+      ],
+      "listedTally": [
+        36,
+        23
+      ],
+      "openStatesTally": [
+        36,
+        23
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260213173343/https://www.nysenate.gov/legislation/bills/2025/S8415"
+    },
+    {
+      "bill": "S8416",
+      "chamber": "Assembly",
+      "date": "2025-06-17",
+      "officialTally": [
+        91,
+        50,
+        9
+      ],
+      "listedTally": [
+        91,
+        50
+      ],
+      "openStatesTally": [
+        91,
+        50
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S8416",
+      "chamber": "Senate",
+      "date": "2025-06-13",
+      "officialTally": [
+        37,
+        22,
+        4
+      ],
+      "listedTally": [
+        37,
+        22
+      ],
+      "openStatesTally": [
+        37,
+        22
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260807121503/https://www.nysenate.gov/legislation/bills/2025/S8416"
+    },
+    {
+      "bill": "S8417",
+      "chamber": "Assembly",
+      "date": "2025-06-16",
+      "officialTally": [
+        83,
+        62,
+        5
+      ],
+      "listedTally": [
+        83,
+        62
+      ],
+      "openStatesTally": [
+        83,
+        62
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S8417",
+      "chamber": "Senate",
+      "date": "2025-06-12",
+      "officialTally": [
+        34,
+        25,
+        4
+      ],
+      "listedTally": [
+        34,
+        25
+      ],
+      "openStatesTally": [
+        34,
+        25
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260304121411/https://www.nysenate.gov/legislation/bills/2025/S8417"
+    },
+    {
+      "bill": "A136",
+      "chamber": "Assembly",
+      "date": "2025-04-29",
+      "officialTally": [
+        81,
+        67,
+        2
+      ],
+      "listedTally": [
+        81,
+        67
+      ],
+      "openStatesTally": [
+        81,
+        67
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A136",
+      "chamber": "Senate",
+      "date": "2025-06-09",
+      "officialTally": [
+        35,
+        27,
+        1
+      ],
+      "listedTally": [
+        35,
+        27
+      ],
+      "openStatesTally": [
+        35,
+        27
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20251204081020/https://www.nysenate.gov/legislation/bills/2025/A136"
+    },
+    {
+      "bill": "A9515",
+      "chamber": "Assembly",
+      "date": "2026-02-04",
+      "officialTally": [
+        83,
+        62,
+        5
+      ],
+      "listedTally": [
+        83,
+        62
+      ],
+      "openStatesTally": [
+        83,
+        62
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A9515",
+      "chamber": "Senate",
+      "date": "2026-02-04",
+      "officialTally": [
+        34,
+        28,
+        1
+      ],
+      "listedTally": [
+        34,
+        28
+      ],
+      "openStatesTally": [
+        34,
+        28
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20261115030942/https://www.nysenate.gov/legislation/bills/2025/A9515"
+    },
+    {
+      "bill": "A10710",
+      "chamber": "Assembly",
+      "date": "2026-04-21",
+      "officialTally": [
+        99,
+        39,
+        12
+      ],
+      "listedTally": [
+        99,
+        39
+      ],
+      "openStatesTally": [
+        99,
+        39
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A10710",
+      "chamber": "Senate",
+      "date": "2026-05-11",
+      "officialTally": [
+        38,
+        22,
+        3
+      ],
+      "listedTally": [
+        38,
+        22
+      ],
+      "openStatesTally": [
+        38,
+        22
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260515183951/https://www.nysenate.gov/legislation/bills/2025/A10710"
+    },
+    {
+      "bill": "A10711",
+      "chamber": "Assembly",
+      "date": "2026-04-21",
+      "officialTally": [
+        90,
+        48,
+        12
+      ],
+      "listedTally": [
+        90,
+        48
+      ],
+      "openStatesTally": [
+        90,
+        48
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A10711",
+      "chamber": "Senate",
+      "date": "2026-04-21",
+      "officialTally": [
+        39,
+        23,
+        1
+      ],
+      "listedTally": [
+        39,
+        23
+      ],
+      "openStatesTally": [
+        39,
+        23
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260423001655/https://www.nysenate.gov/legislation/bills/2025/A10711"
+    },
+    {
+      "bill": "S8807",
+      "chamber": "Assembly",
+      "date": "2026-03-31",
+      "officialTally": [
+        93,
+        52,
+        5
+      ],
+      "listedTally": [
+        93,
+        52
+      ],
+      "openStatesTally": [
+        93,
+        52
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S8807",
+      "chamber": "Senate",
+      "date": "2026-01-21",
+      "officialTally": [
+        35,
+        21,
+        5
+      ],
+      "listedTally": [
+        35,
+        21
+      ],
+      "openStatesTally": [
+        35,
+        21
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20261115030942/https://www.nysenate.gov/legislation/bills/2025/S8807"
+    },
+    {
+      "bill": "S10113",
+      "chamber": "Assembly",
+      "date": "2026-06-05",
+      "officialTally": [
+        88,
+        53,
+        9
+      ],
+      "listedTally": [
+        88,
+        53
+      ],
+      "openStatesTally": [
+        88,
+        53
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S10113",
+      "chamber": "Senate",
+      "date": "2026-06-01",
+      "officialTally": [
+        47,
+        13,
+        3
+      ],
+      "listedTally": [
+        47,
+        13
+      ],
+      "openStatesTally": [
+        47,
+        13
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260808050409/https://www.nysenate.gov/legislation/bills/2025/S10113"
+    },
+    {
+      "bill": "S3460",
+      "chamber": "Assembly",
+      "date": "2026-05-19",
+      "officialTally": [
+        92,
+        49,
+        9
+      ],
+      "listedTally": [
+        92,
+        49
+      ],
+      "openStatesTally": [
+        92,
+        49
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S3460",
+      "chamber": "Senate",
+      "date": "2026-04-22",
+      "officialTally": [
+        38,
+        21,
+        4
+      ],
+      "listedTally": [
+        38,
+        21
+      ],
+      "openStatesTally": [
+        38,
+        21
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20260623090742/https://www.nysenate.gov/legislation/bills/2025/S3460"
+    },
+    {
+      "bill": "A2657",
+      "chamber": "Assembly",
+      "date": "2026-04-20",
+      "officialTally": [
+        99,
+        42,
+        9
+      ],
+      "listedTally": [
+        99,
+        42
+      ],
+      "openStatesTally": [
+        99,
+        42
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A2657",
+      "chamber": "Senate",
+      "date": "2026-04-21",
+      "officialTally": [
+        52,
+        10,
+        1
+      ],
+      "listedTally": [
+        52,
+        10
+      ],
+      "openStatesTally": [
+        52,
+        10
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20261001091214/https://www.nysenate.gov/legislation/bills/2025/A2657"
+    },
+    {
+      "bill": "A1962",
+      "chamber": "Assembly",
+      "date": "2026-05-13",
+      "officialTally": [
+        88,
+        47,
+        15
+      ],
+      "listedTally": [
+        88,
+        47
+      ],
+      "openStatesTally": [
+        88,
+        47
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A1962",
+      "chamber": "Senate",
+      "date": "2026-06-02",
+      "officialTally": [
+        41,
+        20,
+        2
+      ],
+      "listedTally": [
+        41,
+        20
+      ],
+      "openStatesTally": [
+        41,
+        20
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20261027045950/https://www.nysenate.gov/legislation/bills/2025/S9629"
+    },
+    {
+      "bill": "S7236",
+      "chamber": "Assembly",
+      "date": "2026-05-28",
+      "officialTally": [
+        89,
+        45,
+        16
+      ],
+      "listedTally": [
+        89,
+        45
+      ],
+      "openStatesTally": [
+        89,
+        45
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S7236",
+      "chamber": "Senate",
+      "date": "2026-05-19",
+      "officialTally": [
+        48,
+        11,
+        4
+      ],
+      "listedTally": [
+        48,
+        11
+      ],
+      "openStatesTally": [
+        48,
+        11
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20261027114511/https://www.nysenate.gov/legislation/bills/2025/S7236"
+    },
+    {
+      "bill": "S10643",
+      "chamber": "Assembly",
+      "date": "2026-06-05",
+      "officialTally": [
+        98,
+        34,
+        18
+      ],
+      "listedTally": [
+        98,
+        34
+      ],
+      "openStatesTally": [
+        98,
+        34
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "S10643",
+      "chamber": "Senate",
+      "date": "2026-06-04",
+      "officialTally": [
+        37,
+        23,
+        3
+      ],
+      "listedTally": [
+        37,
+        23
+      ],
+      "openStatesTally": [
+        37,
+        23
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20261219085853/https://www.nysenate.gov/legislation/bills/2025/S10643"
+    },
+    {
+      "bill": "A8388",
+      "chamber": "Assembly",
+      "date": "2026-05-06",
+      "officialTally": [
+        96,
+        44,
+        10
+      ],
+      "listedTally": [
+        96,
+        44
+      ],
+      "openStatesTally": [
+        96,
+        44
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true
+    },
+    {
+      "bill": "A8388",
+      "chamber": "Senate",
+      "date": "2026-06-01",
+      "officialTally": [
+        39,
+        21,
+        3
+      ],
+      "listedTally": [
+        39,
+        21
+      ],
+      "openStatesTally": [
+        39,
+        21
+      ],
+      "memberDiffsVsOpenStates": 0,
+      "tallyOk": true,
+      "senateSource": "http://web.archive.org/web/20261128211944/https://www.nysenate.gov/legislation/bills/2025/A8388"
+    }
+  ]
+}
