@@ -25722,6 +25722,23 @@
  "status": [
   {
    "date": "2026-12-19",
+   "key": "119|H.R. 185",
+   "sitting": "119",
+   "number": "H.R. 185",
+   "title": "Epstein Files Transparency Act II",
+   "change": "updated",
+   "before": {
+    "st": "vetoed",
+    "sl": "Failed — vetoed by the President"
+   },
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/185"
+  },
+  {
+   "date": "2026-12-19",
    "key": "119|H.R. 11270",
    "sitting": "119",
    "number": "H.R. 11270",
