@@ -22,7 +22,7 @@ export const ALLOWED_ACTION_TYPES = new Set([
   "revert_screen",
 ]);
 
-export const DEFAULT_THINK_MODEL = "claude-sonnet-4-5";
+export const DEFAULT_THINK_MODEL = "claude-sonnet-5-5";
 export const DEFAULT_VOICE_MODEL = "gemini-2.5-pro";
 export const MAX_MESSAGE_CHARS = 2000;
 export const MAX_HISTORY_TURNS = 24;

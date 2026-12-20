@@ -327,6 +327,7 @@ check("auto-growing textarea input", js.includes('rows="2"') && js.includes("fun
 check("Welcome + Compass co-op: hold flag + handoff button", js.includes("data-pdx-compass-hold-welcome") && js.includes('data-co="handoff"') && read("first-visit-coach.js").includes("data-pdx-compass-hold-welcome"));
 const fnSrc = read("netlify/functions/stance-guide-agent.mts");
 check("stance-guide-agent calls async checkLimits(endpoint, actors)", fnSrc.includes('await checkLimits("stance-guide-agent"') && !/const limit = checkLimits\(\[/.test(fnSrc));
+check("Compass thinking model is one the AI Gateway serves (claude-sonnet-5-5)", read("netlify/lib/stance-guide-agent-core.mjs").includes("DEFAULT_THINK_MODEL = " + String.fromCharCode(34) + "claude-sonnet-5-5"));
 check("mobile compact resting orb", css.includes('@media (max-width: 640px)') && css.includes('#pdx-compass-overlay[data-mode="idle"] .pdx-co-orb { width: 2.7rem'));
 
 await browserChecks();
