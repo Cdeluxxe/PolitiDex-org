@@ -121,6 +121,7 @@ import { miAttachStateRecord } from "../lib/mi-legislature-votes.js";
 import { mnAttachStateRecord } from "../lib/mn-legislature-votes.js";
 import { msAttachStateRecord } from "../lib/ms-legislature-votes.js";
 import { moAttachStateRecord } from "../lib/mo-legislature-votes.js";
+import { caMergeItems, caIssueActs } from "../lib/ca-governor-actions.js";
 import { measureAxis } from "../lib/vr-axis.js";
 // Offline-pack build/cache lives in the shared lib (shared with the ingest path).
 import {
@@ -961,7 +962,13 @@ async function assembleMemberPayload(politicianId: string, f: Filters) {
     ...new Set([...correctedVoteRows.map((r) => r.measureId), ...positionRows.map((r) => r.measureId)]),
   ];
   const issuesByMeasure = await loadIssuesByMeasure(measureIds);
-  const all = assembleRecordItems(correctedVoteRows, positionRows, issuesByMeasure, f.sort);
+  // California governor sign/veto acts (db/ca-governor-actions.json) join the
+  // member's own record before sorting and paging; everyone else is unchanged.
+  const all = caMergeItems(
+    assembleRecordItems(correctedVoteRows, positionRows, issuesByMeasure, f.sort),
+    politicianId,
+    f,
+  );
 
   // Summary strip: totals + a with-party tally (from the fetched votes) so the
   // client can render the header without a second call.
@@ -1387,6 +1394,12 @@ async function getMemberIssueKeys(politicianId: string): Promise<Response> {
     const key = String(r.issueKey || "");
     if (!ISSUE_KEYS.has(key)) continue;
     acts.set(key, (acts.get(key) ?? 0) + Number(r.acts || 0));
+  }
+
+  // California governor sign/veto acts count as formal acts on their issue keys.
+  for (const [key, n] of caIssueActs(politicianId)) {
+    if (!ISSUE_KEYS.has(key)) continue;
+    acts.set(key, (acts.get(key) ?? 0) + n);
   }
 
   const rows = [...acts.entries()]

@@ -1,0 +1,970 @@
+{
+  "_about": "California governor sign/veto action record. Static, no database rows. Each row is one recorded gubernatorial action on a California bill, sourced to the official leginfo bill page keyed by session (the same bill number can appear in more than one session). Issues carry only issueKey, supportMeaning and rationale. supportMeaning describes whether PASSAGE of the bill supports the key; a veto (supports: false) reverses that reading.",
+  "_refused": [
+    {
+      "session": "202320240",
+      "bill": "SB403",
+      "action": "vetoed",
+      "why": "Caste-discrimination ban; no shipped issue key covers caste or ancestry discrimination, and lgbtq_rights would misfile it."
+    },
+    {
+      "session": "202520260",
+      "bill": "AB7",
+      "action": "vetoed",
+      "why": "Admissions preference for descendants of slavery; no shipped issue key covers admissions preferences by descent without mischaracterising the bill."
+    },
+    {
+      "session": "202320240",
+      "bill": "AB1288",
+      "action": "vetoed",
+      "why": "Medication-assisted treatment coverage; the veto could not be tied to the stated session and date with confidence, so it is left out rather than guessed."
+    }
+  ],
+  "actions": [
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB9",
+      "action": "signed",
+      "date": "2021-09-16",
+      "title": "California Housing Opportunity and More Efficiency (HOME) Act",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets homeowners split a single-family lot and build a duplex on each lot, loosening single-family zoning so more homes can be built."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Opens single-family parcels to duplexes and lot splits, adding housing supply aimed at easing the cost of buying and renting."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB9"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB10",
+      "action": "signed",
+      "date": "2021-09-16",
+      "title": "Planning and zoning: housing development: density",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets cities zone parcels near transit or in urban areas for up to 10 units without the rezoning being treated as a project under environmental review."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB10"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "AB2011",
+      "action": "signed",
+      "date": "2022-09-28",
+      "title": "Affordable Housing and High Road Jobs Act of 2022",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows affordable and mixed-income housing by right on commercially zoned land along commercial corridors, cutting local approval barriers."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ties the by-right approval to prevailing-wage and apprenticeship standards for the construction workforce."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB2011"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB6",
+      "action": "signed",
+      "date": "2022-09-28",
+      "title": "Local planning: housing: commercial zones",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows housing developments on land zoned for office, retail or parking when prevailing-wage and skilled-workforce rules are met."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB6"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "AB2097",
+      "action": "signed",
+      "date": "2022-09-22",
+      "title": "Residential, commercial, or other development types: parking requirements",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars cities from imposing minimum parking requirements on housing and other development within half a mile of major transit, lowering building costs."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB2097"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB423",
+      "action": "signed",
+      "date": "2023-10-11",
+      "title": "Land use: streamlined housing approvals: multifamily housing developments",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends and expands SB 35 streamlined, ministerial approval for qualifying multifamily housing in cities that fall short of housing goals."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes qualifying multifamily projects eligible for ministerial approval, bypassing discretionary review and shortening permit timelines."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB423"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202520260",
+      "bill": "AB130",
+      "action": "signed",
+      "date": "2025-06-30",
+      "title": "Housing",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a statutory CEQA exemption for qualifying infill housing and pauses adoption of new residential building standards, narrowing environmental review."
+        },
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Exempts qualifying infill housing from CEQA review so more homes can be approved and built faster."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB130"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202520260",
+      "bill": "SB131",
+      "action": "signed",
+      "date": "2025-06-30",
+      "title": "Public resources",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds CEQA exemptions for specified housing, infrastructure and advanced-manufacturing projects and limits the scope of review for near-miss projects."
+        },
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Pairs with AB 130 to exempt qualifying infill housing from CEQA, reducing review hurdles to building homes."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB131"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202520260",
+      "bill": "SB79",
+      "action": "signed",
+      "date": "2025-10-10",
+      "title": "Housing development: transit-oriented development",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows denser multifamily housing near major transit stops, overriding local zoning limits that restrict apartments."
+        },
+        {
+          "issueKey": "transit",
+          "supportMeaning": "yea_supports",
+          "rationale": "Concentrates new housing around major transit stations, supporting ridership on public transit."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB79"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "AB1666",
+      "action": "signed",
+      "date": "2022-06-24",
+      "title": "Abortion: civil actions",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars California courts from applying another state's law authorizing civil actions against people who perform or aid abortions."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB1666"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB245",
+      "action": "signed",
+      "date": "2022-03-22",
+      "title": "Health care coverage: abortion services: cost sharing",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits health plans from charging deductibles, copays or other cost sharing for abortion and abortion-related services."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB245"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "AB2223",
+      "action": "signed",
+      "date": "2022-09-27",
+      "title": "Reproductive health",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects people from civil or criminal liability for pregnancy loss and bars coroner investigations into perinatal deaths related to an abortion."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB2223"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB1375",
+      "action": "signed",
+      "date": "2022-09-27",
+      "title": "Nursing: nurse practitioners and nurse-midwives: abortion",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets qualified nurse practitioners perform first-trimester abortions without certain physician supervision requirements, widening access."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB1375"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB523",
+      "action": "signed",
+      "date": "2022-09-27",
+      "title": "Health care coverage: contraceptives",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands contraceptive coverage requirements and bars employers and health plans from discriminating over reproductive health decisions."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB523"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB1327",
+      "action": "signed",
+      "date": "2022-07-22",
+      "title": "Firearms: private rights of action",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a private right of action against those who manufacture, sell or distribute illegal assault weapons and ghost guns."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB1327"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "AB1594",
+      "action": "signed",
+      "date": "2022-07-12",
+      "title": "Firearms: civil suits",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets the state, local governments and individuals sue gun makers and sellers who fail to follow firearm industry standards."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB1594"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB2",
+      "action": "signed",
+      "date": "2023-09-26",
+      "title": "Firearms",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens concealed-carry licensing, raises the minimum age to 21 and expands the list of sensitive places where guns are barred."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB2"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "AB28",
+      "action": "signed",
+      "date": "2023-09-26",
+      "title": "Firearms and ammunition: excise tax",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Imposes an excise tax on firearm and ammunition sales to fund gun-violence prevention and school safety programs."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB28"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "AB1228",
+      "action": "signed",
+      "date": "2023-09-28",
+      "title": "Fast food restaurant industry: Fast Food Council: health, safety, employment, and minimum wage",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets a $20-per-hour minimum wage for fast-food workers at national chains, with a council able to set future increases."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises pay for fast-food workers and creates a Fast Food Council to set workplace standards."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB1228"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB525",
+      "action": "signed",
+      "date": "2023-10-13",
+      "title": "Minimum wages: health care workers",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "supportMeaning": "yea_supports",
+          "rationale": "Phases in a higher minimum wage for health care workers, reaching $25 per hour at many facilities."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises wages for health care workers across hospitals, clinics and other covered facilities."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB525"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB616",
+      "action": "signed",
+      "date": "2023-10-04",
+      "title": "Paid sick days: accrual and use",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises the paid sick leave employers must provide from three days to five days per year."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB616"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB553",
+      "action": "signed",
+      "date": "2023-09-30",
+      "title": "Occupational safety: workplace violence: restraining orders and workplace violence prevention plan",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires employers to adopt workplace violence prevention plans and training, protecting workers from violence on the job."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB553"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "AB2943",
+      "action": "signed",
+      "date": "2024-08-16",
+      "title": "Crimes: shoplifting",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets prosecutors combine thefts from different incidents to reach the grand-theft threshold and expands penalties for organized retail theft."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2943"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB905",
+      "action": "signed",
+      "date": "2024-08-16",
+      "title": "Crimes: theft from a vehicle",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a crime of unlawfully possessing property stolen from a vehicle and removes the locked-door requirement for vehicle burglary charges."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB905"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "AB3209",
+      "action": "signed",
+      "date": "2024-08-16",
+      "title": "Crimes: theft: retail theft restraining orders",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets courts issue retail theft restraining orders barring convicted offenders from the stores they stole from."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB3209"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB1144",
+      "action": "signed",
+      "date": "2024-08-16",
+      "title": "Marketplaces: online marketplaces",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires online marketplaces to collect and verify information from high-volume sellers to curb the resale of stolen goods."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1144"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB1416",
+      "action": "signed",
+      "date": "2024-08-16",
+      "title": "Sentencing enhancements: sale, exchange, or return of stolen property",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds sentencing enhancements for selling or attempting to sell property acquired through shoplifting."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1416"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB54",
+      "action": "signed",
+      "date": "2022-06-30",
+      "title": "Solid waste: reporting, packaging, and plastic food service ware",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires packaging and plastic food-service ware to be recyclable or compostable and shifts recycling costs onto producers, cutting plastic waste."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB54"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB846",
+      "action": "signed",
+      "date": "2022-09-02",
+      "title": "Diablo Canyon powerplant: extension of operations",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends operation of the Diablo Canyon nuclear power plant beyond its planned 2025 closure and authorizes a state loan to keep it running."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB846"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "AB1279",
+      "action": "signed",
+      "date": "2022-09-16",
+      "title": "The California Climate Crisis Act",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets a statewide goal of net-zero greenhouse gas emissions by 2045 and requires an 85% cut from 1990 levels."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB1279"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB1137",
+      "action": "signed",
+      "date": "2022-09-16",
+      "title": "Oil and gas: operations: location restrictions",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars new oil and gas wells within 3,200 feet of homes, schools and other sensitive sites, limiting fossil-fuel extraction near communities."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB1137"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB1020",
+      "action": "signed",
+      "date": "2022-09-16",
+      "title": "Clean Energy, Jobs, and Affordability Act of 2022",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets interim targets of 90% clean electricity by 2035 and 95% by 2040 on the way to 100% by 2045."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB1020"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB253",
+      "action": "signed",
+      "date": "2023-10-07",
+      "title": "Climate Corporate Data Accountability Act",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires large companies doing business in California to publicly report their greenhouse gas emissions, including supply-chain emissions."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB253"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "AB2273",
+      "action": "signed",
+      "date": "2022-09-15",
+      "title": "The California Age-Appropriate Design Code Act",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires online services likely to be used by children to set high-privacy defaults and design products with children's best interests in mind."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB2273"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "AB1394",
+      "action": "signed",
+      "date": "2023-10-08",
+      "title": "Social media platforms: commercial sexual exploitation",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires social media platforms to provide a way to report child sexual exploitation and bars features that facilitate it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB1394"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202520260",
+      "bill": "SB53",
+      "action": "signed",
+      "date": "2025-09-29",
+      "title": "Artificial intelligence models: large developers",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires large developers of frontier AI models to publish safety frameworks, report critical safety incidents and protect whistleblowers."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202520260",
+      "bill": "SB243",
+      "action": "signed",
+      "date": "2025-10-13",
+      "title": "Companion chatbots",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires companion chatbot operators to disclose AI use, add suicide-prevention protocols and report on safety practices."
+        },
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds protections for minors using companion chatbots, including break reminders and limits on sexual content."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB107",
+      "action": "signed",
+      "date": "2022-09-29",
+      "title": "Gender-affirming health care",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects transgender youth and their families from out-of-state laws that penalize gender-affirming health care received in California."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB107"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "AB1078",
+      "action": "signed",
+      "date": "2023-09-25",
+      "title": "Instructional materials and curriculum: diversity",
+      "issues": [
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Limits school boards' ability to remove instructional materials and library books because they include diverse perspectives, and penalizes boards that ban them. A yes works against letting boards remove books."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB1078"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "AB1955",
+      "action": "signed",
+      "date": "2024-07-15",
+      "title": "Support Academic Futures and Educators for Today's Youth Act",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars school districts from requiring staff to disclose a student's sexual orientation or gender identity to parents."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB1955"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202520260",
+      "bill": "SB40",
+      "action": "signed",
+      "date": "2025-10-13",
+      "title": "Insulin",
+      "issues": [
+        {
+          "issueKey": "insulin_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Caps what insured patients pay for insulin at $35 for a 30-day supply."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB40"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "AB37",
+      "action": "signed",
+      "date": "2021-09-27",
+      "title": "Elections: vote by mail ballots",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes permanent the practice of mailing a ballot to every registered voter for every election."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB37"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB1047",
+      "action": "vetoed",
+      "date": "2024-09-29",
+      "title": "Safe and Secure Innovation for Frontier Artificial Intelligence Models Act",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have required developers of the largest frontier AI models to run safety tests and adopt safeguards before release. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1047"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB799",
+      "action": "vetoed",
+      "date": "2023-09-30",
+      "title": "Unemployment insurance: trade disputes: eligibility for benefits",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have made workers on strike for at least two weeks eligible for unemployment benefits. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB799"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB58",
+      "action": "vetoed",
+      "date": "2023-10-07",
+      "title": "Controlled substances: decriminalization of certain hallucinogenic substances",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have decriminalized personal possession of certain psychedelic substances for adults, extending drug-law liberalization beyond cannabis. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB58"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "SB57",
+      "action": "vetoed",
+      "date": "2022-08-22",
+      "title": "Controlled substances: overdose prevention program",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have let Los Angeles, Oakland and San Francisco run supervised overdose prevention sites. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB57"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "AB1840",
+      "action": "vetoed",
+      "date": "2024-09-06",
+      "title": "California Dream for All Program: eligibility",
+      "issues": [
+        {
+          "issueKey": "immigration_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have made undocumented immigrants eligible for the California Dream for All first-time homebuyer assistance program. The Governor vetoed it."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have widened eligibility for state first-time homebuyer aid. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB1840"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "AB316",
+      "action": "vetoed",
+      "date": "2023-09-22",
+      "title": "Vehicles: autonomous vehicles",
+      "issues": [
+        {
+          "issueKey": "ai_jobs_automation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have required a human safety operator in autonomous trucks weighing over 10,000 pounds, limiting replacement of drivers. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB316"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202520260",
+      "bill": "SB682",
+      "action": "vetoed",
+      "date": "2025-10-13",
+      "title": "Environmental health: product safety: perfluoroalkyl and polyfluoroalkyl substances",
+      "issues": [
+        {
+          "issueKey": "enviro_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have banned intentionally added PFAS in certain consumer products such as cookware, cleaning products and dental floss. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB682"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202520260",
+      "bill": "SB418",
+      "action": "vetoed",
+      "date": "2025-10-13",
+      "title": "Health care coverage: prescription hormone therapy and nondiscrimination",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have required health plans to cover up to a 12-month supply of prescription hormone therapy and barred related discrimination. The Governor vetoed it."
+        },
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have expanded insurance coverage of prescription hormone therapy supplies. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB418"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB966",
+      "action": "vetoed",
+      "date": "2024-09-28",
+      "title": "Pharmacy benefits",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have licensed and regulated pharmacy benefit managers and limited practices that raise drug costs. The Governor vetoed it."
+        },
+        {
+          "issueKey": "econ_corp_account",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have imposed oversight on pharmacy benefit managers accused of practices that drive up prescription costs. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB966"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "AB2513",
+      "action": "vetoed",
+      "date": "2024-09-27",
+      "title": "Gas stoves and ranges: warning label",
+      "issues": [
+        {
+          "issueKey": "enviro_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have required gas stoves sold in California to carry a label warning of pollutants linked to respiratory illness. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2513"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202320240",
+      "bill": "SB1432",
+      "action": "vetoed",
+      "date": "2024-09-12",
+      "title": "Health facilities: seismic standards",
+      "issues": [
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have changed hospital seismic safety deadlines and standards for remaining operational after an earthquake. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1432"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202120220",
+      "bill": "AB2222",
+      "action": "vetoed",
+      "date": "2022-09-25",
+      "title": "Student financial aid: Golden State Social Opportunities Program",
+      "issues": [
+        {
+          "issueKey": "edu_college_cost",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have created a financial aid program covering tuition for students pursuing social work and related public-service degrees. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB2222"
+    },
+    {
+      "politicianId": "gavin_newsom",
+      "session": "202520260",
+      "bill": "AB1064",
+      "action": "vetoed",
+      "date": "2025-10-13",
+      "title": "Leading Ethical AI Development (LEAD) for Kids Act",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have restricted companion chatbots for children and set safety requirements for AI aimed at kids. The Governor vetoed it."
+        },
+        {
+          "issueKey": "ai_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have set safety limits on AI companion chatbots available to minors. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1064"
+    }
+  ]
+}
