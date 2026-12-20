@@ -437,7 +437,7 @@
         try {
           if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') { note('Voice playback is not available in this browser.'); return; }
           root.speechSynthesis.cancel();
-          var u = new root.SpeechSynthesisUtterance("Hello, I'm Compass. I'm here to help you find true north on PolitiDex.");
+          var u = new root.SpeechSynthesisUtterance(formatForSpeech("Hello, I'm Compass. I'm here to help you find true north on PolitiDex."));
           var v = pickVoice(st.voicePreset);
           if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
           else u.lang = (VOICE_PRESETS[st.voicePreset] || {}).lang || 'en-US';
@@ -587,6 +587,7 @@
         state === 'thinking' ? 'Thinking…' :
         state === 'speaking' ? 'Speaking…' : 'Ready';
     }
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   function clearIntroTimers() {
@@ -620,6 +621,7 @@
         '<span class="pdx-co-head-watermark" aria-hidden="true">' + compassWatermarkSvg() + '</span>' +
         '<div class="pdx-co-card-head">' +
           '<span class="pdx-co-badge pdx-co-wordmark">Compass</span>' +
+          '<span id="pdx-co-jarvis-wave" class="pdx-co-jarvis-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
           '<div class="pdx-co-head-actions">' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-profile-toggle" data-co="profile" aria-pressed="false" title="Open Compass Profile">Profile</button>' +
             '<button type="button" class="pdx-co-x" data-co="quiet" aria-label="Close conversation">&times;</button>' +
@@ -639,6 +641,7 @@
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-stop" data-co="voice-stop" hidden>&#9632; Stop voice</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="dock-side" title="Park Compass quietly on the side edge until clicked">Dock to side</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="quiet">Sit back / Quiet</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-stop-compass" data-co="stop-compass" hidden>&#9632; Stop Compass</button>' +
             '<button type="button" class="pdx-co-settings-link pdx-co-settings-btn" data-co="profile">Compass Profile</button>' +
             '<span class="pdx-co-budget" hidden></span>' +
           '</div>' +
@@ -771,12 +774,92 @@
     } catch (e) {}
   }
 
+  /* Speech-only text cleanup: visible text is never changed by this.
+     - [Name](/p/slug) → Name; bare (/p/slug) or /p/slug routes are dropped so TTS
+       never reads a URL slug aloud.
+     - "PolitiDex" is spoken as "Politi dex" (rhymes with Pokédex, not "Poly-dex"). */
+  function formatForSpeech(text) {
+    var t = String(text == null ? '' : text);
+    t = t.replace(/\[([^\]\n]+)\]\(\s*\/[^)\s]*\s*\)/g, '$1');
+    t = t.replace(/\(\s*\/(?:p|b|bill|bills|find|reps|voice|education|learn|ballot|me|compare|issues?)(?:\/[A-Za-z0-9_.%-]+)*\/?\s*\)/g, '');
+    t = t.replace(/(^|[\s(\[{"'])\/(?:p|b|bill)\/[A-Za-z0-9_.%-]+\/?/g, '$1');
+    t = t.replace(/\bPoliti\s?[Dd]ex\b/g, 'Politi dex');
+    return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
+  }
+
   /* Safe inline links for PolitiDex relative paths in Compass replies
      (e.g. /p/bmoore, (/p/lee), /bills, /find). Builds text nodes + <a>
      elements only; never assigns innerHTML from reply text. */
   var INLINE_PATH_RE = /(^|[\s(\[{"'])(\/(?:p|b|bill|bills|find|voice|education|learn|ballot|me|compare|issues?)(?:\/[A-Za-z0-9_-]+)*\/?)(?=$|[\s)\]}"'.,;:!?])/g;
   var SAFE_HREF_RE = /^\/[a-z0-9\/_-]+$/i;
+  function repMiniCard(slug, name) {
+    var a = doc.createElement('a');
+    a.className = 'pdx-co-repcard';
+    a.setAttribute('href', '/p/' + encodeURIComponent(slug));
+    a.setAttribute('data-rep', slug);
+    var rec = null;
+    try { rec = root.CMP_DATA && root.CMP_DATA[slug]; } catch (e) {}
+    var label = name || (rec && rec.name) || slug.replace(/[_-]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    if (rec && rec.photo) {
+      var img = doc.createElement('img');
+      img.className = 'pdx-co-repcard-photo';
+      img.src = rec.photo; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      a.appendChild(img);
+    } else {
+      var ph = doc.createElement('span');
+      ph.className = 'pdx-co-repcard-photo pdx-co-repcard-photo--empty';
+      ph.setAttribute('aria-hidden', 'true');
+      ph.textContent = '\u{1F3DB}';
+      a.appendChild(ph);
+    }
+    var body = doc.createElement('span');
+    body.className = 'pdx-co-repcard-body';
+    var nm = doc.createElement('span');
+    nm.className = 'pdx-co-repcard-name';
+    nm.textContent = label;
+    body.appendChild(nm);
+    var sub = rec && rec.office ? rec.office + (rec.state ? ' \u00b7 ' + rec.state : '') : 'See their record';
+    var sb = doc.createElement('span');
+    sb.className = 'pdx-co-repcard-sub';
+    sb.textContent = sub;
+    body.appendChild(sb);
+    a.appendChild(body);
+    var go = doc.createElement('span');
+    go.className = 'pdx-co-repcard-go';
+    go.setAttribute('aria-hidden', 'true');
+    go.textContent = '\u203a';
+    a.appendChild(go);
+    return a;
+  }
+
+  // Markdown rep links [Name](/p/slug), "Name (/p/slug)" and bare /p/slug → compact rep cards.
+  var REP_REF_RE = /\[([^\]\n]+)\]\(\s*\/p\/([A-Za-z0-9_-]+)\/?\s*\)|([A-Z][\w.'\u2019-]*(?:\s+[A-Z][\w.'\u2019-]*){0,3})\s*\(\s*\/p\/([A-Za-z0-9_-]+)\/?\s*\)|(^|[\s(\[{"'])\/p\/([A-Za-z0-9_-]+)\/?/g;
   function appendLinkedText(container, text) {
+    var str = String(text == null ? '' : text);
+    var last = 0;
+    var rm;
+    var pieces = [];
+    REP_REF_RE.lastIndex = 0;
+    while ((rm = REP_REF_RE.exec(str))) {
+      var start = rm.index, end = rm.index + rm[0].length, pre = '', slug, name = '';
+      if (rm[2]) { slug = rm[2]; name = rm[1]; }
+      else if (rm[4]) { slug = rm[4]; name = rm[3]; }
+      else { slug = rm[6]; pre = rm[5] || ''; start += pre.length; }
+      pieces.push({ start: start, end: end, slug: slug, name: name });
+      if (rm[0].length === 0) REP_REF_RE.lastIndex++;
+    }
+    if (pieces.length) {
+      pieces.forEach(function (pc) {
+        if (pc.start > last) appendPlainLinkedText(container, str.slice(last, pc.start));
+        container.appendChild(repMiniCard(pc.slug, pc.name));
+        last = pc.end;
+      });
+      if (last < str.length) appendPlainLinkedText(container, str.slice(last));
+      return;
+    }
+    appendPlainLinkedText(container, str);
+  }
+  function appendPlainLinkedText(container, text) {
     var str = String(text == null ? '' : text);
     var last = 0;
     var m;
@@ -805,8 +888,10 @@
     if (!ui || !ui.log || !text) return;
     var d = doc.createElement('div');
     d.className = 'pdx-co-msg pdx-co-msg-' + role;
-    if (role === 'compass') appendLinkedText(d, text);
-    else d.textContent = text;
+    if (role === 'compass') {
+      appendLinkedText(d, text);
+      if (typeof setTopStripLine === 'function') setTopStripLine(text);
+    } else d.textContent = text;
     ui.log.appendChild(d);
     ui.log.scrollTop = ui.log.scrollHeight;
     if (!restoringChat) saveChat();
@@ -848,6 +933,7 @@
     ui.orb.setAttribute('aria-expanded', 'true');
     syncDrawerToViewport();
     markWelcomed(true);
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   function showChat(opts) {
@@ -861,15 +947,19 @@
     setDrawerView(opts.view === 'profile' ? 'profile' : 'chat');
     ui.root.setAttribute('data-mode', 'chat');
     ui.orb.setAttribute('aria-expanded', 'true');
+    // Restore the saved conversation BEFORE the default greeting, and only greet
+    // when there is nothing to restore (fixes the cross-page chat reset).
+    restoreChat();
     if (!ui.log.children.length) {
       appendMessage('compass', HELLO + ' ' + QUESTION);
     }
-    restoreChat();
+    markChatSessionOpen(true);
     ensureController();
     if (opts.focus) { try { ui.input.focus({ preventScroll: true }); } catch (e) { try { ui.input.focus(); } catch (e2) {} } }
     if (opts.mic) toggleMic();
     autoGrowInput();
     syncDrawerToViewport();
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   function sitBack() {
@@ -887,6 +977,7 @@
     setState('idle');
     markWelcomed(true);
     syncDrawerToViewport();
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   function stopSpeaking() {
@@ -897,12 +988,13 @@
     var s = readSettings();
     var finished = false;
     function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
+    if (text && typeof setTopStripLine === 'function') setTopStripLine(text);
     if (!s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
     stopClip();
     try {
       if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') { setState('idle'); done(); return; }
       root.speechSynthesis.cancel();
-      var u = new root.SpeechSynthesisUtterance(String(text));
+      var u = new root.SpeechSynthesisUtterance(formatForSpeech(text));
       var v = pickVoice(s.voicePreset);
       if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
       else u.lang = (VOICE_PRESETS[s.voicePreset] || {}).lang || 'en-US';
@@ -1317,14 +1409,16 @@
       triggerScaleFocusEasing(el);
       return;
     }
-    var size = ui.orb.getBoundingClientRect().width || 64;
+    var wasDocked = ui.root.getAttribute('data-docked') === 'true';
+    ui.root.setAttribute('data-docked', 'true');
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
     var home = ui.orb.getBoundingClientRect();
+    var size = home.width || 64;
     var pos = dockPosition(el.getBoundingClientRect(), size, root.innerWidth, root.innerHeight);
-    if (ui.root.getAttribute('data-docked') !== 'true') {
+    if (!wasDocked) {
       ui.orbWrap.style.left = home.left + 'px';
       ui.orbWrap.style.top = home.top + 'px';
     }
-    ui.root.setAttribute('data-docked', 'true');
     dockTarget = el;
     dockScrollY = root.pageYOffset || 0;
     triggerScaleFocusEasing(el);
@@ -1347,6 +1441,7 @@
       ui.orbWrap.style.left = '';
       ui.orbWrap.style.top = '';
     }
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   /* ── Page-guide actions: smooth scroll + golden highlight + pill ──────── */
@@ -2524,7 +2619,7 @@
     var u;
     try {
       if (root.speechSynthesis.paused && root.speechSynthesis.resume) root.speechSynthesis.resume();
-      u = new root.SpeechSynthesisUtterance(HERO_SPEECH);
+      u = new root.SpeechSynthesisUtterance(formatForSpeech(HERO_SPEECH));
       var v = pickVoice(s.voicePreset || 'british_concierge');
       if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
       else u.lang = (VOICE_PRESETS[s.voicePreset] || VOICE_PRESETS.british_concierge).lang || 'en-GB';
@@ -2710,6 +2805,7 @@
     });
     ui.root.insertBefore(el, ui.orbWrap);
     followupEl = el;
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
     requestAnimationFrame(function () { if (followupEl) followupEl.classList.add('is-in'); });
   }
   function hideFollowup() {
@@ -2718,6 +2814,7 @@
     var el = followupEl;
     followupEl = null;
     if (el.parentNode) el.parentNode.removeChild(el);
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
   function dockHero(immediate) {
@@ -2917,7 +3014,8 @@
       else if (act === 'talk') showChat({ mic: true });
       else if (act === 'type') showChat({ focus: true });
       else if (act === 'browse' && handoffPending && ui.root.getAttribute('data-mode') === 'welcome') openWelcome();
-      else if (act === 'browse' || act === 'quiet') sitBack();
+      else if (act === 'browse' || act === 'quiet') { markChatSessionOpen(false); sitBack(); }
+      else if (act === 'stop-compass') stopCompassGuide();
       else if (act === 'mic') toggleMic();
       else if (act === 'voice-stop') stopVoiceLoop();
       else if (act === 'profile') {
@@ -3062,10 +3160,203 @@
     if (!doc.body) return null;
     if (!buildOverlay()) return doc.getElementById(ROOT_ID);
     applyFloatingSetting();
+    if (typeof bindUnifiedTopStrip === 'function') bindUnifiedTopStrip();
     setState('idle');
     keepReachableOverWelcome();
     maybeFirstVisit();
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    setTimeout(resumeAcrossPages, 400);
+    watchWelcomeExtras();
     return ui.root;
+  }
+
+
+  /* ══ Cross-page guided loop + chat continuity ═══════════════════════════════
+     Compass's conversation and active guided flow survive page navigations
+     (chat → /find set ZIP → /reps) until the visitor explicitly taps
+     "Stop Compass". Guided state lives in sessionStorage
+     pdx_compass_guided_flow_v1; chat history stays in localStorage CHAT_KEY. */
+  var GUIDED_KEY = 'pdx_compass_guided_flow_v1';
+  var CHAT_OPEN_KEY = 'pdx_compass_chat_open_v1';
+  var LOC_KEY = 'politidex_voter_location';
+  var FIND_GUIDE_LINE = "Let's confirm your location — tap Detect or type your ZIP code";
+  var REPS_RESUME_LINE = "Your districts are set — here are your reps. Let's pick up right where we left off.";
+  var WELCOME_BACK_LINE = "Welcome back! Pick a direction, or ask Compass anything.";
+
+  function readGuided() {
+    try { var raw = ss() && ss().getItem(GUIDED_KEY); var o = raw ? JSON.parse(raw) : null; return o && o.active ? o : null; } catch (e) { return null; }
+  }
+  function writeGuided(o) { try { var st = ss(); if (st) st.setItem(GUIDED_KEY, JSON.stringify(o)); } catch (e) {} }
+  function clearGuided() { try { var st = ss(); if (st) st.removeItem(GUIDED_KEY); } catch (e) {} }
+  function markChatSessionOpen(v) { try { var st = ss(); if (!st) return; if (v) st.setItem(CHAT_OPEN_KEY, '1'); else st.removeItem(CHAT_OPEN_KEY); } catch (e) {} }
+  function chatSessionOpen() { try { return !!(ss() && ss().getItem(CHAT_OPEN_KEY) === '1'); } catch (e) { return false; } }
+  function hasSavedChat() { try { var raw = ls() && ls().getItem(CHAT_KEY); var a = raw ? JSON.parse(raw) : null; return Array.isArray(a) && a.length > 0; } catch (e) { return false; } }
+  function currentPath() { return String((root.location && root.location.pathname) || '/').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
+  function savedLocation() { try { var raw = ls() && ls().getItem(LOC_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+  function syncStopButton() {
+    if (!ui) return;
+    var b = ui.root.querySelector('.pdx-co-stop-compass');
+    if (b) b.hidden = !(readGuided() || chatSessionOpen());
+  }
+  function stopCompassGuide() {
+    clearGuided();
+    markChatSessionOpen(false);
+    hideGuidePrompt();
+    syncStopButton();
+    sitBack();
+  }
+  function startGuidedFlow(step, lastQuery) {
+    var prev = readGuided() || {};
+    writeGuided({ active: true, step: step || 'set-location', lastQuery: lastQuery || prev.lastQuery || '', at: Date.now() });
+    markChatSessionOpen(true);
+    syncStopButton();
+  }
+
+  var guidePromptEl = null;
+  function hideGuidePrompt() { if (guidePromptEl) guidePromptEl.hidden = true; }
+  function showGuidePrompt(text) {
+    if (!guidePromptEl) {
+      guidePromptEl = doc.createElement('div');
+      guidePromptEl.className = 'pdx-co-guide-prompt';
+      guidePromptEl.id = 'pdx-compass-guide-prompt';
+      guidePromptEl.setAttribute('role', 'status');
+      guidePromptEl.innerHTML = '<span class="pdx-co-guide-prompt-badge">Compass</span><span class="pdx-co-guide-prompt-text"></span>' +
+        '<button type="button" class="pdx-co-guide-prompt-stop" data-guide="stop">Stop Compass</button>';
+      guidePromptEl.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('[data-guide="stop"]');
+        if (b) { ev.preventDefault(); stopCompassGuide(); }
+      });
+      doc.body.appendChild(guidePromptEl);
+    }
+    guidePromptEl.querySelector('.pdx-co-guide-prompt-text').textContent = text;
+    guidePromptEl.hidden = false;
+  }
+
+  function lastUserQuery() {
+    try {
+      if (!ui || !ui.log) return '';
+      var us = ui.log.querySelectorAll('.pdx-co-msg-user');
+      return us.length ? us[us.length - 1].textContent : '';
+    } catch (e) { return ''; }
+  }
+
+  // Any link to Voting Location (/find) tapped while Compass is in a conversation
+  // starts (or continues) the guided location loop.
+  doc.addEventListener('click', function (ev) {
+    try {
+      var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!/^\/find(\.html)?([?#/]|$)/.test(href)) return;
+      var inChat = ui && ui.root.getAttribute('data-mode') === 'chat';
+      if (inChat || chatSessionOpen() || readGuided()) startGuidedFlow('set-location', lastUserQuery());
+    } catch (e) {}
+  }, true);
+  // Stage-direction nav cues to /find count too.
+
+  function resumeAcrossPages() {
+    if (!ui) return;
+    var path = currentPath();
+    var g = readGuided();
+    var onFind = path === '/find';
+    var onReps = path === '/reps';
+    if (g && onFind) {
+      restoreChat();
+      showGuidePrompt(FIND_GUIDE_LINE);
+      if (typeof setTopStripLine === 'function') setTopStripLine(FIND_GUIDE_LINE);
+      syncStopButton();
+      return;
+    }
+    if (g && onReps) {
+      var loc = savedLocation();
+      var confirmed = false;
+      try { confirmed = !!(ss() && ss().getItem('pdx_finder_confirm') === '1'); } catch (e) {}
+      if (loc || confirmed || g.step === 'set-location') {
+        showChat({ focus: false });
+        var already = false;
+        try { var kids = ui.log.children; already = kids.length && kids[kids.length - 1].textContent === REPS_RESUME_LINE; } catch (e) {}
+        if (!already) appendMessage('compass', REPS_RESUME_LINE);
+        writeGuided({ active: true, step: 'reps', lastQuery: g.lastQuery || '', at: Date.now() });
+        if (typeof setTopStripLine === 'function') setTopStripLine(REPS_RESUME_LINE);
+        syncStopButton();
+        return;
+      }
+    }
+    if (g && !onFind) showGuidePrompt('Compass is still with you — ask anything, or tap Stop Compass to end.');
+    // Conversation left open on the previous page → reopen it with full history.
+    if (!g && chatSessionOpen() && hasSavedChat() && ui.root.getAttribute('data-mode') !== 'chat' && !welcomeOpen()) {
+      showChat({ focus: false });
+    }
+    syncStopButton();
+  }
+
+  /* ── Returning visitors + first-visit tap-to-start ─────────────────────── */
+  var welcomeExtrasDone = false;
+  var returningAtLoad = welcomed();
+  function isMobileLike() {
+    try { return (root.innerWidth || 1024) <= 820 || !!(root.matchMedia && root.matchMedia('(pointer: coarse)').matches); } catch (e) { return false; }
+  }
+  function welcomeCard() {
+    return doc.querySelector('#pdx-first-visit-coach .pdxfc-card') || doc.querySelector('#pdx-welcome-overlay .pdx-co-welcome, #pdx-welcome-overlay [role="dialog"]') || doc.getElementById('pdx-welcome-overlay');
+  }
+  function showWelcomeBack(card) {
+    if (!card || card.querySelector('.pdx-co-welcome-back')) return;
+    var el = doc.createElement('p');
+    el.className = 'pdx-co-welcome-back';
+    el.setAttribute('role', 'status');
+    el.textContent = WELCOME_BACK_LINE;
+    var title = card.querySelector('.pdxfc-title, h2');
+    if (title && title.parentNode) title.parentNode.insertBefore(el, title.nextSibling);
+    else card.insertBefore(el, card.firstChild);
+    if (typeof setTopStripLine === 'function' && !tourActive) setTopStripLine('Welcome back!');
+    try {
+      var st = readSettings();
+      if (st.voiceAutoSpeak && st.voicePreset !== 'text_only' && !voiceMuted() && clipUnlocked) {
+        speak('Welcome back! Pick a direction, or ask me anything.');
+      }
+    } catch (e) {}
+  }
+  function showTapToStart(card) {
+    if (!card || card.querySelector('.pdx-co-tap-start')) return;
+    var b = doc.createElement('button');
+    b.type = 'button';
+    b.className = 'pdx-co-tap-start';
+    b.innerHTML = '<span aria-hidden="true">&#129517;</span> Tap to let Compass introduce PolitiDex';
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      try { unlockAudioSync(); } catch (e) {}
+      try { unlockSpeech(); } catch (e) {}
+      clipUnlocked = true;
+      b.hidden = true;
+      try {
+        if (heroActive) { heroSpeechState = 'idle'; playHeroClip(true); }
+        else { startHeroIntro(); }
+      } catch (e) {}
+    });
+    // The first-visit hero hello covers the top of the Welcome card, so the tap
+    // button lives inside the hero (visible, one tap unlocks + starts the intro).
+    if (heroEl && heroEl.parentNode) { b.classList.add('pdx-co-tap-start--hero'); heroEl.appendChild(b); return; }
+    var tiles = card.querySelector('.pdxfc-tiles');
+    if (tiles && tiles.parentNode) tiles.parentNode.insertBefore(b, tiles);
+    else card.appendChild(b);
+  }
+  function welcomeExtras() {
+    if (welcomeExtrasDone || !welcomeOpen()) return;
+    var card = welcomeCard();
+    if (!card) return;
+    welcomeExtrasDone = true;
+    var returning = returningAtLoad;
+    if (returning) showWelcomeBack(card);
+    else if (isMobileLike()) showTapToStart(card);
+  }
+  function watchWelcomeExtras() {
+    var tries = 0;
+    var t = setInterval(function () {
+      tries++;
+      welcomeExtras();
+      if (welcomeExtrasDone || tries > 80) clearInterval(t);
+    }, 250);
   }
 
   function boot() {
@@ -3087,13 +3378,13 @@
   var CLIP_BASE = '/assets/compass-audio/';
   var CLIP_TEXT = {
     'intro': "Hey, I'm Compass — welcome to PolitiDex. Tap 'Show me the four tabs' and I'll walk you through the four places to start, or ask me anything.",
-    'tour-record': "First up, Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
-    'tour-ballot': "Next is Ballot and Location. Want to know who represents you? Click here to pull up your exact ballot and compare your reps side by side.",
+    'tour-record': "Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
+    'tour-ballot': "Ballot and Location. Want to know who represents you? Click here to pull up your exact ballot and compare your reps side by side.",
     'tour-people': "Over here is Join the People. Set your own stances on the issues that matter — the more stances you add, the clearer it becomes which reps actually align with your views and have your best interest.",
-    'tour-district': "And finally, District Voice — where verified constituents speak up, organize locally, and reach their representatives directly.",
+    'tour-district': "District Voice — where verified constituents speak up, organize locally, and reach their representatives directly.",
     'tour-outro': "That's the tour. Pick any of the four to get started, or ask me anything."
   };
-  var CLIP_SECONDS = { 'intro': 8.6, 'tour-record': 9.1, 'tour-ballot': 7.7, 'tour-people': 10.2, 'tour-district': 7.8, 'tour-outro': 4.1 };
+  var CLIP_SECONDS = { 'intro': 8.9, 'tour-record': 8.6, 'tour-ballot': 7.5, 'tour-people': 10.2, 'tour-district': 7.1, 'tour-outro': 4.1 };
   var MIC_MUTED_KEY = 'pdx_compass_mic_muted_v1';
   var clipEl = null;
   var clipSeq = 0;
@@ -3204,6 +3495,7 @@
   function karaokeShow(key, stepLabel) {
     var el = ensureKaraoke();
     var text = CLIP_TEXT[key] || '';
+    if (text && typeof setTopStripLine === 'function') setTopStripLine(text);
     karaokeWords = text.split(/\s+/).filter(Boolean);
     el.innerHTML = (stepLabel ? '<span class="pdx-co-karaoke-step">' + stepLabel + '</span>' : '') +
       '<span class="pdx-co-karaoke-words">' + karaokeWords.map(function (w, i) {
@@ -3366,6 +3658,7 @@
     v.classList.toggle('is-off', vm);
     var tb = tourBarEl && tourBarEl.querySelector('[data-tour="mute"]');
     if (tb) { tb.innerHTML = vm ? '&#128263; Unmute' : '&#128266; Mute'; tb.setAttribute('aria-pressed', vm ? 'true' : 'false'); }
+    if (typeof syncTopBarMuteButtons === 'function') syncTopBarMuteButtons(mm, vm);
   }
   function toggleMicMuted() {
     var v = !micMuted();
@@ -3408,7 +3701,8 @@
   }
   function placeDockControls() {
     if (!dockCtlEl || !ui) return;
-    var show = readSettings().floating && ui.root && !ui.root.hidden;
+    var inTopStrip = typeof hasUnifiedEyeBar === 'function' && hasUnifiedEyeBar() && typeof isCompassActiveSurface === 'function' && !isCompassActiveSurface();
+    var show = readSettings().floating && ui.root && !ui.root.hidden && !inTopStrip;
     dockCtlEl.hidden = !show;
     if (!show) { if (dockGhostEl) dockGhostEl.hidden = true; return; }
     var away = tourActive || ui.root.getAttribute('data-docked') === 'true' || heroActive;
@@ -3490,6 +3784,22 @@
   function tourBarRect() {
     try { return tourBarEl && !tourBarEl.hidden ? tourBarEl.getBoundingClientRect() : null; } catch (e) { return null; }
   }
+  function tourPillsHtml() {
+    return TOUR_STEPS.map(function (st, k) {
+      return '<button type="button" class="pdx-co-tourpill" data-tour-pill="' + k + '" aria-pressed="false" style="--pdx-co-pill-c:' + st.color + '">' + st.label.replace(' and ', ' &amp; ') + '</button>';
+    }).join('');
+  }
+  function tourPaintPills(i, complete) {
+    if (!tourBarEl) return;
+    var pills = tourBarEl.querySelectorAll('[data-tour-pill]');
+    for (var k = 0; k < pills.length; k++) {
+      var on = !complete && k === i;
+      pills[k].classList.toggle('is-on', on);
+      pills[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (complete) pills[k].classList.add('is-seen');
+      else if (k === i) pills[k].classList.add('is-seen');
+    }
+  }
   function ensureTourBar() {
     if (tourBarEl && tourBarEl.parentNode) return tourBarEl;
     var el = doc.createElement('div');
@@ -3498,11 +3808,21 @@
     el.setAttribute('role', 'toolbar');
     el.setAttribute('aria-label', 'Compass four-tab tour controls');
     el.innerHTML =
-      '<span class="pdx-co-tourbar-step">Step 1/4</span>' +
+      '<span class="pdx-co-tourbar-step pdx-co-tourbar-pills" role="group" aria-label="Pick any direction">' + tourPillsHtml() + '</span>' +
       '<button type="button" class="pdx-co-tourbar-btn pdx-co-tourbar-next" data-tour="next">Next &rsaquo;</button>' +
       '<button type="button" class="pdx-co-tourbar-btn" data-tour="mute" aria-pressed="false">&#128266; Mute</button>' +
       '<button type="button" class="pdx-co-tourbar-btn" data-tour="skip">Skip</button>';
     el.addEventListener('click', function (ev) {
+      var pill = ev.target.closest && ev.target.closest('[data-tour-pill]');
+      if (pill && tourActive) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        stopClip();
+        karaokeStopTimers();
+        tourEnding = false;
+        tourGo(parseInt(pill.getAttribute('data-tour-pill'), 10) || 0);
+        return;
+      }
       var b = ev.target.closest && ev.target.closest('[data-tour]');
       if (!b) return;
       ev.stopPropagation();
@@ -3598,11 +3918,13 @@
     stopClip();
     try { if (root.speechSynthesis && root.speechSynthesis.cancel) root.speechSynthesis.cancel(); } catch (e) {}
     showHearCue(false);
-    if (!tourActive) {
-      try { var h = ui.orb.getBoundingClientRect(); tourHome = { left: h.left, top: h.top, width: h.width, height: h.height }; } catch (e) {}
-    }
+    var wasTour = tourActive;
     tourActive = true;
     tourEnding = false;
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    if (!wasTour) {
+      try { var h = ui.orb.getBoundingClientRect(); tourHome = h.width ? { left: h.left, top: h.top, width: h.width, height: h.height } : cornerHomeRect(); } catch (e) {}
+    }
     ui.root.setAttribute('data-compass-tour', 'active');
     doc.documentElement.setAttribute('data-pdx-compass-tour', 'active');
     ensureDockControls();
@@ -3635,11 +3957,12 @@
       moveEmblemNear(el);
     }
     if (tourBarEl) {
-      tourBarEl.querySelector('.pdx-co-tourbar-step').textContent = 'Step ' + (i + 1) + '/4 · ' + step.label;
+      tourBarEl.removeAttribute('data-complete');
+      tourPaintPills(i, false);
       tourBarEl.querySelector('[data-tour="next"]').innerHTML = i === TOUR_STEPS.length - 1 ? 'Finish &rsaquo;' : 'Next &rsaquo;';
     }
     placeTourBar();
-    tourSpeak(step.clip, seq, 'Step ' + (i + 1) + '/4');
+    tourSpeak(step.clip, seq, step.label.replace(' and ', ' & '));
   }
 
   function tourSpeak(key, seq, stepLabel) {
@@ -3682,7 +4005,8 @@
     tourIdx = -1;
     tourClearSpots();
     if (tourBarEl) {
-      tourBarEl.querySelector('.pdx-co-tourbar-step').textContent = 'Tour complete';
+      tourPaintPills(-1, true);
+      tourBarEl.setAttribute('data-complete', 'true');
       tourBarEl.querySelector('[data-tour="next"]').textContent = 'Done';
     }
     returnEmblemHome();
@@ -3709,6 +4033,7 @@
     tourSeq++;
     clearTourAdvance();
     stopClip();
+    if (state === 'speaking') setState('idle');
     tourClearSpots();
     karaokeHide();
     if (tourBarEl) tourBarEl.hidden = true;
@@ -3716,7 +4041,8 @@
     doc.documentElement.removeAttribute('data-pdx-compass-tour');
     returnEmblemHome();
     if (dockGhostEl) dockGhostEl.hidden = true;
-    setTimeout(placeDockControls, 800);
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    setTimeout(function () { placeDockControls(); if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface(); }, 800);
   }
   function endTour(skip) {
     if (!tourActive) return;
@@ -3745,7 +4071,11 @@
   // Welcome closed mid-tour → end the tour cleanly.
   if (typeof setInterval === 'function') setInterval(function () {
     if (tourActive && !welcomeOpen()) finishTourReturn();
-    if (ui) { placeDockControls(); if (karaokeEl && !karaokeEl.hidden) placeKaraoke(); }
+    if (ui) {
+      if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+      placeDockControls();
+      if (karaokeEl && !karaokeEl.hidden) placeKaraoke();
+    }
   }, 250);
   root.addEventListener('resize', function () { placeTourBar(); placeKaraoke(); placeDockControls(); });
 
@@ -3813,6 +4143,140 @@
     });
   }
 
+
+  /* ══ Unified Compass + All-Seeing Eye slim sticky top strip ═══════════ */
+  var TOP_LINE_KEY = 'pdx_compass_last_line_v1';
+  var DEFAULT_TOP_LINE = 'Bound by Truth — search the record or ask Compass anything.';
+  var topStripBound = false;
+  var lastTopStripLine = DEFAULT_TOP_LINE;
+
+  function hasUnifiedEyeBar() {
+    return !!(doc.getElementById('pdx-eye') && doc.getElementById('pdx-compass-topstrip'));
+  }
+
+  function isCompassActiveSurface() {
+    if (heroActive || tourActive || walkthroughActive || introActive || followupEl) return true;
+    if (welcomeOpen()) return true;
+    if (ui && ui.root) {
+      if (ui.root.getAttribute('data-docked') === 'true') return true;
+      var m = ui.root.getAttribute('data-mode');
+      if (m === 'chat' || m === 'welcome' || m === 'intro') return true;
+    }
+    if (state === 'speaking' || state === 'listening' || state === 'thinking') return true;
+    return false;
+  }
+
+  function syncTopBarMuteButtons(mm, vm) {
+    var eye = doc.getElementById('pdx-eye');
+    if (!eye) return;
+    var m = eye.querySelector('[data-co-bar="mic"]');
+    var v = eye.querySelector('[data-co-bar="voice"]');
+    if (m) {
+      m.innerHTML = mm ? ICON_MIC_OFF : ICON_MIC;
+      m.setAttribute('aria-pressed', mm ? 'true' : 'false');
+      m.setAttribute('aria-label', mm ? 'Compass mic is muted — tap to unmute the mic' : 'Mute Compass mic');
+      m.title = mm ? 'Mic muted' : 'Mute mic';
+      m.classList.toggle('is-off', mm);
+    }
+    if (v) {
+      v.innerHTML = vm ? ICON_SPK_OFF : ICON_SPK;
+      v.setAttribute('aria-pressed', vm ? 'true' : 'false');
+      v.setAttribute('aria-label', vm ? 'Compass voice is muted — tap to unmute Compass voice' : 'Stop / mute Compass voice');
+      v.title = vm ? 'Voice muted' : 'Mute voice';
+      v.classList.toggle('is-off', vm);
+    }
+  }
+
+  function setTopStripLine(text) {
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+    if (clean.length > 220) clean = clean.slice(0, 217).trimEnd() + '…';
+    lastTopStripLine = clean;
+    try { if (ss()) ss().setItem(TOP_LINE_KEY, clean); } catch (e) {}
+    var txtEl = doc.getElementById('pdx-compass-topstrip-text');
+    if (txtEl) txtEl.textContent = clean;
+    var lineBtn = doc.querySelector('#pdx-compass-topstrip .pdx-co-topstrip-line');
+    if (lineBtn) lineBtn.title = clean;
+  }
+
+  function getTopStripLine() {
+    var txtEl = doc.getElementById('pdx-compass-topstrip-text');
+    return (txtEl && txtEl.textContent) ? txtEl.textContent : lastTopStripLine;
+  }
+
+  function launchGuidedTour() {
+    unlockAudioSync();
+    if (ui && ui.root.getAttribute('data-mode') === 'chat') sitBack();
+    if (startTour()) return true;
+    try {
+      var coach = root.PDXCoach;
+      if (coach && typeof coach._open === 'function' && !doc.getElementById('pdx-first-visit-coach')) {
+        if (!coach._open('')) coach._open('loc');
+      } else {
+        openWelcome();
+      }
+    } catch (e) { openWelcome(); }
+    setTimeout(function () { startTour(); }, 90);
+    return true;
+  }
+
+  function syncUnifiedSurface() {
+    if (!ui || !ui.root) return 'active';
+    var unified = hasUnifiedEyeBar();
+    ui.root.setAttribute('data-unified-eye', unified ? 'true' : 'false');
+    var surface = (unified && !isCompassActiveSurface()) ? 'topstrip' : 'active';
+    ui.root.setAttribute('data-surface', surface);
+    try { doc.documentElement.setAttribute('data-pdx-compass-surface', surface); } catch (e) {}
+    var strip = doc.getElementById('pdx-compass-topstrip');
+    if (strip) {
+      strip.setAttribute('data-state', state || 'idle');
+      strip.setAttribute('data-surface', surface);
+      strip.hidden = !readSettings().floating;
+    }
+    var embBtn = doc.getElementById('pdx-eye-compass-btn');
+    if (embBtn) {
+      embBtn.setAttribute('aria-expanded', ui.root.getAttribute('data-mode') === 'chat' ? 'true' : 'false');
+    }
+    syncTopBarMuteButtons(micMuted(), voiceMuted());
+    if (dockCtlEl) placeDockControls();
+    return surface;
+  }
+
+  function bindUnifiedTopStrip() {
+    if (topStripBound) return;
+    var eye = doc.getElementById('pdx-eye');
+    if (!eye) return;
+    topStripBound = true;
+    try {
+      var saved = ss() && ss().getItem(TOP_LINE_KEY);
+      if (saved) setTopStripLine(saved);
+    } catch (e) {}
+    eye.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest && ev.target.closest('[data-co-bar]');
+      if (!btn) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      var action = btn.getAttribute('data-co-bar');
+      if (action === 'ask') {
+        unlockAudioSync();
+        if (ui && ui.root.getAttribute('data-mode') === 'chat') sitBack();
+        else showChat({ focus: true });
+      } else if (action === 'tour') {
+        launchGuidedTour();
+      } else if (action === 'mic') {
+        ensureDockControls();
+        toggleMicMuted();
+      } else if (action === 'voice') {
+        ensureDockControls();
+        toggleVoiceMuted();
+      }
+    });
+    doc.addEventListener('pdx:coach-dismissed', function () {
+      setTimeout(syncUnifiedSurface, 20);
+    });
+    syncTopBarMuteButtons(micMuted(), voiceMuted());
+  }
+
   root.PDXCompassOverlay = {
     SETTINGS_KEY: SETTINGS_KEY,
     WELCOMED_KEY: WELCOMED_KEY,
@@ -3823,6 +4287,9 @@
     DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     HELLO: HELLO,
     INTRO: INTRO,
+    formatForSpeech: formatForSpeech,
+    readGuidedFlow: readGuided,
+    stopCompassGuide: stopCompassGuide,
     QUESTION: QUESTION,
     INTRO_TOTAL_MS: INTRO_TOTAL_MS,
     ROSE_SVG: ROSE_SVG,
@@ -3859,7 +4326,12 @@
     setDrawerView: setDrawerView,
     openProfile: function () { showChat({ view: 'profile' }); },
     setState: setState,
-    getState: function () { return state; }
+    getState: function () { return state; },
+    syncUnifiedSurface: syncUnifiedSurface,
+    setTopStripLine: setTopStripLine,
+    getTopStripLine: getTopStripLine,
+    getSurface: function () { return ui && ui.root ? ui.root.getAttribute('data-surface') : 'active'; },
+    launchGuidedTour: launchGuidedTour
   };
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
