@@ -2333,6 +2333,10 @@
       _v3l.rel = 'stylesheet';
       _v3l.href = '/wva-lens.css';
       (document.head || document.documentElement).appendChild(_v3l);
+      var _v3bf = document.createElement('script');
+      _v3bf.src = '/wva-branch-fair.js';
+      _v3bf.defer = true;
+      (document.head || document.documentElement).appendChild(_v3bf);
       var _v3j = document.createElement('script');
       _v3j.src = '/compact-wva-v3.js';
       _v3j.defer = true;
