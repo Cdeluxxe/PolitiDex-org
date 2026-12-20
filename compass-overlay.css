@@ -241,6 +241,9 @@
 }
 .pdx-co-form { display: flex; gap: 0.4rem; align-items: flex-end; }
 .pdx-co-input {
+  -webkit-user-select: text;
+  user-select: text;
+  touch-action: manipulation;
   flex: 1;
   min-width: 0;
   min-height: 2.85rem;
@@ -1032,4 +1035,277 @@ html.pdx-co-reduced-motion .pdx-co-truth-bloom,
   padding: 0.45rem 0.8rem;
   box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.22), 0 6px 18px rgba(0, 0, 0, 0.55);
   z-index: 3;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   Spatial Agency: Active Roaming, Scale Cues, Yielding, Fixed Side-Dock,
+   Golden Spotlight Ring, and Unified Compass Profile
+   ════════════════════════════════════════════════════════════════════════════ */
+#pdx-compass-overlay[data-scale="compact"] .pdx-co-orb { transform: scale(0.86); }
+#pdx-compass-overlay[data-scale="engaged"] .pdx-co-orb { transform: scale(1.1); filter: drop-shadow(0 6px 22px rgba(245, 197, 66, 0.45)); }
+#pdx-compass-overlay.pdx-co-yielding .pdx-co-orb-wrap { opacity: 0.42; transform: scale(0.84); transition: opacity 180ms ease, transform 180ms ease; }
+
+/* Golden spotlight pulse ring for AI-directed targets */
+.pdx-co-spotlight {
+  outline: 2.5px solid #F5C542 !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 6px rgba(245, 197, 66, 0.24), 0 0 28px rgba(245, 197, 66, 0.34) !important;
+  animation: pdxCoSpotlightPulse 1.8s ease-in-out infinite;
+}
+@keyframes pdxCoSpotlightPulse {
+  0%, 100% { box-shadow: 0 0 0 5px rgba(245, 197, 66, 0.22), 0 0 22px rgba(245, 197, 66, 0.3); }
+  50% { box-shadow: 0 0 0 9px rgba(245, 197, 66, 0.34), 0 0 34px rgba(245, 197, 66, 0.46); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdx-co-spotlight { animation: none !important; }
+}
+html.pdx-co-reduced-motion .pdx-co-spotlight { animation: none !important; }
+
+/* Minimized Fixed Side-Dock: quiet, completely still edge tab until clicked */
+#pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] {
+  right: 0 !important;
+  bottom: auto !important;
+  top: 52%;
+  transform: translateY(-50%);
+}
+#pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] .pdx-co-orb-wrap {
+  position: relative;
+  left: auto !important;
+  top: auto !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.48rem 0.48rem 0.55rem;
+  border-radius: 14px 0 0 14px;
+  background: linear-gradient(160deg, rgba(19, 35, 63, 0.96), rgba(11, 22, 40, 0.96));
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  border-right: none;
+  box-shadow: -6px 8px 24px rgba(0, 0, 0, 0.48);
+  transition: none !important;
+}
+#pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] .pdx-co-orb {
+  width: 2.6rem !important;
+  height: 2.6rem !important;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden;
+  animation: none !important;
+  transform: none !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+}
+#pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] .pdx-co-rose,
+#pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] .pdx-tn-art {
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  max-width: 100%;
+  max-height: 100%;
+}
+#pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] .pdx-co-stars,
+#pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] .pdx-tn-rays,
+#pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] .pdx-tn-ring {
+  animation: none !important;
+}
+#pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] .pdx-co-label {
+  position: static !important;
+  margin: 0 !important;
+  font-size: 0.6rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F5C542;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* Drawer header actions + Unified Compass Profile */
+.pdx-co-head-actions { display: flex; align-items: center; gap: 0.4rem; }
+.pdx-co-profile-toggle {
+  padding: 0.28rem 0.62rem !important;
+  min-height: 1.85rem !important;
+  font-size: 0.78rem !important;
+  border-color: rgba(245, 197, 66, 0.48) !important;
+  color: #F5C542 !important;
+}
+.pdx-co-profile-toggle[aria-pressed="true"] {
+  background: rgba(245, 197, 66, 0.2) !important;
+  color: #FFF4C4 !important;
+}
+.pdx-co-settings-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.pdx-co-chat-body { display: flex; flex-direction: column; gap: 0.55rem; min-height: 0; flex: 1; }
+.pdx-co-chat-body[hidden], .pdx-co-profile[hidden] { display: none !important; }
+.pdx-co-nav-cue { padding: 0.25rem 0; display: flex; justify-content: flex-start; }
+
+.pdx-co-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-y: auto;
+  max-height: min(64vh, 28rem);
+  padding: 0.2rem 0.1rem 0.35rem;
+}
+.pdx-co-profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: linear-gradient(150deg, rgba(245, 197, 66, 0.14), rgba(11, 22, 40, 0.88));
+  border: 1px solid rgba(245, 197, 66, 0.38);
+}
+.pdx-co-profile-emblem img {
+  display: block;
+  width: 3.6rem;
+  height: 3.6rem;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 10px rgba(245, 197, 66, 0.35));
+}
+.pdx-co-profile-title {
+  margin: 0 0 0.18rem;
+  font: 700 1.02rem/1.1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFF4C4;
+}
+.pdx-co-profile-sub { margin: 0; font-size: 0.8rem; line-height: 1.38; color: #C7D6EE; }
+.pdx-co-profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 11px;
+  background: rgba(11, 22, 40, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.pdx-co-profile-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #F5C542;
+}
+.pdx-co-profile-quota-txt { font-weight: 600; color: #E2ECFC; font-size: 0.76rem; }
+.pdx-co-quota-track {
+  width: 100%;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.pdx-co-quota-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #D4AF37, #F5C542);
+  border-radius: 999px;
+  transition: width 220ms ease;
+}
+.pdx-co-profile-label {
+  font: 700 0.78rem/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F5C542;
+}
+.pdx-co-profile-hint { margin: 0; font-size: 0.75rem; line-height: 1.35; color: #9DB2D2; }
+.pdx-co-roam-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+.pdx-co-seg-btn {
+  appearance: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+  font: 700 0.8rem/1.15 "Barlow", system-ui, sans-serif;
+  background: rgba(255, 255, 255, 0.06);
+  color: #D2E0F7;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+}
+.pdx-co-seg-btn[aria-pressed="true"] {
+  background: rgba(245, 197, 66, 0.22);
+  border-color: #F5C542;
+  color: #FFF4C4;
+}
+.pdx-co-p-check {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.82rem;
+  color: #E2ECFC;
+  cursor: pointer;
+}
+.pdx-co-p-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: #E2ECFC;
+}
+.pdx-co-p-field select {
+  background: #0B1628;
+  color: #F3F7FF;
+  border: 1px solid rgba(245, 197, 66, 0.38);
+  border-radius: 7px;
+  padding: 0.28rem 0.45rem;
+  font: 600 0.8rem/1.2 "Barlow", system-ui, sans-serif;
+}
+.pdx-co-profile-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: 0.15rem;
+}
+.pdx-co-profile-status { margin: 0; font-size: 0.78rem; color: #F5C542; min-height: 1.1em; }
+
+/* Unified Compass Profile Hero on /compass.html#settings */
+.pdx-co-profile-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: linear-gradient(150deg, rgba(245, 197, 66, 0.14), rgba(11, 22, 40, 0.92));
+  border: 1.5px solid rgba(245, 197, 66, 0.38);
+}
+.pdx-co-profile-art img {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(245, 197, 66, 0.35));
+}
+.pdx-co-profile-hero-copy { flex: 1 1 16rem; min-width: 0; }
+.pdx-co-profile-kicker {
+  margin: 0 0 0.2rem;
+  font: 700 0.78rem/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #F5C542;
+}
+.pdx-co-cap-pills { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-top: 0.5rem; }
+.pdx-co-cap-pills span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #FFF4C4;
+  background: rgba(245, 197, 66, 0.14);
+  border: 1px solid rgba(245, 197, 66, 0.34);
+  border-radius: 999px;
+  padding: 0.18rem 0.55rem;
 }

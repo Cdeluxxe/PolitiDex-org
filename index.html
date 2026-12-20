@@ -5124,7 +5124,7 @@ window.PDXLazy = (function () {
     </style>
     <div class="pdx-eye-row">
       <div class="pdx-eye-shell max-w-7xl mx-auto px-4">
-        <div id="pdx-eye" class="pdx-eye-box" role="search">
+        <div id="pdx-eye" class="pdx-eye-box" role="search" data-compass-target="search-eye">
           <div class="pdx-eye-field">
             <span class="pdx-eye-glyph" aria-hidden="true">
               <svg viewBox="0 0 24 24">
@@ -5911,7 +5911,7 @@ window.PDXLazy = (function () {
          exactly as it did before — no skeleton, no placeholder, no example. An
          empty proof slot is honest; a fake one is the one thing this product
          cannot ship. -->
-    <div id="hero-showcase" class="mb-6 px-2 sm:px-0" hidden></div>
+    <div id="hero-showcase" class="mb-6 px-2 sm:px-0" data-compass-target="hero-record-card" hidden></div>
 
     <!-- ── THE SAME PEOPLE, AS REAL LINKS ─────────────────────────────────────
          The slot above is empty in the served markup and filled by JavaScript, so
@@ -6068,7 +6068,7 @@ window.PDXLazy = (function () {
          (Find the Record, Who Represents Me) also call the same openers the top
          nav calls. Labels and lines are the nav's own. -->
     <div class="hero-stack-end w-full">
-    <nav id="pdx-home-destinations" class="mt-8 w-full max-w-5xl mx-auto px-2 sm:px-0 text-left" aria-label="PolitiDex — where to go">
+    <nav id="pdx-home-destinations" class="mt-8 w-full max-w-5xl mx-auto px-2 sm:px-0 text-left" aria-label="PolitiDex — where to go" data-compass-target="home-destinations">
       <style>
         /* `pdxdest-` is this block's own prefix; nothing else ships it. */
         #pdx-home-destinations .pdxdest-grid{display:grid;gap:0.7rem;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));}
@@ -6104,23 +6104,23 @@ window.PDXLazy = (function () {
            same addresses; grouped so the next step is always the next row. -->
       <p class="pdxdest-row-h"><span class="pdxdest-step" aria-hidden="true">1</span> See the problem</p>
       <div class="pdxdest-grid" data-pdxdest-row="problem">
-        <a class="pdxdest" href="#say-vs-do" style="--pdxdest-c:#f5c842;" onclick="if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}"><span class="pdxdest-ico" aria-hidden="true">👁️</span><span class="pdxdest-lb">Find the Record</span><span class="pdxdest-sub">Search the archive by name, bill number or issue, or paste a claim</span></a>
-        <a class="pdxdest" href="/stances" style="--pdxdest-c:#f472b6;"><span class="pdxdest-ico" aria-hidden="true">🎯</span><span class="pdxdest-lb">Issues &amp; Stances</span><span class="pdxdest-sub">Browse by issue: who stands where, the receipts, and every Issue Spotlight</span></a>
-        <a class="pdxdest" href="/evidence" style="--pdxdest-c:#9ec8ff;"><span class="pdxdest-ico" aria-hidden="true">📂</span><span class="pdxdest-lb">Evidence Locker</span><span class="pdxdest-sub">Every receipt in one place</span></a>
-        <a class="pdxdest" href="/money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰</span><span class="pdxdest-lb">Follow the Money</span><span class="pdxdest-sub">Who funds them</span></a>
-        <a class="pdxdest" href="/library" style="--pdxdest-c:#5eead4;"><span class="pdxdest-ico" aria-hidden="true">📜</span><span class="pdxdest-lb">The Library</span><span class="pdxdest-sub">Bills and measures, sorted by topic</span></a>
+        <a class="pdxdest" href="#say-vs-do" data-compass-target="find-record" style="--pdxdest-c:#f5c842;" onclick="if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}"><span class="pdxdest-ico" aria-hidden="true">👁️</span><span class="pdxdest-lb">Find the Record</span><span class="pdxdest-sub">Search the archive by name, bill number or issue, or paste a claim</span></a>
+        <a class="pdxdest" href="/stances" data-compass-target="issues-stances" style="--pdxdest-c:#f472b6;"><span class="pdxdest-ico" aria-hidden="true">🎯</span><span class="pdxdest-lb">Issues &amp; Stances</span><span class="pdxdest-sub">Browse by issue: who stands where, the receipts, and every Issue Spotlight</span></a>
+        <a class="pdxdest" href="/evidence" data-compass-target="evidence-locker" style="--pdxdest-c:#9ec8ff;"><span class="pdxdest-ico" aria-hidden="true">📂</span><span class="pdxdest-lb">Evidence Locker</span><span class="pdxdest-sub">Every receipt in one place</span></a>
+        <a class="pdxdest" href="/money" data-compass-target="follow-money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰</span><span class="pdxdest-lb">Follow the Money</span><span class="pdxdest-sub">Who funds them</span></a>
+        <a class="pdxdest" href="/library" data-compass-target="bills-library" style="--pdxdest-c:#5eead4;"><span class="pdxdest-ico" aria-hidden="true">📜</span><span class="pdxdest-lb">The Library</span><span class="pdxdest-sub">Bills and measures, sorted by topic</span></a>
       </div>
       <p class="pdxdest-row-h"><span class="pdxdest-step" aria-hidden="true">2</span> See the solution</p>
       <div class="pdxdest-grid" data-pdxdest-row="solution">
-        <a class="pdxdest" href="/mandate" style="--pdxdest-c:#c084fc;"><span class="pdxdest-ico" aria-hidden="true">✊</span><span class="pdxdest-lb">People's Mandate</span><span class="pdxdest-sub">Changes people are asking for, the bills tied to each one, and the support behind them</span></a>
+        <a class="pdxdest" href="/mandate" data-compass-target="peoples-mandate" style="--pdxdest-c:#c084fc;"><span class="pdxdest-ico" aria-hidden="true">✊</span><span class="pdxdest-lb">People's Mandate</span><span class="pdxdest-sub">Changes people are asking for, the bills tied to each one, and the support behind them</span></a>
       </div>
       <p class="pdxdest-row-h"><span class="pdxdest-step" aria-hidden="true">3</span> Take action</p>
       <div class="pdxdest-grid" data-pdxdest-row="action">
-        <a class="pdxdest" href="/reps" style="--pdxdest-c:#60a5fa;" onclick="if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}"><span class="pdxdest-ico" aria-hidden="true">🏛️</span><span class="pdxdest-lb">Who Represents Me</span><span class="pdxdest-sub">Your seats &amp; races — who holds power over you</span></a>
-        <a class="pdxdest" href="#pdx-take-action" style="--pdxdest-c:#4ade80;"><span class="pdxdest-ico" aria-hidden="true">✉️</span><span class="pdxdest-lb">Contact Your Rep</span><span class="pdxdest-sub">Write to the people who represent you. You send it yourself.</span></a>
-        <a class="pdxdest" href="/ballot" style="--pdxdest-c:#fbbf24;"><span class="pdxdest-ico" aria-hidden="true">⭐</span><span class="pdxdest-lb">Your Ballot</span><span class="pdxdest-sub">The picks you are working and finalizing</span></a>
-        <div class="pdxdest pdxdest--talk" data-pdx-talk-door="1" style="--pdxdest-c:#fca5a5;"><a class="pdxdest-main" href="/voice"><span class="pdxdest-ico" aria-hidden="true">💬</span><span class="pdxdest-lb">Talk</span><span class="pdxdest-sub">Every room in one place: district, USA, forum, leads</span></a><span class="pdxdest-subs"><a href="/voice">My District</a><a href="/voice?room=usa">USA Voice</a><span class="pdxdest-member" data-pdx-members-badge="1" title="Membership is optional: it lifts the daily limits in District Voice.">Members: unlimited</span></span></div>
-        <a class="pdxdest" href="/me" style="--pdxdest-c:#e6c96a;"><span class="pdxdest-ico" aria-hidden="true">🗂️</span><span class="pdxdest-lb">PersonalDex</span><span class="pdxdest-sub">The receipts, issues and politicians you have saved</span></a>
+        <a class="pdxdest" href="/reps" data-compass-target="who-represents-me" style="--pdxdest-c:#60a5fa;" onclick="if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}"><span class="pdxdest-ico" aria-hidden="true">🏛️</span><span class="pdxdest-lb">Who Represents Me</span><span class="pdxdest-sub">Your seats &amp; races — who holds power over you</span></a>
+        <a class="pdxdest" href="#pdx-take-action" data-compass-target="contact-rep" style="--pdxdest-c:#4ade80;"><span class="pdxdest-ico" aria-hidden="true">✉️</span><span class="pdxdest-lb">Contact Your Rep</span><span class="pdxdest-sub">Write to the people who represent you. You send it yourself.</span></a>
+        <a class="pdxdest" href="/ballot" data-compass-target="your-ballot" style="--pdxdest-c:#fbbf24;"><span class="pdxdest-ico" aria-hidden="true">⭐</span><span class="pdxdest-lb">Your Ballot</span><span class="pdxdest-sub">The picks you are working and finalizing</span></a>
+        <div class="pdxdest pdxdest--talk" data-pdx-talk-door="1" data-compass-target="district-voice" style="--pdxdest-c:#fca5a5;"><a class="pdxdest-main" href="/voice"><span class="pdxdest-ico" aria-hidden="true">💬</span><span class="pdxdest-lb">Talk</span><span class="pdxdest-sub">Every room in one place: district, USA, forum, leads</span></a><span class="pdxdest-subs"><a href="/voice">My District</a><a href="/voice?room=usa">USA Voice</a><span class="pdxdest-member" data-pdx-members-badge="1" title="Membership is optional: it lifts the daily limits in District Voice.">Members: unlimited</span></span></div>
+        <a class="pdxdest" href="/me" data-compass-target="personaldex" style="--pdxdest-c:#e6c96a;"><span class="pdxdest-ico" aria-hidden="true">🗂️</span><span class="pdxdest-lb">PersonalDex</span><span class="pdxdest-sub">The receipts, issues and politicians you have saved</span></a>
       </div>
     </nav>
     </div>
@@ -6484,7 +6484,7 @@ window.PDXLazy = (function () {
   <script src="/hero-receipt-data.js" defer></script>
   <script src="/hero-receipt.js" defer></script>
 
-  <section id="say-vs-do" aria-label="Say vs. Do — sourced receipts" hidden></section>
+  <section id="say-vs-do" aria-label="Say vs. Do — sourced receipts" data-compass-target="say-vs-do" hidden></section>
 
   <!-- ═══════════════════════ ISSUE FRONT DOOR · the question-first entry ══════
        The issue-first entry. A voter who starts with a QUESTION ("what's the

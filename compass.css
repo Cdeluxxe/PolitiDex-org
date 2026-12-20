@@ -239,8 +239,13 @@ body {
   border: 1.5px solid rgba(255,255,255,0.2);
   background: #0a1224;
   color: #fff;
-  font: 500 1.06rem/1.45 'Barlow', system-ui, sans-serif;
+  font: 500 max(16px, 1.06rem)/1.45 'Barlow', system-ui, sans-serif;
   resize: vertical;
+  -webkit-user-select: text;
+  user-select: text;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
 }
 .cp-input:focus { outline: 2px solid var(--cp-gold); border-color: var(--cp-gold); }
 .cp-composer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
