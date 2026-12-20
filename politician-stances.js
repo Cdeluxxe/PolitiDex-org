@@ -3545,12 +3545,18 @@
     // the curated cards light up Stance at a Glance, the Evidence Locker and Alignment.
     // Vote tallies stated as plain facts; contested effects (CBO estimates) attributed.
     mike_johnson: [ // Mike Johnson — 🏛 Speaker of the U.S. House (R-LA)
-      { topic:'Voter Eligibility & Proof of Citizenship', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'Backs requiring proof of citizenship for all new voter registrations, saying "Only American citizens should vote in American elections."', evidence:'Speaker\'s statement, April 10, 2025.', source:{label:'mikejohnson.house.gov', url:'https://mikejohnson.house.gov/news/documentsingle.aspx?DocumentID=1579'} },
+      { topic:'Voter Eligibility & Proof of Citizenship', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'Backs requiring proof of citizenship for all new voter registrations, saying "Only American citizens should vote in American elections." On POLITICO, August 6, 2026, he said, “only US citizens should decide US elections”', evidence:'Speaker\'s statement, April 10, 2025.', source:{label:'mikejohnson.house.gov', url:'https://mikejohnson.house.gov/news/documentsingle.aspx?DocumentID=1579'}, sources:[
+          { type:"interview (YouTube, POLITICO)", label:"YouTube — Mike Johnson | POLITICO, Aug. 6, 2026 (at 29:26)", date:"2026-08-06", link:"https://youtu.be/uSXBPxGiD3s?t=1766", excerpt:"\"only US citizens should decide US elections\"" },
+        ]},
       { topic:'Re-Elected Speaker', icon:'🏛', pos:'support', issueKey:'democracy_balance', issueStance:'support', text:'Won a full term as Speaker on the first ballot, 218–215, when the 119th Congress convened — pushing past three initial Republican holdouts, two of whom switched their votes after meeting with him on the floor.', evidence:'Elected Speaker on the first ballot, Jan. 3, 2025.', source:{label:'PBS NewsHour', url:'https://www.pbs.org/newshour/politics/mike-johnson-reelected-house-speaker-in-dramatic-first-round-floor-vote'} },
       { topic:'Shepherded H.R.1', icon:'💵', pos:'support', issueKey:'lower_taxes', issueStance:'support', text:'As Speaker, held a narrow majority together to pass the One Big Beautiful Bill Act 218–214 on July 3, 2025, making the 2017 individual tax rates permanent and funding border and defense.', evidence:'H.R. 1 passed the House 218–214, Roll Call 190, July 3, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/2025190'} },
       { topic:'Deficit & Debt', icon:'📈', pos:'mixed', issueKey:'national_debt', issueStance:'mixed', text:'A fiscal conservative and former Republican Study Committee chairman who champions spending restraint, yet shepherded a law the CBO estimates adds about $3.4 trillion to deficits through 2034.', evidence:'CBO estimate of H.R.1\'s deficit effect, 2025.', source:{label:'Congress.gov', url:'https://www.congress.gov/bill/119th-congress/house-bill/1'} },
-      { topic:'Cutting Spending', icon:'✂️', pos:'mixed', issueKey:'cut_spending', issueStance:'mixed', text:'A fiscal conservative and former Republican Study Committee chairman who champions spending restraint, yet shepherded a law the CBO estimates adds about $3.4 trillion to deficits through 2034.', evidence:'CBO estimate of H.R.1\'s deficit effect, 2025.', source:{label:'Congress.gov', url:'https://www.congress.gov/bill/119th-congress/house-bill/1'} },
-      { topic:'Border Security', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', text:'Made border enforcement a leadership priority, bringing the Laken Riley Act to the floor as an early-session priority and backing H.R.1\'s border and immigration-enforcement funding.', evidence:'House passed the Laken Riley Act 264–159, Jan. 7, 2025 (Public Law 119-1).', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/20256'} },
+      { topic:'Cutting Spending', icon:'✂️', pos:'mixed', issueKey:'cut_spending', issueStance:'mixed', text:'A fiscal conservative and former Republican Study Committee chairman who champions spending restraint, yet shepherded a law the CBO estimates adds about $3.4 trillion to deficits through 2034. On Uncommon Knowledge (Hoover Institution), June 18, 2025, he said, “historic level of savings,”', evidence:'CBO estimate of H.R.1\'s deficit effect, 2025.', source:{label:'Congress.gov', url:'https://www.congress.gov/bill/119th-congress/house-bill/1'}, sources:[
+          { type:"interview (YouTube, Uncommon Knowledge (Hoover Institution))", label:"YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 6:47)", date:"2025-06-18", link:"https://youtu.be/uFfy_2KTWMc?t=407", excerpt:"\"historic level of savings,\"" },
+        ]},
+      { topic:'Border Security', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', text:'Made border enforcement a leadership priority, bringing the Laken Riley Act to the floor as an early-session priority and backing H.R.1\'s border and immigration-enforcement funding. On KTAL News, September 23, 2026, he said, “the most secure border in a half century.”', evidence:'House passed the Laken Riley Act 264–159, Jan. 7, 2025 (Public Law 119-1).', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/20256'}, sources:[
+          { type:"interview (YouTube, KTAL News)", label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 5:19)", date:"2026-09-23", link:"https://youtu.be/lZUo5NmQReI?t=319", excerpt:"\"the most secure border in a half century.\"" },
+        ]},
       { topic:'Energy Production', icon:'🛢', pos:'support', issueKey:'enviro_energy', issueStance:'support', text:'Backs expanded domestic oil, gas and pipeline production, advancing House bills to bar a federal fracking moratorium and speed energy permitting.', evidence:'House passed the Protecting American Energy Production Act 226–188, Feb. 7, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/202535'} },
       { topic:'Abortion', icon:'🕊', pos:'support', issueKey:'pro_life', issueStance:'support', text:'A social conservative and constitutional lawyer with a consistent pro-life record; the House under his leadership passed the Born-Alive Abortion Survivors Protection Act 217–204 on Jan. 23, 2025.', evidence:'House Roll Call 27, Jan. 23, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/202527'} },
       // ── Recent action · the 2025 government shutdown (Batch 14, July 2026, verified) ──
@@ -3562,8 +3568,307 @@
       { topic:'Cutting Regulation & Red Tape', icon:'✂️', pos:'support', issueKey:'gov_regulation', issueStance:'support', text:'Publishes "commonsense deregulation" as part of the pro-growth agenda he pursues as Speaker, and brought Congressional Review Act resolutions overturning recent federal rules to the floor — among them an efficiency standard for gas-fired water heaters — framing the repeals as lowering costs and widening consumer choice.', evidence:'Speaker\'s office statement on the 2025 legislative record, which lists cutting regulation and red tape among the House\'s accomplishments.', source:{label:'speaker.gov', url:'https://www.speaker.gov/2025/'} },
       { topic:'National Defense', icon:'🦅', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'Says the annual defense authorization "ensures our military has the resources and the capabilities needed to remain the most powerful fighting force on the planet," pairing a "peace through strength" framing with troop pay raises and Indo-Pacific investment while cutting what he calls bloated Pentagon bureaucracy.', evidence:'Statement on the FY25 National Defense Authorization Act, which he said cut $31 billion in obsolete weapons and inefficient programs alongside a 14.5% pay raise for junior service members.', source:{label:'mikejohnson.house.gov', url:'https://mikejohnson.house.gov/news/documentsingle.aspx?DocumentID=1492'} },
       { topic:'Israel Aid & Withheld Weapons', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support',
-        text:'Says the United States "must show unwavering strength and support for Israel" and demanded the administration "immediately release all previously withheld and delayed weapons to Israel," pushing stand-alone Israel funding when a combined package stalled.',
-        source:{label:'mikejohnson.house.gov', url:'https://mikejohnson.house.gov'} },
+        text:'Says the United States "must show unwavering strength and support for Israel" and demanded the administration "immediately release all previously withheld and delayed weapons to Israel," pushing stand-alone Israel funding when a combined package stalled. On Hannity (Fox News), October 27, 2023, he said, “we\'re going to stand with Israel”',
+        source:{label:'mikejohnson.house.gov', url:'https://mikejohnson.house.gov'}, sources:[
+          { type:"interview (YouTube, Hannity (Fox News))", label:"YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 27:05)", date:"2023-10-27", link:"https://youtu.be/_4RC8tABeMo?t=1625", excerpt:"\"we're going to stand with Israel\"" },
+        ]},
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect Gun Rights", icon:"🔫", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
+        text:"Opposes new gun laws after mass shootings (“the problem is the human heart it's not guns”) and says “we have to protect the the right of the citizens to protect themselves and that's the second amendment.” On Hannity (Fox News), October 27, 2023, he said, “at the end of the day it's the problem is the human heart it's not guns it's not the weapons at the end of the day we have to protect the the right of the citizens to protect themselves and that's the second amendment and that's why our party SS so strongly for that”",
+        evidence:"Hannity (Fox News), October 27, 2023, at 0:46.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 0:46)",
+        source:{label:"YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 0:46)", url:"https://youtu.be/_4RC8tABeMo?t=46"},
+        sources:[
+          { type:"interview (YouTube, Hannity (Fox News))", label:"YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 0:46)", date:"2023-10-27", link:"https://youtu.be/_4RC8tABeMo?t=46", excerpt:"\"at the end of the day it's the problem is the human heart it's not guns it's not the weapons at the end of the day we have to protect the the right of the citizens to protect themselves and that's the second amendment and that's why our party SS so strongly for that\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Parental Rights in Schools", icon:"👪", pos:"support", issueKey:"edu_parental", issueStance:"support", claim:'campaign',
+        text:"Defends his Stop the Sexualization of Children Act: “moms and dads should be the ones responsible for talking about these sensitive issues with their children not the public school system.” On Hannity (Fox News), October 27, 2023, he said, “moms and dads should be the ones responsible for talking about these sensitive issues with their children not the public school system I mean I'll take that debate anywhere at Main Street in any Town Hall in any city in America I would love for them to challenge us on that cuz that's what the American people believe and that's what I believe”",
+        evidence:"Hannity (Fox News), October 27, 2023, at 15:40.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 15:40)",
+        source:{label:"YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 15:40)", url:"https://youtu.be/_4RC8tABeMo?t=940"},
+        sources:[
+          { type:"interview (YouTube, Hannity (Fox News))", label:"YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 15:40)", date:"2023-10-27", link:"https://youtu.be/_4RC8tABeMo?t=940", excerpt:"\"moms and dads should be the ones responsible for talking about these sensitive issues with their children not the public school system I mean I'll take that debate anywhere at Main Street in any Town Hall in any city in America I would love for them to challenge us on that cuz that's what the American people believe and that's what I believe\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Foreign Farmland Ownership", icon:"🌾", pos:"oppose", issueKey:"foreign_farmland_ownership", issueStance:"oppose", claim:'campaign',
+        text:"Warns China is “buying up Farmland” in the U.S., including ranch land and land near military installations, and says it must be addressed at federal, state and local levels. On Hannity (Fox News), October 27, 2023, he said, “they're buying our Farmland they're buying our Ranch Land and they're buying land near military installations”",
+        evidence:"Hannity (Fox News), October 27, 2023, at 28:02.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 28:02)",
+        source:{label:"YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 28:02)", url:"https://youtu.be/_4RC8tABeMo?t=1682"},
+        sources:[
+          { type:"interview (YouTube, Hannity (Fox News))", label:"YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 28:02)", date:"2023-10-27", link:"https://youtu.be/_4RC8tABeMo?t=1682", excerpt:"\"they're buying our Farmland they're buying our Ranch Land and they're buying land near military installations\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"mixed", issueKey:"ukraine_aid", issueStance:"mixed", claim:'campaign',
+        text:"Says “we're not going to abandon” Ukraine, but conditions further support on White House accountability for how the dollars are used and a stated endgame. On Hannity (Fox News), October 27, 2023, he said, “we're not going to abandon them but we have a responsibility a stewardship responsibility over the precious Treasure of the American people and we have to make sure that the White House is providing the people with some accountability for the dollars”",
+        evidence:"Hannity (Fox News), October 27, 2023, at 17:39.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 17:39)",
+        source:{label:"YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 17:39)", url:"https://youtu.be/_4RC8tABeMo?t=1059"},
+        sources:[
+          { type:"interview (YouTube, Hannity (Fox News))", label:"YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 17:39)", date:"2023-10-27", link:"https://youtu.be/_4RC8tABeMo?t=1059", excerpt:"\"we're not going to abandon them but we have a responsibility a stewardship responsibility over the precious Treasure of the American people and we have to make sure that the White House is providing the people with some accountability for the dollars\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"School Choice & Education Freedom", icon:"🎓", pos:"support", issueKey:"school_choice", issueStance:"support", claim:'campaign',
+        text:"Touts codifying “the first ever school choice bill on the federal level” as part of the Republican record. On KTAL News, September 23, 2026, he said, “We codified the first ever school choice bill on the federal level.”",
+        evidence:"KTAL News, September 23, 2026, at 6:54.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 6:54)",
+        source:{label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 6:54)", url:"https://youtu.be/lZUo5NmQReI?t=414"},
+        sources:[
+          { type:"interview (YouTube, KTAL News)", label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 6:54)", date:"2026-09-23", link:"https://youtu.be/lZUo5NmQReI?t=414", excerpt:"\"We codified the first ever school choice bill on the federal level.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Child Tax Credit", icon:"👶", pos:"support", issueKey:"child_tax_credit", issueStance:"support", claim:'campaign',
+        text:"Highlights that Republicans “doubled the child tax credit” as “real money for real people.” On KTAL News, September 23, 2026, he said, “we doubled the child tax credit.”",
+        evidence:"KTAL News, September 23, 2026, at 6:58.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 6:58)",
+        source:{label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 6:58)", url:"https://youtu.be/lZUo5NmQReI?t=418"},
+        sources:[
+          { type:"interview (YouTube, KTAL News)", label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 6:58)", date:"2026-09-23", link:"https://youtu.be/lZUo5NmQReI?t=418", excerpt:"\"we doubled the child tax credit.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"No Tax on Tips", icon:"💵", pos:"support", issueKey:"no_tax_on_tips", issueStance:"support", claim:'campaign',
+        text:"Credits the working families tax cut with “no tax on tips, no tax on overtime” and estimates over $10,000 more take-home pay for the average family.",
+        evidence:"KTBS 3 News, November 26, 2025, at 8:35.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 8:35)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 8:35)", url:"https://youtu.be/sjDvCuRscNg?t=515"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 8:35)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=515", excerpt:"\"no tax on tips, no tax on overtime.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Stop Fentanyl & Cartels", icon:"🚫", pos:"support", issueKey:"immig_fentanyl", issueStance:"support", claim:'campaign',
+        text:"Credits new border leadership with “getting on top of that fentanyl scourge” that was “flooding over the border through the cartels.” On KTAL News, September 23, 2026, he said, “getting on top of that fentanyl scourge, it was absolute disaster. I mean, hundreds of thousands of Americans losing their lives because one of the most dangerous substances on the planet was just flooding over the border through the cartels. You know, we've gotten on top of that. Those those deaths have come dramatically down.”",
+        evidence:"KTAL News, September 23, 2026, at 9:28.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 9:28)",
+        source:{label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 9:28)", url:"https://youtu.be/lZUo5NmQReI?t=568"},
+        sources:[
+          { type:"interview (YouTube, KTAL News)", label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 9:28)", date:"2026-09-23", link:"https://youtu.be/lZUo5NmQReI?t=568", excerpt:"\"getting on top of that fentanyl scourge, it was absolute disaster. I mean, hundreds of thousands of Americans losing their lives because one of the most dangerous substances on the planet was just flooding over the border through the cartels. You know, we've gotten on top of that. Those those deaths have come dramatically down.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Lower Prescription Drug Prices", icon:"💉", pos:"support", issueKey:"health_drug_prices", issueStance:"support", claim:'campaign',
+        text:"Calls for reforming “the PBM process because it's driven cost exponentially” as one of the ideas to lower health costs. On KTBS 3 News, November 26, 2025, he said, “We need to reform the PBM process because it's driven cost exponentially.”",
+        evidence:"KTBS 3 News, November 26, 2025, at 6:20.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 6:20)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 6:20)", url:"https://youtu.be/sjDvCuRscNg?t=380"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 6:20)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=380", excerpt:"\"We need to reform the PBM process because it's driven cost exponentially.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Data Centers, Power & Ratepayers", icon:"⚡", pos:"support", issueKey:"datacenter_power", issueStance:"support", claim:'campaign',
+        text:"Backs the Ratepayer Protection Act requiring a company building a data center to “completely cover the cost of the energy” it needs, and says data centers must be good community partners. On KTAL News, September 23, 2026, he said, “they have to completely cover the cost of the energy”",
+        evidence:"KTAL News, September 23, 2026, at 13:18.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 13:18)",
+        source:{label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 13:18)", url:"https://youtu.be/lZUo5NmQReI?t=798"},
+        sources:[
+          { type:"interview (YouTube, KTAL News)", label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 13:18)", date:"2026-09-23", link:"https://youtu.be/lZUo5NmQReI?t=798", excerpt:"\"they have to completely cover the cost of the energy\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Data Centers & AI Growth", icon:"🖥", pos:"support", issueKey:"datacenter_growth", issueStance:"support", claim:'campaign',
+        text:"Opposes a moratorium on AI infrastructure because “we'll just yield the race to China,” while favoring a balanced approach led mostly by state and local government. On KTAL News, September 23, 2026, he said, “we can't do a moratorum on AI infrastructure because we'll just yield the race to China and that that really is a national security threat for all of us.”",
+        evidence:"KTAL News, September 23, 2026, at 14:01.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 14:01)",
+        source:{label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 14:01)", url:"https://youtu.be/lZUo5NmQReI?t=841"},
+        sources:[
+          { type:"interview (YouTube, KTAL News)", label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 14:01)", date:"2026-09-23", link:"https://youtu.be/lZUo5NmQReI?t=841", excerpt:"\"we can't do a moratorum on AI infrastructure because we'll just yield the race to China and that that really is a national security threat for all of us.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Rebuild Roads & Bridges", icon:"🚧", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
+        text:"Welcomes the $25 million federal investment in Bossier Parish's East-West Corridor and says “The infrastructure has to keep up with the population growth.”",
+        evidence:"KTAL News, September 23, 2026, at 15:48.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 15:48)",
+        source:{label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 15:48)", url:"https://youtu.be/lZUo5NmQReI?t=948"},
+        sources:[
+          { type:"interview (YouTube, KTAL News)", label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 15:48)", date:"2026-09-23", link:"https://youtu.be/lZUo5NmQReI?t=948", excerpt:"\"The infrastructure has to keep up with the population growth.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Nuclear Weapons & Deterrence", icon:"☢️", pos:"support", issueKey:"nuclear_weapons", issueStance:"support", claim:'campaign',
+        text:"Says “nuclear modernization is a big big need for us” given global competition with China, Russia and North Korea, and points to nuclear deterrence funding in the NDAA. On KTAL News, September 23, 2026, he said, “nuclear modernization is a big big need for us again because we're in a global competition with you know China and Russia and North Korea and others. So we've got to stay on top of that.”",
+        evidence:"KTAL News, September 23, 2026, at 17:23.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 17:23)",
+        source:{label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 17:23)", url:"https://youtu.be/lZUo5NmQReI?t=1043"},
+        sources:[
+          { type:"interview (YouTube, KTAL News)", label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 17:23)", date:"2026-09-23", link:"https://youtu.be/lZUo5NmQReI?t=1043", excerpt:"\"nuclear modernization is a big big need for us again because we're in a global competition with you know China and Russia and North Korea and others. So we've got to stay on top of that.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Government Shutdowns", icon:"⏸", pos:"oppose", issueKey:"government_shutdowns", issueStance:"oppose", claim:'campaign',
+        text:"Calls the record shutdown “a real shame,” says Republicans operated in good faith to extend appropriations, and faults Democrats for using Americans “as leverage.” On KTBS 3 News, November 26, 2025, he said, “Longest shutdown in US history. It was a real shame.”",
+        evidence:"KTBS 3 News, November 26, 2025, at 0:11.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 0:11)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 0:11)", url:"https://youtu.be/sjDvCuRscNg?t=11"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 0:11)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=11", excerpt:"\"Longest shutdown in US history. It was a real shame.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"ACA Premium Tax Credits", icon:"🧾", pos:"oppose", issueKey:"aca_subsidies", issueStance:"oppose", claim:'campaign',
+        text:"Opposes Democrats' push to keep subsidizing Obamacare, saying the COVID-era subsidy could only be extended with “real reforms” and that “we've got to get to the root causes.” On KTBS 3 News, November 26, 2025, he said, “They want us to continue to subsidize it. meaning they want to take taxpayer dollars and throw it at a broken system over and over and over that does nothing to reduce costs. They just continue to rise. They're at this point they are subsidizing insurance companies directly and and we we can't be a part of that. If if the COVID era subsidy, which is an extension, it's an extra amount they put on top. If we were going to continue that, extend it in some way where there'd have to be real reforms.”",
+        evidence:"KTBS 3 News, November 26, 2025, at 4:26.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 4:26)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 4:26)", url:"https://youtu.be/sjDvCuRscNg?t=266"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 4:26)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=266", excerpt:"\"They want us to continue to subsidize it. meaning they want to take taxpayer dollars and throw it at a broken system over and over and over that does nothing to reduce costs. They just continue to rise. They're at this point they are subsidizing insurance companies directly and and we we can't be a part of that. If if the COVID era subsidy, which is an extension, it's an extra amount they put on top. If we were going to continue that, extend it in some way where there'd have to be real reforms.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Market-Based Healthcare", icon:"💊", pos:"support", issueKey:"healthcare_market", issueStance:"support", claim:'campaign',
+        text:"Says “we we all support HSA expansion” and backs Sen. Cassidy's health savings account proposal as one way to reduce costs.",
+        evidence:"KTBS 3 News, November 26, 2025, at 5:16.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 5:16)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 5:16)", url:"https://youtu.be/sjDvCuRscNg?t=316"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 5:16)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=316", excerpt:"\"we we all support HSA expansion.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect Medicaid", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
+        text:"Supports removing ineligible recipients from Medicaid, including “illegal aliens and young able-bodied men without dependence,” citing CBO savings of $185 billion and lower premiums. On KTBS 3 News, November 26, 2025, he said, “recipients off of, for example, the Medicaid roles. And that brought premiums down. That included illegal aliens and young able-bodied men”",
+        evidence:"KTBS 3 News, November 26, 2025, at 5:35.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 5:35)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 5:35)", url:"https://youtu.be/sjDvCuRscNg?t=335"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 5:35)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=335", excerpt:"\"recipients off of, for example, the Medicaid roles. And that brought premiums down. That included illegal aliens and young able-bodied men\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Lower Healthcare Costs", icon:"💵", pos:"support", issueKey:"healthcare_costs", issueStance:"support", claim:'campaign',
+        text:"Says “we know how to reduce cost” in healthcare and lists HSA expansion, PBM reform and the cost-sharing reduction program as fixes to root causes rather than subsidies. On KTBS 3 News, November 26, 2025, he said, “We've already demonstrated that we know how to reduce cost.”",
+        evidence:"KTBS 3 News, November 26, 2025, at 5:24.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 5:24)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 5:24)", url:"https://youtu.be/sjDvCuRscNg?t=324"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 5:24)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=324", excerpt:"\"We've already demonstrated that we know how to reduce cost.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Civics Education", icon:"🏛", pos:"support", issueKey:"civics_education", issueStance:"support", claim:'campaign',
+        text:"Warns “civics's education has has uh been reduced and and history for that matter” and says “we have to know our history or it will be repeated.” On KTBS 3 News, November 26, 2025, he said, “civics's education has has uh been reduced and and history for that matter. And we have to know our history or it will be repeated.”",
+        evidence:"KTBS 3 News, November 26, 2025, at 13:58.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 13:58)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 13:58)", url:"https://youtu.be/sjDvCuRscNg?t=838"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 13:58)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=838", excerpt:"\"civics's education has has uh been reduced and and history for that matter. And we have to know our history or it will be repeated.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Tackle the Cost of Living", icon:"🛒", pos:"support", issueKey:"cost_living", issueStance:"support", claim:'campaign',
+        text:"Says Republicans will be “working on the cost of living, the affordability agenda” through free-market, progrowth policies.",
+        evidence:"KTBS 3 News, November 26, 2025, at 14:44.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 14:44)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 14:44)", url:"https://youtu.be/sjDvCuRscNg?t=884"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 14:44)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=884", excerpt:"\"working on the cost of living, the affordability agenda.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Military Strikes on Cartels", icon:"🎯", pos:"support", issueKey:"cartel_strikes", issueStance:"support", claim:'campaign',
+        text:"Backs strikes on drug boats, saying taking out “a boat full of fentanyl or cocaine” saves American lives and sends cartels a message to stop. On KTBS 3 News, November 26, 2025, he said, “you save with fentanyl hundreds of thousands of American lives.”",
+        evidence:"KTBS 3 News, November 26, 2025, at 17:32.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 17:32)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 17:32)", url:"https://youtu.be/sjDvCuRscNg?t=1052"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 17:32)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=1052", excerpt:"\"you save with fentanyl hundreds of thousands of American lives.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Venezuela", icon:"🇻🇪", pos:"support", issueKey:"venezuela_policy", issueStance:"support", claim:'campaign',
+        text:"Supports the show of force off Venezuela and strikes meant to make “the cartels and the Venezuelans and anybody else” stop sending drugs, saying the intelligence behind them is “exquisite.” On KTBS 3 News, November 26, 2025, he said, “We want the cartels and the Venezuelans and anybody else, Colombians, to stop sending this stuff to poison our country.”",
+        evidence:"KTBS 3 News, November 26, 2025, at 17:46.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 17:46)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 17:46)", url:"https://youtu.be/sjDvCuRscNg?t=1066"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 17:46)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=1066", excerpt:"\"We want the cartels and the Venezuelans and anybody else, Colombians, to stop sending this stuff to poison our country.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Universal Broadband", icon:"📶", pos:"support", issueKey:"broadband", issueStance:"support", claim:'campaign',
+        text:"Says the reformed federal broadband program will bring high-speed internet to “at least 80% of Louisianans” and calls it “a big big deal.” On KTBS 3 News, November 26, 2025, he said, “at least 80% of Louisianans will have highspeed internet”",
+        evidence:"KTBS 3 News, November 26, 2025, at 21:47.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 21:47)",
+        source:{label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 21:47)", url:"https://youtu.be/sjDvCuRscNg?t=1307"},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 21:47)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=1307", excerpt:"\"at least 80% of Louisianans will have highspeed internet\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
+        text:"Says “We all want full disclosure, maximum disclosure” of the Epstein files, while insisting victims' identities be protected.",
+        evidence:"CBS News, July 24, 2025, at 0:22.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 0:22)",
+        source:{label:"YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 0:22)", url:"https://youtu.be/r_Hl_DxCUDo?t=22"},
+        sources:[
+          { type:"interview (YouTube, CBS News)", label:"YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 0:22)", date:"2025-07-24", link:"https://youtu.be/r_Hl_DxCUDo?t=22", excerpt:"\"We all want full disclosure, maximum disclosure.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Cryptocurrency Rules & Digital Dollar", icon:"🪙", pos:"support", issueKey:"crypto_cbdc", issueStance:"support", claim:'campaign',
+        text:"Calls the House stablecoin and market-structure bills “really really important” and says “there should not be a central bank digital currency” because government should not oversee everyone's personal banking.",
+        evidence:"CBS News, July 24, 2025, at 9:24.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 9:24)",
+        source:{label:"YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 9:24)", url:"https://youtu.be/r_Hl_DxCUDo?t=564"},
+        sources:[
+          { type:"interview (YouTube, CBS News)", label:"YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 9:24)", date:"2025-07-24", link:"https://youtu.be/r_Hl_DxCUDo?t=564", excerpt:"\"there should not be a central bank digital currency,\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Tariffs & American Industry", icon:"🏭", pos:"support", issueKey:"tariffs_growth", issueStance:"support", claim:'campaign',
+        text:"Defends the tariffs: they “brought in a lot of new revenue” that can help “get the country out of debt,” and fixed unfair trade practices. On CBS News, July 24, 2025, he said, “The tariff policies have actually brought in a lot of new revenue.”",
+        evidence:"CBS News, July 24, 2025, at 11:38.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 11:38)",
+        source:{label:"YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 11:38)", url:"https://youtu.be/r_Hl_DxCUDo?t=698"},
+        sources:[
+          { type:"interview (YouTube, CBS News)", label:"YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 11:38)", date:"2025-07-24", link:"https://youtu.be/r_Hl_DxCUDo?t=698", excerpt:"\"The tariff policies have actually brought in a lot of new revenue.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Mass Deportations & Border Security", icon:"🚨", pos:"support", issueKey:"deportations", issueStance:"support", claim:'campaign',
+        text:"Says deportation “focus has been on the dangerous illegal aliens” and that people who jumped the line ahead of lawful immigrants should not be rewarded. On CBS News, July 24, 2025, he said, “the focus has been on the dangerous illegal aliens.”",
+        evidence:"CBS News, July 24, 2025, at 16:33.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 16:33)",
+        source:{label:"YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 16:33)", url:"https://youtu.be/r_Hl_DxCUDo?t=993"},
+        sources:[
+          { type:"interview (YouTube, CBS News)", label:"YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 16:33)", date:"2025-07-24", link:"https://youtu.be/r_Hl_DxCUDo?t=993", excerpt:"\"the focus has been on the dangerous illegal aliens.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Department of Government Efficiency (DOGE)", icon:"🏛", pos:"support", issueKey:"doge", issueStance:"support", claim:'campaign',
+        text:"Says he is “a big fan of” codifying the DOGE savings, calling Elon's efforts “heroic and patriotic,” and lays out a qualify-quantify-codify process through rescissions. On Uncommon Knowledge (Hoover Institution), June 18, 2025, he said, “codify the Doge savings, which I am a big fan of, I mean I've I've, you know, celebrated Elon's efforts. It's heroic and patriotic.”",
+        evidence:"Uncommon Knowledge (Hoover Institution), June 18, 2025, at 23:19.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 23:19)",
+        source:{label:"YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 23:19)", url:"https://youtu.be/uFfy_2KTWMc?t=1399"},
+        sources:[
+          { type:"interview (YouTube, Uncommon Knowledge (Hoover Institution))", label:"YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 23:19)", date:"2025-06-18", link:"https://youtu.be/uFfy_2KTWMc?t=1399", excerpt:"\"codify the Doge savings, which I am a big fan of, I mean I've I've, you know, celebrated Elon's efforts. It's heroic and patriotic.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Audit Spending & the Fed", icon:"🧾", pos:"support", issueKey:"audit_spending", issueStance:"support", claim:'campaign',
+        text:"Says the DOGE effort creates a paradigm allowing “line by line auditing of the government” and real granular congressional oversight.",
+        evidence:"Uncommon Knowledge (Hoover Institution), June 18, 2025, at 28:06.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 28:06)",
+        source:{label:"YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 28:06)", url:"https://youtu.be/uFfy_2KTWMc?t=1686"},
+        sources:[
+          { type:"interview (YouTube, Uncommon Knowledge (Hoover Institution))", label:"YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 28:06)", date:"2025-06-18", link:"https://youtu.be/uFfy_2KTWMc?t=1686", excerpt:"\"line by line auditing of the government\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect Social Security & Medicare", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
+        text:"Warns Social Security, Medicare and Medicaid face insolvency within about eight years and says “Congress has an obligation to fix it” through bipartisan, minor modifications that don't leave anyone out.",
+        evidence:"Uncommon Knowledge (Hoover Institution), June 18, 2025, at 39:34.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 39:34)",
+        source:{label:"YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 39:34)", url:"https://youtu.be/uFfy_2KTWMc?t=2374"},
+        sources:[
+          { type:"interview (YouTube, Uncommon Knowledge (Hoover Institution))", label:"YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 39:34)", date:"2025-06-18", link:"https://youtu.be/uFfy_2KTWMc?t=2374", excerpt:"\"Congress has an obligation to fix it.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Voter ID & Election Integrity", icon:"🪪", pos:"support", issueKey:"voter_id", issueStance:"support", claim:'campaign',
+        text:"Says requiring voters to be citizens and “provide valid ID when you show up is like a 9010 public opinion polling issue” and backs the SAVE America Act in reconciliation.",
+        evidence:"POLITICO, August 6, 2026, at 28:39.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | POLITICO, Aug. 6, 2026 (at 28:39)",
+        source:{label:"YouTube — Mike Johnson | POLITICO, Aug. 6, 2026 (at 28:39)", url:"https://youtu.be/uSXBPxGiD3s?t=1719"},
+        sources:[
+          { type:"interview (YouTube, POLITICO)", label:"YouTube — Mike Johnson | POLITICO, Aug. 6, 2026 (at 28:39)", date:"2026-08-06", link:"https://youtu.be/uSXBPxGiD3s?t=1719", excerpt:"\"provide valid ID when you show up is like a 9010 public opinion polling issue.\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Iran", icon:"🇮🇷", pos:"support", issueKey:"iran_policy", issueStance:"support", claim:'campaign',
+        text:"Defends the Iran strikes, saying “we had to take the head off the snake” so the largest state sponsor of terrorism would not get a nuclear bomb, and that “the world is safer because of it.” On KTAL News, September 23, 2026, he said, “we had to take the head off the snake so to speak to make sure the largest state sponsor of terrorism does not have a nuclear bomb”",
+        evidence:"KTAL News, September 23, 2026, at 3:33.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 3:33)",
+        source:{label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 3:33)", url:"https://youtu.be/lZUo5NmQReI?t=213"},
+        sources:[
+          { type:"interview (YouTube, KTAL News)", label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 3:33)", date:"2026-09-23", link:"https://youtu.be/lZUo5NmQReI?t=213", excerpt:"\"we had to take the head off the snake so to speak to make sure the largest state sponsor of terrorism does not have a nuclear bomb\"" },
+        ] },
+      // ── Speaker Mike Johnson YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect American Jobs", icon:"🏭", pos:"support", issueKey:"econ_trade", issueStance:"support", claim:'campaign',
+        text:"A self-described Reagan free trader who accepts “free and fair trade,” saying the president “is a 100% correct” that postwar trade arrangements left huge tariff disparities. On Uncommon Knowledge (Hoover Institution), June 18, 2025, he said, “The president's a 100% correct on that.”",
+        evidence:"Uncommon Knowledge (Hoover Institution), June 18, 2025, at 21:17.",
+        detail:"Stated position, not a vote — YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 21:17)",
+        source:{label:"YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 21:17)", url:"https://youtu.be/uFfy_2KTWMc?t=1277"},
+        sources:[
+          { type:"interview (YouTube, Uncommon Knowledge (Hoover Institution))", label:"YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 21:17)", date:"2025-06-18", link:"https://youtu.be/uFfy_2KTWMc?t=1277", excerpt:"\"The president's a 100% correct on that.\"" },
+        ] },
     ],
     rubio: [ // Marco Rubio — 🇺🇸 U.S. Secretary of State (R-FL)
       { topic:'Confirmed 99–0', icon:'⚖️', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'The Senate confirmed him as Secretary of State by a 99–0 vote — the first member of the second-term Cabinet confirmed — after 14 years representing Florida in the Senate.', evidence:'Confirmed as Secretary of State, Senate Roll Call Vote 8, Jan. 20, 2025.', source:{label:'U.S. Senate', url:'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00008.htm'} },
