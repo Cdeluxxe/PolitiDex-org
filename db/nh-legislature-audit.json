@@ -1,0 +1,39 @@
+{
+  "state": "NH",
+  "stateName": "New Hampshire",
+  "legislature": "New Hampshire General Court (2025–2026 Regular Sessions)",
+  "source": "New Hampshire General Court official bill status & House/Senate floor roll-call records (gc.nh.gov)",
+  "seats": {
+    "total": 424,
+    "house": 400,
+    "senate": 24,
+    "onRosterHouse": 0,
+    "onRosterSenate": 3,
+    "unprofiledOfficialHouseVoters": 402,
+    "unprofiledOfficialSenateVoters": 21
+  },
+  "summary": {
+    "mappedBills": 45,
+    "totalRolls": 62,
+    "houseRolls": 43,
+    "senateRolls": 19,
+    "countingRolls": 62,
+    "lopsidedSkippedRolls": 0,
+    "totalMatchedVoteRows": 57,
+    "totalVerifiedChamberVoteRows": 17497,
+    "unrecognizedNames": 0,
+    "allTalliesVerified": true
+  },
+  "rosterMatch": {
+    "houseRosterSize": 0,
+    "houseMatchedProfiles": 0,
+    "houseMatchRatePct": 100,
+    "senateRosterSize": 3,
+    "senateMatchedProfiles": 3,
+    "senateMatchRatePct": 100,
+    "fullDatasetMatchRatePct": 100
+  },
+  "missingHouseRoster": [],
+  "missingSenateRoster": [],
+  "rosterCoverageNote": "All 3 active New Hampshire State Senators currently on PolitiDex's roster (sharon_carson, regina_birdsell, rebecca_perkins_kwoka) match 100% (19/19 Senate floor roll calls each). The remaining 21 sitting NH Senators and 402 official NH House voters are verified against gc.nh.gov roll-call tables and awaiting full NH state legislature roster import into cmp-data.js."
+}

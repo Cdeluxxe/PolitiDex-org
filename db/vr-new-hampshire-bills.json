@@ -1,0 +1,942 @@
+{
+  "_meta": {
+    "state": "NH",
+    "stateName": "New Hampshire",
+    "legislature": "New Hampshire General Court (2025–2026 Regular Sessions)",
+    "source": "New Hampshire General Court official bill status & House/Senate floor roll-call records (gc.nh.gov)",
+    "zeroBillWeights": true,
+    "note": "Hand-reviewed 2025–2026 enacted New Hampshire chaptered laws with verified official House & Senate floor roll-call votes. Zero bill weights."
+  },
+  "bills": [
+    {
+      "bill": "HB 10",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "42",
+      "chapter": "0074",
+      "title": "Parental Bill of Rights in Public Schools",
+      "officialTitle": "(New Title) establishing a parental bill of rights.",
+      "outcome": "Enacted (Chapter 0074, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=42&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a statutory parental bill of rights affirming parents' fundamental authority over their children's education, curriculum review, and school records."
+        }
+      ]
+    },
+    {
+      "bill": "HB 57",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "21",
+      "chapter": "0160",
+      "title": "Standards Applicable to Bail in Criminal Matters",
+      "officialTitle": "(New Title) relative to the standards applicable to bail in criminal matters.",
+      "outcome": "Enacted (Chapter 0160, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=21&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens pretrial bail and detention standards for defendants charged with serious or repeat offenses."
+        },
+        {
+          "issueKey": "bail_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts automatic pretrial release and expands judicial authority to impose preventive detention or cash bail."
+        }
+      ]
+    },
+    {
+      "bill": "HB 60",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "33",
+      "chapter": "0263",
+      "title": "Termination of Tenancy at Expiration of Lease Term",
+      "officialTitle": "relative to the termination of tenancy at the expiration of the tenancy or lease term.",
+      "outcome": "Enacted (Chapter 0263, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=33&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows residential landlords to terminate a tenancy upon the natural expiration of a fixed lease term without requiring separate statutory good cause."
+        }
+      ]
+    },
+    {
+      "bill": "HB 71",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "64",
+      "chapter": "0265",
+      "title": "Prohibiting School Facilities as Shelter for Undocumented Aliens",
+      "officialTitle": "(Third New Title) prohibiting school facilities from being used to provide shelter for aliens; relative to department of health and human services contracts; and requiring the use of public notices before reassessment of property values for tax purposes.",
+      "outcome": "Enacted (Chapter 0265, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=64&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "immigrant_benefits",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits public school facilities from being used to house or shelter undocumented immigrants at taxpayer expense."
+        },
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits local government and school district use of public facilities to accommodate undocumented migrants."
+        }
+      ]
+    },
+    {
+      "bill": "HB 123",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "100",
+      "chapter": "0164",
+      "title": "Moratorium on Forest Carbon Sequestration Contracts",
+      "officialTitle": "(Second New Title) defining pre-sequestration timber tax revenue, establishing a moratorium on carbon sequestration and establishing a commission to study the effects of carbon sequestration in New Hampshire forests upon state and local tax revenue, effective forest management, and the health of New Hampshire’s logging industry.",
+      "outcome": "Enacted (Chapter 0164, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=100&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes a moratorium on carbon sequestration agreements on state and municipal forest lands pending study of timber tax and logging impacts."
+        }
+      ]
+    },
+    {
+      "bill": "HB 189",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "184",
+      "chapter": "0169",
+      "title": "10-Year State Energy Strategy & Sustainable Energy Board Repeal",
+      "officialTitle": "(New Title) relative to the department of energy's 10-year state energy strategy and removing references to the energy efficiency and sustainable energy board.",
+      "outcome": "Enacted (Chapter 0169, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=184&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises the state 10-year energy strategy to broaden eligible energy sources including nuclear and natural gas."
+        },
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Removes statutory references to the Energy Efficiency and Sustainable Energy Board from New Hampshire's state energy strategy."
+        }
+      ]
+    },
+    {
+      "bill": "HB 231",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "283",
+      "chapter": "0022",
+      "title": "Parental Consent for School Transport to Medical Appointments",
+      "officialTitle": "(New Title) prohibiting school district personnel from transporting students to medical or mental health appointments, visits, or procedures without parental consent.",
+      "outcome": "Enacted (Chapter 0022, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=283&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits school district personnel from transporting minor students to medical or mental health appointments without prior parental consent."
+        }
+      ]
+    },
+    {
+      "bill": "HB 235",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "281",
+      "chapter": "0145",
+      "title": "Educator Code of Ethics Responsibility to Parents",
+      "officialTitle": "relative to amending the educator code of ethics and code of conduct to include responsibility to parents.",
+      "outcome": "Enacted (Chapter 0145, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=281&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Amends the New Hampshire educator code of ethics and conduct to explicitly include transparency and responsibility toward parents."
+        }
+      ]
+    },
+    {
+      "bill": "HB 273",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "549",
+      "chapter": "0273",
+      "title": "Parental Access to Minor Child's Library Records",
+      "officialTitle": "relative to a parent's access to their minor child's library records.",
+      "outcome": "Enacted (Chapter 0273, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=549&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Guarantees parents the right to inspect their minor child's public and school library borrowing records."
+        },
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases parental oversight of the library books and materials checked out by minor children."
+        }
+      ]
+    },
+    {
+      "bill": "HB 282",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "585",
+      "chapter": "0142",
+      "title": "Increased Benefits for Critically Injured First Responders",
+      "officialTitle": "(New Title) increasing the maximum benefits for first responders critically injured in the line of duty, relative to the determination of education adequacy grants and calculation of certain group II benefits within the retirement system.",
+      "outcome": "Enacted (Chapter 0142, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=585&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases maximum statutory disability and death benefits for law enforcement officers and first responders critically injured in the line of duty."
+        }
+      ]
+    },
+    {
+      "bill": "HB 361",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "399",
+      "chapter": "0180",
+      "title": "Prohibiting Mandatory Mask Policies in Schools",
+      "officialTitle": "prohibiting mandatory mask policies in schools.",
+      "outcome": "Enacted (Chapter 0180, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=399&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits public school districts from imposing mandatory face mask policies on students and staff."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Leaves student health and masking decisions with parents rather than school administrators."
+        }
+      ]
+    },
+    {
+      "bill": "HB 374",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "428",
+      "chapter": "0183",
+      "title": "Local Tax Cap and Municipal Budget Laws",
+      "officialTitle": "(New Title) relative to local tax cap and budget laws.",
+      "outcome": "Enacted (Chapter 0183, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=428&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens local municipal tax cap rules to restrain property tax growth."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens statutory limits on local government budget increases."
+        }
+      ]
+    },
+    {
+      "bill": "HB 377",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "436",
+      "chapter": "0275",
+      "title": "Restricting Hormone Treatments and Puberty Blockers for Minors",
+      "officialTitle": "(New Title) relative to health care professionals administering hormone treatments and puberty blockers and relative to recognizing the second Thursday in October as children's environmental health day.",
+      "outcome": "Enacted (Chapter 0275, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=436&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits health care professionals from prescribing cross-sex hormone treatments or puberty blockers for gender transition in minors."
+        }
+      ]
+    },
+    {
+      "bill": "HB 504",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "529",
+      "chapter": "0192",
+      "title": "State Energy Policy for Affordable, Reliable Energy",
+      "officialTitle": "relative to the state energy policy.",
+      "outcome": "Enacted (Chapter 0192, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=529&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises New Hampshire's statutory energy policy to prioritize affordable, reliable, and diverse domestic energy generation."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Elevates electric grid reliability and cost stability as core goals of state energy policy."
+        }
+      ]
+    },
+    {
+      "bill": "HB 511",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "594",
+      "chapter": "0039",
+      "title": "Local Cooperation with Federal Immigration Authorities",
+      "officialTitle": "relative to cooperation with federal immigration authorities.",
+      "outcome": "Enacted (Chapter 0039, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=594&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits New Hampshire municipalities and agencies from adopting sanctuary policies that restrict cooperation with federal immigration authorities."
+        },
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires state and local compliance with federal immigration detainers and enforcement inquiries."
+        }
+      ]
+    },
+    {
+      "bill": "HB 551",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "201",
+      "chapter": "0040",
+      "title": "Repealing Pistol Sales License & Limiting Firearm Liability",
+      "officialTitle": "(New Title) repealing the license to sell pistols and revolvers and limiting liability for certain design features of firearms.",
+      "outcome": "Enacted (Chapter 0040, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=201&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals the state license requirement to sell pistols and revolvers and limits civil liability for certain firearm design features."
+        }
+      ]
+    },
+    {
+      "bill": "HB 617",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "603",
+      "chapter": "0282",
+      "title": "Expanding Homestead Property Protection",
+      "officialTitle": "relative to the homestead right.",
+      "outcome": "Enacted (Chapter 0282, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=603&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens New Hampshire's statutory homestead exemption protecting homeowners' equity from creditor claims."
+        }
+      ]
+    },
+    {
+      "bill": "HB 672",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "365",
+      "chapter": "0285",
+      "title": "Allowing Off-Grid Electricity Providers",
+      "officialTitle": "to allow for off-grid electricity providers in New Hampshire.",
+      "outcome": "Enacted (Chapter 0285, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=365&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes independent off-grid electricity providers to generate and sell power outside traditional utility franchises."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands localized microgrid and off-grid power generation options to bolster resilience."
+        }
+      ]
+    },
+    {
+      "bill": "HB 682",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "469",
+      "chapter": "0286",
+      "title": "Abolishing Office of Offshore Wind Industry",
+      "officialTitle": "relative to the office of offshore wind industry, the offshore and port development commission, and the office of energy innovation.",
+      "outcome": "Enacted (Chapter 0286, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=469&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Eliminates the state Office of Offshore Wind Industry and related offshore wind development commissions."
+        }
+      ]
+    },
+    {
+      "bill": "SB 62",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "1016",
+      "chapter": "0038",
+      "title": "Law Enforcement Participation in Federal 287(g) Immigration Program",
+      "officialTitle": "(New Title) relative to law enforcement participation in a federal immigration program and relative to cooperation with federal immigration authorities.",
+      "outcome": "Enacted (Chapter 0038, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1016&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes state and local law enforcement agencies to enter federal 287(g) immigration enforcement agreements and bars local restrictions on cooperation."
+        },
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state and local law enforcement partnerships with ICE for immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "SB 97",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "989",
+      "chapter": "0293",
+      "title": "Intra-District Public School Transfers",
+      "officialTitle": "relative to intra-district public school transfers.",
+      "outcome": "Enacted (Chapter 0293, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=989&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands families' ability to transfer students between public schools within their district."
+        }
+      ]
+    },
+    {
+      "bill": "SB 105",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "1133",
+      "chapter": "0131",
+      "title": "Enabling Towns to Adopt Municipal Budget Caps",
+      "officialTitle": "enabling towns to adopt budget caps.",
+      "outcome": "Enacted (Chapter 0131, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1133&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes New Hampshire towns to adopt local budget caps to restrain municipal property tax increases."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Empowers local voters to impose binding caps on annual town spending."
+        }
+      ]
+    },
+    {
+      "bill": "SB 153",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "1051",
+      "chapter": "0154",
+      "title": "Expedited Driveway Permitting for 20+ Unit Residential Housing",
+      "officialTitle": "(Second New Title) relative to expedited driveway permitting of major entrances for residential use of 20 units or greater and the time frame for approval or denial of permit applications.",
+      "outcome": "Enacted (Chapter 0154, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1051&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Speeds up state driveway approvals for multifamily housing developments of 20 or more units to boost housing supply."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes expedited state permitting timelines for qualifying residential construction projects."
+        }
+      ]
+    },
+    {
+      "bill": "SB 218",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "930",
+      "chapter": "0298",
+      "title": "Absentee Ballot Citizenship, Domicile, and Identity Verification",
+      "officialTitle": "(New Title) relative to absentee ballots.",
+      "outcome": "Enacted (Chapter 0298, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=930&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "proof_of_citizenship",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires absentee ballot voters to submit documentation verifying U.S. citizenship, age, domicile, and identity."
+        },
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Adds stricter documentation requirements to qualify for and cast absentee mail ballots."
+        }
+      ]
+    },
+    {
+      "bill": "SB 221",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "369",
+      "chapter": "0299",
+      "title": "Annual Verification of Voter Registration Rolls",
+      "officialTitle": "(New Title) relative to the verification of voter rolls annually.",
+      "outcome": "Enacted (Chapter 0299, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=369&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires annual verification and maintenance of New Hampshire voter registration checklists."
+        }
+      ]
+    },
+    {
+      "bill": "SB 262",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "1138",
+      "chapter": "0124",
+      "title": "Enhanced Penalties for Trafficking Persons Under 18",
+      "officialTitle": "relative to the penalty for trafficking in persons under 18 years of age.",
+      "outcome": "Enacted (Chapter 0124, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1138&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases criminal penalties for human trafficking offenses involving minors under age 18."
+        }
+      ]
+    },
+    {
+      "bill": "SB 284",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "1094",
+      "chapter": "0258",
+      "title": "Limiting Municipal Mandatory On-Site Parking Requirements",
+      "officialTitle": "(New Title) relative to authority for municipalities to regulate mandatory on-site parking requirements.",
+      "outcome": "Enacted (Chapter 0258, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1094&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts municipalities from imposing excessive mandatory parking minimums on residential housing developments, lowering construction costs."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Preempts restrictive local zoning parking mandates that delay residential approvals."
+        }
+      ]
+    },
+    {
+      "bill": "SB 287",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "1097",
+      "chapter": "0302",
+      "title": "Photo Identification Required for Absentee Ballot Applications",
+      "officialTitle": "requiring applicants for absentee ballots to present a copy of their photo identification with their application.",
+      "outcome": "Enacted (Chapter 0302, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1097&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "voter_id",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires voters applying for an absentee ballot to include a copy of their photo identification."
+        },
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens eligibility and verification steps required to obtain an absentee mail ballot."
+        }
+      ]
+    },
+    {
+      "bill": "SB 295",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "lsr": "955",
+      "chapter": "0075",
+      "title": "Universal Expansion of Education Freedom Accounts",
+      "officialTitle": "(New Title) relative to education freedom accounts.",
+      "outcome": "Enacted (Chapter 0075, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=955&sy=2025&txtsessionyear=2025",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes income caps to expand New Hampshire's Education Freedom Account scholarship program universally to eligible families."
+        }
+      ]
+    },
+    {
+      "bill": "HB 59",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "26",
+      "chapter": "0079",
+      "title": "Enhanced Penalties for Assaulting First Responders and Police",
+      "officialTitle": "relative to the assault of a firefighter, emergency medical care provider, or law enforcement officer.",
+      "outcome": "Enacted (Chapter 0079, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=26&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens criminal penalties for assaulting law enforcement officers, firefighters, and emergency medical providers."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Imposes tougher felony sentencing standards for violent assaults on public safety personnel."
+        }
+      ]
+    },
+    {
+      "bill": "HB 323",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "406",
+      "chapter": "0020",
+      "title": "Requiring Government-Issued Photo ID to Vote",
+      "officialTitle": "requiring the presentation of a government-issued photographic means of identification in order to vote.",
+      "outcome": "Enacted (Chapter 0020, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=406&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "voter_id",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires voters to present a government-issued photographic identification at the polls in order to cast a ballot."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens in-person voter identity verification standards at polling places."
+        }
+      ]
+    },
+    {
+      "bill": "HB 365",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "409",
+      "chapter": "0068",
+      "title": "Proof of U.S. Citizenship for Indigent Voters",
+      "officialTitle": "relative to proof of United States citizenship for indigent voters.",
+      "outcome": "Enacted (Chapter 0068, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=409&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "proof_of_citizenship",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory procedures and funding to verify documentary proof of U.S. citizenship for indigent voters registering to vote."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1062",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "2283",
+      "chapter": "0289",
+      "title": "Random Audits of Registered Voter Citizenship Qualifications",
+      "officialTitle": "authorizing the secretary of state to conduct random audits of the citizenship qualification of registered voters.",
+      "outcome": "Enacted (Chapter 0289, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2283&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "proof_of_citizenship",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes the Secretary of State to conduct random audits verifying the U.S. citizenship qualification of registered voters."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands post-registration state audit authority over New Hampshire voter rolls."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1245",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "3151",
+      "chapter": "0220",
+      "title": "Voluntary Portable Benefits Plans for Independent Contractors",
+      "officialTitle": "relative to voluntary portable benefits plans for independent contractors.",
+      "outcome": "Enacted (Chapter 0220, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=3151&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "gig_worker_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes voluntary portable benefit accounts for independent contractors and gig workers without triggering employee reclassification."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1252",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "2768",
+      "chapter": "0221",
+      "title": "English-Only Commercial Driver's License Testing",
+      "officialTitle": "(New Title) requiring the department of safety to only administer tests for commercial driver's licenses in English and prohibiting the assistance of an interpreter during such tests.",
+      "outcome": "Enacted (Chapter 0221, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2768&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "english_official_language",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires the Department of Safety to administer commercial driver's license examinations exclusively in English."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1268",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "2511",
+      "chapter": "0297",
+      "title": "Home Education Program Administration and Flexibility",
+      "officialTitle": "(Second New Title) modifying the structure and administration of home education programs and relative to pharmacy benefits managers, managed care laws, notice of drug pricing options and pharmacy benefit manager business practices.",
+      "outcome": "Enacted (Chapter 0297, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2511&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Streamlines administration and reduces regulatory burdens on New Hampshire home education programs."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens parents' autonomy in directing their children's home education."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1300",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "2870",
+      "chapter": "0324",
+      "title": "School District Local Tax Cap Ballot Question",
+      "officialTitle": "(Third New Title) establishing a school district local tax cap question for the state general elections of 2026 and 2028 and related limitations on central office administrative expenses in school districts.",
+      "outcome": "Enacted (Chapter 0324, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2870&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Places a school district local tax cap question before voters to restrain local school property tax hikes."
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a voter-approved mechanism to cap annual school district budget growth."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1376",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "3035",
+      "chapter": "0326",
+      "title": "Prohibiting Gender-Affirming Breast Surgeries for Minors & Parental Rights",
+      "officialTitle": "(New Title) relative to a parent's ability to raise their child in a manner consistent with the child's biological sex and relative to breast surgeries for minors.",
+      "outcome": "Enacted (Chapter 0326, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=3035&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits gender-affirming breast surgeries for minors under age 18."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects a parent's statutory authority to raise their child consistent with biological sex."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1460",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "3231",
+      "chapter": "0168",
+      "title": "Prohibiting Sale of a Child's Personal Data",
+      "officialTitle": "(New Title) prohibiting the sale of a child's personal data.",
+      "outcome": "Enacted (Chapter 0168, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=3231&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits companies and data brokers from selling the personal data of minor children."
+        },
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens statutory consumer data privacy protections against commercial resale of minors' information."
+        }
+      ]
+    },
+    {
+      "bill": "SB 36",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "325",
+      "chapter": "0015",
+      "title": "Mandatory Collection and Reporting of Abortion Statistics",
+      "officialTitle": "relative to the collection and reporting of abortion statistics by health care providers and medical facilities.",
+      "outcome": "Enacted (Chapter 0015, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=325&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires health care providers and medical facilities to collect and report standardized abortion statistics to the state."
+        }
+      ]
+    },
+    {
+      "bill": "SB 134",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "1122",
+      "chapter": "0018",
+      "title": "Work Requirements Under the State Medicaid Program",
+      "officialTitle": "relative to work requirements under the state Medicaid program.",
+      "outcome": "Enacted (Chapter 0018, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1122&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes work and community engagement requirements for able-bodied adults receiving coverage under New Hampshire's Medicaid program."
+        },
+        {
+          "issueKey": "medicaid",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Conditions Medicaid eligibility for covered adults on meeting monthly work or activity requirements."
+        }
+      ]
+    },
+    {
+      "bill": "SB 223",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "584",
+      "chapter": "0243",
+      "title": "Valid Photo ID Requirements for Obtaining a Ballot",
+      "officialTitle": "(Second New Title) relative valid photo identification for purposes of obtaining a ballot and relative to the production of lists of certain schools of higher education.",
+      "outcome": "Enacted (Chapter 0243, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=584&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "voter_id",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens statutory definitions of valid photo identification required to obtain a ballot at New Hampshire polling places."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reinforces election-day identity verification rules across municipal polling places."
+        }
+      ]
+    },
+    {
+      "bill": "SB 430",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "2005",
+      "chapter": "0248",
+      "title": "Mandatory Disclosure by School Employees to Parents",
+      "officialTitle": "(New Title) relative to mandatory disclosure by school district employees to parents and legal guardians.",
+      "outcome": "Enacted (Chapter 0248, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2005&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires school district employees to disclose material information regarding a student's well-being and identity requests to parents and legal guardians."
+        }
+      ]
+    },
+    {
+      "bill": "SB 482",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "2043",
+      "chapter": "0187",
+      "title": "Consumer Protections for Digital Asset Transaction Kiosks",
+      "officialTitle": "establishing consumer protections for digital access transaction kiosks.",
+      "outcome": "Enacted (Chapter 0187, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2043&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "crypto_cbdc",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory licensing, disclosure, and anti-fraud consumer protections for cryptocurrency and digital asset transaction kiosks."
+        }
+      ]
+    },
+    {
+      "bill": "SB 620",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "lsr": "2179",
+      "chapter": "0026",
+      "title": "Aggravated DWI Penalties and Alcohol Test Refusal",
+      "officialTitle": "relative to refusal of consent to testing to determine alcohol concentration and penalties for aggravated driving while intoxicated.",
+      "outcome": "Enacted (Chapter 0026, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2179&sy=2026&txtsessionyear=2026",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens criminal penalties for aggravated driving while intoxicated and refusal of implied-consent alcohol concentration testing."
+        }
+      ]
+    }
+  ]
+}
