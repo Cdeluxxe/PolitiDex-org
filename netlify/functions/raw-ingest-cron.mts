@@ -354,7 +354,7 @@ import { gateForScoring, gateLine, MAX_SCORE_BODY_CHARS } from "../lib/raw-inges
 import { runHighProfile, HIGH_PROFILE_TIMEOUT_MS, HIGH_PROFILE_MIN_TIMEOUT_MS } from "../lib/raw-ingest-high-profile.mjs";
 import { selectCampaignPages, runCampaignPages, replayCampaignPages, campaignPagesReplayLine, readCampaignPagesLedger, saveCampaignPagesLedger, normaliseLedger, campaignPagesLine, useCampaignPagesDoc, DISCOVERY_RESULTS_STORE, CAMPAIGN_PAGES_PER_RUN } from "../lib/raw-ingest-campaign-pages.mjs";
 import { SCORED_TOPICS } from "../lib/stance-score-core.mjs";
-import { maybeWriteLockerItem, loadReviewFlags, lockerBaselineCounts, cachedBaselineCounts, bumpBaselineCounts, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
+import { maybeWriteLockerItem, loadReviewFlags, lockerBaselineCounts, readBaselineCountsForRun, requestBaselineRefresh, bumpBaselineCounts, BASELINE_CACHE_READ_TIMEOUT_MS, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import { appendRunSuggestions, SUGGESTIONS_STORE_NAME } from "../lib/raw-ingest-suggestions.mjs";
 import { writeRawIngestHeartbeat, heartbeatOutcome } from "../lib/raw-ingest-heartbeat.mjs";
 import { lockerEntriesFor, syncPolitician, promotableWrite, stancePromotionEnabled } from "../lib/stated-positions-core.mjs";
@@ -567,6 +567,7 @@ export async function run(deps: {
     if (n) log(`discovery: HARVEST ${src.politician_id} ${src.url} — ${n} new candidate page(s) for the frontier (${[...new Set(found.map((f: any) => f.source_type))].join(", ")})`);
   };
   const onBody = fo ? (p: any, res: any, body: string) => harvestFrom(p, body, res?.url) : null;
+  let baselineRefreshNeeded: string | null = null;
   if (deps.rotate && !deps.sources) {
     const ro = typeof deps.rotate === "object" ? deps.rotate : {};
     const fullRoster = ro.roster ?? ROSTER;
@@ -582,17 +583,17 @@ export async function run(deps: {
     if (!ro.counts) step(`reading baseline counts (${deps.baselineCache ? "cache" : "Locker"})`);
     if (ro.counts) { counts = ro.counts; videoItems = ro.videoItems || {}; }
     else if (deps.baselineCache) {
-      // Cached counts (see cachedBaselineCounts): the whole-Locker read runs at
-      // most every 30 minutes instead of every minute.
-      const b = await cachedBaselineCounts(deps.lockerStore, deps.rotationStore, { flags, pids, log, now: nowFn });
+      // Cache-only, bounded read (readBaselineCountsForRun): never the
+      // whole-Locker scan, never a write. A stale doc is used as is; a missing
+      // or slow cache degrades to empty counts and the run keeps planning.
+      const b: any = await readBaselineCountsForRun(deps.rotationStore, { pids, now: nowFn, timeoutMs: deps.baselineReadTimeoutMs ?? BASELINE_CACHE_READ_TIMEOUT_MS });
       counts = b.counts;
-      videoItems = (b as any).video || {};
-      log(`evidence-locker: baseline counts — ${b.source} (${Object.keys(counts).length} pair(s), ${b.ms}ms${b.age_ms != null ? `, ${Math.round(b.age_ms / 60_000)} min old` : ""})`);
-      // A run that just spent most of its time refreshing stops here, so it
-      // ends inside the function limit; the next run pulls with fresh counts.
-      if (b.source === "refreshed" && Date.now() - startedAt > RUN_BUDGET_MS / 2) {
-        log(`raw-ingest: baseline counts refreshed from the Locker in ${b.ms}ms — this run stops before pulling; the next run continues the rotation`);
-        return new Response(JSON.stringify({ ok: true, baseline_refreshed: true, results: [], duration_ms: Date.now() - startedAt, budget_ms: RUN_BUDGET_MS }), { status: 200, headers: { "content-type": "application/json" } });
+      videoItems = b.video || {};
+      const ageTxt = b.age_ms != null ? `, ${Math.round(b.age_ms / 60_000)} min old` : "";
+      log(`evidence-locker: baseline counts — ${b.source} (${Object.keys(counts).length} pair(s), ${b.ms}ms${ageTxt})`);
+      if (b.needs_refresh) {
+        baselineRefreshNeeded = b.source;
+        log(`raw-ingest: baseline counts ${b.source} — using ${b.source === "stale" ? "the stale cached counts" : "empty counts"} and continuing; the background refresher rescans the Locker out of band`);
       }
     } else counts = await lockerBaselineCounts(deps.lockerStore, { flags, pids, log, video: videoItems });
     knownUrls = new Set([...knownUrls, ...allRosterUrls(roster)]);
@@ -1168,6 +1169,7 @@ export async function run(deps: {
   const durationMs = Date.now() - startedAt;
   report.duration_ms = durationMs;
   report.budget_ms = RUN_BUDGET_MS;
+  if (baselineRefreshNeeded) report.baseline_refresh_needed = baselineRefreshNeeded;
   log(durationMs > RUN_BUDGET_MS
     ? `raw-ingest: SLOW RUN — ${durationMs}ms (budget ${RUN_BUDGET_MS}ms, ${report.results.length} source(s), planner: ${maxPoliticians} politician cap) · consider PDX_RAW_INGEST_MAX_POLITICIANS=8 (or 5–6)`
     : `raw-ingest: run duration — ${durationMs}ms (budget ${RUN_BUDGET_MS}ms, ${report.results.length} source(s), planner: ${maxPoliticians} politician cap)`);
@@ -1271,6 +1273,19 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
     duration_ms: finishedAt - jobStarted,
     outcome: heartbeatOutcome(finishReport, finishedAt - jobStarted),
   });
+  // Baseline counts cache stale / missing / slow: ask the background refresher
+  // (baseline-counts-refresh-background, 15-minute limit) to rescan the Locker.
+  // Production only, unless a test injects `triggerBaselineRefresh`. Bounded
+  // and best-effort: a failure here never changes this run's result.
+  try {
+    const report = await res.clone().json();
+    const trigger = rest.triggerBaselineRefresh ?? (!injected ? requestBaselineRefreshOutOfBand : null);
+    if (report?.baseline_refresh_needed && trigger) {
+      await withDeadline(Promise.resolve().then(() => trigger(report.baseline_refresh_needed, heartbeatStore)), 4_000);
+    }
+  } catch (e: any) {
+    log(`baseline-refresh: not requested — ${e?.message || e}`);
+  }
   // Videos queued this run: wake the background transcriber (video-transcribe.mts).
   // It answers 202 at once and holds a worker lock, so an extra wake is harmless.
   try {
@@ -1293,6 +1308,25 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
 function wordGapsPulled(wordGaps: Record<string, any>, sources: any[], planned: string[] = []): Record<string, any> {
   const ids = new Set<string>([...(planned || []), ...(sources || []).map((s: any) => s?.politician_id)].filter(Boolean).map(String));
   return Object.fromEntries(Object.entries(wordGaps || {}).filter(([pid]) => ids.has(pid)));
+}
+
+// Ask the out-of-band baseline refresher to run. Writes one small request doc
+// in the rotation store (the background function claims it), then POSTs the
+// background function, which answers 202 at once. Both steps are bounded by
+// the caller's deadline.
+export async function requestBaselineRefreshOutOfBand(reason: string, rotationStore?: any): Promise<void> {
+  try { if (rotationStore) await requestBaselineRefresh(rotationStore, { reason }); }
+  catch (e: any) { console.log(`baseline-refresh: request doc not written — ${e?.message || e}`); }
+  const origin = process.env.URL || process.env.DEPLOY_PRIME_URL || "https://politidex.fyi";
+  const r = await fetch(`${origin}/.netlify/functions/baseline-counts-refresh-background`, { method: "POST", signal: AbortSignal.timeout(3_000) });
+  console.log(`baseline-refresh: background refresher asked (HTTP ${r.status}, cache ${reason})`);
+}
+
+async function withDeadline<T>(p: Promise<T>, ms: number): Promise<T | undefined> {
+  let timer: any;
+  try {
+    return await Promise.race([p, new Promise<undefined>((resolve) => { timer = setTimeout(() => resolve(undefined), ms); })]);
+  } finally { clearTimeout(timer); }
 }
 
 export async function wakeTranscriber(): Promise<void> {
