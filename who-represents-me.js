@@ -408,7 +408,7 @@
                 ? 'We have the district lines for this seat &mdash; set your address in the district finder and it fills in. Nothing is guessed in the meantime.'
                 : 'We&rsquo;d rather leave this blank than guess at your seat.'));
       var cls = 'wrm-row wrm-row--unresolved' + (located ? ' wrm-row--nomember' : '');
-      return '<div class="' + cls + '" data-rk="' + esc(rkOf(lv)) + '" style="border-left-color:' + color + '66;">' +
+      return repCardOpen(color) + '<div class="' + cls + '" data-rk="' + esc(rkOf(lv)) + '" style="border-left-color:' + color + '66;">' +
         '<span class="wrm-avatar wrm-avatar--empty"' +
           (located ? ' style="border-color:' + color + '66;"' : '') +
           ' aria-hidden="true">' + (located ? '📍' : '🏛') + '</span>' +
@@ -417,7 +417,7 @@
           '<span class="wrm-rowname wrm-rowname--muted">' + headline + '</span>' +
           '<span class="wrm-rowsub">' + sub + '</span>' +
         '</span>' +
-      '</div>' + seatCompare(lv) + districtRoom(lv, reps);
+      '</div>' + seatCompare(lv) + '</div>' + districtRoom(lv, reps);
     }
 
     var tip = name ? 'See ' + esc(name) + '&rsquo;s full record' : 'See the full record';
@@ -456,7 +456,7 @@
           ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();' + go + '}"' +
           ' title="' + tip + '">';
 
-    return rowOpen +
+    return repCardOpen(color) + rowOpen +
       avatar +
       '<span class="wrm-rowtext">' +
         '<span class="wrm-rowlevel" style="color:' + color + ';">' + esc(lv.distLabel) + '</span>' +
@@ -465,7 +465,7 @@
       '</span>' +
       seatWva(pid) +
       '<span class="wrm-rowgo" style="color:' + color + ';">See their record ›</span>' +
-    (plAttrs ? '</a>' : '</div>') + seatStances(pid) + seatRecord(pid, lv) + seatActions(pid, name, seatContact(pid, name), seatCompare(lv)) + districtRoom(lv, reps);
+    (plAttrs ? '</a>' : '</div>') + seatStances(pid) + seatRecord(pid, lv) + seatActions(pid, name, seatContact(pid, name), seatCompare(lv)) + '</div>' + districtRoom(lv, reps);
   }
 
   // ── "District Voice" — the room for this district ──────────────────────────
@@ -687,6 +687,14 @@
     if (!pid || !window.CMP_DATA || !window.CMP_DATA[pid]) return '';
     return '<button type="button" class="wrm-contact" data-pdx-contact-rep="' + esc(pid) + '">' +
       '\u2709\ufe0f Contact ' + esc(name || 'this official') + '</button>';
+  }
+
+  // ── One self-contained card per rep ─────────────────────────────────────
+  // Wraps the seat header row plus its Known-for tags, record and seat actions
+  // (through "Work this seat") so the chamber accent bar and border outline the
+  // whole rep, not just the top header strip. District Voice stays outside.
+  function repCardOpen(color) {
+    return '<div class="wrm-repcard" style="--wrm-accent:' + esc(color || '#60a5fa') + ';">';
   }
 
   function districtRoom(lv, reps) {

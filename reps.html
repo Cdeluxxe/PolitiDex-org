@@ -314,6 +314,20 @@
       .wrm-spine{margin:-0.25rem 0 0.6rem;font-family:'Barlow Condensed',sans-serif;font-size:0.74rem;
         font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#7f93b4;}
       .wrm-rows{display:flex;flex-direction:column;gap:0.45rem;}
+      /* Each rep is one self-contained card: chamber accent + border wrap the
+         header, Known for, action pills and Work this seat together. */
+      .wrm-repcard{display:flex;flex-direction:column;gap:0.3rem;padding:0.3rem 0.55rem 0.6rem;
+        border-radius:0.85rem;background:linear-gradient(180deg,rgba(17,27,51,0.72),rgba(10,15,30,0.55));
+        border:1px solid rgba(255,255,255,0.09);border-left:3px solid var(--wrm-accent,#60a5fa);
+        box-shadow:0 6px 18px rgba(0,0,0,0.22);}
+      .wrm-rows:has(.wrm-repcard){gap:0.75rem;}
+      .wrm-repcard > .wrm-row,.wrm-repcard > a.wrm-row{border-color:transparent !important;border-left-color:transparent !important;
+        background:transparent;border-radius:0.55rem;padding:0.3rem 0.2rem 0.4rem;}
+      .wrm-repcard > .wrm-row:hover,.wrm-repcard > a.wrm-row:hover{background:rgba(255,255,255,0.035);transform:none;}
+      .wrm-repcard > .wrm-row--unresolved:hover{background:transparent;}
+      .wrm-repcard .wrm-stances{margin-left:0.2rem;padding-top:0.35rem;border-top:1px solid rgba(255,255,255,0.06);}
+      .wrm-repcard .wrm-seatacts{margin-left:0.2rem;margin-right:0.1rem;}
+      .wrm-rows > .wrm-repcard + *{margin-top:0;}
       .wrm-row{display:flex;align-items:center;gap:0.6rem;padding:0.5rem 0.55rem;border-radius:0.7rem;
         background:rgba(10,15,30,0.45);border:1px solid rgba(255,255,255,0.07);border-left:3px solid #60a5fa;
         cursor:pointer;min-height:56px;transition:background .15s ease,transform .15s ease;}
