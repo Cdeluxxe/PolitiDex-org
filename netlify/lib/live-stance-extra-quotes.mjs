@@ -134,6 +134,56 @@ export const LIVE_STANCE_EXTRA_QUOTES = {
       speaker: "Chuck Schumer", pronoun: "he",
     }],
   },
+  jeffries: {
+    stock_trading_ban: [{
+      direction: "support",
+      quote: "we should pass legislation to prohibit members of Congress from trading stock.",
+      video_id: "BG3XZuIjTpY", t: 1708, date: "2026-12-03",
+      show: "MS NOW Clock It", kind: "interview",
+      episode_title: "MS NOW Clock It: Hakeem Jeffries: 'Incremental Change Is Not Sufficient'",
+      speaker: "Hakeem Jeffries", pronoun: "he",
+    }],
+    campaign_finance: [{
+      direction: "support",
+      quote: "This is why I believe we need to move a constitutional amendment to end Citizens United.",
+      video_id: "BG3XZuIjTpY", t: 2346, date: "2026-12-03",
+      show: "MS NOW Clock It", kind: "interview",
+      episode_title: "MS NOW Clock It: Hakeem Jeffries: 'Incremental Change Is Not Sufficient'",
+      speaker: "Hakeem Jeffries", pronoun: "he",
+    }],
+    tariffs_prices: [{
+      direction: "support",
+      quote: "And we also need to reverse the Trump tariffs because those tariffs have increased costs on everyday Americans by thousands of dollars per year",
+      video_id: "BG3XZuIjTpY", t: 2257, date: "2026-12-03",
+      show: "MS NOW Clock It", kind: "interview",
+      episode_title: "MS NOW Clock It: Hakeem Jeffries: 'Incremental Change Is Not Sufficient'",
+      speaker: "Hakeem Jeffries", pronoun: "he",
+    }],
+    snap_benefits: [{
+      direction: "support",
+      quote: "We also need to restore the snap cuts",
+      video_id: "BG3XZuIjTpY", t: 2234, date: "2026-12-03",
+      show: "MS NOW Clock It", kind: "interview",
+      episode_title: "MS NOW Clock It: Hakeem Jeffries: 'Incremental Change Is Not Sufficient'",
+      speaker: "Hakeem Jeffries", pronoun: "he",
+    }],
+    aca_subsidies: [{
+      direction: "support",
+      quote: "We need to extend the Affordable Care Act tax credits",
+      video_id: "BG3XZuIjTpY", t: 2187, date: "2026-12-03",
+      show: "MS NOW Clock It", kind: "interview",
+      episode_title: "MS NOW Clock It: Hakeem Jeffries: 'Incremental Change Is Not Sufficient'",
+      speaker: "Hakeem Jeffries", pronoun: "he",
+    }],
+    medicare: [{
+      direction: "oppose",
+      quote: "talking about lowering the age of Medicare eligibility and expanding coverage to include vision, hearing, and dental",
+      video_id: "BG3XZuIjTpY", t: 2322, date: "2026-12-03",
+      show: "MS NOW Clock It", kind: "interview",
+      episode_title: "MS NOW Clock It: Hakeem Jeffries: 'Incremental Change Is Not Sufficient'",
+      speaker: "Hakeem Jeffries", pronoun: "he",
+    }],
+  },
 };
 
 export function timestampLink(q) {
