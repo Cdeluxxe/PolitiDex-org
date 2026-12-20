@@ -1801,3 +1801,13 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
 .pdx-co-tap-start { display: flex; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; min-height: 46px; margin: 0 0 0.65rem; padding: 0.55rem 0.8rem; cursor: pointer; border-radius: 0.8rem; border: 1px solid rgba(245, 197, 66, 0.85); background: linear-gradient(135deg, #fad96a, #e6b800); color: #0a0f1e; font: 700 0.9rem/1.2 "Barlow", system-ui, sans-serif; box-shadow: 0 6px 20px rgba(245, 197, 66, 0.25); }
 .pdx-co-tap-start[hidden] { display: none !important; }
 .pdx-co-tap-start--hero { width: auto; max-width: 100%; margin: 0.8rem auto 0; padding: 0.6rem 1rem; border-radius: 999px; position: relative; z-index: 2; }
+
+/* Mobile chat sheet: app.css gives every <section> 3.5rem top padding, which left a
+   blank band above the Compass header. Reset it so the header sits at the card padding. */
+#pdx-compass-overlay section.pdx-co-card.pdx-co-chat,
+#pdx-compass-overlay section.pdx-co-card.pdx-co-welcome { padding-top: 0.6rem !important; padding-bottom: 1rem !important; }
+/* First-visit hero tour on phones: drop the pointer's step label below the
+   "Tap to let Compass introduce PolitiDex" button so it never sits on the hero subtitle. */
+@media (max-width: 640px) {
+  .pdx-co-pointer[data-intro-tour="active"] .pdx-co-pointer-pill { top: 76px; left: 18px; }
+}

@@ -70,7 +70,10 @@ check("6: mobile chat sheet height auto, max 76dvh", /pdx-co-vv \.pdx-co-chat \{
 check("6: rep mini-cards rendered for rep references", js.includes("pdx-co-repcard") && css.includes(".pdx-co-repcard"));
 // 7
 check("7: find.html USE THESE DISTRICTS button wraps", /\.pdx-map-result-use\{[^}]*white-space:normal;line-height:1\.25;text-align:center;/.test(read("find.html")));
-check("7: reps Contact button is full width to match Compare", /\.wrm-contact \{[^}]*width: 100%;/.test(read("reps.html")));
+check("7: reps seat actions are compact pills, not full-width bars", /\.wrm-seatacts \{ display: flex;/.test(read("reps.html")) && !/width: 100%; box-sizing: border-box; min-height: 44px/.test(read("reps.html")));
+check("7: rep cards introduce the rep with Known-for stance tags + Record & stances pill", /function seatStances\(pid\)/.test(read("who-represents-me.js")) && read("who-represents-me.js").includes("seatStances(pid) +") && read("who-represents-me.js").includes('class="wrm-viewrec"'));
+check("3: Word vs. Action mini-block renders an explicit % sign", read("who-represents-me.js").includes('class="wrm-wva-pct">%</small>'));
+check("1: chat sheet resets the app.css section 3.5rem top padding", /section\.pdx-co-card\.pdx-co-chat[\s\S]{0,120}padding-top: 0\.6rem !important/.test(css));
 const wrm = read("who-represents-me.js");
 check("7: Word vs. Action mini-stats use cmp-data.js score/kept/broken", /function seatWva\(pid\)/.test(wrm) && wrm.includes("seatWva(pid) +") && /d\.score/.test(wrm) && /d\.kept/.test(wrm));
 
@@ -242,6 +245,8 @@ async function browserChecks() {
       await p.waitForTimeout(800);
       await p.evaluate(() => { const c = document.querySelector('.pdx-co-chat'); if (c && c.hidden) { const o = document.querySelector('#pdx-compass-overlay .pdx-co-orb'); if (o) o.click(); } });
       await p.waitForTimeout(600);
+      const headGap = await p.evaluate(() => { const c = document.querySelector(".pdx-co-chat"); const h = c.querySelector(".pdx-co-card-head"); return Math.round(h.getBoundingClientRect().top - c.getBoundingClientRect().top); });
+      check("1 mobile: no wasted blank band above the Compass chat header (gap <= 16px)", headGap <= 16, "gap=" + headGap);
       await p.screenshot({ path: "/tmp/compass-polish-chat-mobile.png" });
 
       // Start guided flow by clicking a /find link while in chat
@@ -288,7 +293,23 @@ async function browserChecks() {
         const wva = document.querySelectorAll(".wrm-wva").length;
         return { contact: c ? Math.round(c.getBoundingClientRect().width) : null, compare: cmp ? Math.round(cmp.getBoundingClientRect().width) : null, wva, rows: document.querySelectorAll(".wrm-row").length };
       });
-      check("7: Contact and Compare widths match (within 4px)", reps.contact != null && reps.compare != null && Math.abs(reps.contact - reps.compare) <= 4, JSON.stringify(reps));
+      const lay = await p.evaluate(() => {
+        const acts = document.querySelector(".wrm-seatacts");
+        const pills = acts ? [...acts.querySelectorAll(".wrm-viewrec, .rs-entry, .wrm-contact")] : [];
+        const tops = pills.map((b) => Math.round(b.getBoundingClientRect().top));
+        const wva = document.querySelector(".wrm-wva");
+        return {
+          pills: pills.map((b) => b.textContent.trim() + "@" + Math.round(b.getBoundingClientRect().width) + "x" + Math.round(b.getBoundingClientRect().height)),
+          sameRow: tops.length === 3 && Math.max(...tops) - Math.min(...tops) <= 2,
+          actsW: acts ? Math.round(acts.getBoundingClientRect().width) : null,
+          maxPillW: pills.length ? Math.max(...pills.map((b) => b.getBoundingClientRect().width)) : null,
+          tags: document.querySelectorAll(".wrm-stances .wrm-stance").length,
+          pct: wva ? wva.textContent : null
+        };
+      });
+      check("7: Record & stances, Compare field and Contact are compact pills on one row", lay.sameRow && lay.maxPillW < lay.actsW * 0.6, JSON.stringify(lay));
+      check("7: Known-for stance tags introduce the rep", lay.tags > 0, JSON.stringify(lay));
+      check("3: Word vs. Action mini-block shows the percentage", /\d+%/.test(lay.pct || ""), JSON.stringify(lay.pct));
       check("7: Word vs. Action mini-stats shown beside portraits", reps.wva > 0, JSON.stringify(reps));
       // Show the reps layout itself: sit Compass back, then frame the first seat rows.
       await p.evaluate(() => { const q = document.querySelector('.pdx-co-chat [data-co="quiet"]'); if (q) q.click(); });
