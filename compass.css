@@ -1,0 +1,386 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   PolitiDex — Compass (/compass.html) Stylesheet
+   Zero-barrier, high-contrast, welcoming design for everyday & older visitors.
+   ALL topic/branch colors come exclusively from window.PDXIssueColors via
+   [data-ic="on"] inline CSS vars (--pdx-ic, --pdx-ic-soft, --pdx-ic-wash, --pdx-ic-ink).
+   Never declare page-local topic hex colors here.
+   ════════════════════════════════════════════════════════════════════════════ */
+:root {
+  --pdx-chrome: 3.25rem;
+  --cp-bg: #070c18;
+  --cp-surface: #0e172c;
+  --cp-surface-2: #14203b;
+  --cp-border: rgba(255, 255, 255, 0.13);
+  --cp-text: #f1f6ff;
+  --cp-muted: #b9c9e6;
+  --cp-gold: #f5d77a;
+  --cp-gold-soft: rgba(245, 215, 122, 0.14);
+  --cp-danger: #f87171;
+  --cp-danger-bg: rgba(248, 113, 113, 0.16);
+  --cp-ok: #4ade80;
+  --cp-ok-bg: rgba(74, 222, 128, 0.14);
+  color-scheme: dark;
+}
+@supports (padding-top: env(safe-area-inset-top)) {
+  :root { --pdx-chrome: calc(3.25rem + env(safe-area-inset-top, 0px)); }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; font-size: 16px; }
+html, body { background: var(--cp-bg); color: var(--cp-text); margin: 0; }
+body {
+  font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  padding-top: calc(var(--pdx-chrome) + 0.5rem);
+  padding-bottom: 5rem;
+}
+
+.cp-wrap {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+}
+
+/* ── Hero / Welcome Header ──────────────────────────────────────────────── */
+.cp-hero {
+  background: linear-gradient(155deg, rgba(245, 215, 122, 0.13), rgba(14, 23, 44, 0.92) 55%);
+  border: 1.5px solid rgba(245, 215, 122, 0.35);
+  border-radius: 18px;
+  padding: 1.35rem 1.4rem;
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cp-hero-id { display: flex; align-items: center; gap: 1rem; min-width: 0; flex: 1 1 22rem; }
+.cp-emblem {
+  flex: none;
+  width: 3.6rem; height: 3.6rem;
+  border-radius: 999px;
+  background: rgba(245, 215, 122, 0.15);
+  border: 2px solid var(--cp-gold);
+  display: grid; place-items: center;
+  font-size: 1.9rem;
+}
+.cp-eyebrow {
+  margin: 0 0 0.25rem;
+  font: 700 0.82rem/1 'Barlow Condensed', system-ui, sans-serif;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--cp-gold);
+}
+.cp-title {
+  margin: 0 0 0.25rem;
+  font: 400 clamp(2rem, 4.5vw, 2.75rem)/1 'Bebas Neue', 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.03em; color: #fff8de;
+}
+.cp-subtitle { margin: 0; color: #d9e5fa; font-size: 1.05rem; }
+
+/* ── Top Controls & Safety Bar ──────────────────────────────────────────── */
+.cp-controls-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: 14px;
+  padding: 0.75rem 0.95rem;
+  margin-bottom: 1.15rem;
+}
+.cp-pill {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.4rem 0.78rem; border-radius: 999px;
+  font: 700 0.88rem/1.1 'Barlow Condensed', system-ui, sans-serif;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border: 1px solid var(--cp-border); background: var(--cp-surface-2); color: var(--cp-text);
+}
+.cp-pill[data-mode="frontier"] { border-color: rgba(74, 222, 128, 0.55); background: var(--cp-ok-bg); color: #dcfce7; }
+.cp-pill[data-mode="manual"] { border-color: rgba(245, 215, 122, 0.55); background: var(--cp-gold-soft); color: #fff8de; }
+.cp-pill[data-mode="paused"] { border-color: rgba(248, 113, 113, 0.55); background: var(--cp-danger-bg); color: #fee2e2; }
+
+.cp-budget-box {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.9rem; color: var(--cp-muted);
+  margin-right: auto;
+}
+.cp-budget-track {
+  width: 6.5rem; height: 0.5rem; border-radius: 999px;
+  background: rgba(255,255,255,0.12); overflow: hidden;
+}
+.cp-budget-fill {
+  height: 100%; width: 0%;
+  background: var(--cp-gold); border-radius: 999px;
+  transition: width 220ms ease;
+}
+
+.cp-btn {
+  appearance: none;
+  border-radius: 11px;
+  padding: 0.65rem 1.05rem;
+  min-height: 3rem;
+  font: 700 0.98rem/1.15 'Barlow', system-ui, sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--cp-border);
+  background: var(--cp-surface-2);
+  color: var(--cp-text);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  transition: background 140ms ease, transform 100ms ease, border-color 140ms ease;
+}
+.cp-btn:hover, .cp-btn:focus-visible { background: #1c2c50; outline: 2px solid var(--cp-gold); outline-offset: 2px; }
+.cp-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.cp-btn-gold { background: var(--cp-gold); color: #0a1020; border-color: var(--cp-gold); }
+.cp-btn-gold:hover, .cp-btn-gold:focus-visible { background: #ffe496; color: #0a1020; }
+.cp-btn-danger {
+  background: var(--cp-danger-bg); color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.65);
+}
+.cp-btn-danger:hover, .cp-btn-danger:focus-visible { background: rgba(248, 113, 113, 0.28); color: #fff; }
+.cp-btn-mic[data-recording="1"] {
+  background: rgba(248, 113, 113, 0.26);
+  border-color: #f87171;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.22);
+}
+
+/* ── Main Two-Column Grid ───────────────────────────────────────────────── */
+.cp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+@media (max-width: 58rem) {
+  .cp-grid { grid-template-columns: 1fr; }
+}
+
+.cp-panel {
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: 16px;
+  padding: 1.15rem 1.2rem;
+  margin-bottom: 1.15rem;
+}
+.cp-panel h2 {
+  margin: 0 0 0.75rem;
+  font: 700 1.05rem/1.2 'Barlow Condensed', system-ui, sans-serif;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--cp-gold);
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+}
+
+/* ── Conversation Area ──────────────────────────────────────────────────── */
+.cp-starters {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem;
+}
+.cp-starter-btn {
+  appearance: none;
+  background: rgba(245, 215, 122, 0.09);
+  border: 1px solid rgba(245, 215, 122, 0.38);
+  color: #fff7d6;
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  min-height: 2.75rem;
+  font: 600 0.95rem/1.2 'Barlow', system-ui, sans-serif;
+  cursor: pointer;
+}
+.cp-starter-btn:hover, .cp-starter-btn:focus-visible { background: rgba(245, 215, 122, 0.2); outline: 2px solid var(--cp-gold); outline-offset: 2px; }
+
+.cp-chat-log {
+  display: flex; flex-direction: column; gap: 0.75rem;
+  min-height: 15rem; max-height: 26rem;
+  overflow-y: auto;
+  padding: 0.85rem;
+  background: rgba(7, 12, 24, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  margin-bottom: 0.85rem;
+}
+.cp-msg {
+  max-width: 90%;
+  padding: 0.78rem 1rem;
+  border-radius: 14px;
+  font-size: 1.04rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.cp-msg-compass {
+  align-self: flex-start;
+  background: #14213e;
+  border: 1px solid rgba(245, 215, 122, 0.32);
+  border-bottom-left-radius: 4px;
+  color: #f3f7ff;
+}
+.cp-msg-user {
+  align-self: flex-end;
+  background: rgba(245, 215, 122, 0.16);
+  border: 1px solid rgba(245, 215, 122, 0.5);
+  border-bottom-right-radius: 4px;
+  color: #fff8de;
+}
+.cp-msg-system {
+  align-self: center;
+  max-width: 100%;
+  font-size: 0.92rem;
+  color: var(--cp-muted);
+  background: rgba(255,255,255,0.05);
+  border: 1px dashed rgba(255,255,255,0.2);
+}
+.cp-msg-label {
+  display: block;
+  font: 700 0.74rem/1 'Barlow Condensed', system-ui, sans-serif;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--cp-gold); margin-bottom: 0.28rem;
+}
+
+.cp-composer { display: flex; flex-direction: column; gap: 0.65rem; }
+.cp-input {
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  background: #0a1224;
+  color: #fff;
+  font: 500 1.06rem/1.45 'Barlow', system-ui, sans-serif;
+  resize: vertical;
+}
+.cp-input:focus { outline: 2px solid var(--cp-gold); border-color: var(--cp-gold); }
+.cp-composer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+
+.cp-wave {
+  display: inline-flex; align-items: center; gap: 3px; height: 1.1rem;
+}
+.cp-wave i {
+  display: block; width: 3px; height: 0.45rem; border-radius: 3px;
+  background: #f87171; animation: pdxWave 700ms ease-in-out infinite alternate;
+}
+.cp-wave i:nth-child(2) { animation-delay: 140ms; height: 0.95rem; }
+.cp-wave i:nth-child(3) { animation-delay: 280ms; height: 0.65rem; }
+.cp-wave i:nth-child(4) { animation-delay: 420ms; height: 1rem; }
+@keyframes pdxWave { from { transform: scaleY(0.4); } to { transform: scaleY(1.25); } }
+
+/* ── Canonical Branch Color Hooks (PDXIssueColors) ──────────────────────── */
+[data-ic="on"] {
+  border-color: var(--pdx-ic) !important;
+  background: var(--pdx-ic-wash) !important;
+  color: var(--pdx-ic-ink, #f1f6ff) !important;
+}
+.cp-ic-badge[data-ic="on"] {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.28rem 0.7rem; border-radius: 999px;
+  font: 700 0.85rem/1.2 'Barlow Condensed', system-ui, sans-serif;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border: 1.5px solid var(--pdx-ic);
+  background: var(--pdx-ic-soft);
+  color: var(--pdx-ic-ink, #fff);
+}
+
+/* ── Parked Topics ("Topics You Mentioned") ─────────────────────────────── */
+.cp-parked-list { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.cp-parked-item {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  border-radius: 12px; padding: 0.45rem 0.65rem;
+  border: 1.5px solid var(--cp-border); background: var(--cp-surface-2);
+}
+.cp-parked-go {
+  appearance: none; background: transparent; border: 0; color: inherit;
+  font: 700 0.94rem/1.25 'Barlow', system-ui, sans-serif;
+  text-align: left; cursor: pointer; padding: 0.15rem 0.2rem;
+}
+.cp-parked-go small { display: block; font-weight: 500; opacity: 0.85; font-size: 0.84rem; }
+.cp-parked-x {
+  appearance: none; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.2);
+  color: inherit; border-radius: 7px; width: 1.75rem; height: 1.75rem; cursor: pointer;
+}
+
+/* ── Screen-Control Stage & Active Topic Card ───────────────────────────── */
+.cp-topic-card {
+  border-radius: 14px;
+  padding: 1.05rem 1.15rem;
+  border: 1.5px solid var(--cp-border);
+  background: var(--cp-surface-2);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+.cp-topic-card.is-highlighted {
+  box-shadow: 0 0 0 4px var(--pdx-ic-soft, rgba(245, 215, 122, 0.35)), 0 12px 28px rgba(0,0,0,0.45);
+  transform: translateY(-2px);
+}
+.cp-topic-title { margin: 0.45rem 0 0.35rem; font-size: 1.32rem; font-weight: 700; color: #fff; }
+.cp-topic-scope {
+  margin: 0.65rem 0 0;
+  padding: 0.75rem 0.85rem;
+  border-left: 3px solid var(--pdx-ic, var(--cp-gold));
+  background: rgba(7, 12, 24, 0.55);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.96rem;
+  color: #dce7fa;
+}
+
+/* ── Hard Sunlight Confirmation Gate ────────────────────────────────────── */
+.cp-confirm-card {
+  border: 2px solid var(--cp-gold);
+  background: linear-gradient(160deg, rgba(245, 215, 122, 0.14), rgba(14, 23, 44, 0.96));
+  border-radius: 16px;
+  padding: 1.15rem 1.2rem;
+  margin-bottom: 1.15rem;
+  box-shadow: 0 0 0 5px rgba(245, 215, 122, 0.08);
+}
+.cp-confirm-banner {
+  font: 700 0.85rem/1.2 'Barlow Condensed', system-ui, sans-serif;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--cp-gold); margin: 0 0 0.5rem;
+}
+.cp-dir-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0.75rem 0; }
+@media (max-width: 34rem) { .cp-dir-row { grid-template-columns: repeat(2, 1fr); } }
+.cp-dir-btn {
+  appearance: none; border-radius: 10px; min-height: 2.9rem; padding: 0.5rem;
+  font: 700 0.96rem/1.1 'Barlow', system-ui, sans-serif; cursor: pointer;
+  border: 1.5px solid rgba(255,255,255,0.22); background: rgba(7,12,24,0.65); color: #e7eefb;
+}
+.cp-dir-btn[aria-pressed="true"] {
+  background: var(--cp-gold); color: #0a1020; border-color: var(--cp-gold);
+}
+
+/* ── Manual Topic Browser (Canonical Branch Order) ──────────────────────── */
+.cp-search {
+  width: 100%; min-height: 2.95rem; padding: 0.6rem 0.9rem;
+  border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.18);
+  background: #0a1224; color: #fff; font: 500 1rem/1.2 'Barlow', system-ui, sans-serif;
+  margin-bottom: 0.85rem;
+}
+.cp-branches { display: flex; flex-direction: column; gap: 0.55rem; max-height: 26rem; overflow-y: auto; padding-right: 0.25rem; }
+.cp-branch {
+  border: 1.5px solid var(--cp-border);
+  border-radius: 12px;
+  padding: 0.55rem 0.8rem;
+  background: rgba(10, 17, 34, 0.7);
+}
+.cp-branch summary {
+  cursor: pointer; font-weight: 700; font-size: 1.02rem; padding: 0.2rem 0;
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+}
+.cp-branch summary::-webkit-details-marker { display: none; }
+.cp-branch-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
+.cp-topic-chip {
+  appearance: none;
+  border-radius: 999px;
+  padding: 0.42rem 0.8rem;
+  min-height: 2.45rem;
+  font: 600 0.9rem/1.2 'Barlow', system-ui, sans-serif;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(7,12,24,0.65);
+  color: #f1f6ff;
+}
+.cp-topic-chip:hover, .cp-topic-chip:focus-visible { outline: 2px solid var(--cp-gold); outline-offset: 2px; }
+
+/* ── Transparency Ledger ────────────────────────────────────────────────── */
+.cp-ledger-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+.cp-ledger-item {
+  border: 1.5px solid var(--cp-border);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  background: rgba(7, 12, 24, 0.6);
+}
+.cp-ledger-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem; }
+.cp-ledger-quote { margin: 0.35rem 0 0; font-size: 0.96rem; color: #e2ecff; font-style: italic; }
+.cp-ledger-meta { margin: 0.35rem 0 0; font-size: 0.82rem; color: var(--cp-muted); }
+.cp-empty { color: var(--cp-muted); margin: 0; font-size: 0.96rem; }

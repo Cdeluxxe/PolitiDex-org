@@ -1,0 +1,183 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Compass — Funded-Scale Conversational Stance Guide (/api/stance-guide-agent)
+// ─────────────────────────────────────────────────────────────────────────────
+// Frontier thinking model (@anthropic-ai/sdk) + frontier voice-listening model
+// (@google/genai) routed through Netlify AI Gateway injected credentials.
+//
+// HARD SUNLIGHT RULE: this endpoint NEVER writes user stances to any database.
+// Every response returns validated screen-control actions, parked adjacent
+// topics, and a draft stance proposal that requires an explicit client-side
+// "Confirm & Save" click. Enforces Colt's locked 25% monthly AI budget
+// baseline ($5/yr = ~$0.42/mo) with graceful downgrade to manual mode.
+
+import type { Config } from "@netlify/functions";
+import Anthropic from "@anthropic-ai/sdk";
+import { GoogleGenAI } from "@google/genai";
+import issueKeysData from "../../db/issue-keys.json" with { type: "json" };
+import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
+import {
+  DEFAULT_THINK_MODEL,
+  DEFAULT_VOICE_MODEL,
+  buildManualFallback,
+  currentMonthKey,
+  handleAgentRequest,
+} from "../lib/stance-guide-agent-core.mjs";
+
+const ISSUE_KEYS: string[] = Array.isArray((issueKeysData as any)?.keys)
+  ? (issueKeysData as any).keys.filter((k: any) => typeof k === "string")
+  : Array.isArray(issueKeysData)
+    ? issueKeysData.map((item: any) => (typeof item === "string" ? item : item?.key)).filter(Boolean)
+    : [];
+
+// Soft per-IP monthly usage accumulator (in-memory per warm lambda instance;
+// paired with client session budget state so zero SQL migrations are needed).
+const ipMonthlyUsage = new Map<string, { monthKey: string; spentUsd: number; turnsUsed: number }>();
+
+function mergeIpBudget(ip: string, clientBudget: any) {
+  const monthKey = currentMonthKey();
+  const key = `${ip}:${monthKey}`;
+  const rec = ipMonthlyUsage.get(key) || { monthKey, spentUsd: 0, turnsUsed: 0 };
+  const clientSameMonth = clientBudget?.monthKey === monthKey;
+  const clientSpent = clientSameMonth && Number.isFinite(Number(clientBudget?.spentUsd))
+    ? Math.max(0, Number(clientBudget.spentUsd))
+    : 0;
+  const clientTurns = clientSameMonth && Number.isFinite(Number(clientBudget?.turnsUsed))
+    ? Math.max(0, Math.floor(Number(clientBudget.turnsUsed)))
+    : 0;
+
+  return {
+    monthKey,
+    tier: clientBudget?.tier || "premium",
+    spentUsd: Math.max(rec.spentUsd, clientSpent),
+    turnsUsed: Math.max(rec.turnsUsed, clientTurns),
+  };
+}
+
+function recordIpBudget(ip: string, updatedBudget: any) {
+  if (!updatedBudget || !updatedBudget.monthKey) return;
+  const key = `${ip}:${updatedBudget.monthKey}`;
+  ipMonthlyUsage.set(key, {
+    monthKey: updatedBudget.monthKey,
+    spentUsd: Number(updatedBudget.spentUsd || 0),
+    turnsUsed: Number(updatedBudget.turnsUsed || 0),
+  });
+  // Bound memory if lambda stays warm across many visitors
+  if (ipMonthlyUsage.size > 4000) {
+    const firstKey = ipMonthlyUsage.keys().next().value;
+    if (firstKey) ipMonthlyUsage.delete(firstKey);
+  }
+}
+
+async function callThinkingModel(opts: {
+  model: string;
+  systemPrompt: string;
+  history: Array<{ role: "user" | "assistant"; content: string }>;
+  userText: string;
+  activeTopicKey?: string | null;
+}) {
+  if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_BASE_URL) {
+    throw new Error("anthropic_gateway_not_configured");
+  }
+  const anthropic = new Anthropic(); // Netlify AI Gateway injects ANTHROPIC_API_KEY & ANTHROPIC_BASE_URL
+  const userMessage = opts.activeTopicKey
+    ? `[Current screen topic: ${opts.activeTopicKey}]\n${opts.userText}`
+    : opts.userText;
+
+  const res = await anthropic.messages.create({
+    model: opts.model || DEFAULT_THINK_MODEL,
+    max_tokens: 1000,
+    system: [
+      {
+        type: "text",
+        text: opts.systemPrompt,
+        cache_control: { type: "ephemeral" },
+      },
+    ],
+    messages: [
+      ...opts.history.map((m) => ({ role: m.role, content: m.content })),
+      { role: "user", content: userMessage },
+    ],
+  });
+
+  const textBlock = res.content.find((b: any) => b.type === "text") as { type: "text"; text: string } | undefined;
+  return textBlock?.text || "";
+}
+
+async function callVoiceModel(opts: { audioBase64: string; mimeType: string; model: string }) {
+  if (!process.env.GEMINI_API_KEY && !process.env.GOOGLE_GEMINI_BASE_URL) {
+    throw new Error("gemini_gateway_not_configured");
+  }
+  const genAI = new GoogleGenAI({}); // Netlify AI Gateway injects GEMINI_API_KEY & GOOGLE_GEMINI_BASE_URL
+  const res = await genAI.models.generateContent({
+    model: opts.model || DEFAULT_VOICE_MODEL,
+    contents: [
+      {
+        role: "user",
+        parts: [
+          {
+            text: "Transcribe the user's spoken words verbatim. Do not paraphrase, summarize, or add punctuation that changes meaning. Return only the exact transcript text.",
+          },
+          {
+            inlineData: {
+              mimeType: opts.mimeType || "audio/webm",
+              data: opts.audioBase64,
+            },
+          },
+        ],
+      },
+    ],
+  });
+
+  return { transcript: (res.text || "").trim() };
+}
+
+export default async (req: Request) => {
+  if (req.method !== "POST") {
+    return Response.json({ error: "Method not allowed" }, { status: 405 });
+  }
+
+  const ip = clientIp(req);
+  const limit = checkLimits([
+    { key: `sg-agent-min:${ip}`, max: 20, windowMs: 60_000 },
+    { key: `sg-agent-hr:${ip}`, max: 180, windowMs: 3_600_000 },
+  ]);
+  if (!limit.ok) {
+    return tooManyRequests(limit.retryAfterSec);
+  }
+
+  let body: any;
+  try {
+    body = await req.json();
+  } catch {
+    return Response.json(buildManualFallback("invalid_request_json"), { status: 400 });
+  }
+
+  const mergedBudget = mergeIpBudget(ip, body?.budget);
+
+  const result = await handleAgentRequest(
+    { ...body, budget: mergedBudget },
+    {
+      issueKeys: ISSUE_KEYS,
+      callThinkingModel,
+      callVoiceModel,
+      env: {
+        STANCE_GUIDE_THINK_MODEL: process.env.STANCE_GUIDE_THINK_MODEL || DEFAULT_THINK_MODEL,
+        STANCE_GUIDE_VOICE_MODEL: process.env.STANCE_GUIDE_VOICE_MODEL || DEFAULT_VOICE_MODEL,
+      },
+    }
+  );
+
+  if (result?.mode === "frontier" && result?.budget) {
+    recordIpBudget(ip, result.budget);
+  }
+
+  return Response.json(result, {
+    status: 200,
+    headers: { "Cache-Control": "no-store" },
+  });
+};
+
+export const config: Config = {
+  path: "/api/stance-guide-agent",
+  method: "POST",
+};
