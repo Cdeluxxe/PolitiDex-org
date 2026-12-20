@@ -40,8 +40,8 @@
 - **Graceful downgrade:** Hitting a monthly Compass cap never traps a user—Compass hands off smoothly into manual mode with all confirmed stances and Transparency Ledger entries intact.
 - **Hard Sunlight Rule across all tiers:** Free, Basic, and Premium all share the exact same explicit-confirmation gate; no tier ever auto-saves a stance without the user's click.
 
-### Pricing-Math Example ($20/yr Membership @ 40% AI Budget)
-- **Annual AI budget per member:** `40% × $20/yr = $8.00/yr` (keeping `$12.00/yr` / 60% for platform ops and subsidizing Free tier access).
-- **Monthly AI budget per member:** `$8.00 ÷ 12 = ~$0.67/month` (`$0.6667`).
-- **Funded-tier frontier chat (`$0.02–$0.05` per 10-turn conversation, text-only):** **~13 to 33 full conversations/month** (~130–330 frontier stance turns/month; voice audio adds its own per-minute cost).
-- **Hybrid-tier stances (`0.005¢–0.02¢` = `$0.00005–$0.0002` per stance):** **~3,330 to 13,330 stances/month** (more than 13× the entire 252-topic PolitiDex catalog every month).
+### Pricing-Math Example ($20/yr Membership @ 25% AI Budget)
+- **Annual AI budget per member:** `25% × $20/yr = $5.00/yr` (keeping `$15.00/yr` / 75% for platform ops and subsidizing Free tier access).
+- **Monthly AI budget per member:** `$5.00 ÷ 12 = ~$0.42/month` (`$0.4167`).
+- **Funded-tier frontier chat (`$0.02–$0.05` per 10-turn conversation, text-only):** **~8 to 21 full conversations/month** (~80–210 frontier stance turns/month; voice audio adds its own per-minute cost).
+- **Hybrid-tier stances (`0.005¢–0.02¢` = `$0.00005–$0.0002` per stance):** **~2,080 to 8,330 stances/month** (more than 8× the entire 252-topic PolitiDex catalog every month).
