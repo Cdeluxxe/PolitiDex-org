@@ -310,9 +310,19 @@
         if (/candidate|nominee/.test(office)) continue;
         var pr = null;
         try { pr = WA.read(id); } catch (e) { pr = null; }
+        var fallback = false;
+        // Executive + Focused view: an Executive peer whose Focused headline is
+        // not published falls back to their published All Votes score instead
+        // of being dropped (owner decision, Dec 19 2026).
+        if ((!pr || typeof pr.pct !== 'number' || !isFinite(pr.pct)) &&
+            lens === 'focused' && branchKey === 'executive' && VR && typeof VR.withBillFocusLens === 'function') {
+          var ar = null;
+          try { ar = VR.withBillFocusLens('all', function () { return WA.read(id); }); } catch (e) { ar = null; }
+          if (ar && typeof ar.pct === 'number' && isFinite(ar.pct)) { pr = ar; fallback = true; }
+        }
         // Only officials whose headline Word vs Action percentage is published.
         if (!pr || typeof pr.pct !== 'number' || !isFinite(pr.pct)) continue;
-        list.push({ pid: id, score: pr.pct });
+        list.push({ pid: id, score: pr.pct, fallback: fallback });
       }
     };
     var VR = root.PDXVotingRecord;
@@ -350,6 +360,7 @@
     // records, so executive officials without floor votes count as peers too.
     // The official themself is not counted as their own peer. No cap.
     var livePeers = [];
+    var fallbackPeers = 0;
     var branchKey = branch && branch.key;
     var selfKey = canonPid(pid);
     try {
@@ -362,10 +373,16 @@
       for (var pi = 0; pi < cached.list.length; pi++) {
         if (cached.list[pi].pid === selfKey) continue;
         livePeers.push(cached.list[pi].score);
+        if (cached.list[pi].fallback) fallbackPeers++;
       }
-    } catch (e) { livePeers = []; }
+    } catch (e) { livePeers = []; fallbackPeers = 0; }
 
-    return computeBranchBenchmark(score, livePeers, branch);
+    var bm = computeBranchBenchmark(score, livePeers, branch);
+    // How many live peers used their All Votes score because their Focused
+    // headline was not published (Executive + Focused only). Added beside the
+    // benchmark result, never inside read().
+    if (bm && typeof bm === 'object') bm.fallbackPeers = bm.source === 'live' ? fallbackPeers : 0;
+    return bm;
   }
 
   // ── 3. MULTI-LENS SCORE SNAPSHOT (Focused vs All Votes vs Bundled) ───────

@@ -163,5 +163,71 @@ console.log("\n── 4 · Profile header shows branch peer count ──");
   ok(/pdxv3-bench-n/.test(R("wva-lens.css")), "wva-lens.css styles the peer count");
 }
 
+console.log("\n── 5 · Executive Focused view: peers without a published Focused score fall back to All Votes ──");
+{
+  // Mirrors the live corpus: under the Focused lens some Executive peers drop
+  // below the publish floor even though they have Focused votes.
+  const roster = {
+    pres:   { office: "45th & 47th President" },
+    sec:    { office: "U.S. Secretary of State" },
+    epa:    { office: "EPA Administrator" },
+    dhs:    { office: "Secretary of Homeland Security" },
+    amb:    { office: "U.S. Ambassador to the United Nations" },
+    gov:    { office: "Governor" },
+    rep1:   { office: "U.S. Representative" },
+    rep2:   { office: "U.S. Representative" },
+    rep3:   { office: "House Majority Leader" },
+  };
+  const allReads = {
+    pres: 62, sec: 80, epa: 100, dhs: 100, amb: 100, gov: null,
+    rep1: 50, rep2: 70, rep3: 90,
+  };
+  const focusedReads = {
+    pres: 62, sec: null, epa: null, dhs: 100, amb: 100, gov: null,
+    rep1: 50, rep2: null, rep3: 90,
+  };
+  let lens = "all";
+  const { BF } = loadBF({
+    CMP_DATA: roster,
+    PDXWordAction: {
+      read: (pid) => {
+        const t = lens === "focused" ? focusedReads : allReads;
+        const v = t[pid];
+        return { pct: typeof v === "number" ? v : null, tested: [] };
+      },
+    },
+    PDXVotingRecord: {
+      _records: {},
+      billFocusLens: () => lens,
+      withBillFocusLens: (l, fn) => { const prev = lens; lens = l; try { return fn(); } finally { lens = prev; } },
+    },
+  });
+
+  const tf = BF.branchBenchmark("pres", { lens: "focused", score: 62 });
+  eq(tf.branch.key, "executive", "President stays in the Executive benchmark in Focused view");
+  eq(tf.peerCount, 4, "Executive Focused: all 4 published Executive peers count (2 via All Votes fallback)");
+  eq(tf.peerAvg, 95, "Executive Focused peer avg = (80 + 100 + 100 + 100) / 4 = 95");
+  eq(tf.fallbackPeers, 2, "Executive Focused reports 2 peers using their All Votes score");
+  eq(tf.delta, -33, "Trump-style 62 vs 95 -> -33 vs Executive");
+
+  const ta = BF.branchBenchmark("pres", { lens: "all", score: 62 });
+  eq(ta.peerCount, 4, "Executive All Votes unchanged: 4 peers");
+  eq(ta.peerAvg, 95, "Executive All Votes avg unchanged: 95");
+  eq(ta.fallbackPeers, 0, "All Votes view uses no fallback");
+
+  const rf = BF.branchBenchmark("sec", { lens: "focused", score: 100 });
+  eq(rf.peerCount, 4, "self excluded: Secretary's Focused peers = President + EPA + DHS + Ambassador");
+  eq(rf.fallbackPeers, 1, "only the other unpublished Focused peer (EPA) falls back");
+
+  const hf = BF.branchBenchmark("rep1", { lens: "focused", score: 50 });
+  ok(hf.source === "baseline" && hf.peerAvg === BF.BRANCH_BASELINES.us_house.avg, "House Focused unchanged: peer without a published Focused score is still dropped (baseline used)");
+  eq(hf.fallbackPeers, 0, "House Focused uses no All Votes fallback");
+  ok(hf.source === "baseline", "House Focused with 1 peer falls back to the calibrated baseline");
+
+  const src = R("wva-branch-fair.js");
+  ok(!/\b(weightLevel|isPrimary)\b/.test(src) && !/\.(weight|primary)\b/.test(src), "fallback code adds no bill weights");
+  ok(/at All Votes/.test(R("compact-wva-v3.js")), "benchmark bar notes peers counted at All Votes");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

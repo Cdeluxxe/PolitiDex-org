@@ -362,6 +362,9 @@
         (bm.source === 'live' && typeof bm.peerCount === 'number'
           ? '<span class="pdxv3-bench-n"> · ' + esc(bm.peerCount) + (bm.peerCount === 1 ? ' peer' : ' peers') + '</span>'
           : '') +
+        (bm.source === 'live' && bm.fallbackPeers > 0
+          ? '<span class="pdxv3-bench-n" title="Executive peers without a published Focused score use their All Votes score"> · ' + esc(bm.fallbackPeers) + ' at All Votes</span>'
+          : '') +
       '</span>' +
     '</div>';
   }
