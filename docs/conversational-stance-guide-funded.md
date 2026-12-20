@@ -46,3 +46,9 @@
 - **Monthly AI budget per member:** `$5.00 ÷ 12 = ~$0.42/month` (`$0.4167`).
 - **Funded-tier frontier chat (`$0.02–$0.05` per 10-turn conversation, text-only):** **~8 to 21 full conversations/month** (~80–210 frontier stance turns/month; voice audio adds its own per-minute cost).
 - **Hybrid-tier stances (`0.005¢–0.02¢` = `$0.00005–$0.0002` per stance):** **~2,080 to 8,330 stances/month** (more than 8× the entire 252-topic PolitiDex catalog every month).
+
+## Live Preview Surface (`/compass.html`)
+- **Unlinked & `noindex` preview:** `/compass.html` (`compass.css`, `compass-app.js`) wired to `stance-guide-funded.js` → `POST /api/stance-guide-agent`.
+- **Reusable Arrival Pop-Up:** `compass-popup.js` (`window.PDXCompassPopup`) renders the friendly person-silhouette avatar and warm chat bubble on arrival, dismissible per session, ready for site-wide enablement once approved.
+- **Debate / Q&A Multi-Topic Weaving:** `park_topic` action + `suggested_topics` array surface adjacent canonical topics mentioned in conversation as one-click follow-up cards.
+- **25% Monthly AI Refill Guardrail:** Enforced in `netlify/lib/stance-guide-agent-core.mjs` and `netlify/functions/stance-guide-agent.mts` (`$5.00/yr` / `~$0.42/month` per member), downgrading smoothly to Manual Mode when hit with zero lockout of stance data.

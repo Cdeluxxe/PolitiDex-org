@@ -1,13 +1,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Funded-Scale Conversational Stance Guide — /api/stance-guide-agent
+// Compass — Funded-Scale Conversational Stance Guide (/api/stance-guide-agent)
 // ─────────────────────────────────────────────────────────────────────────────
 // Frontier thinking model (@anthropic-ai/sdk) + frontier voice-listening model
 // (@google/genai) routed through Netlify AI Gateway injected credentials.
 //
 // HARD SUNLIGHT RULE: this endpoint NEVER writes user stances to any database.
-// Every response returns validated screen-control actions and a draft stance
-// proposal that requires an explicit client-side "Confirm & Save" click.
-// Any gateway error or invalid output falls back cleanly to manual mode.
+// Every response returns validated screen-control actions, parked adjacent
+// topics, and a draft stance proposal that requires an explicit client-side
+// "Confirm & Save" click. Enforces Colt's locked 25% monthly AI budget
+// baseline ($5/yr = ~$0.42/mo) with graceful downgrade to manual mode.
 
 import type { Config } from "@netlify/functions";
 import Anthropic from "@anthropic-ai/sdk";
@@ -18,6 +19,7 @@ import {
   DEFAULT_THINK_MODEL,
   DEFAULT_VOICE_MODEL,
   buildManualFallback,
+  currentMonthKey,
   handleAgentRequest,
 } from "../lib/stance-guide-agent-core.mjs";
 
@@ -26,6 +28,45 @@ const ISSUE_KEYS: string[] = Array.isArray((issueKeysData as any)?.keys)
   : Array.isArray(issueKeysData)
     ? issueKeysData.map((item: any) => (typeof item === "string" ? item : item?.key)).filter(Boolean)
     : [];
+
+// Soft per-IP monthly usage accumulator (in-memory per warm lambda instance;
+// paired with client session budget state so zero SQL migrations are needed).
+const ipMonthlyUsage = new Map<string, { monthKey: string; spentUsd: number; turnsUsed: number }>();
+
+function mergeIpBudget(ip: string, clientBudget: any) {
+  const monthKey = currentMonthKey();
+  const key = `${ip}:${monthKey}`;
+  const rec = ipMonthlyUsage.get(key) || { monthKey, spentUsd: 0, turnsUsed: 0 };
+  const clientSameMonth = clientBudget?.monthKey === monthKey;
+  const clientSpent = clientSameMonth && Number.isFinite(Number(clientBudget?.spentUsd))
+    ? Math.max(0, Number(clientBudget.spentUsd))
+    : 0;
+  const clientTurns = clientSameMonth && Number.isFinite(Number(clientBudget?.turnsUsed))
+    ? Math.max(0, Math.floor(Number(clientBudget.turnsUsed)))
+    : 0;
+
+  return {
+    monthKey,
+    tier: clientBudget?.tier || "premium",
+    spentUsd: Math.max(rec.spentUsd, clientSpent),
+    turnsUsed: Math.max(rec.turnsUsed, clientTurns),
+  };
+}
+
+function recordIpBudget(ip: string, updatedBudget: any) {
+  if (!updatedBudget || !updatedBudget.monthKey) return;
+  const key = `${ip}:${updatedBudget.monthKey}`;
+  ipMonthlyUsage.set(key, {
+    monthKey: updatedBudget.monthKey,
+    spentUsd: Number(updatedBudget.spentUsd || 0),
+    turnsUsed: Number(updatedBudget.turnsUsed || 0),
+  });
+  // Bound memory if lambda stays warm across many visitors
+  if (ipMonthlyUsage.size > 4000) {
+    const firstKey = ipMonthlyUsage.keys().next().value;
+    if (firstKey) ipMonthlyUsage.delete(firstKey);
+  }
+}
 
 async function callThinkingModel(opts: {
   model: string;
@@ -44,7 +85,7 @@ async function callThinkingModel(opts: {
 
   const res = await anthropic.messages.create({
     model: opts.model || DEFAULT_THINK_MODEL,
-    max_tokens: 900,
+    max_tokens: 1000,
     system: [
       {
         type: "text",
@@ -111,15 +152,24 @@ export default async (req: Request) => {
     return Response.json(buildManualFallback("invalid_request_json"), { status: 400 });
   }
 
-  const result = await handleAgentRequest(body, {
-    issueKeys: ISSUE_KEYS,
-    callThinkingModel,
-    callVoiceModel,
-    env: {
-      STANCE_GUIDE_THINK_MODEL: process.env.STANCE_GUIDE_THINK_MODEL || DEFAULT_THINK_MODEL,
-      STANCE_GUIDE_VOICE_MODEL: process.env.STANCE_GUIDE_VOICE_MODEL || DEFAULT_VOICE_MODEL,
-    },
-  });
+  const mergedBudget = mergeIpBudget(ip, body?.budget);
+
+  const result = await handleAgentRequest(
+    { ...body, budget: mergedBudget },
+    {
+      issueKeys: ISSUE_KEYS,
+      callThinkingModel,
+      callVoiceModel,
+      env: {
+        STANCE_GUIDE_THINK_MODEL: process.env.STANCE_GUIDE_THINK_MODEL || DEFAULT_THINK_MODEL,
+        STANCE_GUIDE_VOICE_MODEL: process.env.STANCE_GUIDE_VOICE_MODEL || DEFAULT_VOICE_MODEL,
+      },
+    }
+  );
+
+  if (result?.mode === "frontier" && result?.budget) {
+    recordIpBudget(ip, result.budget);
+  }
 
   return Response.json(result, {
     status: 200,

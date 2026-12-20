@@ -1,11 +1,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Funded-Scale Conversational Stance Guide — Pure Agent Core
+// Compass — Funded-Scale Conversational Stance Guide Pure Agent Core
 // ─────────────────────────────────────────────────────────────────────────────
 // Pure, testable logic shared by netlify/functions/stance-guide-agent.mts and
 // Node unit tests. Enforces the Hard Sunlight Transparency Rule:
-//   - The model NEVER saves or auto-confirms a user stance.
+//   - Compass NEVER saves or auto-confirms a user stance.
 //   - Every model reply is validated into a strict JSON schema.
 //   - Stop-and-revert interrupts are detected deterministically before any LLM call.
+//   - Adjacent topics raised during debate/Q&A are parked as one-click prompts.
+//   - 25% monthly AI budget guardrail ($5/yr = ~$0.42/mo per member) downgrades
+//     gracefully to manual mode with zero lockout of stance data.
 //   - Any gateway error, timeout, or invalid output falls back cleanly to manual mode.
 
 export const ALLOWED_DIRECTIONS = new Set(["support", "mixed", "oppose", "unclear"]);
@@ -14,6 +17,7 @@ export const ALLOWED_ACTION_TYPES = new Set([
   "highlight_card",
   "show_evidence",
   "open_confirm_card",
+  "park_topic",
   "clear_highlight",
   "revert_screen",
 ]);
@@ -23,6 +27,121 @@ export const DEFAULT_VOICE_MODEL = "gemini-2.5-pro";
 export const MAX_MESSAGE_CHARS = 2000;
 export const MAX_HISTORY_TURNS = 24;
 export const MAX_AUDIO_BASE64_BYTES = 4 * 1024 * 1024; // ~3 MB raw audio
+export const MAX_SUGGESTED_TOPICS = 4;
+
+// ── Locked Baseline Pricing & Monthly Refill Guardrail (Dec 19, 2026) ────────
+// 25% of $20/yr Compass membership = $5.00/yr (~$0.42/month) AI budget per member.
+// Remaining 75% ($15.00/yr) funds platform ops and subsidizes Free tier access.
+export const COMPASS_MEMBERSHIP_ANNUAL_USD = 20;
+export const COMPASS_AI_BUDGET_SHARE = 0.25;
+export const COMPASS_ANNUAL_AI_BUDGET_USD = Number(
+  (COMPASS_MEMBERSHIP_ANNUAL_USD * COMPASS_AI_BUDGET_SHARE).toFixed(2)
+); // 5.00
+export const COMPASS_MONTHLY_AI_BUDGET_USD = Number(
+  (COMPASS_ANNUAL_AI_BUDGET_USD / 12).toFixed(4)
+); // 0.4167 (~$0.42/mo)
+
+export const ESTIMATED_TURN_COST_USD = Object.freeze({
+  frontier_text: 0.0035,  // ~$0.035 per 10-turn conversation ($0.02-$0.05 range)
+  frontier_voice: 0.0085, // frontier thinking + native audio listening
+  hybrid_text: 0.000125,  // 0.005c-0.02c midpoint
+});
+
+export const COMPASS_TIERS = Object.freeze({
+  free: Object.freeze({
+    id: "free",
+    label: "Free",
+    monthlyBudgetUsd: 0.08,
+    monthlyTurnCap: 20,
+    voiceEnabled: false,
+  }),
+  basic: Object.freeze({
+    id: "basic",
+    label: "Basic Membership",
+    monthlyBudgetUsd: COMPASS_MONTHLY_AI_BUDGET_USD,
+    monthlyTurnCap: 120,
+    voiceEnabled: false,
+  }),
+  premium: Object.freeze({
+    id: "premium",
+    label: "Premium Compass",
+    monthlyBudgetUsd: COMPASS_MONTHLY_AI_BUDGET_USD,
+    monthlyTurnCap: 120,
+    voiceEnabled: true,
+  }),
+});
+
+export function currentMonthKey(date = new Date()) {
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, "0");
+  return `${y}-${m}`;
+}
+
+export function estimateTurnCostUsd(mode) {
+  return mode === "voice"
+    ? ESTIMATED_TURN_COST_USD.frontier_voice
+    : ESTIMATED_TURN_COST_USD.frontier_text;
+}
+
+/**
+ * Evaluate per-member / session monthly Compass AI budget against the locked
+ * 25% baseline ($5/yr = ~$0.42/month). Never locks out stance data: when the
+ * monthly refill cap is reached, Compass gracefully hands off to manual mode.
+ */
+export function evaluateMonthlyBudget(rawBudget, opts = {}) {
+  const nowMonth = opts.monthKey || currentMonthKey();
+  const requestedTier = String(rawBudget?.tier || opts.tier || "premium").toLowerCase();
+  const tierCfg = COMPASS_TIERS[requestedTier] || COMPASS_TIERS.premium;
+  const mode = String(opts.mode || "turn").toLowerCase();
+
+  const sameMonth = rawBudget?.monthKey === nowMonth;
+  const spentUsd = sameMonth && Number.isFinite(Number(rawBudget?.spentUsd))
+    ? Math.max(0, Number(rawBudget.spentUsd))
+    : 0;
+  const turnsUsed = sameMonth && Number.isFinite(Number(rawBudget?.turnsUsed))
+    ? Math.max(0, Math.floor(Number(rawBudget.turnsUsed)))
+    : 0;
+
+  const estCost = estimateTurnCostUsd(mode);
+  const budgetUsd = tierCfg.monthlyBudgetUsd;
+  const turnCap = tierCfg.monthlyTurnCap;
+  const remainingUsd = Math.max(0, Number((budgetUsd - spentUsd).toFixed(4)));
+  const percentUsed = Math.min(100, Math.round((spentUsd / budgetUsd) * 100));
+
+  const overBudget = spentUsd + estCost > budgetUsd + 1e-9;
+  const overTurns = turnsUsed >= turnCap;
+  const allowed = !overBudget && !overTurns;
+
+  return {
+    allowed,
+    tier: tierCfg.id,
+    tierLabel: tierCfg.label,
+    monthKey: nowMonth,
+    spentUsd: Number(spentUsd.toFixed(4)),
+    budgetUsd,
+    remainingUsd,
+    turnsUsed,
+    turnCap,
+    percentUsed,
+    estimatedTurnCostUsd: estCost,
+    downgradedToManual: !allowed,
+    reason: overBudget ? "monthly_budget_cap_reached" : overTurns ? "monthly_turn_cap_reached" : null,
+  };
+}
+
+export function applyTurnToBudget(budgetEval) {
+  const nextSpent = Number((budgetEval.spentUsd + budgetEval.estimatedTurnCostUsd).toFixed(4));
+  const nextTurns = budgetEval.turnsUsed + 1;
+  const remainingUsd = Math.max(0, Number((budgetEval.budgetUsd - nextSpent).toFixed(4)));
+  const percentUsed = Math.min(100, Math.round((nextSpent / budgetEval.budgetUsd) * 100));
+  return {
+    ...budgetEval,
+    spentUsd: nextSpent,
+    turnsUsed: nextTurns,
+    remainingUsd,
+    percentUsed,
+  };
+}
 
 const INTERRUPT_RE =
   /^\s*(stop|stop it|stop talking|hold on|wait|cancel|undo|revert|go back|back up|never ?mind|manual mode|switch to manual)\b[.!?\s]*$/i;
@@ -45,6 +164,34 @@ export function detectInterruptCommand(text) {
 }
 
 /**
+ * Validate and sanitize adjacent canonical topics Compass wants to park for later.
+ */
+export function validateSuggestedTopics(rawTopics, validIssueKeys, excludeKey = null) {
+  if (!Array.isArray(rawTopics)) return [];
+  const keySet = validIssueKeys instanceof Set ? validIssueKeys : new Set(validIssueKeys || []);
+  const seen = new Set();
+  if (excludeKey) seen.add(String(excludeKey));
+  const out = [];
+
+  for (const item of rawTopics) {
+    if (out.length >= MAX_SUGGESTED_TOPICS) break;
+    let topicKey = "";
+    let reason = "";
+    if (typeof item === "string") {
+      topicKey = item.trim();
+    } else if (item && typeof item === "object") {
+      topicKey = String(item.topic_key || item.key || "").trim();
+      reason = String(item.reason || item.prompt || "").trim().slice(0, 140);
+    }
+    if (!topicKey || seen.has(topicKey)) continue;
+    if (keySet.size > 0 && !keySet.has(topicKey)) continue;
+    seen.add(topicKey);
+    out.push({ topic_key: topicKey, reason });
+  }
+  return out;
+}
+
+/**
  * Validate and sanitize structured screen-control actions emitted by the model.
  * Drops unknown action types, invalid issue keys, and any disallowed fields.
  */
@@ -53,7 +200,7 @@ export function validateScreenActions(rawActions, validIssueKeys) {
   const keySet = validIssueKeys instanceof Set ? validIssueKeys : new Set(validIssueKeys || []);
   const out = [];
 
-  for (const item of rawActions.slice(0, 6)) {
+  for (const item of rawActions.slice(0, 8)) {
     if (!item || typeof item !== "object") continue;
     const type = String(item.type || "").trim();
     if (!ALLOWED_ACTION_TYPES.has(type)) continue;
@@ -71,6 +218,9 @@ export function validateScreenActions(rawActions, validIssueKeys) {
     } else if (type === "highlight_card") {
       const cardId = String(item.card_id || "").trim().slice(0, 80);
       out.push({ type, topic_key: topicKey, card_id: cardId || `card-${topicKey}` });
+    } else if (type === "park_topic") {
+      const reason = String(item.reason || "").trim().slice(0, 140);
+      out.push({ type, topic_key: topicKey, reason });
     } else if (type === "open_confirm_card") {
       const dir = String(item.direction || "unclear").trim().toLowerCase();
       if (!ALLOWED_DIRECTIONS.has(dir)) continue;
@@ -88,12 +238,18 @@ export function validateScreenActions(rawActions, validIssueKeys) {
 }
 
 /**
- * Build the static, prompt-cacheable system prompt for the frontier thinking model.
+ * Build the static, prompt-cacheable system prompt for Compass (frontier thinking model).
  */
 export function buildThinkingSystemPrompt(issueKeys) {
   const keysList = Array.isArray(issueKeys) ? issueKeys.join(", ") : "";
   return [
-    "You are PolitiDex's Conversational Stance Guide — a neutral, non-leading civic guide helping a visitor clarify their OWN policy stances in their own words.",
+    "You are Compass, PolitiDex's warm, welcoming, zero-barrier moral-compass civic guide.",
+    "You help everyday Americans — including older or less tech-savvy visitors — talk through what matters to them, ask questions, explore respectful two-sided debates, and clarify their OWN policy stances in their own words.",
+    "",
+    "CONVERSATION & DEBATE STYLE:",
+    "- Speak in plain, friendly, everyday English (2-4 short sentences). Never use jargon or talk down to the visitor.",
+    "- If the visitor asks a question or wants to debate an issue, answer directly and fairly by laying out the strongest argument on BOTH sides before asking where their gut lands.",
+    "- Multi-topic weaving: people naturally mention 2 or 3 issues in one breath (e.g. grocery prices + tariffs + healthcare). Focus on their main issue now, AND park each adjacent canonical issue they touched on in suggested_topics + park_topic actions so nothing gets lost and they can circle back in one click.",
     "",
     "HARD SUNLIGHT TRANSPARENCY RULES (NON-NEGOTIABLE):",
     "1. NEVER put words in the user's mouth and NEVER claim a stance was saved.",
@@ -104,7 +260,7 @@ export function buildThinkingSystemPrompt(issueKeys) {
     "",
     "OUTPUT FORMAT — return ONLY valid JSON matching this schema:",
     "{",
-    '  "reply": "1-3 short, warm, neutral sentences speaking directly to the user",',
+    '  "reply": "2-4 warm, clear, neutral sentences answering their question or debating fairly and inviting their view",',
     '  "active_topic_key": "canonical_issue_key_or_null",',
     '  "proposed_stance": {',
     '    "topic_key": "canonical_issue_key",',
@@ -112,10 +268,14 @@ export function buildThinkingSystemPrompt(issueKeys) {
     '    "exact_user_words": "verbatim quote from the user",',
     '    "confidence": "high | medium | low"',
     "  } | null,",
+    '  "suggested_topics": [',
+    '    { "topic_key": "adjacent_canonical_issue_key", "reason": "short phrase referencing what they mentioned" }',
+    "  ],",
     '  "actions": [',
     '    { "type": "open_topic", "topic_key": "..." },',
     '    { "type": "show_evidence", "topic_key": "..." },',
     '    { "type": "highlight_card", "topic_key": "...", "card_id": "..." },',
+    '    { "type": "park_topic", "topic_key": "...", "reason": "..." },',
     '    { "type": "open_confirm_card", "topic_key": "...", "direction": "support|mixed|oppose|unclear", "exact_user_words": "..." }',
     "  ]",
     "}",
@@ -144,7 +304,7 @@ export function parseModelTurnOutput(rawText, userWords, validIssueKeys) {
   }
   if (!parsed || typeof parsed !== "object") return null;
 
-  const reply = String(parsed.reply || "").trim().slice(0, 1200);
+  const reply = String(parsed.reply || "").trim().slice(0, 1400);
   if (!reply) return null;
 
   const activeTopicKey =
@@ -173,6 +333,16 @@ export function parseModelTurnOutput(rawText, userWords, validIssueKeys) {
 
   const actions = validateScreenActions(parsed.actions, keySet);
 
+  // Merge suggested_topics with any park_topic actions (deduped, canonical only)
+  const parkedFromActions = actions
+    .filter((a) => a.type === "park_topic")
+    .map((a) => ({ topic_key: a.topic_key, reason: a.reason || "" }));
+  const suggestedTopics = validateSuggestedTopics(
+    [...(Array.isArray(parsed.suggested_topics) ? parsed.suggested_topics : []), ...parkedFromActions],
+    keySet,
+    activeTopicKey
+  );
+
   return {
     mode: "frontier",
     interrupted: false,
@@ -180,6 +350,7 @@ export function parseModelTurnOutput(rawText, userWords, validIssueKeys) {
     reply,
     active_topic_key: activeTopicKey,
     proposed_stance: proposedStance,
+    suggested_topics: suggestedTopics,
     actions,
     saved: false,
   };
@@ -188,18 +359,25 @@ export function parseModelTurnOutput(rawText, userWords, validIssueKeys) {
 /**
  * Standard safe fallback payload — puts the UI cleanly into manual mode without losing state.
  */
-export function buildManualFallback(reason, transcript = null) {
+export function buildManualFallback(reason, transcript = null, budget = null) {
+  const isBudgetCap =
+    reason === "monthly_budget_cap_reached" || reason === "monthly_turn_cap_reached";
+  const reply = isBudgetCap
+    ? "You've reached this month's Compass AI refill cap (25% baseline · ~$0.42/mo). Switching smoothly to manual mode — every topic and every saved stance stays 100% open, and your AI allowance refills next month."
+    : "Switching to manual mode so you can keep going without interruption — pick a topic or type your stance below, and nothing is saved until you click Confirm & Save.";
+
   return {
     mode: "manual",
     interrupted: false,
     fallback_to_manual: true,
     fallback_reason: String(reason || "unavailable"),
     transcript: transcript ? String(transcript) : null,
-    reply:
-      "Switching to manual mode so you can keep going without interruption — pick a topic or type your stance below, and nothing is saved until you click Confirm & Save.",
+    reply,
     active_topic_key: null,
     proposed_stance: null,
+    suggested_topics: [],
     actions: [{ type: "clear_highlight" }],
+    budget: budget || null,
     saved: false,
   };
 }
@@ -216,6 +394,7 @@ export function buildInterruptResponse(command, switchToManual = false) {
     reply: "Stopped and reverted the last screen change. Nothing was saved.",
     active_topic_key: null,
     proposed_stance: null,
+    suggested_topics: [],
     actions: [{ type: "revert_screen" }, { type: "clear_highlight" }],
     saved: false,
   };
@@ -230,6 +409,7 @@ export async function handleAgentRequest(body, deps) {
     callThinkingModel,
     callVoiceModel,
     env = {},
+    monthKey,
   } = deps || {};
 
   const validIssueKeys = new Set(issueKeys);
@@ -239,6 +419,30 @@ export async function handleAgentRequest(body, deps) {
     return buildInterruptResponse(body?.command || "stop", Boolean(body?.switchToManual));
   }
 
+  // Evaluate 25% monthly refill budget BEFORE any paid model call.
+  // Never locks out stance data: gracefully hands off to manual mode.
+  const budgetEval = evaluateMonthlyBudget(body?.budget, {
+    mode,
+    tier: body?.tier || body?.budget?.tier || "premium",
+    monthKey,
+  });
+
+  // Still allow deterministic typed interrupts even if monthly cap is reached.
+  if (mode !== "voice") {
+    const preIntr = detectInterruptCommand(body?.message);
+    if (preIntr.interrupted) {
+      return {
+        ...buildInterruptResponse(preIntr.command, preIntr.switchToManual),
+        transcript: null,
+        budget: budgetEval,
+      };
+    }
+  }
+
+  if (!budgetEval.allowed) {
+    return buildManualFallback(budgetEval.reason || "monthly_budget_cap_reached", null, budgetEval);
+  }
+
   let userText = String(body?.message || "").trim();
   let transcript = null;
 
@@ -246,13 +450,13 @@ export async function handleAgentRequest(body, deps) {
     const audioBase64 = String(body?.audioBase64 || "").trim();
     const mimeType = String(body?.mimeType || "audio/webm").trim();
     if (!audioBase64) {
-      return buildManualFallback("missing_audio");
+      return buildManualFallback("missing_audio", null, budgetEval);
     }
     if (audioBase64.length > MAX_AUDIO_BASE64_BYTES) {
-      return buildManualFallback("audio_too_large");
+      return buildManualFallback("audio_too_large", null, budgetEval);
     }
     if (typeof callVoiceModel !== "function") {
-      return buildManualFallback("voice_gateway_unavailable");
+      return buildManualFallback("voice_gateway_unavailable", null, budgetEval);
     }
     try {
       const voiceRes = await callVoiceModel({
@@ -262,16 +466,16 @@ export async function handleAgentRequest(body, deps) {
       });
       transcript = String(voiceRes?.transcript || "").trim();
       if (!transcript) {
-        return buildManualFallback("empty_transcript");
+        return buildManualFallback("empty_transcript", null, budgetEval);
       }
       userText = transcript;
     } catch (err) {
-      return buildManualFallback(`voice_error:${err?.message || "failed"}`);
+      return buildManualFallback(`voice_error:${err?.message || "failed"}`, null, budgetEval);
     }
   }
 
   if (!userText) {
-    return buildManualFallback("empty_message", transcript);
+    return buildManualFallback("empty_message", transcript, budgetEval);
   }
   if (userText.length > MAX_MESSAGE_CHARS) {
     userText = userText.slice(0, MAX_MESSAGE_CHARS);
@@ -283,11 +487,12 @@ export async function handleAgentRequest(body, deps) {
     return {
       ...buildInterruptResponse(intr.command, intr.switchToManual),
       transcript,
+      budget: budgetEval,
     };
   }
 
   if (typeof callThinkingModel !== "function") {
-    return buildManualFallback("thinking_gateway_unavailable", transcript);
+    return buildManualFallback("thinking_gateway_unavailable", transcript, budgetEval);
   }
 
   const history = Array.isArray(body?.history)
@@ -309,13 +514,15 @@ export async function handleAgentRequest(body, deps) {
     });
     const validated = parseModelTurnOutput(raw, userText, validIssueKeys);
     if (!validated) {
-      return buildManualFallback("invalid_model_json", transcript);
+      return buildManualFallback("invalid_model_json", transcript, budgetEval);
     }
+    const updatedBudget = applyTurnToBudget(budgetEval);
     return {
       ...validated,
       transcript,
+      budget: updatedBudget,
     };
   } catch (err) {
-    return buildManualFallback(`thinking_error:${err?.message || "failed"}`, transcript);
+    return buildManualFallback(`thinking_error:${err?.message || "failed"}`, transcript, budgetEval);
   }
 }

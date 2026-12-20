@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Compass &middot; Conversational Stance Guide &middot; PolitiDex</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Talk or type through the issues that matter to you with Compass, PolitiDex's neutral moral-compass stance guide. Nothing is ever saved without your click." />
+  <meta name="theme-color" content="#0a0f1e" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600;700&display=swap" onload="this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+  <link rel="stylesheet" href="/shell-chrome.css" />
+  <link rel="stylesheet" href="/compass.css" />
+</head>
+<body>
+  <header class="pdx-sh-bar">
+    <a class="pdx-sh-wordmark" href="/" title="PolitiDex — the front page">POLITI<span>DEX</span></a>
+    <nav class="pdx-sh-links" aria-label="PolitiDex">
+      <a class="pdx-sh-link" href="/reps"><span class="pdx-sh-full">🏛️ Who Represents Me</span><span class="pdx-sh-short">Reps</span></a>
+      <a class="pdx-sh-link" href="/#say-vs-do"><span class="pdx-sh-full">👁️ Find the Record</span><span class="pdx-sh-short">Record</span></a>
+      <a class="pdx-sh-link" href="/ballot"><span class="pdx-sh-full">⭐ Your Ballot</span><span class="pdx-sh-short">Ballot</span></a>
+      <a class="pdx-sh-link" href="/my-stances"><span class="pdx-sh-full">🧭 Your Stances</span><span class="pdx-sh-short">Stances</span></a>
+      <a class="pdx-sh-link" href="/"><span class="pdx-sh-full">&larr; Home</span><span class="pdx-sh-short">&larr; Home</span></a>
+    </nav>
+  </header>
+
+  <main class="cp-wrap">
+    <section class="cp-hero" aria-label="Compass introduction">
+      <div class="cp-hero-id">
+        <div class="cp-emblem" aria-hidden="true">🧭</div>
+        <div>
+          <p class="cp-eyebrow">PolitiDex &middot; Moral Compass Guide (Preview)</p>
+          <h1 class="cp-title">Compass</h1>
+          <p class="cp-subtitle">Talk or type in plain English, ask questions, or debate both sides. <strong>Nothing is ever saved until you click Confirm &amp; Save.</strong></p>
+        </div>
+      </div>
+      <button type="button" id="cp-reopen-popup" class="cp-btn">Show Greeting Pop-Up</button>
+    </section>
+
+    <section class="cp-controls-bar" aria-label="Compass controls and safety">
+      <span id="cp-mode-pill" class="cp-pill" data-mode="frontier">Compass AI &middot; Ready</span>
+      <div class="cp-budget-box" title="Locked 25% AI budget baseline ($5/yr = ~$0.42/mo). Hitting the monthly refill cap switches smoothly to Manual Mode — never locks you out.">
+        <div class="cp-budget-track" aria-hidden="true"><div id="cp-budget-fill" class="cp-budget-fill"></div></div>
+        <span id="cp-budget-text">25% Monthly AI Refill: $0.00 / $0.42 (0 turns)</span>
+      </div>
+      <button type="button" id="cp-mode-toggle" class="cp-btn">Switch to Manual Mode</button>
+      <button type="button" id="cp-stop-btn" class="cp-btn cp-btn-danger" title="Press Escape anytime or say Stop / Undo / Revert">
+        &#9632; Stop &amp; Revert (Esc)
+      </button>
+    </section>
+
+    <div class="cp-grid">
+      <!-- Left Column: Conversation + Voice + Parked Topics -->
+      <div>
+        <section class="cp-panel" aria-label="Talk with Compass">
+          <h2>Talk or Debate with Compass</h2>
+          <div class="cp-starters">
+            <button type="button" class="cp-starter-btn" data-starter="I've got an issue with how much groceries and healthcare cost right now.">I've got an issue with someone</button>
+            <button type="button" class="cp-starter-btn" data-starter="Can we debate both sides of tariffs and how they affect everyday families?">Let's debate a topic</button>
+            <button type="button" class="cp-starter-btn" data-starter="Start from the top — walk me through the biggest issues one at a time.">Start from the top</button>
+          </div>
+
+          <div id="cp-chat-log" class="cp-chat-log" role="log" aria-live="polite"></div>
+
+          <div class="cp-composer">
+            <label for="cp-input" class="cp-eyebrow" style="margin:0">Your words (type or use the mic — say &ldquo;stop&rdquo; or &ldquo;revert&rdquo; anytime)</label>
+            <textarea id="cp-input" class="cp-input" placeholder="Example: I'm worried about prescription drug prices and the national debt — what are both sides saying?"></textarea>
+            <div class="cp-composer-row">
+              <button type="button" id="cp-send-btn" class="cp-btn cp-btn-gold">Send to Compass</button>
+              <button type="button" id="cp-mic-btn" class="cp-btn cp-btn-mic" data-recording="0">
+                <span aria-hidden="true">&#127908;</span>
+                <span id="cp-mic-label">Speak</span>
+                <span id="cp-wave" class="cp-wave" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="cp-parked-panel" class="cp-panel" hidden aria-label="Parked adjacent topics">
+          <h2>Topics You Also Touched On (One-Click Follow-Up)</h2>
+          <div id="cp-parked-list" class="cp-parked-list"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Live Screen-Control Stage + Hard Sunlight Confirm + Manual Browser + Ledger -->
+      <div>
+        <section id="cp-confirm-card" class="cp-confirm-card" hidden aria-label="Confirm your stance">
+          <p class="cp-confirm-banner">&#9728; Hard Sunlight Gate &middot; Confirm Your Stance (Nothing Saved Until You Click)</p>
+          <div id="cp-confirm-topic" style="margin-bottom:0.5rem"></div>
+          <div class="cp-dir-row" role="group" aria-label="Your stance direction">
+            <button type="button" class="cp-dir-btn" data-dir="support" aria-pressed="true">Support</button>
+            <button type="button" class="cp-dir-btn" data-dir="mixed" aria-pressed="false">Mixed</button>
+            <button type="button" class="cp-dir-btn" data-dir="oppose" aria-pressed="false">Oppose</button>
+            <button type="button" class="cp-dir-btn" data-dir="unclear" aria-pressed="false">Not Sure</button>
+          </div>
+          <label for="cp-confirm-words" class="cp-eyebrow" style="display:block;margin-bottom:0.35rem">Your Exact Words (edit freely before saving)</label>
+          <textarea id="cp-confirm-words" class="cp-input" style="min-height:3.6rem;margin-bottom:0.75rem"></textarea>
+          <div class="cp-composer-row">
+            <button type="button" id="cp-confirm-save" class="cp-btn cp-btn-gold">Confirm &amp; Save to My Ledger</button>
+            <button type="button" id="cp-confirm-cancel" class="cp-btn">Cancel / Don't Save</button>
+          </div>
+        </section>
+
+        <section class="cp-panel" aria-label="Active topic stage">
+          <h2>On Screen Right Now</h2>
+          <div id="cp-active-topic-card" class="cp-topic-card"></div>
+        </section>
+
+        <section class="cp-panel" aria-label="Manual topic browser">
+          <h2>Manual Topic Browser (All 13 Canonical Branches &middot; Always Open)</h2>
+          <input id="cp-topic-search" class="cp-search" type="search" placeholder="Search all 252 canonical PolitiDex topics…" aria-label="Search canonical topics" />
+          <div id="cp-branches" class="cp-branches"></div>
+        </section>
+
+        <section class="cp-panel" aria-label="Transparency Ledger">
+          <h2>
+            <span>Your Transparency Ledger (<span id="cp-ledger-count">0</span> Confirmed)</span>
+            <span style="display:flex;gap:0.45rem">
+              <button type="button" id="cp-export-btn" class="cp-btn" style="min-height:2.2rem;padding:0.35rem 0.7rem;font-size:0.86rem">Export JSON</button>
+              <button type="button" id="cp-reset-btn" class="cp-btn cp-btn-danger" style="min-height:2.2rem;padding:0.35rem 0.7rem;font-size:0.86rem">Reset</button>
+            </span>
+          </h2>
+          <ul id="cp-ledger-list" class="cp-ledger-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Canonical PolitiDex vocabulary, locked scopes, and canonical branch colors -->
+  <script src="/issue-map.js"></script>
+  <script src="/issue-scope.js"></script>
+  <script src="/issue-colors.js"></script>
+  <!-- Compass funded controller, reusable arrival pop-up, and page controller -->
+  <script src="/stance-guide-funded.js"></script>
+  <script src="/compass-popup.js"></script>
+  <script src="/compass-app.js"></script>
+</body>
+</html>
