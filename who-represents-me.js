@@ -465,7 +465,7 @@
       '</span>' +
       seatWva(pid) +
       '<span class="wrm-rowgo" style="color:' + color + ';">See their record ›</span>' +
-    (plAttrs ? '</a>' : '</div>') + seatRecord(pid, lv) + seatContact(pid, name) + seatCompare(lv) + districtRoom(lv, reps);
+    (plAttrs ? '</a>' : '</div>') + seatStances(pid) + seatRecord(pid, lv) + seatActions(pid, name, seatContact(pid, name), seatCompare(lv)) + districtRoom(lv, reps);
   }
 
   // ── "District Voice" — the room for this district ──────────────────────────
@@ -546,9 +546,42 @@
       : 'Word vs. Action';
     return '<span class="wrm-wva" title="Word vs. Action score ' + esc(String(d.score)) + '">' +
       '<span class="wrm-wva-k">Word vs. Action</span>' +
-      '<span class="wrm-wva-score">' + esc(String(Math.round(Number(d.score)))) + '</span>' +
+      '<span class="wrm-wva-score">' + esc(String(Math.round(Number(d.score)))) + '<small class="wrm-wva-pct">%</small></span>' +
       '<span class="wrm-wva-sub">' + esc(sub) + '</span>' +
     '</span>';
+  }
+
+  // ── Introducing the rep: what they stand for ─────────────────────────────
+  // 1–2 issue tags from the already-loaded cmp-data.js roster, in canonical topic
+  // order and canonical branch colour when PDXIssueColors is on the page.
+  function seatStances(pid) {
+    var d = pid && window.CMP_DATA && window.CMP_DATA[pid];
+    var list = d && Array.isArray(d.issues) ? d.issues.filter(Boolean) : [];
+    if (!list.length) return '';
+    var IC = window.PDXIssueColors;
+    try { if (IC && typeof IC.sortByTopic === 'function') list = IC.sortByTopic(list); } catch (e) {}
+    return '<div class="wrm-stances" aria-label="Known for">' +
+      '<span class="wrm-stances-k">Known for</span>' +
+      list.slice(0, 2).map(function (t) {
+        var st = '';
+        try { if (IC && typeof IC.styleFor === 'function') st = IC.styleFor(t) || ''; } catch (e) {}
+        return '<span class="wrm-stance"' + (st ? ' style="' + esc(st) + '"' : '') + '>' + esc(String(t)) + '</span>';
+      }).join('') +
+    '</div>';
+  }
+
+  // ── Compact seat actions: View record · Compare field · Contact ──────────
+  // One tidy row of compact pills at the scale of "Work this seat", led by the
+  // introduction (record / stances) rather than a full-width Contact bar.
+  function seatActions(pid, name, contactHtml, compareHtml) {
+    if (!contactHtml && !compareHtml) return '';
+    var view = pid
+      ? '<a class="wrm-viewrec" href="/p/' + encodeURIComponent(pid) + '">Record &amp; stances \u203a</a>'
+      : '';
+    // Compact labels so the three pills sit side by side on a 390px phone.
+    if (compareHtml) compareHtml = compareHtml.replace('>Compare field for this seat<', '>Compare field<');
+    if (contactHtml) contactHtml = contactHtml.replace(/(✉️\s*)Contact [^<]*</, '$1Contact<');
+    return '<div class="wrm-seatacts">' + view + (compareHtml || '') + (contactHtml || '') + '</div>';
   }
 
   // ── "Contact" — write to the person who holds this seat ──────────────────

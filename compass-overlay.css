@@ -1843,3 +1843,13 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
   .pdx-co-sunlight-chip,
   .pdx-co-sunlight-ask { padding: 0.22rem 0.55rem; font-size: 0.76rem; }
 }
+
+/* Mobile chat sheet: app.css gives every <section> 3.5rem top padding, which left a
+   blank band above the Compass header. Reset it so the header sits at the card padding. */
+#pdx-compass-overlay section.pdx-co-card.pdx-co-chat,
+#pdx-compass-overlay section.pdx-co-card.pdx-co-welcome { padding-top: 0.6rem !important; padding-bottom: 1rem !important; }
+/* First-visit hero tour on phones: drop the pointer's step label below the
+   "Tap to let Compass introduce PolitiDex" button so it never sits on the hero subtitle. */
+@media (max-width: 640px) {
+  .pdx-co-pointer[data-intro-tour="active"] .pdx-co-pointer-pill { top: 76px; left: 18px; }
+}

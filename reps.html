@@ -180,13 +180,40 @@
       border-radius: 0.55rem; padding: 0.3rem 0.65rem;
     }
     .wrm-contact:hover, .wrm-contact:focus-visible { background: #fad96a; }
-    /* Balanced seat actions: Contact and Compare share one full-width column. */
-    .wrm-contact {
-      align-self: stretch; display: flex; align-items: center; justify-content: center;
-      width: 100%; box-sizing: border-box; min-height: 44px; margin: 0.1rem 0 0.3rem;
-      text-align: center; white-space: normal; line-height: 1.2;
+    /* Compact seat actions: one tidy row of small pills at the "Work this seat" scale. */
+    .wrm-seatacts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.28rem; margin: 0.1rem 0 0.3rem; }
+    .wrm-seatacts .wrm-seatcompare { display: contents; }
+    .wrm-seatacts .rs-seat-strip { display: contents; }
+    .wrm-seatacts .rs-seat-team { order: 5; flex-basis: 100%; margin-top: 0.1rem; }
+    .wrm-seatacts .rs-seat-work { order: 6; min-height: 34px; }
+    .wrm-seatacts .rs-seat-stance { order: 7; }
+    .wrm-seatacts .wrm-viewrec,
+    .wrm-seatacts .rs-entry,
+    .wrm-seatacts .wrm-contact {
+      order: 1; flex: 0 1 auto; width: auto; align-self: center;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;
+      min-height: 34px; padding: 0.25rem 0.45rem; margin: 0; box-sizing: border-box;
+      border-radius: 999px; white-space: nowrap; text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.1;
     }
-    .wrm-seatcompare .rs-seat-strip, .wrm-seatcompare .rs-entry { width: 100%; box-sizing: border-box; }
+    .wrm-seatacts .wrm-viewrec { order: 1; color: #0a0f1e; background: linear-gradient(135deg, #fad96a, #e6b800); border: 1px solid #f5c842; }
+    .wrm-seatacts .rs-entry { order: 2; }
+    .wrm-seatacts .rs-entry .rs-entry-go { display: none; }
+    .wrm-seatacts .rs-entry .rs-entry-txt { flex: none; }
+    .wrm-seatacts .wrm-contact {
+      order: 3; color: #fde68a; background: rgba(245, 200, 66, 0.08); border: 1px solid rgba(245, 200, 66, 0.45);
+    }
+    .wrm-seatacts .wrm-contact:hover, .wrm-seatacts .wrm-contact:focus-visible { background: rgba(245, 200, 66, 0.18); color: #fff7dd; }
+    /* "Known for" stance tags introducing the rep. */
+    .wrm-stances { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: -0.15rem 0 0.25rem 0.55rem; }
+    .wrm-stances-k { font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #7f93b4; }
+    .wrm-stance {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 0.1rem 0.45rem; border-radius: 999px;
+      color: var(--pdx-ic, #cfe0f7); border: 1px solid var(--pdx-ic, rgba(148, 163, 184, 0.4));
+      background: var(--pdx-ic-wash, rgba(148, 163, 184, 0.08));
+    }
     /* Compact Word vs. Action mini-stats in the right-hand space of each seat row. */
     .wrm-wva {
       flex: none; display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 0.3rem;
@@ -195,7 +222,8 @@
       text-align: right; max-width: 7.2rem;
     }
     .wrm-wva-k { grid-column: 1 / -1; font-size: 0.56rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #f5c842; }
-    .wrm-wva-score { font-family: 'Bebas Neue', sans-serif; font-size: 1.15rem; color: #fff; }
+    .wrm-wva-score { font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; color: #fff; }
+    .wrm-wva-pct { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 800; color: #f5c842; margin-left: 1px; }
     .wrm-wva-sub { font-size: 0.6rem; font-weight: 700; color: #9fb4d4; white-space: nowrap; }
     @media (max-width: 420px) { .wrm-row:has(.wrm-wva) .wrm-rowgo { display: none; } }
   </style>
@@ -813,6 +841,7 @@
   <script defer src="/nv-ballot-2026.js"></script>
   <script defer src="/ca-ballot-2026.js"></script>
   <script defer src="/wa-ballot-2026.js"></script>
+  <script defer src="/issue-colors.js"></script>
   <script defer src="/who-represents-me.js"></script>
   <!-- The contact composer for the Contact button on each seat (no panel here). -->
   <script defer src="/ballot-actions.js"></script>
