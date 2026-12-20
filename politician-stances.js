@@ -3481,25 +3481,268 @@
         ] },
     ],
     thune: [ // John Thune — 🏛 U.S. Senate Majority Leader (R-SD)
-      { topic:'Shepherded H.R.1', icon:'🏛', pos:'support', issueKey:'lower_taxes', issueStance:'support', text:'As Majority Leader, guided the One Big Beautiful Bill Act to a 51-50 Senate vote, with the Vice President breaking the 50-50 tie (July 1, 2025) and delivered the first rescissions package in ~30 years.', source:{label:'The Hill', url:'https://thehill.com/homenews/senate/5379224-senate-passes-trump-gop-megabill/'} },
-      { topic:'Defended the Filibuster', icon:'🛡', pos:'support', issueKey:'democracy_balance', issueStance:'support', text:'Repeatedly resisted Trump\'s demand to abolish the legislative filibuster, warning it would \'haunt\' Republicans in the minority — even as Trump called filibuster defenders \'fools.\'', source:{label:'The Hill', url:'https://thehill.com/homenews/senate/5599623-schumer-shutdown-progressive-anger/'} },
+      { topic:'Shepherded H.R.1', icon:'🏛', pos:'support', issueKey:'lower_taxes', issueStance:'support', text:'As Majority Leader, guided the One Big Beautiful Bill Act to a 51-50 Senate vote, with the Vice President breaking the 50-50 tie (July 1, 2025) and delivered the first rescissions package in ~30 years. On CNBC, May 9, 2025, he said, “Well, I don\'t want to see taxes go up on anybody.”', source:{label:'The Hill', url:'https://thehill.com/homenews/senate/5379224-senate-passes-trump-gop-megabill/'},
+        sources:[
+          { type:"interview (YouTube, CNBC)", label:"YouTube — John Thune | CNBC, May 9, 2025 (at 0:44)", date:"2025-05-09", link:"https://youtu.be/sYbZfU368Ps?t=44", excerpt:"\"Well, I don't want to see taxes go up on anybody.\"" }
+        ] },
+      { topic:'Defended the Filibuster', icon:'🛡', pos:'support', issueKey:'democracy_balance', issueStance:'support', text:'Repeatedly resisted Trump\'s demand to abolish the legislative filibuster, warning it would \'haunt\' Republicans in the minority — even as Trump called filibuster defenders \'fools.\' On The Ben Shapiro Show, October 23, 2025, he said, “The legislative filibuster is designed to protect the voice of the minority in this country”', source:{label:'The Hill', url:'https://thehill.com/homenews/senate/5599623-schumer-shutdown-progressive-anger/'},
+        sources:[
+          { type:"interview (YouTube, The Ben Shapiro Show)", label:"YouTube — John Thune | The Ben Shapiro Show, Oct. 23, 2025 (at 4:25)", date:"2025-10-23", link:"https://youtu.be/jEGCgwjIyMU?t=265", excerpt:"\"The legislative filibuster is designed to protect the voice of the minority in this country\"" }
+        ] },
       { topic:'Judicial Confirmation Blitz', icon:'⚖️', pos:'mixed', issueKey:'democracy_balance', issueStance:'mixed', text:'Confirmed judges at a record early-term pace and changed Senate rules (Sept. 2025) to speed nominations, while keeping the blue-slip custom against Trump\'s wishes.', source:{label:'thune.senate.gov', url:'https://www.thune.senate.gov/public/index.cfm/2025/9/thune-republicans-protect-decades-of-senate-precedent-on-confirmations'} },
       // ── National priority-issue deepening · July 2026 (verified, sourced) ──────
       { topic:'Trade & Agriculture', icon:'🌾', pos:'mixed', issueKey:'econ_trade', issueStance:'mixed', text:'A longtime free-trade Republican from a farm state, Thune has emphasized opening export markets for American agriculture and pressed for trade certainty for South Dakota producers even amid the administration\'s tariff push.', source:{label:'thune.senate.gov', url:'https://www.thune.senate.gov'} },
     // ── National priority-issue deepening · chairs/cabinet wave (July 2026) ──────
       { topic:'Government Spending & Debt', icon:'📉', pos:'mixed', issueKey:'national_debt', issueStance:'mixed', text:'As Majority Leader, Thune pairs support for the 2025 tax law with calls to curb spending and pass the first rescissions package in about 30 years, while the CBO projects the combined agenda widens near-term deficits.', source:{label:'Congressional Budget Office', url:'https://www.cbo.gov/'} },
-      { topic:'Cutting Spending', icon:'✂️', pos:'mixed', issueKey:'cut_spending', issueStance:'mixed', text:'As Majority Leader, Thune pairs support for the 2025 tax law with calls to curb spending and pass the first rescissions package in about 30 years, while the CBO projects the combined agenda widens near-term deficits.', source:{label:'Congressional Budget Office', url:'https://www.cbo.gov/'} },
-      { topic:'Israel & Foreign Aid', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'A steady supporter of military aid to Israel and the alliance, Thune has moved security-assistance measures through the Senate and frames the partnership as deterrence against Iran.', source:{label:'CRS — U.S. Foreign Aid to Israel (RL33222)', url:'https://crsreports.congress.gov/product/pdf/RL/RL33222'} },
+      { topic:'Cutting Spending', icon:'✂️', pos:'mixed', issueKey:'cut_spending', issueStance:'mixed', text:'As Majority Leader, Thune pairs support for the 2025 tax law with calls to curb spending and pass the first rescissions package in about 30 years, while the CBO projects the combined agenda widens near-term deficits. On Ruthless Podcast, July 24, 2025, he said, “for the first time in a long time, we actually did something to bend the spending curve down.”', source:{label:'Congressional Budget Office', url:'https://www.cbo.gov/'},
+        sources:[
+          { type:"podcast (YouTube, Ruthless Podcast)", label:"YouTube — John Thune | Ruthless Podcast, Jul. 24, 2025 (at 5:57)", date:"2025-07-24", link:"https://youtu.be/oHTIsVYelC0?t=357", excerpt:"\"for the first time in a long time, we actually did something to bend the spending curve down.\"" }
+        ] },
+      { topic:'Israel & Foreign Aid', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'A steady supporter of military aid to Israel and the alliance, Thune has moved security-assistance measures through the Senate and frames the partnership as deterrence against Iran. On The Ben Shapiro Show, October 23, 2025, he said, “Hamas is still active and in my view, they need to be completely obliterated or at least disarmed so that they are not a factor in in governing uh the Gaza Strip.”', source:{label:'CRS — U.S. Foreign Aid to Israel (RL33222)', url:'https://crsreports.congress.gov/product/pdf/RL/RL33222'},
+        sources:[
+          { type:"interview (YouTube, The Ben Shapiro Show)", label:"YouTube — John Thune | The Ben Shapiro Show, Oct. 23, 2025 (at 8:13)", date:"2025-10-23", link:"https://youtu.be/jEGCgwjIyMU?t=493", excerpt:"\"Hamas is still active and in my view, they need to be completely obliterated or at least disarmed so that they are not a factor in in governing uh the Gaza Strip.\"" }
+        ] },
       // ── Recent action · the 2025 government shutdown (Batch 14, July 2026, verified) ──
       { topic:'The 2025 Government Shutdown', icon:'🏛', pos:'mixed', issueKey:'national_debt', issueStance:'mixed', text:'As Majority Leader, steered the Senate through the record-long fall-2025 government shutdown, holding his conference together on the funding fight and negotiating the deal that reopened the government in November.', source:{label:'The Hill', url:'https://thehill.com/homenews/senate/5599623-schumer-shutdown-progressive-anger/'} },
       { topic:'Permanent Schedule I for Fentanyl Analogues', icon:'💊', pos:'support', issueKey:'immig_fentanyl', issueStance:'support', text:'Argues fentanyl analogues should be permanently classified as Schedule I so traffickers cannot dodge the law by tweaking the chemistry: the change, he says, gives law enforcement “the certainty they need” to keep prosecuting the copycat compounds cartels invent.', source:{label:'Thune Senate Office', url:'https://www.thune.senate.gov/public/index.cfm/2025/3/thune-the-halt-fentanyl-act-will-help-save-lives'} },
       // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
       { topic:"Farm Bill & Farm Programs", icon:"🌽", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
-        text:"On the Senate floor he backed the farm bill (H.R. 11270): “Congress should be passing a farm bill about every five years. It’s been eight,” and said the Senate would send it to the president before Christmas.",
+        text:"On the Senate floor he backed the farm bill (H.R. 11270): “Congress should be passing a farm bill about every five years. It’s been eight,” and said the Senate would send it to the president before Christmas. On Dakota News Now (South Dakota local TV), September 9, 2026, he said, “we want to get to conference with the House and get a bill that we can get across the floor of the Senate.”",
         detail:"Campaign claim, not a vote — thune.senate.gov — floor remarks, 2026-12-14.",
         source:{label:"thune.senate.gov — floor remarks, 2026-12-14", url:"https://www.thune.senate.gov/news/press-releases/thune-farm-bill-delivers-for-americas-farmers-and-ranchers/"},
         sources:[
           { type:"floor remarks", label:"thune.senate.gov — floor remarks, 2026-12-14", date:"2026-12-14", link:"https://www.thune.senate.gov/news/press-releases/thune-farm-bill-delivers-for-americas-farmers-and-ranchers/", excerpt:"“Madam President, Congress should be passing a farm bill about every five years. “It’s been eight. “And before the Senate leaves for Christmas, we’re going to get this ... legislation to the president’s desk." },
+          { type:"interview (YouTube, Dakota News Now (South Dakota local TV))", label:"YouTube — John Thune | Dakota News Now (South Dakota local TV), Sep. 9, 2026 (at 0:34)", date:"2026-09-09", link:"https://youtu.be/g9AmzsHefKI?t=34", excerpt:"\"we want to get to conference with the House and get a bill that we can get across the floor of the Senate.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
+        text:"Says the U.S. must do everything it can to assist Ukraine militarily against Russia's invasion and make the invasion as painful as possible economically for Putin, whom he calls the aggressor. On KEVN Black Hills Fox (South Dakota local TV), February 26, 2022, he said, “we have to do everything we can to assist the resistance um militarily in ukraine”",
+        evidence:"KEVN Black Hills Fox (South Dakota local TV), February 26, 2022, at 3:52.",
+        detail:"Stated position, not a vote — YouTube — John Thune | KEVN Black Hills Fox (South Dakota local TV), Feb. 26, 2022 (at 3:52)",
+        source:{label:"YouTube — John Thune | KEVN Black Hills Fox (South Dakota local TV), Feb. 26, 2022 (at 3:52)", url:"https://youtu.be/aNDM1TNDdq0?t=232"},
+        sources:[
+          { type:"interview (YouTube, KEVN Black Hills Fox (South Dakota local TV))", label:"YouTube — John Thune | KEVN Black Hills Fox (South Dakota local TV), Feb. 26, 2022 (at 3:52)", date:"2022-02-26", link:"https://youtu.be/aNDM1TNDdq0?t=232", excerpt:"\"we have to do everything we can to assist the resistance um militarily in ukraine\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"Said he would support adding some amount of military aid for Ukraine to a government funding bill, saying most Republicans believe Ukraine should get whatever weapon systems it needs to succeed on the battlefield, while expecting reluctance to go beyond military aid. On Punchbowl News, September 20, 2022, he said, “I I would support um yeah some amount of military aid I think for a lot of Republicans the uh the line is going to be military aid most of us believe that we ought to give them whatever weapon systems everything they need to succeed on the battlefield”",
+        evidence:"Punchbowl News, September 20, 2022, at 2:25.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Punchbowl News, Sep. 20, 2022 (at 2:25)",
+        source:{label:"YouTube — John Thune | Punchbowl News, Sep. 20, 2022 (at 2:25)", url:"https://youtu.be/Zm2ndK4X_PY?t=145"},
+        sources:[
+          { type:"interview (YouTube, Punchbowl News)", label:"YouTube — John Thune | Punchbowl News, Sep. 20, 2022 (at 2:25)", date:"2022-09-20", link:"https://youtu.be/Zm2ndK4X_PY?t=145", excerpt:"\"I I would support um yeah some amount of military aid I think for a lot of Republicans the uh the line is going to be military aid most of us believe that we ought to give them whatever weapon systems everything they need to succeed on the battlefield\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Sanctions on Russia", icon:"🇷🇺", pos:"support", issueKey:"russia_sanctions", issueStance:"support", claim:'campaign',
+        text:"Backed crushing economic sanctions on Russia and sanctioning the Nord Stream (Putin) pipeline, crediting the administration for imposing sanctions but saying it should have acted months earlier. On KEVN Black Hills Fox (South Dakota local TV), February 26, 2022, he said, “i think crushing economic sanctions and um you know we should have and the administration has done it and i give them credit for doing it now they should have done it months ago we tried to do it in the senate we had a vote on sanctioning the putin pipeline”",
+        evidence:"KEVN Black Hills Fox (South Dakota local TV), February 26, 2022, at 14:50.",
+        detail:"Stated position, not a vote — YouTube — John Thune | KEVN Black Hills Fox (South Dakota local TV), Feb. 26, 2022 (at 14:50)",
+        source:{label:"YouTube — John Thune | KEVN Black Hills Fox (South Dakota local TV), Feb. 26, 2022 (at 14:50)", url:"https://youtu.be/aNDM1TNDdq0?t=890"},
+        sources:[
+          { type:"interview (YouTube, KEVN Black Hills Fox (South Dakota local TV))", label:"YouTube — John Thune | KEVN Black Hills Fox (South Dakota local TV), Feb. 26, 2022 (at 14:50)", date:"2022-02-26", link:"https://youtu.be/aNDM1TNDdq0?t=890", excerpt:"\"i think crushing economic sanctions and um you know we should have and the administration has done it and i give them credit for doing it now they should have done it months ago we tried to do it in the senate we had a vote on sanctioning the putin pipeline\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"NATO Commitment", icon:"🛡️", pos:"support", issueKey:"nato_commitment", issueStance:"support", claim:'campaign',
+        text:"Calls himself a big believer in allies and says the U.S. needs to work with NATO and other allies who share its view of freedom and democracy, because alliances are a deterrent to bad behavior. On Punchbowl News, September 11, 2025, he said, “I'm a big believer in allies. And I think that NATO, other allies around the world, um, people who share our view of freedom and democracy, um, we need to be working with them.”",
+        evidence:"Punchbowl News, September 11, 2025, at 4:45.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Punchbowl News, Sep. 11, 2025 (at 4:45)",
+        source:{label:"YouTube — John Thune | Punchbowl News, Sep. 11, 2025 (at 4:45)", url:"https://youtu.be/uQm3zkUrTQ8?t=285"},
+        sources:[
+          { type:"interview (YouTube, Punchbowl News)", label:"YouTube — John Thune | Punchbowl News, Sep. 11, 2025 (at 4:45)", date:"2025-09-11", link:"https://youtu.be/uQm3zkUrTQ8?t=285", excerpt:"\"I'm a big believer in allies. And I think that NATO, other allies around the world, um, people who share our view of freedom and democracy, um, we need to be working with them.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Government Shutdowns", icon:"⏸", pos:"oppose", issueKey:"government_shutdowns", issueStance:"oppose", claim:'campaign',
+        text:"Opposed a government shutdown, agreeing with Chuck Schumer that a shutdown would be \"chaotic, harmful, and painful\" and saying \"that's why we shouldn't do it,\" and urged keeping the government open before negotiating other issues. On Meet the Press (NBC), September 28, 2025, he said, “Chuck Schumer said a few months ago that a government shutdown would be chaotic, harmful, and painful. He's right, and that's why we shouldn't do it.”",
+        evidence:"Meet the Press (NBC), September 28, 2025, at 11:58.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 11:58)",
+        source:{label:"YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 11:58)", url:"https://youtu.be/sjU5eue7i9c?t=718"},
+        sources:[
+          { type:"interview (YouTube, Meet the Press (NBC))", label:"YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 11:58)", date:"2025-09-28", link:"https://youtu.be/sjU5eue7i9c?t=718", excerpt:"\"Chuck Schumer said a few months ago that a government shutdown would be chaotic, harmful, and painful. He's right, and that's why we shouldn't do it.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"ACA Premium Tax Credits", icon:"🧾", pos:"mixed", issueKey:"aca_subsidies", issueStance:"mixed", claim:'campaign',
+        text:"Said he is \"certainly open\" to a conversation about the ACA premium tax credits once the government is funded and that there is \"potentially a path forward,\" while calling the program \"desperately in need of reform\" and \"fraught with waste, fraud, and abuse.\" On Meet the Press (NBC), September 28, 2025, he said, “let's have a conversation about those premium tax credits. I'm certainly open to that.”",
+        evidence:"Meet the Press (NBC), September 28, 2025, at 9:21.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 9:21)",
+        source:{label:"YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 9:21)", url:"https://youtu.be/sjU5eue7i9c?t=561"},
+        sources:[
+          { type:"interview (YouTube, Meet the Press (NBC))", label:"YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 9:21)", date:"2025-09-28", link:"https://youtu.be/sjU5eue7i9c?t=561", excerpt:"\"let's have a conversation about those premium tax credits. I'm certainly open to that.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"No Tax on Tips", icon:"💵", pos:"support", issueKey:"no_tax_on_tips", issueStance:"support", claim:'campaign',
+        text:"Endorsed the tax package's emphasis on working Americans, citing \"no tax on tips, no tax on overtime, trying to lower taxes on people who are on social security.\" On CNBC, May 9, 2025, he said, “there's particular emphasis on working Americans. Hence, no tax on tips, no tax on overtime, trying to lower taxes on people who are on social security.”",
+        evidence:"CNBC, May 9, 2025, at 1:05.",
+        detail:"Stated position, not a vote — YouTube — John Thune | CNBC, May 9, 2025 (at 1:05)",
+        source:{label:"YouTube — John Thune | CNBC, May 9, 2025 (at 1:05)", url:"https://youtu.be/sYbZfU368Ps?t=65"},
+        sources:[
+          { type:"interview (YouTube, CNBC)", label:"YouTube — John Thune | CNBC, May 9, 2025 (at 1:05)", date:"2025-05-09", link:"https://youtu.be/sYbZfU368Ps?t=65", excerpt:"\"there's particular emphasis on working Americans. Hence, no tax on tips, no tax on overtime, trying to lower taxes on people who are on social security.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Medicaid & SNAP Work Requirements", icon:"📝", pos:"support", issueKey:"safety_net_work_requirements", issueStance:"support", claim:'campaign',
+        text:"Backed Medicaid work requirements as a reform that can slow the growth of spending \"without hurting beneficiaries,\" saying it saves over $100 billion. On CNBC, May 9, 2025, he said, “I think work requirements is a good example of that.”",
+        evidence:"CNBC, May 9, 2025, at 7:31.",
+        detail:"Stated position, not a vote — YouTube — John Thune | CNBC, May 9, 2025 (at 7:31)",
+        source:{label:"YouTube — John Thune | CNBC, May 9, 2025 (at 7:31)", url:"https://youtu.be/sYbZfU368Ps?t=451"},
+        sources:[
+          { type:"interview (YouTube, CNBC)", label:"YouTube — John Thune | CNBC, May 9, 2025 (at 7:31)", date:"2025-05-09", link:"https://youtu.be/sYbZfU368Ps?t=451", excerpt:"\"I think work requirements is a good example of that.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect Medicaid", icon:"🏥", pos:"mixed", issueKey:"medicaid", issueStance:"mixed", claim:'campaign',
+        text:"Called Medicaid \"the big driver of federal spending,\" saying states \"have figured out how to game it\" and that it is \"out of control,\" while backing reforms such as work requirements that slow spending \"without hurting beneficiaries.\" On CNBC, May 9, 2025, he said, “the big driver of federal spending is is Medicaid. And a lot of that's because the states have figured out how to game it.”",
+        evidence:"CNBC, May 9, 2025, at 5:29.",
+        detail:"Stated position, not a vote — YouTube — John Thune | CNBC, May 9, 2025 (at 5:29)",
+        source:{label:"YouTube — John Thune | CNBC, May 9, 2025 (at 5:29)", url:"https://youtu.be/sYbZfU368Ps?t=329"},
+        sources:[
+          { type:"interview (YouTube, CNBC)", label:"YouTube — John Thune | CNBC, May 9, 2025 (at 5:29)", date:"2025-05-09", link:"https://youtu.be/sYbZfU368Ps?t=329", excerpt:"\"the big driver of federal spending is is Medicaid. And a lot of that's because the states have figured out how to game it.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"USAID & Foreign Aid Cuts", icon:"🌍", pos:"mixed", issueKey:"usaid_foreign_aid", issueStance:"mixed", claim:'campaign',
+        text:"Said not every USAID program \"is created equally\" and that a selective, targeted search for savings is needed, while noting some programs are impactful and \"have national security implications.\" On CNBC, May 9, 2025, he said, “not every every USID program is created equally. And that's why that's why you have to be selective and targeted when you figure out where do we want to find savings.”",
+        evidence:"CNBC, May 9, 2025, at 14:16.",
+        detail:"Stated position, not a vote — YouTube — John Thune | CNBC, May 9, 2025 (at 14:16)",
+        source:{label:"YouTube — John Thune | CNBC, May 9, 2025 (at 14:16)", url:"https://youtu.be/sYbZfU368Ps?t=856"},
+        sources:[
+          { type:"interview (YouTube, CNBC)", label:"YouTube — John Thune | CNBC, May 9, 2025 (at 14:16)", date:"2025-05-09", link:"https://youtu.be/sYbZfU368Ps?t=856", excerpt:"\"not every every USID program is created equally. And that's why that's why you have to be selective and targeted when you figure out where do we want to find savings.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Department of Government Efficiency (DOGE)", icon:"🏛", pos:"support", issueKey:"doge", issueStance:"support", claim:'campaign',
+        text:"On DOGE's review of USAID spending, said \"every one of these government programs has waste, fraud, and abuse in it\" and \"the scrub is is long overdue,\" while saying it should be done by evaluating what is mission critical. On CNBC, May 9, 2025, he said, “I think every one of these government programs has waste, fraud, and abuse in it. And that's why the scrub is is long overdue.”",
+        evidence:"CNBC, May 9, 2025, at 14:25.",
+        detail:"Stated position, not a vote — YouTube — John Thune | CNBC, May 9, 2025 (at 14:25)",
+        source:{label:"YouTube — John Thune | CNBC, May 9, 2025 (at 14:25)", url:"https://youtu.be/sYbZfU368Ps?t=865"},
+        sources:[
+          { type:"interview (YouTube, CNBC)", label:"YouTube — John Thune | CNBC, May 9, 2025 (at 14:25)", date:"2025-05-09", link:"https://youtu.be/sYbZfU368Ps?t=865", excerpt:"\"I think every one of these government programs has waste, fraud, and abuse in it. And that's why the scrub is is long overdue.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"National Guard & Federal Troop Deployments", icon:"🪖", pos:"mixed", issueKey:"guard_authority", issueStance:"mixed", claim:'campaign',
+        text:"On sending troops into Portland, said \"it depends on what he he's using it for\" and that the president \"has the authority\" to protect threatened federal law enforcement or federal buildings, calling these case-by-case decisions based on the threat. On Meet the Press (NBC), September 28, 2025, he said, “Well, it depends on what he he's using it for. If there are federal law enforcement officials that are threatened in some of these cities or federal assets or federal buildings, he has the authority to do that.”",
+        evidence:"Meet the Press (NBC), September 28, 2025, at 15:57.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 15:57)",
+        source:{label:"YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 15:57)", url:"https://youtu.be/sjU5eue7i9c?t=957"},
+        sources:[
+          { type:"interview (YouTube, Meet the Press (NBC))", label:"YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 15:57)", date:"2025-09-28", link:"https://youtu.be/sjU5eue7i9c?t=957", excerpt:"\"Well, it depends on what he he's using it for. If there are federal law enforcement officials that are threatened in some of these cities or federal assets or federal buildings, he has the authority to do that.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Power of the Purse", icon:"💵", pos:"support", issueKey:"power_of_purse", issueStance:"support", claim:'campaign',
+        text:"Said Congress as a co-equal branch has \"the power of the purse, which is funding\" and the power of oversight as levers when administrations assert authority. On Meet the Press (NBC), September 28, 2025, he said, “Congress as a co-equal independent branch of the government has our job to do. And one of the levers we have is the power of the purse, which is funding.”",
+        evidence:"Meet the Press (NBC), September 28, 2025, at 17:19.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 17:19)",
+        source:{label:"YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 17:19)", url:"https://youtu.be/sjU5eue7i9c?t=1039"},
+        sources:[
+          { type:"interview (YouTube, Meet the Press (NBC))", label:"YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 17:19)", date:"2025-09-28", link:"https://youtu.be/sjU5eue7i9c?t=1039", excerpt:"\"Congress as a co-equal independent branch of the government has our job to do. And one of the levers we have is the power of the purse, which is funding.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Congress as a Check on the Executive", icon:"⚖️", pos:"support", issueKey:"checks_balances", issueStance:"support", claim:'campaign',
+        text:"Said Congress as a \"co-equal independent branch\" has its job to do through the power of the purse and oversight, with the courts resolving many disputes over executive authority. On Meet the Press (NBC), September 28, 2025, he said, “And yes, Congress as a co-equal independent branch of the government has our job to do.”",
+        evidence:"Meet the Press (NBC), September 28, 2025, at 17:19.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 17:19)",
+        source:{label:"YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 17:19)", url:"https://youtu.be/sjU5eue7i9c?t=1039"},
+        sources:[
+          { type:"interview (YouTube, Meet the Press (NBC))", label:"YouTube — John Thune | Meet the Press (NBC), Sep. 28, 2025 (at 17:19)", date:"2025-09-28", link:"https://youtu.be/sjU5eue7i9c?t=1039", excerpt:"\"And yes, Congress as a co-equal independent branch of the government has our job to do.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Tariffs & Trade Authority", icon:"⚖️", pos:"support", issueKey:"tariffs_authority", issueStance:"support", claim:'campaign',
+        text:"Said trade and tariffs \"historically, constitutionally\" fall under Congress, the Article One branch, and \"I'd like to have more of it there.\" On Punchbowl News, September 11, 2025, he said, “historically, constitutionally, trade and tariffs fall under the article one branch of the government and and I'd like to have more of it there, frank frankly.”",
+        evidence:"Punchbowl News, September 11, 2025, at 12:10.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Punchbowl News, Sep. 11, 2025 (at 12:10)",
+        source:{label:"YouTube — John Thune | Punchbowl News, Sep. 11, 2025 (at 12:10)", url:"https://youtu.be/uQm3zkUrTQ8?t=730"},
+        sources:[
+          { type:"interview (YouTube, Punchbowl News)", label:"YouTube — John Thune | Punchbowl News, Sep. 11, 2025 (at 12:10)", date:"2025-09-11", link:"https://youtu.be/uQm3zkUrTQ8?t=730", excerpt:"\"historically, constitutionally, trade and tariffs fall under the article one branch of the government and and I'd like to have more of it there, frank frankly.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Federal Reserve Independence", icon:"🏦", pos:"support", issueKey:"fed_independence", issueStance:"support", claim:'campaign',
+        text:"Said \"it's really important that the fed's independence be preserved\" so monetary policy is not intertwined with politics or \"susceptible to the winds of politics.\" On Punchbowl News, September 11, 2025, he said, “it's it's really important that the fed's independence be preserved. that it not be intertwined in politics”",
+        evidence:"Punchbowl News, September 11, 2025, at 14:17.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Punchbowl News, Sep. 11, 2025 (at 14:17)",
+        source:{label:"YouTube — John Thune | Punchbowl News, Sep. 11, 2025 (at 14:17)", url:"https://youtu.be/uQm3zkUrTQ8?t=857"},
+        sources:[
+          { type:"interview (YouTube, Punchbowl News)", label:"YouTube — John Thune | Punchbowl News, Sep. 11, 2025 (at 14:17)", date:"2025-09-11", link:"https://youtu.be/uQm3zkUrTQ8?t=857", excerpt:"\"it's it's really important that the fed's independence be preserved. that it not be intertwined in politics\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Same-Sex Marriage", icon:"🏳️‍🌈", pos:"oppose", issueKey:"same_sex_marriage", issueStance:"oppose", claim:'campaign',
+        text:"Asked whether he would support the same-sex marriage bill, answered \"I won't,\" while noting some Republicans were open to it. On Punchbowl News, September 20, 2022, he said, “I won't but I know that there are members on our side who as they think about this issue um are open to that idea”",
+        evidence:"Punchbowl News, September 20, 2022, at 5:14.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Punchbowl News, Sep. 20, 2022 (at 5:14)",
+        source:{label:"YouTube — John Thune | Punchbowl News, Sep. 20, 2022 (at 5:14)", url:"https://youtu.be/Zm2ndK4X_PY?t=314"},
+        sources:[
+          { type:"interview (YouTube, Punchbowl News)", label:"YouTube — John Thune | Punchbowl News, Sep. 20, 2022 (at 5:14)", date:"2022-09-20", link:"https://youtu.be/Zm2ndK4X_PY?t=314", excerpt:"\"I won't but I know that there are members on our side who as they think about this issue um are open to that idea\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Border Wall", icon:"🧱", pos:"support", issueKey:"border_wall", issueStance:"support", claim:'campaign',
+        text:"Said \"we need uh physical uh barriers we need technological barriers we need more ice agents we need more border patrol agents\" and backed funding border enforcement. On Face the Nation (CBS), January 5, 2025, he said, “we need uh physical uh barriers we need technological barriers we need more ice agents we need more border patrol agents”",
+        evidence:"Face the Nation (CBS), January 5, 2025, at 14:06.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Face the Nation (CBS), Jan. 5, 2025 (at 14:06)",
+        source:{label:"YouTube — John Thune | Face the Nation (CBS), Jan. 5, 2025 (at 14:06)", url:"https://youtu.be/8BwDzrkNmY8?t=846"},
+        sources:[
+          { type:"interview (YouTube, Face the Nation (CBS))", label:"YouTube — John Thune | Face the Nation (CBS), Jan. 5, 2025 (at 14:06)", date:"2025-01-05", link:"https://youtu.be/8BwDzrkNmY8?t=846", excerpt:"\"we need uh physical uh barriers we need technological barriers we need more ice agents we need more border patrol agents\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Proof of Citizenship to Register", icon:"🪪", pos:"support", issueKey:"proof_of_citizenship", issueStance:"support", claim:'campaign',
+        text:"Backed the SAVE America Act goal \"to try and get a requirement in law that in federal elections that you would have to be a citizen in order to register to vote.\" On Special Report with Bret Baier (Fox News), March 17, 2026, he said, “to try and get a requirement in law that in federal elections that you would have to be a citizen in order to register to vote,”",
+        evidence:"Special Report with Bret Baier (Fox News), March 17, 2026, at 2:36.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 2:36)",
+        source:{label:"YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 2:36)", url:"https://youtu.be/AlmxF1gKEZU?t=156"},
+        sources:[
+          { type:"interview (YouTube, Special Report with Bret Baier (Fox News))", label:"YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 2:36)", date:"2026-03-17", link:"https://youtu.be/AlmxF1gKEZU?t=156", excerpt:"\"to try and get a requirement in law that in federal elections that you would have to be a citizen in order to register to vote,\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Voter ID", icon:"🪪", pos:"support", issueKey:"voter_id", issueStance:"support", claim:'campaign',
+        text:"Backed requiring voters to \"show an ID in order to vote in our elections\" as part of the SAVE America Act. On Special Report with Bret Baier (Fox News), March 17, 2026, he said, “you'd have to show an ID in order to vote in our elections.”",
+        evidence:"Special Report with Bret Baier (Fox News), March 17, 2026, at 2:45.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 2:45)",
+        source:{label:"YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 2:45)", url:"https://youtu.be/AlmxF1gKEZU?t=165"},
+        sources:[
+          { type:"interview (YouTube, Special Report with Bret Baier (Fox News))", label:"YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 2:45)", date:"2026-03-17", link:"https://youtu.be/AlmxF1gKEZU?t=165", excerpt:"\"you'd have to show an ID in order to vote in our elections.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Vote by Mail", icon:"📬", pos:"mixed", issueKey:"mail_voting", issueStance:"mixed", claim:'campaign',
+        text:"Said \"there are parts of mail-in balloting that are just rife with fraud,\" citing ballot harvesting, drop boxes and unsolicited mailing, while saying reforms should get after the fraud but also protect voters in states like South Dakota that rely heavily on mail-in balloting. On Special Report with Bret Baier (Fox News), March 17, 2026, he said, “that's an issue that's really important to the president. And there are parts of mail-in balloting that are just rife with fraud.”",
+        evidence:"Special Report with Bret Baier (Fox News), March 17, 2026, at 9:03.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 9:03)",
+        source:{label:"YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 9:03)", url:"https://youtu.be/AlmxF1gKEZU?t=543"},
+        sources:[
+          { type:"interview (YouTube, Special Report with Bret Baier (Fox News))", label:"YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 9:03)", date:"2026-03-17", link:"https://youtu.be/AlmxF1gKEZU?t=543", excerpt:"\"that's an issue that's really important to the president. And there are parts of mail-in balloting that are just rife with fraud.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Iran", icon:"🇮🇷", pos:"support", issueKey:"iran_policy", issueStance:"support", claim:'campaign',
+        text:"Said \"the president was absolutely right to recognize the threat that Iran's nuclear program poses\" and that the strikes were \"long overdue.\" On Special Report with Bret Baier (Fox News), March 17, 2026, he said, “the president was absolutely right to recognize the threat that Iran's nuclear program poses not only to the region, but to the United States and our national security interests.”",
+        evidence:"Special Report with Bret Baier (Fox News), March 17, 2026, at 14:05.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 14:05)",
+        source:{label:"YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 14:05)", url:"https://youtu.be/AlmxF1gKEZU?t=845"},
+        sources:[
+          { type:"interview (YouTube, Special Report with Bret Baier (Fox News))", label:"YouTube — John Thune | Special Report with Bret Baier (Fox News), Mar. 17, 2026 (at 14:05)", date:"2026-03-17", link:"https://youtu.be/AlmxF1gKEZU?t=845", excerpt:"\"the president was absolutely right to recognize the threat that Iran's nuclear program poses not only to the region, but to the United States and our national security interests.\"" }
+        ] },
+
+      // ── Sen. John Thune YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Tariffs & American Industry", icon:"🏭", pos:"mixed", issueKey:"tariffs_growth", issueStance:"mixed", claim:'campaign',
+        text:"Called himself \"generally a skeptic of tariffs that are just universally applied in a blanket way,\" while accepting tariffs as a tool to achieve reciprocity and stressing the importance of keeping trade with Canada open. On Dakota News Now (South Dakota local TV), September 9, 2026, he said, “I'm generally a skeptic of tariffs that are just universally applied in a blanket way.”",
+        evidence:"Dakota News Now (South Dakota local TV), September 9, 2026, at 4:34.",
+        detail:"Stated position, not a vote — YouTube — John Thune | Dakota News Now (South Dakota local TV), Sep. 9, 2026 (at 4:34)",
+        source:{label:"YouTube — John Thune | Dakota News Now (South Dakota local TV), Sep. 9, 2026 (at 4:34)", url:"https://youtu.be/g9AmzsHefKI?t=274"},
+        sources:[
+          { type:"interview (YouTube, Dakota News Now (South Dakota local TV))", label:"YouTube — John Thune | Dakota News Now (South Dakota local TV), Sep. 9, 2026 (at 4:34)", date:"2026-09-09", link:"https://youtu.be/g9AmzsHefKI?t=274", excerpt:"\"I'm generally a skeptic of tariffs that are just universally applied in a blanket way.\"" }
         ] },
     ],
     jeffries: [ // Hakeem Jeffries — 🏛 U.S. House Minority Leader (D-NY)
