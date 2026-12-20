@@ -1,0 +1,596 @@
+{
+  "state": "NC",
+  "stateName": "North Carolina",
+  "legislature": "North Carolina General Assembly",
+  "sessions": [
+    "2025-2026 Regular Session"
+  ],
+  "source": "North Carolina General Assembly official floor roll calls: NCGA Bill Lookup (ncleg.gov/BillLookup/2025) and official Roll Call Vote Transcripts (ncleg.gov/Legislation/Votes/RollCallVoteTranscript/2025)",
+  "bills": [
+    {
+      "bill": "S558",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Prohibit DEI promotion in public higher education",
+      "outcome": "Enacted 2026-06-24 (SL 2026-21, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S558",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits public colleges and universities in North Carolina from promoting specified diversity, equity, and inclusion concepts or maintaining DEI offices and mandates."
+        }
+      ]
+    },
+    {
+      "bill": "S227",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Prohibit DEI promotion in K-12 public schools",
+      "outcome": "Enacted 2026-06-24 (SL 2026-20, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S227",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits North Carolina public school units from promoting specified diversity, equity, and inclusion concepts in instruction, training, and hiring."
+        }
+      ]
+    },
+    {
+      "bill": "S153",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "North Carolina Border Protection Act",
+      "outcome": "Enacted 2026-06-24 (SL 2026-19, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S153",
+      "issues": [
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires state law enforcement agencies to enter cooperation agreements with federal immigration authorities to enforce federal immigration law."
+        },
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Penalizes local governments that adopt sanctuary policies and prohibits UNC constituent institutions from becoming sanctuary universities."
+        },
+        {
+          "issueKey": "immigrant_benefits",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Directs audits and restrictions to ensure state-funded public benefits are restricted to persons lawfully present in North Carolina."
+        }
+      ]
+    },
+    {
+      "bill": "H87",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Opt in to federal school-choice scholarship tax credit",
+      "outcome": "Enacted 2026-06-03 (SL 2026-6, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H87",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Elects North Carolina into the federal tax-credit scholarship program for contributions to scholarship granting organizations supporting private school tuition."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enables North Carolina taxpayers to claim federal tax credits for donations to approved K-12 scholarship granting organizations."
+        }
+      ]
+    },
+    {
+      "bill": "H1089",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Constitutional amendment requiring property tax levy limit",
+      "outcome": "Enacted 2026-05-21 (SL 2026-5)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H1089",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Places a constitutional amendment on the ballot requiring the General Assembly to enact a statutory cap on local property tax levy growth."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a constitutional mandate to restrain local property tax increases across North Carolina."
+        }
+      ]
+    },
+    {
+      "bill": "S1080",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Constitutional amendment capping state income tax at 3.5%",
+      "outcome": "Enacted 2026-05-21 (SL 2026-4)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S1080",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Places a constitutional amendment on the ballot lowering North Carolina's constitutional maximum state income tax rate to 3.5 percent."
+        }
+      ]
+    },
+    {
+      "bill": "S889",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "County property tax reappraisal moratorium for 2026-2027",
+      "outcome": "Enacted 2026-06-19 (SL 2026-8)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S889",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Delays 2026 county property tax reappraisals for one fiscal year by requiring covered counties to use their prior schedule of values for 2026-2027."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Holds down property tax bills for homeowners in counties undergoing 2026 general reappraisals."
+        }
+      ]
+    },
+    {
+      "bill": "S474",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Adjust counties covered by property tax reappraisal moratorium",
+      "outcome": "Enacted 2026-07-08 (SL 2026-47)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S474",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modifies the list of North Carolina counties subject to the 2026-2027 property tax reappraisal moratorium enacted in SL 2026-8."
+        }
+      ]
+    },
+    {
+      "bill": "H926",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Regulatory Reform Act of 2025",
+      "outcome": "Enacted 2025-10-06 (SL 2025-94)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H926",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Rolls back state administrative, occupational licensing, and environmental agency rules to reduce regulatory compliance burdens."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Streamlines on-site wastewater evaluation and state environmental permitting timelines for landowners and developers."
+        }
+      ]
+    },
+    {
+      "bill": "H307",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Iryna's Law: pretrial release, sentencing & death penalty",
+      "outcome": "Enacted 2025-10-03 (SL 2025-93)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H307",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens pretrial release conditions, adds an aggravating sentencing factor, extends youth violent-offense supervision, and funds additional prosecutors."
+        },
+        {
+          "issueKey": "bail_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts pretrial release eligibility and requires stricter detention conditions for defendants charged with serious offenses."
+        },
+        {
+          "issueKey": "death_penalty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modifies capital punishment proceedings to expedite execution appeals and enforce North Carolina's death penalty statutes."
+        }
+      ]
+    },
+    {
+      "bill": "H318",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Criminal Illegal Alien Enforcement Act (ICE detainers)",
+      "outcome": "Enacted 2025-07-29 (SL 2025-85, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H318",
+      "issues": [
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires county sheriffs to notify ICE before releasing prisoners subject to federal immigration detainers and administrative warrants."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands mandatory jail holds and federal transfer coordination to facilitate removal of noncitizens charged with listed criminal offenses."
+        },
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars local jails from releasing detainees covered by ICE detainers without advance federal notification and hold compliance."
+        }
+      ]
+    },
+    {
+      "bill": "H805",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Recognize two sexes, parental library access & religious opt-out",
+      "outcome": "Enacted 2025-07-29 (SL 2025-84, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H805",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Defines sex strictly as two biological sexes in state law, restricts birth-certificate sex changes, limits state funding for gender transition, and expands civil liability for transition procedures."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Grants parents expanded access to school library catalogs and allows excusal of students from specified classroom discussions and activities."
+        },
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects students with religious objections by letting them be excused from conflicting classroom discussions or school activities."
+        }
+      ]
+    },
+    {
+      "bill": "H549",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Clarify and expand State Auditor powers",
+      "outcome": "Enacted 2025-07-29 (SL 2025-83, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H549",
+      "issues": [
+        {
+          "issueKey": "audit_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands the State Auditor's authority to inspect state agency records and audit public expenditures across executive departments."
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Broadens independent oversight and records access for the State Auditor to report on agency performance and public spending."
+        }
+      ]
+    },
+    {
+      "bill": "H402",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Limit agency rules with substantial financial costs (REINS Act)",
+      "outcome": "Enacted 2025-07-29 (SL 2025-82, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H402",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts state agencies from adopting regulations with major aggregate economic costs unless ratified by the General Assembly or approved by a supermajority board vote."
+        }
+      ]
+    },
+    {
+      "bill": "H193",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Firearm carry at nonpublic schools and worship sites",
+      "outcome": "Enacted 2025-07-29 (SL 2025-81, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H193",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes concealed firearm carry by approved staff and volunteers at nonpublic schools and by attendees at houses of worship sharing educational property."
+        },
+        {
+          "issueKey": "school_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows private school boards to authorize trained employees and volunteers to carry defensive weapons on school grounds."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases criminal penalties and judicial pretrial-release requirements for assaults or threats against elected and court officials."
+        }
+      ]
+    },
+    {
+      "bill": "S254",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Charter School Review Board & charter school autonomy",
+      "outcome": "Enacted 2025-07-29 (SL 2025-80, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S254",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens the independent North Carolina Charter Schools Review Board and expands operational autonomy for public charter schools."
+        }
+      ]
+    },
+    {
+      "bill": "S416",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Personal Privacy Protection Act (nonprofit donor privacy)",
+      "outcome": "Enacted 2025-07-29 (SL 2025-79, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S416",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits state and local public agencies from collecting, disclosing, or releasing personal identifying information about nonprofit members and donors."
+        },
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Shields anonymous association and charitable giving to nonprofit organizations from compulsory government disclosure."
+        }
+      ]
+    },
+    {
+      "bill": "S266",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Power Bill Reduction Act: repeal 2030 carbon target & baseload financing",
+      "outcome": "Enacted 2025-07-29 (SL 2025-78, veto overridden)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S266",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Eliminates North Carolina's statutory 2030 interim carbon-reduction deadline for regulated electric public utilities."
+        },
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes construction-work-in-progress financing recovery for new baseload electric generating plants."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes interim emissions deadlines and backs dispatchable baseload generation investment to meet rising electricity demand."
+        }
+      ]
+    },
+    {
+      "bill": "S442",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Juvenile care and adoption biological-sex parental protection",
+      "outcome": "Enacted 2025-07-03 (SL 2025-59)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S442",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Codifies that raising a child consistent with biological sex cannot by itself be treated as abuse, neglect, or unfitness in juvenile and adoption proceedings."
+        },
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Protects parents and prospective adoptive families who decline to affirm a child's gender identity distinct from biological sex."
+        }
+      ]
+    },
+    {
+      "bill": "H768",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Building/fire code exemptions & 401 water certification timelines",
+      "outcome": "Enacted 2025-07-02 (SL 2025-50)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H768",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory timelines and limits on DEQ review of Section 401 water quality certifications for projects eligible for nationwide permits."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Directs the Building Code Council to clarify exemptions from in-building emergency responder radio coverage mandates."
+        }
+      ]
+    },
+    {
+      "bill": "S472",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "401 water quality certification & coastal permitting reform",
+      "outcome": "Enacted 2025-07-02 (SL 2025-48)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S472",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reforms DEQ Section 401 water quality certification procedures and streamlines permitting for upland basin marinas."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Exempts specified man-made ditches from Coastal Area Management Act jurisdiction and narrows state environmental review."
+        }
+      ]
+    },
+    {
+      "bill": "H568",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Department of Labor OSHA subpoena and inspection reform",
+      "outcome": "Enacted 2025-06-27 (SL 2025-28)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H568",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Limits third-party subpoenas of NC Department of Labor inspectors and revises occupational safety citation procedures."
+        }
+      ]
+    },
+    {
+      "bill": "H834",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Election laws: ballot curing window & deceased-voter challenges",
+      "outcome": "Enacted 2026-08-11 (SL 2026-60)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H834",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates ballot-curing deadlines, early-voting equipment closing rules, deceased-voter ballot challenges, and venue for State Board of Elections appeals."
+        }
+      ]
+    },
+    {
+      "bill": "S445",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Regulatory Relief Act of 2026 & de novo review of agency rules",
+      "outcome": "Enacted 2026-08-11 (SL 2026-59)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S445",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Establishes de novo review of state agency rules in contested cases and reduces business and administrative compliance mandates."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides statutory regulatory relief and faster permitting procedures across state agencies."
+        }
+      ]
+    },
+    {
+      "bill": "H517",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Nonprofit Corporations Act & charitable donor disclosure",
+      "outcome": "Enacted 2026-07-08 (SL 2026-52)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H517",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows charitable organizations to satisfy state disclosure rules using federal tax-deduction acknowledgements and modernizes nonprofit governance."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Reduces duplicative state charitable-solicitation disclosure requirements for North Carolina nonprofits."
+        }
+      ]
+    },
+    {
+      "bill": "H376",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Water and wastewater affordability, on-site systems & private wells",
+      "outcome": "Enacted 2026-07-02 (SL 2026-32)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H376",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Addresses water and wastewater system affordability and capacity while updating standards for on-site wastewater systems and private wells."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reforms permitting and approval processes for on-site wastewater systems and private residential wells."
+        }
+      ]
+    },
+    {
+      "bill": "S595",
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Revenue laws, vapor directory enforcement & elder financial protection",
+      "outcome": "Enacted 2026-07-02 (SL 2026-31)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S595",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "supportMeaning": "yea_supports",
+          "rationale": "Shifts enforcement of North Carolina's vapor product directory violations to the Alcohol Law Enforcement Division."
+        },
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds protections against financial exploitation of older and disabled adults and updates credit union and savings bank statutes."
+        }
+      ]
+    },
+    {
+      "bill": "H694",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Water/wastewater regionalization & interbasin transfer reform",
+      "outcome": "Enacted 2025-07-09 (SL 2025-77)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/H694",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs UNC Environmental Finance Center to study water and wastewater regionalization and updates subbasin water transfer rules."
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Eliminates interbasin transfer certificate requirements for specified subbasins within the same major river basin."
+        }
+      ]
+    },
+    {
+      "bill": "S429",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Criminalize exposing a child to controlled substances",
+      "outcome": "Enacted 2025-07-09 (SL 2025-70)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S429",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a new North Carolina criminal offense for knowingly exposing a child under age 16 to controlled substances."
+        },
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens criminal accountability to deter exposure of children to fentanyl, opioids, and other illicit controlled substances."
+        }
+      ]
+    },
+    {
+      "bill": "S655",
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Extend full faith and credit to Catawba Indian Nation tribal courts",
+      "outcome": "Enacted 2025-07-03 (SL 2025-57)",
+      "sourceUrl": "https://www.ncleg.gov/BillLookup/2025/S655",
+      "issues": [
+        {
+          "issueKey": "tribal_consultation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires North Carolina state courts to grant full faith and credit to judgments, decrees, and orders of Catawba Indian Nation tribal courts."
+        }
+      ]
+    }
+  ]
+}
