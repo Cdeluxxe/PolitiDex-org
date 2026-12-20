@@ -1,0 +1,516 @@
+{
+  "state": "PA",
+  "stateName": "Pennsylvania",
+  "legislature": "Pennsylvania General Assembly",
+  "sessions": [
+    "2025-2026 Regular Session"
+  ],
+  "source": "Pennsylvania General Assembly official floor roll calls: palegis.us bill roll calls (palegis.us/{senate|house}/roll-calls/bybill) and member-by-member Roll Call Vote Summaries (palegis.us/{senate|house}/roll-calls/summary)",
+  "bills": [
+    {
+      "bill": "HB324",
+      "year": 2025,
+      "session": "2025",
+      "title": "Poultry Technician Licensure Law update (poultry & egg disease sampling)",
+      "outcome": "Act No. 1 of 2025, enacted 2025-02-06",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb324",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates the Poultry Technician Licensure Law so licensed technicians can collect regulatory poultry and egg samples and conduct on-site surveillance for dangerous transmissible poultry diseases."
+        }
+      ]
+    },
+    {
+      "bill": "HB799",
+      "year": 2025,
+      "session": "2025",
+      "title": "Posting of veteran benefits and resources in workplaces",
+      "outcome": "Act No. 31 of 2025, enacted 2025-07-07",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb799",
+      "issues": [
+        {
+          "issueKey": "veterans",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires employers with more than 50 full-time employees at a Pennsylvania worksite to display a standardized posting of veterans' benefits and services."
+        }
+      ]
+    },
+    {
+      "bill": "SB95",
+      "year": 2025,
+      "session": "2025",
+      "title": "Permit EMS providers to leave naloxone with caregivers after an overdose",
+      "outcome": "Act No. 34 of 2025, enacted 2025-07-07",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb95",
+      "issues": [
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows EMS providers to distribute a naloxone dose package to a family member, friend, or other caregiver of a patient who experienced an opioid-related overdose."
+        }
+      ]
+    },
+    {
+      "bill": "HB1431",
+      "year": 2025,
+      "session": "2025",
+      "title": "Sunday hunting",
+      "outcome": "Act No. 36 of 2025, enacted 2025-07-09",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb1431",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals Pennsylvania's prohibition on hunting on Sunday, expanding lawful hunting opportunity for hunters and rural communities."
+        }
+      ]
+    },
+    {
+      "bill": "HB416",
+      "year": 2025,
+      "session": "2025",
+      "title": "Fiscal Code: Holocaust reparations tax exclusion, child care staff program & affordable housing credit",
+      "outcome": "Act No. 45 of 2025, enacted 2025-11-12",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb416",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Excludes Holocaust reparations received by survivors from Pennsylvania personal income tax and creates the Working Pennsylvanians Tax Credit tied to the federal earned income tax credit."
+        },
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Child Care Staff Recruitment and Retention Program, which pays qualified child care providers to recruit and retain staff."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Affordable Housing Tax Credit Program to encourage the development, rehabilitation, and preservation of qualified low-income housing projects."
+        }
+      ]
+    },
+    {
+      "bill": "SB315",
+      "year": 2025,
+      "session": "2025",
+      "title": "School Code: career and technical education equipment grants, reading instruction & school funding",
+      "outcome": "Act No. 47 of 2025, enacted 2025-11-12",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb315",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates career and technical education equipment grants, evidence-based reading instruction, student-weighted basic education funding, and school safety and mental health grants for public schools."
+        }
+      ]
+    },
+    {
+      "bill": "HB1359",
+      "year": 2025,
+      "session": "2025",
+      "title": "Regulation of self-service storage facilities",
+      "outcome": "Act No. 51 of 2025, enacted 2025-11-24",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb1359",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a statutory framework regulating self-service storage facilities, including owners' liens, default notices, lien sales, and limits on owner liability."
+        }
+      ]
+    },
+    {
+      "bill": "HB274",
+      "year": 2025,
+      "session": "2025",
+      "title": "Unemployment benefits for domestic violence survivors",
+      "outcome": "Act No. 55 of 2025, enacted 2025-12-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb274",
+      "issues": [
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Keeps workers eligible for unemployment compensation when they leave or miss work because a domestic violence situation jeopardizes their safety or that of their family or household."
+        }
+      ]
+    },
+    {
+      "bill": "HB1425",
+      "year": 2025,
+      "session": "2025",
+      "title": "Electronic nicotine delivery system (ENDS) directory",
+      "outcome": "Act No. 57 of 2025, enacted 2025-12-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb1425",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates an electronic nicotine delivery system directory and treats unlisted or removed vaping products sold at retail in Pennsylvania as contraband subject to seizure."
+        }
+      ]
+    },
+    {
+      "bill": "HB17",
+      "year": 2026,
+      "session": "2025",
+      "title": "Mandating cursive handwriting instruction",
+      "outcome": "Act No. 2 of 2026, enacted 2026-02-11",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb17",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds cursive handwriting, alongside print and joined italics, to the subjects that Pennsylvania schools must teach."
+        }
+      ]
+    },
+    {
+      "bill": "SB1218",
+      "year": 2026,
+      "session": "2025",
+      "title": "Liquor Code: Philadelphia 250 permits & special sporting event permits",
+      "outcome": "Act No. 8 of 2026, enacted 2026-03-27",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb1218",
+      "issues": [
+        {
+          "issueKey": "travel_tourism",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates Philadelphia 250 permits for Philadelphia licensees and updates special sporting event permits for public venue licensees around major events."
+        },
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands permit options for restaurants, hotels, breweries, distilleries, and limited wineries, easing liquor-license limits for small hospitality businesses."
+        }
+      ]
+    },
+    {
+      "bill": "SB375",
+      "year": 2026,
+      "session": "2025",
+      "title": "AEDs and CPR instruction at schools and interscholastic athletic events",
+      "outcome": "Act No. 17 of 2026, enacted 2026-05-13",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb375",
+      "issues": [
+        {
+          "issueKey": "school_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires AED and CPR instruction for coaches and staff, AED availability, and cardiac emergency response plans at schools participating in interscholastic athletics."
+        }
+      ]
+    },
+    {
+      "bill": "HB1505",
+      "year": 2026,
+      "session": "2025",
+      "title": "School Code: Pre-K Counts access, school safety & mental health grants, lead testing",
+      "outcome": "Act No. 20 of 2026, enacted 2026-07-12",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb1505",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Funds school safety and mental health grants, lead testing in school buildings, and basic education and special education support for public schools."
+        },
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects access to Pre-K Counts by setting minimum instructional days and hours for full-day and half-day pre-kindergarten programs."
+        }
+      ]
+    },
+    {
+      "bill": "SB604",
+      "year": 2026,
+      "session": "2025",
+      "title": "Authorizing Pennsylvania to join the Counseling Compact",
+      "outcome": "Act No. 23 of 2026, enacted 2026-07-12",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb604",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes Pennsylvania to join the interstate Counseling Compact, easing licensure for licensed professional counselors to practice across member states."
+        }
+      ]
+    },
+    {
+      "bill": "HB96",
+      "year": 2026,
+      "session": "2025",
+      "title": "Delinquent real estate tax notification to a designated individual",
+      "outcome": "Act No. 27 of 2026, enacted 2026-07-12",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb96",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets property owners designate a next of kin or representative to also receive delinquent real estate tax notices, helping vulnerable owners avoid losing their homes at tax sale."
+        }
+      ]
+    },
+    {
+      "bill": "HB858",
+      "year": 2026,
+      "session": "2025",
+      "title": "County property contact information list to eliminate blight",
+      "outcome": "Act No. 29 of 2026, enacted 2026-07-20",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb858",
+      "issues": [
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires county chief assessors to maintain contact information lists for non-owner-occupant properties so municipalities can reach owners of blighted properties."
+        }
+      ]
+    },
+    {
+      "bill": "HB1646",
+      "year": 2026,
+      "session": "2025",
+      "title": "State Board of Barber Examiners quorum",
+      "outcome": "Act No. 32 of 2026, enacted 2026-07-20",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb1646",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Redefines a quorum of the State Board of Barber Examiners as a majority of members lawfully serving, keeping the licensing board able to conduct business."
+        }
+      ]
+    },
+    {
+      "bill": "HB1862",
+      "year": 2026,
+      "session": "2025",
+      "title": "Ignition interlock law updates",
+      "outcome": "Act No. 36 of 2026, enacted 2026-07-20",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb1862",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates DUI grading, penalties, and ignition interlock requirements, including ignition interlock driver's licenses and penalties for driving without a required interlock."
+        }
+      ]
+    },
+    {
+      "bill": "HB27",
+      "year": 2026,
+      "session": "2025",
+      "title": "Surgical smoke evacuation systems in hospitals and surgical facilities",
+      "outcome": "Act No. 59 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb27",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires hospitals and ambulatory surgical facilities to adopt and implement policies that mitigate health care worker exposure to surgical smoke with smoke evacuation systems."
+        }
+      ]
+    },
+    {
+      "bill": "HB36",
+      "year": 2026,
+      "session": "2025",
+      "title": "Firearm authority for Office of State Inspector General enforcement officers",
+      "outcome": "Act No. 60 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb36",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes trained Office of State Inspector General enforcement officers to carry firearms in the performance of their official duties."
+        }
+      ]
+    },
+    {
+      "bill": "HB369",
+      "year": 2026,
+      "session": "2025",
+      "title": "Permitting municipalities of any size to establish a land bank",
+      "outcome": "Act No. 65 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb369",
+      "issues": [
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets municipalities of any size establish land banks to acquire and return vacant and blighted properties to productive use."
+        }
+      ]
+    },
+    {
+      "bill": "HB558",
+      "year": 2026,
+      "session": "2025",
+      "title": "Limiting rental application fees",
+      "outcome": "Act No. 67 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb558",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits residential rental application fees to amounts reasonably related to actual administrative expenses and bars landlords from using the fees as a general revenue source."
+        }
+      ]
+    },
+    {
+      "bill": "HB1935",
+      "year": 2026,
+      "session": "2025",
+      "title": "Swatting and terroristic threats against schools and higher education",
+      "outcome": "Act No. 75 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb1935",
+      "issues": [
+        {
+          "issueKey": "school_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs a sentencing enhancement for terroristic threats, including swatting, against a school entity or institution of higher education."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens penalties for terroristic threats targeting schools and colleges through a sentencing enhancement."
+        }
+      ]
+    },
+    {
+      "bill": "HB2299",
+      "year": 2026,
+      "session": "2025",
+      "title": "Body cameras for county probation officers",
+      "outcome": "Act No. 81 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/hb2299",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds county probation and parole officers to the definition of law enforcement officer for recordings and wiretap exceptions, allowing them to use body cameras."
+        }
+      ]
+    },
+    {
+      "bill": "SB806",
+      "year": 2026,
+      "session": "2025",
+      "title": "Artificial Intelligence Deceptive Advertising Act",
+      "outcome": "Act No. 99 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb806",
+      "issues": [
+        {
+          "issueKey": "ai_content_labels",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars advertisements that use AI-generated synthetic content to create a false consumer perception unless the ad carries a clear and conspicuous disclosure."
+        },
+        {
+          "issueKey": "ai_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes enforceable rules and penalties for deceptive use of generative artificial intelligence in advertising."
+        }
+      ]
+    },
+    {
+      "bill": "SB908",
+      "year": 2026,
+      "session": "2025",
+      "title": "Prevailing Wage Act: prevailing wage for custom fabrication",
+      "outcome": "Act No. 101 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb908",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends prevailing wage requirements and compliance rules to workers performing off-site custom fabrication for public work projects."
+        }
+      ]
+    },
+    {
+      "bill": "SB922",
+      "year": 2026,
+      "session": "2025",
+      "title": "Private academic school licensing modernization",
+      "outcome": "Act No. 102 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb922",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modernizes private academic school licensing by allowing applications before a facility is secured and conditional approval of initial licensure."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Eases licensing requirements for private academic schools, reducing regulatory hurdles to opening and operating them."
+        }
+      ]
+    },
+    {
+      "bill": "SB1150",
+      "year": 2026,
+      "session": "2025",
+      "title": "Sunshine Act 24-hour agenda notice rule",
+      "outcome": "Act No. 103 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb1150",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts agencies from adding unannounced business to meeting agendas and taking official action on it, strengthening open-meetings transparency."
+        }
+      ]
+    },
+    {
+      "bill": "SB1260",
+      "year": 2026,
+      "session": "2025",
+      "title": "Statewide licensure of electrical contractors and electricians",
+      "outcome": "Act No. 108 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb1260",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates statewide licensure for electrical contractors, electricians, and apprentices and establishes the State Board of Electrical Licensure with fees and penalties."
+        }
+      ]
+    },
+    {
+      "bill": "SB1334",
+      "year": 2026,
+      "session": "2025",
+      "title": "Medical Imaging and Radiation Therapy Health and Safety Act",
+      "outcome": "Act No. 112 of 2026, enacted 2026-10-22",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb1334",
+      "issues": [
+        {
+          "issueKey": "healthcare",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides for licensure and regulation of medical imaging professionals, radiation therapists, and radiologist assistants to protect patient health and safety."
+        }
+      ]
+    },
+    {
+      "bill": "SB1014",
+      "year": 2026,
+      "session": "2025",
+      "title": "Phone-free schools bell-to-bell mobile device policy",
+      "outcome": "Act No. 117 of 2026, enacted 2026-10-26",
+      "sourceUrl": "https://www.palegis.us/legislation/bills/2025/sb1014",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires each school entity to adopt a bell-to-bell policy prohibiting student use of mobile devices during the school day on school property."
+        },
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits students' access to mobile devices and social media during the school day to reduce distractions and online harms."
+        }
+      ]
+    }
+  ]
+}
