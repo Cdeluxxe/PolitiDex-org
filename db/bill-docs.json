@@ -33793,12 +33793,10 @@
      "rubio",
      "mccormick",
      "rand_paul",
+     "vance",
      "fetterman",
      "gallego"
     ]
-   },
-   "su": {
-    "c": 1
    },
    "h": [
     {
@@ -70465,7 +70463,7 @@
     }
    ],
    "st": "passed_both",
-   "sl": "Passed the Senate with changes — back to the House",
+   "sl": "Passed both chambers — not yet law",
    "o": {
     "c": "house",
     "d": "2025-03-25"
@@ -70489,7 +70487,7 @@
     {
      "d": "2026-09-14",
      "a": "Passed the House",
-     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote."
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H5586-5596)"
     },
     {
      "d": "2026-12-02",
@@ -70500,6 +70498,11 @@
      "d": "2026-12-03",
      "a": "Passed the Senate",
      "x": "Passed Senate with an amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Both chambers agreed to one text",
+     "x": "House agreed to the Senate amendment with amendment pursuant to H.Res. 1703."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2317",
