@@ -253,7 +253,20 @@
       state.lastError = null;
       notify();
 
-      var reqBody = Object.assign({}, payload, {
+      // Conversation Style preferences from Compass Settings (localStorage).
+      var prefs = null;
+      try {
+        var rawPrefs = root.localStorage && root.localStorage.getItem('pdx_compass_overlay_settings_v1');
+        if (true) {
+          var parsedPrefs = rawPrefs ? JSON.parse(rawPrefs) : {};
+          if (parsedPrefs && typeof parsedPrefs === 'object') {
+            prefs = { replyDepth: 'brief', citeSources: true };
+            if (parsedPrefs.replyDepth === 'brief' || parsedPrefs.replyDepth === 'deep') prefs.replyDepth = parsedPrefs.replyDepth;
+            if (typeof parsedPrefs.citeSources === 'boolean') prefs.citeSources = parsedPrefs.citeSources;
+          }
+        }
+      } catch (e) { prefs = null; }
+      var reqBody = Object.assign({}, payload, prefs ? { preferences: prefs } : {}, {
         budget: {
           tier: state.budget.tier,
           monthKey: state.budget.monthKey,

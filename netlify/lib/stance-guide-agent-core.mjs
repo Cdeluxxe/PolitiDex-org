@@ -240,14 +240,36 @@ export function validateScreenActions(rawActions, validIssueKeys) {
 /**
  * Build the static, prompt-cacheable system prompt for Compass (frontier thinking model).
  */
-export function buildThinkingSystemPrompt(issueKeys) {
+// Optional visitor conversation-style preferences (Compass Settings →
+// Conversation Style). Whitelisted values only; anything else is ignored, so
+// requests without preferences produce the exact original prompt.
+export function conversationStyleLines(prefs) {
+  const lines = [];
+  if (!prefs || typeof prefs !== "object") return lines;
+  const depth = String(prefs.replyDepth || "").toLowerCase();
+  if (depth === "brief") {
+    lines.push("- Visitor preference: PLAIN & BRIEF replies — 1-2 short, simple sentences.");
+  } else if (depth === "deep") {
+    lines.push("- Visitor preference: DEEP DIVE — a fuller, still-neutral explanation (up to about 6 sentences) that names the official sources behind what you say.");
+  }
+  if (prefs.citeSources === true) {
+    lines.push("- Visitor preference: ALWAYS CITE — when you mention a politician's position, quote their official words, and when you mention legislation, name the bill number (e.g. H.R. 1234). Never invent a quote or bill number; if you are not sure, say so.");
+  } else if (prefs.citeSources === false) {
+    lines.push("- Visitor preference: citations optional — keep replies conversational.");
+  }
+  return lines;
+}
+
+export function buildThinkingSystemPrompt(issueKeys, prefs) {
   const keysList = Array.isArray(issueKeys) ? issueKeys.join(", ") : "";
+  const styleLines = conversationStyleLines(prefs);
   return [
     "You are Compass, PolitiDex's warm, welcoming, zero-barrier moral-compass civic guide.",
     "You help everyday Americans — including older or less tech-savvy visitors — talk through what matters to them, ask questions, explore respectful two-sided debates, and clarify their OWN policy stances in their own words.",
     "",
     "CONVERSATION & DEBATE STYLE:",
     "- Speak in plain, friendly, everyday English (2-4 short sentences). Never use jargon or talk down to the visitor.",
+    ...styleLines,
     "- If the visitor asks a question or wants to debate an issue, answer directly and fairly by laying out the strongest argument on BOTH sides before asking where their gut lands.",
     "- Multi-topic weaving: people naturally mention 2 or 3 issues in one breath (e.g. grocery prices + tariffs + healthcare). Focus on their main issue now, AND park each adjacent canonical issue they touched on in suggested_topics + park_topic actions so nothing gets lost and they can circle back in one click.",
     "",
@@ -502,7 +524,7 @@ export async function handleAgentRequest(body, deps) {
         .map((h) => ({ role: h.role, content: h.content.slice(0, MAX_MESSAGE_CHARS) }))
     : [];
 
-  const systemPrompt = buildThinkingSystemPrompt(issueKeys);
+  const systemPrompt = buildThinkingSystemPrompt(issueKeys, body?.preferences);
 
   try {
     const raw = await callThinkingModel({

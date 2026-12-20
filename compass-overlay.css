@@ -1,0 +1,436 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   PolitiDex — Floating North-Star Compass overlay (site-wide)
+   Navy (#0B1628 / #13233F) + warm metallic gold (#D4AF37 / #F5C542).
+   Topic/issue chips never declare local hex colors: they use the canonical
+   PDXIssueColors skin ([data-ic="on"] + --pdx-ic vars).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+#pdx-compass-overlay {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: calc(max(1rem, env(safe-area-inset-bottom, 0px)) + var(--pdx-co-lift, 0px));
+  z-index: 9400;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+  font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f3f7ff;
+  pointer-events: none;
+}
+#pdx-compass-overlay[hidden] { display: none !important; }
+#pdx-compass-overlay > * { pointer-events: auto; }
+
+/* ── The orb ─────────────────────────────────────────────────────────────── */
+.pdx-co-orb-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+.pdx-co-orb {
+  appearance: none;
+  position: relative;
+  width: 4.1rem;
+  height: 4.1rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid #D4AF37;
+  background: radial-gradient(circle at 35% 30%, #13233F 0%, #0B1628 70%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(212, 175, 55, 0.14), 0 0 18px rgba(245, 197, 66, 0.28);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: box-shadow 220ms ease, transform 220ms ease;
+  animation: pdxCoPulse 3.2s ease-in-out infinite;
+}
+.pdx-co-orb:hover { transform: translateY(-2px); }
+.pdx-co-orb:focus-visible { outline: 3px solid #F5C542; outline-offset: 3px; }
+.pdx-co-rose {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: block;
+  overflow: visible;
+  transform: rotate(var(--pdx-co-rot, 0deg));
+  transition: transform 600ms cubic-bezier(.2,.8,.2,1);
+}
+.pdx-co-label {
+  font: 700 0.7rem/1 "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #F5C542;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+@keyframes pdxCoPulse {
+  0%, 100% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(212, 175, 55, 0.14), 0 0 16px rgba(245, 197, 66, 0.24); }
+  50% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 7px rgba(212, 175, 55, 0.2), 0 0 26px rgba(245, 197, 66, 0.42); }
+}
+
+/* Speaking: warm golden glow */
+#pdx-compass-overlay[data-state="speaking"] .pdx-co-orb,
+.pdx-co-orb[data-state="speaking"] {
+  animation: none;
+  border-color: #F5C542;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(245, 197, 66, 0.32), 0 0 34px 8px rgba(245, 197, 66, 0.7);
+}
+
+/* Listening: golden stars / sparkles around the rim */
+.pdx-co-stars {
+  position: absolute;
+  inset: -0.7rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.pdx-co-stars i {
+  position: absolute;
+  width: 0.62rem;
+  height: 0.62rem;
+  background: #F5C542;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 4px rgba(245, 197, 66, 0.9));
+  animation: pdxCoSparkle 1.2s ease-in-out infinite;
+}
+.pdx-co-stars i:nth-child(1) { top: 0; left: 50%; margin-left: -0.31rem; }
+.pdx-co-stars i:nth-child(2) { top: 18%; right: 2%; animation-delay: 0.2s; }
+.pdx-co-stars i:nth-child(3) { bottom: 14%; right: 4%; animation-delay: 0.4s; }
+.pdx-co-stars i:nth-child(4) { bottom: 0; left: 46%; animation-delay: 0.6s; }
+.pdx-co-stars i:nth-child(5) { bottom: 16%; left: 2%; animation-delay: 0.8s; }
+.pdx-co-stars i:nth-child(6) { top: 20%; left: 0; animation-delay: 1s; }
+@keyframes pdxCoSparkle {
+  0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.35; }
+  50% { transform: scale(1.15) rotate(25deg); opacity: 1; }
+}
+#pdx-compass-overlay[data-state="listening"] .pdx-co-stars,
+.pdx-co-orb[data-state="listening"] .pdx-co-stars { opacity: 1; }
+#pdx-compass-overlay[data-state="listening"] .pdx-co-orb,
+.pdx-co-orb[data-state="listening"] {
+  animation: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 5px rgba(245, 197, 66, 0.26), 0 0 26px rgba(245, 197, 66, 0.5);
+}
+#pdx-compass-overlay[data-state="thinking"] .pdx-co-orb { animation-duration: 1.1s; }
+
+/* Intro glide: the orb is positioned by JS while it points at "Truth" */
+#pdx-compass-overlay[data-intro="glide"] .pdx-co-orb-wrap {
+  position: fixed;
+  z-index: 9402;
+  transition: left 800ms cubic-bezier(.2,.8,.2,1), top 800ms cubic-bezier(.2,.8,.2,1);
+}
+#pdx-compass-overlay[data-intro="glide"] .pdx-co-orb { animation: none; }
+
+/* ── Cards (welcome + conversation) ──────────────────────────────────────── */
+.pdx-co-card {
+  width: min(22.5rem, calc(100vw - 2rem));
+  background: linear-gradient(160deg, #13233F 0%, #0B1628 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  border-radius: 16px 16px 4px 16px;
+  padding: 0.95rem 1.05rem 1rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  animation: pdxCoCardIn 260ms cubic-bezier(.2,.8,.2,1) both;
+}
+.pdx-co-card[hidden] { display: none !important; }
+@keyframes pdxCoCardIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pdx-co-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+.pdx-co-badge {
+  font: 700 0.78rem/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F5C542;
+}
+.pdx-co-x {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #c3d1ea;
+  border-radius: 8px;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.pdx-co-hello {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+.pdx-co-intro {
+  margin: 0 0 0.6rem;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: #d6e1f5;
+}
+.pdx-co-question {
+  margin: 0 0 0.85rem;
+  font-size: 1.12rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #ffffff;
+}
+.pdx-co-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pdx-co-btn {
+  appearance: none;
+  border-radius: 10px;
+  padding: 0.62rem 0.95rem;
+  font: 700 1rem/1.1 "Barlow", system-ui, sans-serif;
+  cursor: pointer;
+  min-height: 2.85rem;
+  min-width: 5.2rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6eeff;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+.pdx-co-btn:hover, .pdx-co-btn:focus-visible { background: rgba(255, 255, 255, 0.14); outline: 2px solid #F5C542; outline-offset: 2px; }
+.pdx-co-btn-gold { background: linear-gradient(180deg, #F5C542, #D4AF37); color: #0B1628; border-color: #F5C542; }
+.pdx-co-btn-gold:hover, .pdx-co-btn-gold:focus-visible { background: #ffe08a; }
+.pdx-co-btn-quiet {
+  background: transparent;
+  border-color: transparent;
+  color: #b9c9e6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-width: 0;
+}
+.pdx-co-btn-sm { min-height: 2.2rem; padding: 0.35rem 0.7rem; font-size: 0.88rem; min-width: 0; }
+
+/* Conversation */
+.pdx-co-log {
+  max-height: min(42vh, 18rem);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0 0 0.6rem;
+  padding-right: 0.2rem;
+}
+.pdx-co-msg { font-size: 0.96rem; line-height: 1.42; padding: 0.5rem 0.7rem; border-radius: 10px; }
+.pdx-co-msg-compass { background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.28); color: #fff; }
+.pdx-co-msg-user { background: rgba(255, 255, 255, 0.07); align-self: flex-end; color: #eef3ff; }
+.pdx-co-msg-system { color: #b9c9e6; font-size: 0.86rem; font-style: italic; }
+.pdx-co-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.6rem; }
+.pdx-co-chips[hidden] { display: none !important; }
+.pdx-co-chip {
+  appearance: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font: 600 0.86rem/1.2 "Barlow", system-ui, sans-serif;
+  color: var(--pdx-ic-ink, #e6eeff);
+  background: var(--pdx-ic-wash, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--pdx-ic, rgba(212, 175, 55, 0.5));
+}
+.pdx-co-form { display: flex; gap: 0.4rem; align-items: flex-end; }
+.pdx-co-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.85rem;
+  resize: none;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: #070f1f;
+  color: #fff;
+  font: 500 1rem/1.35 "Barlow", system-ui, sans-serif;
+  padding: 0.55rem 0.7rem;
+}
+.pdx-co-input:focus-visible { outline: 2px solid #F5C542; outline-offset: 1px; }
+
+/* Live bar */
+.pdx-co-livebar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.86rem;
+  color: #b9c9e6;
+}
+.pdx-co-status { flex: 1 1 auto; min-width: 5rem; }
+.pdx-co-settings-link { color: #F5C542; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.pdx-co-budget { flex-basis: 100%; font-size: 0.78rem; color: #93a6c9; }
+
+/* ── Truth bloom (first-visit intro) ─────────────────────────────────────── */
+.pdx-co-truth-bloom {
+  position: fixed;
+  z-index: 9401;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.35);
+  opacity: 0;
+  font: 900 clamp(2.2rem, 7vw, 4.6rem)/1 "Bebas Neue", "Barlow Condensed", Impact, system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F5C542;
+  white-space: nowrap;
+  text-shadow: 0 0 18px rgba(245, 197, 66, 0.85), 0 0 44px rgba(212, 175, 55, 0.55), 0 2px 6px rgba(0, 0, 0, 0.6);
+  transition: transform 800ms cubic-bezier(.2,.9,.25,1.15), opacity 500ms ease;
+}
+.pdx-co-truth-bloom.is-bloom { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+.pdx-co-truth-bloom.is-fallback {
+  padding: 0.35rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(11, 22, 40, 0.82);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+}
+.pdx-co-truth-bloom.is-out { opacity: 0; transition: opacity 450ms ease; }
+.pdx-co-truth-source { filter: drop-shadow(0 0 14px rgba(245, 197, 66, 0.85)); transition: filter 600ms ease; }
+
+/* ── Page highlight + action pill ────────────────────────────────────────── */
+.pdx-co-highlight {
+  outline: 3px solid #F5C542 !important;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 8px rgba(245, 197, 66, 0.22), 0 0 34px rgba(245, 197, 66, 0.55) !important;
+  border-radius: 12px;
+  transition: outline-color 200ms ease, box-shadow 200ms ease;
+}
+.pdx-co-pill {
+  position: absolute;
+  z-index: 9399;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  background: linear-gradient(180deg, #F5C542, #D4AF37);
+  color: #0B1628;
+  font: 700 0.84rem/1 "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  padding: 0.38rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.pdx-co-pill::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: #D4AF37;
+  transform: rotate(45deg);
+}
+
+/* ── Settings panel on /compass.html#settings ────────────────────────────── */
+.pdx-co-settings {
+  scroll-margin-top: 5rem;
+}
+.pdx-co-settings .pdx-co-set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1.02rem;
+}
+.pdx-co-settings .pdx-co-set-row label { color: #f1f6ff; font-weight: 600; cursor: pointer; }
+.pdx-co-settings .pdx-co-set-row small { display: block; color: #b9c9e6; font-weight: 400; font-size: 0.88rem; margin-top: 0.15rem; }
+.pdx-co-settings input[type="checkbox"] { width: 1.5rem; height: 1.5rem; accent-color: #D4AF37; cursor: pointer; flex: none; }
+.pdx-co-settings select {
+  min-height: 2.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: #0e172c;
+  color: #f1f6ff;
+  font: 600 0.98rem "Barlow", system-ui, sans-serif;
+  padding: 0.3rem 0.6rem;
+}
+.pdx-co-settings .pdx-co-set-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.pdx-co-set-note { color: #b9c9e6; font-size: 0.9rem; margin: 0.6rem 0 0; }
+
+@media (max-width: 480px) {
+  .pdx-co-orb { width: 3.6rem; height: 3.6rem; }
+  .pdx-co-rose { width: 2.85rem; height: 2.85rem; }
+  .pdx-co-card { width: min(22.5rem, calc(100vw - 1.5rem)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdx-co-orb, .pdx-co-stars i, .pdx-co-card { animation: none !important; }
+  .pdx-co-rose, .pdx-co-truth-bloom, #pdx-compass-overlay[data-intro="glide"] .pdx-co-orb-wrap { transition: none !important; }
+}
+
+/* ── Settings groups on /compass.html#settings ───────────────────────────── */
+.pdx-co-settings .pdx-co-set-group {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 12px;
+  padding: 0.4rem 0.9rem 0.8rem;
+  margin: 0.9rem 0 0;
+  background: rgba(11, 22, 40, 0.45);
+}
+.pdx-co-settings .pdx-co-set-group legend {
+  font: 700 0.95rem/1 "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F5C542;
+  padding: 0 0.4rem;
+}
+.pdx-co-settings .pdx-co-set-row:last-of-type { border-bottom: 0; }
+.pdx-co-set-meter { margin: 0.6rem 0 0.2rem; font-weight: 600; color: #f1f6ff; }
+
+/* Larger text inside Compass cards */
+#pdx-compass-overlay.pdx-co-large-text .pdx-co-card { font-size: 1.15rem; width: min(25rem, calc(100vw - 2rem)); }
+#pdx-compass-overlay.pdx-co-large-text .pdx-co-hello { font-size: 1.45rem; }
+#pdx-compass-overlay.pdx-co-large-text .pdx-co-question { font-size: 1.3rem; }
+#pdx-compass-overlay.pdx-co-large-text .pdx-co-intro,
+#pdx-compass-overlay.pdx-co-large-text .pdx-co-msg,
+#pdx-compass-overlay.pdx-co-large-text .pdx-co-input { font-size: 1.14rem; }
+#pdx-compass-overlay.pdx-co-large-text .pdx-co-btn { font-size: 1.12rem; }
+
+/* Reduced motion (setting) — orb pulse, star sparkles, Truth bloom */
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-co-orb,
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-co-stars i,
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-co-card { animation: none !important; }
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-co-rose,
+html.pdx-co-reduced-motion .pdx-co-truth-bloom,
+#pdx-compass-overlay.pdx-co-reduced-motion[data-intro="glide"] .pdx-co-orb-wrap { transition: none !important; }
+
+/* ── Glide & dock beside a highlighted target ────────────────────────────── */
+#pdx-compass-overlay[data-docked="true"] .pdx-co-orb-wrap {
+  position: fixed;
+  z-index: 9402;
+  transition: left 700ms cubic-bezier(.2,.8,.2,1), top 700ms cubic-bezier(.2,.8,.2,1);
+}
+#pdx-compass-overlay[data-docked="true"] .pdx-co-label { opacity: 0; }
+
+/* ── Breathing scale & light ─────────────────────────────────────────────── */
+.pdx-co-orb { transform-origin: center; }
+#pdx-compass-overlay .pdx-co-orb { transition: box-shadow 220ms ease, transform 420ms cubic-bezier(.2,.8,.2,1); }
+#pdx-compass-overlay[data-state="speaking"] .pdx-co-orb,
+#pdx-compass-overlay[data-mode="intro"] .pdx-co-orb,
+#pdx-compass-overlay[data-mode="welcome"] .pdx-co-orb {
+  transform: scale(1.12);
+}
+#pdx-compass-overlay[data-mode="intro"] .pdx-co-orb {
+  border-color: #F5C542;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(245, 197, 66, 0.32), 0 0 34px 8px rgba(245, 197, 66, 0.7);
+}
+#pdx-compass-overlay[data-state="listening"] .pdx-co-orb { transform: scale(1.06); }
+#pdx-compass-overlay[data-mode="idle"][data-state="idle"] .pdx-co-orb { transform: scale(0.92); }
+#pdx-compass-overlay .pdx-co-orb:hover { transform: scale(1) translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  #pdx-compass-overlay .pdx-co-orb, #pdx-compass-overlay[data-docked="true"] .pdx-co-orb-wrap { transition: none !important; }
+  #pdx-compass-overlay .pdx-co-orb { transform: none !important; }
+}
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-co-orb,
+#pdx-compass-overlay.pdx-co-reduced-motion[data-docked="true"] .pdx-co-orb-wrap { transition: none !important; }
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-co-orb { transform: none !important; }

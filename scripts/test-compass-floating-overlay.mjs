@@ -1,0 +1,292 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Tests — Floating North-Star Compass overlay + Compass Settings
+// ─────────────────────────────────────────────────────────────────────────────
+// Run: node scripts/test-compass-floating-overlay.mjs
+//
+// Static contract checks always run. Browser checks run when playwright-core and
+// a Chrome/Chromium binary are available (skipped, not failed, otherwise).
+
+import fs from "node:fs";
+import path from "node:path";
+import { execSync, spawn } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, "..");
+const read = (p) => fs.readFileSync(path.join(rootDir, p), "utf8");
+
+let passed = 0;
+const failures = [];
+function check(name, cond, detail) {
+  if (cond) { passed++; console.log("  ✓ " + name); }
+  else { failures.push(name + (detail ? " — " + detail : "")); console.log("  ✗ " + name + (detail ? " — " + detail : "")); }
+}
+
+const js = read("compass-overlay.js");
+const css = read("compass-overlay.css");
+const compassHtml = read("compass.html");
+const chip = read("shell-account-chip.js");
+const core = read("netlify/lib/stance-guide-agent-core.mjs");
+const funded = read("stance-guide-funded.js");
+
+console.log("Static checks");
+
+const tips = {};
+for (const m of js.matchAll(/data-point="(north|east|south|west)" data-tip-x="([\d.]+)" data-tip-y="([\d.]+)"/g)) {
+  tips[m[1]] = { x: +m[2], y: +m[3] };
+}
+const cx = 50, cy = 54;
+const len = (p) => (p ? Math.hypot(p.x - cx, p.y - cy) : 0);
+check("SVG declares north-dominant rose", js.includes('data-north-dominant="true"'));
+check("North point is noticeably longer than East/South/West",
+  len(tips.north) >= 1.35 * len(tips.east) && len(tips.north) >= 1.35 * len(tips.south) && len(tips.north) >= 1.35 * len(tips.west),
+  JSON.stringify({ n: len(tips.north), e: len(tips.east), s: len(tips.south), w: len(tips.west) }));
+
+check("idle state: gentle gold pulse", /@keyframes pdxCoPulse/.test(css) && /\.pdx-co-orb \{[\s\S]*?animation: pdxCoPulse/.test(css));
+check("speaking state: warm golden glow", css.includes('[data-state="speaking"] .pdx-co-orb') && /0 0 34px 8px rgba\(245, 197, 66/.test(css));
+check("listening state: golden stars around the rim", js.includes('pdx-co-stars') && css.includes('[data-state="listening"] .pdx-co-stars') && css.includes("@keyframes pdxCoSparkle"));
+check("accessible Compass label", js.includes('<span class="pdx-co-label">Compass</span>'));
+check("navy + gold palette", ["#0B1628", "#13233F", "#D4AF37", "#F5C542"].every((c) => css.includes(c)));
+
+const QUESTION = "What's on your mind — a bill, an issue, someone in office?";
+check("exact welcome question", js.includes(QUESTION));
+check("Hey, I'm Compass.", js.includes("var HELLO = \"Hey, I'm Compass.\";"));
+check("warm self-introduction", js.includes("I'm here to help you find true north on PolitiDex, walk you through records, bills, or issues, and show you around."));
+check("Talk / Type / Just browsing buttons", /> Talk<\/button>/.test(js) && /> Type<\/button>/.test(js) && js.includes(">Just browsing</button>"));
+
+check("Truth bloom element + animation", js.includes("pdx-co-truth-bloom") && css.includes(".pdx-co-truth-bloom.is-bloom"));
+check("Truth lookup falls back to centered TRUTH", js.includes("fallback: true") && css.includes(".pdx-co-truth-bloom.is-fallback"));
+check("intro respects prefers-reduced-motion", /function playIntro\(\)[\s\S]*?prefersReducedMotion\(\)[\s\S]*?showWelcome/.test(js));
+check("intro cancelled by click-away / Escape / Just browsing", js.includes("pointerdown") && /ev\.key !== 'Escape'/.test(js) && js.includes("cancelIntro(true)"));
+check("intro seen flag pdx_compass_intro_seen_v1", js.includes("'pdx_compass_intro_seen_v1'"));
+check("waits for existing Welcome screen (coach + welcome overlay)", js.includes("pdx-first-visit-coach") && js.includes("pdx-welcome-overlay") && js.includes("pdx:coach-dismissed") && js.includes("pdx_coach_seen"));
+check("returning visitor beat ~600ms / after-welcome beat ~400ms", js.includes("RETURNING_MS = 600") && js.includes("AFTER_WELCOME_MS = 400"));
+
+check("highlight ring + action pill", css.includes(".pdx-co-highlight") && js.includes("'Showing: ' + label"));
+check("smooth scroll to target", js.includes("scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth'"));
+check("Sit back / Quiet + Settings link", js.includes("Sit back / Quiet") && js.includes('href="/compass.html#settings"'));
+check("glide & dock helpers exported", js.includes("aimAngle: aimAngle") && js.includes("dockPosition: dockPosition"));
+check("needle uses atan2 and returns to 0deg", js.includes("Math.atan2(dx, -dy)") && js.includes("setNeedle(0)"));
+check("breathing scale while speaking / quiet scale at rest", css.includes("scale(1.12)") && css.includes('[data-mode="idle"][data-state="idle"] .pdx-co-orb { transform: scale(0.92); }'));
+check("reduced motion disables dock glide + breathing", css.includes('#pdx-compass-overlay.pdx-co-reduced-motion[data-docked="true"] .pdx-co-orb-wrap'));
+
+check("reuses existing Compass controller + endpoint", js.includes("/stance-guide-funded.js") && js.includes("PDXStanceGuideFunded") && funded.includes("'/api/stance-guide-agent'"));
+check("topic chips use PDXIssueColors + canonical order", js.includes("PDXIssueColors") && js.includes("CORE_NATIONAL_ISSUES") && js.includes("canonicalRank"));
+check("no page-local topic hex colors in overlay CSS", !/--pdx-ic\s*:\s*#/.test(css));
+
+check("settings key", js.includes("'pdx_compass_overlay_settings_v1'"));
+for (const g of ["presence", "voice", "conversation", "accessibility", "privacy"]) {
+  check("settings group: " + g, js.includes('data-group="' + g + '"'));
+}
+for (const s of ["floating", "welcome", "defaultMode", "screenGuide", "voicePreset", "voiceAutoSpeak", "voiceSpeed", "replyDepth", "citeSources", "largeText", "reducedMotion"]) {
+  check("setting control: " + s, (js.includes('data-setting="' + s + '"') || js.includes("'pdx-co-set-" ) && new RegExp("(row|sel)\\('pdx-co-set-[a-z]+', '" + s + "'").test(js)));
+}
+check("Replay Truth welcome intro button", js.includes('id="pdx-co-replay-intro"') && js.includes("Replay &ldquo;Truth&rdquo; welcome intro"));
+check("Preview Voice button", js.includes('id="pdx-co-preview-voice"'));
+check("Clear chat history + reset preferences", js.includes('id="pdx-co-clear-chat"') && js.includes('id="pdx-co-reset-prefs"'));
+check("monthly AI allowance meter + sunlight note", js.includes("Monthly AI allowance") && js.includes("Nothing is saved without your click."));
+check("voice presets incl. British Concierge default", js.includes("voicePreset: 'british_concierge'") && ["british_concierge", "warm_guide", "clear_anchor", "text_only"].every((k) => js.includes(k + ":")) && js.includes("'Daniel', 'George', 'Google UK English Male'"));
+check("conversation style reaches the Compass prompt", funded.includes("preferences: prefs") && core.includes("buildThinkingSystemPrompt(issueKeys, body?.preferences)") && core.includes("conversationStyleLines"));
+check("settings panel only on /compass.html", /if \(kind === 'compass'\) \{ mountSettingsPanel\(\); return; \}/.test(js));
+
+check("compass.html loads overlay script + css (settings)", compassHtml.includes('src="/compass-overlay.js"') && js.includes("'/compass-overlay.css'"));
+check("homepage wired", read("index.html").includes('src="/compass-overlay.js"'));
+check("shell-account-chip carries overlay to shells + district boards", chip.includes("compass.src = '/compass-overlay.js'"));
+const missing = [];
+for (const f of fs.readdirSync(rootDir).filter((f) => f.endsWith(".html"))) {
+  if (f === "compass.html" || f === "admin.html" || f === "crawler.html") continue;
+  const h = read(f);
+  const direct = h.includes('src="/compass-overlay.js"');
+  const viaChip = /src="\/shell-account-chip\.js/.test(h);
+  if (!direct && !viaChip) missing.push(f);
+}
+check("every public page reaches the overlay", missing.length === 0, missing.join(", "));
+check("admin pages excluded from floating mount", js.includes("if (kind === 'admin') return;"));
+check("overlay never mounts twice", js.includes("if (doc.getElementById(ROOT_ID)) return null;"));
+
+let changed = [];
+try {
+  changed = execSync("git diff --name-only origin/main...HEAD; git diff --name-only; git diff --name-only --cached; git ls-files --others --exclude-standard", { cwd: rootDir }).toString().split("\n").filter(Boolean);
+} catch (e) {}
+const protectedFiles = ["sw.js", "netlify/lib/stance-person-names.mjs", "sitemap.xml", "db/sitemap-floor-pending.json"];
+check("protected files untouched", !changed.some((f) => protectedFiles.includes(f)), changed.filter((f) => protectedFiles.includes(f)).join(", "));
+check("zero SQL migrations", !changed.some((f) => f.includes("migrations/")));
+check("zero bill weights", !changed.some((f) => /bill.*weight|weight.*bill/i.test(f)));
+
+console.log("Helper checks");
+try {
+  const vm = await import("node:vm");
+  const stubDoc = {
+    readyState: "loading",
+    documentElement: { classList: { toggle() {} } },
+    addEventListener() {},
+    getElementById() { return null; },
+    querySelector() { return null; },
+  };
+  const win = { document: stubDoc, location: { pathname: "/about.html", search: "", hash: "" }, addEventListener() {}, CustomEvent: class {} };
+  vm.createContext(win);
+  vm.runInContext(js, win);
+  const O = win.PDXCompassOverlay;
+  check("overlay API loads", !!O);
+  check("default voice preset is british_concierge", O.DEFAULT_SETTINGS.voicePreset === "british_concierge");
+  check("default citations on", O.DEFAULT_SETTINGS.citeSources === true);
+  check("aimAngle: target straight above → 0°", O.aimAngle({ x: 0, y: 100 }, { x: 0, y: 0 }) === 0);
+  check("aimAngle: target to the right → 90°", O.aimAngle({ x: 0, y: 0 }, { x: 50, y: 0 }) === 90);
+  check("aimAngle: target below → 180°", Math.abs(O.aimAngle({ x: 0, y: 0 }, { x: 0, y: 50 })) === 180);
+  check("aimAngle: target left → -90°", O.aimAngle({ x: 50, y: 0 }, { x: 0, y: 0 }) === -90);
+  check("aimAngle: diagonal up-right → 45°", O.aimAngle({ x: 0, y: 100 }, { x: 100, y: 0 }) === 45);
+  const d1 = O.dockPosition({ left: 300, right: 600, top: 300, bottom: 500, width: 300, height: 200 }, 64, 1280, 900);
+  check("dockPosition prefers right side when it fits", d1.side === "right" && d1.left === 614, JSON.stringify(d1));
+  const d2 = O.dockPosition({ left: 60, right: 380, top: 300, bottom: 500, width: 320, height: 200 }, 58, 390, 844);
+  check("dockPosition mobile: stays clamped in viewport", d2.left >= 8 && d2.left + 58 <= 382 && d2.top >= 8 && d2.top + 58 <= 836, JSON.stringify(d2));
+  const d3 = O.dockPosition({ left: -50, right: 900, top: -20, bottom: 1200, width: 950, height: 1220 }, 58, 390, 844);
+  check("dockPosition huge target: clamped inside viewport", d3.left >= 8 && d3.top >= 8 && d3.left + 58 <= 382 && d3.top + 58 <= 836, JSON.stringify(d3));
+  win.speechSynthesis = { getVoices: () => [{ name: "Google US English", lang: "en-US" }, { name: "Daniel", lang: "en-GB" }, { name: "Samantha", lang: "en-US" }] };
+  check("British Concierge picks Daniel (en-GB)", (O.pickVoice("british_concierge") || {}).name === "Daniel");
+  win.speechSynthesis = { getVoices: () => [{ name: "Google UK English Female", lang: "en-GB" }, { name: "Google US English", lang: "en-US" }] };
+  check("British Concierge falls back to another en-GB voice", /UK English/.test((O.pickVoice("british_concierge") || {}).name || ""));
+  win.speechSynthesis = { getVoices: () => [{ name: "Google US English", lang: "en-US" }] };
+  check("British Concierge falls back to any English voice", (O.pickVoice("british_concierge") || {}).name === "Google US English");
+  win.speechSynthesis = { getVoices: () => [] };
+  check("no voices → null (browser default)", O.pickVoice("british_concierge") === null);
+  check("Text-only never picks a voice", O.pickVoice("text_only") === null);
+
+  const coreMod = await import(pathToFileURL(path.join(rootDir, "netlify/lib/stance-guide-agent-core.mjs")).href);
+  const basePrompt = coreMod.buildThinkingSystemPrompt(["a"]);
+  check("prompt unchanged without preferences", basePrompt === coreMod.buildThinkingSystemPrompt(["a"], undefined) && !basePrompt.includes("Visitor preference"));
+  check("deep dive preference added", coreMod.buildThinkingSystemPrompt(["a"], { replyDepth: "deep" }).includes("DEEP DIVE"));
+  check("cite preference added", coreMod.buildThinkingSystemPrompt(["a"], { citeSources: true }).includes("ALWAYS CITE"));
+} catch (e) {
+  check("helper checks ran", false, String(e && e.stack || e));
+}
+
+async function browserChecks() {
+  const req = createRequire(import.meta.url);
+  let chromium = null;
+  for (const p of ["playwright-core", "/tmp/pw/node_modules/playwright-core", "/usr/local/lib/pnpm/5/.pnpm/playwright-core@1.59.1/node_modules/playwright-core"]) {
+    try { chromium = req(p).chromium; break; } catch (e) {}
+  }
+  const exe = ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((p) => fs.existsSync(p));
+  if (!chromium || !exe) { console.log("Browser checks skipped (playwright-core or Chrome unavailable)"); return; }
+  console.log("Browser checks");
+  const port = 8900 + Math.floor(Math.random() * 90);
+  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: rootDir, stdio: "ignore" });
+  await new Promise((r) => setTimeout(r, 1200));
+  const base = "http://127.0.0.1:" + port;
+  let browser;
+  const mode = () => document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode");
+  try {
+    browser = await chromium.launch({ executablePath: exe, args: ["--no-sandbox"] });
+    const coachDone = () => { localStorage.setItem("pdx_coach_seen", JSON.stringify({ v: 3, shows: 0, never: true })); };
+
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await ctx.addInitScript(coachDone);
+      const p = await ctx.newPage();
+      await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+      await p.waitForTimeout(300);
+      const early = await p.evaluate(mode);
+      check("returning: orb mounts idle", early === "idle", early);
+      await p.waitForTimeout(900);
+      const mid = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), bloom: document.querySelector(".pdx-co-truth-bloom")?.getAttribute("data-truth-source"), seen: localStorage.getItem("pdx_compass_intro_seen_v1") }));
+      check("returning: Truth intro plays after short beat", mid.mode === "intro" && mid.bloom === "page" && mid.seen === "1", JSON.stringify(mid));
+      await p.waitForTimeout(2200);
+      const after = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), q: document.getElementById("pdx-co-question")?.textContent, intro: !document.querySelector(".pdx-co-intro")?.hidden }));
+      check("returning: intro flows into welcome question", after.mode === "welcome" && after.q === "What's on your mind — a bill, an issue, someone in office?" && after.intro, JSON.stringify(after));
+      await p.click('.pdx-co-welcome [data-co="browse"]');
+      const quiet = await p.evaluate(mode);
+      check("Just browsing → quiet idle orb", quiet === "idle", quiet);
+      await p.reload({ waitUntil: "domcontentloaded" });
+      await p.waitForTimeout(2500);
+      const revisit = await p.evaluate(mode);
+      check("later visits stay quiet in the corner", revisit === "idle", revisit);
+
+      await p.evaluate(() => { const el = document.getElementById("hero-showcase"); if (el) el.hidden = false; });
+      const guided = await p.evaluate(async () => {
+        const ok = window.PDXCompassOverlay.guideTo(null, "hero-showcase", "record");
+        await new Promise((r) => setTimeout(r, 1800));
+        const o = document.getElementById("pdx-compass-overlay");
+        return { ok, hl: document.getElementById("hero-showcase")?.classList.contains("pdx-co-highlight"), pill: document.querySelector(".pdx-co-pill")?.textContent, docked: o?.getAttribute("data-docked"), rot: document.querySelector(".pdx-co-rose")?.style.getPropertyValue("--pdx-co-rot") };
+      });
+      check("screen guide highlights Record Card with pill", guided.ok && guided.hl && /^Showing: /.test(guided.pill || ""), JSON.stringify(guided));
+      check("orb glides to dock beside target and needle aims", guided.docked === "true" && !!guided.rot && guided.rot !== "0deg", JSON.stringify(guided));
+      await p.evaluate(() => window.PDXCompassOverlay.clearHighlight());
+      const undocked = await p.evaluate(() => ({ docked: document.getElementById("pdx-compass-overlay")?.getAttribute("data-docked"), rot: document.querySelector(".pdx-co-rose")?.style.getPropertyValue("--pdx-co-rot"), hl: !!document.querySelector(".pdx-co-highlight") }));
+      check("clearing returns orb to corner, needle to true north", !undocked.docked && undocked.rot === "0deg" && !undocked.hl, JSON.stringify(undocked));
+      await ctx.close();
+    }
+
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const p = await ctx.newPage();
+      await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+      await p.waitForTimeout(3000);
+      const waiting = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), seen: localStorage.getItem("pdx_compass_intro_seen_v1") }));
+      check("new visitor: Compass waits while welcome is due/showing", waiting.mode === "idle" && !waiting.seen, JSON.stringify(waiting));
+      await p.waitForSelector("#pdx-first-visit-coach", { timeout: 20000 });
+      await p.waitForTimeout(800);
+      const during = await p.evaluate(mode);
+      check("new visitor: no intro while welcome is open", during === "idle", during);
+      await p.click('#pdx-first-visit-coach button:has-text("Got it")');
+      await p.waitForTimeout(1300);
+      const afterDismiss = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), seen: localStorage.getItem("pdx_compass_intro_seen_v1") }));
+      check("new visitor: Truth intro starts after welcome dismissal", (afterDismiss.mode === "intro" || afterDismiss.mode === "welcome") && afterDismiss.seen === "1", JSON.stringify(afterDismiss));
+      await ctx.close();
+    }
+
+    {
+      const ctx = await browser.newContext();
+      await ctx.addInitScript(coachDone);
+      const p = await ctx.newPage();
+      await p.goto(base + "/district-ak-cd-1.html", { waitUntil: "domcontentloaded" });
+      await p.waitForTimeout(1500);
+      check("district board mounts overlay via chip", await p.evaluate(() => !!document.getElementById("pdx-compass-overlay")));
+      await p.goto(base + "/compass.html#settings", { waitUntil: "domcontentloaded" });
+      await p.waitForTimeout(1000);
+      const st = await p.evaluate(() => ({
+        overlay: !!document.getElementById("pdx-compass-overlay"),
+        groups: [...document.querySelectorAll("#settings [data-group]")].map((g) => g.getAttribute("data-group")),
+        preset: document.getElementById("pdx-co-set-preset")?.value,
+        cite: document.getElementById("pdx-co-set-cite")?.checked,
+        meter: document.getElementById("pdx-co-set-meter")?.textContent,
+      }));
+      check("compass.html: no floating overlay, settings panel with 5 groups", !st.overlay && st.groups.join(",") === "presence,voice,conversation,accessibility,privacy", JSON.stringify(st));
+      check("settings default voice British Concierge + citations on", st.preset === "british_concierge" && st.cite === true, JSON.stringify(st));
+      check("settings shows monthly AI allowance", /Monthly AI allowance/.test(st.meter || ""), st.meter);
+      await p.selectOption("#pdx-co-set-speed", "brisk");
+      await p.selectOption("#pdx-co-set-depth", "deep");
+      await p.click("#pdx-co-set-large");
+      await p.click("#pdx-co-set-motion");
+      const saved = await p.evaluate(() => JSON.parse(localStorage.getItem("pdx_compass_overlay_settings_v1") || "{}"));
+      check("settings persist to localStorage", saved.voiceSpeed === "brisk" && saved.replyDepth === "deep" && saved.largeText === true && saved.reducedMotion === true, JSON.stringify(saved));
+      await p.click("#pdx-co-reset-prefs");
+      const reset = await p.evaluate(() => localStorage.getItem("pdx_compass_overlay_settings_v1"));
+      check("reset saved preferences", reset === null);
+      await p.click("#pdx-co-replay-intro");
+      await p.waitForTimeout(2200);
+      const replay = await p.evaluate(() => ({ path: location.pathname, mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode") }));
+      check("Replay Truth intro opens homepage and plays intro", (replay.path === "/" || replay.path === "/index.html") && (replay.mode === "intro" || replay.mode === "welcome"), JSON.stringify(replay));
+
+      const p2 = await ctx.newPage();
+      await p2.addInitScript(() => { localStorage.setItem("pdx_compass_overlay_settings_v1", JSON.stringify({ reducedMotion: true, largeText: true })); localStorage.removeItem("pdx_compass_intro_seen_v1"); });
+      await p2.goto(base + "/about.html", { waitUntil: "domcontentloaded" });
+      await p2.waitForTimeout(1800);
+      const rm = await p2.evaluate(() => ({ bloom: !!document.querySelector(".pdx-co-truth-bloom"), mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), large: document.getElementById("pdx-compass-overlay")?.classList.contains("pdx-co-large-text") }));
+      check("reduced-motion setting skips Truth bloom; large text applied", !rm.bloom && rm.mode === "welcome" && rm.large, JSON.stringify(rm));
+      await p2.evaluate(() => window.PDXCompassOverlay.writeSettings({ floating: false }));
+      check("floating off hides overlay live", await p2.evaluate(() => document.getElementById("pdx-compass-overlay").hidden));
+      await ctx.close();
+    }
+  } catch (e) {
+    check("browser checks ran", false, String(e && e.stack || e));
+  } finally {
+    if (browser) await browser.close();
+    server.kill();
+  }
+}
+
+await browserChecks();
+
+console.log("\n" + (failures.length ? "✗" : "✓") + " compass floating overlay: " + passed + " checks passed, " + failures.length + " failed");
+if (failures.length) { failures.forEach((f) => console.log("  - " + f)); process.exit(1); }
