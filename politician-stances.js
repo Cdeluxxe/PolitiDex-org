@@ -3766,11 +3766,26 @@
       // ── National priority-issue deepening · July 2026 (verified, sourced) ──────
       { topic:'Medicare Drug-Price Negotiation', icon:'💊', pos:'support', issueKey:'health_drug_prices', issueStance:'support', text:'As Majority Leader, drove passage of the 2022 Inflation Reduction Act, which for the first time let Medicare negotiate the prices of some high-cost prescription drugs and capped insulin at $35 a month for Medicare enrollees.', evidence:'Shepherded the Inflation Reduction Act to Senate passage (2022).', source:{label:'Congress.gov', url:'https://www.congress.gov/bill/117th-congress/house-bill/5376'} },
     // ── National priority-issue deepening · chairs/cabinet wave (July 2026) ──────
-      { topic:'Israel & U.S. Aid', icon:'🇮🇱', pos:'mixed', issueKey:'israel_support', issueStance:'mixed', text:'A longtime supporter of U.S. military aid to Israel, Schumer nonetheless delivered a March 2024 floor speech criticizing the Netanyahu government and calling for new Israeli elections — backing the alliance while publicly pressing its leadership.', source:{label:'Congress.gov — Sen. Charles Schumer', url:'https://www.congress.gov/member/charles-schumer/S000148'} },
-      { topic:'Government Spending', icon:'🧾', pos:'mixed', issueKey:'gov_balance', issueStance:'mixed', text:'As Minority Leader, Schumer has fought the administration\'s rescissions and deep discretionary cuts, favoring bipartisan full-year appropriations, and drew intraparty criticism in 2025 over how he handled a government-funding standoff.', source:{label:'Congress.gov — Sen. Charles Schumer', url:'https://www.congress.gov/member/charles-schumer/S000148'} },
-      { topic:'Background Checks on Gun Sales', icon:'🔫', pos:'support', issueKey:'gun_safety', issueStance:'support', text:'Says he wrote the original Brady background-check law and that “the right law can decrease gun deaths,” pressing for checks on all buyers and against carve-outs that would strip registration requirements.', source:{label:'Senate Democratic Leadership', url:'https://www.democrats.senate.gov/newsroom/press-releases/majority-leader-schumer-floor-remarks-on-the-release-of-the-bipartisan-gun-safety-legislation-framework'} },
-      { topic:'Medicare Drug-Price Negotiation', icon:'💊', pos:'support', issueKey:'healthcare_costs', issueStance:'support', text:'Says letting Medicare negotiate prices and capping what seniors pay at the pharmacy counter is “a huge, long-sought-after breakthrough for American families,” and wants the caps kept rather than unwound.', source:{label:'Senate Democratic Leadership', url:'https://www.democrats.senate.gov/newsroom/press-releases/majority-leader-schumer-statement-on-democrats-delivering-lower-prescription-drugs-prices-for-seniors-thanks-to-the-inflation-reduction-act'} },
-      { topic:'Marriage Equality in Federal Law', icon:'🏳️‍🌈', pos:'support', issueKey:'lgbtq_rights', issueStance:'support', text:'Says that “no matter who you are or who you love, you too deserve dignity and equal treatment under the law,” and wants same-sex marriage protected in statute rather than left to the courts.', source:{label:'Senate Democratic Leadership', url:'https://www.democrats.senate.gov/newsroom/press-releases/majority-leader-schumer-remarks-on-marriage-equality-legislation'} },
+      { topic:'Israel & U.S. Aid', icon:'🇮🇱', pos:'mixed', issueKey:'israel_support', issueStance:'mixed', text:'A longtime supporter of U.S. military aid to Israel, Schumer nonetheless delivered a March 2024 floor speech criticizing the Netanyahu government and calling for new Israeli elections — backing the alliance while publicly pressing its leadership. On Face the Nation, July 28, 2024, he said, “the relationship between Israel and uh America is Ironclad”', source:{label:'Congress.gov — Sen. Charles Schumer', url:'https://www.congress.gov/member/charles-schumer/S000148'},
+        sources:[
+          { type:"interview (YouTube, Face the Nation)", label:"YouTube — Chuck Schumer | Face the Nation, Jul. 28, 2024 (at 1:11)", date:"2024-07-28", link:"https://youtu.be/4iu7__lO5WA?t=71", excerpt:"\"the relationship between Israel and uh America is Ironclad\"" }
+        ] },
+      { topic:'Government Spending', icon:'🧾', pos:'mixed', issueKey:'gov_balance', issueStance:'mixed', text:'As Minority Leader, Schumer has fought the administration\'s rescissions and deep discretionary cuts, favoring bipartisan full-year appropriations, and drew intraparty criticism in 2025 over how he handled a government-funding standoff. On The Interview (The New York Times), March 16, 2025, he said, “a shutdown would shut down all government agencies and it would so solely be up to Trump and Doge and musk what to open again”', source:{label:'Congress.gov — Sen. Charles Schumer', url:'https://www.congress.gov/member/charles-schumer/S000148'},
+        sources:[
+          { type:"interview (YouTube, The Interview (The New York Times))", label:"YouTube — Chuck Schumer | The Interview (The New York Times), Mar. 16, 2025 (at 44:50)", date:"2025-03-16", link:"https://youtu.be/pAn0MvTFktU?t=2690", excerpt:"\"a shutdown would shut down all government agencies and it would so solely be up to Trump and Doge and musk what to open again\"" }
+        ] },
+      { topic:'Background Checks on Gun Sales', icon:'🔫', pos:'support', issueKey:'gun_safety', issueStance:'support', text:'Says he wrote the original Brady background-check law and that “the right law can decrease gun deaths,” pressing for checks on all buyers and against carve-outs that would strip registration requirements. On VICE, August 4, 2015, he said, “it makes no sense not to have a background check”', source:{label:'Senate Democratic Leadership', url:'https://www.democrats.senate.gov/newsroom/press-releases/majority-leader-schumer-floor-remarks-on-the-release-of-the-bipartisan-gun-safety-legislation-framework'},
+        sources:[
+          { type:"interview (YouTube, VICE)", label:"YouTube — Chuck Schumer | VICE, Aug. 4, 2015 (at 11:09)", date:"2015-08-04", link:"https://youtu.be/gbQLUB_OxYs?t=669", excerpt:"\"it makes no sense not to have a background check\"" }
+        ] },
+      { topic:'Medicare Drug-Price Negotiation', icon:'💊', pos:'support', issueKey:'healthcare_costs', issueStance:'support', text:'Says letting Medicare negotiate prices and capping what seniors pay at the pharmacy counter is “a huge, long-sought-after breakthrough for American families,” and wants the caps kept rather than unwound. On POLITICO, August 20, 2024, he said, “we finally went after the pharmaceutical industry and got things done there”', source:{label:'Senate Democratic Leadership', url:'https://www.democrats.senate.gov/newsroom/press-releases/majority-leader-schumer-statement-on-democrats-delivering-lower-prescription-drugs-prices-for-seniors-thanks-to-the-inflation-reduction-act'},
+        sources:[
+          { type:"interview (YouTube, POLITICO)", label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 14:15)", date:"2024-08-20", link:"https://youtu.be/SvC_k_-IjWk?t=855", excerpt:"\"we finally went after the pharmaceutical industry and got things done there\"" }
+        ] },
+      { topic:'Marriage Equality in Federal Law', icon:'🏳️‍🌈', pos:'support', issueKey:'lgbtq_rights', issueStance:'support', text:'Says that “no matter who you are or who you love, you too deserve dignity and equal treatment under the law,” and wants same-sex marriage protected in statute rather than left to the courts. On NY LGBT Network Virtual Town Hall, June 3, 2020, he said, “I\'ll put the Equality Act on the floor within the first few months of being Majority Leader”', source:{label:'Senate Democratic Leadership', url:'https://www.democrats.senate.gov/newsroom/press-releases/majority-leader-schumer-remarks-on-marriage-equality-legislation'},
+        sources:[
+          { type:"town hall (YouTube, NY LGBT Network Virtual Town Hall)", label:"YouTube — Chuck Schumer | NY LGBT Network Virtual Town Hall, Jun. 3, 2020 (at 30:05)", date:"2020-06-03", link:"https://youtu.be/jRIAb__qUZY?t=1805", excerpt:"\"I'll put the Equality Act on the floor within the first few months of being Majority Leader\"" }
+        ] },
       // ── Bookmark stance cards (Dec 18, 2026): his official floor remarks on the H.R. 185 veto override, plus his own X post ──
       { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
         text:"Backed overriding the veto of the Epstein Files Transparency Act II. On the Senate floor he said: “The House just voted to override Trump’s veto and the Senate will do the same to get the Epstein survivors the justice they deserve and the American people the answers we deserve.” After the override he posted: “Finally, this legislation will become law.”",
@@ -3780,6 +3795,326 @@
           { type:"official floor remarks (Senate caucus site)", label:"democrats.senate.gov — official floor remarks, 2026-12-17", date:"2026-12-17", link:"https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-floor-remarks-on-the-epstein-files-transparency-act-ii_one-of-the-most-damning-presidential-vetoes-in-all-of-american-history", excerpt:"“The House just voted to override Trump’s veto and the Senate will do the same to get the Epstein survivors the justice they deserve and the American people the answers we deserve.” … “I look forward to us finally ensuring this legislation becomes law.”" },
           { type:"social media post (own X account, @SenSchumer)", label:"x.com — social media post, 2026-12-17", date:"2026-12-17", link:"https://x.com/SenSchumer/status/2133639260192342200", excerpt:"“I’m glad the Senate and House overrode it… Finally, this legislation will become law.” … “the American people will finally get the answers they’ve long been owed.”" },
           { type:"official roll call (U.S. Senate)", label:"senate.gov — Vote 316, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://www.senate.gov/legislative/LIS/roll_call_votes/vote_119_2_00316.htm".replace("vote_119","vote1192/vote_119"), excerpt:"On Overriding the Veto H.R. 185: Veto Overridden (98-1, 2/3 majority required). Schumer (NY): Yea." }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Raise the Federal Minimum Wage", icon:"💵", pos:"support", issueKey:"minimum_wage", issueStance:"support", claim:'campaign',
+        text:"Pledges the new Democratic majority will fight to raise the federal minimum wage for the first time since 2009, saying nobody working full-time should live in poverty. On C-SPAN, December 7, 2026, he said, “We will fight to raise the minimum wage for the first time since 2009.”",
+        evidence:"C-SPAN, December 7, 2026, at 2:46.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 2:46)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 2:46)", url:"https://youtu.be/Wlxk8OREvj0?t=166"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 2:46)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=166", excerpt:"\"We will fight to raise the minimum wage for the first time since 2009.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Restore ACA Coverage & Subsidies", icon:"🧾", pos:"support", issueKey:"aca_subsidies", issueStance:"support", claim:'campaign',
+        text:"Says Democrats will fight to lower health care costs by restoring Affordable Care Act coverage stripped from millions. On C-SPAN, December 7, 2026, he said, “we will fight to lower healthcare costs by restoring the Affordable Care Act and the Medicaid and SNAP coverage Trump stripped from millions of Americans.”",
+        evidence:"C-SPAN, December 7, 2026, at 3:36.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)", url:"https://youtu.be/Wlxk8OREvj0?t=216"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=216", excerpt:"\"we will fight to lower healthcare costs by restoring the Affordable Care Act and the Medicaid and SNAP coverage Trump stripped from millions of Americans.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Protect & Restore Medicaid", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
+        text:"Pledges to restore Medicaid coverage that Trump stripped from millions of Americans. On C-SPAN, December 7, 2026, he said, “we will fight to lower healthcare costs by restoring the Affordable Care Act and the Medicaid and SNAP coverage Trump stripped from millions of Americans.”",
+        evidence:"C-SPAN, December 7, 2026, at 3:36.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)", url:"https://youtu.be/Wlxk8OREvj0?t=216"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=216", excerpt:"\"we will fight to lower healthcare costs by restoring the Affordable Care Act and the Medicaid and SNAP coverage Trump stripped from millions of Americans.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Ban Congressional & Presidential Stock Trading", icon:"🚫", pos:"support", issueKey:"stock_trading_ban", issueStance:"support", claim:'campaign',
+        text:"Calls for banning members of Congress and the President from trading stocks to end self-dealing. On C-SPAN, December 7, 2026, he said, “we will fight to end the self-dealing that has plagued our politics for too long by banning members of Congress and the President from trading stocks.”",
+        evidence:"C-SPAN, December 7, 2026, at 5:10.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 5:10)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 5:10)", url:"https://youtu.be/Wlxk8OREvj0?t=310"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 5:10)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=310", excerpt:"\"we will fight to end the self-dealing that has plagued our politics for too long by banning members of Congress and the President from trading stocks.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Common-Sense Guardrails on AI", icon:"🤖", pos:"support", issueKey:"ai_regulation", issueStance:"support", claim:'campaign',
+        text:"Says Congress needs to put serious common-sense guardrails on AI, citing catastrophic risks of unregulated AI. On C-SPAN, December 7, 2026, he said, “Congress needs to put serious common sense guard rails on AI.”",
+        evidence:"C-SPAN, December 7, 2026, at 6:16.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 6:16)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 6:16)", url:"https://youtu.be/Wlxk8OREvj0?t=376"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 6:16)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=376", excerpt:"\"Congress needs to put serious common sense guard rails on AI.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Expand Medicare Benefits (Dental & Vision)", icon:"🩺", pos:"support", issueKey:"medicare", issueStance:"support", claim:'campaign',
+        text:"Says the Democratic majority will push to add dental and vision benefits for seniors on Medicare. On C-SPAN, December 7, 2026, he said, “we will push to add dental and vision benefits for seniors on Medicare.”",
+        evidence:"C-SPAN, December 7, 2026, at 7:47.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 7:47)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 7:47)", url:"https://youtu.be/Wlxk8OREvj0?t=467"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 7:47)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=467", excerpt:"\"we will push to add dental and vision benefits for seniors on Medicare.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Break Up Corporate Monopolies Raising Prices", icon:"🛡", pos:"support", issueKey:"econ_corp_account", issueStance:"support", claim:'campaign',
+        text:"Pledges to take on corporate monopolies driving up food prices and squeezing farmers and families. On C-SPAN, December 7, 2026, he said, “The The Democratic majority will also take on the corporate monopolies driving up our costs, particularly those driving up food prices and choking our farmers.”",
+        evidence:"C-SPAN, December 7, 2026, at 8:07.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 8:07)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 8:07)", url:"https://youtu.be/Wlxk8OREvj0?t=487"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 8:07)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=487", excerpt:"\"The The Democratic majority will also take on the corporate monopolies driving up our costs, particularly those driving up food prices and choking our farmers.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Aggressive Oversight of Corruption & Cronyism", icon:"🔍", pos:"support", issueKey:"congress_oversight", issueStance:"support", claim:'campaign',
+        text:"Promises aggressive congressional oversight of no-bid contracts, sweetheart deals and pardons for sale. On C-SPAN, December 7, 2026, he said, “our committees will root out the corruption and cronyism that rip off American taxpayers. Democrats are going to conduct aggressive oversight into every no-bid contract, every sweetheart deal, every pardon for sale.”",
+        evidence:"C-SPAN, December 7, 2026, at 8:34.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 8:34)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 8:34)", url:"https://youtu.be/Wlxk8OREvj0?t=514"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 8:34)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=514", excerpt:"\"our committees will root out the corruption and cronyism that rip off American taxpayers. Democrats are going to conduct aggressive oversight into every no-bid contract, every sweetheart deal, every pardon for sale.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Rewrite the Tax Code for Fairness", icon:"📊", pos:"support", issueKey:"wealth_inequality_tax_fairness", issueStance:"support", claim:'campaign',
+        text:"Says the current tax code favors the wealthy over the poor and pledges a total overhaul to make America much fairer. On C-SPAN, December 7, 2026, he said, “Our current one is riddled with special interest loopholes. Even worse, it favors the wealthy over the poor, capital over labor.”",
+        evidence:"C-SPAN, December 7, 2026, at 10:19.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 10:19)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 10:19)", url:"https://youtu.be/Wlxk8OREvj0?t=619"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 10:19)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=619", excerpt:"\"Our current one is riddled with special interest loopholes. Even worse, it favors the wealthy over the poor, capital over labor.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Undo Citizens United & Curb Special-Interest Money", icon:"💸", pos:"support", issueKey:"campaign_finance", issueStance:"support", claim:'campaign',
+        text:"Calls for getting rid of Citizens United and stopping special-interest money flooding elections. On C-SPAN, December 7, 2026, he said, “First, we need to get rid of Citizens United and stop the deluge of special interest money flooding into our elections.”",
+        evidence:"C-SPAN, December 7, 2026, at 11:06.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 11:06)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 11:06)", url:"https://youtu.be/Wlxk8OREvj0?t=666"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 11:06)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=666", excerpt:"\"First, we need to get rid of Citizens United and stop the deluge of special interest money flooding into our elections.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"End Partisan Gerrymandering", icon:"🧩", pos:"support", issueKey:"redistricting_gerrymandering", issueStance:"support", claim:'campaign',
+        text:"Calls for stopping the arms race of partisan gerrymandering. On C-SPAN, December 7, 2026, he said, “Second, we need to stop the arms race of partisan gerrymandering that is skewing our politics.”",
+        evidence:"C-SPAN, December 7, 2026, at 11:16.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 11:16)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 11:16)", url:"https://youtu.be/Wlxk8OREvj0?t=676"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 11:16)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=676", excerpt:"\"Second, we need to stop the arms race of partisan gerrymandering that is skewing our politics.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Comprehensive Immigration Reform with a Path Forward", icon:"🛂", pos:"support", issueKey:"immigration_reform", issueStance:"support", claim:'campaign',
+        text:"Says the new Congress has an obligation to finish comprehensive immigration reform, including for Dreamers and law-abiding immigrants who need a path forward. On C-SPAN, December 7, 2026, he said, “I believe the new Congress has an obligation to try and finish the job on comprehensive immigration reform including for dreamers.”",
+        evidence:"C-SPAN, December 7, 2026, at 12:23.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 12:23)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 12:23)", url:"https://youtu.be/Wlxk8OREvj0?t=743"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 12:23)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=743", excerpt:"\"I believe the new Congress has an obligation to try and finish the job on comprehensive immigration reform including for dreamers.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Finish Immigration Reform for Dreamers", icon:"🎓", pos:"support", issueKey:"daca_dreamers", issueStance:"support", claim:'campaign',
+        text:"Includes Dreamers in the comprehensive immigration reform he says Congress must finish. On C-SPAN, December 7, 2026, he said, “finish the job on comprehensive immigration reform including for dreamers.”",
+        evidence:"C-SPAN, December 7, 2026, at 12:26.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 12:26)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 12:26)", url:"https://youtu.be/Wlxk8OREvj0?t=746"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 12:26)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=746", excerpt:"\"finish the job on comprehensive immigration reform including for dreamers.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Secure Border with an Orderly, Fair System", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
+        text:"Says the country needs a secure border and an immigration system that works with order and fairness. On C-SPAN, December 7, 2026, he said, “And yes, we need a border that is secure and a system that works with order, with fairness.”",
+        evidence:"C-SPAN, December 7, 2026, at 12:40.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 12:40)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 12:40)", url:"https://youtu.be/Wlxk8OREvj0?t=760"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 12:40)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=760", excerpt:"\"And yes, we need a border that is secure and a system that works with order, with fairness.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"End the Iran War", icon:"🇮🇷", pos:"oppose", issueKey:"iran_policy", issueStance:"oppose", claim:'campaign',
+        text:"Calls Trump's Iran war a disgrace and pledges to fight to end it. On C-SPAN, December 7, 2026, he said, “We're also going to fight to lower gas and diesel prices by ending Trump's Iran debacle. The war's a disgrace, plain and simple.”",
+        evidence:"C-SPAN, December 7, 2026, at 4:47.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 4:47)",
+        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 4:47)", url:"https://youtu.be/Wlxk8OREvj0?t=287"},
+        sources:[
+          { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 4:47)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=287", excerpt:"\"We're also going to fight to lower gas and diesel prices by ending Trump's Iran debacle. The war's a disgrace, plain and simple.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Use Congress's Power of the Purse to End the War", icon:"💵", pos:"support", issueKey:"power_of_purse", issueStance:"support", claim:'campaign',
+        text:"Says Congress should use the power of the purse to deprive the Defense Department of money for the war. On The Daily (The New York Times), November 6, 2026, he said, “You deprive the the Department of Defense of the money required to conduct the war.”",
+        evidence:"The Daily (The New York Times), November 6, 2026, at 25:03.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | The Daily (The New York Times), Nov. 6, 2026 (at 25:03)",
+        source:{label:"YouTube — Chuck Schumer | The Daily (The New York Times), Nov. 6, 2026 (at 25:03)", url:"https://youtu.be/mxOBWyc7-po?t=1503"},
+        sources:[
+          { type:"podcast (YouTube, The Daily (The New York Times))", label:"YouTube — Chuck Schumer | The Daily (The New York Times), Nov. 6, 2026 (at 25:03)", date:"2026-11-06", link:"https://youtu.be/mxOBWyc7-po?t=1503", excerpt:"\"You deprive the the Department of Defense of the money required to conduct the war.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Make It Easier to Build Housing", icon:"🏗", pos:"support", issueKey:"housing_build", issueStance:"support", claim:'campaign',
+        text:"Says Democrats will do more to make it easier to build housing, quicker and cheaper. On The Daily (The New York Times), November 6, 2026, he said, “Yes, we're going to do more in terms of both making it easier to build housing, and we realize you got to figure out new ways for cheaper housing, to build it quicker and easier, and we have some proposals on that.”",
+        evidence:"The Daily (The New York Times), November 6, 2026, at 25:35.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | The Daily (The New York Times), Nov. 6, 2026 (at 25:35)",
+        source:{label:"YouTube — Chuck Schumer | The Daily (The New York Times), Nov. 6, 2026 (at 25:35)", url:"https://youtu.be/mxOBWyc7-po?t=1535"},
+        sources:[
+          { type:"podcast (YouTube, The Daily (The New York Times))", label:"YouTube — Chuck Schumer | The Daily (The New York Times), Nov. 6, 2026 (at 25:35)", date:"2026-11-06", link:"https://youtu.be/mxOBWyc7-po?t=1535", excerpt:"\"Yes, we're going to do more in terms of both making it easier to build housing, and we realize you got to figure out new ways for cheaper housing, to build it quicker and easier, and we have some proposals on that.\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Down-Payment Help for First-Time Homebuyers", icon:"🔑", pos:"support", issueKey:"housing_first_time", issueStance:"support", claim:'campaign',
+        text:"Says he is committed to passing the Harris agenda including $25,000 in down-payment help for first-time homebuyers, calling it a fabulous idea. On POLITICO, August 20, 2024, he said, “I am committed to passing them I agree with them”",
+        evidence:"POLITICO, August 20, 2024, at 12:56.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 12:56)",
+        source:{label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 12:56)", url:"https://youtu.be/SvC_k_-IjWk?t=776"},
+        sources:[
+          { type:"interview (YouTube, POLITICO)", label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 12:56)", date:"2024-08-20", link:"https://youtu.be/SvC_k_-IjWk?t=776", excerpt:"\"I am committed to passing them I agree with them\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Expand the Child Tax Credit", icon:"👶", pos:"support", issueKey:"child_tax_credit", issueStance:"support", claim:'campaign',
+        text:"Says he agrees with and is committed to passing the proposal increasing the child tax credit up to $6,000 for families with newborns. On POLITICO, August 20, 2024, he said, “I am committed to passing them I agree with them”",
+        evidence:"POLITICO, August 20, 2024, at 12:56.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 12:56)",
+        source:{label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 12:56)", url:"https://youtu.be/SvC_k_-IjWk?t=776"},
+        sources:[
+          { type:"interview (YouTube, POLITICO)", label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 12:56)", date:"2024-08-20", link:"https://youtu.be/SvC_k_-IjWk?t=776", excerpt:"\"I am committed to passing them I agree with them\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"$35 Insulin Cap for Everyone", icon:"💉", pos:"support", issueKey:"insulin_costs", issueStance:"support", claim:'campaign',
+        text:"Praises the $35 insulin cap for seniors and says he will keep working to get it for everybody. On POLITICO, August 20, 2024, he said, “we went after the drug companies insulin will now be $35 uh a month for anyone over 65 we're going to still work hard in the rest of his term to to get that done for everybody”",
+        evidence:"POLITICO, August 20, 2024, at 2:45.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 2:45)",
+        source:{label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 2:45)", url:"https://youtu.be/SvC_k_-IjWk?t=165"},
+        sources:[
+          { type:"interview (YouTube, POLITICO)", label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 2:45)", date:"2024-08-20", link:"https://youtu.be/SvC_k_-IjWk?t=165", excerpt:"\"we went after the drug companies insulin will now be $35 uh a month for anyone over 65 we're going to still work hard in the rest of his term to to get that done for everybody\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Raise the Corporate Tax Rate", icon:"🏢", pos:"support", issueKey:"corporate_tax_rate", issueStance:"support", claim:'campaign',
+        text:"Says the corporate tax rate should be raised. On POLITICO, August 20, 2024, he said, “I believe we should raise the corporate rate”",
+        evidence:"POLITICO, August 20, 2024, at 18:09.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 18:09)",
+        source:{label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 18:09)", url:"https://youtu.be/SvC_k_-IjWk?t=1089"},
+        sources:[
+          { type:"interview (YouTube, POLITICO)", label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 18:09)", date:"2024-08-20", link:"https://youtu.be/SvC_k_-IjWk?t=1089", excerpt:"\"I believe we should raise the corporate rate\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Supreme Court Ethics Reform", icon:"⚖️", pos:"support", issueKey:"scotus_ethics", issueStance:"support", claim:'campaign',
+        text:"Calls the Supreme Court an ethical morass over wealthy interests funding cases and giving gifts to justices, saying Chief Justice Roberts has been derelict. On POLITICO, August 20, 2024, he said, “it is an ethical morass who would ever believe that very wealthy individuals who would have been been funding cases in the Supreme Court would simultaneously be allowed to give gifts to Supreme Court Justices”",
+        evidence:"POLITICO, August 20, 2024, at 19:49.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 19:49)",
+        source:{label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 19:49)", url:"https://youtu.be/SvC_k_-IjWk?t=1189"},
+        sources:[
+          { type:"interview (YouTube, POLITICO)", label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 19:49)", date:"2024-08-20", link:"https://youtu.be/SvC_k_-IjWk?t=1189", excerpt:"\"it is an ethical morass who would ever believe that very wealthy individuals who would have been been funding cases in the Supreme Court would simultaneously be allowed to give gifts to Supreme Court Justices\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Restore & Protect Abortion Rights", icon:"⚖️", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
+        text:"Says one of the first things Democrats should do is overturn the Supreme Court's decision overturning Roe and preserve women's reproductive rights. On POLITICO, August 20, 2024, he said, “get rid of that horrible Supreme Court decision on row and preserve women's reproductive”",
+        evidence:"POLITICO, August 20, 2024, at 23:36.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 23:36)",
+        source:{label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 23:36)", url:"https://youtu.be/SvC_k_-IjWk?t=1416"},
+        sources:[
+          { type:"interview (YouTube, POLITICO)", label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 23:36)", date:"2024-08-20", link:"https://youtu.be/SvC_k_-IjWk?t=1416", excerpt:"\"get rid of that horrible Supreme Court decision on row and preserve women's reproductive\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Do More on Climate Change", icon:"🌱", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
+        text:"Calls the IRA the biggest advance in climate and says the country has to do more on climate change. On POLITICO, August 20, 2024, he said, “so we got to do more on climate change”",
+        evidence:"POLITICO, August 20, 2024, at 23:27.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 23:27)",
+        source:{label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 23:27)", url:"https://youtu.be/SvC_k_-IjWk?t=1407"},
+        sources:[
+          { type:"interview (YouTube, POLITICO)", label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 23:27)", date:"2024-08-20", link:"https://youtu.be/SvC_k_-IjWk?t=1407", excerpt:"\"so we got to do more on climate change\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Change the Filibuster to Pass Voting Rights", icon:"🎙", pos:"support", issueKey:"senate_filibuster", issueStance:"support", claim:'campaign',
+        text:"Says he would work very hard to persuade colleagues to change the filibuster to pass voting rights legislation. On POLITICO, August 20, 2024, he said, “I would work very hard I I would work very hard to persuade my colleagues to do just that”",
+        evidence:"POLITICO, August 20, 2024, at 24:17.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 24:17)",
+        source:{label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 24:17)", url:"https://youtu.be/SvC_k_-IjWk?t=1457"},
+        sources:[
+          { type:"interview (YouTube, POLITICO)", label:"YouTube — Chuck Schumer | POLITICO, Aug. 20, 2024 (at 24:17)", date:"2024-08-20", link:"https://youtu.be/SvC_k_-IjWk?t=1457", excerpt:"\"I would work very hard I I would work very hard to persuade my colleagues to do just that\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Cancel Student Debt", icon:"🎒", pos:"support", issueKey:"student_debt_college_access", issueStance:"support", claim:'campaign',
+        text:"Proposed with Sen. Warren canceling up to $50,000 in student debt through executive action. On #CancelStudentDebt Voices Town Hall (Student Debt Crisis Center), April 15, 2021, he said, “senator warren and i along with many of our colleagues in the senate and house as you know have proposed canceling up to 50 000 in student debt through executive action”",
+        evidence:"#CancelStudentDebt Voices Town Hall (Student Debt Crisis Center), April 15, 2021, at 3:21.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | #CancelStudentDebt Voices Town Hall (Student Debt Crisis Center), Apr. 15, 2021 (at 3:21)",
+        source:{label:"YouTube — Chuck Schumer | #CancelStudentDebt Voices Town Hall (Student Debt Crisis Center), Apr. 15, 2021 (at 3:21)", url:"https://youtu.be/6F_Ps5E3V5k?t=201"},
+        sources:[
+          { type:"town hall (YouTube, #CancelStudentDebt Voices Town Hall (Student Debt Crisis Center))", label:"YouTube — Chuck Schumer | #CancelStudentDebt Voices Town Hall (Student Debt Crisis Center), Apr. 15, 2021 (at 3:21)", date:"2021-04-15", link:"https://youtu.be/6F_Ps5E3V5k?t=201", excerpt:"\"senator warren and i along with many of our colleagues in the senate and house as you know have proposed canceling up to 50 000 in student debt through executive action\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Make College Debt-Free", icon:"🎓", pos:"support", issueKey:"edu_college_cost", issueStance:"support", claim:'campaign',
+        text:"Says the country has to find a way to make college debt-free. On VICE, August 4, 2015, he said, “but second we got to find a way to make college debt-free when you get at a college you don't have debt”",
+        evidence:"VICE, August 4, 2015, at 3:44.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | VICE, Aug. 4, 2015 (at 3:44)",
+        source:{label:"YouTube — Chuck Schumer | VICE, Aug. 4, 2015 (at 3:44)", url:"https://youtu.be/gbQLUB_OxYs?t=224"},
+        sources:[
+          { type:"interview (YouTube, VICE)", label:"YouTube — Chuck Schumer | VICE, Aug. 4, 2015 (at 3:44)", date:"2015-08-04", link:"https://youtu.be/gbQLUB_OxYs?t=224", excerpt:"\"but second we got to find a way to make college debt-free when you get at a college you don't have debt\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Oppose Border Wall Funding", icon:"🧱", pos:"oppose", issueKey:"border_wall", issueStance:"oppose", claim:'campaign',
+        text:"Says Democrats are totally opposed to any border wall, while supporting technology-based border security. On Pod Save America, January 11, 2019, he said, “first about his $5.7 billion wall and we're totally opposed to any wall at all”",
+        evidence:"Pod Save America, January 11, 2019, at 1:16.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | Pod Save America, Jan. 11, 2019 (at 1:16)",
+        source:{label:"YouTube — Chuck Schumer | Pod Save America, Jan. 11, 2019 (at 1:16)", url:"https://youtu.be/BLggO0dLeL8?t=76"},
+        sources:[
+          { type:"interview (YouTube, Pod Save America)", label:"YouTube — Chuck Schumer | Pod Save America, Jan. 11, 2019 (at 1:16)", date:"2019-01-11", link:"https://youtu.be/BLggO0dLeL8?t=76", excerpt:"\"first about his $5.7 billion wall and we're totally opposed to any wall at all\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Oppose Government Shutdowns", icon:"⏸", pos:"oppose", issueKey:"government_shutdowns", issueStance:"oppose", claim:'campaign',
+        text:"Defends voting for the Republican spending bill to avoid a shutdown, saying a shutdown would be devastating and far worse. On The Interview (The New York Times), March 16, 2025, he said, “the shutdown of the government would just be devastating and far worse than the Republican CR”",
+        evidence:"The Interview (The New York Times), March 16, 2025, at 44:38.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | The Interview (The New York Times), Mar. 16, 2025 (at 44:38)",
+        source:{label:"YouTube — Chuck Schumer | The Interview (The New York Times), Mar. 16, 2025 (at 44:38)", url:"https://youtu.be/pAn0MvTFktU?t=2678"},
+        sources:[
+          { type:"interview (YouTube, The Interview (The New York Times))", label:"YouTube — Chuck Schumer | The Interview (The New York Times), Mar. 16, 2025 (at 44:38)", date:"2025-03-16", link:"https://youtu.be/pAn0MvTFktU?t=2678", excerpt:"\"the shutdown of the government would just be devastating and far worse than the Republican CR\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Ban / Force Divestiture of TikTok", icon:"📱", pos:"support", issueKey:"tiktok_ban", issueStance:"support", claim:'campaign',
+        text:"Notes he voted to eliminate TikTok and says the legislation will go into effect. On Face the Nation, July 28, 2024, he said, “we did vote uh to eliminate Tik Tock and uh in a period of less than a year uh that legislation will go into effect”",
+        evidence:"Face the Nation, July 28, 2024, at 9:06.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | Face the Nation, Jul. 28, 2024 (at 9:06)",
+        source:{label:"YouTube — Chuck Schumer | Face the Nation, Jul. 28, 2024 (at 9:06)", url:"https://youtu.be/4iu7__lO5WA?t=546"},
+        sources:[
+          { type:"interview (YouTube, Face the Nation)", label:"YouTube — Chuck Schumer | Face the Nation, Jul. 28, 2024 (at 9:06)", date:"2024-07-28", link:"https://youtu.be/4iu7__lO5WA?t=546", excerpt:"\"we did vote uh to eliminate Tik Tock and uh in a period of less than a year uh that legislation will go into effect\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Expand Rural Broadband", icon:"📶", pos:"support", issueKey:"broadband", issueStance:"support", claim:'campaign',
+        text:"Compares bringing broadband to rural areas to FDR's rural electrification, calling it a 21st-century necessity. On Face the Nation, July 28, 2024, he said, “we're doing the same thing with broadbands which in the 21st century is a necessity”",
+        evidence:"Face the Nation, July 28, 2024, at 8:32.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | Face the Nation, Jul. 28, 2024 (at 8:32)",
+        source:{label:"YouTube — Chuck Schumer | Face the Nation, Jul. 28, 2024 (at 8:32)", url:"https://youtu.be/4iu7__lO5WA?t=512"},
+        sources:[
+          { type:"interview (YouTube, Face the Nation)", label:"YouTube — Chuck Schumer | Face the Nation, Jul. 28, 2024 (at 8:32)", date:"2024-07-28", link:"https://youtu.be/4iu7__lO5WA?t=512", excerpt:"\"we're doing the same thing with broadbands which in the 21st century is a necessity\"" }
+        ] },
+
+      // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
+      { topic:"Press China to Restrain North Korea", icon:"🇰🇵", pos:"support", issueKey:"north_korea_policy", issueStance:"support", claim:'campaign',
+        text:"Says the real answer to curtailing North Korea is pressing China to squeeze it economically. On Face the Nation, February 12, 2017, he said, “the real answer to curtailing North Korea is China”",
+        evidence:"Face the Nation, February 12, 2017, at 0:51.",
+        detail:"Stated position, not a vote — YouTube — Chuck Schumer | Face the Nation, Feb. 12, 2017 (at 0:51)",
+        source:{label:"YouTube — Chuck Schumer | Face the Nation, Feb. 12, 2017 (at 0:51)", url:"https://youtu.be/m-gT9fbZKws?t=51"},
+        sources:[
+          { type:"interview (YouTube, Face the Nation)", label:"YouTube — Chuck Schumer | Face the Nation, Feb. 12, 2017 (at 0:51)", date:"2017-02-12", link:"https://youtu.be/m-gT9fbZKws?t=51", excerpt:"\"the real answer to curtailing North Korea is China\"" }
         ] },
     ],
     // ── National / federal figures · Batch 8 (July 2026, verified, sourced) ───────
