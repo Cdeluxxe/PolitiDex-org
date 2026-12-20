@@ -1,0 +1,978 @@
+{
+  "_about": "Florida governor sign/veto action record. Static, no database rows. Each row is one recorded gubernatorial action on a Florida bill, sourced to the official flsenate.gov bill page keyed by session (regular sessions by year; special sessions carry a letter, e.g. 2025B). Issues carry only issueKey, supportMeaning and rationale. supportMeaning describes whether PASSAGE of the bill supports the key; a veto (supports: false) reverses that reading.",
+  "_refused": [
+    {
+      "session": "2023",
+      "bill": "SB266",
+      "action": "signed",
+      "why": "Higher education funding limits; the saved flsenate.gov summary does not state the DEI provisions, so mapping it to end_dei could not be verified from the local record."
+    },
+    {
+      "session": "2023",
+      "bill": "HB3",
+      "action": "signed",
+      "why": "Government and Corporate Activism (anti-ESG investing rules); the saved summary does not name ESG, and no shipped issue key cleanly covers ESG investing limits."
+    },
+    {
+      "session": "2025A",
+      "bill": "HB3A",
+      "action": "none",
+      "why": "Combatting Illegal Immigration; the saved page shows it died at first reading and was never presented to the Governor."
+    },
+    {
+      "session": "2025C",
+      "bill": "HB1C",
+      "action": "none",
+      "why": "Immigration; laid on the table as the companion to SB 2-C, which was the bill signed."
+    },
+    {
+      "session": "2026",
+      "bill": "HB1039",
+      "action": "none",
+      "why": "State Cryptocurrency Reserve; the saved page shows it died on the Second Reading Calendar."
+    },
+    {
+      "session": "2022C",
+      "bill": "SB2C",
+      "action": "signed",
+      "why": "Congressional redistricting; passage of a legislatively drawn map cuts against redistricting_gerrymandering (independent maps), and the direction could not be recorded without misreading the key."
+    },
+    {
+      "session": "2024",
+      "bill": "SB1084",
+      "action": "signed",
+      "why": "Agriculture department package covering EV charging preemption and a cultivated-meat ban; no shipped issue key fits the bill as a whole without misfiling it."
+    }
+  ],
+  "actions": [
+    {
+      "politicianId": "ron_desantis",
+      "session": "2019",
+      "bill": "SB168",
+      "action": "signed",
+      "date": "2019-06-14",
+      "title": "Federal Immigration Enforcement",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits sanctuary policies and requires state and local law enforcement agencies to use best efforts to support enforcement of federal immigration law."
+        },
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires local law enforcement to cooperate with federal immigration enforcement and lets agencies transport people unlawfully present in the country."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2019/168"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2019",
+      "bill": "HB7123",
+      "action": "signed",
+      "date": "2019-05-15",
+      "title": "Taxation",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Cuts the state tax rate on rental or license fees for the use of real property, among other tax changes."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2019/7123"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2020",
+      "bill": "SB404",
+      "action": "signed",
+      "date": "2020-06-30",
+      "title": "Abortion",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires a physician to obtain written consent from a minor's parent or legal guardian before performing an abortion on the minor."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2020/404"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2021",
+      "bill": "HB1",
+      "action": "signed",
+      "date": "2021-04-19",
+      "title": "Combating Public Disorder",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets officials appeal municipal cuts to a police budget and bars municipalities from keeping police from responding to a riot or unlawful assembly."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises penalties for assault committed during a riot and makes it a crime to willfully join a violent public disturbance that causes damage or injury."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2021/1"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2021",
+      "bill": "HB233",
+      "action": "signed",
+      "date": "2021-06-22",
+      "title": "Postsecondary Education",
+      "issues": [
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars the state college and university boards from shielding students, staff and faculty from speech, and requires an annual assessment of intellectual freedom and viewpoint diversity."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2021/233"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2021",
+      "bill": "HB241",
+      "action": "signed",
+      "date": "2021-06-29",
+      "title": "Parents' Bill of Rights",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets out parental rights over a minor child's education, upbringing and health care, with duties for school districts and health care providers."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2021/241"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2021",
+      "bill": "HB7045",
+      "action": "signed",
+      "date": "2021-05-11",
+      "title": "School Choice",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands Family Empowerment Scholarship eligibility to students with disabilities and revises how scholarship funds are calculated and paid."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2021/7045"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2021",
+      "bill": "SB90",
+      "action": "signed",
+      "date": "2021-05-06",
+      "title": "Elections",
+      "issues": [
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Limits how long a vote-by-mail ballot request lasts and restricts solicitation near ballot drop boxes, narrowing vote-by-mail access."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens rules on vote-by-mail requests, drop boxes and voter registration applications as election safeguards."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2021/90"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2021",
+      "bill": "HB529",
+      "action": "signed",
+      "date": "2021-06-14",
+      "title": "Moments of Silence in Public Schools",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires teachers to set aside a daily moment of silence for quiet reflection in public schools."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2021/529"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2021B",
+      "bill": "HB1B",
+      "action": "signed",
+      "date": "2021-11-18",
+      "title": "COVID-19 Mandates",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits private employers from imposing COVID-19 vaccination mandates on employees without exemptions and fines employers that violate the ban."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2021B/1"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2022",
+      "bill": "HB1557",
+      "action": "signed",
+      "date": "2022-03-28",
+      "title": "Parental Rights in Education",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires school districts to adopt procedures for notifying parents of specified information about their child and to reinforce parents' fundamental rights."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2022/1557"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2022",
+      "bill": "HB7",
+      "action": "signed",
+      "date": "2022-04-22",
+      "title": "Individual Freedom",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Treats subjecting people to specified concepts about race and sex in required workplace or school instruction as discrimination, curbing mandatory diversity training."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2022/7"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2022",
+      "bill": "HB5",
+      "action": "signed",
+      "date": "2022-04-14",
+      "title": "Reducing Fetal and Infant Mortality",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits physicians from performing an abortion after a specified gestational age, with limited exceptions."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2022/5"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2022",
+      "bill": "SB524",
+      "action": "signed",
+      "date": "2022-04-25",
+      "title": "Election Administration",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Office of Election Crimes and Security and requires more frequent voter registration list maintenance."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2022/524"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2022",
+      "bill": "HB1467",
+      "action": "signed",
+      "date": "2022-03-25",
+      "title": "K-12 Education",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires meetings on instructional materials to be noticed and open to the public and revises school board duties for selecting and adopting materials."
+        },
+        {
+          "issueKey": "term_limits",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes term limits for elected school board members."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2022/1467"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2022",
+      "bill": "HB3",
+      "action": "signed",
+      "date": "2022-04-01",
+      "title": "Law Enforcement",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises minimum salaries for sheriffs, creates law enforcement recruitment bonus and academy scholarship programs, and adds adoption benefits for officers."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2022/3"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023",
+      "bill": "HB1",
+      "action": "signed",
+      "date": "2023-03-27",
+      "title": "Education",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands the Family Empowerment Scholarship and Florida Tax Credit Scholarship programs, widening state-funded school choice."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023/1"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023",
+      "bill": "SB102",
+      "action": "signed",
+      "date": "2023-03-29",
+      "title": "Housing",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "The Live Local Act funds affordable housing and infrastructure for its construction and bars local rent control, aimed at adding housing supply."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "The Live Local Act appropriates funding for affordable housing and tax exemptions for property used for affordable housing."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023/102"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023",
+      "bill": "HB1069",
+      "action": "signed",
+      "date": "2023-05-17",
+      "title": "Education",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands the process for parents to object to school materials and makes district school boards responsible for classroom library materials."
+        },
+        {
+          "issueKey": "school_library_books",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives district school boards responsibility for classroom library materials and revises how objections to materials are handled."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023/1069"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023",
+      "bill": "SB1718",
+      "action": "signed",
+      "date": "2023-05-10",
+      "title": "Immigration",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "Invalidates out-of-state driver licenses issued only to unauthorized immigrants and penalizes employers that knowingly hire unauthorized workers."
+        },
+        {
+          "issueKey": "e_verify",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires repayment of economic development incentives when an employer knowingly employs an unauthorized alien without verifying employment eligibility."
+        },
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens state rules on unauthorized immigrants, including identification, hospital status reporting and employment verification."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023/1718"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023",
+      "bill": "SB300",
+      "action": "signed",
+      "date": "2023-04-13",
+      "title": "Pregnancy and Parenting Support",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "The Heartbeat Protection Act prohibits physicians from performing or inducing an abortion after a fetal heartbeat is detected, with exceptions."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023/300"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023",
+      "bill": "HB543",
+      "action": "signed",
+      "date": "2023-04-03",
+      "title": "Public Safety",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows a person to carry a concealed weapon or firearm without a license if the person meets the requirements that previously applied to licensees."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023/543"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023",
+      "bill": "SB7050",
+      "action": "signed",
+      "date": "2023-05-24",
+      "title": "Elections",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires signature-matching training and tighter rules for third-party voter registration organizations."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023/7050"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023",
+      "bill": "SB7064",
+      "action": "signed",
+      "date": "2023-05-16",
+      "title": "Human Trafficking",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases criminal penalties for specified human trafficking offenses and gives victims a civil cause of action."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023/7064"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023C",
+      "bill": "HB3C",
+      "action": "signed",
+      "date": "2023-11-13",
+      "title": "Family Empowerment Scholarship Program",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises the number of students eligible for the Family Empowerment Scholarship Program."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023C/3"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023B",
+      "bill": "SB2B",
+      "action": "signed",
+      "date": "2023-02-15",
+      "title": "Emergency Response",
+      "issues": [
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Local Government Emergency Bridge Loan Program to provide interest-free loans to local governments after emergencies."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023B/2"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023C",
+      "bill": "HB1C",
+      "action": "signed",
+      "date": "2023-11-13",
+      "title": "Disaster Relief",
+      "issues": [
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises disaster relief programs, loans, grants and the My Safe Florida Home Program for communities hit by hurricanes."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023C/1"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "HB3",
+      "action": "signed",
+      "date": "2024-03-25",
+      "title": "Online Protections for Minors",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires social media platforms to bar certain minors from creating accounts and to terminate accounts of underage users."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/3"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "HB1365",
+      "action": "signed",
+      "date": "2024-03-20",
+      "title": "Unauthorized Public Camping and Public Sleeping",
+      "issues": [
+        {
+          "issueKey": "homeless",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits counties and municipalities from allowing public camping or sleeping on public property unless the state certifies designated sites."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/1365"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "HB1645",
+      "action": "signed",
+      "date": "2024-05-15",
+      "title": "Energy Resources",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires study of advanced nuclear power, removes climate-related goals from state energy policy, and bars offshore wind facilities in state waters."
+        },
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires electric utilities to enter mutual aid agreements for restoring power after natural disasters and allows resiliency facilities in local plans."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/1645"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "HB7071",
+      "action": "signed",
+      "date": "2024-05-15",
+      "title": "Foreign Investments by the State Board of Administration",
+      "issues": [
+        {
+          "issueKey": "china_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars the State Board of Administration from acquiring certain foreign holdings and requires a plan to divest specified foreign holdings."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/7071"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "HB919",
+      "action": "signed",
+      "date": "2024-04-26",
+      "title": "Artificial Intelligence Use in Political Advertising",
+      "issues": [
+        {
+          "issueKey": "ai_deepfakes_elections",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires a disclaimer on political advertisements created with generative artificial intelligence and sets penalties for violations."
+        },
+        {
+          "issueKey": "ai_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Puts transparency and disclosure duties on AI-generated content used in political advertising."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/919"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "HB931",
+      "action": "signed",
+      "date": "2024-04-18",
+      "title": "School Chaplains",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets school districts and charter schools adopt policies allowing volunteer school chaplains."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/931"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "HB433",
+      "action": "signed",
+      "date": "2024-04-11",
+      "title": "Employment Regulations",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits cities and counties from setting a minimum wage above the state or federal minimum wage."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/433"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2025",
+      "bill": "HB1137",
+      "action": "signed",
+      "date": "2025-05-19",
+      "title": "Utility Service Restrictions",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars local governments and electric cooperatives from restricting or prohibiting the fuel sources and appliances consumers use for energy."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/1137"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2025",
+      "bill": "HB1205",
+      "action": "signed",
+      "date": "2025-05-02",
+      "title": "Amendments to the State Constitution",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens registration, signature verification and penalty rules for citizen initiative petitions to amend the constitution."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/1205"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2025",
+      "bill": "HB687",
+      "action": "signed",
+      "date": "2025-06-05",
+      "title": "Driving and Boating Offenses",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enhances penalties for DUI and boating-under-the-influence manslaughter and vehicular homicide for repeat offenders."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/687"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2025C",
+      "bill": "SB2C",
+      "action": "signed",
+      "date": "2025-02-13",
+      "title": "Immigration",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes illegal voting by noncitizens a felony, bars driver licenses for unauthorized aliens and tightens enforcement of immigration detainers."
+        },
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens state enforcement of federal immigration law, including detainers and penalties for unauthorized aliens who commit offenses."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025C/2"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2026",
+      "bill": "HB991",
+      "action": "signed",
+      "date": "2026-04-01",
+      "title": "Elections",
+      "issues": [
+        {
+          "issueKey": "proof_of_citizenship",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires supervisors of elections to verify that a voter is a U.S. citizen using specified sources and to record the evidence of citizenship."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds citizenship checks and status notices to voter registration to safeguard the voter rolls."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/991"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2026",
+      "bill": "HB175",
+      "action": "signed",
+      "date": "2026-06-26",
+      "title": "Payment Stablecoin",
+      "issues": [
+        {
+          "issueKey": "crypto_cbdc",
+          "supportMeaning": "yea_supports",
+          "rationale": "Brings payment stablecoins under state money-services law and requires stablecoin issuers to be licensed or exempt."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/175"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "SB1698",
+      "action": "vetoed",
+      "date": "2024-06-07",
+      "title": "Food and Hemp Products",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Would have capped THC in hemp extract products and restricted their sale and packaging. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/1698"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2025B",
+      "bill": "SB2B",
+      "action": "vetoed",
+      "date": "2025-02-20",
+      "title": "Immigration",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "The TRUMP Act would have made the Agriculture Commissioner the state immigration liaison and created a local immigration enforcement grant program. The Governor vetoed it in a dispute over who controls enforcement."
+        },
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have expanded state immigration enforcement through a new office and local law enforcement grants. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025B/2"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2025",
+      "bill": "SB1574",
+      "action": "vetoed",
+      "date": "2025-06-27",
+      "title": "Energy Infrastructure Investment",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have required the Public Service Commission to set up a mechanism to facilitate gas energy infrastructure investment. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/1574"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "HB1",
+      "action": "vetoed",
+      "date": "2024-03-01",
+      "title": "Online Protections for Minors",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have required social media platforms to bar certain minors from accounts and verify users' ages. The Governor vetoed it, and a revised version, HB 3, was signed later that month."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/1"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2022",
+      "bill": "HB741",
+      "action": "vetoed",
+      "date": "2022-04-27",
+      "title": "Net Metering",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have phased down the credit rooftop solar customers receive for excess power sent to the grid. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2022/741"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023",
+      "bill": "SB284",
+      "action": "vetoed",
+      "date": "2023-06-28",
+      "title": "Energy",
+      "issues": [
+        {
+          "issueKey": "ev_mandates",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have directed recommendations on buying electric, natural gas and other renewable-powered vehicles for state and local government fleets. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023/284"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "SB280",
+      "action": "vetoed",
+      "date": "2024-06-27",
+      "title": "Vacation Rentals",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have added state licensing and tax-collection duties for vacation rental advertising platforms. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/280"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2022",
+      "bill": "SB620",
+      "action": "vetoed",
+      "date": "2022-06-24",
+      "title": "Local Business Protection Act",
+      "issues": [
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have let businesses claim damages from counties or cities whose new ordinances hurt their business. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2022/620"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "SB1082",
+      "action": "vetoed",
+      "date": "2024-06-28",
+      "title": "Housing for Legally Verified Agricultural Workers",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have barred local governments from blocking construction of housing for legally verified agricultural workers on farm land. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/1082"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2025",
+      "bill": "HB11",
+      "action": "vetoed",
+      "date": "2025-07-02",
+      "title": "Municipal Water and Sewer Utility Rates",
+      "issues": [
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have required a city to charge utility customers outside its boundaries the same rates it charges customers inside them. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/11"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2023",
+      "bill": "HB1267",
+      "action": "vetoed",
+      "date": "2023-06-26",
+      "title": "Consumer Finance Loans",
+      "issues": [
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have required branch licensing for consumer finance lenders and revised the maximum interest rate on consumer finance loans. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2023/1267"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2024",
+      "bill": "HB473",
+      "action": "vetoed",
+      "date": "2024-06-26",
+      "title": "Cybersecurity Incident Liability",
+      "issues": [
+        {
+          "issueKey": "cybersecurity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have shielded local governments and covered entities that adopt specified cybersecurity frameworks from liability after a cyber incident. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2024/473"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2020",
+      "bill": "SB810",
+      "action": "vetoed",
+      "date": "2020-09-08",
+      "title": "Use of Tobacco Products and Nicotine Products",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have restricted the sale and use of tobacco and nicotine products. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2020/810"
+    },
+    {
+      "politicianId": "ron_desantis",
+      "session": "2021",
+      "bill": "SB1892",
+      "action": "vetoed",
+      "date": "2021-06-08",
+      "title": "Emergency Preparedness and Response Fund",
+      "issues": [
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Would have created an Emergency Preparedness and Response Fund within the Executive Office of the Governor. The Governor vetoed it."
+        }
+      ],
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2021/1892"
+    }
+  ]
+}
