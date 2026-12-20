@@ -1,0 +1,1591 @@
+{
+  "state": "MN",
+  "stateName": "Minnesota",
+  "legislature": "94th Minnesota Legislature (2025–2026)",
+  "source": "Minnesota Legislature official House vote details (house.mn.gov) and Senate Journal roll-call votes (senate.mn / mnsenate.gov)",
+  "summary": {
+    "mappedBills": 33,
+    "totalRolls": 66,
+    "houseRolls": 33,
+    "senateRolls": 33,
+    "countingRolls": 66,
+    "lopsidedSkippedRolls": 0,
+    "totalMatchedVoteRows": 6480,
+    "totalDepartedVoteRows": 85,
+    "unrecognizedNames": 0,
+    "allTalliesVerified": true
+  },
+  "rosterMatch": {
+    "houseRosterSize": 134,
+    "houseMatchedProfiles": 134,
+    "houseMatchRatePct": 100,
+    "senateRosterSize": 67,
+    "senateMatchedProfiles": 67,
+    "senateMatchRatePct": 100,
+    "fullDatasetMatchRatePct": 100
+  },
+  "sample": [
+    {
+      "bill": "SF 2370",
+      "chamber": "House",
+      "rc": "PG3683",
+      "date": "2025-05-17",
+      "tally": [
+        80,
+        50,
+        4
+      ],
+      "billPageTally": [
+        80,
+        50
+      ],
+      "matchedVoters": 127,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF2370&SessionKey=302"
+    },
+    {
+      "bill": "SF 2370",
+      "chamber": "Senate",
+      "rc": "PG5226",
+      "date": "2025-05-17",
+      "tally": [
+        34,
+        33,
+        0
+      ],
+      "billPageTally": [
+        34,
+        33
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=5226"
+    },
+    {
+      "bill": "SF 2298",
+      "chamber": "House",
+      "rc": "PG3776",
+      "date": "2025-05-18",
+      "tally": [
+        108,
+        26,
+        0
+      ],
+      "billPageTally": [
+        108,
+        26
+      ],
+      "matchedVoters": 131,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF2298&SessionKey=302"
+    },
+    {
+      "bill": "SF 2298",
+      "chamber": "Senate",
+      "rc": "PG5255",
+      "date": "2025-05-17",
+      "tally": [
+        36,
+        31,
+        0
+      ],
+      "billPageTally": [
+        36,
+        31
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=5255"
+    },
+    {
+      "bill": "HF 2563",
+      "chamber": "House",
+      "rc": "PG3970",
+      "date": "2025-05-18",
+      "tally": [
+        113,
+        21,
+        0
+      ],
+      "billPageTally": [
+        113,
+        21
+      ],
+      "matchedVoters": 131,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2563&SessionKey=302"
+    },
+    {
+      "bill": "HF 2563",
+      "chamber": "Senate",
+      "rc": "PG5855",
+      "date": "2025-05-18",
+      "tally": [
+        37,
+        30,
+        0
+      ],
+      "billPageTally": [
+        37,
+        30
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=5855"
+    },
+    {
+      "bill": "SF 3045",
+      "chamber": "House",
+      "rc": "PG4578",
+      "date": "2025-05-19",
+      "tally": [
+        116,
+        18,
+        0
+      ],
+      "billPageTally": [
+        116,
+        18
+      ],
+      "matchedVoters": 131,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF3045&SessionKey=302"
+    },
+    {
+      "bill": "SF 3045",
+      "chamber": "Senate",
+      "rc": "PG6278",
+      "date": "2025-05-19",
+      "tally": [
+        36,
+        31,
+        0
+      ],
+      "billPageTally": [
+        36,
+        31
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=6278"
+    },
+    {
+      "bill": "SF 3",
+      "chamber": "House",
+      "rc": "PG20",
+      "date": "2025-06-09",
+      "tally": [
+        105,
+        26,
+        3
+      ],
+      "billPageTally": [
+        105,
+        26
+      ],
+      "matchedVoters": 128,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF0003&SessionKey=304"
+    },
+    {
+      "bill": "SF 3",
+      "chamber": "Senate",
+      "rc": "PG30",
+      "date": "2025-06-09",
+      "tally": [
+        38,
+        29,
+        0
+      ],
+      "billPageTally": [
+        38,
+        29
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=30&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "HF 1",
+      "chamber": "House",
+      "rc": "PG14",
+      "date": "2025-06-09",
+      "tally": [
+        68,
+        65,
+        1
+      ],
+      "billPageTally": [
+        68,
+        65
+      ],
+      "matchedVoters": 130,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF0001&SessionKey=304"
+    },
+    {
+      "bill": "HF 1",
+      "chamber": "Senate",
+      "rc": "PG35",
+      "date": "2025-06-09",
+      "tally": [
+        37,
+        30,
+        0
+      ],
+      "billPageTally": [
+        37,
+        30
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=35&session_year=2025&session_number=1"
+    }
+  ],
+  "allRolls": [
+    {
+      "bill": "SF 2370",
+      "chamber": "House",
+      "rc": "PG3683",
+      "date": "2025-05-17",
+      "tally": [
+        80,
+        50,
+        4
+      ],
+      "billPageTally": [
+        80,
+        50
+      ],
+      "matchedVoters": 127,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF2370&SessionKey=302"
+    },
+    {
+      "bill": "SF 2370",
+      "chamber": "Senate",
+      "rc": "PG5226",
+      "date": "2025-05-17",
+      "tally": [
+        34,
+        33,
+        0
+      ],
+      "billPageTally": [
+        34,
+        33
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=5226"
+    },
+    {
+      "bill": "SF 2298",
+      "chamber": "House",
+      "rc": "PG3776",
+      "date": "2025-05-18",
+      "tally": [
+        108,
+        26,
+        0
+      ],
+      "billPageTally": [
+        108,
+        26
+      ],
+      "matchedVoters": 131,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF2298&SessionKey=302"
+    },
+    {
+      "bill": "SF 2298",
+      "chamber": "Senate",
+      "rc": "PG5255",
+      "date": "2025-05-17",
+      "tally": [
+        36,
+        31,
+        0
+      ],
+      "billPageTally": [
+        36,
+        31
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=5255"
+    },
+    {
+      "bill": "HF 2563",
+      "chamber": "House",
+      "rc": "PG3970",
+      "date": "2025-05-18",
+      "tally": [
+        113,
+        21,
+        0
+      ],
+      "billPageTally": [
+        113,
+        21
+      ],
+      "matchedVoters": 131,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2563&SessionKey=302"
+    },
+    {
+      "bill": "HF 2563",
+      "chamber": "Senate",
+      "rc": "PG5855",
+      "date": "2025-05-18",
+      "tally": [
+        37,
+        30,
+        0
+      ],
+      "billPageTally": [
+        37,
+        30
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=5855"
+    },
+    {
+      "bill": "SF 3045",
+      "chamber": "House",
+      "rc": "PG4578",
+      "date": "2025-05-19",
+      "tally": [
+        116,
+        18,
+        0
+      ],
+      "billPageTally": [
+        116,
+        18
+      ],
+      "matchedVoters": 131,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF3045&SessionKey=302"
+    },
+    {
+      "bill": "SF 3045",
+      "chamber": "Senate",
+      "rc": "PG6278",
+      "date": "2025-05-19",
+      "tally": [
+        36,
+        31,
+        0
+      ],
+      "billPageTally": [
+        36,
+        31
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=6278"
+    },
+    {
+      "bill": "SF 3",
+      "chamber": "House",
+      "rc": "PG20",
+      "date": "2025-06-09",
+      "tally": [
+        105,
+        26,
+        3
+      ],
+      "billPageTally": [
+        105,
+        26
+      ],
+      "matchedVoters": 128,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF0003&SessionKey=304"
+    },
+    {
+      "bill": "SF 3",
+      "chamber": "Senate",
+      "rc": "PG30",
+      "date": "2025-06-09",
+      "tally": [
+        38,
+        29,
+        0
+      ],
+      "billPageTally": [
+        38,
+        29
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=30&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "HF 1",
+      "chamber": "House",
+      "rc": "PG14",
+      "date": "2025-06-09",
+      "tally": [
+        68,
+        65,
+        1
+      ],
+      "billPageTally": [
+        68,
+        65
+      ],
+      "matchedVoters": 130,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF0001&SessionKey=304"
+    },
+    {
+      "bill": "HF 1",
+      "chamber": "Senate",
+      "rc": "PG35",
+      "date": "2025-06-09",
+      "tally": [
+        37,
+        30,
+        0
+      ],
+      "billPageTally": [
+        37,
+        30
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=35&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "HF 2",
+      "chamber": "House",
+      "rc": "PG16",
+      "date": "2025-06-09",
+      "tally": [
+        73,
+        58,
+        3
+      ],
+      "billPageTally": [
+        73,
+        58
+      ],
+      "matchedVoters": 128,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF0002&SessionKey=304"
+    },
+    {
+      "bill": "HF 2",
+      "chamber": "Senate",
+      "rc": "PG43",
+      "date": "2025-06-09",
+      "tally": [
+        34,
+        33,
+        0
+      ],
+      "billPageTally": [
+        34,
+        33
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=43&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "HF 4",
+      "chamber": "House",
+      "rc": "PG17",
+      "date": "2025-06-09",
+      "tally": [
+        112,
+        19,
+        3
+      ],
+      "billPageTally": [
+        112,
+        19
+      ],
+      "matchedVoters": 128,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF0004&SessionKey=304"
+    },
+    {
+      "bill": "HF 4",
+      "chamber": "Senate",
+      "rc": "PG48",
+      "date": "2025-06-09",
+      "tally": [
+        48,
+        18,
+        1
+      ],
+      "billPageTally": [
+        48,
+        18
+      ],
+      "matchedVoters": 64,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=48&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "SF 1",
+      "chamber": "House",
+      "rc": "PG32",
+      "date": "2025-06-09",
+      "tally": [
+        95,
+        36,
+        3
+      ],
+      "billPageTally": [
+        95,
+        36
+      ],
+      "matchedVoters": 128,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF0001&SessionKey=304"
+    },
+    {
+      "bill": "SF 1",
+      "chamber": "Senate",
+      "rc": "PG17",
+      "date": "2025-06-09",
+      "tally": [
+        36,
+        31,
+        0
+      ],
+      "billPageTally": [
+        36,
+        31
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=17&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "SF 17",
+      "chamber": "House",
+      "rc": "PG35",
+      "date": "2025-06-09",
+      "tally": [
+        96,
+        37,
+        1
+      ],
+      "billPageTally": [
+        96,
+        37
+      ],
+      "matchedVoters": 130,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF0017&SessionKey=304"
+    },
+    {
+      "bill": "SF 17",
+      "chamber": "Senate",
+      "rc": "PG32",
+      "date": "2025-06-09",
+      "tally": [
+        40,
+        27,
+        0
+      ],
+      "billPageTally": [
+        40,
+        27
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=32&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "SF 2",
+      "chamber": "House",
+      "rc": "PG36",
+      "date": "2025-06-09",
+      "tally": [
+        90,
+        41,
+        3
+      ],
+      "billPageTally": [
+        90,
+        41
+      ],
+      "matchedVoters": 128,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF0002&SessionKey=304"
+    },
+    {
+      "bill": "SF 2",
+      "chamber": "Senate",
+      "rc": "PG18",
+      "date": "2025-06-09",
+      "tally": [
+        35,
+        32,
+        0
+      ],
+      "billPageTally": [
+        35,
+        32
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=18&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "HF 14",
+      "chamber": "House",
+      "rc": "PG26",
+      "date": "2025-06-09",
+      "tally": [
+        78,
+        55,
+        1
+      ],
+      "billPageTally": [
+        78,
+        55
+      ],
+      "matchedVoters": 130,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF0014&SessionKey=304"
+    },
+    {
+      "bill": "HF 14",
+      "chamber": "Senate",
+      "rc": "PG51",
+      "date": "2025-06-09",
+      "tally": [
+        35,
+        32,
+        0
+      ],
+      "billPageTally": [
+        35,
+        32
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=51&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "HF 3",
+      "chamber": "House",
+      "rc": "PG24",
+      "date": "2025-06-09",
+      "tally": [
+        96,
+        37,
+        1
+      ],
+      "billPageTally": [
+        96,
+        37
+      ],
+      "matchedVoters": 130,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF0003&SessionKey=304"
+    },
+    {
+      "bill": "HF 3",
+      "chamber": "Senate",
+      "rc": "PG55",
+      "date": "2025-06-09",
+      "tally": [
+        35,
+        32,
+        0
+      ],
+      "billPageTally": [
+        35,
+        32
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=55&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "HF 5",
+      "chamber": "House",
+      "rc": "PG28",
+      "date": "2025-06-09",
+      "tally": [
+        97,
+        36,
+        1
+      ],
+      "billPageTally": [
+        97,
+        36
+      ],
+      "matchedVoters": 130,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF0005&SessionKey=304"
+    },
+    {
+      "bill": "HF 5",
+      "chamber": "Senate",
+      "rc": "PG61",
+      "date": "2025-06-09",
+      "tally": [
+        35,
+        32,
+        0
+      ],
+      "billPageTally": [
+        35,
+        32
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=61&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "HF 16",
+      "chamber": "House",
+      "rc": "PG38",
+      "date": "2025-06-09",
+      "tally": [
+        85,
+        43,
+        6
+      ],
+      "billPageTally": [
+        85,
+        43
+      ],
+      "matchedVoters": 125,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF0016&SessionKey=304"
+    },
+    {
+      "bill": "HF 16",
+      "chamber": "Senate",
+      "rc": "PG64",
+      "date": "2025-06-09",
+      "tally": [
+        40,
+        26,
+        1
+      ],
+      "billPageTally": [
+        40,
+        26
+      ],
+      "matchedVoters": 64,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=64&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "HF 17",
+      "chamber": "House",
+      "rc": "PG39",
+      "date": "2025-06-09",
+      "tally": [
+        96,
+        34,
+        4
+      ],
+      "billPageTally": [
+        96,
+        34
+      ],
+      "matchedVoters": 127,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF0017&SessionKey=304"
+    },
+    {
+      "bill": "HF 17",
+      "chamber": "Senate",
+      "rc": "PG69",
+      "date": "2025-06-09",
+      "tally": [
+        37,
+        30,
+        0
+      ],
+      "billPageTally": [
+        37,
+        30
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=69&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "HF 18",
+      "chamber": "House",
+      "rc": "PG41",
+      "date": "2025-06-09",
+      "tally": [
+        116,
+        15,
+        3
+      ],
+      "billPageTally": [
+        116,
+        15
+      ],
+      "matchedVoters": 128,
+      "departedVoters": 3,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF0018&SessionKey=304"
+    },
+    {
+      "bill": "HF 18",
+      "chamber": "Senate",
+      "rc": "PG71",
+      "date": "2025-06-09",
+      "tally": [
+        57,
+        10,
+        0
+      ],
+      "billPageTally": [
+        57,
+        10
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 2,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=71&session_year=2025&session_number=1"
+    },
+    {
+      "bill": "HF 3425",
+      "chamber": "House",
+      "rc": "PG4873",
+      "date": "2026-03-12",
+      "tally": [
+        103,
+        31,
+        0
+      ],
+      "billPageTally": [
+        103,
+        31
+      ],
+      "matchedVoters": 134,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF3425&SessionKey=302"
+    },
+    {
+      "bill": "HF 3425",
+      "chamber": "Senate",
+      "rc": "PG7107",
+      "date": "2026-03-26",
+      "tally": [
+        39,
+        28,
+        0
+      ],
+      "billPageTally": [
+        39,
+        28
+      ],
+      "matchedVoters": 67,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=7107"
+    },
+    {
+      "bill": "HF 4075",
+      "chamber": "House",
+      "rc": "PG6145",
+      "date": "2026-04-23",
+      "tally": [
+        111,
+        21,
+        2
+      ],
+      "billPageTally": [
+        111,
+        21
+      ],
+      "matchedVoters": 132,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF4075&SessionKey=302"
+    },
+    {
+      "bill": "HF 4075",
+      "chamber": "Senate",
+      "rc": "PG9260",
+      "date": "2026-04-29",
+      "tally": [
+        40,
+        25,
+        2
+      ],
+      "billPageTally": [
+        40,
+        25
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=9260"
+    },
+    {
+      "bill": "SF 1750",
+      "chamber": "House",
+      "rc": "PG6310",
+      "date": "2026-04-30",
+      "tally": [
+        100,
+        34,
+        0
+      ],
+      "billPageTally": [
+        100,
+        34
+      ],
+      "matchedVoters": 134,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF1750&SessionKey=302"
+    },
+    {
+      "bill": "SF 1750",
+      "chamber": "Senate",
+      "rc": "PG9945",
+      "date": "2026-05-06",
+      "tally": [
+        56,
+        9,
+        2
+      ],
+      "billPageTally": [
+        56,
+        9
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=9945"
+    },
+    {
+      "bill": "SF 476",
+      "chamber": "House",
+      "rc": "PG6974",
+      "date": "2026-05-11",
+      "tally": [
+        93,
+        39,
+        2
+      ],
+      "billPageTally": [
+        93,
+        39
+      ],
+      "matchedVoters": 132,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF0476&SessionKey=302"
+    },
+    {
+      "bill": "SF 476",
+      "chamber": "Senate",
+      "rc": "PG10413",
+      "date": "2026-05-12",
+      "tally": [
+        41,
+        26,
+        0
+      ],
+      "billPageTally": [
+        41,
+        26
+      ],
+      "matchedVoters": 67,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=10413"
+    },
+    {
+      "bill": "SF 4760",
+      "chamber": "House",
+      "rc": "PG7306",
+      "date": "2026-05-12",
+      "tally": [
+        100,
+        32,
+        2
+      ],
+      "billPageTally": [
+        100,
+        32
+      ],
+      "matchedVoters": 132,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF4760&SessionKey=302"
+    },
+    {
+      "bill": "SF 4760",
+      "chamber": "Senate",
+      "rc": "PG10522",
+      "date": "2026-05-12",
+      "tally": [
+        57,
+        9,
+        1
+      ],
+      "billPageTally": [
+        57,
+        9
+      ],
+      "matchedVoters": 66,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=10522"
+    },
+    {
+      "bill": "SF 3210",
+      "chamber": "House",
+      "rc": "PG7226",
+      "date": "2026-05-12",
+      "tally": [
+        88,
+        42,
+        4
+      ],
+      "billPageTally": [
+        88,
+        42
+      ],
+      "matchedVoters": 130,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF3210&SessionKey=302"
+    },
+    {
+      "bill": "SF 3210",
+      "chamber": "Senate",
+      "rc": "PG10538",
+      "date": "2026-05-13",
+      "tally": [
+        42,
+        22,
+        3
+      ],
+      "billPageTally": [
+        42,
+        22
+      ],
+      "matchedVoters": 64,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=10538"
+    },
+    {
+      "bill": "HF 1141",
+      "chamber": "House",
+      "rc": "PG7328",
+      "date": "2026-05-13",
+      "tally": [
+        105,
+        28,
+        1
+      ],
+      "billPageTally": [
+        105,
+        28
+      ],
+      "matchedVoters": 133,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF1141&SessionKey=302"
+    },
+    {
+      "bill": "HF 1141",
+      "chamber": "Senate",
+      "rc": "PG10588",
+      "date": "2026-05-13",
+      "tally": [
+        42,
+        25,
+        0
+      ],
+      "billPageTally": [
+        42,
+        25
+      ],
+      "matchedVoters": 67,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=10588"
+    },
+    {
+      "bill": "HF 3426",
+      "chamber": "House",
+      "rc": "PG7375",
+      "date": "2026-05-14",
+      "tally": [
+        117,
+        15,
+        2
+      ],
+      "billPageTally": [
+        117,
+        15
+      ],
+      "matchedVoters": 132,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF3426&SessionKey=302"
+    },
+    {
+      "bill": "HF 3426",
+      "chamber": "Senate",
+      "rc": "PG10662",
+      "date": "2026-05-14",
+      "tally": [
+        46,
+        19,
+        2
+      ],
+      "billPageTally": [
+        46,
+        19
+      ],
+      "matchedVoters": 65,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=10662"
+    },
+    {
+      "bill": "SF 4282",
+      "chamber": "House",
+      "rc": "PG7535",
+      "date": "2026-05-16",
+      "tally": [
+        94,
+        37,
+        3
+      ],
+      "billPageTally": [
+        94,
+        37
+      ],
+      "matchedVoters": 131,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF4282&SessionKey=302"
+    },
+    {
+      "bill": "SF 4282",
+      "chamber": "Senate",
+      "rc": "PG10675",
+      "date": "2026-05-15",
+      "tally": [
+        34,
+        33,
+        0
+      ],
+      "billPageTally": [
+        34,
+        33
+      ],
+      "matchedVoters": 67,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=10675"
+    },
+    {
+      "bill": "HF 4252",
+      "chamber": "House",
+      "rc": "PG7597",
+      "date": "2026-05-16",
+      "tally": [
+        101,
+        33,
+        0
+      ],
+      "billPageTally": [
+        101,
+        33
+      ],
+      "matchedVoters": 134,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF4252&SessionKey=302"
+    },
+    {
+      "bill": "HF 4252",
+      "chamber": "Senate",
+      "rc": "PG10903",
+      "date": "2026-05-16",
+      "tally": [
+        52,
+        14,
+        1
+      ],
+      "billPageTally": [
+        52,
+        14
+      ],
+      "matchedVoters": 66,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=10903"
+    },
+    {
+      "bill": "SF 3432",
+      "chamber": "House",
+      "rc": "PG7713",
+      "date": "2026-05-16",
+      "tally": [
+        100,
+        34,
+        0
+      ],
+      "billPageTally": [
+        100,
+        34
+      ],
+      "matchedVoters": 134,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF3432&SessionKey=302"
+    },
+    {
+      "bill": "SF 3432",
+      "chamber": "Senate",
+      "rc": "PG10863",
+      "date": "2026-05-16",
+      "tally": [
+        59,
+        8,
+        0
+      ],
+      "billPageTally": [
+        59,
+        8
+      ],
+      "matchedVoters": 67,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=10863"
+    },
+    {
+      "bill": "SF 4476",
+      "chamber": "House",
+      "rc": "PG8427",
+      "date": "2026-05-17",
+      "tally": [
+        108,
+        26,
+        0
+      ],
+      "billPageTally": [
+        108,
+        26
+      ],
+      "matchedVoters": 134,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF4476&SessionKey=302"
+    },
+    {
+      "bill": "SF 4476",
+      "chamber": "Senate",
+      "rc": "PG11659",
+      "date": "2026-05-17",
+      "tally": [
+        35,
+        31,
+        1
+      ],
+      "billPageTally": [
+        35,
+        31
+      ],
+      "matchedVoters": 66,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=11659"
+    },
+    {
+      "bill": "SF 4401",
+      "chamber": "House",
+      "rc": "PG7731",
+      "date": "2026-05-17",
+      "tally": [
+        92,
+        42,
+        0
+      ],
+      "billPageTally": [
+        92,
+        42
+      ],
+      "matchedVoters": 134,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF4401&SessionKey=302"
+    },
+    {
+      "bill": "SF 4401",
+      "chamber": "Senate",
+      "rc": "PG10947",
+      "date": "2026-05-17",
+      "tally": [
+        34,
+        33,
+        0
+      ],
+      "billPageTally": [
+        34,
+        33
+      ],
+      "matchedVoters": 67,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=10947"
+    },
+    {
+      "bill": "SF 2077",
+      "chamber": "House",
+      "rc": "PG7780",
+      "date": "2026-05-17",
+      "tally": [
+        111,
+        22,
+        1
+      ],
+      "billPageTally": [
+        111,
+        22
+      ],
+      "matchedVoters": 133,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF2077&SessionKey=302"
+    },
+    {
+      "bill": "SF 2077",
+      "chamber": "Senate",
+      "rc": "PG11090",
+      "date": "2026-05-17",
+      "tally": [
+        47,
+        20,
+        0
+      ],
+      "billPageTally": [
+        47,
+        20
+      ],
+      "matchedVoters": 67,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=11090"
+    },
+    {
+      "bill": "SF 4612",
+      "chamber": "House",
+      "rc": "PG8163",
+      "date": "2026-05-17",
+      "tally": [
+        108,
+        26,
+        0
+      ],
+      "billPageTally": [
+        108,
+        26
+      ],
+      "matchedVoters": 134,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=SF4612&SessionKey=302"
+    },
+    {
+      "bill": "SF 4612",
+      "chamber": "Senate",
+      "rc": "PG11363",
+      "date": "2026-05-17",
+      "tally": [
+        35,
+        32,
+        0
+      ],
+      "billPageTally": [
+        35,
+        32
+      ],
+      "matchedVoters": 67,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=11363"
+    },
+    {
+      "bill": "HF 2484",
+      "chamber": "House",
+      "rc": "PG8428",
+      "date": "2026-05-17",
+      "tally": [
+        96,
+        38,
+        0
+      ],
+      "billPageTally": [
+        96,
+        38
+      ],
+      "matchedVoters": 134,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.house.mn.gov/votes/Details?BillNumber=HF2484&SessionKey=302"
+    },
+    {
+      "bill": "HF 2484",
+      "chamber": "Senate",
+      "rc": "PG11747",
+      "date": "2026-05-17",
+      "tally": [
+        50,
+        17,
+        0
+      ],
+      "billPageTally": [
+        50,
+        17
+      ],
+      "matchedVoters": 67,
+      "departedVoters": 0,
+      "unrecognized": 0,
+      "tallyVerified": true,
+      "sourceUrl": "https://www.mnsenate.gov/journals/gotopage?session=ls94&number=11747"
+    }
+  ]
+}
