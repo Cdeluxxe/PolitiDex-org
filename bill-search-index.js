@@ -137,7 +137,7 @@ window.PDX_BILL_SEARCH = [
   ["119","H.R. 142","Regulations from the Executive in Need of Scrutiny Act of 2025","pending","house",["gov_balance","congress_oversight","gov_regulation"]],
   ["119","H.R. 154","Election Day Act","pending","house",["voting_access"],{"voting_access":"s"}],
   ["119","H.R. 158","CLEAN Elections Act","pending","house",["redistricting_gerrymandering"],{"redistricting_gerrymandering":"s"}],
-  ["119","H.R. 185","Epstein Files Transparency Act II","vetoed","house",["epstein_files_transparency","gov_transparency"],{"epstein_files_transparency":"s","gov_transparency":"s"}],
+  ["119","H.R. 185","Epstein Files Transparency Act II","enacted","house",["epstein_files_transparency","gov_transparency"],{"epstein_files_transparency":"s","gov_transparency":"s"}],
   ["119","H.R. 191","Inflation Reduction Act of 2025","pending","house",["aca_subsidies","climate_action","econ_corp_account","lower_taxes","ev_mandates","energy_production","insulin_costs","irs_funding","healthcare_costs","health_drug_prices","national_debt"],{"aca_subsidies":"o","climate_action":"o","econ_corp_account":"o","lower_taxes":"s","ev_mandates":"o","energy_production":"o","insulin_costs":"o","irs_funding":"o","healthcare_costs":"o","health_drug_prices":"o","national_debt":"o"}],
   ["119","H.R. 196","Family and Small Business Taxpayer Protection Act","pending","house",["irs_funding"],{"irs_funding":"o"}],
   ["119","H.R. 213","To prohibit the use of Federal financial assistance for a certain high-speed rail development project in the State of California, and for other purposes.","pending","house",["transit"],{"transit":"o"}],
