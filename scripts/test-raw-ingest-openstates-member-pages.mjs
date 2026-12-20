@@ -187,7 +187,7 @@ t("allowlist: the table is explicit exact hosts only (no bare .gov / .us, no wil
   const src = readFileSync(path.join(root, "netlify/lib/page-ownership.mjs"), "utf8");
   const block = /const OPEN_STATES_MEMBER_HOSTS = \{([\s\S]*?)\n\};/.exec(src)[1];
   const hosts = [...block.matchAll(/^  "([^"]+)": \{ state:/gm)].map((m) => m[1]);
-  assert.deepEqual(hosts.sort(), ["assembly.ca.gov", "house.mo.gov", "legis.state.pa.us", "legislature.maine.gov", "senate.la.gov"]);
+  assert.deepEqual(hosts.sort(), ["assembly.ca.gov", "azleg.gov", "house.mo.gov", "legis.state.pa.us", "legis.state.wv.us", "legislature.maine.gov", "senate.la.gov", "wvlegislature.gov"]);
 });
 t("committed file: the new hosts' entries are each one member page, none an index", () => {
   const hosts = ["legis.state.pa.us", "house.mo.gov", "assembly.ca.gov", "senate.la.gov", "legislature.maine.gov"];
