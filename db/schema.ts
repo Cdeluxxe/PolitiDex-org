@@ -2419,3 +2419,95 @@ export const pdxLdaLobbying = pgTable(
   },
   (t) => [index("pdx_lda_lobbying_last_attempt_idx").on(t.lastAttemptAt)]
 );
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Deep-Root Issue Tree & Bill-Section Mapping (Phase 1)
+// ─────────────────────────────────────────────────────────────────────────────
+// Unlimited-depth hierarchical issue taxonomy rooted in the 13 canonical
+// CORE_NATIONAL_ISSUES branches and seeded with all 252 canonical keys from
+// db/issue-keys.json. Every node carries branch_key so PDXIssueColors resolves
+// canonically at any depth, and sort_order preserves canonical order.
+//
+// ZERO BILL WEIGHTS: no weight, weight_level, weight_reason, or is_primary
+// columns exist anywhere in these tables.
+// ONE-SIDE-PER-TOPIC: bill_section_issues enforces UNIQUE (bill_section_id,
+// issue_key) with direction IN ('supports', 'opposes'). Mixed bills split into
+// narrower sub-issues in issue_nodes so both sides are cleanly captured.
+// TWO-LENS ROLLUP: supports both Per-Bill (1 bill = 1 point per issue) and
+// Per-Provision (1 separate section/idea = 1 point) lenses via
+// netlify/lib/issue-tree-db.mjs.
+export const issueNodes = pgTable(
+  "issue_nodes",
+  {
+    key: text().primaryKey(),
+    parentKey: text("parent_key").references((): AnyPgColumn => issueNodes.key, {
+      onDelete: "restrict",
+    }),
+    branchKey: text("branch_key").notNull(),
+    depth: integer().notNull().default(0),
+    sortOrder: integer("sort_order").notNull().default(0),
+    label: text().notNull(),
+    shortLabel: text("short_label").notNull().default(""),
+    description: text().notNull().default(""),
+    isBranch: boolean("is_branch").notNull().default(false),
+    isScorable: boolean("is_scorable").notNull().default(true),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("issue_nodes_parent_idx").on(t.parentKey),
+    index("issue_nodes_branch_order_idx").on(t.branchKey, t.depth, t.sortOrder),
+    check("issue_nodes_depth_nonneg", sql`${t.depth} >= 0`),
+    check("issue_nodes_no_self_parent", sql`${t.parentKey} IS NULL OR ${t.parentKey} <> ${t.key}`),
+  ]
+);
+
+export const billSections = pgTable(
+  "bill_sections",
+  {
+    id: serial().primaryKey(),
+    measureId: integer("measure_id")
+      .notNull()
+      .references(() => vrMeasures.id, { onDelete: "cascade" }),
+    parentSectionId: integer("parent_section_id").references((): AnyPgColumn => billSections.id, {
+      onDelete: "cascade",
+    }),
+    sectionType: text("section_type").notNull().default("section"),
+    sectionRef: text("section_ref").notNull().default(""),
+    heading: text().notNull(),
+    summary: text().notNull().default(""),
+    sourceUrl: text("source_url"),
+    sortOrder: integer("sort_order").notNull().default(0),
+    removed: boolean().notNull().default(false),
+    legacyProvisionId: integer("legacy_provision_id").unique(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("bill_sections_measure_idx").on(t.measureId, t.sortOrder),
+    index("bill_sections_parent_idx").on(t.parentSectionId),
+  ]
+);
+
+export const billSectionIssues = pgTable(
+  "bill_section_issues",
+  {
+    id: serial().primaryKey(),
+    billSectionId: integer("bill_section_id")
+      .notNull()
+      .references(() => billSections.id, { onDelete: "cascade" }),
+    issueKey: text("issue_key")
+      .notNull()
+      .references(() => issueNodes.key, { onDelete: "restrict" }),
+    direction: text().notNull(), // 'supports' | 'opposes'
+    rationale: text().notNull().default(""),
+    sourceUrl: text("source_url"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("bill_section_issues_section_issue_unique").on(t.billSectionId, t.issueKey),
+    index("bill_section_issues_issue_idx").on(t.issueKey),
+    index("bill_section_issues_section_idx").on(t.billSectionId),
+  ]
+);
