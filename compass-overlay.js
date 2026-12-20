@@ -178,27 +178,34 @@
   /* Male-voice preference for dynamic chat replies (Colt, Dec 20 2026: a warm
      "Jarvis"-style male voice, never a robotic female default). Female-named
      voices are skipped whenever any male English voice exists. */
-  var MALE_VOICE_NAMES = ['google uk english male', 'microsoft guy', 'microsoft andrew', 'microsoft brian',
-    'microsoft david', 'microsoft mark', 'microsoft ryan', 'microsoft guy online', 'daniel', 'alex', 'aaron',
-    'arthur', 'oliver', 'george', 'fred', 'tom', 'guy', 'andrew', 'brian', 'david', 'christopher', 'eric',
-    'roger', 'steffan', 'ryan', 'james', 'rishi', 'gordon', 'lee', 'nathan'];
-  var FEMALE_VOICE_NAMES = ['female', 'samantha', 'karen', 'moira', 'aria', 'jenny', 'fiona', 'tessa', 'serena',
-    'kate', 'zira', 'susan', 'victoria', 'samantha', 'karen', 'catherine', 'hazel', 'linda', 'heera', 'amelie',
-    'anna', 'ellen', 'allison', 'ava', 'nicky', 'kathy', 'vicki', 'princess', 'shelley', 'sonia', 'libby',
-    'maisie', 'natasha', 'clara', 'emma', 'michelle', 'ana', 'jane', 'joanna', 'salli', 'kimberly', 'ivy', 'nicole'];
+  var MALE_VOICE_NAMES = ['google uk english male', 'en-gb-x-gbb', 'en-gb-x-gbd', 'en-gb-x-rjs',
+    'en-us-x-iom', 'en-us-x-iol', 'en-us-x-tpd', 'en-au-x-aub', 'en-au-x-aud', 'en-in-x-end', 'en-in-x-ene',
+    'microsoft guy', 'microsoft andrew', 'microsoft brian', 'microsoft david', 'microsoft mark', 'microsoft ryan',
+    'microsoft guy online', 'daniel', 'alex', 'aaron', 'arthur', 'oliver', 'george', 'fred', 'tom', 'guy',
+    'andrew', 'brian', 'david', 'christopher', 'eric', 'roger', 'steffan', 'ryan', 'james', 'rishi', 'gordon',
+    'lee', 'nathan', 'matthew', 'joey', 'justin', 'stephen'];
+  var FEMALE_VOICE_NAMES = ['female', 'en-us-x-sfg', 'en-us-x-tpf', 'en-us-x-tpc', 'en-us-x-iob', 'en-us-x-iog',
+    'en-gb-x-gba', 'en-gb-x-gbc', 'en-gb-x-gbg', 'en-gb-x-fis', 'en-au-x-aua', 'en-au-x-auc', 'en-in-x-ena', 'en-in-x-enc',
+    'samantha', 'karen', 'moira', 'aria', 'jenny', 'fiona', 'tessa', 'serena', 'kate', 'zira', 'susan', 'victoria',
+    'catherine', 'hazel', 'linda', 'heera', 'amelie', 'anna', 'ellen', 'allison', 'ava', 'nicky', 'kathy', 'vicki',
+    'princess', 'shelley', 'sonia', 'libby', 'maisie', 'natasha', 'clara', 'emma', 'michelle', 'ana', 'jane',
+    'joanna', 'salli', 'kimberly', 'ivy', 'nicole', 'kendra', 'amy', 'olivia'];
+  function voiceHaystack(v) {
+    return (String((v && v.name) || '') + ' ' + String((v && v.voiceURI) || '')).toLowerCase();
+  }
   function isFemaleVoice(v) {
-    var n = String((v && v.name) || '').toLowerCase();
+    var n = voiceHaystack(v);
     if (/\bmale\b/.test(n) && !/female/.test(n)) return false;
     for (var i = 0; i < FEMALE_VOICE_NAMES.length; i++) if (n.indexOf(FEMALE_VOICE_NAMES[i]) !== -1) return true;
     return false;
   }
   function isMaleVoice(v) {
-    var n = String((v && v.name) || '').toLowerCase();
+    var n = voiceHaystack(v);
     if (isFemaleVoice(v)) return false;
     if (/\bmale\b/.test(n)) return true;
     for (var i = 0; i < MALE_VOICE_NAMES.length; i++) {
       var m = MALE_VOICE_NAMES[i];
-      if (n === m || new RegExp('(^|\\s|\\(|-)' + m + '(\\s|$|\\)|-)').test(n)) return true;
+      if (n === m || (n.indexOf(m) !== -1 && (m.indexOf('-') !== -1 || new RegExp('(^|\\s|\\(|-)' + m + '(\\s|$|\\)|-)').test(n)))) return true;
     }
     return false;
   }
@@ -208,10 +215,10 @@
       var v = voices[j];
       var vl = String(v.lang || '').toLowerCase().replace('_', '-');
       if (vl.indexOf('en') !== 0 || !isMaleVoice(v)) continue;
-      var n = String(v.name || '').toLowerCase();
+      var n = voiceHaystack(v);
       var score = 10;
       for (var i = 0; i < MALE_VOICE_NAMES.length; i++) if (n.indexOf(MALE_VOICE_NAMES[i]) !== -1) { score += (MALE_VOICE_NAMES.length - i); break; }
-      if (/natural|neural|online/.test(n)) score += 40;
+      if (/natural|neural|online|network/.test(n)) score += 40;
       if (/enhanced|premium/.test(n)) score += 20;
       if (lang && vl.indexOf(lang) === 0) score += 3;
       if (score > bestScore) { bestScore = score; best = v; }
@@ -230,14 +237,21 @@
     for (i = 0; i < preset.names.length; i++) {
       var want = preset.names[i].toLowerCase();
       for (j = 0; j < voices.length; j++) {
-        name = String(voices[j].name || '').toLowerCase();
+        name = voiceHaystack(voices[j]);
         if (name === want || name.indexOf(want) !== -1) {
-          if (!isFemaleVoice(voices[j]) || !male) return voices[j];
-          return male;
+          if (!isFemaleVoice(voices[j])) return voices[j];
+          if (male) return male;
         }
       }
     }
     if (male) return male;
+    // Never fall back to a known female voice if any non-female English voice exists.
+    for (j = 0; j < voices.length; j++) {
+      if (String(voices[j].lang || '').toLowerCase().replace('_', '-').indexOf(lang) === 0 && !isFemaleVoice(voices[j])) return voices[j];
+    }
+    for (j = 0; j < voices.length; j++) {
+      if (String(voices[j].lang || '').toLowerCase().indexOf('en') === 0 && !isFemaleVoice(voices[j])) return voices[j];
+    }
     for (j = 0; j < voices.length; j++) {
       if (String(voices[j].lang || '').toLowerCase().replace('_', '-').indexOf(lang) === 0) return voices[j];
     }
@@ -246,6 +260,14 @@
     }
     return null; // browser default voice
   }
+  try {
+    if (root.speechSynthesis) {
+      if (typeof root.speechSynthesis.getVoices === 'function') root.speechSynthesis.getVoices();
+      if (typeof root.speechSynthesis.addEventListener === 'function') {
+        root.speechSynthesis.addEventListener('voiceschanged', function () { try { listVoices(); } catch (e) {} });
+      }
+    }
+  } catch (e) {}
 
   function compassWatermarkSvg() {
     return '<span class="pdx-tn-hybrid pdx-tn-watermark-wrap" aria-hidden="true"><picture class="pdx-tn-art"><source srcset="/assets/compass-truth-north.webp" type="image/webp"/><img src="/assets/compass-truth-north.png" alt="" aria-hidden="true" decoding="async" draggable="false"/></picture><svg class="pdx-tn pdx-tn-fx pdx-tn-watermark" width="200" height="200" viewBox="0 0 120 120" aria-hidden="true" focusable="false" data-north-dominant="true" data-emblem="truth-north-eye"><defs><radialGradient id="pdx-wm-iris" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="#F0F9FF"/><stop offset="22%" stop-color="#BAE6FD"/><stop offset="50%" stop-color="#7DD3FC"/><stop offset="80%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1D6FA8"/></radialGradient><radialGradient id="pdx-wm-eye-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.75"/><stop offset="45%" stop-color="#7DD3FC" stop-opacity="0.45"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/></radialGradient><clipPath id="pdx-wm-eye-clip"><circle cx="60" cy="60" r="6.3"/></clipPath><clipPath id="pdx-wm-ray-clip"><circle cx="60" cy="60" r="29.6"/></clipPath><linearGradient id="pdx-wm-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FBEBC0"/><stop offset="100%" stop-color="#D9B36A"/></linearGradient></defs><g class="pdx-tn-points" fill="none" stroke="none" aria-hidden="true"><polygon data-point="east" data-tip-x="100.4" data-tip-y="60" points="60,60 107,60 66,57"/><polygon data-point="west" data-tip-x="19.6" data-tip-y="60" points="60,60 13,60 54,57"/><polygon data-point="south" data-tip-x="60" data-tip-y="100.4" points="60,60 60,107 57,66"/><polygon data-point="north" data-tip-x="60" data-tip-y="1" points="60,60 60,1 56,52"/></g><g class="pdx-tn-rays" clip-path="url(#pdx-wm-ray-clip)"><g class="pdx-tn-ray-sweep"><foreignObject x="28" y="28" width="64" height="64"><div xmlns="http://www.w3.org/1999/xhtml" class="pdx-tn-sunwash"></div></foreignObject></g><circle class="pdx-tn-ray-pulse" cx="60" cy="60" r="29.6"/></g><g class="pdx-tn-orbits" fill="none" stroke="#D4AF37" stroke-width="0.01" opacity="0"><ellipse class="pdx-tn-orbit pdx-tn-orbit-a" cx="60" cy="60" rx="46" ry="40" transform="rotate(-32 60 60)"/><ellipse class="pdx-tn-orbit pdx-tn-orbit-b" cx="60" cy="60" rx="46" ry="40" transform="rotate(32 60 60)"/></g><g class="pdx-tn-stars" fill="#FFF4CC"><path class="pdx-tn-star pdx-tn-star-1" d="M18.5 31.3 L19.0 32.5 L20.2 33.0 L19.0 33.5 L18.5 34.7 L18.0 33.5 L16.8 33.0 L18.0 32.5 Z"/><path class="pdx-tn-star pdx-tn-star-2" d="M101.5 30.0 L101.9 31.1 L103.0 31.5 L101.9 31.9 L101.5 33.0 L101.1 31.9 L100.0 31.5 L101.1 31.1 Z"/><path class="pdx-tn-star pdx-tn-star-3" d="M108.0 78.4 L108.4 79.6 L109.6 80.0 L108.4 80.4 L108.0 81.6 L107.6 80.4 L106.4 80.0 L107.6 79.6 Z"/><path class="pdx-tn-star pdx-tn-star-4" d="M15.0 82.5 L15.4 83.6 L16.5 84.0 L15.4 84.4 L15.0 85.5 L14.6 84.4 L13.5 84.0 L14.6 83.6 Z"/><path class="pdx-tn-star pdx-tn-star-5" d="M60.0 104.9 L60.4 106.1 L61.6 106.5 L60.4 106.9 L60.0 108.1 L59.6 106.9 L58.4 106.5 L59.6 106.1 Z"/><path class="pdx-tn-star pdx-tn-star-6" d="M84.0 14.2 L84.4 15.1 L85.3 15.5 L84.4 15.9 L84.0 16.8 L83.6 15.9 L82.7 15.5 L83.6 15.1 Z"/></g><g class="pdx-tn-eye"><circle class="pdx-tn-eye-aura" cx="60" cy="60" r="7.2" fill="url(#pdx-wm-eye-glow)"/><g clip-path="url(#pdx-wm-eye-clip)"><g class="pdx-co-eye-iris pdx-tn-iris"><circle cx="60" cy="60" r="4.5" fill="url(#pdx-wm-iris)"/><g class="pdx-tn-iris-fibers"><line x1="61.67" y1="60.34" x2="63.63" y2="60.74" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="61.41" y1="60.95" x2="62.65" y2="61.79" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="60.94" y1="61.42" x2="62.04" y2="63.08" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="60.33" y1="61.67" x2="60.61" y2="63.14" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="59.66" y1="61.67" x2="59.26" y2="63.63" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="59.05" y1="61.41" x2="58.21" y2="62.65" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="58.58" y1="60.94" x2="56.92" y2="62.04" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="58.33" y1="60.33" x2="56.86" y2="60.61" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="58.33" y1="59.66" x2="56.37" y2="59.26" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="58.59" y1="59.05" x2="57.35" y2="58.21" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="59.06" y1="58.58" x2="57.96" y2="56.92" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="59.67" y1="58.33" x2="59.39" y2="56.86" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="60.34" y1="58.33" x2="60.74" y2="56.37" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="60.95" y1="58.59" x2="61.79" y2="57.35" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/><line x1="61.42" y1="59.06" x2="63.08" y2="57.96" stroke="#7DD3FC" stroke-width="0.22" stroke-linecap="round" opacity="0.75"/><line x1="61.67" y1="59.67" x2="63.14" y2="59.39" stroke="#F0F9FF" stroke-width="0.22" stroke-linecap="round" opacity="0.5"/></g><circle cx="60" cy="60" r="4.25" fill="none" stroke="#0B3A66" stroke-width="0.35" opacity="0.55"/><circle class="pdx-tn-pupil" cx="60" cy="60" r="1.55" fill="#0A2540"/><circle cx="60" cy="60" r="0.7" fill="#E0F2FE" opacity="0.8"/><circle class="pdx-tn-eye-glint" cx="58.7" cy="58.6" r="0.75" fill="#FFFFFF"/></g></g><g class="pdx-tn-eyelids" clip-path="url(#pdx-wm-eye-clip)"><path class="pdx-tn-lid pdx-tn-lid-upper" d="M55.2 60 A4.8 4.8 0 0 1 64.8 60 L64.8 54.6 L55.2 54.6 Z" fill="url(#pdx-wm-lid)"/><path class="pdx-tn-lid pdx-tn-lid-lower" d="M55.2 60 A4.8 4.8 0 0 0 64.8 60 L64.8 65.4 L55.2 65.4 Z" fill="url(#pdx-wm-lid)"/></g></g><circle class="pdx-tn-eye-rim" cx="60" cy="60" r="4.55" fill="none" stroke="#8a6a1e" stroke-width="0.25" opacity="0.6"/></g></svg></span>';
@@ -623,6 +645,7 @@
           '<span class="pdx-co-badge pdx-co-wordmark">Compass</span>' +
           '<span id="pdx-co-jarvis-wave" class="pdx-co-jarvis-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
           '<div class="pdx-co-head-actions">' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-mute" data-co="voice-mute" aria-pressed="false" aria-label="Mute Compass voice" title="Mute Compass voice">&#128266; Mute</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-profile-toggle" data-co="profile" aria-pressed="false" title="Open Compass Profile">Profile</button>' +
             '<button type="button" class="pdx-co-x" data-co="quiet" aria-label="Close conversation">&times;</button>' +
           '</div>' +
@@ -876,10 +899,10 @@
       sawMd = true;
       if (md.index > mdLast) appendBareLinkedText(container, str.slice(mdLast, md.index));
       var href = md[2];
-      if (/^\/[a-z0-9\/_-]+(?:#[a-z0-9_-]+)?$/i.test(href) && href.indexOf('//') !== 0) {
+      if (/^\/[a-z0-9\/_-]+(?:\?[a-z0-9_=&%-]+)?(?:#[a-z0-9_-]+)?$/i.test(href) && href.indexOf('//') !== 0) {
         var mda = doc.createElement('a');
         mda.className = 'pdx-co-inline-link';
-        mda.setAttribute('href', href);
+        mda.setAttribute('href', enrichFindHref(href));
         if (/^\/sunlight/i.test(href)) mda.setAttribute('data-sunlight-link', '1');
         mda.textContent = md[1];
         container.appendChild(mda);
@@ -907,7 +930,7 @@
       if (SAFE_HREF_RE.test(path) && path.indexOf('//') !== 0) {
         var a = doc.createElement('a');
         a.className = 'pdx-co-inline-link';
-        a.setAttribute('href', path);
+        a.setAttribute('href', enrichFindHref(path));
         a.textContent = path;
         container.appendChild(a);
       } else {
@@ -1028,12 +1051,14 @@
     stopClip();
     try {
       if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') { setState('idle'); done(); return; }
+      pauseRecognitionForSpeech();
       root.speechSynthesis.cancel();
       var u = new root.SpeechSynthesisUtterance(formatForSpeech(text));
       var v = pickVoice(s.voicePreset);
       if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
       else u.lang = (VOICE_PRESETS[s.voicePreset] || {}).lang || 'en-US';
-      u.pitch = (VOICE_PRESETS[s.voicePreset] || {}).pitch || 1;
+      var basePitch = (VOICE_PRESETS[s.voicePreset] || {}).pitch || 1;
+      u.pitch = (v && !isMaleVoice(v)) ? Math.min(basePitch, 0.90) : basePitch;
       u.rate = SPEED_RATES[s.voiceSpeed] || 1;
       u.onstart = function () { setState('speaking'); };
       u.onend = function () { if (state === 'speaking') setState('idle'); done(); };
@@ -1126,7 +1151,10 @@
       if (voiceLoop) stopVoiceLoop('Compass AI is resting — voice conversation paused.');
       return;
     }
-    if (res.visitor_location && res.visitor_location.zip) renderVisitorReps(res.visitor_location);
+    if (res.visitor_location && res.visitor_location.zip) {
+      rememberGuidedTurn('', res.visitor_location);
+      renderVisitorReps(res.visitor_location);
+    }
     if (res.reply) {
       appendMessage('compass', res.reply);
       try { blinkEye(); } catch (e) {}
@@ -1211,6 +1239,7 @@
     }
     appendMessage('user', text);
     if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
+    rememberGuidedTurn(text, null);
     lastInputWasVoice = false;
     if (voiceLoop) stopVoiceLoop();
     setState('thinking');
@@ -1256,35 +1285,133 @@
      Tap Talk → Compass listens (browser SpeechRecognition when available, so the
      words go to the AI as text — the same reliable path as typing). After the
      reply is spoken, listening restarts automatically until Stop / close / typing. */
+  var VOICE_SILENCE_DEBOUNCE_MS = 1650;
   var voiceLoop = false;
   var recog = null;
-  var recogHeard = '';
+  var voiceTurnBuf = null;
+  var voiceRestartTimer = null;
   function SR() { return root.SpeechRecognition || root.webkitSpeechRecognition || null; }
+
+  function isNoiseFragment(text) {
+    var clean = String(text || '').replace(/[^a-z0-9\s]/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!clean) return true;
+    if (/^\d+$/.test(clean)) return false;
+    if (clean.length < 2) return true;
+    if (/^(uh|um|umm|uhh|hm|hmm|hmmm|ah|ahh|er|erm|eh|oh|mhm)$/.test(clean)) return true;
+    return false;
+  }
+
+  function createVoiceTurnBuffer(opts) {
+    opts = opts || {};
+    var debounceMs = typeof opts.debounceMs === 'number' ? opts.debounceMs : VOICE_SILENCE_DEBOUNCE_MS;
+    var finalParts = [];
+    var interimText = '';
+    var timer = null;
+    var committed = false;
+
+    function combined() {
+      return (finalParts.join(' ') + ' ' + interimText).replace(/\s+/g, ' ').trim();
+    }
+    function clearTimer() {
+      if (timer) { clearTimeout(timer); timer = null; }
+    }
+    function flush() {
+      clearTimer();
+      if (committed) return '';
+      var out = combined();
+      finalParts = [];
+      interimText = '';
+      if (isNoiseFragment(out)) return '';
+      committed = true;
+      if (typeof opts.onCommit === 'function') opts.onCommit(out);
+      return out;
+    }
+    function schedule() {
+      clearTimer();
+      timer = setTimeout(function () { flush(); }, debounceMs);
+    }
+    return {
+      push: function (finalSeg, interimSeg) {
+        if (committed) return;
+        var f = String(finalSeg || '').trim();
+        var im = String(interimSeg || '').trim();
+        if (f) finalParts.push(f);
+        interimText = im;
+        var cur = combined();
+        if (cur) {
+          if (typeof opts.onInterim === 'function') opts.onInterim(cur);
+          schedule();
+        }
+      },
+      hasPending: function () { return !committed && !!combined(); },
+      text: combined,
+      flushNow: flush,
+      cancel: function () {
+        committed = true;
+        clearTimer();
+        finalParts = [];
+        interimText = '';
+      }
+    };
+  }
+
+  function pauseRecognitionForSpeech() {
+    if (voiceRestartTimer) { clearTimeout(voiceRestartTimer); voiceRestartTimer = null; }
+    if (voiceTurnBuf) { voiceTurnBuf.cancel(); voiceTurnBuf = null; }
+    if (recog) {
+      var r = recog;
+      recog = null;
+      try { r.onend = null; r.onresult = null; r.onerror = null; r.abort(); } catch (e) {}
+    }
+    if (voiceLoop) setMicUi('speaking');
+  }
+
   function setMicUi(mode) {
     if (!ui || !ui.mic) return;
     ui.mic.setAttribute('aria-pressed', mode === 'idle' ? 'false' : 'true');
-    if (ui.micLabel) ui.micLabel.textContent = mode === 'idle' ? 'Talk' : (mode === 'recorder' ? 'Done' : 'Stop');
+    ui.mic.classList.toggle('is-live-listening', mode === 'listening');
+    ui.mic.classList.toggle('is-live-speaking', mode === 'speaking');
+    if (ui.micLabel) {
+      if (mode === 'idle') ui.micLabel.textContent = 'Talk';
+      else if (mode === 'recorder') ui.micLabel.textContent = 'Done';
+      else if (mode === 'speaking') ui.micLabel.textContent = 'Interrupt';
+      else if (mode === 'busy') ui.micLabel.textContent = 'Thinking…';
+      else ui.micLabel.textContent = 'Listening…';
+    }
     var sb = ui.root.querySelector('.pdx-co-voice-stop');
     if (sb) sb.hidden = !(voiceLoop && mode !== 'idle');
   }
+
   function stopVoiceLoop(noteText) {
     voiceLoop = false;
+    if (voiceRestartTimer) { clearTimeout(voiceRestartTimer); voiceRestartTimer = null; }
+    if (voiceTurnBuf) { voiceTurnBuf.cancel(); voiceTurnBuf = null; }
     if (recog) { var r = recog; recog = null; try { r.onend = null; r.onresult = null; r.onerror = null; r.abort(); } catch (e) {} }
     if (recorder && recorder.state === 'recording') stopMic(true);
+    var g = readGuided();
+    if (g && g.liveVoice) { g.liveVoice = false; writeGuided(g); }
     setMicUi('idle');
     if (state === 'listening') setState('idle');
     if (noteText) appendMessage('system', noteText);
   }
+
   function afterSpokenReply() {
     if (!voiceLoop || !ui || ui.chat.hidden) return;
-    setTimeout(function () { if (voiceLoop && !recog && ui && !ui.chat.hidden) startRecognitionTurn(); }, 350);
+    if (voiceRestartTimer) clearTimeout(voiceRestartTimer);
+    voiceRestartTimer = setTimeout(function () {
+      voiceRestartTimer = null;
+      if (voiceLoop && !recog && ui && !ui.chat.hidden && state !== 'thinking') startRecognitionTurn();
+    }, 320);
   }
+
   function sendVoiceTranscript(text) {
     text = String(text || '').trim();
-    if (!text) { afterSpokenReply(); return; }
+    if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
     appendMessage('user', text);
+    rememberGuidedTurn(text, null);
     lastInputWasVoice = true;
     setState('thinking');
+    setMicUi(voiceLoop ? 'busy' : 'idle');
     var sgReply = buildSunlightSolutionReply(text);
     ensureController().then(function (c) {
       if (!c) { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); return; }
@@ -1294,23 +1421,53 @@
       });
     }).catch(function () { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); });
   }
-  function startRecognitionTurn() {
+
+  function startRecognitionTurn(keepBuffer) {
     var Ctor = SR();
     if (!Ctor) return false;
     var r;
     try { r = new Ctor(); } catch (e) { return false; }
     recog = r;
-    recogHeard = '';
     var failed = false;
+    if (!keepBuffer || !voiceTurnBuf) {
+      if (voiceTurnBuf) voiceTurnBuf.cancel();
+      voiceTurnBuf = createVoiceTurnBuffer({
+        debounceMs: VOICE_SILENCE_DEBOUNCE_MS,
+        onInterim: function (cur) {
+          if (ui && ui.status && voiceLoop) {
+            var preview = cur.length > 54 ? '…' + cur.slice(-51) : cur;
+            ui.status.textContent = 'Listening: "' + preview + '"';
+          }
+        },
+        onCommit: function (finalText) {
+          voiceTurnBuf = null;
+          if (recog) {
+            var activeR = recog;
+            recog = null;
+            try { activeR.onend = null; activeR.onresult = null; activeR.onerror = null; activeR.stop(); } catch (e) {}
+          }
+          if (!voiceLoop) return;
+          setMicUi('busy');
+          sendVoiceTranscript(finalText);
+        }
+      });
+    }
+    var buf = voiceTurnBuf;
     r.lang = (doc.documentElement && doc.documentElement.lang) || 'en-US';
-    r.interimResults = false;
-    r.continuous = false;
+    r.interimResults = true;
+    r.continuous = true;
     r.maxAlternatives = 1;
     r.onresult = function (ev) {
       try {
-        var t = '';
-        for (var i = ev.resultIndex || 0; i < ev.results.length; i++) t += ev.results[i][0].transcript + ' ';
-        recogHeard = (recogHeard + ' ' + t).trim();
+        var finals = '';
+        var interims = '';
+        for (var i = ev.resultIndex || 0; i < ev.results.length; i++) {
+          var res = ev.results[i];
+          var txt = (res && res[0] && res[0].transcript) || '';
+          if (res && res.isFinal) finals += txt + ' ';
+          else interims += txt + ' ';
+        }
+        if (buf === voiceTurnBuf) buf.push(finals, interims);
       } catch (e) {}
     };
     r.onerror = function (ev) {
@@ -1327,10 +1484,17 @@
       if (recog !== r) return;
       recog = null;
       if (failed || !voiceLoop) return;
-      var heard = recogHeard;
-      recogHeard = '';
-      if (heard) { setMicUi('busy'); sendVoiceTranscript(heard); return; }
-      setTimeout(function () { if (voiceLoop && !recog && ui && !ui.chat.hidden) startRecognitionTurn(); }, 400);
+      if (buf === voiceTurnBuf && buf.hasPending()) {
+        voiceRestartTimer = setTimeout(function () {
+          voiceRestartTimer = null;
+          if (voiceLoop && !recog && ui && !ui.chat.hidden && buf === voiceTurnBuf) startRecognitionTurn(true);
+        }, 120);
+        return;
+      }
+      voiceRestartTimer = setTimeout(function () {
+        voiceRestartTimer = null;
+        if (voiceLoop && !recog && ui && !ui.chat.hidden && state !== 'thinking' && state !== 'speaking') startRecognitionTurn(false);
+      }, 320);
     };
     try { r.start(); } catch (e) { recog = null; return false; }
     setMicUi('listening');
@@ -1338,18 +1502,35 @@
     return true;
   }
 
+  function bargeInSpeech() {
+    stopSpeaking();
+    stopClip();
+    if (heroSpeechState === 'speaking' || heroSpeechState === 'starting') muteHeroVoice(false);
+    if (voiceLoop && SR()) {
+      startRecognitionTurn(false);
+      return true;
+    }
+    return false;
+  }
+
   function toggleMic() {
-    if (micMuted()) {
-      appendMessage('system', 'Compass mic is muted — tap the mic button by the corner Compass to unmute, or type right here.');
+    if (micMuted()) { setMicMuted(false); syncDockControls(); }
+    unlockSpeech();
+    var isSpeakingNow = state === 'speaking' || clipIsPlaying() ||
+      !!(root.speechSynthesis && root.speechSynthesis.speaking);
+    if (voiceLoop) {
+      if (isSpeakingNow) { bargeInSpeech(); return; }
+      stopVoiceLoop();
       return;
     }
-    unlockSpeech();
-    if (voiceLoop) { stopVoiceLoop(); return; }
     if (recorder && recorder.state === 'recording') { stopMic(false); return; }
     if (SR()) {
       voiceLoop = true;
+      var g = readGuided();
+      if (g) { g.liveVoice = true; writeGuided(g); }
       stopSpeaking();
-      if (startRecognitionTurn()) return;
+      stopClip();
+      if (startRecognitionTurn(false)) return;
       voiceLoop = false;
     }
     startRecorderTurn();
@@ -2252,7 +2433,7 @@
           row.className = 'pdx-co-nav-cue';
           var a = doc.createElement('a');
           a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm';
-          a.href = route;
+          a.href = enrichFindHref(route);
           a.textContent = 'Open ' + (navLabel || route) + ' →';
           row.appendChild(a);
           ui.log.appendChild(row);
@@ -2625,8 +2806,17 @@
 
   function heroLater(fn, ms) { var t = setTimeout(fn, ms); heroTimers.push(t); return t; }
   function clearHeroTimers() { for (var i = 0; i < heroTimers.length; i++) clearTimeout(heroTimers[i]); heroTimers = []; }
-  function voiceMuted() { try { return !!(ls() && ls().getItem(MUTED_KEY) === '1'); } catch (e) { return false; } }
-  function setVoiceMuted(v) { try { var s = ls(); if (!s) return; if (v) s.setItem(MUTED_KEY, '1'); else s.removeItem(MUTED_KEY); } catch (e) {} }
+  function voiceMuted() {
+    try {
+      if (ls() && ls().getItem(MUTED_KEY) === '1') return true;
+      if (ss() && ss().getItem(MUTED_KEY) === '1') return true;
+    } catch (e) {}
+    return false;
+  }
+  function setVoiceMuted(v) {
+    try { var s = ls(); if (s) { if (v) s.setItem(MUTED_KEY, '1'); else s.removeItem(MUTED_KEY); } } catch (e) {}
+    try { var st = ss(); if (st) { if (v) st.setItem(MUTED_KEY, '1'); else st.removeItem(MUTED_KEY); } } catch (e) {}
+  }
   function voiceAllowed() {
     var s = readSettings();
     return !!s.voiceAutoSpeak && s.voicePreset !== 'text_only';
@@ -2795,6 +2985,33 @@
     if (state === 'speaking') setState('idle');
   }
 
+  function beginHeroIntroFromGesture() {
+    if (!heroActive) return;
+    clearHeroTimers();
+    try { unlockAudioSync(); } catch (e) {}
+    try { unlockSpeech(); } catch (e) {}
+    clipUnlocked = true;
+    if (heroEl) {
+      var startBtn = heroEl.querySelector('[data-hero="start"]');
+      if (startBtn) startBtn.hidden = true;
+    }
+    heroSpeechState = 'idle';
+    playHeroClip(true);
+    heroLater(function () {
+      var waited = 0;
+      (function waitIntroSpeech() {
+        if (!heroActive) return;
+        if ((heroSpeechState === 'speaking' || heroSpeechState === 'starting') && waited < 14000) {
+          waited += 300;
+          heroLater(waitIntroSpeech, 300);
+          return;
+        }
+        if (welcomeOpen() && startTour()) return;
+        dockHero(false);
+      })();
+    }, 1200);
+  }
+
   function buildHero() {
     if (heroEl && heroEl.parentNode) return heroEl;
     var el = doc.createElement('div');
@@ -2809,10 +3026,28 @@
       '<div class="pdx-co-hero-emblem" aria-hidden="true">' + art + '</div>' +
       '<p class="pdx-co-hero-kicker">Compass &middot; Bound by Truth</p>' +
       '<p class="pdx-co-hero-line">Hey, I&rsquo;m Compass. Welcome to PolitiDex.</p>' +
-      '<p class="pdx-co-hero-sub">I&rsquo;m here to help &mdash; and I can even click buttons and move around the pages for you if you tell me where you want to go.</p>';
+      '<p class="pdx-co-hero-sub">I&rsquo;m here to help &mdash; and I can even click buttons and move around the pages for you if you tell me where you want to go.</p>' +
+      '<div class="pdx-co-hero-actions">' +
+        '<button type="button" class="pdx-co-tap-start pdx-co-tap-start--hero" data-hero="start"><span aria-hidden="true">&#129517;</span> Tap to let Compass introduce PolitiDex</button>' +
+        '<button type="button" class="pdx-co-hero-dismiss" data-hero="dismiss">Not right now</button>' +
+      '</div>';
     el.addEventListener('click', function (ev) {
-      // Tapping the big Compass while it waits for a tap starts the voice.
-      if (heroSpeechState === 'waiting') { unlockAudioSync(); playHeroClip(true); }
+      var dismiss = ev.target && ev.target.closest && ev.target.closest('[data-hero="dismiss"]');
+      if (dismiss) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        muteHeroVoice(false);
+        markWelcomed(true);
+        dockHero(false);
+        return;
+      }
+      var startBtn = ev.target && ev.target.closest && ev.target.closest('[data-hero="start"]');
+      if (startBtn || heroSpeechState === 'waiting') {
+        ev.preventDefault();
+        ev.stopPropagation();
+        beginHeroIntroFromGesture();
+        return;
+      }
       ev.stopPropagation();
     });
     doc.body.appendChild(el);
@@ -2958,7 +3193,7 @@
     setTimeout(finish, 760);
   }
 
-  function startHeroIntro() {
+  function startHeroIntro(opts) {
     if (!ui || heroActive) return;
     var s = readSettings();
     if (!s.floating || !s.welcome || s.defaultMode === 'quiet') return;
@@ -2968,27 +3203,12 @@
     ui.root.setAttribute('data-mode', ui.root.getAttribute('data-mode') === 'chat' ? 'chat' : 'idle');
     buildHero();
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (heroEl) heroEl.classList.add('is-in'); }); });
-    // Audio-first: try the male neural intro clip right away (desktop / autoplay-allowed browsers).
-    // If the browser blocks autoplay, playHeroClip shows "Tap to hear Compass" and the first tap plays it.
-    playHeroClip(false);
     ensureDockControls();
-    heroLater(function () {
-      runHeroTour(function () {
-        // Let the spoken hello finish before docking (bounded), so the mute pill stays meaningful.
-        var waited = 0;
-        (function waitSpeech() {
-          if (!heroActive) return;
-          if ((heroSpeechState === 'speaking' || heroSpeechState === 'starting') && waited < 9000) {
-            waited += 300;
-            heroLater(waitSpeech, 300);
-            return;
-          }
-          dockHero(false);
-        })();
-      });
-    }, 1400);
-    // Hard cap so the intro never lingers.
-    heroLater(function () { if (heroActive) dockHero(false); }, 22000);
+    if (opts && opts.fromGesture) {
+      beginHeroIntroFromGesture();
+    } else {
+      heroSpeechState = 'waiting';
+    }
   }
 
   function playWelcomeVoiceIntro() { startHeroIntro(); }
@@ -3135,6 +3355,7 @@
       else if (act === 'browse' || act === 'quiet') { markChatSessionOpen(false); sitBack(); }
       else if (act === 'stop-compass') stopCompassGuide();
       else if (act === 'mic') toggleMic();
+      else if (act === 'voice-mute') toggleVoiceMuted();
       else if (act === 'voice-stop') stopVoiceLoop();
       else if (act === 'profile') {
         var curView = ui.chat.getAttribute('data-view');
@@ -3323,9 +3544,125 @@
     syncStopButton();
     sitBack();
   }
+  var TOPIC_INTENT_PATTERNS = [
+    { key: 'public_lands', re: /\b(public lands?|blm|national parks?|national monuments?|federal lands?|forest service|land transfer|sell(ing)? public land)\b/i },
+    { key: 'epstein_files_transparency', re: /\b(epstein|client list|epstein files?|epstein transparency)\b/i },
+    { key: 'medicaid_cuts', re: /\b(medicaid|medicaid cuts?)\b/i },
+    { key: 'healthcare', re: /\b(health ?care|health insurance|drug prices?|prescription|pharma|medical bills?|hospitals?|aca|obamacare)\b/i },
+    { key: 'immigration', re: /\b(immigration|border|deport|asylum|migrants?|visas?)\b/i },
+    { key: 'economy', re: /\b(economy|inflation|cost of living|groceries|jobs|wages|tariffs?)\b/i },
+    { key: 'guns', re: /\b(guns?|second amendment|2a|firearms?|background checks?)\b/i },
+    { key: 'abortion', re: /\b(abortion|reproductive|roe|pro-life|pro-choice)\b/i },
+    { key: 'energy', re: /\b(energy|oil|gas|solar|nuclear|climate|utilities|power bill|electricity)\b/i },
+    { key: 'education', re: /\b(education|schools?|teachers?|vouchers?|student loans?)\b/i },
+    { key: 'taxes', re: /\b(tax|taxes|tax cuts?|irs)\b/i },
+    { key: 'housing', re: /\b(housing|rent|mortgage|home prices?|affordable housing)\b/i },
+    { key: 'term_limits', re: /\b(term limits?)\b/i },
+    { key: 'congressional_stock_trading', re: /\b(stock trading|insider trading|congress.*stocks?)\b/i },
+    { key: 'campaign_finance', re: /\b(campaign finance|lobbying|dark money|pac|super pac|citizens united)\b/i },
+    { key: 'social_security', re: /\b(social security|medicare|retirement)\b/i },
+    { key: 'foreign_policy', re: /\b(foreign policy|ukraine|israel|gaza|nato|china|taiwan|iran|war)\b/i },
+    { key: 'free_speech', re: /\b(free speech|censorship|first amendment)\b/i },
+    { key: 'voting_rights', re: /\b(voting rights?|voter id|elections?|gerrymander|ballot access)\b/i }
+  ];
+
+  function detectClientZip(text) {
+    var m = String(text || '').match(/\b(\d{5})(?:-\d{4})?\b/);
+    return m ? m[1] : '';
+  }
+
+  function detectTopicIntent(text) {
+    var raw = String(text || '').trim();
+    if (!raw) return '';
+    try {
+      var im = root.ISSUE_MAP;
+      if (im && typeof im === 'object') {
+        var low = raw.toLowerCase();
+        var keys = Object.keys(im);
+        for (var k = 0; k < keys.length; k++) {
+          var key = keys[k];
+          var lbl = String((im[key] && im[key].label) || '').toLowerCase();
+          if (lbl && lbl.length >= 4 && low.indexOf(lbl) !== -1) return key;
+          if (low.indexOf(key.replace(/_/g, ' ')) !== -1) return key;
+        }
+      }
+    } catch (e) {}
+    for (var i = 0; i < TOPIC_INTENT_PATTERNS.length; i++) {
+      if (TOPIC_INTENT_PATTERNS[i].re.test(raw)) return TOPIC_INTENT_PATTERNS[i].key;
+    }
+    return '';
+  }
+
+  function rememberGuidedTurn(text, visitorLoc) {
+    var prev = readGuided() || {};
+    var zip = (visitorLoc && visitorLoc.zip) ? String(visitorLoc.zip) : (detectClientZip(text) || prev.zip || '');
+    var topicKey = detectTopicIntent(text) || prev.topicKey || '';
+    var isBareZip = /^\s*(my\s+zip(\s+code)?\s*(is)?\s*)?\d{5}\s*$/i.test(String(text || ''));
+    var question = (!isBareZip && String(text || '').trim()) ? String(text).trim() : (prev.question || prev.lastQuery || '');
+    var nextLoc = visitorLoc || prev.visitorLocation || null;
+    if (zip || topicKey || prev.active) {
+      writeGuided({
+        active: true,
+        step: prev.step || (currentPath() === '/reps' ? 'reps' : 'chat'),
+        lastQuery: question,
+        question: question,
+        topicKey: topicKey,
+        zip: zip,
+        liveVoice: !!(voiceLoop || prev.liveVoice),
+        visitorLocation: nextLoc,
+        at: Date.now()
+      });
+      syncStopButton();
+    }
+    if (zip && currentPath() === '/find') {
+      try {
+        var inp = doc.getElementById('pdx-map-search-input');
+        if (inp && inp.value !== zip) {
+          inp.value = zip;
+          if (typeof root.pdxMapSearchAddress === 'function') root.pdxMapSearchAddress();
+        }
+      } catch (e) {}
+    }
+  }
+
+  function enrichFindHref(href) {
+    var raw = String(href || '');
+    if (!/^\/find(\.html)?([?#\/]|$)/i.test(raw)) return raw;
+    var g = readGuided();
+    var zip = (g && g.zip) || detectClientZip(lastUserQuery()) || '';
+    var topic = (g && g.topicKey) || detectTopicIntent(lastUserQuery()) || '';
+    if (!zip && !topic) return raw;
+    try {
+      var hashIdx = raw.indexOf('#');
+      var hash = hashIdx >= 0 ? raw.slice(hashIdx) : '';
+      var baseAndQ = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;
+      var qIdx = baseAndQ.indexOf('?');
+      var base = qIdx >= 0 ? baseAndQ.slice(0, qIdx) : baseAndQ;
+      var sp = new URLSearchParams(qIdx >= 0 ? baseAndQ.slice(qIdx + 1) : '');
+      if (zip && !sp.get('zip')) sp.set('zip', zip);
+      if (topic && !sp.get('topic')) sp.set('topic', topic);
+      var qs = sp.toString();
+      return base + (qs ? '?' + qs : '') + hash;
+    } catch (e) { return raw; }
+  }
+
   function startGuidedFlow(step, lastQuery) {
     var prev = readGuided() || {};
-    writeGuided({ active: true, step: step || 'set-location', lastQuery: lastQuery || prev.lastQuery || '', at: Date.now() });
+    var zip = detectClientZip(lastQuery) || prev.zip || '';
+    var topicKey = detectTopicIntent(lastQuery) || prev.topicKey || '';
+    var isBareZip = /^\s*(my\s+zip(\s+code)?\s*(is)?\s*)?\d{5}\s*$/i.test(String(lastQuery || ''));
+    var question = (!isBareZip && String(lastQuery || '').trim()) ? String(lastQuery).trim() : (prev.question || prev.lastQuery || '');
+    writeGuided({
+      active: true,
+      step: step || 'set-location',
+      lastQuery: question,
+      question: question,
+      topicKey: topicKey,
+      zip: zip,
+      liveVoice: !!(voiceLoop || prev.liveVoice),
+      visitorLocation: prev.visitorLocation || null,
+      at: Date.now()
+    });
     markChatSessionOpen(true);
     syncStopButton();
   }
@@ -3367,7 +3704,11 @@
       var href = a.getAttribute('href') || '';
       if (!/^\/find(\.html)?([?#/]|$)/.test(href)) return;
       var inChat = ui && ui.root.getAttribute('data-mode') === 'chat';
-      if (inChat || chatSessionOpen() || readGuided()) startGuidedFlow('set-location', lastUserQuery());
+      if (inChat || chatSessionOpen() || readGuided()) {
+        startGuidedFlow('set-location', lastUserQuery());
+        var enriched = enrichFindHref(href);
+        if (enriched !== href) a.setAttribute('href', enriched);
+      }
     } catch (e) {}
   }, true);
   // Stage-direction nav cues to /find count too.
@@ -3380,22 +3721,60 @@
     var onReps = path === '/reps';
     if (g && onFind) {
       restoreChat();
-      showGuidePrompt(FIND_GUIDE_LINE);
-      if (typeof setTopStripLine === 'function') setTopStripLine(FIND_GUIDE_LINE);
+      var findZip = g.zip || '';
+      var findLine = findZip
+        ? ('Looking up ZIP ' + findZip + (g.topicKey ? ' for ' + topicLabel(g.topicKey) : '') + ' — confirm your districts to see your reps.')
+        : FIND_GUIDE_LINE;
+      showGuidePrompt(findLine);
+      if (typeof setTopStripLine === 'function') setTopStripLine(findLine);
+      if (findZip) {
+        var fTries = 0;
+        (function fillFindZip() {
+          var inp = doc.getElementById('pdx-map-search-input');
+          if (!inp && fTries++ < 25) { setTimeout(fillFindZip, 150); return; }
+          if (inp && !inp.value) {
+            inp.value = findZip;
+            try { if (typeof root.pdxMapSearchAddress === 'function') root.pdxMapSearchAddress(); } catch (e) {}
+          }
+        })();
+      }
       syncStopButton();
       return;
+    }
+    if (onReps) {
+      var urlTopic = '';
+      try { urlTopic = new URLSearchParams((root.location && root.location.search) || '').get('topic') || ''; } catch (e) {}
+      if (!g && urlTopic) {
+        g = { active: true, step: 'reps', topicKey: urlTopic, question: '', lastQuery: '', at: Date.now() };
+        writeGuided(g);
+      }
     }
     if (g && onReps) {
       var loc = savedLocation();
       var confirmed = false;
       try { confirmed = !!(ss() && ss().getItem('pdx_finder_confirm') === '1'); } catch (e) {}
-      if (loc || confirmed || g.step === 'set-location') {
+      if (loc || confirmed || g.step === 'set-location' || g.step === 'reps' || g.topicKey) {
         showChat({ focus: false });
+        var topicKey = g.topicKey || detectTopicIntent(g.question || g.lastQuery || '');
+        var topicLine = topicKey
+          ? ('Your reps are loaded — tap any rep below to jump straight to their ' + topicLabel(topicKey) + ' Word vs. Action record, or step through them on the page.')
+          : REPS_RESUME_LINE;
         var already = false;
-        try { var kids = ui.log.children; already = kids.length && kids[kids.length - 1].textContent === REPS_RESUME_LINE; } catch (e) {}
-        if (!already) appendMessage('compass', REPS_RESUME_LINE);
-        writeGuided({ active: true, step: 'reps', lastQuery: g.lastQuery || '', at: Date.now() });
-        if (typeof setTopStripLine === 'function') setTopStripLine(REPS_RESUME_LINE);
+        try { var kids = ui.log.children; already = kids.length && kids[kids.length - 1].textContent === topicLine; } catch (e) {}
+        if (!already) appendMessage('compass', topicLine);
+        writeGuided({
+          active: true,
+          step: 'reps',
+          lastQuery: g.lastQuery || '',
+          question: g.question || g.lastQuery || '',
+          topicKey: topicKey,
+          zip: g.zip || '',
+          liveVoice: !!g.liveVoice,
+          visitorLocation: g.visitorLocation || null,
+          at: Date.now()
+        });
+        if (typeof setTopStripLine === 'function') setTopStripLine(topicLine);
+        scheduleRepsIssueGuide(topicKey, g);
         syncStopButton();
         return;
       }
@@ -3406,6 +3785,167 @@
       showChat({ focus: false });
     }
     syncStopButton();
+  }
+
+  function buildRepIssueHref(pid, topicKey) {
+    var base = '/p/' + encodeURIComponent(String(pid || '').trim());
+    return topicKey ? base + '?issue=' + encodeURIComponent(String(topicKey).trim()) : base;
+  }
+
+  function collectRepsFromPage(guided) {
+    var out = [];
+    var seen = {};
+    try {
+      var rows = doc.querySelectorAll('.wrm-repcard .wrm-row, .wrm-row');
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        if (r.classList.contains('wrm-row--unresolved')) continue;
+        var href = r.getAttribute('href') || '';
+        var pm = href.match(/\/p\/([^/?#]+)/);
+        var pid = (pm && decodeURIComponent(pm[1])) || r.getAttribute('data-pid') || '';
+        var nameEl = r.querySelector('.wrm-rowname');
+        var seatEl = r.querySelector('.wrm-rowlevel') || r.querySelector('.wrm-rowsub');
+        var name = nameEl ? String(nameEl.textContent || '').trim() : '';
+        var seat = seatEl ? String(seatEl.textContent || '').trim() : '';
+        var rk = r.getAttribute('data-rk') || '';
+        if (!name || (!pid && !rk)) continue;
+        var key = pid || rk;
+        if (seen[key]) continue;
+        seen[key] = true;
+        out.push({ pid: pid, name: name, seat: seat, rk: rk, cardEl: r.closest('.wrm-repcard') || r });
+      }
+    } catch (e) {}
+    if (!out.length && guided && guided.visitorLocation && Array.isArray(guided.visitorLocation.reps)) {
+      guided.visitorLocation.reps.forEach(function (r) {
+        if (!r || !r.id || !r.name || seen[r.id]) return;
+        seen[r.id] = true;
+        out.push({ pid: r.id, name: r.name, seat: r.seat || 'Representative', rk: '', cardEl: null });
+      });
+    }
+    return out;
+  }
+
+  function renderRepsIssueGuide(topicKey, guided) {
+    if (!ui || !ui.log) return false;
+    var reps = collectRepsFromPage(guided);
+    if (!reps.length) return false;
+    var guideKey = (topicKey || 'all') + ':' + reps.map(function (r) { return r.pid || r.rk; }).join(',');
+    var existing = ui.log.querySelector('[data-reps-guide="' + guideKey + '"]');
+    if (existing) return true;
+    var old = ui.log.querySelector('.pdx-co-reps-guide');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+
+    var box = doc.createElement('div');
+    box.className = 'pdx-co-msg pdx-co-msg-system pdx-co-reps-guide';
+    box.setAttribute('data-reps-guide', guideKey);
+
+    var head = doc.createElement('div');
+    head.className = 'pdx-co-reps-guide-head';
+    var title = doc.createElement('span');
+    title.className = 'pdx-co-reps-guide-title';
+    title.textContent = topicKey ? 'Jump straight to each rep’s record' : 'Step through your reps';
+    head.appendChild(title);
+
+    if (topicKey) {
+      var badge = doc.createElement('span');
+      badge.className = 'pdx-co-reps-guide-topic';
+      badge.textContent = topicLabel(topicKey);
+      try {
+        var ic = root.PDXIssueColors;
+        var col = ic && (typeof ic.forKey === 'function' ? ic.forKey(topicKey) : (typeof ic.color === 'function' ? ic.color(topicKey) : ''));
+        if (col) badge.style.setProperty('--pdx-topic-color', col);
+      } catch (e) {}
+      head.appendChild(badge);
+    }
+    box.appendChild(head);
+
+    var list = doc.createElement('div');
+    list.className = 'pdx-co-reps-guide-list';
+    var activeIdx = 0;
+
+    function spotRep(idx) {
+      if (!reps.length) return;
+      activeIdx = (idx + reps.length) % reps.length;
+      var items = list.querySelectorAll('.pdx-co-reps-guide-item');
+      for (var k = 0; k < items.length; k++) items[k].classList.toggle('is-active', k === activeIdx);
+      var stepEl = box.querySelector('.pdx-co-reps-guide-step');
+      if (stepEl) stepEl.textContent = 'Rep ' + (activeIdx + 1) + ' of ' + reps.length;
+      var target = reps[activeIdx];
+      if (target && target.cardEl) {
+        highlightTarget(target.cardEl, target.name);
+      }
+    }
+
+    reps.forEach(function (rep, idx) {
+      var item = doc.createElement('div');
+      item.className = 'pdx-co-reps-guide-item' + (idx === 0 ? ' is-active' : '');
+      var meta = doc.createElement('div');
+      meta.className = 'pdx-co-reps-guide-meta';
+      var nm = doc.createElement('span');
+      nm.className = 'pdx-co-reps-guide-name';
+      nm.textContent = rep.name;
+      var st = doc.createElement('span');
+      st.className = 'pdx-co-reps-guide-seat';
+      st.textContent = rep.seat || 'Representative';
+      meta.appendChild(nm);
+      meta.appendChild(st);
+      item.appendChild(meta);
+
+      var btns = doc.createElement('div');
+      btns.className = 'pdx-co-reps-guide-btns';
+      if (rep.cardEl) {
+        var spotBtn = doc.createElement('button');
+        spotBtn.type = 'button';
+        spotBtn.className = 'pdx-co-reps-guide-spot';
+        spotBtn.textContent = 'Show';
+        spotBtn.addEventListener('click', function () { spotRep(idx); });
+        btns.appendChild(spotBtn);
+      }
+      if (rep.pid) {
+        var openA = doc.createElement('a');
+        openA.className = 'pdx-co-reps-guide-open';
+        openA.href = buildRepIssueHref(rep.pid, topicKey);
+        openA.textContent = topicKey ? 'Issue record →' : 'Profile →';
+        btns.appendChild(openA);
+      }
+      item.appendChild(btns);
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+
+    if (reps.length > 1 && reps.some(function (r) { return !!r.cardEl; })) {
+      var nav = doc.createElement('div');
+      nav.className = 'pdx-co-reps-guide-nav';
+      var prevB = doc.createElement('button');
+      prevB.type = 'button';
+      prevB.className = 'pdx-co-reps-guide-spot';
+      prevB.textContent = '‹ Prev rep';
+      prevB.addEventListener('click', function () { spotRep(activeIdx - 1); });
+      var stepTxt = doc.createElement('span');
+      stepTxt.className = 'pdx-co-reps-guide-step';
+      stepTxt.textContent = 'Rep 1 of ' + reps.length;
+      var nextB = doc.createElement('button');
+      nextB.type = 'button';
+      nextB.className = 'pdx-co-reps-guide-spot';
+      nextB.textContent = 'Next rep ›';
+      nextB.addEventListener('click', function () { spotRep(activeIdx + 1); });
+      nav.appendChild(prevB);
+      nav.appendChild(stepTxt);
+      nav.appendChild(nextB);
+      box.appendChild(nav);
+    }
+
+    ui.log.appendChild(box);
+    scrollLogToBottom();
+    return true;
+  }
+
+  function scheduleRepsIssueGuide(topicKey, guided) {
+    var tries = 0;
+    (function poll() {
+      if (renderRepsIssueGuide(topicKey, guided)) return;
+      if (tries++ < 20) setTimeout(poll, 200);
+    })();
   }
 
   /* ── Returning visitors + first-visit tap-to-start ─────────────────────── */
@@ -3429,13 +3969,13 @@
     if (typeof setTopStripLine === 'function' && !tourActive) setTopStripLine('Welcome back!');
     try {
       var st = readSettings();
-      if (st.voiceAutoSpeak && st.voicePreset !== 'text_only' && !voiceMuted() && clipUnlocked) {
+      if (!tourActive && st.voiceAutoSpeak && st.voicePreset !== 'text_only' && !voiceMuted() && clipUnlocked) {
         speak('Welcome back! Pick a direction, or ask me anything.');
       }
     } catch (e) {}
   }
   function showTapToStart(card) {
-    if (!card || card.querySelector('.pdx-co-tap-start')) return;
+    if (!card || card.querySelector('.pdx-co-tap-start') || (heroEl && heroEl.querySelector('.pdx-co-tap-start'))) return;
     var b = doc.createElement('button');
     b.type = 'button';
     b.className = 'pdx-co-tap-start';
@@ -3683,8 +4223,62 @@
     if (karaokeEl) karaokeEl.hidden = true;
   }
 
+  function overlapArea(c, w, h, r) {
+    if (!r) return 0;
+    var ox = Math.max(0, Math.min(c.left + w, r.right) - Math.max(c.left, r.left));
+    var oy = Math.max(0, Math.min(c.top + h, r.bottom) - Math.max(c.top, r.top));
+    return ox * oy;
+  }
+
+  /* Pure geometry helper: guarantees the tour description tooltip NEVER obscures
+     the highlighted Welcome tab on mobile (360x800 / 390x844) or desktop. */
+  function computeTourCalloutPosition(avoid, anchor, bw, bh, vw, vh, bar) {
+    var margin = 8;
+    var topSafe = (bar && bar.top < vh / 2) ? Math.max(margin, bar.bottom + 8) : margin;
+    var bottomSafe = (bar && bar.top >= vh / 2) ? Math.min(vh - margin, bar.top - 8) : (vh - margin);
+    var centerX = Math.max(margin, Math.min(vw - bw - margin, (vw - bw) / 2));
+    var acx = anchor ? (anchor.left + anchor.width / 2) : (vw / 2);
+
+    var cands = [];
+    if (anchor) {
+      cands.push(
+        { left: acx - bw / 2, top: anchor.top - bh - 10 },
+        { left: acx - bw / 2, top: anchor.bottom + 10 },
+        { left: anchor.left - bw - 10, top: anchor.top + anchor.height / 2 - bh / 2 },
+        { left: anchor.right + 10, top: anchor.top + anchor.height / 2 - bh / 2 }
+      );
+    }
+    if (avoid) {
+      cands.push(
+        { left: centerX, top: avoid.top - bh - 10 },
+        { left: centerX, top: avoid.bottom + 10 }
+      );
+    }
+    cands.push(
+      { left: centerX, top: topSafe },
+      { left: centerX, top: bottomSafe - bh }
+    );
+
+    var best = null;
+    var bestScore = Infinity;
+    for (var i = 0; i < cands.length; i++) {
+      var c = {
+        left: Math.max(margin, Math.min(vw - bw - margin, cands[i].left)),
+        top: Math.max(topSafe, Math.min(Math.max(topSafe, bottomSafe - bh), cands[i].top))
+      };
+      var ovTarget = avoid ? overlapArea(c, bw, bh, avoid) : 0;
+      var ovBar = bar ? overlapArea(c, bw, bh, bar) : 0;
+      var ovOrb = anchor ? overlapArea(c, bw, bh, anchor) : 0;
+      var padHit = avoid && rectsOverlap(c, bw, bh, avoid, 6) ? 1 : 0;
+      var score = ovTarget * 10000 + padHit * 5000 + ovBar * 500 + ovOrb * 10 + i;
+      if (score < bestScore) { bestScore = score; best = c; }
+      if (ovTarget === 0 && !padHit && ovBar === 0 && ovOrb === 0) break;
+    }
+    return best || { left: centerX, top: topSafe };
+  }
+
   /* Position the bubble next to the Compass emblem, never over the card being
-     pointed at. Prefer above the emblem, else below, else beside. */
+     pointed at. Uses computeTourCalloutPosition for guaranteed non-overlap. */
   function placeKaraoke() {
     if (!karaokeEl || karaokeEl.hidden || !ui) return;
     var vw = root.innerWidth || 400, vh = root.innerHeight || 800;
@@ -3695,26 +4289,8 @@
     } catch (e) { return; }
     var avoid = tourCurrentRect();
     var bw = karaokeEl.offsetWidth || 240, bh = karaokeEl.offsetHeight || 60;
-    var cx = anchor.left + anchor.width / 2;
-    var cands = [
-      { left: cx - bw / 2, top: anchor.top - bh - 10 },
-      { left: cx - bw / 2, top: anchor.bottom + 10 },
-      { left: anchor.left - bw - 10, top: anchor.top + anchor.height / 2 - bh / 2 },
-      { left: anchor.right + 10, top: anchor.top + anchor.height / 2 - bh / 2 }
-    ];
-    var best = null;
-    for (var i = 0; i < cands.length; i++) {
-      var c = cands[i];
-      c.left = Math.max(8, Math.min(vw - bw - 8, c.left));
-      c.top = Math.max(8, Math.min(vh - bh - 8, c.top));
-      var overlapsTarget = avoid && rectsOverlap(c, bw, bh, avoid, 6);
-      var overlapsOrb = rectsOverlap(c, bw, bh, anchor, 2);
-      var bar = tourBarRect();
-      var overlapsBar = bar && rectsOverlap(c, bw, bh, bar, 4);
-      if (!overlapsTarget && !overlapsOrb && !overlapsBar) { best = c; break; }
-      if (!best && !overlapsTarget) best = c;
-    }
-    if (!best) best = cands[0];
+    var bar = tourBarRect();
+    var best = computeTourCalloutPosition(avoid, anchor, bw, bh, vw, vh, bar);
     karaokeEl.style.left = Math.round(best.left) + 'px';
     karaokeEl.style.top = Math.round(best.top) + 'px';
   }
@@ -3776,6 +4352,16 @@
     v.classList.toggle('is-off', vm);
     var tb = tourBarEl && tourBarEl.querySelector('[data-tour="mute"]');
     if (tb) { tb.innerHTML = vm ? '&#128263; Unmute' : '&#128266; Mute'; tb.setAttribute('aria-pressed', vm ? 'true' : 'false'); }
+    if (ui && ui.root) {
+      var chatVm = ui.root.querySelector('[data-co="voice-mute"]');
+      if (chatVm) {
+        chatVm.setAttribute('aria-pressed', vm ? 'true' : 'false');
+        chatVm.setAttribute('aria-label', vm ? 'Unmute Compass voice' : 'Mute Compass voice');
+        chatVm.title = vm ? 'Unmute Compass voice' : 'Mute Compass voice';
+        chatVm.classList.toggle('is-muted', vm);
+        chatVm.innerHTML = vm ? '&#128263; Muted' : '&#128266; Mute';
+      }
+    }
     if (typeof syncTopBarMuteButtons === 'function') syncTopBarMuteButtons(mm, vm);
   }
   function toggleMicMuted() {
@@ -4452,7 +5038,18 @@
     setTopStripLine: setTopStripLine,
     getTopStripLine: getTopStripLine,
     getSurface: function () { return ui && ui.root ? ui.root.getAttribute('data-surface') : 'active'; },
-    launchGuidedTour: launchGuidedTour
+    launchGuidedTour: launchGuidedTour,
+    computeTourCalloutPosition: computeTourCalloutPosition,
+    VOICE_SILENCE_DEBOUNCE_MS: VOICE_SILENCE_DEBOUNCE_MS,
+    createVoiceTurnBuffer: createVoiceTurnBuffer,
+    isNoiseFragment: isNoiseFragment,
+    bargeInSpeech: bargeInSpeech,
+    detectClientZip: detectClientZip,
+    detectTopicIntent: detectTopicIntent,
+    enrichFindHref: enrichFindHref,
+    buildRepIssueHref: buildRepIssueHref,
+    voiceMuted: voiceMuted,
+    toggleVoiceMuted: toggleVoiceMuted
   };
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
