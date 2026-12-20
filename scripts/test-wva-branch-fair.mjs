@@ -272,23 +272,32 @@ console.log("\n── 3 · Interactive Word vs Action Header DOM Integration ─
   ok(!!hm, "compact header mounted");
   eq(activeLens, "focused", "profile opens on Focused lens dominant");
   ok(hm.innerHTML.includes("Focused Score") && hm.innerHTML.includes(">79%<"), "Focused score 79% is dominant hero headline");
-  ok(hm.innerHTML.includes('data-pdxv3-ghost-lens="all"') && hm.innerHTML.includes("43%"), "ghosted All Votes 43% tappable button rendered");
-  ok(hm.innerHTML.includes('data-pdxv3-ghost-lens="bundled"') && hm.innerHTML.includes("36%"), "ghosted Bundled 36% tappable button rendered");
-  ok(hm.innerHTML.includes('data-pdxv3-first-tip="1"') && hm.innerHTML.includes("Why are these numbers different?"), "first-visit 'Why are these numbers different?' tooltip shown before first toggle");
+  // 3-card rotating deck: Focused front-center, All Votes peeking left, Omnibus peeking right.
+  const deckCards = (h) => [...h.matchAll(/<button[^>]*data-pdxv3-deck-card="1"[^>]*>[\s\S]*?<\/button>/g)].map((m) => m[0]);
+  const slotOf = (h, id) => { const c = deckCards(h).find((x) => x.includes('data-pdxv3-lens="' + id + '"')); return c ? (/data-deck-slot="(\w+)"/.exec(c) || [])[1] : null; };
+  const scoreOf = (h, id) => { const c = deckCards(h).find((x) => x.includes('data-pdxv3-lens="' + id + '"')); return c ? (/data-deck-score="([^"]*)"/.exec(c) || [])[1] : null; };
+  eq(deckCards(hm.innerHTML).length, 3, "deck renders 3 cards");
+  ok(hm.innerHTML.includes('class="pdxv3-lens-bar pdxv3-deck"'), "lens bar is the rotating deck");
+  eq([slotOf(hm.innerHTML, "all"), slotOf(hm.innerHTML, "focused"), slotOf(hm.innerHTML, "bundled")], ["left", "front", "right"], "Focused default: All Votes peeking left, Focused front, Omnibus peeking right");
+  eq([scoreOf(hm.innerHTML, "all"), scoreOf(hm.innerHTML, "focused"), scoreOf(hm.innerHTML, "bundled")], ["43%", "79%", "36%"], "each deck card shows its own score (All Votes 43%, Focused 79%, Omnibus 36%)");
+  ok(!hm.innerHTML.includes("pdxv3-ghost-row") && !hm.innerHTML.includes("Compare:</span>"), "no separate compare score row under the deck");
   ok(hm.innerHTML.includes('class="pdxv3-bench"') && hm.innerHTML.includes("U.S. House Avg") && hm.innerHTML.includes("Topic-Equal"), "Branch Benchmark bar rendered with U.S. House Avg & Topic-Equal tag");
 
   // Tap the ghosted Bundled 36% button -> switches lens, dismisses tooltip permanently, shows omnibus callout, highlights drop leaf
   const ghostBundledBtn = {
     disabled: false,
-    getAttribute(k) { return k === "data-pdxv3-ghost-lens" ? "bundled" : null; },
-    closest(sel) { return sel === "[data-pdxv3-ghost-lens]" ? this : null; },
+    classList: { contains: (c) => c === "pdxv3-lens-btn" },
+    getAttribute(k) { return k === "data-pdxv3-lens" ? "bundled" : (k === "data-pdxv3-deck-card" ? "1" : null); },
+    closest(sel) { return sel === "[data-pdxv3-lens]" ? this : null; },
   };
   listeners.click.forEach(fn => fn({ target: ghostBundledBtn, preventDefault() {} }));
 
-  eq(activeLens, "bundled", "tapping ghosted Bundled button switches active lens to 'bundled'");
+  eq(activeLens, "bundled", "clicking the peeking Omnibus card rotates it to the front (active lens 'bundled')");
   eq(storage.pdx_wva_lens_seen, "1", "first toggle persists pdx_wva_lens_seen = '1' in localStorage");
   ok(!hm.innerHTML.includes('data-pdxv3-first-tip="1"'), "first-visit tooltip vanishes permanently after first toggle");
   ok(hm.innerHTML.includes('data-pdxv3-omnibus-callout="1"') && hm.innerHTML.includes("Omnibus Packaging Callout"), "Bundled toggle shows Omnibus Packaging Callout");
+  eq([slotOf(hm.innerHTML, "all"), slotOf(hm.innerHTML, "focused"), slotOf(hm.innerHTML, "bundled")], ["right", "left", "front"], "Omnibus front: Focused peeking left, All Votes peeking right (deck rotated)");
+  ok(/data-deck-from="right"[^>]*data-pdxv3-lens="bundled"|data-pdxv3-lens="bundled"[^>]*data-deck-from="right"/.test(hm.innerHTML), "Omnibus card animates in from its previous right slot");
   ok(hm.innerHTML.includes("H.R. 2882"), "Omnibus callout names the specific drop-causing bundled bill (H.R. 2882)");
   ok(leaf.classList.contains("pdxv3-drop-highlight"), "tapping ghosted score highlights affected topic leaf with .pdxv3-drop-highlight");
   ok(leaf.children.some(c => c.className.includes("pdxv3-drop-badge-injected")), "drop-highlight injects Omnibus score drop badge on leaf");
@@ -304,6 +313,16 @@ console.log("\n── 3 · Interactive Word vs Action Header DOM Integration ─
   eq(activeLens, "focused", "switching back to Focused pill works");
   ok(!leaf.classList.contains("pdxv3-drop-highlight"), "returning to Focused clears drop-highlight ring");
   ok(!hm.innerHTML.includes('data-pdxv3-first-tip="1"'), "first-visit tooltip stays permanently dismissed on subsequent toggles");
+
+  // All Votes view: same column order
+  const allPill = {
+    disabled: false,
+    getAttribute(k) { return k === "data-pdxv3-lens" ? "all" : null; },
+    closest(sel) { return sel === "[data-pdxv3-lens]" ? this : null; },
+  };
+  listeners.click.forEach(fn => fn({ target: allPill, preventDefault() {} }));
+  eq(activeLens, "all", "switching to All Votes pill works");
+  eq([slotOf(hm.innerHTML, "all"), slotOf(hm.innerHTML, "focused"), slotOf(hm.innerHTML, "bundled")], ["front", "right", "left"], "All Votes front: Omnibus peeking left, Focused peeking right");
 }
 
 console.log(`\n${fail ? "✗" : "✓"} wva branch-fair: ${pass} passed, ${fail} failed`);

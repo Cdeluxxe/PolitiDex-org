@@ -86,9 +86,29 @@
     }
     return lens;
   }
+  // Deck rotation state: slots each card held before a rotation, so the new
+  // cards can animate horizontally from where they were.
+  var deckSlots = {};
+  var deckFromSlots = null;
+  var deckPrevLens = null;
+  function noteDeckRotation(lens) {
+    if (deckPrevLens !== null && deckPrevLens !== lens && deckSlots && Object.keys(deckSlots).length) {
+      deckFromSlots = {};
+      for (var k in deckSlots) deckFromSlots[k] = deckSlots[k];
+    }
+    deckPrevLens = lens;
+  }
+  function deckTipHtml() {
+    if (isFirstTipSeen()) return '';
+    return '<div class="pdxv3-first-tip pdxv3-deck-tip" data-pdxv3-first-tip="1" role="note">' +
+      '<b>Why are these numbers different?</b> Each card scores a different set of bills — Congress often packs unrelated riders into omnibus bills. ' +
+      'Tap a card peeking out behind, or use the arrow keys, to rotate it to the front.' +
+    '</div>';
+  }
   var lensExplainOpen = false;
   function lensControlsHtml(pid, lens) {
     var lc = lensCounts(pid);
+    noteDeckRotation(lens);
     if (!lc || !lc.all) return '';
     var pills = [
       { id: 'all',     label: 'All Votes',     sub: 'combined',    n: lc.all },
@@ -96,19 +116,42 @@
       { id: 'bundled', label: 'Omnibus Bills', sub: '3+ topics',   n: lc.bundled }
     ];
     var btns = '';
+    // 3-card rotating deck. Ring order All Votes -> Focused -> Omnibus Bills:
+    // the active view is the front-center card; the previous ring entry peeks
+    // out on the left behind it and the next ring entry peeks out on the right.
+    // Default Focused front: All Votes left, Omnibus Bills right.
+    var ring = ['all', 'focused', 'bundled'];
+    var ai = ring.indexOf(lens); if (ai < 0) ai = 1;
+    var leftId = ring[(ai + 2) % 3], rightId = ring[(ai + 1) % 3];
+    var snap = null;
+    try {
+      var BF = window.PDXBranchFair;
+      if (BF && typeof BF.lensScores === 'function') snap = BF.lensScores(pid);
+    } catch (e) { snap = null; }
+    var fromSlots = deckFromSlots;
     for (var i = 0; i < pills.length; i++) {
       var p = pills[i];
       var isAct = lens === p.id;
       var empty = p.id !== 'all' && !p.n;
       var sub = p.n + ' ' + (p.n === 1 ? 'vote' : 'votes');
+      var slot = isAct ? 'front' : (p.id === leftId ? 'left' : 'right');
+      var sc = snap && snap[p.id] ? snap[p.id] : null;
+      var pctStr = (!empty && sc && typeof sc.pct === 'number') ? (Math.round(sc.pct * 10) / 10) + '%' : '\u2014';
+      var fromSlot = fromSlots && fromSlots[p.id] && fromSlots[p.id] !== slot ? fromSlots[p.id] : '';
       btns += '<button type="button" class="pdxv3-lens-btn' + (isAct ? ' is-active' : '') + (empty ? ' is-empty' : '') + '"' +
-        ' data-pdxv3-lens="' + p.id + '" aria-pressed="' + (isAct ? 'true' : 'false') + '"' +
+        ' data-pdxv3-lens="' + p.id + '" data-pdxv3-deck-card="1" data-deck-slot="' + slot + '"' + (fromSlot ? ' data-deck-from="' + fromSlot + '"' : '') +
+        ' data-deck-score="' + esc(pctStr) + '"' +
+        ' aria-pressed="' + (isAct ? 'true' : 'false') + '"' +
+        (isAct ? '' : ' tabindex="0"') +
         (empty ? ' disabled aria-disabled="true" title="No ' + esc(p.label) + ' mapped for this member"' : '') + '>' +
         '<span class="lb">' + esc(p.label) + '</span>' +
         (p.sub ? '<span class="sb">' + esc(p.sub) + '</span>' : '') +
+        '<span class="pdxv3-deck-pct">' + esc(pctStr) + '</span>' +
         '<span class="ct">' + esc(sub) + '</span>' +
       '</button>';
+      deckSlots[p.id] = slot;
     }
+    deckFromSlots = null;
     var note = lens === 'focused'
       ? '<b>Focused:</b> Non-omnibus bills — narrow 1–2 topic votes that show this politician&#39;s true position without bundled add-ons.'
       : lens === 'bundled'
@@ -122,7 +165,8 @@
           ' aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="pdxv3-lens-explain">' +
           '<span aria-hidden="true">ⓘ</span> What&#39;s the difference?</button>' +
       '</div>' +
-      '<div class="pdxv3-lens-bar" role="group" aria-label="Filter Word vs Action by bill type">' + btns + '</div>' +
+      '<div class="pdxv3-lens-bar pdxv3-deck" role="group" aria-label="Filter Word vs Action by bill type — use left and right arrow keys to rotate">' + btns + '</div>' +
+      (deckTipHtml()) +
       (open
         ? '<div class="pdxv3-lens-explain" id="pdxv3-lens-explain" role="note">' +
             '<p><b>Why three views?</b> Big bills in Congress often bundle many unrelated issues into one yes-or-no vote. ' +
@@ -240,38 +284,47 @@
     return null;
   }
 
+  // ── COMPARE SCORES: LOCKED TO THE TAB COLUMNS ────────────────────────────
+  // Always three cells in the tabs' own left-to-right order — All Votes |
+  // Focused | Omnibus — in the same 3-column grid as the tab bar, so each
+  // score sits directly under its own tab and never jumps sides when the
+  // active tab changes. The active view's cell is the current score (not
+  // tappable); the other two are the dimmed tappable compare pills.
   function ghostScoresHtml(pid, lens, snap) {
     var lc = lensCounts(pid);
     if (!lc || !lc.all) return '';
-    // Only show ghosted tappable percentages when there are other populated views to compare
-    var order = lens === 'focused' ? ['all', 'bundled']
-      : lens === 'bundled' ? ['focused', 'all']
-      : ['focused', 'bundled'];
-    var labels = {
-      focused: 'Focused',
-      all: 'All Votes',
-      bundled: 'Omnibus'
-    };
+    var cols = [
+      { id: 'all',     label: 'All Votes', n: lc.all },
+      { id: 'focused', label: 'Focused',   n: lc.focused },
+      { id: 'bundled', label: 'Omnibus',   n: lc.bundled }
+    ];
     var items = '';
-    var shown = 0;
-    for (var i = 0; i < order.length; i++) {
-      var id = order[i];
-      var count = id === 'all' ? lc.all : (id === 'focused' ? lc.focused : lc.bundled);
-      if (id !== 'all' && !count) continue;
-      var s = snap && snap[id] ? snap[id] : null;
-      var pctStr = (s && typeof s.pct === 'number') ? (Math.round(s.pct * 10) / 10) + '%' : '—';
-      var hint = (id === 'all' || id === 'bundled')
-        ? 'Switch to ' + labels[id] + ' (' + pctStr + ') and highlight bills causing the score drop'
-        : 'Switch to ' + labels[id] + ' (' + pctStr + ')';
-      items += '<button type="button" class="pdxv3-ghost-btn" data-pdxv3-ghost-lens="' + id + '"' +
-        ' aria-label="' + esc(hint) + '" title="' + esc(hint) + '">' +
-        '<span class="gl">' + esc(labels[id]) + '</span>' +
-        '<span class="gp">' + esc(pctStr) + '</span>' +
-      '</button>';
-      shown++;
+    var comparable = 0;
+    for (var i = 0; i < cols.length; i++) {
+      var c = cols[i];
+      var isAct = lens === c.id;
+      var empty = c.id !== 'all' && !c.n;
+      var s = snap && snap[c.id] ? snap[c.id] : null;
+      var pctStr = (!empty && s && typeof s.pct === 'number') ? (Math.round(s.pct * 10) / 10) + '%' : '—';
+      var body = '<span class="gl">' + esc(c.label) + '</span><span class="gp">' + esc(pctStr) + '</span>';
+      if (isAct) {
+        items += '<span class="pdxv3-ghost-cell is-current" data-pdxv3-score-col="' + c.id + '" aria-current="true"' +
+          ' aria-label="' + esc('Current view: ' + c.label + ' ' + pctStr) + '">' + body +
+          '<span class="cur" aria-hidden="true">current</span></span>';
+      } else if (empty) {
+        items += '<span class="pdxv3-ghost-cell pdxv3-ghost-btn is-empty" data-pdxv3-score-col="' + c.id + '" aria-disabled="true"' +
+          ' title="' + esc('No ' + c.label + ' votes mapped for this member') + '">' + body + '</span>';
+      } else {
+        var hint = (c.id === 'all' || c.id === 'bundled')
+          ? 'Switch to ' + c.label + ' (' + pctStr + ') and highlight bills causing the score drop'
+          : 'Switch to ' + c.label + ' (' + pctStr + ')';
+        items += '<button type="button" class="pdxv3-ghost-cell pdxv3-ghost-btn" data-pdxv3-score-col="' + c.id + '"' +
+          ' data-pdxv3-ghost-lens="' + c.id + '"' +
+          ' aria-label="' + esc(hint) + '" title="' + esc(hint) + '">' + body + '</button>';
+        comparable++;
+      }
     }
-    if (!shown) return '';
-    var showTip = !isFirstTipSeen();
+    var showTip = comparable > 0 && !isFirstTipSeen();
     var tipHtml = showTip
       ? '<div class="pdxv3-first-tip" data-pdxv3-first-tip="1" role="tooltip">' +
           '<span class="pdxv3-tip-arrow" aria-hidden="true"></span>' +
@@ -283,9 +336,7 @@
         '</div>'
       : '';
     return '<div class="pdxv3-ghost-wrap">' +
-      '<div class="pdxv3-ghost-row" role="group" aria-label="Compare other bill-focus scores">' +
-        '<span class="pdxv3-ghost-k">Compare:</span>' + items +
-      '</div>' +
+      '<div class="pdxv3-ghost-row" role="group" aria-label="Word vs Action score for each bill type, aligned under its tab">' + items + '</div>' +
       tipHtml +
     '</div>';
   }
@@ -458,7 +509,6 @@
     return '' +
       '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span><span class="pdxv3-hm-by">by topic</span></div>' +
       lensControlsHtml(pid, lens) +
-      ghostScoresHtml(pid, lens, snap) +
       omnibusCalloutHtml(pid, lens, snap) +
       '<div class="pdxv3-hm-top"><button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="' + tracked + ' tracked issues — open All Issues by Topic">' +
         '<span class="ico" aria-hidden="true">🌳</span><b>' + tracked + '</b><span class="t">Tracked Issues</span></button></div>' +
@@ -863,12 +913,52 @@
       ev.preventDefault();
       lensChosenByUser = true;
       markFirstTipSeen();
+      var deckCard = !!(lb.classList && lb.classList.contains && lb.getAttribute('data-pdxv3-deck-card') === '1');
       if (lens === 'focused') {
         activeDropHighlight = null;
         clearDropHighlights();
       }
       var didChange = window.PDXVotingRecord.setBillFocusLens(lens);
+      // A peeking deck card rotated to the front: Omnibus / All Votes highlight
+      // the bundled bills that pull the score away from Focused.
+      if (deckCard && (lens === 'bundled' || lens === 'all')) {
+        var dpid = profilePid();
+        setTimeout(function () {
+          try { highlightDropBills(dpid, lens); } catch (e) {}
+        }, 0);
+      }
+      if (deckCard) {
+        setTimeout(function () {
+          try {
+            var again = document.querySelector('[data-pdxv3-deck-card][data-pdxv3-lens="' + lens + '"]');
+            if (again && again.focus) again.focus({ preventScroll: true });
+          } catch (e) {}
+        }, 0);
+      }
       if (!didChange) { try { mountHeader(); } catch (e) {} }
+    }
+  }, false);
+
+  document.addEventListener('keydown', function (ev) {
+    if (!ev || (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight')) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var card = t.closest('[data-pdxv3-deck-card]');
+    if (!card) return;
+    var deck = card.closest('.pdxv3-deck');
+    if (!deck) return;
+    var ring = ['all', 'focused', 'bundled'];
+    var front = deck.querySelector('[data-pdxv3-deck-card][data-deck-slot="front"]');
+    var cur = front ? front.getAttribute('data-pdxv3-lens') : 'focused';
+    var ci = ring.indexOf(cur); if (ci < 0) ci = 1;
+    for (var step = 1; step <= 2; step++) {
+      var idx = ev.key === 'ArrowRight' ? (ci + step) % 3 : (ci + 3 - step) % 3;
+      var next = deck.querySelector('[data-pdxv3-deck-card][data-pdxv3-lens="' + ring[idx] + '"]');
+      if (next && !next.disabled && next.getAttribute('aria-disabled') !== 'true') {
+        if (ev.preventDefault) ev.preventDefault();
+        if (typeof next.click === 'function') next.click();
+        break;
+      }
     }
   }, false);
 
