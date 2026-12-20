@@ -189,7 +189,7 @@ section("1 · it appears only for a first visit, and only after the delay");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const D = visit().C.DELAY_MS;
-  ok(D >= 8000 && D <= 10000, `the delay is ${D} ms — it should be 8–10 seconds`);
+  ok(D >= 300 && D <= 1000, `the delay is ${D} ms — Welcome should appear promptly (under 1 s), not after the old 9 s wait`);
   for (const page of ["home", "voice", "find"]) {
     const v = visit({ page });
     ok(!v.popup(), `${page}: the popup is on screen before the delay`);
@@ -301,7 +301,7 @@ section("1b · clearing the flag and reloading always shows it, and the console 
       ok(!v.popup(), `${page}/${readyState}: the popup opened before the delay`);
       v.tick(1);
       ok(!!v.popup(), `${page}/${readyState}: both keys cleared — the popup did not open after the delay`);
-      ok(v.logs.some((l) => /welcome: showing in 9s/.test(l)), `${page}/${readyState}: no console line for the scheduled show`);
+      ok(v.logs.some((l) => /welcome: showing in 0\.6s/.test(l)), `${page}/${readyState}: no console line for the scheduled show`);
       ok(v.logs.some((l) => /\] showing \(1 of 5\)\.$/.test(l)), `${page}/${readyState}: no console line when it showed`);
     }
   }

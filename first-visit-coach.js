@@ -16,8 +16,7 @@
    WHEN IT APPEARS. Up to MAX_SHOWS (5) times, once per visit, until the
    reader picks "Don't show this again". A visit is one browser session
    (SESSION_KEY in sessionStorage), so moving between pages in one sitting
-   never brings it back. It waits DELAY_MS after the document is parsed so the
-   reader sees the hero first, and checks the gate again when the timer fires. If another dialog is visibly open (the
+   never brings it back. It waits DELAY_MS (short, so Welcome appears promptly) after the document is parsed, and checks the gate again when the timer fires. If another dialog is visibly open (the
    location picker, a person file), it waits behind it for up to MAX_WAIT_MS
    and then shows anyway. It runs on the homepage, /voice and /find. Every
    decision is logged to the console under [PolitiDex coach], and
@@ -95,7 +94,8 @@
   var KEY = 'pdx_coach_seen';          // localStorage: { v:3, shows, never } — the welcome's count
   var MAX_SHOWS = 5;                   // the welcome shows at most this many visits
   var SESSION_KEY = 'pdx_coach_visit'; // sessionStorage: the welcome already showed this visit
-  var DELAY_MS = 9000;                 // after the page is parsed, so the hero is seen first
+  var DELAY_MS = 600;                  // prompt: shortly after the page is parsed (was 9000 — an ~9 s wait before Welcome)
+  var AUTH_WAIT_MAX_MS = 1500;         // never hold Welcome longer than this for the account check
   var RETRY_MS = 2000;                 // another dialog is open: look again this soon
   var MAX_WAIT_MS = 30000;             // ...for at most this long, then show anyway
   var PATH_KEY = 'pdx_path_v1';        // sessionStorage: the guided path's step, or that it was ended
@@ -966,7 +966,7 @@
       }
       // Nobody knows yet whether this reader is signed in: look again shortly
       // rather than show a new-reader welcome to a member. Bounded, like the rest.
-      if (!want && authPending() && waited < MAX_WAIT_MS) {
+      if (!want && authPending() && waited < AUTH_WAIT_MAX_MS) {
         log('waiting: the account has not answered yet; looking again in ' + (RETRY_MS / 1000) + 's.');
         schedule(RETRY_MS, waited + RETRY_MS, step);
         return;
