@@ -2823,13 +2823,19 @@
     // to his existing array above; lee & curtis already have deep records.)
     vance: [ // J.D. Vance — 🇺🇸 Vice President of the United States
       { topic:'Tie-Breaking H.R.1 Vote', icon:'⚖️', pos:'support', issueKey:'lower_taxes', issueStance:'support', text:'Cast the tie-breaking vote to pass the One Big Beautiful Bill Act 51-50, after the Senate tied 50-50, on July 1, 2025 — his fifth tie-breaker — after working GOP holdouts one-by-one. In September 2026 he listed tax cuts among the agenda\'s results, posting, “Close the border, put up tariffs, cut taxes for the working class, and what do you get? One million new jobs since the start of this administration.”', sources:[{ type:'social media post (own X account, @JDVance)', label:'x.com — social media post, Sep. 4, 2026', date:'2026-09-04', link:'https://x.com/JDVance/status/2096009512448663672', excerpt:'"Close the border, put up tariffs, cut taxes for the working class, and what do you get? One million new jobs since the start of this administration. 100% of the gains to American citizens."' }], source:{label:'PBS NewsHour', url:'https://www.pbs.org/newshour/politics/senate-passes-trumps-reconciliation-bill-with-vance-casting-tie-breaking-vote'} },
-      { topic:'Munich Speech: Free Speech', icon:'🗣', pos:'support', issueKey:'free_speech', issueStance:'support', text:'At Munich (Feb. 2025) argued Europe\'s threat is internal — censorship and excluding populists — and warned U.S. support hinges on free-speech and democratic norms.', source:{label:'Foreign Policy', url:'https://foreignpolicy.com/2025/02/18/vance-speech-munich-full-text-read-transcript-europe/'} },
-      { topic:'Ukraine: Push for Peace', icon:'🕊', pos:'mixed', issueKey:'restraint', issueStance:'mixed', text:'Central to the Feb. 28, 2025 Oval Office clash with Zelensky, pressing gratitude and diplomacy to \'end the destruction\'; skeptical of open-ended aid.', source:{label:'CNN', url:'https://www.cnn.com/2025/02/28/politics/trump-zelensky-vance-oval-office'} },
+      { topic:'Munich Speech: Free Speech', icon:'🗣', pos:'support', issueKey:'free_speech', issueStance:'support', text:'At Munich (Feb. 2025) argued Europe\'s threat is internal — censorship and excluding populists — and warned U.S. support hinges on free-speech and democratic norms. On Shawn Ryan Show #130 (September 11, 2024), he said, “we\'re going to fire the people who censored we\'re going to fire the people who are telling Mark Zuckerberg and all the other technology companies that they needed to censor.”', source:{label:'Foreign Policy', url:'https://foreignpolicy.com/2025/02/18/vance-speech-munich-full-text-read-transcript-europe/'}, sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 51:41)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=3101", excerpt:"\"we're going to fire the people who censored we're going to fire the people who are telling Mark Zuckerberg and all the other technology companies that they needed to censor\"" },
+        ]},
+      { topic:'Ukraine: Push for Peace', icon:'🕊', pos:'mixed', issueKey:'restraint', issueStance:'mixed', text:'Central to the Feb. 28, 2025 Oval Office clash with Zelensky, pressing gratitude and diplomacy to \'end the destruction\'; skeptical of open-ended aid. On Shawn Ryan Show #130 (September 11, 2024), he said, “how many American lives would it cost to do that and if the answer is more than zero then I\'m out right I\'m sick of of wasting American lives being the policeman of the world.”', source:{label:'CNN', url:'https://www.cnn.com/2025/02/28/politics/trump-zelensky-vance-oval-office'}, sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 21:34)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=1294", excerpt:"\"how many American lives would it cost to do that and if the answer is more than zero then I'm out right I'm sick of of wasting American lives being the policeman of the world\"" },
+        ]},
       { topic:'Immigration Enforcement', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', text:'A consistent hawk on interior enforcement, deportations, and tighter border/asylum limits, tying immigration levels to worker wages and housing costs.', source:{label:'Foreign Policy', url:'https://foreignpolicy.com/2025/02/18/vance-speech-munich-full-text-read-transcript-europe/'} },
       // ── National priority-issue deepening · July 2026 (verified, sourced) ──────
       // Tariffs read as the data-center-style facet family: pro-industry on one axis,
       // cost-accepting on another, so the tension is the record, not an editorial caveat.
-      { topic:'Tariffs & American Industry', icon:'🏭', pos:'support', issueKey:'tariffs_growth', issueStance:'support', text:'One of the administration\'s most vocal defenders of broad tariffs, telling Michigan manufacturing workers that "unless you\'re willing to use American power to fight back ... you are never going to rebuild American manufacturing" — a shift from his more skeptical pre-2020 view of protectionism.', source:{label:'Bridge Michigan', url:'https://bridgemi.com/michigan-government/takeaways-fact-checks-vance-defends-tariffs-urges-patience-michigan/'} },
+      { topic:'Tariffs & American Industry', icon:'🏭', pos:'support', issueKey:'tariffs_growth', issueStance:'support', text:'One of the administration\'s most vocal defenders of broad tariffs, telling Michigan manufacturing workers that "unless you\'re willing to use American power to fight back ... you are never going to rebuild American manufacturing" — a shift from his more skeptical pre-2020 view of protectionism. On This Past Weekend w/ Theo Von #540 (October 22, 2024), he said, “putting tariffs on Chinese Imports.”', source:{label:'Bridge Michigan', url:'https://bridgemi.com/michigan-government/takeaways-fact-checks-vance-defends-tariffs-urges-patience-michigan/'}, sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #540, Oct. 22, 2024 (at 1:56:06)", date:"2024-10-22", link:"https://youtu.be/vd8mmTDDqAs?t=6966", excerpt:"\"putting tariffs on Chinese Imports\"" },
+        ]},
       { topic:'Tariffs & Household Prices', icon:'💵', pos:'support', issueKey:'tariffs_prices', issueStance:'support', text:'Acknowledges tariffs bring short-term disruption but argues American workers will see the benefits "over time," urging patience even as import duties raise some consumer prices in the near term.', source:{label:'Bridge Michigan', url:'https://bridgemi.com/michigan-government/takeaways-fact-checks-vance-defends-tariffs-urges-patience-michigan/'} },
       // ── Recent positions · tech & family policy (Batch 14, July 2026, verified) ──
       { topic:'AI & Tech Regulation', icon:'🤖', pos:'support', issueKey:'tech_innovation', issueStance:'support', text:'In the U.S. address at the Paris AI Action Summit (Feb. 11, 2025), warned that "excessive regulation" could kill a transformative industry, pressing for a lighter-touch, pro-growth approach to artificial intelligence rather than European-style rules.', evidence:'Delivered the U.S. keynote at the Paris AI Action Summit, Feb. 11, 2025.', source:{label:'WhiteHouse.gov', url:'https://www.whitehouse.gov'} },
@@ -2882,12 +2888,13 @@
         ] },
       // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Tighter Asylum Rules", icon:"🛂", pos:"support", issueKey:"asylum_rules", issueStance:"support", claim:'campaign',
-        text:"Rejects letting asylum claims made after long journeys serve as a legal stay. He posted, “If your position is that a person can claim asylum after traversing eight countries, and they are therefore ‘legal immigrants’ because the president ignores the law and allows them to stay, then you're advocating for an open border,” and called the prior administration's CBP One app a way to “allow anyone who claimed asylum to stay indefinitely,” which he called “illegitimate, illegal.”",
+        text:"Rejects letting asylum claims made after long journeys serve as a legal stay. He posted, “If your position is that a person can claim asylum after traversing eight countries, and they are therefore ‘legal immigrants’ because the president ignores the law and allows them to stay, then you're advocating for an open border,” and called the prior administration's CBP One app a way to “allow anyone who claimed asylum to stay indefinitely,” which he called “illegitimate, illegal.” On Shawn Ryan Show #130 (September 11, 2024), he said, “reimplement the remain of Mexico policy.”",
         evidence:"X post, Feb. 2, 2026.",
         detail:"Stated position, not a vote — x.com — social media post, Feb. 2, 2026.",
         source:{label:"x.com — social media post, Feb. 2, 2026", url:"https://x.com/JDVance/status/2018362208229503454"},
         sources:[
           { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Feb. 2, 2026", date:'2026-02-02', link:"https://x.com/JDVance/status/2018362208229503454", excerpt:"\"If your position is that a person can claim asylum after traversing eight countries, and they are therefore \"legal immigrants\" because the president ignores the law and allows them to stay, then you're advocating for an open border. The Biden-Harris administration literally created an app (CBPOne) to digitize the violation of federal immigration law and allow anyone who claimed asylum to stay indefinitely. This is illegitimate, illegal, and the American people rejected it.\"" },
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 31:04)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=1864", excerpt:"\"reimplement the remain of Mexico policy\"" },
         ] },
       // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Mass Deportations & Border Security", icon:"🚨", pos:"support", issueKey:"deportations", issueStance:"support", claim:'campaign',
@@ -2953,12 +2960,13 @@
         ] },
       // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Expand Domestic Energy Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"Backs “energy dominance.” Announcing federal support for Alaska grid buildout, he posted, “Today, we're taking another major step towards making that promise of energy dominance a reality.”",
+        text:"Backs “energy dominance.” Announcing federal support for Alaska grid buildout, he posted, “Today, we're taking another major step towards making that promise of energy dominance a reality.” On Shawn Ryan Show #130 (September 11, 2024), he said, “you really got to unleash American Energy and unfortunately we've got K Harris who wants to do the exact opposite.”",
         evidence:"X post (video), Oct. 6, 2026.",
         detail:"Stated position, not a vote — x.com — social media post, Oct. 6, 2026.",
         source:{label:"x.com — social media post, Oct. 6, 2026", url:"https://x.com/JDVance/status/2107316163927519652"},
         sources:[
           { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Oct. 6, 2026", date:'2026-10-06', link:"https://x.com/JDVance/status/2107316163927519652", excerpt:"\"Today, we're taking another major step towards making that promise of energy dominance a reality.\"" },
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 48:01)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=2881", excerpt:"\"you really got to unleash American Energy and unfortunately we've got K Harris who wants to do the exact opposite\"" },
         ] },
       // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Power Grid Reliability", icon:"🔌", pos:"support", issueKey:"grid_reliability", issueStance:"support", claim:'campaign',
@@ -2982,21 +2990,23 @@
         ] },
       // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Housing Affordability", icon:"🏠", pos:"support", issueKey:"housing", issueStance:"support", claim:'campaign',
-        text:"Ties housing affordability to immigration enforcement. He posted, “Stopping the flood of illegal migrants into this country will bring down home prices and make housing affordable again for young Americans who are trying to start a family,” adding, “There is still work to be done, but this is huge progress toward restoring the American Dream as a reality for our nation's young people.”",
+        text:"Ties housing affordability to immigration enforcement. He posted, “Stopping the flood of illegal migrants into this country will bring down home prices and make housing affordable again for young Americans who are trying to start a family,” adding, “There is still work to be done, but this is huge progress toward restoring the American Dream as a reality for our nation's young people.” On Joe Rogan Experience #2221 (October 31, 2024), he said, “when you bring in thousands upon thousands of people you cannot build enough houses quickly enough to accommodate that so the cost of housing becomes unaffordable for American citizens.”",
         evidence:"X post, Jul. 7, 2026.",
         detail:"Stated position, not a vote — x.com — social media post, Jul. 7, 2026.",
         source:{label:"x.com — social media post, Jul. 7, 2026", url:"https://x.com/JDVance/status/2074509625471209839"},
         sources:[
           { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Jul. 7, 2026", date:'2026-07-07', link:"https://x.com/JDVance/status/2074509625471209839", excerpt:"\"Stopping the flood of illegal migrants into this country will bring down home prices and make housing affordable again for young Americans who are trying to start a family.\"" },
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:41:35)", date:"2024-10-31", link:"https://youtu.be/fRyyTAs1XY8?t=9695", excerpt:"\"when you bring in thousands upon thousands of people you cannot build enough houses quickly enough to accommodate that so the cost of housing becomes unaffordable for American citizens\"" },
         ] },
       // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Countering China", icon:"🇨🇳", pos:"support", issueKey:"china_policy", issueStance:"support", claim:'campaign',
-        text:"Says being tough on China requires rebuilding American industry. He posted, “Being tough on China means we have to reindustrialize in the United States. President Trump knows that and thanks to him, American workers are making things in this country again.”",
+        text:"Says being tough on China requires rebuilding American industry. He posted, “Being tough on China means we have to reindustrialize in the United States. President Trump knows that and thanks to him, American workers are making things in this country again.” On All-In Summit 2024 (September 10, 2024), he said, “we have to reshore more American manufacturing.”",
         evidence:"X post (video), Nov. 17, 2026.",
         detail:"Stated position, not a vote — x.com — social media post, Nov. 17, 2026.",
         source:{label:"x.com — social media post, Nov. 17, 2026", url:"https://x.com/JDVance/status/2122524071149674598"},
         sources:[
           { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Nov. 17, 2026", date:'2026-11-17', link:"https://x.com/JDVance/status/2122524071149674598", excerpt:"\"Being tough on China means we have to reindustrialize in the United States.\"" },
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — JD Vance | All-In Summit 2024, Sep. 10, 2024 (at 38:24)", date:"2024-09-10", link:"https://youtu.be/eMxcM3ZcVmM?t=2304", excerpt:"\"we have to reshore more American manufacturing\"" },
         ] },
       // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Cut Waste, Not Services", icon:"🧹", pos:"support", issueKey:"gov_waste", issueStance:"support", claim:'campaign',
@@ -3010,12 +3020,13 @@
         ] },
       // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"End DEI Programs", icon:"🚫", pos:"support", issueKey:"end_dei", issueStance:"support", claim:'campaign',
-        text:"Condemns DEI-style discrimination policies. Quoting a clip in which he said, “We institutionalized anti-white, anti-male discrimination in this country. Totally disgusting,” he posted, “The left's discrimination regime was immoral and evil.”",
+        text:"Condemns DEI-style discrimination policies. Quoting a clip in which he said, “We institutionalized anti-white, anti-male discrimination in this country. Totally disgusting,” he posted, “The left's discrimination regime was immoral and evil.” On Shawn Ryan Show #130 (September 11, 2024), he said, “we've got to end this ridiculous diversity Equity inclusion garbage.”",
         evidence:"X post, Oct. 2, 2026, quoting a video of his remarks.",
         detail:"Stated position, not a vote — x.com — social media post, Oct. 2, 2026.",
         source:{label:"x.com — social media post, Oct. 2, 2026", url:"https://x.com/JDVance/status/2105838888296345877"},
         sources:[
           { type:"social media post (own X account, @JDVance)", label:"x.com — social media post, Oct. 2, 2026", date:'2026-10-02', link:"https://x.com/JDVance/status/2105838888296345877", excerpt:"\"The left's discrimination regime was immoral and evil.\" (quoting: \"We institutionalized anti-white, anti-male discrimination in this country. Totally disgusting. There is a lot more work to do, but we are NOT discriminating against people.\")" },
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 48:58)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=2938", excerpt:"\"we've got to end this ridiculous diversity Equity inclusion garbage\"" },
         ] },
       // ── JD Vance X stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Tough on Crime", icon:"🚔", pos:"support", issueKey:"tough_on_crime", issueStance:"support", claim:'campaign',
@@ -3025,6 +3036,448 @@
         source:{label:"x.com — social media post, Jan. 22, 2026", url:"https://x.com/JDVance/status/2014446104289407185"},
         sources:[
           { type:"social media post (own X account, @JDVance, video post)", label:"x.com — social media post, Jan. 22, 2026", date:'2026-01-22', link:"https://x.com/JDVance/status/2014446104289407185", excerpt:"\"Our plan is very simple: if you storm a church or assault a federal officer, we're going to do everything we can to put you in prison.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Limits With Exceptions", icon:"⚖️", pos:"mixed", issueKey:"repro_balance", issueStance:"mixed", claim:'campaign',
+        text:"Says abortion policy should be set by the states: “abortion is now a matter for state legislators State voters to determine.” He adds, “we want to preserve the right of states to make these decisions,” and describes himself as someone who wants “people to choose life” and wants the country to be “more pro- family.”",
+        evidence:"Joe Rogan Experience #2221 (October 31, 2024), at 2:16:30.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:16:30).",
+        source:{label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:16:30)", url:"https://youtu.be/fRyyTAs1XY8?t=8190"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:16:30)", date:"2024-10-31", link:"https://youtu.be/fRyyTAs1XY8?t=8190", excerpt:"\"abortion is now a matter for state legislators State voters to determine\"" },
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:23:56)", date:"2024-10-31", link:"https://youtu.be/fRyyTAs1XY8?t=8636", excerpt:"\"we want to preserve the right of states to make these decisions\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Affordable Child Care", icon:"🧸", pos:"support", issueKey:"child_care", issueStance:"support", claim:'campaign',
+        text:"Wants to lower child-care costs by giving families more options, including support beyond daycare centers. On the Shawn Ryan Show he said, “on child care costs I think there are a couple of things that we got to do here um to give Americans more choice but also I think if you give them more choice you can lower costs in the process.” On Joe Rogan Experience #2221 he said the goal is to “make Child Care easier.”",
+        evidence:"Shawn Ryan Show #130 (September 11, 2024), at 54:35.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 54:35).",
+        source:{label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 54:35)", url:"https://youtu.be/HrgmwtpAsWc?t=3275"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 54:35)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=3275", excerpt:"\"on child care costs I think there are a couple of things that we got to do here um to give Americans more choice but also I think if you give them more choice you can lower costs in the process\"" },
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:18:17)", date:"2024-10-31", link:"https://youtu.be/fRyyTAs1XY8?t=8297", excerpt:"\"make Child Care easier\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Cannabis Reform", icon:"🌿", pos:"support", issueKey:"cannabis_reform", issueStance:"support", claim:'campaign',
+        text:"Says the campaign is not seeking jail time for marijuana use: “we're not trying to throw people in jail for smoking weed that's like very much Something That We're Not Just in doing.” He adds, “my attitude on this stuff is kind of Live and Let Live Like keep it in your home.”",
+        evidence:"Joe Rogan Experience #2221 (October 31, 2024), at 3:01:02.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 3:01:02).",
+        source:{label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 3:01:02)", url:"https://youtu.be/fRyyTAs1XY8?t=10862"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 3:01:02)", date:"2024-10-31", link:"https://youtu.be/fRyyTAs1XY8?t=10862", excerpt:"\"we're not trying to throw people in jail for smoking weed that's like very much Something That We're Not Just in doing\"" },
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 3:01:13)", date:"2024-10-31", link:"https://youtu.be/fRyyTAs1XY8?t=10873", excerpt:"\"my attitude on this stuff is kind of Live and Let Live Like keep it in your home\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Voter ID & Election Integrity", icon:"🪪", pos:"support", issueKey:"voter_id", issueStance:"support", claim:'campaign',
+        text:"Supports requiring voters to show identification: “if you can't require people to show voter ID then I think you're inviting fraud into your system.” Discussing election legislation on Joe Rogan Experience #2526, he said, “One of its main provisions is a requirement that you do voter ID.”",
+        evidence:"Joe Rogan Experience #2221 (October 31, 2024), at 2:52:00.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:52:00).",
+        source:{label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:52:00)", url:"https://youtu.be/fRyyTAs1XY8?t=10320"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:52:00)", date:"2024-10-31", link:"https://youtu.be/fRyyTAs1XY8?t=10320", excerpt:"\"if you can't require people to show voter ID then I think you're inviting fraud into your system\"" },
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 33:02)", date:"2026-07-15", link:"https://youtu.be/vtxyvD58eDg?t=1982", excerpt:"\"One of its main provisions is a requirement that you do voter ID.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Vote by Mail", icon:"📬", pos:"mixed", issueKey:"mail_voting", issueStance:"mixed", claim:'campaign',
+        text:"Says mail-in voting needs tighter identity checks, proposing that voters show ID to obtain a mail-in ballot, without calling for an end to voting by mail: “The voter ID solves a lot of the mail-in ballot problem. Because if you have to show an ID in order to get a mail-in ballot, in order to actually, you know, confirm that there's a real identification attached to that vote, that solves a big chunk of the problem, too.”",
+        evidence:"Joe Rogan Experience #2526 (July 15, 2026), at 30:45.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 30:45).",
+        source:{label:"YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 30:45)", url:"https://youtu.be/vtxyvD58eDg?t=1845"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 30:45)", date:"2026-07-15", link:"https://youtu.be/vtxyvD58eDg?t=1845", excerpt:"\"The voter ID solves a lot of the mail-in ballot problem. Because if you have to show an ID in order to get a mail-in ballot, in order to actually, you know, confirm that there's a real identification attached to that vote, that solves a big chunk of the problem, too.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Union & Bargaining Rights", icon:"🤝", pos:"support", issueKey:"union_rights", issueStance:"support", claim:'campaign',
+        text:"Says workers should have a stronger voice in bargaining: “we should give workers a real say at the bargaining table,” he describes himself as “one of the reason why I'm pro-labor as a Republican.”",
+        evidence:"Joe Rogan Experience #2526 (July 15, 2026), at 2:32:39.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 2:32:39).",
+        source:{label:"YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 2:32:39)", url:"https://youtu.be/vtxyvD58eDg?t=9159"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 2:32:39)", date:"2026-07-15", link:"https://youtu.be/vtxyvD58eDg?t=9159", excerpt:"\"we should give workers a real say at the bargaining table,\"" },
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 2:33:58)", date:"2026-07-15", link:"https://youtu.be/vtxyvD58eDg?t=9238", excerpt:"\"one of the reason why I'm pro-labor as a Republican\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Big Tech Antitrust", icon:"🔍", pos:"support", issueKey:"antitrust_big_tech", issueStance:"support", claim:'campaign',
+        text:"Says antitrust enforcement should have been used against large technology companies: “we should have gone after the big tech companies with antitrust.” At the All-In Summit he said, “big Tech really is a threat it's a threat to free speech it's increasing oligarchic it controls too much of what we're allowed to say.”",
+        evidence:"Joe Rogan Experience #2526 (July 15, 2026), at 2:37:28.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 2:37:28).",
+        source:{label:"YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 2:37:28)", url:"https://youtu.be/vtxyvD58eDg?t=9448"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 2:37:28)", date:"2026-07-15", link:"https://youtu.be/vtxyvD58eDg?t=9448", excerpt:"\"we should have gone after the big tech companies with antitrust.\"" },
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — JD Vance | All-In Summit 2024, Sep. 10, 2024 (at 24:35)", date:"2024-09-10", link:"https://youtu.be/eMxcM3ZcVmM?t=1475", excerpt:"\"big Tech really is a threat it's a threat to free speech it's increasing oligarchic it controls too much of what we're allowed to say\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Support for Israel", icon:"🇮🇱", pos:"support", issueKey:"israel_support", issueStance:"support", claim:'campaign',
+        text:"Describes himself as supportive of Israel while saying Israel should make its own decisions: “I'm pro-israel but it's their country they can call the shots.” In 2026 he said, “Israel is an ally. Like France or like the United Kingdom,”",
+        evidence:"Shawn Ryan Show #130 (September 11, 2024), at 24:53.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 24:53).",
+        source:{label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 24:53)", url:"https://youtu.be/HrgmwtpAsWc?t=1493"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 24:53)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=1493", excerpt:"\"I'm pro-israel but it's their country they can call the shots\"" },
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 1:28:22)", date:"2026-07-15", link:"https://youtu.be/vtxyvD58eDg?t=5302", excerpt:"\"Israel is an ally. Like France or like the United Kingdom,\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Department of Government Efficiency (DOGE)", icon:"🏛", pos:"support", issueKey:"doge", issueStance:"support", claim:'campaign',
+        text:"Credits the Department of Government Efficiency with federal savings: “I think Doge has saved already at least 170 maybe$200 billion dollars. Hopefully it's going to save more.”",
+        evidence:"This Past Weekend w/ Theo Von #588 (June 7, 2025), at 27:18.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 27:18).",
+        source:{label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 27:18)", url:"https://youtu.be/GbJsQk4rbBw?t=1638"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 27:18)", date:"2025-06-07", link:"https://youtu.be/GbJsQk4rbBw?t=1638", excerpt:"\"I think Doge has saved already at least 170 maybe$200 billion dollars. Hopefully it's going to save more.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"No Tax on Tips", icon:"💵", pos:"support", issueKey:"no_tax_on_tips", issueStance:"support", claim:'campaign',
+        text:"Backs ending taxes on tips and overtime, listing both among campaign promises included in the budget bill: “we're going to cut taxes on tips. We're going to have no taxes on overtime.”",
+        evidence:"This Past Weekend w/ Theo Von #588 (June 7, 2025), at 37:59.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 37:59).",
+        source:{label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 37:59)", url:"https://youtu.be/GbJsQk4rbBw?t=2279"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 37:59)", date:"2025-06-07", link:"https://youtu.be/GbJsQk4rbBw?t=2279", excerpt:"\"we're going to cut taxes on tips. We're going to have no taxes on overtime.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Border Wall", icon:"🧱", pos:"support", issueKey:"border_wall", issueStance:"support", claim:'campaign',
+        text:"Backs completing the border wall: “you got to finish the border wall.” He also said, “We're going to build more border wall.”",
+        evidence:"Shawn Ryan Show #130 (September 11, 2024), at 34:56.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 34:56).",
+        source:{label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 34:56)", url:"https://youtu.be/HrgmwtpAsWc?t=2096"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 34:56)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=2096", excerpt:"\"you got to finish the border wall\"" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 38:06)", date:"2025-06-07", link:"https://youtu.be/GbJsQk4rbBw?t=2286", excerpt:"\"We're going to build more border wall.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Privacy & Big-Tech Accountability", icon:"🔒", pos:"support", issueKey:"privacy_rights", issueStance:"support", claim:'campaign',
+        text:"Backs data-privacy protections that limit how much personal information technology companies can collect: “we've already looked into a lot of things we can do on data privacy and protection. So we're trying to make it harder for these firms to collect information on you.”",
+        evidence:"This Past Weekend w/ Theo Von #588 (June 7, 2025), at 1:07:01.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 1:07:01).",
+        source:{label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 1:07:01)", url:"https://youtu.be/GbJsQk4rbBw?t=4021"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 1:07:01)", date:"2025-06-07", link:"https://youtu.be/GbJsQk4rbBw?t=4021", excerpt:"\"we've already looked into a lot of things we can do on data privacy and protection. So we're trying to make it harder for these firms to collect information on you.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Lower Prescription Drug Prices", icon:"💉", pos:"support", issueKey:"health_drug_prices", issueStance:"support", claim:'campaign',
+        text:"Backs lowering U.S. prescription drug prices: “you can't expect Americans to pay 10 times for prescription drugs what other people pay.” On reimporting drugs from Europe, he said, “something president Trump proposed for example I think is a very good idea is that he proposed reimporting drugs from Europe.”",
+        evidence:"This Past Weekend w/ Theo Von #588 (June 7, 2025), at 1:21:25.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 1:21:25).",
+        source:{label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 1:21:25)", url:"https://youtu.be/GbJsQk4rbBw?t=4885"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 1:21:25)", date:"2025-06-07", link:"https://youtu.be/GbJsQk4rbBw?t=4885", excerpt:"\"you can't expect Americans to pay 10 times for prescription drugs what other people pay.\"" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #540, Oct. 22, 2024 (at 1:31:26)", date:"2024-10-22", link:"https://youtu.be/vd8mmTDDqAs?t=5486", excerpt:"\"something president Trump proposed for example I think is a very good idea is that he proposed reimporting drugs from Europe\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Health Care Price Transparency", icon:"💲", pos:"support", issueKey:"health_price_transparency", issueStance:"support", claim:'campaign',
+        text:"Agrees the U.S. should have health care price transparency. Asked about it on This Past Weekend, he said, “you're right that we should have it.” On the administration's executive order on price transparency, he said, “I do. I I think it's going to take a little time, but we took the first big step when the president signed that executive order.”",
+        evidence:"This Past Weekend w/ Theo Von #540 (October 22, 2024), at 1:26:55.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | This Past Weekend w/ Theo Von #540, Oct. 22, 2024 (at 1:26:55).",
+        source:{label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #540, Oct. 22, 2024 (at 1:26:55)", url:"https://youtu.be/vd8mmTDDqAs?t=5215"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #540, Oct. 22, 2024 (at 1:26:55)", date:"2024-10-22", link:"https://youtu.be/vd8mmTDDqAs?t=5215", excerpt:"\"you're right that we should have it\"" },
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 1:18:20)", date:"2025-06-07", link:"https://youtu.be/GbJsQk4rbBw?t=4700", excerpt:"\"I do. I I think it's going to take a little time, but we took the first big step when the president signed that executive order.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Lower Healthcare Costs", icon:"💵", pos:"support", issueKey:"healthcare_costs", issueStance:"support", claim:'campaign',
+        text:"Says he sponsored legislation to stop surprise medical bills: “I've actually sponsored legisl to stop the surprise medical bills.”",
+        evidence:"Joe Rogan Experience #2221 (October 31, 2024), at 2:18:19.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:18:19).",
+        source:{label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:18:19)", url:"https://youtu.be/fRyyTAs1XY8?t=8299"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2221, Oct. 31, 2024 (at 2:18:19)", date:"2024-10-31", link:"https://youtu.be/fRyyTAs1XY8?t=8299", excerpt:"\"I've actually sponsored legisl to stop the surprise medical bills\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Lobbying Revolving Door", icon:"🚪", pos:"support", issueKey:"lobbying_revolving_door", issueStance:"support", claim:'campaign',
+        text:"Criticizes the revolving door between public service and lobbying: “I don't think that this system that we have works very well where you know you do public service for a little bit and then you jump and go make a million dollars a year as a lobbyist.”",
+        evidence:"This Past Weekend w/ Theo Von #540 (October 22, 2024), at 1:40:11.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | This Past Weekend w/ Theo Von #540, Oct. 22, 2024 (at 1:40:11).",
+        source:{label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #540, Oct. 22, 2024 (at 1:40:11)", url:"https://youtu.be/vd8mmTDDqAs?t=6011"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #540, Oct. 22, 2024 (at 1:40:11)", date:"2024-10-22", link:"https://youtu.be/vd8mmTDDqAs?t=6011", excerpt:"\"I don't think that this system that we have works very well where you know you do public service for a little bit and then you jump and go make a million dollars a year as a lobbyist\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Government Shutdowns", icon:"⏸", pos:"oppose", issueKey:"government_shutdowns", issueStance:"oppose", claim:'campaign',
+        text:"Says he has never voted for a continuing resolution and is willing to force a shutdown fight over spending: “why shouldn't we be trying to force this government shutdown fight to get something out of it that's good for the American people.” He contrasts continuing resolutions, which he says “rubber stamp” past spending, with the regular appropriations process.",
+        evidence:"Shawn Ryan Show #130 (September 11, 2024), at 11:00.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 11:00).",
+        source:{label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 11:00)", url:"https://youtu.be/HrgmwtpAsWc?t=660"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 11:00)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=660", excerpt:"\"why shouldn't we be trying to force this government shutdown fight to get something out of it that's good for the American people\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Immigrant Benefit Eligibility", icon:"🧾", pos:"oppose", issueKey:"immigrant_benefits", issueStance:"oppose", claim:'campaign',
+        text:"Opposes benefits going to people in the country illegally, calling for an end to Social Security and Medicare fraud: “you got to end the Social Security fraud and the Medicare fraud so that people aren't able to get free benefits free health care.”",
+        evidence:"Shawn Ryan Show #130 (September 11, 2024), at 33:10.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 33:10).",
+        source:{label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 33:10)", url:"https://youtu.be/HrgmwtpAsWc?t=1990"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 33:10)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=1990", excerpt:"\"you got to end the Social Security fraud and the Medicare fraud so that people aren't able to get free benefits free health care\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Federal Workforce Cuts", icon:"✂️", pos:"support", issueKey:"federal_workforce_cuts", issueStance:"support", claim:'campaign',
+        text:"Backs cutting the federal workforce and firing poor performers: “get rid of a lot of the federal Workforce.”",
+        evidence:"Shawn Ryan Show #130 (September 11, 2024), at 43:27.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 43:27).",
+        source:{label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 43:27)", url:"https://youtu.be/HrgmwtpAsWc?t=2607"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 43:27)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=2607", excerpt:"\"get rid of a lot of the federal Workforce\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"CHIPS & Factory Incentives", icon:"🔧", pos:"support", issueKey:"chips_manufacturing", issueStance:"support", claim:'campaign',
+        text:"Calls promoting U.S. computer-chip manufacturing a good idea, while criticizing DEI conditions attached to the funding: “to manufacture more computer chips in America something that I think is a good idea.”",
+        evidence:"Shawn Ryan Show #130 (September 11, 2024), at 49:58.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 49:58).",
+        source:{label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 49:58)", url:"https://youtu.be/HrgmwtpAsWc?t=2998"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 49:58)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=2998", excerpt:"\"to manufacture more computer chips in America something that I think is a good idea\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Take Care of Veterans", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"Backs more health care choices for veterans: “I do think that we ought to open up choice and optionality for veterans.”",
+        evidence:"Shawn Ryan Show #130 (September 11, 2024), at 45:42.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 45:42).",
+        source:{label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 45:42)", url:"https://youtu.be/HrgmwtpAsWc?t=2742"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show)", label:"YouTube — JD Vance | Shawn Ryan Show #130, Sep. 11, 2024 (at 45:42)", date:"2024-09-11", link:"https://youtu.be/HrgmwtpAsWc?t=2742", excerpt:"\"I do think that we ought to open up choice and optionality for veterans\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Cut Federal Red Tape", icon:"✂️", pos:"support", issueKey:"gov_regulation", issueStance:"support", claim:'campaign',
+        text:"Says the U.S. has overregulated transportation, energy and home construction and could get more growth by reducing the regulatory burden: “we have massively overregulation Transportation over-regulated energy over-regulated home construction uh I don't know that it's I don't know how easy it is to get another 300 bips of growth but I think you can get a lot more growth whether it's 300 or 150 just by massively reducing the amount of regulatory burden in the real economy.”",
+        evidence:"All-In Summit 2024 (September 10, 2024), at 40:03.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | All-In Summit 2024, Sep. 10, 2024 (at 40:03).",
+        source:{label:"YouTube — JD Vance | All-In Summit 2024, Sep. 10, 2024 (at 40:03)", url:"https://youtu.be/eMxcM3ZcVmM?t=2403"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — JD Vance | All-In Summit 2024, Sep. 10, 2024 (at 40:03)", date:"2024-09-10", link:"https://youtu.be/eMxcM3ZcVmM?t=2403", excerpt:"\"we have massively overregulation Transportation over-regulated energy over-regulated home construction uh I don't know that it's I don't know how easy it is to get another 300 bips of growth but I think you can get a lot more growth whether it's 300 or 150 just by massively reducing the amount of regulatory burden in the real economy\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Modernize Legal Immigration", icon:"📋", pos:"support", issueKey:"immig_legal", issueStance:"support", claim:'campaign',
+        text:"Says legal immigration should favor skilled immigrants: “we're going to let some immigrants in we want them to be high Talent high quality people.”",
+        evidence:"All-In Summit 2024 (September 10, 2024), at 26:27.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | All-In Summit 2024, Sep. 10, 2024 (at 26:27).",
+        source:{label:"YouTube — JD Vance | All-In Summit 2024, Sep. 10, 2024 (at 26:27)", url:"https://youtu.be/eMxcM3ZcVmM?t=1587"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — JD Vance | All-In Summit 2024, Sep. 10, 2024 (at 26:27)", date:"2024-09-10", link:"https://youtu.be/eMxcM3ZcVmM?t=1587", excerpt:"\"we're going to let some immigrants in we want them to be high Talent high quality people\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Cut Federal Spending & Waste", icon:"✂️", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
+        text:"Says federal spending is too high: “we do spend way too much money in this country. Like it it is a reality that we spend too much money,”",
+        evidence:"This Past Weekend w/ Theo Von #588 (June 7, 2025), at 40:48.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 40:48).",
+        source:{label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 40:48)", url:"https://youtu.be/GbJsQk4rbBw?t=2448"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — JD Vance | This Past Weekend w/ Theo Von #588, Jun. 7, 2025 (at 40:48)", date:"2025-06-07", link:"https://youtu.be/GbJsQk4rbBw?t=2448", excerpt:"\"we do spend way too much money in this country. Like it it is a reality that we spend too much money,\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 2 (Dec 19, 2026) ──
+      { topic:"Religious Liberty Focus", icon:"⛪", pos:"support", issueKey:"religious_liberty", issueStance:"support", claim:'campaign',
+        text:"Says the country has gone too far in removing religion from public life: “I guess I just think the balance in our country last 30, 40 years has actually been much more in the other direction, which is that we try to completely remove religion from the public square.”",
+        evidence:"Joe Rogan Experience #2526 (July 15, 2026), at 55:52.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 55:52).",
+        source:{label:"YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 55:52)", url:"https://youtu.be/vtxyvD58eDg?t=3352"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience)", label:"YouTube — JD Vance | Joe Rogan Experience #2526, Jul. 15, 2026 (at 55:52)", date:"2026-07-15", link:"https://youtu.be/vtxyvD58eDg?t=3352", excerpt:"\"I guess I just think the balance in our country last 30, 40 years has actually been much more in the other direction, which is that we try to completely remove religion from the public square.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"IVF & Fertility Care", icon:"👶", pos:"support", issueKey:"ivf_access", issueStance:"support", claim:'campaign',
+        text:"Backs support for fertility treatments: “I want us as a Republican party to be pro- family in the fullest sense of the word I want us to support fertility treatments.”",
+        evidence:"CBS News Vice Presidential Debate (October 2, 2024), at 47:18.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 47:18).",
+        source:{label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 47:18)", url:"https://youtu.be/jEphfGpJjc8?t=2838"},
+        sources:[
+          { type:"debate (YouTube, CBS News)", label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 47:18)", date:"2024-10-02", link:"https://youtu.be/jEphfGpJjc8?t=2838", excerpt:"\"I want us as a Republican party to be pro- family in the fullest sense of the word I want us to support fertility treatments\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"School Safety", icon:"🏫", pos:"support", issueKey:"school_safety", issueStance:"support", claim:'campaign',
+        text:"Backs stronger school security, including better-locking doors, stronger windows and more school resource officers: “we have to increase Security in our schools we have to make the doors lock better we have to make the doors stronger we've got to make the windows stronger and of course we've got to increase school resource officers.”",
+        evidence:"CBS News Vice Presidential Debate (October 2, 2024), at 56:44.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 56:44).",
+        source:{label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 56:44)", url:"https://youtu.be/jEphfGpJjc8?t=3404"},
+        sources:[
+          { type:"debate (YouTube, CBS News)", label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 56:44)", date:"2024-10-02", link:"https://youtu.be/jEphfGpJjc8?t=3404", excerpt:"\"we have to increase Security in our schools we have to make the doors lock better we have to make the doors stronger we've got to make the windows stronger and of course we've got to increase school resource officers\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Mental Health & Addiction", icon:"🧠", pos:"support", issueKey:"health_mental", issueStance:"support", claim:'campaign',
+        text:"Says the country has a mental health crisis whose root causes need to be addressed: “we unfortunately have a mental health crisis in this country that I really do think that we need to get to the root causes of.”",
+        evidence:"CBS News Vice Presidential Debate (October 2, 2024), at 59:41.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 59:41).",
+        source:{label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 59:41)", url:"https://youtu.be/jEphfGpJjc8?t=3581"},
+        sources:[
+          { type:"debate (YouTube, CBS News)", label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 59:41)", date:"2024-10-02", link:"https://youtu.be/jEphfGpJjc8?t=3581", excerpt:"\"we unfortunately have a mental health crisis in this country that I really do think that we need to get to the root causes of\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Build More Housing", icon:"🏗", pos:"support", issueKey:"housing_build", issueStance:"support", claim:'campaign',
+        text:"Backs opening up more home building, including on unused land: “I do think that we should be opening up building in this country we have a lot of land that could be used we have a lot of Americans that need homes we should be kicking out illegal immigrants who are competing for those homes and we should be building more homes for the American citizens who deserve to be here.”",
+        evidence:"CBS News Vice Presidential Debate (October 2, 2024), at 1:06:29.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 1:06:29).",
+        source:{label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 1:06:29)", url:"https://youtu.be/jEphfGpJjc8?t=3989"},
+        sources:[
+          { type:"debate (YouTube, CBS News)", label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 1:06:29)", date:"2024-10-02", link:"https://youtu.be/jEphfGpJjc8?t=3989", excerpt:"\"I do think that we should be opening up building in this country we have a lot of land that could be used we have a lot of Americans that need homes we should be kicking out illegal immigrants who are competing for those homes and we should be building more homes for the American citizens who deserve to be here\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Lower Costs, Keep Coverage", icon:"⚖️", pos:"support", issueKey:"health_balance", issueStance:"support", claim:'campaign',
+        text:"Says protections for people with pre-existing conditions should stay in place while the health insurance marketplace is improved: “we currently have laws and regulations in the place in place right now that protect people with pre-existing conditions we want to keep those regulations in place but we also want to make the health insurance Marketplace function a little bit better.”",
+        evidence:"CBS News Vice Presidential Debate (October 2, 2024), at 1:14:39.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 1:14:39).",
+        source:{label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 1:14:39)", url:"https://youtu.be/jEphfGpJjc8?t=4479"},
+        sources:[
+          { type:"debate (YouTube, CBS News)", label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 1:14:39)", date:"2024-10-02", link:"https://youtu.be/jEphfGpJjc8?t=4479", excerpt:"\"we currently have laws and regulations in the place in place right now that protect people with pre-existing conditions we want to keep those regulations in place but we also want to make the health insurance Marketplace function a little bit better\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Paid Family & Medical Leave", icon:"👶", pos:"support", issueKey:"paid_leave", issueStance:"support", claim:'campaign',
+        text:"Says added revenue and growth would allow the administration to provide paid family leave and workable child-care options: “when we bring in this additional Revenue with higher economic growth we're going to be able to provide Paid Family Leave child care options that are VI and workable for a lot of American families.”",
+        evidence:"CBS News Vice Presidential Debate (October 2, 2024), at 1:22:46.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 1:22:46).",
+        source:{label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 1:22:46)", url:"https://youtu.be/jEphfGpJjc8?t=4966"},
+        sources:[
+          { type:"debate (YouTube, CBS News)", label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 1:22:46)", date:"2024-10-02", link:"https://youtu.be/jEphfGpJjc8?t=4966", excerpt:"\"when we bring in this additional Revenue with higher economic growth we're going to be able to provide Paid Family Leave child care options that are VI and workable for a lot of American families\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Stop Fentanyl & Cartels", icon:"🚫", pos:"support", issueKey:"immig_fentanyl", issueStance:"support", claim:'campaign',
+        text:"Ties protecting people struggling with addiction from fentanyl to border enforcement: “I had a mother who struggled with opioid addiction and has gotten clean I don't want people who are struggling with addiction to be deprived of their second chance because kamla Harris l in fit andol into our communities at record levels.”",
+        evidence:"CBS News Vice Presidential Debate (October 2, 2024), at 18:35.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 18:35).",
+        source:{label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 18:35)", url:"https://youtu.be/jEphfGpJjc8?t=1115"},
+        sources:[
+          { type:"debate (YouTube, CBS News)", label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 18:35)", date:"2024-10-02", link:"https://youtu.be/jEphfGpJjc8?t=1115", excerpt:"\"I had a mother who struggled with opioid addiction and has gotten clean I don't want people who are struggling with addiction to be deprived of their second chance because kamla Harris l in fit andol into our communities at record levels\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Practical Stewardship", icon:"⚖️", pos:"support", issueKey:"enviro_balance", issueStance:"support", claim:'campaign',
+        text:"Says he supports clean air and clean water: “Donald Trump and I support clean air clean water we want the environment to be cleaner and safer.”",
+        evidence:"CBS News Vice Presidential Debate (October 2, 2024), at 11:54.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 11:54).",
+        source:{label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 11:54)", url:"https://youtu.be/jEphfGpJjc8?t=714"},
+        sources:[
+          { type:"debate (YouTube, CBS News)", label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 11:54)", date:"2024-10-02", link:"https://youtu.be/jEphfGpJjc8?t=714", excerpt:"\"Donald Trump and I support clean air clean water we want the environment to be cleaner and safer\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Peace Through Strength", icon:"🦅", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
+        text:"Endorses “peace through strength” as the basis for deterrence: “Donald Trump recognized that for people to to fear the United States you needed peace through strength.”",
+        evidence:"CBS News Vice Presidential Debate (October 2, 2024), at 7:12.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 7:12).",
+        source:{label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 7:12)", url:"https://youtu.be/jEphfGpJjc8?t=432"},
+        sources:[
+          { type:"debate (YouTube, CBS News)", label:"YouTube — JD Vance | CBS News Vice Presidential Debate, Oct. 2, 2024 (at 7:12)", date:"2024-10-02", link:"https://youtu.be/jEphfGpJjc8?t=432", excerpt:"\"Donald Trump recognized that for people to to fear the United States you needed peace through strength\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Protect Social Security & Medicare", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
+        text:"Says Social Security and Medicare should be financially sustainable for the long term: “I want fin I want Social Security and Medicare to be financially sustainable for the long term they're very important programs for our elderly Americans.”",
+        evidence:"Tucker Carlson interview (September 18, 2024), at 13:37.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Tucker Carlson interview, Sep. 18, 2024 (at 13:37).",
+        source:{label:"YouTube — JD Vance | Tucker Carlson interview, Sep. 18, 2024 (at 13:37)", url:"https://youtu.be/4_G_rTeDjJs?t=817"},
+        sources:[
+          { type:"interview (YouTube, Tucker Carlson)", label:"YouTube — JD Vance | Tucker Carlson interview, Sep. 18, 2024 (at 13:37)", date:"2024-09-18", link:"https://youtu.be/4_G_rTeDjJs?t=817", excerpt:"\"I want fin I want Social Security and Medicare to be financially sustainable for the long term they're very important programs for our elderly Americans\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Support for Taiwan", icon:"🇹🇼", pos:"support", issueKey:"taiwan_support", issueStance:"support", claim:'campaign',
+        text:"Says a Chinese takeover of Taiwan would harm the United States because of Taiwan's role in computer-chip production: “Taiwan makes so much of the computer chips, right? Which is such a driver of all economic growth that if the Chinese took over Taiwan, it would be really bad for us.”",
+        evidence:"The Tim Dillon Show #414 (October 26, 2024), at 46:00.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 46:00).",
+        source:{label:"YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 46:00)", url:"https://youtu.be/QPlqID3zv4k?t=2760"},
+        sources:[
+          { type:"interview (YouTube, The Tim Dillon Show)", label:"YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 46:00)", date:"2024-10-26", link:"https://youtu.be/QPlqID3zv4k?t=2760", excerpt:"\"Taiwan makes so much of the computer chips, right? Which is such a driver of all economic growth that if the Chinese took over Taiwan, it would be really bad for us.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"NATO Commitment", icon:"🛡️", pos:"mixed", issueKey:"nato_commitment", issueStance:"mixed", claim:'campaign',
+        text:"Says the U.S. will stay in NATO but that allies should fund more of their own defense: “we're not going to pull out of NATO, but NATO needs to be a true alliance, a true partner, and not basically just another welfare client of the United States of America.\"",
+        evidence:"The Tim Dillon Show #414 (October 26, 2024), at 1:17:03.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 1:17:03).",
+        source:{label:"YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 1:17:03)", url:"https://youtu.be/QPlqID3zv4k?t=4623"},
+        sources:[
+          { type:"interview (YouTube, The Tim Dillon Show)", label:"YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 1:17:03)", date:"2024-10-26", link:"https://youtu.be/QPlqID3zv4k?t=4623", excerpt:"\"we're not going to pull out of NATO, but NATO needs to be a true alliance, a true partner, and not basically just another welfare client of the United States of America.\"\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Ukraine", icon:"🇺🇦", pos:"mixed", issueKey:"ukraine_policy", issueStance:"mixed", claim:'campaign',
+        text:"Says Russia should not have invaded Ukraine and that the U.S. interest is in peace, while saying Ukraine is less important to the U.S. than other regions: “my whole argument with Russia and Ukraine is yeah, okay, Russia shouldn't have invaded Ukraine, but a lot of innocent people are getting killed. Like our interest is in peace. But part of that is motivated by my view that Ukraine is not nearly as important to us as other regions of the world,”",
+        evidence:"The Tim Dillon Show #414 (October 26, 2024), at 45:43.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 45:43).",
+        source:{label:"YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 45:43)", url:"https://youtu.be/QPlqID3zv4k?t=2743"},
+        sources:[
+          { type:"interview (YouTube, The Tim Dillon Show)", label:"YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 45:43)", date:"2024-10-26", link:"https://youtu.be/QPlqID3zv4k?t=2743", excerpt:"\"my whole argument with Russia and Ukraine is yeah, okay, Russia shouldn't have invaded Ukraine, but a lot of innocent people are getting killed. Like our interest is in peace. But part of that is motivated by my view that Ukraine is not nearly as important to us as other regions of the world,\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Raise Wages & Protect Workers", icon:"🛠", pos:"support", issueKey:"econ_workers", issueStance:"support", claim:'campaign',
+        text:"Says the answer to labor shortages is raising wages for working people: “the solution to that problem is to raise wages for working people to get more of them into the labor force and not to constantly import this serf class.”",
+        evidence:"The Tim Dillon Show #414 (October 26, 2024), at 59:12.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 59:12).",
+        source:{label:"YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 59:12)", url:"https://youtu.be/QPlqID3zv4k?t=3552"},
+        sources:[
+          { type:"interview (YouTube, The Tim Dillon Show)", label:"YouTube — JD Vance | The Tim Dillon Show #414, Oct. 26, 2024 (at 59:12)", date:"2024-10-26", link:"https://youtu.be/QPlqID3zv4k?t=3552", excerpt:"\"the solution to that problem is to raise wages for working people to get more of them into the labor force and not to constantly import this serf class.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"H-1B Skilled-Worker Visas", icon:"💼", pos:"oppose", issueKey:"h1b_visas", issueStance:"oppose", claim:'campaign',
+        text:"Backs a $100,000 fee on H-1B visas and limits on companies that use the visas while laying off American workers: “we came up with this idea to impose $100,000 fee. We're also looking at various ways of preventing companies that use H-1B visas from laying off a bunch of American workers.”",
+        evidence:"All-In Podcast (September 15, 2026), at 17:28.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 17:28).",
+        source:{label:"YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 17:28)", url:"https://youtu.be/PUcooQRy0PU?t=1048"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 17:28)", date:"2026-09-15", link:"https://youtu.be/PUcooQRy0PU?t=1048", excerpt:"\"we came up with this idea to impose $100,000 fee. We're also looking at various ways of preventing companies that use H-1B visas from laying off a bunch of American workers.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Lower College & Trade Costs", icon:"🎓", pos:"support", issueKey:"edu_college_cost", issueStance:"support", claim:'campaign',
+        text:"Highlights expanding 529 accounts and Pell grants to vocational education and other options beyond four-year colleges: “making it easier for parents use 529 accounts to send their kids to vocational education, making PEL grants accessible not just to, you know, four-year traditional college, but to a whole host of uh options,”",
+        evidence:"The Way I Heard It with Mike Rowe #493 (July 8, 2026), at 47:36.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | The Way I Heard It with Mike Rowe #493, Jul. 8, 2026 (at 47:36).",
+        source:{label:"YouTube — JD Vance | The Way I Heard It with Mike Rowe #493, Jul. 8, 2026 (at 47:36)", url:"https://youtu.be/2Mif4Hf0U04?t=2856"},
+        sources:[
+          { type:"interview (YouTube, The Way I Heard It with Mike Rowe)", label:"YouTube — JD Vance | The Way I Heard It with Mike Rowe #493, Jul. 8, 2026 (at 47:36)", date:"2026-07-08", link:"https://youtu.be/2Mif4Hf0U04?t=2856", excerpt:"\"making it easier for parents use 529 accounts to send their kids to vocational education, making PEL grants accessible not just to, you know, four-year traditional college, but to a whole host of uh options,\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Data Centers & AI Growth", icon:"🖥", pos:"support", issueKey:"datacenter_growth", issueStance:"support", claim:'campaign',
+        text:"Defends data-center construction and says the constraint is electricity generation: “The problem is not the data centers. The problem is that the United States is not building electricity generation for a 21st century economy.”",
+        evidence:"The Way I Heard It with Mike Rowe #493 (July 8, 2026), at 1:01:00.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | The Way I Heard It with Mike Rowe #493, Jul. 8, 2026 (at 1:01:00).",
+        source:{label:"YouTube — JD Vance | The Way I Heard It with Mike Rowe #493, Jul. 8, 2026 (at 1:01:00)", url:"https://youtu.be/2Mif4Hf0U04?t=3660"},
+        sources:[
+          { type:"interview (YouTube, The Way I Heard It with Mike Rowe)", label:"YouTube — JD Vance | The Way I Heard It with Mike Rowe #493, Jul. 8, 2026 (at 1:01:00)", date:"2026-07-08", link:"https://youtu.be/2Mif4Hf0U04?t=3660", excerpt:"\"The problem is not the data centers. The problem is that the United States is not building electricity generation for a 21st century economy.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Back Law Enforcement", icon:"👮", pos:"support", issueKey:"back_police", issueStance:"support", claim:'campaign',
+        text:"Credits lower crime in part to support for local law enforcement: “Why is the crime rate so low? There are a lot of reasons. One is that we've empowered local law enforcement.”",
+        evidence:"Megyn Kelly interview (February 7, 2026), at 7:33.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Megyn Kelly interview, Feb. 7, 2026 (at 7:33).",
+        source:{label:"YouTube — JD Vance | Megyn Kelly interview, Feb. 7, 2026 (at 7:33)", url:"https://youtu.be/oit9Xg1YC_0?t=453"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly)", label:"YouTube — JD Vance | Megyn Kelly interview, Feb. 7, 2026 (at 7:33)", date:"2026-02-07", link:"https://youtu.be/oit9Xg1YC_0?t=453", excerpt:"\"Why is the crime rate so low? There are a lot of reasons. One is that we've empowered local law enforcement.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"E-Verify", icon:"✅", pos:"support", issueKey:"e_verify", issueStance:"support", claim:'campaign',
+        text:"Says he supported E-Verify legislation in the Senate and campaigned on it: “I supported E-Verify legislation when I was in the Senate. Uh it's been an issue. I actually campaigned on it when I ran for the Senate.”",
+        evidence:"Megyn Kelly interview (February 7, 2026), at 18:41.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Megyn Kelly interview, Feb. 7, 2026 (at 18:41).",
+        source:{label:"YouTube — JD Vance | Megyn Kelly interview, Feb. 7, 2026 (at 18:41)", url:"https://youtu.be/oit9Xg1YC_0?t=1121"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly)", label:"YouTube — JD Vance | Megyn Kelly interview, Feb. 7, 2026 (at 18:41)", date:"2026-02-07", link:"https://youtu.be/oit9Xg1YC_0?t=1121", excerpt:"\"I supported E-Verify legislation when I was in the Senate. Uh it's been an issue. I actually campaigned on it when I ran for the Senate.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Tackle the National Debt", icon:"📉", pos:"support", issueKey:"national_debt", issueStance:"support", claim:'campaign',
+        text:"Calls the deficit a serious problem the administration is focused on: “it is certainly a very serious problem, something that we're very focused on.”",
+        evidence:"All-In Podcast (September 15, 2026), at 9:01.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 9:01).",
+        source:{label:"YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 9:01)", url:"https://youtu.be/PUcooQRy0PU?t=541"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 9:01)", date:"2026-09-15", link:"https://youtu.be/PUcooQRy0PU?t=541", excerpt:"\"it is certainly a very serious problem, something that we're very focused on.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"Tackle the Cost of Living", icon:"🛒", pos:"support", issueKey:"cost_living", issueStance:"support", claim:'campaign',
+        text:"Says the administration is working to bring down grocery costs such as beef: “We continue to see grocery prices, I think, starting to come down a little bit. There are a couple of categories, you know, we we really worry about, beef in particular that we're working very hard to bring down, not for the midterms, but just because we want the American people uh to buy some ground beef and to buy some steak if they so choose.”",
+        evidence:"Megyn Kelly interview (February 7, 2026), at 42:11.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | Megyn Kelly interview, Feb. 7, 2026 (at 42:11).",
+        source:{label:"YouTube — JD Vance | Megyn Kelly interview, Feb. 7, 2026 (at 42:11)", url:"https://youtu.be/oit9Xg1YC_0?t=2531"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly)", label:"YouTube — JD Vance | Megyn Kelly interview, Feb. 7, 2026 (at 42:11)", date:"2026-02-07", link:"https://youtu.be/oit9Xg1YC_0?t=2531", excerpt:"\"We continue to see grocery prices, I think, starting to come down a little bit. There are a couple of categories, you know, we we really worry about, beef in particular that we're working very hard to bring down, not for the midterms, but just because we want the American people uh to buy some ground beef and to buy some steak if they so choose.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"AI Safety Rules", icon:"🤖", pos:"oppose", issueKey:"ai_regulation", issueStance:"oppose", claim:'campaign',
+        text:"Pushes back on AI companies asking the government for regulation: “don't come to the government and say we need regulation. look inward and accept that if you're building Frankenstein, number one, you should stop. And number two, when the companies come to you and say, \"We need the tools to fight back against Frankenstein,\" give them those tools.”",
+        evidence:"All-In Podcast (September 15, 2026), at 13:31.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 13:31).",
+        source:{label:"YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 13:31)", url:"https://youtu.be/PUcooQRy0PU?t=811"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 13:31)", date:"2026-09-15", link:"https://youtu.be/PUcooQRy0PU?t=811", excerpt:"\"don't come to the government and say we need regulation. look inward and accept that if you're building Frankenstein, number one, you should stop. And number two, when the companies come to you and say, \"We need the tools to fight back against Frankenstein,\" give them those tools.\"" },
+        ] },
+      // ── JD Vance YouTube stance sweep, Batch 3 (Dec 19, 2026) ──
+      { topic:"SNAP Food Assistance", icon:"🛒", pos:"support", issueKey:"snap_benefits", issueStance:"support", claim:'campaign',
+        text:"Calls SNAP food assistance for poor children one of the most important federal programs, while backing eligibility checks: “one of the most important things that we do in the federal government is make sure that, you know, poor kids can eat.”",
+        evidence:"All-In Podcast (September 15, 2026), at 20:37.",
+        detail:"Stated position, not a vote — YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 20:37).",
+        source:{label:"YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 20:37)", url:"https://youtu.be/PUcooQRy0PU?t=1237"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast)", label:"YouTube — JD Vance | All-In Podcast, Sep. 15, 2026 (at 20:37)", date:"2026-09-15", link:"https://youtu.be/PUcooQRy0PU?t=1237", excerpt:"\"one of the most important things that we do in the federal government is make sure that, you know, poor kids can eat.\"" },
         ] },
     ],
     thune: [ // John Thune — 🏛 U.S. Senate Majority Leader (R-SD)
