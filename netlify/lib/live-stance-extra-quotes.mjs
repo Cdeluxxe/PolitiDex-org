@@ -98,6 +98,16 @@ export const LIVE_STANCE_EXTRA_QUOTES = {
       speaker: "Bernie Sanders", pronoun: "he",
     }],
   },
+  thune: {
+    border_security: [{
+      direction: "support",
+      quote: "They don't want to fund Border Patrol which is you know tasked with securing and making sure that the border secure",
+      video_id: "AlmxF1gKEZU", t: 645, date: "2026-03-17",
+      show: "Special Report with Bret Baier (Fox News)", kind: "interview",
+      episode_title: "Thune Joins Bret Baier on Fox News",
+      speaker: "John Thune", pronoun: "he",
+    }],
+  },
 };
 
 export function timestampLink(q) {
