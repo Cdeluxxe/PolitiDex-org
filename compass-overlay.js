@@ -175,20 +175,69 @@
     } catch (e) { return []; }
   }
 
+  /* Male-voice preference for dynamic chat replies (Colt, Dec 20 2026: a warm
+     "Jarvis"-style male voice, never a robotic female default). Female-named
+     voices are skipped whenever any male English voice exists. */
+  var MALE_VOICE_NAMES = ['google uk english male', 'microsoft guy', 'microsoft andrew', 'microsoft brian',
+    'microsoft david', 'microsoft mark', 'microsoft ryan', 'microsoft guy online', 'daniel', 'alex', 'aaron',
+    'arthur', 'oliver', 'george', 'fred', 'tom', 'guy', 'andrew', 'brian', 'david', 'christopher', 'eric',
+    'roger', 'steffan', 'ryan', 'james', 'rishi', 'gordon', 'lee', 'nathan'];
+  var FEMALE_VOICE_NAMES = ['female', 'samantha', 'karen', 'moira', 'aria', 'jenny', 'fiona', 'tessa', 'serena',
+    'kate', 'zira', 'susan', 'victoria', 'samantha', 'karen', 'catherine', 'hazel', 'linda', 'heera', 'amelie',
+    'anna', 'ellen', 'allison', 'ava', 'nicky', 'kathy', 'vicki', 'princess', 'shelley', 'sonia', 'libby',
+    'maisie', 'natasha', 'clara', 'emma', 'michelle', 'ana', 'jane', 'joanna', 'salli', 'kimberly', 'ivy', 'nicole'];
+  function isFemaleVoice(v) {
+    var n = String((v && v.name) || '').toLowerCase();
+    if (/\bmale\b/.test(n) && !/female/.test(n)) return false;
+    for (var i = 0; i < FEMALE_VOICE_NAMES.length; i++) if (n.indexOf(FEMALE_VOICE_NAMES[i]) !== -1) return true;
+    return false;
+  }
+  function isMaleVoice(v) {
+    var n = String((v && v.name) || '').toLowerCase();
+    if (isFemaleVoice(v)) return false;
+    if (/\bmale\b/.test(n)) return true;
+    for (var i = 0; i < MALE_VOICE_NAMES.length; i++) {
+      var m = MALE_VOICE_NAMES[i];
+      if (n === m || new RegExp('(^|\\s|\\(|-)' + m + '(\\s|$|\\)|-)').test(n)) return true;
+    }
+    return false;
+  }
+  function pickMaleEnglishVoice(voices, lang) {
+    var best = null, bestScore = -1;
+    for (var j = 0; j < voices.length; j++) {
+      var v = voices[j];
+      var vl = String(v.lang || '').toLowerCase().replace('_', '-');
+      if (vl.indexOf('en') !== 0 || !isMaleVoice(v)) continue;
+      var n = String(v.name || '').toLowerCase();
+      var score = 10;
+      for (var i = 0; i < MALE_VOICE_NAMES.length; i++) if (n.indexOf(MALE_VOICE_NAMES[i]) !== -1) { score += (MALE_VOICE_NAMES.length - i); break; }
+      if (/natural|neural|online/.test(n)) score += 40;
+      if (/enhanced|premium/.test(n)) score += 20;
+      if (lang && vl.indexOf(lang) === 0) score += 3;
+      if (score > bestScore) { bestScore = score; best = v; }
+    }
+    return best;
+  }
   function pickVoice(presetKey) {
     var preset = VOICE_PRESETS[presetKey] || VOICE_PRESETS.british_concierge;
     if (presetKey === 'text_only') return null;
     var voices = listVoices();
     if (!voices.length) return null;
     var i, j, name;
+    var lang = String(preset.lang || 'en').toLowerCase();
+    var male = pickMaleEnglishVoice(voices, presetKey === 'warm_guide' ? '' : lang);
+    // A preset's own named voice wins only when it is male (or nothing male exists).
     for (i = 0; i < preset.names.length; i++) {
       var want = preset.names[i].toLowerCase();
       for (j = 0; j < voices.length; j++) {
         name = String(voices[j].name || '').toLowerCase();
-        if (name === want || name.indexOf(want) !== -1) return voices[j];
+        if (name === want || name.indexOf(want) !== -1) {
+          if (!isFemaleVoice(voices[j]) || !male) return voices[j];
+          return male;
+        }
       }
     }
-    var lang = String(preset.lang || 'en').toLowerCase();
+    if (male) return male;
     for (j = 0; j < voices.length; j++) {
       if (String(voices[j].lang || '').toLowerCase().replace('_', '-').indexOf(lang) === 0) return voices[j];
     }
@@ -848,7 +897,8 @@
     var s = readSettings();
     var finished = false;
     function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
-    if (!s.voiceAutoSpeak || !text || s.voicePreset === 'text_only') { setState('idle'); done(); return; }
+    if (!s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
+    stopClip();
     try {
       if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') { setState('idle'); done(); return; }
       root.speechSynthesis.cancel();
@@ -963,6 +1013,10 @@
   function sendText(text) {
     text = String(text || '').trim();
     if (!text) return;
+    if (isFourTabsRequest(text) && welcomeOpen() && startTour()) {
+      if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
+      return;
+    }
     appendMessage('user', text);
     if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
     lastInputWasVoice = false;
@@ -1081,6 +1135,10 @@
   }
 
   function toggleMic() {
+    if (micMuted()) {
+      appendMessage('system', 'Compass mic is muted — tap the mic button by the corner Compass to unmute, or type right here.');
+      return;
+    }
     unlockSpeech();
     if (voiceLoop) { stopVoiceLoop(); return; }
     if (recorder && recorder.state === 'recording') { stopMic(false); return; }
@@ -2409,7 +2467,8 @@
         var m = cue.getAttribute('data-cue');
         if (m === 'mute') { muteHeroVoice(true); return; }
         unlockAudioSync();
-        speakHeroIntro(true);
+        if (m === 'hear') playHeroClip(true);
+        else speakHeroIntro(true);
       });
       doc.body.appendChild(cue);
     }
@@ -2420,6 +2479,9 @@
     if (mode === 'mute') {
       cue.setAttribute('aria-label', 'Tap to mute Compass');
       cue.innerHTML = '<span aria-hidden="true">&#128263;</span> Tap to mute';
+    } else if (mode === 'hear') {
+      cue.setAttribute('aria-label', 'Tap to hear Compass');
+      cue.innerHTML = '<span aria-hidden="true">&#128266;</span> Tap to hear Compass';
     } else {
       cue.setAttribute('aria-label', 'Tap to turn on Compass voice');
       cue.innerHTML = '<span aria-hidden="true">&#128266;</span> Tap to turn on voice';
@@ -2516,6 +2578,8 @@
 
   function muteHeroVoice(remember) {
     heroSpeechState = 'muted';
+    stopClip();
+    karaokeHide();
     if (heroWatchdog) { clearTimeout(heroWatchdog); heroWatchdog = null; }
     try { if (root.speechSynthesis && root.speechSynthesis.cancel) root.speechSynthesis.cancel(); } catch (e) {}
     if (remember) setVoiceMuted(true);
@@ -2541,7 +2605,7 @@
       '<p class="pdx-co-hero-sub">I&rsquo;m here to help &mdash; and I can even click buttons and move around the pages for you if you tell me where you want to go.</p>';
     el.addEventListener('click', function (ev) {
       // Tapping the big Compass while it waits for a tap starts the voice.
-      if (heroSpeechState === 'waiting') { unlockAudioSync(); speakHeroIntro(true); }
+      if (heroSpeechState === 'waiting') { unlockAudioSync(); playHeroClip(true); }
       ev.stopPropagation();
     });
     doc.body.appendChild(el);
@@ -2635,14 +2699,14 @@
       if (!b) return;
       var kind = b.getAttribute('data-followup');
       unlockAudioSync();
-      hideFollowup();
-      showChat({ focus: kind !== 'tour' });
       if (kind === 'tour') {
-        try {
-          ui.input.value = 'Walk me through the four tabs';
-          sendText(ui.input.value);
-        } catch (e) {}
+        // Client-side only: never open the chat drawer or send this to the AI.
+        if (startTour()) return;
+        hideFollowup();
+        return;
       }
+      hideFollowup();
+      showChat({ focus: true });
     });
     ui.root.insertBefore(el, ui.orbWrap);
     followupEl = el;
@@ -2695,8 +2759,10 @@
     ui.root.setAttribute('data-mode', ui.root.getAttribute('data-mode') === 'chat' ? 'chat' : 'idle');
     buildHero();
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (heroEl) heroEl.classList.add('is-in'); }); });
-    // Audio-first: try to talk right away (desktop / autoplay-allowed browsers).
-    speakHeroIntro(false);
+    // Audio-first: try the male neural intro clip right away (desktop / autoplay-allowed browsers).
+    // If the browser blocks autoplay, playHeroClip shows "Tap to hear Compass" and the first tap plays it.
+    playHeroClip(false);
+    ensureDockControls();
     heroLater(function () {
       runHeroTour(function () {
         // Let the spoken hello finish before docking (bounded), so the mute pill stays meaningful.
@@ -3009,6 +3075,744 @@
     mountOverlay();
   }
 
+
+  /* ══ Compass male neural voice clips + live interactive 4-tab tour ═══════════
+     Scripted lines (intro + four-tab tour) play pre-rendered MP3 clips in a
+     warm male neural voice (assets/compass-audio/*.mp3) — instant on mobile,
+     no per-visit API cost. Dynamic chat replies keep speechSynthesis, now with
+     a male-voice preference. "Show me the four tabs" is handled client-side:
+     the Welcome modal stays open and the Compass emblem glides to each of the
+     four Welcome tiles in turn, narrating with the matching clip and a
+     karaoke-style caption bubble. */
+  var CLIP_BASE = '/assets/compass-audio/';
+  var CLIP_TEXT = {
+    'intro': "Hey, I'm Compass — welcome to PolitiDex. Tap 'Show me the four tabs' and I'll walk you through the four places to start, or ask me anything.",
+    'tour-record': "First up, Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
+    'tour-ballot': "Next is Ballot and Location. Want to know who represents you? Click here to pull up your exact ballot and compare your reps side by side.",
+    'tour-people': "Over here is Join the People. Set your own stances on the issues that matter — the more stances you add, the clearer it becomes which reps actually align with your views and have your best interest.",
+    'tour-district': "And finally, District Voice — where verified constituents speak up, organize locally, and reach their representatives directly.",
+    'tour-outro': "That's the tour. Pick any of the four to get started, or ask me anything."
+  };
+  var CLIP_SECONDS = { 'intro': 8.6, 'tour-record': 9.1, 'tour-ballot': 7.7, 'tour-people': 10.2, 'tour-district': 7.8, 'tour-outro': 4.1 };
+  var MIC_MUTED_KEY = 'pdx_compass_mic_muted_v1';
+  var clipEl = null;
+  var clipSeq = 0;
+  var clipActive = null; // { key, onEnd, onBlocked, started }
+  var clipUnlocked = false;
+  var preloadedClips = false;
+
+  function micMuted() { try { return !!(ls() && ls().getItem(MIC_MUTED_KEY) === '1'); } catch (e) { return false; } }
+  function setMicMuted(v) { try { var s = ls(); if (!s) return; if (v) s.setItem(MIC_MUTED_KEY, '1'); else s.removeItem(MIC_MUTED_KEY); } catch (e) {} }
+
+  function ensureClipEl() {
+    if (clipEl || typeof root.Audio !== 'function') return clipEl;
+    try {
+      clipEl = new root.Audio();
+      clipEl.preload = 'auto';
+      clipEl.setAttribute('playsinline', '');
+    } catch (e) { clipEl = null; }
+    return clipEl;
+  }
+  function preloadClips() {
+    if (preloadedClips) return;
+    preloadedClips = true;
+    try {
+      Object.keys(CLIP_TEXT).forEach(function (k) {
+        var a = new root.Audio();
+        a.preload = 'auto';
+        a.src = CLIP_BASE + k + '.mp3';
+        try { a.load(); } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
+  /* Stop any playing clip. Does not fire its onEnd. */
+  function stopClip() {
+    clipSeq++;
+    clipActive = null;
+    if (clipEl) { try { clipEl.pause(); } catch (e) {} }
+  }
+  function clipIsPlaying() { return !!(clipActive && clipActive.started && clipEl && !clipEl.paused); }
+
+  /* Play a scripted clip. cb: { onStart, onEnd(reason), onBlocked, onProgress(frac) } */
+  function playClip(key, cb) {
+    cb = cb || {};
+    stopClip();
+    var seq = clipSeq;
+    var a = ensureClipEl();
+    if (!a) { if (cb.onBlocked) cb.onBlocked('no-audio'); return; }
+    var entry = { key: key, cb: cb, started: false, seq: seq };
+    clipActive = entry;
+    try {
+      a.src = CLIP_BASE + key + '.mp3';
+      a.muted = false;
+      a.volume = 1;
+      try { a.currentTime = 0; } catch (e) {}
+    } catch (e) {}
+    a.onplaying = function () {
+      if (seq !== clipSeq || entry.started) return;
+      entry.started = true;
+      clipUnlocked = true;
+      if (cb.onStart) cb.onStart();
+      karaokeTick(entry);
+    };
+    a.ontimeupdate = function () { if (seq === clipSeq) karaokeFromAudio(entry); };
+    a.onended = function () {
+      if (seq !== clipSeq) return;
+      clipActive = null;
+      if (cb.onEnd) cb.onEnd('ended');
+    };
+    a.onerror = function () {
+      if (seq !== clipSeq || entry.started) return;
+      clipActive = null;
+      if (cb.onBlocked) cb.onBlocked('error');
+    };
+    var p;
+    try { p = a.play(); } catch (e) { p = null; if (cb.onBlocked) { clipActive = null; cb.onBlocked('throw'); } return; }
+    if (p && p.then) {
+      p.then(function () {
+        if (seq !== clipSeq || entry.started) return;
+        // Some browsers resolve play() without firing onplaying immediately.
+        entry.started = true;
+        clipUnlocked = true;
+        if (cb.onStart) cb.onStart();
+        karaokeTick(entry);
+      }, function (err) {
+        if (seq !== clipSeq) return;
+        clipActive = null;
+        if (cb.onBlocked) cb.onBlocked((err && err.name) || 'rejected');
+      });
+    }
+  }
+
+  /* ── Karaoke caption bubble ─────────────────────────────────────────── */
+  var karaokeEl = null;
+  var karaokeWords = [];
+  var karaokeRaf = 0;
+  function ensureKaraoke() {
+    if (karaokeEl && karaokeEl.parentNode) return karaokeEl;
+    var el = doc.createElement('div');
+    el.className = 'pdx-co-karaoke';
+    el.id = 'pdx-compass-karaoke';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.hidden = true;
+    doc.body.appendChild(el);
+    karaokeEl = el;
+    return el;
+  }
+  function karaokeShow(key, stepLabel) {
+    var el = ensureKaraoke();
+    var text = CLIP_TEXT[key] || '';
+    karaokeWords = text.split(/\s+/).filter(Boolean);
+    el.innerHTML = (stepLabel ? '<span class="pdx-co-karaoke-step">' + stepLabel + '</span>' : '') +
+      '<span class="pdx-co-karaoke-words">' + karaokeWords.map(function (w, i) {
+        return '<span class="pdx-co-kw" data-w="' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+      }).join(' ') + '</span>';
+    el.hidden = false;
+    el.setAttribute('data-clip', key);
+    karaokePaint(-1);
+    placeKaraoke();
+  }
+  function karaokePaint(idx) {
+    if (!karaokeEl) return;
+    var spans = karaokeEl.querySelectorAll('.pdx-co-kw');
+    for (var i = 0; i < spans.length; i++) {
+      spans[i].classList.toggle('is-said', i < idx);
+      spans[i].classList.toggle('is-now', i === idx);
+    }
+  }
+  function karaokeProgress(frac) {
+    if (!karaokeWords.length) return;
+    frac = Math.max(0, Math.min(1, frac));
+    // Weight by word length so long words hold the highlight a little longer.
+    var total = 0, i;
+    for (i = 0; i < karaokeWords.length; i++) total += karaokeWords[i].length + 1;
+    var target = frac * total, acc = 0, idx = karaokeWords.length - 1;
+    for (i = 0; i < karaokeWords.length; i++) {
+      acc += karaokeWords[i].length + 1;
+      if (target <= acc) { idx = i; break; }
+    }
+    karaokePaint(frac >= 1 ? karaokeWords.length : idx);
+  }
+  function karaokeFromAudio(entry) {
+    if (!clipEl || !entry || clipActive !== entry) return;
+    var d = clipEl.duration;
+    if (!d || !isFinite(d)) d = CLIP_SECONDS[entry.key] || 8;
+    karaokeProgress(clipEl.currentTime / d);
+  }
+  function karaokeTick(entry) {
+    if (karaokeRaf) { try { cancelAnimationFrame(karaokeRaf); } catch (e) {} }
+    var step = function () {
+      if (!entry || clipActive !== entry) return;
+      karaokeFromAudio(entry);
+      placeKaraoke();
+      karaokeRaf = requestAnimationFrame(step);
+    };
+    karaokeRaf = requestAnimationFrame(step);
+  }
+  /* Muted / no-audio: advance the highlight on a timer matching the clip length. */
+  var karaokeTimer = null;
+  function karaokeTimed(key, onDone) {
+    if (karaokeTimer) clearInterval(karaokeTimer);
+    var dur = (CLIP_SECONDS[key] || 8) * 1000;
+    var t0 = Date.now();
+    karaokeTimer = setInterval(function () {
+      var f = (Date.now() - t0) / dur;
+      karaokeProgress(f);
+      placeKaraoke();
+      if (f >= 1) { clearInterval(karaokeTimer); karaokeTimer = null; if (onDone) onDone(); }
+    }, 80);
+  }
+  function karaokeStopTimers() {
+    if (karaokeTimer) { clearInterval(karaokeTimer); karaokeTimer = null; }
+    if (karaokeRaf) { try { cancelAnimationFrame(karaokeRaf); } catch (e) {} karaokeRaf = 0; }
+  }
+  function karaokeHide() {
+    karaokeStopTimers();
+    if (karaokeEl) karaokeEl.hidden = true;
+  }
+
+  /* Position the bubble next to the Compass emblem, never over the card being
+     pointed at. Prefer above the emblem, else below, else beside. */
+  function placeKaraoke() {
+    if (!karaokeEl || karaokeEl.hidden || !ui) return;
+    var vw = root.innerWidth || 400, vh = root.innerHeight || 800;
+    var anchor = null;
+    try {
+      if (heroEl && heroActive) anchor = (heroEl.querySelector('.pdx-co-hero-emblem') || heroEl).getBoundingClientRect();
+      else anchor = ui.orb.getBoundingClientRect();
+    } catch (e) { return; }
+    var avoid = tourCurrentRect();
+    var bw = karaokeEl.offsetWidth || 240, bh = karaokeEl.offsetHeight || 60;
+    var cx = anchor.left + anchor.width / 2;
+    var cands = [
+      { left: cx - bw / 2, top: anchor.top - bh - 10 },
+      { left: cx - bw / 2, top: anchor.bottom + 10 },
+      { left: anchor.left - bw - 10, top: anchor.top + anchor.height / 2 - bh / 2 },
+      { left: anchor.right + 10, top: anchor.top + anchor.height / 2 - bh / 2 }
+    ];
+    var best = null;
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      c.left = Math.max(8, Math.min(vw - bw - 8, c.left));
+      c.top = Math.max(8, Math.min(vh - bh - 8, c.top));
+      var overlapsTarget = avoid && rectsOverlap(c, bw, bh, avoid, 6);
+      var overlapsOrb = rectsOverlap(c, bw, bh, anchor, 2);
+      var bar = tourBarRect();
+      var overlapsBar = bar && rectsOverlap(c, bw, bh, bar, 4);
+      if (!overlapsTarget && !overlapsOrb && !overlapsBar) { best = c; break; }
+      if (!best && !overlapsTarget) best = c;
+    }
+    if (!best) best = cands[0];
+    karaokeEl.style.left = Math.round(best.left) + 'px';
+    karaokeEl.style.top = Math.round(best.top) + 'px';
+  }
+  function rectsOverlap(c, w, h, r, pad) {
+    pad = pad || 0;
+    return !(c.left + w < r.left - pad || c.left > r.right + pad || c.top + h < r.top - pad || c.top > r.bottom + pad);
+  }
+
+  /* ── Corner dock controls: mic mute + stop/mute Compass voice ─────────── */
+  var dockCtlEl = null;
+  var dockGhostEl = null;
+  function ensureDockControls() {
+    if (dockCtlEl && dockCtlEl.parentNode) return dockCtlEl;
+    var el = doc.createElement('div');
+    el.className = 'pdx-co-dockctl';
+    el.id = 'pdx-compass-dockctl';
+    el.setAttribute('role', 'group');
+    el.setAttribute('aria-label', 'Compass mic and voice controls');
+    el.innerHTML =
+      '<button type="button" class="pdx-co-dockbtn" data-dock="mic" aria-pressed="false"></button>' +
+      '<button type="button" class="pdx-co-dockbtn" data-dock="voice" aria-pressed="false"></button>';
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-dock]');
+      if (!b) return;
+      ev.stopPropagation();
+      ev.preventDefault();
+      if (b.getAttribute('data-dock') === 'mic') toggleMicMuted();
+      else toggleVoiceMuted();
+    });
+    doc.body.appendChild(el);
+    dockCtlEl = el;
+    var g = doc.createElement('div');
+    g.className = 'pdx-co-dock-ghost';
+    g.setAttribute('aria-hidden', 'true');
+    g.hidden = true;
+    doc.body.appendChild(g);
+    dockGhostEl = g;
+    syncDockControls();
+    return el;
+  }
+  var ICON_MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var ICON_MIC_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" fill="currentColor" opacity=".55"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var ICON_SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var ICON_SPK_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" opacity=".55"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  function syncDockControls() {
+    if (!dockCtlEl) return;
+    var m = dockCtlEl.querySelector('[data-dock="mic"]');
+    var v = dockCtlEl.querySelector('[data-dock="voice"]');
+    var mm = micMuted(), vm = voiceMuted();
+    m.innerHTML = mm ? ICON_MIC_OFF : ICON_MIC;
+    m.setAttribute('aria-pressed', mm ? 'true' : 'false');
+    m.setAttribute('aria-label', mm ? 'Compass mic is muted — tap to unmute the mic' : 'Mute Compass mic');
+    m.title = mm ? 'Mic muted' : 'Mute mic';
+    m.classList.toggle('is-off', mm);
+    v.innerHTML = vm ? ICON_SPK_OFF : ICON_SPK;
+    v.setAttribute('aria-pressed', vm ? 'true' : 'false');
+    v.setAttribute('aria-label', vm ? 'Compass voice is muted — tap to unmute Compass voice' : 'Stop / mute Compass voice');
+    v.title = vm ? 'Voice muted' : 'Mute voice';
+    v.classList.toggle('is-off', vm);
+    var tb = tourBarEl && tourBarEl.querySelector('[data-tour="mute"]');
+    if (tb) { tb.innerHTML = vm ? '&#128263; Unmute' : '&#128266; Mute'; tb.setAttribute('aria-pressed', vm ? 'true' : 'false'); }
+  }
+  function toggleMicMuted() {
+    var v = !micMuted();
+    setMicMuted(v);
+    if (v) {
+      try { stopVoiceLoop(); } catch (e) {}
+      try { if (recorder && recorder.state === 'recording') stopMic(true); } catch (e) {}
+    }
+    syncDockControls();
+  }
+  function toggleVoiceMuted() {
+    var v = !voiceMuted();
+    setVoiceMuted(v);
+    if (v) {
+      stopClip();
+      try { if (root.speechSynthesis && root.speechSynthesis.cancel) root.speechSynthesis.cancel(); } catch (e) {}
+      if (heroSpeechState === 'speaking' || heroSpeechState === 'starting' || heroSpeechState === 'waiting') muteHeroVoice(false);
+      showHearCue(false);
+      if (state === 'speaking') setState('idle');
+      // Keep the tour advancing on a timer while muted.
+      if (tourActive && tourClipKey) karaokeTimed(tourClipKey, tourAfterClip);
+    } else {
+      unlockAudioSync();
+      if (tourActive && tourClipKey && !tourEnding) tourSpeak(tourClipKey, tourSeq);
+      else if (heroSpeechState === 'muted' && heroActive) { heroSpeechState = 'idle'; playHeroClip(true); }
+    }
+    syncDockControls();
+  }
+  var cornerHome = null;
+  function cornerHomeRect() {
+    try {
+      if (!tourActive && ui.root.getAttribute('data-docked') !== 'true' && !heroActive) {
+        var r = ui.orb.getBoundingClientRect();
+        if (r.width) cornerHome = { left: r.left, top: r.top, width: r.width, height: r.height };
+      }
+    } catch (e) {}
+    if (cornerHome) return cornerHome;
+    var vw = root.innerWidth || 400, vh = root.innerHeight || 800;
+    return { left: vw - 80, top: vh - 90, width: 60, height: 60 };
+  }
+  function placeDockControls() {
+    if (!dockCtlEl || !ui) return;
+    var show = readSettings().floating && ui.root && !ui.root.hidden;
+    dockCtlEl.hidden = !show;
+    if (!show) { if (dockGhostEl) dockGhostEl.hidden = true; return; }
+    var away = tourActive || ui.root.getAttribute('data-docked') === 'true' || heroActive;
+    var r;
+    try { r = ui.orb.getBoundingClientRect(); } catch (e) { return; }
+    if (away) {
+      // Orb is busy elsewhere (hero intro, tour, roaming): keep the controls parked by the corner home spot.
+      dockCtlEl.classList.add('is-parked');
+      var home = tourActive ? tourHome : cornerHomeRect();
+      var pw = dockCtlEl.offsetWidth || 64, ph = dockCtlEl.offsetHeight || 32;
+      var pl = home.left - pw - 6;
+      var pt = home.top + home.height / 2 - ph / 2;
+      if (pl < 4) { pl = Math.max(4, home.left + home.width / 2 - pw / 2); pt = home.top - ph - 4; }
+      var tb = tourBarRect();
+      if (tb && rectsOverlap({ left: pl, top: pt }, pw, ph, tb, 4)) pt = tb.top - ph - 6;
+      dockCtlEl.style.left = Math.round(pl) + 'px';
+      dockCtlEl.style.top = Math.round(Math.max(4, pt)) + 'px';
+    } else {
+      dockCtlEl.classList.remove('is-parked');
+      var w = dockCtlEl.offsetWidth || 60, h = dockCtlEl.offsetHeight || 26;
+      var left = r.left - w - 6;
+      var top = r.top + r.height / 2 - h / 2;
+      if (left < 4) { left = Math.max(4, r.left + r.width / 2 - w / 2); top = r.top - h - 4; }
+      if (followupEl) {
+        try {
+          var fr = followupEl.getBoundingClientRect();
+          if (rectsOverlap({ left: left, top: top }, w, h, fr, 2)) top = fr.top - h - 4;
+        } catch (e) {}
+      }
+      dockCtlEl.style.left = Math.round(left) + 'px';
+      dockCtlEl.style.top = Math.round(top) + 'px';
+    }
+    if (dockGhostEl) {
+      dockGhostEl.hidden = !tourActive;
+      if (tourActive) {
+        dockGhostEl.style.left = Math.round(tourHome.left) + 'px';
+        dockGhostEl.style.top = Math.round(tourHome.top) + 'px';
+        dockGhostEl.style.width = Math.round(tourHome.width) + 'px';
+        dockGhostEl.style.height = Math.round(tourHome.height) + 'px';
+      }
+    }
+  }
+
+  /* ── Live interactive 4-tab guided tour ──────────────────────────────── */
+  var TOUR_STEPS = [
+    { tile: 'record', clip: 'tour-record', label: 'Explore the Record', color: '#f5c842' },
+    { tile: 'ballot', clip: 'tour-ballot', label: 'Ballot and Location', color: '#7dd3fc' },
+    { tile: 'join', clip: 'tour-people', label: 'Join the People', color: '#ef4444' },
+    { tile: 'voice', clip: 'tour-district', label: 'District Voice', color: '#c084fc' }
+  ];
+  var tourActive = false;
+  var tourIdx = -1;
+  var tourSeq = 0;
+  var tourClipKey = null;
+  var tourAfterClip = null;
+  var tourEnding = false;
+  var tourBarEl = null;
+  var tourHome = { left: 0, top: 0, width: 64, height: 64 };
+  var tourAdvanceTimer = null;
+  var tourSpots = [];
+
+  function tourTiles() {
+    return TOUR_STEPS.map(function (s) {
+      var el = doc.querySelector('#pdx-first-visit-coach [data-pdxfc-tile="' + s.tile + '"]');
+      return el && isShown(el) ? el : null;
+    });
+  }
+  function isFourTabsRequest(text) {
+    var t = String(text || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!t) return false;
+    return /\b(show|walk|take|guide|tour|explain|tell)\b.*\b(four|4) (tabs|buttons|cards|directions|places|tiles)\b/.test(t) ||
+      /^(the )?(four|4) (tabs|buttons|cards)$/.test(t);
+  }
+  function tourCurrentRect() {
+    if (!tourActive || tourIdx < 0 || tourIdx >= TOUR_STEPS.length) return null;
+    var el = tourTiles()[tourIdx];
+    try { return el ? el.getBoundingClientRect() : null; } catch (e) { return null; }
+  }
+  function tourBarRect() {
+    try { return tourBarEl && !tourBarEl.hidden ? tourBarEl.getBoundingClientRect() : null; } catch (e) { return null; }
+  }
+  function ensureTourBar() {
+    if (tourBarEl && tourBarEl.parentNode) return tourBarEl;
+    var el = doc.createElement('div');
+    el.className = 'pdx-co-tourbar';
+    el.id = 'pdx-compass-tourbar';
+    el.setAttribute('role', 'toolbar');
+    el.setAttribute('aria-label', 'Compass four-tab tour controls');
+    el.innerHTML =
+      '<span class="pdx-co-tourbar-step">Step 1/4</span>' +
+      '<button type="button" class="pdx-co-tourbar-btn pdx-co-tourbar-next" data-tour="next">Next &rsaquo;</button>' +
+      '<button type="button" class="pdx-co-tourbar-btn" data-tour="mute" aria-pressed="false">&#128266; Mute</button>' +
+      '<button type="button" class="pdx-co-tourbar-btn" data-tour="skip">Skip</button>';
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-tour]');
+      if (!b) return;
+      ev.stopPropagation();
+      ev.preventDefault();
+      var k = b.getAttribute('data-tour');
+      if (k === 'next') tourNext(true);
+      else if (k === 'skip') endTour(true);
+      else if (k === 'mute') toggleVoiceMuted();
+    });
+    doc.body.appendChild(el);
+    tourBarEl = el;
+    return el;
+  }
+  function placeTourBar() {
+    if (!tourBarEl || tourBarEl.hidden) return;
+    var tiles = tourTiles().filter(Boolean);
+    if (!tiles.length) return;
+    var top = Infinity, bottom = -Infinity;
+    tiles.forEach(function (t) { var r = t.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+    var vh = root.innerHeight || 800;
+    var bh = tourBarEl.offsetHeight || 40;
+    // Pin the control bar to the bottom edge (or the top edge if the tiles reach
+    // down there) so the emblem + karaoke bubble own the space around the tiles.
+    var y = vh - bh - 10;
+    var where = 'bottom';
+    if (bottom + 8 > y) { y = 8; where = 'top'; }
+    if (where === 'top' && top < bh + 16) { y = vh - bh - 10; where = 'bottom'; }
+    tourBarEl.style.top = Math.round(y) + 'px';
+    tourBarEl.setAttribute('data-edge', where);
+  }
+
+  function clearTourAdvance() { if (tourAdvanceTimer) { clearTimeout(tourAdvanceTimer); tourAdvanceTimer = null; } }
+  function tourClearSpots() {
+    for (var i = 0; i < tourSpots.length; i++) {
+      try { tourSpots[i].classList.remove('pdx-co-tour-spot'); tourSpots[i].style.removeProperty('--pdx-co-tour-c'); } catch (e) {}
+    }
+    tourSpots = [];
+  }
+
+  function moveEmblemNear(target) {
+    if (!ui || !ui.orbWrap) return;
+    var wrap = ui.orbWrap;
+    var size = ui.orb.getBoundingClientRect().width || 64;
+    if (ui.root.getAttribute('data-docked') !== 'true') {
+      var home = ui.orb.getBoundingClientRect();
+      wrap.style.transition = 'none';
+      wrap.style.left = home.left + 'px';
+      wrap.style.top = home.top + 'px';
+      ui.root.setAttribute('data-docked', 'true');
+      try { void wrap.offsetWidth; } catch (e) {}
+      wrap.style.transition = '';
+    }
+    if (!target) return;
+    var r = target.getBoundingClientRect();
+    var vw = root.innerWidth || 400, vh = root.innerHeight || 800;
+    var left = r.left + r.width / 2 - size / 2;
+    var top;
+    var gridTop = Infinity, gridBottom = -Infinity;
+    tourTiles().forEach(function (t) {
+      if (!t) return;
+      var tr = t.getBoundingClientRect();
+      gridTop = Math.min(gridTop, tr.top);
+      gridBottom = Math.max(gridBottom, tr.bottom);
+    });
+    if (!isFinite(gridTop)) { gridTop = r.top; gridBottom = r.bottom; }
+    var bar = tourBarRect();
+    var barBottom = bar && tourBarEl.getAttribute('data-edge') === 'bottom';
+    var barTop = bar && tourBarEl.getAttribute('data-edge') === 'top';
+    var belowTop = gridBottom + 10;
+    var aboveTop = gridTop - size - 10;
+    var belowFits = belowTop + size <= vh - 8 && !(barBottom && belowTop + size > bar.top - 6);
+    var aboveFits = aboveTop >= 8 && !(barTop && aboveTop < bar.bottom + 6);
+    var topRow = r.top < gridBottom - r.height - 2; // another row of tiles sits below this one
+    if (topRow && aboveFits) top = aboveTop;
+    else if (belowFits) top = belowTop;
+    else if (aboveFits) top = aboveTop;
+    else top = belowTop;
+    left = Math.max(6, Math.min(vw - size - 6, left));
+    top = Math.max(6, Math.min(vh - size - 6, top));
+    wrap.style.left = Math.round(left) + 'px';
+    wrap.style.top = Math.round(top) + 'px';
+    setTimeout(function () { if (tourActive && target) aimNeedleAt(target); placeKaraoke(); placeDockControls(); }, 80);
+    setTimeout(function () { if (tourActive && target) aimNeedleAt(target); placeKaraoke(); placeDockControls(); }, 760);
+  }
+
+  function startTour() {
+    if (!ui) return false;
+    var tiles = tourTiles();
+    if (!tiles.some(Boolean)) return false;
+    hideFollowup();
+    if (heroActive) dockHero(true);
+    if (ui.root.getAttribute('data-mode') === 'chat') sitBack();
+    stopClip();
+    try { if (root.speechSynthesis && root.speechSynthesis.cancel) root.speechSynthesis.cancel(); } catch (e) {}
+    showHearCue(false);
+    if (!tourActive) {
+      try { var h = ui.orb.getBoundingClientRect(); tourHome = { left: h.left, top: h.top, width: h.width, height: h.height }; } catch (e) {}
+    }
+    tourActive = true;
+    tourEnding = false;
+    ui.root.setAttribute('data-compass-tour', 'active');
+    doc.documentElement.setAttribute('data-pdx-compass-tour', 'active');
+    ensureDockControls();
+    var bar = ensureTourBar();
+    bar.hidden = false;
+    preloadClips();
+    tourGo(0);
+    return true;
+  }
+
+  function tourGo(i) {
+    if (!tourActive) return;
+    clearTourAdvance();
+    tourSeq++;
+    var seq = tourSeq;
+    if (i >= TOUR_STEPS.length) { tourOutro(); return; }
+    if (i < 0) i = 0;
+    tourIdx = i;
+    var step = TOUR_STEPS[i];
+    var el = tourTiles()[i];
+    tourClearSpots();
+    if (el) {
+      try {
+        var rr = el.getBoundingClientRect();
+        if (rr.top < 8 || rr.bottom > (root.innerHeight || 800) - 8) el.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      } catch (e) {}
+      el.classList.add('pdx-co-tour-spot');
+      el.style.setProperty('--pdx-co-tour-c', step.color);
+      tourSpots.push(el);
+      moveEmblemNear(el);
+    }
+    if (tourBarEl) {
+      tourBarEl.querySelector('.pdx-co-tourbar-step').textContent = 'Step ' + (i + 1) + '/4 · ' + step.label;
+      tourBarEl.querySelector('[data-tour="next"]').innerHTML = i === TOUR_STEPS.length - 1 ? 'Finish &rsaquo;' : 'Next &rsaquo;';
+    }
+    placeTourBar();
+    tourSpeak(step.clip, seq, 'Step ' + (i + 1) + '/4');
+  }
+
+  function tourSpeak(key, seq, stepLabel) {
+    tourClipKey = key;
+    karaokeShow(key, stepLabel || (tourEnding ? 'Tour' : ''));
+    var after = tourAfterClip = function () {
+      if (!tourActive || seq !== tourSeq) return;
+      karaokeProgress(1);
+      clearTourAdvance();
+      tourAdvanceTimer = setTimeout(function () {
+        tourAdvanceTimer = null;
+        if (!tourActive || seq !== tourSeq) return;
+        if (tourEnding) { finishTourReturn(); return; }
+        tourGo(tourIdx + 1);
+      }, 600);
+    };
+    if (voiceMuted() || !voiceAllowed()) { karaokeTimed(key, after); return; }
+    playClip(key, {
+      onStart: function () { setState('speaking'); },
+      onEnd: function () { if (state === 'speaking') setState('idle'); after(); },
+      onBlocked: function () {
+        // Could not play (autoplay policy or load error): keep the visual tour going on a timer.
+        karaokeTimed(key, after);
+      }
+    });
+  }
+
+  function tourNext() {
+    if (!tourActive) return;
+    if (tourEnding) { finishTourReturn(); return; }
+    stopClip();
+    karaokeStopTimers();
+    tourGo(tourIdx + 1);
+  }
+
+  function tourOutro() {
+    tourSeq++;
+    var seq = tourSeq;
+    tourEnding = true;
+    tourIdx = -1;
+    tourClearSpots();
+    if (tourBarEl) {
+      tourBarEl.querySelector('.pdx-co-tourbar-step').textContent = 'Tour complete';
+      tourBarEl.querySelector('[data-tour="next"]').textContent = 'Done';
+    }
+    returnEmblemHome();
+    tourSpeak('tour-outro', seq, '');
+  }
+
+  function returnEmblemHome() {
+    if (!ui) return;
+    setNeedle(0);
+    if (ui.root.getAttribute('data-docked') === 'true') {
+      ui.root.removeAttribute('data-docked');
+      ui.orbWrap.style.left = '';
+      ui.orbWrap.style.top = '';
+    }
+    setTimeout(function () { placeKaraoke(); placeDockControls(); }, 120);
+    setTimeout(function () { placeKaraoke(); placeDockControls(); }, 760);
+  }
+
+  function finishTourReturn() {
+    if (!tourActive) return;
+    tourActive = false;
+    tourEnding = false;
+    tourClipKey = null;
+    tourSeq++;
+    clearTourAdvance();
+    stopClip();
+    tourClearSpots();
+    karaokeHide();
+    if (tourBarEl) tourBarEl.hidden = true;
+    ui.root.removeAttribute('data-compass-tour');
+    doc.documentElement.removeAttribute('data-pdx-compass-tour');
+    returnEmblemHome();
+    if (dockGhostEl) dockGhostEl.hidden = true;
+    setTimeout(placeDockControls, 800);
+  }
+  function endTour(skip) {
+    if (!tourActive) return;
+    if (skip) { finishTourReturn(); return; }
+    tourOutro();
+  }
+
+  // Tap any of the four Welcome tiles during the tour → jump straight to that stop.
+  doc.addEventListener('click', function (ev) {
+    if (!tourActive) return;
+    var t = ev.target && ev.target.closest && ev.target.closest('#pdx-first-visit-coach [data-pdxfc-tile]');
+    if (!t) return;
+    var k = t.getAttribute('data-pdxfc-tile');
+    for (var i = 0; i < TOUR_STEPS.length; i++) {
+      if (TOUR_STEPS[i].tile === k) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        stopClip();
+        karaokeStopTimers();
+        tourEnding = false;
+        tourGo(i);
+        return;
+      }
+    }
+  }, true);
+  // Welcome closed mid-tour → end the tour cleanly.
+  if (typeof setInterval === 'function') setInterval(function () {
+    if (tourActive && !welcomeOpen()) finishTourReturn();
+    if (ui) { placeDockControls(); if (karaokeEl && !karaokeEl.hidden) placeKaraoke(); }
+  }, 250);
+  root.addEventListener('resize', function () { placeTourBar(); placeKaraoke(); placeDockControls(); });
+
+  /* ── Intro clip (male neural voice) ─────────────────────────────────── */
+  var introTapArmed = false;
+  function armIntroTap() {
+    if (introTapArmed) return;
+    introTapArmed = true;
+    var handler = function (ev) {
+      if (heroSpeechState !== 'waiting') { cleanup(); return; }
+      if (ev && ev.type === 'keydown' && (ev.key === 'Shift' || ev.key === 'Control' || ev.key === 'Alt' || ev.key === 'Meta')) return;
+      var onCue = ev && ev.target && ev.target.closest && ev.target.closest('.pdx-co-hear');
+      cleanup();
+      if (onCue) return; // cue click handler plays it
+      unlockAudioSync();
+      playHeroClip(true);
+    };
+    function cleanup() {
+      introTapArmed = false;
+      doc.removeEventListener('click', handler, true);
+      doc.removeEventListener('touchend', handler, true);
+      doc.removeEventListener('keydown', handler, true);
+      doc.removeEventListener('pointerdown', handler, true);
+    }
+    doc.addEventListener('click', handler, true);
+    doc.addEventListener('touchend', handler, true);
+    doc.addEventListener('keydown', handler, true);
+  }
+
+  function playHeroClip(fromGesture) {
+    if (heroSpeechState === 'speaking' || heroSpeechState === 'starting' || heroSpeechState === 'done') return;
+    if (heroSpeechState === 'muted') return;
+    if (!heroVoiceAllowed()) { heroSpeechState = 'muted'; showHearCue(false); return; }
+    heroSpeechState = 'starting';
+    preloadClips();
+    playClip('intro', {
+      onStart: function () {
+        if (heroSpeechState === 'muted') { stopClip(); return; }
+        heroSpeechState = 'speaking';
+        showHearCue('mute');
+        setHeroCaptionSpeaking(true);
+        setState('speaking');
+        karaokeShow('intro', '');
+      },
+      onEnd: function () {
+        if (heroSpeechState === 'muted') return;
+        heroSpeechState = 'done';
+        showHearCue(false);
+        setHeroCaptionSpeaking(false);
+        karaokeHide();
+        if (state === 'speaking') setState('idle');
+      },
+      onBlocked: function (why) {
+        if (heroSpeechState === 'muted' || heroSpeechState === 'done') return;
+        if (why === 'error' || why === 'no-audio') {
+          // Clip failed to load: fall back to the built-in voice.
+          heroSpeechState = 'idle';
+          speakHeroIntro(fromGesture);
+          return;
+        }
+        heroSpeechState = 'waiting';
+        showHearCue('hear');
+        armIntroTap();
+      }
+    });
+  }
+
   root.PDXCompassOverlay = {
     SETTINGS_KEY: SETTINGS_KEY,
     WELCOMED_KEY: WELCOMED_KEY,
@@ -3026,6 +3830,12 @@
     VOICE_PRESETS: VOICE_PRESETS,
     SPEED_RATES: SPEED_RATES,
     pickVoice: pickVoice,
+    isMaleVoice: isMaleVoice,
+    isFemaleVoice: isFemaleVoice,
+    startTour: startTour,
+    isFourTabsRequest: isFourTabsRequest,
+    TOUR_STEPS: TOUR_STEPS,
+    CLIP_TEXT: CLIP_TEXT,
     aimAngle: aimAngle,
     dockPosition: dockPosition,
     undock: undock,

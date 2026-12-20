@@ -53,7 +53,7 @@ check("tour points at the four Welcome directions with the Spatial Agency pointe
   js.includes("data-pdxfc-tile=\"join\"") && js.includes("data-pdxfc-tile=\"voice\"") && js.includes("ensurePointerEl()") && js.includes("pdx-co-spotlight"));
 check("corner open-ended question invites issues they care about and first stances, plus the four tabs",
   js.includes("broken in government") && js.includes("first few stances") && js.includes("walk you through these four tabs") && js.includes("pdx-compass-followup"));
-check("'Tap to hear Compass' replaced by 'Tap to mute'", js.includes("Tap to mute") && !js.includes("Tap to hear Compass"));
+check("'Tap to mute' control kept; 'Tap to hear Compass' pill offered when mobile autoplay blocks the intro clip", js.includes("Tap to mute") && js.includes("Tap to hear Compass") && js.includes("showHearCue('hear')"));
 check("mute is remembered in localStorage", js.includes("pdx_compass_voice_muted_v1"));
 check("audio unlock runs synchronously (speechSynthesis.resume + Audio element + AudioContext.resume)",
   js.includes("function unlockAudioSync") && js.includes("speechSynthesis.resume") && js.includes("new root.Audio(") && js.includes("unlockCtx.resume"));
@@ -108,7 +108,23 @@ function speechMock(mode) {
     ss.cancel = function () { L("cancel"); };
     try {
       const play = HTMLMediaElement.prototype.play;
-      HTMLMediaElement.prototype.play = function () { L("audio.play|active=" + navigator.userActivation.isActive); return play.call(this).catch(() => {}); };
+      HTMLMediaElement.prototype.play = function () {
+        const src = String(this.getAttribute("src") || this.src || "");
+        const clip = src.indexOf("/assets/compass-audio/") !== -1;
+        L((clip ? "clip.play|" + src.split("/").pop() : "audio.play") + "|active=" + navigator.userActivation.isActive);
+        if (clip && m !== "ok" && !window.__gest) {
+          // Mobile autoplay policy blocks the clip until a real tap.
+          return Promise.reject(new DOMException("play() failed", "NotAllowedError"));
+        }
+        const self = this;
+        if (clip) {
+          setTimeout(() => { L("clip.start|" + src.split("/").pop()); self.dispatchEvent(new Event("playing")); }, 20);
+          setTimeout(() => { self.dispatchEvent(new Event("ended")); }, 3000);
+          return Promise.resolve();
+        }
+        return play.call(this).catch(() => {});
+      };
+      HTMLMediaElement.prototype.pause = function () { L("clip.pause"); };
     } catch (e) {}
   };
 }
@@ -151,7 +167,7 @@ async function browserChecks() {
       await p.waitForTimeout(900);
       let s = await state(p);
       check("big Compass intro is shown with greeting + navigation line", s.hero && /Hey, I’m Compass\. Welcome to PolitiDex\./.test(s.heroText) && /click buttons and move around the pages/.test(s.heroText), JSON.stringify(s.heroText));
-      check("Compass starts talking by itself when autoplay is allowed", spoke(s.sp, "Hey, I'm Compass") && started(s.sp) >= 1, s.sp.join(" ; "));
+      check("Compass starts talking by itself (male neural intro.mp3 clip) when autoplay is allowed", s.sp.some((l) => l.includes("clip.start|intro.mp3")), s.sp.join(" ; "));
       check("while speaking the corner control reads 'Tap to mute'", /Tap to mute/.test(s.cue), s.cue);
       const seen = new Set();
       for (let i = 0; i < 16; i++) {
@@ -180,7 +196,7 @@ async function browserChecks() {
       await p.tap(".pdx-co-hear");
       await p.waitForTimeout(300);
       const s = await state(p);
-      check("'Tap to mute' stops Compass immediately and remembers the opt-out", s.sp.includes(s.sp.find((l) => / cancel$/.test(l))) && s.cue === "" && s.muted === "1", JSON.stringify({ sp: s.sp, cue: s.cue, muted: s.muted }));
+      check("'Tap to mute' stops Compass immediately and remembers the opt-out", s.sp.some((l) => l.includes("clip.pause")) && s.cue === "" && s.muted === "1", JSON.stringify({ sp: s.sp, cue: s.cue, muted: s.muted }));
       await ctx.close();
     }
     // 2: autoplay blocked (Android/iOS style) — first tap anywhere starts speech synchronously.
@@ -191,15 +207,15 @@ async function browserChecks() {
         await p.waitForSelector("#pdx-compass-hero", { timeout: 15000 });
         await p.waitForFunction(() => { const c = document.querySelector('.pdx-co-hear'); return c && !c.hidden; }, null, { timeout: 6000 }).catch(() => {});
         let s = await state(p);
-        check(mode + ": blocked autoplay leaves intro retryable (no silent give-up)", started(s.sp) === 0 && /Tap to turn on voice/.test(s.cue), JSON.stringify({ sp: s.sp, cue: s.cue }));
+        check(mode + ": blocked autoplay leaves intro retryable (no silent give-up)", !s.sp.some((l) => l.includes("clip.start|intro.mp3")) && /Tap to hear Compass/.test(s.cue), JSON.stringify({ sp: s.sp, cue: s.cue }));
         if (target === "welcome") await p.touchscreen.tap(200, 700);
         else if (target === "orb") await p.touchscreen.tap(324, 783);
         else await p.tap(".pdx-co-hear");
         await p.waitForTimeout(500);
         s = await state(p);
         const idx = s.sp.findIndex((l, i) => i > 0 && l.includes("speak|Hey"));
-        const retry = s.sp.slice(1).find((l) => l.includes("speak|Hey"));
-        check(mode + ": first tap on " + target + " starts Compass talking", started(s.sp) >= 1 && !!retry && /active=true/.test(retry), JSON.stringify(s.sp));
+        const retry = s.sp.find((l) => l.includes("clip.play|intro.mp3") && l.includes("active=true"));
+        check(mode + ": first tap on " + target + " starts Compass talking", s.sp.some((l) => l.includes("clip.start|intro.mp3")) && !!retry, JSON.stringify(s.sp));
         if (target === "orb") check(mode + ": orb tap does not queue a silent utterance over the intro", !s.sp.some((l) => l.includes("vol=0")), s.sp.join(" ; "));
         void idx;
         await ctx.close();
