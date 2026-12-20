@@ -1,0 +1,757 @@
+{
+  "_note": "Hand-reviewed 103rd Michigan Legislature (2025–2026) contested bills mapped to canonical PolitiDex issue keys. NO WEIGHTS: each issue row represents one separate policy idea and counts 1 on its topic. Source: official bill pages on legislature.mi.gov. Selection: enacted Public Acts contested in both chambers, plus contested bills that passed both chambers and were ordered enrolled; lopsided bills are documented in _refused.",
+  "bills": [
+    {
+      "bill": "SB 8",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Labor: hours and wages; minimum hourly wage rate; modify Amends secs. 2, 4, 4d, 9 & 10 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0008",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises Michigan's minimum hourly wage annually, reaching $15 by 2027, and phases the tipped minimum wage up to 50% of the minimum wage by 2031 (PA 1 of 2025)."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases the wage floor for hourly and tipped workers statewide."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4002",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Labor: benefits; requirements for an employer to provide earned sick time, modify. Amends title and secs. 2, 3, 4, 5, 6, 7, 8 & 12 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4002",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets employer requirements to provide paid earned sick time: 1 hour per 30 hours worked, up to 72 hours a year (40 hours for small businesses) (PA 2 of 2025)."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Guarantees paid sick time for personal or family health needs and bars retaliation for using it."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4183",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Transportation: motor fuel tax; motor fuel tax; increase and expand applicability. Amends sec. 8 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4183",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises the motor fuel tax (to a 51-cent base rate in 2026, inflation-adjusted) to fund road and bridge work as part of the comprehensive road funding package (PA 20 of 2025)."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Increases the per-gallon motor fuel tax paid by drivers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4951",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Marihuana: taxation; comprehensive road funding act; create. Creates new act.",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4951",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a 24% wholesale excise tax on marijuana and dedicates the revenue to the comprehensive road funding fund (PA 23 of 2025)."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes a new 24% wholesale excise tax on marijuana sales."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4543",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Individual income tax: home heating credit; adjustments based on Detroit Consumer Price Index; change to United States Consumer Price Index. Amends sec. 527a of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4543",
+      "issues": [
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Keeps the Home Heating Credit inflation-adjusted by switching its eligibility limits from the discontinued Detroit CPI to the U.S. CPI, protecting heating assistance for lower-income households (PA 55 of 2025)."
+        }
+      ]
+    },
+    {
+      "bill": "SB 966",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Housing: housing development authority; housing opportunity tax credit program; establish and administer. Amends sec. 22 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0966",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes MSHDA to run a State Low-income Housing Tax Credit Program to finance qualified affordable housing projects, capped at $100 million a year."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands financing for low-income housing."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5806",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Individual income tax: credit; housing opportunity tax credits; create. Amends",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5806",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the housing opportunity tax credit against the income tax for qualified affordable housing projects, the income-tax piece of the state housing tax credit package (PA 30 of 2026)."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Supports development of low-income and affordable housing."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5807",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Insurance: other; housing opportunity tax credits against the retaliatory tax; provide for. Amends secs. 476a & 476b of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5807",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows housing opportunity tax credits against the insurance retaliatory tax, the insurance-tax piece of the state housing tax credit package (PA 31 of 2026)."
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Supports development of low-income and affordable housing."
+        }
+      ]
+    },
+    {
+      "bill": "SB 721",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Economic development: commercial redevelopment; commercial redevelopment act; modify. Amends secs. 9, 12a, 16 & 18 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0721",
+      "issues": [
+        {
+          "issueKey": "dev_district_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends the Commercial Redevelopment Act sunset for new commercial facilities exemption certificates from 2025 to 2035 and lets applicants correct certificate applications."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Continues local property-tax incentives for commercial redevelopment."
+        }
+      ]
+    },
+    {
+      "bill": "SB 722",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Economic development: commercial redevelopment; commercial rehabilitation act; modify. Amends secs. 2, 6, 7, 14 & 16 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0722",
+      "issues": [
+        {
+          "issueKey": "dev_district_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends the Commercial Rehabilitation Act sunset to 2035 and extends the maximum certificate term from 10 to 12 years."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Continues and lengthens tax incentives for rehabilitating commercial facilities."
+        }
+      ]
+    },
+    {
+      "bill": "SB 723",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Economic development: brownfield redevelopment authority; transformational brownfield plan; modify. Amends secs. 2, 13c, 14a  & 16 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0723",
+      "issues": [
+        {
+          "issueKey": "dev_district_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises transformational brownfield plans (tax-capture redevelopment incentives), repeals the 2027 limit on approvals, and adds fiscal-benefit analysis and database transparency requirements."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Keeps and adjusts a large-scale brownfield redevelopment incentive."
+        }
+      ]
+    },
+    {
+      "bill": "SB 81",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Courts: other; Michigan indigent defense commission act; expand duties to include indigent defense of youth. Amends title & secs. 3, 5, 7, 9, 11, 13, 15, 17, 21 & 23 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0081",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends Michigan Indigent Defense Commission standards and services to indigent youth and limits when youth may waive counsel (PA 70 of 2026)."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4062",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Public employees and officers: ethics; former members of the legislature; prohibit from engaging in certain lobbying activities for a period of time. Amends sec. 6a of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-4062",
+      "issues": [
+        {
+          "issueKey": "lobbying_revolving_door",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars former state legislators from lobbying for two years after leaving office (PA 74 of 2026)."
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ethics restriction on former lawmakers lobbying."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4063",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Public employees and officers: ethics; certain former officers of the executive branch of state government; prohibit from engaging in certain lobbying activities for a period of time. Amends",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-4063",
+      "issues": [
+        {
+          "issueKey": "lobbying_revolving_door",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars former governors, lieutenant governors, and department heads from lobbying for two years after leaving office (PA 75 of 2026)."
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ethics restriction on former executive officials lobbying."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4064",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Public employees and officers: ethics; state senators and representatives; prohibit from engaging in certain lobbying activities. Amends",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-4064",
+      "issues": [
+        {
+          "issueKey": "lobbying_revolving_door",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars sitting state senators and representatives from being paid to lobby officials (PA 76 of 2026)."
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ethics restriction on legislators lobbying."
+        }
+      ]
+    },
+    {
+      "bill": "SB 293",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Animals: care and treatment; forfeiture of seized animals and restitution for the animals' care; amend. Amends sec. 50 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0293",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens animal-cruelty enforcement: bars returning an abused, seized animal to an owner accused under Chapter IX, awards forfeited animals to animal control on conviction, and revises restitution for the animal's care (PA 87 of 2026)."
+        }
+      ]
+    },
+    {
+      "bill": "SB 294",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Crimes: animals; forfeiture of seized animals and restitution for care and treatment of certain forfeited animals; amend. Amends sec. 50b of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0294",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Companion to SB 293 for killing or torturing animals: forfeiture of seized animals and restitution for their care, within penalties up to felony imprisonment (PA 88 of 2026)."
+        }
+      ]
+    },
+    {
+      "bill": "HB 6074",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Property: land sales; purchase of residential property by certain businesses; prohibit. Creates new act.",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-6074",
+      "issues": [
+        {
+          "issueKey": "institutional_homebuyers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits large institutional investors from purchasing single-family homes in Michigan, with exceptions such as build-to-rent, and sets civil fines up to $25,000 per violation (PA 32 of 2026)."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Aims to preserve Michigan's single-family housing stock for families and individual homebuyers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4746",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Human services: food assistance; chip-enabled bridge card; require. Amends",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-4746",
+      "issues": [
+        {
+          "issueKey": "snap_benefits",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires the department to issue chip-enabled Michigan Bridge Cards to food assistance and cash assistance recipients, with future security upgrades, to protect benefits from card skimming (PA 46 of 2026)."
+        }
+      ]
+    },
+    {
+      "bill": "HB 6043",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Children: child care; Tri-Share child care program and fund and CareShare arrangement; establish. Amends",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-6043",
+      "issues": [
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Tri-Share child care program and fund, continuing the pilot in which employers cover at least one-third of an employee's child care costs (PA 33 of 2026)."
+        },
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lowers child care costs for working families by splitting them among employer, employee, and the state."
+        }
+      ]
+    },
+    {
+      "bill": "SB 792",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Economic development: obsolete property and rehabilitation; obsolete property rehabilitation act; modify. Amends secs. 2, 6, 7, 14, 16 & 17 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0792",
+      "issues": [
+        {
+          "issueKey": "dev_district_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends Obsolete Property Rehabilitation Act exemption certificates from 2026 to 2036 and raises the yearly school-aid millage exclusions from 25 to 45."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Continues property-tax abatements for rehabilitating obsolete property."
+        }
+      ]
+    },
+    {
+      "bill": "SB 793",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Economic development: plant rehabilitation; industrial facility tax; modify. Amends secs. 3, 6, 7 & 9 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0793",
+      "issues": [
+        {
+          "issueKey": "dev_district_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises industrial facilities exemption certificates under the plant rehabilitation and industrial development act, including when project commencement occurs."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adjusts industrial property-tax abatements used to attract and keep facilities."
+        }
+      ]
+    },
+    {
+      "bill": "SB 46",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Water supply: systems; mobile home park water delivery systems; regulate. Amends secs. 2, 3 & 15 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0046",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands EGLE authority over mobile home park waterworks systems, including customer site piping, and allows complaint investigations of unsafe water."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4192",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Environmental protection: permits; groundwater discharge permit requirements; modify. Amends sec. 3122 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4192",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Keeps groundwater discharge permit fees in place through 2027 while setting lower specific fees for mobile home parks and campgrounds and adjusting other facility fees."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5099",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Taxation: convention tourism assessments; distribution of money in the convention facility development fund; modify. Amends secs. 10 & 20 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5099",
+      "issues": [
+        {
+          "issueKey": "dev_district_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes the 2039 sunset on Convention Facility Development Fund distributions to a metropolitan authority for convention facility debt."
+        },
+        {
+          "issueKey": "travel_tourism",
+          "supportMeaning": "yea_supports",
+          "rationale": "Continues dedicated convention-facility funding tied to convention hotel taxes."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4397",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Courts: judges; personal information and physical safety protections for judges, their families, and household members; enhance. Creates new act.",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4397",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Elected Official Protection Act: lets legislators and statewide elected officials require removal of their own and their families' personal identifying information."
+        }
+      ]
+    },
+    {
+      "bill": "SB 82",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Courts: judges; personal information and physical safety protections for judges, their families, and household members; enhance. Creates new act.",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0082",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Judicial Protection Act: lets judges require removal of their own and their families' personal identifying information from public bodies and websites."
+        }
+      ]
+    },
+    {
+      "bill": "HB 6243",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Property: land sales; prohibition of purchase of residential property by certain businesses; modify. Amends secs. 3 & 7 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-6243",
+      "issues": [
+        {
+          "issueKey": "institutional_homebuyers",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Expands the exemptions to PA 32 of 2026's prohibition on large institutional investors buying single-family homes, narrowing the ban."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5100",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Economic development: other; regional convention facility authority board requirements; modify. Amends sec. 11 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5100",
+      "issues": [
+        {
+          "issueKey": "dev_district_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires regional convention facility authorities to keep a reserve fund for shortfalls and allows alternate board members."
+        }
+      ]
+    },
+    {
+      "bill": "SB 934",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Mobile homes: other; mobile home commission act; revise. Amends title & secs. 2, 3, 4, 5, 6, 7, 14, 16 & 30a of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0934",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises mobile home park licensing and oversight, creates enforcement and hardship funds, and supports manufactured-housing residents."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens regulation of manufactured housing communities, a lower-cost housing option."
+        }
+      ]
+    },
+    {
+      "bill": "SB 938",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Individual income tax: credit; credit for the sale of mobile home park or seasonal mobile home to residents or resident's association or cooperative; provide for. Amends",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0938",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives a 15% income tax credit to park owners who sell a mobile home park to its residents or a residents' association or cooperative."
+        },
+        {
+          "issueKey": "housing",
+          "supportMeaning": "yea_supports",
+          "rationale": "Encourages resident ownership of mobile home parks."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4346",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Gaming: other; allocation of revenue under the lawful internet gaming act to the Michigan agriculture equine industry development fund; remove cap. Amends sec. 15 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4346",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Changes internet gaming tax allocations to the Agriculture Equine Industry Development Fund, raising the threshold before excess goes elsewhere (described as removing the cap)."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4347",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Gaming: horse racing; Michigan agriculture and equine industry development fund; modify. Amends secs. 2 & 20 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4347",
+      "issues": [
+        {
+          "issueKey": "rural_ag",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restructures Agriculture Equine Industry Development Fund distributions to standardbred, fair, thoroughbred, and equine research programs."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4220",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Health occupations: veterinarians; veterinarian-client-patient relationship; require. Amends",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4220",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires veterinarians to practice only within a veterinarian-client-patient relationship meeting set standards."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4221",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Health occupations: veterinarians; veterinarian-client-patient relationship; require. Amends secs. 16287 & 18811 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4221",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes veterinary rules subject to HB 4220's veterinarian-client-patient relationship requirement."
+        }
+      ]
+    },
+    {
+      "bill": "SB 691",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Elections: scheduling; August primary election date; eliminate, move primary election date to May, and add the February regular election date. Amends (See bill).",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0691",
+      "issues": [
+        {
+          "issueKey": "democracy_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Moves the August primary to May, allows a February primary, and adjusts election administration deadlines."
+        }
+      ]
+    },
+    {
+      "bill": "SB 698",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Campaign finance: statements and reports; filing of campaign statements; modify. Amends secs. 15, 16, 17, 24b, 33 & 82 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0698",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Puts all committees on one campaign finance disclosure schedule and revises candidate committee pre- and post-election statements."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5964",
+      "year": 2026,
+      "session": "103rd",
+      "title": "State management: funds; safeguarding tomorrow revolving loan fund; create. Amends",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5964",
+      "issues": [
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Safeguarding Tomorrow Revolving Loan Fund so local governments and tribes can borrow for hazard mitigation."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4948",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Controlled substances: other; sentencing guidelines for retail sale of products containing ephedrine or pseudoephedrine; modify. Amends sec. 13m, ch. XVII of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4948",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes failing to ship ephedrine or pseudoephedrine directly to the purchaser, or violating federal law, a Class F felony with up to four years' imprisonment."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4947",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Health: pharmaceuticals; manufacturers of products containing ephedrine or pseudoephedrine; require to participate in a national logging system. Amends secs. 7340 & 7340a of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4947",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires manufacturers of ephedrine and pseudoephedrine products to join a national real-time logging system and allows logged mail or online sales shipped directly to the buyer, tightening meth-precursor tracking."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5452",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Criminal procedure: sentencing; sunset on certain costs that may be imposed upon criminal conviction; modify. Amends sec. 1k, ch. IX of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5452",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Extends to December 31, 2028 courts' authority to charge convicted defendants the costs of court operations and facility maintenance."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1132",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Military affairs: other; Camp Grayling improvement fund; establish. Amends",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-1132",
+      "issues": [
+        {
+          "issueKey": "strong_defense",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Camp Grayling Improvement Fund for capital, infrastructure, and environmental improvements at the National Guard training center."
+        }
+      ]
+    },
+    {
+      "bill": "SB 979",
+      "year": 2026,
+      "session": "103rd",
+      "title": "Retirement: other; continuing education requirements for trustees; provide for. Amends sec. 13 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-0979",
+      "issues": [
+        {
+          "issueKey": "retirement_savings",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires public retirement system investment fiduciaries to complete eight hours of training every two years, with corrective action for noncompliance."
+        }
+      ]
+    },
+    {
+      "bill": "SB 229",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Sales tax: other; deduction or exclusion and audit of qualified delivery network sales; provide for. Amends sec. 2d of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0229",
+      "issues": [
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets delivery network companies deduct sales tax already paid to marketplace sellers, preventing double sales tax on small retailers."
+        }
+      ]
+    },
+    {
+      "bill": "SB 492",
+      "year": 2025,
+      "session": "103rd",
+      "title": "Education: students; guidelines for unenrolling students; provide for. Amends sec. 1135 of",
+      "sourceUrl": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0492",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars schools from sending a pupil's records to a transfer school until that school confirms the pupil enrolled, to track students who drop out of sight."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "HB 4674",
+      "why": "Lopsided: House 105-0, Senate 31-0; losing side under the 10% threshold in both chambers."
+    },
+    {
+      "bill": "HB 5644",
+      "why": "Lopsided: House 105-0, Senate 35-0; losing side under the 10% threshold in both chambers."
+    },
+    {
+      "bill": "HB 6007",
+      "why": "Lopsided: House 107-0, Senate 31-0; losing side under the 10% threshold in both chambers."
+    },
+    {
+      "bill": "HB 4033",
+      "why": "Lopsided: House 106-0, Senate 29-2; losing side under the 10% threshold in both chambers."
+    },
+    {
+      "bill": "SB 265",
+      "why": "Lopsided: House 96-1, Senate 33-0; losing side under the 10% threshold in both chambers."
+    }
+  ]
+}
