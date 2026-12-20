@@ -1248,9 +1248,10 @@
     if (!ui || !el || introActive) return;
     if (readSettings().roamingMode === 'dock') return;
     if (prefersReducedMotion()) {
-      // Reduced motion: stay in the corner, just aim the needle.
+      // Reduced motion: stay in the corner, just aim the needle & apply instant crisp lock-on.
       dockTarget = el;
       aimNeedleAt(el);
+      triggerScaleFocusEasing(el);
       return;
     }
     var size = ui.orb.getBoundingClientRect().width || 64;
@@ -1263,6 +1264,7 @@
     ui.root.setAttribute('data-docked', 'true');
     dockTarget = el;
     dockScrollY = root.pageYOffset || 0;
+    triggerScaleFocusEasing(el);
     requestAnimationFrame(function () {
       if (!dockTarget) return;
       ui.orbWrap.style.left = pos.left + 'px';
@@ -1274,6 +1276,7 @@
 
   function undock() {
     dockTarget = null;
+    clearFocusEasing();
     if (!ui) return;
     setNeedle(0);
     if (ui.root.getAttribute('data-docked') === 'true') {
@@ -1399,6 +1402,301 @@
   /* ── AI-Directed Spatial Agency + Roaming vs. Fixed Side-Dock ────────── */
   var yieldTimer = null;
   var programmaticScrollUntil = 0;
+  var programmaticClickUntil = 0;
+
+  /* ── Scale-and-Focus Easing (Attention Swell -> Tight Lock-On) ───────── */
+  var focusPhaseTimers = [];
+
+  function clearFocusEasing() {
+    for (var i = 0; i < focusPhaseTimers.length; i++) clearTimeout(focusPhaseTimers[i]);
+    focusPhaseTimers = [];
+    if (ui && ui.root) {
+      ui.root.classList.remove('is-attention-swell');
+      ui.root.classList.remove('is-focus-lock');
+      ui.root.removeAttribute('data-focus-phase');
+    }
+  }
+
+  function triggerScaleFocusEasing(targetEl, opts) {
+    opts = opts || {};
+    if (!ui || !ui.root || introActive) return null;
+    if (readSettings().roamingMode === 'dock') return null;
+    clearFocusEasing();
+    if (targetEl) {
+      try { lookAtElement(targetEl); aimNeedleAt(targetEl); } catch (e) {}
+    }
+    if (prefersReducedMotion()) {
+      ui.root.classList.add('is-focus-lock');
+      ui.root.setAttribute('data-focus-phase', 'lock');
+      return 'lock';
+    }
+    ui.root.classList.add('is-attention-swell');
+    ui.root.setAttribute('data-focus-phase', 'swell');
+    var swellMs = typeof opts.swellMs === 'number' && opts.swellMs >= 40 ? opts.swellMs : 380;
+    var tLock = setTimeout(function () {
+      if (!ui || !ui.root || readSettings().roamingMode === 'dock') return;
+      ui.root.classList.remove('is-attention-swell');
+      ui.root.classList.add('is-focus-lock');
+      ui.root.setAttribute('data-focus-phase', 'lock');
+      var aimEl = targetEl || dockTarget;
+      if (aimEl && aimEl !== doc.body) {
+        try { lookAtElement(aimEl); aimNeedleAt(aimEl); } catch (e) {}
+      }
+    }, swellMs);
+    focusPhaseTimers.push(tLock);
+    return 'swell';
+  }
+
+  /* ── Visible Compass Guided Pointer (Multi-Step Walkthrough) ─────────── */
+  var pointerEl = null;
+  var pointerPillEl = null;
+  var walkthroughActive = false;
+  var walkthroughRunId = 0;
+  var walkthroughTimers = [];
+  var walkthroughSpotEl = null;
+  var pointerTapCount = 0;
+
+  var DESTRUCTIVE_TAP_RE = /\b(delete|remove|logout|log\s*out|sign\s*out|submit|save|confirm|publish|send|post|pay|checkout|purchase|reset|revoke|disconnect|deactivate)\b/i;
+
+  function ensurePointerEl() {
+    if (pointerEl && pointerEl.parentNode) return pointerEl;
+    var el = doc.createElement('div');
+    el.className = 'pdx-co-pointer';
+    el.setAttribute('aria-hidden', 'true');
+    el.setAttribute('data-compass-pointer', 'true');
+    el.innerHTML =
+      '<div class="pdx-co-pointer-tip">' +
+        '<span class="pdx-co-pointer-ripple"></span>' +
+        '<svg class="pdx-co-pointer-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="pdxCoPtrGold" x1="4" y1="3" x2="26" y2="28" gradientUnits="userSpaceOnUse">' +
+              '<stop offset="0%" stop-color="#FFF6CC"/>' +
+              '<stop offset="48%" stop-color="#F5C542"/>' +
+              '<stop offset="100%" stop-color="#52C8FF"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<path d="M5 3.5L25.5 14.2L16.4 16.9L12.6 26.2L5 3.5Z" fill="url(#pdxCoPtrGold)" stroke="#0B1628" stroke-width="2.1" stroke-linejoin="round"/>' +
+          '<circle cx="5.4" cy="4.2" r="2.2" fill="#E6F7FF"/>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="pdx-co-pointer-pill"></div>';
+    doc.body.appendChild(el);
+    pointerEl = el;
+    pointerPillEl = el.querySelector('.pdx-co-pointer-pill');
+    return pointerEl;
+  }
+
+  function isSafeWalkthroughTapTarget(el) {
+    if (!el || !el.tagName) return false;
+    if (ui && ui.root && ui.root.contains(el)) return false;
+    if (el.disabled || el.getAttribute('aria-disabled') === 'true') return false;
+    var tag = el.tagName.toUpperCase();
+    var typeAttr = String(el.getAttribute('type') || '').toLowerCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return false;
+    if (typeAttr === 'submit' || typeAttr === 'reset') return false;
+    if (tag === 'BUTTON' && el.closest && el.closest('form') && typeAttr !== 'button') return false;
+    var textBlob = [
+      el.getAttribute('aria-label') || '',
+      el.getAttribute('data-action') || '',
+      el.id || '',
+      (el.textContent || '').slice(0, 80)
+    ].join(' ');
+    if (DESTRUCTIVE_TAP_RE.test(textBlob)) return false;
+    if (tag === 'A') {
+      var href = String(el.getAttribute('href') || '').trim();
+      var targetAttr = String(el.getAttribute('target') || '').toLowerCase();
+      if (targetAttr === '_blank') return false;
+      if (/^(javascript:|mailto:|tel:|https?:|\/\/)/i.test(href)) return false;
+      if (href.charAt(0) === '#') return true;
+      return false;
+    }
+    if (el.getAttribute('role') === 'tab') return true;
+    if (el.getAttribute('data-compass-safe-tap') === 'true') return true;
+    if (tag === 'BUTTON' && (
+      el.hasAttribute('aria-controls') ||
+      el.hasAttribute('aria-expanded') ||
+      el.hasAttribute('data-tab') ||
+      el.hasAttribute('data-view') ||
+      el.hasAttribute('data-filter') ||
+      el.hasAttribute('data-section')
+    )) return true;
+    return false;
+  }
+
+  function clearWalkthroughTimers() {
+    for (var i = 0; i < walkthroughTimers.length; i++) clearTimeout(walkthroughTimers[i]);
+    walkthroughTimers = [];
+  }
+
+  function cancelWalkthrough() {
+    walkthroughRunId++;
+    walkthroughActive = false;
+    clearWalkthroughTimers();
+    if (walkthroughSpotEl) {
+      walkthroughSpotEl.classList.remove('pdx-co-spotlight');
+      walkthroughSpotEl = null;
+    }
+    if (ui && ui.root) ui.root.removeAttribute('data-walkthrough');
+    if (pointerEl) {
+      pointerEl.classList.remove('is-visible');
+      pointerEl.classList.remove('is-tapping');
+      pointerEl.removeAttribute('data-step-index');
+      pointerEl.removeAttribute('data-step-target');
+      pointerEl.removeAttribute('data-step-action');
+    }
+  }
+
+  function runWalkthrough(rawSteps, opts) {
+    opts = opts || {};
+    if (!ui || !ui.root || introActive) return false;
+    if (readSettings().roamingMode === 'dock') return false;
+    if (!Array.isArray(rawSteps) || !rawSteps.length) return false;
+
+    var steps = [];
+    for (var i = 0; i < rawSteps.length && steps.length < 8; i++) {
+      var item = rawSteps[i];
+      var obj = typeof item === 'string' ? { target: item } : (item && typeof item === 'object' ? item : null);
+      if (!obj || !obj.target) continue;
+      steps.push({
+        target: String(obj.target).trim(),
+        label: obj.label ? String(obj.label).trim().slice(0, 80) : '',
+        action: String(obj.action || 'tap').toLowerCase() === 'hover' ? 'hover' : 'tap',
+        waitMs: (typeof obj.waitMs === 'number' && obj.waitMs >= 120) ? Math.min(5000, obj.waitMs) : null
+      });
+    }
+    if (!steps.length) return false;
+
+    cancelWalkthrough();
+    var runId = walkthroughRunId;
+    walkthroughActive = true;
+    pointerTapCount = 0;
+    ui.root.setAttribute('data-walkthrough', 'active');
+
+    var ptr = ensurePointerEl();
+    ptr.setAttribute('data-tap-count', '0');
+
+    // Launch pointer from the Compass orb center
+    var vw = root.innerWidth || 1024;
+    var vh = root.innerHeight || 768;
+    var startX = vw - 56;
+    var startY = vh - 56;
+    try {
+      var orbRect = ui.orb.getBoundingClientRect();
+      if (orbRect && orbRect.width > 0) {
+        startX = Math.round(orbRect.left + orbRect.width / 2);
+        startY = Math.round(orbRect.top + orbRect.height / 2);
+      }
+    } catch (e) {}
+
+    var prevTransition = ptr.style.transition;
+    ptr.style.transition = 'none';
+    ptr.style.left = startX + 'px';
+    ptr.style.top = startY + 'px';
+    if (pointerPillEl) pointerPillEl.textContent = '';
+    ptr.classList.add('is-visible');
+    // Force layout flush so the first glide animates cleanly from the orb
+    try { void ptr.offsetWidth; } catch (e) {}
+    ptr.style.transition = prevTransition || '';
+
+    var reduced = prefersReducedMotion();
+    var travelMs = typeof opts.travelMs === 'number' ? opts.travelMs : (reduced ? 0 : 420);
+    var tapDurationMs = reduced ? 120 : 480;
+
+    function finishWalkthrough() {
+      if (runId !== walkthroughRunId) return;
+      if (opts.keepVisible) return;
+      var holdMs = typeof opts.endHoldMs === 'number' ? opts.endHoldMs : (reduced ? 250 : 750);
+      var tEnd = setTimeout(function () {
+        if (runId !== walkthroughRunId) return;
+        cancelWalkthrough();
+      }, holdMs);
+      walkthroughTimers.push(tEnd);
+    }
+
+    function executeStep(idx) {
+      if (runId !== walkthroughRunId) return;
+      if (readSettings().roamingMode === 'dock') { cancelWalkthrough(); return; }
+      if (idx >= steps.length) { finishWalkthrough(); return; }
+
+      var step = steps[idx];
+      var el = resolveCompassTarget(step.target);
+      if (!el) {
+        executeStep(idx + 1);
+        return;
+      }
+
+      var needsScroll = !inViewport(el);
+      if (needsScroll) {
+        programmaticScrollUntil = Date.now() + 1200;
+        try { el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+      }
+
+      function positionAndRunStep() {
+        if (runId !== walkthroughRunId) return;
+        if (readSettings().roamingMode === 'dock') { cancelWalkthrough(); return; }
+
+        if (walkthroughSpotEl && walkthroughSpotEl !== el) {
+          walkthroughSpotEl.classList.remove('pdx-co-spotlight');
+        }
+        walkthroughSpotEl = el;
+        el.classList.add('pdx-co-spotlight');
+
+        if (idx === 0) {
+          dockBeside(el);
+        } else {
+          triggerScaleFocusEasing(el);
+        }
+
+        var r = el.getBoundingClientRect();
+        var cx = Math.round(Math.max(12, Math.min((root.innerWidth || 1024) - 24, r.left + r.width / 2)));
+        var cy = Math.round(Math.max(12, Math.min((root.innerHeight || 768) - 24, r.top + r.height / 2)));
+
+      ptr.classList.remove('is-tapping');
+      ptr.setAttribute('data-step-index', String(idx));
+      ptr.setAttribute('data-step-target', step.target);
+      ptr.setAttribute('data-step-action', step.action);
+      ptr.style.left = cx + 'px';
+      ptr.style.top = cy + 'px';
+      if (pointerPillEl) {
+        pointerPillEl.textContent = step.label || ((idx + 1) + '. ' + (step.action === 'hover' ? 'See ' : 'Tap ') + describeTarget(el));
+      }
+
+        var tArrive = setTimeout(function () {
+          if (runId !== walkthroughRunId) return;
+          if (step.action !== 'hover') {
+            pointerTapCount++;
+            ptr.setAttribute('data-tap-count', String(pointerTapCount));
+            ptr.classList.add('is-tapping');
+            if (isSafeWalkthroughTapTarget(el)) {
+              programmaticClickUntil = Date.now() + 140;
+              try { el.click(); } catch (e) {}
+            }
+            var tRelease = setTimeout(function () {
+              if (runId !== walkthroughRunId) return;
+              if (!opts.keepTapping) ptr.classList.remove('is-tapping');
+            }, tapDurationMs);
+            walkthroughTimers.push(tRelease);
+          }
+          var waitMs = step.waitMs != null ? step.waitMs : (typeof opts.defaultWaitMs === 'number' ? opts.defaultWaitMs : (reduced ? 280 : 900));
+          var tNext = setTimeout(function () {
+            executeStep(idx + 1);
+          }, waitMs);
+          walkthroughTimers.push(tNext);
+        }, travelMs);
+        walkthroughTimers.push(tArrive);
+      }
+
+      if (needsScroll && !reduced) {
+        var tScroll = setTimeout(positionAndRunStep, 340);
+        walkthroughTimers.push(tScroll);
+      } else {
+        positionAndRunStep();
+      }
+    }
+
+    executeStep(0);
+    return true;
+  }
 
   function setOrbScale(scale) {
     if (!ui || !ui.root) return;
@@ -1409,6 +1707,9 @@
   function yieldActiveGlide() {
     if (!ui || !ui.root) return;
     var wasDocked = ui.root.getAttribute('data-docked') === 'true';
+    var wasWalking = walkthroughActive;
+    if (wasWalking) cancelWalkthrough();
+    clearFocusEasing();
     if (wasDocked) undock();
     setOrbScale('normal');
     if (readSettings().roamingMode === 'roam' && ui.root.getAttribute('data-mode') === 'idle') {
@@ -1426,6 +1727,8 @@
     var nextMode = mode === 'dock' ? 'dock' : 'roam';
     writeSettings({ roamingMode: nextMode });
     if (nextMode === 'dock') {
+      cancelWalkthrough();
+      clearFocusEasing();
       undock();
       clearHighlight();
       setOrbScale('normal');
@@ -1442,6 +1745,8 @@
     var mode = s.roamingMode === 'dock' ? 'dock' : 'roam';
     ui.root.setAttribute('data-roam-mode', mode);
     if (mode === 'dock') {
+      cancelWalkthrough();
+      clearFocusEasing();
       undock();
       ui.root.classList.remove('pdx-co-yielding');
       if (ui.orb) ui.orb.setAttribute('aria-label', 'Compass (side-docked) — click to wake');
@@ -1583,6 +1888,7 @@
     ui.root.setAttribute('data-docked', 'true');
     dockTarget = doc.body;
     dockScrollY = root.pageYOffset || 0;
+    triggerScaleFocusEasing(null);
     requestAnimationFrame(function () {
       ui.orbWrap.style.left = Math.max(m, Math.min(vw - size - m, coords.left)) + 'px';
       ui.orbWrap.style.top = Math.max(64, Math.min(vh - size - m, coords.top)) + 'px';
@@ -1636,8 +1942,20 @@
       if (gazeEl) {
         lookAtElement(gazeEl);
         aimNeedleAt(gazeEl);
+        if (!isDocked && !dirs.glide_to && !dirs.spotlight) {
+          triggerScaleFocusEasing(gazeEl);
+        }
         acted = true;
       }
+    }
+
+    var walkSteps = Array.isArray(dirs.walkthrough)
+      ? dirs.walkthrough
+      : Array.isArray(dirs.tap_sequence)
+        ? dirs.tap_sequence
+        : null;
+    if (walkSteps && walkSteps.length && !isDocked && s.screenGuide) {
+      if (runWalkthrough(walkSteps)) acted = true;
     }
 
     var nav = dirs.navigate || dirs.open_tab;
@@ -1647,7 +1965,11 @@
       if (route) {
         var tabEl = resolveCompassTarget(route);
         if (tabEl && (tabEl.getAttribute('role') === 'tab' || tabEl.tagName === 'BUTTON')) {
-          try { tabEl.click(); } catch (e) {}
+          if (!isDocked && s.screenGuide && (!walkSteps || !walkSteps.length)) {
+            runWalkthrough([{ target: route, label: navLabel ? 'Tap ' + navLabel : '', action: 'tap' }]);
+          } else if (isSafeWalkthroughTapTarget(tabEl)) {
+            try { tabEl.click(); } catch (e) {}
+          }
           acted = true;
         } else if (route === '/#say-vs-do' && typeof root.pdxOpenEye === 'function') {
           try { root.pdxOpenEye(); } catch (e) {}
@@ -2265,16 +2587,30 @@
       }
     });
 
-    // Clicking away during the intro never blocks: the intro simply settles.
+    // Clicking away during the intro or an active walkthrough never blocks: it yields immediately.
     doc.addEventListener('pointerdown', function (ev) {
-      if (!introActive) return;
-      if (ui.root.contains(ev.target)) return;
-      cancelIntro(true);
+      if (introActive && !ui.root.contains(ev.target)) {
+        cancelIntro(true);
+      }
+      if (walkthroughActive && Date.now() > programmaticClickUntil && (!ui || !ui.root || !ui.root.contains(ev.target))) {
+        yieldActiveGlide();
+      }
+    }, true);
+    doc.addEventListener('click', function (ev) {
+      if (walkthroughActive && Date.now() > programmaticClickUntil && (!ui || !ui.root || !ui.root.contains(ev.target))) {
+        yieldActiveGlide();
+      }
+    }, true);
+    doc.addEventListener('keydown', function (ev) {
+      if (walkthroughActive && ev && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+        yieldActiveGlide();
+      }
     }, true);
 
     root.addEventListener('scroll', function () {
       if (pillEl) placePill();
-      if (dockTarget && Date.now() > programmaticScrollUntil && Math.abs((root.pageYOffset || 0) - dockScrollY) > 48) { yieldActiveGlide(); }
+      if (Date.now() <= programmaticScrollUntil) { dockScrollY = root.pageYOffset || 0; if (dockTarget) aimNeedleAt(dockTarget); }
+      else if (dockTarget && Math.abs((root.pageYOffset || 0) - dockScrollY) > 48) { yieldActiveGlide(); }
       else if (dockTarget) { aimNeedleAt(dockTarget); }
     }, { passive: true });
 
@@ -2376,6 +2712,11 @@
     collectPageManifest: collectPageManifest,
     resolveCompassTarget: resolveCompassTarget,
     executeStageDirections: executeStageDirections,
+    triggerScaleFocusEasing: triggerScaleFocusEasing,
+    clearFocusEasing: clearFocusEasing,
+    runWalkthrough: runWalkthrough,
+    cancelWalkthrough: cancelWalkthrough,
+    isSafeWalkthroughTapTarget: isSafeWalkthroughTapTarget,
     yieldActiveGlide: yieldActiveGlide,
     setRoamingMode: setRoamingMode,
     setDrawerView: setDrawerView,

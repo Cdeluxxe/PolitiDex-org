@@ -29,6 +29,10 @@ export const MAX_HISTORY_TURNS = 24;
 export const MAX_AUDIO_BASE64_BYTES = 4 * 1024 * 1024; // ~3 MB raw audio
 export const MAX_SUGGESTED_TOPICS = 4;
 export const MAX_MANIFEST_TARGETS = 24;
+export const MAX_WALKTHROUGH_STEPS = 8;
+export const ALLOWED_WALKTHROUGH_ACTIONS = new Set(["tap", "hover"]);
+export const MIN_WALKTHROUGH_WAIT_MS = 250;
+export const MAX_WALKTHROUGH_WAIT_MS = 5000;
 export const ALLOWED_STAGE_SCALES = new Set(["compact", "normal", "engaged"]);
 export const ALLOWED_VIEWPORT_ANCHORS = new Set([
   "top-left",
@@ -87,7 +91,8 @@ export function pageManifestBlock(manifest) {
   const lines = [
     "SPATIAL STAGE DIRECTIONS (OPTIONAL):",
     '- You may include an optional "stage_directions" object in your JSON reply to glide beside, gaze toward, spotlight, or scroll to a visible landmark on the page (or politely open a tab/section when the visitor asks you to show them).',
-    '- Schema: "stage_directions": { "glide_to": "target_id_or_anchor", "gaze_at": "target_id", "spotlight": "target_id", "scroll_to": "target_id", "scale": "compact|normal|engaged", "navigate": { "route": "/reps", "label": "Who Represents Me" } }',
+    '- Schema: "stage_directions": { "glide_to": "target_id_or_anchor", "gaze_at": "target_id", "spotlight": "target_id", "scroll_to": "target_id", "scale": "compact|normal|engaged", "navigate": { "route": "/reps", "label": "Who Represents Me" }, "walkthrough": [{ "target": "target_id", "label": "1. Tap Your Ballot", "action": "tap|hover", "waitMs": 950 }] }',
+    '- Use "walkthrough" (alias "tap_sequence") with 1-8 steps when teaching a multi-step navigation flow on the page so the visible Compass Guided Pointer travels and taps through each target in sequence.',
     "- Only use target IDs listed in VISIBLE PAGE MANIFEST below, viewport anchors (top-left, top-right, bottom-left, bottom-right, center-left, center-right), or safe PolitiDex routes (/reps, /ballot, /library, /voice, /stances, /education, /#say-vs-do). Omit stage_directions when not helpful.",
     "",
     `VISIBLE PAGE MANIFEST (path: ${manifest.path || "/"}${manifest.viewport ? `, viewport: ${manifest.viewport.w}x${manifest.viewport.h}` : ""}):`,
@@ -152,6 +157,34 @@ export function validateStageDirections(raw) {
     if (route && (SAFE_NAV_ROUTE_RE.test(route) || SAFE_STAGE_TARGET_RE.test(route))) {
       out.navigate = label ? { route, label } : { route };
     }
+  }
+
+  const rawWalk = Array.isArray(raw.walkthrough)
+    ? raw.walkthrough
+    : Array.isArray(raw.tap_sequence)
+      ? raw.tap_sequence
+      : null;
+  if (rawWalk) {
+    const steps = [];
+    for (const item of rawWalk) {
+      if (steps.length >= MAX_WALKTHROUGH_STEPS) break;
+      const obj = typeof item === "string" ? { target: item } : (item && typeof item === "object" ? item : null);
+      if (!obj) continue;
+      const target = sanitizeStageTarget(obj.target);
+      if (!target || ALLOWED_VIEWPORT_ANCHORS.has(target)) continue;
+      const label = obj.label
+        ? String(obj.label).replace(/[\r\n]+/g, " ").trim().slice(0, 80)
+        : "";
+      const rawAction = String(obj.action || "tap").trim().toLowerCase();
+      const action = ALLOWED_WALKTHROUGH_ACTIONS.has(rawAction) ? rawAction : "tap";
+      const step = { target, action };
+      if (label) step.label = label;
+      if (obj.waitMs !== undefined && obj.waitMs !== null && Number.isFinite(Number(obj.waitMs))) {
+        step.waitMs = Math.max(MIN_WALKTHROUGH_WAIT_MS, Math.min(MAX_WALKTHROUGH_WAIT_MS, Math.round(Number(obj.waitMs))));
+      }
+      steps.push(step);
+    }
+    if (steps.length) out.walkthrough = steps;
   }
 
   return Object.keys(out).length ? out : null;
