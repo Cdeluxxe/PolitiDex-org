@@ -122,6 +122,7 @@ import { mnAttachStateRecord } from "../lib/mn-legislature-votes.js";
 import { msAttachStateRecord } from "../lib/ms-legislature-votes.js";
 import { moAttachStateRecord } from "../lib/mo-legislature-votes.js";
 import { caMergeItems, caIssueActs } from "../lib/ca-governor-actions.js";
+import { flMergeItems, flIssueActs } from "../lib/fl-governor-actions.js";
 import { measureAxis } from "../lib/vr-axis.js";
 // Offline-pack build/cache lives in the shared lib (shared with the ingest path).
 import {
@@ -964,8 +965,12 @@ async function assembleMemberPayload(politicianId: string, f: Filters) {
   const issuesByMeasure = await loadIssuesByMeasure(measureIds);
   // California governor sign/veto acts (db/ca-governor-actions.json) join the
   // member's own record before sorting and paging; everyone else is unchanged.
-  const all = caMergeItems(
-    assembleRecordItems(correctedVoteRows, positionRows, issuesByMeasure, f.sort),
+  const all = flMergeItems(
+    caMergeItems(
+      assembleRecordItems(correctedVoteRows, positionRows, issuesByMeasure, f.sort),
+      politicianId,
+      f,
+    ),
     politicianId,
     f,
   );
@@ -1398,6 +1403,12 @@ async function getMemberIssueKeys(politicianId: string): Promise<Response> {
 
   // California governor sign/veto acts count as formal acts on their issue keys.
   for (const [key, n] of caIssueActs(politicianId)) {
+    if (!ISSUE_KEYS.has(key)) continue;
+    acts.set(key, (acts.get(key) ?? 0) + n);
+  }
+
+  // Florida governor sign/veto acts count as formal acts on their issue keys.
+  for (const [key, n] of flIssueActs(politicianId)) {
     if (!ISSUE_KEYS.has(key)) continue;
     acts.set(key, (acts.get(key) ?? 0) + n);
   }
