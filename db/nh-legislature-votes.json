@@ -1,0 +1,1488 @@
+{
+  "_meta": {
+    "state": "NH",
+    "stateName": "New Hampshire",
+    "legislature": "New Hampshire General Court (2025–2026 Regular Sessions)",
+    "source": "New Hampshire General Court official bill status & House/Senate floor roll-call records (gc.nh.gov)",
+    "generatedBy": "scripts/nh-legislature-votes-build.mjs",
+    "zeroBillWeights": true,
+    "allTalliesVerified": true
+  },
+  "bills": {
+    "HB 10": {
+      "title": "Parental Bill of Rights in Public Schools",
+      "officialTitle": "(New Title) establishing a parental bill of rights.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 10",
+      "chapter": "0074",
+      "outcome": "Enacted (Chapter 0074, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=42&sy=2025&txtsessionyear=2025"
+    },
+    "HB 57": {
+      "title": "Standards Applicable to Bail in Criminal Matters",
+      "officialTitle": "(New Title) relative to the standards applicable to bail in criminal matters.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 57",
+      "chapter": "0160",
+      "outcome": "Enacted (Chapter 0160, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=21&sy=2025&txtsessionyear=2025"
+    },
+    "HB 60": {
+      "title": "Termination of Tenancy at Expiration of Lease Term",
+      "officialTitle": "relative to the termination of tenancy at the expiration of the tenancy or lease term.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 60",
+      "chapter": "0263",
+      "outcome": "Enacted (Chapter 0263, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=33&sy=2025&txtsessionyear=2025"
+    },
+    "HB 71": {
+      "title": "Prohibiting School Facilities as Shelter for Undocumented Aliens",
+      "officialTitle": "(Third New Title) prohibiting school facilities from being used to provide shelter for aliens; relative to department of health and human services contracts; and requiring the use of public notices before reassessment of property values for tax purposes.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 71",
+      "chapter": "0265",
+      "outcome": "Enacted (Chapter 0265, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=64&sy=2025&txtsessionyear=2025"
+    },
+    "HB 123": {
+      "title": "Moratorium on Forest Carbon Sequestration Contracts",
+      "officialTitle": "(Second New Title) defining pre-sequestration timber tax revenue, establishing a moratorium on carbon sequestration and establishing a commission to study the effects of carbon sequestration in New Hampshire forests upon state and local tax revenue, effective forest management, and the health of New Hampshire’s logging industry.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 123",
+      "chapter": "0164",
+      "outcome": "Enacted (Chapter 0164, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=100&sy=2025&txtsessionyear=2025"
+    },
+    "HB 189": {
+      "title": "10-Year State Energy Strategy & Sustainable Energy Board Repeal",
+      "officialTitle": "(New Title) relative to the department of energy's 10-year state energy strategy and removing references to the energy efficiency and sustainable energy board.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 189",
+      "chapter": "0169",
+      "outcome": "Enacted (Chapter 0169, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=184&sy=2025&txtsessionyear=2025"
+    },
+    "HB 231": {
+      "title": "Parental Consent for School Transport to Medical Appointments",
+      "officialTitle": "(New Title) prohibiting school district personnel from transporting students to medical or mental health appointments, visits, or procedures without parental consent.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 231",
+      "chapter": "0022",
+      "outcome": "Enacted (Chapter 0022, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=283&sy=2025&txtsessionyear=2025"
+    },
+    "HB 235": {
+      "title": "Educator Code of Ethics Responsibility to Parents",
+      "officialTitle": "relative to amending the educator code of ethics and code of conduct to include responsibility to parents.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 235",
+      "chapter": "0145",
+      "outcome": "Enacted (Chapter 0145, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=281&sy=2025&txtsessionyear=2025"
+    },
+    "HB 273": {
+      "title": "Parental Access to Minor Child's Library Records",
+      "officialTitle": "relative to a parent's access to their minor child's library records.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 273",
+      "chapter": "0273",
+      "outcome": "Enacted (Chapter 0273, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=549&sy=2025&txtsessionyear=2025"
+    },
+    "HB 282": {
+      "title": "Increased Benefits for Critically Injured First Responders",
+      "officialTitle": "(New Title) increasing the maximum benefits for first responders critically injured in the line of duty, relative to the determination of education adequacy grants and calculation of certain group II benefits within the retirement system.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 282",
+      "chapter": "0142",
+      "outcome": "Enacted (Chapter 0142, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=585&sy=2025&txtsessionyear=2025"
+    },
+    "HB 361": {
+      "title": "Prohibiting Mandatory Mask Policies in Schools",
+      "officialTitle": "prohibiting mandatory mask policies in schools.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 361",
+      "chapter": "0180",
+      "outcome": "Enacted (Chapter 0180, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=399&sy=2025&txtsessionyear=2025"
+    },
+    "HB 374": {
+      "title": "Local Tax Cap and Municipal Budget Laws",
+      "officialTitle": "(New Title) relative to local tax cap and budget laws.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 374",
+      "chapter": "0183",
+      "outcome": "Enacted (Chapter 0183, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=428&sy=2025&txtsessionyear=2025"
+    },
+    "HB 377": {
+      "title": "Restricting Hormone Treatments and Puberty Blockers for Minors",
+      "officialTitle": "(New Title) relative to health care professionals administering hormone treatments and puberty blockers and relative to recognizing the second Thursday in October as children's environmental health day.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 377",
+      "chapter": "0275",
+      "outcome": "Enacted (Chapter 0275, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=436&sy=2025&txtsessionyear=2025"
+    },
+    "HB 504": {
+      "title": "State Energy Policy for Affordable, Reliable Energy",
+      "officialTitle": "relative to the state energy policy.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 504",
+      "chapter": "0192",
+      "outcome": "Enacted (Chapter 0192, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=529&sy=2025&txtsessionyear=2025"
+    },
+    "HB 511": {
+      "title": "Local Cooperation with Federal Immigration Authorities",
+      "officialTitle": "relative to cooperation with federal immigration authorities.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 511",
+      "chapter": "0039",
+      "outcome": "Enacted (Chapter 0039, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=594&sy=2025&txtsessionyear=2025"
+    },
+    "HB 551": {
+      "title": "Repealing Pistol Sales License & Limiting Firearm Liability",
+      "officialTitle": "(New Title) repealing the license to sell pistols and revolvers and limiting liability for certain design features of firearms.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 551",
+      "chapter": "0040",
+      "outcome": "Enacted (Chapter 0040, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=201&sy=2025&txtsessionyear=2025"
+    },
+    "HB 617": {
+      "title": "Expanding Homestead Property Protection",
+      "officialTitle": "relative to the homestead right.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 617",
+      "chapter": "0282",
+      "outcome": "Enacted (Chapter 0282, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=603&sy=2025&txtsessionyear=2025"
+    },
+    "HB 672": {
+      "title": "Allowing Off-Grid Electricity Providers",
+      "officialTitle": "to allow for off-grid electricity providers in New Hampshire.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 672",
+      "chapter": "0285",
+      "outcome": "Enacted (Chapter 0285, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=365&sy=2025&txtsessionyear=2025"
+    },
+    "HB 682": {
+      "title": "Abolishing Office of Offshore Wind Industry",
+      "officialTitle": "relative to the office of offshore wind industry, the offshore and port development commission, and the office of energy innovation.",
+      "session": "2025 Regular Session",
+      "billNum": "HB 682",
+      "chapter": "0286",
+      "outcome": "Enacted (Chapter 0286, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=469&sy=2025&txtsessionyear=2025"
+    },
+    "SB 62": {
+      "title": "Law Enforcement Participation in Federal 287(g) Immigration Program",
+      "officialTitle": "(New Title) relative to law enforcement participation in a federal immigration program and relative to cooperation with federal immigration authorities.",
+      "session": "2025 Regular Session",
+      "billNum": "SB 62",
+      "chapter": "0038",
+      "outcome": "Enacted (Chapter 0038, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1016&sy=2025&txtsessionyear=2025"
+    },
+    "SB 97": {
+      "title": "Intra-District Public School Transfers",
+      "officialTitle": "relative to intra-district public school transfers.",
+      "session": "2025 Regular Session",
+      "billNum": "SB 97",
+      "chapter": "0293",
+      "outcome": "Enacted (Chapter 0293, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=989&sy=2025&txtsessionyear=2025"
+    },
+    "SB 105": {
+      "title": "Enabling Towns to Adopt Municipal Budget Caps",
+      "officialTitle": "enabling towns to adopt budget caps.",
+      "session": "2025 Regular Session",
+      "billNum": "SB 105",
+      "chapter": "0131",
+      "outcome": "Enacted (Chapter 0131, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1133&sy=2025&txtsessionyear=2025"
+    },
+    "SB 153": {
+      "title": "Expedited Driveway Permitting for 20+ Unit Residential Housing",
+      "officialTitle": "(Second New Title) relative to expedited driveway permitting of major entrances for residential use of 20 units or greater and the time frame for approval or denial of permit applications.",
+      "session": "2025 Regular Session",
+      "billNum": "SB 153",
+      "chapter": "0154",
+      "outcome": "Enacted (Chapter 0154, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1051&sy=2025&txtsessionyear=2025"
+    },
+    "SB 218": {
+      "title": "Absentee Ballot Citizenship, Domicile, and Identity Verification",
+      "officialTitle": "(New Title) relative to absentee ballots.",
+      "session": "2025 Regular Session",
+      "billNum": "SB 218",
+      "chapter": "0298",
+      "outcome": "Enacted (Chapter 0298, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=930&sy=2025&txtsessionyear=2025"
+    },
+    "SB 221": {
+      "title": "Annual Verification of Voter Registration Rolls",
+      "officialTitle": "(New Title) relative to the verification of voter rolls annually.",
+      "session": "2025 Regular Session",
+      "billNum": "SB 221",
+      "chapter": "0299",
+      "outcome": "Enacted (Chapter 0299, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=369&sy=2025&txtsessionyear=2025"
+    },
+    "SB 262": {
+      "title": "Enhanced Penalties for Trafficking Persons Under 18",
+      "officialTitle": "relative to the penalty for trafficking in persons under 18 years of age.",
+      "session": "2025 Regular Session",
+      "billNum": "SB 262",
+      "chapter": "0124",
+      "outcome": "Enacted (Chapter 0124, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1138&sy=2025&txtsessionyear=2025"
+    },
+    "SB 284": {
+      "title": "Limiting Municipal Mandatory On-Site Parking Requirements",
+      "officialTitle": "(New Title) relative to authority for municipalities to regulate mandatory on-site parking requirements.",
+      "session": "2025 Regular Session",
+      "billNum": "SB 284",
+      "chapter": "0258",
+      "outcome": "Enacted (Chapter 0258, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1094&sy=2025&txtsessionyear=2025"
+    },
+    "SB 287": {
+      "title": "Photo Identification Required for Absentee Ballot Applications",
+      "officialTitle": "requiring applicants for absentee ballots to present a copy of their photo identification with their application.",
+      "session": "2025 Regular Session",
+      "billNum": "SB 287",
+      "chapter": "0302",
+      "outcome": "Enacted (Chapter 0302, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1097&sy=2025&txtsessionyear=2025"
+    },
+    "SB 295": {
+      "title": "Universal Expansion of Education Freedom Accounts",
+      "officialTitle": "(New Title) relative to education freedom accounts.",
+      "session": "2025 Regular Session",
+      "billNum": "SB 295",
+      "chapter": "0075",
+      "outcome": "Enacted (Chapter 0075, Laws of 2025)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=955&sy=2025&txtsessionyear=2025"
+    },
+    "HB 59": {
+      "title": "Enhanced Penalties for Assaulting First Responders and Police",
+      "officialTitle": "relative to the assault of a firefighter, emergency medical care provider, or law enforcement officer.",
+      "session": "2026 Regular Session",
+      "billNum": "HB 59",
+      "chapter": "0079",
+      "outcome": "Enacted (Chapter 0079, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=26&sy=2026&txtsessionyear=2026"
+    },
+    "HB 323": {
+      "title": "Requiring Government-Issued Photo ID to Vote",
+      "officialTitle": "requiring the presentation of a government-issued photographic means of identification in order to vote.",
+      "session": "2026 Regular Session",
+      "billNum": "HB 323",
+      "chapter": "0020",
+      "outcome": "Enacted (Chapter 0020, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=406&sy=2026&txtsessionyear=2026"
+    },
+    "HB 365": {
+      "title": "Proof of U.S. Citizenship for Indigent Voters",
+      "officialTitle": "relative to proof of United States citizenship for indigent voters.",
+      "session": "2026 Regular Session",
+      "billNum": "HB 365",
+      "chapter": "0068",
+      "outcome": "Enacted (Chapter 0068, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=409&sy=2026&txtsessionyear=2026"
+    },
+    "HB 1062": {
+      "title": "Random Audits of Registered Voter Citizenship Qualifications",
+      "officialTitle": "authorizing the secretary of state to conduct random audits of the citizenship qualification of registered voters.",
+      "session": "2026 Regular Session",
+      "billNum": "HB 1062",
+      "chapter": "0289",
+      "outcome": "Enacted (Chapter 0289, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2283&sy=2026&txtsessionyear=2026"
+    },
+    "HB 1245": {
+      "title": "Voluntary Portable Benefits Plans for Independent Contractors",
+      "officialTitle": "relative to voluntary portable benefits plans for independent contractors.",
+      "session": "2026 Regular Session",
+      "billNum": "HB 1245",
+      "chapter": "0220",
+      "outcome": "Enacted (Chapter 0220, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=3151&sy=2026&txtsessionyear=2026"
+    },
+    "HB 1252": {
+      "title": "English-Only Commercial Driver's License Testing",
+      "officialTitle": "(New Title) requiring the department of safety to only administer tests for commercial driver's licenses in English and prohibiting the assistance of an interpreter during such tests.",
+      "session": "2026 Regular Session",
+      "billNum": "HB 1252",
+      "chapter": "0221",
+      "outcome": "Enacted (Chapter 0221, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2768&sy=2026&txtsessionyear=2026"
+    },
+    "HB 1268": {
+      "title": "Home Education Program Administration and Flexibility",
+      "officialTitle": "(Second New Title) modifying the structure and administration of home education programs and relative to pharmacy benefits managers, managed care laws, notice of drug pricing options and pharmacy benefit manager business practices.",
+      "session": "2026 Regular Session",
+      "billNum": "HB 1268",
+      "chapter": "0297",
+      "outcome": "Enacted (Chapter 0297, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2511&sy=2026&txtsessionyear=2026"
+    },
+    "HB 1300": {
+      "title": "School District Local Tax Cap Ballot Question",
+      "officialTitle": "(Third New Title) establishing a school district local tax cap question for the state general elections of 2026 and 2028 and related limitations on central office administrative expenses in school districts.",
+      "session": "2026 Regular Session",
+      "billNum": "HB 1300",
+      "chapter": "0324",
+      "outcome": "Enacted (Chapter 0324, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2870&sy=2026&txtsessionyear=2026"
+    },
+    "HB 1376": {
+      "title": "Prohibiting Gender-Affirming Breast Surgeries for Minors & Parental Rights",
+      "officialTitle": "(New Title) relative to a parent's ability to raise their child in a manner consistent with the child's biological sex and relative to breast surgeries for minors.",
+      "session": "2026 Regular Session",
+      "billNum": "HB 1376",
+      "chapter": "0326",
+      "outcome": "Enacted (Chapter 0326, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=3035&sy=2026&txtsessionyear=2026"
+    },
+    "HB 1460": {
+      "title": "Prohibiting Sale of a Child's Personal Data",
+      "officialTitle": "(New Title) prohibiting the sale of a child's personal data.",
+      "session": "2026 Regular Session",
+      "billNum": "HB 1460",
+      "chapter": "0168",
+      "outcome": "Enacted (Chapter 0168, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=3231&sy=2026&txtsessionyear=2026"
+    },
+    "SB 36": {
+      "title": "Mandatory Collection and Reporting of Abortion Statistics",
+      "officialTitle": "relative to the collection and reporting of abortion statistics by health care providers and medical facilities.",
+      "session": "2026 Regular Session",
+      "billNum": "SB 36",
+      "chapter": "0015",
+      "outcome": "Enacted (Chapter 0015, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=325&sy=2026&txtsessionyear=2026"
+    },
+    "SB 134": {
+      "title": "Work Requirements Under the State Medicaid Program",
+      "officialTitle": "relative to work requirements under the state Medicaid program.",
+      "session": "2026 Regular Session",
+      "billNum": "SB 134",
+      "chapter": "0018",
+      "outcome": "Enacted (Chapter 0018, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=1122&sy=2026&txtsessionyear=2026"
+    },
+    "SB 223": {
+      "title": "Valid Photo ID Requirements for Obtaining a Ballot",
+      "officialTitle": "(Second New Title) relative valid photo identification for purposes of obtaining a ballot and relative to the production of lists of certain schools of higher education.",
+      "session": "2026 Regular Session",
+      "billNum": "SB 223",
+      "chapter": "0243",
+      "outcome": "Enacted (Chapter 0243, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=584&sy=2026&txtsessionyear=2026"
+    },
+    "SB 430": {
+      "title": "Mandatory Disclosure by School Employees to Parents",
+      "officialTitle": "(New Title) relative to mandatory disclosure by school district employees to parents and legal guardians.",
+      "session": "2026 Regular Session",
+      "billNum": "SB 430",
+      "chapter": "0248",
+      "outcome": "Enacted (Chapter 0248, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2005&sy=2026&txtsessionyear=2026"
+    },
+    "SB 482": {
+      "title": "Consumer Protections for Digital Asset Transaction Kiosks",
+      "officialTitle": "establishing consumer protections for digital access transaction kiosks.",
+      "session": "2026 Regular Session",
+      "billNum": "SB 482",
+      "chapter": "0187",
+      "outcome": "Enacted (Chapter 0187, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2043&sy=2026&txtsessionyear=2026"
+    },
+    "SB 620": {
+      "title": "Aggravated DWI Penalties and Alcohol Test Refusal",
+      "officialTitle": "relative to refusal of consent to testing to determine alcohol concentration and penalties for aggravated driving while intoxicated.",
+      "session": "2026 Regular Session",
+      "billNum": "SB 620",
+      "chapter": "0026",
+      "outcome": "Enacted (Chapter 0026, Laws of 2026)",
+      "sourceUrl": "https://gc.nh.gov/bill_status/legacy/bs2016/bill_status.aspx?lsr=2179&sy=2026&txtsessionyear=2026"
+    }
+  },
+  "rolls": [
+    {
+      "b": "HB 10",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-06-05",
+      "vk": "H212",
+      "m": "Concur",
+      "r": "Passed",
+      "t": [
+        210,
+        160,
+        28
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=212&sy=2025&lb=H&lsr=42&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 1062",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-06-04",
+      "vk": "H295",
+      "m": "Adopt CofC Report",
+      "r": "Passed",
+      "t": [
+        196,
+        156,
+        39
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=295&sy=2026&lb=H&lsr=2283&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "HB 123",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-03-13",
+      "vk": "H74",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        197,
+        158,
+        43
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=74&sy=2025&lb=H&lsr=100&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 1245",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-03-12",
+      "vk": "H193",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        188,
+        151,
+        53
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=193&sy=2026&lb=H&lsr=3151&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "HB 1252",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-03-12",
+      "vk": "H205",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        194,
+        156,
+        42
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=205&sy=2026&lb=H&lsr=2768&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "HB 1252",
+      "s": "2026",
+      "c": "S",
+      "d": "2026-05-07",
+      "vk": "S61",
+      "m": "Ought to Pass w/Amendment",
+      "r": "Passed",
+      "t": [
+        14,
+        8,
+        2
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=61&sy=2026&lb=S&lsr=2768&txtsessionyear=2026",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "HB 1268",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-03-11",
+      "vk": "H159",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        174,
+        166,
+        52
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=159&sy=2026&lb=H&lsr=2511&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "HB 1268",
+      "s": "2026",
+      "c": "S",
+      "d": "2026-05-07",
+      "vk": "S55",
+      "m": "Ought to Pass with Amendment- Sections 1-10 and the effective date",
+      "r": "Passed",
+      "t": [
+        14,
+        8,
+        2
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=55&sy=2026&lb=S&lsr=2511&txtsessionyear=2026",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "HB 1300",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-06-04",
+      "vk": "H298",
+      "m": "Adopt CofC Report",
+      "r": "Passed",
+      "t": [
+        183,
+        170,
+        38
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=298&sy=2026&lb=H&lsr=2870&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "HB 1300",
+      "s": "2026",
+      "c": "S",
+      "d": "2026-06-04",
+      "vk": "S74",
+      "m": "Conference Committee Report",
+      "r": "Passed",
+      "t": [
+        15,
+        8,
+        1
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=74&sy=2026&lb=S&lsr=2870&txtsessionyear=2026",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "HB 1376",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-06-04",
+      "vk": "H301",
+      "m": "Adopt CofC Report",
+      "r": "Passed",
+      "t": [
+        183,
+        158,
+        50
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=301&sy=2026&lb=H&lsr=3035&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "HB 1460",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-02-12",
+      "vk": "H64",
+      "m": "OTP",
+      "r": "Passed",
+      "t": [
+        214,
+        145,
+        35
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=64&sy=2026&lb=H&lsr=3231&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "HB 189",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-02-06",
+      "vk": "H14",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        206,
+        148,
+        45
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=14&sy=2025&lb=H&lsr=184&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 231",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-04-17",
+      "vk": "S47",
+      "m": "Ought to Pass",
+      "r": "Passed",
+      "t": [
+        21,
+        3,
+        0
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=47&sy=2025&lb=S&lsr=283&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "Y"
+      }
+    },
+    {
+      "b": "HB 235",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-03-20",
+      "vk": "H82",
+      "m": "OTP",
+      "r": "Passed",
+      "t": [
+        209,
+        164,
+        25
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=82&sy=2025&lb=H&lsr=281&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 273",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-06-26",
+      "vk": "H242",
+      "m": "Adopt CofC Report",
+      "r": "Passed",
+      "t": [
+        201,
+        165,
+        31
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=242&sy=2025&lb=H&lsr=549&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 282",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-06-26",
+      "vk": "H243",
+      "m": "Concur",
+      "r": "Passed",
+      "t": [
+        322,
+        41,
+        34
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=243&sy=2025&lb=H&lsr=585&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 323",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-01-07",
+      "vk": "H24",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        190,
+        148,
+        57
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=24&sy=2026&lb=H&lsr=406&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "HB 323",
+      "s": "2026",
+      "c": "S",
+      "d": "2026-03-05",
+      "vk": "S37",
+      "m": "Ought to Pass",
+      "r": "Passed",
+      "t": [
+        16,
+        8,
+        0
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=37&sy=2026&lb=S&lsr=406&txtsessionyear=2026",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "HB 361",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-03-27",
+      "vk": "H114",
+      "m": "OTP",
+      "r": "Passed",
+      "t": [
+        203,
+        164,
+        31
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=114&sy=2025&lb=H&lsr=399&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 361",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-06-05",
+      "vk": "S99",
+      "m": "Ought to Pass",
+      "r": "Passed",
+      "t": [
+        16,
+        7,
+        1
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=99&sy=2025&lb=S&lsr=399&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "HB 365",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-01-08",
+      "vk": "H32",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        195,
+        142,
+        58
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=32&sy=2026&lb=H&lsr=409&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "HB 374",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-03-27",
+      "vk": "H133",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        195,
+        159,
+        44
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=133&sy=2025&lb=H&lsr=428&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 377",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-06-26",
+      "vk": "H244",
+      "m": "Adopt CofC Report",
+      "r": "Passed",
+      "t": [
+        202,
+        161,
+        34
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=244&sy=2025&lb=H&lsr=436&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 377",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-06-26",
+      "vk": "S111",
+      "m": "Conference Committee Report",
+      "r": "Passed",
+      "t": [
+        16,
+        8,
+        0
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=111&sy=2025&lb=S&lsr=436&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "HB 504",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-02-20",
+      "vk": "H26",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        204,
+        165,
+        30
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=26&sy=2025&lb=H&lsr=529&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 511",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-04-10",
+      "vk": "H146",
+      "m": "OTP",
+      "r": "Passed",
+      "t": [
+        211,
+        161,
+        26
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=146&sy=2025&lb=H&lsr=594&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 511",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-05-15",
+      "vk": "S61",
+      "m": "Ought to Pass",
+      "r": "Passed",
+      "t": [
+        15,
+        8,
+        1
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=61&sy=2025&lb=S&lsr=594&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "HB 551",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-05-22",
+      "vk": "H193",
+      "m": "Concur",
+      "r": "Passed",
+      "t": [
+        200,
+        161,
+        37
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=193&sy=2025&lb=H&lsr=201&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 551",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-05-08",
+      "vk": "S60",
+      "m": "Ought to Pass w/Amendment",
+      "r": "Passed",
+      "t": [
+        16,
+        8,
+        0
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=60&sy=2025&lb=S&lsr=201&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "HB 57",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-05-22",
+      "vk": "S80",
+      "m": "Ought to Pass w/Amendment",
+      "r": "Passed",
+      "t": [
+        16,
+        8,
+        0
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=80&sy=2025&lb=S&lsr=21&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "HB 59",
+      "s": "2026",
+      "c": "H",
+      "d": "2025-03-13",
+      "vk": "H61",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        196,
+        179,
+        23
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=61&sy=2025&lb=H&lsr=26&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "HB 60",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-02-06",
+      "vk": "H8",
+      "m": "OTP",
+      "r": "Passed",
+      "t": [
+        217,
+        139,
+        43
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=8&sy=2025&lb=H&lsr=33&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 60",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-06-26",
+      "vk": "S109",
+      "m": "Conference Committee Report",
+      "r": "Passed",
+      "t": [
+        16,
+        8,
+        0
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=109&sy=2025&lb=S&lsr=33&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "HB 617",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-03-06",
+      "vk": "H53",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        216,
+        146,
+        37
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=53&sy=2025&lb=H&lsr=603&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 672",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-06-12",
+      "vk": "H237",
+      "m": "Concur",
+      "r": "Passed",
+      "t": [
+        185,
+        151,
+        62
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=237&sy=2025&lb=H&lsr=365&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 682",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-02-20",
+      "vk": "H27",
+      "m": "OTP",
+      "r": "Passed",
+      "t": [
+        206,
+        163,
+        30
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=27&sy=2025&lb=H&lsr=469&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 71",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-04-10",
+      "vk": "H142",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        209,
+        162,
+        27
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=142&sy=2025&lb=H&lsr=64&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "HB 71",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-06-26",
+      "vk": "S110",
+      "m": "Conference Committee Report",
+      "r": "Passed",
+      "t": [
+        16,
+        8,
+        0
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=110&sy=2025&lb=S&lsr=64&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "SB 105",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-05-08",
+      "vk": "H191",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        193,
+        168,
+        37
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=191&sy=2025&lb=H&lsr=1133&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "SB 105",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-05-15",
+      "vk": "S62",
+      "m": "Concur",
+      "r": "Passed",
+      "t": [
+        15,
+        8,
+        1
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=62&sy=2025&lb=S&lsr=1133&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "SB 134",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-01-08",
+      "vk": "H44",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        204,
+        150,
+        41
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=44&sy=2026&lb=H&lsr=1122&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "SB 134",
+      "s": "2026",
+      "c": "S",
+      "d": "2026-02-05",
+      "vk": "S18",
+      "m": "Concur",
+      "r": "Passed",
+      "t": [
+        15,
+        9,
+        0
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=18&sy=2026&lb=S&lsr=1122&txtsessionyear=2026",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "SB 153",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-05-08",
+      "vk": "H192",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        293,
+        61,
+        44
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=192&sy=2025&lb=H&lsr=1051&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "SB 218",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-06-05",
+      "vk": "H225",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        192,
+        149,
+        57
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=225&sy=2025&lb=H&lsr=930&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "SB 221",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-06-05",
+      "vk": "H226",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        184,
+        153,
+        61
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=226&sy=2025&lb=H&lsr=369&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "SB 223",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-05-14",
+      "vk": "H263",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        187,
+        157,
+        49
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=263&sy=2026&lb=H&lsr=584&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "SB 223",
+      "s": "2026",
+      "c": "S",
+      "d": "2026-05-21",
+      "vk": "S68",
+      "m": "Concur",
+      "r": "Passed",
+      "t": [
+        14,
+        8,
+        2
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=68&sy=2026&lb=S&lsr=584&txtsessionyear=2026",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "SB 262",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-05-08",
+      "vk": "H185",
+      "m": "OTP",
+      "r": "Passed",
+      "t": [
+        290,
+        71,
+        37
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=185&sy=2025&lb=H&lsr=1138&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "SB 284",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-05-01",
+      "vk": "H181",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        197,
+        144,
+        57
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=181&sy=2025&lb=H&lsr=1094&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "SB 287",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-06-05",
+      "vk": "H228",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        187,
+        149,
+        62
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=228&sy=2025&lb=H&lsr=1097&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "SB 287",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-03-27",
+      "vk": "S39",
+      "m": "Ought to Pass",
+      "r": "Passed",
+      "t": [
+        16,
+        8,
+        0
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=39&sy=2025&lb=S&lsr=1097&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "SB 295",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-06-05",
+      "vk": "H219",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        190,
+        178,
+        30
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=219&sy=2025&lb=H&lsr=955&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "SB 295",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-03-27",
+      "vk": "S43",
+      "m": "Ought to Pass",
+      "r": "Passed",
+      "t": [
+        16,
+        8,
+        0
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=43&sy=2025&lb=S&lsr=955&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "SB 36",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-01-08",
+      "vk": "H42",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        188,
+        162,
+        45
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=42&sy=2026&lb=H&lsr=325&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "SB 430",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-05-14",
+      "vk": "H255",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        193,
+        163,
+        37
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=255&sy=2026&lb=H&lsr=2005&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "SB 430",
+      "s": "2026",
+      "c": "S",
+      "d": "2026-05-21",
+      "vk": "S69",
+      "m": "Concur",
+      "r": "Passed",
+      "t": [
+        14,
+        8,
+        2
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=69&sy=2026&lb=S&lsr=2005&txtsessionyear=2026",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "SB 482",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-04-23",
+      "vk": "H236",
+      "m": "OTP",
+      "r": "Passed",
+      "t": [
+        214,
+        140,
+        39
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=236&sy=2026&lb=H&lsr=2043&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "SB 62",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-05-08",
+      "vk": "H184",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        200,
+        162,
+        36
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=184&sy=2025&lb=H&lsr=1016&txtsessionyear=2025",
+      "v": {}
+    },
+    {
+      "b": "SB 62",
+      "s": "2025",
+      "c": "S",
+      "d": "2025-05-15",
+      "vk": "S64",
+      "m": "Concur",
+      "r": "Passed",
+      "t": [
+        15,
+        8,
+        1
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=64&sy=2025&lb=S&lsr=1016&txtsessionyear=2025",
+      "v": {
+        "regina_birdsell": "Y",
+        "sharon_carson": "Y",
+        "rebecca_perkins_kwoka": "N"
+      }
+    },
+    {
+      "b": "SB 620",
+      "s": "2026",
+      "c": "H",
+      "d": "2026-04-09",
+      "vk": "H233",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        259,
+        94,
+        40
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=233&sy=2026&lb=H&lsr=2179&txtsessionyear=2026",
+      "v": {}
+    },
+    {
+      "b": "SB 97",
+      "s": "2025",
+      "c": "H",
+      "d": "2025-05-22",
+      "vk": "H196",
+      "m": "OTPA",
+      "r": "Passed",
+      "t": [
+        199,
+        165,
+        34
+      ],
+      "u": "https://gc.nh.gov/bill_status/legacy/bs2016/Roll_calls/billstatus_rcdetails.aspx?vs=196&sy=2025&lb=H&lsr=989&txtsessionyear=2025",
+      "v": {}
+    }
+  ]
+}
