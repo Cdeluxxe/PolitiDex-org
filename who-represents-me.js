@@ -408,7 +408,7 @@
                 ? 'We have the district lines for this seat &mdash; set your address in the district finder and it fills in. Nothing is guessed in the meantime.'
                 : 'We&rsquo;d rather leave this blank than guess at your seat.'));
       var cls = 'wrm-row wrm-row--unresolved' + (located ? ' wrm-row--nomember' : '');
-      return '<div class="' + cls + '" data-rk="' + esc(rkOf(lv)) + '" style="border-left-color:' + color + '66;">' +
+      return repCardOpen(color) + '<div class="' + cls + '" data-rk="' + esc(rkOf(lv)) + '" style="border-left-color:' + color + '66;">' +
         '<span class="wrm-avatar wrm-avatar--empty"' +
           (located ? ' style="border-color:' + color + '66;"' : '') +
           ' aria-hidden="true">' + (located ? '📍' : '🏛') + '</span>' +
@@ -417,7 +417,7 @@
           '<span class="wrm-rowname wrm-rowname--muted">' + headline + '</span>' +
           '<span class="wrm-rowsub">' + sub + '</span>' +
         '</span>' +
-      '</div>' + seatCompare(lv) + districtRoom(lv, reps);
+      '</div>' + seatCompare(lv) + '</div>' + districtRoom(lv, reps);
     }
 
     var tip = name ? 'See ' + esc(name) + '&rsquo;s full record' : 'See the full record';
@@ -456,15 +456,16 @@
           ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();' + go + '}"' +
           ' title="' + tip + '">';
 
-    return rowOpen +
+    return repCardOpen(color) + rowOpen +
       avatar +
       '<span class="wrm-rowtext">' +
         '<span class="wrm-rowlevel" style="color:' + color + ';">' + esc(lv.distLabel) + '</span>' +
         '<span class="wrm-rowname">' + esc(name) + party + '</span>' +
         '<span class="wrm-rowsub">' + esc((person && person.office) || lv.tierLabel) + '</span>' +
       '</span>' +
+      seatWva(pid) +
       '<span class="wrm-rowgo" style="color:' + color + ';">See their record ›</span>' +
-    (plAttrs ? '</a>' : '</div>') + seatRecord(pid, lv) + seatContact(pid, name) + seatCompare(lv) + districtRoom(lv, reps);
+    (plAttrs ? '</a>' : '</div>') + seatStances(pid) + seatRecord(pid, lv) + seatActions(pid, name, seatContact(pid, name), seatCompare(lv)) + '</div>' + districtRoom(lv, reps);
   }
 
   // ── "District Voice" — the room for this district ──────────────────────────
@@ -532,6 +533,150 @@
     return '';
   }
 
+  // ── Compact Word vs. Action mini-stats beside the portrait ───────────────
+  // Uses the lightweight roster fields already loaded in cmp-data.js (score,
+  // kept, broken, pending) — no extra bundle. '' when the rep has no score yet,
+  // so the row falls back to the plain "See their record ›" affordance.
+  function seatWva(pid) {
+    var d = pid && window.CMP_DATA && window.CMP_DATA[pid];
+    if (!d || d.score == null || d.score === '' || isNaN(Number(d.score))) return '';
+    var kept = Number(d.kept) || 0, broken = Number(d.broken) || 0, pending = Number(d.pending) || 0;
+    var sub = (kept || broken || pending)
+      ? kept + ' kept \u00b7 ' + broken + ' broken'
+      : 'Word vs. Action';
+    return '<span class="wrm-wva" title="Word vs. Action score ' + esc(String(d.score)) + '">' +
+      '<span class="wrm-wva-k">Word vs. Action</span>' +
+      '<span class="wrm-wva-score">' + esc(String(Math.round(Number(d.score)))) + '<small class="wrm-wva-pct">%</small></span>' +
+      '<span class="wrm-wva-sub">' + esc(sub) + '</span>' +
+    '</span>';
+  }
+
+  // ── "Known for" label → canonical core branch ───────────────────────────
+  // cmp-data.js stores roster branding as free-text labels ("Western Water
+  // Rights", "Fiscal Conservatism"), not issue keys, so PDXIssueColors cannot
+  // colour them directly. Resolve each label through the ISSUE_MAP vocabulary
+  // (issue-map.js) to the core branch whose colour the rest of the site uses:
+  //   1. a declared alias for common roster labels,
+  //   2. a key / rollup / exact ISSUE_MAP label,
+  //   3. whole-word keyword match, longest keyword first (plurals folded),
+  //      ignoring generic words; a cross-branch tie goes to a strict majority,
+  //      otherwise stays neutral,
+  //   4. place names and role titles stay neutral rather than borrowing a colour.
+  var KF_ALIAS = {
+    'taxes': 'spending_debt_waste', 'tax cuts': 'spending_debt_waste', 'tax policy': 'spending_debt_waste', 'income taxes': 'spending_debt_waste', 'income-tax cuts': 'spending_debt_waste', 'flat tax': 'spending_debt_waste', 'tax reform': 'spending_debt_waste',
+    'constitutional originalism': 'checks_and_balances', 'constitutional conservatism': 'checks_and_balances',
+    'ai & tech': 'economy_cost_of_living', 'tech & ai': 'economy_cost_of_living', 'technology': 'economy_cost_of_living', 'artificial intelligence policy': 'economy_cost_of_living',
+    'mental health': 'healthcare', 'social security': 'healthcare', 'parental rights': 'education_parental',
+    'tariffs & trade': 'economy_cost_of_living', 'trade & tariffs': 'economy_cost_of_living', 'tariffs': 'economy_cost_of_living', 'trade': 'economy_cost_of_living', 'china & trade': 'economy_cost_of_living',
+    'transparency': 'checks_and_balances', 'transparency & accountability': 'checks_and_balances', 'government accountability': 'checks_and_balances', 'campaign finance': 'checks_and_balances', 'term limits': 'checks_and_balances',
+    'national security': 'foreign_policy_defense', 'china': 'foreign_policy_defense', 'china & ccp': 'foreign_policy_defense', 'china & ai': 'foreign_policy_defense',
+    'state fiscal sovereignty': 'spending_debt_waste',
+    'minimum wage': 'economy_cost_of_living', 'roads & infrastructure': 'economy_cost_of_living', 'water & drought': 'climate_energy', 'water rights': 'climate_energy', 'western water rights': 'climate_energy',
+    'justice reform': 'crime_safety', 'criminal-justice reform': 'crime_safety', 'fentanyl': 'immigration_border', 'fentanyl & cartels': 'immigration_border',
+    'fiscal restraint': 'spending_debt_waste', 'economic development': 'economy_cost_of_living'
+  };
+  var KF_GENERIC = ['county', 'development', 'growth', 'reform', 'prices', 'price', 'jobs', 'investment', 'accountability', 'transfer', 'industry', 'business', 'affordable', 'children', 'families', 'seniors', 'competitiveness', 'tax revenue', 'tax base', 'restraint'];
+  var KF_PLACE = /(^|\b)(county|district)\b|\bcity$|\//i;
+  var KF_ROLE = /leader|president|whip|chair|leadership|pro tem|speaker|caucus|nominee|retiring|running for|ally|aligned/i;
+  var _kfSrc = null, _kfLabelIdx = null, _kfRows = null, _kfMemo = null;
+  function kfStrip(s) { return String(s == null ? '' : s).replace(/^[^A-Za-z0-9]+/, '').toLowerCase().trim(); }
+  function kfSing(w) { return w.length > 3 && /[^s]s$/.test(w) && !/(ss|justice|bus|gas|caucus|census)$/.test(w) ? w.slice(0, -1) : w; }
+  function kfNorm(s) { return kfStrip(s).split(/([^a-z0-9]+)/).map(kfSing).join(''); }
+  function kfIndex(im) {
+    if (_kfSrc === im && _kfRows) return;
+    var generic = {};
+    KF_GENERIC.forEach(function (g) { generic[kfNorm(g)] = 1; });
+    _kfLabelIdx = {};
+    _kfRows = [];
+    Object.keys(im).forEach(function (k) {
+      var e = im[k] || {};
+      if (e.label) { var ln = kfNorm(e.label); if (ln && !_kfLabelIdx[ln]) _kfLabelIdx[ln] = k; }
+      (e.keywords || []).forEach(function (kw) {
+        var w = kfNorm(kw);
+        if (w.length < 4 || generic[w]) return;
+        _kfRows.push({ k: k, w: w, re: new RegExp('(?:^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:[^a-z0-9]|$)') });
+      });
+    });
+    _kfRows.sort(function (a, b) { return b.w.length - a.w.length; });
+    _kfSrc = im;
+    _kfMemo = {};
+  }
+  function knownForCore(label) {
+    var IC = window.PDXIssueColors;
+    if (!IC || typeof IC.coreKeyFor !== 'function') return '';
+    var raw = String(label == null ? '' : label).toLowerCase().trim();
+    if (!raw) return '';
+    var n = kfNorm(label);
+    if (KF_ALIAS[raw]) return KF_ALIAS[raw];
+    if (KF_ALIAS[n]) return KF_ALIAS[n];
+    var direct = '';
+    try { direct = IC.coreKeyFor(raw) || ''; } catch (e) { direct = ''; }
+    if (direct) return direct;
+    var im = null;
+    try { im = window.ISSUE_MAP || null; } catch (e) { im = null; }
+    if (!im) return '';
+    kfIndex(im);
+    if (Object.prototype.hasOwnProperty.call(_kfMemo, raw)) return _kfMemo[raw];
+    var out = '';
+    var lk = _kfLabelIdx[n];
+    if (lk) { try { out = IC.coreKeyFor(lk) || ''; } catch (e) { out = ''; } }
+    if (!out && !KF_PLACE.test(raw) && !KF_ROLE.test(raw)) {
+      var best = 0, hits = {};
+      for (var i = 0; i < _kfRows.length; i++) {
+        var r = _kfRows[i];
+        if (best && r.w.length < best) break;
+        if (n === r.w || r.re.test(n)) { best = r.w.length; hits[r.k] = 1; }
+      }
+      var byCore = {};
+      Object.keys(hits).forEach(function (k) {
+        var c = '';
+        try { c = IC.coreKeyFor(k) || ''; } catch (e) { c = ''; }
+        if (c) byCore[c] = (byCore[c] || 0) + 1;
+      });
+      var ranked = Object.keys(byCore).sort(function (a, b) { return byCore[b] - byCore[a]; });
+      if (ranked.length === 1) out = ranked[0];
+      else if (ranked.length > 1 && byCore[ranked[0]] > byCore[ranked[1]]) out = ranked[0];
+    }
+    _kfMemo[raw] = out;
+    return out;
+  }
+
+  // ── Introducing the rep: what they stand for ─────────────────────────────
+  // 1–2 issue tags from the already-loaded cmp-data.js roster, in canonical topic
+  // order and the canonical branch colour from PDXIssueColors (via knownForCore).
+  function seatStances(pid) {
+    var d = pid && window.CMP_DATA && window.CMP_DATA[pid];
+    var list = d && Array.isArray(d.issues) ? d.issues.filter(Boolean) : [];
+    if (!list.length) return '';
+    var IC = window.PDXIssueColors;
+    try { if (IC && typeof IC.sortByTopic === 'function') list = IC.sortByTopic(list, function (t) { return knownForCore(t) || t; }); } catch (e) {}
+    return '<div class="wrm-stances" aria-label="Known for">' +
+      '<span class="wrm-stances-k">Known for</span>' +
+      list.slice(0, 2).map(function (t) {
+        var st = '';
+        try {
+          var core = knownForCore(t);
+          if (IC && typeof IC.styleFor === 'function') st = IC.styleFor(core || t) || '';
+        } catch (e) {}
+        return '<span class="wrm-stance"' + (st ? ' style="' + esc(st) + '"' : '') + '>' + esc(String(t)) + '</span>';
+      }).join('') +
+    '</div>';
+  }
+
+  // ── Compact seat actions: View record · Compare field · Contact ──────────
+  // One tidy row of compact pills at the scale of "Work this seat", led by the
+  // introduction (record / stances) rather than a full-width Contact bar.
+  function seatActions(pid, name, contactHtml, compareHtml) {
+    if (!contactHtml && !compareHtml) return '';
+    var view = pid
+      ? '<a class="wrm-viewrec" href="/p/' + encodeURIComponent(pid) + '">Record &amp; stances \u203a</a>'
+      : '';
+    // Compact labels so the three pills sit side by side on a 390px phone.
+    if (compareHtml) compareHtml = compareHtml.replace('>Compare field for this seat<', '>Compare field<');
+    if (contactHtml) contactHtml = contactHtml.replace(/(✉️\s*)Contact [^<]*</, '$1Contact<');
+    return '<div class="wrm-seatacts">' + view + (compareHtml || '') + (contactHtml || '') + '</div>';
+  }
+
   // ── "Contact" — write to the person who holds this seat ──────────────────
   // A SIBLING of the row, like seatCompare(), because the row is itself a link.
   // The button opens the existing composer (ballot-actions.js, loaded on /reps)
@@ -542,6 +687,14 @@
     if (!pid || !window.CMP_DATA || !window.CMP_DATA[pid]) return '';
     return '<button type="button" class="wrm-contact" data-pdx-contact-rep="' + esc(pid) + '">' +
       '\u2709\ufe0f Contact ' + esc(name || 'this official') + '</button>';
+  }
+
+  // ── One self-contained card per rep ─────────────────────────────────────
+  // Wraps the seat header row plus its Known-for tags, record and seat actions
+  // (through "Work this seat") so the chamber accent bar and border outline the
+  // whole rep, not just the top header strip. District Voice stays outside.
+  function repCardOpen(color) {
+    return '<div class="wrm-repcard" style="--wrm-accent:' + esc(color || '#60a5fa') + ';">';
   }
 
   function districtRoom(lv, reps) {

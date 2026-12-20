@@ -38,10 +38,10 @@ const css = read("compass-overlay.css");
 console.log("Static checks");
 const CLIPS = {
   "intro": "Hey, I'm Compass — welcome to PolitiDex. Tap 'Show me the four tabs' and I'll walk you through the four places to start, or ask me anything.",
-  "tour-record": "First up, Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
-  "tour-ballot": "Next is Ballot and Location. Want to know who represents you? Click here to pull up your exact ballot and compare your reps side by side.",
+  "tour-record": "Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
+  "tour-ballot": "Ballot and Location. Want to know who represents you? Click here to pull up your exact ballot and compare your reps side by side.",
   "tour-people": "Over here is Join the People. Set your own stances on the issues that matter — the more stances you add, the clearer it becomes which reps actually align with your views and have your best interest.",
-  "tour-district": "And finally, District Voice — where verified constituents speak up, organize locally, and reach their representatives directly.",
+  "tour-district": "District Voice — where verified constituents speak up, organize locally, and reach their representatives directly.",
   "tour-outro": "That's the tour."
 };
 let total = 0;
@@ -127,7 +127,7 @@ async function browserChecks() {
   };
   const snap = (p) => p.evaluate(() => ({
     tour: document.documentElement.getAttribute("data-pdx-compass-tour"),
-    step: (() => { const b = document.getElementById("pdx-compass-tourbar"); return b && !b.hidden ? b.querySelector(".pdx-co-tourbar-step").textContent : null; })(),
+    step: (() => { const b = document.getElementById("pdx-compass-tourbar"); if (!b || b.hidden) return null; if (b.getAttribute("data-complete") === "true") return "Tour complete"; const on = b.querySelector(".pdx-co-tourpill.is-on"); return on ? on.textContent.trim() : b.querySelector(".pdx-co-tourbar-step").textContent; })(),
     spot: document.querySelector(".pdx-co-tour-spot")?.getAttribute("data-pdxfc-tile") || null,
     chatOpen: !document.querySelector(".pdx-co-chat")?.hidden,
     coach: !!document.getElementById("pdx-first-visit-coach") && getComputedStyle(document.getElementById("pdx-first-visit-coach")).display !== "none",
@@ -170,7 +170,7 @@ async function browserChecks() {
       let s = await snap(p);
       check(tag + ": 'Show me the four tabs' keeps Welcome open and never opens the chat drawer", s.tour === "active" && s.coach && !s.chatOpen, JSON.stringify(s));
       check(tag + ": tour request is not sent to the AI", s.ai.length === 0, JSON.stringify(s.ai));
-      check(tag + ": Step 1/4 points at Explore the Record and plays tour-record.mp3", /^Step 1\/4/.test(s.step || "") && s.spot === "record" && s.clips.includes("tour-record.mp3"), JSON.stringify(s));
+      check(tag + ": open-direction pill 'Explore the Record' is active and plays tour-record.mp3", /^Explore the Record$/i.test(s.step || "") && s.spot === "record" && s.clips.includes("tour-record.mp3"), JSON.stringify(s));
       check(tag + ": karaoke caption bubble shows the spoken words", s.karaokeShown && s.karaokeWords > 10, JSON.stringify(s));
       const lit1 = s.karaokeLit;
       await p.waitForTimeout(2500);
@@ -234,7 +234,7 @@ async function browserChecks() {
       await p.tap('#pdx-compass-tourbar [data-tour="next"]');
       await p.waitForTimeout(900);
       let s = await snap(p);
-      check("mobile: Next advances to Step 2/4 Ballot and Location", /^Step 2\/4/.test(s.step || "") && s.spot === "ballot", JSON.stringify(s));
+      check("mobile: Next advances to the 'Ballot & Location' direction pill", /^Ballot & Location$/i.test(s.step || "") && s.spot === "ballot", JSON.stringify(s));
       await p.tap('#pdx-compass-tourbar [data-tour="skip"]');
       await p.waitForTimeout(900);
       s = await snap(p);
