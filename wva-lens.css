@@ -665,3 +665,8 @@
   .pdxv3-deck [data-pdxv3-deck-card][data-deck-slot="right"] { transform: translateX(calc(-50% + 68%)) scale(0.82); }
   .pdxv3-deck [data-pdxv3-deck-card] .pdxv3-deck-pct { font-size: 28px; }
 }
+
+.pdxv3-bench-n {
+  color: #94a3b8;
+  font-size: 10.5px;
+}
