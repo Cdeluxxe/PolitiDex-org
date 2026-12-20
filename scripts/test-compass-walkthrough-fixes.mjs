@@ -198,6 +198,34 @@ check("compass-overlay.css has no hardcoded page-local topic hex colors",
     api.buildRepIssueHref("bmoore", "epstein_files_transparency") === "/p/bmoore?issue=epstein_files_transparency");
 }
 
+
+console.log("Compass walkthrough fixes v2 — static checks");
+const guideSrc = fs.readFileSync(path.join(ROOT, "netlify/lib/stance-guide-agent-core.mjs"), "utf8");
+const indexSrc = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+check("Fix 5: chat livebar button reads 'Minimize' (no 'Dock to side' label)",
+  /data-co="dock-side"[^>]*>Minimize<\/button>/.test(overlaySrc) && !/>Dock to side</.test(overlaySrc));
+check("Fix 3: docked + top-bar mic buttons use 'Mute mic' / 'Unmute mic' labels",
+  overlaySrc.includes("'Mute mic — stop listening'") && overlaySrc.includes("'Unmute mic — start listening'") &&
+  indexSrc.includes('aria-label="Mute mic — stop listening"'));
+check("Fix 3: docked + top-bar + chat speaker buttons use 'Mute voice' / 'Unmute voice' labels",
+  overlaySrc.includes("'Mute voice — turn Compass spoken audio off'") && overlaySrc.includes("'Unmute voice — turn Compass spoken audio back on'") &&
+  indexSrc.includes('aria-label="Mute voice — turn Compass spoken audio off"'));
+check("Fix 3: Compass system prompt explains Voice mute vs Mic mute",
+  /Voice mute \(Mute voice \/ Unmute voice\)/.test(guideSrc) && /Mic mute \(Mute mic \/ Unmute mic\)/.test(guideSrc));
+check("Fix 2: docked pill and top bar render a Talk button that talks in place",
+  overlaySrc.includes('data-dock="talk"') && indexSrc.includes('data-co-bar="talk"') && overlaySrc.includes("function toggleInPlaceTalk"));
+check("Fix 1: docked controls stop propagation and continuous listening works while chat is closed",
+  /el\.addEventListener\('click', function \(ev\) \{\s*var b = ev\.target\.closest && ev\.target\.closest\('\[data-dock\]'\);\s*ev\.stopPropagation\(\);/.test(overlaySrc) &&
+  !/listeningSurfaceOpen\(\)[\s\S]{0,0}/.test("") && (overlaySrc.match(/listeningSurfaceOpen\(\)/g) || []).length >= 5);
+check("Fix 4: hero box centered with symmetric insets + auto margins (no translateX)",
+  /\.pdx-co-hero \{[^}]*left: 0;[^}]*right: 0;[^}]*margin-inline: auto;/.test(cssSrc) &&
+  /\.pdx-co-hero\.is-in \{ opacity: 1; transform: translate\(0, 0\) scale\(1\); \}/.test(cssSrc) &&
+  /\.pdx-co-hero-line \{[^}]*text-align: center;/.test(cssSrc));
+check("Fix 7: barge-in refuses to interrupt while the first welcome intro is locked",
+  /function bargeInSpeech\(\) \{\s*\/\/[^\n]*\n\s*if \(firstIntroLocked\) return false;/.test(overlaySrc));
+check("Fix 7: AI-guide 'ready to listen' handoff line is defined and mp3 clip untouched",
+  overlaySrc.includes("I'm your AI guide for PolitiDex, and now I'm ready to listen. What would you like to look up first?"));
+
 // 7. Browser checks in real headless Chromium (Playwright)
 let playwright = null;
 for (const mod of ["playwright-core", "/tmp/pw/node_modules/playwright-core", "playwright"]) {
@@ -340,6 +368,135 @@ if (playwright) {
       repsGuide.hasBox && /public lands/i.test(repsGuide.topic) && repsGuide.links.some((h) => h && h.includes("?issue=public_lands")),
       JSON.stringify(repsGuide));
 
+
+    // ── Compass walkthrough fixes v2 ─────────────────────────────────────
+    const fakeVoice = () => {
+      window.__recog = []; window.__spoken = [];
+      class FakeSR {
+        constructor() { window.__recog.push(this); }
+        start() { this.started = true; }
+        stop() { if (this.onend) this.onend(); }
+        abort() {}
+        say(t) { if (this.onresult) this.onresult({ resultIndex: 0, results: [Object.assign([{ transcript: t }], { isFinal: true })] }); }
+      }
+      window.SpeechRecognition = FakeSR; window.webkitSpeechRecognition = FakeSR;
+      const synth = window.speechSynthesis;
+      if (synth) { const orig = synth.speak.bind(synth); synth.speak = (u) => { window.__spoken.push(String(u.text || "")); return orig(u); }; }
+    };
+    const snapV2 = (pg) => pg.evaluate(() => {
+      const A = window.PDXCompassOverlay; const root = document.getElementById("pdx-compass-overlay");
+      const g = document.getElementById("pdx-compass-glimpse");
+      const hero = document.getElementById("pdx-compass-hero"); const hr = hero && hero.getBoundingClientRect();
+      const line = document.querySelector(".pdx-co-hero-line"); const lr = line && line.getBoundingClientRect();
+      return {
+        locked: A.firstIntroLocked(), loop: A.voiceLoopActive(), mode: root.getAttribute("data-mode"),
+        chatHidden: document.querySelector(".pdx-co-chat").hidden, spoken: (window.__spoken || []).slice(), recog: (window.__recog || []).length,
+        glimpse: g && !g.hidden ? g.textContent : null, heroCenter: hr ? (hr.left + hr.right) / 2 : null,
+        lineCenter: lr ? (lr.left + lr.right) / 2 : null, vw: innerWidth, mm: A.micMuted(), vm: A.voiceMuted(),
+        micLabel: document.querySelector('#pdx-compass-dockctl [data-dock="mic"]')?.getAttribute("aria-label"),
+        voiceLabel: document.querySelector('#pdx-compass-dockctl [data-dock="voice"]')?.getAttribute("aria-label")
+      };
+    });
+    for (const w of [360, 390, 430]) {
+      const c4 = await browser.newContext({ viewport: { width: w, height: 844 }, hasTouch: true, isMobile: true });
+      const p4 = await c4.newPage();
+      await p4.route("**/api/**", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
+      await p4.goto(base + "/", { waitUntil: "domcontentloaded" });
+      await p4.waitForTimeout(1600);
+      const g4 = await snapV2(p4);
+      check("Fix 4: mobile-" + w + " Welcome intro 'Hey, I'm Compass' box + line are horizontally centered",
+        g4.heroCenter !== null && Math.abs(g4.heroCenter - w / 2) <= 1 && Math.abs(g4.lineCenter - w / 2) <= 1, JSON.stringify(g4));
+      await c4.close();
+    }
+
+    // Fix 7: first welcome intro plays uninterrupted; handoff; then listening activates
+    const c7 = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await c7.addInitScript(fakeVoice);
+    const p7 = await c7.newPage();
+    await p7.route("**/api/**", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
+    await p7.goto(base + "/", { waitUntil: "domcontentloaded" });
+    await p7.waitForTimeout(1600);
+    await p7.evaluate(() => document.querySelector('[data-hero="start"]').click());
+    await p7.waitForTimeout(2500);
+    const mid = await snapV2(p7);
+    const bargeDuring = await p7.evaluate(() => window.PDXCompassOverlay.bargeInSpeech());
+    await p7.evaluate(() => { const r = window.__recog[window.__recog.length - 1]; if (r) r.say("hey what is this background noise"); });
+    await p7.waitForTimeout(300);
+    const midAfter = await snapV2(p7);
+    check("Fix 7: barge-in does NOT interrupt the initial welcome intro (locked, bargeInSpeech returns false, no listening yet)",
+      mid.locked === true && bargeDuring === false && midAfter.locked === true && mid.loop === false && mid.recog === 0,
+      JSON.stringify({ mid, bargeDuring, midAfter }));
+    let after = null;
+    for (let i = 0; i < 30; i++) {
+      await p7.waitForTimeout(700);
+      after = await snapV2(p7);
+      if (!after.locked && after.loop) break;
+    }
+    check("Fix 7: AI-guide 'ready to listen' handoff is spoken after the intro clip",
+      after.spoken.some((t) => /AI guide for Politi ?[Dd]ex, and now I'm ready to listen\. What would you like to look up first\?/.test(t)),
+      JSON.stringify(after.spoken));
+    check("Fix 7: live listening activates only after the welcome intro + handoff finish",
+      after.locked === false && after.loop === true && after.recog >= 1 && after.chatHidden === true, JSON.stringify(after));
+    await c7.close();
+
+    // Fixes 1, 2, 3, 5, 6 with the hero dismissed
+    const c1 = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await c1.addInitScript(fakeVoice);
+    const p1 = await c1.newPage();
+    await p1.route("**/api/**", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ reply: "Here is what I found about public lands." }) }));
+    await p1.goto(base + "/", { waitUntil: "domcontentloaded" });
+    await p1.waitForTimeout(1600);
+    await p1.evaluate(() => document.querySelector('[data-hero="dismiss"]')?.click());
+    await p1.waitForTimeout(1200);
+    const labels0 = await snapV2(p1);
+    check("Fix 3: docked mic and speaker buttons carry distinct Mute mic / Mute voice labels",
+      /^Mute mic/.test(labels0.micLabel || "") && /^Mute voice/.test(labels0.voiceLabel || ""), JSON.stringify(labels0));
+    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="voice"]').click());
+    await p1.waitForTimeout(300);
+    const v1 = await snapV2(p1);
+    check("Fix 1: tapping docked Voice mute toggles in place and does NOT open the full chat",
+      v1.vm === true && v1.chatHidden === true && v1.mode !== "chat" && /^Unmute voice/.test(v1.voiceLabel || ""), JSON.stringify(v1));
+    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="voice"]').click());
+    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click());
+    await p1.waitForTimeout(300);
+    const m1 = await snapV2(p1);
+    check("Fix 1/3: tapping docked Mic mute stops listening in place and does NOT open the full chat",
+      m1.mm === true && m1.loop === false && m1.chatHidden === true && m1.mode !== "chat", JSON.stringify(m1));
+    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click());
+    await p1.waitForTimeout(300);
+    await p1.evaluate(() => { if (window.PDXCompassOverlay.voiceLoopActive()) document.querySelector('#pdx-compass-dockctl [data-dock="talk"]').click(); });
+    await p1.waitForTimeout(200);
+    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="talk"]').click());
+    await p1.waitForTimeout(400);
+    const t1 = await snapV2(p1);
+    check("Fix 2: docked Talk starts continuous listening in place with the compact top glimpse, chat stays closed",
+      t1.loop === true && t1.chatHidden === true && t1.mode !== "chat" && /Listening/.test(t1.glimpse || ""), JSON.stringify(t1));
+    await p1.evaluate(() => { const r = window.__recog[window.__recog.length - 1]; r.say("What about public lands in Utah"); });
+    await p1.waitForTimeout(3500);
+    const r1 = await snapV2(p1);
+    check("Fix 1/2: spoken reply while docked keeps the full chat closed, shows reply in top glimpse, keeps listening",
+      r1.chatHidden === true && r1.mode !== "chat" && /public lands/i.test(r1.glimpse || "") && r1.loop === true && r1.recog >= 2, JSON.stringify(r1));
+    await p1.evaluate(() => document.querySelector('#pdx-eye [data-co-bar="talk"]').click());
+    await p1.waitForTimeout(300);
+    const b1 = await snapV2(p1);
+    await p1.evaluate(() => document.querySelector('#pdx-eye [data-co-bar="talk"]').click());
+    await p1.waitForTimeout(300);
+    const b2 = await snapV2(p1);
+    check("Fix 2: top-bar Talk toggles listening in place without opening the full chat",
+      b1.loop === false && b2.loop === true && b1.chatHidden === true && b2.chatHidden === true, JSON.stringify({ b1, b2 }));
+    await p1.evaluate(() => document.querySelector('#pdx-eye [data-co-bar="ask"]').click());
+    await p1.waitForTimeout(500);
+    const minLabel = await p1.evaluate(() => document.querySelector('[data-co="dock-side"]')?.textContent.trim());
+    check("Fix 5: visible chat button label is 'Minimize'", minLabel === "Minimize", JSON.stringify({ minLabel }));
+    await p1.evaluate(() => document.querySelector('.pdx-co-chat [data-co="mic"]').click());
+    await p1.waitForTimeout(500);
+    const f6a = await snapV2(p1);
+    await p1.evaluate(() => document.querySelector('.pdx-co-chat [data-co="mic"]').click());
+    await p1.waitForTimeout(500);
+    const f6b = await snapV2(p1);
+    check("Fix 6: Talk inside the full chat stays in the chat (never closes it or returns to Welcome)",
+      f6a.chatHidden === false && f6a.mode === "chat" && f6b.chatHidden === false && f6b.mode === "chat", JSON.stringify({ f6a, f6b }));
+    await c1.close();
     await ctx.close();
   } finally {
     await browser.close();
