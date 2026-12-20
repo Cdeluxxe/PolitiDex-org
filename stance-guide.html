@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Stance Guide (Prototype) — PolitiDex</title>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" onload="this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <!-- The shared inner-shell top bar, same sheet /mandate, /voice and /money wear. -->
+  <link rel="stylesheet" href="/shell-chrome.css" />
+  <style>
+    :root { --pdx-chrome: 3.25rem; color-scheme: dark; }
+    @supports (padding: env(safe-area-inset-top)) { :root { --pdx-chrome: calc(3.25rem + env(safe-area-inset-top, 0px)); } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0a0f1e; color: #e6e9f2; font-family: 'Barlow', system-ui, sans-serif; padding-top: var(--pdx-chrome); }
+    .sg-wrap { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.1rem; }
+    .sg-head { grid-column: 1 / -1; }
+    .sg-kicker { font-family: 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #f5d77a; font-size: .85rem; }
+    h1 { font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif; font-size: 2.3rem; letter-spacing: .04em; margin: .1rem 0 .2rem; font-weight: 400; }
+    .sg-sub { color: #9aa4bd; margin: 0 0 .6rem; font-size: .98rem; }
+    .sg-rule { display: inline-flex; gap: .4rem; align-items: center; border: 1px solid rgba(245,215,122,.35); background: rgba(245,215,122,.08); color: #f5d77a; border-radius: 999px; padding: .25rem .7rem; font-size: .85rem; }
+    .sg-progress { display: flex; gap: .35rem; margin-top: .7rem; flex-wrap: wrap; }
+    .sg-dot { width: 26px; height: 6px; border-radius: 4px; background: rgba(255,255,255,.1); }
+    .sg-dot.is-done { background: var(--pdx-ic); }
+    .sg-dot.is-cur { outline: 2px solid var(--pdx-ic); outline-offset: 1px; background: color-mix(in srgb, var(--pdx-ic) 45%, transparent); }
+    .sg-panel { background: #0f1629; border: 1px solid rgba(255,255,255,.07); border-radius: 14px; display: flex; flex-direction: column; min-height: 560px; }
+    #sg-chat { padding: 1rem; display: flex; flex-direction: column; gap: .7rem; overflow-y: auto; max-height: 78vh; }
+    .sg-msg { display: flex; }
+    .sg-user { justify-content: flex-end; }
+    .sg-bubble { max-width: 86%; padding: .65rem .9rem; border-radius: 14px; line-height: 1.45; font-size: 1rem; }
+    .sg-guide .sg-bubble { background: #16203a; border: 1px solid rgba(255,255,255,.06); border-bottom-left-radius: 4px; }
+    .sg-user .sg-bubble { background: #1d3a6b; border-bottom-right-radius: 4px; }
+    .sg-hook { font-size: 1.3rem; font-weight: 600; }
+    .sg-q { display: block; margin-top: .35rem; }
+    .sg-guide .sg-bubble .sg-pill { margin-bottom: .1rem; }
+    .sg-entry { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .sg-btn { appearance: none; cursor: pointer; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: #182240; color: #e6e9f2; padding: .55rem .9rem; font: inherit; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: .3rem; }
+    .sg-btn:hover { border-color: rgba(245,215,122,.6); }
+    .sg-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .sg-primary { background: #e0273f; border-color: #e0273f; color: #fff; font-weight: 600; }
+    .sg-ghost { background: transparent; }
+    .sg-pill { display: inline-flex; align-items: center; gap: .3rem; font-size: .78rem; font-weight: 600; letter-spacing: .02em; padding: .15rem .55rem; border-radius: 999px; color: var(--pdx-ic-ink, var(--pdx-ic)); background: var(--pdx-ic-soft); border: 1px solid var(--pdx-ic); white-space: nowrap; }
+    .sg-evidence { border: 1px solid rgba(255,255,255,.09); border-radius: 12px; background: #0c1326; padding: .8rem .9rem; }
+    .sg-ev-head { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .55rem; }
+    .sg-topic { color: #fff; font-weight: 600; text-decoration: none; font-size: 1.05rem; }
+    .sg-topic:hover { text-decoration: underline; }
+    .sg-ev-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .sg-ev-col { border-radius: 10px; padding: .55rem .7rem; background: rgba(255,255,255,.03); border-top: 3px solid rgba(255,255,255,.2); }
+    .sg-ev-col strong { font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: #b9c1d6; }
+    .sg-ev-col p { margin: .25rem 0 0; font-size: .93rem; line-height: 1.4; color: #d5d9e6; }
+    .sg-ev-sup { border-top-color: #3fbf7f; }
+    .sg-ev-opp { border-top-color: #d9695f; }
+    .sg-ev-link { display: inline-block; margin-top: .55rem; color: #f5d77a; font-size: .88rem; text-decoration: none; }
+    .sg-chips { display: flex; gap: .45rem; flex-wrap: wrap; }
+    .sg-chip { cursor: pointer; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04); color: #e6e9f2; padding: .4rem .8rem; font: inherit; font-size: .93rem; }
+    .sg-chip:hover { border-color: #f5d77a; }
+    .sg-form { display: flex; gap: .5rem; }
+    .sg-form input { flex: 1; min-width: 0; background: #0a0f1e; border: 1px solid rgba(255,255,255,.16); color: #fff; border-radius: 10px; padding: .65rem .8rem; font: inherit; }
+    .sg-form input:focus { outline: 2px solid rgba(245,215,122,.5); }
+    .sg-send { cursor: pointer; border: 0; border-radius: 10px; background: #e0273f; color: #fff; font: inherit; font-weight: 600; padding: 0 1rem; }
+    .sg-skip-link { align-self: flex-start; background: none; border: 0; color: #8d97b0; cursor: pointer; font: inherit; font-size: .88rem; text-decoration: underline; padding: 0; }
+    .sg-confirm { border: 2px solid #f5d77a; border-radius: 14px; background: linear-gradient(180deg, rgba(245,215,122,.08), rgba(245,215,122,.02)); padding: .9rem 1rem; }
+    .sg-confirm-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.35rem; letter-spacing: .03em; color: #f5d77a; font-weight: 700; }
+    .sg-confirm-title span { font-weight: 400; color: #f1e3b0; }
+    .sg-confirm-topic { display: flex; gap: .5rem; align-items: center; margin: .5rem 0; flex-wrap: wrap; }
+    .sg-side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .sg-sbs { background: rgba(10,15,30,.6); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: .6rem .75rem; }
+    .sg-sbs-h { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: #9aa4bd; margin-bottom: .35rem; }
+    .sg-sbs-h em { text-transform: none; letter-spacing: 0; }
+    blockquote { margin: 0; font-size: 1.02rem; color: #fff; line-height: 1.4; }
+    .sg-edit { margin-top: .5rem; display: flex; flex-direction: column; gap: .4rem; }
+    .sg-edit[hidden] { display: none; }
+    .sg-edit textarea { background: #0a0f1e; color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: .45rem; font: inherit; }
+    .sg-proposed { font-size: 1.4rem; font-weight: 700; font-family: 'Barlow Condensed', sans-serif; letter-spacing: .03em; }
+    .sg-d-support { color: #4fd18b; } .sg-d-oppose { color: #f0776b; } .sg-d-mixed { color: #f2c14e; } .sg-d-none { color: #9aa4bd; font-size: 1rem; }
+    .sg-dirs { display: flex; gap: .35rem; margin-top: .45rem; }
+    .sg-dir { cursor: pointer; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #cfd5e5; padding: .3rem .6rem; font: inherit; font-size: .88rem; }
+    .sg-dir.is-on { border-color: #f5d77a; background: rgba(245,215,122,.14); color: #fff; }
+    .sg-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+    .sg-fineprint { margin: .6rem 0 0; font-size: .82rem; color: #9aa4bd; }
+    .sg-payoff { border: 1px solid rgba(79,209,139,.4); background: rgba(79,209,139,.07); border-radius: 12px; padding: .85rem 1rem; }
+    .sg-payoff p { margin: .3rem 0 0; color: #cfd5e5; }
+    .sg-ledger { background: #0f1629; border: 1px solid rgba(255,255,255,.07); border-radius: 14px; padding: .9rem; align-self: start; position: sticky; top: calc(var(--pdx-chrome) + .8rem); }
+    .sg-ledger h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; margin: 0; letter-spacing: .04em; font-weight: 600; display: flex; justify-content: space-between; }
+    .sg-ledger-note { color: #9aa4bd; font-size: .84rem; margin: .3rem 0 .7rem; }
+    .sg-led { border-left: 3px solid var(--pdx-ic); background: rgba(255,255,255,.03); border-radius: 8px; padding: .5rem .65rem; margin-bottom: .55rem; }
+    .sg-led-top { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+    .sg-led-dir { font-weight: 700; font-size: .9rem; }
+    .sg-led-topic { display: block; color: #fff; text-decoration: none; font-weight: 600; margin: .3rem 0 .2rem; }
+    .sg-led blockquote { font-size: .92rem; color: #d5d9e6; }
+    .sg-led-meta { font-size: .78rem; color: #8d97b0; margin-top: .3rem; }
+    .sg-empty { color: #8d97b0; font-size: .92rem; }
+    .sg-ledger-actions { display: flex; gap: .5rem; margin-top: .6rem; }
+    .sg-ledger-toggle { display: none; }
+    @media (max-width: 860px) {
+      .sg-wrap { grid-template-columns: 1fr; }
+      .sg-ev-cols, .sg-side-by-side { grid-template-columns: 1fr; }
+      .sg-ledger { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="pdx-sh-bar">
+    <a class="pdx-sh-wordmark" href="/" title="PolitiDex — the front page">POLITI<span>DEX</span></a>
+    <nav class="pdx-sh-links" aria-label="PolitiDex">
+      <a class="pdx-sh-link" href="/reps"><span class="pdx-sh-full">🏛️ Who Represents Me</span><span class="pdx-sh-short">Reps</span></a>
+      <a class="pdx-sh-link" href="/#say-vs-do"><span class="pdx-sh-full">👁️ Find the Record</span><span class="pdx-sh-short">Record</span></a>
+      <a class="pdx-sh-link" href="/ballot"><span class="pdx-sh-full">⭐ Your Ballot</span><span class="pdx-sh-short">Ballot</span></a>
+      <a class="pdx-sh-link" href="/my-stances"><span class="pdx-sh-full">🧭 My Stances</span><span class="pdx-sh-short">Stances</span></a>
+      <a class="pdx-sh-link" href="/voice"><span class="pdx-sh-full">📣 District Voice</span><span class="pdx-sh-short">Voice</span></a>
+      <a class="pdx-sh-link" href="/"><span class="pdx-sh-full">&larr; Home</span><span class="pdx-sh-short">&larr; Home</span></a>
+    </nav>
+    <div id="pdx-shell-acct" data-pdx-acct-sig="unknown"></div>
+  </header>
+
+  <main class="sg-wrap">
+    <div class="sg-head">
+      <div class="sg-kicker">PolitiDex · Bound by Truth · Prototype</div>
+      <h1>Conversational Stance Guide</h1>
+      <p class="sg-sub">Talk it through one topic at a time. The guide suggests — <strong>you</strong> decide, in your own words.</p>
+      <span class="sg-rule">🔒 Sunlight rule: nothing is saved until you explicitly confirm it.</span>
+      <div class="sg-progress" id="sg-progress" aria-label="Topic progress in canonical branch order"></div>
+    </div>
+
+    <section class="sg-panel" aria-label="Conversation">
+      <div id="sg-chat" aria-live="polite"></div>
+    </section>
+
+    <aside class="sg-ledger" id="sg-ledger" aria-label="Transparency ledger">
+      <h2><span>🧾 Transparency Ledger</span><span id="sg-ledger-count">0</span></h2>
+      <p class="sg-ledger-note">Only stances you explicitly confirmed, with your exact words and when you confirmed them. Listed in canonical branch order.</p>
+      <div id="sg-ledger-list"></div>
+      <div class="sg-ledger-actions">
+        <button type="button" class="sg-btn" id="sg-export">⬇ Export JSON</button>
+        <button type="button" class="sg-btn sg-ghost" id="sg-reset">↺ Reset</button>
+      </div>
+    </aside>
+  </main>
+
+  <script defer src="/issue-map.js"></script>
+  <script defer src="/issue-colors.js"></script>
+  <script defer src="/stance-guide.js"></script>
+</body>
+</html>
