@@ -391,9 +391,57 @@
 
     // Wire events
     if (sendBtn) sendBtn.addEventListener('click', function () { handleSendText(); });
+    function ensureInputReady(el) {
+      if (!el) return;
+      el.readOnly = false;
+      el.disabled = false;
+      if (!el.getAttribute('inputmode')) el.setAttribute('inputmode', 'text');
+    }
+
+    function wireMobileKeyboardFocus(el) {
+      if (!el) return;
+      ensureInputReady(el);
+      var hadProgrammaticFocus = false;
+      // On iOS Safari / Android Chrome, a stale programmatic .focus() can show a
+      // blinking caret without raising the OS soft keyboard. Re-focusing cleanly
+      // inside a real user tap (never calling preventDefault) raises the keyboard.
+      el.addEventListener('pointerup', function () {
+        ensureInputReady(el);
+        if (hadProgrammaticFocus && doc.activeElement === el) {
+          hadProgrammaticFocus = false;
+          try { el.blur(); } catch (e) {}
+          try { el.focus(); } catch (e) {}
+        }
+      });
+      el.addEventListener('focus', function () {
+        ensureInputReady(el);
+      });
+      return function focusFromGesture(isDirectUserTap) {
+        ensureInputReady(el);
+        // Dismiss any fixed popup that could intercept touch/keyboard activation.
+        if (root.PDXCompassPopup) root.PDXCompassPopup.dismiss(doc);
+        if (!isDirectUserTap && root.innerWidth && root.innerWidth <= 760) {
+          hadProgrammaticFocus = true;
+          return;
+        }
+        hadProgrammaticFocus = false;
+        try { el.focus(); } catch (e) {}
+      };
+    }
+
+    var focusYourWords = wireMobileKeyboardFocus(inputEl);
+    wireMobileKeyboardFocus(confirmWordsEl);
+
     if (inputEl) {
+      var wordsLabel = doc.querySelector('label[for="cp-input"]');
+      if (wordsLabel) {
+        wordsLabel.addEventListener('click', function () {
+          ensureInputReady(inputEl);
+          try { inputEl.focus(); } catch (e) {}
+        });
+      }
       inputEl.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' && !ev.shiftKey) {
+        if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) {
           ev.preventDefault();
           handleSendText();
         }
@@ -540,7 +588,7 @@
       reopenPopupBtn.addEventListener('click', function () {
         if (root.PDXCompassPopup) {
           root.PDXCompassPopup.show({
-            onStart: function () { if (inputEl) inputEl.focus(); }
+            onStart: function () { if (focusYourWords) focusYourWords(true); }
           });
         }
       });
@@ -559,7 +607,7 @@
     if (root.PDXCompassPopup) {
       root.PDXCompassPopup.mount({
         onStart: function () {
-          if (inputEl) inputEl.focus();
+          if (focusYourWords) focusYourWords(true);
         }
       });
     }
@@ -567,7 +615,13 @@
 
   root.PDXCompassApp = {
     LEDGER_STORAGE_KEY: LEDGER_STORAGE_KEY,
-    boot: boot
+    boot: boot,
+    ensureInputReady: function (el) {
+      if (!el) return;
+      el.readOnly = false;
+      el.disabled = false;
+      if (!el.getAttribute('inputmode')) el.setAttribute('inputmode', 'text');
+    }
   };
 
   if (root.document) {

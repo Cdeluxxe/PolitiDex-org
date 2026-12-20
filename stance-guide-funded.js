@@ -92,6 +92,8 @@
     var fetchImpl = opts.fetch || (typeof fetch === 'function' ? fetch.bind(root) : null);
     var onScreenAction = typeof opts.onScreenAction === 'function' ? opts.onScreenAction : function () {};
     var onStateChange = typeof opts.onStateChange === 'function' ? opts.onStateChange : function () {};
+    var onStageDirections = typeof opts.onStageDirections === 'function' ? opts.onStageDirections : function () {};
+    var getPageManifest = typeof opts.getPageManifest === 'function' ? opts.getPageManifest : null;
     var initialTier = opts.tier || 'premium';
 
     var state = {
@@ -274,7 +276,11 @@
           }
         }
       } catch (e) { prefs = null; }
-      var reqBody = Object.assign({}, payload, prefs ? { preferences: prefs } : {}, {
+      var manifest = payload.pageManifest || null;
+      if (!manifest && getPageManifest) {
+        try { manifest = getPageManifest(); } catch (e) { manifest = null; }
+      }
+      var reqBody = Object.assign({}, payload, prefs ? { preferences: prefs } : {}, manifest ? { pageManifest: manifest } : {}, {
         budget: {
           tier: state.budget.tier,
           monthKey: state.budget.monthKey,
@@ -328,6 +334,9 @@
         }
 
         executeActions(data.actions);
+        if (data.stage_directions && typeof data.stage_directions === 'object') {
+          try { onStageDirections(data.stage_directions); } catch (e) {}
+        }
 
         if (Array.isArray(data.suggested_topics)) {
           for (var j = 0; j < data.suggested_topics.length; j++) {
@@ -354,14 +363,17 @@
       }
     }
 
-    function sendTurn(message) {
+    function sendTurn(message, turnOpts) {
       if (state.mode === 'paused') state.mode = 'frontier';
-      return sendPayload({
+      turnOpts = turnOpts || {};
+      var p = {
         mode: 'turn',
         message: String(message || ''),
         activeTopicKey: state.activeTopicKey,
         history: state.history.slice(-16)
-      });
+      };
+      if (turnOpts.pageManifest) p.pageManifest = turnOpts.pageManifest;
+      return sendPayload(p);
     }
 
     function sendVoiceAudio(audioBase64, mimeType) {

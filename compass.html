@@ -68,7 +68,7 @@
 
           <div class="cp-composer">
             <label for="cp-input" class="cp-eyebrow" style="margin:0">Your words (type or use the mic — say &ldquo;stop&rdquo; or &ldquo;revert&rdquo; anytime)</label>
-            <textarea id="cp-input" class="cp-input" placeholder="Example: I'm worried about prescription drug prices and the national debt — what are both sides saying?"></textarea>
+            <textarea id="cp-input" class="cp-input" rows="3" inputmode="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="Example: I'm worried about prescription drug prices and the national debt — what are both sides saying?"></textarea>
             <div class="cp-composer-row">
               <button type="button" id="cp-send-btn" class="cp-btn cp-btn-gold">Send to Compass</button>
               <button type="button" id="cp-mic-btn" class="cp-btn cp-btn-mic" data-recording="0">
@@ -98,7 +98,7 @@
             <button type="button" class="cp-dir-btn" data-dir="unclear" aria-pressed="false">Not Sure</button>
           </div>
           <label for="cp-confirm-words" class="cp-eyebrow" style="display:block;margin-bottom:0.35rem">Your Exact Words (edit freely before saving)</label>
-          <textarea id="cp-confirm-words" class="cp-input" style="min-height:3.6rem;margin-bottom:0.75rem"></textarea>
+          <textarea id="cp-confirm-words" class="cp-input" rows="2" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true" style="min-height:3.6rem;margin-bottom:0.75rem"></textarea>
           <div class="cp-composer-row">
             <button type="button" id="cp-confirm-save" class="cp-btn cp-btn-gold">Confirm &amp; Save to My Ledger</button>
             <button type="button" id="cp-confirm-cancel" class="cp-btn">Cancel / Don't Save</button>

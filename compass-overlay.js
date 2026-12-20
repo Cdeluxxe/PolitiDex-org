@@ -100,7 +100,8 @@
     replyDepth: 'brief',         // 'brief' | 'deep'
     citeSources: true,
     largeText: false,
-    reducedMotion: false
+    reducedMotion: false,
+    roamingMode: 'roam'          // 'roam' (active roaming) | 'dock' (minimized fixed side-dock)
   };
 
   /* ── storage helpers ─────────────────────────────────────────────────── */
@@ -126,6 +127,7 @@
           if (typeof p.citeSources === 'boolean') out.citeSources = p.citeSources;
           if (typeof p.largeText === 'boolean') out.largeText = p.largeText;
           if (typeof p.reducedMotion === 'boolean') out.reducedMotion = p.reducedMotion;
+          if (p.roamingMode === 'dock' || p.roamingMode === 'roam') out.roamingMode = p.roamingMode;
         }
       }
     } catch (e) {}
@@ -138,6 +140,7 @@
     if (!VOICE_PRESETS[next.voicePreset]) next.voicePreset = DEFAULT_SETTINGS.voicePreset;
     if (!SPEED_RATES[next.voiceSpeed]) next.voiceSpeed = DEFAULT_SETTINGS.voiceSpeed;
     if (next.replyDepth !== 'deep') next.replyDepth = 'brief';
+    if (next.roamingMode !== 'dock') next.roamingMode = 'roam';
     try {
       var store = ls();
       if (store) store.setItem(SETTINGS_KEY, JSON.stringify(next));
@@ -232,6 +235,23 @@
   }
 
   /* ═══════════════ Settings panel (/compass.html#settings) ═══════════════ */
+  function budgetStats() {
+    var spent = 0, turns = 0, cap = 0.42;
+    try {
+      var raw = ls() && ls().getItem(BUDGET_KEY);
+      if (raw) {
+        var b = JSON.parse(raw);
+        if (b && typeof b === 'object') {
+          spent = Number(b.spentUsd || 0);
+          turns = Number(b.turnsUsed || 0);
+          if (Number(b.budgetUsd) > 0) cap = Number(b.budgetUsd);
+        }
+      }
+    } catch (e) {}
+    var pct = Math.max(0, Math.min(100, Math.round((spent / (cap || 0.42)) * 100)));
+    return { spent: spent, turns: turns, cap: cap, pct: pct };
+  }
+
   function budgetSummary() {
     try {
       var raw = ls() && ls().getItem(BUDGET_KEY);
@@ -263,13 +283,26 @@
         }).join('') + '</select></div>';
     }
     sec.innerHTML =
-      '<h2 id="pdx-co-settings-title">Compass Settings</h2>' +
-      '<p class="pdx-co-set-note">Saved on this device only and applied to the floating Compass across PolitiDex.</p>' +
+      '<div class="pdx-co-profile-hero">' +
+        '<picture class="pdx-co-profile-art" aria-hidden="true">' +
+          '<source srcset="/assets/compass-truth-north.webp" type="image/webp" />' +
+          '<img src="/assets/compass-truth-north.png" alt="" width="76" height="76" decoding="async" />' +
+        '</picture>' +
+        '<div class="pdx-co-profile-hero-copy">' +
+          '<p class="pdx-co-profile-kicker">Compass Profile &middot; Bound by Truth</p>' +
+          '<h2 id="pdx-co-settings-title">Compass Profile &amp; Settings</h2>' +
+          '<p class="pdx-co-set-note">Neutral two-sided civic guide with live page spotlighting, ZIP-to-reps lookup, and hands-free voice. Saved on this device only.</p>' +
+          '<div class="pdx-co-cap-pills">' +
+            '<span>Two-Sided Debate</span><span>Live Page Spotlight</span><span>ZIP &rarr; Reps</span><span>Hands-Free Voice</span><span>Hard Sunlight: Never Auto-Saves</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
 
       '<fieldset class="pdx-co-set-group" data-group="presence"><legend>Presence &amp; Behavior</legend>' +
         row('pdx-co-set-floating', 'floating', 'Floating Compass across the site', 'Show the North-Star Compass orb in the corner of every page.') +
         row('pdx-co-set-welcome', 'welcome', 'First-visit welcome greeting', 'The one-time Truth intro and welcome question for new visitors.') +
         sel('pdx-co-set-mode', 'defaultMode', 'Default mode', 'How the floating Compass greets a first-time visitor.', [['welcome', 'Welcome prompt'], ['quiet', 'Quiet orb']]) +
+        sel('pdx-co-set-roam', 'roamingMode', 'Movement &amp; side-dock', 'Active Roaming lets Compass glide beside targets; Fixed Side-Dock parks it quietly on the edge until clicked.', [['roam', 'Active Roaming (alive)'], ['dock', 'Minimized Fixed Side-Dock']]) +
         row('pdx-co-set-guide', 'screenGuide', 'Screen-guide highlight &amp; auto-scroll', 'Let Compass scroll to and highlight records, bills, and topics on the page.') +
         '<div class="pdx-co-set-actions">' +
           '<button type="button" class="cp-btn cp-btn-gold" id="pdx-co-replay-intro">Replay &ldquo;Truth&rdquo; welcome intro</button>' +
@@ -296,6 +329,7 @@
       '</fieldset>' +
 
       '<fieldset class="pdx-co-set-group" data-group="privacy"><legend>Privacy &amp; Usage</legend>' +
+        '<div class="pdx-co-quota-track" aria-hidden="true"><div class="pdx-co-quota-fill" id="pdx-co-set-quota-fill"></div></div>' +
         '<p class="pdx-co-set-meter" id="pdx-co-set-meter"></p>' +
         '<p class="pdx-co-set-note">Nothing is saved without your click.</p>' +
         '<div class="pdx-co-set-actions">' +
@@ -316,6 +350,8 @@
       });
       var meter = sec.querySelector('#pdx-co-set-meter');
       if (meter) meter.textContent = budgetSummary();
+      var qFill = sec.querySelector('#pdx-co-set-quota-fill');
+      if (qFill) qFill.style.width = budgetStats().pct + '%';
     }
     function note(t) { var n = sec.querySelector('#pdx-co-set-note'); if (n) n.textContent = t; }
     paint();
@@ -531,24 +567,86 @@
         '</div>' +
         '<button type="button" class="pdx-co-btn pdx-co-handoff" data-co="handoff" hidden>Pick your direction in the Welcome &rarr;</button>' +
       '</section>' +
-      '<section class="pdx-co-card pdx-co-chat" role="dialog" aria-modal="false" aria-label="Talk with Compass" hidden>' +
+      '<section class="pdx-co-card pdx-co-chat" role="dialog" aria-modal="false" aria-label="Talk with Compass" data-view="chat" hidden>' +
         '<span class="pdx-co-head-watermark" aria-hidden="true">' + compassWatermarkSvg() + '</span>' +
-        '<div class="pdx-co-card-head"><span class="pdx-co-badge pdx-co-wordmark">Compass</span>' +
-          '<button type="button" class="pdx-co-x" data-co="quiet" aria-label="Close conversation">&times;</button></div>' +
-        '<div class="pdx-co-log" role="log" aria-live="polite"></div>' +
-        '<div class="pdx-co-chips" hidden aria-label="Topics you also touched on"></div>' +
-        '<form class="pdx-co-form">' +
-          '<label class="sr-only" for="pdx-co-input" style="position:absolute;left:-9999px">Your question for Compass</label>' +
-          '<textarea id="pdx-co-input" class="pdx-co-input" rows="3" placeholder="A bill, an issue, someone in office…"></textarea>' +
-          '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send</button>' +
-          '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="mic" aria-pressed="false"><span aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Talk</span></button>' +
-        '</form>' +
-        '<div class="pdx-co-livebar">' +
-          '<span class="pdx-co-status" aria-live="polite">Ready</span>' +
-          '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-stop" data-co="voice-stop" hidden>&#9632; Stop voice</button>' +
-          '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="quiet">Sit back / Quiet</button>' +
-          '<a class="pdx-co-settings-link" href="/compass.html#settings">Settings</a>' +
-          '<span class="pdx-co-budget" hidden></span>' +
+        '<div class="pdx-co-card-head">' +
+          '<span class="pdx-co-badge pdx-co-wordmark">Compass</span>' +
+          '<div class="pdx-co-head-actions">' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-profile-toggle" data-co="profile" aria-pressed="false" title="Open Compass Profile">Profile</button>' +
+            '<button type="button" class="pdx-co-x" data-co="quiet" aria-label="Close conversation">&times;</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pdx-co-chat-body">' +
+          '<div class="pdx-co-log" role="log" aria-live="polite"></div>' +
+          '<div class="pdx-co-chips" hidden aria-label="Topics you also touched on"></div>' +
+          '<form class="pdx-co-form">' +
+            '<label class="sr-only" for="pdx-co-input" style="position:absolute;left:-9999px">Your question for Compass</label>' +
+            '<textarea id="pdx-co-input" class="pdx-co-input" rows="3" inputmode="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="A bill, an issue, someone in office…"></textarea>' +
+            '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="mic" aria-pressed="false"><span aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Talk</span></button>' +
+          '</form>' +
+          '<div class="pdx-co-livebar">' +
+            '<span class="pdx-co-status" aria-live="polite">Ready</span>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-stop" data-co="voice-stop" hidden>&#9632; Stop voice</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="dock-side" title="Park Compass quietly on the side edge until clicked">Dock to side</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="quiet">Sit back / Quiet</button>' +
+            '<button type="button" class="pdx-co-settings-link pdx-co-settings-btn" data-co="profile">Compass Profile</button>' +
+            '<span class="pdx-co-budget" hidden></span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pdx-co-profile" hidden aria-label="Compass Profile">' +
+          '<div class="pdx-co-profile-banner">' +
+            '<picture class="pdx-co-profile-emblem" aria-hidden="true">' +
+              '<source srcset="/assets/compass-truth-north.webp" type="image/webp" />' +
+              '<img src="/assets/compass-truth-north.png" alt="" width="64" height="64" decoding="async" />' +
+            '</picture>' +
+            '<div>' +
+              '<h3 class="pdx-co-profile-title">Compass Profile</h3>' +
+              '<p class="pdx-co-profile-sub">Bound by Truth &middot; Neutral civic guide, live page spotlight, ZIP-to-reps, and hands-free voice. Never saves without your click.</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pdx-co-profile-card">' +
+            '<div class="pdx-co-profile-row-head"><span>Monthly AI Allowance</span><span class="pdx-co-profile-quota-txt"></span></div>' +
+            '<div class="pdx-co-quota-track" aria-hidden="true"><div class="pdx-co-quota-fill pdx-co-profile-quota-fill"></div></div>' +
+            '<p class="pdx-co-profile-hint">25% baseline (~$0.42/mo). If reached, manual browsing stays 100% open.</p>' +
+          '</div>' +
+          '<div class="pdx-co-profile-card">' +
+            '<span class="pdx-co-profile-label">Movement &amp; Presence</span>' +
+            '<div class="pdx-co-roam-seg" role="group" aria-label="Compass movement mode">' +
+              '<button type="button" class="pdx-co-seg-btn" data-co-roam="roam" aria-pressed="true">Active Roaming</button>' +
+              '<button type="button" class="pdx-co-seg-btn" data-co-roam="dock" aria-pressed="false">Fixed Side-Dock</button>' +
+            '</div>' +
+            '<p class="pdx-co-profile-hint">Active Roaming glides beside items and yields when you scroll or type. Side-Dock parks still on the edge until clicked.</p>' +
+            '<label class="pdx-co-p-check"><input type="checkbox" data-p-setting="screenGuide" /> <span>Live spotlight &amp; smooth scroll</span></label>' +
+            '<label class="pdx-co-p-check"><input type="checkbox" data-p-setting="reducedMotion" /> <span>Reduced motion</span></label>' +
+          '</div>' +
+          '<div class="pdx-co-profile-card">' +
+            '<span class="pdx-co-profile-label">Voice &amp; Concierge</span>' +
+            '<div class="pdx-co-p-field"><label for="pdx-co-p-voice">Voice</label>' +
+              '<select id="pdx-co-p-voice" data-p-setting="voicePreset">' +
+                '<option value="british_concierge">British Concierge</option>' +
+                '<option value="warm_guide">Warm Guide</option>' +
+                '<option value="clear_anchor">Clear Anchor</option>' +
+                '<option value="text_only">Text-only</option>' +
+              '</select></div>' +
+            '<div class="pdx-co-p-field"><label for="pdx-co-p-speed">Speed</label>' +
+              '<select id="pdx-co-p-speed" data-p-setting="voiceSpeed">' +
+                '<option value="calm">Calm</option><option value="normal">Normal</option><option value="brisk">Brisk</option>' +
+              '</select></div>' +
+            '<label class="pdx-co-p-check"><input type="checkbox" data-p-setting="voiceAutoSpeak" /> <span>Auto-speak replies (hands-free loop)</span></label>' +
+            '<div class="pdx-co-p-field"><label for="pdx-co-p-depth">Replies</label>' +
+              '<select id="pdx-co-p-depth" data-p-setting="replyDepth">' +
+                '<option value="brief">Plain &amp; Brief</option><option value="deep">Deep Dive</option>' +
+              '</select></div>' +
+            '<label class="pdx-co-p-check"><input type="checkbox" data-p-setting="citeSources" /> <span>Always cite official quotes &amp; bills</span></label>' +
+            '<label class="pdx-co-p-check"><input type="checkbox" data-p-setting="largeText" /> <span>Larger text</span></label>' +
+          '</div>' +
+          '<div class="pdx-co-profile-foot">' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm" data-co="chat-view">&larr; Back to Chat</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="preview-voice">&#128266; Test Voice</button>' +
+            '<a class="pdx-co-settings-link" href="/compass.html#settings">Full Compass page &rarr;</a>' +
+          '</div>' +
+          '<p class="pdx-co-profile-status" role="status" aria-live="polite"></p>' +
         '</div>' +
       '</section>' +
       '<div class="pdx-co-orb-wrap">' +
@@ -578,7 +676,13 @@
       orbWrap: el.querySelector('.pdx-co-orb-wrap'),
       orb: el.querySelector('.pdx-co-orb'),
       handoff: el.querySelector('[data-co="handoff"]'),
-      rose: el.querySelector('.pdx-co-rose')
+      rose: el.querySelector('.pdx-co-rose'),
+      chatBody: el.querySelector('.pdx-co-chat-body'),
+      profile: el.querySelector('.pdx-co-profile'),
+      profileToggle: el.querySelector('.pdx-co-profile-toggle'),
+      profileQuotaTxt: el.querySelector('.pdx-co-profile-quota-txt'),
+      profileQuotaFill: el.querySelector('.pdx-co-profile-quota-fill'),
+      profileStatus: el.querySelector('.pdx-co-profile-status')
     };
     ui.hello.textContent = HELLO;
     ui.intro.textContent = INTRO;
@@ -705,6 +809,7 @@
     markWelcomed(true);
     ui.welcome.hidden = true;
     ui.chat.hidden = false;
+    setDrawerView(opts.view === 'profile' ? 'profile' : 'chat');
     ui.root.setAttribute('data-mode', 'chat');
     ui.orb.setAttribute('aria-expanded', 'true');
     if (!ui.log.children.length) {
@@ -799,8 +904,10 @@
     controllerPromise = loadScript(FUNDED_SRC).then(function () {
       if (!root.PDXStanceGuideFunded || typeof root.PDXStanceGuideFunded.createFundedController !== 'function') return null;
       controller = root.PDXStanceGuideFunded.createFundedController({
-        onStateChange: function (st) { renderBudget(st); },
-        onScreenAction: function (act) { handleScreenAction(act); }
+        onStateChange: function (st) { renderBudget(st); paintProfileView(); },
+        onScreenAction: function (act) { handleScreenAction(act); },
+        onStageDirections: function (dirs) { executeStageDirections(dirs); },
+        getPageManifest: function () { return collectPageManifest(); }
       });
       renderBudget(controller.getState());
       return controller;
@@ -1139,10 +1246,12 @@
 
   function dockBeside(el) {
     if (!ui || !el || introActive) return;
+    if (readSettings().roamingMode === 'dock') return;
     if (prefersReducedMotion()) {
-      // Reduced motion: stay in the corner, just aim the needle.
+      // Reduced motion: stay in the corner, just aim the needle & apply instant crisp lock-on.
       dockTarget = el;
       aimNeedleAt(el);
+      triggerScaleFocusEasing(el);
       return;
     }
     var size = ui.orb.getBoundingClientRect().width || 64;
@@ -1155,6 +1264,7 @@
     ui.root.setAttribute('data-docked', 'true');
     dockTarget = el;
     dockScrollY = root.pageYOffset || 0;
+    triggerScaleFocusEasing(el);
     requestAnimationFrame(function () {
       if (!dockTarget) return;
       ui.orbWrap.style.left = pos.left + 'px';
@@ -1166,6 +1276,7 @@
 
   function undock() {
     dockTarget = null;
+    clearFocusEasing();
     if (!ui) return;
     setNeedle(0);
     if (ui.root.getAttribute('data-docked') === 'true') {
@@ -1248,7 +1359,7 @@
 
   function clearHighlight() {
     undock();
-    if (highlightEl) { highlightEl.classList.remove('pdx-co-highlight'); highlightEl = null; }
+    if (highlightEl) { highlightEl.classList.remove('pdx-co-highlight'); highlightEl.classList.remove('pdx-co-spotlight'); highlightEl = null; }
     if (pillEl && pillEl.parentNode) pillEl.parentNode.removeChild(pillEl);
     pillEl = null;
     pillTarget = null;
@@ -1286,6 +1397,602 @@
     }
     if (!el) return false;
     return highlightTarget(el, label);
+  }
+
+  /* ── AI-Directed Spatial Agency + Roaming vs. Fixed Side-Dock ────────── */
+  var yieldTimer = null;
+  var programmaticScrollUntil = 0;
+  var programmaticClickUntil = 0;
+
+  /* ── Scale-and-Focus Easing (Attention Swell -> Tight Lock-On) ───────── */
+  var focusPhaseTimers = [];
+
+  function clearFocusEasing() {
+    for (var i = 0; i < focusPhaseTimers.length; i++) clearTimeout(focusPhaseTimers[i]);
+    focusPhaseTimers = [];
+    if (ui && ui.root) {
+      ui.root.classList.remove('is-attention-swell');
+      ui.root.classList.remove('is-focus-lock');
+      ui.root.removeAttribute('data-focus-phase');
+    }
+  }
+
+  function triggerScaleFocusEasing(targetEl, opts) {
+    opts = opts || {};
+    if (!ui || !ui.root || introActive) return null;
+    if (readSettings().roamingMode === 'dock') return null;
+    clearFocusEasing();
+    if (targetEl) {
+      try { lookAtElement(targetEl); aimNeedleAt(targetEl); } catch (e) {}
+    }
+    if (prefersReducedMotion()) {
+      ui.root.classList.add('is-focus-lock');
+      ui.root.setAttribute('data-focus-phase', 'lock');
+      return 'lock';
+    }
+    ui.root.classList.add('is-attention-swell');
+    ui.root.setAttribute('data-focus-phase', 'swell');
+    var swellMs = typeof opts.swellMs === 'number' && opts.swellMs >= 40 ? opts.swellMs : 380;
+    var tLock = setTimeout(function () {
+      if (!ui || !ui.root || readSettings().roamingMode === 'dock') return;
+      ui.root.classList.remove('is-attention-swell');
+      ui.root.classList.add('is-focus-lock');
+      ui.root.setAttribute('data-focus-phase', 'lock');
+      var aimEl = targetEl || dockTarget;
+      if (aimEl && aimEl !== doc.body) {
+        try { lookAtElement(aimEl); aimNeedleAt(aimEl); } catch (e) {}
+      }
+    }, swellMs);
+    focusPhaseTimers.push(tLock);
+    return 'swell';
+  }
+
+  /* ── Visible Compass Guided Pointer (Multi-Step Walkthrough) ─────────── */
+  var pointerEl = null;
+  var pointerPillEl = null;
+  var walkthroughActive = false;
+  var walkthroughRunId = 0;
+  var walkthroughTimers = [];
+  var walkthroughSpotEl = null;
+  var pointerTapCount = 0;
+
+  var DESTRUCTIVE_TAP_RE = /\b(delete|remove|logout|log\s*out|sign\s*out|submit|save|confirm|publish|send|post|pay|checkout|purchase|reset|revoke|disconnect|deactivate)\b/i;
+
+  function ensurePointerEl() {
+    if (pointerEl && pointerEl.parentNode) return pointerEl;
+    var el = doc.createElement('div');
+    el.className = 'pdx-co-pointer';
+    el.setAttribute('aria-hidden', 'true');
+    el.setAttribute('data-compass-pointer', 'true');
+    el.innerHTML =
+      '<div class="pdx-co-pointer-tip">' +
+        '<span class="pdx-co-pointer-ripple"></span>' +
+        '<svg class="pdx-co-pointer-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="pdxCoPtrGold" x1="4" y1="3" x2="26" y2="28" gradientUnits="userSpaceOnUse">' +
+              '<stop offset="0%" stop-color="#FFF6CC"/>' +
+              '<stop offset="48%" stop-color="#F5C542"/>' +
+              '<stop offset="100%" stop-color="#52C8FF"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<path d="M5 3.5L25.5 14.2L16.4 16.9L12.6 26.2L5 3.5Z" fill="url(#pdxCoPtrGold)" stroke="#0B1628" stroke-width="2.1" stroke-linejoin="round"/>' +
+          '<circle cx="5.4" cy="4.2" r="2.2" fill="#E6F7FF"/>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="pdx-co-pointer-pill"></div>';
+    doc.body.appendChild(el);
+    pointerEl = el;
+    pointerPillEl = el.querySelector('.pdx-co-pointer-pill');
+    return pointerEl;
+  }
+
+  function isSafeWalkthroughTapTarget(el) {
+    if (!el || !el.tagName) return false;
+    if (ui && ui.root && ui.root.contains(el)) return false;
+    if (el.disabled || el.getAttribute('aria-disabled') === 'true') return false;
+    var tag = el.tagName.toUpperCase();
+    var typeAttr = String(el.getAttribute('type') || '').toLowerCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return false;
+    if (typeAttr === 'submit' || typeAttr === 'reset') return false;
+    if (tag === 'BUTTON' && el.closest && el.closest('form') && typeAttr !== 'button') return false;
+    var textBlob = [
+      el.getAttribute('aria-label') || '',
+      el.getAttribute('data-action') || '',
+      el.id || '',
+      (el.textContent || '').slice(0, 80)
+    ].join(' ');
+    if (DESTRUCTIVE_TAP_RE.test(textBlob)) return false;
+    if (tag === 'A') {
+      var href = String(el.getAttribute('href') || '').trim();
+      var targetAttr = String(el.getAttribute('target') || '').toLowerCase();
+      if (targetAttr === '_blank') return false;
+      if (/^(javascript:|mailto:|tel:|https?:|\/\/)/i.test(href)) return false;
+      if (href.charAt(0) === '#') return true;
+      return false;
+    }
+    if (el.getAttribute('role') === 'tab') return true;
+    if (el.getAttribute('data-compass-safe-tap') === 'true') return true;
+    if (tag === 'BUTTON' && (
+      el.hasAttribute('aria-controls') ||
+      el.hasAttribute('aria-expanded') ||
+      el.hasAttribute('data-tab') ||
+      el.hasAttribute('data-view') ||
+      el.hasAttribute('data-filter') ||
+      el.hasAttribute('data-section')
+    )) return true;
+    return false;
+  }
+
+  function clearWalkthroughTimers() {
+    for (var i = 0; i < walkthroughTimers.length; i++) clearTimeout(walkthroughTimers[i]);
+    walkthroughTimers = [];
+  }
+
+  function cancelWalkthrough() {
+    walkthroughRunId++;
+    walkthroughActive = false;
+    clearWalkthroughTimers();
+    if (walkthroughSpotEl) {
+      walkthroughSpotEl.classList.remove('pdx-co-spotlight');
+      walkthroughSpotEl = null;
+    }
+    if (ui && ui.root) ui.root.removeAttribute('data-walkthrough');
+    if (pointerEl) {
+      pointerEl.classList.remove('is-visible');
+      pointerEl.classList.remove('is-tapping');
+      pointerEl.removeAttribute('data-step-index');
+      pointerEl.removeAttribute('data-step-target');
+      pointerEl.removeAttribute('data-step-action');
+    }
+  }
+
+  function runWalkthrough(rawSteps, opts) {
+    opts = opts || {};
+    if (!ui || !ui.root || introActive) return false;
+    if (readSettings().roamingMode === 'dock') return false;
+    if (!Array.isArray(rawSteps) || !rawSteps.length) return false;
+
+    var steps = [];
+    for (var i = 0; i < rawSteps.length && steps.length < 8; i++) {
+      var item = rawSteps[i];
+      var obj = typeof item === 'string' ? { target: item } : (item && typeof item === 'object' ? item : null);
+      if (!obj || !obj.target) continue;
+      steps.push({
+        target: String(obj.target).trim(),
+        label: obj.label ? String(obj.label).trim().slice(0, 80) : '',
+        action: String(obj.action || 'tap').toLowerCase() === 'hover' ? 'hover' : 'tap',
+        waitMs: (typeof obj.waitMs === 'number' && obj.waitMs >= 120) ? Math.min(5000, obj.waitMs) : null
+      });
+    }
+    if (!steps.length) return false;
+
+    cancelWalkthrough();
+    var runId = walkthroughRunId;
+    walkthroughActive = true;
+    pointerTapCount = 0;
+    ui.root.setAttribute('data-walkthrough', 'active');
+
+    var ptr = ensurePointerEl();
+    ptr.setAttribute('data-tap-count', '0');
+
+    // Launch pointer from the Compass orb center
+    var vw = root.innerWidth || 1024;
+    var vh = root.innerHeight || 768;
+    var startX = vw - 56;
+    var startY = vh - 56;
+    try {
+      var orbRect = ui.orb.getBoundingClientRect();
+      if (orbRect && orbRect.width > 0) {
+        startX = Math.round(orbRect.left + orbRect.width / 2);
+        startY = Math.round(orbRect.top + orbRect.height / 2);
+      }
+    } catch (e) {}
+
+    var prevTransition = ptr.style.transition;
+    ptr.style.transition = 'none';
+    ptr.style.left = startX + 'px';
+    ptr.style.top = startY + 'px';
+    if (pointerPillEl) pointerPillEl.textContent = '';
+    ptr.classList.add('is-visible');
+    // Force layout flush so the first glide animates cleanly from the orb
+    try { void ptr.offsetWidth; } catch (e) {}
+    ptr.style.transition = prevTransition || '';
+
+    var reduced = prefersReducedMotion();
+    var travelMs = typeof opts.travelMs === 'number' ? opts.travelMs : (reduced ? 0 : 420);
+    var tapDurationMs = reduced ? 120 : 480;
+
+    function finishWalkthrough() {
+      if (runId !== walkthroughRunId) return;
+      if (opts.keepVisible) return;
+      var holdMs = typeof opts.endHoldMs === 'number' ? opts.endHoldMs : (reduced ? 250 : 750);
+      var tEnd = setTimeout(function () {
+        if (runId !== walkthroughRunId) return;
+        cancelWalkthrough();
+      }, holdMs);
+      walkthroughTimers.push(tEnd);
+    }
+
+    function executeStep(idx) {
+      if (runId !== walkthroughRunId) return;
+      if (readSettings().roamingMode === 'dock') { cancelWalkthrough(); return; }
+      if (idx >= steps.length) { finishWalkthrough(); return; }
+
+      var step = steps[idx];
+      var el = resolveCompassTarget(step.target);
+      if (!el) {
+        executeStep(idx + 1);
+        return;
+      }
+
+      var needsScroll = !inViewport(el);
+      if (needsScroll) {
+        programmaticScrollUntil = Date.now() + 1200;
+        try { el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+      }
+
+      function positionAndRunStep() {
+        if (runId !== walkthroughRunId) return;
+        if (readSettings().roamingMode === 'dock') { cancelWalkthrough(); return; }
+
+        if (walkthroughSpotEl && walkthroughSpotEl !== el) {
+          walkthroughSpotEl.classList.remove('pdx-co-spotlight');
+        }
+        walkthroughSpotEl = el;
+        el.classList.add('pdx-co-spotlight');
+
+        if (idx === 0) {
+          dockBeside(el);
+        } else {
+          triggerScaleFocusEasing(el);
+        }
+
+        var r = el.getBoundingClientRect();
+        var cx = Math.round(Math.max(12, Math.min((root.innerWidth || 1024) - 24, r.left + r.width / 2)));
+        var cy = Math.round(Math.max(12, Math.min((root.innerHeight || 768) - 24, r.top + r.height / 2)));
+
+      ptr.classList.remove('is-tapping');
+      ptr.setAttribute('data-step-index', String(idx));
+      ptr.setAttribute('data-step-target', step.target);
+      ptr.setAttribute('data-step-action', step.action);
+      ptr.style.left = cx + 'px';
+      ptr.style.top = cy + 'px';
+      if (pointerPillEl) {
+        pointerPillEl.textContent = step.label || ((idx + 1) + '. ' + (step.action === 'hover' ? 'See ' : 'Tap ') + describeTarget(el));
+      }
+
+        var tArrive = setTimeout(function () {
+          if (runId !== walkthroughRunId) return;
+          if (step.action !== 'hover') {
+            pointerTapCount++;
+            ptr.setAttribute('data-tap-count', String(pointerTapCount));
+            ptr.classList.add('is-tapping');
+            if (isSafeWalkthroughTapTarget(el)) {
+              programmaticClickUntil = Date.now() + 140;
+              try { el.click(); } catch (e) {}
+            }
+            var tRelease = setTimeout(function () {
+              if (runId !== walkthroughRunId) return;
+              if (!opts.keepTapping) ptr.classList.remove('is-tapping');
+            }, tapDurationMs);
+            walkthroughTimers.push(tRelease);
+          }
+          var waitMs = step.waitMs != null ? step.waitMs : (typeof opts.defaultWaitMs === 'number' ? opts.defaultWaitMs : (reduced ? 280 : 900));
+          var tNext = setTimeout(function () {
+            executeStep(idx + 1);
+          }, waitMs);
+          walkthroughTimers.push(tNext);
+        }, travelMs);
+        walkthroughTimers.push(tArrive);
+      }
+
+      if (needsScroll && !reduced) {
+        var tScroll = setTimeout(positionAndRunStep, 340);
+        walkthroughTimers.push(tScroll);
+      } else {
+        positionAndRunStep();
+      }
+    }
+
+    executeStep(0);
+    return true;
+  }
+
+  function setOrbScale(scale) {
+    if (!ui || !ui.root) return;
+    if (scale === 'compact' || scale === 'engaged') ui.root.setAttribute('data-scale', scale);
+    else ui.root.setAttribute('data-scale', 'normal');
+  }
+
+  function yieldActiveGlide() {
+    if (!ui || !ui.root) return;
+    var wasDocked = ui.root.getAttribute('data-docked') === 'true';
+    var wasWalking = walkthroughActive;
+    if (wasWalking) cancelWalkthrough();
+    clearFocusEasing();
+    if (wasDocked) undock();
+    setOrbScale('normal');
+    if (readSettings().roamingMode === 'roam' && ui.root.getAttribute('data-mode') === 'idle') {
+      ui.root.classList.add('pdx-co-yielding');
+      if (yieldTimer) clearTimeout(yieldTimer);
+      yieldTimer = setTimeout(function () {
+        yieldTimer = null;
+        if (ui && ui.root) ui.root.classList.remove('pdx-co-yielding');
+      }, 900);
+    }
+  }
+
+  function setRoamingMode(mode, opts) {
+    opts = opts || {};
+    var nextMode = mode === 'dock' ? 'dock' : 'roam';
+    writeSettings({ roamingMode: nextMode });
+    if (nextMode === 'dock') {
+      cancelWalkthrough();
+      clearFocusEasing();
+      undock();
+      clearHighlight();
+      setOrbScale('normal');
+      if (opts.closeDrawer && ui && !ui.chat.hidden) sitBack();
+    }
+    applyRoamingMode();
+    paintProfileView();
+    return nextMode;
+  }
+
+  function applyRoamingMode() {
+    if (!ui || !ui.root) return;
+    var s = readSettings();
+    var mode = s.roamingMode === 'dock' ? 'dock' : 'roam';
+    ui.root.setAttribute('data-roam-mode', mode);
+    if (mode === 'dock') {
+      cancelWalkthrough();
+      clearFocusEasing();
+      undock();
+      ui.root.classList.remove('pdx-co-yielding');
+      if (ui.orb) ui.orb.setAttribute('aria-label', 'Compass (side-docked) — click to wake');
+    } else {
+      if (ui.orb) ui.orb.setAttribute('aria-label', 'Compass — open your guide');
+    }
+  }
+
+  function setDrawerView(view) {
+    if (!ui || !ui.chat) return;
+    var isProfile = view === 'profile';
+    ui.chat.setAttribute('data-view', isProfile ? 'profile' : 'chat');
+    if (ui.chatBody) ui.chatBody.hidden = isProfile;
+    if (ui.profile) ui.profile.hidden = !isProfile;
+    if (ui.profileToggle) {
+      ui.profileToggle.setAttribute('aria-pressed', isProfile ? 'true' : 'false');
+      ui.profileToggle.textContent = isProfile ? 'Chat' : 'Profile';
+    }
+    if (isProfile) paintProfileView();
+  }
+
+  function paintProfileView() {
+    if (!ui || !ui.profile) return;
+    var s = readSettings();
+    var b = budgetStats();
+    if (ui.profileQuotaTxt) {
+      ui.profileQuotaTxt.textContent = '$' + b.spent.toFixed(2) + ' / $' + b.cap.toFixed(2) + ' (' + b.turns + ' turns)';
+    }
+    if (ui.profileQuotaFill) ui.profileQuotaFill.style.width = b.pct + '%';
+    Array.prototype.forEach.call(ui.profile.querySelectorAll('[data-co-roam]'), function (btn) {
+      var active = btn.getAttribute('data-co-roam') === (s.roamingMode === 'dock' ? 'dock' : 'roam');
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    var P_BOOLS = ['screenGuide', 'reducedMotion', 'voiceAutoSpeak', 'citeSources', 'largeText'];
+    Array.prototype.forEach.call(ui.profile.querySelectorAll('[data-p-setting]'), function (el) {
+      var k = el.getAttribute('data-p-setting');
+      if (P_BOOLS.indexOf(k) !== -1) el.checked = !!s[k];
+      else if (s[k] != null) el.value = s[k];
+    });
+  }
+
+  function collectPageManifest() {
+    var targets = [];
+    var seen = {};
+    var vw = root.innerWidth || (doc.documentElement && doc.documentElement.clientWidth) || 0;
+    var vh = root.innerHeight || (doc.documentElement && doc.documentElement.clientHeight) || 0;
+    var selectors = [
+      '[data-compass-target]',
+      '#hero-showcase',
+      '#pdx-eye',
+      '#pdx-home-destinations a[href]',
+      '[role="tab"]',
+      'main section[id]',
+      'article[id]'
+    ];
+    function addEl(el) {
+      if (!el || !el.getBoundingClientRect) return;
+      if (ui && ui.root && ui.root.contains(el)) return;
+      if (!visible(el)) return;
+      var id = el.getAttribute('data-compass-target') || el.id || '';
+      if (!id) return;
+      id = String(id).trim().slice(0, 80);
+      if (!id || seen[id]) return;
+      seen[id] = true;
+      var r = el.getBoundingClientRect();
+      var vis = r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw;
+      var label = el.getAttribute('aria-label') || el.getAttribute('data-compass-label') ||
+        (el.querySelector && (el.querySelector('.pdxdest-lb, h1, h2, h3') || {}).textContent) ||
+        el.textContent || id;
+      label = String(label || id).replace(/\s+/g, ' ').trim().slice(0, 96);
+      var tag = (el.tagName || '').toLowerCase();
+      var kind = el.getAttribute('role') === 'tab' ? 'tab'
+        : tag === 'button' ? 'button'
+        : tag === 'a' ? 'link'
+        : tag === 'section' || tag === 'nav' ? 'section'
+        : 'card';
+      targets.push({
+        id: id,
+        label: label,
+        kind: kind,
+        visible: vis,
+        rect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }
+      });
+    }
+    for (var i = 0; i < selectors.length; i++) {
+      var list = doc.querySelectorAll(selectors[i]);
+      for (var j = 0; j < list.length; j++) addEl(list[j]);
+    }
+    targets.sort(function (a, b) {
+      if (a.visible !== b.visible) return a.visible ? -1 : 1;
+      return a.rect.y - b.rect.y;
+    });
+    return {
+      path: (root.location && root.location.pathname) ? root.location.pathname : '/',
+      title: (doc.title || '').slice(0, 96),
+      viewport: { w: vw, h: vh },
+      targets: targets.slice(0, 20)
+    };
+  }
+
+  function resolveCompassTarget(ref) {
+    if (!ref) return null;
+    if (typeof ref === 'object' && ref.target) ref = ref.target;
+    var s = String(ref || '').trim();
+    if (!s) return null;
+    var clean = s.replace(/^#/, '');
+    var el = doc.querySelector('[data-compass-target="' + cssEscape(clean) + '"]') || doc.getElementById(clean);
+    if (el && visible(el)) return el;
+    if (/^[#.]?[a-zA-Z0-9_-]{1,80}$/.test(s)) {
+      try {
+        var q = doc.querySelector(s);
+        if (q && visible(q)) return q;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function glideToAnchor(anchor) {
+    if (!ui || !ui.orbWrap || introActive) return false;
+    if (readSettings().roamingMode === 'dock' || prefersReducedMotion()) return false;
+    var vw = root.innerWidth || 1024;
+    var vh = root.innerHeight || 768;
+    var size = (ui.orb && ui.orb.getBoundingClientRect().width) || 64;
+    var m = 18;
+    var coords = {
+      'top-left': { left: m, top: 76 },
+      'top-right': { left: vw - size - m, top: 76 },
+      'center-left': { left: m, top: Math.round((vh - size) / 2) },
+      'center-right': { left: vw - size - m, top: Math.round((vh - size) / 2) },
+      'bottom-left': { left: m, top: vh - size - 28 },
+      'bottom-right': { left: vw - size - m, top: vh - size - 28 }
+    }[anchor];
+    if (!coords) return false;
+    var home = ui.orb.getBoundingClientRect();
+    if (ui.root.getAttribute('data-docked') !== 'true') {
+      ui.orbWrap.style.left = home.left + 'px';
+      ui.orbWrap.style.top = home.top + 'px';
+    }
+    ui.root.setAttribute('data-docked', 'true');
+    dockTarget = doc.body;
+    dockScrollY = root.pageYOffset || 0;
+    triggerScaleFocusEasing(null);
+    requestAnimationFrame(function () {
+      ui.orbWrap.style.left = Math.max(m, Math.min(vw - size - m, coords.left)) + 'px';
+      ui.orbWrap.style.top = Math.max(64, Math.min(vh - size - m, coords.top)) + 'px';
+    });
+    return true;
+  }
+
+  function executeStageDirections(dirs) {
+    if (!dirs || typeof dirs !== 'object') return false;
+    var s = readSettings();
+    var isDocked = s.roamingMode === 'dock';
+    var acted = false;
+
+    if (dirs.scale && !isDocked) {
+      setOrbScale(dirs.scale);
+      acted = true;
+    }
+
+    if (dirs.scroll_to && s.screenGuide) {
+      var scrollEl = resolveCompassTarget(dirs.scroll_to);
+      if (scrollEl) {
+        programmaticScrollUntil = Date.now() + 900;
+        try { scrollEl.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+        acted = true;
+      }
+    }
+
+    if (dirs.spotlight && s.screenGuide) {
+      var spotRef = typeof dirs.spotlight === 'object' ? dirs.spotlight.target : dirs.spotlight;
+      var spotLabel = (typeof dirs.spotlight === 'object' && dirs.spotlight.label) ? dirs.spotlight.label : '';
+      var spotEl = resolveCompassTarget(spotRef);
+      if (spotEl) {
+        highlightTarget(spotEl, spotLabel || describeTarget(spotEl));
+        spotEl.classList.add('pdx-co-spotlight');
+        acted = true;
+      }
+    }
+
+    if (dirs.glide_to && !isDocked) {
+      var glideEl = resolveCompassTarget(dirs.glide_to);
+      if (glideEl) {
+        dockBeside(glideEl);
+        acted = true;
+      } else if (typeof dirs.glide_to === 'string') {
+        if (glideToAnchor(dirs.glide_to)) acted = true;
+      }
+    }
+
+    if (dirs.gaze_at) {
+      var gazeEl = resolveCompassTarget(dirs.gaze_at);
+      if (gazeEl) {
+        lookAtElement(gazeEl);
+        aimNeedleAt(gazeEl);
+        if (!isDocked && !dirs.glide_to && !dirs.spotlight) {
+          triggerScaleFocusEasing(gazeEl);
+        }
+        acted = true;
+      }
+    }
+
+    var walkSteps = Array.isArray(dirs.walkthrough)
+      ? dirs.walkthrough
+      : Array.isArray(dirs.tap_sequence)
+        ? dirs.tap_sequence
+        : null;
+    if (walkSteps && walkSteps.length && !isDocked && s.screenGuide) {
+      if (runWalkthrough(walkSteps)) acted = true;
+    }
+
+    var nav = dirs.navigate || dirs.open_tab;
+    if (nav) {
+      var route = typeof nav === 'string' ? nav : (nav.route || nav.tab || '');
+      var navLabel = (typeof nav === 'object' && nav.label) ? nav.label : route;
+      if (route) {
+        var tabEl = resolveCompassTarget(route);
+        if (tabEl && (tabEl.getAttribute('role') === 'tab' || tabEl.tagName === 'BUTTON')) {
+          if (!isDocked && s.screenGuide && (!walkSteps || !walkSteps.length)) {
+            runWalkthrough([{ target: route, label: navLabel ? 'Tap ' + navLabel : '', action: 'tap' }]);
+          } else if (isSafeWalkthroughTapTarget(tabEl)) {
+            try { tabEl.click(); } catch (e) {}
+          }
+          acted = true;
+        } else if (route === '/#say-vs-do' && typeof root.pdxOpenEye === 'function') {
+          try { root.pdxOpenEye(); } catch (e) {}
+          acted = true;
+        } else if (route === '/reps' && typeof root.pdxFindMyReps === 'function' && (root.location && root.location.pathname === '/')) {
+          try { root.pdxFindMyReps(); } catch (e) {}
+          acted = true;
+        } else if (SAFE_HREF_RE.test(route.split('#')[0].split('?')[0]) && ui && ui.log) {
+          var row = doc.createElement('div');
+          row.className = 'pdx-co-nav-cue';
+          var a = doc.createElement('a');
+          a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm';
+          a.href = route;
+          a.textContent = 'Open ' + (navLabel || route) + ' →';
+          row.appendChild(a);
+          ui.log.appendChild(row);
+          scrollLogToBottom();
+          acted = true;
+        }
+      }
+    }
+
+    return acted;
   }
 
   function handleScreenAction(act) {
@@ -1821,7 +2528,41 @@
       else if (act === 'browse' || act === 'quiet') sitBack();
       else if (act === 'mic') toggleMic();
       else if (act === 'voice-stop') stopVoiceLoop();
+      else if (act === 'profile') {
+        var curView = ui.chat.getAttribute('data-view');
+        setDrawerView(curView === 'profile' ? 'chat' : 'profile');
+      }
+      else if (act === 'chat-view') setDrawerView('chat');
+      else if (act === 'dock-side') setRoamingMode('dock', { closeDrawer: true });
+      else if (act === 'preview-voice') {
+        unlockSpeech();
+        speak("Hello, I'm Compass. I'm here to help you find true north on PolitiDex.");
+        if (ui.profileStatus) ui.profileStatus.textContent = 'Playing voice preview…';
+      }
     });
+
+    if (ui.profile) {
+      ui.profile.addEventListener('click', function (ev) {
+        var seg = ev.target.closest && ev.target.closest('[data-co-roam]');
+        if (!seg) return;
+        var next = setRoamingMode(seg.getAttribute('data-co-roam'));
+        if (ui.profileStatus) {
+          ui.profileStatus.textContent = next === 'dock'
+            ? 'Parked to Fixed Side-Dock. Click the side tab anytime to wake Compass.'
+            : 'Active Roaming enabled — Compass will glide beside targets and yield when you scroll.';
+        }
+      });
+      ui.profile.addEventListener('change', function (ev) {
+        var t = ev.target;
+        var key = t && t.getAttribute && t.getAttribute('data-p-setting');
+        if (!key) return;
+        var P_BOOLS = ['screenGuide', 'reducedMotion', 'voiceAutoSpeak', 'citeSources', 'largeText'];
+        var patch = {};
+        patch[key] = P_BOOLS.indexOf(key) !== -1 ? !!t.checked : t.value;
+        writeSettings(patch);
+        if (ui.profileStatus) ui.profileStatus.textContent = 'Saved on this device. ✓';
+      });
+    }
 
     ui.form.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -1834,7 +2575,7 @@
       setTimeout(syncDrawerToViewport, 250);
     });
     ui.input.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); unlockSpeech(); sendText(ui.input.value); }
+      if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); unlockSpeech(); sendText(ui.input.value); }
     });
 
     doc.addEventListener('keydown', function (ev) {
@@ -1846,18 +2587,54 @@
       }
     });
 
-    // Clicking away during the intro never blocks: the intro simply settles.
+    // Clicking away during the intro or an active walkthrough never blocks: it yields immediately.
     doc.addEventListener('pointerdown', function (ev) {
-      if (!introActive) return;
-      if (ui.root.contains(ev.target)) return;
-      cancelIntro(true);
+      if (introActive && !ui.root.contains(ev.target)) {
+        cancelIntro(true);
+      }
+      if (walkthroughActive && Date.now() > programmaticClickUntil && (!ui || !ui.root || !ui.root.contains(ev.target))) {
+        yieldActiveGlide();
+      }
+    }, true);
+    doc.addEventListener('click', function (ev) {
+      if (walkthroughActive && Date.now() > programmaticClickUntil && (!ui || !ui.root || !ui.root.contains(ev.target))) {
+        yieldActiveGlide();
+      }
+    }, true);
+    doc.addEventListener('keydown', function (ev) {
+      if (walkthroughActive && ev && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+        yieldActiveGlide();
+      }
     }, true);
 
     root.addEventListener('scroll', function () {
       if (pillEl) placePill();
-      if (dockTarget && Math.abs((root.pageYOffset || 0) - dockScrollY) > 160) { undock(); }
+      if (Date.now() <= programmaticScrollUntil) { dockScrollY = root.pageYOffset || 0; if (dockTarget) aimNeedleAt(dockTarget); }
+      else if (dockTarget && Math.abs((root.pageYOffset || 0) - dockScrollY) > 48) { yieldActiveGlide(); }
       else if (dockTarget) { aimNeedleAt(dockTarget); }
     }, { passive: true });
+
+    var touchStartX = 0, touchStartY = 0;
+    doc.addEventListener('touchstart', function (ev) {
+      if (!ev.touches || !ev.touches.length) return;
+      touchStartX = ev.touches[0].clientX;
+      touchStartY = ev.touches[0].clientY;
+    }, { passive: true });
+    doc.addEventListener('touchmove', function (ev) {
+      if (!ev.touches || !ev.touches.length) return;
+      if (ui && ui.root && ui.root.contains(ev.target)) return;
+      var dx = Math.abs(ev.touches[0].clientX - touchStartX);
+      var dy = Math.abs(ev.touches[0].clientY - touchStartY);
+      if (dx > 24 || dy > 24) yieldActiveGlide();
+    }, { passive: true });
+    doc.addEventListener('focusin', function (ev) {
+      var t = ev.target;
+      if (!t || (ui && ui.root && ui.root.contains(t))) return;
+      var tag = (t.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || t.isContentEditable) {
+        yieldActiveGlide();
+      }
+    });
     root.addEventListener('scroll', function () { avoidCollisions(); }, { passive: true });
     setTimeout(avoidCollisions, 1200);
     setTimeout(avoidCollisions, 3000);
@@ -1881,6 +2658,8 @@
   function applyFloatingSetting() {
     if (!ui) return;
     applyAppearanceSettings();
+    applyRoamingMode();
+    paintProfileView();
     var s = readSettings();
     ui.root.hidden = !s.floating;
     if (!s.floating) { cancelIntro(true); stopMic(true); stopSpeaking(); }
@@ -1930,6 +2709,18 @@
     replayIntro: function () { markWelcomed(false); if (ui) playIntro(); },
     guideTo: guideTo,
     clearHighlight: clearHighlight,
+    collectPageManifest: collectPageManifest,
+    resolveCompassTarget: resolveCompassTarget,
+    executeStageDirections: executeStageDirections,
+    triggerScaleFocusEasing: triggerScaleFocusEasing,
+    clearFocusEasing: clearFocusEasing,
+    runWalkthrough: runWalkthrough,
+    cancelWalkthrough: cancelWalkthrough,
+    isSafeWalkthroughTapTarget: isSafeWalkthroughTapTarget,
+    yieldActiveGlide: yieldActiveGlide,
+    setRoamingMode: setRoamingMode,
+    setDrawerView: setDrawerView,
+    openProfile: function () { showChat({ view: 'profile' }); },
     setState: setState,
     getState: function () { return state; }
   };
