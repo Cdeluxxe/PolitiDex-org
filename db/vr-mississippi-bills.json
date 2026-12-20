@@ -1,0 +1,607 @@
+{
+  "_note": "Hand-reviewed Mississippi Legislature (2025–2026 Regular Sessions) contested enacted bills mapped to canonical PolitiDex issue keys. NO WEIGHTS: each issue row represents one separate policy idea and counts 1 on its topic. Source: official bill history pages and House/Senate floor roll-call PDFs on billstatus.ls.state.ms.us. Selection: 33 substantive enacted laws (26 dual-chamber contested >=10% minority in both chambers, plus 7 high-salience single-chamber contested laws where the runtime counts the contested chamber and skips the lopsided chamber).",
+  "bills": [
+    {
+      "bill": "HB 1",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "\"Build Up Mississippi Act\"; create.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB0001.xml",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Phases down Mississippi's individual income tax rate from 4% to 3% by 2030 with revenue triggers toward full elimination."
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Cuts the state retail sales tax on groceries from 7% to 5% effective July 1, 2025."
+        },
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Raises state motor fuel excise taxes to fund roads, bridges, and local transportation infrastructure."
+        },
+        {
+          "issueKey": "retirement_savings",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a new Tier 5 hybrid defined-benefit and 401(a) defined-contribution plan for new state PERS employees."
+        }
+      ]
+    },
+    {
+      "bill": "HB 565",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Board on Law Enforcement Officer Standards and Training; require law enforcement agencies to report terminated officers to.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB0565.xml",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires law enforcement agencies to report officer disciplinary terminations and resignations to the state standards board."
+        },
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates timely disclosure of officer disciplinary separations to prevent undocumented rehiring across agencies."
+        }
+      ]
+    },
+    {
+      "bill": "HB 811",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Candidate qualifications; revise process for.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB0811.xml",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Standardizes candidate qualification forms and requires party executive committees to transmit filings to the Secretary of State by 6:00 p.m. on the deadline."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1063",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "MS State Employees Paid Parental Leave Act; create.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB1063.xml",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides six weeks of 100%-paid parental leave for eligible state employees following the birth or adoption of a child."
+        },
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Supports new parents in state employment with paid caregiving time after birth or adoption."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1193",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Public K-12 and Postsecondary schools; prohibit DEI statements and practices.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB1193.xml",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits diversity, equity, and inclusion offices, mandatory DEI statements, and DEI funding in Mississippi public K-12 schools and public universities."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts ideological DEI instruction and mandates statutory definitions across public K-12 schools and higher education."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1197",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "The Safe Solicitation Act; create to regulate issuance of solicitation permits.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB1197.xml",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires municipal, county, or Capitol Police permits for roadside solicitation and establishes penalties for unpermitted solicitation."
+        },
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes government permit requirements and penalties on public solicitation in streets and rights-of-way."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1203",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Camping; prohibit on public property.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB1203.xml",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits unauthorized camping on public property statewide and establishes misdemeanor penalties for violations."
+        },
+        {
+          "issueKey": "homeless",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Enacts a statewide ban with criminal penalties on sleeping or camping on unauthorized public property."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1459",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "CCID; authorize Supreme Court Justice to appoint full-time and part-time judges.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB1459.xml",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands judicial capacity in Jackson's Capitol Complex Improvement District (CCID) court by authorizing appointed full-time and part-time judges."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds state-appointed judges to hear criminal and misdemeanor dockets in the Capitol Complex Improvement District."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1544",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Judicial redistricting; revise for circuit courts.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB1544.xml",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises Mississippi circuit court judicial districts, judgeship allocations, and residency requirements statewide."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2145",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Alcoholic beverages; authorize the direct shipment of wine.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/SB/SB2145.xml",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows licensed wineries to ship wine directly to Mississippi consumers, easing state three-tier alcohol distribution restrictions."
+        },
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Opens direct-to-consumer shipping permits for in-state and out-of-state wine producers."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2280",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Mississippi Wild Turkey Stamp; establish.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/SB/SB2280.xml",
+      "issues": [
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a Wild Turkey Stamp fee dedicated to the Fisheries and Wildlife Fund for habitat and wildlife conservation."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2328",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Real property; clarify eviction procedures, provide procedure for removal from RV parks.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/SB/SB2328.xml",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Clarifies landlord eviction notice timelines, writ-of-removal execution, and removal procedures for RV park property owners."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2748",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Mississippi Medical Cannabis Act; revise provisions related to.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/SB/SB2748.xml",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates medical cannabis equivalency units and authorizes healthcare practitioners to certify eligible patients via telemedicine."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2768",
+      "year": 2025,
+      "session": "2025 Regular Session",
+      "title": "Judicial redistricting; revise provisions related to chancery courts, provide procedure for implementation.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2025/pdf/history/SB/SB2768.xml",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Redistricts Mississippi chancery court districts and establishes statutory implementation and residency rules."
+        }
+      ]
+    },
+    {
+      "bill": "HB 538",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Sanctuary policies; prohibit certain government entities and employees from adopting or interfering with federal immigration enforcement.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB0538.xml",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands Mississippi's ban on sanctuary policies and requires state and local entities to cooperate with federal immigration enforcement."
+        },
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars local policies or practices that restrict or interfere with federal immigration law enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "HB 547",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Check cashers and MS Credit Availability licensees; authorize to pass credit/debit card fees to customers.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB0547.xml",
+      "issues": [
+        {
+          "issueKey": "financial_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Eases fee restrictions on check cashers and credit availability lenders by allowing them to pass third-party card processing fees to customers."
+        },
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Permits licensed check-cashing and short-term credit businesses to shift debit and credit card processing fees onto consumers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 814",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Dept. of Health; authorize to increase fees by certain percentage during next three fiscal years.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB0814.xml",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes the State Department of Health to increase food establishment, water supply, and wastewater inspection permit fees over three fiscal years."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Raises state regulatory permit fees on food establishments and private water and wastewater systems."
+        }
+      ]
+    },
+    {
+      "bill": "HB 908",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Absentee ballots; require receipt day before federal election if U.S. Supreme Court rules federal laws preempt state.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB0908.xml",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a contingent pre-election receipt deadline for absentee ballots in federal elections if federal law preempts post-election grace periods."
+        },
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens the receipt deadline for mail-in absentee ballots to the day before Election Day in covered federal elections."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1073",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Consumer freedom of choice; protect in the purchase of farm equipment, vehicles and lawn tools.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB1073.xml",
+      "issues": [
+        {
+          "issueKey": "ev_mandates",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits governmental entities in Mississippi from restricting or banning gas-powered motor vehicles, farm equipment, or lawn tools."
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars state and local fuel-type mandates on consumer purchases of vehicles, agricultural equipment, and lawn tools."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1224",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "MS Keeping Kids Safe Online Act;",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB1224.xml",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts the Mississippi Keeping Kids Safe Online Act, regulating online services offered to minors and requiring social media safety curricula."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1613",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Drug trafficking; revise dosage units and regulate abortion-inducing drugs.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB1613.xml",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts the sale and distribution of abortion-inducing drugs in Mississippi."
+        },
+        {
+          "issueKey": "mifepristone",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Imposes new statutory restrictions on the sale of abortion-inducing medications."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands aggravated drug trafficking offenses to cover 267 or more dosage units."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1662",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Joint custody matters; create rebuttable presumption in favor of.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB1662.xml",
+      "issues": [
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a rebuttable presumption in favor of joint custody and equal parenting time in Mississippi family court proceedings."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1677",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Metro Jackson Water Authority Act; create.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB1677.xml",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes the Metro Jackson Water Authority to assume operation and modernization of the regional water system via lease."
+        },
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a dedicated regional water authority to stabilize drinking water delivery and infrastructure in the Jackson metro area."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1793",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Sales tax; exempt retail sales of firearm safes during annual Mississippi Second Amendment Weekend holiday.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB1793.xml",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands Mississippi's annual Second Amendment Weekend sales tax holiday to include retail sales of firearm safes."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Exempts retail purchases of firearm safes from state sales tax during the annual tax holiday."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1944",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Taxation; revise credits authorized for contributions to certain eligible charitable organizations.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB1944.xml",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state charitable tax credits to cover contributions to special-purpose schools serving students with disabilities or specialized needs."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Broadens eligibility for Mississippi income, insurance premium, and ad valorem charitable contribution tax credits."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2114",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Immigration; criminalize illegal entry and require cooperation with federal authorities.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/SB/SB2114.xml",
+      "issues": [
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Department of Public Safety to enforce state and federal immigration laws and execute an agreement with U.S. Immigration and Customs Enforcement."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires state law enforcement cooperation with ICE to identify and remove unlawfully present individuals."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2202",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Economic development incentives; require agreements to secure employee freedom and privacy regarding unionization decisions.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/SB/SB2202.xml",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Disqualifies employers from state economic development incentives if they voluntarily recognize a union via card-check instead of an NLRB secret ballot election."
+        },
+        {
+          "issueKey": "econ_growth",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ties state economic development incentive agreements to secret-ballot unionization rules and employee contact privacy."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2310",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Inadequacy of water service; authorizing the PSC to cancel a municipality's certificate upon findings of.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/SB/SB2310.xml",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes the Public Service Commission to revoke a municipality's extraterritorial water service certificate upon a finding of inadequate service."
+        },
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes state regulatory accountability when municipal water providers fail to maintain adequate service outside city boundaries."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2322",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Driver's license; amend provision related to.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/SB/SB2322.xml",
+      "issues": [
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts non-citizen Mississippi driver's licenses to lawfully present individuals and requires a visible non-citizen designation."
+        },
+        {
+          "issueKey": "immigrant_benefits",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens driver's license eligibility and adds a non-citizen status marker for non-U.S. citizen licensees."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2588",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Safeguard Honesty Integrity in Elections for Lasting Democracy (SHIELD) Act; create.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/SB/SB2588.xml",
+      "issues": [
+        {
+          "issueKey": "proof_of_citizenship",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires county registrars to verify every voter registration applicant's U.S. citizenship through the federal USCIS SAVE system."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts the SHIELD Act to strengthen citizenship verification on Mississippi voter registration rolls."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2710",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Juvenile crime; revise provisions related to.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/SB/SB2710.xml",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Places juvenile violent firearm offenses under circuit court jurisdiction and creates enhanced penalties for shooting into a group of two or more people."
+        },
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens criminal penalties and adult-court prosecution for violent gun crimes committed by juveniles."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2821",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Capital sexual battery; create crime of.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/SB/SB2821.xml",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the offense of capital sexual battery punishable by the death penalty or life imprisonment without parole."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes capital sentencing and mandatory life-without-parole penalties for aggravated sexual battery offenses."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3124",
+      "year": 2026,
+      "session": "2026 Regular Session",
+      "title": "Pregnancy Resource Act; revise tax credits authorized for contributions to certain charitable organizations.",
+      "sourceUrl": "https://billstatus.ls.state.ms.us/2026/pdf/history/SB/SB3124.xml",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands state income tax credits under the Pregnancy Resource Act for contributions to crisis pregnancy resource organizations."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends the Pregnancy Resource Act state income tax credit to individual non-business taxpayers."
+        }
+      ]
+    }
+  ]
+}
