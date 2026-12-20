@@ -3748,16 +3748,332 @@
     jeffries: [ // Hakeem Jeffries — 🏛 U.S. House Minority Leader (D-NY)
       { topic:'Citizenship Verification & Voter Data', icon:'🗳', pos:'oppose', issueKey:'election_security', issueStance:'oppose', text:'Says "Republicans have adopted voter suppression as an electoral strategy. That\'s what the so-called SAVE Act is all about," and objects to citizenship checks run against state voter rolls: "This version, as I understand it, will actually give [DHS] the power to get" those records "from states across the country," asking "Who\'d want DHS and ICE...to have more data about the American people? It\'s outrageous."', evidence:'Remarks, February 9, 2026.', source:{label:'Fox News', url:'https://www.foxnews.com/politics/jeffries-accuses-republicans-voter-suppression-over-bill-requiring-voter-id-proof-citizenship'} },
       { topic:'Voting Rights Act Restoration', icon:'🗳', pos:'support', issueKey:'voting_access', issueStance:'support', text:'Presses for restoring federal preclearance review of state election changes, saying "We will not rest until" that protection "becomes the law of the land."', evidence:'Statement on the Supreme Court\'s April 2026 decision on federal preclearance.', source:{label:'democraticleader.house.gov', url:'https://democraticleader.house.gov/media/press-releases/leader-jeffries-statement-supreme-court-decision-eviscerating-voting-rights'} },
-      { topic:'Record Speech vs. H.R.1', icon:'🗣', pos:'oppose', issueKey:'healthcare', issueStance:'oppose', text:'Gave the longest speech in House history — 8h44m on July 3, 2025 — against the One Big Beautiful Bill Act, calling it \'an immoral document\' and reading stories of its Medicaid/SNAP cuts.', source:{label:'CBS News', url:'https://www.cbsnews.com/news/hakeem-jeffries-speech-house-floor-record/'} },
+      { topic:'Record Speech vs. H.R.1', icon:'🗣', pos:'oppose', issueKey:'healthcare', issueStance:'oppose', text:'Gave the longest speech in House history — 8h44m on July 3, 2025 — against the One Big Beautiful Bill Act, calling it \'an immoral document\' and reading stories of its Medicaid/SNAP cuts. On The Weekly Show with Jon Stewart, February 6, 2025, he said, “we at least understand that access to high quality affordable health care is a right in the United States of America”', source:{label:'CBS News', url:'https://www.cbsnews.com/news/hakeem-jeffries-speech-house-floor-record/'},
+        sources:[
+          { type:"podcast (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 23:25)", date:"2025-02-06", link:"https://youtu.be/MaGVdzgSaSQ?t=1405", excerpt:"\"we at least understand that access to high quality affordable health care is a right in the United States of America\"" }
+        ] },
       { topic:'\'Budgets Are Moral Documents\'', icon:'📊', pos:'oppose', issueKey:'national_debt', issueStance:'oppose', text:'Anchored his opposition in the CBO\'s ~$3.4T deficit and ~12M-more-uninsured estimates: \'budgets should be designed to lift people up,\' not \'tear people down.\'', source:{label:'TIME', url:'https://time.com/7299967/hakeem-jeffries-record-house-speech-trump-big-beautiful-bill/'} },
       { topic:'Unified Democratic Opposition', icon:'🏛', pos:'oppose', issueKey:'healthcare', issueStance:'oppose', text:'Held every House Democrat against H.R.1, which passed 218-214 only after GOP holdouts flipped overnight — the cohesion of the minority he leads.', source:{label:'CBS News', url:'https://www.cbsnews.com/news/hakeem-jeffries-speech-house-floor-record/'} },
       // ── National priority-issue deepening · July 2026 (verified, sourced) ──────
       { topic:'Lowering Costs for Families', icon:'💵', pos:'support', issueKey:'cost_living', issueStance:'support', text:'Has made lowering the cost of living — health care, housing and groceries — the centerpiece of his message as Minority Leader, and objects that the 2025 reconciliation law cut Medicaid and SNAP to pay for tax reductions.', source:{label:'democraticleader.house.gov', url:'https://www.democraticleader.house.gov'} },
     // ── National priority-issue deepening · chairs/cabinet wave (July 2026) ──────
       { topic:'Border & Immigration', icon:'🛂', pos:'mixed', issueKey:'immigration_reform', issueStance:'mixed', text:'As Minority Leader, Jeffries backs comprehensive reform pairing border resources with a pathway to citizenship, and has opposed mass-deportation funding while supporting bipartisan border-security deals.', source:{label:'dpcc.house.gov / Jeffries floor remarks', url:'https://www.congress.gov/member/hakeem-jeffries/J000294'} },
-      { topic:'Israel & Foreign Aid', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'Supports U.S. military aid to Israel and its security while backing humanitarian assistance to Gaza, a mainstream position he has defended amid sharp disagreement among House Democrats.', source:{label:'Congress.gov — Rep. Hakeem Jeffries', url:'https://www.congress.gov/member/hakeem-jeffries/J000294'} },
+      { topic:'Israel & Foreign Aid', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'Supports U.S. military aid to Israel and its security while backing humanitarian assistance to Gaza, a mainstream position he has defended amid sharp disagreement among House Democrats. On The Interview (The New York Times), November 21, 2026, he said, “a safe and secure Israel living side by side in peace and prosperity as a Jewish and democratic state with an independent Palestinian state”', source:{label:'Congress.gov — Rep. Hakeem Jeffries', url:'https://www.congress.gov/member/hakeem-jeffries/J000294'},
+        sources:[
+          { type:"interview (YouTube, The Interview (The New York Times))", label:"YouTube — Hakeem Jeffries | The Interview (The New York Times), Nov. 21, 2026 (at 40:57)", date:"2026-11-21", link:"https://youtu.be/Y0X1CAuVhmE?t=2457", excerpt:"\"a safe and secure Israel living side by side in peace and prosperity as a Jewish and democratic state with an independent Palestinian state\"" }
+        ] },
       // ── Recent action · the 2025 government shutdown (Batch 14, July 2026, verified) ──
       { topic:'The 2025 Shutdown Fight', icon:'🏛', pos:'mixed', issueKey:'healthcare', issueStance:'mixed', text:'Led House Democrats through the record-long fall-2025 government shutdown, tying the funding fight to the expiring enhanced health-insurance subsidies House Democrats sought to extend before a bipartisan deal reopened the government in November.', source:{label:'CNN', url:'https://www.cnn.com/2025/11/11/politics/schumer-senate-shutdown-democrats'} },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"End the Iran War", icon:"⚔️", pos:"oppose", issueKey:"iran_hostilities", issueStance:"oppose", claim:'campaign',
+        text:"Says House Democrats should move aggressively in the first week of the new Congress to end the Iran war, which he calls a reckless and costly war of choice. On The Interview (The New York Times), November 21, 2026, he said, “We should aggressively move to end the reckless and costly war of choice in Iran.”",
+        evidence:"The Interview (The New York Times), November 21, 2026, at 24:17.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Interview (The New York Times), Nov. 21, 2026 (at 24:17)",
+        source:{label:"YouTube — Hakeem Jeffries | The Interview (The New York Times), Nov. 21, 2026 (at 24:17)", url:"https://youtu.be/Y0X1CAuVhmE?t=1457"},
+        sources:[
+          { type:"interview (YouTube, The Interview (The New York Times))", label:"YouTube — Hakeem Jeffries | The Interview (The New York Times), Nov. 21, 2026 (at 24:17)", date:"2026-11-21", link:"https://youtu.be/Y0X1CAuVhmE?t=1457", excerpt:"\"We should aggressively move to end the reckless and costly war of choice in Iran.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Assert Congressional War Powers", icon:"⚔️", pos:"support", issueKey:"war_powers", issueStance:"support", claim:'campaign',
+        text:"Plans to use a privileged war powers resolution that the Senate must take up to force an end to the Iran war. On MS NOW Clock It, December 3, 2026, he said, “We can move a privileged resolution that the Senate has to take up, even if they don't break the 60-vote threshold for the filibuster.”",
+        evidence:"MS NOW Clock It, December 3, 2026, at 36:01.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 36:01)",
+        source:{label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 36:01)", url:"https://youtu.be/BG3XZuIjTpY?t=2161"},
+        sources:[
+          { type:"interview (YouTube, MS NOW Clock It)", label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 36:01)", date:"2026-12-03", link:"https://youtu.be/BG3XZuIjTpY?t=2161", excerpt:"\"We can move a privileged resolution that the Senate has to take up, even if they don't break the 60-vote threshold for the filibuster.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Congress as a Check on the Executive", icon:"⚖️", pos:"support", issueKey:"checks_balances", issueStance:"support", claim:'campaign',
+        text:"Says the House will no longer act as a rubber stamp and will serve as a check and balance on the executive branch. On The Interview (The New York Times), November 21, 2026, he said, “We're going to be a check and balance on an out of control executive branch.”",
+        evidence:"The Interview (The New York Times), November 21, 2026, at 17:15.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Interview (The New York Times), Nov. 21, 2026 (at 17:15)",
+        source:{label:"YouTube — Hakeem Jeffries | The Interview (The New York Times), Nov. 21, 2026 (at 17:15)", url:"https://youtu.be/Y0X1CAuVhmE?t=1035"},
+        sources:[
+          { type:"interview (YouTube, The Interview (The New York Times))", label:"YouTube — Hakeem Jeffries | The Interview (The New York Times), Nov. 21, 2026 (at 17:15)", date:"2026-11-21", link:"https://youtu.be/Y0X1CAuVhmE?t=1035", excerpt:"\"We're going to be a check and balance on an out of control executive branch.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Aggressive Congressional Oversight", icon:"🔍", pos:"support", issueKey:"congress_oversight", issueStance:"support", claim:'campaign',
+        text:"Promises aggressive oversight and accountability hearings in the House, including a public hearing on the NVIDIA national-security matter. On MS NOW Clock It, December 3, 2026, he said, “Aggressive oversight and accountability is coming to the House of Representatives.”",
+        evidence:"MS NOW Clock It, December 3, 2026, at 3:21.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 3:21)",
+        source:{label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 3:21)", url:"https://youtu.be/BG3XZuIjTpY?t=201"},
+        sources:[
+          { type:"interview (YouTube, MS NOW Clock It)", label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 3:21)", date:"2026-12-03", link:"https://youtu.be/BG3XZuIjTpY?t=201", excerpt:"\"Aggressive oversight and accountability is coming to the House of Representatives.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Defend Congress's Power of the Purse", icon:"💵", pos:"support", issueKey:"power_of_purse", issueStance:"support", claim:'campaign',
+        text:"Says Congress must reassert its constitutional power of the purse so a president cannot wipe out appropriated funding by signature. On The Weekly Show with Jon Stewart, February 6, 2025, he said, “Congress has to reassert the power of the purse.”",
+        evidence:"The Weekly Show with Jon Stewart, February 6, 2025, at 38:26.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 38:26)",
+        source:{label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 38:26)", url:"https://youtu.be/MaGVdzgSaSQ?t=2306"},
+        sources:[
+          { type:"podcast (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 38:26)", date:"2025-02-06", link:"https://youtu.be/MaGVdzgSaSQ?t=2306", excerpt:"\"Congress has to reassert the power of the purse.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Enforce Court Orders Against the Administration", icon:"⚖️", pos:"support", issueKey:"judicial_check", issueStance:"support", claim:'campaign',
+        text:"Says the administration must comply with court orders and that public outcry should meet any defiance. On Pod Save America, March 21, 2025, he said, “we expect that the president and we expect that his administration uh will comply with the law at all times particularly when there are court orders”",
+        evidence:"Pod Save America, March 21, 2025, at 13:05.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | Pod Save America, Mar. 21, 2025 (at 13:05)",
+        source:{label:"YouTube — Hakeem Jeffries | Pod Save America, Mar. 21, 2025 (at 13:05)", url:"https://youtu.be/K02IXml1UeQ?t=785"},
+        sources:[
+          { type:"podcast (YouTube, Pod Save America)", label:"YouTube — Hakeem Jeffries | Pod Save America, Mar. 21, 2025 (at 13:05)", date:"2025-03-21", link:"https://youtu.be/K02IXml1UeQ?t=785", excerpt:"\"we expect that the president and we expect that his administration uh will comply with the law at all times particularly when there are court orders\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Slow Down Uncontrolled AI Models", icon:"🤖", pos:"support", issueKey:"ai_regulation", issueStance:"support", claim:'campaign',
+        text:"Says Congress needs to act on AI, including slowing development of powerful models that companies acknowledge they cannot control. On MS NOW Clock It, December 3, 2026, he said, “we do need to slow down the continued development of some of these powerful models that the companies themselves are beginning to acknowledge they can't control.”",
+        evidence:"MS NOW Clock It, December 3, 2026, at 7:51.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 7:51)",
+        source:{label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 7:51)", url:"https://youtu.be/BG3XZuIjTpY?t=471"},
+        sources:[
+          { type:"interview (YouTube, MS NOW Clock It)", label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 7:51)", date:"2026-12-03", link:"https://youtu.be/BG3XZuIjTpY?t=471", excerpt:"\"we do need to slow down the continued development of some of these powerful models that the companies themselves are beginning to acknowledge they can't control.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect Social Security as an Earned Benefit", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
+        text:"Defends Social Security as an earned benefit paid for through FICA taxes and vows not to let anyone take it away. On Rep. Jeffries Town Hall Meeting (Brooklyn), April 17, 2025, he said, “Social Security is not an entitlement program. It's an earned benefit.”",
+        evidence:"Rep. Jeffries Town Hall Meeting (Brooklyn), April 17, 2025, at 41:13.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 41:13)",
+        source:{label:"YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 41:13)", url:"https://youtu.be/WkipJTF3NIg?t=2473"},
+        sources:[
+          { type:"town hall (YouTube, Rep. Jeffries Town Hall Meeting (Brooklyn))", label:"YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 41:13)", date:"2025-04-17", link:"https://youtu.be/WkipJTF3NIg?t=2473", excerpt:"\"Social Security is not an entitlement program. It's an earned benefit.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect the Postal Service", icon:"📮", pos:"support", issueKey:"postal_service", issueStance:"support", claim:'campaign',
+        text:"Opposes efforts to target or eliminate the Postal Service and points to the 2022 postal reform law as protection. On Rep. Jeffries Town Hall Meeting (Brooklyn), April 17, 2025, he said, “We say hands off social security, hands off Medicare, hands off healthcare, hands off the postal service as well.”",
+        evidence:"Rep. Jeffries Town Hall Meeting (Brooklyn), April 17, 2025, at 53:31.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 53:31)",
+        source:{label:"YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 53:31)", url:"https://youtu.be/WkipJTF3NIg?t=3211"},
+        sources:[
+          { type:"town hall (YouTube, Rep. Jeffries Town Hall Meeting (Brooklyn))", label:"YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 53:31)", date:"2025-04-17", link:"https://youtu.be/WkipJTF3NIg?t=3211", excerpt:"\"We say hands off social security, hands off Medicare, hands off healthcare, hands off the postal service as well.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Stand With Federal Employees", icon:"✂️", pos:"oppose", issueKey:"federal_workforce_cuts", issueStance:"oppose", claim:'campaign',
+        text:"Pledges to stand with federal employees facing job cuts. On Rep. Jeffries Town Hall Meeting (Brooklyn), April 17, 2025, he said, “They're in the fight of their lives and we're going to stand with them every step of the way.”",
+        evidence:"Rep. Jeffries Town Hall Meeting (Brooklyn), April 17, 2025, at 52:06.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 52:06)",
+        source:{label:"YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 52:06)", url:"https://youtu.be/WkipJTF3NIg?t=3126"},
+        sources:[
+          { type:"town hall (YouTube, Rep. Jeffries Town Hall Meeting (Brooklyn))", label:"YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 52:06)", date:"2025-04-17", link:"https://youtu.be/WkipJTF3NIg?t=3126", excerpt:"\"They're in the fight of their lives and we're going to stand with them every step of the way.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Defend Diversity, Equity and Inclusion", icon:"🚫", pos:"oppose", issueKey:"end_dei", issueStance:"oppose", claim:'campaign',
+        text:"Defends diversity, equity and inclusion as American values against administration efforts to roll them back. On Rep. Jeffries Town Hall Meeting (Brooklyn), April 17, 2025, he said, “Diversity, equity, and inclusion aren't the problem. They are American values.”",
+        evidence:"Rep. Jeffries Town Hall Meeting (Brooklyn), April 17, 2025, at 1:14:18.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 1:14:18)",
+        source:{label:"YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 1:14:18)", url:"https://youtu.be/WkipJTF3NIg?t=4458"},
+        sources:[
+          { type:"town hall (YouTube, Rep. Jeffries Town Hall Meeting (Brooklyn))", label:"YouTube — Hakeem Jeffries | Rep. Jeffries Town Hall Meeting (Brooklyn), Apr. 17, 2025 (at 1:14:18)", date:"2025-04-17", link:"https://youtu.be/WkipJTF3NIg?t=4458", excerpt:"\"Diversity, equity, and inclusion aren't the problem. They are American values.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Defend Dreamers and Immigrant Families", icon:"🎓", pos:"support", issueKey:"daca_dreamers", issueStance:"support", claim:'campaign',
+        text:"Says Democrats must secure the border while defending Dreamers, families and farm workers. On The Weekly Show with Jon Stewart, February 6, 2025, he said, “we're going to defend dreamers and families and Farm Workers”",
+        evidence:"The Weekly Show with Jon Stewart, February 6, 2025, at 46:26.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 46:26)",
+        source:{label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 46:26)", url:"https://youtu.be/MaGVdzgSaSQ?t=2786"},
+        sources:[
+          { type:"podcast (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 46:26)", date:"2025-02-06", link:"https://youtu.be/MaGVdzgSaSQ?t=2786", excerpt:"\"we're going to defend dreamers and families and Farm Workers\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Criminal Justice Reform", icon:"🤝", pos:"support", issueKey:"justice_reform", issueStance:"support", claim:'campaign',
+        text:"Supports criminal justice reform and cites the bipartisan First Step Act he helped pass as a model. On The Weekly Show with Jon Stewart, February 6, 2025, he said, “we passed the first step act it brought together the left and the right”",
+        evidence:"The Weekly Show with Jon Stewart, February 6, 2025, at 51:47.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 51:47)",
+        source:{label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 51:47)", url:"https://youtu.be/MaGVdzgSaSQ?t=3107"},
+        sources:[
+          { type:"podcast (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 51:47)", date:"2025-02-06", link:"https://youtu.be/MaGVdzgSaSQ?t=3107", excerpt:"\"we passed the first step act it brought together the left and the right\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Police Accountability Reform", icon:"🚔", pos:"support", issueKey:"police_reform", issueStance:"support", claim:'campaign',
+        text:"Introduced legislation to ban chokeholds under federal civil rights law and supports strengthening civil rights laws to prosecute excessive force. On The Breakfast Club, July 8, 2019, he said, “one of the things I've introduced legislation to make the chokehold illegal under the nation's civil rights laws”",
+        evidence:"The Breakfast Club, July 8, 2019, at 33:39.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 33:39)",
+        source:{label:"YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 33:39)", url:"https://youtu.be/O5SlL6MDc98?t=2019"},
+        sources:[
+          { type:"interview (YouTube, The Breakfast Club)", label:"YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 33:39)", date:"2019-07-08", link:"https://youtu.be/O5SlL6MDc98?t=2019", excerpt:"\"one of the things I've introduced legislation to make the chokehold illegal under the nation's civil rights laws\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Defunding the Police", icon:"👮", pos:"support", issueKey:"back_police", issueStance:"support", claim:'campaign',
+        text:"States he does not support defunding the police. On Meet the Press, August 16, 2026, he said, “I do not support defunding the police.”",
+        evidence:"Meet the Press, August 16, 2026, at 1:48.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | Meet the Press, Aug. 16, 2026 (at 1:48)",
+        source:{label:"YouTube — Hakeem Jeffries | Meet the Press, Aug. 16, 2026 (at 1:48)", url:"https://youtu.be/zmR0Pn7QgpI?t=108"},
+        sources:[
+          { type:"interview (YouTube, Meet the Press)", label:"YouTube — Hakeem Jeffries | Meet the Press, Aug. 16, 2026 (at 1:48)", date:"2026-08-16", link:"https://youtu.be/zmR0Pn7QgpI?t=108", excerpt:"\"I do not support defunding the police.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Federally Deschedule Marijuana", icon:"🌿", pos:"support", issueKey:"cannabis_reform", issueStance:"support", claim:'campaign',
+        text:"Supports federally descheduling marijuana, letting states decide policy, and expunging past marijuana convictions. On The Breakfast Club, July 8, 2019, he said, “the most important thing that we can do with it is to D schedule it at the federal level”",
+        evidence:"The Breakfast Club, July 8, 2019, at 23:42.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 23:42)",
+        source:{label:"YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 23:42)", url:"https://youtu.be/O5SlL6MDc98?t=1422"},
+        sources:[
+          { type:"interview (YouTube, The Breakfast Club)", label:"YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 23:42)", date:"2019-07-08", link:"https://youtu.be/O5SlL6MDc98?t=1422", excerpt:"\"the most important thing that we can do with it is to D schedule it at the federal level\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Lower Child Care Costs", icon:"🧸", pos:"support", issueKey:"child_care", issueStance:"support", claim:'campaign',
+        text:"Names bringing down child care costs among Democrats' top affordability objectives. On The Weekly Show with Jon Stewart, February 6, 2025, he said, “to bring down housing costs and food costs and gas prices and child care costs and utility cost”",
+        evidence:"The Weekly Show with Jon Stewart, February 6, 2025, at 14:14.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 14:14)",
+        source:{label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 14:14)", url:"https://youtu.be/MaGVdzgSaSQ?t=854"},
+        sources:[
+          { type:"podcast (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 14:14)", date:"2025-02-06", link:"https://youtu.be/MaGVdzgSaSQ?t=854", excerpt:"\"to bring down housing costs and food costs and gas prices and child care costs and utility cost\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Secure the Border", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
+        text:"Says Democrats are united on needing a safe, secure and strong border. On Meet the Press, August 16, 2026, he said, “we need a safe, secure, and strong border.”",
+        evidence:"Meet the Press, August 16, 2026, at 4:02.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | Meet the Press, Aug. 16, 2026 (at 4:02)",
+        source:{label:"YouTube — Hakeem Jeffries | Meet the Press, Aug. 16, 2026 (at 4:02)", url:"https://youtu.be/zmR0Pn7QgpI?t=242"},
+        sources:[
+          { type:"interview (YouTube, Meet the Press)", label:"YouTube — Hakeem Jeffries | Meet the Press, Aug. 16, 2026 (at 4:02)", date:"2026-08-16", link:"https://youtu.be/zmR0Pn7QgpI?t=242", excerpt:"\"we need a safe, secure, and strong border.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Make the Wealthy Pay Their Fair Share", icon:"📊", pos:"support", issueKey:"wealth_inequality_tax_fairness", issueStance:"support", claim:'campaign',
+        text:"Says Democrats are on the right side of making sure the wealthy and well-connected pay their fair share, opposing tax cuts for billionaires. On Pod Save America, March 21, 2025, he said, “making sure that the wealthy, the welloff, and the well-connected pay their fair share.”",
+        evidence:"Pod Save America, March 21, 2025, at 9:49.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | Pod Save America, Mar. 21, 2025 (at 9:49)",
+        source:{label:"YouTube — Hakeem Jeffries | Pod Save America, Mar. 21, 2025 (at 9:49)", url:"https://youtu.be/K02IXml1UeQ?t=589"},
+        sources:[
+          { type:"podcast (YouTube, Pod Save America)", label:"YouTube — Hakeem Jeffries | Pod Save America, Mar. 21, 2025 (at 9:49)", date:"2025-03-21", link:"https://youtu.be/K02IXml1UeQ?t=589", excerpt:"\"making sure that the wealthy, the welloff, and the well-connected pay their fair share.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect Reproductive Freedom", icon:"⚖️", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
+        text:"Says abortion rights will be a significant election issue and that Democrats will fight for reproductive freedom. On 60 Minutes, May 6, 2024, he said, “the extreme magga Republicans have set in motion the erosion of reproductive Freedom we're going to fight for it with everything that we've got at our disposal”",
+        evidence:"60 Minutes, May 6, 2024, at 11:03.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | 60 Minutes, May 6, 2024 (at 11:03)",
+        source:{label:"YouTube — Hakeem Jeffries | 60 Minutes, May 6, 2024 (at 11:03)", url:"https://youtu.be/nA8iuoRNQws?t=663"},
+        sources:[
+          { type:"interview (YouTube, 60 Minutes)", label:"YouTube — Hakeem Jeffries | 60 Minutes, May 6, 2024 (at 11:03)", date:"2024-05-06", link:"https://youtu.be/nA8iuoRNQws?t=663", excerpt:"\"the extreme magga Republicans have set in motion the erosion of reproductive Freedom we're going to fight for it with everything that we've got at our disposal\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support Ukraine Against Russia", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
+        text:"Says the most important response to Russian aggression is to support Ukraine so Putin is defeated. On The View, February 21, 2024, he said, “the most important thing that can happen is to make sure that we support the Ukrainian people people in their war against Russia”",
+        evidence:"The View, February 21, 2024, at 10:51.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The View, Feb. 21, 2024 (at 10:51)",
+        source:{label:"YouTube — Hakeem Jeffries | The View, Feb. 21, 2024 (at 10:51)", url:"https://youtu.be/da8PaRev_Mo?t=651"},
+        sources:[
+          { type:"interview (YouTube, The View)", label:"YouTube — Hakeem Jeffries | The View, Feb. 21, 2024 (at 10:51)", date:"2024-02-21", link:"https://youtu.be/da8PaRev_Mo?t=651", excerpt:"\"the most important thing that can happen is to make sure that we support the Ukrainian people people in their war against Russia\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Combat the Climate Crisis", icon:"🌱", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
+        text:"Points to the largest investment in combating the climate crisis as progress young voters care about. On The View, February 21, 2024, he said, “largest investment in combating the climate crisis in the history of the world to set our planet on a sustainable trajectory forward”",
+        evidence:"The View, February 21, 2024, at 9:07.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The View, Feb. 21, 2024 (at 9:07)",
+        source:{label:"YouTube — Hakeem Jeffries | The View, Feb. 21, 2024 (at 9:07)", url:"https://youtu.be/da8PaRev_Mo?t=547"},
+        sources:[
+          { type:"interview (YouTube, The View)", label:"YouTube — Hakeem Jeffries | The View, Feb. 21, 2024 (at 9:07)", date:"2024-02-21", link:"https://youtu.be/da8PaRev_Mo?t=547", excerpt:"\"largest investment in combating the climate crisis in the history of the world to set our planet on a sustainable trajectory forward\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Expand Medicare Drug Price Negotiation", icon:"💊", pos:"support", issueKey:"health_drug_prices", issueStance:"support", claim:'campaign',
+        text:"Supports letting the federal government negotiate drug prices and expanding that power beyond Medicare to everyone. On The Weekly Show with Jon Stewart, February 6, 2025, he said, “now the federal government can do it for Medicare recipients uh the Republicans rejected expanding out that power to everyone we'll continue to press forward”",
+        evidence:"The Weekly Show with Jon Stewart, February 6, 2025, at 27:41.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 27:41)",
+        source:{label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 27:41)", url:"https://youtu.be/MaGVdzgSaSQ?t=1661"},
+        sources:[
+          { type:"podcast (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 27:41)", date:"2025-02-06", link:"https://youtu.be/MaGVdzgSaSQ?t=1661", excerpt:"\"now the federal government can do it for Medicare recipients uh the Republicans rejected expanding out that power to everyone we'll continue to press forward\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Debt-Ceiling Suspension for Tax Cuts", icon:"🏦", pos:"oppose", issueKey:"debt_ceiling", issueStance:"oppose", claim:'campaign',
+        text:"Describes Democrats' \"hell no\" response to demands to suspend the debt ceiling for the whole presidency to fund tax cuts. On The Weekly Show with Jon Stewart, February 6, 2025, he said, “they demanded that we give uh the president a four or five trillion blank check by suspending the debt ceiling for the entirety of his presidency”",
+        evidence:"The Weekly Show with Jon Stewart, February 6, 2025, at 32:27.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 32:27)",
+        source:{label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 32:27)", url:"https://youtu.be/MaGVdzgSaSQ?t=1947"},
+        sources:[
+          { type:"podcast (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 32:27)", date:"2025-02-06", link:"https://youtu.be/MaGVdzgSaSQ?t=1947", excerpt:"\"they demanded that we give uh the president a four or five trillion blank check by suspending the debt ceiling for the entirety of his presidency\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Government Shutdowns", icon:"⏸", pos:"oppose", issueKey:"government_shutdowns", issueStance:"oppose", claim:'campaign',
+        text:"Says House Democrats are never fine with shutting down the government and want a spending agreement that meets Americans' needs. On MS NOW Clock It, December 3, 2026, he said, “Our view is House Democrats are never fine with shutting down the government”",
+        evidence:"MS NOW Clock It, December 3, 2026, at 5:06.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 5:06)",
+        source:{label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 5:06)", url:"https://youtu.be/BG3XZuIjTpY?t=306"},
+        sources:[
+          { type:"interview (YouTube, MS NOW Clock It)", label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 5:06)", date:"2026-12-03", link:"https://youtu.be/BG3XZuIjTpY?t=306", excerpt:"\"Our view is House Democrats are never fine with shutting down the government\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Supreme Court Ethics Code", icon:"⚖️", pos:"support", issueKey:"scotus_ethics", issueStance:"support", claim:'campaign',
+        text:"Says dramatic Supreme Court reform should begin with an enforceable ethics code of conduct for justices. On Meet the Press, August 16, 2026, he said, “making sure that the Supreme Court actually has an ethical code of conduct so that they're not able to simply conduct themselves uh in ways that are inconsistent with the notion in this country that no one is above the law.”",
+        evidence:"Meet the Press, August 16, 2026, at 8:36.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | Meet the Press, Aug. 16, 2026 (at 8:36)",
+        source:{label:"YouTube — Hakeem Jeffries | Meet the Press, Aug. 16, 2026 (at 8:36)", url:"https://youtu.be/zmR0Pn7QgpI?t=516"},
+        sources:[
+          { type:"interview (YouTube, Meet the Press)", label:"YouTube — Hakeem Jeffries | Meet the Press, Aug. 16, 2026 (at 8:36)", date:"2026-08-16", link:"https://youtu.be/zmR0Pn7QgpI?t=516", excerpt:"\"making sure that the Supreme Court actually has an ethical code of conduct so that they're not able to simply conduct themselves uh in ways that are inconsistent with the notion in this country that no one is above the law.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Build Millions of Affordable Homes", icon:"🏗", pos:"support", issueKey:"housing_build", issueStance:"support", claim:'campaign',
+        text:"Wants to build on the bipartisan housing affordability law to build millions of units people can afford. On MS NOW Clock It, December 3, 2026, he said, “to try to actually build housing that the American people can afford. We have to build millions of units.”",
+        evidence:"MS NOW Clock It, December 3, 2026, at 45:38.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 45:38)",
+        source:{label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 45:38)", url:"https://youtu.be/BG3XZuIjTpY?t=2738"},
+        sources:[
+          { type:"interview (YouTube, MS NOW Clock It)", label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 45:38)", date:"2026-12-03", link:"https://youtu.be/BG3XZuIjTpY?t=2738", excerpt:"\"to try to actually build housing that the American people can afford. We have to build millions of units.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Investigate DOGE Cuts", icon:"🏛", pos:"oppose", issueKey:"doge", issueStance:"oppose", claim:'campaign',
+        text:"Calls for investigating the DOGE cuts to federal employees and civil servants. On The Interview (The New York Times), November 21, 2026, he said, “We need to look into what has happened with respect to the doge assault on hardworking federal employees and civil servants.”",
+        evidence:"The Interview (The New York Times), November 21, 2026, at 35:00.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Interview (The New York Times), Nov. 21, 2026 (at 35:00)",
+        source:{label:"YouTube — Hakeem Jeffries | The Interview (The New York Times), Nov. 21, 2026 (at 35:00)", url:"https://youtu.be/Y0X1CAuVhmE?t=2100"},
+        sources:[
+          { type:"interview (YouTube, The Interview (The New York Times))", label:"YouTube — Hakeem Jeffries | The Interview (The New York Times), Nov. 21, 2026 (at 35:00)", date:"2026-11-21", link:"https://youtu.be/Y0X1CAuVhmE?t=2100", excerpt:"\"We need to look into what has happened with respect to the doge assault on hardworking federal employees and civil servants.\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Defend Birthright Citizenship", icon:"📜", pos:"support", issueKey:"birthright_citizenship", issueStance:"support", claim:'campaign',
+        text:"Backs court challenges to the executive order ending birthright citizenship, calling it unconstitutional. On The Weekly Show with Jon Stewart, February 6, 2025, he said, “a judge appointed by Ronald Reagan struck down the effort to eliminate Birthright citizenship because it's unconstitutional”",
+        evidence:"The Weekly Show with Jon Stewart, February 6, 2025, at 34:38.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 34:38)",
+        source:{label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 34:38)", url:"https://youtu.be/MaGVdzgSaSQ?t=2078"},
+        sources:[
+          { type:"podcast (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 34:38)", date:"2025-02-06", link:"https://youtu.be/MaGVdzgSaSQ?t=2078", excerpt:"\"a judge appointed by Ronald Reagan struck down the effort to eliminate Birthright citizenship because it's unconstitutional\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Invest in Infrastructure", icon:"🚧", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
+        text:"Credits the infrastructure law with bringing domestic jobs back and supports that approach. On The Weekly Show with Jon Stewart, February 6, 2025, he said, “steps to bring jobs back to the American people through the infrastructure investment in jobs act”",
+        evidence:"The Weekly Show with Jon Stewart, February 6, 2025, at 17:05.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 17:05)",
+        source:{label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 17:05)", url:"https://youtu.be/MaGVdzgSaSQ?t=1025"},
+        sources:[
+          { type:"podcast (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 17:05)", date:"2025-02-06", link:"https://youtu.be/MaGVdzgSaSQ?t=1025", excerpt:"\"steps to bring jobs back to the American people through the infrastructure investment in jobs act\"" }
+        ] },
+
+      // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Reverse Medicaid Cuts", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
+        text:"Calls for reversing the Medicaid cuts in the reconciliation law. On MS NOW Clock It, December 3, 2026, he said, “We certainly need to reverse the Medicaid cuts”",
+        evidence:"MS NOW Clock It, December 3, 2026, at 36:51.",
+        detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 36:51)",
+        source:{label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 36:51)", url:"https://youtu.be/BG3XZuIjTpY?t=2211"},
+        sources:[
+          { type:"interview (YouTube, MS NOW Clock It)", label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 36:51)", date:"2026-12-03", link:"https://youtu.be/BG3XZuIjTpY?t=2211", excerpt:"\"We certainly need to reverse the Medicaid cuts\"" }
+        ] },
     ],
     schumer: [ // Chuck Schumer — 🏛 U.S. Senate Minority Leader (D-NY)
       { topic:'March 2025 Funding Vote', icon:'⚖️', pos:'mixed', issueKey:'democracy_balance', issueStance:'mixed', text:'Helped a GOP stopgap clear the 60-vote filibuster (then voted no on passage), arguing a shutdown would let Trump gut agencies \'at will\' — drawing anger from Democratic colleagues.', source:{label:'The Hill', url:'https://thehill.com/homenews/senate/5599623-schumer-shutdown-progressive-anger/'} },
