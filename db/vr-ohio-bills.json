@@ -1,0 +1,586 @@
+{
+  "state": "OH",
+  "stateName": "Ohio",
+  "legislature": "Ohio General Assembly",
+  "sessions": [
+    "136th General Assembly (2025-2026)"
+  ],
+  "source": "Ohio General Assembly official floor roll calls: Ohio Legislature Legislation (legislature.ohio.gov/legislation/136) and official Roll Call Vote Records (legislature.ohio.gov/legislation/136/<bill>/votes)",
+  "bills": [
+    {
+      "bill": "SB1",
+      "year": 2025,
+      "session": "136",
+      "title": "Advance Ohio Higher Education Act (DEI ban & faculty collective bargaining limits)",
+      "outcome": "Enacted 2025-03-28 (eff. 2025-06-27)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb1",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits diversity, equity, and inclusion offices, DEI training mandates, and diversity statements at Ohio public colleges and universities."
+        },
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits full-time public university faculty from striking and restricts collective bargaining over tenure, evaluations, and retrenchment."
+        }
+      ]
+    },
+    {
+      "bill": "SB56",
+      "year": 2025,
+      "session": "136",
+      "title": "Revise medical and adult-use marijuana laws and intoxicating hemp rules",
+      "outcome": "Enacted 2025-12-19 (eff. 2026-03-20)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb56",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens Ohio's voter-approved adult-use marijuana framework, restricts intoxicating hemp products, and narrows possession and home-grow rules."
+        }
+      ]
+    },
+    {
+      "bill": "SB63",
+      "year": 2026,
+      "session": "136",
+      "title": "Prohibit ranked choice voting and withhold Local Government Fund distributions",
+      "outcome": "Enacted 2026-03-17 (eff. 2026-06-16)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb63",
+      "issues": [
+        {
+          "issueKey": "ranked_choice_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits ranked choice voting in Ohio elections and withholds Local Government Fund distributions from municipalities or chartered counties that use it."
+        }
+      ]
+    },
+    {
+      "bill": "SB151",
+      "year": 2026,
+      "session": "136",
+      "title": "Natural gas carbon offsets & restrictions on closing baseload electric plants",
+      "outcome": "Enacted 2026-12-08 (eff. 2027-03-09)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb151",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows competitive retail natural gas suppliers to offer carbon offsets and restricts regulatory settlements to close Ohio baseload power plants."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects baseload electric generating capacity in Ohio by restricting settlements that force premature retirement of baseload facilities."
+        }
+      ]
+    },
+    {
+      "bill": "SB214",
+      "year": 2026,
+      "session": "136",
+      "title": "Remove firearm suppressors and sawed-off firearms from dangerous ordnance",
+      "outcome": "Enacted 2026-11-24 (eff. 2027-02-23)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb214",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes firearm mufflers, suppressors, and sawed-off firearms from Ohio's statutory classification of prohibited dangerous ordnance."
+        }
+      ]
+    },
+    {
+      "bill": "SB219",
+      "year": 2026,
+      "session": "136",
+      "title": "Revise Ohio oil and gas well permitting and leasing regulations",
+      "outcome": "Enacted 2026-06-24 (eff. 2026-09-23)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb219",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises Ohio's statutory framework governing oil and gas well permitting, leasing, and production operations."
+        }
+      ]
+    },
+    {
+      "bill": "SB276",
+      "year": 2026,
+      "session": "136",
+      "title": "Interstate Compact for School Psychologists & success sequence curriculum",
+      "outcome": "Enacted 2026-07-07 (eff. 2026-10-06)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb276",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Ratifies the Interstate Compact for School Psychologists to expand licensed school mental-health staffing across Ohio."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates public school student support licensing and curriculum standards, including the success sequence curriculum."
+        }
+      ]
+    },
+    {
+      "bill": "SB293",
+      "year": 2025,
+      "session": "136",
+      "title": "Revise absentee ballot return deadline and voter roll maintenance",
+      "outcome": "Enacted 2025-12-19 (eff. 2026-03-20)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb293",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens Ohio voter roll maintenance, provisional voting rules, and oversight by the Ohio Election Integrity Commission."
+        },
+        {
+          "issueKey": "mail_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Eliminates the post-Election Day grace period by requiring absentee mail ballots to be received by the close of polls on Election Day."
+        }
+      ]
+    },
+    {
+      "bill": "HB57",
+      "year": 2025,
+      "session": "136",
+      "title": "School overdose reversal drug policies & released-time religious instruction",
+      "outcome": "Enacted 2025-10-20 (eff. 2026-01-19)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb57",
+      "issues": [
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Updates Ohio school district policies for stocking and administering opioid overdose reversal drugs on campus."
+        },
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory standards governing student attendance in off-campus released-time courses in religious instruction."
+        }
+      ]
+    },
+    {
+      "bill": "HB96",
+      "year": 2025,
+      "session": "136",
+      "title": "FY 2026-2027 State Operating Budget (2.75% flat income tax & EdChoice funding)",
+      "outcome": "Enacted 2025-06-30 (eff. 2025-06-30)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb96",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts Ohio's FY 2026-2027 state operating budget consolidating state income tax brackets into a lower flat 2.75% rate and expanding tax relief."
+        },
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Appropriates expanded funding for Ohio's universal EdChoice private school scholarship programs across the FY 2026-2027 biennium."
+        }
+      ]
+    },
+    {
+      "bill": "HB129",
+      "year": 2025,
+      "session": "136",
+      "title": "Limit reallocation of school property tax millage floor levies",
+      "outcome": "Enacted 2025-12-19 (eff. 2026-03-20)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb129",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Curbs unvoted school property tax spikes by including fixed-sum levies in the 20-mill floor calculation and limiting fixed-sum levies."
+        }
+      ]
+    },
+    {
+      "bill": "HB249",
+      "year": 2026,
+      "session": "136",
+      "title": "Indecent Exposure Modernization Act",
+      "outcome": "Enacted 2026-12-15 (eff. 2027-03-16)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb249",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Modernizes and strengthens Ohio criminal offenses and penalties governing indecent exposure."
+        }
+      ]
+    },
+    {
+      "bill": "HB309",
+      "year": 2025,
+      "session": "136",
+      "title": "Expand county budget commission authority to reduce local property taxes",
+      "outcome": "Enacted 2025-12-19 (eff. 2026-03-20)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb309",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands county budget commission authority to reduce unnecessary local property tax levies and prevent excess collections."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives county budget commissions broader power to roll back excess local property tax millage and lower homeowner tax bills."
+        }
+      ]
+    },
+    {
+      "bill": "HB324",
+      "year": 2026,
+      "session": "136",
+      "title": "Patient Protection Act (REMS / mifepristone prescribing restrictions)",
+      "outcome": "Enacted 2026-12-11 (eff. 2027-03-12)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb324",
+      "issues": [
+        {
+          "issueKey": "mifepristone",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Establishes stricter Ohio prescribing and dispensing conditions on drugs subject to a federal REMS program, including abortion medication mifepristone."
+        },
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens state medical oversight and prescribing conditions governing chemical abortion drugs in Ohio."
+        }
+      ]
+    },
+    {
+      "bill": "HB335",
+      "year": 2025,
+      "session": "136",
+      "title": "Limit inside-millage property tax revenue increases after reappraisal",
+      "outcome": "Enacted 2025-12-19 (eff. 2026-03-20)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb335",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Caps automatic inside-millage property tax revenue increases triggered by county property reappraisals and triennial updates."
+        }
+      ]
+    },
+    {
+      "bill": "HB347",
+      "year": 2026,
+      "session": "136",
+      "title": "SHE WINS Act (abortion informed consent notice requirements)",
+      "outcome": "Enacted 2026-12-11 (eff. 2027-03-12)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb347",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts the Share the Health and Empower With Informed Notices (SHE WINS) Act expanding mandatory informed-consent disclosures prior to abortion."
+        }
+      ]
+    },
+    {
+      "bill": "HB455",
+      "year": 2026,
+      "session": "136",
+      "title": "Public school operations, DEW governance & minor work-hour rules",
+      "outcome": "Enacted 2026-07-10 (eff. 2026-10-09)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb455",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Relaxes state work-hour and age-and-schooling certificate restrictions for minors under 16 while restructuring education governance."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises operational standards for Ohio public schools, State Board of Education appointments, and the Department of Education and Workforce."
+        }
+      ]
+    },
+    {
+      "bill": "HB485",
+      "year": 2026,
+      "session": "136",
+      "title": "Baby Olivia Act (human growth & fetal development instruction in public schools)",
+      "outcome": "Enacted 2026-12-15",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb485",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Ohio public schools to provide human growth and fetal development instruction alongside substance abuse prevention education."
+        }
+      ]
+    },
+    {
+      "bill": "HB486",
+      "year": 2026,
+      "session": "136",
+      "title": "Charlie Kirk American Heritage Act (Judeo-Christian historical instruction)",
+      "outcome": "Enacted 2026-12-15",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb486",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Permits public school and higher-education teachers to provide instruction on the historical influence of Judeo-Christian values and display historical documents."
+        },
+        {
+          "issueKey": "civics_education",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes American heritage civics instruction examining the influence of foundational religious and civic traditions on U.S. history."
+        }
+      ]
+    },
+    {
+      "bill": "HB492",
+      "year": 2026,
+      "session": "136",
+      "title": "Prohibit interfering with motor-vehicle arrests & require ID disclosure",
+      "outcome": "Enacted 2026-07-07 (eff. 2026-10-06)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb492",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands prohibitions against interfering with police arrests to all motor-vehicle laws and requires drivers and passengers to identify themselves on request."
+        },
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Mandates that motor vehicle drivers and passengers disclose their name, address, and date of birth to a peace officer upon request."
+        }
+      ]
+    },
+    {
+      "bill": "HB503",
+      "year": 2026,
+      "session": "136",
+      "title": "Require voter approval to reduce municipal income tax reciprocity credit",
+      "outcome": "Enacted 2026-12-16",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb503",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires voter approval before a municipality may reduce or repeal a municipal income tax reciprocity credit and permits voter initiatives to increase it."
+        }
+      ]
+    },
+    {
+      "bill": "SB19",
+      "year": 2026,
+      "session": "136",
+      "title": "Public school math improvement & academic intervention services",
+      "outcome": "Enacted 2026-06-24 (eff. 2026-09-23)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb19",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands academic intervention services, math improvement benchmarks, and diagnostic assessments across Ohio public schools."
+        }
+      ]
+    },
+    {
+      "bill": "SB33",
+      "year": 2025,
+      "session": "136",
+      "title": "Allow employers to post required labor law notices online",
+      "outcome": "Enacted 2025-04-21 (eff. 2025-07-21)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb33",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Reduces physical workplace posting mandates by allowing Ohio employers to satisfy specified labor law notice requirements on the internet."
+        },
+        {
+          "issueKey": "econ_smallbiz",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lowers administrative compliance burdens for Ohio small businesses by modernizing required workplace labor notices."
+        }
+      ]
+    },
+    {
+      "bill": "SB137",
+      "year": 2026,
+      "session": "136",
+      "title": "Require hospitals to provide overdose reversal drugs",
+      "outcome": "Enacted 2026-03-10 (eff. 2026-06-09)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb137",
+      "issues": [
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Ohio hospitals to provide overdose reversal medication under specified circumstances to combat fatal opioid overdoses."
+        }
+      ]
+    },
+    {
+      "bill": "SB181",
+      "year": 2026,
+      "session": "136",
+      "title": "Limestone & dolomite underground mining regulations and well-plugging grants",
+      "outcome": "Enacted 2026-12-15",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb181",
+      "issues": [
+        {
+          "issueKey": "mine_cleanup",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes state safety and oversight regulations for underground limestone and dolomite mining and creates a well-plugging grant program."
+        }
+      ]
+    },
+    {
+      "bill": "SB202",
+      "year": 2026,
+      "session": "136",
+      "title": "Chief Steven DiSario Act (protect residential display of thin blue line flag)",
+      "outcome": "Enacted 2026-12-15",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb202",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits landlords, HOAs, condominium associations, and manufactured home parks from restricting residents from displaying the thin blue line flag."
+        },
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects residential political expression by barring housing associations and landlords from banning display of the thin blue line flag."
+        }
+      ]
+    },
+    {
+      "bill": "SB315",
+      "year": 2026,
+      "session": "136",
+      "title": "Enhanced Cybersecurity for SNAP Act & Medicaid program integrity",
+      "outcome": "Enacted 2026-07-07 (eff. 2026-10-06)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/sb315",
+      "issues": [
+        {
+          "issueKey": "snap_benefits",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires Ohio's SNAP program to adopt chip-enabled EBT cards to protect benefit recipients from card skimming and theft."
+        },
+        {
+          "issueKey": "audit_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens Medicaid program integrity controls and state auditor and attorney general anti-fraud enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "HB20",
+      "year": 2026,
+      "session": "136",
+      "title": "Increase penalties for obstructing or impeding emergency service responders",
+      "outcome": "Enacted 2026-07-07 (eff. 2026-10-06)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb20",
+      "issues": [
+        {
+          "issueKey": "back_police",
+          "supportMeaning": "yea_supports",
+          "rationale": "Increases criminal penalties for harassing, obstructing, or impeding emergency service responders performing their lawful duties."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enhances felony and misdemeanor penalties for obstructing official business when the victim is an emergency responder."
+        }
+      ]
+    },
+    {
+      "bill": "HB105",
+      "year": 2026,
+      "session": "136",
+      "title": "Revise state regulations on non-recourse litigation funding agreements",
+      "outcome": "Enacted 2026-07-07 (eff. 2026-10-06)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb105",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts state registration, disclosure, and consumer-protection regulations governing third-party non-recourse litigation funding agreements."
+        }
+      ]
+    },
+    {
+      "bill": "HB186",
+      "year": 2025,
+      "session": "136",
+      "title": "Cap school district 20-mill floor property tax growth at inflation",
+      "outcome": "Enacted 2025-12-19 (eff. 2026-03-20)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb186",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes reductions in school district property taxes affected by the 20-mill floor to limit tax increases according to inflation."
+        }
+      ]
+    },
+    {
+      "bill": "HB252",
+      "year": 2026,
+      "session": "136",
+      "title": "Modify criminal offenses of burglary, aggravated burglary & habitation trespass",
+      "outcome": "Enacted 2026-12-15",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb252",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens Ohio criminal law governing burglary, aggravated burglary, and trespass in a habitation when a person is present or likely present."
+        }
+      ]
+    },
+    {
+      "bill": "HB519",
+      "year": 2026,
+      "session": "136",
+      "title": "Criminalize electronic vehicle-theft devices & temporary motor fuel tax reduction",
+      "outcome": "Enacted 2026-10-01 (eff. 2026-10-01)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb519",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits possessing electronic relay or programming devices with intent to commit a motor vehicle theft offense."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts a temporary reduction in specified Ohio motor fuel taxes to lower fuel costs for drivers."
+        }
+      ]
+    },
+    {
+      "bill": "HB852",
+      "year": 2026,
+      "session": "136",
+      "title": "Require appointed police chiefs to complete peace officer basic training",
+      "outcome": "Enacted 2026-12-15 (eff. 2027-03-16)",
+      "sourceUrl": "https://www.legislature.ohio.gov/legislation/136/hb852",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires individuals appointed as municipal chiefs of police to complete Ohio peace officer basic training certification."
+        }
+      ]
+    }
+  ]
+}
