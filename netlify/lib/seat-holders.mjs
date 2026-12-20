@@ -1636,7 +1636,7 @@ export const SEAT_HOLDERS = {
   "nv-statesenate-18": {"pid":"steinbeck_nv","name":"John Steinbeck","previous":[]},
   "nv-statesenate-19": {"pid":"ellison_nv","name":"John Ellison","previous":[]},
   "nv-statesenate-2": {"pid":"flores_nv","name":"Edgar Flores","previous":[]},
-  "nv-statesenate-20": {"pid":"stone_nv","name":"Jeff Stone","previous":[]},
+  "nv-statesenate-20": {"pid":"gallant_nv","name":"Danielle Gallant","previous":[{"pid":"stone_nv","name":"Jeff Stone"}]},
   "nv-statesenate-21": {"pid":"ohrenschall_nv","name":"James Ohrenschall","previous":[]},
   "nv-statesenate-3": {"pid":"rochelle_nguyen_nv","name":"Rochelle Nguyen","previous":[]},
   "nv-statesenate-4": {"pid":"neal_nv","name":"Dina Neal","previous":[]},

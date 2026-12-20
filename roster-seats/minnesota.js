@@ -186,7 +186,6 @@
     "roach_mn": {"name":"Drew Roach","office":"Minnesota State Representative","state":"Minnesota","district":"HD 58B"},
     "robbins_mn": {"name":"Kristin Robbins","office":"Minnesota State Representative","state":"Minnesota","district":"HD 37A"},
     "rymer_mn": {"name":"Max Rymer","office":"Minnesota State Representative","state":"Minnesota","district":"HD 28B"},
-    "schomacker_mn": {"name":"Joe Schomacker","office":"Minnesota State Representative","state":"Minnesota","district":"HD 21A"},
     "schultz_mn": {"name":"Isaac Schultz","office":"Minnesota State Representative","state":"Minnesota","district":"HD 10B"},
     "scott_mn": {"name":"Peggy Scott","office":"Minnesota State Representative","state":"Minnesota","district":"HD 31B"},
     "seeberger_mn": {"name":"Judy Seeberger","office":"Minnesota State Senator","state":"Minnesota","district":"SD 41"},

@@ -23,14 +23,14 @@
     "UT"
   ],
   "summary": {
-    "total": 1048,
+    "total": 1039,
     "house": 81,
-    "state_legislators": 967,
-    "priority_state_legislators": 668,
-    "remaining_state_legislators": 299,
+    "state_legislators": 958,
+    "priority_state_legislators": 666,
+    "remaining_state_legislators": 292,
     "by_state": {
       "MT": 146,
-      "ND": 138,
+      "ND": 136,
       "NM": 109,
       "SD": 102,
       "AZ": 84,
@@ -38,7 +38,7 @@
       "CO": 96,
       "ID": 99,
       "NE": 45,
-      "NV": 59,
+      "NV": 52,
       "UT": 0
     }
   },
@@ -391,9 +391,7 @@
     "swiontek_nd",
     "thomas_nd",
     "timmons_nd",
-    "tj_brown_nd",
     "toman_nd",
-    "tveit_nd",
     "van_oosting_nd",
     "vanwinkle_nd",
     "vetter_nd",
@@ -1046,7 +1044,6 @@
     "edgeworth_nv",
     "ellison_nv",
     "fabian_donate_nv",
-    "flanagan_nv",
     "flores_nv",
     "gallant_nv",
     "gonzalez_nv",
@@ -1059,9 +1056,7 @@
     "hunt_nv",
     "ira_hansen_nv",
     "jackson_nv",
-    "jauregui_nv",
     "karris_nv",
-    "kasama_nv",
     "koenig_nv",
     "krasner_nv",
     "la_rue_hatch_nv",
@@ -1069,13 +1064,11 @@
     "lisa_cole_nv",
     "marzola_nv",
     "miller_nv",
-    "monroe_moreno_nv",
     "moore_nv",
     "mosca_nv",
     "nadeem_nv",
     "neal_nv",
     "nguyen_nv",
-    "o_neill_nv",
     "ohrenschall_nv",
     "orentlicher_nv",
     "osborn_nv",
@@ -1086,10 +1079,8 @@
     "roth_nv",
     "scheible_nv",
     "steinbeck_nv",
-    "stone_nv",
     "taylor_nv",
     "torres_fossett_nv",
-    "watts_nv",
     "yeager_nv"
   ],
   "house": [
@@ -3451,22 +3442,8 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "tj_brown_nd",
-      "name": "T.J. Brown",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
       "politician_id": "toman_nd",
       "name": "Nathan Toman",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
-      "politician_id": "tveit_nd",
-      "name": "Bill Tveit",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
@@ -8036,13 +8013,6 @@
       "office": "Nevada State Senator"
     },
     {
-      "politician_id": "flanagan_nv",
-      "name": "Tanya Flanagan",
-      "state": "NV",
-      "priority_state": false,
-      "office": "Nevada State Assembly Member"
-    },
-    {
       "politician_id": "flores_nv",
       "name": "Edgar Flores",
       "state": "NV",
@@ -8127,22 +8097,8 @@
       "office": "Nevada State Assembly Member"
     },
     {
-      "politician_id": "jauregui_nv",
-      "name": "Sandra Jauregui",
-      "state": "NV",
-      "priority_state": false,
-      "office": "Nevada State Assembly Member"
-    },
-    {
       "politician_id": "karris_nv",
       "name": "Venise Karris",
-      "state": "NV",
-      "priority_state": false,
-      "office": "Nevada State Assembly Member"
-    },
-    {
-      "politician_id": "kasama_nv",
-      "name": "Heidi Kasama",
       "state": "NV",
       "priority_state": false,
       "office": "Nevada State Assembly Member"
@@ -8197,13 +8153,6 @@
       "office": "Nevada State Assembly Member"
     },
     {
-      "politician_id": "monroe_moreno_nv",
-      "name": "Daniele Monroe-Moreno",
-      "state": "NV",
-      "priority_state": false,
-      "office": "Nevada State Assembly Member"
-    },
-    {
       "politician_id": "moore_nv",
       "name": "Cinthia Moore",
       "state": "NV",
@@ -8234,13 +8183,6 @@
     {
       "politician_id": "nguyen_nv",
       "name": "Duy Nguyen",
-      "state": "NV",
-      "priority_state": false,
-      "office": "Nevada State Assembly Member"
-    },
-    {
-      "politician_id": "o_neill_nv",
-      "name": "P.K. O'Neill",
       "state": "NV",
       "priority_state": false,
       "office": "Nevada State Assembly Member"
@@ -8316,13 +8258,6 @@
       "office": "Nevada State Senator"
     },
     {
-      "politician_id": "stone_nv",
-      "name": "Jeff Stone",
-      "state": "NV",
-      "priority_state": false,
-      "office": "Nevada State Senator"
-    },
-    {
       "politician_id": "taylor_nv",
       "name": "Angie Taylor",
       "state": "NV",
@@ -8332,13 +8267,6 @@
     {
       "politician_id": "torres_fossett_nv",
       "name": "Selena Torres-Fossett",
-      "state": "NV",
-      "priority_state": false,
-      "office": "Nevada State Assembly Member"
-    },
-    {
-      "politician_id": "watts_nv",
-      "name": "Howard Watts",
       "state": "NV",
       "priority_state": false,
       "office": "Nevada State Assembly Member"

@@ -21459,20 +21459,6 @@
   to = "/district-mn-hd-40.html"
   status = 200
 
-# Minnesota House District 21A — schomacker_mn
-[[redirects]]
-  from = "/district/mn-hd-41"
-  to = "/district-mn-hd-41.html"
-  status = 200
-[[redirects]]
-  from = "/district/mn-hd-41/"
-  to = "/district-mn-hd-41.html"
-  status = 200
-[[redirects]]
-  from = "/district/mn-hd-41.html"
-  to = "/district-mn-hd-41.html"
-  status = 200
-
 # Minnesota House District 21B — fogelman_mn
 [[redirects]]
   from = "/district/mn-hd-42"
@@ -28739,34 +28725,6 @@
   to = "/district-nv-hd-37.html"
   status = 200
 
-# Nevada Assembly District 1 — monroe_moreno_nv
-[[redirects]]
-  from = "/district/nv-hd-1"
-  to = "/district-nv-hd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-1/"
-  to = "/district-nv-hd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-1.html"
-  to = "/district-nv-hd-1.html"
-  status = 200
-
-# Nevada Assembly District 2 — kasama_nv
-[[redirects]]
-  from = "/district/nv-hd-2"
-  to = "/district-nv-hd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-2/"
-  to = "/district-nv-hd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-2.html"
-  to = "/district-nv-hd-2.html"
-  status = 200
-
 # Nevada Assembly District 3 — torres_fossett_nv
 [[redirects]]
   from = "/district/nv-hd-3"
@@ -28807,20 +28765,6 @@
 [[redirects]]
   from = "/district/nv-hd-6.html"
   to = "/district-nv-hd-6.html"
-  status = 200
-
-# Nevada Assembly District 7 — flanagan_nv
-[[redirects]]
-  from = "/district/nv-hd-7"
-  to = "/district-nv-hd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-7/"
-  to = "/district-nv-hd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-7.html"
-  to = "/district-nv-hd-7.html"
   status = 200
 
 # Nevada Assembly District 8 — nguyen_nv
@@ -28921,20 +28865,6 @@
   to = "/district-nv-hd-14.html"
   status = 200
 
-# Nevada Assembly District 15 — watts_nv
-[[redirects]]
-  from = "/district/nv-hd-15"
-  to = "/district-nv-hd-15.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-15/"
-  to = "/district-nv-hd-15.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-15.html"
-  to = "/district-nv-hd-15.html"
-  status = 200
-
 # Nevada Assembly District 16 — gonzalez_nv
 [[redirects]]
   from = "/district/nv-hd-16"
@@ -29019,18 +28949,18 @@
   to = "/district-nv-hd-22.html"
   status = 200
 
-# Nevada Assembly District 23 — gallant_nv
+# Nevada Senate District 20 — gallant_nv
 [[redirects]]
-  from = "/district/nv-hd-23"
-  to = "/district-nv-hd-23.html"
+  from = "/district/nv-sd-20"
+  to = "/district-nv-sd-20.html"
   status = 200
 [[redirects]]
-  from = "/district/nv-hd-23/"
-  to = "/district-nv-hd-23.html"
+  from = "/district/nv-sd-20/"
+  to = "/district-nv-sd-20.html"
   status = 200
 [[redirects]]
-  from = "/district/nv-hd-23.html"
-  to = "/district-nv-hd-23.html"
+  from = "/district/nv-sd-20.html"
+  to = "/district-nv-sd-20.html"
   status = 200
 
 # Nevada Assembly District 24 — roth_nv
@@ -29213,34 +29143,6 @@
 [[redirects]]
   from = "/district/nv-hd-39.html"
   to = "/district-nv-hd-39.html"
-  status = 200
-
-# Nevada Assembly District 40 — o_neill_nv
-[[redirects]]
-  from = "/district/nv-hd-40"
-  to = "/district-nv-hd-40.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-40/"
-  to = "/district-nv-hd-40.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-40.html"
-  to = "/district-nv-hd-40.html"
-  status = 200
-
-# Nevada Assembly District 41 — jauregui_nv
-[[redirects]]
-  from = "/district/nv-hd-41"
-  to = "/district-nv-hd-41.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-41/"
-  to = "/district-nv-hd-41.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-hd-41.html"
-  to = "/district-nv-hd-41.html"
   status = 200
 
 # Nevada Assembly District 42 — brown_may_nv
@@ -29437,20 +29339,6 @@
 [[redirects]]
   from = "/district/nv-sd-19.html"
   to = "/district-nv-sd-19.html"
-  status = 200
-
-# Nevada Senate District 20 — stone_nv
-[[redirects]]
-  from = "/district/nv-sd-20"
-  to = "/district-nv-sd-20.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-sd-20/"
-  to = "/district-nv-sd-20.html"
-  status = 200
-[[redirects]]
-  from = "/district/nv-sd-20.html"
-  to = "/district-nv-sd-20.html"
   status = 200
 
 # Nevada Senate District 21 — ohrenschall_nv

@@ -124,7 +124,9 @@ t("dotted-initials fix: J.B. / J.D. / T.J. names match; lone middle initials and
 
 t("merge order: batch 3 is spread last, so batch 2, batch 1 and Open States rows always win", () => {
   const core = rd("netlify/lib/raw-ingest-core.mjs");
-  assert.ok(core.includes("...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}) } }"), "batch 3 spread last");
+  assert.ok(core.includes("...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {})"), "batch 3 spread after batch 2");
+  // Batch 4 may be spread after batch 3; nothing else may sit between batch 2 and batch 3.
+  assert.ok(!core.includes("...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {})"), "batch 2 not after batch 3");
   assert.ok(core.includes("process.env?.PDX_STATE_LEG_URL_SEED_DISABLED"), "kill switch env read");
 });
 
@@ -140,6 +142,11 @@ const on = coreOut({});
 const off = coreOut({ PDX_STATE_LEG_URL_SEED_DISABLED: "1" });
 const seedIds = new Set(Object.keys(seed.politicians));
 const earlierIds = new Set([...Object.keys(b1.politicians), ...Object.keys(b2.politicians)]);
+// Batch 4 (spread after batch 3) touches its own rows too; they are not "rows batch 3 does not seed".
+const b4 = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch4.json"));
+const rc = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-roster-cleanup.json")); // roster-cleanup seed, spread after batch 4
+const b4Ids = new Set([...Object.keys(b4.politicians), ...Object.keys(rc.politicians)]);
+const b4Urls = new Map([...Object.entries(b4.politicians), ...Object.entries(rc.politicians)].map(([p, v]) => [p, v.url]));
 
 const STATE_NAME = { "New Hampshire": "NH", "West Virginia": "WV", Arizona: "AZ", "New Jersey": "NJ", "New York": "NY", Utah: "UT", Alaska: "AK", Colorado: "CO", Delaware: "DE", Hawaii: "HI", Idaho: "ID", Indiana: "IN", Maine: "ME", Michigan: "MI", Minnesota: "MN", Missouri: "MO", Mississippi: "MS", Montana: "MT", "North Dakota": "ND", Nebraska: "NE", "New Mexico": "NM", Nevada: "NV", Oklahoma: "OK", "Rhode Island": "RI", "South Dakota": "SD", Texas: "TX", Wyoming: "WY" };
 const sittingAny = (pid) => {
@@ -178,7 +185,7 @@ t("every row batch 3 does not seed is unchanged by batch 3; no row loses a URL",
   let changedOutside = 0, lost = 0;
   for (const r of on.rows) {
     const o = b.get(r.pid);
-    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && r.json !== o.json) changedOutside++;
+    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && !b4Ids.has(r.pid) && r.json !== o.json) changedOutside++;
     if (o.urls.length && !r.urls.length) lost++;
   }
   assert.equal(changedOutside, 0);
@@ -192,21 +199,23 @@ t("earlier resolutions are unchanged: batch 1 still resolves 310 rows and batch 
   assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b2.politicians).length, 260);
 });
 
-t("net coverage: sitting tier-3 gap 625 -> 200 (NH 422 -> 0, WV 1 -> 0, AZ 2 -> 0)", () => {
+t("net coverage: sitting tier-3 gap 604 -> 179 (NH 422 -> 0, WV 1 -> 0, AZ 2 -> 0; was 625 -> 200 before the Dec 2026 roster cleanup marked 21 departed gap rows Former; gallant_nv and gorman_de count as gaps until the roster-cleanup seed)", () => {
   const b3Urls = new Map(Object.entries(seed.politicians).map(([p, v]) => [p, v.url]));
-  const hadBefore = (r) => r.urls.some((u) => u !== b3Urls.get(r.pid));
+  // A URL that batch 4 added later does not count as "had before batch 3".
+  const hadBefore = (r) => r.urls.some((u) => u !== b3Urls.get(r.pid) && !(b4Ids.has(r.pid) && u === b4Urls.get(r.pid)));
+  const gapAfter = (r) => !r.urls.length || (b4Ids.has(r.pid) && !r.urls.some((u) => !(b4Ids.has(r.pid) && u === b4Urls.get(r.pid)))); // rows whose only URL came from batch 4 were still gaps right after batch 3
   let before = 0, after = 0;
   const per = {};
   for (const r of on.rows) {
     const st = r.tier === 3 ? sittingAny(r.pid) : null;
     if (!st) continue;
     per[st] = per[st] || { b: 0, a: 0 };
-    if (!r.urls.length) { after++; per[st].a++; }
-    if (!r.urls.length || (seedIds.has(r.pid) && !hadBefore(r))) { before++; per[st].b++; }
+    if (gapAfter(r)) { after++; per[st].a++; }
+    if (!r.urls.length || ((seedIds.has(r.pid) || b4Ids.has(r.pid)) && !hadBefore(r))) { before++; per[st].b++; } // rows whose only URL came from batch 4 were gaps before batch 3
   }
   console.log("    gap before -> after:", before, "->", after, JSON.stringify(per));
-  assert.equal(before, 625);
-  assert.equal(after, 200);
+  assert.equal(before, 604);
+  assert.equal(after, 179);
   assert.deepEqual([per.NH.b, per.NH.a, per.WV.b, per.WV.a, per.AZ.b, per.AZ.a], [422, 0, 1, 0, 2, 0]);
 });
 

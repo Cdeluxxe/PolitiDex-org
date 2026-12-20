@@ -43983,8 +43983,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  "schomacker_mn": {
   "photo": "https://www.house.mn.gov/hinfo/memberimgls94/21A.gif",
-  "name": "Joe Schomacker", "office": "Minnesota State Representative",
-  "state": "Minnesota", "district": "HD 21A", "candidate": false,
+  "name": "Joe Schomacker", "office": "Former Minnesota State Representative",
+  "state": "Minnesota", "district": "HD 21A", "candidate": false, "termEnd": "2026-06-21",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -44898,14 +44898,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Nevada — https://www.leg.state.nv.us/
  "monroe_moreno_nv": {
-  "name": "Daniele Monroe-Moreno", "office": "Nevada State Assembly Member",
-  "state": "Nevada", "district": "HD 1", "candidate": false,
+  "name": "Daniele Monroe-Moreno", "office": "Former Nevada State Assembly Member",
+  "state": "Nevada", "district": "HD 1", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kasama_nv": {
-  "name": "Heidi Kasama", "office": "Nevada State Assembly Member",
-  "state": "Nevada", "district": "HD 2", "candidate": false,
+  "name": "Heidi Kasama", "office": "Former Nevada State Assembly Member",
+  "state": "Nevada", "district": "HD 2", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -44928,8 +44928,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "flanagan_nv": {
-  "name": "Tanya Flanagan", "office": "Nevada State Assembly Member",
-  "state": "Nevada", "district": "HD 7", "candidate": false,
+  "name": "Tanya Flanagan", "office": "Former Nevada State Assembly Member",
+  "state": "Nevada", "district": "HD 7", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -44976,8 +44976,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "watts_nv": {
-  "name": "Howard Watts", "office": "Nevada State Assembly Member",
-  "state": "Nevada", "district": "HD 15", "candidate": false,
+  "name": "Howard Watts", "office": "Former Nevada State Assembly Member",
+  "state": "Nevada", "district": "HD 15", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -45018,8 +45018,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "gallant_nv": {
-  "name": "Danielle Gallant", "office": "Nevada State Assembly Member",
-  "state": "Nevada", "district": "HD 23", "candidate": false,
+  "name": "Danielle Gallant", "office": "Nevada State Senator",
+  "state": "Nevada", "district": "SD 20", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -45102,14 +45102,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "o_neill_nv": {
-  "name": "P.K. O'Neill", "office": "Nevada State Assembly Member",
-  "state": "Nevada", "district": "HD 40", "candidate": false,
+  "name": "P.K. O'Neill", "office": "Former Nevada State Assembly Member",
+  "state": "Nevada", "district": "HD 40", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jauregui_nv": {
-  "name": "Sandra Jauregui", "office": "Nevada State Assembly Member",
-  "state": "Nevada", "district": "HD 41", "candidate": false,
+  "name": "Sandra Jauregui", "office": "Former Nevada State Assembly Member",
+  "state": "Nevada", "district": "HD 41", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -45198,8 +45198,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "stone_nv": {
-  "name": "Jeff Stone", "office": "Nevada State Senator",
-  "state": "Nevada", "district": "SD 20", "candidate": false,
+  "name": "Jeff Stone", "office": "Former Nevada State Senator",
+  "state": "Nevada", "district": "SD 20", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -52392,8 +52392,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "seigfried_de": {
-  "name": "Ray Seigfried", "office": "Delaware State Senator",
-  "state": "Delaware", "district": "District 5", "candidate": false,
+  "name": "Ray Seigfried", "office": "Former Delaware State Senator",
+  "state": "Delaware", "district": "District 5", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -52410,8 +52410,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "sokola_de": {
-  "name": "Dave Sokola", "office": "Delaware State Senator",
-  "state": "Delaware", "district": "District 8", "candidate": false,
+  "name": "Dave Sokola", "office": "Former Delaware State Senator",
+  "state": "Delaware", "district": "District 8", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -52500,20 +52500,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "bolden_de": {
-  "name": "Stephanie Bolden", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 2", "candidate": false,
+  "name": "Stephanie Bolden", "office": "Former Delaware State Representative",
+  "state": "Delaware", "district": "District 2", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ortega_de": {
-  "name": "Josue Ortega", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 3", "candidate": false,
+  "name": "Josue Ortega", "office": "Former Delaware State Representative",
+  "state": "Delaware", "district": "District 3", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hilovsky_de": {
-  "name": "Jeff Hilovsky", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 4", "candidate": false,
+  "name": "Jeff Hilovsky", "office": "Former Delaware State Representative",
+  "state": "Delaware", "district": "District 4", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -52542,8 +52542,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "hensley_de": {
-  "name": "Kevin Hensley", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 9", "candidate": false,
+  "name": "Kevin Hensley", "office": "Former Delaware State Representative",
+  "state": "Delaware", "district": "District 9", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -52584,8 +52584,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "cooke_de": {
-  "name": "Frank Cooke", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 16", "candidate": false,
+  "name": "Frank Cooke", "office": "Former Delaware State Representative",
+  "state": "Delaware", "district": "District 16", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -52626,8 +52626,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "gorman_de": {
-  "name": "Mara Gorman", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 23", "candidate": false,
+  "name": "Mara Gorman", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 8", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -52686,14 +52686,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "postles_de": {
-  "name": "Charles Postles", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 33", "candidate": false,
+  "name": "Charles Postles", "office": "Former Delaware State Representative",
+  "state": "Delaware", "district": "District 33", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "yearick_de": {
-  "name": "Lyndon Yearick", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 34", "candidate": false,
+  "name": "Lyndon Yearick", "office": "Former Delaware State Representative",
+  "state": "Delaware", "district": "District 34", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -52716,8 +52716,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "gray_de": {
-  "name": "Ron Gray", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 38", "candidate": false,
+  "name": "Ron Gray", "office": "Former Delaware State Representative",
+  "state": "Delaware", "district": "District 38", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -52734,8 +52734,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "collins_de": {
-  "name": "Rich Collins", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 41", "candidate": false,
+  "name": "Rich Collins", "office": "Former Delaware State Representative",
+  "state": "Delaware", "district": "District 41", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -53792,8 +53792,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "tj_brown_nd": {
-  "name": "T.J. Brown", "office": "North Dakota State Representative",
-  "state": "North Dakota", "district": "District 27", "position": 1, "candidate": false,
+  "name": "T.J. Brown", "office": "Former North Dakota State Representative",
+  "state": "North Dakota", "district": "District 27", "position": 1, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -53870,8 +53870,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "tveit_nd": {
-  "name": "Bill Tveit", "office": "North Dakota State Representative",
-  "state": "North Dakota", "district": "District 33", "position": 2, "candidate": false,
+  "name": "Bill Tveit", "office": "Former North Dakota State Representative",
+  "state": "North Dakota", "district": "District 33", "position": 2, "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -55414,8 +55414,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "marti_ok": {
-  "name": "T.J. Marti", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 75", "candidate": false,
+  "name": "T.J. Marti", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 75", "candidate": false, "termEnd": "2026",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -69822,8 +69822,6 @@ window.CMP_CANDIDACIES = {
  "reyer_mn": { "office": "Minnesota State Senate Candidate (District 52)", "state": "Minnesota", "district": "52", "partyFiled": "Democratic-Farmer-Labor", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MN State Senate District 54 · Republican
  "bakeberg_mn": { "office": "Minnesota State Senate Candidate (District 54)", "state": "Minnesota", "district": "54", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // NV State Senate District 20 · Republican Party
- "gallant_nv": { "office": "Nevada State Senate Candidate (District 20)", "state": "Nevada", "district": "20", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // ── Sitting Nebraska, South Dakota, Idaho, Montana, Alaska and Rhode Island
  // legislators who are 2026 nominees for a DIFFERENT legislative seat. Each
  // key is the member's own roster shell, untouched; the candidacy is read from

@@ -1,0 +1,48 @@
+{
+ "_note": "State-legislator URL seed for the two chamber moves cleaned up in the scattered roster cleanup (stacked on batch 4): gallant_nv (Nevada State Assembly Member HD 23 -> Nevada State Senator SD 20) and gorman_de (Delaware State Representative District 23 -> Delaware State Senator District 8). Same record shape as db/raw-ingest-openstates-member-pages-2026-12.json and db/raw-ingest-state-leg-url-seed-batch1/2/3/4.json, all left byte-for-byte unchanged; netlify/lib/raw-ingest-core.mjs merges these rows AFTER batch 4, batch 3, batch 2, batch 1 and the Open States file before step 6 runs. Both URLs pass page-ownership.mjs as the legislator's own page (legislature_member_page). Zero Tavily calls.",
+ "version": "state-leg-url-seed-roster-cleanup-v1",
+ "batch": 5,
+ "states": [
+  "NV",
+  "DE"
+ ],
+ "source": "https://www.leg.state.nv.us/App/Legislator/A/Senate/Current/20; https://legis.delaware.gov/AssemblyMember/153/Gorman; https://data.openstates.org/people/current/{nv,de}.csv (fetched 2026-12-20)",
+ "fetched_on": "2026-12-20",
+ "summary": {
+  "seeded": 2,
+  "by_state_chamber": {
+   "NV senate": 1,
+   "DE senate": 1
+  }
+ },
+ "politicians": {
+  "gallant_nv": {
+   "url": "https://www.leg.state.nv.us/App/Legislator/A/Senate/Current/20",
+   "state": "NV",
+   "chamber": "senate",
+   "district": "20",
+   "openstates_id": "ocd-person/bf8b61a8-585a-4357-82f8-bd8de898262b",
+   "openstates_name": "Danielle Gallant",
+   "accepted_because": [
+    "sitting Nevada legislator whose roster row now reads Nevada State Senator, SD 20 (moved from the Assembly, HD 23) with no raw-ingest URL",
+    "the current Open States NV record for Danielle Gallant (ocd-person/bf8b61a8-585a-4357-82f8-bd8de898262b) lists her in the upper chamber, District 20, and lists this official member page",
+    "the official Nevada Legislature member page is the Senate Current District 20 page",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "gorman_de": {
+   "url": "https://legis.delaware.gov/AssemblyMember/153/Gorman",
+   "state": "DE",
+   "chamber": "senate",
+   "district": "8",
+   "openstates_id": "ocd-person/1f51da39-f7e2-4489-9307-f2121e9e8adf",
+   "openstates_name": "Mara Gorman",
+   "accepted_because": [
+    "sitting Delaware legislator whose roster row now reads Delaware State Senator, District 8 (moved from the House, District 23) with no raw-ingest URL",
+    "the current Open States DE record for Mara Gorman (ocd-person/1f51da39-f7e2-4489-9307-f2121e9e8adf) lists her in the upper chamber, District 8, and lists this official member page",
+    "the official Delaware General Assembly member page legis.delaware.gov/AssemblyMember/153/Gorman",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  }
+ }
+}
