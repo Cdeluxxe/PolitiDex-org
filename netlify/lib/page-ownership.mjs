@@ -206,6 +206,22 @@ const OPEN_STATES_MEMBER_HOSTS = {
     { office: /\bstate representative\b/i, at: /^\/house(?:\/house)?\/memberprofiles\/details\/\d{1,5}$/ },
     { office: /\bstate senator\b/i, at: /^\/district\d{1,2}\/?$/ },
   ] },
+  // Batch 2 (state-legislator URL seed): West Virginia lawmaker pages name the
+  // member in the query (lawmaker.cfm?member=Delegate%20Adkins), and Arizona
+  // member pages carry the legislator id (house-member/?legislature=57&...&legislator=2366).
+  // Each chamber's path only accepts that chamber's member title / page.
+  "wvlegislature.gov": { state: "West Virginia", pages: [
+    { office: /\bstate house delegate\b/i, at: /^\/house\/lawmaker\.cfm\?member=(?:delegate|speaker)(?:%20|\+)[a-z][a-z.'-]*(?:(?:%20|\+|,|%2c)[a-z.]*)*$/ },
+    { office: /\bstate senator\b/i, at: /^\/senate1\/lawmaker\.cfm\?member=(?:senator|president)(?:%20|\+)[a-z][a-z.'-]*(?:(?:%20|\+|,|%2c)[a-z.]*)*$/ },
+  ] },
+  "legis.state.wv.us": { state: "West Virginia", pages: [
+    { office: /\bstate house delegate\b/i, at: /^\/house\/lawmaker\.cfm\?member=(?:delegate|speaker)(?:%20|\+)[a-z][a-z.'-]*(?:(?:%20|\+|,|%2c)[a-z.]*)*$/ },
+    { office: /\bstate senator\b/i, at: /^\/senate1\/lawmaker\.cfm\?member=(?:senator|president)(?:%20|\+)[a-z][a-z.'-]*(?:(?:%20|\+|,|%2c)[a-z.]*)*$/ },
+  ] },
+  "azleg.gov": { state: "Arizona", pages: [
+    { office: /\bstate representative\b/i, at: /^\/(?:house\/)?house-member\/\?legislature=\d{1,3}(?:&session=\d{1,4})?&legislator=\d{1,6}$/ },
+    { office: /\bstate senator\b/i, at: /^\/(?:senate\/)?senate-member\/\?legislature=\d{1,3}(?:&session=\d{1,4})?&legislator=\d{1,6}$/ },
+  ] },
 };
 function openStatesMemberPage(host, link, st, t) {
   const h = OPEN_STATES_MEMBER_HOSTS[host];
