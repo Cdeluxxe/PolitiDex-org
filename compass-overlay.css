@@ -2096,6 +2096,8 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
   pointer-events: none;
 }
 .pdx-co-glimpse[hidden] { display: none !important; }
+/* PD-646: the AI-guide handoff bubble never covers a tour stop caption. */
+html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { display: none !important; }
 .pdx-co-glimpse-dot { flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: #f5c542; }
 .pdx-co-glimpse[data-kind="listening"] .pdx-co-glimpse-dot { background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25); }
 .pdx-co-glimpse[data-kind="muted"] .pdx-co-glimpse-dot { background: #f87171; }

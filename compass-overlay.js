@@ -5653,6 +5653,7 @@
     var el = ensureGlimpse();
     if (glimpseTimer) { clearTimeout(glimpseTimer); glimpseTimer = null; }
     if (!text) { el.hidden = true; return; }
+    if (kind === 'handoff' && tourActive) { dismissHandoffGlimpse(); return; }
     var clean = String(text).replace(/\s+/g, ' ').trim();
     var maxLen = kind === 'reply' ? 420 : 180;
     if (clean.length > maxLen) clean = clean.slice(0, maxLen - 3).trimEnd() + '…';
@@ -5661,6 +5662,15 @@
     el.hidden = false;
     placeGlimpse();
     if (autoHideMs) glimpseTimer = setTimeout(function () { glimpseTimer = null; if (glimpseEl && !voiceLoop) glimpseEl.hidden = true; }, autoHideMs);
+  }
+  /* PD-646: the first-welcome AI-guide handoff bubble ("I'm your AI guide for
+     PolitiDex — now you can unmute your mic…") is shown with no auto-hide, so it
+     stayed pinned on screen through the whole four-tab tour and sat over the
+     tour stop captions. Once a tour starts it has done its job: dismiss it. */
+  function dismissHandoffGlimpse() {
+    if (!glimpseEl || glimpseEl.getAttribute('data-kind') !== 'handoff') return;
+    if (glimpseTimer) { clearTimeout(glimpseTimer); glimpseTimer = null; }
+    glimpseEl.hidden = true;
   }
   function keepCompactSurface() {
     // Docked mic / voice / Talk controls never open the full chat drawer.
@@ -5954,6 +5964,7 @@
     var tiles = tourTiles();
     if (!tiles.some(Boolean)) return false;
     hideFollowup();
+    dismissHandoffGlimpse();
     if (heroActive) dockHero(true);
     if (ui.root.getAttribute('data-mode') === 'chat') sitBack();
     stopClip();
@@ -5978,6 +5989,7 @@
 
   function tourGo(i) {
     if (!tourActive) return;
+    dismissHandoffGlimpse();
     clearTourAdvance();
     tourSeq++;
     var seq = tourSeq;
@@ -6079,6 +6091,7 @@
     tourClearSpots();
     karaokeHide();
     if (tourBarEl) tourBarEl.hidden = true;
+    dismissHandoffGlimpse();
     ui.root.removeAttribute('data-compass-tour');
     doc.documentElement.removeAttribute('data-pdx-compass-tour');
     returnEmblemHome();
