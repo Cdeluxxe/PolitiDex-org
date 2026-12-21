@@ -2941,3 +2941,75 @@
       document.head.appendChild(s);
     } catch (e) {}
   })();
+
+  // ── Compass compare deep-link: /tracker?compare=<pid1>,<pid2> ───────────────
+  // Compass head-to-head requests ("Compare Mike Lee and Bernie Sanders") land
+  // here. The address selects each verified roster id and opens the side-by-side
+  // #compare-overlay, exactly as if the visitor had picked them and tapped
+  // Compare. Unknown ids are ignored; fewer than two valid ids opens nothing.
+  function _cmpCanonPid(pid) {
+    var id = String(pid || '').trim();
+    if (!id) return '';
+    var data = window.CMP_DATA || CMP_DATA || {};
+    if (data[id]) return id;
+    var lower = id.toLowerCase();
+    if (data[lower]) return lower;
+    try {
+      var al = window.PDX_PID_ALIASES || {};
+      if (al[id] && data[al[id]]) return al[id];
+      if (al[lower] && data[al[lower]]) return al[lower];
+    } catch (e) {}
+    return '';
+  }
+  function _cmpCompareIdsFromUrl() {
+    var raw = '';
+    try { raw = new URLSearchParams(location.search).get('compare') || ''; } catch (e) { return []; }
+    var out = [];
+    String(raw).split(',').forEach(function (part) {
+      var id = _cmpCanonPid(part);
+      if (id && out.indexOf(id) === -1) out.push(id);
+    });
+    return out.slice(0, 4);
+  }
+  var _cmpUrlApplied = '';
+  function _cmpOpenFromUrl(force) {
+    try {
+      if (!document.getElementById('compare-overlay')) return false;
+      var data = window.CMP_DATA || CMP_DATA || {};
+      if (!Object.keys(data).length) return false; // roster not loaded yet
+      var ids = _cmpCompareIdsFromUrl();
+      if (ids.length < 2) return false;
+      var sig = location.pathname + location.search;
+      if (!force && _cmpUrlApplied === sig) return true;
+      _cmpUrlApplied = sig;
+      var same = _cmpSelected.size === ids.length && ids.every(function (id) { return _cmpSelected.has(id); });
+      if (!same) {
+        Array.from(_cmpSelected).forEach(function (pid) {
+          if (ids.indexOf(pid) !== -1) return;
+          _cmpSelected.delete(pid);
+          document.querySelectorAll('.compare-cb[data-pid="' + pid + '"]').forEach(function (c) { c.checked = false; });
+        });
+        ids.forEach(function (pid) { _cmpSelectPid(pid); });
+      }
+      _updateCmpFloat();
+      try { _pmUpdateTray(); } catch (e) {}
+      openCompare();
+      return true;
+    } catch (e) { return false; }
+  }
+  window._cmpOpenFromUrl = _cmpOpenFromUrl;
+  (function () {
+    var tries = 0;
+    function boot() {
+      if (_cmpOpenFromUrl()) return;
+      var hasParam = false;
+      try { hasParam = new URLSearchParams(location.search).has('compare'); } catch (e) {}
+      // The roster (cmp-data.js) is deferred and may land after this script.
+      if (hasParam && tries++ < 40) setTimeout(boot, 250);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+    window.addEventListener('load', function () { setTimeout(boot, 0); });
+    // Back/Forward, and same-page address changes made by Compass.
+    window.addEventListener('popstate', function () { _cmpUrlApplied = ''; setTimeout(boot, 0); });
+  })();

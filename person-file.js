@@ -2150,8 +2150,161 @@
       if (!spec) return;
       if (!window._pdxCurrentProfileId) return;
       jumpToSectionSpec(spec);
+      if (topicFromUrl()) jumpToTopicFromUrl();
     } catch (e) {}
   });
+
+  // ── Compass topic-filtered stance jump: /p/<pid>?topic=<issueKey>#stances ──
+  // "Where does Bernie Sanders stand on healthcare?" lands here. The Stances
+  // section is brought into view (the #stances hash does that on arrival), the
+  // collapsible branch holding the issue row is expanded, and the row named by
+  // data-pdxtree-issue is scrolled to and briefly highlighted. ?issue= (the
+  // dossier card address) is a different parameter and is not read here.
+  var TOPIC_KEY_RE = /^[a-z0-9_]{1,80}$/;
+  function topicFromUrl() {
+    try {
+      if (!fromPath()) return '';
+      var key = String(new URLSearchParams(location.search).get('topic') || '').trim().toLowerCase();
+      return TOPIC_KEY_RE.test(key) ? key : '';
+    } catch (e) { return ''; }
+  }
+  function topicRowVisible(row) {
+    if (!row) return false;
+    try {
+      if (row.closest('[hidden]')) return false;
+      var r = row.getBoundingClientRect();
+      return r.height > 0 && r.width > 0;
+    } catch (e) { return false; }
+  }
+  function expandTopicBranch(row) {
+    var branch = null;
+    try { branch = row.closest('[data-pdxtree-branch]'); } catch (e) {}
+    if (!branch) return;
+    var panel = branch.querySelector('.pdxtree-panel');
+    var closed = branch.getAttribute('data-pdxtree-open') === '0' || (panel && panel.hasAttribute('hidden'));
+    if (!closed) return;
+    var btn = branch.querySelector('[data-pdxtree-toggle]');
+    if (btn) { try { btn.click(); } catch (e) {} }
+    // If the tree's own toggle did not open it (or closed another way), open it directly.
+    panel = branch.querySelector('.pdxtree-panel');
+    if (branch.getAttribute('data-pdxtree-open') !== '1' || (panel && panel.hasAttribute('hidden'))) {
+      branch.setAttribute('data-pdxtree-open', '1');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      if (panel) panel.removeAttribute('hidden');
+    }
+  }
+  function scrollTopicRow(row) {
+    try {
+      var mb = document.getElementById('modal-body');
+      if (mb && mb.contains(row) && mb.scrollHeight > mb.clientHeight + 5) {
+        var rr = row.getBoundingClientRect();
+        var top = mb.scrollTop + (rr.top - mb.getBoundingClientRect().top) - (mb.clientHeight - rr.height) / 2;
+        try { mb.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (e) { mb.scrollTop = Math.max(0, top); }
+        return;
+      }
+    } catch (e) {}
+    try { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { row.scrollIntoView(); } catch (e2) {} }
+  }
+  function highlightTopicRow(row) {
+    try {
+      var prev = row.style.transition, shadow = row.style.boxShadow, bg = row.style.backgroundColor;
+      row.style.transition = 'box-shadow .3s ease, background-color .3s ease';
+      row.style.boxShadow = '0 0 0 3px rgba(245,200,66,.85)';
+      row.style.backgroundColor = 'rgba(245,200,66,.14)';
+      row.setAttribute('data-pdx-topic-highlight', '1');
+      setTimeout(function () {
+        row.style.boxShadow = shadow; row.style.backgroundColor = bg;
+        row.removeAttribute('data-pdx-topic-highlight');
+        setTimeout(function () { row.style.transition = prev; }, 400);
+      }, 2600);
+    } catch (e) {}
+  }
+  function findTopicRow(key) {
+    var row = null;
+    try {
+      var rows = document.querySelectorAll('[data-pdxtree-issue="' + key + '"]');
+      for (var i = 0; i < rows.length && !row; i++) {
+        if (!rows[i].closest('[data-pdxtree-flat]')) row = rows[i];
+      }
+      if (!row && rows.length) row = rows[0];
+    } catch (e) {}
+    return row;
+  }
+  var _topicJumpToken = 0;
+  function jumpToTopicFromUrl() {
+    var key = topicFromUrl();
+    if (!key) return false;
+    var token = ++_topicJumpToken;
+    var tries = 0;
+    var sectionTried = false;
+    var attempt = function () {
+      if (token !== _topicJumpToken) return;
+      var row = findTopicRow(key);
+      if (row) {
+        expandTopicBranch(row);
+        // A branch or drawer above the tree may still be closed.
+        var guard = 0, up = row.parentElement;
+        while (up && guard++ < 30) {
+          if (up.hasAttribute && up.hasAttribute('hidden')) {
+            var owner = up.closest('[data-pdxtree-branch]');
+            if (owner) expandTopicBranch(up.querySelector('[data-pdxtree-issue]') || row);
+            else { try { if (window._pdxRevealTarget && row.id) window._pdxRevealTarget(row.id); } catch (e) {} }
+          }
+          up = up.parentElement;
+        }
+        if (!topicRowVisible(row) && tries < 12) { tries++; setTimeout(attempt, 400); return; }
+        scrollTopicRow(row);
+        highlightTopicRow(row);
+        // The #stances section jump retries for a few seconds while sections
+        // mount and can pull the file back to the top of Stances; re-centre the
+        // row a few times so it ends up in view.
+        [900, 2200, 4000, 6000, 8500, 11000, 14000].forEach(function (ms) {
+          setTimeout(function () {
+            if (token !== _topicJumpToken) return;
+            try {
+              // The tree re-renders while live data lands, so re-find the row.
+              var fresh = findTopicRow(key);
+              if (fresh && fresh !== row) {
+                row = fresh;
+                if (topicRowVisible(row)) { expandTopicBranch(row); highlightTopicRow(row); }
+              }
+              if (!topicRowVisible(row)) return;
+              var rr = row.getBoundingClientRect();
+              var mid = rr.top + rr.height / 2;
+              if (mid < 60 || mid > window.innerHeight - 40) scrollTopicRow(row);
+            } catch (e) {}
+          }, ms);
+        });
+        return;
+      }
+      // Tree not mounted yet: make sure the Stances section is activated once.
+      if (!sectionTried && tries >= 2) {
+        sectionTried = true;
+        try {
+          var spec = SECTION_HASH.stances;
+          if (spec && window._pdxCurrentProfileId) jumpToSectionSpec(spec);
+        } catch (e) {}
+      }
+      if (tries++ < 24) setTimeout(attempt, 400);
+    };
+    setTimeout(attempt, 300);
+    return true;
+  }
+  window._pdxJumpToTopicFromUrl = jumpToTopicFromUrl;
+  (function () {
+    var booted = '';
+    function boot() {
+      try {
+        var sig = location.pathname + location.search + location.hash;
+        if (!topicFromUrl() || booted === sig) return;
+        booted = sig;
+        jumpToTopicFromUrl();
+      } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+    window.addEventListener('load', function () { setTimeout(boot, 0); });
+  })();
 
   window.addEventListener('popstate', function () {
     try {
@@ -2166,7 +2319,7 @@
       // has an answer — and syncCard() reads the pid out of the path it has just
       // been moved to, so doing it in the other order would open a dossier on
       // whoever was previously on screen.
-      if (pid && pid !== openNow) { open(pid); syncCard(); return; }
+      if (pid && pid !== openNow) { open(pid); syncCard(); jumpToTopicFromUrl(); return; }
       // Only an address that names no person at all closes the file. A person
       // path that resolves to nobody is a bad link, not an instruction to close
       // whatever the reader was looking at.
@@ -2176,6 +2329,11 @@
       // The reverse is Forward. Both are a sheet following an address the browser
       // has already moved, which is why syncCard never writes the address back.
       syncCard();
+      // Same file, the topic address changed (Compass topic jump / Back).
+      if (pid) {
+        try { var tspec = sectionFromHash(); if (tspec && topicFromUrl()) jumpToSectionSpec(tspec); } catch (e) {}
+        jumpToTopicFromUrl();
+      }
     } catch (e) {}
   });
 })();
