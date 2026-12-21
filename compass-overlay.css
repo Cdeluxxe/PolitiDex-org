@@ -1449,7 +1449,13 @@ html.pdx-co-reduced-motion .pdx-co-pointer.is-tapping .pdx-co-pointer-ripple { a
 /* ══ Compass first-visit intro: big hello → tab tour → corner dock ══════════ */
 .pdx-co-hero {
   position: fixed;
-  left: 50%;
+  /* Hardened horizontal centering: symmetric insets + auto margins, no translateX,
+     so iOS Safari / notched viewports can never offset the "Hey, I'm Compass" box. */
+  left: 0;
+  right: 0;
+  margin-left: auto;
+  margin-right: auto;
+  margin-inline: auto;
   top: max(4.6rem, calc(env(safe-area-inset-top, 0px) + 4.2rem));
   z-index: 2147483004;
   width: min(92vw, 27rem);
@@ -1463,12 +1469,12 @@ html.pdx-co-reduced-motion .pdx-co-pointer.is-tapping .pdx-co-pointer-ripple { a
   text-align: center;
   font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
   opacity: 0;
-  transform: translate(-50%, -12px) scale(0.7);
+  transform: translate(0, -12px) scale(0.7);
   transform-origin: 50% 40%;
   transition: transform 760ms cubic-bezier(.2,.8,.2,1), opacity 520ms ease;
   pointer-events: auto;
 }
-.pdx-co-hero.is-in { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.pdx-co-hero.is-in { opacity: 1; transform: translate(0, 0) scale(1); }
 .pdx-co-hero.is-docking { opacity: 0; transition: transform 740ms cubic-bezier(.5,0,.3,1), opacity 700ms ease 80ms; }
 .pdx-co-hero-emblem {
   width: 7.2rem;
@@ -1491,7 +1497,11 @@ html.pdx-co-reduced-motion .pdx-co-pointer.is-tapping .pdx-co-pointer-ripple { a
   color: #f5c542;
 }
 .pdx-co-hero-line {
-  margin: 0 0 0.3rem;
+  margin: 0 auto 0.3rem;
+  margin-inline: auto;
+  text-align: center;
+  box-sizing: border-box;
+  width: 100%;
   font: 400 clamp(1.55rem, 5.4vw, 2.1rem)/1.05 "Bebas Neue", "Barlow Condensed", sans-serif;
   letter-spacing: 0.04em;
   color: #fad96a;
@@ -2039,4 +2049,82 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
 .pdx-co-reps-guide-step {
   font: 600 0.72rem/1.2 "Barlow", system-ui, sans-serif;
   color: #9fb3d3;
+}
+
+/* ══ Compass walkthrough fixes v2: Talk in place, glimpse, distinct mutes ══ */
+.pdx-co-docktalk {
+  width: auto !important;
+  min-width: 62px !important;
+  height: 34px !important;
+  padding: 0 10px !important;
+  gap: 4px;
+  border: 1px solid rgba(245, 197, 66, 0.75) !important;
+  background: rgba(245, 197, 66, 0.16) !important;
+  font: 700 0.78rem/1 "Barlow", system-ui, sans-serif;
+}
+.pdx-co-docktalk.is-live { background: rgba(52, 211, 153, 0.22) !important; border-color: #34d399 !important; color: #a7f3d0; }
+.pdx-co-dockbtn[data-dock="mic"], .pdx-co-dockbtn[data-dock="voice"] { width: 32px; height: 32px; min-width: 32px; }
+.pdx-co-bar-talk {
+  width: auto !important;
+  min-width: 58px;
+  padding: 0 9px !important;
+  gap: 4px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(245, 197, 66, 0.7) !important;
+  color: #f5c542;
+  font: 700 0.78rem/1 "Barlow", system-ui, sans-serif;
+}
+.pdx-co-bar-talk.is-live { border-color: #34d399 !important; color: #a7f3d0; }
+.pdx-co-glimpse {
+  position: fixed;
+  left: max(8px, env(safe-area-inset-left, 0px));
+  right: max(8px, env(safe-area-inset-right, 0px));
+  margin-inline: auto;
+  max-width: 34rem;
+  z-index: 2147483003;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 197, 66, 0.6);
+  background: rgba(11, 22, 40, 0.94);
+  color: #f3f7ff;
+  font: 500 0.84rem/1.3 "Barlow", system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.pdx-co-glimpse[hidden] { display: none !important; }
+.pdx-co-glimpse-dot { flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: #f5c542; }
+.pdx-co-glimpse[data-kind="listening"] .pdx-co-glimpse-dot { background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25); }
+.pdx-co-glimpse[data-kind="muted"] .pdx-co-glimpse-dot { background: #f87171; }
+.pdx-co-glimpse-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ══ First welcome: mic muted + locked, then unlock cue ══ */
+.pdx-co-dockbtn.is-locked, .pdx-co-bar-btn.is-locked {
+  position: relative;
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+  position: relative;
+}
+.pdx-co-dockbtn.is-locked::after, .pdx-co-bar-btn.is-locked::after {
+  content: "\1F512";
+  position: absolute;
+  right: -3px;
+  bottom: -4px;
+  font-size: 9px;
+  line-height: 1;
+}
+@keyframes pdx-co-mic-cue {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 197, 66, 0.75); transform: scale(1); }
+  50% { box-shadow: 0 0 0 8px rgba(245, 197, 66, 0); transform: scale(1.14); }
+}
+.pdx-co-dockbtn.is-mic-cue, .pdx-co-bar-btn.is-mic-cue {
+  animation: pdx-co-mic-cue 1.1s ease-in-out infinite;
+  outline: 2px solid #f5c542;
+  outline-offset: 2px;
+  border-radius: 999px;
 }

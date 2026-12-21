@@ -165,7 +165,7 @@ async function browserChecks() {
         const d = document.getElementById("pdx-compass-dockctl");
         return d && !d.hidden ? [...d.querySelectorAll("[data-dock]")].map((b) => b.getAttribute("data-dock") + ":" + b.getAttribute("aria-label")) : null;
       });
-      check(tag + ": corner dock shows mic-mute + voice-mute buttons", !!dock && dock.length === 2 && /mic/i.test(dock[0]) && /voice/i.test(dock[1]), JSON.stringify(dock));
+      check(tag + ": corner dock shows Talk + mic-mute + voice-mute buttons", !!dock && dock.length === 3 && /^talk:/.test(dock[0]) && /^mic:/.test(dock[1]) && /^voice:/.test(dock[2]), JSON.stringify(dock));
 
       if (vp.mobile) await p.tap('[data-followup="tour"]'); else await p.click('[data-followup="tour"]');
       await p.waitForTimeout(1500);
