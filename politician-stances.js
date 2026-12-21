@@ -13142,6 +13142,22 @@
       { topic:'Targeted AI & Tech Rules', icon:'🤖', pos:'mixed', issueKey:'tech_balance', issueStance:'mixed', text:'Frames AI mainly through national security — favoring hard limits on adversary access to chips and models while cautioning against broad domestic mandates he says could slow U.S. innovation against China.', source:{label:'Senate Select Committee on Intelligence', url:'https://www.intelligence.senate.gov/'} },
       { topic:'Government Spending', icon:'🧾', pos:'mixed', issueKey:'national_debt', issueStance:'mixed', text:'Backs spending restraint on domestic programs and supported the 2025 rescissions push, while defending higher defense budgets as a priority he would protect from cuts.', source:{label:'cotton.senate.gov', url:'https://www.cotton.senate.gov/news/press-releases'} },
       { topic:'Arms Deliveries to Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'Contends the United States should ship Israel the weapons it has been promised without delay, warning that withholding deliveries “emboldens Iran” and its proxies rather than restraining the war.', source:{label:'Cotton Senate Office', url:'https://www.cotton.senate.gov/news/press-releases/cotton-to-biden-delayed-arms-to-israel-emboldens-iran'} },
+      // ── Dec 20, 2026 Facebook post of his Life, Liberty & Levin clip (same text on his official X account) ──
+      { topic:'Limited Government', icon:'🧹', pos:'support', issueKey:'gov_waste', issueStance:'support',
+        text:'Says “conservative principles have stood the test of time” and pledges: “I’ll continue fighting for limited government, lower taxes, and policies that protect our liberty.”',
+        evidence:'Official X post, Dec. 20, 2026, sharing his Fox News Life, Liberty & Levin appearance.',
+        source:{label:'X — @SenTomCotton, Dec. 20, 2026', url:'https://x.com/SenTomCotton/status/2134693491951452502'},
+        sources:[
+          { type:"social media post (own X account, @SenTomCotton; matching the Dec 20, 2026 Facebook post of his Life, Liberty & Levin clip)", label:"X — @SenTomCotton, “I’ll continue fighting for limited government, lower taxes…”, 2026-12-20", date:"2026-12-20", link:"https://x.com/SenTomCotton/status/2134693491951452502", excerpt:"“While fads and frenzies come and go, conservative principles have stood the test of time. I’ll continue fighting for limited government, lower taxes, and policies that protect our liberty.”" },
+        ] },
+      // ── Dec 20, 2026 Facebook post of his Life, Liberty & Levin clip (same text on his official X account) ──
+      { topic:'Lower Taxes', icon:'💰', pos:'support', issueKey:'lower_taxes', issueStance:'support',
+        text:'Pledges to keep “fighting for limited government, lower taxes, and policies that protect our liberty,” saying “conservative principles have stood the test of time.”',
+        evidence:'Official X post, Dec. 20, 2026, sharing his Fox News Life, Liberty & Levin appearance.',
+        source:{label:'X — @SenTomCotton, Dec. 20, 2026', url:'https://x.com/SenTomCotton/status/2134693491951452502'},
+        sources:[
+          { type:"social media post (own X account, @SenTomCotton; matching the Dec 20, 2026 Facebook post of his Life, Liberty & Levin clip)", label:"X — @SenTomCotton, “I’ll continue fighting for limited government, lower taxes…”, 2026-12-20", date:"2026-12-20", link:"https://x.com/SenTomCotton/status/2134693491951452502", excerpt:"“While fads and frenzies come and go, conservative principles have stood the test of time. I’ll continue fighting for limited government, lower taxes, and policies that protect our liberty.”" },
+        ] },
     ],
     collins: [ // Susan Collins — 🏛 Senate Appropriations Chair (R-ME)
       { topic:'Appropriations & Spending', icon:'🧾', pos:'mixed', issueKey:'gov_balance', issueStance:'mixed', text:'As Appropriations chair, Collins champions passing full-year spending bills through regular order and has publicly resisted parts of the administration\'s rescissions and across-the-board cuts, warning they cede Congress\'s power of the purse.', evidence:'Chairs the Senate committee that writes the 12 annual appropriations bills.', source:{label:'Senate Appropriations Committee', url:'https://www.appropriations.senate.gov/'} },
