@@ -1,0 +1,2328 @@
+{
+ "state": "OR",
+ "stateName": "Oregon",
+ "legislature": "Oregon Legislative Assembly",
+ "session": "2025 Regular Session and 2026 Regular Session",
+ "allTalliesVerified": true,
+ "unrecognizedNames": [],
+ "ambiguousNames": [],
+ "counts": {
+  "curatedBills": 20,
+  "enactedByGovernorSignature": 20,
+  "enactedByVetoOverride": 0,
+  "enactedWithoutGovernorSignature": 0,
+  "selectedRolls": 40,
+  "countingRolls": 40,
+  "senateRolls": 20,
+  "houseRolls": 20,
+  "lopsidedRollsSkipped": 0,
+  "totalChamberVoteRows": 1797,
+  "memberRowsStored": 1797,
+  "matchedActiveVoteRows": 80,
+  "activeSenateRoster": 3,
+  "matchedActiveSenators": 3,
+  "activeHouseRoster": 1,
+  "matchedActiveHouse": 1,
+  "activeProfiledLegislators": 4,
+  "matchedActiveProfiledLegislators": 4,
+  "nonRosterSenateVoters": 29,
+  "nonRosterHouseVoters": 62,
+  "crossoverCandidateProfiles": 2
+ },
+ "unmatchedActiveRoster": {
+  "senate": [],
+  "house": []
+ },
+ "profiledLegislators": {
+  "rob_wagner": {
+   "name": "Rob Wagner",
+   "office": "SD 19",
+   "matchedRollCallName": "Sen President Wagner",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "kayse_jama": {
+   "name": "Kayse Jama",
+   "office": "SD 24",
+   "matchedRollCallName": "Sen Jama",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bruce_starr": {
+   "name": "Bruce Starr",
+   "office": "SD 12",
+   "matchedRollCallName": "Sen Starr",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 16,
+   "notVoting": 2
+  },
+  "julie_fahey": {
+   "name": "Julie Fahey",
+   "office": "State House Speaker",
+   "matchedRollCallName": "Rep Speaker Fahey",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  }
+ },
+ "actVerification": {
+  "acts": [
+   {
+    "bill": "SB 243",
+    "session": "2025",
+    "sessionKey": "2025R1",
+    "oregonLawsChapter": "2025 Oregon Laws Chapter 594",
+    "odataChapterNumber": "594",
+    "historyChapterEntry": "Chapter 594, 2025 Laws.",
+    "vetoed": false,
+    "governorSigned": "2025-07-24",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to firearms; and prescribing an effective date.",
+    "catchLine": "Creates the crime of unlawful transport, manufacture or transfer of a rapid fire activator.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB243"
+   },
+   {
+    "bill": "SB 916",
+    "session": "2025",
+    "sessionKey": "2025R1",
+    "oregonLawsChapter": "2025 Oregon Laws Chapter 432",
+    "odataChapterNumber": "432",
+    "historyChapterEntry": "Chapter 432, 2025 Laws.",
+    "vetoed": false,
+    "governorSigned": "2025-06-24",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to unemployment insurance benefits for employees unemployed due to a labor dispute.",
+    "catchLine": "Provides that an individual otherwise eligible for unemployment insurance benefits is not disqualified for any week that the individual's unemployment is due to a labor dispute in active progress at the individual's place of employment.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB916"
+   },
+   {
+    "bill": "HB 2138",
+    "session": "2025",
+    "sessionKey": "2025R1",
+    "oregonLawsChapter": "2025 Oregon Laws Chapter 476",
+    "odataChapterNumber": "476",
+    "historyChapterEntry": "Chapter 476, (2025 Laws): Effective date July 17, 2025.",
+    "vetoed": false,
+    "governorSigned": "2025-07-17",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to land use; and declaring an emergency.",
+    "catchLine": "Expands allowable middle housing and expands middle housing requirements to include urban unincorporated lands.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2138"
+   },
+   {
+    "bill": "HB 3054",
+    "session": "2025",
+    "sessionKey": "2025R1",
+    "oregonLawsChapter": "2025 Oregon Laws Chapter 387",
+    "odataChapterNumber": "387",
+    "historyChapterEntry": "Chapter 387, (2025 Laws): Effective date September 1, 2025.",
+    "vetoed": false,
+    "governorSigned": "2025-06-24",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to residential tenancies for a space in a facility; and declaring an emergency.",
+    "catchLine": "Fixes at six percent maximum rent increases for rental spaces in a larger facility beginning in 2026.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3054"
+   },
+   {
+    "bill": "SB 605",
+    "session": "2025",
+    "sessionKey": "2025R1",
+    "oregonLawsChapter": "2025 Oregon Laws Chapter 343",
+    "odataChapterNumber": "343",
+    "historyChapterEntry": "Chapter 343, 2025 Laws.",
+    "vetoed": false,
+    "governorSigned": "2025-06-17",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to medical debt reporting.",
+    "catchLine": "Prohibits medical service providers from reporting the amount or existence of medical debt to a consumer reporting agency.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB605"
+   },
+   {
+    "bill": "HB 2586",
+    "session": "2025",
+    "sessionKey": "2025R1",
+    "oregonLawsChapter": "2025 Oregon Laws Chapter 150",
+    "odataChapterNumber": "150",
+    "historyChapterEntry": "Chapter 150, (2025 Laws): Effective date May 27, 2025.",
+    "vetoed": false,
+    "governorSigned": "2025-05-27",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to nonresident tuition exemption for asylum seekers; and declaring an emergency.",
+    "catchLine": "Permits an asylum seeker who is a student at a public university in this state or Oregon Health and Science University to receive an exemption from nonresident tuition and fees.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2586"
+   },
+   {
+    "bill": "SB 827",
+    "session": "2025",
+    "sessionKey": "2025R1",
+    "oregonLawsChapter": "2025 Oregon Laws Chapter 230",
+    "odataChapterNumber": "230",
+    "historyChapterEntry": "Chapter 230, 2025 Laws.",
+    "vetoed": false,
+    "governorSigned": "2025-05-28",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to the Oregon Solar and Storage Rebate Program.",
+    "catchLine": "Expands the Oregon Solar and Storage Rebate Program to offer rebates for energy storage systems that will be paired at the time of installation with previously purchased and installed solar electric systems.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB827"
+   },
+   {
+    "bill": "HB 2688",
+    "session": "2025",
+    "sessionKey": "2025R1",
+    "oregonLawsChapter": "2025 Oregon Laws Chapter 612",
+    "odataChapterNumber": "612",
+    "historyChapterEntry": "Chapter 612, (2025 Laws): Effective date September 26, 2025.",
+    "vetoed": false,
+    "governorSigned": "2025-07-31",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to the application of a prevailing rate of wage to off-site custom work for use in public works; and prescribing an effective date.",
+    "catchLine": "Applies the prevailing rate of wage to certain off-site bespoke work fabricated, preconstructed, assembled or constructed in accordance with specifications for a particular public works.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2688"
+   },
+   {
+    "bill": "SB 426",
+    "session": "2025",
+    "sessionKey": "2025R1",
+    "oregonLawsChapter": "2025 Oregon Laws Chapter 287",
+    "odataChapterNumber": "287",
+    "historyChapterEntry": "Chapter 287, 2025 Laws.",
+    "vetoed": false,
+    "governorSigned": "2025-06-09",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to wages.",
+    "catchLine": "Makes an owner and a direct contractor jointly and severally liable in a civil action for any unpaid wages owed to the unrepresented employees of the direct contractor and subcontractors at any tier.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB426"
+   },
+   {
+    "bill": "HB 3644",
+    "session": "2025",
+    "sessionKey": "2025R1",
+    "oregonLawsChapter": "2025 Oregon Laws Chapter 510",
+    "odataChapterNumber": "510",
+    "historyChapterEntry": "Chapter 510, (2025 Laws): Effective date July 17, 2025.",
+    "vetoed": false,
+    "governorSigned": "2025-07-17",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to a statewide shelter program; and declaring an emergency.",
+    "catchLine": "Requires the Housing and Community Services Department to establish a statewide shelter program through which regional coordinators are selected to administer funding to shelter providers.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3644"
+   },
+   {
+    "bill": "HB 4088",
+    "session": "2026",
+    "sessionKey": "2026R1",
+    "oregonLawsChapter": "2026 Oregon Laws Chapter 52",
+    "odataChapterNumber": "52",
+    "historyChapterEntry": "Chapter 52, (2026 Laws): Effective date March 31, 2026.",
+    "vetoed": false,
+    "governorSigned": "2026-03-31",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to health; and declaring an emergency.",
+    "catchLine": "Declares this state's policy to protect engagement in certain activities relating to reproductive health care and gender-affirming treatment.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4088"
+   },
+   {
+    "bill": "HB 4127",
+    "session": "2026",
+    "sessionKey": "2026R1",
+    "oregonLawsChapter": "2026 Oregon Laws Chapter 63",
+    "odataChapterNumber": "63",
+    "historyChapterEntry": "Chapter 63, (2026 Laws): Effective date March 31, 2026.",
+    "vetoed": false,
+    "governorSigned": "2026-03-31",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to Medicaid payments to reproductive health care providers; and declaring an emergency.",
+    "catchLine": "Requires the Oregon Health Authority to adopt a payment mechanism to pay certain nonprofit reproductive health care providers that are not eligible to receive federal Medicaid funds for services provided to medical assistance recipients.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4127"
+   },
+   {
+    "bill": "SB 1590",
+    "session": "2026",
+    "sessionKey": "2026R1",
+    "oregonLawsChapter": "2026 Oregon Laws Chapter 97",
+    "odataChapterNumber": "97",
+    "historyChapterEntry": "Chapter 97, 2026 Laws.",
+    "vetoed": false,
+    "governorSigned": "2026-03-31",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to public lands; and declaring an emergency.",
+    "catchLine": "Prohibits public bodies from assisting the federal government with privatization of certain federally owned lands.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1590"
+   },
+   {
+    "bill": "HB 4138",
+    "session": "2026",
+    "sessionKey": "2026R1",
+    "oregonLawsChapter": "2026 Oregon Laws Chapter 66",
+    "odataChapterNumber": "66",
+    "historyChapterEntry": "Chapter 66, (2026 Laws): Effective date March 31, 2026.",
+    "vetoed": false,
+    "governorSigned": "2026-03-31",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to limitations on the actions of public employees; and declaring an emergency.",
+    "catchLine": "Requires law enforcement agencies to require officers to wear uniforms with specified identifying information.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4138"
+   },
+   {
+    "bill": "SB 1587",
+    "session": "2026",
+    "sessionKey": "2026R1",
+    "oregonLawsChapter": "2026 Oregon Laws Chapter 96",
+    "odataChapterNumber": "96",
+    "historyChapterEntry": "Chapter 96, 2026 Laws.",
+    "vetoed": false,
+    "governorSigned": "2026-03-31",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to data brokers; and prescribing an effective date.",
+    "catchLine": "Prohibits public bodies from disclosing personally identifiable information to a data broker unless the data broker attests that the information will not be sold or transferred to any entity that will use it to enforce federal immigration law.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1587"
+   },
+   {
+    "bill": "SB 1598",
+    "session": "2026",
+    "sessionKey": "2026R1",
+    "oregonLawsChapter": "2026 Oregon Laws Chapter 100",
+    "odataChapterNumber": "100",
+    "historyChapterEntry": "Chapter 100, 2026 Laws.",
+    "vetoed": false,
+    "governorSigned": "2026-03-31",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to access to health services; and declaring an emergency.",
+    "catchLine": "Requires certain health benefit plans to provide coverage for preventive health services in accordance with federal rules in effect on June 30, 2025, and immunizations recommended by the Public Health Officer in the future.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1598"
+   },
+   {
+    "bill": "HB 4075",
+    "session": "2026",
+    "sessionKey": "2026R1",
+    "oregonLawsChapter": "2026 Oregon Laws Chapter 111",
+    "odataChapterNumber": "111",
+    "historyChapterEntry": "Chapter 111, (2026 Laws): Effective date April 7, 2026.",
+    "vetoed": false,
+    "governorSigned": "2026-04-07",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to hospital finance; and declaring an emergency.",
+    "catchLine": "Requires the State Treasurer to use up to $44 million from the Unclaimed Property and Estates Fund to guarantee a loan made to a rural hospital for financial stabilization.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4075"
+   },
+   {
+    "bill": "HB 4031",
+    "session": "2026",
+    "sessionKey": "2026R1",
+    "oregonLawsChapter": "2026 Oregon Laws Chapter 12",
+    "odataChapterNumber": "12",
+    "historyChapterEntry": "Chapter 12, (2026 Laws): Effective date June 5, 2026.",
+    "vetoed": false,
+    "governorSigned": "2026-03-05",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to the siting of renewable energy facilities; and prescribing an effective date.",
+    "catchLine": "Exempts an energy facility from needing a site certificate from the Energy Facility Siting Council if the energy facility produces power from a renewable energy source, qualifies for certain federal renewable energy tax credits and is placed in service on or before December 31, 2030, or a date allowed by exception and a local land use application for the facility is submitted  on or before December 31, 2028.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4031"
+   },
+   {
+    "bill": "SB 1594",
+    "session": "2026",
+    "sessionKey": "2026R1",
+    "oregonLawsChapter": "2026 Oregon Laws Chapter 98",
+    "odataChapterNumber": "98",
+    "historyChapterEntry": "Chapter 98, 2026 Laws.",
+    "vetoed": false,
+    "governorSigned": "2026-03-31",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to immigration; and declaring an emergency.",
+    "catchLine": "Requires the Department of Justice to consult with the Office of Immigrant and Refugee Advancement when the department develops, reviews or updates model policies intended to limit immigration enforcement at public facilities.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1594"
+   },
+   {
+    "bill": "HB 4036",
+    "session": "2026",
+    "sessionKey": "2026R1",
+    "oregonLawsChapter": "2026 Oregon Laws Chapter 107",
+    "odataChapterNumber": "107",
+    "historyChapterEntry": "Chapter 107, (2026 Laws): Effective date April 7, 2026.",
+    "vetoed": false,
+    "governorSigned": "2026-04-07",
+    "enactment": "Signed by Governor",
+    "relatingClause": "Relating to affordable housing; and declaring an emergency.",
+    "catchLine": "Establishes the Housing Opportunity, Longevity and Durability Fund to deposit Article XI-Q bonds to be used by the Housing and Community Services Department to preserve affordable housing at risk of loss.",
+    "billOverviewUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4036"
+   }
+  ]
+ },
+ "fullChamberRows": {
+  "note": "Every member row of each selected official OLIS floor roll call is stored in the roll's 'members' map in db/or-legislature-votes.json ('S:' or 'H:' plus the OLIS roll-call name without its 'Sen'/'Rep' and 'President'/'Speaker' prefix -> Y/N/A; Excused, Excused for Business and Absent are stored as A). The full printed roll-call names are kept in the top-level 'memberNames' map. Only active profiled Oregon state legislators are copied into 'v'. Sitting legislators profiled only as candidates (Sen. David Brock Smith and Christine Drazan, a 2025 representative and 2026 senator) and every other unprofiled legislator are kept in 'members', so when more Oregon legislators are profiled their rows can be matched without re-downloading."
+ },
+ "candidateProfilesOnRollCalls": [
+  {
+   "id": "david_smith",
+   "name": "David Brock Smith",
+   "profileOffice": "U.S. Senate Candidate",
+   "sittingSeats": [
+    {
+     "session": "2025",
+     "chamber": "S",
+     "district": "SD 1",
+     "title": "Senator",
+     "memberKey": "S:Smith DB"
+    },
+    {
+     "session": "2026",
+     "chamber": "S",
+     "district": "SD 1",
+     "title": "Senator",
+     "memberKey": "S:Smith DB"
+    }
+   ],
+   "storedVotes": [
+    {
+     "session": "2025",
+     "memberKey": "S:Smith DB",
+     "chamberRollCalls": 10,
+     "rows": 10,
+     "yes": 2,
+     "no": 7,
+     "notVoting": 1
+    },
+    {
+     "session": "2026",
+     "memberKey": "S:Smith DB",
+     "chamberRollCalls": 10,
+     "rows": 10,
+     "yes": 2,
+     "no": 7,
+     "notVoting": 1
+    }
+   ],
+   "linked": false
+  },
+  {
+   "id": "christine_drazan",
+   "name": "Christine Drazan",
+   "profileOffice": "Governor Candidate",
+   "sittingSeats": [
+    {
+     "session": "2025",
+     "chamber": "H",
+     "district": "HD 51",
+     "title": "House Republican Leader",
+     "memberKey": "H:Drazan"
+    },
+    {
+     "session": "2026",
+     "chamber": "S",
+     "district": "SD 26",
+     "title": "Senator",
+     "memberKey": "S:Drazan"
+    }
+   ],
+   "storedVotes": [
+    {
+     "session": "2025",
+     "memberKey": "H:Drazan",
+     "chamberRollCalls": 10,
+     "rows": 10,
+     "yes": 0,
+     "no": 6,
+     "notVoting": 4
+    },
+    {
+     "session": "2026",
+     "memberKey": "S:Drazan",
+     "chamberRollCalls": 10,
+     "rows": 10,
+     "yes": 1,
+     "no": 4,
+     "notVoting": 5
+    }
+   ],
+   "linked": false
+  }
+ ],
+ "nonRosterVoters": {
+  "note": "Voters on the selected counting floor roll calls who are not active profiled Oregon state legislators in cmp-data.js. Only House Speaker Julie Fahey, Senate President Rob Wagner, Sen. Kayse Jama and Sen. Bruce Starr are profiled as Oregon state legislators, so every other voter is logged here, including crossover candidates david_smith and christine_drazan.",
+  "senate": [
+   {
+    "name": "Anderson",
+    "memberKey": "S:Anderson",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bonham",
+    "memberKey": "S:Bonham",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Broadman",
+    "memberKey": "S:Broadman",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Campos",
+    "memberKey": "S:Campos",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Drazan",
+    "memberKey": "S:Drazan",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Frederick",
+    "memberKey": "S:Frederick",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Gelser Blouin",
+    "memberKey": "S:Gelser Blouin",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Girod",
+    "memberKey": "S:Girod",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Golden",
+    "memberKey": "S:Golden",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Gorsek",
+    "memberKey": "S:Gorsek",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hayden",
+    "memberKey": "S:Hayden",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lieber",
+    "memberKey": "S:Lieber",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Linthicum",
+    "memberKey": "S:Linthicum",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Manning Jr",
+    "memberKey": "S:Manning Jr",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McLane",
+    "memberKey": "S:McLane",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Meek",
+    "memberKey": "S:Meek",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Nash",
+    "memberKey": "S:Nash",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Neron Misslin",
+    "memberKey": "S:Neron Misslin",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 19
+   },
+   {
+    "name": "Patterson",
+    "memberKey": "S:Patterson",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Pham",
+    "memberKey": "S:Pham",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Prozanski",
+    "memberKey": "S:Prozanski",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Reynolds",
+    "memberKey": "S:Reynolds",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Robinson",
+    "memberKey": "S:Robinson",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Smith DB",
+    "memberKey": "S:Smith DB",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sollman",
+    "memberKey": "S:Sollman",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Taylor",
+    "memberKey": "S:Taylor",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Thatcher",
+    "memberKey": "S:Thatcher",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Weber",
+    "memberKey": "S:Weber",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Woods",
+    "memberKey": "S:Woods",
+    "kind": "unprofiled sitting senator (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 1
+   }
+  ],
+  "house": [
+   {
+    "name": "Andersen",
+    "memberKey": "H:Andersen",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Boice",
+    "memberKey": "H:Boice",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Boshart Davis",
+    "memberKey": "H:Boshart Davis",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bowman",
+    "memberKey": "H:Bowman",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Breese-Iverson",
+    "memberKey": "H:Breese-Iverson",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bunch",
+    "memberKey": "H:Bunch",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Cate",
+    "memberKey": "H:Cate",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Chaichi",
+    "memberKey": "H:Chaichi",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Chotzen",
+    "memberKey": "H:Chotzen",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Diehl",
+    "memberKey": "H:Diehl",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Dobson",
+    "memberKey": "H:Dobson",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Drazan",
+    "memberKey": "H:Drazan",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Edwards",
+    "memberKey": "H:Edwards",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Elmer",
+    "memberKey": "H:Elmer",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Evans",
+    "memberKey": "H:Evans",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Fragala",
+    "memberKey": "H:Fragala",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Gamba",
+    "memberKey": "H:Gamba",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Gomberg",
+    "memberKey": "H:Gomberg",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Grayber",
+    "memberKey": "H:Grayber",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Harbick",
+    "memberKey": "H:Harbick",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hartman",
+    "memberKey": "H:Hartman",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Helfrich",
+    "memberKey": "H:Helfrich",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Helm",
+    "memberKey": "H:Helm",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hudson",
+    "memberKey": "H:Hudson",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Isadore",
+    "memberKey": "H:Isadore",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Javadi",
+    "memberKey": "H:Javadi",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Kropf",
+    "memberKey": "H:Kropf",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Levy B",
+    "memberKey": "H:Levy B",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Levy E",
+    "memberKey": "H:Levy E",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lewis",
+    "memberKey": "H:Lewis",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lively",
+    "memberKey": "H:Lively",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Mannix",
+    "memberKey": "H:Mannix",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Marsh",
+    "memberKey": "H:Marsh",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McDonald",
+    "memberKey": "H:McDonald",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McIntire",
+    "memberKey": "H:McIntire",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McLain",
+    "memberKey": "H:McLain",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Munoz",
+    "memberKey": "H:Munoz",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Nathanson",
+    "memberKey": "H:Nathanson",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Nelson",
+    "memberKey": "H:Nelson",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Neron",
+    "memberKey": "H:Neron",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 2
+   },
+   {
+    "name": "Nguyen D",
+    "memberKey": "H:Nguyen D",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Nguyen H",
+    "memberKey": "H:Nguyen H",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Nosse",
+    "memberKey": "H:Nosse",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Osborne",
+    "memberKey": "H:Osborne",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Owens",
+    "memberKey": "H:Owens",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Pham H",
+    "memberKey": "H:Pham H",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Reschke",
+    "memberKey": "H:Reschke",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rieke Smith",
+    "memberKey": "H:Rieke Smith",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 15
+   },
+   {
+    "name": "Ruiz",
+    "memberKey": "H:Ruiz",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sanchez",
+    "memberKey": "H:Sanchez",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Scharf",
+    "memberKey": "H:Scharf",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Skarlatos",
+    "memberKey": "H:Skarlatos",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Smith G",
+    "memberKey": "H:Smith G",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sosa",
+    "memberKey": "H:Sosa",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Tran",
+    "memberKey": "H:Tran",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Valderrama",
+    "memberKey": "H:Valderrama",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wallan",
+    "memberKey": "H:Wallan",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Walters",
+    "memberKey": "H:Walters",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Watanabe",
+    "memberKey": "H:Watanabe",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wise",
+    "memberKey": "H:Wise",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Wright",
+    "memberKey": "H:Wright",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Yunker",
+    "memberKey": "H:Yunker",
+    "kind": "unprofiled sitting representative (not an active profiled Oregon state legislator in cmp-data.js)",
+    "votes": 20
+   }
+  ]
+ },
+ "rollSelectionNotes": [
+  "For each curated chapter, each chamber's final binding floor roll call is selected: the chamber's last floor roll call that passed the bill, which is the third reading passage, the concurrence in the other chamber's amendments and repassage, or the repassage after a conference committee report.",
+  "Procedural motions (minority report substitutions, referrals, reconsideration) are never selected.",
+  "All 20 curated chapters were signed by the Governor; no 2025 or 2026 vetoed Oregon bill received a chapter number.",
+  "All selected roll calls are contested (losing side at least 10% of aye + nay), so none is skipped as lopsided."
+ ],
+ "rollVerification": [
+  {
+   "bill": "SB 243",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-27",
+   "measureHistoryId": 658287,
+   "printedMotion": "Senate concurred in House amendments and repassed bill.",
+   "kind": "Concurrence and repassage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 594",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB243",
+   "printedVoteText": "Ayes, 18; Nays, 11--Anderson, Bonham, Girod, Hayden, Linthicum, McLane, Nash, Robinson, Smith DB, Starr, Weber; Excused, 1--Thatcher.",
+   "officialTally": [
+    18,
+    11,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 18,
+    "Nay": 11,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    18,
+    11,
+    1
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 243",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-06-25",
+   "measureHistoryId": 657872,
+   "printedMotion": "Third reading. Carried by McDonald. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 594",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB243",
+   "printedVoteText": "Ayes, 33; Nays, 10--Boshart Davis, Breese-Iverson, Helfrich, Levy B, Lewis, Mannix, McIntire, Owens, Smith G, Wright; Absent, 2--Boice, Skarlatos; Excused, 12--Cate, Edwards, Elmer, Harbick, Javadi, Nguyen H, Osborne, Reschke, Ruiz, Scharf, Wallan, Yunker; Excused for Business of the House, 3--Diehl, Drazan, Hartman.",
+   "officialTally": [
+    33,
+    10,
+    17
+   ],
+   "officialTallyDetail": {
+    "Aye": 33,
+    "Nay": 10,
+    "Excused": 12,
+    "Excused for Business": 3,
+    "Absent": 2
+   },
+   "recomputedTally": [
+    33,
+    10,
+    17
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 916",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-12",
+   "measureHistoryId": 654062,
+   "printedMotion": "Senate adopted Conference Committee Report and repassed bill.",
+   "kind": "Repassage after conference committee report",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 432",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB916",
+   "printedVoteText": "Ayes, 16; Nays, 12--Anderson, Bonham, Girod, Golden, Hayden, Linthicum, McLane, Robinson, Smith DB, Sollman, Thatcher, Weber; Excused, 2--Nash, Starr.",
+   "officialTally": [
+    16,
+    12,
+    2
+   ],
+   "officialTallyDetail": {
+    "Aye": 16,
+    "Nay": 12,
+    "Excused": 2,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    16,
+    12,
+    2
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 916",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-06-12",
+   "measureHistoryId": 654118,
+   "printedMotion": "Repassed.",
+   "kind": "Repassage after conference committee report",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 432",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB916",
+   "printedVoteText": "Ayes, 35; Nays, 22--Boice, Boshart Davis, Breese-Iverson, Cate, Diehl, Drazan, Edwards, Elmer, Harbick, Helfrich, Javadi, Levy B, Lewis, Mannix, Osborne, Owens, Reschke, Scharf, Skarlatos, Smith G, Wright, Yunker; Excused, 3--McIntire, Nguyen H, Wallan.",
+   "officialTally": [
+    35,
+    22,
+    3
+   ],
+   "officialTallyDetail": {
+    "Aye": 35,
+    "Nay": 22,
+    "Excused": 3,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    35,
+    22,
+    3
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2138",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-24",
+   "measureHistoryId": 657298,
+   "printedMotion": "Rules suspended. Third reading. Carried by Frederick. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 476",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2138",
+   "printedVoteText": "Ayes, 21; Nays, 8--Bonham, Gelser Blouin, Hayden, Linthicum, McLane, Nash, Robinson, Starr; Excused, 1--Thatcher.",
+   "officialTally": [
+    21,
+    8,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 21,
+    "Nay": 8,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    21,
+    8,
+    1
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2138",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-06-26",
+   "measureHistoryId": 658193,
+   "printedMotion": "House concurred in Senate amendments and repassed bill.",
+   "kind": "Concurrence and repassage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 476",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2138",
+   "printedVoteText": "Ayes, 31; Nays, 12--Boice, Drazan, Edwards, Elmer, Hartman, Javadi, Levy B, Lewis, Osborne, Scharf, Skarlatos, Smith G; Excused, 9--Cate, Diehl, Harbick, McIntire, Nguyen H, Reschke, Wallan, Wright, Yunker; Excused for Business of the House, 8--Boshart Davis, Breese-Iverson, Gamba, Helfrich, Lively, Mannix, McLain, Nathanson.",
+   "officialTally": [
+    31,
+    12,
+    17
+   ],
+   "officialTallyDetail": {
+    "Aye": 31,
+    "Nay": 12,
+    "Excused": 9,
+    "Excused for Business": 8,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    31,
+    12,
+    17
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 3054",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-12",
+   "measureHistoryId": 654249,
+   "printedMotion": "Third reading. Carried by Golden. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 387",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3054",
+   "printedVoteText": "Ayes, 17; Nays, 10--Anderson, Bonham, Girod, Lieber, Linthicum, McLane, Meek, Robinson, Thatcher, Weber; Excused, 3--Nash, Smith DB, Starr.",
+   "officialTally": [
+    17,
+    10,
+    3
+   ],
+   "officialTallyDetail": {
+    "Aye": 17,
+    "Nay": 10,
+    "Excused": 3,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    17,
+    10,
+    3
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 3054",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-16",
+   "measureHistoryId": 641345,
+   "printedMotion": "Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 387",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3054",
+   "printedVoteText": "Ayes, 33; Nays, 26--Boice, Boshart Davis, Breese-Iverson, Cate, Diehl, Drazan, Edwards, Elmer, Evans, Gomberg, Harbick, Helfrich, Javadi, Levy B, Lewis, Mannix, McIntire, Osborne, Owens, Reschke, Scharf, Skarlatos, Smith G, Wallan, Wright, Yunker; Excused, 1--Nguyen H.",
+   "officialTally": [
+    33,
+    26,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 33,
+    "Nay": 26,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    33,
+    26,
+    1
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 605",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-09",
+   "measureHistoryId": 652705,
+   "printedMotion": "Senate concurred in House amendments and repassed bill.",
+   "kind": "Concurrence and repassage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 343",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB605",
+   "printedVoteText": "Ayes, 18; Nays, 12--Anderson, Bonham, Girod, Hayden, Linthicum, McLane, Nash, Robinson, Smith DB, Starr, Thatcher, Weber.",
+   "officialTally": [
+    18,
+    12,
+    0
+   ],
+   "officialTallyDetail": {
+    "Aye": 18,
+    "Nay": 12,
+    "Excused": 0,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    18,
+    12,
+    0
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 605",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-29",
+   "measureHistoryId": 650625,
+   "printedMotion": "Third reading. Carried by Sosa. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 343",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB605",
+   "printedVoteText": "Ayes, 34; Nays, 17--Boice, Boshart Davis, Breese-Iverson, Cate, Elmer, Harbick, Helfrich, Lewis, McIntire, Osborne, Owens, Reschke, Scharf, Skarlatos, Smith G, Wright, Yunker; Excused, 7--Diehl, Evans, Gamba, Levy B, Nguyen H, Wallan, Watanabe; Excused for Business of the House, 1--Drazan.",
+   "officialTally": [
+    34,
+    17,
+    8
+   ],
+   "officialTallyDetail": {
+    "Aye": 34,
+    "Nay": 17,
+    "Excused": 7,
+    "Excused for Business": 1,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    34,
+    17,
+    8
+   ],
+   "memberRows": 59,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2586",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-05-19",
+   "measureHistoryId": 647830,
+   "printedMotion": "Third reading. Carried by Campos. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 150",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2586",
+   "printedVoteText": "Ayes, 21; Nays, 8--Bonham, Girod, Linthicum, Robinson, Smith DB, Starr, Thatcher, Weber; Excused, 1--Hayden.",
+   "officialTally": [
+    21,
+    8,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 21,
+    "Nay": 8,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    21,
+    8,
+    1
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2586",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-10",
+   "measureHistoryId": 627461,
+   "printedMotion": "Third reading. Carried by Hudson. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 150",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2586",
+   "printedVoteText": "Ayes, 36; Nays, 18--Boice, Boshart Davis, Cate, Diehl, Drazan, Elmer, Harbick, Helfrich, Levy B, Lewis, McIntire, Osborne, Reschke, Scharf, Skarlatos, Wallan, Wright, Yunker; Excused, 5--Breese-Iverson, Edwards, Levy E, Nguyen H, Smith G; Excused for Business of the House, 1--Owens.",
+   "officialTally": [
+    36,
+    18,
+    6
+   ],
+   "officialTallyDetail": {
+    "Aye": 36,
+    "Nay": 18,
+    "Excused": 5,
+    "Excused for Business": 1,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    36,
+    18,
+    6
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 827",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-02-27",
+   "measureHistoryId": 625327,
+   "printedMotion": "Third reading. Carried by Sollman. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 230",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB827",
+   "printedVoteText": "Ayes, 21; Nays, 7--Bonham, Girod, Hayden, Linthicum, Nash, Robinson, Thatcher; Excused, 2--Broadman, Prozanski.",
+   "officialTally": [
+    21,
+    7,
+    2
+   ],
+   "officialTallyDetail": {
+    "Aye": 21,
+    "Nay": 7,
+    "Excused": 2,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    21,
+    7,
+    2
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 827",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-20",
+   "measureHistoryId": 648251,
+   "printedMotion": "Third reading. Carried by Andersen. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 230",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB827",
+   "printedVoteText": "Ayes, 36; Nays, 16--Boice, Boshart Davis, Cate, Diehl, Elmer, Harbick, Helfrich, Lewis, McIntire, Osborne, Owens, Reschke, Scharf, Skarlatos, Wright, Yunker; Excused, 5--Breese-Iverson, Drazan, Nguyen H, Smith G, Wallan; Excused for Business of the House, 2--Chotzen, Kropf.",
+   "officialTally": [
+    36,
+    16,
+    7
+   ],
+   "officialTallyDetail": {
+    "Aye": 36,
+    "Nay": 16,
+    "Excused": 5,
+    "Excused for Business": 2,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    36,
+    16,
+    7
+   ],
+   "memberRows": 59,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2688",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-27",
+   "measureHistoryId": 658309,
+   "printedMotion": "Rules suspended. Third reading. Carried by Frederick. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 612",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2688",
+   "printedVoteText": "Ayes, 16; Nays, 13--Anderson, Bonham, Girod, Golden, Hayden, Linthicum, McLane, Meek, Nash, Robinson, Smith DB, Starr, Weber; Excused, 1--Thatcher.",
+   "officialTally": [
+    16,
+    13,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 16,
+    "Nay": 13,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    16,
+    13,
+    1
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2688",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-06-26",
+   "measureHistoryId": 658011,
+   "printedMotion": "Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 612",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2688",
+   "printedVoteText": "Ayes, 31; Nays, 22--Boice, Breese-Iverson, Diehl, Drazan, Edwards, Elmer, Hartman, Helfrich, Isadore, Javadi, Levy B, Lewis, Mannix, Marsh, McIntire, McLain, Osborne, Owens, Scharf, Skarlatos, Watanabe, Wright; Excused, 6--Cate, Harbick, Nguyen H, Reschke, Wallan, Yunker; Excused for Business of the House, 1--Boshart Davis.",
+   "officialTally": [
+    31,
+    22,
+    7
+   ],
+   "officialTallyDetail": {
+    "Aye": 31,
+    "Nay": 22,
+    "Excused": 6,
+    "Excused for Business": 1,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    31,
+    22,
+    7
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 426",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-05-29",
+   "measureHistoryId": 650503,
+   "printedMotion": "Senate concurred in House amendments and repassed bill.",
+   "kind": "Concurrence and repassage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 287",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB426",
+   "printedVoteText": "Ayes, 17; Nays, 12--Anderson, Bonham, Girod, Hayden, Linthicum, McLane, Nash, Robinson, Smith DB, Starr, Thatcher, Weber; Excused, 1--Campos.",
+   "officialTally": [
+    17,
+    12,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 17,
+    "Nay": 12,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    17,
+    12,
+    1
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 426",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-28",
+   "measureHistoryId": 650043,
+   "printedMotion": "Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 287",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB426",
+   "printedVoteText": "Ayes, 31; Nays, 26--Boice, Boshart Davis, Breese-Iverson, Cate, Diehl, Drazan, Edwards, Elmer, Harbick, Helfrich, Isadore, Javadi, Levy B, Lewis, Lively, Mannix, McIntire, Nguyen D, Osborne, Owens, Reschke, Scharf, Skarlatos, Watanabe, Wright, Yunker; Excused, 2--Nguyen H, Wallan.",
+   "officialTally": [
+    31,
+    26,
+    2
+   ],
+   "officialTallyDetail": {
+    "Aye": 31,
+    "Nay": 26,
+    "Excused": 2,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    31,
+    26,
+    2
+   ],
+   "memberRows": 59,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 3644",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-26",
+   "measureHistoryId": 657983,
+   "printedMotion": "Third reading. Carried by Neron Misslin. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 510",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3644",
+   "printedVoteText": "Ayes, 19; Nays, 10--Anderson, Bonham, Girod, Hayden, Linthicum, McLane, Robinson, Smith DB, Starr, Weber; Excused, 1--Thatcher.",
+   "officialTally": [
+    19,
+    10,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 19,
+    "Nay": 10,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    19,
+    10,
+    1
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 3644",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-06-23",
+   "measureHistoryId": 656910,
+   "printedMotion": "Third reading. Carried by Marsh. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2025 Oregon Laws Chapter 510",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3644",
+   "printedVoteText": "Ayes, 33; Nays, 11--Breese-Iverson, Elmer, Hartman, Helfrich, Javadi, Levy B, Lewis, McIntire, Owens, Reschke, Smith G; Absent, 1--Harbick; Excused, 13--Boice, Boshart Davis, Cate, Diehl, Drazan, Edwards, Nguyen H, Osborne, Scharf, Skarlatos, Wallan, Wright, Yunker; Excused for Business of the House, 2--Evans, Pham H.",
+   "officialTally": [
+    33,
+    11,
+    16
+   ],
+   "officialTallyDetail": {
+    "Aye": 33,
+    "Nay": 11,
+    "Excused": 13,
+    "Excused for Business": 2,
+    "Absent": 1
+   },
+   "recomputedTally": [
+    33,
+    11,
+    16
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4088",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-05",
+   "measureHistoryId": 669970,
+   "printedMotion": "Third reading. Carried by Gelser Blouin. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 52",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4088",
+   "printedVoteText": "Ayes, 18; Nays, 12--Anderson, Drazan, Girod, Hayden, Linthicum, McLane, Nash, Robinson, Smith DB, Starr, Thatcher, Weber.",
+   "officialTally": [
+    18,
+    12,
+    0
+   ],
+   "officialTallyDetail": {
+    "Aye": 18,
+    "Nay": 12,
+    "Excused": 0,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    18,
+    12,
+    0
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4088",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-02-16",
+   "measureHistoryId": 666822,
+   "printedMotion": "Third reading. Carried by Fragala. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 52",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4088",
+   "printedVoteText": "Ayes, 34; Nays, 22--Boice, Boshart Davis, Breese-Iverson, Bunch, Cate, Diehl, Elmer, Harbick, Helfrich, Levy B, Lewis, Mannix, McIntire, Osborne, Owens, Reschke, Scharf, Skarlatos, Smith G, Wallan, Wright, Yunker; Excused, 3--Levy E, Sosa, Valderrama; Excused for Business of the House, 1--Edwards.",
+   "officialTally": [
+    34,
+    22,
+    4
+   ],
+   "officialTallyDetail": {
+    "Aye": 34,
+    "Nay": 22,
+    "Excused": 3,
+    "Excused for Business": 1,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    34,
+    22,
+    4
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4127",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-06",
+   "measureHistoryId": 670238,
+   "printedMotion": "Third reading. Carried by Patterson. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 63",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4127",
+   "printedVoteText": "Ayes, 18; Nays, 11--Anderson, Drazan, Girod, Linthicum, McLane, Nash, Robinson, Smith DB, Starr, Thatcher, Weber; Excused, 1--Hayden.",
+   "officialTally": [
+    18,
+    11,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 18,
+    "Nay": 11,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    18,
+    11,
+    1
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4127",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-04",
+   "measureHistoryId": 669637,
+   "printedMotion": "Third reading. Carried by Bowman. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 63",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4127",
+   "printedVoteText": "Ayes, 34; Nays, 20--Boice, Boshart Davis, Breese-Iverson, Bunch, Cate, Diehl, Edwards, Elmer, Harbick, Helfrich, Lewis, Mannix, McIntire, Osborne, Owens, Reschke, Skarlatos, Smith G, Wright, Yunker; Excused, 4--Hartman, Levy B, Scharf, Valderrama; Excused for Business of the House, 2--Lively, Wallan.",
+   "officialTally": [
+    34,
+    20,
+    6
+   ],
+   "officialTallyDetail": {
+    "Aye": 34,
+    "Nay": 20,
+    "Excused": 4,
+    "Excused for Business": 2,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    34,
+    20,
+    6
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1590",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-04",
+   "measureHistoryId": 669641,
+   "printedMotion": "Senate concurred in House amendments and repassed bill.",
+   "kind": "Concurrence and repassage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 97",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1590",
+   "printedVoteText": "Ayes, 19; Nays, 10--Anderson, Girod, Hayden, Linthicum, Nash, Robinson, Smith DB, Starr, Thatcher, Weber; Excused, 1--Drazan.",
+   "officialTally": [
+    19,
+    10,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 19,
+    "Nay": 10,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    19,
+    10,
+    1
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1590",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-02",
+   "measureHistoryId": 669282,
+   "printedMotion": "Third reading. Carried by Helm. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 97",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1590",
+   "printedVoteText": "Ayes, 35; Nays, 12--Boice, Breese-Iverson, Bunch, Cate, Edwards, Helfrich, Levy B, Lewis, McIntire, Reschke, Smith G, Wallan; Absent, 6--Boshart Davis, Harbick, Osborne, Scharf, Skarlatos, Yunker; Excused, 4--Diehl, Hartman, Levy E, Mannix; Excused for Business of the House, 3--Elmer, Javadi, Walters.",
+   "officialTally": [
+    35,
+    12,
+    13
+   ],
+   "officialTallyDetail": {
+    "Aye": 35,
+    "Nay": 12,
+    "Excused": 4,
+    "Excused for Business": 3,
+    "Absent": 6
+   },
+   "recomputedTally": [
+    35,
+    12,
+    13
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4138",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-05",
+   "measureHistoryId": 670112,
+   "printedMotion": "Third reading. Carried by Campos. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 66",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4138",
+   "printedVoteText": "Ayes, 18; Nays, 10--Anderson, Girod, Linthicum, McLane, Nash, Robinson, Smith DB, Starr, Thatcher, Weber; Excused, 2--Drazan, Hayden.",
+   "officialTally": [
+    18,
+    10,
+    2
+   ],
+   "officialTallyDetail": {
+    "Aye": 18,
+    "Nay": 10,
+    "Excused": 2,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    18,
+    10,
+    2
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4138",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-06",
+   "measureHistoryId": 670288,
+   "printedMotion": "House concurred in Senate amendments and repassed bill.",
+   "kind": "Concurrence and repassage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 66",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4138",
+   "printedVoteText": "Ayes, 34; Nays, 18--Boice, Breese-Iverson, Bunch, Cate, Diehl, Edwards, Elmer, Harbick, Helfrich, Lewis, Mannix, McIntire, Osborne, Reschke, Scharf, Skarlatos, Smith G, Yunker; Excused, 5--Hartman, Javadi, Levy B, Owens, Valderrama; Excused for Business of the House, 3--Boshart Davis, Nelson, Wright.",
+   "officialTally": [
+    34,
+    18,
+    8
+   ],
+   "officialTallyDetail": {
+    "Aye": 34,
+    "Nay": 18,
+    "Excused": 5,
+    "Excused for Business": 3,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    34,
+    18,
+    8
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1587",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-04",
+   "measureHistoryId": 669640,
+   "printedMotion": "Senate concurred in House amendments and repassed bill.",
+   "kind": "Concurrence and repassage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 96",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1587",
+   "printedVoteText": "Ayes, 18; Nays, 11--Anderson, Girod, Hayden, Linthicum, McLane, Nash, Robinson, Smith DB, Starr, Thatcher, Weber; Excused, 1--Drazan.",
+   "officialTally": [
+    18,
+    11,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 18,
+    "Nay": 11,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    18,
+    11,
+    1
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1587",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-02",
+   "measureHistoryId": 669280,
+   "printedMotion": "Third reading. Carried by Chotzen. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 96",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1587",
+   "printedVoteText": "Ayes, 33; Nays, 14--Boice, Breese-Iverson, Bunch, Cate, Edwards, Helfrich, Levy B, Lewis, McIntire, Owens, Reschke, Smith G, Wallan, Wright; Absent, 6--Boshart Davis, Harbick, Osborne, Scharf, Skarlatos, Yunker; Excused, 4--Diehl, Hartman, Levy E, Mannix; Excused for Business of the House, 3--Elmer, Javadi, Walters.",
+   "officialTally": [
+    33,
+    14,
+    13
+   ],
+   "officialTallyDetail": {
+    "Aye": 33,
+    "Nay": 14,
+    "Excused": 4,
+    "Excused for Business": 3,
+    "Absent": 6
+   },
+   "recomputedTally": [
+    33,
+    14,
+    13
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1598",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-02-19",
+   "measureHistoryId": 667510,
+   "printedMotion": "Third reading. Carried by Reynolds. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 100",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1598",
+   "printedVoteText": "Ayes, 17; Nays, 11--Anderson, Drazan, Girod, Hayden, McLane, Nash, Robinson, Smith DB, Starr, Thatcher, Weber; Excused, 2--Frederick, Linthicum.",
+   "officialTally": [
+    17,
+    11,
+    2
+   ],
+   "officialTallyDetail": {
+    "Aye": 17,
+    "Nay": 11,
+    "Excused": 2,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    17,
+    11,
+    2
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1598",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-03",
+   "measureHistoryId": 669430,
+   "printedMotion": "Third reading. Carried by Nosse. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 100",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1598",
+   "printedVoteText": "Ayes, 39; Nays, 18--Boice, Boshart Davis, Breese-Iverson, Bunch, Cate, Diehl, Harbick, Helfrich, Levy B, Lewis, McIntire, Osborne, Reschke, Scharf, Skarlatos, Wallan, Wright, Yunker; Excused, 2--Hartman, Valderrama; Excused for Business of the House, 1--Edwards.",
+   "officialTally": [
+    39,
+    18,
+    3
+   ],
+   "officialTallyDetail": {
+    "Aye": 39,
+    "Nay": 18,
+    "Excused": 2,
+    "Excused for Business": 1,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    39,
+    18,
+    3
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4075",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-06",
+   "measureHistoryId": 670296,
+   "printedMotion": "Rules suspended. Third reading. Carried by Smith DB. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 111",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4075",
+   "printedVoteText": "Ayes, 16; Nays, 12--Campos, Frederick, Gelser Blouin, Girod, Golden, Lieber, Linthicum, Neron Misslin, Pham, Robinson, Sollman, Taylor; Excused, 2--Hayden, Thatcher.",
+   "officialTally": [
+    16,
+    12,
+    2
+   ],
+   "officialTallyDetail": {
+    "Aye": 16,
+    "Nay": 12,
+    "Excused": 2,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    16,
+    12,
+    2
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4075",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-05",
+   "measureHistoryId": 670092,
+   "printedMotion": "Rules suspended. Third reading. Carried by Wright, Nosse. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 111",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4075",
+   "printedVoteText": "Ayes, 42; Nays, 15--Andersen, Chotzen, Dobson, Fragala, Gomberg, Grayber, Hudson, Kropf, Marsh, McLain, Nathanson, Rieke Smith, Sanchez, Sosa, Tran; Excused, 3--Hartman, Levy B, Valderrama.",
+   "officialTally": [
+    42,
+    15,
+    3
+   ],
+   "officialTallyDetail": {
+    "Aye": 42,
+    "Nay": 15,
+    "Excused": 3,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    42,
+    15,
+    3
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4031",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-02-25",
+   "measureHistoryId": 668446,
+   "printedMotion": "Third reading. Carried by Sollman. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 12",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4031",
+   "printedVoteText": "Ayes, 20; Nays, 8--Hayden, Linthicum, Meek, Nash, Robinson, Starr, Thatcher, Weber; Excused, 2--Drazan, Smith DB.",
+   "officialTally": [
+    20,
+    8,
+    2
+   ],
+   "officialTallyDetail": {
+    "Aye": 20,
+    "Nay": 8,
+    "Excused": 2,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    20,
+    8,
+    2
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4031",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-02-12",
+   "measureHistoryId": 666273,
+   "printedMotion": "Rules suspended. Third reading. Carried by Owens. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 12",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4031",
+   "printedVoteText": "Ayes, 43; Nays, 13--Boshart Davis, Bunch, Cate, Harbick, Hartman, Helfrich, Lewis, Osborne, Reschke, Scharf, Skarlatos, Wallan, Yunker; Excused, 2--McIntire, Valderrama; Excused for Business of the House, 2--Elmer, Kropf.",
+   "officialTally": [
+    43,
+    13,
+    4
+   ],
+   "officialTallyDetail": {
+    "Aye": 43,
+    "Nay": 13,
+    "Excused": 2,
+    "Excused for Business": 2,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    43,
+    13,
+    4
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1594",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-04",
+   "measureHistoryId": 669642,
+   "printedMotion": "Senate concurred in House amendments and repassed bill.",
+   "kind": "Concurrence and repassage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 98",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1594",
+   "printedVoteText": "Ayes, 18; Nays, 11--Anderson, Girod, Hayden, Linthicum, McLane, Nash, Robinson, Smith DB, Starr, Thatcher, Weber; Excused, 1--Drazan.",
+   "officialTally": [
+    18,
+    11,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 18,
+    "Nay": 11,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    18,
+    11,
+    1
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1594",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-02",
+   "measureHistoryId": 669283,
+   "printedMotion": "Third reading. Carried by Ruiz. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 98",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1594",
+   "printedVoteText": "Ayes, 33; Nays, 14--Boice, Breese-Iverson, Bunch, Cate, Edwards, Helfrich, Levy B, Lewis, McIntire, Owens, Reschke, Smith G, Wallan, Wright; Absent, 6--Boshart Davis, Harbick, Osborne, Scharf, Skarlatos, Yunker; Excused, 4--Diehl, Hartman, Levy E, Mannix; Excused for Business of the House, 3--Elmer, Javadi, Walters.",
+   "officialTally": [
+    33,
+    14,
+    13
+   ],
+   "officialTallyDetail": {
+    "Aye": 33,
+    "Nay": 14,
+    "Excused": 4,
+    "Excused for Business": 3,
+    "Absent": 6
+   },
+   "recomputedTally": [
+    33,
+    14,
+    13
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4036",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-06",
+   "measureHistoryId": 670177,
+   "printedMotion": "Third reading. Carried by Pham. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 107",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4036",
+   "printedVoteText": "Ayes, 22; Nays, 7--Drazan, Girod, Linthicum, Robinson, Starr, Thatcher, Weber; Excused, 1--Hayden.",
+   "officialTally": [
+    22,
+    7,
+    1
+   ],
+   "officialTallyDetail": {
+    "Aye": 22,
+    "Nay": 7,
+    "Excused": 1,
+    "Excused for Business": 0,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    22,
+    7,
+    1
+   ],
+   "memberRows": 30,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4036",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-04",
+   "measureHistoryId": 669628,
+   "printedMotion": "Third reading. Carried by Marsh. Passed.",
+   "kind": "Third reading passage",
+   "oregonLawsChapter": "2026 Oregon Laws Chapter 107",
+   "votesUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4036",
+   "printedVoteText": "Ayes, 44; Nays, 12--Boshart Davis, Cate, Elmer, Harbick, Helfrich, Lewis, Osborne, Reschke, Scharf, Skarlatos, Wallan, Yunker; Excused, 3--Hartman, Levy B, Valderrama; Excused for Business of the House, 1--McIntire.",
+   "officialTally": [
+    44,
+    12,
+    4
+   ],
+   "officialTallyDetail": {
+    "Aye": 44,
+    "Nay": 12,
+    "Excused": 3,
+    "Excused for Business": 1,
+    "Absent": 0
+   },
+   "recomputedTally": [
+    44,
+    12,
+    4
+   ],
+   "memberRows": 60,
+   "printedNamesChecked": true,
+   "lopsided": false,
+   "verified": true
+  }
+ ]
+}
