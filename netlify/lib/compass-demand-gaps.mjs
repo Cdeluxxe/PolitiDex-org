@@ -20,11 +20,11 @@ export const COMPASS_DEMAND_GAPS_STORE = "compass-demand-gaps";
 export const GAP_KEY_PREFIX = "gap/";
 
 export const ALLOWED_GAP_KINDS = Object.freeze(
-  new Set(["missing_stance", "missing_wva", "unprofiled_politician"])
+  new Set(["missing_stance", "missing_wva", "unprofiled_politician", "missing_voting_record"])
 );
 
 export const ALLOWED_QUERY_CATEGORIES = Object.freeze(
-  new Set(["stance_lookup", "wva_lookup", "profile_lookup"])
+  new Set(["stance_lookup", "wva_lookup", "profile_lookup", "voting_record_lookup", "bill_lookup", "funding_lookup", "election_lookup", "district_voice_lookup"])
 );
 
 const PALETTE = (ISSUE_CORE_TABLE && ISSUE_CORE_TABLE.palette) || {};
