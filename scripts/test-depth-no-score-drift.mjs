@@ -502,7 +502,8 @@ const rosterWaveAdmissions = (() => {
                      "db/roster-state-legislators-oh-ga-nc-2026-oct.json", "db/roster-state-legislators-mi-nj-va-2026-oct.json",
                      "db/roster-state-legislators-wa-az-ma-2026-oct.json", "db/roster-state-legislators-tn-in-mo-2026-oct.json",
                      "db/roster-state-legislators-me-co-mn-nv-2026-oct.json", "db/roster-state-legislators-ms-vt-mi-tn-2026-oct.json",
-                     "db/roster-state-legislators-ar-de-hi-nd-nm-ok-wv-wy-2026-12.json"]) {
+                     "db/roster-state-legislators-ar-de-hi-nd-nm-ok-wv-wy-2026-12.json",
+                     "db/roster-state-legislators-ia-2026-12.json"]) {
       try { for (const r of JSON.parse(readFileSync(join(ROOT, f), "utf8")).rows) out.add(r.pid); } catch {}
     }
     // The sitting Minnesota, Colorado, Nevada and Washington members in the

@@ -133,13 +133,29 @@ for (const p of PLACES) {
   const ss = levelOf(W, "statesenate"), sh = levelOf(W, "statehouse");
   eq(ss.district, sd, `${p.state}: the State Senate district did not reach the level`);
   eq(sh.district, hd, `${p.state}: the State House district did not reach the level`);
+  if (p.state === "Iowa") {
+    // Iowa's full sitting roster (Dec 2026) is on file: the card names the senator and representative of these districts.
+    const sen = W._pdxStateLegSeat("Iowa", "statesenate", sd), rep = W._pdxStateLegSeat("Iowa", "statehouse", hd);
+    ok(sen && /^Iowa State Senator$/.test(W.CMP_DATA[sen].heldOffice || W.CMP_DATA[sen].office || ""), `Iowa SD ${sd}: the senator on file is not named`);
+    ok(rep && /^(Iowa State Representative|State House Speaker)$/.test(W.CMP_DATA[rep].heldOffice || W.CMP_DATA[rep].office || ""), `Iowa HD ${hd}: the representative on file is not named`);
+    eq(ss.pid, sen, `Iowa: the State Senate level does not name the SD ${sd} senator on file`);
+    eq(sh.pid, rep, `Iowa: the State House level does not name the HD ${hd} representative on file`);
+  } else {
   eq(ss.pid, null, `${p.state}: a State Senate member was invented for SD ${sd}`);
   eq(sh.pid, null, `${p.state}: a State House member was invented for HD ${hd}`);
+  }
   ok(ss.mapped && sh.mapped, `${p.state}: a legislative level is not marked mapped`);
   eq(ss.distLabel, "State Senate · District " + sd, `${p.state}: the State Senate heading is not District ${sd}`);
   const out = band(W);
+  if (p.state === "Iowa") {
+    const sen = W._pdxStateLegSeat("Iowa", "statesenate", sd), rep = W._pdxStateLegSeat("Iowa", "statehouse", hd);
+    if (sen) has(out, W.CMP_DATA[sen].name, `Iowa SD ${sd}: the senator on file is not on the card`);
+    if (rep) has(out, W.CMP_DATA[rep].name, `Iowa HD ${hd}: the representative on file is not on the card`);
+    lacks(out, "no member on file yet", "Iowa: a seat with a member on file reads as empty");
+  } else {
   has(out, `District ${sd} — no member on file yet`, `${p.state}: the State Senate row does not say nobody is on file`);
   has(out, `District ${hd} — no member on file yet`, `${p.state}: the State House row does not say nobody is on file`);
+  }
   lacks(out, "only maps state legislative districts in", `${p.state}: the reader is told their lines are not drawn`);
   ok(!EQUITY.test(out.replace(/<[^>]+>/g, " ")), `${p.state}: the card carries equity language`);
 }
@@ -149,11 +165,47 @@ for (const p of PLACES) {
   const CHAMBERS = [["Iowa", 50, 100], ["Oklahoma", 48, 101], ["Kansas", 40, 125]];
   const named = [];
   for (const [st, nSen, nLow] of CHAMBERS) {
+    if (st === "Iowa") continue; // Iowa's full sitting roster is checked below.
     for (const [ch, max] of [["statesenate", nSen], ["statehouse", nLow]]) {
       for (let d = 1; d <= max; d++) { const pid = W._pdxStateLegSeat(st, ch, d); if (pid) named.push(`${st} ${ch} ${d}: ${pid}`); }
     }
   }
   eq(named.length, 0, `roster: a legislator was named where the roster keys none (${named.slice(0, 5).join("; ")})`);
+  {
+    // Iowa: every sitting seat names exactly its sitting member (linked federal-candidate profiles through
+    // heldOffice / heldDistrict); SD 11 and HD 38 are vacant. House Speaker Pat Grassley is keyed to HD 57.
+    const C = W.CMP_DATA;
+    const seatOffice = (id) => String(C[id].heldOffice || C[id].office || "");
+    const seatDistrict = (id) => String((C[id].heldOffice ? C[id].heldDistrict : C[id].district) || "").trim();
+    const active = (id) => C[id] && /^Iowa/.test(String(C[id].state || "")) && !C[id].former && C[id].status !== "former";
+    const senators = Object.keys(C).filter((id) => active(id) && seatOffice(id) === "Iowa State Senator");
+    const reps = Object.keys(C).filter((id) => active(id) && seatOffice(id) === "Iowa State Representative");
+    eq(senators.length, 49, "Iowa: the roster does not hold 49 sitting senators");
+    eq(reps.length, 98, "Iowa: the roster does not hold 98 district-keyed sitting representatives (plus the Speaker)");
+    let seatedS = 0, seatedH = 0;
+    for (let d = 1; d <= 50; d++) {
+      const pid = W._pdxStateLegSeat("Iowa", "statesenate", d);
+      const claimants = senators.filter((id) => seatDistrict(id) === "SD " + d);
+      if (d === 11) { eq(claimants.length, 0, "Iowa SD 11: vacant seat has a claimant"); eq(pid, null, "Iowa SD 11: vacant seat names a member"); continue; }
+      eq(claimants.length, 1, `Iowa SD ${d}: roster does not hold exactly one sitting senator`);
+      eq(pid, claimants[0], `Iowa SD ${d}: the sitting senator is not named`);
+      if (pid) seatedS++;
+    }
+    for (let d = 1; d <= 100; d++) {
+      const pid = W._pdxStateLegSeat("Iowa", "statehouse", d);
+      const claimants = reps.filter((id) => seatDistrict(id) === "HD " + d);
+      if (d === 38) { eq(claimants.length, 0, "Iowa HD 38: vacant seat has a claimant"); eq(pid, null, "Iowa HD 38: vacant seat names a member"); continue; }
+      if (d === 57) { eq(pid, "pat_grassley", "Iowa HD 57: House Speaker Pat Grassley is not named"); if (pid) seatedH++; continue; }
+      eq(claimants.length, 1, `Iowa HD ${d}: roster does not hold exactly one sitting representative`);
+      eq(pid, claimants[0], `Iowa HD ${d}: the sitting representative is not named`);
+      if (pid) seatedH++;
+    }
+    eq(seatedS, 49, "Iowa: the Senate lookup does not name all 49 sitting senators");
+    eq(seatedH, 99, "Iowa: the House lookup does not name all 99 sitting representatives (including the Speaker in HD 57)");
+    eq(W._pdxStateLegSeat("Iowa", "statesenate", 14), "sarah_trone_garriott", "Iowa SD 14: the linked crossover senator is not named");
+    eq(W._pdxStateLegSeat("Iowa", "statehouse", 20), "josh_turek", "Iowa HD 20: the linked crossover representative is not named");
+    eq(W._pdxStateLegSeat("Iowa", "statehouse", 71), "lindsay_james", "Iowa HD 71: the linked crossover representative is not named");
+  }
   // The records that come closest: chamber leaders with no district, members of
   // Congress, and U.S. House candidates whose district field is a CONGRESSIONAL
   // number ("U.S. House Candidate (IA-1)", district "1"). None may sit in a
@@ -165,7 +217,16 @@ for (const p of PLACES) {
     const d = String(W.CMP_DATA[p].district || "").replace(/[^0-9]/g, "");
     const st = String(W.CMP_DATA[p].state).split("·")[0].trim();
     for (const ch of ["statesenate", "statehouse"]) {
-      if (d) eq(W._pdxStateLegSeat(st, ch, d), null, `roster: ${p} (${W.CMP_DATA[p].office}) was seated in ${st} ${ch} ${d}`);
+      if (!d) continue;
+      const seated = W._pdxStateLegSeat(st, ch, d);
+      if (st === "Iowa") {
+        // Iowa seats are now claimed by sitting legislators; the near-miss record itself must still not be seated.
+        // The Speaker now holds HD 57 on file, so his own seat is the one place he is named.
+        if (p === "pat_grassley") { if (ch === "statehouse") eq(seated, "pat_grassley", "roster: Iowa HD 57 does not name Speaker Grassley"); else ok(seated !== p, "roster: Speaker Grassley was seated in the Iowa Senate"); continue; }
+        ok(seated !== p, `roster: ${p} (${W.CMP_DATA[p].office}) was seated in ${st} ${ch} ${d}`);
+        continue;
+      }
+      eq(seated, null, `roster: ${p} (${W.CMP_DATA[p].office}) was seated in ${st} ${ch} ${d}`);
     }
   }
 }

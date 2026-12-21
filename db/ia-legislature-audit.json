@@ -16,27 +16,1203 @@
   "totalChamberVoteRows": 3000,
   "memberRowsStored": 3000,
   "vacantSeatRows": 4,
-  "matchedActiveVoteRows": 20,
-  "activeSenateRoster": 0,
-  "matchedActiveSenators": 0,
-  "activeHouseRoster": 1,
-  "matchedActiveHouse": 1,
-  "activeProfiledLegislators": 1,
-  "matchedActiveProfiledLegislators": 1,
-  "nonRosterSenateVoters": 52,
-  "nonRosterHouseVoters": 101
+  "matchedActiveVoteRows": 2915,
+  "activeSenateRoster": 49,
+  "matchedActiveSenators": 49,
+  "activeHouseRoster": 99,
+  "matchedActiveHouse": 99,
+  "activeProfiledLegislators": 148,
+  "matchedActiveProfiledLegislators": 148,
+  "nonRosterSenateVoters": 3,
+  "nonRosterHouseVoters": 3
  },
  "unmatchedActiveRoster": {
   "senate": [],
   "house": []
  },
  "profiledLegislators": {
+  "sarah_trone_garriott": {
+   "name": "Sarah Trone Garriott",
+   "district": "SD 14",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 16,
+   "notVoting": 3
+  },
+  "catelin_drey_ia": {
+   "name": "Catelin Drey",
+   "district": "SD 1",
+   "rollCalls": 8,
+   "yes": 2,
+   "no": 6,
+   "notVoting": 0
+  },
+  "jeff_taylor_ia": {
+   "name": "Jeff Taylor",
+   "district": "SD 2",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 1,
+   "notVoting": 1
+  },
+  "lynn_evans_ia": {
+   "name": "Lynn Evans",
+   "district": "SD 3",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "tim_kraayenbrink_ia": {
+   "name": "Tim Kraayenbrink",
+   "district": "SD 4",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "david_d_rowley_ia": {
+   "name": "David D. Rowley",
+   "district": "SD 5",
+   "rollCalls": 20,
+   "yes": 12,
+   "no": 0,
+   "notVoting": 8
+  },
+  "jason_schultz_ia": {
+   "name": "Jason Schultz",
+   "district": "SD 6",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "kevin_alons_ia": {
+   "name": "Kevin Alons",
+   "district": "SD 7",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "mark_costello_ia": {
+   "name": "Mark Costello",
+   "district": "SD 8",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "tom_shipley_ia": {
+   "name": "Tom Shipley",
+   "district": "SD 9",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "dan_dawson_ia": {
+   "name": "Dan Dawson",
+   "district": "SD 10",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "amy_sinclair_ia": {
+   "name": "Amy Sinclair",
+   "district": "SD 12",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "cherielynn_westrich_ia": {
+   "name": "Cherielynn Westrich",
+   "district": "SD 13",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 1,
+   "notVoting": 1
+  },
+  "tony_bisignano_ia": {
+   "name": "Tony Bisignano",
+   "district": "SD 15",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 16,
+   "notVoting": 2
+  },
+  "renee_hardman_ia": {
+   "name": "Renee Hardman",
+   "district": "SD 16",
+   "rollCalls": 8,
+   "yes": 1,
+   "no": 7,
+   "notVoting": 0
+  },
+  "izaah_knox_ia": {
+   "name": "Izaah Knox",
+   "district": "SD 17",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 17,
+   "notVoting": 1
+  },
+  "janet_petersen_ia": {
+   "name": "Janet Petersen",
+   "district": "SD 18",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "ken_rozenboom_ia": {
+   "name": "Ken Rozenboom",
+   "district": "SD 19",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "mike_pike_ia": {
+   "name": "Mike Pike",
+   "district": "SD 20",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "mike_bousselot_ia": {
+   "name": "Mike Bousselot",
+   "district": "SD 21",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "matt_blake_ia": {
+   "name": "Matt Blake",
+   "district": "SD 22",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 17,
+   "notVoting": 1
+  },
+  "jack_whitver_ia": {
+   "name": "Jack Whitver",
+   "district": "SD 23",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "jesse_green_ia": {
+   "name": "Jesse Green",
+   "district": "SD 24",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "herman_c_quirmbach_ia": {
+   "name": "Herman C. Quirmbach",
+   "district": "SD 25",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "kara_warme_ia": {
+   "name": "Kara Warme",
+   "district": "SD 26",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "annette_sweeney_ia": {
+   "name": "Annette Sweeney",
+   "district": "SD 27",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 1,
+   "notVoting": 2
+  },
+  "dennis_guth_ia": {
+   "name": "Dennis Guth",
+   "district": "SD 28",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "sandy_salmon_ia": {
+   "name": "Sandy Salmon",
+   "district": "SD 29",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "doug_campbell_ia": {
+   "name": "Doug Campbell",
+   "district": "SD 30",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 1,
+   "notVoting": 1
+  },
+  "william_a_dotzler_jr_ia": {
+   "name": "William A. Dotzler Jr.",
+   "district": "SD 31",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "mike_klimesh_ia": {
+   "name": "Mike Klimesh",
+   "district": "SD 32",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "carrie_koelker_ia": {
+   "name": "Carrie Koelker",
+   "district": "SD 33",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "dan_zumbach_ia": {
+   "name": "Dan Zumbach",
+   "district": "SD 34",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "mike_zimmer_ia": {
+   "name": "Mike Zimmer",
+   "district": "SD 35",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 17,
+   "notVoting": 1
+  },
+  "thomas_townsend_ia": {
+   "name": "Thomas Townsend",
+   "district": "SD 36",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "molly_donahue_ia": {
+   "name": "Molly Donahue",
+   "district": "SD 37",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 18,
+   "notVoting": 1
+  },
+  "dave_sires_ia": {
+   "name": "Dave Sires",
+   "district": "SD 38",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "liz_bennett_ia": {
+   "name": "Liz Bennett",
+   "district": "SD 39",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 18,
+   "notVoting": 2
+  },
+  "art_staed_ia": {
+   "name": "Art Staed",
+   "district": "SD 40",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "kerry_gruenhagen_ia": {
+   "name": "Kerry Gruenhagen",
+   "district": "SD 41",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "charlie_mcclintock_ia": {
+   "name": "Charlie McClintock",
+   "district": "SD 42",
+   "rollCalls": 20,
+   "yes": 13,
+   "no": 4,
+   "notVoting": 3
+  },
+  "zach_wahls_ia": {
+   "name": "Zach Wahls",
+   "district": "SD 43",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 9,
+   "notVoting": 11
+  },
+  "adrian_dickey_ia": {
+   "name": "Adrian Dickey",
+   "district": "SD 44",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "janice_weiner_ia": {
+   "name": "Janice Weiner",
+   "district": "SD 45",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "dawn_driscoll_ia": {
+   "name": "Dawn Driscoll",
+   "district": "SD 46",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "scott_webster_ia": {
+   "name": "Scott Webster",
+   "district": "SD 47",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "mark_s_lofgren_ia": {
+   "name": "Mark S. Lofgren",
+   "district": "SD 48",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "cindy_winckler_ia": {
+   "name": "Cindy Winckler",
+   "district": "SD 49",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "jeff_reichman_ia": {
+   "name": "Jeff Reichman",
+   "district": "SD 50",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
   "pat_grassley": {
    "name": "Pat Grassley",
    "district": "House Speaker",
    "rollCalls": 20,
    "yes": 20,
    "no": 0,
+   "notVoting": 0
+  },
+  "josh_turek": {
+   "name": "Josh Turek",
+   "district": "HD 20",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 12,
+   "notVoting": 7
+  },
+  "lindsay_james": {
+   "name": "Lindsay James",
+   "district": "HD 71",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 14,
+   "notVoting": 6
+  },
+  "j_d_scholten_ia": {
+   "name": "J.D. Scholten",
+   "district": "HD 1",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 17,
+   "notVoting": 3
+  },
+  "bob_henderson_ia": {
+   "name": "Bob Henderson",
+   "district": "HD 2",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "thomas_m_jeneary_ia": {
+   "name": "Thomas M. Jeneary",
+   "district": "HD 3",
+   "rollCalls": 20,
+   "yes": 15,
+   "no": 1,
+   "notVoting": 4
+  },
+  "skyler_wheeler_ia": {
+   "name": "Skyler Wheeler",
+   "district": "HD 4",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "zach_dieken_ia": {
+   "name": "Zach Dieken",
+   "district": "HD 5",
+   "rollCalls": 20,
+   "yes": 11,
+   "no": 2,
+   "notVoting": 7
+  },
+  "megan_jones_ia": {
+   "name": "Megan Jones",
+   "district": "HD 6",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "wendy_larson_ia": {
+   "name": "Wendy Larson",
+   "district": "HD 7",
+   "rollCalls": 10,
+   "yes": 10,
+   "no": 0,
+   "notVoting": 0
+  },
+  "ann_meyer_ia": {
+   "name": "Ann Meyer",
+   "district": "HD 8",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "henry_stone_ia": {
+   "name": "Henry Stone",
+   "district": "HD 9",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "john_h_wills_ia": {
+   "name": "John H. Wills",
+   "district": "HD 10",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "craig_steven_williams_ia": {
+   "name": "Craig Steven Williams",
+   "district": "HD 11",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "steven_c_holt_ia": {
+   "name": "Steven C. Holt",
+   "district": "HD 12",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "travis_m_sitzmann_ia": {
+   "name": "Travis M. Sitzmann",
+   "district": "HD 13",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "jacob_bossman_ia": {
+   "name": "Jacob Bossman",
+   "district": "HD 14",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "matt_w_windschitl_ia": {
+   "name": "Matt W. Windschitl",
+   "district": "HD 15",
+   "rollCalls": 20,
+   "yes": 12,
+   "no": 0,
+   "notVoting": 8
+  },
+  "david_sieck_ia": {
+   "name": "David Sieck",
+   "district": "HD 16",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 1,
+   "notVoting": 2
+  },
+  "devon_wood_ia": {
+   "name": "Devon Wood",
+   "district": "HD 17",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "thomas_jay_moore_ia": {
+   "name": "Thomas Jay Moore",
+   "district": "HD 18",
+   "rollCalls": 20,
+   "yes": 15,
+   "no": 5,
+   "notVoting": 0
+  },
+  "brent_siegrist_ia": {
+   "name": "Brent Siegrist",
+   "district": "HD 19",
+   "rollCalls": 20,
+   "yes": 10,
+   "no": 2,
+   "notVoting": 8
+  },
+  "brooke_boden_ia": {
+   "name": "Brooke Boden",
+   "district": "HD 21",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "samantha_fett_ia": {
+   "name": "Samantha Fett",
+   "district": "HD 22",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 3
+  },
+  "ray_sorensen_ia": {
+   "name": "Ray Sorensen",
+   "district": "HD 23",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "sam_wengryn_ia": {
+   "name": "Sam Wengryn",
+   "district": "HD 24",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "hans_c_wilz_ia": {
+   "name": "Hans C. Wilz",
+   "district": "HD 25",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "austin_harris_ia": {
+   "name": "Austin Harris",
+   "district": "HD 26",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 1,
+   "notVoting": 1
+  },
+  "kenan_judge_ia": {
+   "name": "Kenan Judge",
+   "district": "HD 27",
+   "rollCalls": 20,
+   "yes": 3,
+   "no": 17,
+   "notVoting": 0
+  },
+  "david_e_young_ia": {
+   "name": "David E. Young",
+   "district": "HD 28",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "brian_meyer_ia": {
+   "name": "Brian Meyer",
+   "district": "HD 29",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 18,
+   "notVoting": 0
+  },
+  "megan_l_srinivas_ia": {
+   "name": "Megan L. Srinivas",
+   "district": "HD 30",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 17,
+   "notVoting": 2
+  },
+  "mary_lee_madison_ia": {
+   "name": "Mary Lee Madison",
+   "district": "HD 31",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "jennifer_konfrst_ia": {
+   "name": "Jennifer Konfrst",
+   "district": "HD 32",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 16,
+   "notVoting": 4
+  },
+  "ruth_ann_gaines_ia": {
+   "name": "Ruth Ann Gaines",
+   "district": "HD 33",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 7,
+   "notVoting": 13
+  },
+  "rob_johnson_ia": {
+   "name": "Rob Johnson",
+   "district": "HD 34",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "sean_bagniewski_ia": {
+   "name": "Sean Bagniewski",
+   "district": "HD 35",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 17,
+   "notVoting": 1
+  },
+  "austin_baeth_ia": {
+   "name": "Austin Baeth",
+   "district": "HD 36",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 17,
+   "notVoting": 1
+  },
+  "barb_kniff_mcculla_ia": {
+   "name": "Barb Kniff McCulla",
+   "district": "HD 37",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "rick_l_olson_ia": {
+   "name": "Rick L. Olson",
+   "district": "HD 39",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 13,
+   "notVoting": 6
+  },
+  "bill_gustoff_ia": {
+   "name": "Bill Gustoff",
+   "district": "HD 40",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 1,
+   "notVoting": 1
+  },
+  "ryan_weldon_ia": {
+   "name": "Ryan Weldon",
+   "district": "HD 41",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "heather_matson_ia": {
+   "name": "Heather Matson",
+   "district": "HD 42",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "eddie_andrews_ia": {
+   "name": "Eddie Andrews",
+   "district": "HD 43",
+   "rollCalls": 20,
+   "yes": 13,
+   "no": 0,
+   "notVoting": 7
+  },
+  "larry_mcburney_ia": {
+   "name": "Larry McBurney",
+   "district": "HD 44",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "brian_k_lohse_ia": {
+   "name": "Brian K. Lohse",
+   "district": "HD 45",
+   "rollCalls": 20,
+   "yes": 10,
+   "no": 9,
+   "notVoting": 1
+  },
+  "dan_gehlbach_ia": {
+   "name": "Dan Gehlbach",
+   "district": "HD 46",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "carter_f_nordman_ia": {
+   "name": "Carter F. Nordman",
+   "district": "HD 47",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "chad_behn_ia": {
+   "name": "Chad Behn",
+   "district": "HD 48",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "beth_wessel_kroeschell_ia": {
+   "name": "Beth Wessel-Kroeschell",
+   "district": "HD 49",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "ross_wilburn_ia": {
+   "name": "Ross Wilburn",
+   "district": "HD 50",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "brett_barker_ia": {
+   "name": "Brett Barker",
+   "district": "HD 51",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "david_l_blom_ia": {
+   "name": "David L. Blom",
+   "district": "HD 52",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "dean_fisher_ia": {
+   "name": "Dean Fisher",
+   "district": "HD 53",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "joshua_meggers_ia": {
+   "name": "Joshua Meggers",
+   "district": "HD 54",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "shannon_latham_ia": {
+   "name": "Shannon Latham",
+   "district": "HD 55",
+   "rollCalls": 20,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 4
+  },
+  "mark_i_thompson_ia": {
+   "name": "Mark I. Thompson",
+   "district": "HD 56",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "charley_thomson_ia": {
+   "name": "Charley Thomson",
+   "district": "HD 58",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "christian_a_hermanson_ia": {
+   "name": "Christian A. Hermanson",
+   "district": "HD 59",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "jane_bloomingdale_ia": {
+   "name": "Jane Bloomingdale",
+   "district": "HD 60",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "timi_m_brown_powers_ia": {
+   "name": "Timi M. Brown-Powers",
+   "district": "HD 61",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 17,
+   "notVoting": 3
+  },
+  "jerome_amos_jr_ia": {
+   "name": "Jerome Amos Jr.",
+   "district": "HD 62",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 9,
+   "notVoting": 10
+  },
+  "michael_r_bergan_ia": {
+   "name": "Michael R. Bergan",
+   "district": "HD 63",
+   "rollCalls": 20,
+   "yes": 15,
+   "no": 5,
+   "notVoting": 0
+  },
+  "jason_gearhart_ia": {
+   "name": "Jason Gearhart",
+   "district": "HD 64",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 3,
+   "notVoting": 0
+  },
+  "shannon_lundgren_ia": {
+   "name": "Shannon Lundgren",
+   "district": "HD 65",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "steven_p_bradley_ia": {
+   "name": "Steven P. Bradley",
+   "district": "HD 66",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "craig_p_johnson_ia": {
+   "name": "Craig P. Johnson",
+   "district": "HD 67",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "chad_ingels_ia": {
+   "name": "Chad Ingels",
+   "district": "HD 68",
+   "rollCalls": 20,
+   "yes": 15,
+   "no": 3,
+   "notVoting": 2
+  },
+  "tom_determann_ia": {
+   "name": "Tom Determann",
+   "district": "HD 69",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "norlin_g_mommsen_ia": {
+   "name": "Norlin G. Mommsen",
+   "district": "HD 70",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "jennifer_j_smith_ia": {
+   "name": "Jennifer J. Smith",
+   "district": "HD 72",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "elizabeth_wilson_ia": {
+   "name": "Elizabeth Wilson",
+   "district": "HD 73",
+   "rollCalls": 20,
+   "yes": 4,
+   "no": 15,
+   "notVoting": 1
+  },
+  "eric_j_gjerde_ia": {
+   "name": "Eric J. Gjerde",
+   "district": "HD 74",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 16,
+   "notVoting": 2
+  },
+  "bob_kressig_ia": {
+   "name": "Bob Kressig",
+   "district": "HD 75",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "derek_wulf_ia": {
+   "name": "Derek Wulf",
+   "district": "HD 76",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "jeff_cooling_ia": {
+   "name": "Jeff Cooling",
+   "district": "HD 77",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "angel_ramirez_ia": {
+   "name": "Angel Ramirez",
+   "district": "HD 78",
+   "rollCalls": 12,
+   "yes": 0,
+   "no": 12,
+   "notVoting": 0
+  },
+  "tracy_a_ehlert_ia": {
+   "name": "Tracy A. Ehlert",
+   "district": "HD 79",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 17,
+   "notVoting": 2
+  },
+  "aime_wichtendahl_ia": {
+   "name": "Aime Wichtendahl",
+   "district": "HD 80",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 18,
+   "notVoting": 2
+  },
+  "daniel_gosa_ia": {
+   "name": "Daniel Gosa",
+   "district": "HD 81",
+   "rollCalls": 20,
+   "yes": 4,
+   "no": 15,
+   "notVoting": 1
+  },
+  "bobby_kaufmann_ia": {
+   "name": "Bobby Kaufmann",
+   "district": "HD 82",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "cindy_golding_ia": {
+   "name": "Cindy Golding",
+   "district": "HD 83",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "thomas_gerhold_ia": {
+   "name": "Thomas Gerhold",
+   "district": "HD 84",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 3
+  },
+  "amy_nielsen_ia": {
+   "name": "Amy Nielsen",
+   "district": "HD 85",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 15,
+   "notVoting": 4
+  },
+  "david_jacoby_ia": {
+   "name": "David Jacoby",
+   "district": "HD 86",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 18,
+   "notVoting": 1
+  },
+  "jeff_shipley_ia": {
+   "name": "Jeff Shipley",
+   "district": "HD 87",
+   "rollCalls": 20,
+   "yes": 15,
+   "no": 0,
+   "notVoting": 5
+  },
+  "helena_hayes_ia": {
+   "name": "Helena Hayes",
+   "district": "HD 88",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "elinor_a_levin_ia": {
+   "name": "Elinor A. Levin",
+   "district": "HD 89",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "adam_zabner_ia": {
+   "name": "Adam Zabner",
+   "district": "HD 90",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 17,
+   "notVoting": 1
+  },
+  "judd_lawler_ia": {
+   "name": "Judd Lawler",
+   "district": "HD 91",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "heather_hora_ia": {
+   "name": "Heather Hora",
+   "district": "HD 92",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "gary_m_mohr_ia": {
+   "name": "Gary M. Mohr",
+   "district": "HD 93",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "mike_vondran_ia": {
+   "name": "Mike Vondran",
+   "district": "HD 94",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "taylor_r_collins_ia": {
+   "name": "Taylor R. Collins",
+   "district": "HD 95",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "mark_cisneros_ia": {
+   "name": "Mark Cisneros",
+   "district": "HD 96",
+   "rollCalls": 20,
+   "yes": 12,
+   "no": 4,
+   "notVoting": 4
+  },
+  "ken_croken_ia": {
+   "name": "Ken Croken",
+   "district": "HD 97",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 14,
+   "notVoting": 5
+  },
+  "monica_kurth_ia": {
+   "name": "Monica Kurth",
+   "district": "HD 98",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "matthew_rinker_ia": {
+   "name": "Matthew Rinker",
+   "district": "HD 99",
+   "rollCalls": 20,
+   "yes": 11,
+   "no": 5,
+   "notVoting": 4
+  },
+  "blaine_c_watkins_ia": {
+   "name": "Blaine C. Watkins",
+   "district": "HD 100",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
    "notVoting": 0
   }
  },
@@ -254,792 +1430,66 @@
    "name": "Sarah Trone Garriott",
    "rollCallName": "Trone Garriott (Senate)",
    "profiledAs": "U.S. House Candidate (IA-3)",
-   "note": "Sitting Iowa senator who appears on all 20 selected Senate roll calls; profiled only as a federal candidate, so not matched."
+   "heldOffice": "Iowa State Senator",
+   "heldDistrict": "SD 14",
+   "linkedInV": true,
+   "note": "Sitting Iowa SD 14 senator who appears on all 20 selected Senate roll calls; linked Dec 2026 through heldOffice / heldDistrict, so matched into v."
   },
   {
    "id": "josh_turek",
    "name": "Josh Turek",
    "rollCallName": "Turek (House)",
    "profiledAs": "U.S. Senate Candidate",
-   "note": "Sitting Iowa representative who appears on all 20 selected House roll calls; profiled only as a federal candidate, so not matched."
+   "heldOffice": "Iowa State Representative",
+   "heldDistrict": "HD 20",
+   "linkedInV": true,
+   "note": "Sitting Iowa HD 20 representative who appears on all 20 selected House roll calls; linked Dec 2026 through heldOffice / heldDistrict, so matched into v."
   },
   {
    "id": "lindsay_james",
    "name": "Lindsay James",
    "rollCallName": "James (House)",
    "profiledAs": "U.S. House Candidate (IA-2)",
-   "note": "Sitting Iowa representative who appears on all 20 selected House roll calls; profiled only as a federal candidate, so not matched."
+   "heldOffice": "Iowa State Representative",
+   "heldDistrict": "HD 71",
+   "linkedInV": true,
+   "note": "Sitting Iowa HD 71 representative who appears on all 20 selected House roll calls; linked Dec 2026 through heldOffice / heldDistrict, so matched into v."
   }
  ],
  "nonRosterVoters": {
-  "note": "Voters on the selected counting floor roll calls who are not active profiled Iowa legislators in cmp-data.js. Only House Speaker Pat Grassley is profiled as an Iowa state legislator, so every other voter is logged here. 'Open (House)' is a vacant House seat, not a voter.",
+  "note": "Voters on the selected counting floor roll calls who are not active profiled Iowa legislators in cmp-data.js. Every sitting Iowa legislator is profiled (or linked as a federal-candidate profile), so the voters logged here are members who left during the 2025-2026 session (Senators Celsi, De Witt and Garrett; Representatives Dunwell, Scheetz and Sexton). 'Open (House)' is a vacant House seat, not a voter.",
   "senate": [
    {
-    "name": "Alons (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bennett (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bisignano (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Blake (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bousselot (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Campbell (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
     "name": "Celsi (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "kind": "departed senator (left during the session; not a sitting member)",
     "votes": 12
-   },
-   {
-    "name": "Costello (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Dawson (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
    },
    {
     "name": "De Witt (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "kind": "departed senator (left during the session; not a sitting member)",
     "votes": 12
    },
    {
-    "name": "Dickey (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Donahue (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Dotzler (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Drey (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 8
-   },
-   {
-    "name": "Driscoll (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Evans (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
     "name": "Garrett (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Green (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Gruenhagen (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Guth (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Hardman (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 8
-   },
-   {
-    "name": "Klimesh (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Knox (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Koelker (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Kraayenbrink (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Lofgren (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "McClintock (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Petersen (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Pike (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Quirmbach (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Reichman (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rowley (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rozenboom (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Salmon (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Schultz (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Shipley (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sinclair (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sires (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Staed (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sweeney (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Taylor (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Townsend (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Trone Garriott (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wahls (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Warme (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Webster (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Weiner (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Westrich (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Whitver (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Winckler (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Zimmer (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Zumbach (Senate)",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "kind": "departed senator (left during the session; not a sitting member)",
     "votes": 20
    }
   ],
   "house": [
    {
-    "name": "Amos Jr. (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Andrews (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Baeth (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bagniewski (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Barker (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Behn (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bergan (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Blom (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bloomingdale (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Boden (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bossman (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bradley (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Brown-Powers (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Cisneros (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Collins (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Cooling (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Croken (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Determann (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Dieken (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
     "name": "Dunwell (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Ehlert (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Fett (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Fisher (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Gaines (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Gearhart (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Gehlbach (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Gerhold (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Gjerde (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Golding (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Gosa (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Gustoff (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Harris (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Hayes (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Henderson (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Hermanson (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Holt (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Hora (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Ingels (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Jacoby (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "James (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Jeneary (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Johnson, C. (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Johnson, R. (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Jones (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Judge (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Kaufmann (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Kniff McCulla (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Konfrst (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Kressig (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Kurth (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Larson (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 10
-   },
-   {
-    "name": "Latham (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Lawler (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Levin (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Lohse (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Lundgren (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Madison (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Matson (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "McBurney (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Meggers (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Meyer, A. (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Meyer, B. (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Mohr, G. (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Mommsen (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Moore, T. (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Nielsen (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Nordman (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Olson (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Ramirez (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 12
-   },
-   {
-    "name": "Rinker (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "kind": "departed representative (left during the session; not a sitting member)",
     "votes": 20
    },
    {
     "name": "Scheetz (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "kind": "departed representative (left during the session; not a sitting member)",
     "votes": 7
    },
    {
-    "name": "Scholten (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
     "name": "Sexton (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "kind": "departed representative (left during the session; not a sitting member)",
     "votes": 10
-   },
-   {
-    "name": "Shipley (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sieck (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Siegrist (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sitzmann (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Smith (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sorensen (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Srinivas (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Stone (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Thompson, M. (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Thomson, C. (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Turek (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Vondran (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Watkins (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 17
-   },
-   {
-    "name": "Weldon (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wengryn (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wessel-Kroeschell (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wheeler (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wichtendahl (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wilburn (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Williams (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wills, J. (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wilson (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wilz, H. (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Windschitl (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wood (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wulf (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Young (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Zabner (House)",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
    }
   ]
  },

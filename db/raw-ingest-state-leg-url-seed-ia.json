@@ -1,0 +1,2179 @@
+{
+ "_note": "Iowa full-roster seed of state-legislator URLs for the raw-ingest URL resolver's step 6 (netlify/lib/raw-ingest-resolve.mjs resolveOpenStates). Same record shape as db/raw-ingest-openstates-member-pages-2026-12.json and the earlier state-leg URL seeds, all left byte-for-byte unchanged; netlify/lib/raw-ingest-core.mjs merges these rows after the Maine 133rd seed and BEFORE the final-4 seed (so final-4 stays last and an existing row always wins) before step 6 runs. Rows: official legis.iowa.gov member pages (91st General Assembly, ?ga=91&personID=) for the 144 sitting Iowa legislators (48 senators + 96 representatives) newly profiled by the Dec 2026 Iowa full roster import. Senate District 11 and House District 38 are vacant and skipped. House Speaker Pat Grassley and the three sitting legislators profiled as federal candidates (sarah_trone_garriott, josh_turek, lindsay_james) were already rotating before this import and are not seeded here. Zero Tavily calls.",
+ "version": "state-leg-url-seed-ia-v1",
+ "batch": "iowa-full-roster",
+ "states": [
+  "IA"
+ ],
+ "source": "https://www.legis.iowa.gov/legislators/senate; https://www.legis.iowa.gov/legislators/house; https://data.openstates.org/people/current/ia.csv (fetched 2026-12-21)",
+ "fetched_on": "2026-12-21",
+ "summary": {
+  "seeded": 144,
+  "by_state_chamber": {
+   "IA house": 96,
+   "IA senate": 48
+  }
+ },
+ "politicians": {
+  "adam_zabner_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33993",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 90",
+   "openstates_id": "ocd-person/c29c02a4-8429-4846-bc19-817f545f3935",
+   "openstates_name": "Adam Zabner",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 90) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 90 (Open States name Adam Zabner), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33993), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Adam Zabner (District 90) when checked on 2026-12-21"
+   ]
+  },
+  "adrian_dickey_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=31094",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 44",
+   "openstates_id": "ocd-person/9788064e-fad9-4130-9084-69e829884d9c",
+   "openstates_name": "Adrian Dickey",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 44) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 44 (Open States name Adrian Dickey), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 31094), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Adrian Dickey (District 44) when checked on 2026-12-21"
+   ]
+  },
+  "aime_wichtendahl_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37390",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 80",
+   "openstates_id": "ocd-person/e0883366-eaba-4dc1-9a66-4c35cb1d0290",
+   "openstates_name": "Aime Wichtendahl",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 80) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 80 (Open States name Aime Wichtendahl), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37390), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Aime Wichtendahl (District 80) when checked on 2026-12-21"
+   ]
+  },
+  "amy_nielsen_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=18050",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 85",
+   "openstates_id": "ocd-person/0ed1d7f1-1471-4055-b674-582bf19c28b3",
+   "openstates_name": "Amy Nielsen",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 85) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 85 (Open States name Amy Nielsen), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 18050), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Amy Nielsen (District 85) when checked on 2026-12-21"
+   ]
+  },
+  "amy_sinclair_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=10729",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 12",
+   "openstates_id": "ocd-person/8e969687-4903-4f3c-a76f-2e35a2232d09",
+   "openstates_name": "Amy Sinclair",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 12) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 12 (Open States name Amy Sinclair), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 10729), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Amy Sinclair (District 12) when checked on 2026-12-21"
+   ]
+  },
+  "angel_ramirez_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=6145",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 78",
+   "openstates_id": "ocd-person/17e291e9-2484-4e94-a99f-0c12d6269349",
+   "openstates_name": "Angel Ramirez",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 78) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 78 (Open States name Angel Ramirez), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 6145), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Angel Ramirez (District 78) when checked on 2026-12-21"
+   ]
+  },
+  "ann_meyer_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27019",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 8",
+   "openstates_id": "ocd-person/f8bf5332-b8b7-4d55-8652-e9b883cae35e",
+   "openstates_name": "Ann Meyer",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 8) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 8 (Open States name Ann Meyer), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27019), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Ann Meyer (District 8) when checked on 2026-12-21"
+   ]
+  },
+  "annette_sweeney_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=6585",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 27",
+   "openstates_id": "ocd-person/79eacd35-8caf-466e-b75f-0d878dcf5221",
+   "openstates_name": "Annette Sweeney",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 27) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 27 (Open States name Annette Sweeney), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 6585), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Annette Sweeney (District 27) when checked on 2026-12-21"
+   ]
+  },
+  "art_staed_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=10743",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 40",
+   "openstates_id": "ocd-person/57925a0b-3010-440d-a012-c8465535c13e",
+   "openstates_name": "Art Staed",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 40) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 40 (Open States name Art Staed), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 10743), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Art Staed (District 40) when checked on 2026-12-21"
+   ]
+  },
+  "austin_baeth_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33976",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 36",
+   "openstates_id": "ocd-person/9aa42801-ba2e-4f2e-9448-cf5e6114fba7",
+   "openstates_name": "Austin Baeth",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 36) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 36 (Open States name Austin Baeth), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33976), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Austin Baeth (District 36) when checked on 2026-12-21"
+   ]
+  },
+  "austin_harris_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33971",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 26",
+   "openstates_id": "ocd-person/3dea807e-b6b5-4531-a5d6-d51ae8811aca",
+   "openstates_name": "Austin Harris",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 26) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 26 (Open States name Austin Harris), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33971), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Austin Harris (District 26) when checked on 2026-12-21"
+   ]
+  },
+  "barb_kniff_mcculla_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33977",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 37",
+   "openstates_id": "ocd-person/5aa1870f-0eb7-4a82-9788-7b159d28a287",
+   "openstates_name": "Barb Kniff McCulla",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 37) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 37 (Open States name Barb Kniff McCulla), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33977), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Barb Kniff McCulla (District 37) when checked on 2026-12-21"
+   ]
+  },
+  "beth_wessel_kroeschell_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=774",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 49",
+   "openstates_id": "ocd-person/5c955d7c-30ce-4930-9d96-588735b89dc2",
+   "openstates_name": "Beth Wessel-Kroeschell",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 49) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 49 (Open States name Beth Wessel-Kroeschell), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 774), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Beth Wessel-Kroeschell (District 49) when checked on 2026-12-21"
+   ]
+  },
+  "bill_gustoff_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33978",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 40",
+   "openstates_id": "ocd-person/7ebd4346-a560-458d-b010-3ddd82d1cf38",
+   "openstates_name": "Bill Gustoff",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 40) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 40 (Open States name Bill Gustoff), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33978), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Bill Gustoff (District 40) when checked on 2026-12-21"
+   ]
+  },
+  "blaine_c_watkins_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=28966",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 100",
+   "openstates_id": "ocd-person/16d3e647-2d71-4eb0-beb3-1c6e0294fd7d",
+   "openstates_name": "Blaine Watkins",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 100) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 100 (Open States name Blaine Watkins), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 28966), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Blaine C. Watkins (District 100) when checked on 2026-12-21"
+   ]
+  },
+  "bob_henderson_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33964",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 2",
+   "openstates_id": "ocd-person/078e02d7-0d26-49f2-9176-8044701e540f",
+   "openstates_name": "Bob Henderson",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 2) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 2 (Open States name Bob Henderson), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33964), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Bob Henderson (District 2) when checked on 2026-12-21"
+   ]
+  },
+  "bob_kressig_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=781",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 75",
+   "openstates_id": "ocd-person/bdd055a7-677f-4df3-ba42-72c09d75a2ad",
+   "openstates_name": "Bob Kressig",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 75) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 75 (Open States name Bob Kressig), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 781), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Bob Kressig (District 75) when checked on 2026-12-21"
+   ]
+  },
+  "bobby_kaufmann_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=10756",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 82",
+   "openstates_id": "ocd-person/657c7d2d-2444-4809-93fb-d1701d77f528",
+   "openstates_name": "Bobby Kaufmann",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 82) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 82 (Open States name Bobby Kaufmann), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 10756), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Bobby Kaufmann (District 82) when checked on 2026-12-21"
+   ]
+  },
+  "brent_siegrist_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30646",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 19",
+   "openstates_id": "ocd-person/29efffba-9a8b-473f-a66e-8be5441cbb83",
+   "openstates_name": "Brent Siegrist",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 19) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 19 (Open States name Brent Siegrist), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30646), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Brent Siegrist (District 19) when checked on 2026-12-21"
+   ]
+  },
+  "brett_barker_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37386",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 51",
+   "openstates_id": "ocd-person/e34f4bba-5e1f-4e99-8654-d35140a5470b",
+   "openstates_name": "Brett Barker",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 51) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 51 (Open States name Brett Barker), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37386), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Brett Barker (District 51) when checked on 2026-12-21"
+   ]
+  },
+  "brian_k_lohse_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27022",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 45",
+   "openstates_id": "ocd-person/e0d66082-fd49-47ff-acd7-2f8106bc9837",
+   "openstates_name": "Brian Lohse",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 45) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 45 (Open States name Brian Lohse), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27022), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Brian K. Lohse (District 45) when checked on 2026-12-21"
+   ]
+  },
+  "brian_meyer_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=6377",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 29",
+   "openstates_id": "ocd-person/141dec61-26f0-4155-a86b-9b2179c9546c",
+   "openstates_name": "Brian Meyer",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 29) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 29 (Open States name Brian Meyer), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 6377), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Brian Meyer (District 29) when checked on 2026-12-21"
+   ]
+  },
+  "brooke_boden_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30648",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 21",
+   "openstates_id": "ocd-person/942429d9-5b4a-4ad7-8da7-d43eb7828dff",
+   "openstates_name": "Brooke Boden",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 21) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 21 (Open States name Brooke Boden), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30648), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Brooke Boden (District 21) when checked on 2026-12-21"
+   ]
+  },
+  "carrie_koelker_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27001",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 33",
+   "openstates_id": "ocd-person/9b68d2a2-ead2-401e-a225-1edae68f6099",
+   "openstates_name": "Carrie Koelker",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 33) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 33 (Open States name Carrie Koelker), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27001), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Carrie Koelker (District 33) when checked on 2026-12-21"
+   ]
+  },
+  "carter_f_nordman_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30647",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 47",
+   "openstates_id": "ocd-person/e7b268b8-c922-4e66-8327-cc4c49854d5e",
+   "openstates_name": "Carter Nordman",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 47) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 47 (Open States name Carter Nordman), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30647), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Carter F. Nordman (District 47) when checked on 2026-12-21"
+   ]
+  },
+  "catelin_drey_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=39183",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 1",
+   "openstates_id": "ocd-person/96941816-29ce-4c03-ab43-efa1ef2930ab",
+   "openstates_name": "Catelin Drey",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 1) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 1 (Open States name Catelin Drey), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 39183), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Catelin Drey (District 1) when checked on 2026-12-21"
+   ]
+  },
+  "chad_behn_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37384",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 48",
+   "openstates_id": "ocd-person/3d113997-b440-47db-97d2-3dca3a2b431a",
+   "openstates_name": "Chad Behn",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 48) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 48 (Open States name Chad Behn), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37384), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Chad Behn (District 48) when checked on 2026-12-21"
+   ]
+  },
+  "chad_ingels_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30653",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 68",
+   "openstates_id": "ocd-person/623b4ac1-3411-4109-b0eb-31bec2780313",
+   "openstates_name": "Chad Ingels",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 68) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 68 (Open States name Chad Ingels), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30653), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Chad Ingels (District 68) when checked on 2026-12-21"
+   ]
+  },
+  "charley_thomson_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33983",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 58",
+   "openstates_id": "ocd-person/1a5372b1-e23d-4877-a614-a32f552c58b4",
+   "openstates_name": "Charley Thomson",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 58) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 58 (Open States name Charley Thomson), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33983), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Charley Thomson (District 58) when checked on 2026-12-21"
+   ]
+  },
+  "charlie_mcclintock_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30657",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 42",
+   "openstates_id": "ocd-person/006bcadf-1173-4661-a28e-25fbf1a5c423",
+   "openstates_name": "Charlie McClintock",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 42) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 42 (Open States name Charlie McClintock), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30657), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Charlie McClintock (District 42) when checked on 2026-12-21"
+   ]
+  },
+  "cherielynn_westrich_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30654",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 13",
+   "openstates_id": "ocd-person/f4803b48-80d4-43aa-86cd-fe78d268e77a",
+   "openstates_name": "Cherielynn Westrich",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 13) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 13 (Open States name Cherielynn Westrich), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30654), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Cherielynn Westrich (District 13) when checked on 2026-12-21"
+   ]
+  },
+  "christian_a_hermanson_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37387",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 59",
+   "openstates_id": "ocd-person/08e97c3c-42e2-47f7-b186-0b5099161d4e",
+   "openstates_name": "Christian Hermanson",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 59) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 59 (Open States name Christian Hermanson), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37387), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Christian A. Hermanson (District 59) when checked on 2026-12-21"
+   ]
+  },
+  "cindy_golding_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33990",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 83",
+   "openstates_id": "ocd-person/6729badd-57a5-484c-bb4c-23afa6e96cdf",
+   "openstates_name": "Cindy Golding",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 83) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 83 (Open States name Cindy Golding), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33990), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Cindy Golding (District 83) when checked on 2026-12-21"
+   ]
+  },
+  "cindy_winckler_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=44",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 49",
+   "openstates_id": "ocd-person/84279bc7-04df-475e-8d6f-9f9703c73101",
+   "openstates_name": "Cindy Winckler",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 49) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 49 (Open States name Cindy Winckler), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 44), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Cindy Winckler (District 49) when checked on 2026-12-21"
+   ]
+  },
+  "craig_p_johnson_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=18075",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 67",
+   "openstates_id": "ocd-person/63ec798f-401b-4512-9f56-b162eb96bfe9",
+   "openstates_name": "Craig Johnson",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 67) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 67 (Open States name Craig Johnson), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 18075), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Craig P. Johnson (District 67) when checked on 2026-12-21"
+   ]
+  },
+  "craig_steven_williams_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30545",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 11",
+   "openstates_id": "ocd-person/cf98b8af-97b3-46d8-9cc8-4695aab1ae30",
+   "openstates_name": "Craig Williams",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 11) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 11 (Open States name Craig Williams), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30545), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Craig Steven Williams (District 11) when checked on 2026-12-21"
+   ]
+  },
+  "dan_dawson_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=18072",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 10",
+   "openstates_id": "ocd-person/79384252-69ca-43c7-bda1-46b6abe5873e",
+   "openstates_name": "Dan Dawson",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 10) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 10 (Open States name Dan Dawson), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 18072), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Dan Dawson (District 10) when checked on 2026-12-21"
+   ]
+  },
+  "dan_gehlbach_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33980",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 46",
+   "openstates_id": "ocd-person/d9b64ebb-2332-4ab8-b21f-e697f08759d3",
+   "openstates_name": "Dan Gehlbach",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 46) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 46 (Open States name Dan Gehlbach), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33980), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Dan Gehlbach (District 46) when checked on 2026-12-21"
+   ]
+  },
+  "dan_zumbach_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=10733",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 34",
+   "openstates_id": "ocd-person/3fa8bceb-666f-4480-a957-1928e2b5fec6",
+   "openstates_name": "Dan Zumbach",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 34) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 34 (Open States name Dan Zumbach), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 10733), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Dan Zumbach (District 34) when checked on 2026-12-21"
+   ]
+  },
+  "daniel_gosa_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37391",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 81",
+   "openstates_id": "ocd-person/63c59e95-ff5f-40b3-871e-3569f6ad8425",
+   "openstates_name": "Dan Gosa",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 81) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 81 (Open States name Dan Gosa), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37391), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Daniel Gosa (District 81) when checked on 2026-12-21"
+   ]
+  },
+  "dave_sires_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37464",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 38",
+   "openstates_id": "ocd-person/b261b6a8-cb30-4808-b750-df2e7963d6c8",
+   "openstates_name": "Dave Sires",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 38) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 38 (Open States name Dave Sires), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37464), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Dave Sires (District 38) when checked on 2026-12-21"
+   ]
+  },
+  "david_d_rowley_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=32458",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 5",
+   "openstates_id": "ocd-person/93e9ba73-a053-4661-8b8b-e8e2f25d0596",
+   "openstates_name": "Dave Rowley",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 5) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 5 (Open States name Dave Rowley), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 32458), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named David D. Rowley (District 5) when checked on 2026-12-21"
+   ]
+  },
+  "david_e_young_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33972",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 28",
+   "openstates_id": "ocd-person/e0df02a4-7910-4538-8c3b-8152fb8f657c",
+   "openstates_name": "David Young",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 28) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 28 (Open States name David Young), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33972), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named David E. Young (District 28) when checked on 2026-12-21"
+   ]
+  },
+  "david_jacoby_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=320",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 86",
+   "openstates_id": "ocd-person/55c46119-e6fa-4b22-ade6-18990aeacf0c",
+   "openstates_name": "Dave Jacoby",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 86) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 86 (Open States name Dave Jacoby), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 320), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named David Jacoby (District 86) when checked on 2026-12-21"
+   ]
+  },
+  "david_l_blom_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=25125",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 52",
+   "openstates_id": "ocd-person/6c2b2d09-de80-47ca-af67-e646f20ba5fa",
+   "openstates_name": "David Blom",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 52) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 52 (Open States name David Blom), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 25125), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named David L. Blom (District 52) when checked on 2026-12-21"
+   ]
+  },
+  "david_sieck_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=15920",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 16",
+   "openstates_id": "ocd-person/7e4913e9-9219-461f-9842-2a96813e009e",
+   "openstates_name": "David Sieck",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 16) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 16 (Open States name David Sieck), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 15920), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named David Sieck (District 16) when checked on 2026-12-21"
+   ]
+  },
+  "dawn_driscoll_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30548",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 46",
+   "openstates_id": "ocd-person/fe90f2b2-0892-4abd-9d6d-4b2ac1dae632",
+   "openstates_name": "Dawn Driscoll",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 46) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 46 (Open States name Dawn Driscoll), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30548), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Dawn Driscoll (District 46) when checked on 2026-12-21"
+   ]
+  },
+  "dean_fisher_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=10755",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 53",
+   "openstates_id": "ocd-person/a4832927-060d-4e15-82d7-795f6f9cc78f",
+   "openstates_name": "Dean Fisher",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 53) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 53 (Open States name Dean Fisher), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 10755), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Dean Fisher (District 53) when checked on 2026-12-21"
+   ]
+  },
+  "dennis_guth_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=10726",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 28",
+   "openstates_id": "ocd-person/1e11235a-f4c8-4124-9f3a-3bb7a219636d",
+   "openstates_name": "Dennis Guth",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 28) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 28 (Open States name Dennis Guth), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 10726), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Dennis Guth (District 28) when checked on 2026-12-21"
+   ]
+  },
+  "derek_wulf_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33986",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 76",
+   "openstates_id": "ocd-person/5dbb36a6-f191-4201-9cbe-20d7aada4d4c",
+   "openstates_name": "Derek Wulf",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 76) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 76 (Open States name Derek Wulf), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33986), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Derek Wulf (District 76) when checked on 2026-12-21"
+   ]
+  },
+  "devon_wood_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33968",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 17",
+   "openstates_id": "ocd-person/60f3c355-fa56-48db-8379-14234d427148",
+   "openstates_name": "Devon Wood",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 17) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 17 (Open States name Devon Wood), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33968), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Devon Wood (District 17) when checked on 2026-12-21"
+   ]
+  },
+  "doug_campbell_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37463",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 30",
+   "openstates_id": "ocd-person/a38725e7-bec0-4a5d-bc71-d039bcb8ec04",
+   "openstates_name": "Doug Campbell",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 30) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 30 (Open States name Doug Campbell), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37463), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Doug Campbell (District 30) when checked on 2026-12-21"
+   ]
+  },
+  "eddie_andrews_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30650",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 43",
+   "openstates_id": "ocd-person/258e0f31-d71a-42b5-98ff-3f2263f95f65",
+   "openstates_name": "Eddie Andrews",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 43) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 43 (Open States name Eddie Andrews), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30650), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Eddie Andrews (District 43) when checked on 2026-12-21"
+   ]
+  },
+  "elinor_a_levin_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33992",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 89",
+   "openstates_id": "ocd-person/6ce3e40a-3eee-4a3f-acf3-ddee38e37e6f",
+   "openstates_name": "Elinor Levin",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 89) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 89 (Open States name Elinor Levin), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33992), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Elinor A. Levin (District 89) when checked on 2026-12-21"
+   ]
+  },
+  "elizabeth_wilson_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33985",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 73",
+   "openstates_id": "ocd-person/75ee3e5c-bf95-4f36-8366-264872631c3c",
+   "openstates_name": "Elizabeth Wilson",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 73) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 73 (Open States name Elizabeth Wilson), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33985), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Elizabeth Wilson (District 73) when checked on 2026-12-21"
+   ]
+  },
+  "eric_j_gjerde_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30659",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 74",
+   "openstates_id": "ocd-person/8e424b53-9531-4b76-bd44-a8008f34b539",
+   "openstates_name": "Eric Gjerde",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 74) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 74 (Open States name Eric Gjerde), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30659), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Eric J. Gjerde (District 74) when checked on 2026-12-21"
+   ]
+  },
+  "gary_m_mohr_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=18038",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 93",
+   "openstates_id": "ocd-person/98672aab-5ba5-4994-964a-f53d8bcdd108",
+   "openstates_name": "Gary Mohr",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 93) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 93 (Open States name Gary Mohr), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 18038), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Gary M. Mohr (District 93) when checked on 2026-12-21"
+   ]
+  },
+  "hans_c_wilz_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33970",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 25",
+   "openstates_id": "ocd-person/831144f3-e67d-4706-a018-abec3c492269",
+   "openstates_name": "Hans Wilz",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 25) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 25 (Open States name Hans Wilz), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33970), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Hans C. Wilz (District 25) when checked on 2026-12-21"
+   ]
+  },
+  "heather_hora_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33995",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 92",
+   "openstates_id": "ocd-person/e927adb7-9b5c-41a8-8daf-c9a8620741f5",
+   "openstates_name": "Heather Hora",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 92) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 92 (Open States name Heather Hora), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33995), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Heather Hora (District 92) when checked on 2026-12-21"
+   ]
+  },
+  "heather_matson_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27023",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 42",
+   "openstates_id": "ocd-person/ba713234-dc5e-4646-9f74-c25d84f648cc",
+   "openstates_name": "Heather Matson",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 42) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 42 (Open States name Heather Matson), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27023), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Heather Matson (District 42) when checked on 2026-12-21"
+   ]
+  },
+  "helena_hayes_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33991",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 88",
+   "openstates_id": "ocd-person/64d7c18c-3a40-4a0c-a5b9-51ab85b37c81",
+   "openstates_name": "Helena Hayes",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 88) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 88 (Open States name Helena Hayes), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33991), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Helena Hayes (District 88) when checked on 2026-12-21"
+   ]
+  },
+  "henry_stone_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30645",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 9",
+   "openstates_id": "ocd-person/21405c5b-96dc-4c28-9b69-59c2cf00e9a5",
+   "openstates_name": "Henry Stone",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 9) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 9 (Open States name Henry Stone), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30645), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Henry Stone (District 9) when checked on 2026-12-21"
+   ]
+  },
+  "herman_c_quirmbach_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=161",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 25",
+   "openstates_id": "ocd-person/d3b3bc8e-ab0c-4ee2-ba3d-de78040274af",
+   "openstates_name": "Herman Quirmbach",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 25) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 25 (Open States name Herman Quirmbach), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 161), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Herman C. Quirmbach (District 25) when checked on 2026-12-21"
+   ]
+  },
+  "izaah_knox_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=34010",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 17",
+   "openstates_id": "ocd-person/0af01ef4-f982-4239-9ffc-56d33cee3b7b",
+   "openstates_name": "Izaah Knox",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 17) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 17 (Open States name Izaah Knox), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 34010), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Izaah Knox (District 17) when checked on 2026-12-21"
+   ]
+  },
+  "j_d_scholten_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33963",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 1",
+   "openstates_id": "ocd-person/4483a8f0-d946-45b2-9a2e-00dbb4816816",
+   "openstates_name": "J.D. Scholten",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 1) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 1 (Open States name J.D. Scholten), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33963), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named J.D. Scholten (District 1) when checked on 2026-12-21"
+   ]
+  },
+  "jack_whitver_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=9768",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 23",
+   "openstates_id": "ocd-person/9da58039-06dd-451e-835c-c406a493a21c",
+   "openstates_name": "Jack Whitver",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 23) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 23 (Open States name Jack Whitver), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 9768), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jack Whitver (District 23) when checked on 2026-12-21"
+   ]
+  },
+  "jacob_bossman_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=25497",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 14",
+   "openstates_id": "ocd-person/9c6428d6-af30-4a4f-bb9c-666d3d6d84c5",
+   "openstates_name": "Jacob Bossman",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 14) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 14 (Open States name Jacob Bossman), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 25497), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jacob Bossman (District 14) when checked on 2026-12-21"
+   ]
+  },
+  "jane_bloomingdale_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=18043",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 60",
+   "openstates_id": "ocd-person/37952941-d329-4c96-8458-654fa495ec76",
+   "openstates_name": "Jane Bloomingdale",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 60) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 60 (Open States name Jane Bloomingdale), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 18043), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jane Bloomingdale (District 60) when checked on 2026-12-21"
+   ]
+  },
+  "janet_petersen_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=72",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 18",
+   "openstates_id": "ocd-person/3089e8af-0071-4298-822c-2d16ac01fe9f",
+   "openstates_name": "Janet Petersen",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 18) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 18 (Open States name Janet Petersen), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 72), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Janet Petersen (District 18) when checked on 2026-12-21"
+   ]
+  },
+  "janice_weiner_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=34011",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 45",
+   "openstates_id": "ocd-person/1c841d58-bdbe-4021-9126-055184cecdd5",
+   "openstates_name": "Janice Weiner",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 45) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 45 (Open States name Janice Weiner), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 34011), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Janice Weiner (District 45) when checked on 2026-12-21"
+   ]
+  },
+  "jason_gearhart_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37388",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 64",
+   "openstates_id": "ocd-person/2f1410fb-220d-46f7-a49c-2a96ac49e338",
+   "openstates_name": "Jason Gearhart",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 64) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 64 (Open States name Jason Gearhart), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37388), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jason Gearhart (District 64) when checked on 2026-12-21"
+   ]
+  },
+  "jason_schultz_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=6588",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 6",
+   "openstates_id": "ocd-person/32126238-17ce-4338-923a-3867b6517039",
+   "openstates_name": "Jason Schultz",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 6) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 6 (Open States name Jason Schultz), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 6588), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jason Schultz (District 6) when checked on 2026-12-21"
+   ]
+  },
+  "jeff_cooling_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33987",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 77",
+   "openstates_id": "ocd-person/c8eeda58-6c95-4ac9-988f-1c9363b2e17c",
+   "openstates_name": "Jeff Cooling",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 77) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 77 (Open States name Jeff Cooling), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33987), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jeff Cooling (District 77) when checked on 2026-12-21"
+   ]
+  },
+  "jeff_reichman_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30549",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 50",
+   "openstates_id": "ocd-person/54f49ddd-7a13-4639-87de-7db8760ed5c5",
+   "openstates_name": "Jeff Reichman",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 50) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 50 (Open States name Jeff Reichman), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30549), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jeff Reichman (District 50) when checked on 2026-12-21"
+   ]
+  },
+  "jeff_shipley_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27036",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 87",
+   "openstates_id": "ocd-person/11ceb3de-a680-4dc0-b140-edd37f04e75b",
+   "openstates_name": "Jeff Shipley",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 87) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 87 (Open States name Jeff Shipley), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27036), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jeff Shipley (District 87) when checked on 2026-12-21"
+   ]
+  },
+  "jeff_taylor_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30544",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 2",
+   "openstates_id": "ocd-person/cc1cff7e-82d6-4947-a906-f467b4017285",
+   "openstates_name": "Jeff Taylor",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 2) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 2 (Open States name Jeff Taylor), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30544), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jeff Taylor (District 2) when checked on 2026-12-21"
+   ]
+  },
+  "jennifer_j_smith_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37389",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 72",
+   "openstates_id": "ocd-person/4b61e993-1cb9-4bd2-a383-46d264d298f9",
+   "openstates_name": "Jennifer Smith",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 72) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 72 (Open States name Jennifer Smith), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37389), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jennifer J. Smith (District 72) when checked on 2026-12-21"
+   ]
+  },
+  "jennifer_konfrst_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27026",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 32",
+   "openstates_id": "ocd-person/522b14b8-b82f-4336-a7fb-a0f782d5509a",
+   "openstates_name": "Jennifer Konfrst",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 32) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 32 (Open States name Jennifer Konfrst), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27026), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jennifer Konfrst (District 32) when checked on 2026-12-21"
+   ]
+  },
+  "jerome_amos_jr_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=6174",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 62",
+   "openstates_id": "ocd-person/d7083428-89b1-4a56-a4c8-4a40e80e30e8",
+   "openstates_name": "Jerome Amos",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 62) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 62 (Open States name Jerome Amos), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 6174), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jerome Amos Jr. (District 62) when checked on 2026-12-21"
+   ]
+  },
+  "jesse_green_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30546",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 24",
+   "openstates_id": "ocd-person/c6cbc677-2d42-4497-ae57-989a30aaddae",
+   "openstates_name": "Jesse Green",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 24) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 24 (Open States name Jesse Green), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30546), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Jesse Green (District 24) when checked on 2026-12-21"
+   ]
+  },
+  "john_h_wills_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=13794",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 10",
+   "openstates_id": "ocd-person/955a4d7c-a378-4bd2-8a74-dac94f74ba52",
+   "openstates_name": "John Wills",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 10) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 10 (Open States name John Wills), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 13794), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named John H. Wills (District 10) when checked on 2026-12-21"
+   ]
+  },
+  "joshua_meggers_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33981",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 54",
+   "openstates_id": "ocd-person/b28ad297-8f6d-4f36-807e-0acfa35c7d4c",
+   "openstates_name": "Josh Meggers",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 54) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 54 (Open States name Josh Meggers), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33981), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Joshua Meggers (District 54) when checked on 2026-12-21"
+   ]
+  },
+  "judd_lawler_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37392",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 91",
+   "openstates_id": "ocd-person/69441bf5-e98f-4872-8bf0-5bca86e3c258",
+   "openstates_name": "Judd Lawler",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 91) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 91 (Open States name Judd Lawler), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37392), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Judd Lawler (District 91) when checked on 2026-12-21"
+   ]
+  },
+  "kara_warme_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37462",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 26",
+   "openstates_id": "ocd-person/ef7b8c3c-3cd0-4f95-8b4f-9e4daa061479",
+   "openstates_name": "Kara Warme",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 26) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 26 (Open States name Kara Warme), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37462), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Kara Warme (District 26) when checked on 2026-12-21"
+   ]
+  },
+  "ken_croken_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33997",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 97",
+   "openstates_id": "ocd-person/3dd459aa-4a08-4a98-bce4-37536a9414fa",
+   "openstates_name": "Ken Croken",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 97) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 97 (Open States name Ken Croken), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33997), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Ken Croken (District 97) when checked on 2026-12-21"
+   ]
+  },
+  "ken_rozenboom_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=10731",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 19",
+   "openstates_id": "ocd-person/1cfc824d-740a-4e35-a4e2-3728e2d43056",
+   "openstates_name": "Ken Rozenboom",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 19) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 19 (Open States name Ken Rozenboom), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 10731), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Ken Rozenboom (District 19) when checked on 2026-12-21"
+   ]
+  },
+  "kenan_judge_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27027",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 27",
+   "openstates_id": "ocd-person/1b7d56b0-f635-423c-9c09-5617322b1518",
+   "openstates_name": "Kenan Judge",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 27) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 27 (Open States name Kenan Judge), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27027), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Kenan Judge (District 27) when checked on 2026-12-21"
+   ]
+  },
+  "kerry_gruenhagen_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=34009",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 41",
+   "openstates_id": "ocd-person/2ff1622d-f1f4-4344-8821-57bcf8d99b83",
+   "openstates_name": "Kerry Gruenhagen",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 41) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 41 (Open States name Kerry Gruenhagen), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 34009), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Kerry Gruenhagen (District 41) when checked on 2026-12-21"
+   ]
+  },
+  "kevin_alons_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33999",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 7",
+   "openstates_id": "ocd-person/abad9c61-6eb9-484a-bf07-94cb9040a639",
+   "openstates_name": "Kevin Alons",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 7) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 7 (Open States name Kevin Alons), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33999), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Kevin Alons (District 7) when checked on 2026-12-21"
+   ]
+  },
+  "larry_mcburney_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37383",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 44",
+   "openstates_id": "ocd-person/dcd5b341-0a0b-4f2b-bb34-d7aab8539258",
+   "openstates_name": "Larry McBurney",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 44) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 44 (Open States name Larry McBurney), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37383), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Larry McBurney (District 44) when checked on 2026-12-21"
+   ]
+  },
+  "liz_bennett_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=34000",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 39",
+   "openstates_id": "ocd-person/a5bbbe7f-202c-4427-89e1-da8d2786d1dc",
+   "openstates_name": "Liz Bennett",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 39) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 39 (Open States name Liz Bennett), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 34000), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Liz Bennett (District 39) when checked on 2026-12-21"
+   ]
+  },
+  "lynn_evans_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=34008",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 3",
+   "openstates_id": "ocd-person/0f7d8e8f-ab3e-4a0f-bde0-2ef776cdb27d",
+   "openstates_name": "Lynn Evans",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 3) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 3 (Open States name Lynn Evans), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 34008), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Lynn Evans (District 3) when checked on 2026-12-21"
+   ]
+  },
+  "mark_cisneros_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30656",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 96",
+   "openstates_id": "ocd-person/277c38cf-3dc5-419b-b072-df34adc214e6",
+   "openstates_name": "Mark Cisneros",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 96) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 96 (Open States name Mark Cisneros), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30656), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Mark Cisneros (District 96) when checked on 2026-12-21"
+   ]
+  },
+  "mark_costello_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=10749",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 8",
+   "openstates_id": "ocd-person/37b1879c-5435-4c28-bb62-fa71fbabbbdb",
+   "openstates_name": "Mark Costello",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 8) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 8 (Open States name Mark Costello), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 10749), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Mark Costello (District 8) when checked on 2026-12-21"
+   ]
+  },
+  "mark_i_thompson_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33982",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 56",
+   "openstates_id": "ocd-person/967868e2-3ec5-425f-bc96-f41208809217",
+   "openstates_name": "Mark Thompson",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 56) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 56 (Open States name Mark Thompson), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33982), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Mark I. Thompson (District 56) when checked on 2026-12-21"
+   ]
+  },
+  "mark_s_lofgren_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=9406",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 48",
+   "openstates_id": "ocd-person/b1110000-b6c3-4348-8655-8a7b51c8a9db",
+   "openstates_name": "Mark Lofgren",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 48) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 48 (Open States name Mark Lofgren), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 9406), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Mark S. Lofgren (District 48) when checked on 2026-12-21"
+   ]
+  },
+  "mary_lee_madison_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33974",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 31",
+   "openstates_id": "ocd-person/996db9b7-c251-478f-8852-0c5477013469",
+   "openstates_name": "Mary Madison",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 31) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 31 (Open States name Mary Madison), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33974), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Mary Lee Madison (District 31) when checked on 2026-12-21"
+   ]
+  },
+  "matt_blake_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37460",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 22",
+   "openstates_id": "ocd-person/4bb97641-21a7-4aaa-b4d8-7f0dfcacd3a0",
+   "openstates_name": "Matt Blake",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 22) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 22 (Open States name Matt Blake), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37460), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Matt Blake (District 22) when checked on 2026-12-21"
+   ]
+  },
+  "matt_w_windschitl_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=6282",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 15",
+   "openstates_id": "ocd-person/be1898a3-30da-45c6-810f-4751158daefc",
+   "openstates_name": "Matt Windschitl",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 15) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 15 (Open States name Matt Windschitl), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 6282), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Matt W. Windschitl (District 15) when checked on 2026-12-21"
+   ]
+  },
+  "matthew_rinker_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33998",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 99",
+   "openstates_id": "ocd-person/aec12ca2-6ad3-4026-9f01-7a691566c6fc",
+   "openstates_name": "Matt Rinker",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 99) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 99 (Open States name Matt Rinker), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33998), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Matthew Rinker (District 99) when checked on 2026-12-21"
+   ]
+  },
+  "megan_jones_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=10747",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 6",
+   "openstates_id": "ocd-person/65c3efb9-452e-4aae-a390-15db3f3ba707",
+   "openstates_name": "Megan Jones",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 6) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 6 (Open States name Megan Jones), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 10747), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Megan Jones (District 6) when checked on 2026-12-21"
+   ]
+  },
+  "megan_l_srinivas_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33973",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 30",
+   "openstates_id": "ocd-person/84f3edbd-f0e1-4220-a670-f7d39d57bda5",
+   "openstates_name": "Megan Srinivas",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 30) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 30 (Open States name Megan Srinivas), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33973), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Dr. Megan L. Srinivas (District 30) when checked on 2026-12-21"
+   ]
+  },
+  "michael_r_bergan_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=18044",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 63",
+   "openstates_id": "ocd-person/bf9a43c8-3e2a-489f-94f6-b26035f7f9b9",
+   "openstates_name": "Michael Bergan",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 63) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 63 (Open States name Michael Bergan), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 18044), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Michael R. Bergan (District 63) when checked on 2026-12-21"
+   ]
+  },
+  "mike_bousselot_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=32076",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 21",
+   "openstates_id": "ocd-person/37784f85-492c-422c-93a3-9910867f68f9",
+   "openstates_name": "Mike Bousselot",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 21) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 21 (Open States name Mike Bousselot), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 32076), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Mike Bousselot (District 21) when checked on 2026-12-21"
+   ]
+  },
+  "mike_klimesh_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30547",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 32",
+   "openstates_id": "ocd-person/cad5e110-d7b3-45b3-b7c3-9e8232e2dbc7",
+   "openstates_name": "Mike Klimesh",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 32) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 32 (Open States name Mike Klimesh), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30547), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Mike Klimesh (District 32) when checked on 2026-12-21"
+   ]
+  },
+  "mike_pike_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37458",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 20",
+   "openstates_id": "ocd-person/fdb8c40c-9f1e-4799-bc5f-0249d21f3811",
+   "openstates_name": "Mike Pike",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 20) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 20 (Open States name Mike Pike), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37458), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Mike Pike (District 20) when checked on 2026-12-21"
+   ]
+  },
+  "mike_vondran_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33996",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 94",
+   "openstates_id": "ocd-person/4416e207-bc39-4dee-b6fc-7e70e351aa54",
+   "openstates_name": "Mike Vondran",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 94) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 94 (Open States name Mike Vondran), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33996), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Mike Vondran (District 94) when checked on 2026-12-21"
+   ]
+  },
+  "mike_zimmer_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37960",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 35",
+   "openstates_id": "ocd-person/93034bcb-c3fa-4427-8a1a-d48b8485a8eb",
+   "openstates_name": "Mike Zimmer",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 35) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 35 (Open States name Mike Zimmer), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37960), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Mike Zimmer (District 35) when checked on 2026-12-21"
+   ]
+  },
+  "molly_donahue_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27031",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 37",
+   "openstates_id": "ocd-person/d675a03b-f474-4e1c-b48a-b78b399488c4",
+   "openstates_name": "Molly Donahue",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 37) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 37 (Open States name Molly Donahue), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27031), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Molly Donahue (District 37) when checked on 2026-12-21"
+   ]
+  },
+  "monica_kurth_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=18614",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 98",
+   "openstates_id": "ocd-person/c746f92f-f2d1-4dd9-aa76-f056fe026c32",
+   "openstates_name": "Monica Kurth",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 98) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 98 (Open States name Monica Kurth), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 18614), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Monica Kurth (District 98) when checked on 2026-12-21"
+   ]
+  },
+  "norlin_g_mommsen_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=14810",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 70",
+   "openstates_id": "ocd-person/e8a08a29-2cc5-4b0b-a461-61983aa0771c",
+   "openstates_name": "Norlin Mommsen",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 70) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 70 (Open States name Norlin Mommsen), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 14810), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Norlin G. Mommsen (District 70) when checked on 2026-12-21"
+   ]
+  },
+  "ray_sorensen_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27020",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 23",
+   "openstates_id": "ocd-person/97a4ef03-4b50-4fcd-9ebc-3d76482f2150",
+   "openstates_name": "Ray Sorensen",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 23) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 23 (Open States lists him by his nickname, Bubba Sorensen; same personID 27020 as the official legis.iowa.gov listing), so openstates_name records his official name Ray Sorensen, which step 6 matches against the site roster",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27020), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Ray Sorensen (District 23) when checked on 2026-12-21"
+   ]
+  },
+  "renee_hardman_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=39593",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 16",
+   "openstates_id": "ocd-person/6d119d13-56ee-4aef-a7b0-602efef0b995",
+   "openstates_name": "Renee Hardman",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 16) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 16 (Open States name Renee Hardman), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 39593), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Renee Hardman (District 16) when checked on 2026-12-21"
+   ]
+  },
+  "rick_l_olson_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=776",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 39",
+   "openstates_id": "ocd-person/8ef407a5-2d80-4190-a656-a23d13fb5cb4",
+   "openstates_name": "Rick Olson",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 39) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 39 (Open States name Rick Olson), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 776), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Rick L. Olson (District 39) when checked on 2026-12-21"
+   ]
+  },
+  "rob_johnson_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37381",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 34",
+   "openstates_id": "ocd-person/6c4e422c-1d04-48c1-8e75-7af2e6ad1002",
+   "openstates_name": "Rob Johnson",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 34) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 34 (Open States name Rob Johnson), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37381), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Rob Johnson (District 34) when checked on 2026-12-21"
+   ]
+  },
+  "ross_wilburn_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=28701",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 50",
+   "openstates_id": "ocd-person/068a7290-ab67-4ff5-abe5-8e23a7715097",
+   "openstates_name": "Ross Wilburn",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 50) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 50 (Open States name Ross Wilburn), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 28701), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Ross Wilburn (District 50) when checked on 2026-12-21"
+   ]
+  },
+  "ruth_ann_gaines_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=9413",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 33",
+   "openstates_id": "ocd-person/dad6bcf1-d56a-4a10-a969-2980dd3582d8",
+   "openstates_name": "Ruth Ann Gaines",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 33) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 33 (Open States name Ruth Ann Gaines), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 9413), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Ruth Ann Gaines (District 33) when checked on 2026-12-21"
+   ]
+  },
+  "ryan_weldon_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37382",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 41",
+   "openstates_id": "ocd-person/3c21eb9b-0b5d-429e-9bb4-0d53adf4442c",
+   "openstates_name": "Ryan Weldon",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 41) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 41 (Open States name Ryan Weldon), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37382), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Ryan Weldon (District 41) when checked on 2026-12-21"
+   ]
+  },
+  "sam_wengryn_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37380",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 24",
+   "openstates_id": "ocd-person/c9617375-c6c8-453d-8807-32714cd85c21",
+   "openstates_name": "Sam Wengryn",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 24) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 24 (Open States name Sam Wengryn), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37380), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Sam Wengryn (District 24) when checked on 2026-12-21"
+   ]
+  },
+  "samantha_fett_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37379",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 22",
+   "openstates_id": "ocd-person/a629e45d-fc34-4751-9ca3-d70d2b8f332d",
+   "openstates_name": "Samantha Fett",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 22) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 22 (Open States name Samantha Fett), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37379), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Samantha Fett (District 22) when checked on 2026-12-21"
+   ]
+  },
+  "sandy_salmon_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=10754",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 29",
+   "openstates_id": "ocd-person/b51c0843-c860-4568-a3a7-3d004a377fd4",
+   "openstates_name": "Sandy Salmon",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 29) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 29 (Open States name Sandy Salmon), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 10754), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Sandy Salmon (District 29) when checked on 2026-12-21"
+   ]
+  },
+  "scott_webster_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=13574",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 47",
+   "openstates_id": "ocd-person/5d6f21b7-11a6-4f5e-8661-abc9345f3623",
+   "openstates_name": "Scott Webster",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 47) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 47 (Open States name Scott Webster), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 13574), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Scott Webster (District 47) when checked on 2026-12-21"
+   ]
+  },
+  "sean_bagniewski_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33975",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 35",
+   "openstates_id": "ocd-person/8ee06272-1977-4810-8c40-5d007fb31ac8",
+   "openstates_name": "Sean Bagniewski",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 35) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 35 (Open States name Sean Bagniewski), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33975), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Sean Bagniewski (District 35) when checked on 2026-12-21"
+   ]
+  },
+  "shannon_latham_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30651",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 55",
+   "openstates_id": "ocd-person/90ea16da-2e10-470e-a004-a5e2688e6331",
+   "openstates_name": "Shannon Latham",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 55) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 55 (Open States name Shannon Latham), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30651), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Shannon Latham (District 55) when checked on 2026-12-21"
+   ]
+  },
+  "shannon_lundgren_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=18046",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 65",
+   "openstates_id": "ocd-person/82dcdad5-7974-4b38-a44c-7007e8111a5c",
+   "openstates_name": "Shannon Lundgren",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 65) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 65 (Open States name Shannon Lundgren), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 18046), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Shannon Lundgren (District 65) when checked on 2026-12-21"
+   ]
+  },
+  "skyler_wheeler_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=18040",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 4",
+   "openstates_id": "ocd-person/9d60676d-f50e-4117-8d22-681927e43a01",
+   "openstates_name": "Skyler Wheeler",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 4) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 4 (Open States name Skyler Wheeler), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 18040), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Skyler Wheeler (District 4) when checked on 2026-12-21"
+   ]
+  },
+  "steven_c_holt_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=14802",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 12",
+   "openstates_id": "ocd-person/427b416b-eca9-4863-a8c2-c54ad2769bc1",
+   "openstates_name": "Steven Holt",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 12) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 12 (Open States name Steven Holt), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 14802), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Steven C. Holt (District 12) when checked on 2026-12-21"
+   ]
+  },
+  "steven_p_bradley_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=30652",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 66",
+   "openstates_id": "ocd-person/fca5c5d4-a5b0-40eb-ace9-24dfd50bc4a6",
+   "openstates_name": "Steve Bradley",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 66) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 66 (Open States name Steve Bradley), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 30652), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Dr. Steven P. Bradley (District 66) when checked on 2026-12-21"
+   ]
+  },
+  "taylor_r_collins_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27618",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 95",
+   "openstates_id": "ocd-person/fb3a8905-a9a9-4016-97b3-94ce90308240",
+   "openstates_name": "Taylor Collins",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 95) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 95 (Open States name Taylor Collins), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27618), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Taylor R. Collins (District 95) when checked on 2026-12-21"
+   ]
+  },
+  "thomas_gerhold_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27033",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 84",
+   "openstates_id": "ocd-person/ed333b61-6734-49a2-b37d-a167f330bf09",
+   "openstates_name": "Tom Gerhold",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 84) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 84 (Open States name Tom Gerhold), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27033), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Thomas Gerhold (District 84) when checked on 2026-12-21"
+   ]
+  },
+  "thomas_jay_moore_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=17112",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 18",
+   "openstates_id": "ocd-person/137108a7-0316-40f8-9624-08b2094fb723",
+   "openstates_name": "Tom Moore",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 18) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 18 (Open States name Tom Moore), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 17112), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Thomas Jay Moore (District 18) when checked on 2026-12-21"
+   ]
+  },
+  "thomas_m_jeneary_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27018",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 3",
+   "openstates_id": "ocd-person/49fc2a54-b290-4f92-9fda-64893f09d29c",
+   "openstates_name": "Tom Jeneary",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 3) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 3 (Open States name Tom Jeneary), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27018), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Thomas M. Jeneary (District 3) when checked on 2026-12-21"
+   ]
+  },
+  "thomas_townsend_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37465",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 36",
+   "openstates_id": "ocd-person/ba2c7b09-df43-4428-b268-1f5a4995282e",
+   "openstates_name": "Tom Townsend",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 36) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 36 (Open States name Tom Townsend), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37465), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Thomas Townsend (District 36) when checked on 2026-12-21"
+   ]
+  },
+  "tim_kraayenbrink_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=14812",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 4",
+   "openstates_id": "ocd-person/293487d6-a28b-48a2-8cfc-c3daabb8abbe",
+   "openstates_name": "Tim Kraayenbrink",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 4) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 4 (Open States name Tim Kraayenbrink), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 14812), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Tim Kraayenbrink (District 4) when checked on 2026-12-21"
+   ]
+  },
+  "timi_m_brown_powers_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=14805",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 61",
+   "openstates_id": "ocd-person/7467e822-4c62-4cd2-b8e1-6f72a9204fce",
+   "openstates_name": "Timi Brown-Powers",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 61) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 61 (Open States name Timi Brown-Powers), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 14805), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Timi M. Brown-Powers (District 61) when checked on 2026-12-21"
+   ]
+  },
+  "tom_determann_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33984",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 69",
+   "openstates_id": "ocd-person/264c5cb9-f69f-4d07-ac58-231c98915233",
+   "openstates_name": "Tom Determann",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 69) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 69 (Open States name Tom Determann), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33984), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Tom Determann (District 69) when checked on 2026-12-21"
+   ]
+  },
+  "tom_shipley_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=14814",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 9",
+   "openstates_id": "ocd-person/d1167ce2-5a24-4eb8-bce8-3800ea24a4d0",
+   "openstates_name": "Tom Shipley",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 9) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 9 (Open States name Tom Shipley), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 14814), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Tom Shipley (District 9) when checked on 2026-12-21"
+   ]
+  },
+  "tony_bisignano_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=906",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 15",
+   "openstates_id": "ocd-person/be302cfd-09b1-4a29-974d-479aa24469eb",
+   "openstates_name": "Tony Bisignano",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 15) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 15 (Open States name Tony Bisignano), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 906), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Tony Bisignano (District 15) when checked on 2026-12-21"
+   ]
+  },
+  "tracy_a_ehlert_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27032",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 79",
+   "openstates_id": "ocd-person/0a7675f8-869f-4d49-9a14-c44201e8a8dc",
+   "openstates_name": "Tracy Ehlert",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 79) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 79 (Open States name Tracy Ehlert), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27032), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Tracy A. Ehlert (District 79) when checked on 2026-12-21"
+   ]
+  },
+  "travis_m_sitzmann_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=37378",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 13",
+   "openstates_id": "ocd-person/4b23e066-26f2-4b23-ac81-060462b2a956",
+   "openstates_name": "Travis Sitzmann",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 13) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 13 (Open States name Travis Sitzmann), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 37378), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Travis M. Sitzmann (District 13) when checked on 2026-12-21"
+   ]
+  },
+  "wendy_larson_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=39538",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 7",
+   "openstates_id": "ocd-person/b385cd86-67bc-4cff-94cb-6e822f719ca7",
+   "openstates_name": "Wendy Larson",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 7) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 7 (Open States name Wendy Larson), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 39538), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Wendy Larson (District 7) when checked on 2026-12-21"
+   ]
+  },
+  "william_a_dotzler_jr_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=157",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 31",
+   "openstates_id": "ocd-person/c1174a56-68c9-4103-aaee-fa3f1a2b25ca",
+   "openstates_name": "Bill Dotzler",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 31) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 31 (Open States name Bill Dotzler), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 157), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named William A. Dotzler Jr. (District 31) when checked on 2026-12-21"
+   ]
+  },
+  "zach_dieken_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=33965",
+   "state": "IA",
+   "chamber": "house",
+   "district": "HD 5",
+   "openstates_id": "ocd-person/ef26d757-2882-4047-a82e-0682cc638d05",
+   "openstates_name": "Zach Dieken",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Representative, HD 5) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA house record for district 5 (Open States name Zach Dieken), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 33965), linked from the official legis.iowa.gov House listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Zach Dieken (District 5) when checked on 2026-12-21"
+   ]
+  },
+  "zach_wahls_ia": {
+   "url": "https://www.legis.iowa.gov/legislators/legislator?ga=91&personID=27002",
+   "state": "IA",
+   "chamber": "senate",
+   "district": "SD 43",
+   "openstates_id": "ocd-person/ab4528a8-eeca-4562-8475-967ce868eb68",
+   "openstates_name": "Zach Wahls",
+   "accepted_because": [
+    "sitting Iowa legislator (Iowa State Senator, SD 43) on the official legis.iowa.gov roster, added to the PolitiDex roster by the Dec 2026 Iowa full roster import, with no raw-ingest URL",
+    "exactly one current Open States IA senate record for district 43 (Open States name Zach Wahls), matching the official legis.iowa.gov listing",
+    "official Iowa Legislature member page for the 91st General Assembly (personID 27002), linked from the official legis.iowa.gov Senate listing",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named Zach Wahls (District 43) when checked on 2026-12-21"
+   ]
+  }
+ }
+}
