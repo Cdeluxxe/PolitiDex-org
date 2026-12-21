@@ -396,19 +396,83 @@
     // the jump the lane advertises has to resolve here rather than open the file
     // at the top. The alias is 'money', not 'funding', because that is the word
     // the lane, the nav and the chip all use out loud.
-    money: 'pdxsec-funding'
+    money: 'pdxsec-funding',
+    // Compass politician tab deep-links (/p/<pid>#<tab>, or /p/<pid>?tab=<tab>).
+    // A value that is a list is tried in order: the first anchor that exists on
+    // THIS file wins, so one address works across federal roll calls, state
+    // legislature votes and the Official Record summary.
+    'voting-record': ['pdxsec-voting', 'pdxsec-state-votes', 'pdxsec-official-record'],
+    'word-vs-action': 'pdxsec-wordaction',
+    stances: ['pdxsec-stancetree', 'pdxsec-stances', 'pdxsec-stated'],
+    bills: ['pdx-sponsored', 'pdxsec-official-record'],
+    evidence: 'pdxsec-evidence',
+    overview: '__top__'          // the top of the file (letterhead)
   };
+  // Spelled differently in a link, same section. Resolved to the canonical alias.
+  var SECTION_ALIAS = {
+    votes: 'voting-record', voting: 'voting-record', 'voting-history': 'voting-record',
+    verdict: 'verdict', wva: 'word-vs-action',
+    positions: 'stances', stance: 'stances',
+    donors: 'money', funding: 'money', finance: 'money',
+    sponsored: 'bills', legislation: 'bills',
+    top: 'overview', bio: 'overview'
+  };
+  function canonicalSectionAlias(raw) {
+    raw = String(raw || '').toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(SECTION_HASH, raw)) return raw;
+    if (Object.prototype.hasOwnProperty.call(SECTION_ALIAS, raw)) return SECTION_ALIAS[raw];
+    return '';
+  }
   function sectionFromHash(h) {
     try {
       var raw = String(h == null ? location.hash : h).replace(/^#/, '').toLowerCase();
-      return SECTION_HASH[raw] || '';
+      var alias = canonicalSectionAlias(raw);
+      return alias ? SECTION_HASH[alias] : '';
     } catch (e) { return ''; }
+  }
+  // ?tab=<alias> is honoured on arrival when the address carries no section hash.
+  function sectionFromArrival() {
+    var fromHash = sectionFromHash();
+    if (fromHash) return fromHash;
+    try {
+      var tab = new URLSearchParams(location.search).get('tab') || '';
+      var alias = canonicalSectionAlias(tab);
+      return alias ? SECTION_HASH[alias] : '';
+    } catch (e) { return ''; }
+  }
+  // Scroll the open file to a mapped section spec (id, list of ids, or __top__).
+  function jumpToSectionSpec(spec) {
+    if (!spec) return;
+    var body = document.getElementById('modal-body');
+    if (spec === '__top__') {
+      try { if (body) body.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { if (body) body.scrollTop = 0; }
+      return;
+    }
+    var ids = Array.isArray(spec) ? spec : [spec];
+    var tries = 0;
+    var attemptJump = function () {
+      for (var i = 0; i < ids.length; i++) {
+        var id = ids[i];
+        var present = false;
+        try { present = !!document.getElementById(id); } catch (e) {}
+        if (!present) { try { present = !!(window._pdxRevealTarget && window._pdxRevealTarget(id) && document.getElementById(id)); } catch (e) {} }
+        if (present) {
+          if (typeof window._pdxNavJump === 'function') { try { window._pdxNavJump(id); } catch (e) {} }
+          else { try { document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+          return;
+        }
+      }
+      // Sections mount after the file opens (and some sit in closed drawers).
+      if (tries++ < 10) setTimeout(attemptJump, 500);
+    };
+    setTimeout(attemptJump, 250);
   }
   // The address to cite one section of one person file at.
   function sectionUrl(pid, alias) {
     var base = url(pid);
     if (!base) return '';
-    return SECTION_HASH[String(alias || '').toLowerCase()] ? base + '#' + String(alias).toLowerCase() : base;
+    var canon = canonicalSectionAlias(alias);
+    return canon ? base + '#' + canon : base;
   }
   function path(pid) {
     if (!realPid(pid)) return '';
@@ -1413,7 +1477,8 @@
     var want = String(section || '');
     if (!want) return '';
     var low = want.toLowerCase();
-    if (SECTION_HASH[low]) return '#' + low;
+    var canon = canonicalSectionAlias(low);
+    if (canon) return '#' + canon;
     for (var alias in SECTION_HASH) {
       if (Object.prototype.hasOwnProperty.call(SECTION_HASH, alias) &&
           SECTION_HASH[alias] === want) return '#' + alias;
@@ -1613,20 +1678,25 @@
     // above: a warm that throws must not take the file down with it.
     try { warm(pid); } catch (e) {}
 
-    if (opts.section && fn(window._pdxNavJump)) {
+    if (opts.section && (fn(window._pdxNavJump) || Array.isArray(opts.section) || opts.section === '__top__')) {
       // The file must be in the DOM before anything can scroll inside it. Same
       // deferral receipt-cards.js and hero-showcase.js already used.
       // A cold arrival can reach this before the sections have mounted (and a
       // section may sit inside a closed drawer, which _pdxNavJump opens), so the
       // jump is retried a few times until its target exists.
-      var _tries = 0;
-      var _jumpToSection = function () {
-        var present = false;
-        try { present = !!document.getElementById(opts.section) || !!(window._pdxRevealTarget && window._pdxRevealTarget(opts.section)); } catch (e) {}
-        if (!present && _tries++ < 8) { setTimeout(_jumpToSection, 500); return; }
-        try { window._pdxNavJump(opts.section); } catch (e) {}
-      };
-      setTimeout(_jumpToSection, 250);
+      // A list of ids (tab deep-links) tries each in order on this file.
+      if (Array.isArray(opts.section) || opts.section === '__top__') {
+        jumpToSectionSpec(opts.section);
+      } else {
+        var _tries = 0;
+        var _jumpToSection = function () {
+          var present = false;
+          try { present = !!document.getElementById(opts.section) || !!(window._pdxRevealTarget && window._pdxRevealTarget(opts.section)); } catch (e) {}
+          if (!present && _tries++ < 8) { setTimeout(_jumpToSection, 500); return; }
+          try { window._pdxNavJump(opts.section); } catch (e) {}
+        };
+        setTimeout(_jumpToSection, 250);
+      }
     }
     // Already this person's file, and an issue was named: the card is a layer on
     // a document that is already here, so it opens in place and pushes its own
@@ -1746,7 +1816,7 @@
     // A hash on a cold arrival names a section INSIDE the file, so it is handed
     // to open() rather than left for the browser — the element it names does not
     // exist yet at arrival time.
-    var ok = open(pid, { section: sectionFromHash() });
+    var ok = open(pid, { section: sectionFromArrival() });
     if (!ok) return '';
     // AND A CARD IN THE ADDRESS IS PART OF THE ARRIVAL, not something to open
     // after it. /p/lee?issue=tough_on_crime is one request for one thing: this
@@ -1769,6 +1839,7 @@
     path: path,
     SECTION_HASH: SECTION_HASH,
     sectionFromHash: sectionFromHash,
+    sectionFromArrival: sectionFromArrival,
     sectionUrl: sectionUrl,
     stamp: stamp,
     restore: restore,
@@ -2069,6 +2140,19 @@
   // the first time: popping to /p/<other> should show that other file, and
   // popping off a person path should close the file rather than leave a stale
   // one open under a URL that no longer names it.
+  // Same person file, new section hash: /p/lee -> /p/lee#voting-record is a
+  // same-document navigation (no reload), so the arrival path never runs.
+  // Compass tab deep-links land here when the reader is already on that file.
+  window.addEventListener('hashchange', function () {
+    try {
+      if (!fromPath()) return;
+      var spec = sectionFromHash();
+      if (!spec) return;
+      if (!window._pdxCurrentProfileId) return;
+      jumpToSectionSpec(spec);
+    } catch (e) {}
+  });
+
   window.addEventListener('popstate', function () {
     try {
       var raw = fromPath();
