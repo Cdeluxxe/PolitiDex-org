@@ -29,6 +29,9 @@ import {
   verifyCompassDetailRoute,
 } from "./compass-entity-resolver.mjs";
 import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
+import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
+import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
+import { recordDemandGap } from "./compass-demand-gaps.mjs";
 
 export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
 
@@ -464,7 +467,7 @@ export function conversationStyleLines(prefs) {
   return lines;
 }
 
-export function buildThinkingSystemPrompt(issueKeys, prefs, visitorLocation, pageManifest) {
+export function buildThinkingSystemPrompt(issueKeys, prefs, visitorLocation, pageManifest, siteKnowledge = null) {
   const keysList = Array.isArray(issueKeys) ? issueKeys.join(", ") : "";
   const styleLines = conversationStyleLines(prefs);
   return [
@@ -522,6 +525,7 @@ export function buildThinkingSystemPrompt(issueKeys, prefs, visitorLocation, pag
     ...compassSiteMapPromptLines(),
     ...(visitorLocation && typeof visitorLocation === "object" ? ["", visitorLocationBlock(visitorLocation)] : []),
     ...(pageManifest && typeof pageManifest === "object" && Array.isArray(pageManifest.targets) && pageManifest.targets.length ? ["", pageManifestBlock(pageManifest)] : []),
+    ...(siteKnowledge && siteKnowledge.matched && siteKnowledge.promptBlock ? ["", siteKnowledge.promptBlock] : []),
   ].join("\n");
 }
 
@@ -733,7 +737,38 @@ async function resolveEntityJumpTurn(text, transcript, budgetEval, deps) {
       const idx = await loadEntityIndex(deps);
       turn = resolveCompassEntityNavigation(text, idx) || turn;
     }
-    return { ...turn, transcript, budget: budgetEval };
+    if (turn.entity_jump && turn.entity_jump.kind === "vote" && turn.entity_jump.status === "match") {
+      try {
+        turn = await enrichVoteNavigationTurn(turn, {
+          loadLiveRollCall: deps && deps.loadLiveRollCall,
+        });
+      } catch {}
+    }
+    let siteKnowledgeMeta = null;
+    if (turn.entity_jump && turn.entity_jump.kind === "person_topic") {
+      try {
+        const sk = await resolveCompassSiteKnowledge(text, {
+          loadLiveStances: deps && deps.loadLiveStances,
+          loadLiveVotingRecord: deps && deps.loadLiveVotingRecord,
+        });
+        if (sk && sk.matched) {
+          if (sk.gap) {
+            const gapRecorder = deps && typeof deps.recordDemandGap === "function" ? deps.recordDemandGap : recordDemandGap;
+            Promise.resolve(gapRecorder(sk.gap, { store: deps && deps.demandGapStore })).catch(() => {});
+          }
+          siteKnowledgeMeta = {
+            intent: sk.intent,
+            politician: sk.politician ? { id: sk.politician.id, name: sk.politician.name, route: sk.politician.route } : null,
+            topic: sk.topic ? { issueKey: sk.topic.issueKey, issueLabel: sk.topic.issueLabel, branchKey: sk.topic.branchKey, branchLabel: sk.topic.branchLabel, branchColor: sk.topic.branchColor } : null,
+            stance_found: Boolean(sk.stanceHit),
+            wva_found: Boolean(sk.topicWva || (sk.wvaSummary && sk.wvaSummary.hasVerdict)),
+            gap_kind: sk.gap ? sk.gap.kind : null,
+            disclosure: sk.disclosure || null,
+          };
+        }
+      } catch {}
+    }
+    return { ...turn, ...(siteKnowledgeMeta ? { site_knowledge: siteKnowledgeMeta } : {}), transcript, budget: budgetEval };
   } catch {
     return null;
   }
@@ -880,7 +915,29 @@ export async function handleAgentRequest(body, deps) {
     : [];
 
   const pageManifest = sanitizePageManifest(body?.pageManifest);
-  const systemPrompt = buildThinkingSystemPrompt(issueKeys, body?.preferences, body?.visitorLocation, pageManifest);
+  const entityIndex = await loadEntityIndex(deps);
+  let siteKnowledge = null;
+  try {
+    siteKnowledge = await resolveCompassSiteKnowledge(userText, {
+      entityIndex,
+      loadLiveStances: deps.loadLiveStances,
+      loadLiveVotingRecord: deps.loadLiveVotingRecord,
+    });
+    if (siteKnowledge && siteKnowledge.gap) {
+      const gapRecorder = typeof deps.recordDemandGap === "function" ? deps.recordDemandGap : recordDemandGap;
+      Promise.resolve(gapRecorder(siteKnowledge.gap, { store: deps.demandGapStore })).catch(() => {});
+    }
+  } catch {
+    siteKnowledge = null;
+  }
+
+  const systemPrompt = buildThinkingSystemPrompt(
+    issueKeys,
+    body?.preferences,
+    body?.visitorLocation,
+    pageManifest,
+    siteKnowledge
+  );
 
   try {
     const callArgs = {
@@ -891,7 +948,6 @@ export async function handleAgentRequest(body, deps) {
       activeTopicKey: body?.activeTopicKey || null,
     };
     let raw = await callThinkingModel(callArgs);
-    const entityIndex = await loadEntityIndex(deps);
     let validated = parseModelTurnOutput(raw, userText, validIssueKeys, entityIndex);
     if (!validated) {
       // One quiet retry before giving up: malformed JSON replies are intermittent.
@@ -902,8 +958,38 @@ export async function handleAgentRequest(body, deps) {
       return buildManualFallback("invalid_model_json", transcript, budgetEval);
     }
     const updatedBudget = applyTurnToBudget(budgetEval);
+    const knowledgeMeta =
+      siteKnowledge && siteKnowledge.matched
+        ? {
+            intent: siteKnowledge.intent,
+            politician: siteKnowledge.politician
+              ? { id: siteKnowledge.politician.id, name: siteKnowledge.politician.name, route: siteKnowledge.politician.route }
+              : null,
+            topic: siteKnowledge.topic
+              ? {
+                  issueKey: siteKnowledge.topic.issueKey,
+                  issueLabel: siteKnowledge.topic.issueLabel,
+                  branchKey: siteKnowledge.topic.branchKey,
+                  branchLabel: siteKnowledge.topic.branchLabel,
+                  branchColor: siteKnowledge.topic.branchColor,
+                }
+              : null,
+            stance_found: Boolean(siteKnowledge.stanceHit),
+            wva_found: Boolean(siteKnowledge.topicWva || (siteKnowledge.wvaSummary && siteKnowledge.wvaSummary.hasVerdict)),
+            ...(siteKnowledge.votingRecord ? { voting_record_found: Boolean(siteKnowledge.votingRecord.found) } : {}),
+            ...(siteKnowledge.billRecord ? { bill_found: Boolean(siteKnowledge.billRecord.found) } : {}),
+            ...(siteKnowledge.sunlightLedger ? { sunlight_found: Boolean(siteKnowledge.sunlightLedger.found) } : {}),
+            ...(siteKnowledge.campaignFunding ? { funding_found: Boolean(siteKnowledge.campaignFunding.found) } : {}),
+            ...(siteKnowledge.electionBallot ? { election_found: Boolean(siteKnowledge.electionBallot.found) } : {}),
+            ...(siteKnowledge.districtVoice ? { district_voice_found: Boolean(siteKnowledge.districtVoice.found) } : {}),
+            ...(Array.isArray(siteKnowledge.routes) && siteKnowledge.routes.length ? { routes: siteKnowledge.routes } : {}),
+            gap_kind: siteKnowledge.gap ? siteKnowledge.gap.kind : null,
+            disclosure: siteKnowledge.disclosure || null,
+          }
+        : null;
     return {
       ...validated,
+      ...(knowledgeMeta ? { site_knowledge: knowledgeMeta } : {}),
       transcript,
       budget: updatedBudget,
     };

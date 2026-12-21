@@ -1,0 +1,395 @@
+{
+ "state": "MA",
+ "stateName": "Massachusetts",
+ "legislature": "Massachusetts General Court",
+ "session": "194th General Court (2025-2026)",
+ "source": "Massachusetts General Court official Session Laws Acts lists (malegislature.gov/Laws/SessionLaws/Acts/2025 and /2026), official bill history pages (malegislature.gov/Bills/194), and official House Yea and Nay and Senate roll call PDFs (malegislature.gov/RollCall/194) for the 194th General Court (2025-2026): enacted Acts signed by the Governor and official Senate and House floor roll-call votes",
+ "contestedRule": "A stored roll call is tagged contested when the losing side has at least 5% of the Yea and Nay votes cast.",
+ "bills": [
+  {
+   "bill": "H. 58",
+   "billNumber": 58,
+   "year": 2025,
+   "session": "2025",
+   "chapter": 1,
+   "title": "Supplemental budget funding FY2025 obligations, including shelter and supportive services for unhoused families",
+   "officialTitle": "AN ACT MAKING APPROPRIATIONS FOR FISCAL YEAR 2025 TO PROVIDE FOR SUPPLEMENTING CERTAIN EXISTING APPROPRIATIONS AND FOR CERTAIN OTHER ACTIVITIES AND PROJECTS",
+   "outcome": "Enacted (signed by the Governor February 28, 2025; Chapter 1 of the Acts of 2025)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H58",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter1",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Appropriates supplemental FY2025 funds for state obligations, including supportive services and safe shelter for unhoused families."
+    }
+   ]
+  },
+  {
+   "bill": "H. 4227",
+   "billNumber": 4227,
+   "year": 2025,
+   "session": "2025",
+   "chapter": 7,
+   "title": "Supplemental budget for FY2025 appropriations and other activities and projects",
+   "officialTitle": "AN ACT MAKING APPROPRIATIONS FOR THE FISCAL YEAR 2025 TO PROVIDE FOR SUPPLEMENTING CERTAIN EXISTING APPROPRIATIONS AND FOR CERTAIN OTHER ACTIVITIES AND PROJECTS",
+   "outcome": "Enacted (signed by the Governor June 24, 2025; Chapter 7 of the Acts of 2025)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H4227",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter7",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Appropriates supplemental FY2025 funds for existing state appropriations and other activities and projects."
+    }
+   ]
+  },
+  {
+   "bill": "H. 4237",
+   "billNumber": 4237,
+   "year": 2025,
+   "session": "2025",
+   "chapter": 8,
+   "title": "Interim FY2026 appropriations before final action on the general appropriation bill",
+   "officialTitle": "AN ACT MAKING CERTAIN APPROPRIATIONS FOR FISCAL YEAR 2026 BEFORE FINAL ACTION ON THE GENERAL APPROPRIATION BILL",
+   "outcome": "Enacted (signed by the Governor June 30, 2025; Chapter 8 of the Acts of 2025)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H4237",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter8",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Makes interim FY2026 appropriations to keep state government operating before final action on the general appropriation bill."
+    }
+   ]
+  },
+  {
+   "bill": "H. 4240",
+   "billNumber": 4240,
+   "year": 2025,
+   "session": "2025",
+   "chapter": 9,
+   "title": "FY2026 state budget (general appropriation act)",
+   "officialTitle": "AN ACT MAKING APPROPRIATIONS FOR THE FISCAL YEAR 2026 FOR THE MAINTENANCE OF THE DEPARTMENTS, BOARDS, COMMISSIONS, INSTITUTIONS AND CERTAIN ACTIVITIES OF THE COMMONWEALTH, FOR INTEREST, SINKING FUND AND SERIAL BOND REQUIREMENTS, AND FOR CERTAIN PERMANENT IMPROVEMENTS",
+   "outcome": "Enacted (approved in part by the Governor July 4, 2025; Chapter 9 of the Acts of 2025)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H4240",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter9",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Appropriates the FY2026 state budget funding the departments, boards, commissions, and institutions of the Commonwealth."
+    }
+   ]
+  },
+  {
+   "bill": "S. 2575",
+   "billNumber": 2575,
+   "year": 2025,
+   "session": "2025",
+   "chapter": 14,
+   "title": "Supplemental budget for FY2025 appropriations and other activities and projects",
+   "officialTitle": "AN ACT MAKING APPROPRIATIONS FOR THE FISCAL YEAR 2025 TO PROVIDE FOR SUPPLEMENTING CERTAIN EXISTING APPROPRIATIONS AND FOR CERTAIN OTHER ACTIVITIES AND PROJECTS",
+   "outcome": "Enacted (signed by the Governor August 5, 2025; Chapter 14 of the Acts of 2025)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/S2575",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter14",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Appropriates supplemental FY2025 funds for existing state appropriations and other activities and projects."
+    }
+   ]
+  },
+  {
+   "bill": "S. 2543",
+   "billNumber": 2543,
+   "year": 2025,
+   "session": "2025",
+   "chapter": 16,
+   "title": "Health care protections for reproductive and gender-affirming care providers and patients",
+   "officialTitle": "AN ACT STRENGTHENING HEALTH CARE PROTECTIONS IN THE COMMONWEALTH",
+   "outcome": "Enacted (signed by the Governor August 7, 2025; Chapter 16 of the Acts of 2025)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/S2543",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16",
+   "issues": [
+    {
+     "issueKey": "pro_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Shields providers and patients of reproductive health care from out-of-state investigations and bars state cooperation with them, and protects their personal information from public records disclosure."
+    },
+    {
+     "issueKey": "lgbtq_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Extends the same protections and public-records exemption to providers and patients of gender-affirming health care services."
+    }
+   ]
+  },
+  {
+   "bill": "H. 4307",
+   "billNumber": 4307,
+   "year": 2025,
+   "session": "2025",
+   "chapter": 17,
+   "title": "Bond authorization to finance municipal road and bridge improvements",
+   "officialTitle": "AN ACT FINANCING IMPROVEMENTS TO MUNICIPAL ROADS AND BRIDGES",
+   "outcome": "Enacted (signed by the Governor August 8, 2025; Chapter 17 of the Acts of 2025)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H4307",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter17",
+   "issues": [
+    {
+     "issueKey": "infrastructure",
+     "supportMeaning": "yea_supports",
+     "rationale": "Authorizes general obligation bonds to finance construction and reconstruction of municipal roads and bridges."
+    }
+   ]
+  },
+  {
+   "bill": "H. 4530",
+   "billNumber": 4530,
+   "year": 2025,
+   "session": "2025",
+   "chapter": 33,
+   "title": "Supplemental budget for FY2025 appropriations and other activities and projects",
+   "officialTitle": "AN ACT MAKING APPROPRIATIONS FOR FISCAL YEAR 2025 TO PROVIDE FOR SUPPLEMENTING CERTAIN EXISTING APPROPRIATIONS AND FOR CERTAIN OTHER ACTIVITIES AND PROJECTS",
+   "outcome": "Enacted (signed by the Governor September 22, 2025; Chapter 33 of the Acts of 2025)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H4530",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter33",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Appropriates supplemental FY2025 funds for existing state appropriations and other activities and projects."
+    }
+   ]
+  },
+  {
+   "bill": "H. 4761",
+   "billNumber": 4761,
+   "year": 2025,
+   "session": "2025",
+   "chapter": 73,
+   "title": "Supplemental budget for FY2025 appropriations and other activities and projects",
+   "officialTitle": "AN ACT MAKING APPROPRIATIONS FOR THE FISCAL YEAR 2025 TO PROVIDE FOR SUPPLEMENTING CERTAIN EXISTING APPROPRIATIONS AND FOR CERTAIN OTHER ACTIVITIES AND PROJECTS",
+   "outcome": "Enacted (signed by the Governor November 25, 2025; Chapter 73 of the Acts of 2025)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H4761",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter73",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Appropriates supplemental FY2025 funds for existing state appropriations and other activities and projects."
+    }
+   ]
+  },
+  {
+   "bill": "H. 4645",
+   "billNumber": 4645,
+   "year": 2025,
+   "session": "2025",
+   "chapter": 79,
+   "title": "Mandatory minimum penalty for assault and battery on public employees, including transit workers",
+   "officialTitle": "AN ACT RELATIVE TO ASSAULT AND BATTERY UPON A TRANSIT WORKER",
+   "outcome": "Enacted (signed by the Governor December 12, 2025; Chapter 79 of the Acts of 2025)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H4645",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter79",
+   "issues": [
+    {
+     "issueKey": "tough_on_crime",
+     "supportMeaning": "yea_supports",
+     "rationale": "Sets a mandatory minimum of 90 days in a house of correction or a fine of at least $500 for assault and battery on public employees, including public transit workers."
+    }
+   ]
+  },
+  {
+   "bill": "H. 5350",
+   "billNumber": 5350,
+   "year": 2026,
+   "session": "2026",
+   "chapter": 65,
+   "title": "Cannabis Control Commission restructuring and cannabis law modernization",
+   "officialTitle": "AN ACT MODERNIZING THE COMMONWEALTH’S CANNABIS LAWS",
+   "outcome": "Enacted (signed by the Governor April 19, 2026; Chapter 65 of the Acts of 2026)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H5350",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter65",
+   "issues": [
+    {
+     "issueKey": "cannabis_reform",
+     "supportMeaning": "yea_supports",
+     "rationale": "Restructures the Cannabis Control Commission into three full-time commissioners appointed by the Governor and modernizes the Commonwealth's cannabis laws."
+    }
+   ]
+  },
+  {
+   "bill": "H. 5470",
+   "billNumber": 5470,
+   "year": 2026,
+   "session": "2026",
+   "chapter": 101,
+   "title": "Supplemental budget for FY2026 appropriations and other activities and projects",
+   "officialTitle": "AN ACT MAKING APPROPRIATIONS FOR THE FISCAL YEAR 2026 TO PROVIDE FOR SUPPLEMENTING CERTAIN EXISTING APPROPRIATIONS AND FOR CERTAIN OTHER ACTIVITIES AND PROJECTS",
+   "outcome": "Enacted (signed by the Governor June 12, 2026; Chapter 101 of the Acts of 2026)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H5470",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter101",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Appropriates supplemental FY2026 funds for existing state appropriations and other activities and projects."
+    }
+   ]
+  },
+  {
+   "bill": "S. 2565",
+   "billNumber": 2565,
+   "year": 2026,
+   "session": "2026",
+   "chapter": 112,
+   "title": "Blue envelope program for police interactions with drivers with autism spectrum disorder",
+   "officialTitle": "AN ACT FACILITATING BETTER INTERACTIONS BETWEEN POLICE OFFICERS AND PERSONS WITH AUTISM SPECTRUM DISORDER",
+   "outcome": "Enacted (signed by the Governor June 25, 2026; Chapter 112 of the Acts of 2026)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/S2565",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter112",
+   "issues": [
+    {
+     "issueKey": "disability_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates a blue envelope program and police training to improve communication between police officers and drivers with autism spectrum disorder."
+    }
+   ]
+  },
+  {
+   "bill": "H. 5511",
+   "billNumber": 5511,
+   "year": 2026,
+   "session": "2026",
+   "chapter": 113,
+   "title": "Teacher preparation and evidence-based student literacy instruction",
+   "officialTitle": "AN ACT RELATIVE TO TEACHER PREPARATION AND STUDENT LITERACY",
+   "outcome": "Enacted (signed by the Governor June 26, 2026; Chapter 113 of the Acts of 2026)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H5511",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter113",
+   "issues": [
+    {
+     "issueKey": "public_schools",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires review of literacy curricula against evidence-based instruction and creates an Early Literacy Fund to support student literacy."
+    }
+   ]
+  },
+  {
+   "bill": "H. 5555",
+   "billNumber": 5555,
+   "year": 2026,
+   "session": "2026",
+   "chapter": 137,
+   "title": "FY2027 state budget (general appropriation act)",
+   "officialTitle": "AN ACT MAKING APPROPRIATIONS FOR THE FISCAL YEAR 2027 FOR THE MAINTENANCE OF THE DEPARTMENTS, BOARDS, COMMISSIONS, INSTITUTIONS, AND CERTAIN ACTIVITIES OF THE COMMONWEALTH, FOR INTEREST, SINKING FUND, AND SERIAL BOND REQUIREMENTS, AND FOR CERTAIN PERMANENT IMPROVEMENTS",
+   "outcome": "Enacted (signed by the Governor July 9, 2026; Chapter 137 of the Acts of 2026)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H5555",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter137",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Appropriates the FY2027 state budget funding the departments, boards, commissions, and institutions of the Commonwealth."
+    }
+   ]
+  },
+  {
+   "bill": "S. 3106",
+   "billNumber": 3106,
+   "year": 2026,
+   "session": "2026",
+   "chapter": 149,
+   "title": "Ban on intentionally added DEHP in intravenous medical devices",
+   "officialTitle": "AN ACT RELATIVE TO TOXIC-FREE MEDICAL DEVICES",
+   "outcome": "Enacted (signed by the Governor July 25, 2026; Chapter 149 of the Acts of 2026)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/S3106",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter149",
+   "issues": [
+    {
+     "issueKey": "food_drug_safety",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits manufacturing or selling intravenous solution containers and tubing with intentionally added DEHP, a phthalate, in the Commonwealth."
+    }
+   ]
+  },
+  {
+   "bill": "H. 5620",
+   "billNumber": 5620,
+   "year": 2026,
+   "session": "2026",
+   "chapter": 163,
+   "title": "Limits on civil immigration enforcement in courts, schools, and care settings",
+   "officialTitle": "AN ACT PROMOTING RULE OF LAW, OVERSIGHT, TRUST AND EQUAL CONSTITUTIONAL TREATMENT",
+   "outcome": "Enacted (signed by the Governor August 5, 2026; Chapter 163 of the Acts of 2026)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H5620",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter163",
+   "issues": [
+    {
+     "issueKey": "sanctuary_cities",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Restricts civil immigration enforcement, including limits on civil arrests and on enforcement in courthouses, schools, and health care facilities without a judicial warrant."
+    }
+   ]
+  },
+  {
+   "bill": "H. 5629",
+   "billNumber": 5629,
+   "year": 2026,
+   "session": "2026",
+   "chapter": 179,
+   "title": "Child welfare protections and family resource center network",
+   "officialTitle": "AN ACT ENHANCING CHILD WELFARE PROTECTIONS",
+   "outcome": "Enacted (signed by the Governor August 6, 2026; Chapter 179 of the Acts of 2026)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H5629",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter179",
+   "issues": [
+    {
+     "issueKey": "family_support",
+     "supportMeaning": "yea_supports",
+     "rationale": "Strengthens child welfare protections and coordinates family resource centers and community-based services for children and families."
+    }
+   ]
+  },
+  {
+   "bill": "H. 5627",
+   "billNumber": 5627,
+   "year": 2026,
+   "session": "2026",
+   "chapter": 180,
+   "title": "Home care agency standards and protections for home care consumers and workers",
+   "officialTitle": "AN ACT TO IMPROVE MASSACHUSETTS HOME CARE",
+   "outcome": "Enacted (signed by the Governor August 6, 2026; Chapter 180 of the Acts of 2026)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/H5627",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180",
+   "issues": [
+    {
+     "issueKey": "long_term_care",
+     "supportMeaning": "yea_supports",
+     "rationale": "Sets standards for home care agencies and protections for home care consumers and workers who help people remain safely in their homes."
+    }
+   ]
+  },
+  {
+   "bill": "S. 2726",
+   "billNumber": 2726,
+   "year": 2026,
+   "session": "2026",
+   "chapter": 189,
+   "title": "School library material selection and limits on removing challenged books",
+   "officialTitle": "AN ACT REGARDING FREE EXPRESSION",
+   "outcome": "Enacted (signed by the Governor August 10, 2026; Chapter 189 of the Acts of 2026)",
+   "sourceUrl": "https://malegislature.gov/Bills/194/S2726",
+   "chapterUrl": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter189",
+   "issues": [
+    {
+     "issueKey": "school_library_books",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Limits removal of challenged school library materials by requiring notice, a public hearing, and a review finding before a school committee can remove them."
+    }
+   ]
+  }
+ ]
+}

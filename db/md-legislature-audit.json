@@ -1,0 +1,3090 @@
+{
+ "state": "MD",
+ "stateName": "Maryland",
+ "legislature": "Maryland General Assembly",
+ "session": "2025 Regular Session and 2026 Regular Session",
+ "allTalliesVerified": true,
+ "unrecognizedNames": [],
+ "ambiguousNames": [],
+ "counts": {
+  "curatedBills": 20,
+  "enactedByGovernorApproval": 18,
+  "enactedByVetoOverride": 1,
+  "enactedWithoutGovernorSignature": 1,
+  "selectedRolls": 40,
+  "countingRolls": 40,
+  "senateRolls": 20,
+  "houseRolls": 20,
+  "lopsidedRollsSkipped": 0,
+  "totalChamberVoteRows": 3758,
+  "memberRowsStored": 3758,
+  "matchedActiveVoteRows": 60,
+  "activeSenateRoster": 3,
+  "matchedActiveSenators": 3,
+  "activeHouseRoster": 0,
+  "matchedActiveHouse": 0,
+  "activeProfiledLegislators": 3,
+  "matchedActiveProfiledLegislators": 3,
+  "nonRosterSenateVoters": 45,
+  "nonRosterHouseVoters": 146
+ },
+ "unmatchedActiveRoster": {
+  "senate": [],
+  "house": []
+ },
+ "profiledLegislators": {
+  "bill_ferguson": {
+   "name": "Bill Ferguson",
+   "office": "State Senate President",
+   "matchedRollCallName": "Ferguson",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "nancy_king": {
+   "name": "Nancy King",
+   "office": "SD 39",
+   "matchedRollCallName": "King",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "steve_hershey": {
+   "name": "Steve Hershey",
+   "office": "SD 36",
+   "matchedRollCallName": "Hershey",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  }
+ },
+ "actVerification": {
+  "acts": [
+   {
+    "bill": "SB 848",
+    "session": "2025",
+    "chapter": "2025 Laws of Maryland Chapter 436",
+    "chapterUrl": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_436_sb0848t.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 436",
+    "chapterEnactmentNote": "Approved by the Governor, May 13, 2025.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 436",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0848?ys=2025RS"
+   },
+   {
+    "bill": "HB 424",
+    "session": "2025",
+    "chapter": "2025 Laws of Maryland Chapter 611",
+    "chapterUrl": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_611_hb0424e.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 611",
+    "chapterEnactmentNote": "Approved by the Governor, May 20, 2025.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 611",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0424?ys=2025RS"
+   },
+   {
+    "bill": "HB 853",
+    "session": "2025",
+    "chapter": "2025 Laws of Maryland Chapter 96",
+    "chapterUrl": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_96_hb0853e.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 96",
+    "chapterEnactmentNote": "Approved by the Governor, April 22, 2025.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 96",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0853?ys=2025RS"
+   },
+   {
+    "bill": "HB 1222",
+    "session": "2025",
+    "chapter": "2025 Laws of Maryland Chapter 718",
+    "chapterUrl": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_718_hb1222e.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 718",
+    "chapterEnactmentNote": "Approved by the Governor, May 20, 2025.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 718",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1222?ys=2025RS"
+   },
+   {
+    "bill": "HB 1503",
+    "session": "2025",
+    "chapter": "2025 Laws of Maryland Chapter 606",
+    "chapterUrl": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_606_hb1503e.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 606",
+    "chapterEnactmentNote": "Approved by the Governor, May 20, 2025.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 606",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1503?ys=2025RS"
+   },
+   {
+    "bill": "HB 765",
+    "session": "2025",
+    "chapter": "2025 Laws of Maryland Chapter 750",
+    "chapterUrl": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_750_hb0765t.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 750",
+    "chapterEnactmentNote": "Approved by the Governor, May 20, 2025.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 750",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0765?ys=2025RS"
+   },
+   {
+    "bill": "SB 931",
+    "session": "2025",
+    "chapter": "2025 Laws of Maryland Chapter 623",
+    "chapterUrl": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_623_sb0931e.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 623",
+    "chapterEnactmentNote": "Approved by the Governor, May 20, 2025.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 623",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0931?ys=2025RS"
+   },
+   {
+    "bill": "HB 1082",
+    "session": "2025",
+    "chapter": "2025 Laws of Maryland Chapter 468",
+    "chapterUrl": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_468_hb1082t.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 468",
+    "chapterEnactmentNote": "Approved by the Governor, May 13, 2025.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 468",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1082?ys=2025RS"
+   },
+   {
+    "bill": "SB 120",
+    "session": "2025",
+    "chapter": "2025 Laws of Maryland Chapter 516",
+    "chapterUrl": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_516_sb0120t.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 516",
+    "chapterEnactmentNote": "Approved by the Governor, May 13, 2025.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 516",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0120?ys=2025RS"
+   },
+   {
+    "bill": "HB 619",
+    "session": "2025",
+    "chapter": "2025 Laws of Maryland Chapter 637",
+    "chapterUrl": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_637_hb0619t.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 637",
+    "chapterEnactmentNote": "Approved by the Governor, May 20, 2025.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 637",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0619?ys=2025RS"
+   },
+   {
+    "bill": "SB 245",
+    "session": "2026",
+    "chapter": "2026 Laws of Maryland Chapter 1",
+    "chapterUrl": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_1_sb0245t.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 1",
+    "chapterEnactmentNote": "Approved by the Governor, February 17, 2026.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 1",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0245?ys=2026RS"
+   },
+   {
+    "bill": "SB 334",
+    "session": "2026",
+    "chapter": "2026 Laws of Maryland Chapter 771",
+    "chapterUrl": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_771_sb0334t.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 771",
+    "chapterEnactmentNote": "Approved by the Governor, May 26, 2026.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 771",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0334?ys=2026RS"
+   },
+   {
+    "bill": "HB 1530",
+    "session": "2026",
+    "chapter": "2026 Laws of Maryland Chapter 799",
+    "chapterUrl": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_799_hb1530t.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 799",
+    "chapterEnactmentNote": "Approved by the Governor, May 26, 2026.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 799",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1530?ys=2026RS"
+   },
+   {
+    "bill": "SB 791",
+    "session": "2026",
+    "chapter": "2026 Laws of Maryland Chapter 872",
+    "chapterUrl": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_872_sb0791e.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Enacted under Article II, Section 17(c) of the Maryland Constitution - Chapter 872",
+    "chapterEnactmentNote": "Enacted under Article II, § 17(c) of the Maryland Constitution, May 31, 2026.",
+    "enactment": "Became law without the Governor's signature (Article II, Section 17(c))",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Enacted under Article II, Section 17(c) of the Maryland Constitution - Chapter 872",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0791?ys=2026RS"
+   },
+   {
+    "bill": "HB 862",
+    "session": "2026",
+    "chapter": "2026 Laws of Maryland Chapter 879",
+    "chapterUrl": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_879_hb0862t.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Gubernatorial Veto Override (Legislative date: 8/3/2026) - Chapter 879",
+    "chapterEnactmentNote": "Gubernatorial Veto Override, August 3, 2026.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2026-05-22",
+    "overrideDatesInHistory": [
+     "2026-08-03",
+     "2026-08-03"
+    ],
+    "historyStatus": "Gubernatorial Veto Override (Legislative date: 8/3/2026) - Chapter 879",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0862?ys=2026RS"
+   },
+   {
+    "bill": "HB 115",
+    "session": "2026",
+    "chapter": "2026 Laws of Maryland Chapter 428",
+    "chapterUrl": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_428_hb0115t.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 428",
+    "chapterEnactmentNote": "Approved by the Governor, May 12, 2026.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 428",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0115?ys=2026RS"
+   },
+   {
+    "bill": "HB 1076",
+    "session": "2026",
+    "chapter": "2026 Laws of Maryland Chapter 674",
+    "chapterUrl": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_674_hb1076e.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 674",
+    "chapterEnactmentNote": "Approved by the Governor, May 26, 2026.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 674",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1076?ys=2026RS"
+   },
+   {
+    "bill": "SB 141",
+    "session": "2026",
+    "chapter": "2026 Laws of Maryland Chapter 444",
+    "chapterUrl": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_444_sb0141e.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 444",
+    "chapterEnactmentNote": "Approved by the Governor, May 12, 2026.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 444",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0141?ys=2026RS"
+   },
+   {
+    "bill": "HB 548",
+    "session": "2026",
+    "chapter": "2026 Laws of Maryland Chapter 591",
+    "chapterUrl": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_591_hb0548e.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 591",
+    "chapterEnactmentNote": "Approved by the Governor, May 26, 2026.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 591",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0548?ys=2026RS"
+   },
+   {
+    "bill": "HB 372",
+    "session": "2026",
+    "chapter": "2026 Laws of Maryland Chapter 789",
+    "chapterUrl": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_789_hb0372t.pdf",
+    "chapterHeaderChecked": true,
+    "indexStatus": "Approved by the Governor - Chapter 789",
+    "chapterEnactmentNote": "Approved by the Governor, May 26, 2026.",
+    "enactment": "Approved by the Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "historyStatus": "Approved by the Governor - Chapter 789",
+    "billHistoryUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0372?ys=2026RS"
+   }
+  ]
+ },
+ "fullChamberRows": {
+  "note": "Every member row printed on each selected official roll-call PDF is stored in the roll's 'members' map in db/md-legislature-votes.json ('S:' or 'H:' plus the normalized printed roll-call name -> Y/N/A, with Not Voting, Excused and Absent stored as A). Maryland roll calls print surnames; '*' vote-change markers are stripped, and printed variants are normalized: Senate 'Mr. President' -> 'Ferguson'; House 'Speaker' -> 'Jones, A.' in 2025 (Speaker Adrienne A. Jones) and 'Pena-Melnyk' in 2026 (Speaker Joseline A. Pena-Melnyk); 2026 House 'Lewis' -> 'Lewis, R.' (Robbyn Lewis); 2026 Senate 'Jackson' -> 'Jackson, C.' (Carl Jackson). The printed names are kept in the top-level 'memberNames' map. Only active profiled Maryland legislators are copied into 'v'. When more Maryland legislators are profiled, their rows can be matched from 'members' without re-downloading."
+ },
+ "candidateProfilesOnRollCalls": [
+  {
+   "id": "adrian_boafo",
+   "name": "Adrian Boafo",
+   "profiledOffice": "U.S. House Candidate (MD-5)",
+   "sittingSeat": "HD 23",
+   "officialRosterId": "boafo01",
+   "memberKey": "H:Boafo",
+   "storedRollCalls": 20,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 4,
+   "linked": false,
+   "note": "Profiled only as a candidate in cmp-data.js; votes are stored in members but not linked (no heldOffice), pending Colt's decision."
+  }
+ ],
+ "nonRosterVoters": {
+  "note": "Voters on the selected counting floor roll calls who are not active profiled Maryland state legislators in cmp-data.js. Only Senate President Bill Ferguson, Sen. Nancy King and Sen. Steve Hershey are profiled as Maryland state legislators, so every other voter is logged here, including Delegate Adrian Boafo (HD 23), who is profiled only as a U.S. House candidate.",
+  "senate": [
+   {
+    "name": "Attar",
+    "memberKey": "S:Attar",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Augustine",
+    "memberKey": "S:Augustine",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bailey",
+    "memberKey": "S:Bailey",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Beidle",
+    "memberKey": "S:Beidle",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Benson",
+    "memberKey": "S:Benson",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Brooks",
+    "memberKey": "S:Brooks",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Carozza",
+    "memberKey": "S:Carozza",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Charles",
+    "memberKey": "S:Charles",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Corderman",
+    "memberKey": "S:Corderman",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Ellis",
+    "memberKey": "S:Ellis",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Feldman",
+    "memberKey": "S:Feldman",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Folden",
+    "memberKey": "S:Folden",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Gallion",
+    "memberKey": "S:Gallion",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Gile",
+    "memberKey": "S:Gile",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Guzzone",
+    "memberKey": "S:Guzzone",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Harris",
+    "memberKey": "S:Harris",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Hayes",
+    "memberKey": "S:Hayes",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Henson",
+    "memberKey": "S:Henson",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hester",
+    "memberKey": "S:Hester",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hettleman",
+    "memberKey": "S:Hettleman",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Jackson, C.",
+    "memberKey": "S:Jackson, C.",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Jackson, M.",
+    "memberKey": "S:Jackson, M.",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "James",
+    "memberKey": "S:James",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Jennings",
+    "memberKey": "S:Jennings",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Kagan",
+    "memberKey": "S:Kagan",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Kramer",
+    "memberKey": "S:Kramer",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lam",
+    "memberKey": "S:Lam",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lewis Young",
+    "memberKey": "S:Lewis Young",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Love",
+    "memberKey": "S:Love",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Mautz",
+    "memberKey": "S:Mautz",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McCray",
+    "memberKey": "S:McCray",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McKay",
+    "memberKey": "S:McKay",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Muse",
+    "memberKey": "S:Muse",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Ready",
+    "memberKey": "S:Ready",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rosapepe",
+    "memberKey": "S:Rosapepe",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Salling",
+    "memberKey": "S:Salling",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Simonaire",
+    "memberKey": "S:Simonaire",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Smith",
+    "memberKey": "S:Smith",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sydnor",
+    "memberKey": "S:Sydnor",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Waldstreicher",
+    "memberKey": "S:Waldstreicher",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Washington, A.",
+    "memberKey": "S:Washington, A.",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Washington, M.",
+    "memberKey": "S:Washington, M.",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Watson",
+    "memberKey": "S:Watson",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "West",
+    "memberKey": "S:West",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Zucker",
+    "memberKey": "S:Zucker",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   }
+  ],
+  "house": [
+   {
+    "name": "Acevero",
+    "memberKey": "H:Acevero",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Adams",
+    "memberKey": "H:Adams",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Addison",
+    "memberKey": "H:Addison",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Allen",
+    "memberKey": "H:Allen",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Alston",
+    "memberKey": "H:Alston",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Amprey",
+    "memberKey": "H:Amprey",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Anderson",
+    "memberKey": "H:Anderson",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Arentz",
+    "memberKey": "H:Arentz",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Arikan",
+    "memberKey": "H:Arikan",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Atterbeary",
+    "memberKey": "H:Atterbeary",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Bagnall",
+    "memberKey": "H:Bagnall",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Baker",
+    "memberKey": "H:Baker",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Barnes",
+    "memberKey": "H:Barnes",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bartlett",
+    "memberKey": "H:Bartlett",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Beauchamp",
+    "memberKey": "H:Beauchamp",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Behler",
+    "memberKey": "H:Behler",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bhandari",
+    "memberKey": "H:Bhandari",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Boafo",
+    "memberKey": "H:Boafo",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bouchat",
+    "memberKey": "H:Bouchat",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Boyce",
+    "memberKey": "H:Boyce",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Buckel",
+    "memberKey": "H:Buckel",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Cardin",
+    "memberKey": "H:Cardin",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Chang",
+    "memberKey": "H:Chang",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Charkoudian",
+    "memberKey": "H:Charkoudian",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Chisholm",
+    "memberKey": "H:Chisholm",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Ciliberti",
+    "memberKey": "H:Ciliberti",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Clippinger",
+    "memberKey": "H:Clippinger",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Coley",
+    "memberKey": "H:Coley",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Conaway",
+    "memberKey": "H:Conaway",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Crosby",
+    "memberKey": "H:Crosby",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Crutchfield",
+    "memberKey": "H:Crutchfield",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Cullison",
+    "memberKey": "H:Cullison",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Davis",
+    "memberKey": "H:Davis",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Ebersole",
+    "memberKey": "H:Ebersole",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Edelson",
+    "memberKey": "H:Edelson",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Embry",
+    "memberKey": "H:Embry",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Fair",
+    "memberKey": "H:Fair",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Feldmark",
+    "memberKey": "H:Feldmark",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Fennell",
+    "memberKey": "H:Fennell",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Fisher",
+    "memberKey": "H:Fisher",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Foley",
+    "memberKey": "H:Foley",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Forbes",
+    "memberKey": "H:Forbes",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Fraser-Hidalgo",
+    "memberKey": "H:Fraser-Hidalgo",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Ghrist",
+    "memberKey": "H:Ghrist",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Grammer",
+    "memberKey": "H:Grammer",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Griffith",
+    "memberKey": "H:Griffith",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Guyton",
+    "memberKey": "H:Guyton",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Guzzone",
+    "memberKey": "H:Guzzone",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Harlan",
+    "memberKey": "H:Harlan",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 1
+   },
+   {
+    "name": "Harris",
+    "memberKey": "H:Harris",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Harrison",
+    "memberKey": "H:Harrison",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hartman",
+    "memberKey": "H:Hartman",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Healey",
+    "memberKey": "H:Healey",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hill",
+    "memberKey": "H:Hill",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hinebaugh",
+    "memberKey": "H:Hinebaugh",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Holmes",
+    "memberKey": "H:Holmes",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hornberger",
+    "memberKey": "H:Hornberger",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Howard",
+    "memberKey": "H:Howard",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hutchinson",
+    "memberKey": "H:Hutchinson",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Ivey",
+    "memberKey": "H:Ivey",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Jacobs",
+    "memberKey": "H:Jacobs",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Johnson, A.",
+    "memberKey": "H:Johnson, A.",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Johnson, S.",
+    "memberKey": "H:Johnson, S.",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Jones, A.",
+    "memberKey": "H:Jones, A.",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Jones, D.",
+    "memberKey": "H:Jones, D.",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Kaiser",
+    "memberKey": "H:Kaiser",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Kaufman",
+    "memberKey": "H:Kaufman",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Kerr",
+    "memberKey": "H:Kerr",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Kipke",
+    "memberKey": "H:Kipke",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Korman",
+    "memberKey": "H:Korman",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lehman",
+    "memberKey": "H:Lehman",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lewis, J.",
+    "memberKey": "H:Lewis, J.",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Lewis, R.",
+    "memberKey": "H:Lewis, R.",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Long, J.",
+    "memberKey": "H:Long, J.",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Long, R.",
+    "memberKey": "H:Long, R.",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lopez",
+    "memberKey": "H:Lopez",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Mangione",
+    "memberKey": "H:Mangione",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 19
+   },
+   {
+    "name": "Martinez",
+    "memberKey": "H:Martinez",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McCaskill",
+    "memberKey": "H:McCaskill",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McComas",
+    "memberKey": "H:McComas",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Metzgar",
+    "memberKey": "H:Metzgar",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Miller",
+    "memberKey": "H:Miller",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Mireku-North",
+    "memberKey": "H:Mireku-North",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Moon",
+    "memberKey": "H:Moon",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Moreno",
+    "memberKey": "H:Moreno",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Morgan, M.",
+    "memberKey": "H:Morgan, M.",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Morgan, T.",
+    "memberKey": "H:Morgan, T.",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Nawrocki",
+    "memberKey": "H:Nawrocki",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Nkongolo",
+    "memberKey": "H:Nkongolo",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Odom",
+    "memberKey": "H:Odom",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Otto",
+    "memberKey": "H:Otto",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Palakovich Carr",
+    "memberKey": "H:Palakovich Carr",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Pasteur",
+    "memberKey": "H:Pasteur",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Patterson",
+    "memberKey": "H:Patterson",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Pena-Melnyk",
+    "memberKey": "H:Pena-Melnyk",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Phillips",
+    "memberKey": "H:Phillips",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Pippy",
+    "memberKey": "H:Pippy",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Pruski",
+    "memberKey": "H:Pruski",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Qi",
+    "memberKey": "H:Qi",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Queen",
+    "memberKey": "H:Queen",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Reilly",
+    "memberKey": "H:Reilly",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Roberson",
+    "memberKey": "H:Roberson",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Roberts",
+    "memberKey": "H:Roberts",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rogers",
+    "memberKey": "H:Rogers",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rose",
+    "memberKey": "H:Rose",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rosenberg",
+    "memberKey": "H:Rosenberg",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Ross",
+    "memberKey": "H:Ross",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 19
+   },
+   {
+    "name": "Ruff",
+    "memberKey": "H:Ruff",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Ruth",
+    "memberKey": "H:Ruth",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sample-Hughes",
+    "memberKey": "H:Sample-Hughes",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Schindler",
+    "memberKey": "H:Schindler",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Schmidt",
+    "memberKey": "H:Schmidt",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Shetty",
+    "memberKey": "H:Shetty",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Simmons",
+    "memberKey": "H:Simmons",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Simpson",
+    "memberKey": "H:Simpson",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Smith",
+    "memberKey": "H:Smith",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Solomon",
+    "memberKey": "H:Solomon",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Spiegel",
+    "memberKey": "H:Spiegel",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Stein",
+    "memberKey": "H:Stein",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Stewart",
+    "memberKey": "H:Stewart",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Stinnett",
+    "memberKey": "H:Stinnett",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 19
+   },
+   {
+    "name": "Stonko",
+    "memberKey": "H:Stonko",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Szeliga",
+    "memberKey": "H:Szeliga",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Taveras",
+    "memberKey": "H:Taveras",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Taylor",
+    "memberKey": "H:Taylor",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Terrasa",
+    "memberKey": "H:Terrasa",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Toles",
+    "memberKey": "H:Toles",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Tomlinson",
+    "memberKey": "H:Tomlinson",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Turner",
+    "memberKey": "H:Turner",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Valderrama",
+    "memberKey": "H:Valderrama",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Valentine",
+    "memberKey": "H:Valentine",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Vogel",
+    "memberKey": "H:Vogel",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Watson",
+    "memberKey": "H:Watson",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wells",
+    "memberKey": "H:Wells",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "White Holland",
+    "memberKey": "H:White Holland",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wilkins",
+    "memberKey": "H:Wilkins",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Williams",
+    "memberKey": "H:Williams",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wilson",
+    "memberKey": "H:Wilson",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wims",
+    "memberKey": "H:Wims",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wivell",
+    "memberKey": "H:Wivell",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wolek",
+    "memberKey": "H:Wolek",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Woods",
+    "memberKey": "H:Woods",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Woorman",
+    "memberKey": "H:Woorman",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wu",
+    "memberKey": "H:Wu",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Young",
+    "memberKey": "H:Young",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Ziegler",
+    "memberKey": "H:Ziegler",
+    "kind": "unprofiled sitting delegate (not in cmp-data.js)",
+    "votes": 20
+   }
+  ]
+ },
+ "rollSelectionNotes": [
+  "For the one curated bill vetoed by the Governor and enacted by override (2026 HB 862), each chamber's successful 'Overridden' vote in the 2026 Special Session (August 3, 2026) is the final binding enactment vote and is selected.",
+  "For Chapters approved by the Governor or enacted without the Governor's signature under Article II, Section 17(c), each chamber's last 'Third Reading Passed' vote on the enacted text is selected (including a later concurrence or conference third reading, and 'Third Reading Passed with Amendments').",
+  "All selected roll calls are contested (losing side at least 10% of yea + nay), so none is skipped as lopsided."
+ ],
+ "rollVerification": [
+  {
+   "bill": "SB 848",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-17",
+   "motion": "Senate roll call #635 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (29-15)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 635",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 436",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/senate/0635.pdf",
+   "officialTally": [
+    29,
+    15,
+    3
+   ],
+   "officialTallyDetail": {
+    "YEAS": 29,
+    "NAYS": 15,
+    "NOT VOTING": 0,
+    "EXCUSED": 0,
+    "ABSENT": 3
+   },
+   "recomputedTally": [
+    29,
+    15,
+    3
+   ],
+   "historyTally": [
+    29,
+    15
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 848",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-31",
+   "motion": "House roll call #964 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (98-33)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 964",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 436",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/house/0964.pdf",
+   "officialTally": [
+    98,
+    33,
+    10
+   ],
+   "officialTallyDetail": {
+    "YEAS": 98,
+    "NAYS": 33,
+    "NOT VOTING": 5,
+    "EXCUSED": 0,
+    "ABSENT": 5
+   },
+   "recomputedTally": [
+    98,
+    33,
+    10
+   ],
+   "historyTally": [
+    98,
+    33
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 424",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-04",
+   "motion": "Senate roll call #1068 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (33-12)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1068",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 611",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/senate/1068.pdf",
+   "officialTally": [
+    33,
+    12,
+    2
+   ],
+   "officialTallyDetail": {
+    "YEAS": 33,
+    "NAYS": 12,
+    "NOT VOTING": 0,
+    "EXCUSED": 0,
+    "ABSENT": 2
+   },
+   "recomputedTally": [
+    33,
+    12,
+    2
+   ],
+   "historyTally": [
+    33,
+    12
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 424",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-07",
+   "motion": "House roll call #1319 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (100-38)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1319",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 611",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/house/1319.pdf",
+   "officialTally": [
+    100,
+    38,
+    3
+   ],
+   "officialTallyDetail": {
+    "YEAS": 100,
+    "NAYS": 38,
+    "NOT VOTING": 2,
+    "EXCUSED": 0,
+    "ABSENT": 1
+   },
+   "recomputedTally": [
+    100,
+    38,
+    3
+   ],
+   "historyTally": [
+    100,
+    38
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 853",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-03",
+   "motion": "Senate roll call #950 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (31-16)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 950",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 96",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/senate/0950.pdf",
+   "officialTally": [
+    31,
+    16,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 31,
+    "NAYS": 16,
+    "NOT VOTING": 0,
+    "EXCUSED": 0,
+    "ABSENT": 0
+   },
+   "recomputedTally": [
+    31,
+    16,
+    0
+   ],
+   "historyTally": [
+    31,
+    16
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 853",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-03",
+   "motion": "House roll call #1177 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (89-47)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1177",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 96",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/house/1177.pdf",
+   "officialTally": [
+    89,
+    47,
+    5
+   ],
+   "officialTallyDetail": {
+    "YEAS": 89,
+    "NAYS": 47,
+    "NOT VOTING": 2,
+    "EXCUSED": 0,
+    "ABSENT": 3
+   },
+   "recomputedTally": [
+    89,
+    47,
+    5
+   ],
+   "historyTally": [
+    89,
+    47
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1222",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-07",
+   "motion": "Senate roll call #1302 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (34-13)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1302",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 718",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/senate/1302.pdf",
+   "officialTally": [
+    34,
+    13,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 34,
+    "NAYS": 13,
+    "NOT VOTING": 0,
+    "EXCUSED": 0,
+    "ABSENT": 0
+   },
+   "recomputedTally": [
+    34,
+    13,
+    0
+   ],
+   "historyTally": [
+    34,
+    13
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1222",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-07",
+   "motion": "House roll call #1533 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (101-38)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1533",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 718",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/house/1533.pdf",
+   "officialTally": [
+    101,
+    38,
+    2
+   ],
+   "officialTallyDetail": {
+    "YEAS": 101,
+    "NAYS": 38,
+    "NOT VOTING": 2,
+    "EXCUSED": 0,
+    "ABSENT": 0
+   },
+   "recomputedTally": [
+    101,
+    38,
+    2
+   ],
+   "historyTally": [
+    101,
+    38
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1503",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-05",
+   "motion": "Senate roll call #1136 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (29-13)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1136",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 606",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/senate/1136.pdf",
+   "officialTally": [
+    29,
+    13,
+    5
+   ],
+   "officialTallyDetail": {
+    "YEAS": 29,
+    "NAYS": 13,
+    "NOT VOTING": 0,
+    "EXCUSED": 0,
+    "ABSENT": 5
+   },
+   "recomputedTally": [
+    29,
+    13,
+    5
+   ],
+   "historyTally": [
+    29,
+    13
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1503",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-07",
+   "motion": "House roll call #1373 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (102-37)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1373",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 606",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/house/1373.pdf",
+   "officialTally": [
+    102,
+    37,
+    2
+   ],
+   "officialTallyDetail": {
+    "YEAS": 102,
+    "NAYS": 37,
+    "NOT VOTING": 1,
+    "EXCUSED": 0,
+    "ABSENT": 1
+   },
+   "recomputedTally": [
+    102,
+    37,
+    2
+   ],
+   "historyTally": [
+    102,
+    37
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 765",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-03",
+   "motion": "Senate roll call #925 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (34-12)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 925",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 750",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/senate/0925.pdf",
+   "officialTally": [
+    34,
+    12,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 34,
+    "NAYS": 12,
+    "NOT VOTING": 1,
+    "EXCUSED": 0,
+    "ABSENT": 0
+   },
+   "recomputedTally": [
+    34,
+    12,
+    1
+   ],
+   "historyTally": [
+    34,
+    12
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 765",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-13",
+   "motion": "House roll call #480 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (103-36)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 480",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 750",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/house/0480.pdf",
+   "officialTally": [
+    103,
+    36,
+    2
+   ],
+   "officialTallyDetail": {
+    "YEAS": 103,
+    "NAYS": 36,
+    "NOT VOTING": 1,
+    "EXCUSED": 0,
+    "ABSENT": 1
+   },
+   "recomputedTally": [
+    103,
+    36,
+    2
+   ],
+   "historyTally": [
+    103,
+    36
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 931",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-07",
+   "motion": "Senate roll call #1161 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (33-10)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1161",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 623",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/senate/1161.pdf",
+   "officialTally": [
+    33,
+    10,
+    4
+   ],
+   "officialTallyDetail": {
+    "YEAS": 33,
+    "NAYS": 10,
+    "NOT VOTING": 3,
+    "EXCUSED": 0,
+    "ABSENT": 1
+   },
+   "recomputedTally": [
+    33,
+    10,
+    4
+   ],
+   "historyTally": [
+    33,
+    10
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 931",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-05",
+   "motion": "House roll call #1235 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (97-39)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1235",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 623",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/house/1235.pdf",
+   "officialTally": [
+    97,
+    39,
+    5
+   ],
+   "officialTallyDetail": {
+    "YEAS": 97,
+    "NAYS": 39,
+    "NOT VOTING": 1,
+    "EXCUSED": 0,
+    "ABSENT": 4
+   },
+   "recomputedTally": [
+    97,
+    39,
+    5
+   ],
+   "historyTally": [
+    97,
+    39
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1082",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-07",
+   "motion": "Senate roll call #1239 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (34-12)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1239",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 468",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/senate/1239.pdf",
+   "officialTally": [
+    34,
+    12,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 34,
+    "NAYS": 12,
+    "NOT VOTING": 1,
+    "EXCUSED": 0,
+    "ABSENT": 0
+   },
+   "recomputedTally": [
+    34,
+    12,
+    1
+   ],
+   "historyTally": [
+    34,
+    12
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1082",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-12",
+   "motion": "House roll call #424 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (102-37)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 424",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 468",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/house/0424.pdf",
+   "officialTally": [
+    102,
+    37,
+    2
+   ],
+   "officialTallyDetail": {
+    "YEAS": 102,
+    "NAYS": 37,
+    "NOT VOTING": 2,
+    "EXCUSED": 0,
+    "ABSENT": 0
+   },
+   "recomputedTally": [
+    102,
+    37,
+    2
+   ],
+   "historyTally": [
+    102,
+    37
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 120",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-12",
+   "motion": "Senate roll call #465 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (33-14)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 465",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 516",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/senate/0465.pdf",
+   "officialTally": [
+    33,
+    14,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 33,
+    "NAYS": 14,
+    "NOT VOTING": 0,
+    "EXCUSED": 0,
+    "ABSENT": 0
+   },
+   "recomputedTally": [
+    33,
+    14,
+    0
+   ],
+   "historyTally": [
+    33,
+    14
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 120",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-07",
+   "motion": "House roll call #1393 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (100-38)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1393",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 516",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/house/1393.pdf",
+   "officialTally": [
+    100,
+    38,
+    3
+   ],
+   "officialTallyDetail": {
+    "YEAS": 100,
+    "NAYS": 38,
+    "NOT VOTING": 2,
+    "EXCUSED": 0,
+    "ABSENT": 1
+   },
+   "recomputedTally": [
+    100,
+    38,
+    3
+   ],
+   "historyTally": [
+    100,
+    38
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 619",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-07",
+   "motion": "Senate roll call #1256 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (38-9)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1256",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 637",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/senate/1256.pdf",
+   "officialTally": [
+    38,
+    9,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 38,
+    "NAYS": 9,
+    "NOT VOTING": 0,
+    "EXCUSED": 0,
+    "ABSENT": 0
+   },
+   "recomputedTally": [
+    38,
+    9,
+    0
+   ],
+   "historyTally": [
+    38,
+    9
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 619",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-02-27",
+   "motion": "House roll call #239 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (110-23)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 239",
+   "rollSession": "2025 Regular Session",
+   "kind": "passage",
+   "chapter": "2025 Laws of Maryland Chapter 637",
+   "votesUrl": "https://mgaleg.maryland.gov/2025RS/votes/house/0239.pdf",
+   "officialTally": [
+    110,
+    23,
+    6
+   ],
+   "officialTallyDetail": {
+    "YEAS": 110,
+    "NAYS": 23,
+    "NOT VOTING": 1,
+    "EXCUSED": 0,
+    "ABSENT": 5
+   },
+   "recomputedTally": [
+    110,
+    23,
+    6
+   ],
+   "historyTally": [
+    110,
+    23
+   ],
+   "memberRows": 139,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 245",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-02-03",
+   "motion": "Senate roll call #60 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (32-12)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 60",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 1",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/senate/0060.pdf",
+   "officialTally": [
+    32,
+    12,
+    3
+   ],
+   "officialTallyDetail": {
+    "YEAS": 32,
+    "NAYS": 12,
+    "NOT VOTING": 0,
+    "EXCUSED": 0,
+    "ABSENT": 3
+   },
+   "recomputedTally": [
+    32,
+    12,
+    3
+   ],
+   "historyTally": [
+    32,
+    12
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 245",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-02-12",
+   "motion": "House roll call #83 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (99-38)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 83",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 1",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/house/0083.pdf",
+   "officialTally": [
+    99,
+    38,
+    4
+   ],
+   "officialTallyDetail": {
+    "YEAS": 99,
+    "NAYS": 38,
+    "NOT VOTING": 1,
+    "EXCUSED": 0,
+    "ABSENT": 3
+   },
+   "recomputedTally": [
+    99,
+    38,
+    4
+   ],
+   "historyTally": [
+    99,
+    38
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 334",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-19",
+   "motion": "Senate roll call #441 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (28-16)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 441",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 771",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/senate/0441.pdf",
+   "officialTally": [
+    28,
+    16,
+    3
+   ],
+   "officialTallyDetail": {
+    "YEAS": 28,
+    "NAYS": 16,
+    "NOT VOTING": 1,
+    "EXCUSED": 0,
+    "ABSENT": 2
+   },
+   "recomputedTally": [
+    28,
+    16,
+    3
+   ],
+   "historyTally": [
+    28,
+    16
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 334",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-09",
+   "motion": "House roll call #1234 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (91-40)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1234",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 771",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/house/1234.pdf",
+   "officialTally": [
+    91,
+    40,
+    10
+   ],
+   "officialTallyDetail": {
+    "YEAS": 91,
+    "NAYS": 40,
+    "NOT VOTING": 5,
+    "EXCUSED": 0,
+    "ABSENT": 5
+   },
+   "recomputedTally": [
+    91,
+    40,
+    10
+   ],
+   "historyTally": [
+    91,
+    40
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1530",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-13",
+   "motion": "Senate roll call #1206 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (33-14)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1206",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 799",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/senate/1206.pdf",
+   "officialTally": [
+    33,
+    14,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 33,
+    "NAYS": 14,
+    "NOT VOTING": 0,
+    "EXCUSED": 0,
+    "ABSENT": 0
+   },
+   "recomputedTally": [
+    33,
+    14,
+    0
+   ],
+   "historyTally": [
+    33,
+    14
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1530",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-18",
+   "motion": "House roll call #510 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (97-36)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 510",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 799",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/house/0510.pdf",
+   "officialTally": [
+    97,
+    36,
+    8
+   ],
+   "officialTallyDetail": {
+    "YEAS": 97,
+    "NAYS": 36,
+    "NOT VOTING": 3,
+    "EXCUSED": 0,
+    "ABSENT": 5
+   },
+   "recomputedTally": [
+    97,
+    36,
+    8
+   ],
+   "historyTally": [
+    97,
+    36
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 791",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-13",
+   "motion": "Senate roll call #1240 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (32-15)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1240",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 872",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/senate/1240.pdf",
+   "officialTally": [
+    32,
+    15,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 32,
+    "NAYS": 15,
+    "NOT VOTING": 0,
+    "EXCUSED": 0,
+    "ABSENT": 0
+   },
+   "recomputedTally": [
+    32,
+    15,
+    0
+   ],
+   "historyTally": [
+    32,
+    15
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 791",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-11",
+   "motion": "House roll call #1470 (Third Reading Passed with Amendments)",
+   "historyAction": "Third Reading Passed with Amendments (92-37)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1470",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 872",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/house/1470.pdf",
+   "officialTally": [
+    92,
+    37,
+    12
+   ],
+   "officialTallyDetail": {
+    "YEAS": 92,
+    "NAYS": 37,
+    "NOT VOTING": 4,
+    "EXCUSED": 0,
+    "ABSENT": 8
+   },
+   "recomputedTally": [
+    92,
+    37,
+    12
+   ],
+   "historyTally": [
+    92,
+    37
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 862",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-08-03",
+   "motion": "Senate roll call #1393 (Veto override, 2026 Special Session)",
+   "historyAction": "Overridden (33-11)",
+   "printedQuestion": "Shall the Bill pass notwithstanding the objections of the Chief Executive?",
+   "rollCall": "SEQ NO. 1393",
+   "rollSession": "2026 Special Session",
+   "kind": "override",
+   "chapter": "2026 Laws of Maryland Chapter 879",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/senate/1393.pdf",
+   "officialTally": [
+    33,
+    11,
+    3
+   ],
+   "officialTallyDetail": {
+    "YEAS": 33,
+    "NAYS": 11,
+    "NOT VOTING": 1,
+    "EXCUSED": 0,
+    "ABSENT": 2
+   },
+   "recomputedTally": [
+    33,
+    11,
+    3
+   ],
+   "historyTally": [
+    33,
+    11
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 862",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-08-03",
+   "motion": "House roll call #1727 (Veto override, 2026 Special Session)",
+   "historyAction": "Overridden (99-30)",
+   "printedQuestion": "Shall the Bill pass notwithstanding the objections of the Chief Executive?",
+   "rollCall": "SEQ NO. 1727",
+   "rollSession": "2026 Special Session",
+   "kind": "override",
+   "chapter": "2026 Laws of Maryland Chapter 879",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/house/1727.pdf",
+   "officialTally": [
+    99,
+    30,
+    12
+   ],
+   "officialTallyDetail": {
+    "YEAS": 99,
+    "NAYS": 30,
+    "NOT VOTING": 6,
+    "EXCUSED": 1,
+    "ABSENT": 5
+   },
+   "recomputedTally": [
+    99,
+    30,
+    12
+   ],
+   "historyTally": [
+    99,
+    30
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 115",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-08",
+   "motion": "Senate roll call #850 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (30-13)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 850",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 428",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/senate/0850.pdf",
+   "officialTally": [
+    30,
+    13,
+    4
+   ],
+   "officialTallyDetail": {
+    "YEAS": 30,
+    "NAYS": 13,
+    "NOT VOTING": 1,
+    "EXCUSED": 0,
+    "ABSENT": 3
+   },
+   "recomputedTally": [
+    30,
+    13,
+    4
+   ],
+   "historyTally": [
+    30,
+    13
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 115",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-18",
+   "motion": "House roll call #558 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (100-33)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 558",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 428",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/house/0558.pdf",
+   "officialTally": [
+    100,
+    33,
+    8
+   ],
+   "officialTallyDetail": {
+    "YEAS": 100,
+    "NAYS": 33,
+    "NOT VOTING": 3,
+    "EXCUSED": 0,
+    "ABSENT": 5
+   },
+   "recomputedTally": [
+    100,
+    33,
+    8
+   ],
+   "historyTally": [
+    100,
+    33
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1076",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-10",
+   "motion": "Senate roll call #1079 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (32-13)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1079",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 674",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/senate/1079.pdf",
+   "officialTally": [
+    32,
+    13,
+    2
+   ],
+   "officialTallyDetail": {
+    "YEAS": 32,
+    "NAYS": 13,
+    "NOT VOTING": 1,
+    "EXCUSED": 0,
+    "ABSENT": 1
+   },
+   "recomputedTally": [
+    32,
+    13,
+    2
+   ],
+   "historyTally": [
+    32,
+    13
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1076",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-11",
+   "motion": "House roll call #1427 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (98-32)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1427",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 674",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/house/1427.pdf",
+   "officialTally": [
+    98,
+    32,
+    11
+   ],
+   "officialTallyDetail": {
+    "YEAS": 98,
+    "NAYS": 32,
+    "NOT VOTING": 5,
+    "EXCUSED": 0,
+    "ABSENT": 6
+   },
+   "recomputedTally": [
+    98,
+    32,
+    11
+   ],
+   "historyTally": [
+    98,
+    32
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 141",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-13",
+   "motion": "Senate roll call #1338 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (28-4)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1338",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 444",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/senate/1338.pdf",
+   "officialTally": [
+    28,
+    4,
+    15
+   ],
+   "officialTallyDetail": {
+    "YEAS": 28,
+    "NAYS": 4,
+    "NOT VOTING": 15,
+    "EXCUSED": 0,
+    "ABSENT": 0
+   },
+   "recomputedTally": [
+    28,
+    4,
+    15
+   ],
+   "historyTally": [
+    28,
+    4
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 141",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-13",
+   "motion": "House roll call #1719 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (85-38)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1719",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 444",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/house/1719.pdf",
+   "officialTally": [
+    85,
+    38,
+    18
+   ],
+   "officialTallyDetail": {
+    "YEAS": 85,
+    "NAYS": 38,
+    "NOT VOTING": 16,
+    "EXCUSED": 1,
+    "ABSENT": 1
+   },
+   "recomputedTally": [
+    85,
+    38,
+    18
+   ],
+   "historyTally": [
+    85,
+    38
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 548",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-10",
+   "motion": "Senate roll call #1078 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (34-12)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1078",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 591",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/senate/1078.pdf",
+   "officialTally": [
+    34,
+    12,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 34,
+    "NAYS": 12,
+    "NOT VOTING": 0,
+    "EXCUSED": 0,
+    "ABSENT": 1
+   },
+   "recomputedTally": [
+    34,
+    12,
+    1
+   ],
+   "historyTally": [
+    34,
+    12
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 548",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-11",
+   "motion": "House roll call #1423 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (110-18)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 1423",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 591",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/house/1423.pdf",
+   "officialTally": [
+    110,
+    18,
+    13
+   ],
+   "officialTallyDetail": {
+    "YEAS": 110,
+    "NAYS": 18,
+    "NOT VOTING": 7,
+    "EXCUSED": 0,
+    "ABSENT": 6
+   },
+   "recomputedTally": [
+    110,
+    18,
+    13
+   ],
+   "historyTally": [
+    110,
+    18
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 372",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-08",
+   "motion": "Senate roll call #882 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (31-12)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 882",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 789",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/senate/0882.pdf",
+   "officialTally": [
+    31,
+    12,
+    4
+   ],
+   "officialTallyDetail": {
+    "YEAS": 31,
+    "NAYS": 12,
+    "NOT VOTING": 2,
+    "EXCUSED": 0,
+    "ABSENT": 2
+   },
+   "recomputedTally": [
+    31,
+    12,
+    4
+   ],
+   "historyTally": [
+    31,
+    12
+   ],
+   "memberRows": 47,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 372",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-02-26",
+   "motion": "House roll call #165 (Third Reading Passed)",
+   "historyAction": "Third Reading Passed (97-37)",
+   "printedQuestion": "On Third Reading",
+   "rollCall": "SEQ NO. 165",
+   "rollSession": "2026 Regular Session",
+   "kind": "passage",
+   "chapter": "2026 Laws of Maryland Chapter 789",
+   "votesUrl": "https://mgaleg.maryland.gov/2026RS/votes/house/0165.pdf",
+   "officialTally": [
+    97,
+    37,
+    7
+   ],
+   "officialTallyDetail": {
+    "YEAS": 97,
+    "NAYS": 37,
+    "NOT VOTING": 2,
+    "EXCUSED": 0,
+    "ABSENT": 5
+   },
+   "recomputedTally": [
+    97,
+    37,
+    7
+   ],
+   "historyTally": [
+    97,
+    37
+   ],
+   "memberRows": 141,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  }
+ ]
+}

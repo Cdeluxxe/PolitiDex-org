@@ -621,6 +621,79 @@
       </div>
     </div>
     <script src="/admin-suggestions.js"></script>
+
+  <!-- ── Compass Demand Gaps (Mission 3) ─────────────────────────────────────
+       Ranked anonymized demand gaps logged by Compass in Netlify Blobs whenever
+       visitors ask for a politician stance card, Word vs Action verdict, or
+       politician profile PolitiDex doesn't have yet. Zero PII. Lives inside the
+       admin template so it exists only for the curator.
+       ───────────────────────────────────────────────────────────────────────── -->
+  <section id="compass-gaps" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,38,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+    <style>
+      #compass-gaps .cg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 14px 0; }
+      #compass-gaps .cg-stat { background: #101d32; border: 1px solid #1f2f4b; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+      #compass-gaps .cg-stat-num { font-size: 22px; font-weight: 700; color: #fff; line-height: 1.1; }
+      #compass-gaps .cg-stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: #94a3b8; }
+      #compass-gaps .cg-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 12px 0; }
+      #compass-gaps .cg-filters, #compass-gaps .cg-branches { display: flex; flex-wrap: wrap; gap: 6px; }
+      #compass-gaps .cg-branches { margin: 8px 0 12px; }
+      #compass-gaps .cg-btn, #compass-gaps .cg-chip { font: inherit; font-size: 13px; color: #dbe6f6; background: #15233a; border: 1px solid #2a3c5c; border-radius: 999px; padding: 6px 12px; min-height: 34px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+      #compass-gaps .cg-btn[aria-pressed="true"], #compass-gaps .cg-chip[aria-pressed="true"] { background: #f5d77a; color: #0b1424; border-color: #f5d77a; font-weight: 600; }
+      #compass-gaps .cg-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+      #compass-gaps .cg-table-wrap { overflow-x: auto; border: 1px solid #1f2f4b; border-radius: 12px; background: #0c1729; }
+      #compass-gaps table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      #compass-gaps th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: #94a3b8; padding: 10px 12px; border-bottom: 1px solid #1f2f4b; }
+      #compass-gaps td { padding: 10px 12px; border-bottom: 1px solid rgba(31,47,75,0.6); color: #e2e8f0; vertical-align: middle; }
+      #compass-gaps tr:last-child td { border-bottom: none; }
+      #compass-gaps .cg-rank { color: #94a3b8; font-weight: 600; width: 44px; }
+      #compass-gaps .cg-count { display: inline-block; min-width: 28px; text-align: center; font-weight: 700; color: #0b1424; background: #f5d77a; border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+      #compass-gaps .cg-badge { display: inline-block; font-size: 12px; font-weight: 600; border: 1px solid; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+      #compass-gaps .cg-link { color: #93c5fd; text-decoration: underline; }
+      #compass-gaps .cg-code { font-size: 11px; color: #94a3b8; background: rgba(15,23,42,0.7); padding: 1px 5px; border-radius: 4px; }
+      #compass-gaps .cg-muted { color: #94a3b8; font-size: 13px; }
+      #compass-gaps .cg-resolve { font: inherit; font-size: 12px; color: #cbd5e1; background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+      #compass-gaps .cg-resolve:hover { background: #334155; color: #fff; }
+    </style>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold-300">Compass · Demand Intelligence</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Compass Demand Gaps</h2>
+          <p id="cg-status" class="text-sm text-slate-300 mt-1">Anonymized visitor asks where PolitiDex has no stance card, Word vs Action verdict, or profile yet.</p>
+        </div>
+        <button type="button" id="cg-refresh" class="cg-btn">Refresh</button>
+      </div>
+      <div id="cg-summary" class="cg-stats"></div>
+      <div class="cg-controls">
+        <div class="cg-filters" role="group" aria-label="Filter Compass demand gaps by kind">
+          <button type="button" class="cg-btn" data-cg-kind="" aria-pressed="true">All Gaps</button>
+          <button type="button" class="cg-btn" data-cg-kind="missing_stance" aria-pressed="false">Missing Stances</button>
+          <button type="button" class="cg-btn" data-cg-kind="missing_wva" aria-pressed="false">Missing WvA</button>
+          <button type="button" class="cg-btn" data-cg-kind="unprofiled_politician" aria-pressed="false">Unprofiled Officials</button>
+        </div>
+      </div>
+      <div id="cg-branches" class="cg-branches"></div>
+      <div class="cg-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Asks</th>
+              <th>Gap Type</th>
+              <th>Politician</th>
+              <th>Topic</th>
+              <th>Last Asked</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="cg-tbody"></tbody>
+        </table>
+      </div>
+      <p id="cg-empty" class="text-sm text-slate-400 mt-3" style="display:none;">No demand gaps recorded for this filter yet.</p>
+    </div>
+  </section>
+  <script src="/admin-compass-gaps.js"></script>
+
   </section>
 
   <!-- ═══════════════════════ ADMIN: POLITICIAN MANAGER ═══════════════════════
@@ -1032,7 +1105,7 @@
         // not leave the tools standing. REMOVED, not re-hidden: hidden admin
         // markup in a non-admin document is the defect, not the remedy.
         if (!adminMounted) return;
-        var ids = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions'];
+        var ids = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps'];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
           if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -1064,7 +1137,7 @@
         // what paints that list on a first admin load.
         if (allowed) {
           mountAdminTools();
-          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions'];
+          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps'];
           for (var s = 0; s < sectionIds.length; s++) {
             var section = document.getElementById(sectionIds[s]);
             if (section) section.style.display = '';

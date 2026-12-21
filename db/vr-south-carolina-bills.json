@@ -1,0 +1,409 @@
+{
+  "state": "SC",
+  "stateName": "South Carolina",
+  "legislature": "South Carolina General Assembly",
+  "session": "126th General Assembly (2025-2026)",
+  "source": "South Carolina General Assembly official bill status pages, Acts lists, and Senate and House roll-call vote PDFs (scstatehouse.gov) for the 126th General Assembly (2025-2026)",
+  "bills": [
+    {
+      "bill": "S 62",
+      "billNumber": 62,
+      "year": 2025,
+      "session": "2025",
+      "actNumber": 11,
+      "title": "Education Scholarship Trust Fund private school voucher expansion",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY AMENDING SECTION 59-8-110, RELATING TO DEFINITIONS CONCERNING THE EDUCATION SCHOLARSHIP TRUST FUND, SO AS TO REVISE DEFINITIONS; BY AMENDING SECTION 59-8-115, RELATING TO SCHOLARSHIP APPLICATION CRITERIA AND PROCEDURES; AND BY AMENDING SECTION 59-150-350, RELATING TO SCHOLARSHIPS DESIGNATED TO RECEIVE LOTTERY FUNDING, SO AS TO INCLUDE THE SOUTH CAROLINA EDUCATION SCHOLARSHIP TRUST FUND.",
+      "outcome": "Enacted (signed by Governor May 7, 2025; 2025 Act No. 11)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=62&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands and re-establishes the South Carolina Education Scholarship Trust Fund using state lottery proceeds to fund private school tuition and education expenses for eligible students."
+        }
+      ]
+    },
+    {
+      "bill": "S 425",
+      "billNumber": 425,
+      "year": 2025,
+      "session": "2025",
+      "actNumber": 23,
+      "title": "Free school breakfasts and lunches for students in poverty",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY ADDING SECTION 59-63-795 SO AS TO PROVIDE EACH PUBLIC SCHOOL DISTRICT ANNUALLY SHALL IDENTIFY THE NUMBER OF ITS STUDENTS WHO LIVE IN POVERTY AND INCREASE ACCESS TO FREE SCHOOL BREAKFASTS AND LUNCHES FOR THESE STUDENTS.",
+      "outcome": "Enacted (signed by Governor May 8, 2025; 2025 Act No. 23)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=425&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs South Carolina public school districts to identify students living in poverty each year and expand access to free school breakfasts and lunches."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires public school districts and school boards to administer expanded school meal access for low-income public school students."
+        }
+      ]
+    },
+    {
+      "bill": "H 3333",
+      "billNumber": 3333,
+      "year": 2025,
+      "session": "2025",
+      "actNumber": 24,
+      "title": "Tax increment financing for affordable housing and military base redevelopment",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY AMENDING SECTION 31-12-30, RELATING TO REDEVELOPMENT OF FEDERAL MILITARY INSTALLATIONS DEFINITIONS, SO AS TO PROVIDE THAT A REDEVELOPMENT PROJECT INCLUDES CERTAIN AFFORDABLE HOUSING PROJECTS; AND BY AMENDING SECTION 31-12-210, RELATING TO ISSUANCE OF OBLIGATIONS FOR REDEVELOPMENT PROJECTS BY MUNICIPALITY.",
+      "outcome": "Enacted (signed by Governor May 8, 2025; 2025 Act No. 24)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=3333&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "dev_district_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands municipal tax increment financing redevelopment authority to include affordable housing projects within military installation redevelopment areas."
+        },
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes municipal redevelopment obligations to finance affordable housing construction and related infrastructure."
+        }
+      ]
+    },
+    {
+      "bill": "H 3276",
+      "billNumber": 3276,
+      "year": 2025,
+      "session": "2025",
+      "actNumber": 40,
+      "title": "South Carolina Hands-Free and Distracted Driving Act",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY ENACTING THE \"SOUTH CAROLINA HANDS-FREE AND DISTRACTED DRIVING ACT\" BY AMENDING SECTION 56-5-3890, RELATING TO UNLAWFUL USE OF WIRELESS ELECTRONIC COMMUNICATION DEVICES WHILE OPERATING MOTOR VEHICLES.",
+      "outcome": "Enacted (signed by Governor May 12, 2025; 2025 Act No. 40)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=3276&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits motorists from holding or supporting a mobile electronic device while driving and establishes fines and two-point driving-record penalties for repeat distracted-driving violations."
+        }
+      ]
+    },
+    {
+      "bill": "H 3309",
+      "billNumber": 3309,
+      "year": 2025,
+      "session": "2025",
+      "actNumber": 41,
+      "title": "South Carolina Energy Security Act",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY ENACTING THE \"SOUTH CAROLINA ENERGY SECURITY ACT\" BY AMENDING SECTION 58-3-140, RELATING TO THE PUBLIC SERVICE COMMISSION'S POWERS TO REGULATE PUBLIC UTILITIES, AND PROVIDING FOR ELECTRICAL UTILITY GENERATION, PERMITTING, AND GRID RELIABILITY.",
+      "outcome": "Enacted (signed by Governor May 12, 2025; 2025 Act No. 41)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=3309&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Streamlines state utility permitting and authorizes new baseload electrical generation capacity to meet growing South Carolina power demand."
+        },
+        {
+          "issueKey": "grid_reliability",
+          "supportMeaning": "yea_supports",
+          "rationale": "Overhauls Public Service Commission utility review schedules and resource planning rules to strengthen long-term electric grid reliability."
+        }
+      ]
+    },
+    {
+      "bill": "S 156",
+      "billNumber": 156,
+      "year": 2025,
+      "session": "2025",
+      "actNumber": 61,
+      "title": "Fentanyl-induced homicide felony offense",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY ADDING SECTION 16-3-80 SO AS TO CREATE THE OFFENSE OF FENTANYL-INDUCED HOMICIDE, TO PROVIDE A PENALTY FOR VIOLATIONS, TO PROHIBIT AN AFFIRMATIVE DEFENSE, AND TO PROVIDE CIRCUMSTANCES UNDER WHICH PERSONS SHALL NOT BE PROSECUTED UNDER THIS SECTION.",
+      "outcome": "Enacted (signed by Governor May 22, 2025; 2025 Act No. 61)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=156&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the felony criminal offense of fentanyl-induced homicide with severe prison penalties for unlawful delivery of fentanyl resulting in death."
+        },
+        {
+          "issueKey": "opioid_crisis",
+          "supportMeaning": "yea_supports",
+          "rationale": "Targets illicit fentanyl distribution linked to fatal overdoses through dedicated felony prosecution provisions."
+        }
+      ]
+    },
+    {
+      "bill": "H 4025",
+      "billNumber": 4025,
+      "year": 2025,
+      "session": "2025",
+      "actNumber": 69,
+      "title": "FY 2025-2026 General Appropriations Act (state budget)",
+      "officialTitle": "AN ACT TO MAKE APPROPRIATIONS AND TO PROVIDE REVENUES TO MEET THE ORDINARY EXPENSES OF STATE GOVERNMENT FOR THE FISCAL YEAR BEGINNING JULY 1, 2025, TO REGULATE THE EXPENDITURE OF SUCH FUNDS, AND TO FURTHER PROVIDE FOR THE OPERATION OF STATE GOVERNMENT DURING THIS FISCAL YEAR AND FOR OTHER PURPOSES.",
+      "outcome": "Enacted (certain items vetoed by Governor June 3, 2025; 2025 Act No. 69)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=4025&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts South Carolina's annual state operating budget funding public education, healthcare, infrastructure, law enforcement, and state agencies for fiscal year 2025-2026."
+        }
+      ]
+    },
+    {
+      "bill": "S 287",
+      "billNumber": 287,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 97,
+      "title": "Electronic nicotine delivery system retail regulation and penalties",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY ADDING SECTION 44-95-65 SO AS TO PROVIDE REGULATIONS FOR THE SALE OF ELECTRONIC NICOTINE DELIVERY SYSTEMS, TO PROVIDE PENALTIES FOR VIOLATIONS OF THE SECTION, AND TO PROVIDE CERTAIN TIMELINES AND EFFECTIVE DATES; AND BY AMENDING SECTION 16-17-501, RELATING TO TERMS DEFINED IN THE \"YOUTH ACCESS TO TOBACCO PREVENTION ACT.\"",
+      "outcome": "Enacted (signed by Governor February 27, 2026; 2026 Act No. 97)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=287&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes state retail regulations, authorization rules, and enforcement penalties governing the sale of electronic nicotine delivery systems and vaping products."
+        }
+      ]
+    },
+    {
+      "bill": "H 4216",
+      "billNumber": 4216,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 110,
+      "title": "South Carolina individual income tax rate reduction and bracket reform",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY AMENDING SECTION 12-6-510, RELATING TO INCOME TAX RATES FOR INDIVIDUALS, ESTATES, AND TRUSTS, SO AS TO REDUCE THE TOP MARGINAL INCOME TAX RATE TO 5.21 PERCENT, TO CREATE ANOTHER INCOME TAX BRACKET, AND TO ALLOW FOR A SOUTH CAROLINA INCOME ADJUSTED DEDUCTION (SCIAD).",
+      "outcome": "Enacted (signed by Governor March 30, 2026; 2026 Act No. 110)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=4216&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Cuts South Carolina's top marginal individual income tax rate to 5.21 percent and restructures state income tax brackets."
+        },
+        {
+          "issueKey": "tax_middle_class",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a lower income tax bracket and introduces the South Carolina Income Adjusted Deduction (SCIAD) to reduce individual income tax liability."
+        }
+      ]
+    },
+    {
+      "bill": "H 3557",
+      "billNumber": 3557,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 137,
+      "title": "Candidate filing period, filing fees, and special primary deadlines",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY AMENDING SECTION 7-11-15, RELATING TO QUALIFICATIONS TO RUN AS A CANDIDATE IN GENERAL ELECTIONS, SO AS TO SHORTEN THE CANDIDATE FILING PERIOD, TO PROVIDE FILING FEES FOR CANDIDATES SEEKING NOMINATION BY POLITICAL PARTIES, AND TO AMEND APPLICABLE DATES FOR SPECIAL PRIMARIES AND SPECIAL ELECTIONS.",
+      "outcome": "Enacted (signed by Governor May 15, 2026; 2026 Act No. 137)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=3557&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "election_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens candidate qualification timelines, shortens the candidate filing period, and standardizes special primary and special election filing rules."
+        }
+      ]
+    },
+    {
+      "bill": "H 4756",
+      "billNumber": 4756,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 152,
+      "title": "South Carolina Student Physical Privacy Act",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY ENACTING THE \"SOUTH CAROLINA STUDENT PHYSICAL PRIVACY ACT\" BY ADDING ARTICLE 5 TO CHAPTER 23, TITLE 59 SO AS TO PROVIDE VARIOUS MEASURES TO PROMOTE AND ENSURE PRIVACY AMONG SEXES USING CERTAIN FACILITIES IN PUBLIC SCHOOLS AND PUBLIC INSTITUTIONS OF HIGHER LEARNING, TO DEFINE NECESSARY TERMS, AND TO PROVIDE PENALTIES FOR NONCOMPLIANCE.",
+      "outcome": "Enacted (signed by Governor May 15, 2026; 2026 Act No. 152)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=4756&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts access to sex-designated restrooms, locker rooms, and changing facilities in South Carolina public K-12 schools and public universities by biological sex with noncompliance penalties."
+        },
+        {
+          "issueKey": "edu_parental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Mandates sex-separated privacy policies in public school and university facilities alongside enforcement mechanisms for schools."
+        }
+      ]
+    },
+    {
+      "bill": "S 477",
+      "billNumber": 477,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 167,
+      "title": "Pharmacist dispensing of self-administered hormonal contraceptives",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY AMENDING SECTION 40-43-210, RELATING TO THE DEFINITION OF A \"SELF-ADMINISTERED HORMONAL CONTRACEPTIVE\" IN THE PHARMACY PRACTICE ACT, AND BY AMENDING SECTION 40-43-240, SO AS TO AUTHORIZE PHARMACISTS TO DISPENSE SELF-ADMINISTERED HORMONAL CONTRACEPTIVES UNDER STANDING ORDERS OR WRITTEN JOINT PROTOCOLS WITHOUT PATIENT-SPECIFIC WRITTEN ORDERS.",
+      "outcome": "Enacted (signed by Governor May 18, 2026; 2026 Act No. 167)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=477&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands access to self-administered hormonal contraceptives by authorizing pharmacists to dispense them under standing orders or written joint protocols without a patient-specific prescription."
+        }
+      ]
+    },
+    {
+      "bill": "S 933",
+      "billNumber": 933,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 200,
+      "title": "General Assembly legislative compensation increase",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY AMENDING SECTION 2-3-20, RELATING TO COMPENSATION OF MEMBERS OF THE GENERAL ASSEMBLY, SO AS TO PROVIDE THAT MEMBERS OF THE GENERAL ASSEMBLY SHALL RECEIVE LEGISLATIVE COMPENSATION AND AN IN-DISTRICT LEGISLATIVE SERVICE ALLOWANCE OF A COMBINED FORTY-SEVEN THOUSAND FIVE HUNDRED DOLLARS, AND TO PROVIDE THAT SUCH AMOUNT SHALL BE ADJUSTED EVERY TWO YEARS BY AN INFLATION FACTOR NOT TO EXCEED FIVE PERCENT.",
+      "outcome": "Enacted (signed by Governor May 18, 2026; 2026 Act No. 200)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=933&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "congress_pay",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Raises South Carolina legislators' combined salary and in-district service allowance to $47,500 with automatic biennial inflation adjustments up to 5 percent."
+        }
+      ]
+    },
+    {
+      "bill": "H 4589",
+      "billNumber": 4589,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 203,
+      "title": "County Education Capital Improvements Sales and Use Tax expansion",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY AMENDING SECTION 4-10-470, RELATING TO COUNTIES IN WHICH THE EDUCATION CAPITAL IMPROVEMENTS SALES AND USE TAX MAY BE IMPOSED, SO AS TO PROVIDE ADDITIONAL AUTHORIZATIONS.",
+      "outcome": "Enacted (signed by Governor May 18, 2026; 2026 Act No. 203)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=4589&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands county eligibility to levy the Education Capital Improvements Sales and Use Tax to finance public school facility construction and capital improvements."
+        }
+      ]
+    },
+    {
+      "bill": "H 3556",
+      "billNumber": 3556,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 213,
+      "title": "Political party primary protests and municipal election commission rules",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY AMENDING SECTION 7-17-560, RELATING TO THE AUTHORITY OF THE STATE EXECUTIVE COMMITTEE OF A POLITICAL PARTY TO HEAR CERTAIN PRIMARY PROTESTS AND CONTESTS, AND BY ADDING SECTION 5-15-175 SO AS TO PROVIDE THAT MUNICIPAL ELECTION COMMISSIONS ONLY MAY BE ESTABLISHED FOR MUNICIPALITIES WITH POPULATIONS OVER A CERTAIN AMOUNT.",
+      "outcome": "Enacted (signed by Governor May 19, 2026; 2026 Act No. 213)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=3556&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Consolidates county and municipal primary protest hearings under state party executive committees and sets population thresholds and contest deadlines for municipal election administration."
+        }
+      ]
+    },
+    {
+      "bill": "H 4270",
+      "billNumber": 4270,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 214,
+      "title": "Removal of certain eviction and public court records",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY ADDING SECTION 30-2-60 SO AS TO PROVIDE FOR THE REMOVAL OF CERTAIN PUBLIC RECORDS.",
+      "outcome": "Enacted (signed by Governor May 19, 2026; 2026 Act No. 214)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=4270&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes a statutory process to remove qualifying eviction court filings from public records so dismissed or stale eviction records do not block tenants from housing."
+        },
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Protects individual privacy by authorizing removal of qualifying eviction entries from publicly accessible court records."
+        }
+      ]
+    },
+    {
+      "bill": "S 556",
+      "billNumber": 556,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 225,
+      "title": "Renewable natural gas income tax credit",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY ADDING SECTION 12-6-3830 SO AS TO PROVIDE FOR A TAX CREDIT FOR RENEWABLE NATURAL GAS.",
+      "outcome": "Enacted (signed by Governor May 19, 2026; 2026 Act No. 225)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=556&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a South Carolina state income tax credit to incentivize domestic production of renewable natural gas."
+        },
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Uses state tax incentives to encourage lower-carbon renewable natural gas capture and production."
+        }
+      ]
+    },
+    {
+      "bill": "S 866",
+      "billNumber": 866,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 228,
+      "title": "Municipal Tax Relief Act (local sales tax for home property tax relief)",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY ENACTING THE \"MUNICIPAL TAX RELIEF ACT\" BY ADDING CHAPTER 41 TO TITLE 5 SO AS TO AUTHORIZE CERTAIN MUNICIPALITIES TO IMPOSE UP TO A ONE PERCENT SALES TAX TO PROVIDE PROPERTY TAX RELIEF TO OWNER-OCCUPIED HOMES AND TO FINANCE CERTAIN PROJECTS.",
+      "outcome": "Enacted (signed by Governor May 19, 2026; 2026 Act No. 228)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=866&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes qualifying South Carolina municipalities to levy up to a one percent local sales tax dedicated to property tax relief for owner-occupied homes."
+        }
+      ]
+    },
+    {
+      "bill": "H 3558",
+      "billNumber": 3558,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 247,
+      "title": "Commissioners to an Article V Constitutional Convention",
+      "officialTitle": "AN ACT TO AMEND THE SOUTH CAROLINA CODE OF LAWS BY AMENDING ARTICLE 23 OF CHAPTER 1, TITLE 1, RELATING TO CALLS OR APPLICATIONS FOR CONSTITUTIONAL AMENDING CONVENTIONS MADE TO CONGRESS, SO AS TO RETITLE THE ARTICLE, TO DEFINE NECESSARY TERMS, AND TO PROVIDE FOR THE QUALIFICATIONS, APPOINTMENT, OATH, AND DUTIES OF COMMISSIONERS APPOINTED TO REPRESENT THE STATE AT AN ARTICLE V CONVENTION.",
+      "outcome": "Enacted (Governor's veto overridden by the General Assembly June 25, 2026; 2026 Act No. 247)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=3558&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "states_federal_power",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes statutory rules, oaths, and legislative appointment procedures for South Carolina commissioners representing the state at an Article V convention of the states."
+        }
+      ]
+    },
+    {
+      "bill": "H 5126",
+      "billNumber": 5126,
+      "year": 2026,
+      "session": "2026",
+      "actNumber": 259,
+      "title": "FY 2026-2027 General Appropriations Act (state budget)",
+      "officialTitle": "AN ACT TO MAKE APPROPRIATIONS AND TO PROVIDE REVENUES TO MEET THE ORDINARY EXPENSES OF STATE GOVERNMENT FOR THE FISCAL YEAR BEGINNING JULY 1, 2026, TO REGULATE THE EXPENDITURE OF SUCH FUNDS, AND TO FURTHER PROVIDE FOR THE OPERATION OF STATE GOVERNMENT DURING THIS FISCAL YEAR AND FOR OTHER PURPOSES.",
+      "outcome": "Enacted (certain items vetoed by Governor August 17, 2026; 2026 Act No. 259)",
+      "sourceUrl": "https://www.scstatehouse.gov/billsearch.php?billnumbers=5126&session=126&summary=B",
+      "issues": [
+        {
+          "issueKey": "gov_services",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts South Carolina's annual state operating budget funding public education, healthcare, transportation, public safety, and state agencies for fiscal year 2026-2027."
+        }
+      ]
+    }
+  ]
+}

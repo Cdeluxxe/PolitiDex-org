@@ -1,0 +1,349 @@
+{
+ "state": "LA",
+ "stateName": "Louisiana",
+ "legislature": "Louisiana Legislature",
+ "session": "2025-2026 Term (2025 Regular Session and 2026 Regular Session)",
+ "source": "Louisiana Legislature official bill pages with legislative history, enrolled Act documents and roll-call vote documents (legis.la.gov) for the 2025 and 2026 Regular Sessions; Act numbers and approval dates cross-checked against the official legis.la.gov Acts Approval Dates lists",
+ "bills": [
+  {
+   "bill": "SB 15",
+   "billNumber": 15,
+   "year": 2025,
+   "session": "2025",
+   "title": "Obstruction of federal immigration enforcement efforts",
+   "officialTitle": "CRIME/PUNISHMENT: Prohibits any act intended to hinder, delay, prevent, or otherwise interfere with or thwart federal immigration enforcement efforts. (8/1/25) (EN SEE FISC NOTE GF EX)",
+   "outcome": "Enacted (signed by Governor June 20, 2025; 2025 Regular Session Act 399)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=247977",
+   "issues": [
+    {
+     "issueKey": "deportations",
+     "supportMeaning": "yea_supports",
+     "rationale": "Adds knowingly hindering, delaying, or interfering with federal immigration enforcement efforts to obstruction of justice, and makes releasing a person from custody without required immigration notice malfeasance in office."
+    }
+   ]
+  },
+  {
+   "bill": "HB 99",
+   "billNumber": 99,
+   "year": 2025,
+   "session": "2025",
+   "title": "No judicial deference to state agency interpretations",
+   "officialTitle": "ADMINISTRATIVE PROCEDURE: Provides relative to adjudications and judicial review of adjudications",
+   "outcome": "Enacted (signed by Governor June 8, 2025; 2025 Regular Session Act 139)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=247996",
+   "issues": [
+    {
+     "issueKey": "checks_balances",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits courts, administrative judges, and hearing officers from deferring to a state agency's interpretation of a statute or rule and requires them to interpret it de novo."
+    }
+   ]
+  },
+  {
+   "bill": "HB 289",
+   "billNumber": 289,
+   "year": 2025,
+   "session": "2025",
+   "title": "Liability limits for firearm and ammunition makers and distributors",
+   "officialTitle": "LIABILITY/CIVIL: Provides relative to civil liability of firearm and ammunition manufacturers and distributors",
+   "outcome": "Enacted (signed by Governor June 8, 2025; 2025 Regular Session Act 175)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=248254",
+   "issues": [
+    {
+     "issueKey": "gun_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Extends the existing liability limits for firearm manufacturers and sellers to ammunition manufacturers and to distributors of firearms or ammunition, and removes the condition that the firearm was transferred in compliance with federal law."
+    }
+   ]
+  },
+  {
+   "bill": "HB 407",
+   "billNumber": 407,
+   "year": 2025,
+   "session": "2025",
+   "title": "Concealed handgun permits opened to non-residents",
+   "officialTitle": "WEAPONS/HANDGUNS: Provides relative to concealed handgun permits",
+   "outcome": "Enacted (signed by Governor June 11, 2025; 2025 Regular Session Act 273)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=248413",
+   "issues": [
+    {
+     "issueKey": "gun_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Removes Louisiana residency as a requirement for a concealed handgun permit, so permits may be issued to any qualifying person, and repeals suspension of lifetime permits when a holder moves out of state."
+    }
+   ]
+  },
+  {
+   "bill": "HB 425",
+   "billNumber": 425,
+   "year": 2025,
+   "session": "2025",
+   "title": "Coerced abortion treated as extortion and coercion",
+   "officialTitle": "ABORTION: Provides relative to coerced abortion (EN SEE FISC NOTE GF EX)",
+   "outcome": "Enacted (signed by Governor June 11, 2025; 2025 Regular Session Act 275)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=248431",
+   "issues": [
+    {
+     "issueKey": "pro_life",
+     "supportMeaning": "yea_supports",
+     "rationale": "Adds a threat intended to compel a pregnant woman to have an abortion to the crime of extortion and broadens the crime of coerced abortion."
+    }
+   ]
+  },
+  {
+   "bill": "HB 575",
+   "billNumber": 575,
+   "year": 2025,
+   "session": "2025",
+   "title": "Justice for Victims of Abortion Drug Dealers Act",
+   "officialTitle": "ABORTION: Provides relative to liability for the unlawful termination of a pregnancy",
+   "outcome": "Enacted (signed by Governor June 20, 2025; 2025 Regular Session Act 383)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=248621",
+   "issues": [
+    {
+     "issueKey": "pro_life",
+     "supportMeaning": "yea_supports",
+     "rationale": "Gives the mother of an unborn child a cause of action for damages against any person or entity who knowingly performs or substantially facilitates an abortion, and lengthens the prescriptive period from three to five years."
+    }
+   ]
+  },
+  {
+   "bill": "HB 307",
+   "billNumber": 307,
+   "year": 2025,
+   "session": "2025",
+   "title": "Citizenship checks for public benefits with ICE referral",
+   "officialTitle": "PUBLIC ASSISTANCE: Requires that individuals requesting public assistance who are not United States citizens be reported to United States Immigration and Customs Enforcement (EN INCREASE GF EX See Note)",
+   "outcome": "Enacted (signed by Governor June 20, 2025; 2025 Regular Session Act 351)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=248272",
+   "issues": [
+    {
+     "issueKey": "immigrant_benefits",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Requires agencies to verify citizenship or immigration status of public benefit applicants and, when an applicant is not a citizen or lacks satisfactory immigration status, to refer the applicant to ICE and terminate recurring benefits."
+    }
+   ]
+  },
+  {
+   "bill": "HB 554",
+   "billNumber": 554,
+   "year": 2025,
+   "session": "2025",
+   "title": "Noncitizen driver's license voting restriction notice and code",
+   "officialTitle": "MTR VEHICLE/DRIVER LIC: Establishes a notice of voting restriction and a restriction code applicable to persons who are not United States citizens and aliens lawfully present in the United States but have not attained United States citizenship (EN SEE FISC NOTE SG EX)",
+   "outcome": "Enacted (signed by Governor June 11, 2025; 2025 Regular Session Act 292)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=248600",
+   "issues": [
+    {
+     "issueKey": "proof_of_citizenship",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires a voting restriction notice and a restriction code on driver's licenses and ID cards issued to noncitizens, and monthly transmission of noncitizen records to the secretary of state for voter list maintenance."
+    }
+   ]
+  },
+  {
+   "bill": "HB 153",
+   "billNumber": 153,
+   "year": 2025,
+   "session": "2025",
+   "title": "Five weekly work search actions for unemployment benefits",
+   "officialTitle": "UNEMPLOYMENT COMP: Provides relative to work search requirements for unemployment benefits (EN SEE FISC NOTE GF RV See Note)",
+   "outcome": "Enacted (signed by Governor June 8, 2025; 2025 Regular Session Act 151)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=248063",
+   "issues": [
+    {
+     "issueKey": "safety_net_work_requirements",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires unemployment claimants to conduct no fewer than five work search actions for each week they claim benefits."
+    }
+   ]
+  },
+  {
+   "bill": "SB 245",
+   "billNumber": 245,
+   "year": 2025,
+   "session": "2025",
+   "title": "T.R.U.S.T. Act nongovernmental entity spending database",
+   "officialTitle": "FISCAL CONTROLS: Creates the \"Transparent Responsible Use of State Tax-dollars (T.R.U.S.T.) Act\" to provide for requirements for nongovernmental entities and provides for a nongovernmental entity database. (gov sig) (EN SEE FISC NOTE GF EX)",
+   "outcome": "Enacted (signed by Governor June 30, 2025; 2025 Regular Session Act 467)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=249183",
+   "issues": [
+    {
+     "issueKey": "gov_transparency",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates a publicly searchable nongovernmental entity database on the Louisiana Checkbook website listing contracts, appropriations, purposes, and outcome assessments for nongovernmental entities receiving state funds."
+    }
+   ]
+  },
+  {
+   "bill": "HB 691",
+   "billNumber": 691,
+   "year": 2026,
+   "session": "2026",
+   "title": "Citizenship verification of registered voters through SAVE",
+   "officialTitle": "VOTING/REGISTRATION: Provides for the verification of citizenship of registered voters (EN NO IMPACT See Note)",
+   "outcome": "Enacted (signed by Governor May 15, 2026; 2026 Regular Session Act 6)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=250553",
+   "issues": [
+    {
+     "issueKey": "proof_of_citizenship",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires the secretary of state to check every registered voter against the federal SAVE program each year, investigate potential noncitizen registrants, and refer verified noncitizen matches for registration challenge."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1137",
+   "billNumber": 1137,
+   "year": 2026,
+   "session": "2026",
+   "title": "Protections against compelled pronoun and name speech at work",
+   "officialTitle": "EMPLOYMENT/DISCRIMINATN: Prohibits intentional discrimination based on compelled speech with respect to using certain pronouns, names, or honorifics",
+   "outcome": "Enacted (signed by Governor May 29, 2026; 2026 Regular Session Act 579)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=251422",
+   "issues": [
+    {
+     "issueKey": "free_speech",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits state and local government employers from requiring employees to use pronouns inconsistent with their sex or to use names other than a person's legal name."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1203",
+   "billNumber": 1203,
+   "year": 2026,
+   "session": "2026",
+   "title": "Parent-driven learning microschools",
+   "officialTitle": "EDUCATION: Provides relative to parent-driven learning microschools",
+   "outcome": "Enacted (signed by Governor June 8, 2026; 2026 Regular Session Act 885)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=251539",
+   "issues": [
+    {
+     "issueKey": "school_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Recognizes parent-driven learning microschools and bars government agencies from restricting their use of buildings, requiring early learning center licensing, or requiring them to register or report."
+    }
+   ]
+  },
+  {
+   "bill": "SB 312",
+   "billNumber": 312,
+   "year": 2026,
+   "session": "2026",
+   "title": "School employees may stop union dues payroll deductions",
+   "officialTitle": "EMPLOYMENT: Provides relative to union dues and fees for certain public employees. (8/1/26)",
+   "outcome": "Enacted (signed by Governor June 2, 2026; 2026 Regular Session Act 756)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=250788",
+   "issues": [
+    {
+     "issueKey": "union_rights",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Allows a teacher or other school board employee to stop the employer from deducting wages for dues or fees paid to an organization of teachers or school employees."
+    }
+   ]
+  },
+  {
+   "bill": "SB 306",
+   "billNumber": 306,
+   "year": 2026,
+   "session": "2026",
+   "title": "Crime of obstruction of the freedom of worship",
+   "officialTitle": "RELIGIOUS FREEDOMS/LIBERTIES: Creates the crime of obstruction of the freedom of worship in a church or other place of worship. (gov sig)",
+   "outcome": "Enacted (signed by Governor May 22, 2026; 2026 Regular Session Act 379)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=250740",
+   "issues": [
+    {
+     "issueKey": "religious_liberty",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates a state crime of obstruction of the freedom of worship in a church or other place of worship so state authorities can protect religious exercise."
+    }
+   ]
+  },
+  {
+   "bill": "SB 307",
+   "billNumber": 307,
+   "year": 2026,
+   "session": "2026",
+   "title": "Educational display of the Ten Commandments",
+   "officialTitle": "PUBLIC BUILDINGS/GROUNDS: Authorizes the educational display of the Ten Commandments as a historical document and monument. (8/1/26) (EN NO IMPACT See Note)",
+   "outcome": "Enacted (signed by Governor May 29, 2026; 2026 Regular Session Act 487)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=250741",
+   "issues": [
+    {
+     "issueKey": "religious_liberty",
+     "supportMeaning": "yea_supports",
+     "rationale": "Authorizes the educational display of the Ten Commandments as a historical document and monument."
+    }
+   ]
+  },
+  {
+   "bill": "HB 775",
+   "billNumber": 775,
+   "year": 2026,
+   "session": "2026",
+   "title": "Parental consent for minors' medical care",
+   "officialTitle": "HEALTH/CHILDREN: Provides relative to minor's consent for medical procedures and treatments",
+   "outcome": "Enacted (signed by Governor June 9, 2026; 2026 Regular Session Act 835)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=250662",
+   "issues": [
+    {
+     "issueKey": "edu_parental",
+     "supportMeaning": "yea_supports",
+     "rationale": "Repeals the rule letting minors consent to their own medical care and requires consent of a parent, guardian, or custodian before medical or surgical care is provided to a minor, with listed exceptions."
+    }
+   ]
+  },
+  {
+   "bill": "HB 578",
+   "billNumber": 578,
+   "year": 2026,
+   "session": "2026",
+   "title": "Restoring Biological Truth Act defining sex",
+   "officialTitle": "CIVIL/LAW: Provides for the Restoring Biological Truth Act",
+   "outcome": "Enacted (signed by Governor June 8, 2026; 2026 Regular Session Act 814)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=250440",
+   "issues": [
+    {
+     "issueKey": "lgbtq_rights",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Changes references from gender to sex in state law and defines sex as an individual's biological sex, either male or female."
+    }
+   ]
+  },
+  {
+   "bill": "SB 58",
+   "billNumber": 58,
+   "year": 2026,
+   "session": "2026",
+   "title": "Mandatory minimum for aggravated flight from an officer",
+   "officialTitle": "CRIME/PUNISHMENT: Imposes a mandatory minimum sentence for aggravated flight from a law enforcement officer. (8/1/26) (EN SEE FISC NOTE GF EX)",
+   "outcome": "Enacted (signed by Governor May 22, 2026; 2026 Regular Session Act 349)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=249854",
+   "issues": [
+    {
+     "issueKey": "tough_on_crime",
+     "supportMeaning": "yea_supports",
+     "rationale": "Increases the minimum prison term for aggravated flight from a law enforcement officer resulting in serious bodily injury from zero to two years without parole, probation, or suspension of sentence."
+    }
+   ]
+  },
+  {
+   "bill": "HB 137",
+   "billNumber": 137,
+   "year": 2026,
+   "session": "2026",
+   "title": "Increased penalties for terrorizing or menacing schools",
+   "officialTitle": "CRIMINAL/SENTENCING: Changes sentencing guidelines for posting or calling in threats to schools (EN SEE FISC NOTE GF EX)",
+   "outcome": "Enacted (signed by Governor June 2, 2026; 2026 Regular Session Act 619)",
+   "sourceUrl": "https://legis.la.gov/legis/BillInfo.aspx?i=249780",
+   "issues": [
+    {
+     "issueKey": "school_safety",
+     "supportMeaning": "yea_supports",
+     "rationale": "Sets increased penalties for the crimes of terrorizing and menacing when committed against a school, including minimum prison terms."
+    }
+   ]
+  }
+ ]
+}
