@@ -41,6 +41,7 @@ const ADVANCES = [
   /^veto overridden\b/i,
   /^passed\b/i,
   /^both chambers agreed\b/i,
+  /^(?:house|senate) agreed with changes\b/i,
   /^signed by\b/i,
   /^became law\b/i,
   /^became public law\b/i,

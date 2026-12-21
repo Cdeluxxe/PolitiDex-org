@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Tests for the Maine State record (132nd Maine Legislature, 2025–2026):
- *  - Roster audit (roster-seats/maine.js: 35 Senators + 151 House members incl. Speaker)
+ *  - Roster audit (cmp-data.js 132nd roster incl. Former rows: 35 Senators + 151 House members incl. Speaker)
  *  - db/vr-maine-bills.json schema, canonical issue keys, legislature.maine.gov URLs, ZERO weights/levels/primary labels
  *  - db/me-legislature-votes.json exact tally verification & departed member isolation (0 leakage to successors)
  *  - db/me-legislature-audit.json 30/30 Tier 2 audit (15 House + 15 Senate, >=90% match, passed: true)
@@ -19,8 +19,24 @@ const bills = JSON.parse(fs.readFileSync(path.join(ROOT, "db/vr-maine-bills.json
 const votes = JSON.parse(fs.readFileSync(path.join(ROOT, "db/me-legislature-votes.json"), "utf8"));
 const audit = JSON.parse(fs.readFileSync(path.join(ROOT, "db/me-legislature-audit.json"), "utf8"));
 const issueKeys = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, "db/issue-keys.json"), "utf8")).keys);
-const rosterSrc = fs.readFileSync(path.join(ROOT, "roster-seats/maine.js"), "utf8");
-const rosterRows = JSON.parse(rosterSrc.match(/var rows = (\{[\s\S]*?\n  \});/)[1]);
+// The 132nd Maine Legislature (2025-2026) roster: read from cmp-data.js, which keeps every 132nd member
+// (departed members stay as "Former ..." rows, chamber moves keep their row). roster-seats/maine.js only
+// holds the sitting seats, which since the 133rd seated are the 133rd Legislature's.
+const cmpSrc = fs.readFileSync(path.join(ROOT, "cmp-data.js"), "utf8");
+const rosterRows = {};
+for (const m of cmpSrc.matchAll(/\n "([^"]+)": \{\n([\s\S]*?)\n \},/g)) {
+  const body = m[2];
+  if (!/"state": "Maine"/.test(body)) continue;
+  const office = (body.match(/"office": "([^"]*)"/) || [])[1] || "";
+  const base = office.replace(/^Former /, "");
+  if (!["Maine State Senator", "Maine State Representative", "State House Speaker"].includes(base)) continue;
+  const district = (body.match(/"district": "([^"]*)"/) || [])[1];
+  const name = (body.match(/"name": "([^"]*)"/) || [])[1];
+  // A member who moved chamber is listed in the chamber they served in during the 132nd.
+  const movedToSenate = /^SD /.test(district || "") && ["daigle_me","perkins_me","caruso_me","faulkingham_me","roeder_me","matlack_me","mason_me","pomerleau_me","warren_me","sayre_me","meyer_me"].includes(m[1]);
+  const movedToHouse = /^HD /.test(district || "") && ["bernard_me","guerin_me","black_me","timberlake_me"].includes(m[1]);
+  rosterRows[m[1]] = { name, office: movedToSenate ? "Maine State Representative" : movedToHouse ? "Maine State Senator" : base, district };
+}
 
 let pass = 0;
 function test(name, fn) {
@@ -31,7 +47,7 @@ function test(name, fn) {
 
 console.log("Maine State record tests:");
 
-test("roster-seats/maine.js has 35 Senators and 151 House members (incl. Speaker)", () => {
+test("cmp-data.js 132nd Maine roster (incl. Former rows) has 35 Senators and 151 House members (incl. Speaker)", () => {
   const sen = Object.entries(rosterRows).filter(([, r]) => r.office === "Maine State Senator");
   const rep = Object.entries(rosterRows).filter(([, r]) => r.office === "Maine State Representative" || r.office === "State House Speaker");
   assert.equal(sen.length, 35);

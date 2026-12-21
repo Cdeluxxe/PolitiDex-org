@@ -89,10 +89,10 @@ t("final-4 seed: one row, howell_mt -> the Montana Explorer hash route, reviewab
   assert.ok(v.accepted_because.length >= 3);
 });
 
-t("merge order: the final-4 seed is spread last, after the roster-cleanup seed, under the shared kill switch", () => {
+t("merge order: the final-4 seed is spread last, after the roster-cleanup seed, the Michigan + Hawaii seed and the Maine 133rd seed, under the shared kill switch", () => {
   const core = rd("netlify/lib/raw-ingest-core.mjs");
   assert.ok(core.includes('import STATE_LEG_URL_SEED_FINAL_4 from "../../db/raw-ingest-state-leg-url-seed-final-4.json"'), "final-4 seed imported");
-  assert.ok(core.includes("...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_FINAL_4.politicians || {}) } }"), "final-4 spread last");
+  assert.ok(core.includes("...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}), ...(STATE_LEG_URL_SEED_FINAL_4.politicians || {}) } }"), "final-4 spread last");
   assert.ok(core.includes("process.env?.PDX_STATE_LEG_URL_SEED_DISABLED"), "kill switch env read");
 });
 
@@ -157,7 +157,7 @@ t("zamora_nm resolves to his NM House page; martin_zamora no longer holds it but
   assert.equal(sittingState("zamora_nm"), "New Mexico", "zamora_nm still sitting");
 });
 
-t("gap: 0 of the 4 rows remain; sitting tier-3 gap on origin/main 167 -> 163 (HI 40 -> 38, MT 1 -> 0, NM 1 -> 0; ME 65 and MI 60 wait on #1848 and #1847)", () => {
+t("gap: 0 of the 4 rows remain; overall sitting tier-3 gap is 0 with #1847 (MI+HI) and #1848 (Maine 133rd) merged (4 -> 0; was 167 -> 163 on the pre-#1847/#1848 main)", () => {
   for (const pid of ["belatti_hi", "cochran_hi"]) assert.equal(sittingState(pid), null);
   for (const pid of ["howell_mt", "zamora_nm"]) assert.ok(row(on, pid).urls.length > 0, pid + " has a URL");
   const gaps = on.rows.filter((r) => r.tier === 3 && STATE_NAME[sittingState(r.pid)] && !r.urls.length);
@@ -167,8 +167,8 @@ t("gap: 0 of the 4 rows remain; sitting tier-3 gap on origin/main 167 -> 163 (HI
   assert.equal(gaps.some((r) => ["belatti_hi", "cochran_hi", "howell_mt", "zamora_nm"].includes(r.pid)), false);
   assert.equal(by.MT || 0, 0);
   assert.equal(by.NM || 0, 0);
-  assert.equal(by.HI || 0, 38);
-  assert.equal(gaps.length, 163);
+  assert.equal(by.HI || 0, 0);
+  assert.equal(gaps.length, 0, "overall sitting tier-3 URL gap is 0");
 });
 
 console.log("\n" + passed + " passed, " + failures + " failed");

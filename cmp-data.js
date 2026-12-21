@@ -42049,8 +42049,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
 // representatives hold no district and have no row.
  // Maine — https://legislature.maine.gov/
  "daigle_me": {
-  "name": "Lucien Daigle", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 1", "candidate": false,
+  "name": "Lucien Daigle", "office": "Maine State Senator",
+  "state": "Maine", "district": "SD 1", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42062,8 +42062,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "babin_me": {
-  "name": "Mark Babin", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 3", "candidate": false,
+  "name": "Mark Babin", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 3", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42074,8 +42074,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "underwood_me": {
-  "name": "Joseph Underwood", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 5", "candidate": false,
+  "name": "Joseph Underwood", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 5", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42087,8 +42087,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "swallow_me": {
-  "name": "Gregg Swallow", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 7", "candidate": false,
+  "name": "Gregg Swallow", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 7", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42120,8 +42120,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "faulkingham_me": {
-  "name": "Billy Bob Faulkingham", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 12", "candidate": false,
+  "name": "Billy Bob Faulkingham", "office": "Maine State Senator",
+  "state": "Maine", "district": "SD 6", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42195,8 +42195,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "roeder_me": {
-  "name": "Amy Roeder", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 23", "candidate": false,
+  "name": "Amy Roeder", "office": "Maine State Senator",
+  "state": "Maine", "district": "SD 9", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42221,8 +42221,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "drinkwater_me": {
-  "name": "Gary Drinkwater", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 27", "candidate": false,
+  "name": "Gary Drinkwater", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 27", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42247,14 +42247,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "perkins_me": {
-  "name": "Chad Perkins", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 31", "candidate": false,
+  "name": "Chad Perkins", "office": "Maine State Senator",
+  "state": "Maine", "district": "SD 4", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "foster_me": {
-  "name": "Steven Foster", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 32", "candidate": false,
+  "name": "Steven Foster", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 32", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42266,8 +42266,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "griffin_me": {
-  "name": "Abigail Griffin", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 34", "candidate": false,
+  "name": "Abigail Griffin", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 34", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42299,8 +42299,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "dodge_me": {
-  "name": "Jan Dodge", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 39", "candidate": false,
+  "name": "Jan Dodge", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 39", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42311,8 +42311,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "doudera_me": {
-  "name": "Vicki Doudera", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 41", "candidate": false,
+  "name": "Vicki Doudera", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 41", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42324,26 +42324,26 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "matlack_me": {
-  "name": "Ann Matlack", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 43", "candidate": false,
+  "name": "Ann Matlack", "office": "Maine State Senator",
+  "state": "Maine", "district": "SD 12", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pluecker_me": {
-  "name": "Bill Pluecker", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 44", "candidate": false,
+  "name": "Bill Pluecker", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 44", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "simmons_me": {
-  "name": "Abden Simmons", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 45", "candidate": false,
+  "name": "Abden Simmons", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 45", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "crafts_me": {
-  "name": "Lydia Crafts", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 46", "candidate": false,
+  "name": "Lydia Crafts", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 46", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42355,14 +42355,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "stover_me": {
-  "name": "Holly Stover", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 48", "candidate": false,
+  "name": "Holly Stover", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 48", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hepler_me": {
-  "name": "Allison Hepler", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 49", "candidate": false,
+  "name": "Allison Hepler", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 49", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42402,8 +42402,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "shagoury_me": {
-  "name": "Dan Shagoury", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 55", "candidate": false,
+  "name": "Dan Shagoury", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 55", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42429,8 +42429,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "rollins_me": {
-  "name": "Dave Rollins", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 59", "candidate": false,
+  "name": "Dave Rollins", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 59", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42476,14 +42476,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "nutting_me": {
-  "name": "Bob Nutting", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 66", "candidate": false,
+  "name": "Bob Nutting", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 66", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rudnicki_me": {
-  "name": "Shelley Rudnicki", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 67", "candidate": false,
+  "name": "Shelley Rudnicki", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 67", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42516,8 +42516,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "caruso_me": {
-  "name": "Liz Caruso", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 72", "candidate": false,
+  "name": "Liz Caruso", "office": "Maine State Senator",
+  "state": "Maine", "district": "SD 5", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42528,14 +42528,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "hall_me": {
-  "name": "Randy Hall", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 74", "candidate": false,
+  "name": "Randy Hall", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 74", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bunker_me": {
-  "name": "Steve Bunker", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 75", "candidate": false,
+  "name": "Steve Bunker", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 75", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42567,26 +42567,26 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "jackson_me": {
-  "name": "Caldwell Jackson", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 80", "candidate": false,
+  "name": "Caldwell Jackson", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 80", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "wood_me": {
-  "name": "Peter Wood", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 81", "candidate": false,
+  "name": "Peter Wood", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 81", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "wadsworth_me": {
-  "name": "Nate Wadsworth", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 82", "candidate": false,
+  "name": "Nate Wadsworth", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 82", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cimino_me": {
-  "name": "Marygrace Cimino", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 83", "candidate": false,
+  "name": "Marygrace Cimino", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 83", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42598,14 +42598,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "pomerleau_me": {
-  "name": "Kim Pomerleau", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 85", "candidate": false,
+  "name": "Kim Pomerleau", "office": "Maine State Senator",
+  "state": "Maine", "district": "SD 22", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "olsen_me": {
-  "name": "Rolf Olsen", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 86", "candidate": false,
+  "name": "Rolf Olsen", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 86", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42617,8 +42617,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "chapman_me": {
-  "name": "Quentin Chapman", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 88", "candidate": false,
+  "name": "Quentin Chapman", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 88", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42630,14 +42630,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "libby_me": {
-  "name": "Laurel Libby", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 90", "candidate": false,
+  "name": "Laurel Libby", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 90", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "morris_me": {
-  "name": "Josh Morris", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 91", "candidate": false,
+  "name": "Josh Morris", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 91", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42661,20 +42661,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "abdi_me": {
-  "name": "Mana Abdi", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 95", "candidate": false,
+  "name": "Mana Abdi", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 95", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lajoie_me": {
-  "name": "Mike Lajoie", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 96", "candidate": false,
+  "name": "Mike Lajoie", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 96", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mason_me": {
-  "name": "Rick Mason", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 97", "candidate": false,
+  "name": "Rick Mason", "office": "Maine State Senator",
+  "state": "Maine", "district": "SD 17", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42707,20 +42707,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "sachs_me": {
-  "name": "Melanie Sachs", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 102", "candidate": false,
+  "name": "Melanie Sachs", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 102", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bell_me": {
-  "name": "Art Bell", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 103", "candidate": false,
+  "name": "Art Bell", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 103", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "arata_me": {
-  "name": "Amy Arata", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 104", "candidate": false,
+  "name": "Amy Arata", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 104", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42731,14 +42731,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "bagshaw_me": {
-  "name": "Barbara Bagshaw", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 106", "candidate": false,
+  "name": "Barbara Bagshaw", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 106", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cooper_me": {
-  "name": "Mark Cooper", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 107", "candidate": false,
+  "name": "Mark Cooper", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 107", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42750,8 +42750,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "sato_me": {
-  "name": "Ellie Sato", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 109", "candidate": false,
+  "name": "Ellie Sato", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 109", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42770,8 +42770,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "crockett_me": {
-  "name": "Ed Crockett", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 112", "candidate": false,
+  "name": "Ed Crockett", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 112", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42783,14 +42783,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "pugh_me": {
-  "name": "Dylan Pugh", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 114", "candidate": false,
+  "name": "Dylan Pugh", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 114", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brennan_me": {
-  "name": "Michael Brennan", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 115", "candidate": false,
+  "name": "Michael Brennan", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 115", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42815,20 +42815,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "skold_me": {
-  "name": "Charles Skold", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 119", "candidate": false,
+  "name": "Charles Skold", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 119", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dhalac_me": {
-  "name": "Deqa Dhalac", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 120", "candidate": false,
+  "name": "Deqa Dhalac", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 120", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kessler_me": {
-  "name": "Christopher Kessler", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 121", "candidate": false,
+  "name": "Christopher Kessler", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 121", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42847,8 +42847,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "warren_me": {
-  "name": "Sophie Warren", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 124", "candidate": false,
+  "name": "Sophie Warren", "office": "Maine State Senator",
+  "state": "Maine", "district": "SD 30", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42894,8 +42894,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "gramlich_me": {
-  "name": "Lori Gramlich", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 131", "candidate": false,
+  "name": "Lori Gramlich", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 131", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42914,8 +42914,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "sayre_me": {
-  "name": "Dan Sayre", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 135", "candidate": false,
+  "name": "Dan Sayre", "office": "Maine State Senator",
+  "state": "Maine", "district": "SD 34", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42927,20 +42927,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "carlow_me": {
-  "name": "Nathan Carlow", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 137", "candidate": false,
+  "name": "Nathan Carlow", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 137", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "blier_me": {
-  "name": "Mark Blier", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 138", "candidate": false,
+  "name": "Mark Blier", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 138", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "woodsome_me": {
-  "name": "Woody Woodsome", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 139", "candidate": false,
+  "name": "Woody Woodsome", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 139", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42952,32 +42952,32 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "lanigan_me": {
-  "name": "Lucas Lanigan", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 141", "candidate": false,
+  "name": "Lucas Lanigan", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 141", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mastraccio_me": {
-  "name": "Anne-Marie Mastraccio", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 142", "candidate": false,
+  "name": "Anne-Marie Mastraccio", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 142", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fredericks_me": {
-  "name": "Ann Fredericks", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 143", "candidate": false,
+  "name": "Ann Fredericks", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 143", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "adams_me": {
-  "name": "Jeff Adams", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 144", "candidate": false,
+  "name": "Jeff Adams", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 144", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "foley_me": {
-  "name": "Bob Foley", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 145", "candidate": false,
+  "name": "Bob Foley", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 145", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -42995,20 +42995,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "lavigne_me": {
-  "name": "Thomas Lavigne", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 148", "candidate": false,
+  "name": "Thomas Lavigne", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 148", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "roberts_me": {
-  "name": "Tiffany Roberts", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 149", "candidate": false,
+  "name": "Tiffany Roberts", "office": "Former Maine State Representative",
+  "state": "Maine", "district": "HD 149", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "meyer_me": {
-  "name": "Michele Meyer", "office": "Maine State Representative",
-  "state": "Maine", "district": "HD 150", "candidate": false,
+  "name": "Michele Meyer", "office": "Maine State Senator",
+  "state": "Maine", "district": "SD 35", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43020,8 +43020,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "bernard_me": {
-  "name": "Sue Bernard", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 1", "candidate": false,
+  "name": "Sue Bernard", "office": "Maine State Representative",
+  "state": "Maine", "district": "HD 3", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43032,26 +43032,26 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "brad_farrin_me": {
-  "name": "Brad Farrin", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 3", "candidate": false,
+  "name": "Brad Farrin", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 3", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "guerin_me": {
-  "name": "Stacey Guerin", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 4", "candidate": false,
+  "name": "Stacey Guerin", "office": "Maine State Representative",
+  "state": "Maine", "district": "HD 34", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "black_me": {
-  "name": "Russell Black", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 5", "candidate": false,
+  "name": "Russell Black", "office": "Maine State Representative",
+  "state": "Maine", "district": "HD 74", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "moore_me": {
-  "name": "Marianne Moore", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 6", "candidate": false,
+  "name": "Marianne Moore", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 6", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43068,8 +43068,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "baldacci_me": {
-  "name": "Joe Baldacci", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 9", "candidate": false,
+  "name": "Joe Baldacci", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 9", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43086,8 +43086,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "beebe_center_me": {
-  "name": "Pinny Beebe-Center", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 12", "candidate": false,
+  "name": "Pinny Beebe-Center", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 12", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43104,20 +43104,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "bradstreet_me": {
-  "name": "Dick Bradstreet", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 15", "candidate": false,
+  "name": "Dick Bradstreet", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 15", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cyrway_me": {
-  "name": "Scott Cyrway", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 16", "candidate": false,
+  "name": "Scott Cyrway", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 16", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "timberlake_me": {
-  "name": "Jeff Timberlake", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 17", "candidate": false,
+  "name": "Jeff Timberlake", "office": "Maine State Representative",
+  "state": "Maine", "district": "HD 91", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43128,20 +43128,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "bickford_me": {
-  "name": "Bruce Bickford", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 20", "candidate": false,
+  "name": "Bruce Bickford", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 20", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rotundo_me": {
-  "name": "Peggy Rotundo", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 21", "candidate": false,
+  "name": "Peggy Rotundo", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 21", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jim_libby_me": {
-  "name": "Jim Libby", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 22", "candidate": false,
+  "name": "Jim Libby", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 22", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43182,14 +43182,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "carney_me": {
-  "name": "Anne Carney", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 29", "candidate": false,
+  "name": "Anne Carney", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 29", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brenner_me": {
-  "name": "Stacy Brenner", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 30", "candidate": false,
+  "name": "Stacy Brenner", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 30", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43212,14 +43212,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "rafferty_me": {
-  "name": "Joe Rafferty", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 34", "candidate": false,
+  "name": "Joe Rafferty", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 34", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lawrence_me": {
-  "name": "Mark Lawrence", "office": "Maine State Senator",
-  "state": "Maine", "district": "SD 35", "candidate": false,
+  "name": "Mark Lawrence", "office": "Former Maine State Senator",
+  "state": "Maine", "district": "SD 35", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -64143,9 +64143,9 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Governor · Independent
  "rick_bennett": {
-  "name": "Rick Bennett", "office": "Maine State Senator",
+  "name": "Rick Bennett", "office": "Former Maine State Senator",
   "state": "Maine", "district": "SD 18",
-  "party": "Independent", "candidate": false,
+  "party": "Independent", "candidate": false, "termEnd": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -69772,36 +69772,6 @@ window.CMP_CANDIDACIES = {
  "eric_pratt": { "office": "U.S. House Candidate (MN-2)", "state": "Minnesota", "district": "2", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // NV U.S. House (NV-1) · Republican Party
  "carrie_buck": { "office": "U.S. House Candidate (NV-1)", "state": "Nevada", "district": "1", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State Senate District 1 · R
- "daigle_me": { "office": "Maine State Senate Candidate (District 1)", "state": "Maine", "district": "1", "partyFiled": "R", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State Senate District 4 · R
- "perkins_me": { "office": "Maine State Senate Candidate (District 4)", "state": "Maine", "district": "4", "partyFiled": "R", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State Senate District 5 · R
- "caruso_me": { "office": "Maine State Senate Candidate (District 5)", "state": "Maine", "district": "5", "partyFiled": "R", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State Senate District 6 · R
- "faulkingham_me": { "office": "Maine State Senate Candidate (District 6)", "state": "Maine", "district": "6", "partyFiled": "R", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State Senate District 9 · D
- "roeder_me": { "office": "Maine State Senate Candidate (District 9)", "state": "Maine", "district": "9", "partyFiled": "D", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State Senate District 12 · D
- "matlack_me": { "office": "Maine State Senate Candidate (District 12)", "state": "Maine", "district": "12", "partyFiled": "D", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State Senate District 17 · R
- "mason_me": { "office": "Maine State Senate Candidate (District 17)", "state": "Maine", "district": "17", "partyFiled": "R", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State Senate District 22 · R
- "pomerleau_me": { "office": "Maine State Senate Candidate (District 22)", "state": "Maine", "district": "22", "partyFiled": "R", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State Senate District 30 · D
- "warren_me": { "office": "Maine State Senate Candidate (District 30)", "state": "Maine", "district": "30", "partyFiled": "D", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State Senate District 34 · D
- "sayre_me": { "office": "Maine State Senate Candidate (District 34)", "state": "Maine", "district": "34", "partyFiled": "D", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State Senate District 35 · D
- "meyer_me": { "office": "Maine State Senate Candidate (District 35)", "state": "Maine", "district": "35", "partyFiled": "D", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State House District 3 · R
- "bernard_me": { "office": "Maine State House Candidate (District 3)", "state": "Maine", "district": "3", "partyFiled": "R", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State House District 34 · R
- "guerin_me": { "office": "Maine State House Candidate (District 34)", "state": "Maine", "district": "34", "partyFiled": "R", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State House District 74 · R
- "black_me": { "office": "Maine State House Candidate (District 74)", "state": "Maine", "district": "74", "partyFiled": "R", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // ME State House District 91 · R
- "timberlake_me": { "office": "Maine State House Candidate (District 91)", "state": "Maine", "district": "91", "partyFiled": "R", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // CO State Senate District 20 · Democratic Party
  "lieder_co": { "office": "Colorado State Senate Candidate (District 20)", "state": "Colorado", "district": "20", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // CO State Senate District 22 · Democratic Party

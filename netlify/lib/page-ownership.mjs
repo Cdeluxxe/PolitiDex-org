@@ -531,6 +531,41 @@ export function archivedOriginal(link) {
  * campaign-pages source only (`sourceId` "cp-…") — the discovery match: the
  * discovery job linked the page (`link` or one of `urls`) to them.
  */
+// Michigan: the official house.mi.gov / senate.michigan.gov directories do not host member pages;
+// they link each member's page on the official caucus sites. Those pages count as the member's own
+// only on these three hosts, only when the path names this Michigan legislator by surname, and only
+// when the path does not name a different Michigan legislator who shares that surname.
+const MI_CAUCUS_HOSTS = new Set(["gophouse.org", "housedems.com", "senatedems.com"]);
+const MI_CAUCUS_SHARED_PATH = /^\/(?:$|(?:news|press-releases?|media|blog|posts|category|tag|issues?|about|contact|members|representatives|senators|leadership|events|videos?|photos?|search|feed|wp-content|wp-json)(?:\/|$))/i;
+function michiganCaucusMemberPage(host, link, t, people) {
+  if (!MI_CAUCUS_HOSTS.has(host) || !t || !t.known) return false;
+  if (t.state !== "Michigan" && !/^Michigan\b/i.test(t.office || "")) return false;
+  let u; try { u = new URL(String(link)); } catch { return false; }
+  if (u.protocol !== "https:" || u.username || u.password || u.port) return false;
+  const rawPath = pathOf(link);
+  if (MI_CAUCUS_SHARED_PATH.test(rawPath)) return false;
+  const path = squash(rawPath);
+  if (!path) return false;
+  const mine = t.surnames.filter((s) => s.length >= 3 && path.includes(s));
+  if (!mine.length) return false;
+  // Another Michigan legislator with the same surname: the path must also carry this member's own first name.
+  const firsts = (t.first || []).filter((f) => f.length >= 3);
+  for (const [pid2] of Object.entries(people || {})) {
+    const o = nameTokens(pid2, people);
+    if (!o || !o.known || o.full === t.full) continue;
+    if (o.state !== "Michigan" && !/^Michigan\b/i.test(o.office || "")) continue;
+    if (!/\b(?:Representative|Senator)\b/i.test(o.office || "") || /^Former\b/.test(o.office || "") || /Candidate/i.test(o.office || "")) continue;
+    if (!o.surnames.some((s) => mine.includes(s))) continue;
+    const theirFirsts = (o.first || []).filter((f) => f.length >= 3 && !firsts.includes(f));
+    if (theirFirsts.some((f) => path.includes(f))) return false;
+    if (!firsts.some((f) => path.includes(f))) return false;
+  }
+  return true;
+}
+function hawaiiMemberId(link) {
+  try { return /^\d{1,6}$/.test(new URL(String(link)).searchParams.get("member") || ""); } catch { return false; }
+}
+
 export function pageOwnership(args = {}, opts = {}) {
   // A Wayback Machine copy is judged as the page it copies (see archivedOriginal).
   const orig = archivedOriginal(args.link);
@@ -875,6 +910,13 @@ function ruleOwnership({ link, politicianId, sourceType = "", quotes = [], title
       if (/member page/i.test(st) && /\/(?:people|members?|legislators?|senators?|representatives?|mem)\b/i.test(pathOf(link)) && !/\/(?:bills?|legislation|statute)/i.test(pathOf(link))) {
         return { own: true, kind: "legislature_member_page", reason: "their member page in the legislature's own directory" };
       }
+      // Hawaii: the Legislature's member pages are /legislature/memberpage.aspx?member=<id> on
+      // capitol.hawaii.gov ("memberpage" has no word boundary after "member", so the rule above misses it).
+      // Only that exact path, only with a numeric member id, only for a Hawaii legislator, never a bill page.
+      if (/member page/i.test(st) && host === "capitol.hawaii.gov" && /^\/legislature\/memberpage\.aspx\/?$/.test(pathOf(link))
+        && hawaiiMemberId(link) && t && t.known && /^Hawaii\b/i.test(t.office || "")) {
+        return { own: true, kind: "legislature_member_page", reason: "their member page in the Hawaii Legislature's own directory" };
+      }
       if (openStatesMemberPage(host, link, st, t)) return { own: true, kind: "legislature_member_page", reason: `their own member page on ${host} (Open States)` };
       // Montana's Legislator Explorer (final-4 tier-3 cleanup): the official member
       // page is a hash route, https://legislators.legmt.gov/#/legislator/<id>.
@@ -889,6 +931,8 @@ function ruleOwnership({ link, politicianId, sourceType = "", quotes = [], title
     if (named()) return { own: true, kind: "named_speaker", reason: `${host} is not their site, but the quote is attributed to them` };
     return { own: false, kind: "foreign_site", reason: `${host} is not their office site` };
   }
+  // Michigan official caucus member pages (see michiganCaucusMemberPage).
+  if (michiganCaucusMemberPage(host, link, t, people)) return { own: true, kind: "legislature_member_page", reason: `${host} is the official Michigan caucus member page naming them` };
   // Campaign / personal site.
   if (hostNames(host, t)) return { own: true, kind: "campaign_site", reason: `${host} names them` };
   if (citedOnlyFor(host, pid)) return { own: true, kind: "campaign_site", reason: `${host} is on file as their own site` };

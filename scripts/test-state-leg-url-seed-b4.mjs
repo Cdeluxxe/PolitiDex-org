@@ -124,7 +124,7 @@ t("batch 1, batch 2, batch 3 and the Open States file are unchanged (byte-identi
 t("merge order: batch 4 is spread last, after batch 3 and the Open States file", () => {
   const core = rd("netlify/lib/raw-ingest-core.mjs");
   assert.ok(core.includes('import STATE_LEG_URL_SEED_BATCH4 from "../../db/raw-ingest-state-leg-url-seed-batch4.json"'), "batch 4 imported");
-  assert.ok(core.includes("...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_FINAL_4.politicians || {}) } }"), "batch 4 spread after batch 3, before the roster-cleanup seed and the final-4 seed");
+  assert.ok(core.includes("...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}), ...(STATE_LEG_URL_SEED_FINAL_4.politicians || {}) } }"), "batch 4 spread after batch 3, before the roster-cleanup seed, the Michigan + Hawaii seed, the Maine 133rd seed and the final-4 seed");
   assert.ok(core.includes("process.env?.PDX_STATE_LEG_URL_SEED_DISABLED"), "kill switch env read");
 });
 
@@ -141,7 +141,15 @@ const off = coreOut({ PDX_STATE_LEG_URL_SEED_DISABLED: "1" });
 const rcSeed = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-roster-cleanup.json")); // roster-cleanup seed, spread after batch 4 (gallant_nv, gorman_de)
 const rcIds = new Set(Object.keys(rcSeed.politicians));
 const rcUrls = new Map(Object.entries(rcSeed.politicians).map(([p, v]) => [p, v.url]));
-const f4Seed = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-final-4.json")); // final-4 seed, spread after the roster-cleanup seed (howell_mt)
+const mhSeed = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-mi-hi.json")); // Michigan + Hawaii seed, spread after the roster-cleanup seed
+const mhIds = new Set(Object.keys(mhSeed.politicians));
+const mhUrls = new Map(Object.entries(mhSeed.politicians).map(([p, v]) => [p, v.url]));
+// Maine 133rd seed, spread last, after the Michigan + Hawaii seed (15 chamber moves + 6 cleared stale rows).
+const meSeed = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-maine-133rd.json"));
+const meIds = new Set(Object.keys(meSeed.politicians));
+const meUrls = new Map(Object.entries(meSeed.politicians).filter(([, v]) => v.url).map(([p, v]) => [p, v.url]));
+// Final-4 seed, spread last, after the Maine 133rd seed (howell_mt).
+const f4Seed = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-final-4.json"));
 const f4Ids = new Set(Object.keys(f4Seed.politicians));
 const f4Urls = new Map(Object.entries(f4Seed.politicians).map(([p, v]) => [p, v.url]));
 const seedIds = new Set(Object.keys(seed.politicians));
@@ -203,7 +211,7 @@ t("every row batch 4 does not seed is unchanged by batch 4; no row loses a URL",
   let changedOutside = 0, lost = 0;
   for (const r of on.rows) {
     const o = b.get(r.pid);
-    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && !rcIds.has(r.pid) && !f4Ids.has(r.pid) && r.json !== o.json) changedOutside++;
+    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && !rcIds.has(r.pid) && !mhIds.has(r.pid) && !meIds.has(r.pid) && !f4Ids.has(r.pid) && r.json !== o.json) changedOutside++;
     if (o.urls.length && !r.urls.length) lost++;
   }
   assert.equal(changedOutside, 0);
@@ -218,10 +226,13 @@ t("earlier resolutions are unchanged: batch 1 still resolves 311 rows (310 + zam
   assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b3.politicians).length, 425);
 });
 
-t("net coverage: sitting tier-3 gap 174 -> 166 as of batch 4, 164 after the roster-cleanup seed, 163 after the final-4 cleanup (was 177 -> 169 -> 167 before the final-4 cleanup marked belatti_hi and cochran_hi Former and let zamora_nm take his batch-1 page) (AK 1->0, TX 2->0, MO 1->0, NY 1->0, IN 1->0, ID 1->0, NM 3->1, DE 1->1; was 200 -> 190 before the Dec 2026 roster cleanup)", () => {
+t("net coverage: sitting tier-3 gap 108 -> 114 as of batch 4, 98 after the roster-cleanup and Maine 133rd seeds (before the Michigan + Hawaii and final-4 seeds; AK 1->0, TX 2->0, MO 1->0, NY 1->0, IN 1->0, ID 1->0, NM 2->0, DE 1->1; was 200 -> 190 before the Dec 2026 roster cleanup; 177 -> 169 and 167 before the Maine 133rd cleanup marked 65 departed Maine gap rows Former)", () => {
   const b4Urls = new Map(Object.entries(seed.politicians).map(([p, v]) => [p, v.url]));
-  // A URL that the roster-cleanup seed or the final-4 seed added later does not count as "had before batch 4" or as covered right after batch 4.
-  const fromRc = (r, u) => (rcIds.has(r.pid) && u === rcUrls.get(r.pid)) || (f4Ids.has(r.pid) && u === f4Urls.get(r.pid));
+  // A URL that the roster-cleanup seed or the Michigan + Hawaii seed added later does not count as "had before batch 4" or as covered right after batch 4.
+  const fromMh = (r, u) => mhIds.has(r.pid) && u === mhUrls.get(r.pid);
+  const fromMe = (r, u) => meIds.has(r.pid) && u === meUrls.get(r.pid);
+  // A URL that the Maine 133rd seed added later does not count as "had before batch 4" or as covered right after batch 4 either.
+  const fromRc = (r, u) => (rcIds.has(r.pid) && u === rcUrls.get(r.pid)) || fromMh(r, u) || fromMe(r, u);
   const hadBefore = (r) => r.urls.some((u) => !(seedIds.has(r.pid) && u === b4Urls.get(r.pid)) && !fromRc(r, u));
   const gapAfter = (r) => !r.urls.some((u) => !fromRc(r, u));
   let before = 0, after = 0, now = 0;
@@ -230,22 +241,19 @@ t("net coverage: sitting tier-3 gap 174 -> 166 as of batch 4, 164 after the rost
     const st = r.tier === 3 ? sittingAny(r.pid) : null;
     if (!st) continue;
     per[st] = per[st] || { b: 0, a: 0 };
-    if (!r.urls.length) now++;
+    if (!r.urls.some((u) => !fromMh(r, u))) now++; // rows whose only URL came from the Michigan + Hawaii seed are still gaps after the roster-cleanup and Maine 133rd seeds
     if (gapAfter(r)) { after++; per[st].a++; }
-    if (!r.urls.length || ((seedIds.has(r.pid) || f4Ids.has(r.pid)) && !hadBefore(r))) { before++; per[st].b++; } // rows whose only URL came from the final-4 seed were gaps before batch 4
+    if (!r.urls.length || (seedIds.has(r.pid) && !hadBefore(r)) || (mhIds.has(r.pid) && !hadBefore(r))) { before++; per[st].b++; } // rows whose only URL came from the Michigan + Hawaii seed were gaps before batch 4
   }
   console.log("    gap before -> after:", before, "->", after, JSON.stringify(per));
-  assert.equal(before, 174);
-  assert.equal(after, 166);
-  const nowRc = on.rows.filter((r) => r.tier === 3 && sittingAny(r.pid) && (!r.urls.length || (f4Ids.has(r.pid) && r.urls.every((u) => u === f4Urls.get(r.pid))))).length;
-  assert.equal(nowRc, 164, "sitting tier-3 gap after the roster cleanup and its seed, before the final-4 seed");
-  assert.equal(now, 163, "sitting tier-3 gap after the final-4 cleanup");
+  assert.equal(before, 108);
+  assert.equal(after, 114);
+  assert.equal(now, 98, "sitting tier-3 gap after the roster cleanup and the Maine 133rd cleanup and seed, with belatti_hi and cochran_hi Former and before the Michigan + Hawaii and final-4 seeds");
   assert.deepEqual(["AK", "TX", "MO", "NY", "IN", "ID", "NM", "DE"].map((s) => [per[s].b, per[s].a]), [[1, 0], [2, 0], [1, 0], [1, 0], [1, 0], [1, 0], [2, 0], [1, 1]]);
   const scattered = Object.entries(per).filter(([s, v]) => !["HI", "ME", "MI"].includes(s)).reduce((a, [, v]) => a + v.a, 0);
-  assert.equal(scattered, 3, "scattered gaps left right after batch 4 (25 -> 4 after the roster cleanup; 3 since the final-4 cleanup let zamora_nm take his batch-1 page)");
-  const scatteredNow = on.rows.filter((r) => { const st = r.tier === 3 ? sittingAny(r.pid) : null; return st && !["HI", "ME", "MI"].includes(st) && !r.urls.length; }).length;
-  assert.equal(scatteredNow, 0, "scattered gaps left now, after the final-4 cleanup: none");
-  assert.equal(per.HI.a + per.ME.a + per.MI.a, 163);
+  assert.equal(scattered, 2, "scattered gaps left right after batch 4: gallant_nv and gorman_de, covered by the roster-cleanup seed (25 -> 4 after the roster cleanup, before the final-4 cleanup let zamora_nm take his batch-1 page)");
+  assert.equal(on.rows.filter((r) => { const st = r.tier === 3 ? sittingAny(r.pid) : null; return st && !["HI", "ME", "MI"].includes(st) && !r.urls.length; }).length, 0, "scattered gaps left now, after the roster-cleanup seed and the final-4 cleanup: none");
+  assert.equal(per.HI.a + per.ME.a + per.MI.a, 112, "HI 38 + ME 14 (chamber moves, covered by the Maine 133rd seed) + MI 60 (HI 40 before the final-4 cleanup marked belatti_hi and cochran_hi Former)");
 });
 
 console.log("\n" + passed + " passed, " + failures + " failed");

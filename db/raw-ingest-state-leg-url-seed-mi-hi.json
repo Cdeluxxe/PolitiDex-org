@@ -1,0 +1,1398 @@
+{
+ "_note": "State-legislator URL seed for Michigan and Hawaii (stacked after batch 4 and the roster-cleanup seed, which already uses batch 5, so this file is batch 6). Same record shape as db/raw-ingest-openstates-member-pages-2026-12.json and db/raw-ingest-state-leg-url-seed-batch1/2/3/4.json, all left byte-for-byte unchanged; netlify/lib/raw-ingest-core.mjs merges these rows AFTER the roster-cleanup seed, batch 4, batch 3, batch 2, batch 1 and the Open States file before step 6 runs. Michigan rows: the member page on the official caucus site that the official Michigan House / Senate directories link (gophouse.org, housedems.com, senatedems.com), accepted by the new path-scoped Michigan caucus rule in page-ownership.mjs, or the Senate Republican member website listed by the official Senate directory, which already passes as campaign_site because the host names them. Hawaii rows: the official capitol.hawaii.gov/legislature/memberpage.aspx?member=<id> page, accepted by the Hawaii memberpage.aspx rule. belatti_hi (Della Au Belatti, retired Nov 3, 2026; HD 26 now Ian Ross) and cochran_hi (Elle Cochran, succeeded Nov 3, 2026 by Paele Kiakona, HD 14) are departed and not seeded; they are left for a roster cleanup. Maine (65) is left for its own 133rd-Legislature roster cleanup. Zero Tavily calls.",
+ "version": "state-leg-url-seed-mi-hi-v1",
+ "batch": 6,
+ "states": [
+  "MI",
+  "HI"
+ ],
+ "source": "https://gophouse.org/ ; https://housedems.com/ ; https://senatedems.com/ ; https://senate.michigan.gov/ ; https://data.openstates.org/people/current/mi.csv ; https://data.openstates.org/people/current/hi.csv ; https://www.capitol.hawaii.gov/legislature/memberpage.aspx ; https://lrb.hawaii.gov/wp-content/uploads/01-Legislature-Directory.pdf (fetched 2026-12-20)",
+ "fetched_on": "2026-12-20",
+ "summary": {
+  "seeded": 98,
+  "by_state_chamber": {
+   "HI house": 27,
+   "MI senate": 12,
+   "HI senate": 11,
+   "MI house": 48
+  },
+  "skipped_departed": [
+   "belatti_hi",
+   "cochran_hi"
+  ]
+ },
+ "politicians": {
+  "alcos_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=249",
+   "state": "HI",
+   "chamber": "house",
+   "district": "41",
+   "openstates_id": "ocd-person/21e33d30-ecf0-431b-ad89-429f026efc24",
+   "openstates_name": "David Alcos",
+   "accepted_because": [
+    "sitting Hawaii legislator (David Alcos) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for David Alcos (ocd-person/21e33d30-ecf0-431b-ad89-429f026efc24) lists them in the lower chamber, District 41",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=249",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "amato_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=250",
+   "state": "HI",
+   "chamber": "house",
+   "district": "11",
+   "openstates_id": "ocd-person/3c16b940-790f-43f2-946d-998b6177dc5a",
+   "openstates_name": "Terez Amato",
+   "accepted_because": [
+    "sitting Hawaii legislator (Terez Amato) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Terez Amato (ocd-person/3c16b940-790f-43f2-946d-998b6177dc5a) lists them in the lower chamber, District 11",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=250",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "anthony_mi": {
+   "url": "https://senatedems.com/anthony",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "21",
+   "openstates_id": "ocd-person/08eac592-a25a-444f-aea7-db0cdfa79e7b",
+   "openstates_name": "Sarah Anthony",
+   "accepted_because": [
+    "sitting Michigan legislator (Sarah E Anthony) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Sarah Anthony (ocd-person/08eac592-a25a-444f-aea7-db0cdfa79e7b) lists them in the upper chamber, District 21",
+    "the official Michigan caucus member page on senatedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "awa_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=225",
+   "state": "HI",
+   "chamber": "senate",
+   "district": "23",
+   "openstates_id": "ocd-person/be1149eb-5b0c-48fb-b9f2-9bee875479cc",
+   "openstates_name": "Brenton Awa",
+   "accepted_because": [
+    "sitting Hawaii legislator (Brenton Awa) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Brenton Awa (ocd-person/be1149eb-5b0c-48fb-b9f2-9bee875479cc) lists them in the upper chamber, District 23",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=225",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "bayer_mi": {
+   "url": "https://senatedems.com/bayer/",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "13",
+   "openstates_id": "ocd-person/3e24c95f-2ed8-442a-a41f-1a3a9a0b95ed",
+   "openstates_name": "Rosemary Bayer",
+   "accepted_because": [
+    "sitting Michigan legislator (Rosemary Bayer) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Rosemary Bayer (ocd-person/3e24c95f-2ed8-442a-a41f-1a3a9a0b95ed) lists them in the upper chamber, District 13",
+    "the official Michigan caucus member page on senatedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "bierlein_mi": {
+   "url": "https://gophouse.org/member/RepMatthewBierlein/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "97",
+   "openstates_id": "ocd-person/33fdbffe-7e3d-4146-bd91-bddc098a7bf3",
+   "openstates_name": "Matt Bierlein",
+   "accepted_because": [
+    "sitting Michigan legislator (Matthew Bierlein) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Matt Bierlein (ocd-person/33fdbffe-7e3d-4146-bd91-bddc098a7bf3) lists them in the lower chamber, District 97",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "brixie_mi": {
+   "url": "https://housedems.com/julie-brixie/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "73",
+   "openstates_id": "ocd-person/192ea166-adcc-4d74-b497-2fd4db882a00",
+   "openstates_name": "Julie Brixie",
+   "accepted_because": [
+    "sitting Michigan legislator (Julie Brixie) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Julie Brixie (ocd-person/192ea166-adcc-4d74-b497-2fd4db882a00) lists them in the lower chamber, District 73",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "carra_mi": {
+   "url": "https://gophouse.org/member/repstevecarra/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "36",
+   "openstates_id": "ocd-person/4dee484b-79f4-4ca2-92dc-2ed7e0623d6b",
+   "openstates_name": "Steve Carra",
+   "accepted_because": [
+    "sitting Michigan legislator (Steve Carra) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Steve Carra (ocd-person/4dee484b-79f4-4ca2-92dc-2ed7e0623d6b) lists them in the lower chamber, District 36",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "cavitt_mi": {
+   "url": "https://gophouse.org/member/RepCamCavitt/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "106",
+   "openstates_id": "ocd-person/60ae519b-a739-4dc5-80bb-c0161269607a",
+   "openstates_name": "Cam Cavitt",
+   "accepted_because": [
+    "sitting Michigan legislator (Cameron Cavitt) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Cam Cavitt (ocd-person/60ae519b-a739-4dc5-80bb-c0161269607a) lists them in the lower chamber, District 106",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "cherry_mi": {
+   "url": "https://senatedems.com/cherry/",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "27",
+   "openstates_id": "ocd-person/de1a4de4-aa34-4487-98f8-27b140fed784",
+   "openstates_name": "John Cherry",
+   "accepted_because": [
+    "sitting Michigan legislator (John Cherry) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for John Cherry (ocd-person/de1a4de4-aa34-4487-98f8-27b140fed784) lists them in the upper chamber, District 27",
+    "the official Michigan caucus member page on senatedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "decoite_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=161",
+   "state": "HI",
+   "chamber": "senate",
+   "district": "7",
+   "openstates_id": "ocd-person/d76e8f2c-2e55-4d2a-94e4-c13cc0a9e5e2",
+   "openstates_name": "Lynn DeCoite",
+   "accepted_because": [
+    "sitting Hawaii legislator (Lynn DeCoite) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Lynn DeCoite (ocd-person/d76e8f2c-2e55-4d2a-94e4-c13cc0a9e5e2) lists them in the upper chamber, District 7",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=161 (current Senate member id; the other listed id 33 is their earlier House page)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "desana_mi": {
+   "url": "https://gophouse.org/member/RepJamesDeSana/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "29",
+   "openstates_id": "ocd-person/af4a0996-bcf0-4e8f-9165-4290343e905f",
+   "openstates_name": "Jim DeSana",
+   "accepted_because": [
+    "sitting Michigan legislator (James DeSana) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Jim DeSana (ocd-person/af4a0996-bcf0-4e8f-9165-4290343e905f) lists them in the lower chamber, District 29",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "dru_kanuha": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=184",
+   "state": "HI",
+   "chamber": "senate",
+   "district": "3",
+   "openstates_id": "ocd-person/e75469cc-851a-4e63-9908-9e63b5215448",
+   "openstates_name": "Dru Kanuha",
+   "accepted_because": [
+    "sitting Hawaii legislator (Dru Kanuha) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Dru Kanuha (ocd-person/e75469cc-851a-4e63-9908-9e63b5215448) lists them in the upper chamber, District 3",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=184",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "edwards_mi": {
+   "url": "https://housedems.com/Kimberly-Edwards/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "12",
+   "openstates_id": "ocd-person/e1d87954-4ee4-4668-9075-c6240dbe8c9b",
+   "openstates_name": "Kimberly Edwards",
+   "accepted_because": [
+    "sitting Michigan legislator (Kimberly Edwards) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Kimberly Edwards (ocd-person/e1d87954-4ee4-4668-9075-c6240dbe8c9b) lists them in the lower chamber, District 12",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "elefante_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=229",
+   "state": "HI",
+   "chamber": "senate",
+   "district": "16",
+   "openstates_id": "ocd-person/22139704-8a26-4f4a-8a03-989990c21f37",
+   "openstates_name": "Brandon Elefante",
+   "accepted_because": [
+    "sitting Hawaii legislator (Brandon Elefante) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Brandon Elefante (ocd-person/22139704-8a26-4f4a-8a03-989990c21f37) lists them in the upper chamber, District 16",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=229",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "fairbairn_mi": {
+   "url": "https://gophouse.org/member/RepParkerFairbairn/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "107",
+   "openstates_id": "ocd-person/9cf66125-7bd7-4991-bee6-ddc21fd23b5d",
+   "openstates_name": "Parker Fairbairn",
+   "accepted_because": [
+    "sitting Michigan legislator (Parker Fairbairn) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Parker Fairbairn (ocd-person/9cf66125-7bd7-4991-bee6-ddc21fd23b5d) lists them in the lower chamber, District 107",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "fitzgerald_mi": {
+   "url": "https://housedems.com/John-Fitzgerald/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "83",
+   "openstates_id": "ocd-person/9f4f8b82-e4ee-4e50-a2ea-d46bbf264d34",
+   "openstates_name": "John Fitzgerald",
+   "accepted_because": [
+    "sitting Michigan legislator (John Fitzgerald) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for John Fitzgerald (ocd-person/9f4f8b82-e4ee-4e50-a2ea-d46bbf264d34) lists them in the lower chamber, District 83",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "fox_mi": {
+   "url": "https://gophouse.org/member/RepJosephFox/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "101",
+   "openstates_id": "ocd-person/ba49b4ef-08fb-48a0-b8a9-495a3605ef0a",
+   "openstates_name": "Joseph Fox",
+   "accepted_because": [
+    "sitting Michigan legislator (Joseph Fox) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Joseph Fox (ocd-person/ba49b4ef-08fb-48a0-b8a9-495a3605ef0a) lists them in the lower chamber, District 101",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "fukunaga_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=168",
+   "state": "HI",
+   "chamber": "senate",
+   "district": "11",
+   "openstates_id": "ocd-person/ca85a087-4a1f-450b-9386-11c13eb8c280",
+   "openstates_name": "Carol Fukunaga",
+   "accepted_because": [
+    "sitting Hawaii legislator (Carol Fukunaga) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Carol Fukunaga (ocd-person/ca85a087-4a1f-450b-9386-11c13eb8c280) lists them in the upper chamber, District 11",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=168",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "glanville_mi": {
+   "url": "https://housedems.com/carol-glanville/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "84",
+   "openstates_id": "ocd-person/86812673-e63a-4f36-aa3e-26de84380657",
+   "openstates_name": "Carol Glanville",
+   "accepted_because": [
+    "sitting Michigan legislator (Carol Glanville) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Carol Glanville (ocd-person/86812673-e63a-4f36-aa3e-26de84380657) lists them in the lower chamber, District 84",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "grandinetti_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=299",
+   "state": "HI",
+   "chamber": "house",
+   "district": "20",
+   "openstates_id": "ocd-person/bce62096-6c4d-4923-8826-7f67a6aaf35d",
+   "openstates_name": "Tina Grandinetti",
+   "accepted_because": [
+    "sitting Hawaii legislator (Tina Grandinetti) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Tina Grandinetti (ocd-person/bce62096-6c4d-4923-8826-7f67a6aaf35d) lists them in the lower chamber, District 20",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=299",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "hashem_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=55",
+   "state": "HI",
+   "chamber": "house",
+   "district": "19",
+   "openstates_id": "ocd-person/f2d1de1a-c206-46f7-8c5f-a6193229642f",
+   "openstates_name": "Mark Hashem",
+   "accepted_because": [
+    "sitting Hawaii legislator (Mark Hashem) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Mark Hashem (ocd-person/f2d1de1a-c206-46f7-8c5f-a6193229642f) lists them in the lower chamber, District 19",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=55",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "hoadley_mi": {
+   "url": "https://gophouse.org/member/RepMikeHoadley/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "99",
+   "openstates_id": "ocd-person/0991c39a-0216-491e-a2c1-e7b61b11275d",
+   "openstates_name": "Mike Hoadley",
+   "accepted_because": [
+    "sitting Michigan legislator (Mike Hoadley) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Mike Hoadley (ocd-person/0991c39a-0216-491e-a2c1-e7b61b11275d) lists them in the lower chamber, District 99",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "hoskins_mi": {
+   "url": "https://housedems.com/Jason-Hoskins/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "18",
+   "openstates_id": "ocd-person/d6da4c9b-26ef-4fa9-a1c6-a79d843abe09",
+   "openstates_name": "Jason Hoskins",
+   "accepted_because": [
+    "sitting Michigan legislator (Jason M Hoskins) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Jason Hoskins (ocd-person/d6da4c9b-26ef-4fa9-a1c6-a79d843abe09) lists them in the lower chamber, District 18",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "huizenga_mi": {
+   "url": "https://senatormarkhuizenga.com/",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "30",
+   "openstates_id": "ocd-person/8564d477-bb39-47a4-87e1-3ceacd7d3abe",
+   "openstates_name": "Mark Huizenga",
+   "accepted_because": [
+    "sitting Michigan legislator (Mark E Huizenga) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Mark Huizenga (ocd-person/8564d477-bb39-47a4-87e1-3ceacd7d3abe) lists them in the upper chamber, District 30",
+    "the official Michigan Senate directory website for them (senatormarkhuizenga.com), which names them in the host",
+    "page-ownership.mjs reads it as their own page (campaign_site: the host names them)"
+   ]
+  },
+  "hussey_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=302",
+   "state": "HI",
+   "chamber": "house",
+   "district": "29",
+   "openstates_id": "ocd-person/2f96974d-decf-46e2-8aed-adf60e072e1e",
+   "openstates_name": "Ikaika Hussey",
+   "accepted_because": [
+    "sitting Hawaii legislator (Ikaika Hussey) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Ikaika Hussey (ocd-person/2f96974d-decf-46e2-8aed-adf60e072e1e) lists them in the lower chamber, District 29",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=302",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "irwin_mi": {
+   "url": "https://senatedems.com/irwin/",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "15",
+   "openstates_id": "ocd-person/a1c1163d-af8d-4b88-9365-07717d4a45c3",
+   "openstates_name": "Jeff Irwin",
+   "accepted_because": [
+    "sitting Michigan legislator (Jeff Irwin) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Jeff Irwin (ocd-person/a1c1163d-af8d-4b88-9365-07717d4a45c3) lists them in the upper chamber, District 15",
+    "the official Michigan caucus member page on senatedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "iwamoto_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=301",
+   "state": "HI",
+   "chamber": "house",
+   "district": "25",
+   "openstates_id": "ocd-person/824eca2b-d968-4807-a48b-7b3df400a904",
+   "openstates_name": "Kim Coco Iwamoto",
+   "accepted_because": [
+    "sitting Hawaii legislator (Kim Coco Iwamoto) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Kim Coco Iwamoto (ocd-person/824eca2b-d968-4807-a48b-7b3df400a904) lists them in the lower chamber, District 25",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=301",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "jaime_greene_mi": {
+   "url": "https://gophouse.org/member/RepJaimeGreene/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "65",
+   "openstates_id": "ocd-person/fe33333e-a9ff-4279-ae47-1cc27703ee5c",
+   "openstates_name": "Jaime Greene",
+   "accepted_because": [
+    "sitting Michigan legislator (Jaime Greene) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Jaime Greene (ocd-person/fe33333e-a9ff-4279-ae47-1cc27703ee5c) lists them in the lower chamber, District 65",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "jay_deboyer": {
+   "url": "https://gophouse.org/member/RepJayDeBoyer/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "63",
+   "openstates_id": "ocd-person/569bf706-64ce-4dd7-8639-886beb018d8c",
+   "openstates_name": "Jay DeBoyer",
+   "accepted_because": [
+    "sitting Michigan legislator (Jay DeBoyer) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Jay DeBoyer (ocd-person/569bf706-64ce-4dd7-8639-886beb018d8c) lists them in the lower chamber, District 63",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "johnsen_mi": {
+   "url": "https://gophouse.org/member/RepGinaJohnsen/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "78",
+   "openstates_id": "ocd-person/37cbe31c-4d9d-4f77-847f-ce463e1bec58",
+   "openstates_name": "Gina Johnsen",
+   "accepted_because": [
+    "sitting Michigan legislator (Gina Johnsen) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Gina Johnsen (ocd-person/37cbe31c-4d9d-4f77-847f-ce463e1bec58) lists them in the lower chamber, District 78",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "kahaloa_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=264",
+   "state": "HI",
+   "chamber": "house",
+   "district": "6",
+   "openstates_id": "ocd-person/b6d9dda7-d2e1-443e-a19b-ee44ed891cad",
+   "openstates_name": "Kirstin Kahaloa",
+   "accepted_because": [
+    "sitting Hawaii legislator (Kirstin Kahaloa) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Kirstin Kahaloa (ocd-person/b6d9dda7-d2e1-443e-a19b-ee44ed891cad) lists them in the lower chamber, District 6",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=264",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "keohokalole_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=187",
+   "state": "HI",
+   "chamber": "senate",
+   "district": "24",
+   "openstates_id": "ocd-person/07ed1559-820e-4ea1-803e-024ce5359a87",
+   "openstates_name": "Jarrett Keohokalole",
+   "accepted_because": [
+    "sitting Hawaii legislator (Jarrett Keohokalole) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Jarrett Keohokalole (ocd-person/07ed1559-820e-4ea1-803e-024ce5359a87) lists them in the upper chamber, District 24",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=187 (current Senate member id; the other listed id 75 is their earlier House page)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "kim_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=189",
+   "state": "HI",
+   "chamber": "senate",
+   "district": "14",
+   "openstates_id": "ocd-person/f196e943-c8d6-4a35-96c2-252171c6529a",
+   "openstates_name": "Donna Kim",
+   "accepted_because": [
+    "sitting Hawaii legislator (Donna Kim) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Donna Kim (ocd-person/f196e943-c8d6-4a35-96c2-252171c6529a) lists them in the upper chamber, District 14",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=189",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "koleszar_mi": {
+   "url": "https://housedems.com/matt-koleszar/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "22",
+   "openstates_id": "ocd-person/42a456fa-8979-468f-b2a6-30f81ff20299",
+   "openstates_name": "Matt Koleszar",
+   "accepted_because": [
+    "sitting Michigan legislator (Matt Koleszar) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Matt Koleszar (ocd-person/42a456fa-8979-468f-b2a6-30f81ff20299) lists them in the lower chamber, District 22",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "kong_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=78",
+   "state": "HI",
+   "chamber": "house",
+   "district": "33",
+   "openstates_id": "ocd-person/cbf4fe33-42cf-41c2-b689-5e4c0ff150f6",
+   "openstates_name": "Sam Kong",
+   "accepted_because": [
+    "sitting Hawaii legislator (Sam Kong) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Sam Kong (ocd-person/cbf4fe33-42cf-41c2-b689-5e4c0ff150f6) lists them in the lower chamber, District 33",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=78",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "kouchi_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=192",
+   "state": "HI",
+   "chamber": "senate",
+   "district": "8",
+   "openstates_id": "ocd-person/3ca1b2e5-0c68-4be1-ba5b-b0d935b85e6f",
+   "openstates_name": "Ron Kouchi",
+   "accepted_because": [
+    "sitting Hawaii legislator (Ron Kouchi) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Ron Kouchi (ocd-person/3ca1b2e5-0c68-4be1-ba5b-b0d935b85e6f) lists them in the upper chamber, District 8",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=192",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "kuhn_mi": {
+   "url": "https://gophouse.org/member/RepTomKuhn/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "57",
+   "openstates_id": "ocd-person/58e6e432-e6a2-44f4-8dda-cc3d8e01ca7e",
+   "openstates_name": "Tom Kuhn",
+   "accepted_because": [
+    "sitting Michigan legislator (Thomas Kuhn) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Tom Kuhn (ocd-person/58e6e432-e6a2-44f4-8dda-cc3d8e01ca7e) lists them in the lower chamber, District 57",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "kunse_mi": {
+   "url": "https://gophouse.org/member/RepTomKunse/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "100",
+   "openstates_id": "ocd-person/462dc80a-8642-40d7-9c22-f6234da5451e",
+   "openstates_name": "Tom Kunse",
+   "accepted_because": [
+    "sitting Michigan legislator (Tom Kunse) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Tom Kunse (ocd-person/462dc80a-8642-40d7-9c22-f6234da5451e) lists them in the lower chamber, District 100",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "kusch_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=297",
+   "state": "HI",
+   "chamber": "house",
+   "district": "1",
+   "openstates_id": "ocd-person/fb23dd18-ee42-45da-9fc5-8379ced56c88",
+   "openstates_name": "Matthias Kusch",
+   "accepted_because": [
+    "sitting Hawaii legislator (Matthias Kusch) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Matthias Kusch (ocd-person/fb23dd18-ee42-45da-9fc5-8379ced56c88) lists them in the lower chamber, District 1",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=297",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "la_chica_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=292",
+   "state": "HI",
+   "chamber": "house",
+   "district": "37",
+   "openstates_id": "ocd-person/9957f6f1-9231-45b3-940f-2122c1caf3f7",
+   "openstates_name": "Trish La Chica",
+   "accepted_because": [
+    "sitting Hawaii legislator (Trish La Chica) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Trish La Chica (ocd-person/9957f6f1-9231-45b3-940f-2122c1caf3f7) lists them in the lower chamber, District 37",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=292",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "lauwers_mi": {
+   "url": "https://www.senatordanlauwers.com/",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "25",
+   "openstates_id": "ocd-person/30afc35e-fa35-448c-b303-e0f6cc456c77",
+   "openstates_name": "Dan Lauwers",
+   "accepted_because": [
+    "sitting Michigan legislator (Dan Lauwers) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Dan Lauwers (ocd-person/30afc35e-fa35-448c-b303-e0f6cc456c77) lists them in the upper chamber, District 25",
+    "the official Michigan Senate directory website for them (www.senatordanlauwers.com), which names them in the host",
+    "page-ownership.mjs reads it as their own page (campaign_site: the host names them)"
+   ]
+  },
+  "lee_loy_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=298",
+   "state": "HI",
+   "chamber": "house",
+   "district": "2",
+   "openstates_id": "ocd-person/6311f34d-9611-42be-be12-017fcc0f7aa6",
+   "openstates_name": "Sue Lee Loy",
+   "accepted_because": [
+    "sitting Hawaii legislator (Sue Lee Loy) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Sue Lee Loy (ocd-person/6311f34d-9611-42be-be12-017fcc0f7aa6) lists them in the lower chamber, District 2",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=298",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "liberati_mi": {
+   "url": "https://housedems.com/Tullio-Liberati/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "2",
+   "openstates_id": "ocd-person/4d548157-c00e-4131-bf2b-5838ffc5281a",
+   "openstates_name": "Tullio Liberati",
+   "accepted_because": [
+    "sitting Michigan legislator (Tullio Liberati Jr.) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Tullio Liberati (ocd-person/4d548157-c00e-4131-bf2b-5838ffc5281a) lists them in the lower chamber, District 2",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "lightner_mi": {
+   "url": "https://gophouse.org/member/repsarahlightner/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "45",
+   "openstates_id": "ocd-person/ef5b60a6-d301-4433-8e85-6c14ba254011",
+   "openstates_name": "Sarah Lightner",
+   "accepted_because": [
+    "sitting Michigan legislator (Sarah Lightner) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Sarah Lightner (ocd-person/ef5b60a6-d301-4433-8e85-6c14ba254011) lists them in the lower chamber, District 45",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "longjohn_mi": {
+   "url": "https://housedems.com/matt-longjohn/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "40",
+   "openstates_id": "ocd-person/cf865d78-f3ea-43f7-b843-a06dbb4bf4be",
+   "openstates_name": "Matt Longjohn",
+   "accepted_because": [
+    "sitting Michigan legislator (Matt Longjohn) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Matt Longjohn (ocd-person/cf865d78-f3ea-43f7-b843-a06dbb4bf4be) lists them in the lower chamber, District 40",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "macdonell_mi": {
+   "url": "https://housedems.com/Sharon-MacDonell/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "56",
+   "openstates_id": "ocd-person/55a6fa48-006b-48ee-bffd-655ed7e56fce",
+   "openstates_name": "Sharon MacDonell",
+   "accepted_because": [
+    "sitting Michigan legislator (Sharon MacDonell) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Sharon MacDonell (ocd-person/55a6fa48-006b-48ee-bffd-655ed7e56fce) lists them in the lower chamber, District 56",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "maddock_mi": {
+   "url": "https://gophouse.org/member/repmattmaddock/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "51",
+   "openstates_id": "ocd-person/241c969f-c72f-4acb-9a37-529e6ec0d955",
+   "openstates_name": "Matt Maddock",
+   "accepted_because": [
+    "sitting Michigan legislator (Matt Maddock) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Matt Maddock (ocd-person/241c969f-c72f-4acb-9a37-529e6ec0d955) lists them in the lower chamber, District 51",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "markkanen_mi": {
+   "url": "https://gophouse.org/member/repgregmarkkanen/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "110",
+   "openstates_id": "ocd-person/a3b57cdd-ae52-49af-9456-bc1f212fe970",
+   "openstates_name": "Greg Markkanen",
+   "accepted_because": [
+    "sitting Michigan legislator (Gregory Markkanen) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Greg Markkanen (ocd-person/a3b57cdd-ae52-49af-9456-bc1f212fe970) lists them in the lower chamber, District 110",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "marten_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=87",
+   "state": "HI",
+   "chamber": "house",
+   "district": "51",
+   "openstates_id": "ocd-person/c4ea2b48-612d-42f4-b396-6f13c86bfe5b",
+   "openstates_name": "Lisa Marten",
+   "accepted_because": [
+    "sitting Hawaii legislator (Lisa Marten) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Lisa Marten (ocd-person/c4ea2b48-612d-42f4-b396-6f13c86bfe5b) lists them in the lower chamber, District 51",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=87",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "matayoshi_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=89",
+   "state": "HI",
+   "chamber": "house",
+   "district": "49",
+   "openstates_id": "ocd-person/78cc3d2c-31b6-421f-a666-5a96ca3fe65a",
+   "openstates_name": "Scot Matayoshi",
+   "accepted_because": [
+    "sitting Hawaii legislator (Scot Matayoshi) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Scot Matayoshi (ocd-person/78cc3d2c-31b6-421f-a666-5a96ca3fe65a) lists them in the lower chamber, District 49",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=89",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "mckelvey_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=241",
+   "state": "HI",
+   "chamber": "senate",
+   "district": "6",
+   "openstates_id": "ocd-person/d31a4d99-d6f1-42f8-b902-b6bff3c667e8",
+   "openstates_name": "Angus McKelvey",
+   "accepted_because": [
+    "sitting Hawaii legislator (Angus McKelvey) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Angus McKelvey (ocd-person/d31a4d99-d6f1-42f8-b902-b6bff3c667e8) lists them in the upper chamber, District 6",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=241 (current Senate member id; the other listed id 92 is their earlier House page)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "meerman_mi": {
+   "url": "https://gophouse.org/member/replukemeerman/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "89",
+   "openstates_id": "ocd-person/187a5c10-ccc0-4c94-a4c9-4c208ace4776",
+   "openstates_name": "Luke Meerman",
+   "accepted_because": [
+    "sitting Michigan legislator (Luke Meerman) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Luke Meerman (ocd-person/187a5c10-ccc0-4c94-a4c9-4c208ace4776) lists them in the lower chamber, District 89",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "mike_lee_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=305",
+   "state": "HI",
+   "chamber": "house",
+   "district": "50",
+   "openstates_id": "ocd-person/12d661c2-2391-4504-973d-e905022d3134",
+   "openstates_name": "Mike Lee",
+   "accepted_because": [
+    "sitting Hawaii legislator (Mike Lee) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Mike Lee (ocd-person/12d661c2-2391-4504-973d-e905022d3134) lists them in the lower chamber, District 50",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=305",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "miller_mi": {
+   "url": "https://housedems.com/Reggie-Miller/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "31",
+   "openstates_id": "ocd-person/50d75ced-0a70-4f88-aada-57015d799fd0",
+   "openstates_name": "Reggie Miller",
+   "accepted_because": [
+    "sitting Michigan legislator (Reggie Miller) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Reggie Miller (ocd-person/50d75ced-0a70-4f88-aada-57015d799fd0) lists them in the lower chamber, District 31",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "morikawa_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=96",
+   "state": "HI",
+   "chamber": "house",
+   "district": "17",
+   "openstates_id": "ocd-person/587a16dd-bb53-4164-829b-5e1703e06201",
+   "openstates_name": "Dee Morikawa",
+   "accepted_because": [
+    "sitting Hawaii legislator (Dee Morikawa) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Dee Morikawa (ocd-person/587a16dd-bb53-4164-829b-5e1703e06201) lists them in the lower chamber, District 17",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=96",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "myers_phillips_mi": {
+   "url": "https://housedems.com/Tonya-Myers-Phillips/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "7",
+   "openstates_id": "ocd-person/787d9bda-d4dd-47fe-aaf0-348c505211e4",
+   "openstates_name": "Tonya Phillips",
+   "accepted_because": [
+    "sitting Michigan legislator (Tonya Myers Phillips) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Tonya Phillips (ocd-person/787d9bda-d4dd-47fe-aaf0-348c505211e4) lists them in the lower chamber, District 7",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "oneal_mi": {
+   "url": "https://housedems.com/amos-oneal/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "94",
+   "openstates_id": "ocd-person/5f160dff-1ce1-4606-a469-fdd08125beb4",
+   "openstates_name": "Amos O'Neal",
+   "accepted_because": [
+    "sitting Michigan legislator (Amos O'Neal) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Amos O'Neal (ocd-person/5f160dff-1ce1-4606-a469-fdd08125beb4) lists them in the lower chamber, District 94",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "paiz_mi": {
+   "url": "https://housedems.com/Veronica-Paiz/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "10",
+   "openstates_id": "ocd-person/8c335851-e7f6-40d6-b83c-fe413f21934e",
+   "openstates_name": "Veronica Paiz",
+   "accepted_because": [
+    "sitting Michigan legislator (Veronica Paiz) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Veronica Paiz (ocd-person/8c335851-e7f6-40d6-b83c-fe413f21934e) lists them in the lower chamber, District 10",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "pavlov_mi": {
+   "url": "https://gophouse.org/member/RepJosephGPavlov/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "64",
+   "openstates_id": "ocd-person/65bb5257-9a90-4b14-a7bd-aee9efd0ab55",
+   "openstates_name": "Joe Pavlov",
+   "accepted_because": [
+    "sitting Michigan legislator (Joseph Pavlov) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Joe Pavlov (ocd-person/65bb5257-9a90-4b14-a7bd-aee9efd0ab55) lists them in the lower chamber, District 64",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "poepoe_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=284",
+   "state": "HI",
+   "chamber": "house",
+   "district": "13",
+   "openstates_id": "ocd-person/c6f087db-713b-43c2-b557-7306f62ee15c",
+   "openstates_name": "Mahina Poepoe",
+   "accepted_because": [
+    "sitting Hawaii legislator (Mahina Poepoe) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Mahina Poepoe (ocd-person/c6f087db-713b-43c2-b557-7306f62ee15c) lists them in the lower chamber, District 13",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=284",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "polehanki_mi": {
+   "url": "https://senatedems.com/polehanki",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "5",
+   "openstates_id": "ocd-person/f266a938-3705-4c7c-994f-859b2b6024dc",
+   "openstates_name": "Dayna Polehanki",
+   "accepted_because": [
+    "sitting Michigan legislator (Dayna Polehanki) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Dayna Polehanki (ocd-person/f266a938-3705-4c7c-994f-859b2b6024dc) lists them in the upper chamber, District 5",
+    "the official Michigan caucus member page on senatedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "posthumus_mi": {
+   "url": "https://gophouse.org/member/repbryanposthumus/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "90",
+   "openstates_id": "ocd-person/c925c469-552f-448d-a89f-ef456e15da21",
+   "openstates_name": "Bryan Posthumus",
+   "accepted_because": [
+    "sitting Michigan legislator (Bryan Posthumus) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Bryan Posthumus (ocd-person/c925c469-552f-448d-a89f-ef456e15da21) lists them in the lower chamber, District 90",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "prestin_mi": {
+   "url": "https://gophouse.org/member/RepDavePrestin/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "108",
+   "openstates_id": "ocd-person/addfe9a4-4b73-4dec-95a9-4bb7cd0d6bd2",
+   "openstates_name": "Dave Prestin",
+   "accepted_because": [
+    "sitting Michigan legislator (David Prestin) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Dave Prestin (ocd-person/addfe9a4-4b73-4dec-95a9-4bb7cd0d6bd2) lists them in the lower chamber, District 108",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "price_mi": {
+   "url": "https://housedems.com/Natalie-Price/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "6",
+   "openstates_id": "ocd-person/2c6f93a7-f08a-4ad4-9424-cdd857401e6e",
+   "openstates_name": "Natalie Price",
+   "accepted_because": [
+    "sitting Michigan legislator (Natalie Price) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Natalie Price (ocd-person/2c6f93a7-f08a-4ad4-9424-cdd857401e6e) lists them in the lower chamber, District 6",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "quinlan_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=112",
+   "state": "HI",
+   "chamber": "house",
+   "district": "47",
+   "openstates_id": "ocd-person/078931f6-9caa-4ba0-9f53-2b27e13ed400",
+   "openstates_name": "Sean Quinlan",
+   "accepted_because": [
+    "sitting Hawaii legislator (Sean Quinlan) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Sean Quinlan (ocd-person/078931f6-9caa-4ba0-9f53-2b27e13ed400) lists them in the lower chamber, District 47",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=112",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "ratcliffe_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=311",
+   "state": "HI",
+   "chamber": "house",
+   "district": "28",
+   "openstates_id": "ocd-person/6003933a-c572-4df8-8ad8-d3a4f8e70882",
+   "openstates_name": "Cov Ratcliffe",
+   "accepted_because": [
+    "sitting Hawaii legislator (Cov Ratcliffe) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Cov Ratcliffe (ocd-person/6003933a-c572-4df8-8ad8-d3a4f8e70882) lists them in the lower chamber, District 28",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=311",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "richards_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=244",
+   "state": "HI",
+   "chamber": "senate",
+   "district": "4",
+   "openstates_id": "ocd-person/ff0ea974-b3aa-4261-aa1b-fa9cf74b3728",
+   "openstates_name": "Tim Richards",
+   "accepted_because": [
+    "sitting Hawaii legislator (Tim Richards) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Tim Richards (ocd-person/ff0ea974-b3aa-4261-aa1b-fa9cf74b3728) lists them in the upper chamber, District 4",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=244",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "rigas_mi": {
+   "url": "https://gophouse.org/member/RepAngelaRigas/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "79",
+   "openstates_id": "ocd-person/527d59db-a346-4a91-8f98-e1b57947b58c",
+   "openstates_name": "Angela Rigas",
+   "accepted_because": [
+    "sitting Michigan legislator (Angela Rigas) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Angela Rigas (ocd-person/527d59db-a346-4a91-8f98-e1b57947b58c) lists them in the lower chamber, District 79",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "rogers_mi": {
+   "url": "https://housedems.com/Julie-Rogers/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "41",
+   "openstates_id": "ocd-person/5154033e-e367-449c-a719-9437a309e269",
+   "openstates_name": "Julie Rogers",
+   "accepted_because": [
+    "sitting Michigan legislator (Julie M. Rogers) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Julie Rogers (ocd-person/5154033e-e367-449c-a719-9437a309e269) lists them in the lower chamber, District 41",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "santana_mi": {
+   "url": "https://senatedems.com/santana",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "2",
+   "openstates_id": "ocd-person/8e302b97-4868-4575-a56f-3881e91ae0f8",
+   "openstates_name": "Sylvia Santana",
+   "accepted_because": [
+    "sitting Michigan legislator (Sylvia A Santana) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Sylvia Santana (ocd-person/8e302b97-4868-4575-a56f-3881e91ae0f8) lists them in the upper chamber, District 2",
+    "the official Michigan caucus member page on senatedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "singh_mi": {
+   "url": "https://senatedems.com/singh",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "28",
+   "openstates_id": "ocd-person/9271c2c7-01d8-44f1-95a4-1496b8716268",
+   "openstates_name": "Sam Singh",
+   "accepted_because": [
+    "sitting Michigan legislator (Sam Singh) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Sam Singh (ocd-person/9271c2c7-01d8-44f1-95a4-1496b8716268) lists them in the upper chamber, District 28",
+    "the official Michigan caucus member page on senatedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "skaggs_mi": {
+   "url": "https://housedems.com/Phil-Skaggs/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "80",
+   "openstates_id": "ocd-person/a61c6338-85df-446c-854a-17991386d252",
+   "openstates_name": "Phil Skaggs",
+   "accepted_because": [
+    "sitting Michigan legislator (Phil Skaggs) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Phil Skaggs (ocd-person/a61c6338-85df-446c-854a-17991386d252) lists them in the lower chamber, District 80",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "snyder_mi": {
+   "url": "https://housedems.com/Will-Snyder/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "87",
+   "openstates_id": "ocd-person/6f36a657-51ea-4c74-b1fd-7bc69ad222bd",
+   "openstates_name": "Will Snyder",
+   "accepted_because": [
+    "sitting Michigan legislator (Will Snyder) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Will Snyder (ocd-person/6f36a657-51ea-4c74-b1fd-7bc69ad222bd) lists them in the lower chamber, District 87",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "souza_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=288",
+   "state": "HI",
+   "chamber": "house",
+   "district": "43",
+   "openstates_id": "ocd-person/207b309f-9e03-4834-85cb-083725f7a7ab",
+   "openstates_name": "Kanani Souza",
+   "accepted_because": [
+    "sitting Hawaii legislator (Kanani Souza) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Kanani Souza (ocd-person/207b309f-9e03-4834-85cb-083725f7a7ab) lists them in the lower chamber, District 43",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=288",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "st_germaine_mi": {
+   "url": "https://gophouse.org/member/RepAliciaStGermaine/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "62",
+   "openstates_id": "ocd-person/81da0894-0569-4c8d-9c4e-befd39650fee",
+   "openstates_name": "Alicia St. Germaine",
+   "accepted_because": [
+    "sitting Michigan legislator (Alicia St. Germaine) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Alicia St. Germaine (ocd-person/81da0894-0569-4c8d-9c4e-befd39650fee) lists them in the lower chamber, District 62",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "steele_mi": {
+   "url": "https://gophouse.org/member/RepDonniSteele/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "54",
+   "openstates_id": "ocd-person/4a5a14f9-56b4-4f7a-ad0c-bfe3750912a3",
+   "openstates_name": "Donni Steele",
+   "accepted_because": [
+    "sitting Michigan legislator (Donni Steele) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Donni Steele (ocd-person/4a5a14f9-56b4-4f7a-ad0c-bfe3750912a3) lists them in the lower chamber, District 54",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "takayama_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=130",
+   "state": "HI",
+   "chamber": "house",
+   "district": "34",
+   "openstates_id": "ocd-person/33584899-9773-4fa2-96aa-869a6da7cf19",
+   "openstates_name": "Gregg Takayama",
+   "accepted_because": [
+    "sitting Hawaii legislator (Gregg Takayama) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Gregg Takayama (ocd-person/33584899-9773-4fa2-96aa-869a6da7cf19) lists them in the lower chamber, District 34",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=130",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "takenouchi_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=290",
+   "state": "HI",
+   "chamber": "house",
+   "district": "27",
+   "openstates_id": "ocd-person/928645f2-46ed-4153-ab60-5b7a8250dab3",
+   "openstates_name": "Jenna Takenouchi",
+   "accepted_because": [
+    "sitting Hawaii legislator (Jenna Takenouchi) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Jenna Takenouchi (ocd-person/928645f2-46ed-4153-ab60-5b7a8250dab3) lists them in the lower chamber, District 27",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=290",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "tam_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=132",
+   "state": "HI",
+   "chamber": "house",
+   "district": "24",
+   "openstates_id": "ocd-person/0ce91900-de38-4ab2-a6fe-089b04b20b74",
+   "openstates_name": "Adrian Tam",
+   "accepted_because": [
+    "sitting Hawaii legislator (Adrian Tam) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Adrian Tam (ocd-person/0ce91900-de38-4ab2-a6fe-089b04b20b74) lists them in the lower chamber, District 24",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=132",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "tarnas_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=135",
+   "state": "HI",
+   "chamber": "house",
+   "district": "8",
+   "openstates_id": "ocd-person/fca91474-67f3-4b01-a985-6b0ddbfb2227",
+   "openstates_name": "David Tarnas",
+   "accepted_because": [
+    "sitting Hawaii legislator (David Tarnas) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for David Tarnas (ocd-person/fca91474-67f3-4b01-a985-6b0ddbfb2227) lists them in the lower chamber, District 8",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=135",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "tate_mi": {
+   "url": "https://housedems.com/joe-tate/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "9",
+   "openstates_id": "ocd-person/19b8cf37-0b98-4194-9d2c-db6da3fae35c",
+   "openstates_name": "Joe Tate",
+   "accepted_because": [
+    "sitting Michigan legislator (Joseph Tate) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Joe Tate (ocd-person/19b8cf37-0b98-4194-9d2c-db6da3fae35c) lists them in the lower chamber, District 9",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "templo_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=303",
+   "state": "HI",
+   "chamber": "house",
+   "district": "30",
+   "openstates_id": "ocd-person/58181d36-e194-462d-a3cb-b3ab7615fbf9",
+   "openstates_name": "Shirley Templo",
+   "accepted_because": [
+    "sitting Hawaii legislator (Shirley Templo) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Shirley Templo (ocd-person/58181d36-e194-462d-a3cb-b3ab7615fbf9) lists them in the lower chamber, District 30",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=303",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "theis_mi": {
+   "url": "https://www.senatorlanatheis.com/",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "22",
+   "openstates_id": "ocd-person/4fa99fea-71fd-4f21-9f75-157e6a946c80",
+   "openstates_name": "Lana Theis",
+   "accepted_because": [
+    "sitting Michigan legislator (Lana Theis) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Lana Theis (ocd-person/4fa99fea-71fd-4f21-9f75-157e6a946c80) lists them in the upper chamber, District 22",
+    "the official Michigan Senate directory website for them (www.senatorlanatheis.com), which names them in the host",
+    "page-ownership.mjs reads it as their own page (campaign_site: the host names them)"
+   ]
+  },
+  "tisdel_mi": {
+   "url": "https://gophouse.org/member/repmarktisdel/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "55",
+   "openstates_id": "ocd-person/a5bb89cb-ac42-47c0-bcc8-96bf18e4d865",
+   "openstates_name": "Mark Tisdel",
+   "accepted_because": [
+    "sitting Michigan legislator (Mark A Tisdel) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Mark Tisdel (ocd-person/a5bb89cb-ac42-47c0-bcc8-96bf18e4d865) lists them in the lower chamber, District 55",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "todd_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=137",
+   "state": "HI",
+   "chamber": "house",
+   "district": "3",
+   "openstates_id": "ocd-person/6f62978c-5c1e-4a93-b182-caa7b97d45e0",
+   "openstates_name": "Chris Todd",
+   "accepted_because": [
+    "sitting Hawaii legislator (Chris Todd) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Chris Todd (ocd-person/6f62978c-5c1e-4a93-b182-caa7b97d45e0) lists them in the lower chamber, District 3",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=137",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "tsernoglou_mi": {
+   "url": "https://housedems.com/Penelope-Tsernoglou/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "75",
+   "openstates_id": "ocd-person/026c8d4d-bdd5-4b1f-838e-12c191323540",
+   "openstates_name": "Penelope Tsernoglou",
+   "accepted_because": [
+    "sitting Michigan legislator (Penelope Tsernoglou) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Penelope Tsernoglou (ocd-person/026c8d4d-bdd5-4b1f-838e-12c191323540) lists them in the lower chamber, District 75",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "vanderwall_mi": {
+   "url": "https://gophouse.org/member/RepCurtisVanderWall/posts",
+   "state": "MI",
+   "chamber": "house",
+   "district": "102",
+   "openstates_id": "ocd-person/b0804883-3f8c-4341-bbc1-26a0346b37c4",
+   "openstates_name": "Curt VanderWall",
+   "accepted_because": [
+    "sitting Michigan legislator (Curtis S VanderWall) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Curt VanderWall (ocd-person/b0804883-3f8c-4341-bbc1-26a0346b37c4) lists them in the lower chamber, District 102",
+    "the official Michigan caucus member page on gophouse.org, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "victory_mi": {
+   "url": "https://www.senatorrogervictory.com/",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "31",
+   "openstates_id": "ocd-person/cd36ab04-a62b-41fa-8b91-d6c792f6719e",
+   "openstates_name": "Roger Victory",
+   "accepted_because": [
+    "sitting Michigan legislator (Roger Victory) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Roger Victory (ocd-person/cd36ab04-a62b-41fa-8b91-d6c792f6719e) lists them in the upper chamber, District 31",
+    "the official Michigan Senate directory website for them (www.senatorrogervictory.com), which names them in the host",
+    "page-ownership.mjs reads it as their own page (campaign_site: the host names them)"
+   ]
+  },
+  "wakai_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=217",
+   "state": "HI",
+   "chamber": "senate",
+   "district": "15",
+   "openstates_id": "ocd-person/5ef4a0ba-e9b0-4a62-9ac7-42d88308f3df",
+   "openstates_name": "Glenn Wakai",
+   "accepted_because": [
+    "sitting Hawaii legislator (Glenn Wakai) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Glenn Wakai (ocd-person/5ef4a0ba-e9b0-4a62-9ac7-42d88308f3df) lists them in the upper chamber, District 15",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=217 (current Senate member id, cited by LegiList hi-217 and SenGov; the other listed id 141 is not their current Senate page)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "wegela_mi": {
+   "url": "https://housedems.com/Dylan-Wegela/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "26",
+   "openstates_id": "ocd-person/07ff51f1-6cd0-4004-b618-bc70e5a2e551",
+   "openstates_name": "Dylan Wegela",
+   "accepted_because": [
+    "sitting Michigan legislator (Dylan Wegela) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Dylan Wegela (ocd-person/07ff51f1-6cd0-4004-b618-bc70e5a2e551) lists them in the lower chamber, District 26",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "whitsett_mi": {
+   "url": "https://housedems.com/karen-whitsett/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "4",
+   "openstates_id": "ocd-person/1b71cbce-bf12-4009-b1cd-79da2f22b9aa",
+   "openstates_name": "Karen Whitsett",
+   "accepted_because": [
+    "sitting Michigan legislator (Karen Whitsett) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Karen Whitsett (ocd-person/1b71cbce-bf12-4009-b1cd-79da2f22b9aa) lists them in the lower chamber, District 4",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "witwer_mi": {
+   "url": "https://housedems.com/angela-witwer/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "76",
+   "openstates_id": "ocd-person/0db39d07-a543-4e52-82b0-457f406855e8",
+   "openstates_name": "Angela Witwer",
+   "accepted_because": [
+    "sitting Michigan legislator (Angela Witwer) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Angela Witwer (ocd-person/0db39d07-a543-4e52-82b0-457f406855e8) lists them in the lower chamber, District 76",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "wojno_mi": {
+   "url": "https://senatedems.com/wojno",
+   "state": "MI",
+   "chamber": "senate",
+   "district": "10",
+   "openstates_id": "ocd-person/1d71200f-5f95-46e8-ac9b-a35c6c0178d8",
+   "openstates_name": "Paul Wojno",
+   "accepted_because": [
+    "sitting Michigan legislator (Paul Wojno) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Paul Wojno (ocd-person/1d71200f-5f95-46e8-ac9b-a35c6c0178d8) lists them in the upper chamber, District 10",
+    "the official Michigan caucus member page on senatedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "woodson_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=146",
+   "state": "HI",
+   "chamber": "house",
+   "district": "9",
+   "openstates_id": "ocd-person/5d9e6c9d-a94b-4ff6-9828-ed2ce8ceeab0",
+   "openstates_name": "Justin Woodson",
+   "accepted_because": [
+    "sitting Hawaii legislator (Justin Woodson) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Justin Woodson (ocd-person/5d9e6c9d-a94b-4ff6-9828-ed2ce8ceeab0) lists them in the lower chamber, District 9",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=146",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "xiong_mi": {
+   "url": "https://housedems.com/mai-xiong/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "13",
+   "openstates_id": "ocd-person/cd44a574-079b-4fd8-82cd-0daea8d7ff96",
+   "openstates_name": "Mai Xiong",
+   "accepted_because": [
+    "sitting Michigan legislator (Mai Xiong) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Mai Xiong (ocd-person/cd44a574-079b-4fd8-82cd-0daea8d7ff96) lists them in the lower chamber, District 13",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "yamashita_hi": {
+   "url": "https://www.capitol.hawaii.gov/legislature/memberpage.aspx?member=149",
+   "state": "HI",
+   "chamber": "house",
+   "district": "12",
+   "openstates_id": "ocd-person/51f31e1a-2fe4-4029-b49c-c3affa0b848d",
+   "openstates_name": "Kyle Yamashita",
+   "accepted_because": [
+    "sitting Hawaii legislator (Kyle Yamashita) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States HI record for Kyle Yamashita (ocd-person/51f31e1a-2fe4-4029-b49c-c3affa0b848d) lists them in the lower chamber, District 12",
+    "the official Hawaii State Legislature member page capitol.hawaii.gov/legislature/memberpage.aspx?member=149",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "young_mi": {
+   "url": "https://housedems.com/Stephanie-Young/",
+   "state": "MI",
+   "chamber": "house",
+   "district": "16",
+   "openstates_id": "ocd-person/ea254169-e403-4e29-ab06-8f40fb869ac2",
+   "openstates_name": "Stephanie Young",
+   "accepted_because": [
+    "sitting Michigan legislator (Stephanie A Young) on the PolitiDex roster with no raw-ingest URL",
+    "the current Open States MI record for Stephanie Young (ocd-person/ea254169-e403-4e29-ab06-8f40fb869ac2) lists them in the lower chamber, District 16",
+    "the official Michigan caucus member page on housedems.com, the member page the official Michigan Legislature directory links for them",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  }
+ }
+}
