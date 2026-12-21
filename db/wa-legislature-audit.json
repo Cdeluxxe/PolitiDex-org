@@ -1,0 +1,1833 @@
+{
+  "state": "WA",
+  "stateName": "Washington",
+  "legislature": "Washington State Legislature",
+  "session": "2025-2026 Biennium (69th Legislature)",
+  "allTalliesVerified": true,
+  "unrecognizedNames": [],
+  "ambiguousNames": [],
+  "counts": {
+    "curatedBills": 34,
+    "countingRolls": 68,
+    "senateRolls": 34,
+    "houseRolls": 34,
+    "lopsidedRollsSkipped": 0,
+    "totalChamberVoteRows": 4991,
+    "matchedActiveVoteRows": 1904,
+    "activeSenateRoster": 48,
+    "matchedActiveSenators": 48,
+    "activeHouseRoster": 8,
+    "matchedActiveHouse": 8,
+    "nonRosterSenateVoters": 2,
+    "nonRosterHouseVoters": 90
+  },
+  "unmatchedActiveRoster": {
+    "senate": [],
+    "house": []
+  },
+  "nonRosterVoters": {
+    "note": "Active WA legislators not yet profiled in cmp-data.js (Senate LD 19 Jeff Wilson and 90 unprofiled House seats) plus departed/mid-session 2025-26 members.",
+    "senate": [
+      {
+        "name": "Bill Ramos (SD 5, WSL #29091)",
+        "votes": 13
+      },
+      {
+        "name": "Jeff Wilson (SD 19, WSL #31537)",
+        "votes": 34
+      }
+    ],
+    "house": [
+      {
+        "name": "Adam Bernbaum (HD 24, WSL #34240)",
+        "votes": 34
+      },
+      {
+        "name": "Alex Ramel (HD 40, WSL #30127)",
+        "votes": 34
+      },
+      {
+        "name": "Alex Ybarra (HD 13, WSL #29318)",
+        "votes": 34
+      },
+      {
+        "name": "Alicia Rule (HD 42, WSL #31533)",
+        "votes": 34
+      },
+      {
+        "name": "Amy Walen (HD 48, WSL #29109)",
+        "votes": 34
+      },
+      {
+        "name": "Andrew Barkis (HD 2, WSL #24075)",
+        "votes": 34
+      },
+      {
+        "name": "Andrew Engell (HD 7, WSL #35409)",
+        "votes": 34
+      },
+      {
+        "name": "April Berg (HD 44, WSL #31534)",
+        "votes": 34
+      },
+      {
+        "name": "April Connors (HD 8, WSL #34027)",
+        "votes": 34
+      },
+      {
+        "name": "Beth Doglio (HD 22, WSL #26175)",
+        "votes": 34
+      },
+      {
+        "name": "Brandy Donaghy (HD 44, WSL #33818)",
+        "votes": 34
+      },
+      {
+        "name": "Brian Burnett (HD 12, WSL #35408)",
+        "votes": 34
+      },
+      {
+        "name": "Brianna Thomas (HD 34, WSL #15410)",
+        "votes": 34
+      },
+      {
+        "name": "Carolyn Eslick (HD 39, WSL #27988)",
+        "votes": 34
+      },
+      {
+        "name": "Chipalo Street (HD 37, WSL #34036)",
+        "votes": 34
+      },
+      {
+        "name": "Chris Corry (HD 15, WSL #29097)",
+        "votes": 34
+      },
+      {
+        "name": "Chris Stearns (HD 47, WSL #34023)",
+        "votes": 34
+      },
+      {
+        "name": "Cindy Ryu (HD 32, WSL #15736)",
+        "votes": 34
+      },
+      {
+        "name": "Cyndy Jacobsen (HD 25, WSL #31528)",
+        "votes": 34
+      },
+      {
+        "name": "Dan Bronoske (HD 28, WSL #31529)",
+        "votes": 34
+      },
+      {
+        "name": "Dan Griffey (HD 35, WSL #20752)",
+        "votes": 34
+      },
+      {
+        "name": "Darya Farivar (HD 46, WSL #34030)",
+        "votes": 34
+      },
+      {
+        "name": "David Hackney (HD 11, WSL #31523)",
+        "votes": 34
+      },
+      {
+        "name": "Davina Duerr (HD 1, WSL #29877)",
+        "votes": 34
+      },
+      {
+        "name": "Deb Manjarrez (HD 14, WSL #35412)",
+        "votes": 34
+      },
+      {
+        "name": "Debra Entenman (HD 47, WSL #11403)",
+        "votes": 34
+      },
+      {
+        "name": "Debra Lekanoff (HD 40, WSL #29106)",
+        "votes": 34
+      },
+      {
+        "name": "Drew Stokesbary (HD 31, WSL #20756)",
+        "votes": 34
+      },
+      {
+        "name": "Ed Orcutt (HD 20, WSL #7635)",
+        "votes": 34
+      },
+      {
+        "name": "Edwin Obras (HD 33, WSL #35464)",
+        "votes": 34
+      },
+      {
+        "name": "Gerry Pollet (HD 46, WSL #16596)",
+        "votes": 34
+      },
+      {
+        "name": "Gloria Mendoza (HD 14, WSL #35414)",
+        "votes": 34
+      },
+      {
+        "name": "Greg Nance (HD 23, WSL #34760)",
+        "votes": 34
+      },
+      {
+        "name": "Hunter Abell (HD 7, WSL #35407)",
+        "votes": 34
+      },
+      {
+        "name": "Jake Fey (HD 27, WSL #17241)",
+        "votes": 34
+      },
+      {
+        "name": "Jamila Taylor (HD 30, WSL #31530)",
+        "votes": 34
+      },
+      {
+        "name": "Janice Zahn (HD 41, WSL #35736)",
+        "votes": 34
+      },
+      {
+        "name": "Jenny Graham (HD 6, WSL #29093)",
+        "votes": 34
+      },
+      {
+        "name": "Jeremie Dufault (HD 15, WSL #29098)",
+        "votes": 34
+      },
+      {
+        "name": "Jim Walsh (HD 19, WSL #27181)",
+        "votes": 34
+      },
+      {
+        "name": "Joe Fitzgibbon (HD 34, WSL #13198)",
+        "votes": 34
+      },
+      {
+        "name": "Joe Schmick (HD 9, WSL #13209)",
+        "votes": 34
+      },
+      {
+        "name": "Joe Timmons (HD 42, WSL #34037)",
+        "votes": 34
+      },
+      {
+        "name": "Joel McEntire (HD 19, WSL #31525)",
+        "votes": 34
+      },
+      {
+        "name": "Joshua Penner (HD 31, WSL #35416)",
+        "votes": 34
+      },
+      {
+        "name": "Julia Reed (HD 36, WSL #34033)",
+        "votes": 34
+      },
+      {
+        "name": "Julio Cortes (HD 38, WSL #34028)",
+        "votes": 34
+      },
+      {
+        "name": "Kristine Reeves (HD 30, WSL #27182)",
+        "votes": 34
+      },
+      {
+        "name": "Larry Springer (HD 45, WSL #10039)",
+        "votes": 34
+      },
+      {
+        "name": "Lauren Davis (HD 32, WSL #29104)",
+        "votes": 34
+      },
+      {
+        "name": "Lillian Ortiz-Self (HD 21, WSL #18546)",
+        "votes": 34
+      },
+      {
+        "name": "Lisa Callan (HD 5, WSL #29092)",
+        "votes": 34
+      },
+      {
+        "name": "Lisa Parshley (HD 22, WSL #35415)",
+        "votes": 34
+      },
+      {
+        "name": "Liz Berry (HD 36, WSL #31531)",
+        "votes": 34
+      },
+      {
+        "name": "Mari Leavitt (HD 28, WSL #29102)",
+        "votes": 34
+      },
+      {
+        "name": "Mark Klicker (HD 16, WSL #31524)",
+        "votes": 34
+      },
+      {
+        "name": "Mary Dye (HD 9, WSL #21490)",
+        "votes": 34
+      },
+      {
+        "name": "Mary Fosse (HD 38, WSL #31542)",
+        "votes": 34
+      },
+      {
+        "name": "Matt Marshall (HD 2, WSL #35413)",
+        "votes": 34
+      },
+      {
+        "name": "Melanie Morgan (HD 29, WSL #29103)",
+        "votes": 34
+      },
+      {
+        "name": "Mia Gregerson (HD 33, WSL #18264)",
+        "votes": 34
+      },
+      {
+        "name": "Michael Keaton (HD 25, WSL #35411)",
+        "votes": 34
+      },
+      {
+        "name": "Michelle Valdez (HD 26, WSL #20760)",
+        "votes": 34
+      },
+      {
+        "name": "Mike Steele (HD 12, WSL #10546)",
+        "votes": 34
+      },
+      {
+        "name": "Mike Volz (HD 6, WSL #26170)",
+        "votes": 34
+      },
+      {
+        "name": "Monica Jurado Stonier (HD 49, WSL #17279)",
+        "votes": 34
+      },
+      {
+        "name": "My-Linh Thai (HD 41, WSL #29107)",
+        "votes": 34
+      },
+      {
+        "name": "Natasha Hill (HD 3, WSL #35429)",
+        "votes": 34
+      },
+      {
+        "name": "Nicole Macri (HD 43, WSL #26178)",
+        "votes": 34
+      },
+      {
+        "name": "Osman Salahuddin (HD 48, WSL #35655)",
+        "votes": 34
+      },
+      {
+        "name": "Peter Abbarno (HD 20, WSL #31526)",
+        "votes": 34
+      },
+      {
+        "name": "Rob Chase (HD 4, WSL #31521)",
+        "votes": 34
+      },
+      {
+        "name": "Roger Goodman (HD 45, WSL #11999)",
+        "votes": 34
+      },
+      {
+        "name": "Sam Low (HD 39, WSL #34031)",
+        "votes": 34
+      },
+      {
+        "name": "Sharlett Mena (HD 29, WSL #27494)",
+        "votes": 34
+      },
+      {
+        "name": "Sharon Tomiko Santos (HD 37, WSL #3483)",
+        "votes": 34
+      },
+      {
+        "name": "Sharon Wylie (HD 49, WSL #16462)",
+        "votes": 34
+      },
+      {
+        "name": "Shaun Scott (HD 43, WSL #35430)",
+        "votes": 34
+      },
+      {
+        "name": "Shelley Kloba (HD 1, WSL #26168)",
+        "votes": 34
+      },
+      {
+        "name": "Skyler Rude (HD 16, WSL #20837)",
+        "votes": 34
+      },
+      {
+        "name": "Stephanie Barnard (HD 8, WSL #34025)",
+        "votes": 34
+      },
+      {
+        "name": "Steve Bergquist (HD 11, WSL #17227)",
+        "votes": 34
+      },
+      {
+        "name": "Steve Tharinger (HD 24, WSL #15816)",
+        "votes": 34
+      },
+      {
+        "name": "Strom Peterson (HD 21, WSL #20755)",
+        "votes": 34
+      },
+      {
+        "name": "Suzanne Schmidt (HD 4, WSL #34035)",
+        "votes": 34
+      },
+      {
+        "name": "Tarra Simmons (HD 23, WSL #31527)",
+        "votes": 34
+      },
+      {
+        "name": "Timm Ormsby (HD 3, WSL #9207)",
+        "votes": 34
+      },
+      {
+        "name": "Tom Dent (HD 13, WSL #20761)",
+        "votes": 34
+      },
+      {
+        "name": "Travis Couture (HD 35, WSL #34029)",
+        "votes": 34
+      },
+      {
+        "name": "Zach Hall (HD 5, WSL #27391)",
+        "votes": 14
+      }
+    ]
+  },
+  "rollVerification": [
+    {
+      "bill": "HB 1052",
+      "billId": "EHB 1052",
+      "chamber": "S",
+      "date": "2025-04-03",
+      "sequenceNumber": 7,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        30,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        19,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1052",
+      "billId": "EHB 1052",
+      "chamber": "H",
+      "date": "2025-04-18",
+      "sequenceNumber": 2,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        59,
+        38,
+        1
+      ],
+      "recomputedTally": [
+        59,
+        38,
+        1
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1155",
+      "billId": "ESHB 1155",
+      "chamber": "S",
+      "date": "2026-03-05",
+      "sequenceNumber": 5,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        30,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        19,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1155",
+      "billId": "ESHB 1155",
+      "chamber": "H",
+      "date": "2026-03-09",
+      "sequenceNumber": 3,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        62,
+        33,
+        3
+      ],
+      "recomputedTally": [
+        62,
+        33,
+        3
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1163",
+      "billId": "E2SHB 1163",
+      "chamber": "S",
+      "date": "2025-04-14",
+      "sequenceNumber": 26,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        29,
+        19,
+        1
+      ],
+      "recomputedTally": [
+        29,
+        19,
+        1
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1163",
+      "billId": "E2SHB 1163",
+      "chamber": "H",
+      "date": "2025-04-22",
+      "sequenceNumber": 37,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        57,
+        39,
+        2
+      ],
+      "recomputedTally": [
+        57,
+        39,
+        2
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1213",
+      "billId": "E2SHB 1213",
+      "chamber": "S",
+      "date": "2025-04-15",
+      "sequenceNumber": 18,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        28,
+        20,
+        1
+      ],
+      "recomputedTally": [
+        28,
+        20,
+        1
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1213",
+      "billId": "E2SHB 1213",
+      "chamber": "H",
+      "date": "2025-04-19",
+      "sequenceNumber": 9,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        57,
+        38,
+        3
+      ],
+      "recomputedTally": [
+        57,
+        38,
+        3
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1217",
+      "billId": "EHB 1217",
+      "chamber": "S",
+      "date": "2025-04-27",
+      "sequenceNumber": 3,
+      "motion": "Final Passage as Recommended by Conference Committee",
+      "officialTally": [
+        27,
+        20,
+        1
+      ],
+      "recomputedTally": [
+        27,
+        20,
+        1
+      ],
+      "memberRows": 48,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1217",
+      "billId": "EHB 1217",
+      "chamber": "H",
+      "date": "2025-04-27",
+      "sequenceNumber": 5,
+      "motion": "Final Passage as Recommended by the Conference Committee",
+      "officialTally": [
+        54,
+        44,
+        0
+      ],
+      "recomputedTally": [
+        54,
+        44,
+        0
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1232",
+      "billId": "E2SHB 1232",
+      "chamber": "S",
+      "date": "2025-04-14",
+      "sequenceNumber": 10,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        30,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        19,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1232",
+      "billId": "E2SHB 1232",
+      "chamber": "H",
+      "date": "2025-03-07",
+      "sequenceNumber": 5,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        56,
+        38,
+        4
+      ],
+      "recomputedTally": [
+        56,
+        38,
+        4
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1296",
+      "billId": "ESHB 1296",
+      "chamber": "S",
+      "date": "2025-04-11",
+      "sequenceNumber": 12,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        30,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        19,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1296",
+      "billId": "ESHB 1296",
+      "chamber": "H",
+      "date": "2025-04-24",
+      "sequenceNumber": 13,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        59,
+        39,
+        0
+      ],
+      "recomputedTally": [
+        59,
+        39,
+        0
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1392",
+      "billId": "SHB 1392",
+      "chamber": "S",
+      "date": "2025-04-14",
+      "sequenceNumber": 7,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        31,
+        18,
+        0
+      ],
+      "recomputedTally": [
+        31,
+        18,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1392",
+      "billId": "SHB 1392",
+      "chamber": "H",
+      "date": "2025-04-19",
+      "sequenceNumber": 13,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        57,
+        38,
+        3
+      ],
+      "recomputedTally": [
+        57,
+        38,
+        3
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1409",
+      "billId": "2SHB 1409",
+      "chamber": "S",
+      "date": "2025-04-15",
+      "sequenceNumber": 29,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        25,
+        23,
+        1
+      ],
+      "recomputedTally": [
+        25,
+        23,
+        1
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1409",
+      "billId": "2SHB 1409",
+      "chamber": "H",
+      "date": "2025-04-21",
+      "sequenceNumber": 2,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        54,
+        43,
+        1
+      ],
+      "recomputedTally": [
+        54,
+        43,
+        1
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1440",
+      "billId": "E2SHB 1440",
+      "chamber": "S",
+      "date": "2025-04-23",
+      "sequenceNumber": 6,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        28,
+        20,
+        0
+      ],
+      "recomputedTally": [
+        28,
+        20,
+        0
+      ],
+      "memberRows": 48,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1440",
+      "billId": "E2SHB 1440",
+      "chamber": "H",
+      "date": "2025-04-24",
+      "sequenceNumber": 6,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        58,
+        37,
+        3
+      ],
+      "recomputedTally": [
+        58,
+        37,
+        3
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1491",
+      "billId": "3SHB 1491",
+      "chamber": "S",
+      "date": "2025-04-15",
+      "sequenceNumber": 23,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        30,
+        18,
+        1
+      ],
+      "recomputedTally": [
+        30,
+        18,
+        1
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1491",
+      "billId": "3SHB 1491",
+      "chamber": "H",
+      "date": "2025-04-22",
+      "sequenceNumber": 14,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        57,
+        39,
+        2
+      ],
+      "recomputedTally": [
+        57,
+        39,
+        2
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1710",
+      "billId": "E3SHB 1710",
+      "chamber": "S",
+      "date": "2026-03-04",
+      "sequenceNumber": 23,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        30,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        19,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1710",
+      "billId": "E3SHB 1710",
+      "chamber": "H",
+      "date": "2026-03-11",
+      "sequenceNumber": 14,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        57,
+        39,
+        2
+      ],
+      "recomputedTally": [
+        57,
+        39,
+        2
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1837",
+      "billId": "ESHB 1837",
+      "chamber": "S",
+      "date": "2025-04-16",
+      "sequenceNumber": 15,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        32,
+        17,
+        0
+      ],
+      "recomputedTally": [
+        32,
+        17,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1837",
+      "billId": "ESHB 1837",
+      "chamber": "H",
+      "date": "2025-04-21",
+      "sequenceNumber": 12,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        65,
+        32,
+        1
+      ],
+      "recomputedTally": [
+        65,
+        32,
+        1
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2015",
+      "billId": "ESHB 2015",
+      "chamber": "S",
+      "date": "2025-04-16",
+      "sequenceNumber": 29,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        30,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        19,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2015",
+      "billId": "ESHB 2015",
+      "chamber": "H",
+      "date": "2025-04-22",
+      "sequenceNumber": 31,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        55,
+        42,
+        1
+      ],
+      "recomputedTally": [
+        55,
+        42,
+        1
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2049",
+      "billId": "ESHB 2049",
+      "chamber": "S",
+      "date": "2025-04-26",
+      "sequenceNumber": 3,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        28,
+        20,
+        0
+      ],
+      "recomputedTally": [
+        28,
+        20,
+        0
+      ],
+      "memberRows": 48,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2049",
+      "billId": "ESHB 2049",
+      "chamber": "H",
+      "date": "2025-04-22",
+      "sequenceNumber": 5,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        50,
+        48,
+        0
+      ],
+      "recomputedTally": [
+        50,
+        48,
+        0
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2081",
+      "billId": "ESHB 2081",
+      "chamber": "S",
+      "date": "2025-04-26",
+      "sequenceNumber": 17,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        26,
+        22,
+        0
+      ],
+      "recomputedTally": [
+        26,
+        22,
+        0
+      ],
+      "memberRows": 48,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2081",
+      "billId": "ESHB 2081",
+      "chamber": "H",
+      "date": "2025-04-22",
+      "sequenceNumber": 4,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        50,
+        48,
+        0
+      ],
+      "recomputedTally": [
+        50,
+        48,
+        0
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2105",
+      "billId": "2SHB 2105",
+      "chamber": "S",
+      "date": "2026-03-05",
+      "sequenceNumber": 26,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        27,
+        21,
+        1
+      ],
+      "recomputedTally": [
+        27,
+        21,
+        1
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2105",
+      "billId": "2SHB 2105",
+      "chamber": "H",
+      "date": "2026-03-11",
+      "sequenceNumber": 28,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        58,
+        38,
+        2
+      ],
+      "recomputedTally": [
+        58,
+        38,
+        2
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2225",
+      "billId": "ESHB 2225",
+      "chamber": "S",
+      "date": "2026-03-06",
+      "sequenceNumber": 12,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        43,
+        5,
+        1
+      ],
+      "recomputedTally": [
+        43,
+        5,
+        1
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2225",
+      "billId": "ESHB 2225",
+      "chamber": "H",
+      "date": "2026-03-11",
+      "sequenceNumber": 30,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        74,
+        21,
+        3
+      ],
+      "recomputedTally": [
+        74,
+        21,
+        3
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2320",
+      "billId": "ESHB 2320",
+      "chamber": "S",
+      "date": "2026-02-28",
+      "sequenceNumber": 20,
+      "motion": "3rd Reading & Final Passage as Amended by the Senate",
+      "officialTally": [
+        29,
+        18,
+        2
+      ],
+      "recomputedTally": [
+        29,
+        18,
+        2
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2320",
+      "billId": "ESHB 2320",
+      "chamber": "H",
+      "date": "2026-03-11",
+      "sequenceNumber": 13,
+      "motion": "Final Passage as Amended by the Senate",
+      "officialTally": [
+        58,
+        38,
+        2
+      ],
+      "recomputedTally": [
+        58,
+        38,
+        2
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5041",
+      "billId": "ESSB 5041",
+      "chamber": "S",
+      "date": "2025-04-25",
+      "sequenceNumber": 8,
+      "motion": "Final Passage as Recommended by Conference Committee",
+      "officialTally": [
+        27,
+        21,
+        0
+      ],
+      "recomputedTally": [
+        27,
+        21,
+        0
+      ],
+      "memberRows": 48,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5041",
+      "billId": "ESSB 5041",
+      "chamber": "H",
+      "date": "2025-04-25",
+      "sequenceNumber": 2,
+      "motion": "Final Passage as Recommended by the Conference Committee",
+      "officialTally": [
+        51,
+        45,
+        2
+      ],
+      "recomputedTally": [
+        51,
+        45,
+        2
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5122",
+      "billId": "SB 5122",
+      "chamber": "S",
+      "date": "2025-02-05",
+      "sequenceNumber": 17,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        30,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        19,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5122",
+      "billId": "SB 5122",
+      "chamber": "H",
+      "date": "2025-03-26",
+      "sequenceNumber": 2,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        59,
+        39,
+        0
+      ],
+      "recomputedTally": [
+        59,
+        39,
+        0
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5184",
+      "billId": "ESSB 5184",
+      "chamber": "S",
+      "date": "2025-04-17",
+      "sequenceNumber": 20,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        36,
+        13,
+        0
+      ],
+      "recomputedTally": [
+        36,
+        13,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5184",
+      "billId": "ESSB 5184",
+      "chamber": "H",
+      "date": "2025-04-11",
+      "sequenceNumber": 13,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        64,
+        31,
+        3
+      ],
+      "recomputedTally": [
+        64,
+        31,
+        3
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5291",
+      "billId": "ESSB 5291",
+      "chamber": "S",
+      "date": "2025-04-22",
+      "sequenceNumber": 6,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        35,
+        13,
+        0
+      ],
+      "recomputedTally": [
+        35,
+        13,
+        0
+      ],
+      "memberRows": 48,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5291",
+      "billId": "ESSB 5291",
+      "chamber": "H",
+      "date": "2025-04-11",
+      "sequenceNumber": 15,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        78,
+        16,
+        4
+      ],
+      "recomputedTally": [
+        78,
+        16,
+        4
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5480",
+      "billId": "ESSB 5480",
+      "chamber": "S",
+      "date": "2025-02-26",
+      "sequenceNumber": 8,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        35,
+        12,
+        2
+      ],
+      "recomputedTally": [
+        35,
+        12,
+        2
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5480",
+      "billId": "ESSB 5480",
+      "chamber": "H",
+      "date": "2025-04-09",
+      "sequenceNumber": 21,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        59,
+        38,
+        1
+      ],
+      "recomputedTally": [
+        59,
+        38,
+        1
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5813",
+      "billId": "ESSB 5813",
+      "chamber": "S",
+      "date": "2025-04-24",
+      "sequenceNumber": 6,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        27,
+        21,
+        0
+      ],
+      "recomputedTally": [
+        27,
+        21,
+        0
+      ],
+      "memberRows": 48,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5813",
+      "billId": "ESSB 5813",
+      "chamber": "H",
+      "date": "2025-04-23",
+      "sequenceNumber": 12,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        53,
+        45,
+        0
+      ],
+      "recomputedTally": [
+        53,
+        45,
+        0
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5855",
+      "billId": "SSB 5855",
+      "chamber": "S",
+      "date": "2026-03-09",
+      "sequenceNumber": 19,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        30,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        19,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5855",
+      "billId": "SSB 5855",
+      "chamber": "H",
+      "date": "2026-03-03",
+      "sequenceNumber": 18,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        56,
+        37,
+        5
+      ],
+      "recomputedTally": [
+        56,
+        37,
+        5
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5917",
+      "billId": "SSB 5917",
+      "chamber": "S",
+      "date": "2026-02-10",
+      "sequenceNumber": 7,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        32,
+        17,
+        0
+      ],
+      "recomputedTally": [
+        32,
+        17,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5917",
+      "billId": "SSB 5917",
+      "chamber": "H",
+      "date": "2026-02-28",
+      "sequenceNumber": 8,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        57,
+        36,
+        5
+      ],
+      "recomputedTally": [
+        57,
+        36,
+        5
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5981",
+      "billId": "E2SSB 5981",
+      "chamber": "S",
+      "date": "2026-03-09",
+      "sequenceNumber": 28,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        30,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        19,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5981",
+      "billId": "E2SSB 5981",
+      "chamber": "H",
+      "date": "2026-03-06",
+      "sequenceNumber": 24,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        67,
+        30,
+        1
+      ],
+      "recomputedTally": [
+        67,
+        30,
+        1
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6002",
+      "billId": "ESSB 6002",
+      "chamber": "S",
+      "date": "2026-03-10",
+      "sequenceNumber": 6,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        39,
+        10,
+        0
+      ],
+      "recomputedTally": [
+        39,
+        10,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6002",
+      "billId": "ESSB 6002",
+      "chamber": "H",
+      "date": "2026-03-05",
+      "sequenceNumber": 12,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        84,
+        10,
+        4
+      ],
+      "recomputedTally": [
+        84,
+        10,
+        4
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6035",
+      "billId": "2SSB 6035",
+      "chamber": "S",
+      "date": "2026-03-10",
+      "sequenceNumber": 11,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        29,
+        19,
+        1
+      ],
+      "recomputedTally": [
+        29,
+        19,
+        1
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6035",
+      "billId": "2SSB 6035",
+      "chamber": "H",
+      "date": "2026-03-03",
+      "sequenceNumber": 4,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        57,
+        36,
+        5
+      ],
+      "recomputedTally": [
+        57,
+        36,
+        5
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6182",
+      "billId": "2SSB 6182",
+      "chamber": "S",
+      "date": "2026-02-28",
+      "sequenceNumber": 23,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        29,
+        19,
+        1
+      ],
+      "recomputedTally": [
+        29,
+        19,
+        1
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6182",
+      "billId": "2SSB 6182",
+      "chamber": "H",
+      "date": "2026-03-11",
+      "sequenceNumber": 40,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        57,
+        36,
+        5
+      ],
+      "recomputedTally": [
+        57,
+        36,
+        5
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6231",
+      "billId": "ESSB 6231",
+      "chamber": "S",
+      "date": "2026-02-28",
+      "sequenceNumber": 26,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        26,
+        23,
+        0
+      ],
+      "recomputedTally": [
+        26,
+        23,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6231",
+      "billId": "ESSB 6231",
+      "chamber": "H",
+      "date": "2026-03-12",
+      "sequenceNumber": 15,
+      "motion": "3rd Reading & Final Passage",
+      "officialTally": [
+        51,
+        46,
+        1
+      ],
+      "recomputedTally": [
+        51,
+        46,
+        1
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6346",
+      "billId": "ESSB 6346",
+      "chamber": "S",
+      "date": "2026-03-11",
+      "sequenceNumber": 14,
+      "motion": "Final Passage As Amended by the House",
+      "officialTally": [
+        27,
+        21,
+        1
+      ],
+      "recomputedTally": [
+        27,
+        21,
+        1
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6346",
+      "billId": "ESSB 6346",
+      "chamber": "H",
+      "date": "2026-03-09",
+      "sequenceNumber": 89,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        51,
+        46,
+        1
+      ],
+      "recomputedTally": [
+        51,
+        46,
+        1
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6355",
+      "billId": "SSB 6355",
+      "chamber": "S",
+      "date": "2026-03-12",
+      "sequenceNumber": 7,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        32,
+        17,
+        0
+      ],
+      "recomputedTally": [
+        32,
+        17,
+        0
+      ],
+      "memberRows": 49,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 6355",
+      "billId": "SSB 6355",
+      "chamber": "H",
+      "date": "2026-03-11",
+      "sequenceNumber": 41,
+      "motion": "Final Passage as Amended by the House",
+      "officialTally": [
+        66,
+        27,
+        5
+      ],
+      "recomputedTally": [
+        66,
+        27,
+        5
+      ],
+      "memberRows": 98,
+      "lopsided": false,
+      "verified": true
+    }
+  ]
+}
