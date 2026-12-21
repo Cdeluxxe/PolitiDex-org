@@ -1,0 +1,429 @@
+{
+ "state": "CT",
+ "stateName": "Connecticut",
+ "legislature": "Connecticut General Assembly",
+ "session": "2025 Regular Session, November 2025 Special Session, and 2026 Regular Session",
+ "source": "Connecticut General Assembly official bill status pages with bill history, Public Act text and Senate and House roll-call vote PDFs (cga.ct.gov) for the 2025 and 2026 sessions; Public Act numbers confirmed from the official Public Act PDFs and summaries from the Office of Legislative Research",
+ "bills": [
+  {
+   "bill": "HB 7066",
+   "billNumber": 7066,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "School procedures for immigration authorities and drone restrictions",
+   "officialTitle": "AN ACT CONCERNING INTERACTIONS BETWEEN SCHOOL PERSONNEL AND IMMIGRATION AUTHORITIES, THE PURCHASE AND OPERATION OF CERTAIN DRONES, GRANTS TO CERTAIN NONPROFIT ORGANIZATIONS, AND STUDENT ATHLETE COMPENSATION THROUGH ENDORSEMENT CONTRACTS AND REVENUE SHARING AGREEMENTS.",
+   "outcome": "Enacted (signed by Governor March 3, 2025; Public Act 25-1)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB07066&which_year=2025",
+   "issues": [
+    {
+     "issueKey": "school_safety",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires public school superintendents to designate an administrator at each school responsible for interacting with federal immigration authorities and requires boards of education to update their school security and safety plans with procedures for those interactions."
+    },
+    {
+     "issueKey": "china_policy",
+     "supportMeaning": "yea_supports",
+     "rationale": "Phases in a ban on state agencies, municipalities and their contractors purchasing or using drones assembled or manufactured by a covered foreign entity such as China or Russia."
+    }
+   ]
+  },
+  {
+   "bill": "HB 7213",
+   "billNumber": 7213,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Minors' consent for reproductive health care without parental notice",
+   "officialTitle": "AN ACT CONCERNING ACCESS TO REPRODUCTIVE HEALTH CARE.",
+   "outcome": "Enacted (signed by Governor June 9, 2025; Public Act 25-28)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB07213&which_year=2025",
+   "issues": [
+    {
+     "issueKey": "pro_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Allows minors to consent to pregnancy and pregnancy-prevention care, including contraceptive counseling and services and prenatal care, without parental consent or notification."
+    },
+    {
+     "issueKey": "contraception_access",
+     "supportMeaning": "yea_supports",
+     "rationale": "Includes contraceptive counseling and services among the pregnancy-prevention care minors may receive without parental consent, and bars providers from disclosing that care to parents without the minor's consent."
+    },
+    {
+     "issueKey": "edu_parental",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Lets minors receive pregnancy-related and contraceptive care without parental consent, and prohibits providers from sharing information about those services, including bills, with parents without the minor's consent."
+    }
+   ]
+  },
+  {
+   "bill": "HB 7259",
+   "billNumber": 7259,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Civil immigration detainer limits and criminal justice revisions",
+   "officialTitle": "AN ACT CONCERNING REVISIONS TO VARIOUS STATUTES CONCERNING CRIMINAL JUSTICE.",
+   "outcome": "Enacted (signed by Governor June 9, 2025; Public Act 25-29)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB07259&which_year=2025",
+   "issues": [
+    {
+     "issueKey": "sanctuary_cities",
+     "supportMeaning": "yea_supports",
+     "rationale": "Expands who counts as a law enforcement officer under Connecticut's civil immigration detainer law, which generally bars detaining people under civil immigration detainers or giving federal immigration authorities access to interview them, while widening exceptions for people convicted of 13 specified crimes."
+    },
+    {
+     "issueKey": "justice_reform",
+     "supportMeaning": "yea_supports",
+     "rationale": "Makes criminal justice revisions including lowering the penalty for a first offense of failure to appear on a misdemeanor and adding designations for sexual assault evidence kits."
+    }
+   ]
+  },
+  {
+   "bill": "SB 9",
+   "billNumber": 9,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Climate resilience, sustainable planning and pesticide limits",
+   "officialTitle": "AN ACT CONCERNING THE ENVIRONMENT, CLIMATE AND SUSTAINABLE MUNICIPAL AND STATE PLANNING, AND THE USE OF NEONICOTINOIDS AND SECOND-GENERATION ANTICOAGULANT RODENTICIDES.",
+   "outcome": "Enacted (signed by Governor June 10, 2025; Public Act 25-33)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00009&which_year=2025",
+   "issues": [
+    {
+     "issueKey": "climate_action",
+     "supportMeaning": "yea_supports",
+     "rationale": "Addresses climate change resilience and sustainable municipal and state planning, including flood risk disclosures and planning for climate hazards."
+    },
+    {
+     "issueKey": "disaster_resilience",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires planning and disclosures, such as flood risk and flood insurance notices, to prepare for climate-related hazards."
+    },
+    {
+     "issueKey": "pesticide_rules",
+     "supportMeaning": "yea_supports",
+     "rationale": "Restricts the use of neonicotinoid pesticides and second-generation anticoagulant rodenticides."
+    }
+   ]
+  },
+  {
+   "bill": "HB 7042",
+   "billNumber": 7042,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Firearm Industry Responsibility Act implementation",
+   "officialTitle": "AN ACT CONCERNING IMPLEMENTATION OF THE FIREARM INDUSTRY RESPONSIBILITY ACT, FIREARMS PERMITS AND ELIGIBILITY CERTIFICATES AND SELF-DEFENSE.",
+   "outcome": "Enacted (signed by Governor June 10, 2025; Public Act 25-43)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB07042&which_year=2025",
+   "issues": [
+    {
+     "issueKey": "gun_safety",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates a civil cause of action against firearm industry members that fail to establish and enforce reasonable controls on sales and marketing, such as controls designed to prevent sales to people barred from possessing firearms."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1",
+   "billNumber": 1,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Early childhood endowment and special education resources",
+   "officialTitle": "AN ACT INCREASING RESOURCES FOR STUDENTS, SCHOOLS AND SPECIAL EDUCATION.",
+   "outcome": "Enacted (signed by Governor June 23, 2025; Public Act 25-93)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00001&which_year=2025",
+   "issues": [
+    {
+     "issueKey": "public_schools",
+     "supportMeaning": "yea_supports",
+     "rationale": "Increases resources for students, schools and special education, including special education grants and rate schedules."
+    },
+    {
+     "issueKey": "child_care",
+     "supportMeaning": "yea_supports",
+     "rationale": "Establishes the Early Childhood Education Endowment, funded with unappropriated surplus, to fund early childhood program costs and health insurance subsidies for early care employees."
+    }
+   ]
+  },
+  {
+   "bill": "SB 10",
+   "billNumber": 10,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Health insurance and patient protection",
+   "officialTitle": "AN ACT CONCERNING HEALTH INSURANCE AND PATIENT PROTECTION.",
+   "outcome": "Enacted (signed by Governor June 24, 2025; Public Act 25-94)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00010&which_year=2025",
+   "issues": [
+    {
+     "issueKey": "health_mental",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires health carriers to file annual mental health parity compliance certifications and authorizes penalties for carriers that fail to comply."
+    },
+    {
+     "issueKey": "healthcare_costs",
+     "supportMeaning": "yea_supports",
+     "rationale": "Adds patient protections such as limits on step therapy requirements for prescription drugs."
+    }
+   ]
+  },
+  {
+   "bill": "HB 5004",
+   "billNumber": 5004,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Greenhouse gas reduction goals and renewable energy",
+   "officialTitle": "AN ACT CONCERNING THE PROTECTION OF THE ENVIRONMENT AND THE DEVELOPMENT OF RENEWABLE ENERGY SOURCES AND ASSOCIATED JOB SECTORS.",
+   "outcome": "Enacted (signed by Governor July 1, 2025; Public Act 25-125)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05004&which_year=2025",
+   "issues": [
+    {
+     "issueKey": "climate_action",
+     "supportMeaning": "yea_supports",
+     "rationale": "Sets new state greenhouse gas emissions reduction levels, including economy-wide net zero by 2050, and goals for state agencies."
+    },
+    {
+     "issueKey": "enviro_energy",
+     "supportMeaning": "yea_supports",
+     "rationale": "Supports development of renewable energy sources and associated job sectors, including preferences in the JobsCT rebate program for renewable energy and energy efficiency projects."
+    }
+   ]
+  },
+  {
+   "bill": "HB 7287",
+   "billNumber": 7287,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "State budget for the FY 2026-2027 biennium",
+   "officialTitle": "AN ACT CONCERNING THE STATE BUDGET FOR THE BIENNIUM ENDING JUNE 30, 2027, AND MAKING APPROPRIATIONS THEREFOR, AND PROVISIONS RELATED TO REVENUE AND OTHER ITEMS IMPLEMENTING THE STATE BUDGET.",
+   "outcome": "Enacted (signed by Governor June 30, 2025; Public Act 25-168)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB07287&which_year=2025",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Appropriates money for state agency operations and programs for fiscal years 2026 and 2027 and implements related revenue provisions."
+    },
+    {
+     "issueKey": "cut_spending",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Adopts the biennial state budget funding state agency operations and programs for FY 26 and FY 27."
+    }
+   ]
+  },
+  {
+   "bill": "HB 8002",
+   "billNumber": 8002,
+   "year": 2025,
+   "session": "2025NovSS",
+   "title": "Housing growth planning and first-time homebuyer savings",
+   "officialTitle": "AN ACT CONCERNING HOUSING GROWTH.",
+   "outcome": "Enacted (signed by Governor November 26, 2025; Public Act 25-1, November 2025 Special Session)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB08002&which_year=2025",
+   "issues": [
+    {
+     "issueKey": "housing_build",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates a housing growth planning framework with municipal and regional plans to increase affordable deed-restricted units, a Housing Growth Program of grants, and a Council on Housing Development."
+    },
+    {
+     "issueKey": "housing_first_time",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates a first-time homebuyer savings program allowing contributions to savings accounts for eligible homebuying expenses with tax benefits."
+    }
+   ]
+  },
+  {
+   "bill": "HB 8004",
+   "billNumber": 8004,
+   "year": 2025,
+   "session": "2025NovSS",
+   "title": "Children's behavioral health and November 2025 special session provisions",
+   "officialTitle": "AN ACT CONCERNING CHILDREN'S BEHAVIORAL HEALTH, A STANDARD SELF-EMPLOYMENT EXPENSE DEDUCTION FOR TEMPORARY FAMILY ASSISTANCE, THE TELECOMMUNICATIONS SURCHARGE TO SUPPORT THE FIREFIGHTERS CANCER RELIEF PROGRAM, COURTHOUSE OPERATIONS, DATA PROTECTION AND PROCEDURES FOR REDISTRICTING AND CORRECTING DISTRICTING ERRORS.",
+   "outcome": "Enacted (signed by Governor November 18, 2025; Public Act 25-3, November 2025 Special Session)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB08004&which_year=2025",
+   "issues": [
+    {
+     "issueKey": "health_mental",
+     "supportMeaning": "yea_supports",
+     "rationale": "Directs study and planning of children's behavioral health services and future demand, including school-based health center data and Certified Community Behavioral Health Clinics planning."
+    }
+   ]
+  },
+  {
+   "bill": "SB 298",
+   "billNumber": 298,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "State fund reallocations, warehouse worker protections and election procedures",
+   "officialTitle": "AN ACT CONCERNING THE REALLOCATION OF CERTAIN STATE FUNDS AND VARIOUS PROVISIONS RELATING TO EDUCATION, PUBLIC SAFETY, GENERAL GOVERNMENT, ELECTIONS, INTERMEDIATE CARE FACILITIES AND WAREHOUSE DISTRIBUTION CENTERS.",
+   "outcome": "Enacted (signed by Governor March 3, 2026; Public Act 26-1)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00298&which_year=2026",
+   "issues": [
+    {
+     "issueKey": "econ_workers",
+     "supportMeaning": "yea_supports",
+     "rationale": "Limits the extent to which employers at certain warehouse distribution centers can impose work quotas on warehouse workers."
+    },
+    {
+     "issueKey": "voting_access",
+     "supportMeaning": "yea_supports",
+     "rationale": "Makes election administration changes including modifying early voting procedures such as allowing early voting ballots to be counted and stored in tabulators."
+    }
+   ]
+  },
+  {
+   "bill": "HB 5044",
+   "billNumber": 5044,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Connecticut vaccine standards",
+   "officialTitle": "AN ACT ESTABLISHING CONNECTICUT VACCINE STANDARDS.",
+   "outcome": "Enacted (signed by Governor April 27, 2026; Public Act 26-3)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05044&which_year=2026",
+   "issues": [
+    {
+     "issueKey": "medical_freedom",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Requires the Department of Public Health to set immunization standards of care for adults as well as children and lets the Connecticut Vaccine Program supply vaccines under those state standards rather than only CDC advisory committee recommendations."
+    }
+   ]
+  },
+  {
+   "bill": "HB 5350",
+   "billNumber": 5350,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Cannabis, hemp and infused beverage regulation",
+   "officialTitle": "AN ACT CONCERNING CANNABIS, HEMP AND INFUSED BEVERAGE REGULATION.",
+   "outcome": "Enacted (signed by Governor May 20, 2026; Public Act 26-8)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05350&which_year=2026",
+   "issues": [
+    {
+     "issueKey": "cannabis_reform",
+     "supportMeaning": "yea_supports",
+     "rationale": "Revises cannabis regulation, including allowing qualifying out-of-state patients and caregivers to buy medical cannabis on the same terms as Connecticut patients."
+    }
+   ]
+  },
+  {
+   "bill": "HB 5003",
+   "billNumber": 5003,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Workforce development and working conditions",
+   "officialTitle": "AN ACT CONCERNING WORKFORCE DEVELOPMENT AND WORKING CONDITIONS IN THE STATE.",
+   "outcome": "Enacted (signed by Governor May 11, 2026; Public Act 26-12)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05003&which_year=2026",
+   "issues": [
+    {
+     "issueKey": "econ_workers",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires employers to disclose wage ranges and benefits in job advertisements and provides enhanced workers' compensation benefits for certain teachers and health care workers assaulted at work."
+    }
+   ]
+  },
+  {
+   "bill": "SB 397",
+   "billNumber": 397,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Civil rights actions, police oversight and license plate reader data",
+   "officialTitle": "AN ACT CONCERNING DEMOCRACY AND GOVERNMENT ACCOUNTABILITY AND THE USE AND RETENTION OF DATA DERIVED FROM AUTOMATED LICENSE PLATE READER SYSTEMS.",
+   "outcome": "Enacted (signed by Governor May 4, 2026; Public Act 26-14)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00397&which_year=2026",
+   "issues": [
+    {
+     "issueKey": "police_reform",
+     "supportMeaning": "yea_supports",
+     "rationale": "Changes inspector general investigations of peace officer use of force deaths and creates an individual cause of action for civil rights violations, including against federal or state officers."
+    },
+    {
+     "issueKey": "privacy_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Regulates the use and retention of data derived from automated license plate reader systems."
+    }
+   ]
+  },
+  {
+   "bill": "HB 5468",
+   "billNumber": 5468,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Parent-managed learning (homeschool) withdrawal rules",
+   "officialTitle": "AN ACT CONCERNING THE PROVISION OF PARENT-MANAGED LEARNING.",
+   "outcome": "Enacted (signed by Governor May 26, 2026; Public Act 26-37)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05468&which_year=2026",
+   "issues": [
+    {
+     "issueKey": "edu_parental",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Requires parents withdrawing a child from public school for parent-managed learning such as homeschooling to appear in person and bars withdrawal when an adult in the home is on the child abuse and neglect registry or under investigation."
+    },
+    {
+     "issueKey": "school_choice",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Adds in-person withdrawal, records checks and later requirements for parents choosing parent-managed learning instead of public school."
+    }
+   ]
+  },
+  {
+   "bill": "HB 5043",
+   "billNumber": 5043,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Convertible pistols and unfinished frames ban",
+   "officialTitle": "AN ACT CONCERNING CONVERTIBLE PISTOLS, UNFINISHED FRAMES OR UNFINISHED LOWER RECEIVERS, VOLUNTARY RELINQUISHMENT OF FIREARMS AND AMMUNITION AND REFUNDABILITY OF PERMITS FOR SALE AT RETAIL OF FIREARMS AND FOR CARRYING OF PISTOLS AND REVOLVERS.",
+   "outcome": "Enacted (signed by Governor May 26, 2026; Public Act 26-41)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05043&which_year=2026",
+   "issues": [
+    {
+     "issueKey": "gun_safety",
+     "supportMeaning": "yea_supports",
+     "rationale": "Makes it a class D felony to import, advertise or sell convertible pistols manufactured on or after October 1, 2026, and expands rate of fire enhancement restrictions."
+    }
+   ]
+  },
+  {
+   "bill": "HB 5001",
+   "billNumber": 5001,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "No-excuse absentee voting for all",
+   "officialTitle": "AN ACT CONCERNING ABSENTEE VOTING FOR ALL AND VARIOUS OTHER REFORMS RELATED TO THE ADMINISTRATION OF ELECTIONS.",
+   "outcome": "Enacted (signed by Governor May 15, 2026; Public Act 26-42)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05001&which_year=2026",
+   "issues": [
+    {
+     "issueKey": "voting_access",
+     "supportMeaning": "yea_supports",
+     "rationale": "Expands absentee voting to all eligible voters instead of requiring a specified excuse."
+    },
+    {
+     "issueKey": "mail_voting",
+     "supportMeaning": "yea_supports",
+     "rationale": "Implements no-excuse absentee voting and related absentee ballot procedures such as curing unsigned ballots and ballot tracking."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1",
+   "billNumber": 1,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "State budget adjustments for FY 2027",
+   "officialTitle": "AN ACT MAKING ADJUSTMENTS TO THE STATE BUDGET FOR THE BIENNIUM ENDING JUNE 30, 2027, MAKING DEFICIENCY APPROPRIATIONS FOR THE FISCAL YEAR ENDING JUNE 30, 2026, AUTHORIZING AND ADJUSTING BONDS OF THE STATE AND CONCERNING PROVISIONS RELATING TO REVENUE, SCHOOL CONSTRUCTION AND OTHER ITEMS TO IMPLEMENT THE STATE BUDGET.",
+   "outcome": "Enacted (signed by Governor May 26, 2026; Public Act 26-68)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00001&which_year=2026",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Adjusts FY 27 appropriations for state agency operations and programs, makes deficiency appropriations and adjusts state bonds."
+    },
+    {
+     "issueKey": "cut_spending",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Adopts adjusted FY 27 state budget appropriations, including supplemental education aid."
+    }
+   ]
+  }
+ ]
+}

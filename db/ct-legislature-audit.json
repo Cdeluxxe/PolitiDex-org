@@ -1,0 +1,2100 @@
+{
+ "state": "CT",
+ "stateName": "Connecticut",
+ "legislature": "Connecticut General Assembly",
+ "session": "2025 Regular Session, November 2025 Special Session, and 2026 Regular Session",
+ "allTalliesVerified": true,
+ "unrecognizedNames": [],
+ "ambiguousNames": [],
+ "counts": {
+  "curatedBills": 20,
+  "selectedRolls": 40,
+  "countingRolls": 40,
+  "senateRolls": 20,
+  "houseRolls": 20,
+  "lopsidedRollsSkipped": 0,
+  "totalChamberVoteRows": 3736,
+  "matchedActiveVoteRows": 80,
+  "activeSenateRoster": 3,
+  "matchedActiveSenators": 3,
+  "activeHouseRoster": 1,
+  "matchedActiveHouse": 1,
+  "activeProfiledLegislators": 4,
+  "matchedActiveProfiledLegislators": 4,
+  "nonRosterSenateVoters": 33,
+  "nonRosterHouseVoters": 153
+ },
+ "unmatchedActiveRoster": {
+  "senate": [],
+  "house": []
+ },
+ "profiledLegislators": {
+  "martin_looney": {
+   "name": "Martin Looney",
+   "district": "SD 11",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bob_duff": {
+   "name": "Bob Duff",
+   "district": "SD 25",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "stephen_harding": {
+   "name": "Stephen Harding",
+   "district": "SD 30",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 18,
+   "notVoting": 1
+  },
+  "matt_ritter": {
+   "name": "Matt Ritter",
+   "district": "HD 1",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  }
+ },
+ "actVerification": {
+  "note": "Each curated bill's Public Act number and bill number were checked against the header of the official Public Act PDF on cga.ct.gov, and the signing date comes from the official bill history ('Signed by the Governor' or 'Signed by Governor in Original'). HB 7066 (PA 25-1) and SB 298 (PA 26-1) were signed with line-item vetoes of sections not relied on for their issue mappings. Vetoed Public Acts 25-49, 25-64 and 25-169 are excluded.",
+  "acts": [
+   {
+    "bill": "HB 7066",
+    "session": "2025RS",
+    "publicAct": "Public Act 25-1",
+    "signedByGovernor": "3/3/2025",
+    "lineItemVeto": [
+     "Line Item Vetoed by the Governor, Section(s): 9, 10, 11"
+    ],
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 7213",
+    "session": "2025RS",
+    "publicAct": "Public Act 25-28",
+    "signedByGovernor": "6/9/2025",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 7259",
+    "session": "2025RS",
+    "publicAct": "Public Act 25-29",
+    "signedByGovernor": "6/9/2025",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "SB 9",
+    "session": "2025RS",
+    "publicAct": "Public Act 25-33",
+    "signedByGovernor": "6/10/2025",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 7042",
+    "session": "2025RS",
+    "publicAct": "Public Act 25-43",
+    "signedByGovernor": "6/10/2025",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "SB 1",
+    "session": "2025RS",
+    "publicAct": "Public Act 25-93",
+    "signedByGovernor": "6/23/2025",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "SB 10",
+    "session": "2025RS",
+    "publicAct": "Public Act 25-94",
+    "signedByGovernor": "6/24/2025",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 5004",
+    "session": "2025RS",
+    "publicAct": "Public Act 25-125",
+    "signedByGovernor": "7/1/2025",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 7287",
+    "session": "2025RS",
+    "publicAct": "Public Act 25-168",
+    "signedByGovernor": "6/30/2025",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 8002",
+    "session": "2025NovSS",
+    "publicAct": "Public Act 25-1, November 2025 Special Session",
+    "signedByGovernor": "11/26/2025",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 8004",
+    "session": "2025NovSS",
+    "publicAct": "Public Act 25-3, November 2025 Special Session",
+    "signedByGovernor": "11/18/2025",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "SB 298",
+    "session": "2026RS",
+    "publicAct": "Public Act 26-1",
+    "signedByGovernor": "3/3/2026",
+    "lineItemVeto": [
+     "Line Item Vetoed by the Governor, Section(s):  5A,6,7,11,12,13"
+    ],
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 5044",
+    "session": "2026RS",
+    "publicAct": "Public Act 26-3",
+    "signedByGovernor": "4/27/2026",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 5350",
+    "session": "2026RS",
+    "publicAct": "Public Act 26-8",
+    "signedByGovernor": "5/20/2026",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 5003",
+    "session": "2026RS",
+    "publicAct": "Public Act 26-12",
+    "signedByGovernor": "5/11/2026",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "SB 397",
+    "session": "2026RS",
+    "publicAct": "Public Act 26-14",
+    "signedByGovernor": "5/4/2026",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 5468",
+    "session": "2026RS",
+    "publicAct": "Public Act 26-37",
+    "signedByGovernor": "5/26/2026",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 5043",
+    "session": "2026RS",
+    "publicAct": "Public Act 26-41",
+    "signedByGovernor": "5/26/2026",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "HB 5001",
+    "session": "2026RS",
+    "publicAct": "Public Act 26-42",
+    "signedByGovernor": "5/15/2026",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   },
+   {
+    "bill": "SB 1",
+    "session": "2026RS",
+    "publicAct": "Public Act 26-68",
+    "signedByGovernor": "5/26/2026",
+    "lineItemVeto": null,
+    "publicActPdfHeaderChecked": true
+   }
+  ]
+ },
+ "nonRosterVoters": {
+  "note": "Voters on the selected counting floor roll calls who are not active profiled Connecticut legislators in cmp-data.js. Only three Connecticut state senators and the House Speaker are profiled as legislators, so every other voter is logged here.",
+  "senate": [
+   {
+    "name": "CATHERINE A. OSTEN (SD 19)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CECI MAHER (SD 26)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CHRISTINE COHEN (SD 12)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DEREK SLAP (SD 5)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DOUGLAS MCCRORY (SD 2)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ERIC C. BERTHEL (SD 32)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "GARY WINFIELD (SD 10)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HEATHER S. SOMERS (SD 18)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HENRI MARTIN (SD 31)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HERRON GASTON (SD 23)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JAMES MARONEY (SD 14)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JAN HOCHADEL (SD 13)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JASON PERILLO (SD 21)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 19
+   },
+   {
+    "name": "JEFF GORDON (SD 35)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JOAN V. HARTLEY (SD 15)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JOHN A. KISSEL (SD 7)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JOHN W. FONFARA (SD 1)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JORGE CABRERA (SD 17)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JULIE KUSHNER (SD 24)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MAE FLEXER (SD 29)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MARTHA MARX (SD 20)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MATTHEW L. LESSER (SD 9)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MD RAHMAN (SD 4)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "NORMAN NEEDLEMAN (SD 33)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "PATRICIA BILLIE MILLER (SD 27)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "PAUL CICARELLA (SD 34)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "PAUL HONIG (SD 8)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "RICK LOPES (SD 6)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ROB SAMPSON (SD 16)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "RYAN FAZIO (SD 36)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SAUD ANWAR (SD 3)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SUJATA GADKAR-WILCOX (SD 22)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "TONY HWANG (SD 28)",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   }
+  ],
+  "house": [
+   {
+    "name": "ACKERT (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ALLIE-BRENNAN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ANDERSON (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ANISKOVICH (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ARZENO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BAKER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BARRY (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BELTON (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BERGER-GIRVALO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BIGGINS (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BLUMENTHAL (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BOLINSKY (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BOYD (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BRONKO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BROWN, K. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BROWN, M. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BUCHSBAUM (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BUCKBEE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BUMGARDNER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "BUTLER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CALLAHAN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CANDELARIA, J. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CANDELORA, V. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CANINO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CARNEY (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CARPINO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CASE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CHAFEE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "COLLINS MAIN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "COMEY (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CONCEPCION (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "CONSTANTINE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "COURPAS (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DATHAN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DAUPHINAIS (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DECAPRIO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DEFRONZO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DELANY (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DELNICKI (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DEMICCO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DIGIOVANCARLO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DILLON (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DOUCETTE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "DUBITSKY (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ELLIOTT (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "EXUM (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "FARRAR (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "FAZZINO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "FELIPE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "FISHBEIN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "FONCELLO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "FORTIER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "FOSTER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "GAIEWSKI (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 19
+   },
+   {
+    "name": "GARIBAY (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "GAUTHIER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "GEE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "GENGA (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "GIBSON (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "GILCHREST (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "GODFREY (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "GONZALEZ (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "GRESKO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "GUCKER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HADDAD (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HAINES (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HALL, C. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HALL, J. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HEFFERNAN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HORN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HOWARD (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HOXHA (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "HUGHES (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JACOBSON (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JENSEN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JOHNSON, D. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "JOHNSON, S. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "KAVROS DEGRAW (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "KEITT (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "KENNEDY (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "KHAN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "KLARIDES-DITRIA (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "LAMARK MUIR (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "LANOUE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "LEEPER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "LEMAR (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "LINEHAN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "LUXENBERG (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MARRA (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MARTINEZ, R. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MASTROFRANCESCO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MCCARTHY VAHEY (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MCGEE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MCGORTY, B. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MENAPACE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MESKERS (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MORRIN BELLO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "MUSHINSKY (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "NAPOLI (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "NOLAN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "NUCCIO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "O'DEA (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "OSBORNE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "PAOLILLO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "PARIS (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "PARKER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "PAVALOCK-D'AMATO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "PEMBERTON (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 9
+   },
+   {
+    "name": "PERILLO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 1
+   },
+   {
+    "name": "PISCOPO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "PIZZUTO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "POLLETTA (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "POULOS (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "QUINN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "RADER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "REDDINGTON-HUGHES (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "REYES (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ROBERTS (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ROCHELLE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ROJAS (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ROMANO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 19
+   },
+   {
+    "name": "ROSARIO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "RUTIGLIANO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "RYAN (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 11
+   },
+   {
+    "name": "SANCHEZ, E. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SANCHEZ, I. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 9
+   },
+   {
+    "name": "SANCHEZ, J. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SANCHEZ, R. (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 9
+   },
+   {
+    "name": "SANTANELLA (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SANTIAGO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SANTOS (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SCOTT (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SHAKE (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SHANNON (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SIMMS (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SMITH (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "STAFSTROM (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "STEINBERG (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "STEWART (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "SWEET (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "TURCO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "VAIL (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "VEACH (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "WALKER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "WEIR (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "WELANDER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "WILSON (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "WINTER (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "WOOD (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "YACCARINO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ZAWISTOWSKI (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ZULLO (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ZUPKUS (House)",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   }
+  ]
+ },
+ "rollSelectionNotes": [
+  "Each chamber's final passage roll call is selected. Amendment adoption/rejection votes (House 'HOUSE AMD x', Senate 'ADOPT SENATE AMD x'), appeals of the chair, and failed votes are never selected.",
+  "HB 7066 Senate: the Senate passed the bill, reconsidered, and passed it again on February 25, 2025; the later passage (Senate roll call 38, 25-9) is used.",
+  "SB 9 Senate: the passage roll call is printed as 'ADOPT AS AMENDED BY SEN A' (Senate roll call 176, 28-8), the Senate's passage of the bill as amended.",
+  "Three Senate roll calls are dated one day after the passage date in the bill history because the vote was taken after midnight (HB 7042 May 30, 2025; HB 8002 November 14, 2025; HB 5043 May 6, 2026); the date printed on the roll-call PDF is used.",
+  "All 40 selected roll calls are contested (losing side at least 10% of yea + nay), so none is skipped as lopsided."
+ ],
+ "rollVerification": [
+  {
+   "bill": "HB 7066",
+   "session": "2025RS",
+   "chamber": "H",
+   "date": "2025-02-24",
+   "motion": "House Roll Call Vote 27 (EMERGENCY CERTIFICATION)",
+   "rollCall": "2025HV-00027-R00HB07066-HV",
+   "publicAct": "Public Act 25-1",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00027-R00HB07066-HV.PDF",
+   "officialTally": [
+    94,
+    49,
+    7
+   ],
+   "recomputedTally": [
+    94,
+    49,
+    7
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 7066",
+   "session": "2025RS",
+   "chamber": "S",
+   "date": "2025-02-25",
+   "motion": "Senate Roll Call Vote 38 (PASS)",
+   "rollCall": "2025SV-00038-R00HB07066-SV",
+   "publicAct": "Public Act 25-1",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00038-R00HB07066-SV.PDF",
+   "officialTally": [
+    25,
+    9,
+    1
+   ],
+   "recomputedTally": [
+    25,
+    9,
+    1
+   ],
+   "memberRows": 35,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 7213",
+   "session": "2025RS",
+   "chamber": "H",
+   "date": "2025-05-01",
+   "motion": "House Roll Call Vote 65 (AS AMENDED)",
+   "rollCall": "2025HV-00065-R00HB07213-HV",
+   "publicAct": "Public Act 25-28",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00065-R00HB07213-HV.PDF",
+   "officialTally": [
+    117,
+    27,
+    7
+   ],
+   "recomputedTally": [
+    117,
+    27,
+    7
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 7213",
+   "session": "2025RS",
+   "chamber": "S",
+   "date": "2025-05-27",
+   "motion": "Senate Roll Call Vote 241 (PASS)",
+   "rollCall": "2025SV-00241-R00HB07213-SV",
+   "publicAct": "Public Act 25-28",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00241-R00HB07213-SV.PDF",
+   "officialTally": [
+    31,
+    5,
+    0
+   ],
+   "recomputedTally": [
+    31,
+    5,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 7259",
+   "session": "2025RS",
+   "chamber": "H",
+   "date": "2025-05-21",
+   "motion": "House Roll Call Vote 169 (AS AMENDED)",
+   "rollCall": "2025HV-00169-R00HB07259-HV",
+   "publicAct": "Public Act 25-29",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00169-R00HB07259-HV.PDF",
+   "officialTally": [
+    96,
+    51,
+    4
+   ],
+   "recomputedTally": [
+    96,
+    51,
+    4
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 7259",
+   "session": "2025RS",
+   "chamber": "S",
+   "date": "2025-05-27",
+   "motion": "Senate Roll Call Vote 247 (PASS)",
+   "rollCall": "2025SV-00247-R00HB07259-SV",
+   "publicAct": "Public Act 25-29",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00247-R00HB07259-SV.PDF",
+   "officialTally": [
+    25,
+    11,
+    0
+   ],
+   "recomputedTally": [
+    25,
+    11,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 9",
+   "session": "2025RS",
+   "chamber": "H",
+   "date": "2025-05-28",
+   "motion": "House Roll Call Vote 200 (AS AMENDED)",
+   "rollCall": "2025HV-00200-R00SB00009-HV",
+   "publicAct": "Public Act 25-33",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00200-R00SB00009-HV.PDF",
+   "officialTally": [
+    115,
+    33,
+    3
+   ],
+   "recomputedTally": [
+    115,
+    33,
+    3
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 9",
+   "session": "2025RS",
+   "chamber": "S",
+   "date": "2025-05-15",
+   "motion": "Senate Roll Call Vote 176 (ADOPT AS AMENDED BY SEN A)",
+   "rollCall": "2025SV-00176-R00SB00009-SV",
+   "publicAct": "Public Act 25-33",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00176-R00SB00009-SV.PDF",
+   "officialTally": [
+    28,
+    8,
+    0
+   ],
+   "recomputedTally": [
+    28,
+    8,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 7042",
+   "session": "2025RS",
+   "chamber": "H",
+   "date": "2025-04-30",
+   "motion": "House Roll Call Vote 54 (AS AMENDED)",
+   "rollCall": "2025HV-00054-R00HB07042-HV",
+   "publicAct": "Public Act 25-43",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00054-R00HB07042-HV.PDF",
+   "officialTally": [
+    100,
+    46,
+    5
+   ],
+   "recomputedTally": [
+    100,
+    46,
+    5
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 7042",
+   "session": "2025RS",
+   "chamber": "S",
+   "date": "2025-05-30",
+   "motion": "Senate Roll Call Vote 284 (PASS)",
+   "rollCall": "2025SV-00284-R00HB07042-SV",
+   "publicAct": "Public Act 25-43",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00284-R00HB07042-SV.PDF",
+   "officialTally": [
+    25,
+    11,
+    0
+   ],
+   "recomputedTally": [
+    25,
+    11,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1",
+   "session": "2025RS",
+   "chamber": "H",
+   "date": "2025-05-31",
+   "motion": "House Roll Call Vote 251 (AS AMENDED)",
+   "rollCall": "2025HV-00251-R00SB00001-HV",
+   "publicAct": "Public Act 25-93",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00251-R00SB00001-HV.PDF",
+   "officialTally": [
+    101,
+    45,
+    5
+   ],
+   "recomputedTally": [
+    101,
+    45,
+    5
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1",
+   "session": "2025RS",
+   "chamber": "S",
+   "date": "2025-05-30",
+   "motion": "Senate Roll Call Vote 304 (PASS AS AMENDED BY SEN A)",
+   "rollCall": "2025SV-00304-R00SB00001-SV",
+   "publicAct": "Public Act 25-93",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00304-R00SB00001-SV.PDF",
+   "officialTally": [
+    32,
+    4,
+    0
+   ],
+   "recomputedTally": [
+    32,
+    4,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 10",
+   "session": "2025RS",
+   "chamber": "H",
+   "date": "2025-06-02",
+   "motion": "House Roll Call Vote 272 (AS AMENDED)",
+   "rollCall": "2025HV-00272-R00SB00010-HV",
+   "publicAct": "Public Act 25-94",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00272-R00SB00010-HV.PDF",
+   "officialTally": [
+    122,
+    26,
+    3
+   ],
+   "recomputedTally": [
+    122,
+    26,
+    3
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 10",
+   "session": "2025RS",
+   "chamber": "S",
+   "date": "2025-05-21",
+   "motion": "Senate Roll Call Vote 211 (PASS AS AMENDED BY SENATE A)",
+   "rollCall": "2025SV-00211-R00SB00010-SV",
+   "publicAct": "Public Act 25-94",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00211-R00SB00010-SV.PDF",
+   "officialTally": [
+    31,
+    5,
+    0
+   ],
+   "recomputedTally": [
+    31,
+    5,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5004",
+   "session": "2025RS",
+   "chamber": "H",
+   "date": "2025-05-01",
+   "motion": "House Roll Call Vote 62 (AS AMENDED)",
+   "rollCall": "2025HV-00062-R00HB05004-HV",
+   "publicAct": "Public Act 25-125",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00062-R00HB05004-HV.PDF",
+   "officialTally": [
+    98,
+    47,
+    6
+   ],
+   "recomputedTally": [
+    98,
+    47,
+    6
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5004",
+   "session": "2025RS",
+   "chamber": "S",
+   "date": "2025-06-04",
+   "motion": "Senate Roll Call Vote 383 (PASS)",
+   "rollCall": "2025SV-00383-R00HB05004-SV",
+   "publicAct": "Public Act 25-125",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00383-R00HB05004-SV.PDF",
+   "officialTally": [
+    26,
+    10,
+    0
+   ],
+   "recomputedTally": [
+    26,
+    10,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 7287",
+   "session": "2025RS",
+   "chamber": "H",
+   "date": "2025-06-02",
+   "motion": "House Roll Call Vote 290 (AS AMENDED)",
+   "rollCall": "2025HV-00290-R00HB07287-HV",
+   "publicAct": "Public Act 25-168",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00290-R00HB07287-HV.PDF",
+   "officialTally": [
+    99,
+    49,
+    3
+   ],
+   "recomputedTally": [
+    99,
+    49,
+    3
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 7287",
+   "session": "2025RS",
+   "chamber": "S",
+   "date": "2025-06-03",
+   "motion": "Senate Roll Call Vote 360 (PASS EMERGENCY CERTIFICATION)",
+   "rollCall": "2025SV-00360-R00HB07287-SV",
+   "publicAct": "Public Act 25-168",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00360-R00HB07287-SV.PDF",
+   "officialTally": [
+    25,
+    11,
+    0
+   ],
+   "recomputedTally": [
+    25,
+    11,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 8002",
+   "session": "2025NovSS",
+   "chamber": "H",
+   "date": "2025-11-12",
+   "motion": "House Roll Call Vote 385 (EMERGENCY CERTIFICATION)",
+   "rollCall": "2025HV-00385-R00HB08002-HV",
+   "publicAct": "Public Act 25-1 (November 2025 Special Session)",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00385-R00HB08002-HV.PDF",
+   "officialTally": [
+    90,
+    56,
+    4
+   ],
+   "recomputedTally": [
+    90,
+    56,
+    4
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 8002",
+   "session": "2025NovSS",
+   "chamber": "S",
+   "date": "2025-11-14",
+   "motion": "Senate Roll Call Vote 452 (PASS)",
+   "rollCall": "2025SV-00452-R00HB08002-SV",
+   "publicAct": "Public Act 25-1 (November 2025 Special Session)",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00452-R00HB08002-SV.PDF",
+   "officialTally": [
+    24,
+    10,
+    2
+   ],
+   "recomputedTally": [
+    24,
+    10,
+    2
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 8004",
+   "session": "2025NovSS",
+   "chamber": "H",
+   "date": "2025-11-12",
+   "motion": "House Roll Call Vote 388 (AS AMENDED)",
+   "rollCall": "2025HV-00388-R00HB08004-HV",
+   "publicAct": "Public Act 25-3 (November 2025 Special Session)",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00388-R00HB08004-HV.PDF",
+   "officialTally": [
+    96,
+    48,
+    6
+   ],
+   "recomputedTally": [
+    96,
+    48,
+    6
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 8004",
+   "session": "2025NovSS",
+   "chamber": "S",
+   "date": "2025-11-13",
+   "motion": "Senate Roll Call Vote 443 (PASS)",
+   "rollCall": "2025SV-00443-R00HB08004-SV",
+   "publicAct": "Public Act 25-3 (November 2025 Special Session)",
+   "votesUrl": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00443-R00HB08004-SV.PDF",
+   "officialTally": [
+    27,
+    8,
+    1
+   ],
+   "recomputedTally": [
+    27,
+    8,
+    1
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 298",
+   "session": "2026RS",
+   "chamber": "H",
+   "date": "2026-02-26",
+   "motion": "House Roll Call Vote 9 (EMERGENCY CERTIFICATION)",
+   "rollCall": "2026HV-00009-R00SB00298-HV",
+   "publicAct": "Public Act 26-1",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00009-R00SB00298-HV.PDF",
+   "officialTally": [
+    96,
+    48,
+    7
+   ],
+   "recomputedTally": [
+    96,
+    48,
+    7
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 298",
+   "session": "2026RS",
+   "chamber": "S",
+   "date": "2026-02-25",
+   "motion": "Senate Roll Call Vote 13 (PASS)",
+   "rollCall": "2026SV-00013-R00SB00298-SV",
+   "publicAct": "Public Act 26-1",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00013-R00SB00298-SV.PDF",
+   "officialTally": [
+    26,
+    10,
+    0
+   ],
+   "recomputedTally": [
+    26,
+    10,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5044",
+   "session": "2026RS",
+   "chamber": "H",
+   "date": "2026-04-21",
+   "motion": "House Roll Call Vote 81 (AS AMENDED)",
+   "rollCall": "2026HV-00081-R00HB05044-HV",
+   "publicAct": "Public Act 26-3",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00081-R00HB05044-HV.PDF",
+   "officialTally": [
+    89,
+    60,
+    2
+   ],
+   "recomputedTally": [
+    89,
+    60,
+    2
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5044",
+   "session": "2026RS",
+   "chamber": "S",
+   "date": "2026-04-23",
+   "motion": "Senate Roll Call Vote 154 (PASS)",
+   "rollCall": "2026SV-00154-R00HB05044-SV",
+   "publicAct": "Public Act 26-3",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00154-R00HB05044-SV.PDF",
+   "officialTally": [
+    22,
+    12,
+    2
+   ],
+   "recomputedTally": [
+    22,
+    12,
+    2
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5350",
+   "session": "2026RS",
+   "chamber": "H",
+   "date": "2026-04-20",
+   "motion": "House Roll Call Vote 77 (AS AMENDED)",
+   "rollCall": "2026HV-00077-R00HB05350-HV",
+   "publicAct": "Public Act 26-8",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00077-R00HB05350-HV.PDF",
+   "officialTally": [
+    83,
+    61,
+    7
+   ],
+   "recomputedTally": [
+    83,
+    61,
+    7
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5350",
+   "session": "2026RS",
+   "chamber": "S",
+   "date": "2026-04-30",
+   "motion": "Senate Roll Call Vote 221 (PASS)",
+   "rollCall": "2026SV-00221-R00HB05350-SV",
+   "publicAct": "Public Act 26-8",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00221-R00HB05350-SV.PDF",
+   "officialTally": [
+    18,
+    17,
+    1
+   ],
+   "recomputedTally": [
+    18,
+    17,
+    1
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5003",
+   "session": "2026RS",
+   "chamber": "H",
+   "date": "2026-04-28",
+   "motion": "House Roll Call Vote 120 (AS AMENDED)",
+   "rollCall": "2026HV-00120-R00HB05003-HV",
+   "publicAct": "Public Act 26-12",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00120-R00HB05003-HV.PDF",
+   "officialTally": [
+    117,
+    29,
+    5
+   ],
+   "recomputedTally": [
+    117,
+    29,
+    5
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5003",
+   "session": "2026RS",
+   "chamber": "S",
+   "date": "2026-05-01",
+   "motion": "Senate Roll Call Vote 227 (PASS)",
+   "rollCall": "2026SV-00227-R00HB05003-SV",
+   "publicAct": "Public Act 26-12",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00227-R00HB05003-SV.PDF",
+   "officialTally": [
+    28,
+    7,
+    1
+   ],
+   "recomputedTally": [
+    28,
+    7,
+    1
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 397",
+   "session": "2026RS",
+   "chamber": "H",
+   "date": "2026-05-01",
+   "motion": "House Roll Call Vote 175 (AS AMENDED)",
+   "rollCall": "2026HV-00175-R00SB00397-HV",
+   "publicAct": "Public Act 26-14",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00175-R00SB00397-HV.PDF",
+   "officialTally": [
+    91,
+    53,
+    7
+   ],
+   "recomputedTally": [
+    91,
+    53,
+    7
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 397",
+   "session": "2026RS",
+   "chamber": "S",
+   "date": "2026-04-14",
+   "motion": "Senate Roll Call Vote 103 (PASS AS AMENDED BY SEN A AND B)",
+   "rollCall": "2026SV-00103-R00SB00397-SV",
+   "publicAct": "Public Act 26-14",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00103-R00SB00397-SV.PDF",
+   "officialTally": [
+    24,
+    10,
+    2
+   ],
+   "recomputedTally": [
+    24,
+    10,
+    2
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5468",
+   "session": "2026RS",
+   "chamber": "H",
+   "date": "2026-04-23",
+   "motion": "House Roll Call Vote 99 (AS AMENDED)",
+   "rollCall": "2026HV-00099-R00HB05468-HV",
+   "publicAct": "Public Act 26-37",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00099-R00HB05468-HV.PDF",
+   "officialTally": [
+    96,
+    53,
+    2
+   ],
+   "recomputedTally": [
+    96,
+    53,
+    2
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5468",
+   "session": "2026RS",
+   "chamber": "S",
+   "date": "2026-05-04",
+   "motion": "Senate Roll Call Vote 261 (PASS)",
+   "rollCall": "2026SV-00261-R00HB05468-SV",
+   "publicAct": "Public Act 26-37",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00261-R00HB05468-SV.PDF",
+   "officialTally": [
+    22,
+    14,
+    0
+   ],
+   "recomputedTally": [
+    22,
+    14,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5043",
+   "session": "2026RS",
+   "chamber": "H",
+   "date": "2026-04-22",
+   "motion": "House Roll Call Vote 85 (AS AMENDED)",
+   "rollCall": "2026HV-00085-R00HB05043-HV",
+   "publicAct": "Public Act 26-41",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00085-R00HB05043-HV.PDF",
+   "officialTally": [
+    86,
+    64,
+    1
+   ],
+   "recomputedTally": [
+    86,
+    64,
+    1
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5043",
+   "session": "2026RS",
+   "chamber": "S",
+   "date": "2026-05-06",
+   "motion": "Senate Roll Call Vote 345 (PASS)",
+   "rollCall": "2026SV-00345-R00HB05043-SV",
+   "publicAct": "Public Act 26-41",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00345-R00HB05043-SV.PDF",
+   "officialTally": [
+    22,
+    11,
+    3
+   ],
+   "recomputedTally": [
+    22,
+    11,
+    3
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5001",
+   "session": "2026RS",
+   "chamber": "H",
+   "date": "2026-04-23",
+   "motion": "House Roll Call Vote 97 (AS AMENDED)",
+   "rollCall": "2026HV-00097-R00HB05001-HV",
+   "publicAct": "Public Act 26-42",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00097-R00HB05001-HV.PDF",
+   "officialTally": [
+    101,
+    49,
+    1
+   ],
+   "recomputedTally": [
+    101,
+    49,
+    1
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 5001",
+   "session": "2026RS",
+   "chamber": "S",
+   "date": "2026-05-06",
+   "motion": "Senate Roll Call Vote 370",
+   "rollCall": "2026SV-00370-R00HB05001-SV",
+   "publicAct": "Public Act 26-42",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00370-R00HB05001-SV.PDF",
+   "officialTally": [
+    25,
+    11,
+    0
+   ],
+   "recomputedTally": [
+    25,
+    11,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1",
+   "session": "2026RS",
+   "chamber": "H",
+   "date": "2026-05-02",
+   "motion": "House Roll Call Vote 204 (AS AMENDED)",
+   "rollCall": "2026HV-00204-R00SB00001-HV",
+   "publicAct": "Public Act 26-68",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00204-R00SB00001-HV.PDF",
+   "officialTally": [
+    127,
+    21,
+    3
+   ],
+   "recomputedTally": [
+    127,
+    21,
+    3
+   ],
+   "memberRows": 151,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1",
+   "session": "2026RS",
+   "chamber": "S",
+   "date": "2026-05-02",
+   "motion": "Senate Roll Call Vote 234 (PASS AS AMENDED BY SEN A)",
+   "rollCall": "2026SV-00234-R00SB00001-SV",
+   "publicAct": "Public Act 26-68",
+   "votesUrl": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00234-R00SB00001-SV.PDF",
+   "officialTally": [
+    30,
+    6,
+    0
+   ],
+   "recomputedTally": [
+    30,
+    6,
+    0
+   ],
+   "memberRows": 36,
+   "lopsided": false,
+   "verified": true
+  }
+ ]
+}
