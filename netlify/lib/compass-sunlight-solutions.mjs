@@ -58,6 +58,25 @@ const TOPICS = [
   { key: "ideas", re: /\b(my idea|ideas? from (citizens|people|workers)|citizen(-| )submitted ideas?|reward(ing)? ideas)\b/ },
 ];
 
+// Site how-to / profile / stance / navigation questions ("How can I set my
+// stances?", "How do I compare reps?", "How can I use PolitiDex?", "How can I
+// find my rep?") are about using PolitiDex, never about fixing politics, so
+// they must never be answered with the canned Sunlight Governance monologue.
+const SITE_HOWTO =
+  /\b(set(ting)?( up)? (my |your |our |their )?(first |own )?stances?|my stances|stances? on (my |your )?profile|my profile|your profile|personaldex|compare (my |two |the |some )?(reps?|representatives?|politicians?|candidates)|use (this |the )?(site|website|app|politidex)|politidex work|find (my |your )?(reps?|representatives?|districts?|ballot|senators?|congress\w*)|who represents me|sign (in|up)|log ?in|create an account|save (my |your )?stances|navigate|where (is|are|do i find) (the |my )?(page|tab|button|stances?|reps?|ballot|bills?)|(four|4) tabs)\b/;
+const SITE_CONTEXT = /\b(politidex|this (site|website|app|page)|your (site|website|app)|profile|stances?|reps?|representatives?|ballot|tabs?|account)\b/;
+const HOWTO_PERSONAL = /\bhow (do|can|could|should|would) (i|you)\b/;
+
+/** True when the visitor is asking how to use PolitiDex itself. */
+export function isSiteHowToQuestion(text) {
+  const t = norm(text);
+  if (!t) return false;
+  if (SITE_HOWTO.test(t)) return true;
+  // "How can I …" about the site (a page, profile, stances, reps) is a how-to.
+  return HOWTO_PERSONAL.test(t) && SITE_CONTEXT.test(t) &&
+    !/\b(fix|solve|stop|end|change|reform|clean up|hold .* accountable)\b/.test(t);
+}
+
 /**
  * Classify a visitor message. Returns { intent, topic } or null.
  *  - intent "sunlight": the visitor names Sunlight Governance.
@@ -69,6 +88,7 @@ export function detectSunlightSolutionIntent(text) {
   if (!t) return null;
   const topic = (TOPICS.find((x) => x.re.test(t)) || {}).key || null;
   if (/\bsunlight( governance| ledger)?\b/.test(t)) return { intent: "sunlight", topic };
+  if (isSiteHowToQuestion(t)) return null;
   const cue = SOLUTION_CUE.test(t);
   if (cue) return { intent: "solution", topic };
   if (topic && /\b(prices?|pricing|costs?|greed|gouging|overcharg\w*|too expensive|too high|so high|rip(ping)? off)\b/.test(t) &&
@@ -155,6 +175,42 @@ export function buildSunlightSolutionTurn(text, transcript = null, budget = null
     stage_directions: null,
     saved: false,
     sunlight_solution: true,
+    transcript,
+    budget,
+  };
+}
+
+// ── Site how-to: setting your own stances ───────────────────────────────────
+// "How can I set my stances?" (and close variants) gets a direct answer that
+// points to /me (Join the People), deterministically and without a model call.
+const SET_STANCES_HOWTO =
+  /\bhow (do|can|could|should|would) (i|we|you)\b[^.?!]*\b(set|add|pick|choose|record|save|enter|lock in|create)\b[^.?!]*\bstances?\b|\bwhere (do|can) i (set|add|pick|choose|save|record)\b[^.?!]*\bstances?\b/;
+
+export function isSetStancesHowTo(text) {
+  const t = norm(text);
+  if (!t || /\bsunlight\b/.test(t)) return false;
+  return SET_STANCES_HOWTO.test(t);
+}
+
+export const SET_STANCES_HOWTO_REPLY =
+  "To set your stances, open [Join the People](/me), your PersonalDex profile, and pick where you stand on the issues you care about. " +
+  "You can also manage them on [Your Stances](/my-stances). Once your stances are saved, PolitiDex can compare them with your reps' records, " +
+  "and [Alignment](/align) shows who lines up with you. Nothing is saved until you tap Confirm & Save yourself.";
+
+export function buildSetStancesHowToTurn(text, transcript = null, budget = null) {
+  if (!isSetStancesHowTo(text)) return null;
+  return {
+    mode: "frontier",
+    interrupted: false,
+    fallback_to_manual: false,
+    reply: SET_STANCES_HOWTO_REPLY,
+    active_topic_key: null,
+    proposed_stance: null,
+    suggested_topics: [],
+    actions: [],
+    stage_directions: null,
+    saved: false,
+    site_howto: "set_stances",
     transcript,
     budget,
   };

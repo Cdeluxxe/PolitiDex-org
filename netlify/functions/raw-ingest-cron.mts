@@ -357,6 +357,7 @@ import { SCORED_TOPICS } from "../lib/stance-score-core.mjs";
 import { maybeWriteLockerItem, loadReviewFlags, lockerBaselineCounts, readBaselineCountsForRun, requestBaselineRefresh, bumpBaselineCounts, BASELINE_CACHE_READ_TIMEOUT_MS, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import { appendRunSuggestions, SUGGESTIONS_STORE_NAME } from "../lib/raw-ingest-suggestions.mjs";
 import { writeRawIngestHeartbeat, heartbeatOutcome } from "../lib/raw-ingest-heartbeat.mjs";
+import { acquireRawIngestLease, releaseRawIngestLease, leaseSkipLine } from "../lib/raw-ingest-lease.mjs";
 import { lockerEntriesFor, syncPolitician, promotableWrite, stancePromotionEnabled } from "../lib/stated-positions-core.mjs";
 import {
   readFreshState, saveFreshState, saveSeenLedger, harvestLinks, mergeFrontier, markSeen, addFreshSources, targetTopic,
@@ -1193,6 +1194,47 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
   const log = (l: string) => { lines.push(l); console.log(l); };
   const { run: runFn = run, suggestionsStore, now, triggerTranscriber, ...rest } = deps;
   const jobStarted = Date.now();
+  // OVERLAP LEASE (raw-ingest-lease.mjs). Netlify's scheduler sometimes starts
+  // this cron two or three times ~15 s apart in one 5-minute slot. The first
+  // invocation takes a 90 s lease in the rotation store; a copy that finds it
+  // held logs one line and returns HTTP 200 straight away, before the
+  // heartbeat, planning or any fetch. The lease is released in `finally`, and
+  // a killed run's lease expires on its own after 90 s. If the store is
+  // unavailable the run goes ahead without a lease.
+  let leaseStore: any = rest.rotationStore ?? null;
+  const leaseInjected = !!(rest.store && rest.lockerStore && rest.rotationStore);
+  if (!leaseStore && !leaseInjected && rest.lease !== false) {
+    try { leaseStore = getStore({ name: ROTATION_STORE_NAME, consistency: "strong" }); } catch { leaseStore = null; }
+  }
+  if (rest.lease === false) leaseStore = null;
+  const leaseClock = typeof now === "function" ? () => now().getTime() : () => Date.now();
+  let leaseHolder: string | null = null;
+  if (leaseStore) {
+    const lease = await acquireRawIngestLease(leaseStore, { now: leaseClock });
+    if (lease.status === "held") {
+      console.log(leaseSkipLine(lease));
+      return new Response(JSON.stringify({ skipped: true, reason: "lease held", lease_holder: lease.holder ?? null, lease_expires_at: lease.expires_at ?? null }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    }
+    if (lease.status === "acquired") {
+      leaseHolder = lease.holder ?? null;
+      if (lease.took_over) log(`raw-ingest: lease — took over an expired lease from ${lease.previous_holder}`);
+    } else {
+      log(`raw-ingest: lease — not used this run (${lease.reason || "unavailable"}); running without the overlap guard`);
+    }
+  }
+  try {
+  return await scheduledLeased();
+  } finally {
+    if (leaseHolder) {
+      const released = await releaseRawIngestLease(leaseStore, leaseHolder, { now: leaseClock });
+      if (!released) console.log(`raw-ingest: lease — not released by ${leaseHolder} (no longer held by this run, or store unavailable); it expires on its own`);
+    }
+  }
+
+  async function scheduledLeased(): Promise<Response> {
   log(`raw-ingest: job start — ${new Date(jobStarted).toISOString()}`);
   // The production stores, built only when a caller (a test) has not injected all three.
   const productionStores = () => ({
@@ -1301,6 +1343,7 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
     console.log(`raw-ingest-suggestions: not written — ${e?.message || e}`);
   }
   return res;
+  }
 }
 
 // The word-gap entries of the politicians this run plans or pulls (the report

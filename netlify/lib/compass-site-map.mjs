@@ -65,6 +65,30 @@ export const COMPASS_BALLOT_SUBPAGES = Object.freeze([
 ].map((s) => "/ballot/" + s));
 const DETAIL_PREFIX_ALIASES = Object.freeze({ "/bill/": "/b/", "/person/": "/p/" });
 
+// Real bill files live at /b/<sitting>/<number>: /b/118/H.R.%208035 (federal) or
+// /b/2025GS/H.B.%2037 (Utah). The number keeps its exact case, dots, hyphens and
+// %20 spaces (plus %2D / %E2%80%94 for "-" and the em dash in nomination rows).
+// Anything else (other escapes, "..", extra segments) is not a bill route.
+const BILL_SITTING_RE = /^(?:1\d{2}|20\d{2}GS)$/;
+const BILL_NUMBER_PATH_RE = /^[A-Za-z0-9.%\-]+$/;
+const BILL_NUMBER_TEXT_RE = /^[A-Za-z0-9][A-Za-z0-9.\- \u2014]{0,79}$/;
+export function canonicalCompassBillFileRoute(path) {
+  const m = /^\/(?:b|bill)\/([^/?#]+)\/([^/?#]+)\/?$/i.exec(String(path || ""));
+  if (!m) return null;
+  const sitting = m[1];
+  const num = m[2];
+  if (!BILL_SITTING_RE.test(sitting) || !BILL_NUMBER_PATH_RE.test(num)) return null;
+  // Percent escapes are validated by decoding below: any escape sequence whose
+  // decoded text is a safe bill character (letters, digits, dot, hyphen, space,
+  // em dash) is accepted, including multi-byte UTF-8 such as %E2%80%94.
+  // Encoded slash / backslash / dot (%2F, %5C, %2E), control bytes (%00...), "..",
+  // and double-encoded escapes decode to text the checks below reject.
+  let decoded;
+  try { decoded = decodeURIComponent(num); } catch { return null; }
+  if (!BILL_NUMBER_TEXT_RE.test(decoded) || decoded.includes("..") || decoded !== decoded.trim()) return null;
+  return "/b/" + sitting + "/" + num;
+}
+
 const SAFE_QUERY_RE = /^\?[a-z0-9_=&%.,+-]*$/i;
 const SAFE_HASH_RE = /^#[a-z0-9_-]{1,80}$/i;
 
@@ -94,6 +118,8 @@ export function resolveCompassSiteRoute(route) {
   if (query && !SAFE_QUERY_RE.test(query)) return null;
   if (hash && !SAFE_HASH_RE.test(hash)) return null;
   if (path.includes("//") || path.includes("..") || /%2f|%5c|%2e/i.test(path)) return null;
+  const billFile = canonicalCompassBillFileRoute(path);
+  if (billFile) return billFile + query + hash;
   let p = path.toLowerCase();
   if (p.length > 1) p = p.replace(/\/+$/, "") || "/";
   if (p.endsWith(".html") && p !== "/compass.html" && p !== "/index.html") {
@@ -133,7 +159,7 @@ export function compassSiteMapPromptLines() {
     "POLITIDEX SITE MAP (verified live pages; use ONLY these routes for navigation):",
   ];
   for (const e of COMPASS_SITE_MAP) lines.push("- " + e.route + " — " + e.label + ": " + e.about);
-  lines.push("- /p/<slug> — a politician's profile (for example /p/bmoore); /b/<slug> — a bill file (for example /b/hr1).");
+  lines.push("- /p/<slug> — a politician's profile (for example /p/bmoore); /b/<sitting>/<number> — a bill file (for example /b/118/H.R.%208035). Only use a profile or bill route that appears in PolitiDex data or on the page; never guess a slug.");
   lines.push(
     "NAVIGATION REQUESTS:",
     '- When the visitor asks to go somewhere on PolitiDex ("take me to where I can set my stances", "open District Voice", "show me the bills page", "take me to Sunlight pharma", "let me compare two reps", "open my ballot", "open the education hub"), add "stage_directions": { "navigate": { "route": "<exact route from the site map>", "label": "<its label>" } } and make "reply" a brief, friendly spoken confirmation (for example "Taking you to District Voice now.").',

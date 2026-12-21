@@ -87,7 +87,7 @@ check("Replay Truth welcome intro button", js.includes('id="pdx-co-replay-intro"
 check("Preview Voice button", js.includes('id="pdx-co-preview-voice"'));
 check("Clear chat history + reset preferences", js.includes('id="pdx-co-clear-chat"') && js.includes('id="pdx-co-reset-prefs"'));
 check("monthly AI allowance meter + sunlight note", js.includes("Monthly AI allowance") && js.includes("Nothing is saved without your click."));
-check("voice presets incl. British Concierge default", js.includes("voicePreset: 'british_concierge'") && ["british_concierge", "warm_guide", "clear_anchor", "text_only"].every((k) => js.includes(k + ":")) && js.includes("'Daniel', 'George', 'Google UK English Male'"));
+check("voice presets incl. British Concierge default", js.includes("voicePreset: 'british_concierge'") && ["british_concierge", "warm_guide", "clear_anchor", "text_only"].every((k) => js.includes(k + ":")) && js.includes("'Daniel', 'Google UK English Male'") && !/names: \[[^\]]*(Female|Serena|Kate)/.test(js));
 check("conversation style reaches the Compass prompt", funded.includes("preferences: prefs") && core.includes("buildThinkingSystemPrompt(issueKeys, body?.preferences") && core.includes("conversationStyleLines"));
 check("settings panel only on /compass.html", /if \(kind === 'compass'\) \{ mountSettingsPanel\(\); return; \}/.test(js));
 
@@ -144,9 +144,9 @@ try {
   const d3 = O.dockPosition({ left: -50, right: 900, top: -20, bottom: 1200, width: 950, height: 1220 }, 58, 390, 844);
   check("dockPosition huge target: clamped inside viewport", d3.left >= 8 && d3.top >= 8 && d3.left + 58 <= 382 && d3.top + 58 <= 836, JSON.stringify(d3));
   win.speechSynthesis = { getVoices: () => [{ name: "Google US English", lang: "en-US" }, { name: "Daniel", lang: "en-GB" }, { name: "Samantha", lang: "en-US" }] };
-  check("British Concierge picks Daniel (en-GB)", (O.pickVoice("british_concierge") || {}).name === "Daniel");
+  check("voice lock picks male en-GB Daniel over female Samantha when no US male exists", (O.pickVoice("british_concierge") || {}).name === "Daniel");
   win.speechSynthesis = { getVoices: () => [{ name: "Google UK English", lang: "en-GB" }, { name: "Google US English", lang: "en-US" }] };
-  check("British Concierge falls back to another en-GB voice", /UK English/.test((O.pickVoice("british_concierge") || {}).name || ""));
+  check("voice lock prefers the neutral US English voice over en-GB when no named male exists", (O.pickVoice("british_concierge") || {}).name === "Google US English", JSON.stringify(O.pickVoice("british_concierge")));
   win.speechSynthesis = { getVoices: () => [{ name: "Google US English", lang: "en-US" }] };
   check("British Concierge falls back to any English voice", (O.pickVoice("british_concierge") || {}).name === "Google US English");
   win.speechSynthesis = { getVoices: () => [] };
