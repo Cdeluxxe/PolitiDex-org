@@ -4851,16 +4851,183 @@
         ] },
     ],
     rubio: [ // Marco Rubio — 🇺🇸 U.S. Secretary of State (R-FL)
-      { topic:'Confirmed 99–0', icon:'⚖️', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'The Senate confirmed him as Secretary of State by a 99–0 vote — the first member of the second-term Cabinet confirmed — after 14 years representing Florida in the Senate.', evidence:'Confirmed as Secretary of State, Senate Roll Call Vote 8, Jan. 20, 2025.', source:{label:'U.S. Senate', url:'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00008.htm'} },
-      { topic:'America First Foreign Policy', icon:'🌐', pos:'support', issueKey:'america_first_fp', issueStance:'support', text:'Runs the State Department on an "America First" line — weighing foreign policy against whether it makes the U.S. stronger, safer and more prosperous — and moved to restructure the department and refocus foreign aid.', source:{label:'state.gov', url:'https://www.state.gov'} },
-      { topic:'Tough Line on China', icon:'🇨🇳', pos:'support', issueKey:'tariffs_china', issueStance:'support', text:'A longtime China hawk who, as a senator, wrote the Uyghur Forced Labor Prevention Act barring imports made with forced labor in Xinjiang, and who backs confronting Beijing on trade and security.', evidence:'Authored the Uyghur Forced Labor Prevention Act (signed into law, 2021).', source:{label:'Congress.gov', url:'https://www.congress.gov/bill/117th-congress/house-bill/6256'} },
-      { topic:'Cartels as Terrorist Organizations', icon:'🚨', pos:'support', issueKey:'immig_fentanyl', issueStance:'support', text:'Designated major drug cartels and transnational gangs — including Tren de Aragua, MS-13 and the Sinaloa cartel — as Foreign Terrorist Organizations, framing fentanyl trafficking and cartel violence as national-security threats.', evidence:'State Department foreign-terrorist-organization designations of cartels, Feb. 2025.', source:{label:'state.gov', url:'https://www.state.gov'} },
-      { topic:'Border & Migration Diplomacy', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', text:'Made curbing illegal migration a diplomatic priority, negotiating with Western Hemisphere governments over deportation flights and repatriation as part of the administration\'s enforcement push.', source:{label:'state.gov', url:'https://www.state.gov'} },
+      { topic:'Confirmed 99–0', icon:'⚖️', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'The Senate confirmed him as Secretary of State by a 99–0 vote — the first member of the second-term Cabinet confirmed — after 14 years representing Florida in the Senate.', evidence:'Confirmed as Secretary of State, Senate Roll Call Vote 8, Jan. 20, 2025.', source:{label:'U.S. Senate', url:'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00008.htm'},
+        sources:[
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, U.S. Department of State / Sean Hannity: FULL INTERVIEW: Secretary Rubio Joins Sean Hannity)", label:"YouTube — Secretary Marco Rubio | U.S. Department of State / Sean Hannity: FULL INTERVIEW: Secretary Rubio Joins Sean Hannity, Sep. 30, 2026 (at 10:58)", date:"2026-09-30", link:"https://www.youtube.com/watch?v=2d8qE9Iyn4o&t=658", excerpt:"“it is about national security.”" }
+        ] },
+      { topic:'America First Foreign Policy', icon:'🌐', pos:'support', issueKey:'america_first_fp', issueStance:'support', text:'Runs the State Department on an "America First" line — weighing foreign policy against whether it makes the U.S. stronger, safer and more prosperous — and moved to restructure the department and refocus foreign aid.', source:{label:'state.gov', url:'https://www.state.gov'},
+        sources:[
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War)", label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 9:42)", date:"2025-01-30", link:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=582", excerpt:"“foreign policy should always be about furthering the national interest of the United States”" }
+        ] },
+      { topic:'Tough Line on China', icon:'🇨🇳', pos:'support', issueKey:'tariffs_china', issueStance:'support', text:'A longtime China hawk who, as a senator, wrote the Uyghur Forced Labor Prevention Act barring imports made with forced labor in Xinjiang, and who backs confronting Beijing on trade and security.', evidence:'Authored the Uyghur Forced Labor Prevention Act (signed into law, 2021).', source:{label:'Congress.gov', url:'https://www.congress.gov/bill/117th-congress/house-bill/6256'},
+        sources:[
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio)", label:"YouTube — Secretary Marco Rubio | NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026 (at 2:06)", date:"2026-05-15", link:"https://www.youtube.com/watch?v=dQi3MX7ato8&t=126", excerpt:"“The areas we're always going to be talking to them about is unfair competition.”" }
+        ] },
+      { topic:'Cartels as Terrorist Organizations', icon:'🚨', pos:'support', issueKey:'immig_fentanyl', issueStance:'support', text:'Designated major drug cartels and transnational gangs — including Tren de Aragua, MS-13 and the Sinaloa cartel — as Foreign Terrorist Organizations, framing fentanyl trafficking and cartel violence as national-security threats.', evidence:'State Department foreign-terrorist-organization designations of cartels, Feb. 2025.', source:{label:'state.gov', url:'https://www.state.gov'},
+        sources:[
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War)", label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 38:58)", date:"2025-01-30", link:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=2338", excerpt:"“They're facilitating illegal migration, but they are also bringing in fentanyl and deadly drugs to our country.”" }
+        ] },
+      { topic:'Border & Migration Diplomacy', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', text:'Made curbing illegal migration a diplomatic priority, negotiating with Western Hemisphere governments over deportation flights and repatriation as part of the administration\'s enforcement push.', source:{label:'state.gov', url:'https://www.state.gov'},
+        sources:[
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, U.S. Department of State / Sean Hannity: FULL INTERVIEW: Secretary Rubio Joins Sean Hannity)", label:"YouTube — Secretary Marco Rubio | U.S. Department of State / Sean Hannity: FULL INTERVIEW: Secretary Rubio Joins Sean Hannity, Sep. 30, 2026 (at 3:13)", date:"2026-09-30", link:"https://www.youtube.com/watch?v=2d8qE9Iyn4o&t=193", excerpt:"“Immigration has to happen through an orderly process”" }
+        ] },
       // ── Recent action (Batch 15, July 2026, verified) ──
       { topic:'Dual Role as National Security Adviser', icon:'🏛', pos:'mixed', issueKey:'checks_balances', issueStance:'mixed', text:'In May 2025 was named acting National Security Adviser while remaining Secretary of State, holding both jobs at once as the administration consolidated foreign-policy decision-making — the first person since Henry Kissinger to hold the two roles simultaneously.', evidence:'Named acting National Security Adviser, May 1, 2025.', source:{label:'state.gov', url:'https://www.state.gov'} },
       { topic:'Israel Arms Transfers', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support',
         text:'As Secretary of State he invoked emergency authorities in March 2025 to expedite roughly $4 billion in military assistance to Israel, reversing what the department described as the previous administration\'s partial arms embargo.',
-        source:{label:'state.gov', url:'https://www.state.gov/military-assistance-to-israel'} },
+        source:{label:'state.gov', url:'https://www.state.gov/military-assistance-to-israel'},
+        sources:[
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War)", label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 50:58)", date:"2025-01-30", link:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=3058", excerpt:"“What country in the world can be expected to live alongside an enemy armed, capable, and willing of committing horrifying atrocities?”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"NATO: Strong, Capable Allies", icon:"🛡️", pos:"support", issueKey:"nato_commitment", issueStance:"support",
+        text:"Supports NATO as an alliance of strong, capable allies and says European members must spend more on their own defense rather than depend on the United States. On Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, he said, “We want a NATO in which we have strong and capable allies.”",
+        evidence:"Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, at 45:41.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 45:41)",
+        source:{label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 45:41)", url:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=2741"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War)", label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 45:41)", date:"2025-01-30", link:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=2741", excerpt:"“We want a NATO in which we have strong and capable allies.”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Foreign Aid as a National-Interest Tool", icon:"🌍", pos:"support", issueKey:"usaid_foreign_aid", issueStance:"support",
+        text:"Says U.S. foreign aid must be a tool to advance the national interest and backs the review and pause of aid programs, noting only a small share of USAID dollars reached recipients. On Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, he said, “The US government is not a charity.”",
+        evidence:"Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, at 57:51.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 57:51)",
+        source:{label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 57:51)", url:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=3471"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War)", label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 57:51)", date:"2025-01-30", link:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=3471", excerpt:"“The US government is not a charity.”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Energy as National Security", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support",
+        text:"Says the U.S. has \"unilaterally disarmed on energy\" and that energy is a national security matter requiring a reliable, consistent domestic supply. On Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, he said, “why energy is a national security matter”",
+        evidence:"Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, at 43:17.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 43:17)",
+        source:{label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 43:17)", url:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=2597"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War)", label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 43:17)", date:"2025-01-30", link:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=2597", excerpt:"“why energy is a national security matter”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Iran Cannot Have a Nuclear Weapon", icon:"🇮🇷", pos:"oppose", issueKey:"iran_policy", issueStance:"oppose",
+        text:"Says Iran cannot have a nuclear weapon and backs the blockade imposed after Iran moved to militarize and toll the Strait of Hormuz. On NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026, he said, “Our position is very clear. Iran cannot have a nuclear weapon.”",
+        evidence:"NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026, at 9:09.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026 (at 9:09)",
+        source:{label:"YouTube — Secretary Marco Rubio | NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026 (at 9:09)", url:"https://www.youtube.com/watch?v=dQi3MX7ato8&t=549"},
+        sources:[
+          { type:"interview (YouTube, NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio)", label:"YouTube — Secretary Marco Rubio | NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026 (at 9:09)", date:"2026-05-15", link:"https://www.youtube.com/watch?v=dQi3MX7ato8&t=549", excerpt:"“Our position is very clear. Iran cannot have a nuclear weapon.”" },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Face the Nation: Full interview: Secretary of State Marco Rubio on \"Face the Nation with Margaret Brennan\")", label:"YouTube — Secretary Marco Rubio | Face the Nation: Full interview: Secretary of State Marco Rubio on \"Face the Nation with Margaret Brennan\", May 18, 2025 (at 15:10)", date:"2025-05-18", link:"https://www.youtube.com/watch?v=1qUgfb-Wl_s&t=910", excerpt:"“if you're able to enrich at any level, you've now are basically able to enrich at weapons grade very quickly.”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Taiwan Policy Unchanged", icon:"🇹🇼", pos:"support", issueKey:"taiwan_support", issueStance:"support",
+        text:"Says U.S. policy on Taiwan is unchanged and that forcing a change in the status quo would be a terrible mistake with global repercussions. On NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026, he said, “US policy on the issue of Taiwan is unchanged as of today”",
+        evidence:"NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026, at 6:23.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026 (at 6:23)",
+        source:{label:"YouTube — Secretary Marco Rubio | NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026 (at 6:23)", url:"https://www.youtube.com/watch?v=dQi3MX7ato8&t=383"},
+        sources:[
+          { type:"interview (YouTube, NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio)", label:"YouTube — Secretary Marco Rubio | NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026 (at 6:23)", date:"2026-05-15", link:"https://www.youtube.com/watch?v=dQi3MX7ato8&t=383", excerpt:"“US policy on the issue of Taiwan is unchanged as of today”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Countering China's Unfair Trade & Tech Theft", icon:"🇨🇳", pos:"support", issueKey:"china_policy", issueStance:"support",
+        text:"Says decades of treating China as a developing country and allowing unfair trade and technology theft failed, and that it has to stop. On Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, he said, “let them steal our technology because when they get rich, they'll become just like us.”",
+        evidence:"Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, at 30:12.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 30:12)",
+        source:{label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 30:12)", url:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=1812"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War)", label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 30:12)", date:"2025-01-30", link:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=1812", excerpt:"“let them steal our technology because when they get rich, they'll become just like us.”" },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio)", label:"YouTube — Secretary Marco Rubio | NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026 (at 4:17)", date:"2026-05-15", link:"https://www.youtube.com/watch?v=dQi3MX7ato8&t=257", excerpt:"“it would be dumb and stupid for us to sell that to anybody”" },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War)", label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 27:48)", date:"2025-01-30", link:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=1668", excerpt:"“80-something percent of the active ingredients in generic pharmaceuticals in the United States are made in China.”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Reciprocal Tariffs", icon:"🏭", pos:"support", issueKey:"tariffs_growth", issueStance:"support",
+        text:"Endorses reciprocal tariffs, arguing it is unfair that other countries' products have open access to U.S. markets while U.S. goods face barriers abroad. On Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, he said, “If you charge us a 50% tariff for an American product to enter your country, we should charge you a 50% tariff here.”",
+        evidence:"Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, at 17:24.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 17:24)",
+        source:{label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 17:24)", url:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=1044"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War)", label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 17:24)", date:"2025-01-30", link:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=1044", excerpt:"“If you charge us a 50% tariff for an American product to enter your country, we should charge you a 50% tariff here.”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"End the Ukraine War Through Negotiation", icon:"🇺🇦", pos:"mixed", issueKey:"ukraine_policy", issueStance:"mixed",
+        text:"Condemns Putin's invasion but says the war has become a protracted stalemate that must end through a negotiated settlement in which both sides give something up. On Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, he said, “Now it needs to end through negotiation.”",
+        evidence:"Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025, at 47:36.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 47:36)",
+        source:{label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 47:36)", url:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=2856"},
+        sources:[
+          { type:"interview (YouTube, Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War)", label:"YouTube — Secretary Marco Rubio | Megyn Kelly Show: Secretary Marco Rubio on Buying Greenland, His Trip to Panama, and How to End the Russia-Ukraine War, Jan. 30, 2025 (at 47:36)", date:"2025-01-30", link:"https://www.youtube.com/watch?v=S5RJwmw1ihE&t=2856", excerpt:"“Now it needs to end through negotiation.”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Democratic Transition in Venezuela", icon:"🇻🇪", pos:"support", issueKey:"venezuela_policy", issueStance:"support",
+        text:"Says Venezuela needs a democratic transition with free and fair elections, and that the U.S. is working to put the conditions for elections in place as soon as possible. On U.S. Department of State / Sean Hannity: FULL INTERVIEW: Secretary Rubio Joins Sean Hannity, Sep. 30, 2026, he said, “They need to have free and fair elections in that country.”",
+        evidence:"U.S. Department of State / Sean Hannity: FULL INTERVIEW: Secretary Rubio Joins Sean Hannity, Sep. 30, 2026, at 16:18.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | U.S. Department of State / Sean Hannity: FULL INTERVIEW: Secretary Rubio Joins Sean Hannity, Sep. 30, 2026 (at 16:18)",
+        source:{label:"YouTube — Secretary Marco Rubio | U.S. Department of State / Sean Hannity: FULL INTERVIEW: Secretary Rubio Joins Sean Hannity, Sep. 30, 2026 (at 16:18)", url:"https://www.youtube.com/watch?v=2d8qE9Iyn4o&t=978"},
+        sources:[
+          { type:"interview (YouTube, U.S. Department of State / Sean Hannity: FULL INTERVIEW: Secretary Rubio Joins Sean Hannity)", label:"YouTube — Secretary Marco Rubio | U.S. Department of State / Sean Hannity: FULL INTERVIEW: Secretary Rubio Joins Sean Hannity, Sep. 30, 2026 (at 16:18)", date:"2026-09-30", link:"https://www.youtube.com/watch?v=2d8qE9Iyn4o&t=978", excerpt:"“They need to have free and fair elections in that country.”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Strikes on Drug Boats", icon:"🎯", pos:"support", issueKey:"cartel_strikes", issueStance:"support",
+        text:"Says the U.S. is at war against drug trafficking organizations and reserves the right to strike drug boats operated by transnational criminal organizations. On NBC News: Marco Rubio says Maduro's capture 'not a war against Venezuela': Full interview, Jan. 4, 2026, he said, “we continue to reserve the right to take strikes against uh drug boats”",
+        evidence:"NBC News: Marco Rubio says Maduro's capture 'not a war against Venezuela': Full interview, Jan. 4, 2026, at 0:35.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | NBC News: Marco Rubio says Maduro's capture 'not a war against Venezuela': Full interview, Jan. 4, 2026 (at 0:35)",
+        source:{label:"YouTube — Secretary Marco Rubio | NBC News: Marco Rubio says Maduro's capture 'not a war against Venezuela': Full interview, Jan. 4, 2026 (at 0:35)", url:"https://www.youtube.com/watch?v=uMVxYx80v1k&t=35"},
+        sources:[
+          { type:"interview (YouTube, NBC News: Marco Rubio says Maduro's capture 'not a war against Venezuela': Full interview)", label:"YouTube — Secretary Marco Rubio | NBC News: Marco Rubio says Maduro's capture 'not a war against Venezuela': Full interview, Jan. 4, 2026 (at 0:35)", date:"2026-01-04", link:"https://www.youtube.com/watch?v=uMVxYx80v1k&t=35", excerpt:"“we continue to reserve the right to take strikes against uh drug boats”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Counter Disinformation With Free Speech", icon:"🗣", pos:"support", issueKey:"free_speech", issueStance:"support",
+        text:"Says disinformation is best countered by a flood of free speech, and that government gets into trouble when it decides what is true and uses its tools against domestic speakers. On CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video, Jan. 15, 2025, he said, “the best way to confront disinformation is through a flood of free speech”",
+        evidence:"CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video, Jan. 15, 2025, at 2:00:53.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video, Jan. 15, 2025 (at 2:00:53)",
+        source:{label:"YouTube — Secretary Marco Rubio | CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video, Jan. 15, 2025 (at 2:00:53)", url:"https://www.youtube.com/watch?v=6U2uDnBX6-I&t=7253"},
+        sources:[
+          { type:"confirmation hearing (YouTube, CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video)", label:"YouTube — Secretary Marco Rubio | CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video, Jan. 15, 2025 (at 2:00:53)", date:"2025-01-15", link:"https://www.youtube.com/watch?v=6U2uDnBX6-I&t=7253", excerpt:"“the best way to confront disinformation is through a flood of free speech”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Reindustrialize America", icon:"🏭", pos:"support", issueKey:"econ_trade", issueStance:"support",
+        text:"Calls for reindustrializing America and bringing back key industries lost to deindustrialization, citing unfair competition from China and dependence on Chinese supply chains. On NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026, he said, “to keep up the work of reindustrializing America”",
+        evidence:"NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026, at 2:28.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026 (at 2:28)",
+        source:{label:"YouTube — Secretary Marco Rubio | NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026 (at 2:28)", url:"https://www.youtube.com/watch?v=dQi3MX7ato8&t=148"},
+        sources:[
+          { type:"interview (YouTube, NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio)", label:"YouTube — Secretary Marco Rubio | NBC News: Extended Interview: Tom Llamas sits down with Secretary of State Marco Rubio, May 15, 2026 (at 2:28)", date:"2026-05-15", link:"https://www.youtube.com/watch?v=dQi3MX7ato8&t=148", excerpt:"“to keep up the work of reindustrializing America”" },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"confirmation hearing (YouTube, CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video)", label:"YouTube — Secretary Marco Rubio | CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video, Jan. 15, 2025 (at 25:13)", date:"2025-01-15", link:"https://www.youtube.com/watch?v=6U2uDnBX6-I&t=1513", excerpt:"“Shrunk the middle class left the working class in crisis”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Power of the Purse Is With Congress", icon:"💵", pos:"support", issueKey:"power_of_purse", issueStance:"support",
+        text:"Says the power of the purse resides with Congress and is an incredibly important power, citing his co-sponsorship of the law requiring congressional approval to leave NATO. On CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video, Jan. 15, 2025, he said, “ultimately I still recognize and understand that the power of the pur is with Congress”",
+        evidence:"CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video, Jan. 15, 2025, at 48:01.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video, Jan. 15, 2025 (at 48:01)",
+        source:{label:"YouTube — Secretary Marco Rubio | CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video, Jan. 15, 2025 (at 48:01)", url:"https://www.youtube.com/watch?v=6U2uDnBX6-I&t=2881"},
+        sources:[
+          { type:"confirmation hearing (YouTube, CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video)", label:"YouTube — Secretary Marco Rubio | CBS News: Marco Rubio's Senate confirmation hearing for secretary of state | full video, Jan. 15, 2025 (at 48:01)", date:"2025-01-15", link:"https://www.youtube.com/watch?v=6U2uDnBX6-I&t=2881", excerpt:"“ultimately I still recognize and understand that the power of the pur is with Congress”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"End TPS Granted Without Proper Vetting", icon:"🚨", pos:"support", issueKey:"deportations", issueStance:"support",
+        text:"Defends ending Temporary Protected Status for Venezuelans, saying it was granted to vast numbers without proper vetting and included embedded gang members. On NBC News: LIVE: Marco Rubio testifies at Senate hearing on Venezuela | NBC News, Jan. 28, 2026, he said, “the administration felt it had to cancel the program in order to appropriately vet it”",
+        evidence:"NBC News: LIVE: Marco Rubio testifies at Senate hearing on Venezuela | NBC News, Jan. 28, 2026, at 1:52:41.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | NBC News: LIVE: Marco Rubio testifies at Senate hearing on Venezuela | NBC News, Jan. 28, 2026 (at 1:52:41)",
+        source:{label:"YouTube — Secretary Marco Rubio | NBC News: LIVE: Marco Rubio testifies at Senate hearing on Venezuela | NBC News, Jan. 28, 2026 (at 1:52:41)", url:"https://www.youtube.com/watch?v=4f8eW00Dndg&t=6761"},
+        sources:[
+          { type:"Senate hearing (YouTube, NBC News: LIVE: Marco Rubio testifies at Senate hearing on Venezuela | NBC News)", label:"YouTube — Secretary Marco Rubio | NBC News: LIVE: Marco Rubio testifies at Senate hearing on Venezuela | NBC News, Jan. 28, 2026 (at 1:52:41)", date:"2026-01-28", link:"https://www.youtube.com/watch?v=4f8eW00Dndg&t=6761", excerpt:"“the administration felt it had to cancel the program in order to appropriately vet it”" }
+        ] },
+      // ── Secretary Marco Rubio YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Diversify Critical Mineral Supply Chains", icon:"⛏", pos:"support", issueKey:"lands_energy", issueStance:"support",
+        text:"Says the U.S. and the world cannot depend on one country for 90% of critical minerals and other critical goods, and that the State Department is implementing plans to diversify and secure those supply chains. On Right Side Broadcasting Network: FULL EVENT: Secretary Rubio Testifies at 2027 Senate State Department Hearing - 06/02/26, June 2, 2026, he said, “we are actively searching and have plans in place and we're implementing these to diversify where we get critical”",
+        evidence:"Right Side Broadcasting Network: FULL EVENT: Secretary Rubio Testifies at 2027 Senate State Department Hearing - 06/02/26, June 2, 2026, at 23:28.",
+        detail:"Stated position, not a vote — YouTube — Secretary Marco Rubio | Right Side Broadcasting Network: FULL EVENT: Secretary Rubio Testifies at 2027 Senate State Department Hearing - 06/02/26, June 2, 2026 (at 23:28)",
+        source:{label:"YouTube — Secretary Marco Rubio | Right Side Broadcasting Network: FULL EVENT: Secretary Rubio Testifies at 2027 Senate State Department Hearing - 06/02/26, June 2, 2026 (at 23:28)", url:"https://www.youtube.com/watch?v=YNC4qCZaXM0&t=1408"},
+        sources:[
+          { type:"Senate hearing (YouTube, Right Side Broadcasting Network: FULL EVENT: Secretary Rubio Testifies at 2027 Senate State Department Hearing - 06/02/26)", label:"YouTube — Secretary Marco Rubio | Right Side Broadcasting Network: FULL EVENT: Secretary Rubio Testifies at 2027 Senate State Department Hearing - 06/02/26, June 2, 2026 (at 23:28)", date:"2026-06-02", link:"https://www.youtube.com/watch?v=YNC4qCZaXM0&t=1408", excerpt:"“we are actively searching and have plans in place and we're implementing these to diversify where we get critical”" }
+        ] },
     ],
     bessent: [ // Scott Bessent — 💵 U.S. Secretary of the Treasury (R)
       { topic:'Confirmed 68–29', icon:'⚖️', pos:'support', issueKey:'econ_growth', issueStance:'support', text:'A former hedge-fund manager confirmed as the 79th Treasury Secretary on a bipartisan 68–29 vote, taking office as the federal government grappled with a national debt above $36 trillion.', evidence:'Confirmed as Treasury Secretary, Jan. 27, 2025 (68–29).', source:{label:'CBS News', url:'https://www.cbsnews.com/news/scott-bessent-treasury-secretary-confirmation-vote/'} },
