@@ -1,0 +1,379 @@
+{
+ "state": "VT",
+ "stateName": "Vermont",
+ "legislature": "Vermont General Assembly",
+ "session": "2025-2026 Biennium (2025 and 2026 Regular Sessions)",
+ "source": "Vermont General Assembly official bill status pages, enacted Acts archive, and official Senate and House roll-call vote records (legislature.vermont.gov) for the 2025-2026 Biennium: enacted Acts, adopted Constitutional Amendment Proposal 3, and major bills passed by both chambers and vetoed by the Governor",
+ "bills": [
+  {
+   "bill": "H.454",
+   "billNumber": 454,
+   "year": 2025,
+   "session": "2025",
+   "title": "Education governance, school district consolidation, and education finance overhaul",
+   "officialTitle": "An act relating to transforming Vermont's education governance, quality, and finance systems",
+   "outcome": "Enacted (signed by Governor July 1, 2025; 2025 Acts No. 73)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/H.454",
+   "issues": [
+    {
+     "issueKey": "public_schools",
+     "supportMeaning": "yea_supports",
+     "rationale": "Restructures Vermont public school district governance, class-size standards, and statewide education funding formulas."
+    },
+    {
+     "issueKey": "property_tax",
+     "supportMeaning": "yea_supports",
+     "rationale": "Overhauls Vermont's statewide education property tax yield and foundation-formula financing system."
+    }
+   ]
+  },
+  {
+   "bill": "H.493",
+   "billNumber": 493,
+   "year": 2025,
+   "session": "2025",
+   "title": "FY2026 Vermont state government appropriations (Big Bill)",
+   "officialTitle": "An act relating to making appropriations for the support of the government",
+   "outcome": "Enacted (signed by Governor May 21, 2025; 2025 Acts No. 27)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/H.493",
+   "issues": [
+    {
+     "issueKey": "cut_spending",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Enacts the full FY2026 Vermont state operating budget with expanded General Fund appropriations across state agencies."
+    }
+   ]
+  },
+  {
+   "bill": "S.28",
+   "billNumber": 28,
+   "year": 2025,
+   "session": "2025",
+   "title": "Shield law expanding access to legally protected reproductive and gender-affirming health care",
+   "officialTitle": "An act relating to access to certain legally protected health care services",
+   "outcome": "Enacted (signed by Governor May 13, 2025; 2025 Acts No. 20)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/S.28",
+   "issues": [
+    {
+     "issueKey": "pro_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Strengthens Vermont shield protections for providers and patients accessing reproductive health care services."
+    },
+    {
+     "issueKey": "lgbtq_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Strengthens Vermont legal protections for providers and patients accessing gender-affirming health care services."
+    }
+   ]
+  },
+  {
+   "bill": "S.126",
+   "billNumber": 126,
+   "year": 2025,
+   "session": "2025",
+   "title": "Hospital reference-based pricing and health care payment delivery reform",
+   "officialTitle": "An act relating to health care payment and delivery system reform",
+   "outcome": "Enacted (signed by Governor June 12, 2025; 2025 Acts No. 68)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/S.126",
+   "issues": [
+    {
+     "issueKey": "healthcare_costs",
+     "supportMeaning": "yea_supports",
+     "rationale": "Directs hospital payment reform, global budget frameworks, and cost-containment oversight through the Green Mountain Care Board."
+    }
+   ]
+  },
+  {
+   "bill": "H.218",
+   "billNumber": 218,
+   "year": 2025,
+   "session": "2025",
+   "title": "FY2026 Opioid Abatement Special Fund appropriations",
+   "officialTitle": "An act relating to fiscal year 2026 appropriations from the Opioid Abatement Special Fund",
+   "outcome": "Enacted (signed by Governor May 13, 2025; 2025 Acts No. 16)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/H.218",
+   "issues": [
+    {
+     "issueKey": "opioid_crisis",
+     "supportMeaning": "yea_supports",
+     "rationale": "Appropriates opioid settlement funds for addiction treatment, recovery centers, and overdose prevention programs across Vermont."
+    }
+   ]
+  },
+  {
+   "bill": "S.45",
+   "billNumber": 45,
+   "year": 2025,
+   "session": "2025",
+   "title": "Right-to-farm protection from nuisance lawsuits for agricultural activities",
+   "officialTitle": "An act relating to protection from nuisance suits for agricultural activities",
+   "outcome": "Enacted (signed by Governor June 12, 2025; 2025 Acts No. 61)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/S.45",
+   "issues": [
+    {
+     "issueKey": "rural_ag",
+     "supportMeaning": "yea_supports",
+     "rationale": "Expands statutory right-to-farm protections shielding Vermont farms and agricultural operations from nuisance lawsuits."
+    }
+   ]
+  },
+  {
+   "bill": "S.69",
+   "billNumber": 69,
+   "year": 2025,
+   "session": "2025",
+   "title": "Vermont Age-Appropriate Design Code for minors online",
+   "officialTitle": "An act relating to an age-appropriate design code",
+   "outcome": "Enacted (signed by Governor June 12, 2025; 2025 Acts No. 63)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/S.69",
+   "issues": [
+    {
+     "issueKey": "kids_online_safety",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires online platforms likely accessed by minors to default to high privacy settings and restrict harmful design features."
+    }
+   ]
+  },
+  {
+   "bill": "PR.3",
+   "billNumber": 3,
+   "year": 2025,
+   "session": "2025",
+   "title": "Constitutional amendment protecting the right to collectively bargain (Proposal 3)",
+   "officialTitle": "Proposal 3: Proposed amendment to the Constitution of the State of Vermont relating to the right to collectively bargain",
+   "outcome": "Adopted by Senate and House (delivered to Secretary of State June 3, 2026 for voter referendum)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/PR.3",
+   "issues": [
+    {
+     "issueKey": "union_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Places a constitutional amendment on the Vermont ballot enshrining workers' right to organize and collectively bargain."
+    }
+   ]
+  },
+  {
+   "bill": "H.489",
+   "billNumber": 489,
+   "year": 2025,
+   "session": "2025",
+   "title": "FY2025 Budget Adjustment Act and emergency motel housing extension",
+   "officialTitle": "An act relating to fiscal year 2025 budget adjustments",
+   "outcome": "Vetoed by Governor April 4, 2025 (passed both chambers)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/H.489",
+   "issues": [
+    {
+     "issueKey": "cut_spending",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Increases mid-year FY2025 state General Fund spending above the Governor's budget adjustment proposal."
+    },
+    {
+     "issueKey": "homeless",
+     "supportMeaning": "yea_supports",
+     "rationale": "Extends state-funded emergency motel housing assistance for unhoused Vermonters through spring 2025."
+    }
+   ]
+  },
+  {
+   "bill": "H.91",
+   "billNumber": 91,
+   "year": 2025,
+   "session": "2025",
+   "title": "Vermont Homeless Emergency Assistance and Responsive Transition to Housing (HEARTH) Program",
+   "officialTitle": "An act relating to the Vermont Homeless Emergency Assistance and Responsive Transition to Housing Program",
+   "outcome": "Vetoed by Governor June 11, 2025 (passed both chambers)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/H.91",
+   "issues": [
+    {
+     "issueKey": "homeless",
+     "supportMeaning": "yea_supports",
+     "rationale": "Establishes a state-administered regional emergency shelter and transitional housing program for unhoused Vermonters."
+    }
+   ]
+  },
+  {
+   "bill": "H.849",
+   "billNumber": 849,
+   "year": 2026,
+   "session": "2026",
+   "title": "State civil cause of action against government officials for federal constitutional violations",
+   "officialTitle": "An act relating to a civil action for damages for deprivation of federal constitutional rights by any government official",
+   "outcome": "Enacted (became law without Governor's signature April 27, 2026; 2026 Acts No. 87)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/H.849",
+   "issues": [
+    {
+     "issueKey": "police_reform",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates a Vermont civil remedy allowing individuals to sue government and law enforcement officials who violate federal constitutional rights."
+    },
+    {
+     "issueKey": "checks_balances",
+     "supportMeaning": "yea_supports",
+     "rationale": "Expands judicial accountability for executive and government officials accused of depriving residents of constitutional rights."
+    }
+   ]
+  },
+  {
+   "bill": "H.951",
+   "billNumber": 951,
+   "year": 2026,
+   "session": "2026",
+   "title": "FY2027 Vermont state government appropriations (Big Bill)",
+   "officialTitle": "An act relating to making appropriations for the support of the government",
+   "outcome": "Enacted (signed by Governor June 16, 2026; 2026 Acts No. 144)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/H.951",
+   "issues": [
+    {
+     "issueKey": "cut_spending",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Enacts the full FY2027 Vermont state operating budget funding state agencies and programs."
+    }
+   ]
+  },
+  {
+   "bill": "H.949",
+   "billNumber": 949,
+   "year": 2026,
+   "session": "2026",
+   "title": "FY2027 homestead property tax yields and nonhomestead education property tax rate",
+   "officialTitle": "An act relating to homestead property tax yields, the nonhomestead property tax rate, and technical changes to education finance",
+   "outcome": "Enacted (signed by Governor June 18, 2026; 2026 Acts No. 169)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/H.949",
+   "issues": [
+    {
+     "issueKey": "property_tax",
+     "supportMeaning": "yea_supports",
+     "rationale": "Sets Vermont's FY2027 statewide homestead property tax yields and nonhomestead education property tax rate."
+    }
+   ]
+  },
+  {
+   "bill": "S.209",
+   "billNumber": 209,
+   "year": 2026,
+   "session": "2026",
+   "title": "Prohibition on civil immigration arrests in sensitive locations",
+   "officialTitle": "An act relating to prohibiting civil arrest in sensitive locations",
+   "outcome": "Enacted (signed by Governor June 16, 2026; 2026 Acts No. 150)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/S.209",
+   "issues": [
+    {
+     "issueKey": "sanctuary_cities",
+     "supportMeaning": "yea_supports",
+     "rationale": "Restricts civil arrests without a judicial warrant at courthouses, schools, hospitals, and other designated sensitive locations."
+    }
+   ]
+  },
+  {
+   "bill": "H.527",
+   "billNumber": 527,
+   "year": 2026,
+   "session": "2026",
+   "title": "Extension of streamlined telecommunications facility siting (30 V.S.A. § 248a)",
+   "officialTitle": "An act relating to extending the sunset of 30 V.S.A. § 248a",
+   "outcome": "Enacted (signed by Governor June 15, 2026; 2026 Acts No. 129)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/H.527",
+   "issues": [
+    {
+     "issueKey": "broadband",
+     "supportMeaning": "yea_supports",
+     "rationale": "Extends Vermont's Section 248a state siting framework for wireless and broadband telecommunications infrastructure."
+    },
+    {
+     "issueKey": "permitting_reform",
+     "supportMeaning": "yea_supports",
+     "rationale": "Preserves unified state Public Utility Commission permitting rather than fragmented municipal review for telecom facilities."
+    }
+   ]
+  },
+  {
+   "bill": "S.190",
+   "billNumber": 190,
+   "year": 2026,
+   "session": "2026",
+   "title": "Hospital reference-based pricing caps and Green Mountain Care Board authority",
+   "officialTitle": "An act relating to reference-based pricing and the Green Mountain Care Board",
+   "outcome": "Vetoed by Governor June 16, 2026 (passed both chambers)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/S.190",
+   "issues": [
+    {
+     "issueKey": "healthcare_costs",
+     "supportMeaning": "yea_supports",
+     "rationale": "Establishes state reference-based pricing limits on hospital charges and expands Green Mountain Care Board rate regulation."
+    }
+   ]
+  },
+  {
+   "bill": "H.727",
+   "billNumber": 727,
+   "year": 2026,
+   "session": "2026",
+   "title": "Sustainable data center deployment, electric ratepayer class, and siting rules",
+   "officialTitle": "An act relating to sustainable data center deployment",
+   "outcome": "Vetoed by Governor May 28, 2026 (House veto override failed May 29, 2026)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/H.727",
+   "issues": [
+    {
+     "issueKey": "datacenter_power",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires dedicated electric ratepayer classes, reliability standards, and power-impact protections for large data centers."
+    },
+    {
+     "issueKey": "datacenter_growth",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Imposes new state siting, environmental reporting, and utility regulatory requirements restricting data center expansion."
+    }
+   ]
+  },
+  {
+   "bill": "S.218",
+   "billNumber": 218,
+   "year": 2026,
+   "session": "2026",
+   "title": "Chloride water-quality standards and commercial salt-applicator certification",
+   "officialTitle": "An act relating to reducing chloride contamination of State waters",
+   "outcome": "Vetoed by Governor May 6, 2026 (passed both chambers)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/S.218",
+   "issues": [
+    {
+     "issueKey": "water",
+     "supportMeaning": "yea_supports",
+     "rationale": "Directs state water-quality standards and best-management practices to reduce road-salt chloride pollution in Vermont waters."
+    }
+   ]
+  },
+  {
+   "bill": "H.710",
+   "billNumber": 710,
+   "year": 2026,
+   "session": "2026",
+   "title": "Public Utility Commission definition of electricity generating facilities for renewables",
+   "officialTitle": "An act relating to defining electricity generating facilities",
+   "outcome": "Vetoed by Governor June 17, 2026 (passed both chambers)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/H.710",
+   "issues": [
+    {
+     "issueKey": "enviro_energy",
+     "supportMeaning": "yea_supports",
+     "rationale": "Revises Vermont's statutory definition of an electricity generating plant governing renewable energy project siting and net-metering rules."
+    }
+   ]
+  },
+  {
+   "bill": "S.230",
+   "billNumber": 230,
+   "year": 2026,
+   "session": "2026",
+   "title": "Fair employment practices and employee right to request flexible work arrangements",
+   "officialTitle": "An act relating to fair employment practices",
+   "outcome": "Vetoed by Governor June 18, 2026 (passed both chambers)",
+   "sourceUrl": "https://legislature.vermont.gov/bill/status/2026/S.230",
+   "issues": [
+    {
+     "issueKey": "econ_workers",
+     "supportMeaning": "yea_supports",
+     "rationale": "Expands Vermont employee rights to flexible work arrangements and strengthens workplace fair-employment protections."
+    }
+   ]
+  }
+ ]
+}
