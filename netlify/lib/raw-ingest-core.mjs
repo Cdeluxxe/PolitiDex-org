@@ -16,6 +16,7 @@ import STATE_LEG_URL_SEED_BATCH2 from "../../db/raw-ingest-state-leg-url-seed-ba
 import STATE_LEG_URL_SEED_BATCH3 from "../../db/raw-ingest-state-leg-url-seed-batch3.json" with { type: "json" };
 import STATE_LEG_URL_SEED_BATCH4 from "../../db/raw-ingest-state-leg-url-seed-batch4.json" with { type: "json" };
 import STATE_LEG_URL_SEED_ROSTER_CLEANUP from "../../db/raw-ingest-state-leg-url-seed-roster-cleanup.json" with { type: "json" };
+import STATE_LEG_URL_SEED_MI_HI from "../../db/raw-ingest-state-leg-url-seed-mi-hi.json" with { type: "json" };
 import STATE_LEG_URL_SEED_MAINE_133RD from "../../db/raw-ingest-state-leg-url-seed-maine-133rd.json" with { type: "json" };
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import PRIORITY_PEOPLE from "../../db/priority-people.json" with { type: "json" };
@@ -791,12 +792,13 @@ export const OPENSTATES_APPLIED = !(typeof process !== "undefined" && process.en
 // Batch 3 (NH, plus the dotted-initials rows akers_wv, mesnard_az, shope_az) is spread last, so batch 2, batch 1 and Open States rows always win.
 // Batch 4 (the 10 verified scattered gaps in AK, TX, DE, ID, MO, NM, IN, NY) is spread last, after the Open States file, so it also
 // overrides the stale Open States ID house row for galaviz_id (now an Idaho State Senator) with their senate member page.
-// Maine 133rd roster cleanup (15 chamber moves) is spread last, after the roster-cleanup seed, and clears the stale 132nd Senate
+// Michigan + Hawaii (batch 6, MI 60 + HI 38) is spread after the roster-cleanup seed, so batch 5, batch 4, batch 3, batch 2, batch 1 and Open States rows always win.
+// Maine 133rd roster cleanup (15 chamber moves) is spread last, after the Michigan + Hawaii seed, and clears the stale 132nd Senate
 // /DistrictN entries of departed senators so the new senators' district pages are not rejected as listed for more than one row.
 // Set PDX_STATE_LEG_URL_SEED_DISABLED=1 in the site environment to leave the seed out (no code change).
 export const STATE_LEG_URL_SEED_APPLIED = !(typeof process !== "undefined" && process.env?.PDX_STATE_LEG_URL_SEED_DISABLED);
 export const OPENSTATES_WITH_STATE_LEG_SEED = STATE_LEG_URL_SEED_APPLIED
-  ? { ...OPENSTATES_MEMBER_PAGES, politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}) } }
+  ? { ...OPENSTATES_MEMBER_PAGES, politicians: { ...(STATE_LEG_URL_SEED_BATCH1.politicians || {}), ...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}) } }
   : OPENSTATES_MEMBER_PAGES;
 export const URL_RESOLUTION_APPLIED = FULL_ROSTER_APPLIED && !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_RESOLVE);
 export const RESOLUTION = URL_RESOLUTION_APPLIED

@@ -141,10 +141,10 @@ t("earlier seed files and the Open States file are unchanged (byte-identical to 
   }
 });
 
-t("merge order: the Maine 133rd seed is spread last, after the roster-cleanup seed, behind the shared kill switch", () => {
+t("merge order: the Maine 133rd seed is spread last, after the roster-cleanup seed and the Michigan + Hawaii seed, behind the shared kill switch", () => {
   const core = rd("netlify/lib/raw-ingest-core.mjs");
   assert.ok(core.includes('import STATE_LEG_URL_SEED_MAINE_133RD from "../../db/raw-ingest-state-leg-url-seed-maine-133rd.json"'), "Maine seed imported");
-  assert.ok(core.includes("...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}) } }"), "Maine seed spread last");
+  assert.ok(core.includes("...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}) } }"), "Maine seed spread last, after the Michigan + Hawaii seed");
   assert.ok(core.includes("process.env?.PDX_STATE_LEG_URL_SEED_DISABLED"), "kill switch env read");
 });
 
@@ -204,7 +204,7 @@ t("reused /DistrictN pages: the new senators get them; no duplicate-URL rejectio
   }
 });
 
-t("net coverage: Maine sitting tier-3 gap 65 -> 0; overall sitting tier-3 gap 167 -> 102", () => {
+t("net coverage: Maine sitting tier-3 gap 65 -> 0; overall sitting tier-3 gap 167 -> 102 after the Maine 133rd cleanup and seed, 4 after the Michigan + Hawaii seed", () => {
   const per = {};
   let total = 0;
   for (const r of on.rows) {
@@ -215,9 +215,9 @@ t("net coverage: Maine sitting tier-3 gap 65 -> 0; overall sitting tier-3 gap 16
   }
   console.log("    sitting tier-3 gap now:", total, JSON.stringify(per));
   assert.equal(per.ME || 0, 0);
-  assert.equal(total, 102);
-  assert.equal(per.HI, 40);
-  assert.equal(per.MI, 60);
+  assert.equal(total, 4, "HI 2 (belatti_hi, cochran_hi) + howell_mt + zamora_nm; 102 before the Michigan + Hawaii seed");
+  assert.equal(per.HI, 2);
+  assert.equal(per.MI || 0, 0);
 });
 
 console.log("\n" + passed + " passed, " + failures + " failed");
